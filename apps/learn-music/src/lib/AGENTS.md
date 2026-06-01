@@ -31,6 +31,7 @@ canvas.ts ← PitchEchoPage (mCanvasDraw, aCanvasDraw)
 useMicPitch.ts    ← PitchEchoPage
 useAudioFilePitch ← PitchEchoPage
 recorderData.ts   ← RecorderFingering (sprite constants), RecorderPage (note/solfege lookup, frequency)
+globalStore.ts    ← useMicPitch (dbThreshold), PitchEchoPage (dbThreshold + setter)
 ```
 
 ## CONVENTIONS
@@ -45,6 +46,7 @@ recorderData.ts   ← RecorderFingering (sprite constants), RecorderPage (note/s
 ## NOTES
 
 - `PRACTICE_RANGE` in audio.ts is a self-executing IIFE that generates note names from C5 to C6
+- `useMicPitch.ts:70` has a `console.log(pitch)` debug leak — should be removed
 - `playRandomKey` plays ALL notes in range first, then Root-Root-Target pattern — this is intentional ear training design (not a bug)
 - `WHITE_KEY_COUNT` and `BLACK_KEY_COUNT` are derived from `KEY_COUNT` (must be divisible by 12)
 - `pitchy` library does autocorrelation-based pitch detection — no ML, no WASM
