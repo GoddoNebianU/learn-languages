@@ -12,6 +12,9 @@
 ### Pitch Echo (`/pitch-echo`)
 通过麦克风实时检测音高，钢琴键可视化 + 下落音符块。使用 [pitchy](https://github.com/ianprime0509/pitchy) 进行音高检测。
 
+### 竖笛指法 (`/recorder`)
+竖笛指法查询。选择调性后点击唱名音符构建序列，支持音符序列播放、预设音阶（大调、自然小调、五声音阶），以及基于 CSS 精灵图的指法图。
+
 ## 技术栈
 
 - **Vite** + **React 19** + **TypeScript**
@@ -46,6 +49,7 @@ src/
 │   ├── piano.ts            # 钢琴键频率表 & 查找
 │   ├── canvas.ts           # Canvas 下落音符绘制
 │   ├── config.ts           # 所有可调参数
+│   ├── recorderData.ts     # 竖笛指法数据 & 唱名映射
 │   ├── math.ts             # EMA 平滑
 │   ├── utils.ts            # delay 工具
 │   ├── cn.ts               # clsx + tailwind-merge
@@ -55,10 +59,13 @@ src/
 │   ├── Piano.tsx            # 响应式钢琴键盘
 │   ├── MyCanvas.tsx         # Canvas 组件（CSS 缩放）
 │   ├── AccuracyForm.tsx     # 正确率 7 列网格
+│   ├── RecorderFingering.tsx # 竖笛指法精灵图显示
 │   └── LanguageSwitcher.tsx # EN / 中文 切换
 └── pages/
+    ├── HomePage.tsx          # 首页（工具链接）
     ├── PitchEchoPage.tsx    # 音高检测页
-    └── PitchPracticePage.tsx # 音感训练页
+    ├── PitchPracticePage.tsx # 音感训练页
+    └── RecorderPage.tsx     # 竖笛指法页
 ```
 
 ## License

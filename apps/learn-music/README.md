@@ -12,6 +12,9 @@ Play random notes to train pitch recognition. Plays all notes in the C5–C6 ran
 ### Pitch Echo (`/pitch-echo`)
 Real-time pitch detection via microphone, with piano key visualization + falling note blocks. Uses [pitchy](https://github.com/ianprime0509/pitchy) for pitch detection.
 
+### Recorder Fingering (`/recorder`)
+Recorder fingering chart lookup. Select a key and tap solfege notes to build a sequence. Supports playback of the note sequence, preset scales (major, natural minor, pentatonic), and CSS sprite-based fingering diagrams.
+
 ## Stack
 
 - **Vite** + **React 19** + **TypeScript**
@@ -46,6 +49,7 @@ src/
 │   ├── piano.ts            # Piano key frequency table & lookup
 │   ├── canvas.ts           # Canvas falling note drawing
 │   ├── config.ts           # All tunable parameters
+│   ├── recorderData.ts     # Recorder fingering data & solfege mappings
 │   ├── math.ts             # EMA smoothing
 │   ├── utils.ts            # delay utility
 │   ├── cn.ts               # clsx + tailwind-merge
@@ -55,10 +59,13 @@ src/
 │   ├── Piano.tsx            # Responsive piano keyboard
 │   ├── MyCanvas.tsx         # Canvas component (CSS scaling)
 │   ├── AccuracyForm.tsx     # Accuracy 7-column grid
+│   ├── RecorderFingering.tsx # Recorder fingering sprite display
 │   └── LanguageSwitcher.tsx # EN / 中文 toggle
 └── pages/
+    ├── HomePage.tsx          # Landing page with tool links
     ├── PitchEchoPage.tsx    # Pitch detection page
-    └── PitchPracticePage.tsx # Ear training page
+    ├── PitchPracticePage.tsx # Ear training page
+    └── RecorderPage.tsx     # Recorder fingering page
 ```
 
 ## License
