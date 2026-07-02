@@ -9,6 +9,7 @@ import { Select } from "@/design-system/select";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ApiKeysSection } from "./ApiKeysSection";
+import { UsageSection } from "./UsageSection";
 import { DICT_LANGUAGES, getDictDefLang, setDictDefLang } from "@/shared/dictionary";
 import { useEffect, useState } from "react";
 
@@ -128,6 +129,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
+      <UsageSection />
       <ApiKeysSection />
     </PageLayout>
   );
