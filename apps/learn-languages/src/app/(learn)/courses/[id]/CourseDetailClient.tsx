@@ -19,6 +19,7 @@ import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { PageLayout } from "@/components/ui/PageLayout";
+import { useTranslations } from "next-intl";
 import {
   actionCheckEnrollment,
   actionEnrollCourse,
@@ -43,6 +44,7 @@ export function CourseDetailClient({
   isOwner,
   currentUserId,
 }: CourseDetailClientProps) {
+  const t = useTranslations("courses.detail");
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
   const [togglingEnroll, setTogglingEnroll] = useState(false);
@@ -65,7 +67,7 @@ export function CourseDetailClient({
     setTogglingEnroll(false);
     if (result.success) {
       setEnrolled(!enrolled);
-      toast.success(enrolled ? "Unenrolled" : "Enrolled");
+      toast.success(enrolled ? t("unenrolled") : t("enrolled"));
     } else {
       toast.error(result.message);
     }
@@ -81,7 +83,7 @@ export function CourseDetailClient({
               <HStack gap={2} wrap>
                 {course.language && <Badge variant="info">{course.language}</Badge>}
                 <Badge variant={course.visibility === "PUBLIC" ? "success" : "neutral"}>
-                  {course.visibility === "PUBLIC" ? "Public" : "Private"}
+                  {course.visibility === "PUBLIC" ? t("public") : t("private")}
                 </Badge>
               </HStack>
               <h1 className="text-2xl font-bold text-gray-900 md:text-3xl">{course.title}</h1>
@@ -93,11 +95,11 @@ export function CourseDetailClient({
               {isOwner && (
                 <Button variant="light" href={`/courses/${course.id}/edit`}>
                   <Pencil size={16} />
-                  Edit Course
+                  {t("editCourse")}
                 </Button>
               )}
               {isOwner ? (
-                <Badge variant="info">Owner</Badge>
+                <Badge variant="info">{t("owner")}</Badge>
               ) : enrollLoading ? (
                 <Spinner size={18} />
               ) : (
@@ -107,7 +109,7 @@ export function CourseDetailClient({
                   onClick={handleToggleEnroll}
                 >
                   <GraduationCap size={16} />
-                  {enrolled ? "Unenroll" : "Enroll"}
+                  {enrolled ? t("unenroll") : t("enroll")}
                 </Button>
               )}
             </HStack>
@@ -119,8 +121,8 @@ export function CourseDetailClient({
           <Card variant="bordered" padding="lg">
             <p className="text-center text-sm text-gray-400">
               {isOwner
-                ? "No chapters yet. Click \"Edit Course\" to start adding content."
-                : "This course has no content yet."}
+                ? t("noChaptersOwner")
+                : t("noContent")}
             </p>
           </Card>
         ) : (
@@ -159,11 +161,11 @@ export function CourseDetailClient({
                       {idx + 1}
                     </span>
                     <span className="font-semibold text-gray-900">{chapter.title}</span>
-                    <Badge variant="neutral">{chapter.items.length} lessons</Badge>
+                    <Badge variant="neutral">{t("lessonsCount", { count: chapter.items.length })}</Badge>
                   </div>
 
                   {chapter.items.length === 0 ? (
-                    <p className="px-5 py-3 text-sm text-gray-400">No lessons in this chapter.</p>
+                    <p className="px-5 py-3 text-sm text-gray-400">{t("noLessonsInChapter")}</p>
                   ) : (
                     <VStack gap={0} align="stretch">
                       {chapter.items.map((item) => (
@@ -193,7 +195,7 @@ export function CourseDetailClient({
 
         <HStack gap={1} align="center" className="text-xs text-gray-400">
           <Users size={12} />
-          <span>Course ID: {course.id}</span>
+          <span>{t("courseId", { id: course.id })}</span>
         </HStack>
       </VStack>
     </PageLayout>

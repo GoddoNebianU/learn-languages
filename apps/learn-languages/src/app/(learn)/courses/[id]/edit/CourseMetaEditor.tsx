@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
@@ -20,6 +21,7 @@ export function CourseMetaEditor({
   course: ActionOutputCourse;
   onSaved: () => void;
 }) {
+  const t = useTranslations("courses.editor");
   const [title, setTitle] = useState(course.title);
   const [description, setDescription] = useState(course.description);
   const [language, setLanguage] = useState(course.language);
@@ -36,7 +38,7 @@ export function CourseMetaEditor({
       language,
       visibility,
     });
-    if (result.success) toast.success("Course saved");
+    if (result.success) toast.success(t("courseSaved"));
     else toast.error(result.message);
     setSaving(false);
     onSaved();
@@ -45,27 +47,27 @@ export function CourseMetaEditor({
   return (
     <Card variant="bordered" padding="md">
       <VStack gap={3} align="stretch">
-        <h2 className="text-lg font-bold text-gray-900">Course Settings</h2>
-        <Field label="Title" required>
+        <h2 className="text-lg font-bold text-gray-900">{t("courseSettings")}</h2>
+        <Field label={t("titleField")} required>
           <Input variant="bordered" value={title} onChange={(e) => setTitle(e.target.value)} />
         </Field>
-        <Field label="Description">
+        <Field label={t("descriptionField")}>
           <Textarea variant="bordered" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
         </Field>
         <HStack gap={2} align="end">
-          <Field label="Language" className="flex-1">
+          <Field label={t("languageField")} className="flex-1">
             <Input variant="bordered" value={language} onChange={(e) => setLanguage(e.target.value)} />
           </Field>
-          <Field label="Visibility" className="w-40">
+          <Field label={t("visibility")} className="w-40">
             <Select variant="bordered" value={visibility} onChange={(e) => setVisibility(e.target.value as "PUBLIC" | "PRIVATE")}>
-              <option value="PUBLIC">Public</option>
-              <option value="PRIVATE">Private</option>
+              <option value="PUBLIC">{t("public")}</option>
+              <option value="PRIVATE">{t("private")}</option>
             </Select>
           </Field>
         </HStack>
         <HStack justify="between" align="center">
-          <Badge variant="neutral">ID: {course.id}</Badge>
-          <Button variant="primary" onClick={handleSave} loading={saving}>Save Course</Button>
+          <Badge variant="neutral">{t("courseIdLabel", { id: course.id })}</Badge>
+          <Button variant="primary" onClick={handleSave} loading={saving}>{t("saveCourse")}</Button>
         </HStack>
       </VStack>
     </Card>
@@ -81,18 +83,19 @@ export function ChapterTitleEditor({
   saving: boolean;
   onSave: (title: string) => Promise<void>;
 }) {
+  const t = useTranslations("courses.editor");
   const [title, setTitle] = useState(chapter.title);
 
   return (
     <Card variant="bordered" padding="md">
       <VStack gap={3} align="stretch">
-        <h2 className="text-lg font-bold text-gray-900">Edit Chapter</h2>
-        <Field label="Chapter Title" required>
+        <h2 className="text-lg font-bold text-gray-900">{t("editChapter")}</h2>
+        <Field label={t("chapterTitle")} required>
           <Input variant="bordered" value={title} onChange={(e) => setTitle(e.target.value)} />
         </Field>
         <HStack justify="end">
           <Button variant="primary" disabled={!title.trim()} loading={saving} onClick={() => onSave(title.trim())}>
-            Save Chapter
+            {t("saveChapter")}
           </Button>
         </HStack>
       </VStack>

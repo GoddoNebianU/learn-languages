@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowLeft, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/design-system/button";
 import { VStack, HStack } from "@/design-system/stack";
 import { Modal } from "@/design-system/modal";
@@ -46,6 +47,7 @@ const EMPTY_LESSON_CONTENT: LessonContent = {
 };
 
 export function CourseEditClient({ course, chapters: initial }: CourseEditClientProps) {
+  const t = useTranslations("courses.editor");
   const router = useRouter();
   const [chapters, setChapters] = useState(initial);
   const [selection, setSelection] = useState<SidebarSelection>({ kind: "course" });
@@ -70,12 +72,12 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
 
   const handleAddChapter = async () => {
     setOpLoading("add-chapter");
-    const result = await actionCreateChapter({ courseId: course.id, title: "New Chapter" });
+    const result = await actionCreateChapter({ courseId: course.id, title: t("newChapter") });
     if (result.success && result.chapterId) {
       const newChapter: ActionOutputChapter & { items: ActionOutputChapterItem[] } = {
         id: result.chapterId,
         courseId: course.id,
-        title: "New Chapter",
+        title: t("newChapter"),
         sortOrder: chapters.length,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -84,7 +86,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       setChapters([...chapters, newChapter]);
       setExpanded((prev) => new Set(prev).add(result.chapterId!));
       setSelection({ kind: "chapter", chapterId: result.chapterId });
-      toast.success("Chapter added");
+      toast.success(t("chapterAdded"));
     } else {
       toast.error(result.message);
     }
@@ -98,7 +100,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
     const result = await actionCreateChapterItem({
       chapterId,
       type: "LESSON",
-      title: "New Lesson",
+      title: t("newLesson"),
       content: JSON.parse(JSON.stringify(EMPTY_LESSON_CONTENT)),
     });
     if (result.success && result.chapterItemId) {
@@ -106,7 +108,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
         id: result.chapterItemId,
         chapterId,
         type: "LESSON",
-        title: "New Lesson",
+        title: t("newLesson"),
         sortOrder: chapter.items.length,
         content: JSON.parse(JSON.stringify(EMPTY_LESSON_CONTENT)),
         deckId: null,
@@ -115,7 +117,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       };
       setChapters(chapters.map((c) => (c.id === chapterId ? { ...c, items: [...c.items, newItem] } : c)));
       setSelection({ kind: "lesson", itemId: result.chapterItemId });
-      toast.success("Lesson added");
+      toast.success(t("lessonAdded"));
     } else {
       toast.error(result.message);
     }
@@ -130,7 +132,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       if (selection.kind === "chapter" && selection.chapterId === chapterId) {
         setSelection({ kind: "course" });
       }
-      toast.success("Chapter deleted");
+      toast.success(t("chapterDeleted"));
     } else {
       toast.error(result.message);
     }
@@ -145,7 +147,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       if (selection.kind === "lesson" && selection.itemId === itemId) {
         setSelection({ kind: "course" });
       }
-      toast.success("Lesson deleted");
+      toast.success(t("lessonDeleted"));
     } else {
       toast.error(result.message);
     }
@@ -193,7 +195,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
     const result = await actionUpdateChapter({ chapterId, title });
     if (result.success) {
       setChapters(chapters.map((c) => (c.id === chapterId ? { ...c, title } : c)));
-      toast.success("Chapter saved");
+      toast.success(t("chapterSaved"));
     } else {
       toast.error(result.message);
     }
@@ -240,12 +242,12 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       <VStack gap={4} align="stretch">
         <HStack justify="between" align="center" wrap>
           <Link href={`/courses/${course.id}`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary-500">
-            <ArrowLeft size={16} /> Back to course
+            <ArrowLeft size={16} /> {t("backToCourse")}
           </Link>
           <HStack gap={2} align="center">
-            <h1 className="text-lg font-bold text-gray-900">Edit: {course.title}</h1>
+            <h1 className="text-lg font-bold text-gray-900">{t("editTitle", { title: course.title })}</h1>
             <Button variant="primary" size="sm" onClick={handleAddChapter} loading={opLoading === "add-chapter"}>
-              <Plus size={14} /> Add Chapter
+              <Plus size={14} /> {t("addChapter")}
             </Button>
           </HStack>
         </HStack>
@@ -290,17 +292,20 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
 
       <Modal open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} size="sm">
         <Modal.Header>
-          <Modal.Title>Confirm Delete</Modal.Title>
+          <Modal.Title>{t("confirmDelete")}</Modal.Title>
           <Modal.CloseButton onClick={() => setDeleteTarget(null)} />
         </Modal.Header>
         <Modal.Body>
           <p className="text-sm text-gray-600">
-            Delete {deleteTarget?.kind} <span className="font-semibold">&quot;{deleteTarget?.title}&quot;</span>? This action cannot be undone.
+            {t("deleteConfirmMessage", {
+              kind: deleteTarget?.kind ?? "",
+              title: deleteTarget?.title ?? "",
+            })}
           </p>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="light" size="sm" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-          <Button variant="danger" size="sm" onClick={handleConfirmDelete}>Delete</Button>
+          <Button variant="light" size="sm" onClick={() => setDeleteTarget(null)}>{t("cancel")}</Button>
+          <Button variant="danger" size="sm" onClick={handleConfirmDelete}>{t("delete")}</Button>
         </Modal.Footer>
       </Modal>
     </PageLayout>

@@ -7,6 +7,7 @@ import { Input } from "@/design-system/input";
 import { Field } from "@/design-system/field";
 import { Spinner } from "@/design-system/spinner";
 import { Alert } from "@/design-system/alert";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { actionCreateApiKey, actionListApiKeys, actionRevokeApiKey } from "@/modules/api-key/api-key-action";
 
@@ -19,6 +20,7 @@ interface ApiKeyDisplay {
 }
 
 export function ApiKeysSection() {
+  const t = useTranslations("settings.apiKeys");
   const [keys, setKeys] = useState<ApiKeyDisplay[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
@@ -82,16 +84,17 @@ export function ApiKeysSection() {
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Key className="h-5 w-5 text-gray-500" />
-          <h2 className="text-lg font-semibold text-gray-800">API Keys</h2>
+          <h2 className="text-lg font-semibold text-gray-800">{t("title")}</h2>
         </div>
         <Link href="/api-docs" className="inline-flex items-center gap-1 text-sm text-primary-500 hover:text-primary-600 hover:underline">
           <BookOpen size={15} />
-          API Docs
+          {t("apiDocs")}
         </Link>
       </div>
       <p className="mb-4 text-sm text-gray-500">
-        Manage API keys for REST API access (<code className="rounded bg-gray-100 px-1">/api/v1/</code>).
-        Keys are shown only once at creation.
+        {t.rich("description", {
+          code: (chunks) => <code className="rounded bg-gray-100 px-1">{chunks}</code>,
+        })}
       </p>
 
       {/* Created key display */}
@@ -99,14 +102,14 @@ export function ApiKeysSection() {
         <Alert variant="warning" className="mb-4">
           <AlertTriangle size={18} className="mt-0.5 shrink-0" />
           <div className="flex-1">
-            <p className="mb-2 font-medium">Save this key now — you won&apos;t see it again.</p>
+            <p className="mb-2 font-medium">{t("saveKeyWarning")}</p>
             <div className="flex items-center gap-2">
               <code className="flex-1 truncate rounded bg-white px-3 py-2 text-sm text-gray-900">{createdKey}</code>
               <Button variant="light" onClick={copyKey} size="sm">
                 {copied ? <Check size={16} /> : <Copy size={16} />}
-                {copied ? "Copied" : "Copy"}
+                {copied ? t("copied") : t("copy")}
               </Button>
-              <Button variant="light" onClick={() => setCreatedKey(null)} size="sm">Dismiss</Button>
+              <Button variant="light" onClick={() => setCreatedKey(null)} size="sm">{t("dismiss")}</Button>
             </div>
           </div>
         </Alert>
@@ -115,17 +118,17 @@ export function ApiKeysSection() {
       {/* Create form */}
       {showCreate ? (
         <div className="mb-4 flex items-end gap-2">
-          <Field label="Key name" className="flex-1">
+          <Field label={t("keyName")} className="flex-1">
             <Input
               variant="bordered"
               value={newKeyName}
               onChange={(e) => setNewKeyName(e.target.value)}
-              placeholder="e.g. My App"
+              placeholder={t("keyNamePlaceholder")}
               onKeyDown={(e) => e.key === "Enter" && handleCreate()}
             />
           </Field>
-          <Button variant="primary" onClick={handleCreate} loading={isPending} size="md">Create</Button>
-          <Button variant="light" onClick={() => { setShowCreate(false); setNewKeyName(""); }} size="md">Cancel</Button>
+          <Button variant="primary" onClick={handleCreate} loading={isPending} size="md">{t("create")}</Button>
+          <Button variant="light" onClick={() => { setShowCreate(false); setNewKeyName(""); }} size="md">{t("cancel")}</Button>
         </div>
       ) : (
         <Button
@@ -134,17 +137,17 @@ export function ApiKeysSection() {
           leftIcon={<Plus size={16} />}
           className="mb-4"
         >
-          Create New Key
+          {t("createNewKey")}
         </Button>
       )}
 
       {/* Key list */}
       {loading ? (
         <div className="flex items-center gap-2 text-gray-500">
-          <Spinner size={16} /> Loading...
+          <Spinner size={16} /> {t("loading")}
         </div>
       ) : keys.length === 0 ? (
-        <p className="text-sm text-gray-400">No API keys yet.</p>
+        <p className="text-sm text-gray-400">{t("noKeys")}</p>
       ) : (
         <div className="space-y-2">
           {keys.map((key) => (
@@ -158,8 +161,8 @@ export function ApiKeysSection() {
                   <code className="text-xs text-gray-400">{key.keyPrefix}...</code>
                 </div>
                 <div className="text-xs text-gray-400">
-                  Created {new Date(key.createdAt).toLocaleDateString()}
-                  {key.lastUsedAt && ` · Last used ${new Date(key.lastUsedAt).toLocaleDateString()}`}
+                  {t("created", { date: new Date(key.createdAt).toLocaleDateString() })}
+                  {key.lastUsedAt && ` · ${t("lastUsed", { date: new Date(key.lastUsedAt).toLocaleDateString() })}`}
                 </div>
               </div>
               <Button

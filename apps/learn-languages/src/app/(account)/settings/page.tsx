@@ -114,8 +114,8 @@ export default function SettingsPage() {
       </div>
 
       <div className="mt-8">
-        <h2 className="mb-1 text-lg font-semibold text-gray-800">Dictionary Language</h2>
-        <p className="mb-3 text-sm text-gray-500">Default language for dictionary definitions when clicking words in courses.</p>
+        <h2 className="mb-1 text-lg font-semibold text-gray-800">{t("dictionaryLanguage")}</h2>
+        <p className="mb-3 text-sm text-gray-500">{t("dictionaryLanguageDesc")}</p>
         <div className="max-w-xs">
           <Select
             variant="bordered"

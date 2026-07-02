@@ -21,6 +21,7 @@ import { Modal } from "@/design-system/modal";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useTranslations } from "next-intl";
 import {
   actionCreateUser,
   actionDeleteUser,
@@ -35,6 +36,7 @@ interface AdminUsersProps {
 }
 
 export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
+  const t = useTranslations("admin.users");
   const router = useRouter();
   const [users, setUsers] = useState(initialUsers);
   const [search, setSearch] = useState(initialSearch);
@@ -151,64 +153,64 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
 
   return (
     <PageLayout>
-      <PageHeader title="User Management" subtitle="Create, edit, delete users and manage email verification" />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <div className="max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
           <Link href="/admin">
             <Button variant="light">
               <ArrowLeft size={16} />
-              Back to Settings
+              {t("backToSettings")}
             </Button>
           </Link>
           <Button variant="primary" onClick={() => setShowCreate(!showCreate)}>
             <UserPlus size={16} />
-            Create User
+            {t("createUser")}
           </Button>
         </div>
 
         {showCreate && (
           <Card variant="bordered" padding="md">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">New User</h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t("newUser")}</h2>
             <div className="grid grid-cols-2 gap-4">
-              <Field label="Name">
-                <Input variant="bordered" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
+              <Field label={t("name")}>
+                <Input variant="bordered" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("namePlaceholder")} />
               </Field>
-              <Field label="Username">
-                <Input variant="bordered" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="letters, numbers, underscores" />
+              <Field label={t("username")}>
+                <Input variant="bordered" value={username} onChange={(e) => setUsername(e.target.value)} placeholder={t("usernamePlaceholder")} />
               </Field>
-              <Field label="Email">
+              <Field label={t("email")}>
                 <Input variant="bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@example.com" />
               </Field>
-              <Field label="Password">
-                <Input variant="bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="min 8 characters" />
+              <Field label={t("password")}>
+                <Input variant="bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("passwordPlaceholder")} />
               </Field>
             </div>
             <div className="mt-4 flex gap-2">
               <Button variant="primary" onClick={handleCreate} disabled={!canCreate} loading={isCreating}>
-                Create
+                {t("create")}
               </Button>
-              <Button variant="light" onClick={() => setShowCreate(false)}>Cancel</Button>
+              <Button variant="light" onClick={() => setShowCreate(false)}>{t("cancel")}</Button>
             </div>
           </Card>
         )}
 
-        <Field label="Search">
-          <Input variant="bordered" value={search} onChange={(e) => handleSearch(e.target.value)} placeholder="Search by username or email" />
+        <Field label={t("search")}>
+          <Input variant="bordered" value={search} onChange={(e) => handleSearch(e.target.value)} placeholder={t("searchPlaceholder")} />
         </Field>
 
         <Card variant="bordered" padding="md">
           {users.length === 0 ? (
-            <p className="py-8 text-center text-gray-500">No users found.</p>
+            <p className="py-8 text-center text-gray-500">{t("noUsers")}</p>
           ) : (
             <Table>
               <THead>
                 <TR>
-                  <TH>Username</TH>
-                  <TH>Email</TH>
-                  <TH>Verified</TH>
-                  <TH>Created</TH>
-                  <TH>Actions</TH>
+                  <TH>{t("colUsername")}</TH>
+                  <TH>{t("colEmail")}</TH>
+                  <TH>{t("colVerified")}</TH>
+                  <TH>{t("colCreated")}</TH>
+                  <TH>{t("colActions")}</TH>
                 </TR>
               </THead>
               <TBody>
@@ -229,10 +231,10 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                         }
                         onClick={() => handleToggleVerified(user)}
                         loading={togglingId === user.id || isToggling}
-                        aria-label={user.emailVerified ? "Mark as unverified" : "Mark as verified"}
-                        title={user.emailVerified ? "Mark as unverified" : "Mark as verified"}
+                        aria-label={user.emailVerified ? t("markUnverified") : t("markVerified")}
+                        title={user.emailVerified ? t("markUnverified") : t("markVerified")}
                       >
-                        <span className="text-xs">{user.emailVerified ? "Yes" : "No"}</span>
+                        <span className="text-xs">{user.emailVerified ? t("yes") : t("no")}</span>
                       </IconButton>
                     </TD>
                     <TD className="text-gray-500">
@@ -247,14 +249,14 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                             onClick={() => handleDelete(user.id)}
                             loading={isDeleting}
                           >
-                            {isDeleting ? "Deleting..." : "Confirm delete?"}
+                            {isDeleting ? t("deleting") : t("confirmDelete")}
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => setConfirmingId(null)}
                           >
-                            Cancel
+                            {t("cancel")}
                           </Button>
                         </span>
                       ) : (
@@ -264,8 +266,8 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                             shape="round"
                             icon={<Pencil size={16} />}
                             onClick={() => openEdit(user)}
-                            aria-label="Edit user"
-                            title="Edit user"
+                            aria-label={t("editUser")}
+                            title={t("editUser")}
                           />
                           <IconButton
                             tone="danger"
@@ -273,8 +275,8 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                             icon={<Trash2 size={16} />}
                             onClick={() => setConfirmingId(user.id)}
                             disabled={isSystemAdmin(user)}
-                            aria-label="Delete user"
-                            title={isSystemAdmin(user) ? "System admin: cannot delete in single-user mode" : "Delete user"}
+                            aria-label={t("deleteUser")}
+                            title={isSystemAdmin(user) ? t("cannotDeleteSystemAdmin") : t("deleteUser")}
                           />
                         </span>
                       )}
@@ -286,41 +288,41 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
           )}
         </Card>
 
-        <p className="text-xs text-gray-400">{users.length} user(s) shown (max 200).</p>
+        <p className="text-xs text-gray-400">{t("usersShown", { count: users.length })}</p>
       </div>
 
       <Modal open={!!editingUser} onClose={() => setEditingUser(null)} size="md">
         <Modal.Header>
-          <Modal.Title>Edit User</Modal.Title>
+          <Modal.Title>{t("editUser")}</Modal.Title>
           <Modal.CloseButton onClick={() => setEditingUser(null)} />
         </Modal.Header>
         <Modal.Body>
           <div className="space-y-4">
-            <Field label="Name">
-              <Input variant="bordered" value={editName} onChange={(e) => setEditName(e.target.value)} placeholder="Full name" />
+            <Field label={t("name")}>
+              <Input variant="bordered" value={editName} onChange={(e) => setEditName(e.target.value)} placeholder={t("namePlaceholder")} />
             </Field>
             <Field
-              label="Username"
+              label={t("username")}
               helperText={
                 editingUser && isSystemAdmin(editingUser)
-                  ? "System admin username is locked in single-user mode."
+                  ? t("systemAdminLocked")
                   : undefined
               }
             >
-              <Input variant="bordered" value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder="letters, numbers, underscores" disabled={editingUser ? isSystemAdmin(editingUser) : false} />
+              <Input variant="bordered" value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={t("usernamePlaceholder")} disabled={editingUser ? isSystemAdmin(editingUser) : false} />
             </Field>
-            <Field label="Email">
+            <Field label={t("email")}>
               <Input variant="bordered" type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="user@example.com" />
             </Field>
-            <Field label="New Password" helperText="Min 8 characters. Leave blank to keep unchanged.">
-              <Input variant="bordered" type="password" value={editPassword} onChange={(e) => setEditPassword(e.target.value)} placeholder="Leave blank to keep current password" />
+            <Field label={t("newPassword")} helperText={t("newPasswordHint")}>
+              <Input variant="bordered" type="password" value={editPassword} onChange={(e) => setEditPassword(e.target.value)} placeholder={t("passwordKeepBlank")} />
             </Field>
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="light" onClick={() => setEditingUser(null)}>Cancel</Button>
+          <Button variant="light" onClick={() => setEditingUser(null)}>{t("cancel")}</Button>
           <Button variant="primary" onClick={handleUpdate} disabled={!canUpdate} loading={isUpdating}>
-            Save Changes
+            {t("saveChanges")}
           </Button>
         </Modal.Footer>
       </Modal>

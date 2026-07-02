@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Globe, Lock, Search, User } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Badge } from "@/design-system/badge";
@@ -64,8 +65,9 @@ function toCardCourse(c: ActionOutputPublicCourse | ActionOutputCourse): CardCou
 }
 
 function CourseCard({ course }: { course: CardCourse }) {
+  const t = useTranslations("courses");
   const router = useRouter();
-  const author = course.userName ?? course.userUsername ?? "Unknown";
+  const author = course.userName ?? course.userUsername ?? t("unknownAuthor");
 
   return (
     <Card
@@ -89,13 +91,13 @@ function CourseCard({ course }: { course: CardCourse }) {
       <h3 className="line-clamp-2 font-semibold text-gray-900">{course.title}</h3>
 
       <p className="line-clamp-3 flex-1 text-sm text-gray-500">
-        {course.description || "No description"}
+        {course.description || t("noDescription")}
       </p>
 
       <HStack gap={2} wrap>
         {course.language && <Badge variant="info">{course.language}</Badge>}
         {course.chapterCount !== undefined && (
-          <Badge variant="neutral">{course.chapterCount} chapters</Badge>
+          <Badge variant="neutral">{t("chaptersCount", { count: course.chapterCount })}</Badge>
         )}
       </HStack>
 
@@ -124,13 +126,14 @@ function TabButton({
 }
 
 function CourseGrid({ courses }: { courses: CardCourse[] }) {
+  const t = useTranslations("courses");
   if (courses.length === 0) {
     return (
       <div className="py-12 text-center text-gray-400">
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
           <BookOpen size={24} className="text-gray-400" />
         </div>
-        <p className="text-sm">No courses found</p>
+        <p className="text-sm">{t("noCoursesFound")}</p>
       </div>
     );
   }
@@ -144,6 +147,7 @@ function CourseGrid({ courses }: { courses: CardCourse[] }) {
 }
 
 export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClientProps) {
+  const t = useTranslations("courses");
   const router = useRouter();
   const [tab, setTab] = useState<TabKey>("explore");
   const [publicCourses, setPublicCourses] =
@@ -194,19 +198,19 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
   return (
     <PageLayout>
       <VStack gap={4} align="stretch">
-        <PageHeader title="Courses" subtitle="Learn with structured chapters and lessons." />
+        <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
         <HStack gap={2} align="center">
           <TabButton active={tab === "explore"} onClick={() => handleTabChange("explore")}>
-            Explore
+            {t("tabExplore")}
           </TabButton>
           {isLoggedIn && (
             <>
               <TabButton active={tab === "mine"} onClick={() => handleTabChange("mine")}>
-                My Courses
+                {t("tabMyCourses")}
               </TabButton>
               <TabButton active={tab === "enrolled"} onClick={() => handleTabChange("enrolled")}>
-                Enrolled
+                {t("tabEnrolled")}
               </TabButton>
             </>
           )}
@@ -219,11 +223,11 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              placeholder="Search public courses..."
+              placeholder={t("searchPlaceholder")}
               leftIcon={<Search size={18} />}
               containerClassName="flex-1"
             />
-            <IconButton className="rounded-full" onClick={handleSearch} title="Search">
+            <IconButton className="rounded-full" onClick={handleSearch} title={t("search")}>
               <Search size={18} />
             </IconButton>
           </HStack>

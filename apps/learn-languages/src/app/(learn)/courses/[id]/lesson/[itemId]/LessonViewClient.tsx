@@ -12,6 +12,7 @@ import { Spinner } from "@/design-system/spinner";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DictionaryModal } from "./DictionaryModal";
+import { useTranslations } from "next-intl";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -85,6 +86,7 @@ function ClickableWords({ children, onClick }: { children: React.ReactNode; onCl
 }
 
 function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
+  const t = useTranslations("courses.lesson");
   const [answers, setAnswers] = useState<Record<number, string | number>>({});
   const [submitted, setSubmitted] = useState<Record<number, boolean>>({});
   if (questions.length === 0) return null;
@@ -101,7 +103,7 @@ function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
         return (
           <VStack key={idx} gap={2} align="stretch">
             <HStack gap={2} align="center">
-              <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? "Choice" : "Fill"}</Badge>
+              <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
               <span className="text-sm font-semibold text-gray-800">{idx + 1}. {q.question}</span>
             </HStack>
             {q.type === "MULTIPLE_CHOICE" && q.options && (
@@ -130,7 +132,7 @@ function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
               <input type="text" disabled={wasSubmitted}
                 value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
                 onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
-                placeholder="Type your answer..."
+                placeholder={t("typeAnswer")}
                 className="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-400 disabled:bg-gray-50"
               />
             )}
@@ -139,22 +141,22 @@ function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
                 <button type="button" disabled={answers[idx] === undefined || answers[idx] === ""}
                   onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}
                   className="rounded-md bg-primary-500 px-3 py-1 text-sm font-medium text-white disabled:opacity-40"
-                >Check</button>
+                >{t("check")}</button>
               ) : (
                 <HStack gap={1} align="center">
                   {correct ? (
                     <HStack gap={1} align="center" className="text-success-600">
-                      <CheckCircle2 size={16} /><span className="text-sm font-medium">Correct</span>
+                      <CheckCircle2 size={16} /><span className="text-sm font-medium">{t("correct")}</span>
                     </HStack>
                   ) : (
                     <HStack gap={1} align="center" className="text-error-600">
-                      <XCircle size={16} /><span className="text-sm font-medium">Answer: {String(q.answer)}</span>
+                      <XCircle size={16} /><span className="text-sm font-medium">{t("answerLabel", { answer: String(q.answer) })}</span>
                     </HStack>
                   )}
                   <button type="button"
                     onClick={() => { setSubmitted((p) => ({ ...p, [idx]: false })); setAnswers((p) => { const n = { ...p }; delete n[idx]; return n; }); }}
                     className="rounded-md bg-gray-100 px-3 py-1 text-sm text-gray-600 hover:bg-gray-200"
-                  >Retry</button>
+                  >{t("retry")}</button>
                 </HStack>
               )}
             </HStack>
@@ -167,6 +169,7 @@ function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
 }
 
 export function LessonViewClient({ lesson, courseTitle, courseLanguage }: LessonViewClientProps) {
+  const t = useTranslations("courses.lesson");
   const { speak, playOrReplay, isLoading } = useAudioPlayer();
   const content = useMemo(() => parseLesson(lesson.content), [lesson.content]);
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
@@ -192,7 +195,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       {content.dialogue && content.dialogue.lines.length > 0 && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>Dialogue</SectionTitle>
+            <SectionTitle>{t("dialogue")}</SectionTitle>
             <SpeakButtons text={content.dialogue.lines.map((l) => l.text).join(". ")} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <VStack gap={3} align="stretch">
@@ -219,7 +222,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       {content.article && content.article.body.trim() && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>Article</SectionTitle>
+            <SectionTitle>{t("article")}</SectionTitle>
             <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <div dir={dir} className={proseClass}>
@@ -227,7 +230,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
           </div>
           {content.article.translation && content.article.translation.trim() && (
             <div className="rounded-lg bg-gray-50 p-4">
-              <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Translation</div>
+              <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{t("translation")}</div>
               <div className="prose prose-sm max-w-none text-gray-600 [&_p]:my-1.5 [&_h1]:text-base [&_h2]:text-sm">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{content.article.translation}</ReactMarkdown>
               </div>
@@ -240,14 +243,14 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       {content.vocabulary && content.vocabulary.items.length > 0 && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>Vocabulary</SectionTitle>
+            <SectionTitle>{t("vocabulary")}</SectionTitle>
             {lesson.deckId && (
               <Link
                 href={`/memorize?deck_id=${lesson.deckId}`}
                 className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
               >
                 <GraduationCap size={16} />
-                Study
+                {t("study")}
               </Link>
             )}
           </HStack>
@@ -255,10 +258,10 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b-2 border-gray-200">
-                  <th className="py-2 px-3 text-left font-semibold text-gray-700">Word</th>
-                  <th className="py-2 px-3 text-left font-semibold text-gray-700">Pronunciation</th>
-                  <th className="py-2 px-3 text-left font-semibold text-gray-700">Translation</th>
-                  <th className="py-2 px-3 text-left font-semibold text-gray-700">Example</th>
+                  <th className="py-2 px-3 text-left font-semibold text-gray-700">{t("word")}</th>
+                  <th className="py-2 px-3 text-left font-semibold text-gray-700">{t("pronunciation")}</th>
+                  <th className="py-2 px-3 text-left font-semibold text-gray-700">{t("translation")}</th>
+                  <th className="py-2 px-3 text-left font-semibold text-gray-700">{t("example")}</th>
                   <th className="py-2 px-3"></th>
                 </tr>
               </thead>
@@ -284,7 +287,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       {content.grammar && content.grammar.body.trim() && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>Grammar</SectionTitle>
+            <SectionTitle>{t("grammar")}</SectionTitle>
             <SpeakButtons text={stripMarkdown(content.grammar.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <div className={proseClass}>
@@ -296,14 +299,14 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       {/* Exercises */}
       {content.exercises && content.exercises.questions.length > 0 && (
         <VStack gap={3} align="stretch">
-          <SectionTitle>Exercises</SectionTitle>
+          <SectionTitle>{t("exercises")}</SectionTitle>
           <ExerciseSection questions={content.exercises.questions} />
         </VStack>
       )}
 
       {isLoading && (
         <div className="flex items-center gap-2 text-sm text-gray-400">
-          <Spinner size={14} /> Generating audio...
+          <Spinner size={14} /> {t("generatingAudio")}
         </div>
       )}
     </VStack>

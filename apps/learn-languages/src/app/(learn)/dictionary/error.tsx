@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Button } from "@/design-system/button";
 import { Container } from "@/design-system/container";
+import { useTranslations } from "next-intl";
 
 export default function Error({
   error,
@@ -11,6 +12,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("common.errors");
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -18,10 +20,10 @@ export default function Error({
   return (
     <Container size="md">
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center">
-        <h2 className="text-2xl font-bold text-gray-900">Something went wrong!</h2>
-        <p className="text-gray-600">An unexpected error occurred while processing your request.</p>
+        <h2 className="text-2xl font-bold text-gray-900">{t("title")}</h2>
+        <p className="text-gray-600">{t("unexpectedRequest")}</p>
         <Button variant="primary" onClick={reset}>
-          Try again
+          {t("tryAgain")}
         </Button>
       </div>
     </Container>

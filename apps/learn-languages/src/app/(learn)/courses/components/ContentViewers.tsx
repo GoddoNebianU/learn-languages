@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/design-system/button";
 import { Badge } from "@/design-system/badge";
 import { VStack, HStack } from "@/design-system/stack";
+import { useTranslations } from "next-intl";
 import type {
   ArticleContent,
   DialogueContent,
@@ -109,9 +110,10 @@ export function parseExerciseContent(content: unknown): ExerciseContent {
 // ============================================
 
 export function ArticleViewer({ content }: { content: unknown }) {
+  const t = useTranslations("courses.lesson");
   const { body } = useMemo(() => parseArticleContent(content), [content]);
   if (!body.trim()) {
-    return <p className="text-sm text-gray-400">This article has no content yet.</p>;
+    return <p className="text-sm text-gray-400">{t("articleEmpty")}</p>;
   }
   return (
     <div className="prose prose-sm max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600">
@@ -125,9 +127,10 @@ export function ArticleViewer({ content }: { content: unknown }) {
 // ============================================
 
 export function DialogueViewer({ content }: { content: unknown }) {
+  const t = useTranslations("courses.lesson");
   const { lines } = useMemo(() => parseDialogueContent(content), [content]);
   if (lines.length === 0) {
-    return <p className="text-sm text-gray-400">This dialogue has no lines yet.</p>;
+    return <p className="text-sm text-gray-400">{t("dialogueEmpty")}</p>;
   }
   return (
     <VStack gap={3} align="stretch">
@@ -154,16 +157,17 @@ export function DialogueViewer({ content }: { content: unknown }) {
 // ============================================
 
 export function MemorizeViewer({ deckId }: { deckId: number | null }) {
+  const t = useTranslations("courses.lesson");
   if (!deckId) {
-    return <p className="text-sm text-gray-400">No deck linked to this lesson.</p>;
+    return <p className="text-sm text-gray-400">{t("memorizeEmpty")}</p>;
   }
   return (
     <VStack gap={3} align="start">
       <p className="text-sm text-gray-600">
-        Study the flashcards for this lesson in memorize mode.
+        {t("studyDescription")}
       </p>
       <Button href={`/memorize?deck_id=${deckId}`} variant="primary" pill>
-        Start studying
+        {t("startStudying")}
         <ArrowRight size={16} />
       </Button>
     </VStack>
@@ -175,12 +179,13 @@ export function MemorizeViewer({ deckId }: { deckId: number | null }) {
 // ============================================
 
 export function ExerciseViewer({ content }: { content: unknown }) {
+  const t = useTranslations("courses.lesson");
   const { questions } = useMemo(() => parseExerciseContent(content), [content]);
   const [answers, setAnswers] = useState<Record<number, string | number>>({});
   const [submitted, setSubmitted] = useState<Record<number, boolean>>({});
 
   if (questions.length === 0) {
-    return <p className="text-sm text-gray-400">This exercise has no questions yet.</p>;
+    return <p className="text-sm text-gray-400">{t("exerciseEmpty")}</p>;
   }
 
   const isCorrect = (q: ExerciseQuestion, idx: number): boolean => {
@@ -201,7 +206,7 @@ export function ExerciseViewer({ content }: { content: unknown }) {
         return (
           <VStack key={idx} gap={2} align="stretch">
             <HStack gap={2} align="center">
-              <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? "Choice" : "Fill"}</Badge>
+              <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
               <span className="text-sm font-semibold text-gray-800">
                 {idx + 1}. {q.question}
               </span>
@@ -245,7 +250,7 @@ export function ExerciseViewer({ content }: { content: unknown }) {
                 disabled={wasSubmitted}
                 value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
                 onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
-                placeholder="Type your answer..."
+                placeholder={t("typeAnswer")}
                 className="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-400 disabled:bg-gray-50"
               />
             )}
@@ -258,20 +263,20 @@ export function ExerciseViewer({ content }: { content: unknown }) {
                   disabled={answers[idx] === undefined || answers[idx] === ""}
                   onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}
                 >
-                  Check
+                  {t("check")}
                 </Button>
               ) : (
                 <HStack gap={1} align="center">
                   {correct ? (
                     <HStack gap={1} align="center" className="text-success-600">
                       <CheckCircle2 size={16} />
-                      <span className="text-sm font-medium">Correct</span>
+                      <span className="text-sm font-medium">{t("correct")}</span>
                     </HStack>
                   ) : (
                     <HStack gap={1} align="center" className="text-error-600">
                       <XCircle size={16} />
                       <span className="text-sm font-medium">
-                        Incorrect — answer: {String(q.answer)}
+                        {t("incorrectAnswer", { answer: String(q.answer) })}
                       </span>
                     </HStack>
                   )}
@@ -287,7 +292,7 @@ export function ExerciseViewer({ content }: { content: unknown }) {
                       });
                     }}
                   >
-                    Retry
+                    {t("retry")}
                   </Button>
                 </HStack>
               )}

@@ -10,11 +10,13 @@ import { Field } from "@/design-system/field";
 import { IconButton } from "@/design-system/icon-button";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useTranslations } from "next-intl";
 import { actionAdminLogin } from "./admin-action";
 
 interface AdminLoginProps {}
 
 export function AdminLogin(_props: AdminLoginProps) {
+  const t = useTranslations("admin.login");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [password, setPassword] = useState("");
@@ -26,7 +28,7 @@ export function AdminLogin(_props: AdminLoginProps) {
     setError("");
 
     if (!password || password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError(t("passwordMinLength"));
       return;
     }
 
@@ -46,8 +48,8 @@ export function AdminLogin(_props: AdminLoginProps) {
   return (
     <PageLayout>
       <PageHeader
-        title="Admin Login"
-        subtitle="Enter the admin password to access system settings"
+        title={t("title")}
+        subtitle={t("subtitle")}
       />
 
       <div className="mx-auto max-w-md">
@@ -57,20 +59,20 @@ export function AdminLogin(_props: AdminLoginProps) {
               <Shield size={20} className="text-primary-600" />
             </div>
             <div>
-              <h2 className="font-semibold text-gray-900">Authentication Required</h2>
-              <p className="text-sm text-gray-500">Enter your admin password</p>
+              <h2 className="font-semibold text-gray-900">{t("authenticationRequired")}</h2>
+              <p className="text-sm text-gray-500">{t("enterPassword")}</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <Field label="Password" errorText={error || undefined}>
+            <Field label={t("password")} errorText={error || undefined}>
               <div className="relative">
                 <Input
                   variant="bordered"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
+                  placeholder={t("enterPasswordPlaceholder")}
                   disabled={isPending}
                 />
                 <IconButton
@@ -78,14 +80,14 @@ export function AdminLogin(_props: AdminLoginProps) {
                   shape="round"
                   icon={showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                   className="absolute right-2 top-1/2 -translate-y-1/2"
                 />
               </div>
             </Field>
 
             <Button variant="primary" type="submit" className="w-full" disabled={isPending}>
-              {isPending ? "Please wait..." : "Login"}
+              {isPending ? t("pleaseWait") : t("login")}
             </Button>
           </form>
         </Card>

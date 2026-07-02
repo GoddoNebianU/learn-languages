@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { X, Loader2, BookOpen } from "lucide-react";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
+import { useTranslations } from "next-intl";
 
 interface DictionaryModalProps {
   word: string;
@@ -12,6 +13,7 @@ interface DictionaryModalProps {
 }
 
 export function DictionaryModal({ word, queryLang, defLang, onClose }: DictionaryModalProps) {
+  const t = useTranslations("courses.lesson");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -29,17 +31,17 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
         if (res.success && res.data) {
           setResult(res.data);
         } else {
-          setError(res.message || "Lookup failed");
+          setError(res.message || t("lookupFailed"));
         }
       })
       .catch(() => {
-        if (!cancelled) setError("Something went wrong");
+        if (!cancelled) setError(t("somethingWrong"));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [word, queryLang, defLang]);
+  }, [word, queryLang, defLang, t]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 p-4 pt-[15vh]" onClick={onClose}>
@@ -61,7 +63,7 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
           {loading && (
             <div className="flex items-center gap-2 py-4 text-sm text-gray-500">
               <Loader2 size={16} className="animate-spin" />
-              Looking up…
+              {t("lookingUp")}
             </div>
           )}
 
@@ -72,7 +74,7 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
           {result && !loading && (
             <div className="space-y-3">
               {result.standardForm !== word && (
-                <p className="text-sm text-gray-500">Standard form: <span className="font-medium text-gray-700">{result.standardForm}</span></p>
+                <p className="text-sm text-gray-500">{t("standardForm")} <span className="font-medium text-gray-700">{result.standardForm}</span></p>
               )}
               {result.entries.map((entry, i) => (
                 <div key={i} className="rounded-lg bg-gray-50 p-3">

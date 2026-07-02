@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, Trash2, Save } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
@@ -70,6 +71,7 @@ function SectionCard({ title, children }: { title: string; children: React.React
 }
 
 export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps) {
+  const t = useTranslations("courses.editor");
   const [title, setTitle] = useState(lesson.title);
   const [content, setContent] = useState<LessonContent>(() => normalize(lesson.content));
   const [saving, setSaving] = useState(false);
@@ -108,55 +110,55 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
 
   const handleSave = async () => {
     if (!title.trim()) {
-      toast.error("Title is required");
+      toast.error(t("titleRequired"));
       return;
     }
     setSaving(true);
     const ok = await onSave({ title: title.trim(), content });
     setSaving(false);
-    if (ok) toast.success("Lesson saved");
-    else toast.error("Failed to save lesson");
+    if (ok) toast.success(t("lessonSaved"));
+    else toast.error(t("lessonSaveFailed"));
   };
 
   return (
     <VStack gap={4} align="stretch">
       <Card variant="bordered" padding="md">
-        <Field label="Lesson Title" required>
-          <Input variant="bordered" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Lesson title" />
+        <Field label={t("lessonTitle")} required>
+          <Input variant="bordered" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("lessonTitlePlaceholder")} />
         </Field>
       </Card>
 
-      <SectionCard title="Article">
-        <Field label="Body (Uyghur, Markdown)">
+      <SectionCard title={t("sectionArticle")}>
+        <Field label={t("articleBody")}>
           <Textarea variant="bordered" rows={6} value={content.article?.body ?? ""} onChange={(e) => updateArticle("body", e.target.value)} />
         </Field>
-        <Field label="Translation (Chinese, optional)">
+        <Field label={t("articleTranslation")}>
           <Textarea variant="bordered" rows={4} value={content.article?.translation ?? ""} onChange={(e) => updateArticle("translation", e.target.value)} />
         </Field>
       </SectionCard>
 
-      <SectionCard title="Dialogue">
+      <SectionCard title={t("sectionDialogue")}>
         <VStack gap={2} align="stretch">
           {(content.dialogue?.lines ?? []).length === 0 && (
-            <p className="text-xs text-gray-400">No dialogue lines yet.</p>
+            <p className="text-xs text-gray-400">{t("noDialogueLines")}</p>
           )}
           {(content.dialogue?.lines ?? []).map((line, i) => (
             <HStack key={i} gap={2} align="end" wrap>
-              <Field label={i === 0 ? "Speaker" : undefined} className="w-32">
+              <Field label={i === 0 ? t("speaker") : undefined} className="w-32">
                 <Input variant="bordered" size="sm" value={line.speaker} onChange={(e) => {
                   const next = [...(content.dialogue?.lines ?? [])];
                   next[i] = { ...line, speaker: e.target.value };
                   updateDialogueLines(next);
                 }} />
               </Field>
-              <Field label={i === 0 ? "Uyghur" : undefined} className="flex-1 min-w-[180px]">
+              <Field label={i === 0 ? t("uyghur") : undefined} className="flex-1 min-w-[180px]">
                 <Input variant="bordered" size="sm" value={line.text} onChange={(e) => {
                   const next = [...(content.dialogue?.lines ?? [])];
                   next[i] = { ...line, text: e.target.value };
                   updateDialogueLines(next);
                 }} />
               </Field>
-              <Field label={i === 0 ? "Translation" : undefined} className="flex-1 min-w-[180px]">
+              <Field label={i === 0 ? t("translationLabel") : undefined} className="flex-1 min-w-[180px]">
                 <Input variant="bordered" size="sm" value={line.translation ?? ""} onChange={(e) => {
                   const next = [...(content.dialogue?.lines ?? [])];
                   next[i] = { ...line, translation: e.target.value };
@@ -170,22 +172,22 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
                   next.splice(i, 1);
                   updateDialogueLines(next);
                 }}
-                title="Remove line"
+                title={t("removeLine")}
               >
                 <Trash2 size={16} />
               </IconButton>
             </HStack>
           ))}
           <Button variant="light" size="sm" onClick={addDialogueLine} className="self-start">
-            <Plus size={14} /> Add Line
+            <Plus size={14} /> {t("addLine")}
           </Button>
         </VStack>
       </SectionCard>
 
-      <SectionCard title="Vocabulary">
+      <SectionCard title={t("sectionVocabulary")}>
         <VStack gap={3} align="stretch">
           {(content.vocabulary?.items ?? []).length === 0 && (
-            <p className="text-xs text-gray-400">No vocabulary items yet.</p>
+            <p className="text-xs text-gray-400">{t("noVocabItems")}</p>
           )}
           {(content.vocabulary?.items ?? []).map((item, i) => (
             <Card key={i} variant="flat" padding="sm">
@@ -195,32 +197,32 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
                   const next = [...(content.vocabulary?.items ?? [])];
                   next.splice(i, 1);
                   updateVocabItems(next);
-                }} title="Remove item">
+                }} title={t("removeItem")}>
                   <Trash2 size={14} />
                 </IconButton>
               </HStack>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <Field label="Word"><Input variant="bordered" size="sm" value={item.word} onChange={(e) => {
+                <Field label={t("wordLabel")}><Input variant="bordered" size="sm" value={item.word} onChange={(e) => {
                   const next = [...(content.vocabulary?.items ?? [])];
                   next[i] = { ...item, word: e.target.value };
                   updateVocabItems(next);
                 }} /></Field>
-                <Field label="Pronunciation"><Input variant="bordered" size="sm" value={item.pronunciation ?? ""} onChange={(e) => {
+                <Field label={t("pronunciationLabel")}><Input variant="bordered" size="sm" value={item.pronunciation ?? ""} onChange={(e) => {
                   const next = [...(content.vocabulary?.items ?? [])];
                   next[i] = { ...item, pronunciation: e.target.value };
                   updateVocabItems(next);
                 }} /></Field>
-                <Field label="Translation"><Input variant="bordered" size="sm" value={item.translation} onChange={(e) => {
+                <Field label={t("translationField")}><Input variant="bordered" size="sm" value={item.translation} onChange={(e) => {
                   const next = [...(content.vocabulary?.items ?? [])];
                   next[i] = { ...item, translation: e.target.value };
                   updateVocabItems(next);
                 }} /></Field>
-                <Field label="Part of Speech"><Input variant="bordered" size="sm" value={item.partOfSpeech ?? ""} onChange={(e) => {
+                <Field label={t("partOfSpeech")}><Input variant="bordered" size="sm" value={item.partOfSpeech ?? ""} onChange={(e) => {
                   const next = [...(content.vocabulary?.items ?? [])];
                   next[i] = { ...item, partOfSpeech: e.target.value };
                   updateVocabItems(next);
                 }} /></Field>
-                <Field label="Example" className="sm:col-span-2"><Input variant="bordered" size="sm" value={item.example ?? ""} onChange={(e) => {
+                <Field label={t("exampleLabel")} className="sm:col-span-2"><Input variant="bordered" size="sm" value={item.example ?? ""} onChange={(e) => {
                   const next = [...(content.vocabulary?.items ?? [])];
                   next[i] = { ...item, example: e.target.value };
                   updateVocabItems(next);
@@ -229,21 +231,21 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
             </Card>
           ))}
           <Button variant="light" size="sm" onClick={addVocabItem} className="self-start">
-            <Plus size={14} /> Add Vocabulary Item
+            <Plus size={14} /> {t("addVocabItem")}
           </Button>
         </VStack>
       </SectionCard>
 
-      <SectionCard title="Grammar">
-        <Field label="Body (Markdown)">
+      <SectionCard title={t("sectionGrammar")}>
+        <Field label={t("grammarBody")}>
           <Textarea variant="bordered" rows={8} value={content.grammar?.body ?? ""} onChange={(e) => setGrammar(e.target.value)} />
         </Field>
       </SectionCard>
 
-      <SectionCard title="Exercises">
+      <SectionCard title={t("sectionExercises")}>
         <VStack gap={3} align="stretch">
           {(content.exercises?.questions ?? []).length === 0 && (
-            <p className="text-xs text-gray-400">No questions yet.</p>
+            <p className="text-xs text-gray-400">{t("noQuestions")}</p>
           )}
           {(content.exercises?.questions ?? []).map((q, i) => (
             <Card key={i} variant="flat" padding="sm">
@@ -253,32 +255,32 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
                   const next = [...(content.exercises?.questions ?? [])];
                   next.splice(i, 1);
                   updateQuestions(next);
-                }} title="Remove question">
+                }} title={t("removeQuestion")}>
                   <Trash2 size={14} />
                 </IconButton>
               </HStack>
               <div className="mt-2 grid grid-cols-1 gap-2">
                 <HStack gap={2} align="center">
-                  <Field label="Type" className="w-48">
+                  <Field label={t("type")} className="w-48">
                     <Select variant="bordered" size="sm" value={q.type} onChange={(e) => {
                       const next = [...(content.exercises?.questions ?? [])];
                       const type = e.target.value as "MULTIPLE_CHOICE" | "FILL_BLANK";
                       next[i] = { ...q, type, options: type === "MULTIPLE_CHOICE" ? (q.options ?? ["", ""]) : undefined, answer: type === "MULTIPLE_CHOICE" ? 0 : "" };
                       updateQuestions(next);
                     }}>
-                      <option value="MULTIPLE_CHOICE">Multiple Choice</option>
-                      <option value="FILL_BLANK">Fill Blank</option>
+                      <option value="MULTIPLE_CHOICE">{t("multipleChoice")}</option>
+                      <option value="FILL_BLANK">{t("fillBlank")}</option>
                     </Select>
                   </Field>
                 </HStack>
-                <Field label="Question"><Input variant="bordered" size="sm" value={q.question} onChange={(e) => {
+                <Field label={t("question")}><Input variant="bordered" size="sm" value={q.question} onChange={(e) => {
                   const next = [...(content.exercises?.questions ?? [])];
                   next[i] = { ...q, question: e.target.value };
                   updateQuestions(next);
                 }} /></Field>
                 {q.type === "MULTIPLE_CHOICE" && (
                   <VStack gap={1} align="stretch">
-                    <span className="text-xs font-medium text-gray-600">Options (correct = index 0..N)</span>
+                    <span className="text-xs font-medium text-gray-600">{t("optionsCorrectHint")}</span>
                     {(q.options ?? []).map((opt, oi) => (
                       <HStack key={oi} gap={2} align="center">
                         <Badge variant={Number(q.answer) === oi ? "success" : "neutral"}>{String.fromCharCode(65 + oi)}</Badge>
@@ -289,16 +291,16 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
                           next[i] = { ...q, options };
                           updateQuestions(next);
                         }} />
-                        <IconButton tone="default" size={14} title="Mark as correct" onClick={() => {
+                        <IconButton tone="default" size={14} title={t("markCorrect")} onClick={() => {
                           const next = [...(content.exercises?.questions ?? [])];
                           next[i] = { ...q, answer: oi };
                           updateQuestions(next);
                         }}>
                           <span className="text-xs">{Number(q.answer) === oi ? "✓" : "○"}</span>
                         </IconButton>
-                        <IconButton tone="danger" size={14} title="Remove option" onClick={() => {
+                        <IconButton tone="danger" size={14} title={t("removeOption")} onClick={() => {
                           if ((q.options ?? []).length <= 2) {
-                            toast.error("Need at least 2 options");
+                            toast.error(t("needTwoOptions"));
                             return;
                           }
                           const next = [...(content.exercises?.questions ?? [])];
@@ -317,18 +319,18 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
                       next[i] = { ...q, options };
                       updateQuestions(next);
                     }} className="self-start">
-                      <Plus size={12} /> Add Option
+                      <Plus size={12} /> {t("addOption")}
                     </Button>
                   </VStack>
                 )}
                 {q.type === "FILL_BLANK" && (
-                  <Field label="Answer"><Input variant="bordered" size="sm" value={String(q.answer ?? "")} onChange={(e) => {
+                  <Field label={t("answer")}><Input variant="bordered" size="sm" value={String(q.answer ?? "")} onChange={(e) => {
                     const next = [...(content.exercises?.questions ?? [])];
                     next[i] = { ...q, answer: e.target.value };
                     updateQuestions(next);
                   }} /></Field>
                 )}
-                <Field label="Explanation (optional)"><Input variant="bordered" size="sm" value={q.explanation ?? ""} onChange={(e) => {
+                <Field label={t("explanationOptional")}><Input variant="bordered" size="sm" value={q.explanation ?? ""} onChange={(e) => {
                   const next = [...(content.exercises?.questions ?? [])];
                   next[i] = { ...q, explanation: e.target.value };
                   updateQuestions(next);
@@ -337,7 +339,7 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
             </Card>
           ))}
           <Button variant="light" size="sm" onClick={addQuestion} className="self-start">
-            <Plus size={14} /> Add Question
+            <Plus size={14} /> {t("addQuestion")}
           </Button>
         </VStack>
       </SectionCard>
@@ -345,7 +347,7 @@ export function LessonContentEditor({ lesson, onSave }: LessonContentEditorProps
       <HStack justify="end">
         <Button variant="primary" onClick={handleSave} loading={saving}>
           {!saving && <Save size={16} />}
-          Save Lesson
+          {t("saveLesson")}
         </Button>
       </HStack>
     </VStack>

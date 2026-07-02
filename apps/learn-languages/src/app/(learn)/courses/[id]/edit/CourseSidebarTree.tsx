@@ -12,6 +12,7 @@ import {
 import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { IconButton } from "@/design-system/icon-button";
+import { useTranslations } from "next-intl";
 import type {
   ActionOutputChapter,
   ActionOutputChapterItem,
@@ -48,6 +49,7 @@ export function CourseSidebarTree({
   opLoading,
   handlers,
 }: CourseSidebarTreeProps) {
+  const t = useTranslations("courses.editor");
   return (
     <Card variant="bordered" padding="sm">
       <VStack gap={1} align="stretch">
@@ -58,11 +60,11 @@ export function CourseSidebarTree({
             selection.kind === "course" ? "bg-primary-50 text-primary-700" : "text-gray-700 hover:bg-gray-50"
           }`}
         >
-          <Pencil size={14} /> Course Settings
+          <Pencil size={14} /> {t("sidebarCourseSettings")}
         </button>
 
         {chapters.length === 0 && (
-          <p className="px-3 py-2 text-xs text-gray-400">No chapters yet.</p>
+          <p className="px-3 py-2 text-xs text-gray-400">{t("noChapters")}</p>
         )}
 
         {chapters.map((chapter, idx) => {
@@ -75,7 +77,7 @@ export function CourseSidebarTree({
                   type="button"
                   onClick={() => onToggleExpand(chapter.id)}
                   className="rounded p-1 text-gray-400 hover:bg-gray-100"
-                  aria-label={isExpanded ? "Collapse" : "Expand"}
+                  aria-label={isExpanded ? t("collapse") : t("expand")}
                 >
                   {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                 </button>
@@ -88,23 +90,23 @@ export function CourseSidebarTree({
                 >
                   <span className="text-xs text-gray-400">{idx + 1}.</span> {chapter.title}
                 </button>
-                <IconButton size={14} title="Move up" tone="muted" disabled={idx === 0 || opLoading !== null} onClick={() => handlers.onMoveChapter(idx, -1)}>
+                <IconButton size={14} title={t("moveUp")} tone="muted" disabled={idx === 0 || opLoading !== null} onClick={() => handlers.onMoveChapter(idx, -1)}>
                   <ChevronUp size={14} />
                 </IconButton>
-                <IconButton size={14} title="Move down" tone="muted" disabled={idx === chapters.length - 1 || opLoading !== null} onClick={() => handlers.onMoveChapter(idx, 1)}>
+                <IconButton size={14} title={t("moveDown")} tone="muted" disabled={idx === chapters.length - 1 || opLoading !== null} onClick={() => handlers.onMoveChapter(idx, 1)}>
                   <ChevronDown size={14} />
                 </IconButton>
-                <IconButton size={14} title="Add lesson" tone="muted" loading={opLoading === `add-lesson-${chapter.id}`} onClick={() => handlers.onAddLesson(chapter.id)}>
+                <IconButton size={14} title={t("addLesson")} tone="muted" loading={opLoading === `add-lesson-${chapter.id}`} onClick={() => handlers.onAddLesson(chapter.id)}>
                   <Plus size={14} />
                 </IconButton>
-                <IconButton size={14} title="Delete chapter" tone="danger" onClick={() => handlers.onDeleteChapter(chapter.id, chapter.title)}>
+                <IconButton size={14} title={t("deleteChapter")} tone="danger" onClick={() => handlers.onDeleteChapter(chapter.id, chapter.title)}>
                   <Trash2 size={14} />
                 </IconButton>
               </HStack>
               {isExpanded && (
                 <VStack gap={0} align="stretch" className="ml-6 border-l border-gray-200 pl-2">
                   {chapter.items.length === 0 && (
-                    <p className="px-2 py-1 text-xs text-gray-400">No lessons.</p>
+                    <p className="px-2 py-1 text-xs text-gray-400">{t("noLessons")}</p>
                   )}
                   {chapter.items.map((item, itemIdx) => {
                     const isLessonSelected = selection.kind === "lesson" && selection.itemId === item.id;
@@ -120,13 +122,13 @@ export function CourseSidebarTree({
                           <BookOpen size={12} className="shrink-0 text-gray-400" />
                           <span className="truncate">{item.title}</span>
                         </button>
-                        <IconButton size={12} title="Move up" tone="muted" disabled={itemIdx === 0 || opLoading !== null} onClick={() => handlers.onMoveLesson(chapter.id, itemIdx, -1)}>
+                        <IconButton size={12} title={t("moveUp")} tone="muted" disabled={itemIdx === 0 || opLoading !== null} onClick={() => handlers.onMoveLesson(chapter.id, itemIdx, -1)}>
                           <ChevronUp size={12} />
                         </IconButton>
-                        <IconButton size={12} title="Move down" tone="muted" disabled={itemIdx === chapter.items.length - 1 || opLoading !== null} onClick={() => handlers.onMoveLesson(chapter.id, itemIdx, 1)}>
+                        <IconButton size={12} title={t("moveDown")} tone="muted" disabled={itemIdx === chapter.items.length - 1 || opLoading !== null} onClick={() => handlers.onMoveLesson(chapter.id, itemIdx, 1)}>
                           <ChevronDown size={12} />
                         </IconButton>
-                        <IconButton size={12} title="Delete lesson" tone="danger" onClick={() => handlers.onDeleteLesson(item.id, item.title)}>
+                        <IconButton size={12} title={t("deleteLesson")} tone="danger" onClick={() => handlers.onDeleteLesson(item.id, item.title)}>
                           <Trash2 size={12} />
                         </IconButton>
                       </HStack>

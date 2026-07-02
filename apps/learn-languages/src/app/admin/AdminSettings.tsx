@@ -23,6 +23,7 @@ import { Field } from "@/design-system/field";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCapabilityStore } from "@/lib/capability-store";
+import { useTranslations } from "next-intl";
 import { actionAdminLogout, actionUpdateAdminSettings } from "./admin-action";
 
 interface AdminSettingsProps {
@@ -52,6 +53,7 @@ function SectionCard({ icon, title, children }: { icon: React.ReactNode; title: 
 }
 
 function PasswordInput({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const t = useTranslations("admin.settings");
   const [show, setShow] = useState(false);
   return (
     <Field label={label}>
@@ -62,7 +64,7 @@ function PasswordInput({ label, value, onChange, placeholder }: { label: string;
           shape="round"
           icon={show ? <EyeOff size={18} /> : <Eye size={18} />}
           onClick={() => setShow(!show)}
-          aria-label={show ? "Hide password" : "Show password"}
+          aria-label={show ? t("hidePassword") : t("showPassword")}
           className="absolute right-2 top-1/2 -translate-y-1/2"
         />
       </div>
@@ -93,6 +95,7 @@ function ToggleField({ label, description, checked, onChange }: { label: string;
 }
 
 export function AdminSettings({ initialSettings }: AdminSettingsProps) {
+  const t = useTranslations("admin.settings");
   const router = useRouter();
   const [isSaving, startSaveTransition] = useTransition();
   const [isLoggingOut, startLogoutTransition] = useTransition();
@@ -146,7 +149,7 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
 
   return (
     <PageLayout>
-      <PageHeader title="System Settings" subtitle="Manage feature flags and service configurations" />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <div className="max-w-2xl space-y-6">
         <Link href="/admin/users" className="block">
@@ -154,73 +157,73 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
             <div className="flex items-center gap-3">
               <Users size={20} className="text-gray-500" />
               <div>
-                <span className="block text-sm font-medium text-gray-900">User Management</span>
-                <span className="block text-xs text-gray-500">Create, delete, manage email verification</span>
+                <span className="block text-sm font-medium text-gray-900">{t("userManagement")}</span>
+                <span className="block text-xs text-gray-500">{t("userManagementDesc")}</span>
               </div>
             </div>
           </Card>
         </Link>
 
-        <SectionCard icon={<ToggleLeft size={20} />} title="Feature Flags">
+        <SectionCard icon={<ToggleLeft size={20} />} title={t("featureFlags")}>
           <div className="space-y-3">
-            <ToggleField label="User Registration" description="Allow users to sign up and log in" checked={caps.signup} onChange={(v) => setCaps((p) => ({ ...p, signup: v }))} />
-            <ToggleField label="User Profiles" description="Enable user profile pages" checked={caps.userProfile} onChange={(v) => setCaps((p) => ({ ...p, userProfile: v }))} />
-            <ToggleField label="Social Features" description="Follow system, public decks, user exploration" checked={caps.social} onChange={(v) => setCaps((p) => ({ ...p, social: v }))} />
-            <ToggleField label="Email Features" description="Password reset, email verification" checked={caps.email} onChange={(v) => setCaps((p) => ({ ...p, email: v }))} />
+            <ToggleField label={t("userRegistration")} description={t("userRegistrationDesc")} checked={caps.signup} onChange={(v) => setCaps((p) => ({ ...p, signup: v }))} />
+            <ToggleField label={t("userProfiles")} description={t("userProfilesDesc")} checked={caps.userProfile} onChange={(v) => setCaps((p) => ({ ...p, userProfile: v }))} />
+            <ToggleField label={t("socialFeatures")} description={t("socialFeaturesDesc")} checked={caps.social} onChange={(v) => setCaps((p) => ({ ...p, social: v }))} />
+            <ToggleField label={t("emailFeatures")} description={t("emailFeaturesDesc")} checked={caps.email} onChange={(v) => setCaps((p) => ({ ...p, email: v }))} />
           </div>
         </SectionCard>
 
-        <SectionCard icon={<Server size={20} />} title="LLM Service">
+        <SectionCard icon={<Server size={20} />} title={t("llmService")}>
           <div className="space-y-4">
-            <PasswordInput label="API Key" value={llm.apiKey} onChange={(v) => updateLlm("apiKey", v)} placeholder="sk-..." />
-            <LabeledInput label="API URL" value={llm.apiUrl} onChange={(v) => updateLlm("apiUrl", v)} placeholder="https://api.openai.com/v1/chat/completions" />
-            <LabeledInput label="Model Name" value={llm.modelName} onChange={(v) => updateLlm("modelName", v)} placeholder="gpt-4" />
+            <PasswordInput label={t("apiKey")} value={llm.apiKey} onChange={(v) => updateLlm("apiKey", v)} placeholder="sk-..." />
+            <LabeledInput label={t("apiUrl")} value={llm.apiUrl} onChange={(v) => updateLlm("apiUrl", v)} placeholder="https://api.openai.com/v1/chat/completions" />
+            <LabeledInput label={t("modelName")} value={llm.modelName} onChange={(v) => updateLlm("modelName", v)} placeholder="gpt-4" />
           </div>
         </SectionCard>
 
-        <SectionCard icon={<Volume2 size={20} />} title="TTS Service">
+        <SectionCard icon={<Volume2 size={20} />} title={t("ttsService")}>
           <div className="space-y-4">
-            <PasswordInput label="inference.sh API Key" value={tts.apiKey} onChange={(v) => updateTts("apiKey", v)} placeholder="inf_..." />
+            <PasswordInput label={t("inferenceApiKey")} value={tts.apiKey} onChange={(v) => updateTts("apiKey", v)} placeholder="inf_..." />
           </div>
         </SectionCard>
 
-        <SectionCard icon={<Mail size={20} />} title="SMTP Service">
+        <SectionCard icon={<Mail size={20} />} title={t("smtpService")}>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <LabeledInput label="Host" value={smtp.host} onChange={(v) => updateSmtp("host", v)} placeholder="smtp.example.com" />
-              <LabeledInput label="Port" value={smtp.port} onChange={(v) => updateSmtp("port", v)} type="number" placeholder="587" />
+              <LabeledInput label={t("host")} value={smtp.host} onChange={(v) => updateSmtp("host", v)} placeholder="smtp.example.com" />
+              <LabeledInput label={t("port")} value={smtp.port} onChange={(v) => updateSmtp("port", v)} type="number" placeholder="587" />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <LabeledInput label="Username" value={smtp.user} onChange={(v) => updateSmtp("user", v)} placeholder="user@example.com" />
-              <PasswordInput label="Password" value={smtp.pass} onChange={(v) => updateSmtp("pass", v)} placeholder="SMTP password" />
+              <LabeledInput label={t("username")} value={smtp.user} onChange={(v) => updateSmtp("user", v)} placeholder="user@example.com" />
+              <PasswordInput label={t("password")} value={smtp.pass} onChange={(v) => updateSmtp("pass", v)} placeholder="SMTP password" />
             </div>
-            <LabeledInput label="From Address" value={smtp.from} onChange={(v) => updateSmtp("from", v)} placeholder="noreply@example.com" />
+            <LabeledInput label={t("fromAddress")} value={smtp.from} onChange={(v) => updateSmtp("from", v)} placeholder="noreply@example.com" />
             <div className="flex items-center gap-2">
-              <Switch checked={smtp.secure} onCheckedChange={(v) => updateSmtp("secure", v)} aria-label="Use SSL/TLS" />
-              <span className="text-sm font-medium text-gray-700">Use SSL/TLS</span>
+              <Switch checked={smtp.secure} onCheckedChange={(v) => updateSmtp("secure", v)} aria-label={t("useSslTls")} />
+              <span className="text-sm font-medium text-gray-700">{t("useSslTls")}</span>
             </div>
           </div>
         </SectionCard>
 
-        <SectionCard icon={<Gauge size={20} />} title="Rate Limiting">
+        <SectionCard icon={<Gauge size={20} />} title={t("rateLimiting")}>
           <div className="space-y-4">
             <LabeledInput
-              label="Daily AI Limit (per user)"
+              label={t("dailyAiLimit")}
               value={String(rateLimit.dailyLimit ?? "30")}
               onChange={(v) => setRateLimit((prev: { dailyLimit: string }) => ({ ...prev, dailyLimit: v }))}
               type="number"
               placeholder="30"
             />
-            <p className="text-xs text-gray-500">Total fresh AI calls (translate, dictionary, TTS, IPA, language) per user per day. Cached results are unlimited.</p>
+            <p className="text-xs text-gray-500">{t("dailyAiLimitDesc")}</p>
           </div>
         </SectionCard>
 
         <div className="flex items-center gap-4">
           <Button variant="primary" onClick={handleSave} loading={isSaving}>
-            {isSaving ? "Saving..." : "Save All Settings"}
+            {isSaving ? t("saving") : t("saveAllSettings")}
           </Button>
           <Button variant="light" onClick={handleLogout} loading={isLoggingOut}>
-            Logout
+            {t("logout")}
           </Button>
         </div>
       </div>
