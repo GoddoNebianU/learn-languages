@@ -11,6 +11,7 @@ import { DensityProvider } from "@/components/density-provider";
 import { Analytics } from '@vercel/analytics/next';
 import { getCapabilities } from "@/lib/capability";
 import { CapabilityHydrator } from "@/components/capability-hydrator";
+import { PostHogProvider } from "./posthog-provider";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -38,17 +39,19 @@ export default async function RootLayout({
             "(function(){try{var d=localStorage.getItem('density-mode');if(d!=='comfortable')document.documentElement.dataset.density='compact';}catch(e){document.documentElement.dataset.density='compact';}})();",
         }} />
         <StrictMode>
-          <ThemeProvider>
-            <DensityProvider>
-              <NextIntlClientProvider>
-                <CapabilityHydrator capabilities={capabilities}>
-                  <Navbar />
-                  <main className="bg-primary-500 min-h-[var(--page-min-h)]">{children}</main>
-                  <Toaster />
-                </CapabilityHydrator>
-              </NextIntlClientProvider>
-            </DensityProvider>
-          </ThemeProvider>
+          <PostHogProvider>
+            <ThemeProvider>
+              <DensityProvider>
+                <NextIntlClientProvider>
+                  <CapabilityHydrator capabilities={capabilities}>
+                    <Navbar />
+                    <main className="bg-primary-500 min-h-[var(--page-min-h)]">{children}</main>
+                    <Toaster />
+                  </CapabilityHydrator>
+                </NextIntlClientProvider>
+              </DensityProvider>
+            </ThemeProvider>
+          </PostHogProvider>
         </StrictMode>
         <Analytics />
       </body>
