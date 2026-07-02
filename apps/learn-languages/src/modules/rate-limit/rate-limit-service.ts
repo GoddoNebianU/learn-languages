@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/db";
-
-const DAILY_LIMIT = 30;
+import { getServices, getRateLimitConfig } from "@/lib/capability";
 
 const AI_ACTIONS = [
   "translator.translate",
@@ -14,6 +13,9 @@ export async function checkRateLimit(userId: string): Promise<{ allowed: boolean
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
 
+  const services = await getServices();
+  const { dailyLimit } = getRateLimitConfig(services);
+
   const used = await prisma.activityLog.count({
     where: {
       userId,
@@ -22,7 +24,7 @@ export async function checkRateLimit(userId: string): Promise<{ allowed: boolean
     },
   });
 
-  return { allowed: used < DAILY_LIMIT, used, limit: DAILY_LIMIT };
+  return { allowed: used < dailyLimit, used, limit: dailyLimit };
 }
 
 export function rateLimitMessage(used: number, limit: number): string {

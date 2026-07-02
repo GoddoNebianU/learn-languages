@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   Eye,
   EyeOff,
+  Gauge,
   Mail,
   Volume2,
   Server,
@@ -33,6 +34,7 @@ interface AdminSettingsProps {
         apiKey: string;
       };
       smtp: { host: string; port: number; secure: boolean; user: string; pass: string; from: string };
+      rateLimit?: { dailyLimit: string };
     };
   };
 }
@@ -99,6 +101,7 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
   const [llm, setLlm] = useState(initialSettings.services.llm);
   const [tts, setTts] = useState(initialSettings.services.tts);
   const [smtp, setSmtp] = useState(initialSettings.services.smtp);
+  const [rateLimit, setRateLimit] = useState<{ dailyLimit: string }>(initialSettings.services.rateLimit ?? { dailyLimit: "30" });
 
   function updateLlm(key: keyof typeof llm, value: string) {
     setLlm((prev) => ({ ...prev, [key]: value }));
@@ -116,7 +119,7 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
     startSaveTransition(async () => {
       const result = await actionUpdateAdminSettings({
         capabilities: caps,
-        services: { llm, tts, smtp },
+        services: { llm, tts, smtp, rateLimit },
       });
 
       if (result.success) {
@@ -196,6 +199,19 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
               <Switch checked={smtp.secure} onCheckedChange={(v) => updateSmtp("secure", v)} aria-label="Use SSL/TLS" />
               <span className="text-sm font-medium text-gray-700">Use SSL/TLS</span>
             </div>
+          </div>
+        </SectionCard>
+
+        <SectionCard icon={<Gauge size={20} />} title="Rate Limiting">
+          <div className="space-y-4">
+            <LabeledInput
+              label="Daily AI Limit (per user)"
+              value={String(rateLimit.dailyLimit ?? "30")}
+              onChange={(v) => setRateLimit((prev: { dailyLimit: string }) => ({ ...prev, dailyLimit: v }))}
+              type="number"
+              placeholder="30"
+            />
+            <p className="text-xs text-gray-500">Total fresh AI calls (translate, dictionary, TTS, IPA, language) per user per day. Cached results are unlimited.</p>
           </div>
         </SectionCard>
 

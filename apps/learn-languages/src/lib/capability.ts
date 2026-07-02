@@ -108,3 +108,10 @@ export function getSmtpConfig(services: Record<string, unknown>) {
     from: (smtp.from as string) ?? "",
   };
 }
+
+export function getRateLimitConfig(services: Record<string, unknown>) {
+  const rl = (services.rateLimit ?? {}) as Record<string, unknown>;
+  return {
+    dailyLimit: (rl.dailyLimit as number) ?? 30,
+  };
+}
