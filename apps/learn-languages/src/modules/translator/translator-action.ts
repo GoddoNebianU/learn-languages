@@ -12,6 +12,7 @@ import { ValidateError } from "@/lib/errors";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
+import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limit-service";
 
 const log = createLogger("translator-action");
 
@@ -31,6 +32,9 @@ export const actionTranslateText = async (input: unknown): Promise<ActionOutputT
       const cached = await getCached<ActionOutputTranslateText["data"]>("translate", cacheParams);
       if (cached) return { success: true, message: "Translation (cached)", data: cached };
     }
+
+    const rl = await checkRateLimit(userId);
+    if (!rl.allowed) return { success: false, message: rateLimitMessage(rl.used, rl.limit) };
 
     const result = await serviceTranslateText(validated);
     await setCached("translate", cacheParams, result);
@@ -60,6 +64,11 @@ export const genIPA = async (text: string, forceRefresh = false): Promise<string
       const cached = await getCached<string>("ipa", cacheParams);
       if (cached !== null) return cached;
     }
+    const uid = await getCurrentUserId();
+    if (uid) {
+      const rl = await checkRateLimit(uid);
+      if (!rl.allowed) return "";
+    }
     const result = await serviceGenIPA({ text });
     await setCached("ipa", cacheParams, result);
     const userId = await getCurrentUserId();
@@ -84,6 +93,11 @@ export const genLanguage = async (text: string, forceRefresh = false): Promise<s
     if (!forceRefresh) {
       const cached = await getCached<string>("language", cacheParams);
       if (cached !== null) return cached;
+    }
+    const uid = await getCurrentUserId();
+    if (uid) {
+      const rl = await checkRateLimit(uid);
+      if (!rl.allowed) return "";
     }
     const result = await serviceGenLanguage({ text });
     await setCached("language", cacheParams, result);

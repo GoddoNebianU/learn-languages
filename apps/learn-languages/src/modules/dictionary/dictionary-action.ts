@@ -14,6 +14,7 @@ import { repoGetUserIdByDeckId } from "@/modules/deck/deck-repository";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
+import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limit-service";
 
 const log = createLogger("dictionary-action");
 
@@ -43,6 +44,9 @@ export async function actionLookUpDictionary(
       const cached = await getCached<ActionOutputLookUpDictionary["data"]>("dictionary", cacheParams);
       if (cached) return { success: true, message: "Lookup (cached)", data: cached };
     }
+
+    const rl = await checkRateLimit(userId);
+    if (!rl.allowed) return { success: false, message: rateLimitMessage(rl.used, rl.limit) };
 
     const result = await executeDictionaryLookup(
       validated.text,

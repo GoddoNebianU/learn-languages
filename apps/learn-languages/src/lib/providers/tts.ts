@@ -214,6 +214,13 @@ export async function synthesizeTts(text: string, forceRefresh = false): Promise
     if (cached) return cached;
   }
 
+  const { checkRateLimit } = await import("@/modules/rate-limit/rate-limit-service");
+  const ttsUserId = await getCurrentUserId();
+  if (ttsUserId) {
+    const rl = await checkRateLimit(ttsUserId);
+    if (!rl.allowed) return null;
+  }
+
   const result = await fetchPrimaryTtsAudio(text);
   if (!result.ok) return null;
 
