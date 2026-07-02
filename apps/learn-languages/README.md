@@ -191,4 +191,4 @@ See `prisma/schema.prisma` for the full schema.
 
 ## License
 
-AGPL-3.0-only. See [LICENSE](./LICENSE).
+Proprietary. All rights reserved. See [LICENSE](./LICENSE).

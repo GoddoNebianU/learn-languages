@@ -189,4 +189,4 @@ User
 
 ## 许可证
 
-AGPL-3.0-only。见 [LICENSE](./LICENSE)。
+专有软件，保留所有权利。详见 [LICENSE](./LICENSE)。
