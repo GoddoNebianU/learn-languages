@@ -5,8 +5,14 @@ import { username } from "better-auth/plugins";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 import { prisma } from "./lib/db";
 import { createLogger } from "./lib/logger";
+import { checkIpLimit, recordFailedIp, clearIp, getRequestIp } from "./lib/ip-limiter";
 
 const log = createLogger("auth");
+
+const SIGNUP_MAX_PER_IP = 3;
+const SIGNUP_WINDOW = 24 * 60 * 60 * 1000;
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_WINDOW = 15 * 60 * 1000;
 
 import { sendEmail } from "./lib/providers/smtp";
 import { generateVerificationEmailHtml, generateResetPasswordEmailHtml } from "./lib/email";
@@ -55,6 +61,15 @@ export const auth = betterAuth({
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/sign-up/email" || ctx.path === "/update-user") {
+        if (ctx.path === "/sign-up/email") {
+          const ip = await getRequestIp();
+          if (ip && !checkIpLimit(`signup:${ip}`, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW)) {
+            throw new APIError("TOO_MANY_REQUESTS", {
+              message: "Too many registrations from this IP. Please try again tomorrow.",
+            });
+          }
+        }
+
         const body = ctx.body as { username?: string };
         if (!body.username || body.username.trim() === "") {
           throw new APIError("BAD_REQUEST", {
@@ -68,17 +83,26 @@ export const auth = betterAuth({
         }
       }
 
-      if (ctx.path === "/sign-in/username") {
-        const body = ctx.body as { username?: string };
-        if (body.username) {
+      if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
+        const ip = await getRequestIp();
+        if (ip && !checkIpLimit(`login:${ip}`, LOGIN_MAX_FAILS, LOGIN_WINDOW)) {
+          throw new APIError("TOO_MANY_REQUESTS", {
+            message: "Too many login attempts. Please try again in 15 minutes.",
+          });
+        }
+
+        const body = ctx.body as { username?: string; email?: string };
+        const identifier = body.username || body.email;
+        if (identifier) {
           const user = await prisma.user.findFirst({
             where: {
-              OR: [{ username: body.username }, { email: body.username }],
+              OR: [{ username: identifier }, { email: identifier }],
             },
             select: { emailVerified: true, email: true },
           });
 
           if (user && !user.emailVerified) {
+            if (ip) recordFailedIp(`login:${ip}`, LOGIN_WINDOW);
             await logActivity({
               userId: null,
               action: ACTIVITY_ACTIONS.AUTH.LOGIN_FAILED,
@@ -88,6 +112,20 @@ export const auth = betterAuth({
             throw new APIError("FORBIDDEN", {
               message: "Please verify your email address before signing in",
             });
+          }
+        }
+      }
+    }),
+    after: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
+        const ip = await getRequestIp();
+        if (ip) {
+          const returned = ctx.context.returned;
+          const status = (returned as Response | undefined)?.status;
+          if (status && status < 400) {
+            clearIp(`login:${ip}`);
+          } else {
+            recordFailedIp(`login:${ip}`, LOGIN_WINDOW);
           }
         }
       }
