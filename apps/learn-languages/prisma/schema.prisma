@@ -324,3 +324,16 @@ model CourseEnrollment {
   @@index([courseId])
   @@map("course_enrollments")
 }
+
+model AiCache {
+  id        Int      @id @default(autoincrement())
+  operation String
+  cacheKey  String   @unique
+  input     Json
+  output    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([operation])
+  @@map("ai_cache")
+}

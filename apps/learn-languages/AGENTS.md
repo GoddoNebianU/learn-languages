@@ -11,3 +11,4 @@
 - 数据库 schema 有变更时,git push 之前要先 `prisma db push` 到 `.env` 和 `.env.production` 两个数据库
 - 所有 `.ts` / `.tsx` 文件不超过 **400 行**；超出则按职责拆分（`pnpm lint:max-lines` 检查）
 - **公开内容对未登录用户开放**：课程浏览/详情/课文、牌组探索、字母表不需要登录。AI 功能（翻译、词典、阅读、TTS）和个人内容（我的牌组、收藏、背单词、课程编辑）需要登录。
+- **AI 结果全部缓存**：翻译、词典、IPA、语言识别、TTS 的结果存入 `ai_cache` 表。相同输入直接返回缓存，只有 `forceRefresh=true`（重试/重新查询按钮）才跳过缓存重新生成。缓存层在 `src/modules/ai-cache/ai-cache-service.ts`。

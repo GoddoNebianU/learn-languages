@@ -6,6 +6,7 @@ export const schemaActionLookUpDictionary = z.object({
   queryLang: z.string().min(1),
   definitionLang: z.string().min(1),
   deckId: z.number().int().positive().optional(),
+  forceRefresh: z.boolean().optional().default(false),
 });
 
 export type ActionInputLookUpDictionary = z.infer<typeof schemaActionLookUpDictionary>;

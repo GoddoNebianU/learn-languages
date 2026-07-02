@@ -11,6 +11,7 @@ import { createLogger } from "@/lib/logger";
 import { ValidateError } from "@/lib/errors";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
 
 const log = createLogger("translator-action");
 
@@ -20,7 +21,19 @@ export const actionTranslateText = async (input: unknown): Promise<ActionOutputT
     if (!userId) return { success: false, message: "Unauthorized" };
 
     const validated = validateActionInputTranslateText(input);
+    const cacheParams = {
+      sourceText: normalizeText(validated.sourceText),
+      sourceLanguage: validated.sourceLanguage || "auto",
+      targetLanguage: validated.targetLanguage,
+    };
+
+    if (!validated.forceRetranslate) {
+      const cached = await getCached<ActionOutputTranslateText["data"]>("translate", cacheParams);
+      if (cached) return { success: true, message: "Translation (cached)", data: cached };
+    }
+
     const result = await serviceTranslateText(validated);
+    await setCached("translate", cacheParams, result);
     await logActivity({
       userId,
       action: ACTIVITY_ACTIONS.TRANSLATOR.TRANSLATE,
@@ -31,25 +44,25 @@ export const actionTranslateText = async (input: unknown): Promise<ActionOutputT
         textLength: validated.sourceText.length,
       },
     });
-    return {
-      success: true,
-      message: "Translation completed",
-      data: result,
-    };
+    return { success: true, message: "Translation completed", data: result };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
+    if (e instanceof ValidateError) return { success: false, message: e.message };
     const errorMessage = e instanceof Error ? e.message : String(e);
     log.error("Translation failed", { error: errorMessage });
     return { success: false, message: `Translation failed: ${errorMessage}` };
   }
 };
 
-export const genIPA = async (text: string): Promise<string> => {
+export const genIPA = async (text: string, forceRefresh = false): Promise<string> => {
   try {
-    const userId = await getCurrentUserId();
+    const cacheParams = { text: normalizeText(text) };
+    if (!forceRefresh) {
+      const cached = await getCached<string>("ipa", cacheParams);
+      if (cached !== null) return cached;
+    }
     const result = await serviceGenIPA({ text });
+    await setCached("ipa", cacheParams, result);
+    const userId = await getCurrentUserId();
     if (userId) {
       await logActivity({
         userId,
@@ -65,10 +78,16 @@ export const genIPA = async (text: string): Promise<string> => {
   }
 };
 
-export const genLanguage = async (text: string): Promise<string> => {
+export const genLanguage = async (text: string, forceRefresh = false): Promise<string> => {
   try {
-    const userId = await getCurrentUserId();
+    const cacheParams = { text: normalizeText(text) };
+    if (!forceRefresh) {
+      const cached = await getCached<string>("language", cacheParams);
+      if (cached !== null) return cached;
+    }
     const result = await serviceGenLanguage({ text });
+    await setCached("language", cacheParams, result);
+    const userId = await getCurrentUserId();
     if (userId) {
       await logActivity({
         userId,

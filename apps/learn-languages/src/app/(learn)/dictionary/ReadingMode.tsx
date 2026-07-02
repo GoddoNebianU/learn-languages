@@ -235,6 +235,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         text: readingSearchResult.standardForm,
         queryLang: getNativeName(queryLang),
         definitionLang: getNativeName(definitionLang),
+        forceRefresh: true,
       });
 
       if (!result.success || !result.data) {

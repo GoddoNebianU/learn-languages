@@ -202,12 +202,27 @@ async function fetchPrimaryTtsAudio(
  *
  * @returns null = 未配置或失败; { audio, contentType } = 成功
  */
-export async function synthesizeTts(text: string): Promise<{
+export async function synthesizeTts(text: string, forceRefresh = false): Promise<{
   audio: string;
   contentType: string;
 } | null> {
+  const { getCached, setCached, normalizeText } = await import("@/modules/ai-cache/ai-cache-service");
+  const cacheParams = { text: normalizeText(text) };
+
+  if (!forceRefresh) {
+    const cached = await getCached<{ audio: string; contentType: string }>("tts", cacheParams);
+    if (cached) return cached;
+  }
+
   const result = await fetchPrimaryTtsAudio(text);
   if (!result.ok) return null;
+
+  const output = {
+    audio: Buffer.from(result.buffer).toString("base64"),
+    contentType: result.contentType,
+  };
+
+  await setCached("tts", cacheParams, output);
 
   void logActivity({
     userId: await getCurrentUserId(),
@@ -216,8 +231,5 @@ export async function synthesizeTts(text: string): Promise<{
     metadata: { textLength: text.length },
   });
 
-  return {
-    audio: Buffer.from(result.buffer).toString("base64"),
-    contentType: result.contentType,
-  };
+  return output;
 }

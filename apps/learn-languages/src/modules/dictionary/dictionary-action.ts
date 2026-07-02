@@ -13,6 +13,7 @@ import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { repoGetUserIdByDeckId } from "@/modules/deck/deck-repository";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
 
 const log = createLogger("dictionary-action");
 
@@ -30,6 +31,17 @@ export async function actionLookUpDictionary(
       if (!deckOwnerId || deckOwnerId !== userId) {
         return { success: false, message: "Unauthorized" };
       }
+    }
+
+    const cacheParams = {
+      text: normalizeText(validated.text),
+      queryLang: validated.queryLang,
+      definitionLang: validated.definitionLang,
+    };
+
+    if (!validated.forceRefresh) {
+      const cached = await getCached<ActionOutputLookUpDictionary["data"]>("dictionary", cacheParams);
+      if (cached) return { success: true, message: "Lookup (cached)", data: cached };
     }
 
     const result = await executeDictionaryLookup(
@@ -57,6 +69,8 @@ export async function actionLookUpDictionary(
           }
         : undefined
     );
+
+    await setCached("dictionary", cacheParams, result);
 
     await logActivity({
       userId,

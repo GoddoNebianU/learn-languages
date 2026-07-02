@@ -98,7 +98,7 @@ export function useAudioPlayer() {
     }
   }, []);
 
-  const speak = useCallback(async (text: string): Promise<void> => {
+  const speak = useCallback(async (text: string, forceRefresh = true): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -106,7 +106,7 @@ export function useAudioPlayer() {
     setError(null);
 
     try {
-      const result = await synthesizeTts(text);
+      const result = await synthesizeTts(text, forceRefresh);
       if (!result) throw new Error("TTS unavailable");
 
       const blob = await (await fetch(`data:${result.contentType};base64,${result.audio}`)).blob();
@@ -159,7 +159,7 @@ export function useAudioPlayer() {
       if (blobUrlRef.current && lastSpokenTextRef.current === text) {
         await replay();
       } else {
-        await speak(text);
+        await speak(text, false);
       }
     },
     [replay, speak]
