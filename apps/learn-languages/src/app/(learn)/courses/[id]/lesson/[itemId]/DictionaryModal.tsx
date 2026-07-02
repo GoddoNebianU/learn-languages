@@ -1,0 +1,99 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { X, Loader2, BookOpen } from "lucide-react";
+import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
+
+interface DictionaryModalProps {
+  word: string;
+  queryLang: string;
+  defLang: string;
+  onClose: () => void;
+}
+
+export function DictionaryModal({ word, queryLang, defLang, onClose }: DictionaryModalProps) {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{
+    standardForm: string;
+    entries: Array<{ ipa?: string; definition: string; partOfSpeech?: string; example: string }>;
+  } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    actionLookUpDictionary({ text: word, queryLang, definitionLang: defLang })
+      .then((res) => {
+        if (cancelled) return;
+        if (res.success && res.data) {
+          setResult(res.data);
+        } else {
+          setError(res.message || "Lookup failed");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setError("Something went wrong");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [word, queryLang, defLang]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 p-4 pt-[15vh]" onClick={onClose}>
+      <div
+        className="w-full max-w-md rounded-xl bg-white shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
+          <div className="flex items-center gap-2">
+            <BookOpen size={16} className="text-primary-500" />
+            <span className="text-lg font-bold text-gray-900">{word}</span>
+          </div>
+          <button onClick={onClose} className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="px-5 py-4">
+          {loading && (
+            <div className="flex items-center gap-2 py-4 text-sm text-gray-500">
+              <Loader2 size={16} className="animate-spin" />
+              Looking up…
+            </div>
+          )}
+
+          {error && !loading && (
+            <p className="py-4 text-center text-sm text-gray-500">{error}</p>
+          )}
+
+          {result && !loading && (
+            <div className="space-y-3">
+              {result.standardForm !== word && (
+                <p className="text-sm text-gray-500">Standard form: <span className="font-medium text-gray-700">{result.standardForm}</span></p>
+              )}
+              {result.entries.map((entry, i) => (
+                <div key={i} className="rounded-lg bg-gray-50 p-3">
+                  {entry.ipa && (
+                    <p className="mb-1 font-mono text-sm text-gray-500">/{entry.ipa}/</p>
+                  )}
+                  {entry.partOfSpeech && (
+                    <span className="mb-1 inline-block rounded bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700">
+                      {entry.partOfSpeech}
+                    </span>
+                  )}
+                  <p className="text-sm font-medium text-gray-900">{entry.definition}</p>
+                  {entry.example && (
+                    <p className="mt-1 text-sm italic text-gray-500">"{entry.example}"</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

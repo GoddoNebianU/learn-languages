@@ -11,6 +11,7 @@ import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { DictionaryModal } from "./DictionaryModal";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -51,7 +52,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="border-b border-gray-200 pb-2 text-lg font-bold text-gray-900">{children}</h2>;
 }
 
-function ClickableWords({ children, ql, dl }: { children: React.ReactNode; ql: string; dl: string }) {
+function ClickableWords({ children, onClick }: { children: React.ReactNode; onClick: (word: string) => void }) {
   if (typeof children === "string") {
     return (
       <>
@@ -60,27 +61,25 @@ function ClickableWords({ children, ql, dl }: { children: React.ReactNode; ql: s
           const clean = part.replace(/[^\p{L}\p{N}'’]/gu, "");
           if (!clean) return <span key={i}>{part}</span>;
           return (
-            <Link
+            <span
               key={i}
-              href={`/dictionary?q=${encodeURIComponent(clean)}&ql=${encodeURIComponent(ql)}&dl=${encodeURIComponent(dl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cursor-pointer rounded px-0.5 hover:bg-primary-100 hover:text-primary-600 transition-colors"
+              onClick={() => onClick(clean)}
+              className="cursor-pointer rounded px-0.5 transition-colors hover:bg-primary-100 hover:text-primary-600"
             >
               {part}
-            </Link>
+            </span>
           );
         })}
       </>
     );
   }
   if (Array.isArray(children)) {
-    return <>{React.Children.map(children, (c, i) => <ClickableWords key={i} ql={ql} dl={dl}>{c}</ClickableWords>)}</>;
+    return <>{React.Children.map(children, (c, i) => <ClickableWords key={i} onClick={onClick}>{c}</ClickableWords>)}</>;
   }
   if (React.isValidElement(children)) {
     const el = children as React.ReactElement<{ children?: React.ReactNode }>;
     if (el.props.children === undefined) return children;
-    return React.cloneElement(el, {}, <ClickableWords ql={ql} dl={dl}>{el.props.children}</ClickableWords>);
+    return React.cloneElement(el, {}, <ClickableWords onClick={onClick}>{el.props.children}</ClickableWords>);
   }
   return <>{children}</>;
 }
@@ -174,13 +173,15 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
   const dir = isRTL ? "rtl" : "ltr";
   const ql = (courseLanguage || "").toLowerCase();
   const dl = typeof window !== "undefined" ? getDictDefLang() : "chinese";
+  const [dictWord, setDictWord] = useState<string | null>(null);
   const proseClass = "prose prose-sm max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600 [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:border-gray-300 [&_td]:px-2 [&_td]:py-1";
   const markdownComponents = {
-    p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords ql={ql} dl={dl}>{children}</ClickableWords></p>,
-    li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords ql={ql} dl={dl}>{children}</ClickableWords></li>,
+    p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={setDictWord}>{children}</ClickableWords></p>,
+    li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords onClick={setDictWord}>{children}</ClickableWords></li>,
   };
 
   return (
+    <>
     <VStack gap={8} align="stretch">
       <div>
         <h1 className="text-2xl font-bold text-gray-900" dir={dir}>{lesson.title}</h1>
@@ -306,5 +307,15 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
         </div>
       )}
     </VStack>
+
+    {dictWord && (
+      <DictionaryModal
+        word={dictWord}
+        queryLang={ql}
+        defLang={dl}
+        onClose={() => setDictWord(null)}
+      />
+    )}
+    </>
   );
 }
