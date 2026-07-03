@@ -898,5 +898,21 @@
       "saveChanges": "Save Changes",
       "usersShown": "{count} user(s) shown (max 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "Verify your email - Learn Languages",
+      "greeting": "Hello",
+      "body": "Please verify your email address by clicking the button below:",
+      "buttonText": "Verify Email",
+      "footer": "If you didn't create an account, you can ignore this email."
+    },
+    "resetPassword": {
+      "subject": "Reset your password - Learn Languages",
+      "greeting": "Hello",
+      "body": "Click the button below to reset your password:",
+      "buttonText": "Reset Password",
+      "footer": "If you didn't request a password reset, you can ignore this email."
+    }
   }
 }

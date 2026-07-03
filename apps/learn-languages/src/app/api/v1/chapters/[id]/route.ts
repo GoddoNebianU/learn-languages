@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { repoUpdateChapter, repoDeleteChapter } from "@/modules/course/course-repository";
+
+const chapterUpdateSchema = z.object({
+  title: z.string().min(1).optional(),
+  sortOrder: z.number().int().optional(),
+});
 
 async function checkChapterOwner(chapterId: number, userId: string) {
   const ch = await prisma.chapter.findUnique({
@@ -23,9 +29,11 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  const parsed = chapterUpdateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
-  await repoUpdateChapter({ id: chapterId, title: body.title, sortOrder: body.sortOrder });
+  await repoUpdateChapter({ id: chapterId, title: data.title, sortOrder: data.sortOrder });
   return NextResponse.json({ success: true });
 }
 

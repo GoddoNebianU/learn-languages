@@ -896,5 +896,21 @@
       "saveChanges": "Enregistrer les modifications",
       "usersShown": "{count} utilisateur(s) affiché(s) (max 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "Vérifiez votre e-mail - Learn Languages",
+      "greeting": "Bonjour",
+      "body": "Veuillez vérifier votre adresse e-mail en cliquant sur le bouton ci-dessous :",
+      "buttonText": "Vérifier l'e-mail",
+      "footer": "Si vous n'avez pas créé de compte, vous pouvez ignorer cet e-mail."
+    },
+    "resetPassword": {
+      "subject": "Réinitialiser votre mot de passe - Learn Languages",
+      "greeting": "Bonjour",
+      "body": "Cliquez sur le bouton ci-dessous pour réinitialiser votre mot de passe :",
+      "buttonText": "Réinitialiser le mot de passe",
+      "footer": "Si vous n'avez pas demandé de réinitialisation, vous pouvez ignorer cet e-mail."
+    }
   }
 }

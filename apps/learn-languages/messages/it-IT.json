@@ -896,5 +896,21 @@
       "saveChanges": "Salva modifiche",
       "usersShown": "{count} utente/i mostrati (max 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "Verifica la tua email - Learn Languages",
+      "greeting": "Ciao",
+      "body": "Verifica il tuo indirizzo email cliccando sul pulsante qui sotto:",
+      "buttonText": "Verifica Email",
+      "footer": "Se non hai creato un account, puoi ignorare questa email."
+    },
+    "resetPassword": {
+      "subject": "Reimposta la tua password - Learn Languages",
+      "greeting": "Ciao",
+      "body": "Clicca sul pulsante qui sotto per reimpostare la tua password:",
+      "buttonText": "Reimposta Password",
+      "footer": "Se non hai richiesto di reimpostare la password, puoi ignorare questa email."
+    }
   }
 }

@@ -896,5 +896,21 @@
       "saveChanges": "Save Changes",
       "usersShown": "{count} user(s) shown (max 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "Konfirmu vian retpoŝton - Learn Languages",
+      "greeting": "Saluton",
+      "body": "Bonvolu konfirmi vian retpoŝtan adreson alklakante la suban butonon:",
+      "buttonText": "Konfirmi retpoŝton",
+      "footer": "Se vi ne kreis konton, vi povas ignori ĉi tiun retpoŝton."
+    },
+    "resetPassword": {
+      "subject": "Restarigu vian pasvorton - Learn Languages",
+      "greeting": "Saluton",
+      "body": "Alklaku la suban butonon por restarigi vian pasvorton:",
+      "buttonText": "Restarigi pasvorton",
+      "footer": "Se vi ne petis restarigon de pasvorto, vi povas ignori ĉi tiun retpoŝton."
+    }
   }
 }

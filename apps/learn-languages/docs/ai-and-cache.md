@@ -1,8 +1,31 @@
 # AI 管道与缓存
 
-AI 处理采用多阶段管道路径 (位于 `src/lib/bigmodel/`)。**所有 AI 结果 (translate/dictionary/ipa/language/tts) 走 `ai_cache` 表缓存**——相同输入命中缓存直接返回,只有 `forceRefresh=true` (重试/重新查询按钮) 才跳过缓存重新生成。
+AI 处理采用多阶段管道路径 (位于 `src/lib/bigmodel/`)。**所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`），统一处理认证→缓存→限流→日志。禁止在 action 中直接调 LLM/TTS 服务。
 
-> 页面如何调用 AI/TTS 见 [pages-and-routing.md](./pages-and-routing.md) 与 [feature-pages.md](./feature-pages.md);模块层 (action 调缓存) 见 [architecture.md](./architecture.md);AiCache schema 见 [data-model.md](./data-model.md)。
+> 页面如何调用 AI/TTS 见 [pages-and-routing.md](./pages-and-routing.md) 与 [feature-pages.md](./feature-pages.md)；模块层 (action 调缓存) 见 [architecture.md](./architecture.md)；AiCache schema 见 [data-model.md](./data-model.md)。
+
+## AI Gateway (`callAI`)
+
+所有 6 个 AI 操作（translate / dictionary / ipa / language / tts / reading）通过 `callAI()` 统一入口：
+
+```typescript
+const result = await callAI(
+  "translate",
+  { sourceText, sourceLanguage, targetLanguage },
+  forceRefresh,
+  () => serviceTranslateText(validated),
+);
+```
+
+`callAI` 按顺序执行：
+1. 认证：`getCurrentUserId()` → 无登录抛 `AIGatewayError`
+2. 缓存：`getCached()` → 命中直接返回（不计限流）
+3. 限流：`checkRateLimit()` → 超限抛 `AIGatewayError`
+4. 执行：调用传入的 `executor` 函数
+5. 写缓存：`setCached()`
+6. 日志：`logActivity()`
+
+加新 AI 功能只需调一次 `callAI()`，自动获得全部护栏。
 
 ## 管道清单
 

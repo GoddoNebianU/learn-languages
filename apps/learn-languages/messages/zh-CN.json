@@ -898,5 +898,21 @@
       "saveChanges": "保存更改",
       "usersShown": "已显示 {count} 个用户（最多 200）。"
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "验证您的邮箱 - Learn Languages",
+      "greeting": "您好",
+      "body": "请点击下方按钮验证您的邮箱地址：",
+      "buttonText": "验证邮箱",
+      "footer": "如果您没有注册此账户，请忽略此邮件。"
+    },
+    "resetPassword": {
+      "subject": "重置您的密码 - Learn Languages",
+      "greeting": "您好",
+      "body": "请点击下方按钮设置新密码：",
+      "buttonText": "重置密码",
+      "footer": "如果您没有请求重置密码，请忽略此邮件，您的密码不会被更改。"
+    }
   }
 }

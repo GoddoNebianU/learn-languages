@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetCourseById, repoUpdateCourse, repoDeleteCourse } from "@/modules/course/course-repository";
 
-type Visibility = "PUBLIC" | "PRIVATE";
+const courseUpdateSchema = z.object({
+  title: z.string().min(1).optional(),
+  description: z.string().optional(),
+  language: z.string().optional(),
+  learnerLanguage: z.string().optional(),
+  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+});
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const userId = await getApiUserId(request);
@@ -40,15 +47,17 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   if (course.userId !== userId) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  const parsed = courseUpdateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   await repoUpdateCourse({
     id: courseId,
-    title: body.title,
-    description: body.description,
-    language: body.language,
-    learnerLanguage: body.learnerLanguage,
-    visibility: body.visibility as Visibility | undefined,
+    title: data.title,
+    description: data.description,
+    language: data.language,
+    learnerLanguage: data.learnerLanguage,
+    visibility: data.visibility,
   });
 
   const updated = await repoGetCourseById({ id: courseId });

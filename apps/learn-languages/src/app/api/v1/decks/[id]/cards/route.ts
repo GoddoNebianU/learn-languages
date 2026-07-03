@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { serviceCheckOwnership, serviceGetDeckById } from "@/modules/deck/deck-service";
 import {
@@ -6,6 +7,23 @@ import {
   serviceCreateCard,
   serviceGetCardById,
 } from "@/modules/card/card-service";
+
+const cardMeaningSchema = z.object({
+  partOfSpeech: z.string().nullable(),
+  definition: z.string(),
+  examples: z.array(z.object({
+    example: z.string(),
+    translation: z.string().nullable().optional(),
+  })).default([]),
+});
+
+const cardCreateSchema = z.object({
+  word: z.string().min(1),
+  ipa: z.string().nullable().optional(),
+  queryLang: z.string().optional().default("English"),
+  cardType: z.enum(["WORD", "PHRASE", "SENTENCE"]).optional().default("WORD"),
+  meanings: z.array(cardMeaningSchema).optional().default([]),
+});
 
 export async function GET(
   request: NextRequest,
@@ -60,15 +78,17 @@ export async function POST(
   if (!isOwner) return NextResponse.json({ error: "Forbidden — not deck owner" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body?.word) return NextResponse.json({ error: "Missing required field: word" }, { status: 400 });
+  const parsed = cardCreateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   const created = await serviceCreateCard({
     deckId,
-    word: body.word,
-    ipa: body.ipa ?? null,
-    queryLang: body.queryLang ?? "English",
-    cardType: body.cardType ?? "WORD",
-    meanings: body.meanings ?? [],
+    word: data.word,
+    ipa: data.ipa ?? null,
+    queryLang: data.queryLang,
+    cardType: data.cardType,
+    meanings: data.meanings,
   });
   if (!created.success || !created.cardId) return NextResponse.json({ error: created.message }, { status: 500 });
 

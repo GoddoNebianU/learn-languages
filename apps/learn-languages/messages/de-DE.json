@@ -896,5 +896,21 @@
       "saveChanges": "Änderungen speichern",
       "usersShown": "{count} Benutzer angezeigt (max. 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "E-Mail bestätigen - Learn Languages",
+      "greeting": "Hallo",
+      "body": "Bitte bestätigen Sie Ihre E-Mail-Adresse, indem Sie auf die Schaltfläche unten klicken:",
+      "buttonText": "E-Mail bestätigen",
+      "footer": "Wenn Sie kein Konto erstellt haben, können Sie diese E-Mail ignorieren."
+    },
+    "resetPassword": {
+      "subject": "Passwort zurücksetzen - Learn Languages",
+      "greeting": "Hallo",
+      "body": "Klicken Sie auf die Schaltfläche unten, um Ihr Passwort zurückzusetzen:",
+      "buttonText": "Passwort zurücksetzen",
+      "footer": "Wenn Sie kein Passwort-Reset angefordert haben, können Sie diese E-Mail ignorieren."
+    }
   }
 }

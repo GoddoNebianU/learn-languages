@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { serviceCheckOwnership } from "@/modules/deck/deck-service";
 import {
@@ -6,6 +7,24 @@ import {
   serviceUpdateCard,
   serviceDeleteCard,
 } from "@/modules/card/card-service";
+
+const cardMeaningSchema = z.object({
+  partOfSpeech: z.string().nullable(),
+  definition: z.string(),
+  examples: z.array(z.object({
+    example: z.string(),
+    translation: z.string().nullable().optional(),
+  })),
+});
+
+const cardUpdateSchema = z.object({
+  word: z.string().min(1).optional(),
+  ipa: z.string().nullable().optional(),
+  queryLang: z.string().optional(),
+  cardType: z.enum(["WORD", "PHRASE", "SENTENCE"]).optional(),
+  hidden: z.boolean().optional(),
+  meanings: z.array(cardMeaningSchema).optional(),
+});
 
 async function getCardDeckId(cardId: number): Promise<number | null> {
   const card = await serviceGetCardById(cardId);
@@ -30,14 +49,16 @@ export async function PUT(
   if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  const parsed = cardUpdateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   const result = await serviceUpdateCard({
     cardId,
-    word: body.word,
-    ipa: body.ipa,
-    hidden: body.hidden,
-    meanings: body.meanings,
+    word: data.word,
+    ipa: data.ipa,
+    hidden: data.hidden,
+    meanings: data.meanings,
   });
   if (!result.success) return NextResponse.json({ error: result.message }, { status: 500 });
 

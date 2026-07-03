@@ -15,9 +15,27 @@ const LOGIN_MAX_FAILS = 5;
 const LOGIN_WINDOW = 15 * 60 * 1000;
 
 import { sendEmail } from "./lib/providers/smtp";
-import { generateVerificationEmailHtml, generateResetPasswordEmailHtml } from "./lib/email";
+import {
+  generateVerificationEmailHtml,
+  generateResetPasswordEmailHtml,
+  type EmailTemplateTranslations,
+} from "./lib/email";
 import { logActivity } from "./modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "./modules/activity/activity-constants";
+import { getTranslations } from "next-intl/server";
+
+async function getEmailTranslations(
+  namespace: "email.verification" | "email.resetPassword",
+): Promise<EmailTemplateTranslations> {
+  const t = await getTranslations(namespace);
+  return {
+    subject: t("subject"),
+    greeting: t("greeting"),
+    body: t("body"),
+    buttonText: t("buttonText"),
+    footer: t("footer"),
+  };
+}
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -27,10 +45,11 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
+      const translations = await getEmailTranslations("email.resetPassword");
       const result = await sendEmail({
         to: user.email,
-        subject: "重置您的密码 - Learn Languages",
-        html: generateResetPasswordEmailHtml(url, user.name || "用户"),
+        subject: translations.subject,
+        html: generateResetPasswordEmailHtml(url, user.name || translations.greeting, translations),
       });
       if (!result.success) {
         log.error("Failed to send reset password email", { error: result.error });
@@ -47,10 +66,11 @@ export const auth = betterAuth({
         entityType: "user",
         entityId: user.id,
       });
+      const translations = await getEmailTranslations("email.verification");
       const result = await sendEmail({
         to: user.email,
-        subject: "验证您的邮箱 - Learn Languages",
-        html: generateVerificationEmailHtml(url, user.name || "用户"),
+        subject: translations.subject,
+        html: generateVerificationEmailHtml(url, user.name || translations.greeting, translations),
       });
       if (!result.success) {
         log.error("Failed to send verification email", { error: result.error });

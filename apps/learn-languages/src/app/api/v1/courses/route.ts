@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { repoGetCoursesByUserId, repoCreateCourse } from "@/modules/course/course-repository";
 
-type Visibility = "PUBLIC" | "PRIVATE";
+const courseCreateSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().optional().default(""),
+  language: z.string().optional().default(""),
+  learnerLanguage: z.string().optional().default(""),
+  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+});
 
 export async function GET(request: NextRequest) {
   const userId = await getApiUserId(request);
@@ -17,15 +24,17 @@ export async function POST(request: NextRequest) {
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await request.json().catch(() => null);
-  if (!body?.title) return NextResponse.json({ error: "Missing required field: title" }, { status: 400 });
+  const parsed = courseCreateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   const courseId = await repoCreateCourse({
-    title: body.title,
-    description: body.description ?? "",
-    language: body.language ?? "",
-    learnerLanguage: body.learnerLanguage ?? "",
+    title: data.title,
+    description: data.description,
+    language: data.language,
+    learnerLanguage: data.learnerLanguage,
     userId,
-    visibility: (body.visibility as Visibility) ?? "PRIVATE",
+    visibility: data.visibility ?? "PRIVATE",
   });
 
   return NextResponse.json({ courseId }, { status: 201 });

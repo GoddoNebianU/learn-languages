@@ -896,5 +896,21 @@
       "saveChanges": "변경 사항 저장",
       "usersShown": "{count}명의 사용자 표시 중 (최대 200)."
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "이메일 인증 - Learn Languages",
+      "greeting": "안녕하세요",
+      "body": "아래 버튼을 클릭하여 이메일 주소를 인증해 주세요:",
+      "buttonText": "이메일 인증",
+      "footer": "계정을 생성하지 않으셨다면 이 이메일을 무시하셔도 됩니다."
+    },
+    "resetPassword": {
+      "subject": "비밀번호 재설정 - Learn Languages",
+      "greeting": "안녕하세요",
+      "body": "아래 버튼을 클릭하여 비밀번호를 재설정하세요:",
+      "buttonText": "비밀번호 재설정",
+      "footer": "비밀번호 재설정을 요청하지 않으셨다면 이 이메일을 무시하셔도 됩니다."
+    }
   }
 }

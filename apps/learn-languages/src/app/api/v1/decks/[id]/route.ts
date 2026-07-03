@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import {
   serviceGetDeckById,
@@ -7,7 +8,11 @@ import {
   serviceCheckOwnership,
 } from "@/modules/deck/deck-service";
 
-type Visibility = "PUBLIC" | "PRIVATE";
+const deckUpdateSchema = z.object({
+  name: z.string().min(1).optional(),
+  desc: z.string().optional(),
+  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+});
 
 export async function GET(
   request: NextRequest,
@@ -46,13 +51,15 @@ export async function PUT(
   if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  const parsed = deckUpdateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   const result = await serviceUpdateDeck({
     deckId,
-    name: body.name,
-    desc: body.desc,
-    visibility: body.visibility as Visibility | undefined,
+    name: data.name,
+    desc: data.desc,
+    visibility: data.visibility,
   });
   if (!result.success) return NextResponse.json({ error: result.message }, { status: 500 });
 

@@ -896,5 +896,21 @@
       "saveChanges": "変更を保存",
       "usersShown": "{count} 人のユーザーを表示中（最大200）。"
     }
+  },
+  "email": {
+    "verification": {
+      "subject": "メールアドレスの確認 - Learn Languages",
+      "greeting": "こんにちは",
+      "body": "下のボタンをクリックして、メールアドレスを確認してください：",
+      "buttonText": "メールを確認",
+      "footer": "アカウントを作成していない場合は、このメールを無視してください。"
+    },
+    "resetPassword": {
+      "subject": "パスワードのリセット - Learn Languages",
+      "greeting": "こんにちは",
+      "body": "下のボタンをクリックしてパスワードをリセットしてください：",
+      "buttonText": "パスワードをリセット",
+      "footer": "パスワードリセットをリクエストしていない場合は、このメールを無視してください。"
+    }
   }
 }

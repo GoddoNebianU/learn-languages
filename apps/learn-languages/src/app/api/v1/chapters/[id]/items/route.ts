@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
+import z from "zod";
 import { getApiUserId } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItems, repoCreateChapterItem } from "@/modules/course/course-repository";
+
+const itemCreateSchema = z.object({
+  title: z.string().min(1),
+  type: z.enum(["LESSON", "ARTICLE", "DIALOGUE", "MEMORIZE", "EXERCISE"]).optional().default("LESSON"),
+  content: z.record(z.string(), z.unknown()).optional(),
+  sortOrder: z.number().int().optional(),
+});
 
 async function checkChapterAccess(chapterId: number, userId: string) {
   const ch = await prisma.chapter.findUnique({
@@ -39,14 +47,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
-  if (!body?.title) return NextResponse.json({ error: "Missing required field: title" }, { status: 400 });
+  const parsed = itemCreateSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
+  const data = parsed.data;
 
   const itemId = await repoCreateChapterItem({
     chapterId,
-    type: body.type ?? "LESSON",
-    title: body.title,
-    sortOrder: body.sortOrder,
-    content: body.content ?? {},
+    type: data.type,
+    title: data.title,
+    sortOrder: data.sortOrder,
+    content: data.content ?? {},
   });
 
   return NextResponse.json({ itemId }, { status: 201 });

@@ -16,7 +16,7 @@ User ──┬── Account (OAuth/credential)
        │   │      └── DeckFavorite (反向)
        │   └── DeckFavorite (正向)
        │
-       ├── Course ──┬── Chapter ── ChapterItem (loose FK → Deck via deckId)
+       ├── Course ──┬── Chapter ── ChapterItem ── Deck (via deckId, onDelete: SetNull)
        │            └── CourseEnrollment (反向)
        │
        ├── Follow (follower / following 双向自引用)
@@ -120,7 +120,7 @@ Deck (id, name, userId, visibility, source?, sortOrder)
 | `source` | `String?` | **`"course"` = 课程派生的牌组**; `null` = 用户自建。`/decks` 页按此分两标签 |
 | `sortOrder` | `Int` | 拖拽排序字段,@dnd-kit 维护 |
 
-> **Deck ↔ CourseItem 是松耦合**: `ChapterItem.deckId` 是普通 `Int?` 字段,**没有 Prisma 外键约束**。删除 ChapterItem 不会级联 Deck,删除 Deck 也不会清 deckId。应用层负责一致性。详见下文 "Deck-CourseItem 关系"。
+> **Deck ↔ ChapterItem 关系**: `ChapterItem.deckId` 是 Prisma relation（`onDelete: SetNull`）。删除 Deck 时，引用它的 ChapterItem 的 deckId 自动置 null。
 
 ### Card / CardMeaning / CardExample
 
@@ -142,7 +142,7 @@ Deck (id, name, userId, visibility, source?, sortOrder)
 Course (id, title, userId, visibility)
   └── Chapter (id, courseId, title, sortOrder)
         └── ChapterItem (id, chapterId, type, title, sortOrder, content JSON, deckId?)
-              ↑ loose FK to Deck via deckId (integer, no constraint)
+              ↑ FK to Deck via deckId (onDelete: SetNull)
 
 CourseEnrollment (@@unique([userId, courseId]))
 ```
@@ -210,21 +210,9 @@ model AiCache {
 
 5 个 operation: `translate`、`dictionary`、`ipa`、`language`、`tts`。详见 [ai-and-cache.md](./ai-and-cache.md)。
 
-## Deck-CourseItem 关系 (松耦合)
+## Deck-ChapterItem 关系
 
-**没有 Prisma 外键**。`ChapterItem.deckId` 是普通 `Int?`,不引用 `Deck.id` 作为外键。
-
-设计原因:
-- 课程删除章节时,关联 Deck 可保留 (用户继续复习已学词汇)
-- Deck 删除时,ChapterItem 的 `deckId` 变成悬空引用,应用层在读取时容错处理
-
-```typescript
-if (lesson.deckId) {
-  const deck = await actionGetDeckById({ deckId: lesson.deckId });
-}
-```
-
-**含义**: 不要假设 `ChapterItem.deckId` 一定指向存在的 Deck。课程编辑器创建 LESSON 时会自动建一个 `source="course"` 的 Deck 并写入 `deckId`,但二者生命周期独立。
+`ChapterItem.deckId` 是 Prisma relation（`onDelete: SetNull`）。删除 Deck 时，引用它的 ChapterItem 的 deckId 自动置 null。课程编辑器创建 LESSON 时自动建一个 `source="course"` 的 Deck 并写入 deckId。
 
 ## 枚举
 
