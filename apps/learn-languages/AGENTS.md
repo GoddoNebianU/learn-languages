@@ -15,6 +15,14 @@ pnpm build            # 构建
 
 **CI 自动执行以上全部检查。本地提交前也应跑一遍。**
 
+## push 后必查
+
+```bash
+gh run list --limit 1   # 查 CI 是否通过
+```
+
+**push 后必须等 CI 通过才能认为任务完成。CI 失败必须立即修复。**
+
 ## 约定
 
 - 每次完整改动后 git commit
