@@ -43,6 +43,7 @@ export async function signOutAction() {
   }
 }
 
+// @public
 export async function actionGetUserProfileByUsername(
   dto: ActionInputGetUserProfileByUsername
 ): Promise<ActionOutputUserProfile> {
@@ -70,6 +71,7 @@ export async function actionGetUserProfileByUsername(
   }
 }
 
+// @public
 export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> {
   try {
     const session = await auth.api.getSession({ headers: await headers() });

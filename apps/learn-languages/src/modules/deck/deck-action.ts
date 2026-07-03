@@ -252,6 +252,7 @@ export async function actionGetMyDecks(): Promise<ActionOutputGetDecksByUserId> 
   }
 }
 
+// @public
 export async function actionGetPublicDecks(
   input: ActionInputGetPublicDecks = {}
 ): Promise<ActionOutputGetPublicDecks> {
@@ -280,6 +281,7 @@ export async function actionGetPublicDecks(
   }
 }
 
+// @public
 export async function actionGetPublicDeckById(
   input: ActionInputGetPublicDeckById
 ): Promise<ActionOutputGetPublicDeckById> {
@@ -308,6 +310,7 @@ export async function actionGetPublicDeckById(
   }
 }
 
+// @public
 export async function actionSearchPublicDecks(
   input: ActionInputSearchPublicDecks
 ): Promise<ActionOutputSearchPublicDecks> {

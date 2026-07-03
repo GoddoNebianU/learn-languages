@@ -206,37 +206,17 @@ export async function synthesizeTts(text: string, forceRefresh = false): Promise
   audio: string;
   contentType: string;
 } | null> {
-  const { getCached, setCached, normalizeText } = await import("@/modules/ai-cache/ai-cache-service");
-  const cacheParams = { text: normalizeText(text) };
-
-  if (!forceRefresh) {
-    const cached = await getCached<{ audio: string; contentType: string }>("tts", cacheParams);
-    if (cached) return cached;
+  try {
+    const { callAI, AIGatewayError } = await import("@/lib/ai/gateway");
+    return await callAI("tts", { text }, forceRefresh, async () => {
+      const result = await fetchPrimaryTtsAudio(text);
+      if (!result.ok) throw new Error("TTS synthesis failed");
+      return {
+        audio: Buffer.from(result.buffer).toString("base64"),
+        contentType: result.contentType,
+      };
+    });
+  } catch {
+    return null;
   }
-
-  const { checkRateLimit } = await import("@/modules/rate-limit/rate-limit-service");
-  const ttsUserId = await getCurrentUserId();
-  if (ttsUserId) {
-    const rl = await checkRateLimit(ttsUserId);
-    if (!rl.allowed) return null;
-  }
-
-  const result = await fetchPrimaryTtsAudio(text);
-  if (!result.ok) return null;
-
-  const output = {
-    audio: Buffer.from(result.buffer).toString("base64"),
-    contentType: result.contentType,
-  };
-
-  await setCached("tts", cacheParams, output);
-
-  void logActivity({
-    userId: await getCurrentUserId(),
-    action: ACTIVITY_ACTIONS.TTS.SYNTHESIZE,
-    entityType: "tts",
-    metadata: { textLength: text.length },
-  });
-
-  return output;
 }

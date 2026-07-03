@@ -5,42 +5,30 @@ import {
   ActionOutputReadText,
   validateActionInputReadText,
 } from "./reading-action-dto";
-import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { ValidateError } from "@/lib/errors";
-import { logActivity } from "@/modules/activity/activity-service";
-import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { callAI, AIGatewayError } from "@/lib/ai/gateway";
 
 const log = createLogger("reading-action");
 
 export const actionReadText = async (input: unknown): Promise<ActionOutputReadText> => {
   try {
-    const userId = await getCurrentUserId();
-    if (!userId) return { success: false, message: "Unauthorized" };
-
     const validated = validateActionInputReadText(input);
-    const result = await serviceReadText(validated);
-    await logActivity({
-      userId,
-      action: ACTIVITY_ACTIONS.READING.READ,
-      entityType: "reading",
-      metadata: {
-        sourceLanguage: validated.sourceLanguage,
+    const result = await callAI(
+      "reading",
+      {
+        text: validated.text,
+        sourceLanguage: validated.sourceLanguage || "auto",
         targetLanguage: validated.targetLanguage,
-        textLength: validated.text.length,
       },
-    });
-    return {
-      success: true,
-      message: "Reading translation completed",
-      data: result,
-    };
+      false,
+      () => serviceReadText(validated),
+    );
+    return { success: true, message: "Reading translation completed", data: result };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    const errorMessage = e instanceof Error ? e.message : String(e);
-    log.error("Reading translation failed", { error: errorMessage });
-    return { success: false, message: `Reading translation failed: ${errorMessage}` };
+    if (e instanceof ValidateError) return { success: false, message: e.message };
+    if (e instanceof AIGatewayError) return { success: false, message: e.message };
+    log.error("Reading translation failed", { error: e instanceof Error ? e.message : String(e) });
+    return { success: false, message: "Reading translation failed" };
   }
 };

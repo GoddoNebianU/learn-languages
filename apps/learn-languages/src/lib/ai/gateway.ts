@@ -1,0 +1,66 @@
+import { getCurrentUserId } from "@/modules/shared/action-utils";
+import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
+import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limit-service";
+import { logActivity } from "@/modules/activity/activity-service";
+import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { createLogger } from "@/lib/logger";
+
+const log = createLogger("ai-gateway");
+
+const ACTIVITY_MAP: Record<string, string> = {
+  translate: ACTIVITY_ACTIONS.TRANSLATOR.TRANSLATE,
+  dictionary: ACTIVITY_ACTIONS.DICTIONARY.LOOKUP,
+  tts: ACTIVITY_ACTIONS.TTS.SYNTHESIZE,
+  ipa: ACTIVITY_ACTIONS.TRANSLATOR.GEN_IPA,
+  language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
+  reading: "reading.translate",
+};
+
+export class AIGatewayError extends Error {
+  constructor(
+    message: string,
+    public code: "UNAUTHORIZED" | "RATE_LIMITED",
+  ) {
+    super(message);
+  }
+}
+
+export async function callAI<T>(
+  operation: string,
+  rawParams: Record<string, string>,
+  forceRefresh: boolean,
+  executor: () => Promise<T>,
+): Promise<T> {
+  const userId = await getCurrentUserId();
+  if (!userId) throw new AIGatewayError("Unauthorized", "UNAUTHORIZED");
+
+  const params: Record<string, string> = {};
+  for (const [k, v] of Object.entries(rawParams)) {
+    params[k] = k.includes("text") || k.includes("Text") ? normalizeText(v) : v;
+  }
+
+  if (!forceRefresh) {
+    const cached = await getCached<T>(operation, params);
+    if (cached !== null) {
+      log.debug("Cache hit", { operation });
+      return cached;
+    }
+  }
+
+  const rl = await checkRateLimit(userId);
+  if (!rl.allowed) throw new AIGatewayError(rateLimitMessage(rl.used, rl.limit), "RATE_LIMITED");
+
+  const result = await executor();
+
+  await setCached(operation, params, result);
+
+  const activityAction = ACTIVITY_MAP[operation] ?? `ai.${operation}`;
+  await logActivity({
+    userId,
+    action: activityAction,
+    entityType: operation,
+    metadata: params,
+  }).catch(() => {});
+
+  return result;
+}

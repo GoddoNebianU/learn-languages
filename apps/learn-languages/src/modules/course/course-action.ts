@@ -213,6 +213,7 @@ export async function actionGetMyCourses(): Promise<ActionOutputGetMyCourses> {
   }
 }
 
+// @public
 export async function actionGetPublicCourses(
   input: ActionInputGetPublicCourses = {}
 ): Promise<ActionOutputGetPublicCourses> {
@@ -241,6 +242,7 @@ export async function actionGetPublicCourses(
   }
 }
 
+// @public
 export async function actionSearchPublicCourses(
   input: ActionInputSearchPublicCourses
 ): Promise<ActionOutputSearchPublicCourses> {

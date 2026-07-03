@@ -1,3 +1,4 @@
+// @public
 /**
  * Centralized activity-action identifiers used by the audit log.
  *

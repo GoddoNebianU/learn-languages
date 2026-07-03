@@ -58,6 +58,7 @@ function recordFailedAttempt(key: string): void {
   }
 }
 
+// @public
 export async function actionAdminLogin(formData: FormData) {
   const password = formData.get("password");
   if (typeof password !== "string") {
@@ -110,6 +111,7 @@ export async function actionAdminLogin(formData: FormData) {
   }
 }
 
+// @public
 export async function actionAdminLogout() {
   await clearAdminSession();
   await logActivity({
@@ -120,6 +122,7 @@ export async function actionAdminLogout() {
   return { success: true as const, message: "Logged out" };
 }
 
+// @public
 export async function actionCheckAdminAuth() {
   const isAuth = await verifyAdminSession();
   if (isAuth) {

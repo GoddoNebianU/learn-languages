@@ -181,6 +181,7 @@ export async function actionGetCardsByDeckId(input: unknown) {
   }
 }
 
+// @public
 export async function actionGetCardCount(input: unknown): Promise<ActionOutputGetCardCount> {
   try {
     const validated = validateActionInputGetCardCount(input);
@@ -293,6 +294,7 @@ export async function actionGetCardByWord(input: unknown): Promise<ActionOutputG
   }
 }
 
+// @public
 export async function actionGetCardHash(input: unknown): Promise<{
   success: boolean;
   message: string;

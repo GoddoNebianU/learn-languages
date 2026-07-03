@@ -114,6 +114,7 @@ export async function actionDeleteChapter(
   }
 }
 
+// @public
 export async function actionGetChaptersByCourseId(
   input: ActionInputGetChaptersByCourseId
 ): Promise<ActionOutputGetChaptersByCourseId> {
@@ -206,6 +207,7 @@ export async function actionDeleteChapterItem(
   }
 }
 
+// @public
 export async function actionGetChapterItems(
   input: ActionInputGetChapterItems
 ): Promise<ActionOutputGetChapterItems> {
