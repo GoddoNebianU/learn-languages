@@ -2,6 +2,7 @@
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
+import { prisma } from "@/lib/db";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -32,6 +33,15 @@ export async function actionEnrollCourse(
     }
 
     const validatedInput = validateActionInputEnrollCourse(input);
+
+    const course = await prisma.course.findUnique({
+      where: { id: validatedInput.courseId },
+      select: { userId: true, visibility: true },
+    });
+    if (!course) return { success: false, message: "Course not found" };
+    if (course.visibility !== "PUBLIC" && course.userId !== userId) {
+      return { success: false, message: "Forbidden" };
+    }
 
     const result = await serviceEnrollCourse({
       userId,

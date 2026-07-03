@@ -4,8 +4,9 @@ import { prisma } from "@/lib/db";
 import { repoGetChaptersByCourseId, repoCreateChapter } from "@/modules/course/course-repository";
 
 async function checkCourseOwner(courseId: number, userId: string) {
-  const c = await prisma.course.findUnique({ where: { id: courseId }, select: { userId: true } });
-  return c?.userId === userId;
+  const c = await prisma.course.findUnique({ where: { id: courseId }, select: { userId: true, visibility: true } });
+  if (!c) return { owner: false, public: false };
+  return { owner: c.userId === userId, public: c.visibility === "PUBLIC" };
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -15,6 +16,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { id } = await params;
   const courseId = parseInt(id, 10);
   if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+
+  const access = await checkCourseOwner(courseId, userId);
+  if (!access.owner && !access.public) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const chapters = await repoGetChaptersByCourseId({ courseId });
   return NextResponse.json({ chapters });

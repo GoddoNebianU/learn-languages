@@ -1,6 +1,8 @@
 "use server";
 
 import { ValidateError } from "@/lib/errors";
+import { prisma } from "@/lib/db";
+import { getCurrentUserId } from "@/modules/shared/action-utils";
 import {
   ActionInputCreateChapter,
   ActionInputUpdateChapter,
@@ -233,6 +235,18 @@ export async function actionGetChapterItemById(itemId: number) {
     const { repoGetChapterItemById } = await import("./course-repository");
     const item = await repoGetChapterItemById(itemId);
     if (!item) return { success: false, message: "Item not found" };
+
+    const chapter = await prisma.chapter.findUnique({
+      where: { id: item.chapterId },
+      include: { course: { select: { userId: true, visibility: true } } },
+    });
+    if (!chapter) return { success: false, message: "Chapter not found" };
+
+    const userId = await getCurrentUserId();
+    const isOwner = chapter.course.userId === userId;
+    const isPublic = chapter.course.visibility === "PUBLIC";
+    if (!isOwner && !isPublic) return { success: false, message: "Forbidden" };
+
     return { success: true, message: "OK", data: item };
   } catch (e) {
     log.error("Failed to get chapter item", { error: e });

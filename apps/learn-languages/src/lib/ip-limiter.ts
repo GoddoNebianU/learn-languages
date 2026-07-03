@@ -1,6 +1,15 @@
 const attempts = new Map<string, { count: number; resetAt: number }>();
+const SWEEP_THRESHOLD = 500;
+
+function sweep() {
+  const now = Date.now();
+  for (const [k, v] of attempts) {
+    if (now > v.resetAt) attempts.delete(k);
+  }
+}
 
 export function checkIpLimit(key: string, max: number, windowMs: number): boolean {
+  if (attempts.size > SWEEP_THRESHOLD) sweep();
   const now = Date.now();
   const entry = attempts.get(key);
   if (!entry || now > entry.resetAt) {

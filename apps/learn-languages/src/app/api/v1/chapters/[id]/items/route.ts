@@ -3,12 +3,13 @@ import { getApiUserId } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItems, repoCreateChapterItem } from "@/modules/course/course-repository";
 
-async function checkChapterOwner(chapterId: number, userId: string) {
+async function checkChapterAccess(chapterId: number, userId: string) {
   const ch = await prisma.chapter.findUnique({
     where: { id: chapterId },
-    include: { course: { select: { userId: true } } },
+    include: { course: { select: { userId: true, visibility: true } } },
   });
-  return ch?.course.userId === userId;
+  if (!ch) return { owner: false, public: false };
+  return { owner: ch.course.userId === userId, public: ch.course.visibility === "PUBLIC" };
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -18,6 +19,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { id } = await params;
   const chapterId = parseInt(id, 10);
   if (isNaN(chapterId)) return NextResponse.json({ error: "Invalid chapter ID" }, { status: 400 });
+
+  const access = await checkChapterAccess(chapterId, userId);
+  if (!access.owner && !access.public) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const items = await repoGetChapterItems({ chapterId });
   return NextResponse.json({ items });
@@ -31,8 +35,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const chapterId = parseInt(id, 10);
   if (isNaN(chapterId)) return NextResponse.json({ error: "Invalid chapter ID" }, { status: 400 });
 
-  const isOwner = await checkChapterOwner(chapterId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const access = await checkChapterAccess(chapterId, userId);
+  if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
   if (!body?.title) return NextResponse.json({ error: "Missing required field: title" }, { status: 400 });

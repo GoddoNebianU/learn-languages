@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getApiUserId } from "@/lib/api-auth";
-import { serviceCheckOwnership } from "@/modules/deck/deck-service";
+import { serviceCheckOwnership, serviceGetDeckById } from "@/modules/deck/deck-service";
 import {
   serviceGetCardsByDeckId,
   serviceCreateCard,
@@ -19,6 +19,12 @@ export async function GET(
   if (isNaN(deckId)) return NextResponse.json({ error: "Invalid deck ID" }, { status: 400 });
 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
+  if (!isOwner) {
+    const deck = await serviceGetDeckById({ deckId });
+    if (!deck.success || !deck.data) return NextResponse.json({ error: "Deck not found" }, { status: 404 });
+    if (deck.data.visibility !== "PUBLIC") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   const cards = await serviceGetCardsByDeckId({ deckId, includeHidden: isOwner });
 
   return NextResponse.json({

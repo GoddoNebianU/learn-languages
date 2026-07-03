@@ -187,6 +187,8 @@ export async function actionUpdateAdminSettings(input: unknown) {
 
   const updateResult = await serviceUpdateAdminSettings(result.data);
   if (updateResult.success) {
+    const { clearSmtpTransporter } = await import("@/lib/providers/smtp");
+    clearSmtpTransporter();
     await logActivity({
       userId: null,
       action: ACTIVITY_ACTIONS.ADMIN.CONFIG_UPDATE,

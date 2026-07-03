@@ -6,6 +6,11 @@ const log = createLogger("smtp");
 
 let _transporter: nodemailer.Transporter | null = null;
 
+export function clearSmtpTransporter(): void {
+  _transporter = null;
+  log.info("SMTP transporter cache cleared");
+}
+
 async function getTransporter(): Promise<nodemailer.Transporter> {
   if (!_transporter) {
     const services = await getServices();

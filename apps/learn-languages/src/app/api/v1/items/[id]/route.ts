@@ -3,12 +3,13 @@ import { getApiUserId } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItemById, repoUpdateChapterItem, repoDeleteChapterItem } from "@/modules/course/course-repository";
 
-async function checkItemOwner(itemId: number, userId: string) {
+async function checkItemAccess(itemId: number, userId: string) {
   const item = await prisma.chapterItem.findUnique({
     where: { id: itemId },
-    include: { chapter: { include: { course: { select: { userId: true } } } } },
+    include: { chapter: { include: { course: { select: { userId: true, visibility: true } } } } },
   });
-  return item?.chapter.course.userId === userId;
+  if (!item) return { owner: false, public: false };
+  return { owner: item.chapter.course.userId === userId, public: item.chapter.course.visibility === "PUBLIC" };
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -18,6 +19,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { id } = await params;
   const itemId = parseInt(id, 10);
   if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
+
+  const access = await checkItemAccess(itemId, userId);
+  if (!access.owner && !access.public) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const item = await repoGetChapterItemById(itemId);
   if (!item) return NextResponse.json({ error: "Item not found" }, { status: 404 });
@@ -33,8 +37,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   const itemId = parseInt(id, 10);
   if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
 
-  const isOwner = await checkItemOwner(itemId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const access = await checkItemAccess(itemId, userId);
+  if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
   if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
@@ -59,8 +63,8 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
   const itemId = parseInt(id, 10);
   if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
 
-  const isOwner = await checkItemOwner(itemId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const access = await checkItemAccess(itemId, userId);
+  if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   await repoDeleteChapterItem({ id: itemId });
   return new NextResponse(null, { status: 204 });
