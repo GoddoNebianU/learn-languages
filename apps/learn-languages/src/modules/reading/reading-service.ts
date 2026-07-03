@@ -1,4 +1,4 @@
-import { executeReadingTranslation } from "@/lib/bigmodel/reading/orchestrator";
+import { executeReadingTranslation } from "@/lib/ai/reading/orchestrator";
 import type { ServiceInputReadText, ServiceOutputReadText } from "./reading-service-dto";
 import { createLogger } from "@/lib/logger";
 

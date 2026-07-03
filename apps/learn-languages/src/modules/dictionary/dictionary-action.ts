@@ -1,6 +1,6 @@
 "use server";
 
-import { executeDictionaryLookup } from "@/lib/bigmodel/dictionary/orchestrator";
+import { executeDictionaryLookup } from "@/lib/ai/dictionary/orchestrator";
 import { createLogger } from "@/lib/logger";
 import { LookUpError } from "@/lib/errors";
 import {

@@ -1,7 +1,7 @@
 // @public
 "use server";
 
-import { getAnswer } from "@/lib/providers/llm";
+import { getAnswer } from "@/lib/ai/llm";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { createLogger } from "@/lib/logger";
 import type {

@@ -1,5 +1,5 @@
-import { executeTranslation } from "@/lib/bigmodel/translator/orchestrator";
-import { getAnswer } from "@/lib/providers/llm";
+import { executeTranslation } from "@/lib/ai/translator/orchestrator";
+import { getAnswer } from "@/lib/ai/llm";
 import {
   ServiceInputTranslateText,
   ServiceOutputTranslateText,

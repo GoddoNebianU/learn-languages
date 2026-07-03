@@ -20,10 +20,10 @@ src/
 ├── modules/          # 业务逻辑 (action-service-repository)
 ├── design-system/    # CVA 基础组件 (20 文件, 平铺)
 ├── components/       # 业务组件 (layout/follow/ui + providers)
-├── lib/              # 集成层 (env/db/auth/capability/api-auth/providers/bigmodel/email/logger/browser/theme)
+├── lib/              # 集成层 (env/db/auth/capability/api-auth/providers/ai/email/logger/browser/theme)
 │   ├── api-auth.ts   # REST API 认证: Bearer token → userId
 │   ├── providers/    # 外部 API 对接统一层 (llm/tts/smtp)
-│   └── bigmodel/     # AI 管道编排 (orchestrator/types)
+│   └── ai/     # AI 管道 (gateway/llm/tts/orchestrators)
 ├── shared/           # card-type, dictionary-type, translator-type, languages, theme-presets
 ├── utils/            # cn, validate, json, string
 ├── hooks/            # useAudioPlayer, useBatchedCards
@@ -42,7 +42,7 @@ src/
 | 添加功能页面 | `src/app/(learn)/` | 路由组,无 URL 前缀 |
 | 添加认证页面 | `src/app/(auth)/` | 登录、注册、找回密码 |
 | 添加业务逻辑 | `src/modules/{name}/` | 遵循 action-service-repository |
-| 添加 AI 管道 | `src/lib/bigmodel/{name}/` | 多阶段 orchestrator |
+| 添加 AI 管道 | `src/lib/ai/{name}/` | 多阶段 orchestrator |
 | 添加 AI 缓存调用 | `src/modules/ai-cache/ai-cache-service.ts` | normalizeText / getCached / setCached |
 | 对接外部 API | `src/lib/providers/` | 统一接口层 (llm/tts/smtp) |
 | 管理后台配置 | `src/app/admin/` | 独立认证,功能开关/services 管理 |
@@ -185,8 +185,8 @@ if (deckOwnerId !== userId) return { success: false, message: "Unauthorized" };
 | 文件 | 用途 |
 |------|------|
 | `db.ts` | Prisma 客户端单例 (Prisma 7 PrismaPg adapter),生成路径 `generated/prisma/` |
-| `providers/llm.ts` | LLM API 封装 `getAnswer(prompt)` (含重试) |
-| `providers/tts.ts` | TTS server action `synthesizeTts(text, forceRefresh)` (inference.sh OmniVoice) |
+| `ai/llm.ts` | LLM API 封装 `getAnswer(prompt)` (含重试) |
+| `ai/tts.ts` | TTS server action `synthesizeTts(text, forceRefresh)` (inference.sh OmniVoice) |
 | `providers/smtp.ts` | SMTP 发送 |
 | `email.ts` | 邮件模板 |
 | `errors.ts` | 自定义错误类 `ValidateError`, `LookUpError` |
@@ -244,7 +244,7 @@ DATABASE_URL=...           pnpm prisma generate    # 重新生成 client
 ## 已知运行时陷阱
 
 - **Turbopack `"use server"` type alias bug**: `"use server"` 模块中的 `type` 别名不被正确擦除 → 运行时 `ReferenceError`。类型必须内联或放在单独的非 `"use server"` 文件中。同样禁止 `export *`。详见 [ai-and-cache.md](./ai-and-cache.md) 的 provider 实现
-- `"use server"` 用于 action 文件和 AI 工具文件 (providers/llm.ts, providers/tts.ts, bigmodel/reading/orchestrator.ts)
+- `"use server"` 用于 action 文件和 AI 工具文件 (ai/llm.ts, ai/tts.ts, ai/reading/orchestrator.ts)
 - Vercel 部署后旧 serverless 实例可能继续服务请求
 
 ## 技术栈

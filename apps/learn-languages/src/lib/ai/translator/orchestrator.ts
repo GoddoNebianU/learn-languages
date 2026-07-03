@@ -1,4 +1,4 @@
-import { getAnswer } from "@/lib/providers/llm";
+import { getAnswer } from "@/lib/ai/llm";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { stripIpaBrackets } from "@/utils/string";
 import { LanguageDetectionResult, TranslationLLMResponse } from "./types";

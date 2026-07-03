@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState, useCallback } from "react";
-import { synthesizeTts } from "@/lib/providers/tts";
+import { synthesizeTts } from "@/lib/ai/tts";
 
 /**
  * 可复用的音频播放 hook。

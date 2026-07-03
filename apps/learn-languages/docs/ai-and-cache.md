@@ -1,6 +1,6 @@
 # AI 管道与缓存
 
-AI 处理采用多阶段管道路径 (位于 `src/lib/bigmodel/`)。**所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`），统一处理认证→缓存→限流→日志。禁止在 action 中直接调 LLM/TTS 服务。
+AI 处理采用多阶段管道路径 (位于 `src/lib/ai/`)。**所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`），统一处理认证→缓存→限流→日志。禁止在 action 中直接调 LLM/TTS 服务。
 
 > 页面如何调用 AI/TTS 见 [pages-and-routing.md](./pages-and-routing.md) 与 [feature-pages.md](./feature-pages.md)；模块层 (action 调缓存) 见 [architecture.md](./architecture.md)；AiCache schema 见 [data-model.md](./data-model.md)。
 
@@ -105,7 +105,7 @@ model AiCache {
 | `"dictionary"` | `dictionary-action.ts` `actionLookUpDictionary` | `{ text, queryLang, definitionLang }` | `forceRefresh` |
 | `"ipa"` | `translator-action.ts` `genIPA` | `{ text }` | `forceRefresh` (default false) |
 | `"language"` | `translator-action.ts` `genLanguage` | `{ text }` | `forceRefresh` (default false) |
-| `"tts"` | `providers/tts.ts` `synthesizeTts` | `{ text }` | `forceRefresh` (default false) |
+| `"tts"` | `ai/tts.ts` `synthesizeTts` | `{ text }` | `forceRefresh` (default false) |
 
 > `reading` **不缓存**——结构复杂、上下文相关,每次重新翻译分词。
 
@@ -185,7 +185,7 @@ TTS 是最特殊的缓存场景:音频文件大、合成慢、用户可能反复
 
 ### `synthesizeTts(text, forceRefresh = false)` server action
 
-`src/lib/providers/tts.ts`,对接 inference.sh OmniVoice (600+ 语言,WAV 24kHz):
+`src/lib/ai/tts.ts`,对接 inference.sh OmniVoice (600+ 语言,WAV 24kHz):
 
 ```typescript
 export async function synthesizeTts(text: string, forceRefresh = false) {
@@ -259,12 +259,12 @@ export function useAudioPlayer() {
 
 ## 共享依赖
 
-> LLM/TTS/SMTP 等外部 API 对接代码统一收口在 `src/lib/providers/`,管道通过 `getAnswer()` / `synthesizeTts()` 调用。`bigmodel/` 仅保留管道编排逻辑。
+> LLM/TTS/SMTP 等外部 API 对接代码统一收口在 `src/lib/providers/`,管道通过 `getAnswer()` / `synthesizeTts()` 调用。`ai/` 仅保留管道编排逻辑。
 
 | 文件 | 导出 | 用途 |
 |------|------|------|
-| `@/lib/providers/llm.ts` | `getAnswer(prompt)` | LLM API 封装 (fetch + 指数退避重试,最多 2 次,30s 超时) |
-| `@/lib/providers/tts.ts` | `synthesizeTts(text, forceRefresh)` | TTS server action |
+| `@/lib/ai/llm.ts` | `getAnswer(prompt)` | LLM API 封装 (fetch + 指数退避重试,最多 2 次,30s 超时) |
+| `@/lib/ai/tts.ts` | `synthesizeTts(text, forceRefresh)` | TTS server action |
 | `@/modules/ai-cache/ai-cache-service` | `normalizeText`, `getCached`, `setCached` | 缓存读写 |
 | `@/utils/json` | `parseAIGeneratedJSON<T>()` | 解析 AI 返回的 JSON (含 markdown 代码块) |
 | `@/lib/errors` | `LookUpError` | 词典管道专用错误类 |
@@ -272,16 +272,16 @@ export function useAudioPlayer() {
 
 ## "use server" 类型限制
 
-`providers/llm.ts` 和 `providers/tts.ts` 标记了 `"use server"`,Turbopack 在运行时无法正确擦除 `type` 别名。
+`ai/llm.ts` 和 `ai/tts.ts` 标记了 `"use server"`,Turbopack 在运行时无法正确擦除 `type` 别名。
 
 - **内联类型**: 禁止在 `"use server"` 文件使用 `type` 别名 (`type Messages = ...`)、`export type {}`、`export *`
 - 违反会导致运行时 `ReferenceError: Xxx is not defined`
 
-`providers/tts.ts` 仅使用内联的原始类型 (`string` 等)。缓存调用通过 `await import("@/modules/ai-cache/ai-cache-service")` 动态导入 (避免在 `"use server"` 顶层引入类型副作用)。
+`ai/tts.ts` 仅使用内联的原始类型 (`string` 等)。缓存调用通过 `await import("@/modules/ai-cache/ai-cache-service")` 动态导入 (避免在 `"use server"` 顶层引入类型副作用)。
 
 ## 添加新管道
 
-1. 创建目录 `src/lib/bigmodel/{name}/`
+1. 创建目录 `src/lib/ai/{name}/`
 2. 创建 `types.ts` 定义阶段间传递的接口
 3. 创建 `stage{n}-{name}.ts` 实现各阶段 (或内联在 orchestrator)
 4. 创建 `orchestrator.ts` 编排调用顺序
