@@ -93,5 +93,75 @@
       "pw-eh-rel",
       "pw-impedance-vac"
     ]
+  },
+  {
+    "id": "ex-tv-4",
+    "cat": "time-varying",
+    "title": "由麦克斯韦旋度方程反推平面波参量",
+    "type": "计算",
+    "problem": "在无源（$\\rho=0,\\mathbf{J}=0$）、线性各向同性均匀介质（$\\mu,\\varepsilon$）中，假设磁场 $\\mathbf{H}=H_0\\cos(\\omega t-\\beta z)\\,\\hat{y}$ 是方程组的解。用麦克斯韦两个旋度方程求电场 $\\mathbf{E}$，并证明相位常数满足 $\\beta^{2}=\\omega^{2}\\mu\\varepsilon$。",
+    "steps": [
+      {
+        "text": "由 $\\nabla\\times\\mathbf{H}=\\dfrac{\\partial\\mathbf{D}}{\\partial t}=\\varepsilon\\dfrac{\\partial\\mathbf{E}}{\\partial t}$（无源 $\\mathbf{J}=0$）。先算 $\\nabla\\times\\mathbf{H}$：$\\mathbf{H}$ 仅 $\\hat{y}$ 分量且仅依赖 $z,t$。",
+        "latex": "(\\nabla\\times\\mathbf{H})_x=\\frac{\\partial H_z}{\\partial y}-\\frac{\\partial H_y}{\\partial z}=-\\frac{\\partial H_y}{\\partial z}"
+      },
+      {
+        "text": "对 $H_y=H_0\\cos(\\omega t-\\beta z)$ 求 $\\partial/\\partial z=-(-\\beta)\\cdot(-\\sin)\\cdot...$，得 $\\dfrac{\\partial H_y}{\\partial z}=\\beta H_0\\sin(\\omega t-\\beta z)$。",
+        "latex": "\\nabla\\times\\mathbf{H}=-\\beta H_0\\sin(\\omega t-\\beta z)\\,\\hat{x}=\\varepsilon\\frac{\\partial\\mathbf{E}}{\\partial t}"
+      },
+      {
+        "text": "对 $t$ 积分得 $\\mathbf{E}$（积分常数取零，对应时谐场无静态项）。",
+        "latex": "\\mathbf{E}=\\frac{\\beta H_0}{\\omega\\varepsilon}\\cos(\\omega t-\\beta z)\\,\\hat{x}"
+      },
+      {
+        "text": "代入另一旋度方程 $\\nabla\\times\\mathbf{E}=-\\mu\\dfrac{\\partial\\mathbf{H}}{\\partial t}$ 验证。$\\mathbf{E}$ 仅 $\\hat{x}$ 分量、依赖 $z$。",
+        "latex": "(\\nabla\\times\\mathbf{E})_y=\\frac{\\partial E_x}{\\partial z}=\\frac{\\beta^{2}H_0}{\\omega\\varepsilon}\\sin(\\omega t-\\beta z)"
+      },
+      {
+        "text": "右端 $-\\mu\\dfrac{\\partial H_y}{\\partial t}=\\mu\\omega H_0\\sin(\\omega t-\\beta z)$。两端相等即给出色散关系。",
+        "latex": "\\frac{\\beta^{2}}{\\omega\\varepsilon}=\\mu\\omega\\ \\Rightarrow\\ \\beta^{2}=\\omega^{2}\\mu\\varepsilon"
+      },
+      {
+        "text": "由 $\\beta=\\omega\\sqrt{\\mu\\varepsilon}$，电场振幅可写为 $E_0=\\dfrac{\\beta}{\\omega\\varepsilon}H_0=\\sqrt{\\mu/\\varepsilon}\\,H_0=\\eta H_0$，即本征阻抗关系；相速 $v_p=\\omega/\\beta=1/\\sqrt{\\mu\\varepsilon}$。",
+        "latex": "v_p=\\frac{\\omega}{\\beta}=\\frac{1}{\\sqrt{\\mu\\varepsilon}}"
+      }
+    ],
+    "answer": "\\boxed{\\mathbf{E}=\\dfrac{\\beta H_0}{\\omega\\varepsilon}\\cos(\\omega t-\\beta z)\\,\\hat{x},\\quad \\beta^{2}=\\omega^{2}\\mu\\varepsilon,\\quad v_p=1/\\sqrt{\\mu\\varepsilon}}",
+    "related": [
+      "tv-mx-d1",
+      "tv-mx-d2",
+      "tv-wave-eq",
+      "tv-ampere-int"
+    ]
+  },
+  {
+    "id": "ex-tv-5",
+    "cat": "time-varying",
+    "title": "坡印廷定理在损耗介质中的物理诠释",
+    "type": "概念",
+    "problem": "对一段体积 $V$、边界 $S$ 内的有耗介质（$\\sigma\\neq 0$），坡印廷定理写为 $-\\oint_S(\\mathbf{E}\\times\\mathbf{H})\\cdot\\mathrm{d}\\mathbf{S}=\\int_V\\!\\left(\\mathbf{J}_c\\cdot\\mathbf{E}+\\mathbf{E}\\cdot\\dfrac{\\partial\\mathbf{D}}{\\partial t}+\\mathbf{H}\\cdot\\dfrac{\\partial\\mathbf{B}}{\\partial t}\\right)\\mathrm{d}V$。指出方程左、右各项的物理意义。一损耗介质中时谐平面波 $\\mathbf{E}=\\mathrm{Re}[E_0 e^{-\\alpha z}e^{j(\\omega t-\\beta z)}]\\,\\hat{x}$，$\\eta$ 为复本征阻抗，求单位体积时间平均焦耳耗散功率 $\\langle p_d\\rangle$。",
+    "steps": [
+      {
+        "text": "各项意义：左端 $-\\oint_S\\mathbf{S}\\cdot\\mathrm{d}\\mathbf{S}$ 是经边界 $S$ 净流入 $V$ 的电磁功率（注意负号：$\\mathrm{d}\\mathbf{S}$ 外法向）。"
+      },
+      {
+        "text": "右端三项依次为：① 传导电流的焦耳热 $\\int_V\\sigma E^{2}\\,\\mathrm{d}V$（不可逆，转化成热）；② 电场储能变化率 $\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_V\\tfrac{1}{2}\\varepsilon E^{2}\\,\\mathrm{d}V$（可逆）；③ 磁场储能变化率 $\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_V\\tfrac{1}{2}\\mu H^{2}\\,\\mathrm{d}V$（可逆）。",
+        "latex": "-\\oint_S\\mathbf{S}\\cdot\\mathrm{d}\\mathbf{S}=\\underbrace{\\int_V\\sigma E^{2}\\,\\mathrm{d}V}_{\\text{焦耳热}}+\\frac{\\mathrm{d}}{\\mathrm{d}t}\\!\\int_V\\!\\left(\\tfrac{\\varepsilon E^{2}}{2}+\\tfrac{\\mu H^{2}}{2}\\right)\\!\\mathrm{d}V"
+      },
+      {
+        "text": "时谐场取时间平均，可逆项对时间求导后平均为零，仅焦耳项保留。单位体积损耗 $\\langle p_d\\rangle=\\langle\\mathbf{J}_c\\cdot\\mathbf{E}\\rangle=\\sigma\\langle E^{2}\\rangle$。",
+        "latex": "\\langle p_d\\rangle=\\sigma\\langle E^{2}\\rangle=\\tfrac{1}{2}\\sigma|E_0|^{2}e^{-2\\alpha z}"
+      },
+      {
+        "text": "若已知复本征阻抗 $\\eta$，则由 $E_0=\\eta H_0$ 可将磁场等效消去，整段沿 $z$ 单位面积功率耗散率等于 $-\\dfrac{\\mathrm{d}\\langle S_z\\rangle}{\\mathrm{d}z}=2\\alpha\\langle S_z\\rangle$，与坡印廷通量沿传播方向指数衰减吻合。",
+        "latex": "\\frac{\\mathrm{d}\\langle S_z\\rangle}{\\mathrm{d}z}=-2\\alpha\\langle S_z\\rangle=-\\langle p_d\\rangle"
+      }
+    ],
+    "answer": "\\boxed{\\langle p_d\\rangle=\\tfrac{1}{2}\\sigma|E_0|^{2}e^{-2\\alpha z};\\ \\text{左端}=\\text{净流入功率，右端}=\\text{焦耳热}+\\text{电/磁储能率}}",
+    "related": [
+      "tv-poynting-thm",
+      "tv-poynting",
+      "tv-poynting-avg"
+    ]
   }
 ]
