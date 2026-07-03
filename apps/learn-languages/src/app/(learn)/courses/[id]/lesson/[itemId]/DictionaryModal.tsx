@@ -88,7 +88,7 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
                   )}
                   <p className="text-sm font-medium text-gray-900">{entry.definition}</p>
                   {entry.example && (
-                    <p className="mt-1 text-sm italic text-gray-500">"{entry.example}"</p>
+                    <p className="mt-1 text-sm italic text-gray-500">&ldquo;{entry.example}&rdquo;</p>
                   )}
                 </div>
               ))}
