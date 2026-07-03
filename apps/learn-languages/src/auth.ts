@@ -24,17 +24,14 @@ import { logActivity } from "./modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "./modules/activity/activity-constants";
 import { getTranslations } from "next-intl/server";
 
-async function getEmailTranslations(
-  namespace: "email.verification" | "email.resetPassword",
-): Promise<EmailTemplateTranslations> {
-  const t = await getTranslations(namespace);
-  return {
-    subject: t("subject"),
-    greeting: t("greeting"),
-    body: t("body"),
-    buttonText: t("buttonText"),
-    footer: t("footer"),
-  };
+async function getVerificationEmailTranslations(): Promise<EmailTemplateTranslations> {
+  const t = await getTranslations("email.verification");
+  return { subject: t("subject"), greeting: t("greeting"), body: t("body"), buttonText: t("buttonText"), footer: t("footer") };
+}
+
+async function getResetPasswordEmailTranslations(): Promise<EmailTemplateTranslations> {
+  const t = await getTranslations("email.resetPassword");
+  return { subject: t("subject"), greeting: t("greeting"), body: t("body"), buttonText: t("buttonText"), footer: t("footer") };
 }
 
 export const auth = betterAuth({
@@ -45,7 +42,7 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
-      const translations = await getEmailTranslations("email.resetPassword");
+      const translations = await getResetPasswordEmailTranslations();
       const result = await sendEmail({
         to: user.email,
         subject: translations.subject,
@@ -66,7 +63,7 @@ export const auth = betterAuth({
         entityType: "user",
         entityId: user.id,
       });
-      const translations = await getEmailTranslations("email.verification");
+      const translations = await getVerificationEmailTranslations();
       const result = await sendEmail({
         to: user.email,
         subject: translations.subject,
