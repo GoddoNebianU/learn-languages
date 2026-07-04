@@ -723,7 +723,9 @@
       "lookingUp": "Recherche…",
       "standardForm": "Forme standard :",
       "lookupFailed": "Recherche échouée",
-      "somethingWrong": "Un problème est survenu"
+      "somethingWrong": "Un problème est survenu",
+      "completed": "Completed",
+      "markComplete": "Mark as Complete"
     },
     "editor": {
       "lessonTitle": "Titre de la leçon",

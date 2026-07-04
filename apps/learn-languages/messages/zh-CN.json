@@ -725,7 +725,9 @@
       "lookingUp": "正在查找…",
       "standardForm": "标准形式：",
       "lookupFailed": "查找失败",
-      "somethingWrong": "出了点问题"
+      "somethingWrong": "出了点问题",
+      "completed": "已完成",
+      "markComplete": "标记完成"
     },
     "editor": {
       "lessonTitle": "课程标题",

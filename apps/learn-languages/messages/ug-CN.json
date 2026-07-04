@@ -723,7 +723,9 @@
       "lookingUp": "Looking up…",
       "standardForm": "Standard form:",
       "lookupFailed": "Lookup failed",
-      "somethingWrong": "Something went wrong"
+      "somethingWrong": "Something went wrong",
+      "completed": "已完成",
+      "markComplete": "标记完成"
     },
     "editor": {
       "lessonTitle": "Lesson Title",

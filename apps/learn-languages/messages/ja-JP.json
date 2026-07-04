@@ -723,7 +723,9 @@
       "lookingUp": "検索中…",
       "standardForm": "標準形:",
       "lookupFailed": "検索に失敗しました",
-      "somethingWrong": "問題が発生しました"
+      "somethingWrong": "問題が発生しました",
+      "completed": "Completed",
+      "markComplete": "Mark as Complete"
     },
     "editor": {
       "lessonTitle": "レッスンタイトル",

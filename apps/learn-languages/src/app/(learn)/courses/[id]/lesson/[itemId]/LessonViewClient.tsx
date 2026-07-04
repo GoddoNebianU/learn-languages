@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { CheckCircle2, XCircle, GraduationCap } from "lucide-react";
+import { CheckCircle2, XCircle, GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/design-system/badge";
 import { VStack, HStack } from "@/design-system/stack";
@@ -13,6 +13,7 @@ import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DictionaryModal } from "./DictionaryModal";
 import { useTranslations } from "next-intl";
+import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -177,6 +178,19 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
   const ql = (courseLanguage || "").toLowerCase();
   const dl = typeof window !== "undefined" ? getDictDefLang() : "chinese";
   const [dictWord, setDictWord] = useState<string | null>(null);
+  const [completed, setCompleted] = useState(false);
+  const [markingDone, setMarkingDone] = useState(false);
+
+  useEffect(() => {
+    actionMarkLessonViewed(lesson.id).catch(() => {});
+  }, [lesson.id]);
+
+  const handleMarkComplete = async () => {
+    setMarkingDone(true);
+    const res = await actionMarkLessonCompleted(lesson.id);
+    if (res.success) setCompleted(true);
+    setMarkingDone(false);
+  };
   const proseClass = "prose prose-sm max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600 [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:border-gray-300 [&_td]:px-2 [&_td]:py-1";
   const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={setDictWord}>{children}</ClickableWords></p>,
@@ -309,6 +323,23 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
           <Spinner size={14} /> {t("generatingAudio")}
         </div>
       )}
+
+      <div className="flex justify-center pt-4">
+        {completed ? (
+          <Badge variant="success" className="gap-1 px-4 py-2 text-sm">
+            <Check size={16} /> {t("completed")}
+          </Badge>
+        ) : (
+          <button
+            onClick={handleMarkComplete}
+            disabled={markingDone}
+            className="inline-flex items-center gap-2 rounded-lg bg-success-500 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-success-600 disabled:opacity-50"
+          >
+            <Check size={16} />
+            {markingDone ? "..." : t("markComplete")}
+          </button>
+        )}
+      </div>
     </VStack>
 
     {dictWord && (

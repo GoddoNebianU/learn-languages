@@ -723,7 +723,9 @@
       "lookingUp": "검색 중…",
       "standardForm": "표준형:",
       "lookupFailed": "검색 실패",
-      "somethingWrong": "문제가 발생했습니다"
+      "somethingWrong": "문제가 발생했습니다",
+      "completed": "Completed",
+      "markComplete": "Mark as Complete"
     },
     "editor": {
       "lessonTitle": "레슨 제목",

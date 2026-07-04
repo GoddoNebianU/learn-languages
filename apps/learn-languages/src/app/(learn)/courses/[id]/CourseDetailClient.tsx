@@ -5,8 +5,10 @@ import Link from "next/link";
 import {
   BookOpen,
   ChevronRight,
+  CheckCircle2,
   FileText,
   GraduationCap,
+  Lock,
   MessagesSquare,
   ListChecks,
   Pencil,
@@ -48,6 +50,7 @@ export function CourseDetailClient({
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
   const [togglingEnroll, setTogglingEnroll] = useState(false);
+  const [progress, setProgress] = useState<Record<number, string>>({});
 
   useEffect(() => {
     if (isOwner || !currentUserId) {
@@ -59,6 +62,19 @@ export function CourseDetailClient({
       setEnrollLoading(false);
     });
   }, [course.id, isOwner, currentUserId]);
+
+  useEffect(() => {
+    if (!currentUserId) return;
+    import("@/modules/course/course-progress-action").then(({ actionGetCourseProgress }) => {
+      actionGetCourseProgress(course.id).then((res) => {
+        if (res.success && res.data) {
+          const map: Record<number, string> = {};
+          for (const item of res.data.items) map[item.id] = item.status;
+          setProgress(map);
+        }
+      });
+    });
+  }, [course.id, currentUserId]);
 
   const handleToggleEnroll = async () => {
     setTogglingEnroll(true);
@@ -127,19 +143,42 @@ export function CourseDetailClient({
           </Card>
         ) : (
           <VStack gap={3} align="stretch">
+            {currentUserId && (
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                {Object.values(progress).filter((s) => s === "completed").length} / {chapters.reduce((acc, ch) => acc + ch.items.length, 0)} {t("lessonsCount", { count: chapters.reduce((acc, ch) => acc + ch.items.length, 0) })}
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-200">
+                  <div
+                    className="h-full rounded-full bg-success-500 transition-all"
+                    style={{
+                      width: `${chapters.reduce((acc, ch) => acc + ch.items.length, 0) > 0
+                        ? (Object.values(progress).filter((s) => s === "completed").length /
+                           chapters.reduce((acc, ch) => acc + ch.items.length, 0)) * 100
+                        : 0}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
             {chapters.map((chapter, idx) => {
               const singleItem = chapter.items.length === 1 ? chapter.items[0] : null;
 
               if (singleItem) {
                 const titlesDiffer = chapter.title !== singleItem.title;
+                const status = progress[singleItem.id];
                 return (
                   <Card key={chapter.id} variant="bordered" padding="none">
                     <Link
                       href={`/courses/${course.id}/lesson/${singleItem.id}`}
                       className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-gray-50"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700">
-                        {idx + 1}
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                          status === "completed"
+                            ? "bg-success-100 text-success-700"
+                            : "bg-primary-100 text-primary-700"
+                        }`}
+                      >
+                        {status === "completed" ? <CheckCircle2 size={16} className="text-success-500" /> : idx + 1}
                       </span>
                       <BookOpen size={16} className="shrink-0 text-gray-400" />
                       <span className="min-w-0 flex-1">

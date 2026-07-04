@@ -723,7 +723,9 @@
       "lookingUp": "Suche läuft…",
       "standardForm": "Standardform:",
       "lookupFailed": "Suche fehlgeschlagen",
-      "somethingWrong": "Etwas ist schiefgelaufen"
+      "somethingWrong": "Etwas ist schiefgelaufen",
+      "completed": "Completed",
+      "markComplete": "Mark as Complete"
     },
     "editor": {
       "lessonTitle": "Lektionstitel",

@@ -39,6 +39,9 @@ model User {
   displayUsername String?
   username        String         @unique
   bio             String?
+  currentStreak   Int            @default(0)
+  longestStreak   Int            @default(0)
+  lastActiveDate  DateTime?
   accounts        Account[]
   decks           Deck[]
   deckFavorites   DeckFavorite[]
@@ -49,6 +52,9 @@ model User {
   apiKeys         ApiKey[]
   courses         Course[]
   courseEnrollments CourseEnrollment[]
+  lessonProgress  LessonProgress[]
+  courseComments  CourseComment[]
+  courseRatings   CourseRating[]
 
   @@map("user")
 }
@@ -276,6 +282,8 @@ model Course {
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   chapters    Chapter[]
   enrollments CourseEnrollment[]
+  comments    CourseComment[]
+  ratings     CourseRating[]
 
   @@index([userId])
   @@index([visibility])
@@ -308,10 +316,58 @@ model ChapterItem {
   updatedAt  DateTime @updatedAt
   chapter    Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
   deck       Deck?    @relation("ChapterItemDeck", fields: [deckId], references: [id], onDelete: SetNull)
+  progress   LessonProgress[]
 
   @@index([chapterId])
   @@index([deckId])
   @@map("chapter_items")
+}
+
+model LessonProgress {
+  id            Int      @id @default(autoincrement())
+  userId        String
+  chapterItemId Int
+  status        String   @default("not_started")
+  lastViewedAt  DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterItem   ChapterItem @relation(fields: [chapterItemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chapterItemId])
+  @@index([userId])
+  @@map("lesson_progress")
+}
+
+model CourseComment {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      Int
+  chapterItemId Int?
+  content       String   @db.Text
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, chapterItemId])
+  @@map("course_comments")
+}
+
+model CourseRating {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  courseId  Int
+  rating    Int
+  review    String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@map("course_ratings")
 }
 
 model CourseEnrollment {
