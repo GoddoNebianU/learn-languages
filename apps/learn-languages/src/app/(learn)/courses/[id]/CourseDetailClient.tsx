@@ -20,6 +20,7 @@ import { Badge } from "@/design-system/badge";
 import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
+import { Progress } from "@/design-system/progress";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { useTranslations } from "next-intl";
 import {
@@ -143,22 +144,19 @@ export function CourseDetailClient({
           </Card>
         ) : (
           <VStack gap={3} align="stretch">
-            {currentUserId && (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
-                {Object.values(progress).filter((s) => s === "completed").length} / {chapters.reduce((acc, ch) => acc + ch.items.length, 0)} {t("lessonsCount", { count: chapters.reduce((acc, ch) => acc + ch.items.length, 0) })}
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-200">
-                  <div
-                    className="h-full rounded-full bg-success-500 transition-all"
-                    style={{
-                      width: `${chapters.reduce((acc, ch) => acc + ch.items.length, 0) > 0
-                        ? (Object.values(progress).filter((s) => s === "completed").length /
-                           chapters.reduce((acc, ch) => acc + ch.items.length, 0)) * 100
-                        : 0}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
+            {currentUserId && (() => {
+              const total = chapters.reduce((acc, ch) => acc + ch.items.length, 0);
+              const done = Object.values(progress).filter((s) => s === "completed").length;
+              return (
+                <Progress
+                  variant="success"
+                  value={total > 0 ? (done / total) * 100 : 0}
+                  size="sm"
+                  showLabel={false}
+                  className="flex-1"
+                />
+              );
+            })()}
             {chapters.map((chapter, idx) => {
               const singleItem = chapter.items.length === 1 ? chapter.items[0] : null;
 

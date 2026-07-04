@@ -7,6 +7,10 @@ import remarkGfm from "remark-gfm";
 import { CheckCircle2, XCircle, GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/design-system/badge";
+import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
+import { Input } from "@/design-system/input";
+import { Alert } from "@/design-system/alert";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
@@ -14,6 +18,7 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DictionaryModal } from "./DictionaryModal";
 import { useTranslations } from "next-intl";
 import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
+import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -102,67 +107,79 @@ function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
             : String(answers[idx] ?? "").trim().toLowerCase() === String(q.answer).trim().toLowerCase()
         );
         return (
-          <VStack key={idx} gap={2} align="stretch">
-            <HStack gap={2} align="center">
-              <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
-              <span className="text-sm font-semibold text-gray-800">{idx + 1}. {q.question}</span>
-            </HStack>
-            {q.type === "MULTIPLE_CHOICE" && q.options && (
-              <VStack gap={1} align="stretch">
-                {q.options.map((opt, oi) => {
-                  const selected = answers[idx] === oi;
-                  const showResult = wasSubmitted && selected;
-                  const showCorrect = wasSubmitted && oi === Number(q.answer);
-                  return (
-                    <button key={oi} type="button" disabled={wasSubmitted}
-                      onClick={() => setAnswers((p) => ({ ...p, [idx]: oi }))}
-                      className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
-                        showResult ? (correct ? "border-success-300 bg-success-50" : "border-error-300 bg-error-50")
-                        : showCorrect ? "border-success-300 bg-success-50"
-                        : selected ? "border-primary-400 bg-primary-50" : "border-gray-200 hover:bg-gray-50"
-                      } ${wasSubmitted ? "cursor-default" : "cursor-pointer"}`}
-                    >
-                      <span className="font-mono text-xs text-gray-500">{String.fromCharCode(65 + oi)}</span>
-                      <span className="text-gray-800">{opt}</span>
-                    </button>
-                  );
-                })}
-              </VStack>
-            )}
-            {q.type === "FILL_BLANK" && (
-              <input type="text" disabled={wasSubmitted}
-                value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
-                onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
-                placeholder={t("typeAnswer")}
-                className="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-400 disabled:bg-gray-50"
-              />
-            )}
-            <HStack gap={2} align="center">
-              {!wasSubmitted ? (
-                <button type="button" disabled={answers[idx] === undefined || answers[idx] === ""}
-                  onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}
-                  className="rounded-md bg-primary-500 px-3 py-1 text-sm font-medium text-white disabled:opacity-40"
-                >{t("check")}</button>
-              ) : (
-                <HStack gap={1} align="center">
-                  {correct ? (
-                    <HStack gap={1} align="center" className="text-success-600">
-                      <CheckCircle2 size={16} /><span className="text-sm font-medium">{t("correct")}</span>
-                    </HStack>
-                  ) : (
-                    <HStack gap={1} align="center" className="text-error-600">
-                      <XCircle size={16} /><span className="text-sm font-medium">{t("answerLabel", { answer: String(q.answer) })}</span>
-                    </HStack>
-                  )}
-                  <button type="button"
-                    onClick={() => { setSubmitted((p) => ({ ...p, [idx]: false })); setAnswers((p) => { const n = { ...p }; delete n[idx]; return n; }); }}
-                    className="rounded-md bg-gray-100 px-3 py-1 text-sm text-gray-600 hover:bg-gray-200"
-                  >{t("retry")}</button>
-                </HStack>
+          <Card key={idx} variant="bordered" padding="md">
+            <VStack gap={3} align="stretch">
+              <HStack gap={2} align="center">
+                <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
+                <span className="text-sm font-semibold text-gray-800 whitespace-pre-line">{idx + 1}. {q.question}</span>
+              </HStack>
+              {q.type === "MULTIPLE_CHOICE" && q.options && (
+                <VStack gap={1} align="stretch">
+                  {q.options.map((opt, oi) => {
+                    const selected = answers[idx] === oi;
+                    const showResult = wasSubmitted && selected;
+                    const showCorrect = wasSubmitted && oi === Number(q.answer);
+                    return (
+                      <button key={oi} type="button" disabled={wasSubmitted}
+                        onClick={() => setAnswers((p) => ({ ...p, [idx]: oi }))}
+                        className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
+                          showResult ? (correct ? "border-success-300 bg-success-50" : "border-error-300 bg-error-50")
+                          : showCorrect ? "border-success-300 bg-success-50"
+                          : selected ? "border-primary-400 bg-primary-50" : "border-gray-200 hover:bg-gray-50"
+                        } ${wasSubmitted ? "cursor-default" : "cursor-pointer"}`}
+                      >
+                        <span className="font-mono text-xs text-gray-500">{String.fromCharCode(65 + oi)}</span>
+                        <span className="text-gray-800">{opt}</span>
+                      </button>
+                    );
+                  })}
+                </VStack>
               )}
-            </HStack>
-            {wasSubmitted && q.explanation && <p className="rounded-md bg-gray-50 px-3 py-2 text-sm text-gray-600">{q.explanation}</p>}
-          </VStack>
+              {q.type === "FILL_BLANK" && (
+                <Input
+                  variant="bordered"
+                  disabled={wasSubmitted}
+                  value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
+                  onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
+                  placeholder={t("typeAnswer")}
+                />
+              )}
+              <HStack gap={2} align="center">
+                {!wasSubmitted ? (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    disabled={answers[idx] === undefined || answers[idx] === ""}
+                    onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}
+                  >
+                    {t("check")}
+                  </Button>
+                ) : (
+                  <HStack gap={2} align="center">
+                    {correct ? (
+                      <HStack gap={1} align="center" className="text-success-600">
+                        <CheckCircle2 size={16} /><span className="text-sm font-medium">{t("correct")}</span>
+                      </HStack>
+                    ) : (
+                      <HStack gap={1} align="center" className="text-error-600">
+                        <XCircle size={16} /><span className="text-sm font-medium">{t("answerLabel", { answer: String(q.answer) })}</span>
+                      </HStack>
+                    )}
+                    <Button
+                      variant="light"
+                      size="sm"
+                      onClick={() => { setSubmitted((p) => ({ ...p, [idx]: false })); setAnswers((p) => { const n = { ...p }; delete n[idx]; return n; }); }}
+                    >
+                      {t("retry")}
+                    </Button>
+                  </HStack>
+                )}
+              </HStack>
+              {wasSubmitted && q.explanation && (
+                <Alert variant="info" className="text-sm">{q.explanation}</Alert>
+              )}
+            </VStack>
+          </Card>
         );
       })}
     </VStack>
@@ -180,6 +197,15 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
   const [dictWord, setDictWord] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
+
+  const generatedQuestions = useMemo(
+    () => generateExercises(
+      content.vocabulary?.items ?? [],
+      content.dialogue?.lines ?? [],
+      content.exercises?.questions ?? [],
+    ),
+    [content],
+  );
 
   useEffect(() => {
     actionMarkLessonViewed(lesson.id).catch(() => {});
@@ -311,10 +337,10 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       )}
 
       {/* Exercises */}
-      {content.exercises && content.exercises.questions.length > 0 && (
+      {generatedQuestions.length > 0 && (
         <VStack gap={3} align="stretch">
           <SectionTitle>{t("exercises")}</SectionTitle>
-          <ExerciseSection questions={content.exercises.questions} />
+          <ExerciseSection questions={generatedQuestions} />
         </VStack>
       )}
 
@@ -330,14 +356,10 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
             <Check size={16} /> {t("completed")}
           </Badge>
         ) : (
-          <button
-            onClick={handleMarkComplete}
-            disabled={markingDone}
-            className="inline-flex items-center gap-2 rounded-lg bg-success-500 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-success-600 disabled:opacity-50"
-          >
+          <Button variant="primary" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
             <Check size={16} />
-            {markingDone ? "..." : t("markComplete")}
-          </button>
+            {t("markComplete")}
+          </Button>
         )}
       </div>
     </VStack>
