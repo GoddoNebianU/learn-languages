@@ -60,7 +60,7 @@
       },
       {
         "text": "界面自由面电荷由 $\\rho_s=D_{1n}-D_{2n}=\\varepsilon_0(E_{1n}-E_{2n})$ 给出。",
-        "latex": "\\rho_s=\\varepsilon_0(E_{1n}-E_{2n})=8.854\\times10^{-12}\\times(1-100)\\approx -8.77\\times10^{-10}\\ \\mathrm{C/m^2}"
+        "latex": "\\rho_s=\\varepsilon_0(E_{1n}-E_{2n})=8.85\\times10^{-12}\\times(1-100)\\approx -8.77\\times10^{-10}\\ \\mathrm{C/m^2}"
       }
     ],
     "answer": "\\boxed{\\mathbf{E}_2=2\\,\\hat{x}+100\\,\\hat{z}\\ \\mathrm{V/m},\\quad \\rho_s\\approx -8.77\\times10^{-10}\\ \\mathrm{C/m^2}}",
@@ -124,8 +124,8 @@
         "latex": "\\rho(t)=\\rho_0\\,e^{-t/\\tau},\\quad \\tau=\\frac{\\varepsilon}{\\sigma}"
       },
       {
-        "text": "铜：$\\varepsilon\\approx\\varepsilon_0=8.854\\times10^{-12}\\ \\mathrm{F/m}$，弛豫时间极短。",
-        "latex": "\\tau_{\\text{Cu}}=\\frac{8.854\\times10^{-12}}{5.8\\times10^{7}}\\approx 1.53\\times10^{-19}\\ \\mathrm{s}"
+        "text": "铜：$\\varepsilon\\approx\\varepsilon_0=8.85\\times10^{-12}\\ \\mathrm{F/m}$，弛豫时间极短。",
+        "latex": "\\tau_{\\text{Cu}}=\\frac{8.85\\times10^{-12}}{5.8\\times10^{7}}\\approx 1.53\\times10^{-19}\\ \\mathrm{s}"
       },
       {
         "text": "蒸馏水：$\\varepsilon=80\\varepsilon_0=7.08\\times10^{-10}\\ \\mathrm{F/m}$，弛豫时间达微秒量级。",

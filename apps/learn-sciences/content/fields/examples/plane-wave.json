@@ -4,34 +4,34 @@
     "cat": "plane-wave",
     "title": "由 E(z,t) 反演平面波参量",
     "type": "计算",
-    "problem": "无耗介质（$\\mu_r=1$，$\\varepsilon_r=4$）中均匀平面波电场为 $\\mathbf{E}=10\\cos(\\pi\\times10^{7}t-\\beta z)\\,\\hat{x}\\ \\mathrm{V/m}$。求角频率 $\\omega$、频率 $f$、相位常数 $\\beta$、波长 $\\lambda$、相速 $v_p$、本征阻抗 $\\eta$ 及磁场 $\\mathbf{H}$。",
+    "problem": "真空中一均匀平面波电场为 $\\mathbf{E}=120\\pi\\cos(6\\pi\\times10^{8}t-2\\pi z)\\,\\hat{x}\\ \\mathrm{V/m}$。求角频率 $\\omega$、频率 $f$、相位常数 $\\beta$、波长 $\\lambda$、相速 $v_p$、本征阻抗 $\\eta$ 及磁场 $\\mathbf{H}$。",
     "steps": [
       {
-        "text": "对比标准形式 $\\mathbf{E}=E_m\\cos(\\omega t-\\beta z)\\,\\hat{x}$ 直接读出 $\\omega$ 与 $E_m$。",
-        "latex": "\\omega=\\pi\\times10^{7}\\ \\mathrm{rad/s},\\quad E_m=10\\ \\mathrm{V/m}"
+        "text": "对比标准形式 $E=E_m\\cos(\\omega t-\\beta z)$ 直接读出。",
+        "latex": "\\omega=6\\pi\\times10^{8}\\ \\mathrm{rad/s},\\quad E_m=120\\pi\\ \\mathrm{V/m}"
       },
       {
-        "text": "频率 $f=\\dfrac{\\omega}{2\\pi}$。",
-        "latex": "f=\\frac{\\omega}{2\\pi}=\\frac{\\pi\\times10^{7}}{2\\pi}=5\\times10^{6}\\ \\mathrm{Hz}=5\\ \\mathrm{MHz}"
+        "text": "频率 $f=\\omega/(2\\pi)$。",
+        "latex": "f=\\frac{\\omega}{2\\pi}=\\frac{6\\pi\\times10^{8}}{2\\pi}=3\\times10^{8}\\ \\mathrm{Hz}=300\\ \\mathrm{MHz}"
       },
       {
-        "text": "相位常数 $\\beta=\\omega\\sqrt{\\mu\\varepsilon}=\\dfrac{\\omega\\sqrt{\\varepsilon_r}}{c}$，$\\sqrt{\\varepsilon_r}=2$，$c=3\\times10^{8}\\ \\mathrm{m/s}$。",
-        "latex": "\\beta=\\frac{\\pi\\times10^{7}\\times 2}{3\\times10^{8}}=\\frac{\\pi}{15}\\approx 0.209\\ \\mathrm{rad/m}"
+        "text": "真空中 $\\beta=\\omega/c$，$c=3\\times10^{8}\\ \\mathrm{m/s}$。",
+        "latex": "\\beta=\\frac{\\omega}{c}=\\frac{6\\pi\\times10^{8}}{3\\times10^{8}}=2\\pi\\ \\mathrm{rad/m}"
       },
       {
-        "text": "由 $\\lambda=\\dfrac{2\\pi}{\\beta}$ 与 $v_p=\\dfrac{\\omega}{\\beta}=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$ 计算波长与相速。",
-        "latex": "\\lambda=\\frac{2\\pi}{\\pi/15}=30\\ \\mathrm{m},\\quad v_p=\\frac{3\\times10^{8}}{2}=1.5\\times10^{8}\\ \\mathrm{m/s}"
+        "text": "波长 $\\lambda=2\\pi/\\beta$，相速 $v_p=c$。",
+        "latex": "\\lambda=\\frac{2\\pi}{\\beta}=\\frac{2\\pi}{2\\pi}=1\\ \\mathrm{m},\\quad v_p=3\\times10^{8}\\ \\mathrm{m/s}"
       },
       {
-        "text": "本征阻抗 $\\eta=\\sqrt{\\mu/\\varepsilon}=\\dfrac{\\eta_0}{\\sqrt{\\varepsilon_r}}$。",
-        "latex": "\\eta=\\frac{377}{2}\\approx 188.5\\ \\Omega"
+        "text": "本征阻抗 $\\eta_0=\\sqrt{\\mu_0/\\varepsilon_0}=120\\pi\\ \\Omega$。",
+        "latex": "\\eta_0=120\\pi\\approx 377\\ \\Omega"
       },
       {
-        "text": "由 $\\mathbf{H}=\\dfrac{1}{\\eta}\\hat{z}\\times\\mathbf{E}$ 得磁场（$\\hat{z}\\times\\hat{x}=\\hat{y}$，与 $\\mathbf{E}$ 同相，沿 $+\\hat{y}$）。",
-        "latex": "\\mathbf{H}=\\frac{10}{188.5}\\cos(\\pi\\times10^{7}t-\\tfrac{\\pi}{15}z)\\,\\hat{y}\\approx 5.31\\times10^{-2}\\cos(\\pi\\times10^{7}t-\\tfrac{\\pi}{15}z)\\,\\hat{y}\\ \\mathrm{A/m}"
+        "text": "磁场 $\\mathbf{H}=\\frac{1}{\\eta_0}\\hat{z}\\times\\mathbf{E}$，$E_m=120\\pi$，$\\eta_0=120\\pi$，故 $H_m=1\\ \\mathrm{A/m}$。",
+        "latex": "\\mathbf{H}=1\\cdot\\cos(6\\pi\\times10^{8}t-2\\pi z)\\,\\hat{y}\\ \\mathrm{A/m}"
       }
     ],
-    "answer": "\\boxed{\\omega=\\pi\\times10^{7}\\ \\mathrm{rad/s},\\ f=5\\ \\mathrm{MHz},\\ \\beta=\\tfrac{\\pi}{15}\\ \\mathrm{rad/m},\\ \\lambda=30\\ \\mathrm{m},\\ v_p=1.5\\times10^{8}\\ \\mathrm{m/s},\\ \\eta\\approx 188.5\\ \\Omega,\\ |H_m|\\approx 5.31\\times10^{-2}\\ \\mathrm{A/m}}",
+    "answer": "\\boxed{\\omega=6\\pi\\times10^{8},\\ f=300\\ \\mathrm{MHz},\\ \\beta=2\\pi,\\ \\lambda=1\\ \\mathrm{m},\\ v_p=3\\times10^{8}\\ \\mathrm{m/s},\\ \\eta_0=120\\pi\\ \\Omega,\\ H_m=1\\ \\mathrm{A/m}}",
     "related": [
       "pw-uniform",
       "pw-phase-const",
@@ -49,7 +49,7 @@
     "problem": "频率 $f=100\\ \\mathrm{MHz}$ 的均匀平面波垂直入射到大块铜表面，铜 $\\sigma=5.8\\times10^{7}\\ \\mathrm{S/m}$，$\\mu\\approx\\mu_0$。求趋肤深度 $\\delta$、衰减常数 $\\alpha$，并说明波的振幅在 $z=\\delta$ 处衰减为原来的多少。",
     "steps": [
       {
-        "text": "良导体判据 $\\sigma/\\omega\\varepsilon\\gg 1$。对铜，即使取 $\\varepsilon_0$，$\\omega\\varepsilon_0=2\\pi\\times10^{8}\\times 8.854\\times10^{-12}\\approx 5.56\\times10^{-3}\\ \\mathrm{S/m}\\ll\\sigma$，铜显然为良导体。",
+        "text": "良导体判据 $\\sigma/\\omega\\varepsilon\\gg 1$。对铜，即使取 $\\varepsilon_0$，$\\omega\\varepsilon_0=2\\pi\\times10^{8}\\times 8.85\\times10^{-12}\\approx 5.56\\times10^{-3}\\ \\mathrm{S/m}\\ll\\sigma$，铜显然为良导体。",
         "latex": "\\frac{\\sigma}{\\omega\\varepsilon_0}\\approx\\frac{5.8\\times10^{7}}{5.56\\times10^{-3}}\\approx 1.04\\times10^{10}\\gg 1"
       },
       {
