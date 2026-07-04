@@ -7,12 +7,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Toaster } from "sonner";
 import { StrictMode } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
-import { DensityProvider } from "@/components/density-provider";
 import { Analytics } from '@vercel/analytics/next';
 import { getCapabilities } from "@/lib/capability";
 import { CapabilityHydrator } from "@/components/capability-hydrator";
 import { PostHogProvider } from "./posthog-provider";
-import { LayoutModeProvider } from "@/components/layout-mode-provider";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -34,28 +32,20 @@ export default async function RootLayout({
   const capabilities = await getCapabilities();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-density="compact" suppressHydrationWarning>
       <body className={`antialiased`}>
-        <script dangerouslySetInnerHTML={{
-          __html:
-            "(function(){try{var d=localStorage.getItem('density-mode');if(d!=='comfortable')document.documentElement.dataset.density='compact';var l=localStorage.getItem('layout-mode');if(l==='minimal')document.documentElement.dataset.layout='minimal';}catch(e){document.documentElement.dataset.density='compact';}})();",
-        }} />
         <StrictMode>
           <PostHogProvider>
             <ThemeProvider>
-              <DensityProvider>
-                <LayoutModeProvider>
-                  <NextIntlClientProvider>
-                    <CapabilityHydrator capabilities={capabilities}>
-                    <Navbar />
-                    <div data-layout-container className="min-h-[var(--page-min-h)] bg-primary-500">
-                      {children}
-                    </div>
-                      <Toaster />
-                    </CapabilityHydrator>
-                  </NextIntlClientProvider>
-                </LayoutModeProvider>
-              </DensityProvider>
+              <NextIntlClientProvider>
+                <CapabilityHydrator capabilities={capabilities}>
+                  <Navbar />
+                  <div data-layout-container className="min-h-[var(--page-min-h)] bg-white">
+                    {children}
+                  </div>
+                  <Toaster />
+                </CapabilityHydrator>
+              </NextIntlClientProvider>
             </ThemeProvider>
           </PostHogProvider>
         </StrictMode>

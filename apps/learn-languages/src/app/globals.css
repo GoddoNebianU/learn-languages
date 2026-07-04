@@ -15,10 +15,8 @@
  * 覆盖 --radius- → 圆角更锐利 (更"数据表"感)
  */
 [data-density="compact"] {
-  /* 间距基准 — 从 0.25rem 降至 0.1875rem (收紧 25%) */
   --spacing: 0.1875rem;
 
-  /* 字号 — 整体下移一档,必须同时覆盖 size 和 line-height 对 */
   --text-xs: 0.6875rem;
   --text-xs--line-height: calc(1 / 0.6875);
   --text-sm: 0.8125rem;
@@ -34,7 +32,6 @@
   --text-3xl: 1.5rem;
   --text-3xl--line-height: calc(1.5 / 1.5);
 
-  /* 圆角 — 下移一档,更紧凑 */
   --radius-xs: 0.0625rem;
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
@@ -221,7 +218,7 @@
 
 html {
   height: 100%;
-  background: var(--color-primary-500);
+  background: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -230,7 +227,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: var(--color-primary-500);
+  background: #ffffff;
   color: var(--foreground);
   font-family:
     var(--font-geist-sans),
@@ -298,35 +295,4 @@ samp {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--foreground-secondary);
-}
-
-/**
- * Minimal 布局模式 — 白底无卡片
- * 启用条件: <html data-layout="minimal">
- */
-[data-layout="minimal"] html,
-[data-layout="minimal"] body {
-  background: #ffffff;
-}
-
-[data-layout="minimal"] [data-layout-container] {
-  background: #ffffff;
-}
-
-[data-layout="minimal"] .navbar-bar {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-[data-layout="minimal"] .layout-outer-card {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-}
-
-[data-layout="minimal"] .layout-bg-primary {
-  background: #ffffff !important;
-  justify-content: flex-start !important;
-  padding-top: 1.5rem !important;
 }

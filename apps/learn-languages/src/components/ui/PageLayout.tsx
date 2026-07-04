@@ -3,7 +3,6 @@
  *
  * 使用 Design System 重写的页面布局组件
  */
-import { Card } from "@/design-system/card";
 import { Container } from "@/design-system/container";
 import { cn } from "@/utils/cn";
 
@@ -32,15 +31,13 @@ export function PageLayout({
     return (
       <div
         className={cn(
-          "layout-bg-primary flex min-h-[var(--page-min-h)] justify-center bg-primary-500 px-4 py-8",
+          "flex min-h-[var(--page-min-h)] justify-start bg-white px-4 py-6",
           alignClasses[align],
           className
         )}
       >
         <div className="w-full max-w-2xl compact:max-w-7xl">
-          <Card padding="lg" className="layout-outer-card p-6 md:p-8">
-            {children}
-          </Card>
+          {children}
         </div>
       </div>
     );
@@ -48,11 +45,11 @@ export function PageLayout({
 
   if (variant === "full-width") {
     return (
-      <div className={cn("layout-bg-primary min-h-[var(--page-min-h)] bg-primary-500 px-4 py-8", className)}>
+      <div className={cn("min-h-[var(--page-min-h)] bg-white px-4 py-6", className)}>
         <Container size="7xl">{children}</Container>
       </div>
     );
   }
 
-  return <div className={cn("layout-bg-primary min-h-[var(--page-min-h)] bg-primary-500", className)}>{children}</div>;
+  return <div className={cn("min-h-[var(--page-min-h)] bg-white", className)}>{children}</div>;
 }

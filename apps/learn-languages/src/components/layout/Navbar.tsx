@@ -55,7 +55,7 @@ export async function Navbar() {
   ];
 
   return (
-    <div className="navbar-bar flex h-16 w-full items-center justify-between bg-primary-500 px-4 text-white md:px-8">
+    <div className="flex h-16 w-full items-center justify-between bg-primary-500 px-4 text-white shadow-sm md:px-8">
       <Link href="/" className={`${navLinkClass} hidden! border-b md:block!`}>
         {t("title")}
       </Link>
