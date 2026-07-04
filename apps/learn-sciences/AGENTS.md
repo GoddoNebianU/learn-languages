@@ -17,3 +17,8 @@
 
 - 全宽页页头（返回链接 + 标题 + 右侧控件槽）统一用 `src/components/PageHeader.tsx`，样式在 `src/styles/page.css`；不得在各页重复实现 toolbar。
 - 渲染含 `$...$` 行内数学的纯文本用 `src/lib/text.ts` 的 `renderRichText`；需要符号点击弹窗的仍用 `DerivationSteps` 自带版本。
+
+## 4. Push 前必须本地 build 通过
+
+- **`git push` 之前必须运行 `pnpm build` 确认通过**（`tsc --noEmit && vite build` 两段都绿）。build 报错时不得 push。
+- 原因：仓库配置了 GitHub Actions 自动部署到 GitHub Pages（`.github/workflows/deploy.yml`），push 后 CI 会直接 `pnpm build` 并部署。本地 build 不过 = CI 也不过 = 线上拿不到新代码。
