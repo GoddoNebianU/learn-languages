@@ -226,6 +226,64 @@
   padding: var(--space-8);
   color: var(--text-muted);
 }
+
+/* ---------- 公式弹窗 ---------- */
+.formula-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  animation: formula-popup-fade 150ms ease-out;
+}
+.formula-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-overlay);
+  width: min(90vw, 520px);
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-lg);
+  animation: formula-popup-in 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.formula-popup__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.formula-popup__close:hover { background: var(--surface-hover); color: var(--text); }
+.formula-popup__title {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: var(--space-3);
+  padding-right: var(--space-5);
+}
+.formula-popup__math { overflow-x: auto; padding: var(--space-2) 0; }
+.formula-popup__math .katex-display { margin: 0; }
+.formula-popup__note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-normal);
+}
+@keyframes formula-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes formula-popup-in {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.96); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
 .examples-hint {
   margin-top: var(--space-6);
   font-size: var(--fs-xs);

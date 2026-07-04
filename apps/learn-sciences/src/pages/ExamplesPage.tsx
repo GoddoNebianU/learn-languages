@@ -7,7 +7,7 @@
  * ==========================================================================
  */
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { FIELDS_CATEGORIES, FIELDS_EXAMPLES, FIELDS_FORMULAS } from '../data/content';
 import type { Example, Formula } from '../data/types';
 import { renderDisplay } from '../lib/katex';
@@ -16,11 +16,8 @@ import { PageHeader } from '../components/PageHeader';
 import { useProgressStore } from '../store/useProgressStore';
 
 /** 公式 id → 所属分类 id（用于关联公式的跳转目标） */
-const FORMULA_CAT: Record<string, string> = Object.fromEntries(
-  FIELDS_FORMULAS.map((f: Formula) => [f.id, f.cat]),
-);
-const FORMULA_TITLE: Record<string, string> = Object.fromEntries(
-  FIELDS_FORMULAS.map((f: Formula) => [f.id, f.title]),
+const FORMULA_MAP: Record<string, Formula> = Object.fromEntries(
+  FIELDS_FORMULAS.map((f: Formula) => [f.id, f]),
 );
 
 export function ExamplesPage() {
@@ -100,9 +97,19 @@ export function ExamplesPage() {
 /** 单题卡片 */
 function ExampleCard({ ex }: { ex: Example }) {
   const [open, setOpen] = useState(false);
+  const [popupFormula, setPopupFormula] = useState<Formula | null>(null);
   const done = useProgressStore((s) => s.isExampleDone(ex.id));
   const setExampleDone = useProgressStore((s) => s.setExampleDone);
   const catName = FIELDS_CATEGORIES.find((c) => c.id === ex.cat)?.name ?? '';
+
+  useEffect(() => {
+    if (!popupFormula) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPopupFormula(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [popupFormula]);
 
   return (
     <article className="example" id={`ex-${ex.id}`} data-done={done}>
@@ -170,15 +177,19 @@ function ExampleCard({ ex }: { ex: Example }) {
             <div className="example__related">
               <span className="example__related-label">相关公式：</span>
               {ex.related.map((fid) => {
-                const cat = FORMULA_CAT[fid];
-                const title = FORMULA_TITLE[fid] ?? fid;
-                return cat ? (
-                  <Link key={fid} className="example__related-link" to={`/fields/${cat}`}>
-                    {title}
-                  </Link>
+                const f = FORMULA_MAP[fid];
+                return f ? (
+                  <button
+                    key={fid}
+                    type="button"
+                    className="example__related-link"
+                    onClick={() => setPopupFormula(f)}
+                  >
+                    {f.title}
+                  </button>
                 ) : (
                   <span key={fid} className="example__related-link is-dangling">
-                    {title}
+                    {fid}
                   </span>
                 );
               })}
@@ -186,6 +197,36 @@ function ExampleCard({ ex }: { ex: Example }) {
           )}
         </div>
       )}
+
+      {popupFormula &&
+        createPortal(
+          <>
+            <div
+              className="formula-popup-backdrop"
+              onClick={() => setPopupFormula(null)}
+              aria-hidden="true"
+            />
+            <div className="formula-popup" role="dialog" aria-modal="true">
+              <button
+                type="button"
+                className="formula-popup__close"
+                aria-label="关闭"
+                onClick={() => setPopupFormula(null)}
+              >
+                ✕
+              </button>
+              <h4 className="formula-popup__title">{popupFormula.title}</h4>
+              <div
+                className="formula-popup__math"
+                dangerouslySetInnerHTML={{ __html: renderDisplay(popupFormula.latex) }}
+              />
+              {popupFormula.note && (
+                <p className="formula-popup__note">{popupFormula.note}</p>
+              )}
+            </div>
+          </>,
+          document.body,
+        )}
     </article>
   );
 }
