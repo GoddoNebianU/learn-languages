@@ -178,9 +178,10 @@
 .example__step-math {
   margin: var(--space-1) 0 var(--space-2);
   padding: var(--space-1) 0;
-  overflow-x: auto;
+  overflow: hidden;
 }
-.example__step-math .katex-display { margin: 0; }
+.example__step-math .katex-display { margin: 0; overflow: hidden; }
+.example__step-math .katex { white-space: normal; }
 
 .example__answer {
   display: flex;
@@ -197,8 +198,9 @@
   font-weight: 700;
   color: var(--accent-strong);
 }
-.example__answer-math { overflow-x: auto; min-width: 0; }
-.example__answer-math .katex-display { margin: 0; }
+.example__answer-math { overflow: hidden; min-width: 0; }
+.example__answer-math .katex-display { margin: 0; overflow: hidden; }
+.example__answer-math .katex { white-space: normal; }
 
 .example__related {
   margin-top: var(--space-3);
@@ -271,8 +273,9 @@
   margin-bottom: var(--space-3);
   padding-right: var(--space-5);
 }
-.formula-popup__math { overflow-x: auto; padding: var(--space-2) 0; }
-.formula-popup__math .katex-display { margin: 0; }
+.formula-popup__math { overflow: hidden; padding: var(--space-2) 0; }
+.formula-popup__math .katex-display { margin: 0; overflow: hidden; }
+.formula-popup__math .katex { white-space: normal; }
 .formula-popup__note {
   margin-top: var(--space-3);
   font-size: var(--fs-sm);
