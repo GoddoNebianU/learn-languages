@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/design-system/button";
 import { Badge } from "@/design-system/badge";
+import { Input } from "@/design-system/input";
 import { VStack, HStack } from "@/design-system/stack";
 import { useTranslations } from "next-intl";
 import type {
@@ -245,13 +246,13 @@ export function ExerciseViewer({ content }: { content: unknown }) {
                 })}
               </VStack>
             ) : (
-              <input
+              <Input
+                variant="bordered"
                 type="text"
                 disabled={wasSubmitted}
                 value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
                 onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
                 placeholder={t("typeAnswer")}
-                className="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-primary-400 focus:outline-none focus:ring-1 focus:ring-primary-400 disabled:bg-gray-50"
               />
             )}
 

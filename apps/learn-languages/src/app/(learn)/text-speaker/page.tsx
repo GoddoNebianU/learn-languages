@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
 import { IconButton } from "@/design-system/icon-button";
 import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
@@ -177,8 +178,9 @@ export default function TextSpeakerPage() {
   return (
     <PageLayout className="items-start py-4">
       {/* 文本输入区域 */}
-      <div
-        className="rounded-lg border border-gray-200"
+      <Card
+        variant="bordered"
+        padding="none"
         style={{ fontFamily: "Times New Roman, serif" }}
       >
         {/* 文本输入框 */}
@@ -322,7 +324,7 @@ export default function TextSpeakerPage() {
             </Button>
           </div>
         </div>
-      </div>
+      </Card>
       {/* 保存列表 */}
       {showSaveList && (
         <div className="mt-4 overflow-hidden rounded-lg border border-gray-200">

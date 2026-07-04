@@ -105,7 +105,7 @@ export function FavoritesClient({ initialFavorites }: FavoritesClientProps) {
             <p className="text-sm text-gray-500">{t("loading")}</p>
           </VStack>
         ) : favorites.length === 0 ? (
-          <div className="py-12 text-center text-gray-400">
+          <div className="py-8 text-center text-gray-400">
             <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
               <Heart size={24} className="text-gray-400" />
             </div>

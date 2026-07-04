@@ -248,7 +248,7 @@ export default function TranslatorPage() {
         </div>
 
         <div className="flex w-full flex-col-reverse gap-2 md:w-1/2">
-          <div className="h-64 compact:h-auto compact:min-h-48 w-full rounded-lg bg-gray-100 p-2">
+          <div className="h-64 compact:h-auto compact:min-h-48 w-full rounded-lg border border-gray-200 p-2">
             <div className="h-2/3 compact:h-auto compact:min-h-32 w-full overflow-y-auto">
               {translationResult?.translatedText || ""}
             </div>

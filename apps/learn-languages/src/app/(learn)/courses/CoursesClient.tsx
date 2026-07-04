@@ -129,7 +129,7 @@ function CourseGrid({ courses }: { courses: CardCourse[] }) {
   const t = useTranslations("courses");
   if (courses.length === 0) {
     return (
-      <div className="py-12 text-center text-gray-400">
+      <div className="py-8 text-center text-gray-400">
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
           <BookOpen size={24} className="text-gray-400" />
         </div>

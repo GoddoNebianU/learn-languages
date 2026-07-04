@@ -12,6 +12,7 @@ import type { CardType } from "@/modules/card/card-action-dto";
 import type { TSharedItem } from "@/shared/dictionary-type";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
 import { IconButton } from "@/design-system/icon-button";
 import { Select } from "@/design-system/select";
 import { Skeleton } from "@/design-system/skeleton";
@@ -338,7 +339,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       </div>
 
       {readingSearchResult ? (
-        <div className="rounded-lg bg-white p-6 shadow-lg min-h-[calc(100vh-14rem)]">
+        <Card padding="md" className="min-h-[calc(100vh-14rem)]">
           <div className="mb-6 flex items-start justify-between">
             <div className="flex-1">
               <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
@@ -374,7 +375,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
               </div>
             ))}
           </div>
-        </div>
+        </Card>
       ) : (
         <div className="min-h-[calc(100vh-14rem)]" />
       )}

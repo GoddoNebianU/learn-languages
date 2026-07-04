@@ -9,6 +9,7 @@ import { actionCreateCard } from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 import type { CardType } from "@/modules/card/card-action-dto";
 import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Select } from "@/design-system/select";
 import { HStack, VStack } from "@/design-system/stack";
@@ -179,12 +180,12 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             <p className="text-gray-600">{t("searching")}</p>
           </VStack>
         ) : query && !searchResult ? (
-          <div className="rounded-lg bg-white/20 py-12 text-center">
+          <div className="py-12 text-center">
             <p className="text-xl text-gray-800">{t("noResults")}</p>
             <p className="mt-2 text-gray-600">{t("tryOtherWords")}</p>
           </div>
         ) : searchResult ? (
-          <div className="rounded-lg bg-white p-6 shadow-lg">
+          <Card padding="md">
             <div className="mb-6 flex items-start justify-between">
               <div className="flex-1">
                 <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
@@ -239,7 +240,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
                 {t("relookup")}
               </Button>
             </div>
-          </div>
+          </Card>
         ) : (
           <div className="py-12 text-center">
             <p className="mb-2 text-xl text-gray-800">{t("welcomeTitle")}</p>

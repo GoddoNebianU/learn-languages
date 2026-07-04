@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { PageLayout } from "@/components/ui/PageLayout";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { HStack } from "@/design-system/stack";
 import { Video, FileText, ChevronLeft, ChevronRight, RotateCcw, Pause, Play } from "lucide-react";
@@ -97,10 +98,7 @@ export default function SrtPlayerPage() {
 
   return (
     <PageLayout>
-      <div className="mb-8 text-center">
-        <h1 className="mb-2 text-4xl font-bold text-gray-800">{t("srtPlayer.name")}</h1>
-        <p className="text-lg text-gray-600">{t("srtPlayer.description")}</p>
-      </div>
+      <PageHeader title={t("srtPlayer.name")} subtitle={t("srtPlayer.description")} />
 
       <video ref={videoRef} width="85%" className="mx-auto" playsInline />
 

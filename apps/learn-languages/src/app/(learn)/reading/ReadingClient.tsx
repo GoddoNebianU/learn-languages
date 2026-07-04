@@ -241,13 +241,14 @@ export function ReadingClient() {
 
         {paragraphSlots.some((s) => s.status === "success") && !processing && (
           <div className="flex justify-end">
-            <button
+            <Button
+              variant="light"
+              size="sm"
               onClick={handleFlip}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
+              leftIcon={<ArrowUpDown size={16} />}
             >
-              <ArrowUpDown size={16} />
               {t("flip")}
-            </button>
+            </Button>
           </div>
         )}
 

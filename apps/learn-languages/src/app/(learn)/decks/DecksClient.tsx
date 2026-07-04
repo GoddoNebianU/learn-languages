@@ -133,19 +133,21 @@ const handleCreateDeckConfirm = async () => {
         <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
         <div className="mb-4 flex items-center gap-2">
-          <button
+          <Button
+            variant={tab === "my" ? "primary" : "light"}
+            size="sm"
             onClick={() => setTab("my")}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${tab === "my" ? "bg-primary-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
           >
             {t("title")} ({myDecks.length})
-          </button>
-          <button
+          </Button>
+          <Button
+            variant={tab === "course" ? "primary" : "light"}
+            size="sm"
             onClick={() => setTab("course")}
-            className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${tab === "course" ? "bg-primary-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+            leftIcon={<BookOpen size={14} />}
           >
-            <BookOpen size={14} />
             课程牌组 ({courseDecks.length})
-          </button>
+          </Button>
         </div>
 
         {tab === "my" && (
@@ -165,7 +167,7 @@ const handleCreateDeckConfirm = async () => {
             </VStack>
           ) : tab === "course" ? (
             courseDecks.length === 0 ? (
-              <div className="py-12 text-center text-sm text-gray-400">暂无课程牌组</div>
+              <div className="py-8 text-center text-sm text-gray-400">暂无课程牌组</div>
             ) : (
               <VStack gap={2} align="stretch">
                 {courseDecks.map((deck) => (
@@ -184,7 +186,7 @@ const handleCreateDeckConfirm = async () => {
               </VStack>
             )
           ) : myDecks.length === 0 ? (
-            <div className="py-12 text-center text-gray-400">
+            <div className="py-8 text-center text-gray-400">
               <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
                 <Layers size={24} className="text-gray-400" />
               </div>

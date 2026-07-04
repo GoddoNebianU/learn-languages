@@ -3,6 +3,7 @@
 import { Layers, Heart, Search, ArrowUpDown } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { Input } from "@/design-system/input";
+import { Card } from "@/design-system/card";
 import { Skeleton } from "@/design-system/skeleton";
 import { HStack } from "@/design-system/stack";
 import { useEffect, useState } from "react";
@@ -56,18 +57,13 @@ const PublicDeckCard = ({ deck, currentUserId, favoriteState, onUpdateFavorite }
   };
 
   return (
-    <div
-      className="group cursor-pointer overflow-hidden compact:overflow-visible rounded-lg border border-gray-200 bg-white p-3 transition-all hover:border-primary-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:border-2 sm:p-5"
-      role="button"
-      tabIndex={0}
+    <Card
+      variant="bordered"
+      padding="md"
+      clickable
+      className="group overflow-hidden compact:overflow-visible hover:border-primary-300 sm:border-2"
       onClick={() => {
         router.push(`/explore/${deck.id}`);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          router.push(`/explore/${deck.id}`);
-        }
       }}
     >
       <div className="mb-2 flex items-start justify-between sm:mb-3">
@@ -102,7 +98,7 @@ const PublicDeckCard = ({ deck, currentUserId, favoriteState, onUpdateFavorite }
         <Heart size={12} className="sm:h-3.5 sm:w-3.5" />
         <span>{favoriteCount}</span>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -205,7 +201,7 @@ export function ExploreClient({ initialPublicDecks }: ExploreClientProps) {
           <p className="text-sm text-gray-500">{t("loading")}</p>
         </div>
       ) : sortedDecks.length === 0 ? (
-        <div className="py-12 text-center text-gray-400">
+        <div className="py-8 text-center text-gray-400">
           <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
             <Layers size={24} className="text-gray-400" />
           </div>

@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore } from "./stores/dictionaryStore";
 import { PageLayout } from "@/components/ui/PageLayout";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
 import { HStack } from "@/design-system/stack";
 import { LanguageSelector } from "./LanguageSelector";
 import { ReadingMode } from "./ReadingMode";
@@ -65,10 +67,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
 
   return (
     <PageLayout>
-      <div className="mb-8 text-center">
-        <h1 className="mb-4 text-4xl font-bold text-gray-800 md:text-5xl">{t("title")}</h1>
-        <p className="text-lg text-gray-700">{t("description")}</p>
-      </div>
+      <PageHeader title={t("title")} subtitle={t("description")} />
 
       {/* Mode Toggle */}
       <div className="mb-6 flex justify-center">
@@ -91,7 +90,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
       </div>
 
       {/* Shared Language Settings */}
-      <div className="mb-4 rounded-lg bg-white/20 p-4">
+      <Card variant="bordered" padding="md" className="mb-4">
         <div className="mb-3">
           <span className="font-semibold text-gray-800">{t("languageSettings")}</span>
         </div>
@@ -111,7 +110,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
             onChange={setDefinitionLang}
           />
         </div>
-      </div>
+      </Card>
 
       {isReadingMode ? (
         <ReadingMode {...modeProps} />

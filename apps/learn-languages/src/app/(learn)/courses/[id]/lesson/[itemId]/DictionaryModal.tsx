@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X, Loader2, BookOpen } from "lucide-react";
+import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { useTranslations } from "next-intl";
 
@@ -54,9 +55,9 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
             <BookOpen size={16} className="text-primary-500" />
             <span className="text-lg font-bold text-gray-900">{word}</span>
           </div>
-          <button onClick={onClose} className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
+          <IconButton onClick={onClose} aria-label="Close">
             <X size={18} />
-          </button>
+          </IconButton>
         </div>
 
         <div className="px-5 py-4">

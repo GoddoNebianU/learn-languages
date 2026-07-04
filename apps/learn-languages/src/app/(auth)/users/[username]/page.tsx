@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { Button } from "@/design-system/button";
+import { Card } from "@/design-system/card";
 import { LinkButton } from "@/design-system/link-button";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
 import { actionGetUserProfileByUsername } from "@/modules/auth/auth-action";
@@ -67,7 +68,7 @@ export default async function UserPage({ params }: UserPageProps) {
 
   return (
     <PageLayout>
-      <div className="mb-6 rounded-lg bg-white p-6 shadow-md">
+      <Card variant="bordered" padding="md" className="mb-6">
         <div className="mb-4 flex items-center justify-between">
           <div></div>
           <div className="flex items-center gap-3">
@@ -128,9 +129,9 @@ export default async function UserPage({ params }: UserPageProps) {
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
-      <div className="mb-6 rounded-lg bg-white p-6 shadow-md">
+      <Card variant="bordered" padding="md" className="mb-6">
         <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("accountInfo")}</h2>
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -156,9 +157,9 @@ export default async function UserPage({ params }: UserPageProps) {
             </dd>
           </div>
         </dl>
-      </div>
+      </Card>
 
-      <div className="rounded-lg bg-white p-6 shadow-md">
+      <Card variant="bordered" padding="md">
         <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("decks.title")}</h2>
         {decks.length === 0 ? (
           <p className="py-8 text-center text-gray-500">{t("decks.noDecks")}</p>
@@ -195,7 +196,7 @@ export default async function UserPage({ params }: UserPageProps) {
             </Table>
           </div>
         )}
-      </div>
+      </Card>
     </PageLayout>
   );
 }
