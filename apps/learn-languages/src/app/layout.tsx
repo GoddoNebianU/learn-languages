@@ -21,6 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Learn Languages",
   description: "A Website to Learn Languages",
+  manifest: "/manifest.json",
 };
 
 export default async function RootLayout({
