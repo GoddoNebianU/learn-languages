@@ -28,18 +28,17 @@ export function PageLayout({
   variant = "centered-card",
   align = "center",
 }: PageLayoutProps) {
-  // 居中卡片布局
   if (variant === "centered-card") {
     return (
       <div
         className={cn(
-          "flex min-h-[var(--page-min-h)] justify-center bg-primary-500 px-4 py-8",
+          "layout-bg-primary flex min-h-[var(--page-min-h)] justify-center bg-primary-500 px-4 py-8",
           alignClasses[align],
           className
         )}
       >
         <div className="w-full max-w-2xl compact:max-w-7xl">
-          <Card padding="lg" className="p-6 md:p-8">
+          <Card padding="lg" className="layout-outer-card p-6 md:p-8">
             {children}
           </Card>
         </div>
@@ -47,14 +46,13 @@ export function PageLayout({
     );
   }
 
-  // 全宽布局
   if (variant === "full-width") {
     return (
-      <div className={cn("min-h-[var(--page-min-h)] bg-primary-500 px-4 py-8", className)}>
+      <div className={cn("layout-bg-primary min-h-[var(--page-min-h)] bg-primary-500 px-4 py-8", className)}>
         <Container size="7xl">{children}</Container>
       </div>
     );
   }
 
-  return <div className={cn("min-h-[var(--page-min-h)] bg-primary-500", className)}>{children}</div>;
+  return <div className={cn("layout-bg-primary min-h-[var(--page-min-h)] bg-primary-500", className)}>{children}</div>;
 }

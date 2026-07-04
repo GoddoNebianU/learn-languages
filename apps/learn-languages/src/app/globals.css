@@ -299,3 +299,32 @@ samp {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--foreground-secondary);
 }
+
+/**
+ * Minimal 布局模式 — 白底无卡片
+ * 启用条件: <html data-layout="minimal">
+ */
+[data-layout="minimal"] html,
+[data-layout="minimal"] body {
+  background: #ffffff;
+}
+
+[data-layout="minimal"] [data-layout-container] {
+  background: #ffffff;
+}
+
+[data-layout="minimal"] .navbar-bar {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+[data-layout="minimal"] .layout-outer-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+[data-layout="minimal"] .layout-bg-primary {
+  background: #ffffff !important;
+}
