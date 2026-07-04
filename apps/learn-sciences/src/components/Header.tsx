@@ -36,38 +36,42 @@ export function Header() {
         <div className="header__logo">电</div>
         <div className="header__title">
           电子技术基础
-          <small>数电 + 模电 · 考纲</small>
+          <small>考纲手册</small>
         </div>
       </div>
 
       <div className="header__tools">
-        {HEADER_ENTRIES.map((e) => (
-          <Link
-            key={e.segment}
-            to={e.to}
-            title={e.title}
-            className={`header__entry ${seg === e.segment ? 'is-active' : ''}`}
+        <nav className="header__nav">
+          {HEADER_ENTRIES.map((e) => (
+            <Link
+              key={e.segment}
+              to={e.to}
+              title={e.title}
+              className={`header__entry ${seg === e.segment ? 'is-active' : ''}`}
+            >
+              <span className="header__entry-icon" aria-hidden="true">
+                {e.icon}
+              </span>
+              <span className="header__entry-text">{e.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="header__actions">
+          {!hideChrome && <SearchBox />}
+
+          <button
+            type="button"
+            className="icon-btn"
+            title="复习统计"
+            aria-label="打开复习统计面板"
+            onClick={() => setStatsOpen(true)}
           >
-            <span className="header__entry-icon" aria-hidden="true">
-              {e.icon}
-            </span>
-            <span className="header__entry-text">{e.label}</span>
-          </Link>
-        ))}
+            ▥
+          </button>
 
-        {!hideChrome && <SearchBox />}
-
-        <button
-          type="button"
-          className="icon-btn"
-          title="复习统计"
-          aria-label="打开复习统计面板"
-          onClick={() => setStatsOpen(true)}
-        >
-          ▥
-        </button>
-
-        <ThemeToggle />
+          <ThemeToggle />
+        </div>
       </div>
 
       <StatsPanel open={statsOpen} onClose={() => setStatsOpen(false)} />
