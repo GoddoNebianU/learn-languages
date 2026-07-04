@@ -41,7 +41,12 @@ function calcImportance(topics: TopicRef[]): { importance: 1|2|3|4|5; importance
 }
 
 /** 大纲原始数据形态（来自 content/syllabus.json，不含计算字段） */
-interface RawChapter extends Omit<Chapter, 'importance' | 'importanceReason'> {}
+interface RawChapter extends Omit<Chapter, 'importance' | 'importanceReason'> {
+  /** 可选手动指定重要度（topics 为空时使用，如不关联题库的科目） */
+  importance?: 1 | 2 | 3 | 4 | 5;
+  /** 可选手动指定重要度说明 */
+  importanceReason?: string;
+}
 interface RawSubject {
   id: string;
   name: string;
@@ -54,7 +59,16 @@ const RAW: RawSubject[] = rawSyllabus as unknown as RawSubject[];
 
 export const SYLLABUS: Subject[] = RAW.map((s) => ({
   ...s,
-  chapters: s.chapters.map((c: RawChapter) => ({ ...c, ...calcImportance(c.topics) })),
+  chapters: s.chapters.map((c: RawChapter) => {
+    if (c.importance !== undefined) {
+      return {
+        ...c,
+        importance: c.importance,
+        importanceReason: c.importanceReason ?? '',
+      };
+    }
+    return { ...c, ...calcImportance(c.topics) };
+  }),
 }));
 
 export const TOTAL_CHAPTERS = SYLLABUS.reduce((n, s) => n + s.chapters.length, 0);
