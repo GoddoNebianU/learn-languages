@@ -327,4 +327,6 @@ samp {
 
 [data-layout="minimal"] .layout-bg-primary {
   background: #ffffff !important;
+  justify-content: flex-start !important;
+  padding-top: 1.5rem !important;
 }
