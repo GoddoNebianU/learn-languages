@@ -1,0 +1,127 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Star } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { VStack, HStack } from "@/design-system/stack";
+import { Card } from "@/design-system/card";
+import { Button } from "@/design-system/button";
+import { Textarea } from "@/design-system/textarea";
+import { actionGetCourseRating, actionSubmitRating } from "@/modules/course/course-community-action";
+
+interface RatingData {
+  id: number;
+  rating: number;
+  review: string | null;
+  createdAt: Date;
+  user: { username: string | null; displayUsername: string | null };
+}
+
+interface RatingSectionProps {
+  courseId: number;
+}
+
+export function RatingSection({ courseId }: RatingSectionProps) {
+  const [data, setData] = useState<{ average: number; count: number; ratings: RatingData[] } | null>(null);
+  const [myRating, setMyRating] = useState(0);
+  const [myReview, setMyReview] = useState("");
+  const [hover, setHover] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    actionGetCourseRating(courseId).then((res) => {
+      if (res.success && res.data) setData(res.data as typeof data);
+    });
+  }, [courseId]);
+
+  const handleSubmit = async () => {
+    if (myRating === 0) return;
+    setSubmitting(true);
+    const res = await actionSubmitRating({ courseId, rating: myRating, review: myReview.trim() || undefined });
+    if (res.success) {
+      toast.success("评价已提交");
+      setMyRating(0);
+      setMyReview("");
+      actionGetCourseRating(courseId).then((res) => {
+        if (res.success && res.data) setData(res.data as typeof data);
+      });
+    }
+    setSubmitting(false);
+  };
+
+  return (
+    <VStack gap={4} align="stretch">
+      {data && data.count > 0 && (
+        <HStack gap={3} align="center">
+          <span className="text-3xl font-bold text-gray-900">{data.average}</span>
+          <VStack gap={0}>
+            <HStack gap={0}>
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star
+                  key={s}
+                  size={16}
+                  className={s <= Math.round(data.average) ? "fill-amber-400 text-amber-400" : "text-gray-300"}
+                />
+              ))}
+            </HStack>
+            <span className="text-xs text-gray-500">{data.count} 条评价</span>
+          </VStack>
+        </HStack>
+      )}
+
+      <Card variant="bordered" padding="md">
+        <VStack gap={3} align="stretch">
+          <span className="text-sm font-semibold text-gray-700">给这个课程评分</span>
+          <HStack gap={1}>
+            {[1, 2, 3, 4, 5].map((s) => (
+              <button key={s} type="button" onMouseEnter={() => setHover(s)} onMouseLeave={() => setHover(0)} onClick={() => setMyRating(s)}>
+                <Star
+                  size={24}
+                  className={(hover || myRating) >= s ? "fill-amber-400 text-amber-400 transition-colors" : "text-gray-300 transition-colors hover:text-amber-300"}
+                />
+              </button>
+            ))}
+          </HStack>
+          {myRating > 0 && (
+            <>
+              <Textarea
+                variant="bordered"
+                value={myReview}
+                onChange={(e) => setMyReview(e.target.value)}
+                placeholder="写写你的感受（可选）"
+                rows={3}
+              />
+              <Button variant="primary" size="sm" loading={submitting} onClick={handleSubmit}>
+                提交评价
+              </Button>
+            </>
+          )}
+        </VStack>
+      </Card>
+
+      {data && data.ratings.length > 0 && (
+        <VStack gap={2} align="stretch">
+          {data.ratings.filter((r) => r.review).map((r) => (
+            <Card key={r.id} variant="bordered" padding="sm">
+              <VStack gap={1} align="stretch">
+                <HStack gap={2} align="center">
+                  <HStack gap={0}>
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star key={s} size={12} className={s <= r.rating ? "fill-amber-400 text-amber-400" : "text-gray-300"} />
+                    ))}
+                  </HStack>
+                  <span className="text-xs font-medium text-gray-600">
+                    {r.user.displayUsername || r.user.username || "Anonymous"}
+                  </span>
+                  <span className="text-xs text-gray-400">{new Date(r.createdAt).toLocaleDateString()}</span>
+                </HStack>
+                <p className="text-sm text-gray-700">{r.review}</p>
+              </VStack>
+            </Card>
+          ))}
+        </VStack>
+      )}
+    </VStack>
+  );
+}

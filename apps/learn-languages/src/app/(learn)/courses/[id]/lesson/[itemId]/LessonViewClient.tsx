@@ -19,6 +19,7 @@ import { DictionaryModal } from "./DictionaryModal";
 import { useTranslations } from "next-intl";
 import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
 import { generateExercises } from "@/lib/exercise-generator";
+import { CommentSection } from "../../CommentSection";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -361,6 +362,10 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
             {t("markComplete")}
           </Button>
         )}
+      </div>
+
+      <div className="border-t border-gray-200 pt-6 mt-4">
+        <CommentSection courseId={lesson.chapterId} chapterItemId={lesson.id} />
       </div>
     </VStack>
 

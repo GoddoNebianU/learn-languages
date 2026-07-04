@@ -21,6 +21,8 @@ import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { Progress } from "@/design-system/progress";
+import { RatingSection } from "./RatingSection";
+import { CommentSection } from "./CommentSection";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { useTranslations } from "next-intl";
 import {
@@ -234,6 +236,16 @@ export function CourseDetailClient({
           <Users size={12} />
           <span>{t("courseId", { id: course.id })}</span>
         </HStack>
+
+        <div className="border-t border-gray-200 pt-6">
+          <h2 className="mb-4 text-lg font-bold text-gray-900">课程评价</h2>
+          <RatingSection courseId={course.id} />
+        </div>
+
+        <div className="border-t border-gray-200 pt-6">
+          <h2 className="mb-4 text-lg font-bold text-gray-900">课程讨论</h2>
+          <CommentSection courseId={course.id} />
+        </div>
       </VStack>
     </PageLayout>
   );
