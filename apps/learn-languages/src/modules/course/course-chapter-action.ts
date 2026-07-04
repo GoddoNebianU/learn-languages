@@ -122,6 +122,18 @@ export async function actionGetChaptersByCourseId(
 ): Promise<ActionOutputGetChaptersByCourseId> {
   try {
     const validatedInput = validateActionInputGetChaptersByCourseId(input);
+
+    const course = await prisma.course.findUnique({
+      where: { id: validatedInput.courseId },
+      select: { userId: true, visibility: true },
+    });
+    if (!course) return { success: false, message: "Course not found" };
+
+    const userId = await getCurrentUserId();
+    if (course.visibility !== "PUBLIC" && course.userId !== userId) {
+      return { success: false, message: "Forbidden" };
+    }
+
     const result = await serviceGetChaptersByCourseId({ courseId: validatedInput.courseId });
 
     if (!result.success || !result.data) {
@@ -215,6 +227,18 @@ export async function actionGetChapterItems(
 ): Promise<ActionOutputGetChapterItems> {
   try {
     const validatedInput = validateActionInputGetChapterItems(input);
+
+    const chapter = await prisma.chapter.findUnique({
+      where: { id: validatedInput.chapterId },
+      include: { course: { select: { userId: true, visibility: true } } },
+    });
+    if (!chapter) return { success: false, message: "Chapter not found" };
+
+    const userId = await getCurrentUserId();
+    if (chapter.course.visibility !== "PUBLIC" && chapter.course.userId !== userId) {
+      return { success: false, message: "Forbidden" };
+    }
+
     const summary = typeof (input as { summary?: boolean }).summary === "boolean"
       ? (input as { summary: boolean }).summary : false;
     const result = await serviceGetChapterItems({ chapterId: validatedInput.chapterId, summary });

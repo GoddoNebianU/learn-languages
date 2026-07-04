@@ -15,6 +15,7 @@ import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 
 const log = createLogger("forgot-password-action");
 
+// @public
 export async function actionRequestPasswordReset(
   input: unknown
 ): Promise<ActionOutputForgotPassword> {

@@ -34,10 +34,13 @@ function safeCompare(a: string, b: string): boolean {
 // --- H2: in-memory login rate limiter (per IP, max 5 attempts / 15 min) ---
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
 const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const WINDOW_MS = 15 * 60 * 1000;
 
 function checkRateLimit(key: string): boolean {
   const now = Date.now();
+  if (loginAttempts.size > 500) {
+    for (const [k, v] of loginAttempts) if (now > v.resetAt) loginAttempts.delete(k);
+  }
   const entry = loginAttempts.get(key);
   if (!entry || now > entry.resetAt) {
     loginAttempts.set(key, { count: 1, resetAt: now + WINDOW_MS });

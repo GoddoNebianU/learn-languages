@@ -7,6 +7,7 @@ import { repoCreateActivity } from "./activity-repository";
 
 const log = createLogger("activity-service");
 
+// @public
 export interface LogActivityParams {
   userId: string | null;
   action: string;
@@ -38,6 +39,7 @@ function resolveIp(forwardedFor: string | null, realIp: string | null): string |
  * ALWAYS resolves successfully: any internal error is logged and swallowed so
  * that audit logging can never break the operation it is observing.
  */
+// @public
 export async function logActivity(params: LogActivityParams): Promise<void> {
   let headerIp: string | null = null;
   let headerUserAgent: string | null = null;

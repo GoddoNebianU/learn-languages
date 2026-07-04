@@ -21,6 +21,7 @@ import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 
 const log = createLogger("follow-action");
 
+// @public
 export async function actionToggleFollow(input: unknown) {
   const userId = await getCurrentUserId();
   if (!userId) {
@@ -47,6 +48,7 @@ export async function actionToggleFollow(input: unknown) {
   }
 }
 
+// @public
 export async function actionGetFollowStatus(input: unknown) {
   const userId = await getCurrentUserId();
 
@@ -64,6 +66,7 @@ export async function actionGetFollowStatus(input: unknown) {
   }
 }
 
+// @public
 export async function actionGetFollowers(input: unknown) {
   try {
     const dto = validate(input, schemaActionInputGetFollowers);
@@ -80,6 +83,7 @@ export async function actionGetFollowers(input: unknown) {
   }
 }
 
+// @public
 export async function actionGetFollowing(input: unknown) {
   try {
     const dto = validate(input, schemaActionInputGetFollowing);

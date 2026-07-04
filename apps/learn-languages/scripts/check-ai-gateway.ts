@@ -28,7 +28,7 @@ type Finding = { file: string; reason: string };
 const findings: Finding[] = [];
 
 for (const filePath of files) {
-  if (!filePath.includes("-action.ts") && !filePath.includes("providers/tts.ts")) continue;
+  if (!filePath.includes("-action.ts") && !filePath.includes("ai/tts.ts")) continue;
 
   const src = fs.readFileSync(filePath, "utf8");
   const importsAI = AI_IMPORT_PATTERNS.some((p) => src.includes(p));

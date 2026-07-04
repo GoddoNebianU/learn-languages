@@ -7,6 +7,7 @@ const AI_ACTIONS = [
   "tts.synthesize",
   "translator.gen_ipa",
   "translator.gen_language",
+  "reading.translate",
 ] as const;
 
 export async function checkRateLimit(userId: string): Promise<{ allowed: boolean; used: number; limit: number }> {

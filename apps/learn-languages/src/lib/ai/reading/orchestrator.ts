@@ -228,6 +228,7 @@ async function tokenizeAndAlignAll(
   return results;
 }
 
+// @public
 export async function executeReadingTranslation(
   sourceText: string,
   targetLanguage: string,

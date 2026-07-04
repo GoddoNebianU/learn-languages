@@ -34,8 +34,7 @@ const findings: Finding[] = [];
 
 for (const filePath of files) {
   const src = fs.readFileSync(filePath, "utf8");
-  if (!src.includes('"use server"')) continue;
-  if (src.startsWith(PUBLIC_MARKER) || src.includes("\n" + PUBLIC_MARKER)) continue;
+  if (!src.startsWith('"use server"') && !src.startsWith("'use server'")) continue;
 
   const lines = src.split("\n");
   const fnRegex = /export\s+(?:async\s+)?(?:function|const)\s+(\w+)/g;

@@ -159,6 +159,7 @@ export async function actionDeleteCard(input: unknown) {
   }
 }
 
+// @public
 export async function actionGetCardsByDeckId(input: unknown) {
   try {
     const validated = validateActionInputGetCardsByDeckId(input);
