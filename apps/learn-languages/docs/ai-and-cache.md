@@ -76,7 +76,7 @@ reading/
 - **阶段 1**: `translateAndSplit()` — 翻译源文本并按句子拆分为一一对应的句子对 (1 LLM)
 - **阶段 2**: `tokenizeAndAlignOne()` × N — 每个句子对分词+逐词对齐 (N 次 LLM,Promise.all 并行)
 - **调用者**: `reading-service.ts` 调 `executeReadingTranslation`
-- **不缓存**: reading 结果结构复杂、上下文相关,目前**不走 ai_cache**
+- **已缓存**: reading 现在通过 callAI 网关缓存（round 2 审计修复）
 
 ## AI 缓存 (核心机制)
 
@@ -97,7 +97,7 @@ model AiCache {
 
 > schema 详见 [data-model.md](./data-model.md)。
 
-### 5 个缓存操作
+### 6 个缓存操作
 
 | operation | 调用者 (action) | cacheParams | forceRefresh 参数名 |
 |-----------|-----------------|-------------|---------------------|
@@ -259,7 +259,7 @@ export function useAudioPlayer() {
 
 ## 共享依赖
 
-> LLM/TTS/SMTP 等外部 API 对接代码统一收口在 `src/lib/providers/`,管道通过 `getAnswer()` / `synthesizeTts()` 调用。`ai/` 仅保留管道编排逻辑。
+> AI 相关代码统一在 `src/lib/ai/`（gateway、llm、tts、orchestrators）。SMTP 在 `src/lib/providers/smtp.ts`。
 
 | 文件 | 导出 | 用途 |
 |------|------|------|

@@ -20,9 +20,9 @@ src/
 ├── modules/          # 业务逻辑 (action-service-repository)
 ├── design-system/    # CVA 基础组件 (20 文件, 平铺)
 ├── components/       # 业务组件 (layout/follow/ui + providers)
-├── lib/              # 集成层 (env/db/auth/capability/api-auth/providers/ai/email/logger/browser/theme)
+├── lib/              # 集成层 (env/db/auth/capability/api-auth/ai/email/logger/browser/theme)
 │   ├── api-auth.ts   # REST API 认证: Bearer token → userId
-│   ├── providers/    # 外部 API 对接统一层 (llm/tts/smtp)
+│   ├── providers/    # SMTP 发送 (仅 smtp.ts)
 │   └── ai/     # AI 管道 (gateway/llm/tts/orchestrators)
 ├── shared/           # card-type, dictionary-type, translator-type, languages, theme-presets
 ├── utils/            # cn, validate, json, string
@@ -84,7 +84,7 @@ AI 驱动模块 (dictionary, translator, reading) 跳过 repository 层——它
 | dictionary | 3 | 不完整 | 无 service/repo — AI 管道直接调,结果走 ai-cache |
 | translator | 4 | 不完整 | 无 repo — AI 管道,genIPA/genLanguage 有 try/catch |
 | reading | 4 | 不完整 | 无 repo — AI 管道 (翻译拆句+分词对齐) |
-| ai-cache | 1 | N/A | 单文件 service,无 action/dto。被 5 个 AI operation 调用 |
+| ai-cache | 1 | N/A | 单文件 service,无 action/dto。被 6 个 AI operation 调用 (含 reading) |
 | api-key | 标准 | 完整 | SHA-256 hash 存储,REST API 凭据 |
 | shared | 1 | N/A | `getCurrentUserId` (action-utils.ts) |
 | admin | 2 | service+repository only | action 在 `app/admin/` 页面内直接调 service |
