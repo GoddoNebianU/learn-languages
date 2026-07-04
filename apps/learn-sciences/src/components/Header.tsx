@@ -6,7 +6,7 @@
  * ========================================================================== */
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { HEADER_ENTRIES, FULL_WIDTH_SEGMENTS } from '../data/app-pages';
+import { FULL_WIDTH_SEGMENTS } from '../data/app-pages';
 import { useSyllabusStore } from '../store/useSyllabusStore';
 import { SearchBox } from './SearchBox';
 import { ThemeToggle } from './ThemeToggle';
@@ -32,46 +32,28 @@ export function Header() {
         </button>
       )}
 
-      <div className="header__brand">
+      <Link to="/" className="header__brand">
         <div className="header__logo">电</div>
         <div className="header__title">
           电子技术基础
           <small>考纲手册</small>
         </div>
-      </div>
+      </Link>
 
       <div className="header__tools">
-        <nav className="header__nav">
-          {HEADER_ENTRIES.map((e) => (
-            <Link
-              key={e.segment}
-              to={e.to}
-              title={e.title}
-              className={`header__entry ${seg === e.segment ? 'is-active' : ''}`}
-            >
-              <span className="header__entry-icon" aria-hidden="true">
-                {e.icon}
-              </span>
-              <span className="header__entry-text">{e.label}</span>
-            </Link>
-          ))}
-        </nav>
+        {!hideChrome && <SearchBox />}
 
-        <div className="header__actions">
-          {!hideChrome && <SearchBox />}
+        <button
+          type="button"
+          className="icon-btn"
+          title="复习统计"
+          aria-label="打开复习统计面板"
+          onClick={() => setStatsOpen(true)}
+        >
+          ▥
+        </button>
 
-          <button
-            type="button"
-            className="icon-btn"
-            title="复习统计"
-            aria-label="打开复习统计面板"
-            onClick={() => setStatsOpen(true)}
-          >
-            ▥
-          </button>
-
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
       </div>
 
       <StatsPanel open={statsOpen} onClose={() => setStatsOpen(false)} />

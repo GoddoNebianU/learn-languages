@@ -7,18 +7,14 @@
  * ========================================================================== */
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ALL_ROUTES } from './data/app-pages';
-import { DEFAULT_ROUTE } from './data/syllabus';
-
-const defaultHref = `/${DEFAULT_ROUTE.subjectId}/${DEFAULT_ROUTE.chapterId}`;
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to={defaultHref} replace />} />
       {ALL_ROUTES.map((r) => (
         <Route key={r.path} path={r.path} element={r.element} />
       ))}
-      <Route path="*" element={<Navigate to={defaultHref} replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -23,8 +23,8 @@ interface PageHeaderProps {
 export function PageHeader({
   title,
   subtitle,
-  backTo = '/shudian/01',
-  backLabel = '← 考纲',
+  backTo = '/',
+  backLabel = '← 主页',
   sticky = false,
   children,
 }: PageHeaderProps) {

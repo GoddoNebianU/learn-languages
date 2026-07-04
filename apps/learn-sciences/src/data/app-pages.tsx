@@ -12,6 +12,7 @@ import { FormulaPage } from '../pages/FormulaPage';
 import { MemorizePage } from '../pages/MemorizePage';
 import { ExamplesPage } from '../pages/ExamplesPage';
 import { OutlinePage } from '../pages/OutlinePage';
+import { HomePage } from '../pages/HomePage';
 import { FORMULA_VIEWS } from './formula-registry';
 
 export type PageLayout = 'full' | 'sidebar';
@@ -41,6 +42,13 @@ export interface AppPage {
 }
 
 export const APP_PAGES: AppPage[] = [
+  // 主页（全宽，入口枢纽）
+  {
+    id: 'home',
+    segment: '',
+    layout: 'full',
+    routes: [{ path: '/', element: <HomePage /> }],
+  },
   // 三个公式手册视图（由 FORMULA_VIEWS 派生）
   ...FORMULA_VIEWS.map((v) => ({
     id: v.id,
@@ -50,13 +58,6 @@ export const APP_PAGES: AppPage[] = [
       { path: `/${v.routeName}`, element: <FormulaPage routeName={v.routeName} /> },
       { path: `/${v.routeName}/:catId`, element: <FormulaPage routeName={v.routeName} /> },
     ],
-    header: {
-      segment: v.routeName,
-      icon: '📐',
-      label: v.entryLabel,
-      title: v.entryTitle,
-      to: `/${v.routeName}`,
-    },
   })),
   // 公式背记（闪卡）
   {
@@ -64,7 +65,6 @@ export const APP_PAGES: AppPage[] = [
     segment: 'memorize',
     layout: 'full',
     routes: [{ path: '/memorize', element: <MemorizePage /> }],
-    header: { segment: 'memorize', icon: '🧠', label: '背诵', title: '公式背记 · 闪卡训练', to: '/memorize' },
   },
   // 电磁场例题
   {
@@ -72,7 +72,6 @@ export const APP_PAGES: AppPage[] = [
     segment: 'examples',
     layout: 'full',
     routes: [{ path: '/examples', element: <ExamplesPage /> }],
-    header: { segment: 'examples', icon: '📝', label: '例题', title: '电磁场例题 · 期末考点全覆盖', to: '/examples' },
   },
   // 大纲页（侧栏布局，兜底动态路由，须在静态路由之后）
   {
