@@ -91,6 +91,28 @@
 }
 .example__cat { color: var(--text-muted); }
 
+.example__done {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast),
+              border-color var(--transition-fast);
+}
+.example__done:hover { border-color: var(--accent); color: var(--accent-text); }
+.example__done[data-done='true'] {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.example[data-done='true'] { border-left: 3px solid var(--accent); }
+
 .example__title {
   font-size: var(--fs-sm);
   font-weight: 700;

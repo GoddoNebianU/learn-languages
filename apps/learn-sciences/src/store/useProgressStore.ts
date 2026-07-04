@@ -12,6 +12,7 @@ import { create } from 'zustand';
 import { SYLLABUS, TOTAL_CHAPTERS } from '../data/syllabus';
 
 const STORAGE_KEY = 'ezt-reviewed';
+const STORAGE_KEY_EXAMPLES = 'ezt-examples-done';
 
 /** 进度 map：`${subjectId}/${chapterId}` → 时间戳(reviewedAt) */
 type ProgressMap = Record<string, number>;
@@ -28,6 +29,23 @@ function readMap(): ProgressMap {
 function writeMap(map: ProgressMap): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    /* 静默降级 */
+  }
+}
+
+function readExampleMap(): ProgressMap {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_EXAMPLES);
+    return raw ? (JSON.parse(raw) as ProgressMap) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeExampleMap(map: ProgressMap): void {
+  try {
+    localStorage.setItem(STORAGE_KEY_EXAMPLES, JSON.stringify(map));
   } catch {
     /* 静默降级 */
   }
@@ -74,13 +92,23 @@ interface ProgressState {
   perSubject: () => SubjectStat[];
   /** 最近复习记录（按时间倒序，默认 8 条） */
   recent: (n?: number) => RecentReview[];
+
+  /** 例题完成标记 map：exId → 时间戳 */
+  exampleMap: ProgressMap;
+  /** 某例题是否已完成 */
+  isExampleDone: (exId: string) => boolean;
+  /** 设置例题完成状态 */
+  setExampleDone: (exId: string, done: boolean) => void;
+  /** 已完成例题数 */
+  countExamplesDone: () => number;
 }
 
 export const useProgressStore = create<ProgressState>((set, get) => ({
   map: {},
+  exampleMap: {},
 
   init: () => {
-    set({ map: readMap() });
+    set({ map: readMap(), exampleMap: readExampleMap() });
   },
 
   isReviewed: (subjectId, chapterId) =>
@@ -136,4 +164,19 @@ export const useProgressStore = create<ProgressState>((set, get) => ({
       })
       .sort((a, b) => b.at - a.at)
       .slice(0, n),
+
+  isExampleDone: (exId) => Boolean(get().exampleMap[exId]),
+
+  setExampleDone: (exId, done) => {
+    const exampleMap = { ...get().exampleMap };
+    if (done) {
+      exampleMap[exId] = Date.now();
+    } else {
+      delete exampleMap[exId];
+    }
+    writeExampleMap(exampleMap);
+    set({ exampleMap });
+  },
+
+  countExamplesDone: () => Object.keys(get().exampleMap).length,
 }));

@@ -13,6 +13,7 @@ import type { Example, Formula } from '../data/types';
 import { renderDisplay } from '../lib/katex';
 import { renderRichText } from '../lib/text';
 import { PageHeader } from '../components/PageHeader';
+import { useProgressStore } from '../store/useProgressStore';
 
 /** 公式 id → 所属分类 id（用于关联公式的跳转目标） */
 const FORMULA_CAT: Record<string, string> = Object.fromEntries(
@@ -23,7 +24,8 @@ const FORMULA_TITLE: Record<string, string> = Object.fromEntries(
 );
 
 export function ExamplesPage() {
-  const [catFilter, setCatFilter] = useState<string>(''); // '' = 全部
+  const [catFilter, setCatFilter] = useState<string>('');
+  const doneCount = useProgressStore((s) => s.countExamplesDone());
 
   useEffect(() => {
     document.documentElement.setAttribute('data-subject', 'fields');
@@ -44,7 +46,7 @@ export function ExamplesPage() {
     <div className="examples-root">
       <PageHeader
         title="电磁场例题"
-        subtitle={`期末考点全覆盖 · 共 ${total} 题 · 8 分类`}
+        subtitle={`已完成 ${doneCount}/${total} · 8 分类`}
       />
 
       {/* 分类筛选 */}
@@ -98,13 +100,23 @@ export function ExamplesPage() {
 /** 单题卡片 */
 function ExampleCard({ ex }: { ex: Example }) {
   const [open, setOpen] = useState(false);
+  const done = useProgressStore((s) => s.isExampleDone(ex.id));
+  const setExampleDone = useProgressStore((s) => s.setExampleDone);
   const catName = FIELDS_CATEGORIES.find((c) => c.id === ex.cat)?.name ?? '';
 
   return (
-    <article className="example" id={`ex-${ex.id}`}>
+    <article className="example" id={`ex-${ex.id}`} data-done={done}>
       <header className="example__head">
         {ex.type && <span className="example__type">{ex.type}</span>}
         <span className="example__cat">{catName}</span>
+        <button
+          type="button"
+          className="example__done"
+          data-done={done}
+          onClick={() => setExampleDone(ex.id, !done)}
+        >
+          {done ? '✓ 已完成' : '标记完成'}
+        </button>
       </header>
 
       <h4 className="example__title">{ex.title}</h4>

@@ -13,6 +13,7 @@ import { MemorizePage } from '../pages/MemorizePage';
 import { ExamplesPage } from '../pages/ExamplesPage';
 import { OutlinePage } from '../pages/OutlinePage';
 import { HomePage } from '../pages/HomePage';
+import { StatsPage } from '../pages/StatsPage';
 import { FORMULA_VIEWS } from './formula-registry';
 
 export type PageLayout = 'full' | 'sidebar';
@@ -72,6 +73,13 @@ export const APP_PAGES: AppPage[] = [
     segment: 'examples',
     layout: 'full',
     routes: [{ path: '/examples', element: <ExamplesPage /> }],
+  },
+  // 复习统计
+  {
+    id: 'stats',
+    segment: 'stats',
+    layout: 'full',
+    routes: [{ path: '/stats', element: <StatsPage /> }],
   },
   // 大纲页（侧栏布局，兜底动态路由，须在静态路由之后）
   {

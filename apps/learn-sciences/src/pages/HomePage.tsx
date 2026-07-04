@@ -18,6 +18,7 @@ const SUBJECT_ICONS: Record<string, string> = {
 const TOOLS = [
   { to: '/memorize', icon: '🧠', title: '公式背诵', desc: '闪卡训练 · 选择题模式' },
   { to: '/examples', icon: '📝', title: '电磁场例题', desc: '40 题 · 期末考点全覆盖' },
+  { to: '/stats', icon: '📊', title: '复习统计', desc: '进度概览 · 最近复习记录' },
 ];
 
 export function HomePage() {

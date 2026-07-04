@@ -290,3 +290,14 @@
 .home-card__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .home-card__title { font-size: var(--fs-md); font-weight: 700; color: var(--text); }
 .home-card__desc { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* 统计页 */
+.stats-page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-8);
+}
+.stats-page__body {
+  max-width: 520px;
+  margin: 0 auto;
+}
