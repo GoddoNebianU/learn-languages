@@ -8,9 +8,14 @@ import { useTranslations } from "next-intl";
 export function LoginPrompt({ tab }: { tab: string }) {
   const t = useTranslations("decks");
   const pathname = usePathname();
+  const tabLabel =
+    tab === "my" ? t("myDecks") :
+    tab === "explore" ? t("exploreTab") :
+    tab === "favorites" ? t("favoritesTab") :
+    tab;
   return (
     <div className="py-12 text-center">
-      <p className="mb-4 text-gray-500">{t("loginRequired", { tab })}</p>
+      <p className="mb-4 text-gray-500">{t("loginRequired", { tab: tabLabel })}</p>
       <Link href={`/login?redirect=${encodeURIComponent(pathname)}`}>
         <Button variant="primary">{t("login")}</Button>
       </Link>
