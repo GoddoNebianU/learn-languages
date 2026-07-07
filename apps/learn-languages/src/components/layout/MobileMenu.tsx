@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { NavigationItem } from "./Navbar";
@@ -30,10 +31,21 @@ function getMenuItems(container: HTMLElement): HTMLElement[] {
 }
 
 export function MobileMenu({ items }: MobileMenuProps) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const triggerWrapperRef = useRef<HTMLDivElement>(null);
+
+  const resolveHref = useCallback(
+    (href: string) => {
+      if (href.startsWith("/login") && !href.includes("?redirect=")) {
+        return `/login?redirect=${encodeURIComponent(pathname)}`;
+      }
+      return href;
+    },
+    [pathname],
+  );
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
@@ -133,7 +145,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
           {items.map((item, index) => (
             <a
               key={index}
-              href={item.href}
+              href={resolveHref(item.href)}
               className="flex items-center gap-3 px-4 py-3 text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:bg-gray-50 focus:text-gray-900 focus:outline-none"
               role="menuitem"
               tabIndex={isOpen ? 0 : -1}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth/auth-client";
 import { MobileMenu } from "./MobileMenu";
 import type { NavigationItem } from "./Navbar";
@@ -29,6 +30,7 @@ export function UserLink({
   settingsLabel,
   initialSession,
 }: UserLinkProps) {
+  const pathname = usePathname();
   const isLoggedIn = useIsLoggedIn(initialSession);
   const hasUserProfile = useCapabilityStore((s: CapabilityState) => s.has("userProfile"));
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
@@ -47,7 +49,7 @@ export function UserLink({
   }
 
   return (
-    <Link href="/login" className={`${navLinkClass} hidden! md:block!`}>
+    <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className={`${navLinkClass} hidden! md:block!`}>
       {signInLabel}
     </Link>
   );
