@@ -28,15 +28,22 @@ export async function repoCreateEnrollment(input: RepoInputCreateEnrollment): Pr
   log.info("Enrollment created", { userId: input.userId, courseId: input.courseId });
 }
 
-export async function repoDeleteEnrollment(input: RepoInputDeleteEnrollment): Promise<void> {
+export async function repoDeleteEnrollment(input: RepoInputDeleteEnrollment): Promise<boolean> {
   log.debug("Deleting enrollment", { userId: input.userId, courseId: input.courseId });
-  await prisma.courseEnrollment.deleteMany({
-    where: {
-      userId: input.userId,
-      courseId: input.courseId,
-    },
-  });
-  log.info("Enrollment deleted", { userId: input.userId, courseId: input.courseId });
+  try {
+    await prisma.courseEnrollment.delete({
+      where: { userId_courseId: { userId: input.userId, courseId: input.courseId } },
+    });
+    log.info("Enrollment deleted", { userId: input.userId, courseId: input.courseId });
+    return true;
+  } catch (error) {
+    // P2025 = record not found
+    if ((error as { code?: string }).code === "P2025") {
+      log.debug("Enrollment not found for deletion", { userId: input.userId, courseId: input.courseId });
+      return false;
+    }
+    throw error;
+  }
 }
 
 export async function repoGetEnrollmentsByUserId(

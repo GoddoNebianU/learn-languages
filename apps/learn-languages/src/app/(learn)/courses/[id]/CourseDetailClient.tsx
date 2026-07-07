@@ -50,6 +50,7 @@ export function CourseDetailClient({
   currentUserId,
 }: CourseDetailClientProps) {
   const t = useTranslations("courses.detail");
+  const tc = useTranslations("courses");
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
   const [togglingEnroll, setTogglingEnroll] = useState(false);
@@ -239,13 +240,13 @@ export function CourseDetailClient({
         </HStack>
 
         <div className="border-t border-gray-200 pt-6">
-          <h2 className="mb-4 text-lg font-bold text-gray-900">课程评价</h2>
+          <h2 className="mb-4 text-lg font-bold text-gray-900">{tc("ratings")}</h2>
           <RatingSection courseId={course.id} />
         </div>
 
         <div className="border-t border-gray-200 pt-6">
-          <h2 className="mb-4 text-lg font-bold text-gray-900">课程讨论</h2>
-          <CommentSection courseId={course.id} />
+          <h2 className="mb-4 text-lg font-bold text-gray-900">{tc("discussion")}</h2>
+          <CommentSection courseId={course.id} currentUserId={currentUserId} />
         </div>
       </VStack>
     </PageLayout>

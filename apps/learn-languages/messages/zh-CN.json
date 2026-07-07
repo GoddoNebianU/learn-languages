@@ -725,19 +725,18 @@
       "answerLabel": "答案：{answer}",
       "retry": "重试",
       "typeAnswer": "输入你的答案...",
-      "articleEmpty": "此文章暂无内容。",
-      "dialogueEmpty": "此对话暂无内容。",
-      "memorizeEmpty": "此课程未关联记忆卡片。",
-      "studyDescription": "在记忆模式下学习本课的单词卡片。",
-      "startStudying": "开始学习",
-      "exerciseEmpty": "此练习暂无题目。",
-      "incorrectAnswer": "错误 — 答案：{answer}",
       "lookingUp": "正在查找…",
       "standardForm": "标准形式：",
       "lookupFailed": "查找失败",
       "somethingWrong": "出了点问题",
       "completed": "已完成",
-      "markComplete": "标记完成"
+      "markComplete": "标记完成",
+      "exerciseQuestions": {
+        "whatDoesItMean": "\"{word}\" 是什么意思？",
+        "fillBlank": "填空：{example}",
+        "arrangeWords": "排列正确的句子顺序：",
+        "translateToTarget": "翻译成目标语言："
+      }
     },
     "editor": {
       "lessonTitle": "课程标题",
@@ -819,7 +818,23 @@
       "deleteConfirmMessage": "删除 {kind} \"{title}\"？此操作无法撤销。",
       "cancel": "取消",
       "delete": "删除"
-    }
+    },
+    "ratings": "课程评价",
+    "discussion": "课程讨论",
+    "comment": {
+      "count": "{count} 条评论",
+      "noComments": "还没有评论",
+      "placeholder": "写下你的评论或问题...",
+      "delete": "删除评论"
+    },
+    "rating": {
+      "submitted": "评价已提交",
+      "count": "{count} 条评价",
+      "yourRating": "给这个课程评分",
+      "reviewPlaceholder": "写写你的感受（可选）",
+      "submit": "提交评价"
+    },
+    "backTo": "返回 {title}"
   },
   "admin": {
     "login": {

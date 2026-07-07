@@ -78,6 +78,12 @@ export async function actionUnenrollCourse(
 
     const validatedInput = validateActionInputUnenrollCourse(input);
 
+    const course = await prisma.course.findUnique({
+      where: { id: validatedInput.courseId },
+      select: { id: true },
+    });
+    if (!course) return { success: false, message: "Course not found" };
+
     const result = await serviceUnenrollCourse({
       userId,
       courseId: validatedInput.courseId,

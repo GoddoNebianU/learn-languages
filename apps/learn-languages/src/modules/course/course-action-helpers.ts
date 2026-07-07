@@ -10,11 +10,14 @@ import { serviceCheckOwnership } from "./course-service";
 export const log = createLogger("course-action");
 
 export function mapVisibility(v: string): "PRIVATE" | "PUBLIC" {
-  return v as "PRIVATE" | "PUBLIC";
+  if (v === "PUBLIC") return "PUBLIC";
+  return "PRIVATE";
 }
 
 export function mapVisibilityToService(v: string | undefined): Visibility | undefined {
-  return v as Visibility | undefined;
+  if (v === "PUBLIC") return Visibility.PUBLIC;
+  if (v === "PRIVATE") return Visibility.PRIVATE;
+  return undefined;
 }
 
 export async function checkCourseOwnership(courseId: number): Promise<boolean> {
@@ -32,5 +35,7 @@ export async function checkChapterOwnership(chapterId: number): Promise<boolean>
 export async function checkChapterItemOwnership(chapterItemId: number): Promise<boolean> {
   const chapterId = await repoGetChapterIdByItemId(chapterItemId);
   if (chapterId === null) return false;
-  return checkChapterOwnership((await repoGetCourseIdByChapterId(chapterId)) ?? -1);
+  const courseId = await repoGetCourseIdByChapterId(chapterId);
+  if (courseId === null) return false;
+  return checkCourseOwnership(courseId);
 }

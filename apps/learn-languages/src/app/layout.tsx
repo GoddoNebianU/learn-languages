@@ -50,11 +50,6 @@ export const metadata: Metadata = {
     languages: {
       "en-US": `${BASE_URL}/en-US`,
       "zh-CN": `${BASE_URL}/zh-CN`,
-      "ja-JP": `${BASE_URL}/ja-JP`,
-      "ko-KR": `${BASE_URL}/ko-KR`,
-      "de-DE": `${BASE_URL}/de-DE`,
-      "fr-FR": `${BASE_URL}/fr-FR`,
-      "it-IT": `${BASE_URL}/it-IT`,
       "ug-CN": `${BASE_URL}/ug-CN`,
       eo: `${BASE_URL}/eo`,
     },

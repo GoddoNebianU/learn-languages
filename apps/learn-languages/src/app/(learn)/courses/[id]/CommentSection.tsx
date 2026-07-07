@@ -16,19 +16,22 @@ interface CommentData {
   id: string;
   content: string;
   createdAt: Date;
+  userId: string;
   user: { username: string | null; displayUsername: string | null };
 }
 
 interface CommentSectionProps {
   courseId: number;
   chapterItemId?: number;
+  currentUserId?: string | null;
 }
 
-export function CommentSection({ courseId, chapterItemId }: CommentSectionProps) {
+export function CommentSection({ courseId, chapterItemId, currentUserId }: CommentSectionProps) {
   const [comments, setComments] = useState<CommentData[]>([]);
   const [loading, setLoading] = useState(true);
   const [content, setContent] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const t = useTranslations("courses.comment");
 
   const load = useCallback(() => {
     actionGetCourseComments(courseId, chapterItemId).then((res) => {
@@ -62,7 +65,7 @@ export function CommentSection({ courseId, chapterItemId }: CommentSectionProps)
       <HStack gap={2} align="center">
         <MessageSquare size={18} className="text-gray-500" />
         <span className="text-sm font-semibold text-gray-700">
-          {comments.length > 0 ? `${comments.length} 条评论` : "还没有评论"}
+          {comments.length > 0 ? t("count", { count: comments.length }) : t("noComments")}
         </span>
       </HStack>
 
@@ -72,7 +75,7 @@ export function CommentSection({ courseId, chapterItemId }: CommentSectionProps)
           value={content}
           onChange={(e) => setContent(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-          placeholder="写下你的评论或问题..."
+          placeholder={t("placeholder")}
           containerClassName="flex-1"
         />
         <Button variant="primary" size="sm" loading={submitting} onClick={handleSubmit}>
@@ -99,14 +102,16 @@ export function CommentSection({ courseId, chapterItemId }: CommentSectionProps)
                   </HStack>
                   <p className="text-sm text-gray-800">{c.content}</p>
                 </VStack>
+                {currentUserId && currentUserId === c.userId && (
                 <IconButton
                   size={20}
                   className="text-gray-300 hover:text-error-500"
                   onClick={() => handleDelete(c.id)}
-                  aria-label="Delete comment"
+                  aria-label={t("delete")}
                 >
                   <Trash2 size={14} />
                 </IconButton>
+                )}
               </HStack>
             </Card>
           ))}

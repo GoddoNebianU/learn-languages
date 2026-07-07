@@ -18,10 +18,18 @@ function distractors(items: VocabularyItem[], correct: string, count: number): s
   return pickRandom(pool, count);
 }
 
+export interface ExerciseMessages {
+  whatDoesItMean: (word: string) => string;
+  fillBlank: (example: string) => string;
+  arrangeWords: string;
+  translateToTarget: string;
+}
+
 export function generateExercises(
   vocab: VocabularyItem[],
   dialogue: DialogueLine[],
   custom: ExerciseQuestion[],
+  messages: ExerciseMessages,
 ): ExerciseQuestion[] {
   const questions: ExerciseQuestion[] = [];
 
@@ -31,7 +39,7 @@ export function generateExercises(
       const opts = shuffle([v.translation, ...distractors(vocab, v.translation, 3)]);
       questions.push({
         type: "MULTIPLE_CHOICE",
-        question: `"${v.word}" 是什么意思？`,
+        question: messages.whatDoesItMean(v.word),
         options: opts,
         answer: opts.indexOf(v.translation),
         explanation: `${v.word} = ${v.translation}`,
@@ -44,7 +52,7 @@ export function generateExercises(
       const blanked = v.example.replace(new RegExp(v.word, "g"), "___");
       questions.push({
         type: "FILL_BLANK",
-        question: `填空：${blanked}`,
+        question: messages.fillBlank(blanked),
         answer: v.word,
         explanation: `${v.word} = ${v.translation}`,
       });
@@ -59,7 +67,7 @@ export function generateExercises(
       const shuffled = shuffle(words);
       questions.push({
         type: "MULTIPLE_CHOICE",
-        question: `排列正确的句子顺序：\n${shuffled.join(" / ")}`,
+        question: `${messages.arrangeWords}\n${shuffled.join(" / ")}`,
         options: [line.text, shuffle(words).join(" "), shuffle(words).join(" "), shuffle(words).join(" ")],
         answer: 0,
         explanation: line.translation ?? "",
@@ -70,7 +78,7 @@ export function generateExercises(
     if (transLine && transLine.translation) {
       questions.push({
         type: "FILL_BLANK",
-        question: `翻译成目标语言：\n${transLine.translation}`,
+        question: `${messages.translateToTarget}\n${transLine.translation}`,
         answer: transLine.text,
         explanation: transLine.text,
       });

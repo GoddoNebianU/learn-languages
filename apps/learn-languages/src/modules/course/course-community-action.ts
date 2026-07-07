@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { ValidateError } from "@/lib/errors";
+import { validateActionInputAddComment, validateActionInputSubmitRating } from "./course-action-dto";
 
 const log = createLogger("course-community-action");
 
@@ -23,17 +24,25 @@ export async function actionGetCourseComments(courseId: number, chapterItemId?: 
 export async function actionAddComment(input: { courseId: number; content: string; chapterItemId?: number }) {
   const userId = await getCurrentUserId();
   if (!userId) return { success: false, message: "Unauthorized" };
-  if (!input.content?.trim()) return { success: false, message: "Content required" };
 
-  const comment = await prisma.courseComment.create({
-    data: {
-      userId,
-      courseId: input.courseId,
-      chapterItemId: input.chapterItemId ?? null,
-      content: input.content.trim(),
-    },
-  });
-  return { success: true, message: "OK", data: comment };
+  try {
+    const validatedInput = validateActionInputAddComment(input);
+    const comment = await prisma.courseComment.create({
+      data: {
+        userId,
+        courseId: validatedInput.courseId,
+        chapterItemId: validatedInput.chapterItemId ?? null,
+        content: validatedInput.content.trim(),
+      },
+    });
+    return { success: true, message: "OK", data: comment };
+  } catch (e) {
+    if (e instanceof ValidateError) {
+      return { success: false, message: e.message };
+    }
+    log.error("Failed to add comment", { error: e });
+    return { success: false, message: "Failed to add comment" };
+  }
 }
 
 export async function actionDeleteComment(commentId: string) {
@@ -57,6 +66,7 @@ export async function actionGetCourseRating(courseId: number) {
       user: { select: { username: true, displayUsername: true } },
     },
     orderBy: { createdAt: "desc" },
+    take: 100,
   });
 
   const avg = ratings.length > 0 ? ratings.reduce((acc, r) => acc + r.rating, 0) / ratings.length : 0;
@@ -74,14 +84,20 @@ export async function actionGetCourseRating(courseId: number) {
 export async function actionSubmitRating(input: { courseId: number; rating: number; review?: string }) {
   const userId = await getCurrentUserId();
   if (!userId) return { success: false, message: "Unauthorized" };
-  if (input.rating < 1 || input.rating > 5) {
-    throw new ValidateError("Rating must be 1-5");
-  }
 
-  await prisma.courseRating.upsert({
-    where: { userId_courseId: { userId, courseId: input.courseId } },
-    create: { userId, courseId: input.courseId, rating: input.rating, review: input.review?.trim() || null },
-    update: { rating: input.rating, review: input.review?.trim() || null },
-  });
-  return { success: true, message: "OK" };
+  try {
+    const validatedInput = validateActionInputSubmitRating(input);
+    await prisma.courseRating.upsert({
+      where: { userId_courseId: { userId, courseId: validatedInput.courseId } },
+      create: { userId, courseId: validatedInput.courseId, rating: validatedInput.rating, review: validatedInput.review?.trim() || null },
+      update: { rating: validatedInput.rating, review: validatedInput.review?.trim() || null },
+    });
+    return { success: true, message: "OK" };
+  } catch (e) {
+    if (e instanceof ValidateError) {
+      return { success: false, message: e.message };
+    }
+    log.error("Failed to submit rating", { error: e });
+    return { success: false, message: "Failed to submit rating" };
+  }
 }

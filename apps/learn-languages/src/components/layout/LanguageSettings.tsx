@@ -7,11 +7,6 @@ import { cn } from "@/utils/cn";
 const languages = [
   { code: "en-US", label: "English" },
   { code: "zh-CN", label: "中文" },
-  { code: "ja-JP", label: "日本語" },
-  { code: "ko-KR", label: "한국어" },
-  { code: "de-DE", label: "Deutsch" },
-  { code: "fr-FR", label: "Français" },
-  { code: "it-IT", label: "Italiano" },
   { code: "ug-CN", label: "ئۇيغۇرچە" },
   { code: "eo", label: "Esperanto" },
 ];

@@ -725,19 +725,18 @@
       "answerLabel": "Answer: {answer}",
       "retry": "Retry",
       "typeAnswer": "Type your answer...",
-      "articleEmpty": "This article has no content yet.",
-      "dialogueEmpty": "This dialogue has no lines yet.",
-      "memorizeEmpty": "No deck linked to this lesson.",
-      "studyDescription": "Study the flashcards for this lesson in memorize mode.",
-      "startStudying": "Start studying",
-      "exerciseEmpty": "This exercise has no questions yet.",
-      "incorrectAnswer": "Incorrect — answer: {answer}",
       "lookingUp": "Looking up…",
       "standardForm": "Standard form:",
       "lookupFailed": "Lookup failed",
       "somethingWrong": "Something went wrong",
       "completed": "Completed",
-      "markComplete": "Mark as Complete"
+      "markComplete": "Mark as Complete",
+      "exerciseQuestions": {
+        "whatDoesItMean": "What does \"{word}\" mean?",
+        "fillBlank": "Fill in the blank: {example}",
+        "arrangeWords": "Arrange the correct sentence order:",
+        "translateToTarget": "Translate to the target language:"
+      }
     },
     "editor": {
       "lessonTitle": "Lesson Title",
@@ -819,7 +818,23 @@
       "deleteConfirmMessage": "Delete {kind} \"{title}\"? This action cannot be undone.",
       "cancel": "Cancel",
       "delete": "Delete"
-    }
+    },
+    "ratings": "Ratings",
+    "discussion": "Discussion",
+    "comment": {
+      "count": "{count} comments",
+      "noComments": "No comments yet",
+      "placeholder": "Write your comment or question...",
+      "delete": "Delete comment"
+    },
+    "rating": {
+      "submitted": "Rating submitted",
+      "count": "{count} ratings",
+      "yourRating": "Rate this course",
+      "reviewPlaceholder": "Write your review (optional)",
+      "submit": "Submit Rating"
+    },
+    "backTo": "Back to {title}"
   },
   "admin": {
     "login": {

@@ -99,7 +99,7 @@ export function DecksClient({ userId }: DecksClientProps) {
       const result = await actionGetDecksByUserId({ userId: currentUserId });
       if (cancelled) return;
       if (result.success && result.data) {
-        setMyDecks(result.data.filter((d) => !d.source));
+        setMyDecks(result.data);
       }
       setMyLoading(false);
       setMyLoaded(true);
@@ -115,10 +115,9 @@ export function DecksClient({ userId }: DecksClientProps) {
       const result = await actionGetPublicDecks();
       if (cancelled) return;
       if (result.success && result.data) {
-        const filtered = result.data.filter((d) => !d.source);
-        setPublicDecks(filtered);
-        if (currentUserId && filtered.length > 0) {
-          actionCheckDeckFavorites({ deckIds: filtered.map((d) => d.id) }).then((r) => {
+        setPublicDecks(result.data);
+        if (currentUserId && result.data.length > 0) {
+          actionCheckDeckFavorites({ deckIds: result.data.map((d) => d.id) }).then((r) => {
             if (r.success && r.data) setFavoritesMap((prev) => ({ ...prev, ...r.data }));
           }).catch(() => {});
         }
@@ -137,7 +136,7 @@ export function DecksClient({ userId }: DecksClientProps) {
       const result = await actionGetUserFavoriteDecks();
       if (cancelled) return;
       if (result.success && result.data) {
-        setFavorites(result.data.filter((f) => !f.source));
+        setFavorites(result.data);
       }
       setFavLoading(false);
       setFavLoaded(true);
@@ -189,7 +188,7 @@ export function DecksClient({ userId }: DecksClientProps) {
     setExploreLoading(true);
     const result = await actionSearchPublicDecks({ query: searchQuery.trim() });
     if (result.success && result.data) {
-      setPublicDecks(result.data.filter((d) => !d.source));
+      setPublicDecks(result.data);
     }
     setExploreLoading(false);
   };

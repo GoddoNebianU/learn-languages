@@ -27,7 +27,7 @@ export async function actionMarkLessonCompleted(itemId: number) {
   await prisma.lessonProgress.upsert({
     where: { userId_chapterItemId: { userId, chapterItemId: itemId } },
     create: { userId, chapterItemId: itemId, status: "completed", lastViewedAt: new Date(), completedAt: new Date() },
-    update: { status: "completed", completedAt: new Date() },
+    update: { status: "completed", completedAt: new Date(), lastViewedAt: new Date() },
   });
 
   await updateStreak(userId);

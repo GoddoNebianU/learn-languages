@@ -723,19 +723,18 @@
       "answerLabel": "Answer: {answer}",
       "retry": "Retry",
       "typeAnswer": "Type your answer...",
-      "articleEmpty": "This article has no content yet.",
-      "dialogueEmpty": "This dialogue has no lines yet.",
-      "memorizeEmpty": "No deck linked to this lesson.",
-      "studyDescription": "Study the flashcards for this lesson in memorize mode.",
-      "startStudying": "Start studying",
-      "exerciseEmpty": "This exercise has no questions yet.",
-      "incorrectAnswer": "Incorrect — answer: {answer}",
       "lookingUp": "Looking up…",
       "standardForm": "Standard form:",
       "lookupFailed": "Lookup failed",
       "somethingWrong": "Something went wrong",
       "completed": "已完成",
-      "markComplete": "标记完成"
+      "markComplete": "标记完成",
+      "exerciseQuestions": {
+        "whatDoesItMean": "\"{word}\" نىڭ مەنىسى نېمە؟",
+        "fillBlank": "بوش ئورۇننى تولدۇرۇڭ: {example}",
+        "arrangeWords": "توغرا جۈملە تەرتىپىنى تىزىڭ:",
+        "translateToTarget": "نىشان تىلغا تەرجىمە قىلىڭ:"
+      }
     },
     "editor": {
       "lessonTitle": "Lesson Title",
@@ -817,7 +816,23 @@
       "deleteConfirmMessage": "Delete {kind} \"{title}\"? This action cannot be undone.",
       "cancel": "Cancel",
       "delete": "Delete"
-    }
+    },
+    "ratings": "باھالاش",
+    "discussion": "مۇنازىرە",
+    "comment": {
+      "count": "{count} باھا",
+      "noComments": "تېخى باھا يوق",
+      "placeholder": "باھا ياكى سوئالىڭىزنى يېزىڭ...",
+      "delete": "باھانى ئۆچۈرۈش"
+    },
+    "rating": {
+      "submitted": "باھا يوللاندى",
+      "count": "{count} باھا",
+      "yourRating": "بۇ دەرسنى باھالاڭ",
+      "reviewPlaceholder": "ئوي-پىكرىڭىزنى يېزىڭ (ئىختىيارىي)",
+      "submit": "باھا يوللاش"
+    },
+    "backTo": "{title} گە قايتىش"
   },
   "admin": {
     "login": {

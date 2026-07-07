@@ -23,6 +23,7 @@ interface RatingSectionProps {
 }
 
 export function RatingSection({ courseId }: RatingSectionProps) {
+  const t = useTranslations("courses.rating");
   const [data, setData] = useState<{ average: number; count: number; ratings: RatingData[] } | null>(null);
   const [myRating, setMyRating] = useState(0);
   const [myReview, setMyReview] = useState("");
@@ -40,7 +41,7 @@ export function RatingSection({ courseId }: RatingSectionProps) {
     setSubmitting(true);
     const res = await actionSubmitRating({ courseId, rating: myRating, review: myReview.trim() || undefined });
     if (res.success) {
-      toast.success("评价已提交");
+      toast.success(t("submitted"));
       setMyRating(0);
       setMyReview("");
       actionGetCourseRating(courseId).then((res) => {
@@ -65,14 +66,14 @@ export function RatingSection({ courseId }: RatingSectionProps) {
                 />
               ))}
             </HStack>
-            <span className="text-xs text-gray-500">{data.count} 条评价</span>
+            <span className="text-xs text-gray-500">{t("count", { count: data.count })}</span>
           </VStack>
         </HStack>
       )}
 
       <Card variant="bordered" padding="md">
         <VStack gap={3} align="stretch">
-          <span className="text-sm font-semibold text-gray-700">给这个课程评分</span>
+          <span className="text-sm font-semibold text-gray-700">{t("yourRating")}</span>
           <HStack gap={1}>
             {[1, 2, 3, 4, 5].map((s) => (
               <button key={s} type="button" onMouseEnter={() => setHover(s)} onMouseLeave={() => setHover(0)} onClick={() => setMyRating(s)}>
@@ -89,11 +90,11 @@ export function RatingSection({ courseId }: RatingSectionProps) {
                 variant="bordered"
                 value={myReview}
                 onChange={(e) => setMyReview(e.target.value)}
-                placeholder="写写你的感受（可选）"
+                placeholder={t("reviewPlaceholder")}
                 rows={3}
               />
               <Button variant="primary" size="sm" loading={submitting} onClick={handleSubmit}>
-                提交评价
+                {t("submit")}
               </Button>
             </>
           )}
