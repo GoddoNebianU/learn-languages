@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { getNativeName } from "@/shared/constants/languages";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { useAuthToast } from "@/hooks/useAuthToast";
 
 interface NormalModeProps {
   queryLang: string;
@@ -32,6 +33,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   const router = useRouter();
   const searchParams = useSearchParams();
   const { speak, playOrReplay, isLoading } = useAudioPlayer();
+  const { handleError } = useAuthToast();
 
   const {
     query,
@@ -191,7 +193,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
               <div className="flex-1">
                 <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
                   {searchResult.standardForm}
-                  <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+                  <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={(err) => handleError(err, t("unexpectedError"))} />
                 </h2>
                 {searchResult.inflectionNote && (
                   <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
@@ -235,7 +237,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             <div className="space-y-6">
               {searchResult.entries.map((entry, index) => (
                 <div key={index} className="border-t border-gray-200 pt-4">
-                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} />
+                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} onError={(err) => handleError(err, t("unexpectedError"))} />
                 </div>
               ))}
             </div>

@@ -13,6 +13,7 @@ import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { DictionaryModal } from "./DictionaryModal";
 import { ExerciseSection } from "./ExerciseSection";
 import { CommentSection } from "../../CommentSection";
@@ -80,6 +81,8 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
   const t = useTranslations("courses.lesson");
   const te = useTranslations("courses.lesson.exerciseQuestions");
   const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
+  const { handleError } = useAuthToast();
+  const onTtsError = (err: unknown) => handleError(err, t("generatingAudio"));
   const content = useMemo(() => parseLesson(lesson.content), [lesson.content]);
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
@@ -157,7 +160,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("dialogue")}</Heading>
-            <SpeakButtons text={content.dialogue.lines.map((l) => l.text).join(". ")} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+            <SpeakButtons text={content.dialogue.lines.map((l) => l.text).join(". ")} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onTtsError} />
           </HStack>
           <VStack gap={3} align="stretch">
             {content.dialogue.lines.map((line, i) => (
@@ -168,7 +171,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
                 <VStack gap={0.5} align="stretch" className="flex-1">
                   <HStack gap={2} align="center">
                     <Text size="xs" weight="semibold" className="text-gray-700">{line.speaker}</Text>
-                    <SpeakButtons text={line.text} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+                    <SpeakButtons text={line.text} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onTtsError} />
                   </HStack>
                   <Text as="p" dir={dir}>{line.text}</Text>
                   {line.translation && <Text as="p" size="xs" className="italic text-gray-400">{line.translation}</Text>}
@@ -184,7 +187,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("article")}</Heading>
-            <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+            <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onTtsError} />
           </HStack>
           <div dir={dir}>
             <MarkdownRenderer components={markdownComponents}>{content.article.body}</MarkdownRenderer>
@@ -232,7 +235,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
                     <td className="py-2 px-3 text-gray-700">{item.translation}</td>
                     <td className="py-2 px-3 text-gray-500" dir={dir}>{item.example || "—"}</td>
                     <td className="py-2 px-3">
-                      <SpeakButtons text={item.word} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+                      <SpeakButtons text={item.word} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onTtsError} />
                     </td>
                   </tr>
                 ))}
@@ -247,7 +250,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("grammar")}</Heading>
-            <SpeakButtons text={stripMarkdown(content.grammar.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+            <SpeakButtons text={stripMarkdown(content.grammar.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onTtsError} />
           </HStack>
           <MarkdownRenderer>{content.grammar.body}</MarkdownRenderer>
         </VStack>

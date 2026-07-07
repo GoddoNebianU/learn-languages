@@ -667,6 +667,8 @@
   "common": {
     "playAudio": "Play audio",
     "regenerateAudio": "Regenerate audio",
+    "pleaseLogin": "Bonvolu unue ensaluti",
+    "login": "Ensaluti",
     "errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

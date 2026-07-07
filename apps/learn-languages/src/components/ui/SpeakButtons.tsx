@@ -3,6 +3,7 @@
 import { Volume2, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { useTranslations } from "next-intl";
+import { useCallback } from "react";
 
 interface SpeakButtonsProps {
   text: string;
@@ -11,6 +12,8 @@ interface SpeakButtonsProps {
   isLoading: boolean;
   size?: number;
   className?: string;
+  /** Called when play/regenerate fails. Use isAuthError() to distinguish auth failures. */
+  onError?: (error: unknown) => void;
 }
 
 export function SpeakButtons({
@@ -20,13 +23,24 @@ export function SpeakButtons({
   isLoading,
   size = 16,
   className = "",
+  onError,
 }: SpeakButtonsProps) {
   const t = useTranslations("common");
+
+  const safeCall = useCallback(
+    (fn: (text: string) => Promise<void>) => {
+      fn(text).catch((err) => {
+        if (onError) onError(err);
+      });
+    },
+    [text, onError],
+  );
+
   return (
     <span className={`inline-flex items-center gap-0.5 ${className}`}>
       <IconButton
         size={size + 4}
-        onClick={() => playOrReplay(text)}
+        onClick={() => safeCall(playOrReplay)}
         loading={isLoading}
         aria-label={t("playAudio")}
         className="text-gray-400 hover:text-primary-500"
@@ -35,7 +49,7 @@ export function SpeakButtons({
       </IconButton>
       <IconButton
         size={size + 4}
-        onClick={() => regenerate(text)}
+        onClick={() => safeCall(regenerate)}
         disabled={isLoading}
         aria-label={t("regenerateAudio")}
         className="text-gray-300 hover:text-primary-500"

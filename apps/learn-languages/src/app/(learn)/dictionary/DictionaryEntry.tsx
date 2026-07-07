@@ -7,9 +7,10 @@ interface DictionaryEntryProps {
   speak: (text: string) => Promise<void>;
   playOrReplay: (text: string) => Promise<void>;
   isLoading: boolean;
+  onError?: (error: unknown) => void;
 }
 
-export function DictionaryEntry({ entry, speak, playOrReplay, isLoading }: DictionaryEntryProps) {
+export function DictionaryEntry({ entry, speak, playOrReplay, isLoading, onError }: DictionaryEntryProps) {
   const t = useTranslations("dictionary");
 
   return (
@@ -33,7 +34,7 @@ export function DictionaryEntry({ entry, speak, playOrReplay, isLoading }: Dicti
           <h3 className="mb-1 text-sm font-semibold text-gray-700">{t("example")}</h3>
           <div className="flex items-center gap-2">
             <p className="border-l-4 border-[#35786f] pl-4 text-gray-700">{entry.example}</p>
-            <SpeakButtons text={entry.example} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
+            <SpeakButtons text={entry.example} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onError} />
           </div>
         </div>
       )}

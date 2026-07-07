@@ -667,6 +667,8 @@
   "common": {
     "playAudio": "Play audio",
     "regenerateAudio": "Regenerate audio",
+    "pleaseLogin": "ئاۋۋال تىزىمغا كىرىڭ",
+    "login": "تىزىمغا كىرىش",
     "errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

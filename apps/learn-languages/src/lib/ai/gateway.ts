@@ -4,6 +4,7 @@ import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limi
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
+import { AUTH_ERROR_CODE } from "@/lib/auth-error";
 
 const log = createLogger("ai-gateway");
 
@@ -19,7 +20,7 @@ const ACTIVITY_MAP: Record<string, string> = {
 export class AIGatewayError extends Error {
   constructor(
     message: string,
-    public code: "UNAUTHORIZED" | "RATE_LIMITED",
+    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED",
   ) {
     super(message);
   }
@@ -32,7 +33,7 @@ export async function callAI<T>(
   executor: () => Promise<T>,
 ): Promise<T> {
   const userId = await getCurrentUserId();
-  if (!userId) throw new AIGatewayError("Unauthorized", "UNAUTHORIZED");
+  if (!userId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
 
   const params: Record<string, string> = {};
   for (const [k, v] of Object.entries(rawParams)) {

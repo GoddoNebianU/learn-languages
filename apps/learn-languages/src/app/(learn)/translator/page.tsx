@@ -8,6 +8,7 @@ import { Select } from "@/design-system/select";
 import { Modal } from "@/design-system/modal";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { actionTranslateText } from "@/modules/translator/translator-action";
@@ -39,6 +40,7 @@ export default function TranslatorPage() {
     targetLanguage: string;
   } | null>(null);
   const { speak } = useAudioPlayer();
+  const { handleResultMessage } = useAuthToast();
 
   const { data: session } = authClient.useSession();
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
@@ -96,7 +98,7 @@ export default function TranslatorPage() {
           targetLanguage: effectiveTargetLanguage,
         });
       } else {
-        toast.error(result.message || t("translationFailed"));
+        handleResultMessage(result.message, t("translationFailed"));
       }
     } catch (error) {
       toast.error(t("translationFailed"));

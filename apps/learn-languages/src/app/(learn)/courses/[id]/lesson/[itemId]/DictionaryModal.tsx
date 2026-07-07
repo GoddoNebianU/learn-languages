@@ -5,6 +5,9 @@ import { X, Loader2, BookOpen } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { useTranslations } from "next-intl";
+import { isUnauthorizedMessage } from "@/lib/auth-error";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 interface DictionaryModalProps {
   word: string;
@@ -15,6 +18,8 @@ interface DictionaryModalProps {
 
 export function DictionaryModal({ word, queryLang, defLang, onClose }: DictionaryModalProps) {
   const t = useTranslations("courses.lesson");
+  const tc = useTranslations("common");
+  const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -72,7 +77,18 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
           )}
 
           {error && !loading && (
-            <p className="py-4 text-center text-sm text-gray-500">{error}</p>
+            <div className="py-4 text-center text-sm text-gray-500">
+              {isUnauthorizedMessage(error) ? (
+                <Link
+                  href={`/login?redirect=${encodeURIComponent(pathname)}`}
+                  className="text-primary-500 underline hover:text-primary-600"
+                >
+                  {tc("pleaseLogin")}
+                </Link>
+              ) : (
+                <p>{error}</p>
+              )}
+            </div>
           )}
 
           {result && !loading && (

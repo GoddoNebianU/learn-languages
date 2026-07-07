@@ -5,6 +5,7 @@ import { devtools } from "zustand/middleware";
 import { TSharedItem } from "@/shared/types/dictionary-type";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { toast } from "sonner";
+import { handleResultMessage } from "@/lib/auth-toast";
 import { getNativeName } from "@/shared/constants/languages";
 
 export { getNativeName };
@@ -71,9 +72,7 @@ export const useDictionaryStore = create<DictionaryStore>()(
             set({ searchResult: result.data });
           } else {
             set({ searchResult: null });
-            if (result.message) {
-              toast.error(result.message);
-            }
+            handleResultMessage(result.message, "Search failed");
           }
         } catch (error) {
           set({ searchResult: null });
@@ -104,9 +103,7 @@ export const useDictionaryStore = create<DictionaryStore>()(
             set({ searchResult: result.data });
             toast.success("Re-lookup successful");
           } else {
-            if (result.message) {
-              toast.error(result.message);
-            }
+            handleResultMessage(result.message, "Re-lookup failed");
           }
         } catch (error) {
           toast.error("Re-lookup failed");

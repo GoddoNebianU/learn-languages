@@ -669,6 +669,8 @@
   "common": {
     "playAudio": "Play audio",
     "regenerateAudio": "Regenerate audio",
+    "pleaseLogin": "Please log in first",
+    "login": "Login",
     "errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

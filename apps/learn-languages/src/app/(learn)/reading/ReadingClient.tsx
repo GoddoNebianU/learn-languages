@@ -9,6 +9,7 @@ import { Alert } from "@/design-system/alert";
 import { actionReadText } from "@/modules/reading/reading-action";
 import { ArrowUpDown, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { handleResultMessage } from "@/lib/auth-toast";
 
 import { ParagraphView } from "./components/ParagraphView";
 import { ReadingInputForm } from "./components/ReadingInputForm";
@@ -112,7 +113,7 @@ export function ReadingClient() {
         });
       } else if (outcome.status === "fulfilled" && outcome.value) {
         const errorMsg = outcome.value.message || t("translationFailed");
-        toast.error(errorMsg);
+        handleResultMessage(errorMsg, t("translationFailed"));
         slots.push({
           status: "error",
           text: paragraphTexts[i],
@@ -174,7 +175,7 @@ export function ReadingClient() {
         );
       } else {
         const errorMsg = result.message || t("translationFailed");
-        toast.error(errorMsg);
+        handleResultMessage(errorMsg, t("translationFailed"));
         setParagraphSlots((prev) =>
           prev.map((s, i) =>
             i === index ? { ...s, error: errorMsg, retrying: false } : s

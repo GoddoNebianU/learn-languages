@@ -207,7 +207,7 @@ export async function synthesizeTts(text: string, forceRefresh = false): Promise
   contentType: string;
 } | null> {
   try {
-    const { callAI, AIGatewayError } = await import("@/lib/ai/gateway");
+    const { callAI } = await import("@/lib/ai/gateway");
     return await callAI("tts", { text }, forceRefresh, async () => {
       const result = await fetchPrimaryTtsAudio(text);
       if (!result.ok) throw new Error("TTS synthesis failed");
@@ -216,7 +216,11 @@ export async function synthesizeTts(text: string, forceRefresh = false): Promise
         contentType: result.contentType,
       };
     });
-  } catch {
+  } catch (e) {
+    // Re-throw auth errors so callers can show a login prompt instead of
+    // silently returning null (which produces a confusing "TTS unavailable").
+    const { isAuthError } = await import("@/lib/auth-error");
+    if (isAuthError(e)) throw e;
     return null;
   }
 }

@@ -669,6 +669,8 @@
   "common": {
     "playAudio": "播放音频",
     "regenerateAudio": "重新生成音频",
+    "pleaseLogin": "请先登录",
+    "login": "登录",
     "errors": {
       "title": "出错了！",
       "unexpected": "发生了意外错误",
