@@ -2,14 +2,13 @@
 
 import { useMemo, useState, useEffect } from "react";
 import React from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/design-system/badge";
 import { Button } from "@/design-system/button";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
+import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
@@ -21,7 +20,7 @@ import { useTranslations } from "next-intl";
 import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
 import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
-import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
+import type { LessonContent } from "@/modules/course/course-repository-dto";
 import { lessonContentSchema } from "@/modules/course/course-content-schemas";
 import { getDictDefLang } from "@/shared/constants/dictionary";
 
@@ -121,7 +120,6 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
     if (res.success) setCompleted(true);
     setMarkingDone(false);
   };
-  const proseClass = "prose max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-2xl [&_h2]:text-xl [&_h3]:text-lg [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600 [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:border-gray-300 [&_td]:px-2 [&_td]:py-1";
   const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={setDictWord}>{children}</ClickableWords></p>,
     li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords onClick={setDictWord}>{children}</ClickableWords></li>,
@@ -188,15 +186,13 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("article")}</Heading>
             <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
-          <div dir={dir} className={proseClass}>
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{content.article.body}</ReactMarkdown>
+          <div dir={dir}>
+            <MarkdownRenderer components={markdownComponents}>{content.article.body}</MarkdownRenderer>
           </div>
           {content.article.translation && content.article.translation.trim() && (
             <div className="rounded-lg bg-gray-50 p-4">
               <Text size="xs" weight="semibold" className="uppercase tracking-wide text-gray-400 mb-1">{t("translation")}</Text>
-              <div className="prose max-w-none text-gray-600 [&_p]:my-1.5 [&_h1]:text-xl [&_h2]:text-lg">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{content.article.translation}</ReactMarkdown>
-              </div>
+              <MarkdownRenderer className="prose-sm text-gray-600">{content.article.translation}</MarkdownRenderer>
             </div>
           )}
         </VStack>
@@ -253,9 +249,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("grammar")}</Heading>
             <SpeakButtons text={stripMarkdown(content.grammar.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
-          <div className={proseClass}>
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{content.grammar.body}</ReactMarkdown>
-          </div>
+          <MarkdownRenderer>{content.grammar.body}</MarkdownRenderer>
         </VStack>
       )}
 

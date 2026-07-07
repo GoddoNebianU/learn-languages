@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /**
  * Compact 密度模式 — 自定义 Tailwind variant
