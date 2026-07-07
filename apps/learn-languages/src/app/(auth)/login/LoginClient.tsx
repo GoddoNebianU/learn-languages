@@ -102,7 +102,7 @@ export function LoginClient() {
   };
 
   return (
-    <div className="w-96 max-w-full">
+    <div className="w-96 max-w-full mx-auto">
         <VStack gap={4} align="center" justify="center">
           <h1 className="w-full text-center text-3xl font-bold">{t("title")}</h1>
 
