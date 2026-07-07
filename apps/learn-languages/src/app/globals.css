@@ -67,6 +67,33 @@
 }
 
 /**
+ * Align prose heading sizes with the design system text scale.
+ *
+ * By default @tailwindcss/typography hardcodes em-based font sizes for
+ * prose headings (e.g. h1=2.25em, h2=1.5em). These are independent of the
+ * --text-* CSS variables used by the Heading design component and compact
+ * density mode, causing visual hierarchy inversion — content sub-headings
+ * appear larger than their parent section headings.
+ *
+ * Mapping prose headings to --text-* variables fixes this: prose headings
+ * automatically adapt to reading-content / compact / any future text-scale
+ * contexts, and stay visually subordinate to the corresponding page-level
+ * Heading component (which uses one size level above).
+ *
+ * Uses :where() on heading tags so utility classes (text-4xl etc.) can still
+ * override at the element level via the higher cascade priority of the
+ * utilities layer. The .prose class selector gives just enough specificity
+ * to beat the plugin's :where()-wrapped rules.
+ *
+ * Hierarchy on a lesson page:
+ *   page h1 (text-2xl, 26px) > prose h1 (text-xl, 22px) > prose h2
+ *   (text-lg, 19px) > prose h3 (text-base, 17px) > body (16px)
+ */
+.prose.prose :where(h1) { font-size: var(--text-xl); }
+.prose.prose :where(h2) { font-size: var(--text-lg); }
+.prose.prose :where(h3) { font-size: var(--text-base); }
+
+/**
  * Tailwind CSS v4 主题配置
  * 使用 @theme 指令定义主题变量
  */
