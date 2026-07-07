@@ -65,7 +65,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
   return (
     <PageLayout>
       <div className="mb-6 flex items-center gap-3">
-        <IconButton className="rounded-full" onClick={() => router.push("/explore")}>
+        <IconButton className="rounded-full" onClick={() => router.push("/decks")}>
           <ArrowLeft size={18} />
         </IconButton>
         <h1 className="text-lg font-semibold text-gray-900 sm:text-xl">{t("title")}</h1>

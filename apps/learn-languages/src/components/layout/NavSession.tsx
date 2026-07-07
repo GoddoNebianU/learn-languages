@@ -16,29 +16,6 @@ function useIsLoggedIn(initialSession: boolean) {
   return isPending ? initialSession : !!session;
 }
 
-interface SessionFeaturesProps {
-  favoritesLabel: string;
-  initialSession: boolean;
-}
-
-export function SessionFeatures({
-  favoritesLabel,
-  initialSession,
-}: SessionFeaturesProps) {
-  const isLoggedIn = useIsLoggedIn(initialSession);
-
-  if (!isLoggedIn) return null;
-
-  return (
-    <Link
-      href="/favorites"
-      className={`${navLinkClass} hidden! md:block!`}
-    >
-      {favoritesLabel}
-    </Link>
-  );
-}
-
 interface UserLinkProps {
   profileLabel: string;
   signInLabel: string;

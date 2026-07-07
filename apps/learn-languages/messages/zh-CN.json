@@ -644,7 +644,17 @@
     "deleteDeck": "删除牌组",
     "cancel": "取消",
     "create": "创建",
-    "createDeck": "创建牌组"
+    "createDeck": "创建牌组",
+    "myDecks": "我的卡组",
+    "exploreTab": "探索",
+    "favoritesTab": "收藏",
+    "loginRequired": "请先登录以查看{tab}",
+    "login": "登录",
+    "searchPlaceholder": "搜索公开卡组...",
+    "sortByFavorites": "按收藏数排序",
+    "sortByFavoritesActive": "按收藏数排序（已激活）",
+    "noDecks": "暂无公开卡组",
+    "noFavorites": "还没有收藏的卡组"
   },
   "follow": {
     "follow": "关注",

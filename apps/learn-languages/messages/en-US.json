@@ -644,7 +644,17 @@
     "deleteDeck": "Delete Deck",
     "cancel": "Cancel",
     "create": "Create",
-    "createDeck": "Create Deck"
+    "createDeck": "Create Deck",
+    "myDecks": "My Decks",
+    "exploreTab": "Explore",
+    "favoritesTab": "Favorites",
+    "loginRequired": "Please log in to view {tab}",
+    "login": "Log in",
+    "searchPlaceholder": "Search public decks...",
+    "sortByFavorites": "Sort by favorites",
+    "sortByFavoritesActive": "Sort by favorites (active)",
+    "noDecks": "No public decks found",
+    "noFavorites": "No favorited decks yet"
   },
   "follow": {
     "follow": "Follow",

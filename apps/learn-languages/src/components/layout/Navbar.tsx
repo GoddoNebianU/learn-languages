@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Compass, Folder, Heart, Home, Settings, User } from "lucide-react";
+import { Home, Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
-import { SessionFeatures, UserLink, MobileMenuSession } from "./NavSession";
+import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/auth";
 import { hasCapability } from "@/lib/capability";
 import { headers } from "next/headers";
@@ -21,7 +21,6 @@ export interface NavigationItem {
 export async function Navbar() {
   const t = await getTranslations("navbar");
   const hasSignup = await hasCapability("signup");
-  const hasSocial = await hasCapability("social");
   const hasUserProfile = await hasCapability("userProfile");
   let isLoggedIn: boolean;
   if (!hasSignup) {
@@ -34,13 +33,6 @@ export async function Navbar() {
   }
 
   const loggedInMobileItems: NavigationItem[] = [
-    { label: t("folders"), href: "/decks", icon: <Folder size={18} /> },
-    ...(hasSocial
-      ? [
-          { label: t("explore"), href: "/explore", icon: <Compass size={18} /> },
-          { label: t("favorites"), href: "/favorites", icon: <Heart size={18} /> },
-        ]
-      : []),
     { label: t("settings"), href: "/settings", icon: <Settings size={18} /> },
     ...(hasUserProfile
       ? [{ label: t("profile"), href: "/profile", icon: <User size={18} /> }]
@@ -48,8 +40,6 @@ export async function Navbar() {
   ];
 
   const loggedOutMobileItems: NavigationItem[] = [
-    { label: t("folders"), href: "/decks", icon: <Folder size={18} /> },
-    { label: t("explore"), href: "/explore", icon: <Compass size={18} /> },
     { label: t("settings"), href: "/settings", icon: <Settings size={18} /> },
     { label: t("sign_in"), href: "/login", icon: <User size={18} /> },
   ];
@@ -64,20 +54,6 @@ export async function Navbar() {
       </Link>
       <div className="flex items-center justify-center gap-0.5">
         <LanguageSettings />
-        <Link href="/decks" className={`${navLinkClass} hidden! md:block!`}>
-          {t("folders")}
-        </Link>
-        {hasSocial && (
-          <Link href="/explore" className={`${navLinkClass} hidden! md:block!`}>
-            {t("explore")}
-          </Link>
-        )}
-        {hasSocial && (
-          <SessionFeatures
-            favoritesLabel={t("favorites")}
-            initialSession={isLoggedIn}
-          />
-        )}
         <Link href="/settings" className={`${navLinkClass} hidden! md:block!`}>
           {t("settings")}
         </Link>

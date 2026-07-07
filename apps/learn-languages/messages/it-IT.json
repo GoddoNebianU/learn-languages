@@ -53,7 +53,17 @@
     "deleteDeck": "Elimina deck",
     "cancel": "Annulla",
     "create": "Crea",
-    "createDeck": "Crea deck"
+    "createDeck": "Crea deck",
+    "myDecks": "My Decks",
+    "exploreTab": "Explore",
+    "favoritesTab": "Favorites",
+    "loginRequired": "Please log in to view {tab}",
+    "login": "Log in",
+    "searchPlaceholder": "Search public decks...",
+    "sortByFavorites": "Sort by favorites",
+    "sortByFavoritesActive": "Sort by favorites (active)",
+    "noDecks": "No public decks found",
+    "noFavorites": "No favorited decks yet"
   },
   "deck_id": {
     "unauthorized": "Non sei il proprietario di questo deck",

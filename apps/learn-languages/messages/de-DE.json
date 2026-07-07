@@ -53,7 +53,17 @@
     "deleteDeck": "Deck löschen",
     "cancel": "Abbrechen",
     "create": "Erstellen",
-    "createDeck": "Deck erstellen"
+    "createDeck": "Deck erstellen",
+    "myDecks": "My Decks",
+    "exploreTab": "Explore",
+    "favoritesTab": "Favorites",
+    "loginRequired": "Please log in to view {tab}",
+    "login": "Log in",
+    "searchPlaceholder": "Search public decks...",
+    "sortByFavorites": "Sort by favorites",
+    "sortByFavoritesActive": "Sort by favorites (active)",
+    "noDecks": "No public decks found",
+    "noFavorites": "No favorited decks yet"
   },
   "home": {
     "title": "Sprachen lernen",
