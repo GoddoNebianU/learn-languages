@@ -116,7 +116,7 @@ Deck (id, name, userId, visibility, source?, sortOrder)
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| `visibility` | `PUBLIC \| PRIVATE` (enum) | 公开牌组可在 `/explore` 浏览 |
+| `visibility` | `PUBLIC \| PRIVATE` (enum) | 公开牌组可在 `/decks` 探索标签浏览 |
 | `source` | `String?` | **`"course"` = 课程派生的牌组**; `null` = 用户自建。`/decks` 页按此分两标签 |
 | `sortOrder` | `Int` | 拖拽排序字段,@dnd-kit 维护 |
 

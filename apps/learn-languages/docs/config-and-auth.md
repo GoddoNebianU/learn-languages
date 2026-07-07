@@ -109,7 +109,7 @@ export async function getCurrentUserId(): Promise<string | null> {
 ### 公开 (无需登录)
 
 - 课程浏览 (`/courses`)、课程详情 (`/courses/[id]`)、课文 (`/courses/[id]/lesson/[itemId]`)
-- 牌组探索 (`/explore`)、牌组详情 (`/explore/[id]`)
+- 牌组详情 (`/explore/[id]`)、牌组探索 (已合并入 `/decks` 探索标签)
 - 字母表 (`/alphabet`)
 
 这些页面 Server 不调 `getCurrentUserId()` 做强制重定向,Client 组件按 `isLoggedIn` prop 条件渲染登录态 UI。
@@ -117,7 +117,7 @@ export async function getCurrentUserId(): Promise<string | null> {
 ### 需登录
 
 - AI 功能: 翻译 (`/translator`)、词典 (`/dictionary`)、阅读 (`/reading`)、TTS
-- 个人内容: 我的牌组 (`/decks`)、收藏 (`/favorites`)、背单词 (`/memorize`)
+- 个人内容: 我的牌组 + 收藏 (已合并入 `/decks`)、背单词 (`/memorize`)
 - 课程编辑 (`/courses/[id]/edit`)
 - 账户: profile, settings
 

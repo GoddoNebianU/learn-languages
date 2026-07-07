@@ -294,9 +294,9 @@ import { cn } from "@/utils/cn";
 |---|---|
 | `ui/CardList.tsx` | 去掉 384px 天花板 (`compact:max-h-none`) |
 | `ui/PageLayout.tsx` | 宽度从 max-w-2xl → max-w-7xl |
-| `(learn)/explore/ExploreClient.tsx` | 移动端 2 列, XL 6 列, 去截断 |
+| `(learn)/decks/PublicDeckCard.tsx` | 移动端 2 列, XL 4 列, 去截断 |
 | `(learn)/decks/DecksClient.tsx` | 行标题 2 行不截断 |
-| `(learn)/favorites/FavoritesClient.tsx` | 同上 |
+| `(learn)/decks/FavoriteCard.tsx` | 同上 |
 | `(learn)/decks/[deck_id]/CardItem.tsx` | 长文本横向滚动 |
 | `(learn)/memorize/MemorizeCard.tsx` | 固定 h-[50dvh] → 内容驱动高度 |
 | `(learn)/translator/page.tsx` | 固定 h-64 面板 → 内容驱动高度 |

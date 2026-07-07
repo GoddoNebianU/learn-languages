@@ -1,6 +1,6 @@
 # 功能页详解
 
-复杂功能页的详细结构与交互。简单页 (translator/text-speaker/alphabet/explore/favorites) 参见 [pages-and-routing.md](./pages-and-routing.md)。
+复杂功能页的详细结构与交互。简单页 (translator/text-speaker/alphabet) 参见 [pages-and-routing.md](./pages-and-routing.md)。牌组页 (decks/explore/favorites) 已合并为 `/decks` 统一页面,详见 [pages-and-routing.md](./pages-and-routing.md)。
 
 > AI 管道+缓存见 [ai-and-cache.md](./ai-and-cache.md);组件定义 (SpeakButtons/DeckCard 等) 见 [components-and-design-system.md](./components-and-design-system.md);数据模型 (Deck.source/ChapterItem.deckId) 见 [data-model.md](./data-model.md)。
 
@@ -171,78 +171,47 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }) {
 
 ---
 
-## Decks 牌组管理
+## Decks 牌组
 
-牌组 CRUD + 卡片拖拽排序 + 多 Modal 表单。项目最复杂的独立功能页。**Deck.source 字段区分用户自建牌组 vs 课程派生牌组**——`/decks` 页两标签。
+牌组管理已合并为 `/decks` 统一页面,含 3 个标签: 我的卡组 / 探索 / 收藏。原 `/explore` 和 `/favorites` 路由 redirect 到 `/decks`。`/explore/[id]` 详情页保留。
 
 ### 结构
 
 ```
 src/app/(learn)/decks/
-├── page.tsx                 # Server: getCurrentUserId → redirect if null → DecksClient
-├── DecksClient.tsx          # Client (250 行): 两标签 + 牌组列表 + 拖拽 + 创建 Modal
-├── DeckCard.tsx             # Client (242 行): SortableDeckCard 包装 + DeckCard 实现
+├── page.tsx                 # Server: getCurrentUserId (nullable, 不强制登录)
+├── DecksClient.tsx          # Client (3 标签编排, ≤370 行)
+├── DeckCard.tsx             # SortableDeckCard 包装 (我的卡组用)
+├── PublicDeckCard.tsx       # 公开牌组卡片 (探索用, props 派生)
+├── FavoriteCard.tsx         # 收藏牌组卡片 (收藏用)
+├── LoginPrompt.tsx          # 未登录提示
 ├── loading.tsx
-└── [deck_id]/
-    ├── page.tsx             # Server: actionGetDeckById → 所有权/可见性校验 → InDeck
-    ├── InDeck.tsx           # Client: 牌组详情 (卡片列表 + 拖拽 + 批量删除)
-    ├── CardItem.tsx         # Client: 卡片条目 (拖拽手柄/正反面/隐藏切换/编辑入口)
-    ├── AddCardModal.tsx     # Client: 添加卡片 (多释义动态表单)
-    └── EditCardModal.tsx    # Client: 编辑卡片 (预填表单)
+└── [deck_id]/               # 牌组详情 + 卡片管理 (InDeck, CardItem, AddCardModal, EditCardModal)
 ```
 
-### Deck Source 字段与两标签
+### 标签逻辑
 
-`DecksClient` 把 decks 按 `source` 分两组:
+| 标签 | 认证 | 数据源 | 展示方式 |
+|------|------|--------|----------|
+| 我的卡组 | 需登录 | `actionGetDecksByUserId`,排除 `source="course"` | SortableDeckCard (拖拽排序) |
+| 探索 | 公开 | `actionGetPublicDecks` + `actionSearchPublicDecks`,排除 `source="course"` | PublicDeckCard 网格 |
+| 收藏 | 需登录 | `actionGetUserFavoriteDecks`,排除 `source="course"` | FavoriteCard 列表 |
 
-```typescript
-const myDecks = decks.filter((d) => !d.source);
-const courseDecks = decks.filter((d) => d.source === "course");
+**课程牌组 (`source="course"`) 在所有标签中均被过滤**——`/decks` 页面不显示任何课程牌组。
 
-```
+### 探索标签
 
-课程派生 Deck 由课程编辑器在创建 LESSON 时自动生成 (含词汇卡片),用户在 `/decks` 看到但不能拖拽/重命名/删除,只能点击进入 `/memorize` 学习。
+- 搜索: `actionSearchPublicDecks({ query })`
+- 排序: 按收藏数 (client-side sort)
+- 收藏切换: `actionToggleDeckFavorite`
+- 初始加载: `actionCheckDeckFavorites` 批量获取收藏状态
 
-> Deck.source 与 ChapterItem.deckId 的松耦合关系见 [data-model.md](./data-model.md)。
+### 关键约定
 
-### DeckCard 组件 (从 DecksClient 提取)
-
-`DeckCard.tsx` 导出两个组件:
-- **`SortableDeckCard`**: `@dnd-kit/sortable` 包装,加拖拽手柄 (GripVertical),转发到 DeckCard
-- **`DeckCard`**: 牌组条目 UI——名称/可见性 badge/卡片数/操作按钮 (公开切换/重命名/删除) + 两个 Modal (重命名/删除确认)
-
-```tsx
-<SortableDeckCard deck={deck} onUpdateDeck={...} onDeleteDeck={...}>
-  {/* 内部: 拖拽手柄 + <DeckCard /> */}
-</SortableDeckCard>
-```
-
-### 拖拽排序
-
-两层拖拽均用 `@dnd-kit`:
-- **牌组排序**: DecksClient + SortableDeckCard, dragEnd 调 `actionReorderDecks` (**仅 myDecks 可拖拽,courseDecks 不参与**)
-- **卡片排序**: InDeck + SortableCardItem, dragEnd 调 `actionReorderCards`
-- 排序字段: `sortOrder` (数据库字段)
-
-### Server→Client 双层委托
-
-```
-/decks:
-  page.tsx (Server: userId 校验 + redirect if null)
-  → DecksClient (Client: 数据获取 + 全部 UI)
-
-/decks/[deck_id]:
-  page.tsx (Server: 权限校验 + generateMetadata)
-  → InDeck (Client: 数据获取 + 拖拽 + Modal 管理)
-    → CardItem → EditCardModal / 删除确认
-    → AddCardModal (由 InDeck 控制开关)
-```
-
-### 备注
-
-- 卡片支持 `hidden` 字段,隐藏后不出现在 memorize 页面;CardItem 有 EyeOff/Eye 切换
-- 牌组 visibility: PUBLIC | PRIVATE,公开牌组可被其他用户浏览 (explore 路由)
-- explore 和 favorites 复用 deck-action 的公开/收藏查询
+- `PublicDeckCard`: 从 props 直接派生 `isFavorited`/`favoriteCount`,无需内部状态或 effect 同步
+- 懒加载: 每个标签的数据在首次切换时加载,用 `loaded` state 标记已加载
+- 拖拽排序仅限"我的卡组"标签 (DnD Kit)
+- 牌组 visibility: PUBLIC | PRIVATE,公开牌组可被其他用户浏览
 
 ---
 

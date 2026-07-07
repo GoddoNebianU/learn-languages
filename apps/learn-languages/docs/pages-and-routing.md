@@ -32,9 +32,9 @@ src/app/
     ├── srt-player/     # 字幕播放器 (Client, 自含子模块) — 详见 feature-pages.md
     ├── text-speaker/   # 语音播放 (Client) — 需登录
     ├── alphabet/       # 字母学习 (Server→Client) — 公开
-    ├── explore/        # 公开牌组 (Server→Client) + [id]/ 详情 — 公开
-    ├── favorites/      # 收藏 (Server→Client) — 需登录
-    ├── decks/          # 牌组管理 + [deck_id]/ 详情 — 需登录 — 详见 feature-pages.md
+    ├── explore/        # → redirect /decks (已合并)
+    ├── favorites/      # → redirect /decks (已合并)
+    ├── decks/          # 统一牌组页 (3 标签: 我的/探索/收藏) + [deck_id]/ 详情 — 混合访问 — 详见 feature-pages.md
     ├── courses/        # 课程 + [id]/ 详情 + [id]/edit/ + [id]/lesson/[itemId]/ — 公开浏览, 编辑需登录
     ├── memorize/       # 记忆模式 (?deck_id=xxx) — 需登录 (公开牌组除外)
     └── reading/        # 阅读理解 (Client, AI 翻译+分词对齐) — 需登录 — 详见 feature-pages.md
@@ -86,7 +86,7 @@ route/
   SomeClient.tsx    # Client: 接收 initialData prop
 ```
 
-适用: dictionary, explore, explore/[id], favorites, decks, decks/[deck_id], memorize, reading, alphabet, **courses, courses/[id], courses/[id]/edit, courses/[id]/lesson/[itemId]**
+适用: dictionary, explore/[id], decks, decks/[deck_id], memorize, reading, alphabet, **courses, courses/[id], courses/[id]/edit, courses/[id]/lesson/[itemId]**
 
 ### 模式 3: 纯 Server Component
 
@@ -107,9 +107,9 @@ route/
 页面专用 Client 组件放在同目录下,不提取到 `src/components/`:
 
 - `decks/[deck_id]/`: InDeck, CardItem, AddCardModal, EditCardModal
-- `decks/`: DeckCard (SortableDeckCard 包装)
+- `decks/`: DeckCard (SortableDeckCard 包装), PublicDeckCard, FavoriteCard, LoginPrompt
 - `dictionary/`: DictionaryClient, DictionaryEntry, NormalMode, ReadingMode
-- `explore/`: ExploreClient; `explore/[id]/`: ExploreDetailClient
+- `explore/[id]/`: ExploreDetailClient
 - `memorize/`: Memorize, MemorizeCard
 - `text-speaker/`: SaveList
 - `users/[username]/`: DeleteAccountButton
@@ -126,8 +126,9 @@ route/
 
 调 `getCurrentUserId()` (`@/modules/shared/action-utils`)。**两种处理:**
 
-1. **强制登录页** (decks/favorites/translator/dictionary 等): 未认证时 `redirect("/login")`
-2. **公开访问页** (courses/explore/alphabet): 不重定向,把 `isLoggedIn` 传给 Client
+1. **强制登录页** (favorites/translator/dictionary 等): 未认证时 `redirect("/login")`
+2. **混合访问页** (decks): 不重定向,各标签独立处理认证 ("我的卡组"/"收藏" 需登录,"探索" 公开)
+3. **公开访问页** (courses/alphabet): 不重定向,把 `isLoggedIn` 传给 Client
 
 ```typescript
 const userId = await getCurrentUserId();
@@ -163,9 +164,9 @@ if (!isOwner && !isPublic) notFound();
 | `srt_player` | srt-player |
 | `text_speaker` | text-speaker |
 | `alphabet` | alphabet |
-| `explore` | explore |
+| `explore` | explore/[id] (PublicDeckCard 复用) |
 | `exploreDetail` | explore/[id] |
-| `favorites` | favorites |
+| `favorites` | decks (FavoriteCard 复用) |
 | `decks` | decks |
 | `deck_id` | decks/[deck_id] |
 | `memorize` | memorize (含嵌套: `memorize.deck_selector`, `memorize.review`) |
@@ -181,7 +182,7 @@ if (!isOwner && !isPublic) notFound();
 | 组件 | 消费者 |
 |------|--------|
 | PageLayout + PageHeader | 几乎所有 (learn) 页面 |
-| CardList | explore, favorites, decks |
+| CardList | decks |
 | LanguageSelector | translator, dictionary |
 | LocaleSelector | Navbar |
 | SpeakButtons | 凡需 TTS 的页面 (courses lesson, dictionary, memorize) |
@@ -233,16 +234,42 @@ LessonViewClient: useAudioPlayer → 渲染 article/dialogue/vocab/grammar/exerc
 Server: `getCurrentUserId` → `actionGetDeckById` → `InDeck(deckId, isReadOnly)`
 InDeck: `actionGetCardsByDeckId` → CardItem 列表 → AddCardModal/EditCardModal
 
-### 牌组管理 (`/decks`)
+### 牌组 (`/decks`) — 统一页面
+
+原 `/explore` 和 `/favorites` 已合并入 `/decks`。页面含 3 个标签:
 
 ```
-page.tsx (Server): getCurrentUserId → redirect if null → DecksClient(userId)
-DecksClient: 两标签
-  - "我的牌组" (myDecks = decks.filter(d => !d.source))
-  - "课程牌组" (courseDecks = decks.filter(d => d.source === "course"))
+/decks (Server: getCurrentUserId, 不强制登录)
+  → DecksClient(userId: string | null)
+    标签: "我的卡组" | "探索" | "收藏"
 ```
 
-> Deck.source 字段区分用户自建 vs 课程派生。详见 [data-model.md](./data-model.md)。
+**"我的卡组"** (需登录):
+- 加载用户自建牌组,排除 `source="course"` 的课程牌组
+- 拖拽排序 (DnD Kit)
+- 创建 / 重命名 / 删除 / 公开切换
+
+**"探索"** (公开):
+- 加载所有公开牌组 (`actionGetPublicDecks`),排除课程牌组
+- 搜索 + 按收藏数排序
+- 卡片网格 (PublicDeckCard),带收藏切换
+- 点击进入 `/explore/[id]` 详情
+
+**"收藏"** (需登录):
+- 加载用户收藏的牌组 (`actionGetUserFavoriteDecks`)
+- 列表展示 (FavoriteCard),可取消收藏
+
+**文件结构**:
+```
+decks/
+├── page.tsx              # Server: getCurrentUserId, 不 redirect
+├── DecksClient.tsx        # Client: 3 标签编排 (≤400 行)
+├── DeckCard.tsx           # SortableDeckCard 包装 (我的卡组用)
+├── PublicDeckCard.tsx     # 公开牌组卡片 (探索用)
+├── FavoriteCard.tsx       # 收藏牌组卡片 (收藏用)
+├── LoginPrompt.tsx        # 未登录提示
+└── [deck_id]/             # 牌组详情 + 卡片管理
+```
 
 ### 记忆模式 (`/memorize`)
 
@@ -256,8 +283,3 @@ deck 详情页和 memorize 页共用。zustand 内存缓存 + 服务端 hash 校
 1. **首次挂载**: 批量拉取全部卡片 (BATCH_SIZE=200),存 zustand 缓存 (`hash = ${total}:${lastModified}`)
 2. **再次挂载** (deck ↔ memorize 切换): 瞬间显示缓存 → 拉轻量 hash (`actionGetCardHash`: count + max updatedAt) → 一致则跳过完整拉取
 3. **缓存失效**: 增删改/reorder 改变 `updatedAt` → 下次 hash 校验检测到 → 触发完整拉取。无需手动 invalidate
-
-### 公开探索 (`/explore`)
-
-Server: `actionGetPublicDecks` → `ExploreClient(initialPublicDecks)`
-ExploreClient: `actionSearchPublicDecks` (搜索), `actionToggleDeckFavorite` (收藏)
