@@ -111,7 +111,7 @@ export async function repoGetDecksByUserId(
 ): Promise<RepoOutputDeck[]> {
   log.debug("Getting decks by userId", { userId: input.userId });
   const decks = await prisma.deck.findMany({
-    where: { userId: input.userId, source: { not: "course" } },
+    where: { userId: input.userId, OR: [{ source: { not: "course" } }, { source: null }] },
     include: {
       _count: {
         select: { cards: true },
@@ -139,7 +139,7 @@ export async function repoGetPublicDecks(
   const { limit = 50, offset = 0, orderBy = "createdAt" } = input;
 
   const decks = await prisma.deck.findMany({
-    where: { visibility: Visibility.PUBLIC, source: { not: "course" } },
+    where: { visibility: Visibility.PUBLIC, OR: [{ source: { not: "course" } }, { source: null }] },
     include: {
       _count: {
         select: { cards: true, favorites: true },
@@ -326,10 +326,9 @@ export async function repoSearchPublicDecks(
   const decks = await prisma.deck.findMany({
     where: {
       visibility: Visibility.PUBLIC,
-      source: { not: "course" },
-      OR: [
-        { name: { contains: query, mode: "insensitive" } },
-        { desc: { contains: query, mode: "insensitive" } },
+      AND: [
+        { OR: [{ source: { not: "course" } }, { source: null }] },
+        { OR: [{ name: { contains: query, mode: "insensitive" } }, { desc: { contains: query, mode: "insensitive" } }] },
       ],
     },
     include: {
@@ -354,7 +353,7 @@ export async function repoGetUserFavoriteDecks(
 ): Promise<RepoOutputUserFavoriteDeck[]> {
   log.debug("Getting user favorite decks", { userId: input.userId });
   const favorites = await prisma.deckFavorite.findMany({
-    where: { userId: input.userId, deck: { source: { not: "course" } } },
+    where: { userId: input.userId, deck: { OR: [{ source: { not: "course" } }, { source: null }] } },
     include: {
       deck: {
         include: {

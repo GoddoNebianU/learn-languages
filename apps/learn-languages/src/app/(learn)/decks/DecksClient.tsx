@@ -45,7 +45,7 @@ import { PublicDeckCard, type FavoriteState } from "./PublicDeckCard";
 import { FavoriteCard } from "./FavoriteCard";
 import { LoginPrompt } from "./LoginPrompt";
 import { authClient } from "@/lib/auth/auth-client";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
+
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -60,9 +60,8 @@ export function DecksClient({ userId }: DecksClientProps) {
 
   // Tab
   const [tab, setTab] = useState<"my" | "explore" | "favorites">(userId ? "my" : "explore");
-  const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
   const { data: session } = authClient.useSession();
-  const currentUserId = noSignup ? undefined : (userId || session?.user?.id);
+  const currentUserId = userId || session?.user?.id;
 
   // My Decks state
   const [myDecks, setMyDecks] = useState<ActionOutputDeck[]>([]);
