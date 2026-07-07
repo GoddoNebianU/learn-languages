@@ -16,6 +16,7 @@ export default async function AdminPage() {
   const llm = (services.llm ?? {}) as Record<string, string>;
   const tts = (services.tts ?? {}) as Record<string, string>;
   const smtp = (services.smtp ?? {}) as Record<string, unknown>;
+  const rateLimit = (services.rateLimit ?? {}) as Record<string, unknown>;
 
   const initialSettings = {
     capabilities: {
@@ -40,6 +41,9 @@ export default async function AdminPage() {
         user: (smtp.user as string) ?? "",
         pass: (smtp.pass as string) ?? "",
         from: (smtp.from as string) ?? "",
+      },
+      rateLimit: {
+        dailyLimit: String(rateLimit.dailyLimit ?? "30"),
       },
     },
   };

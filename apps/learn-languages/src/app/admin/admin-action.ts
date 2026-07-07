@@ -170,6 +170,11 @@ const settingsSchema = z.object({
           from: z.string(),
         })
         .optional(),
+      rateLimit: z
+        .object({
+          dailyLimit: z.union([z.string(), z.number()]),
+        })
+        .optional(),
     })
     .optional(),
 });

@@ -55,6 +55,7 @@ export interface ServiceInputUpdateAdminSettings {
       pass: string;
       from: string;
     };
+    rateLimit?: { dailyLimit: string | number };
   };
 }
 
@@ -76,6 +77,9 @@ export interface AdminSettingsData {
       user: string;
       pass: string;
       from: string;
+    };
+    rateLimit: {
+      dailyLimit: string;
     };
   };
 }
@@ -102,6 +106,7 @@ export async function serviceGetAdminSettings(): Promise<{
     const llm = (services.llm ?? {}) as Record<string, string>;
     const tts = (services.tts ?? {}) as Record<string, string>;
     const smtp = (services.smtp ?? {}) as Record<string, unknown>;
+    const rateLimit = (services.rateLimit ?? {}) as Record<string, unknown>;
 
     return {
       success: true,
@@ -129,6 +134,9 @@ export async function serviceGetAdminSettings(): Promise<{
             user: (smtp.user as string) ?? "",
             pass: maskSecret(smtp.pass as string | undefined),
             from: (smtp.from as string) ?? "",
+          },
+          rateLimit: {
+            dailyLimit: String(rateLimit.dailyLimit ?? "30"),
           },
         },
       },
@@ -174,6 +182,11 @@ export async function serviceUpdateAdminSettings(
       mergedServices.smtp = {
         ...input.services.smtp,
         pass: preserveSecret(input.services.smtp.pass, currentSmtp.pass as string | undefined),
+      };
+    }
+    if (input.services?.rateLimit) {
+      mergedServices.rateLimit = {
+        dailyLimit: Number(input.services.rateLimit.dailyLimit ?? 30),
       };
     }
 
