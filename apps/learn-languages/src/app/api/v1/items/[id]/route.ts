@@ -3,10 +3,11 @@ import z from "zod";
 import { getApiUserId } from "@/lib/auth/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItemById, repoUpdateChapterItem, repoDeleteChapterItem } from "@/modules/course/course-repository";
+import { lessonContentSchema } from "@/modules/course/course-content-schemas";
 
 const itemUpdateSchema = z.object({
   title: z.string().min(1).optional(),
-  content: z.record(z.string(), z.unknown()).optional(),
+  content: lessonContentSchema.optional(),
   sortOrder: z.number().int().optional(),
   deckId: z.number().int().nullable().optional(),
 });

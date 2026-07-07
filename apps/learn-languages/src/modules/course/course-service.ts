@@ -42,11 +42,13 @@ import {
   repoUpdateChapterItem,
   repoDeleteChapterItem,
   repoGetChapterItems,
+} from "./course-repository";
+import {
   repoCreateEnrollment,
   repoDeleteEnrollment,
   repoGetEnrolledCourses,
   repoCheckEnrollment,
-} from "./course-repository";
+} from "./course-enrollment-repository";
 
 const log = createLogger("course-service");
 
@@ -282,9 +284,16 @@ export async function serviceEnrollCourse(
   input: ServiceInputEnrollCourse
 ): Promise<{ success: boolean; message: string }> {
   try {
+    const alreadyEnrolled = await repoCheckEnrollment(input);
+    if (alreadyEnrolled) {
+      return { success: false, message: "Already enrolled" };
+    }
     await repoCreateEnrollment(input);
     return { success: true, message: "Enrolled successfully" };
   } catch (error) {
+    if ((error as { code?: string }).code === "P2002") {
+      return { success: false, message: "Already enrolled" };
+    }
     log.error("Failed to enroll", { error, userId: input.userId, courseId: input.courseId });
     return { success: false, message: "Failed to enroll" };
   }
@@ -294,7 +303,10 @@ export async function serviceUnenrollCourse(
   input: ServiceInputUnenrollCourse
 ): Promise<{ success: boolean; message: string }> {
   try {
-    await repoDeleteEnrollment(input);
+    const deleted = await repoDeleteEnrollment(input);
+    if (!deleted) {
+      return { success: false, message: "Not enrolled" };
+    }
     return { success: true, message: "Unenrolled successfully" };
   } catch (error) {
     log.error("Failed to unenroll", { error, userId: input.userId, courseId: input.courseId });

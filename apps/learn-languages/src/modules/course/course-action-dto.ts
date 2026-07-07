@@ -1,6 +1,7 @@
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
-import type { ChapterItemType } from "./course-repository-dto";
+import type { ChapterItemType, LessonContent } from "./course-repository-dto";
+import { lessonContentSchema } from "./course-content-schemas";
 
 // ============================================
 // Course — input schemas
@@ -51,7 +52,7 @@ export const validateActionInputGetPublicCourses = generateValidator(
 );
 
 export const schemaActionInputSearchPublicCourses = z.object({
-  query: z.string().min(1),
+  query: z.string().min(1).max(500),
   limit: z.number().int().positive().optional(),
   offset: z.number().int().nonnegative().optional(),
 });
@@ -59,6 +60,26 @@ export type ActionInputSearchPublicCourses = z.infer<typeof schemaActionInputSea
 export const validateActionInputSearchPublicCourses = generateValidator(
   schemaActionInputSearchPublicCourses
 );
+
+// ============================================
+// Community — input schemas
+// ============================================
+
+export const schemaActionInputAddComment = z.object({
+  courseId: z.number().int().positive(),
+  content: z.string().min(1).max(2000),
+  chapterItemId: z.number().int().positive().optional(),
+});
+export type ActionInputAddComment = z.infer<typeof schemaActionInputAddComment>;
+export const validateActionInputAddComment = generateValidator(schemaActionInputAddComment);
+
+export const schemaActionInputSubmitRating = z.object({
+  courseId: z.number().int().positive(),
+  rating: z.number().int().min(1).max(5),
+  review: z.string().max(1000).optional(),
+});
+export type ActionInputSubmitRating = z.infer<typeof schemaActionInputSubmitRating>;
+export const validateActionInputSubmitRating = generateValidator(schemaActionInputSubmitRating);
 
 // ============================================
 // Chapter — input schemas
@@ -105,7 +126,7 @@ export const schemaActionInputCreateChapterItem = z.object({
   chapterId: z.number().int().positive(),
   type: chapterItemTypeSchema,
   title: z.string().min(1).max(200),
-  content: z.unknown(),
+  content: lessonContentSchema,
   deckId: z.number().int().positive().nullable().optional(),
 });
 export type ActionInputCreateChapterItem = z.infer<typeof schemaActionInputCreateChapterItem>;
@@ -116,7 +137,7 @@ export const validateActionInputCreateChapterItem = generateValidator(
 export const schemaActionInputUpdateChapterItem = z.object({
   chapterItemId: z.number().int().positive(),
   title: z.string().min(1).max(200).optional(),
-  content: z.unknown().optional(),
+  content: lessonContentSchema.optional(),
   deckId: z.number().int().positive().nullable().optional(),
 });
 export type ActionInputUpdateChapterItem = z.infer<typeof schemaActionInputUpdateChapterItem>;
@@ -194,7 +215,7 @@ export type ActionOutputChapterItem = {
   type: ChapterItemType;
   title: string;
   sortOrder: number;
-  content: unknown;
+  content: LessonContent | null;
   deckId: number | null;
   createdAt: Date;
   updatedAt: Date;

@@ -3,11 +3,12 @@ import z from "zod";
 import { getApiUserId } from "@/lib/auth/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItems, repoCreateChapterItem } from "@/modules/course/course-repository";
+import { lessonContentSchema, EMPTY_LESSON_CONTENT } from "@/modules/course/course-content-schemas";
 
 const itemCreateSchema = z.object({
   title: z.string().min(1),
   type: z.enum(["LESSON", "ARTICLE", "DIALOGUE", "MEMORIZE", "EXERCISE"]).optional().default("LESSON"),
-  content: z.record(z.string(), z.unknown()).optional(),
+  content: lessonContentSchema.optional().default(EMPTY_LESSON_CONTENT),
   sortOrder: z.number().int().optional(),
 });
 
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     type: data.type,
     title: data.title,
     sortOrder: data.sortOrder,
-    content: data.content ?? {},
+    content: data.content,
   });
 
   return NextResponse.json({ itemId }, { status: 201 });

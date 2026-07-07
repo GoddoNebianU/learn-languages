@@ -20,43 +20,24 @@ import type {
   VocabularyItem,
   ExerciseQuestion,
 } from "@/modules/course/course-repository-dto";
+import { lessonContentSchema, EMPTY_LESSON_CONTENT } from "@/modules/course/course-content-schemas";
 
 interface LessonContentEditorProps {
   lesson: ActionOutputChapterItem;
   onSave: (updates: { title: string; content: LessonContent }) => Promise<boolean>;
 }
 
-function normalize(content: unknown): LessonContent {
-  const empty: LessonContent = {
-    article: { body: "" },
-    dialogue: { lines: [] },
-    vocabulary: { items: [] },
-    grammar: { body: "" },
-    exercises: { questions: [] },
+function normalize(content: LessonContent | null): LessonContent {
+  if (!content) return EMPTY_LESSON_CONTENT;
+  const result = lessonContentSchema.safeParse(content);
+  if (!result.success) return EMPTY_LESSON_CONTENT;
+  return {
+    article: result.data.article ?? { body: "", translation: "" },
+    dialogue: result.data.dialogue ?? { lines: [] },
+    vocabulary: result.data.vocabulary ?? { items: [] },
+    grammar: result.data.grammar ?? { body: "" },
+    exercises: result.data.exercises ?? { questions: [] },
   };
-  if (!content || typeof content !== "object") return empty;
-  const c = content as Record<string, unknown>;
-  const result: LessonContent = { ...empty };
-  if (c.article && typeof c.article === "object") {
-    const a = c.article as { body?: unknown; translation?: unknown };
-    result.article = {
-      body: typeof a.body === "string" ? a.body : "",
-      translation: typeof a.translation === "string" ? a.translation : "",
-    };
-  }
-  if (c.dialogue && typeof c.dialogue === "object" && Array.isArray((c.dialogue as { lines?: unknown }).lines)) {
-    result.dialogue = { lines: (c.dialogue as { lines: DialogueLine[] }).lines };
-  }
-  if (c.vocabulary && typeof c.vocabulary === "object" && Array.isArray((c.vocabulary as { items?: unknown }).items)) {
-    result.vocabulary = { items: (c.vocabulary as { items: VocabularyItem[] }).items };
-  }
-  if (c.grammar && typeof c.grammar === "object" && typeof (c.grammar as { body?: unknown }).body === "string") {
-    result.grammar = { body: (c.grammar as { body: string }).body };
-  }
-  if (c.exercises && typeof c.exercises === "object" && Array.isArray((c.exercises as { questions?: unknown }).questions)) {
-    result.exercises = { questions: (c.exercises as { questions: ExerciseQuestion[] }).questions };
-  }
-  return result;
 }
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {

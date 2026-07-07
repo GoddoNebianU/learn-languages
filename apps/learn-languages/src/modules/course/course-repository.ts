@@ -22,9 +22,15 @@ import {
   RepoInputDeleteChapterItem,
   RepoInputGetChapterItems,
   RepoOutputChapterItem,
+  type LessonContent,
 } from "./course-repository-dto";
 
 const log = createLogger("course-repository");
+
+const VALID_CHAPTER_ITEM_TYPES = new Set(["ARTICLE", "DIALOGUE", "MEMORIZE", "EXERCISE", "LESSON"]);
+function safeType(t: string): RepoOutputChapterItem["type"] {
+  return VALID_CHAPTER_ITEM_TYPES.has(t) ? (t as RepoOutputChapterItem["type"]) : "LESSON";
+}
 
 // ============================================
 // Course mappers
@@ -226,13 +232,16 @@ export async function repoGetChapterIdByItemId(itemId: number): Promise<number |
 
 export async function repoCreateChapter(input: RepoInputCreateChapter): Promise<number> {
   log.debug("Creating chapter", { courseId: input.courseId });
-  const maxSortOrder = await prisma.chapter.count({ where: { courseId: input.courseId } });
-  const chapter = await prisma.chapter.create({
-    data: {
-      courseId: input.courseId,
-      title: input.title,
-      sortOrder: input.sortOrder ?? maxSortOrder,
-    },
+  const chapter = await prisma.$transaction(async (tx) => {
+    if (input.sortOrder === undefined) {
+      const maxSortOrder = await tx.chapter.count({ where: { courseId: input.courseId } });
+      return tx.chapter.create({
+        data: { courseId: input.courseId, title: input.title, sortOrder: maxSortOrder },
+      });
+    }
+    return tx.chapter.create({
+      data: { courseId: input.courseId, title: input.title, sortOrder: input.sortOrder },
+    });
   });
   log.info("Chapter created", { chapterId: chapter.id });
   return chapter.id;
@@ -281,16 +290,22 @@ export async function repoGetChaptersByCourseId(
 
 export async function repoCreateChapterItem(input: RepoInputCreateChapterItem): Promise<number> {
   log.debug("Creating chapter item", { chapterId: input.chapterId });
-  const maxSortOrder = await prisma.chapterItem.count({ where: { chapterId: input.chapterId } });
-  const item = await prisma.chapterItem.create({
-    data: {
-      chapterId: input.chapterId,
-      type: input.type,
-      title: input.title,
-      sortOrder: input.sortOrder ?? maxSortOrder,
-      content: input.content ?? {},
-      deckId: input.deckId ?? null,
-    },
+  const item = await prisma.$transaction(async (tx) => {
+    if (input.sortOrder === undefined) {
+      const maxSortOrder = await tx.chapterItem.count({ where: { chapterId: input.chapterId } });
+      return tx.chapterItem.create({
+        data: {
+          chapterId: input.chapterId, type: input.type, title: input.title,
+          sortOrder: maxSortOrder, content: input.content as Prisma.InputJsonValue, deckId: input.deckId ?? null,
+        },
+      });
+    }
+    return tx.chapterItem.create({
+      data: {
+        chapterId: input.chapterId, type: input.type, title: input.title,
+          sortOrder: input.sortOrder, content: input.content as Prisma.InputJsonValue, deckId: input.deckId ?? null,
+      },
+    });
   });
   log.info("Chapter item created", { chapterItemId: item.id });
   return item.id;
@@ -338,10 +353,10 @@ export async function repoGetChapterItems(
   return items.map((item) => ({
     id: item.id,
     chapterId: item.chapterId,
-    type: item.type as RepoOutputChapterItem["type"],
+    type: safeType(item.type),
     title: item.title,
     sortOrder: item.sortOrder,
-    content: "content" in item ? item.content : null,
+    content: "content" in item ? (item.content as LessonContent) : null,
     deckId: item.deckId,
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
@@ -354,18 +369,12 @@ export async function repoGetChapterItemById(itemId: number): Promise<RepoOutput
   return {
     id: item.id,
     chapterId: item.chapterId,
-    type: item.type as RepoOutputChapterItem["type"],
+    type: safeType(item.type),
     title: item.title,
     sortOrder: item.sortOrder,
-    content: item.content,
+    content: item.content as LessonContent | null,
     deckId: item.deckId,
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
   };
 }
-
-// ============================================
-// Enrollment
-// ============================================
-
-export * from "./course-enrollment-repository";

@@ -1,5 +1,5 @@
 import { Visibility } from "../../../generated/prisma/enums";
-import type { ChapterItemType } from "./course-repository-dto";
+import type { ChapterItemType, LessonContent } from "./course-repository-dto";
 
 // ============================================
 // Course
@@ -112,14 +112,14 @@ export type ServiceInputCreateChapterItem = {
   chapterId: number;
   type: ChapterItemType;
   title: string;
-  content: unknown;
+  content: LessonContent;
   deckId?: number | null;
 };
 
 export type ServiceInputUpdateChapterItem = {
   chapterItemId: number;
   title?: string;
-  content?: unknown;
+  content?: LessonContent;
   deckId?: number | null;
 };
 
@@ -138,7 +138,7 @@ export type ServiceOutputChapterItem = {
   type: ChapterItemType;
   title: string;
   sortOrder: number;
-  content: unknown;
+  content: LessonContent | null;
   deckId: number | null;
   createdAt: Date;
   updatedAt: Date;

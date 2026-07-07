@@ -2,6 +2,7 @@
 
 import { ValidateError } from "@/lib/errors";
 import { prisma } from "@/lib/db";
+import { Visibility } from "../../../generated/prisma/enums";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import {
   ActionInputCreateChapter,
@@ -130,7 +131,7 @@ export async function actionGetChaptersByCourseId(
     if (!course) return { success: false, message: "Course not found" };
 
     const userId = await getCurrentUserId();
-    if (course.visibility !== "PUBLIC" && course.userId !== userId) {
+    if (course.visibility !== Visibility.PUBLIC && course.userId !== userId) {
       return { success: false, message: "Forbidden" };
     }
 
@@ -235,7 +236,7 @@ export async function actionGetChapterItems(
     if (!chapter) return { success: false, message: "Chapter not found" };
 
     const userId = await getCurrentUserId();
-    if (chapter.course.visibility !== "PUBLIC" && chapter.course.userId !== userId) {
+    if (chapter.course.visibility !== Visibility.PUBLIC && chapter.course.userId !== userId) {
       return { success: false, message: "Forbidden" };
     }
 
@@ -268,7 +269,7 @@ export async function actionGetChapterItemById(itemId: number) {
 
     const userId = await getCurrentUserId();
     const isOwner = chapter.course.userId === userId;
-    const isPublic = chapter.course.visibility === "PUBLIC";
+    const isPublic = chapter.course.visibility === Visibility.PUBLIC;
     if (!isOwner && !isPublic) return { success: false, message: "Forbidden" };
 
     return { success: true, message: "OK", data: item };

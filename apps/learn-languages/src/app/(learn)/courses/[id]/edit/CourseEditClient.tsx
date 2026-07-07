@@ -24,6 +24,7 @@ import type {
   ActionOutputChapterItem,
 } from "@/modules/course/course-action-dto";
 import type { LessonContent } from "@/modules/course/course-repository-dto";
+import { EMPTY_LESSON_CONTENT } from "@/modules/course/course-content-schemas";
 import { LessonContentEditor } from "./LessonContentEditor";
 import { CourseMetaEditor, ChapterTitleEditor } from "./CourseMetaEditor";
 import { CourseSidebarTree, type SidebarSelection } from "./CourseSidebarTree";
@@ -37,14 +38,6 @@ type DeleteTarget =
   | { kind: "chapter"; id: number; title: string }
   | { kind: "lesson"; id: number; title: string }
   | null;
-
-const EMPTY_LESSON_CONTENT: LessonContent = {
-  article: { body: "" },
-  dialogue: { lines: [] },
-  vocabulary: { items: [] },
-  grammar: { body: "" },
-  exercises: { questions: [] },
-};
 
 export function CourseEditClient({ course, chapters: initial }: CourseEditClientProps) {
   const t = useTranslations("courses.editor");
@@ -101,7 +94,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
       chapterId,
       type: "LESSON",
       title: t("newLesson"),
-      content: JSON.parse(JSON.stringify(EMPTY_LESSON_CONTENT)),
+      content: EMPTY_LESSON_CONTENT,
     });
     if (result.success && result.chapterItemId) {
       const newItem: ActionOutputChapterItem = {
@@ -110,7 +103,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
         type: "LESSON",
         title: t("newLesson"),
         sortOrder: chapter.items.length,
-        content: JSON.parse(JSON.stringify(EMPTY_LESSON_CONTENT)),
+        content: EMPTY_LESSON_CONTENT,
         deckId: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -184,8 +177,8 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
     setChapters(chapters.map((c) => (c.id === chapterId ? { ...c, items: reorderedItems } : c)));
     setOpLoading(`move-lesson-${a.id}`);
     await Promise.all([
-      actionUpdateChapterItem({ chapterItemId: a.id, content: a.content }),
-      actionUpdateChapterItem({ chapterItemId: b.id, content: b.content }),
+      actionUpdateChapterItem({ chapterItemId: a.id, content: a.content ?? undefined }),
+      actionUpdateChapterItem({ chapterItemId: b.id, content: b.content ?? undefined }),
     ]);
     setOpLoading(null);
   };
@@ -210,7 +203,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
     const result = await actionUpdateChapterItem({
       chapterItemId: itemId,
       title: updates.title,
-      content: JSON.parse(JSON.stringify(updates.content)),
+      content: updates.content,
     });
     if (result.success) {
       setChapters(

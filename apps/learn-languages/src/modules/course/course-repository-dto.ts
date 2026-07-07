@@ -1,52 +1,19 @@
 import { Visibility } from "../../../generated/prisma/enums";
+import type {
+  LessonContent,
+  VocabularyItem,
+  DialogueLine,
+  ExerciseQuestion,
+} from "./course-content-schemas";
+
+// Re-export content types from the single source of truth (Zod schemas)
+export type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion };
 
 // ============================================
-// Content JSON shapes (stored in ChapterItem.content)
+// Content types
 // ============================================
 
 export type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
-
-export interface VocabularyItem {
-  word: string;
-  pronunciation?: string;
-  translation: string;
-  partOfSpeech?: string;
-  example?: string;
-}
-
-export interface LessonContent {
-  article?: { body: string; translation?: string };
-  dialogue?: { lines: DialogueLine[] };
-  vocabulary?: { items: VocabularyItem[] };
-  grammar?: { body: string };
-  exercises?: { questions: ExerciseQuestion[] };
-}
-
-export interface DialogueLine {
-  speaker: string;
-  text: string;
-  translation?: string;
-}
-
-export interface ArticleContent {
-  body: string;
-}
-
-export interface DialogueContent {
-  lines: DialogueLine[];
-}
-
-export interface ExerciseQuestion {
-  type: "MULTIPLE_CHOICE" | "FILL_BLANK";
-  question: string;
-  options?: string[];
-  answer: number | string;
-  explanation?: string;
-}
-
-export interface ExerciseContent {
-  questions: ExerciseQuestion[];
-}
 
 // MEMORIZE items use the deckId field; content is empty.
 
@@ -158,7 +125,7 @@ export interface RepoInputCreateChapterItem {
   type: ChapterItemType;
   title: string;
   sortOrder?: number;
-  content: unknown;
+  content: LessonContent;
   deckId?: number | null;
 }
 
@@ -166,7 +133,7 @@ export interface RepoInputUpdateChapterItem {
   id: number;
   title?: string;
   sortOrder?: number;
-  content?: unknown;
+  content?: LessonContent;
   deckId?: number | null;
 }
 
@@ -185,7 +152,7 @@ export type RepoOutputChapterItem = {
   type: ChapterItemType;
   title: string;
   sortOrder: number;
-  content: unknown;
+  content: LessonContent | null;
   deckId: number | null;
   createdAt: Date;
   updatedAt: Date;
