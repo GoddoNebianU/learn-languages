@@ -8,10 +8,10 @@
  * keeping the canonical source of truth in one place.
  */
 
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../../generated/prisma/client";
 import type { InputJsonValue } from "@prisma/client/runtime/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { DEFAULT_CAPABILITIES, DEFAULT_SERVICES } from "../src/lib/services-schema";
+import { DEFAULT_CAPABILITIES, DEFAULT_SERVICES } from "../../src/lib/services-schema";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {

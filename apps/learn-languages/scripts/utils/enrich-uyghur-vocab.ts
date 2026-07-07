@@ -13,7 +13,7 @@
  *   DATABASE_URL=xxx npx tsx scripts/enrich-uyghur-vocab.ts
  */
 
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const connectionString = process.env.DATABASE_URL;

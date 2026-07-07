@@ -17,7 +17,7 @@
  *   SOURCE_DATABASE_URL="$DEV_URL" npx tsx scripts/copy-courses-to-target.ts
  */
 
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 function bail(message: string): never {

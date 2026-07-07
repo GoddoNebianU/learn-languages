@@ -7,7 +7,7 @@
  *   DATABASE_URL=xxx npx tsx scripts/seed-test-cards.ts
  */
 
-import { PrismaClient } from "../generated/prisma/client";
+import { PrismaClient } from "../../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import cardData from "./test-cards-data.json";
 

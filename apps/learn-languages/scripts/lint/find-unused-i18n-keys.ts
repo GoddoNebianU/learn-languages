@@ -273,7 +273,7 @@ for (const k of unused) {
 }
 
 const argv = new Set(process.argv.slice(2));
-const BASELINE_PATH = path.join(ROOT, "scripts", "i18n-unused-baseline.json");
+const BASELINE_PATH = path.join(ROOT, "scripts", "lint", "i18n-unused-baseline.json");
 
 function loadBaseline(): Set<string> {
   if (!fs.existsSync(BASELINE_PATH)) return new Set();
