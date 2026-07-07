@@ -31,7 +31,7 @@ export function PageLayout({
     return (
       <div
         className={cn(
-          "flex min-h-[var(--page-min-h)] justify-start bg-white px-4 py-6",
+          "flex min-h-[var(--page-min-h)] justify-center bg-white px-4 py-6",
           alignClasses[align],
           className
         )}
