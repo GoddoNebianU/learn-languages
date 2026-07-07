@@ -6,11 +6,15 @@ const isDev = serverEnv.NODE_ENV !== "production";
 
 const logLevel = process.env.LOG_LEVEL ?? (isDev ? "debug" : "info");
 
-const transportsList: winston.transport[] = isDev
-  ? [devTransport]
-  : [prodConsoleTransport, getFileTransport()];
+function buildTransports(): winston.transport[] {
+  if (isDev) return [devTransport];
+  const list: winston.transport[] = [prodConsoleTransport];
+  const fileTransport = getFileTransport();
+  if (fileTransport) list.push(fileTransport);
+  return list;
+}
 
 export const logger = winston.createLogger({
   level: logLevel,
-  transports: transportsList,
+  transports: buildTransports(),
 });
