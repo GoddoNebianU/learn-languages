@@ -42,6 +42,30 @@
 }
 
 /**
+ * Reading content — comfortable text sizes for course lessons and articles.
+ *
+ * Overrides compact density text variables when the parent layout runs
+ * [data-density="compact"].  Sits slightly above Tailwind defaults for
+ * readability of language-learning / long-form content.
+ */
+.reading-content {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: calc(1.125 / 0.8125);
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: calc(1.375 / 0.9375);
+  --text-base: 1.0625rem;
+  --text-base--line-height: calc(1.625 / 1.0625);
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: calc(1.625 / 1.1875);
+  --text-xl: 1.375rem;
+  --text-xl--line-height: calc(1.5 / 1.375);
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: calc(1.5 / 1.625);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: calc(1.5 / 2);
+}
+
+/**
  * Tailwind CSS v4 主题配置
  * 使用 @theme 指令定义主题变量
  */

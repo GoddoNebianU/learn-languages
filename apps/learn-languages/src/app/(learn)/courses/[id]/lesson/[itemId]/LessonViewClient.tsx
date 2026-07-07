@@ -128,7 +128,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
   };
 
   return (
-    <>
+    <div className="reading-content">
     <VStack gap={8} align="stretch">
       <div>
         <HStack justify="between" align="start" wrap>
@@ -299,6 +299,6 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
         onClose={() => setDictWord(null)}
       />
     )}
-    </>
+    </div>
   );
 }
