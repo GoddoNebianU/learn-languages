@@ -109,8 +109,9 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
         arrangeWords: te("arrangeWords"),
         translateToTarget: te("translateToTarget"),
       },
+      lesson.id,
     ),
-    [content, te],
+    [content, te, lesson.id],
   );
 
   useEffect(() => {

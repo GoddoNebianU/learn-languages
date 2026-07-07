@@ -1,21 +1,29 @@
 import type { DialogueLine, VocabularyItem, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 
-function shuffle<T>(arr: T[]): T[] {
+function createRng(seed: number): () => number {
+  let s = seed | 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) | 0;
+    return (s >>> 0) / 0x100000000;
+  };
+}
+
+function shuffle<T>(arr: T[], rng: () => number): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
-function pickRandom<T>(arr: T[], n: number): T[] {
-  return shuffle(arr).slice(0, n);
+function pickRandom<T>(arr: T[], n: number, rng: () => number): T[] {
+  return shuffle(arr, rng).slice(0, n);
 }
 
-function distractors(items: VocabularyItem[], correct: string, count: number): string[] {
+function distractors(items: VocabularyItem[], correct: string, count: number, rng: () => number): string[] {
   const pool = items.filter((v) => v.translation !== correct).map((v) => v.translation);
-  return pickRandom(pool, count);
+  return pickRandom(pool, count, rng);
 }
 
 export interface ExerciseMessages {
@@ -30,13 +38,15 @@ export function generateExercises(
   dialogue: DialogueLine[],
   custom: ExerciseQuestion[],
   messages: ExerciseMessages,
+  seed: number,
 ): ExerciseQuestion[] {
+  const rng = createRng(seed);
   const questions: ExerciseQuestion[] = [];
 
   if (vocab.length >= 4) {
-    const sampled = pickRandom(vocab, Math.min(6, vocab.length));
+    const sampled = pickRandom(vocab, Math.min(6, vocab.length), rng);
     for (const v of sampled) {
-      const opts = shuffle([v.translation, ...distractors(vocab, v.translation, 3)]);
+      const opts = shuffle([v.translation, ...distractors(vocab, v.translation, 3, rng)], rng);
       questions.push({
         type: "MULTIPLE_CHOICE",
         question: messages.whatDoesItMean(v.word),
@@ -47,7 +57,7 @@ export function generateExercises(
     }
 
     const fillVocab = vocab.filter((v) => v.example);
-    for (const v of pickRandom(fillVocab, Math.min(2, fillVocab.length))) {
+    for (const v of pickRandom(fillVocab, Math.min(2, fillVocab.length), rng)) {
       if (!v.example) continue;
       const blanked = v.example.replace(new RegExp(v.word, "g"), "___");
       questions.push({
@@ -60,21 +70,21 @@ export function generateExercises(
   }
 
   if (dialogue.length >= 2) {
-    const sampled = pickRandom(dialogue, Math.min(3, dialogue.length));
+    const sampled = pickRandom(dialogue, Math.min(3, dialogue.length), rng);
     for (const line of sampled) {
       const words = line.text.split(/\s+/).filter((w) => w.length > 0);
       if (words.length < 3) continue;
-      const shuffled = shuffle(words);
+      const shuffledWords = shuffle(words, rng);
       questions.push({
         type: "MULTIPLE_CHOICE",
-        question: `${messages.arrangeWords}\n${shuffled.join(" / ")}`,
-        options: [line.text, shuffle(words).join(" "), shuffle(words).join(" "), shuffle(words).join(" ")],
+        question: `${messages.arrangeWords}\n${shuffledWords.join(" / ")}`,
+        options: [line.text, shuffle(words, rng).join(" "), shuffle(words, rng).join(" "), shuffle(words, rng).join(" ")],
         answer: 0,
         explanation: line.translation ?? "",
       });
     }
 
-    const transLine = pickRandom(dialogue, 1)[0];
+    const transLine = pickRandom(dialogue, 1, rng)[0];
     if (transLine && transLine.translation) {
       questions.push({
         type: "FILL_BLANK",
@@ -86,8 +96,8 @@ export function generateExercises(
   }
 
   if (custom.length > 0) {
-    questions.push(...shuffle(custom).slice(0, 3));
+    questions.push(...shuffle(custom, rng).slice(0, 3));
   }
 
-  return shuffle(questions);
+  return shuffle(questions, rng);
 }
