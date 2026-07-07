@@ -1,0 +1,45 @@
+{
+  "title": "动词：时态、体与式",
+  "sections": [
+    {
+      "id": "verb-overview",
+      "title": "动词结构概述",
+      "content": "<p>维吾尔语动词极为复杂，可按固定顺序添加多个后缀。基本模板为：</p><p><strong>词干 → 语态 → 否定 → 体 → 能力 → 时态/式 → 人称</strong></p><p>示例：<em>yaz<strong>dur</strong>al<strong>ma</strong>y<strong>wat</strong>i<strong>men</strong></em>（我没能让[某人]写）= yaz-（写）+ -dur-（使动）+ -ala-（能力）+ -ma-（否定）+ -wat-（进行）+ -i-（助动）+ -men（第一人称单数）</p><p>词典形式（不定式）以 <strong>-maq</strong>（后元音）或 <strong>-mek</strong>（前元音）结尾：<em>yazmaq</em>（写），<em>körmek</em>（看）。去掉这个结尾就得到<strong>动词词干</strong>：<em>yaz-</em>、<em>kör-</em>。</p>"
+    },
+    {
+      "id": "present-future",
+      "title": "现在—将来时（泛时时）",
+      "content": "<p>现在—将来时表示习惯性动作、一般事实和将来事件。由 <strong>-i-</strong> 或 <strong>-y-</strong> + 人称后缀构成：</p><table><thead><tr><th>人称</th><th>yazmaq（写）</th><th>ishlimek（工作）</th></tr></thead><tbody><tr><td>men</td><td>yaz<strong>imen</strong></td><td>ishl<strong>eymen</strong></td></tr><tr><td>sen</td><td>yaz<strong>isen</strong></td><td>ishl<strong>eysen</strong></td></tr><tr><td>siz</td><td>yaz<strong>isiz</strong></td><td>ishl<strong>eysiz</strong></td></tr><tr><td>u</td><td>yaz<strong>idu</strong></td><td>ishl<strong>eydu</strong></td></tr><tr><td>biz</td><td>yaz<strong>imiz</strong></td><td>ishl<strong>eymiz</strong></td></tr><tr><td>siler</td><td>yaz<strong>isiler</strong></td><td>ishl<strong>eysiler</strong></td></tr><tr><td>ular</td><td>yaz<strong>idu</strong></td><td>ishl<strong>eydu</strong></td></tr></tbody></table><p>元音结尾词干后用连接成分 <strong>-y-</strong>；辅音结尾词干后用 <strong>-i-</strong>。</p><p>示例：</p><ul><li><em>Men her küni kitab oqu<strong>ymen</strong>.</em>（我每天读书。）</li><li><em>U <strong>ëte</strong> keli<strong>du</strong>.</em>（他/她明天来。）</li><li><em>Yamghur yagh<strong>idu</strong>.</em>（下雨了 / 会下雨的。）</li></ul>"
+    },
+    {
+      "id": "simple-past",
+      "title": "一般过去时",
+      "content": "<p>一般过去时表示完成的动作。由 <strong>-di</strong>（清辅音后为 <strong>-ti</strong>）+ 人称后缀构成：</p><table><thead><tr><th>人称</th><th>元音/浊辅音后</th><th>清辅音后</th><th>示例（yaz-）</th></tr></thead><tbody><tr><td>men</td><td>-dim</td><td>-tim</td><td>yaz<strong>dim</strong></td></tr><tr><td>sen</td><td>-ding</td><td>-ting</td><td>yaz<strong>ding</strong></td></tr><tr><td>siz</td><td>-dingiz</td><td>-tingiz</td><td>yaz<strong>dingiz</strong></td></tr><tr><td>u</td><td>-di</td><td>-ti</td><td>yaz<strong>di</strong></td></tr><tr><td>biz</td><td>-duq</td><td>-tuq</td><td>yaz<strong>duq</strong></td></tr><tr><td>siler</td><td>-dinglar</td><td>-tinglar</td><td>yaz<strong>dinglar</strong></td></tr><tr><td>ular</td><td>-di</td><td>-ti</td><td>yaz<strong>di</strong></td></tr></tbody></table><p>示例：</p><ul><li><em>Men tünügün kitab oqu<strong>dum</strong>.</em>（我昨天读了一本书。）</li><li><em>U kel<strong>midi</strong>.</em>（他/她没有来。）——注意：-ma-（否定）在 -di 之前</li><li><em>Biz bazargha bar<strong>duq</strong>.</em>（我们去了市场。）</li></ul>"
+    },
+    {
+      "id": "continuous",
+      "title": "现在进行时（进行体）",
+      "content": "<p>现在进行时表示正在进行的动作。由 <strong>-wat-</strong>（后）/ <strong>-wet-</strong>（前）/ <strong>-wat-</strong>（辅音后）+ 助动 <strong>-i-/-y-</strong> + 人称后缀构成：</p><table><thead><tr><th>人称</th><th>yazmaq</th><th>ishlimek</th></tr></thead><tbody><tr><td>men</td><td>yaz<strong>iwatimen</strong></td><td>ishl<strong>ewatimen</strong></td></tr><tr><td>sen</td><td>yaz<strong>iwatisen</strong></td><td>ishl<strong>ewatisen</strong></td></tr><tr><td>u</td><td>yaz<strong>iwatidu</strong></td><td>ishl<strong>ewatidu</strong></td></tr><tr><td>biz</td><td>yaz<strong>iwatimiz</strong></td><td>ishl<strong>ewatimiz</strong></td></tr></tbody></table><p>完整形式包含副动词标记 <em>-ip/-p</em> + <em>yat-</em>（躺）+ 助动词。缩合：<em>yazip yatimen</em> → <em>yaziwatimen</em>。</p><p>示例：</p><ul><li><em>Men hazir kitab oqu<strong>watimen</strong>.</em>（我现在正在看书。）</li><li><em>U nime ishl<strong>ewatidu</strong>?</em>（他/她在做什么？）</li></ul>"
+    },
+    {
+      "id": "conditional",
+      "title": "条件式",
+      "content": "<p>条件式表示"如果"或假设情况。由 <strong>-sa/-se</strong> + 人称后缀构成：</p><table><thead><tr><th>人称</th><th>yaz-（写）</th><th>kel-（来）</th></tr></thead><tbody><tr><td>men</td><td>yaz<strong>sam</strong></td><td>kel<strong>sem</strong></td></tr><tr><td>sen</td><td>yaz<strong>sang</strong></td><td>kel<strong>seng</strong></td></tr><tr><td>siz</td><td>yaz<strong>singiz</strong></td><td>kel<strong>singiz</strong></td></tr><tr><td>u</td><td>yaz<strong>sa</strong></td><td>kel<strong>se</strong></td></tr><tr><td>biz</td><td>yaz<strong>saq</strong></td><td>kel<strong>sek</strong></td></tr><tr><td>siler</td><td>yaz<strong>sanglar</strong></td><td>kel<strong>sengler</strong></td></tr></tbody></table><p>示例：</p><ul><li><em>U kel<strong>se</strong>, men barimen.</em>（如果他/她来，我就去。）</li><li><em>Pulungiz bol<strong>sa</strong>...</em>（如果您有钱的话……）</li></ul>"
+    },
+    {
+      "id": "imperative",
+      "title": "命令—愿望式",
+      "content": "<p>命令式在不同人称有不同的形式：</p><table><thead><tr><th>人称</th><th>后缀</th><th>yazmaq</th><th>含义</th></tr></thead><tbody><tr><td>第一人称单数</td><td>-ay / -ey</td><td>yaz<strong>ay</strong></td><td>让我写吧</td></tr><tr><td>第二人称单数（非正式）</td><td>（词干）</td><td>yaz!</td><td>写！</td></tr><tr><td>第二人称单数（尊称）</td><td>-ng / -ing</td><td>yaz<strong>ing</strong>!</td><td>请您写！</td></tr><tr><td>第三人称单数</td><td>-sun</td><td>yaz<strong>sun</strong></td><td>让他/她写吧</td></tr><tr><td>第一人称复数</td><td>-ayli / -eyli</td><td>yaz<strong>ayli</strong></td><td>我们写吧</td></tr><tr><td>第二人称复数（非正式）</td><td>-nglar / -inglar</td><td>yaz<strong>inglar</strong>!</td><td>你们写！</td></tr><tr><td>第二人称复数（尊称）</td><td>-sila</td><td>yaz<strong>sila</strong>!</td><td>您们请写！</td></tr><tr><td>第三人称复数</td><td>-sun</td><td>yaz<strong>sun</strong></td><td>让他们写吧</td></tr></tbody></table><p>否定命令式：在命令/愿望式结尾前加 <strong>-ma/-me</strong>：</p><ul><li><em>Yaz<strong>ma</strong>!</em>（别写！）</li><li><em>Kel<strong>me</strong>!</em>（别来！）</li><li><em>Yaz<strong>may</strong>!</em>（别让我写！）</li></ul>"
+    },
+    {
+      "id": "negation",
+      "title": "动词否定",
+      "content": "<p>动词否定使用后缀 <strong>-ma</strong>（后元音）/ <strong>-me</strong>（前元音），置于动词词干和语态后缀之后、时态/体之前：</p><ul><li><em>yaz-</em>（写）→ <em>yaz<strong>ma</strong>-</em>（不写）</li><li><em>kel-</em>（来）→ <em>kel<strong>me</strong>-</em>（不来）</li><li><em>yaz<strong>ma</strong>ymen</em>（我不写 / 我不会写）</li><li><em>yaz<strong>mi</strong>dim</em>（我没有写）——-ma- + -di- → -mi-（元音融合）</li><li><em>kel<strong>me</strong>ydu</em>（他/她不来）</li></ul><p>注意：<em>-ma/-me</em> 的元音可能与后面的 <em>-i</em> 融合：<em>yaz-ma-imen</em> → 表层 <em>yazmaymen</em>。</p>"
+    },
+    {
+      "id": "ability",
+      "title": "能力：-ala- / -ele-",
+      "content": "<p>能力后缀 <strong>-ala-</strong>（后元音）/ <strong>-ele-</strong>（前元音）表示"能、会"：</p><ul><li><em>yaz<strong>ala</strong>ymen</em>（我能写）</li><li><em>yaz<strong>al</strong>midim</em>（我没能写）——ala + ma + di → almidi</li><li><em>oq<strong>uya</strong>laysen?</em>（你能读吗？）</li></ul><p>无能通过否定能力后缀来表达：<em>-alma-/-elme-</em>。</p>"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/design-system/card";
 import { VStack } from "@/design-system/stack";
@@ -77,6 +77,8 @@ function TocItem({
 
 export default function GrammarPage() {
   const t = useTranslations("grammar");
+  const locale = useLocale();
+  const localePrefix = locale === "zh-CN" ? "/zh" : "";
   const [loadedSections, setLoadedSections] = useState<LoadedSection[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -88,12 +90,12 @@ export default function GrammarPage() {
 
     async function loadAll() {
       try {
-        const indexRes = await fetch("/grammar/index.json");
+        const indexRes = await fetch(`/grammar${localePrefix}/index.json`);
         if (!indexRes.ok) throw new Error("Failed to load grammar index");
         const index: GrammarFileIndex[] = await indexRes.json();
 
         const filePromises = index.map(async (item) => {
-          const fileRes = await fetch(`/grammar/${item.file}`);
+          const fileRes = await fetch(`/grammar${localePrefix}/${item.file}`);
           if (!fileRes.ok) throw new Error(`Failed to load ${item.file}`);
           const data: GrammarFileData = await fileRes.json();
           return { ...data, fileId: item.id };
@@ -114,7 +116,7 @@ export default function GrammarPage() {
 
     loadAll();
     return () => { cancelled = true; };
-  }, []);
+  }, [localePrefix]);
 
   // Track active section on scroll
   useEffect(() => {

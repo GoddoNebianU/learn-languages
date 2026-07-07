@@ -1,0 +1,30 @@
+{
+  "title": "形容词、副词、数词与后置词",
+  "sections": [
+    {
+      "id": "adjectives",
+      "title": "形容词",
+      "content": "<p>维吾尔语形容词位于所修饰的名词之前，<strong>不</strong>与名词在数或格上保持一致：</p><ul><li><em>yaxshi kitab</em>（好书）</li><li><em>yaxshi kitablar</em>（多本好书）</li><li><em>chong öy</em>（大房子）</li><li><em>chong öylerde</em>（在大房子里）</li></ul><p>形容词可以和系词连用做谓语：</p><ul><li><em>Bu kitab <strong>yaxshi</strong>.</em>（这本书很好。）</li><li><em>Hawa <strong>issiq</strong>.</em>（天气很热。）</li></ul><h4>强化（重叠式）</h4><p>形容词可以通过将第一个音节重复并后加 <strong>p</strong> 来强化：</p><ul><li><em>qara</em>（黑）→ <em><strong>qap</strong>qara</em>（漆黑）</li><li><em>qizil</em>（红）→ <em><strong>qip</strong>qizil</em>（鲜红）</li><li><em>kök</em>（蓝）→ <em><strong>köp</strong>kök</em>（深蓝）</li><li><em>tüz</em>（直）→ <em><strong>tüp</strong>tüz</em>（笔直）</li><li><em>yëngi</em>（新）→ <em><strong>yep</strong>yëngi</em>（崭新的）</li></ul>"
+    },
+    {
+      "id": "comparative",
+      "title": "比较级与最高级",
+      "content": "<h4>比较级</h4><p>通过<strong>从格（-din/-tin）</strong>标记被比较的名词来构成：</p><ul><li><em>Bu öy u öy<strong>din</strong> chong.</em>（这座房子比那座房子大。）</li><li><em>U men<strong>din</strong> ülken.</em>（他/她比我大。）</li><li><em>Bügün tünügün<strong>din</strong> issiq.</em>（今天比昨天热。）</li></ul><p>后缀 <strong>-raq/-rek</strong> 也可以表示较低程度的比较（"稍微、比较"）：</p><ul><li><em>chong<strong>raq</strong></em>（稍大一些，比较大的）</li><li><em>yaxshi<strong>raq</strong></em>（好一些的）</li></ul><h4>最高级</h4><p>在形容词前加 <strong>eng</strong>（最）来表示：</p><ul><li><em><strong>eng</strong> chong öy</em>（最大的房子）</li><li><em><strong>eng</strong> yaxshi kitab</em>（最好的书）</li><li><em><strong>eng</strong> chirayliq qiz</em>（最漂亮的女孩）</li></ul>"
+    },
+    {
+      "id": "adverbs",
+      "title": "副词",
+      "content": "<p>副词修饰动词、形容词或其他副词。许多形容词不需变化就可以用作副词：</p><ul><li><em>U <strong>tez</strong> yügürdi.</em>（他/她快速地跑了。）</li><li><em>U <strong>yaxshi</strong> yazidu.</em>（他/她写得好。）</li></ul><p>副词也可以使用后缀 <strong>-che</strong>（以……的方式）构成：</p><ul><li><em>Uyghur<strong>che</strong> sözlimek</em>（用维吾尔语说话）</li><li><em>men<strong>che</strong></em>（在我看来）</li></ul><p>常用副词：</p><table><thead><tr><th>副词</th><th>含义</th></tr></thead><tbody><tr><td>hazir</td><td>现在</td></tr><tr><td>bügün</td><td>今天</td></tr><tr><td>ete</td><td>明天</td></tr><tr><td>tünügün</td><td>昨天</td></tr><tr><td>tez</td><td>快速地</td></tr><tr><td>asta</td><td>慢慢地</td></tr><tr><td>nahayiti</td><td>非常</td></tr><tr><td>bek</td><td>很、太</td></tr><tr><td>hemishe</td><td>总是</td></tr><tr><td>keyin</td><td>之后</td></tr><tr><td>burun</td><td>之前</td></tr><tr><td>bille</td><td>一起</td></tr></tbody></table>"
+    },
+    {
+      "id": "numerals",
+      "title": "数词",
+      "content": "<p>维吾尔语使用十进制计数系统：</p><table><thead><tr><th>数字</th><th>ULY</th><th>UEY</th></tr></thead><tbody><tr><td>0</td><td>nöl</td><td><span dir=\"rtl\">نۆل</span></td></tr><tr><td>1</td><td>bir</td><td><span dir=\"rtl\">بىر</span></td></tr><tr><td>2</td><td>ikki</td><td><span dir=\"rtl\">ئىككى</span></td></tr><tr><td>3</td><td>üch</td><td><span dir=\"rtl\">ئۈچ</span></td></tr><tr><td>4</td><td>töt</td><td><span dir=\"rtl\">تۆت</span></td></tr><tr><td>5</td><td>besh</td><td><span dir=\"rtl\">بەش</span></td></tr><tr><td>6</td><td>alte</td><td><span dir=\"rtl\">ئالتە</span></td></tr><tr><td>7</td><td>yette</td><td><span dir=\"rtl\">يەتتە</span></td></tr><tr><td>8</td><td>sekkiz</td><td><span dir=\"rtl\">سەككىز</span></td></tr><tr><td>9</td><td>toqquz</td><td><span dir=\"rtl\">توققۇز</span></td></tr><tr><td>10</td><td>on</td><td><span dir=\"rtl\">ئون</span></td></tr><tr><td>20</td><td>yigirme</td><td><span dir=\"rtl\">يىگىرمە</span></td></tr><tr><td>30</td><td>ottuz</td><td><span dir=\"rtl\">ئوتتۇز</span></td></tr><tr><td>40</td><td>qiriq</td><td><span dir=\"rtl\">قىرىق</span></td></tr><tr><td>50</td><td>ellik</td><td><span dir=\"rtl\">ئەللىك</span></td></tr><tr><td>60</td><td>atmish</td><td><span dir=\"rtl\">ئاتمىش</span></td></tr><tr><td>70</td><td>yetmish</td><td><span dir=\"rtl\">يەتمىش</span></td></tr><tr><td>80</td><td>seksen</td><td><span dir=\"rtl\">سەكسەن</span></td></tr><tr><td>90</td><td>toqsan</td><td><span dir=\"rtl\">توقسان</span></td></tr><tr><td>100</td><td>yüz</td><td><span dir=\"rtl\">يۈز</span></td></tr><tr><td>1000</td><td>ming</td><td><span dir=\"rtl\">مىڭ</span></td></tr></tbody></table><p>合成数字由高位到低位并列构成：</p><ul><li>23 = <em>yigirme üch</em></li><li>156 = <em>bir yüz ellik alte</em></li></ul><p>序数词使用 <strong>-nchi/-inchi</strong>：<em>bir<strong>inchi</strong></em>（第一），<em>ikki<strong>nchi</strong></em>（第二）。</p>"
+    },
+    {
+      "id": "postpositions",
+      "title": "后置词",
+      "content": "<p>维吾尔语使用<strong>后置词</strong>（而非前置词！），后置词跟在它所支配的名词之后。名词根据后置词的要求使用主格、属格、与格或从格：</p><h4>支配主格的后置词</h4><table><thead><tr><th>后置词</th><th>含义</th><th>示例</th></tr></thead><tbody><tr><td>bilen</td><td>用……；和……一起</td><td><em>qelem <strong>bilen</strong></em>（用笔）</td></tr><tr><td>üchün</td><td>为了……</td><td><em>siz <strong>üchün</strong></em>（为您/为了您）</td></tr><tr><td>arqiliq</td><td>通过……</td><td><em>internet <strong>arqiliq</strong></em>（通过网络）</td></tr><tr><td>toghrisida / heqqide</td><td>关于……</td><td><em>bu <strong>heqqide</strong></em>（关于这个）</td></tr><tr><td>boyiche</td><td>根据……</td><td><em>qanun <strong>boyiche</strong></em>（根据法律）</td></tr></tbody></table><h4>支配与格（-gha/-ge）的后置词</h4><table><thead><tr><th>后置词</th><th>含义</th><th>示例</th></tr></thead><tbody><tr><td>qeder</td><td>直到……</td><td><em>öy<strong>ge</strong> qeder</em>（直到房子）</td></tr><tr><td>nisbeten</td><td>相对于……</td><td><em>buningh<strong>a</strong> nisbeten</em>（相对于这个）</td></tr></tbody></table><h4>支配从格（-din/-tin）的后置词</h4><table><thead><tr><th>后置词</th><th>含义</th><th>示例</th></tr></thead><tbody><tr><td>keyin</td><td>……之后</td><td><em>ish<strong>tin</strong> keyin</em>（下班后）</td></tr><tr><td>burun / ilgiri</td><td>……之前</td><td><em>tamaq<strong>tin</strong> burun</em>（饭前）</td></tr><tr><td>béri</td><td>自……以来</td><td><em>üch yil<strong>din</strong> béri</em>（三年来）</td></tr><tr><td>bashqa</td><td>除了……以外</td><td><em>bu<strong>ndin</strong> bashqa</em>（除此以外）</td></tr></tbody></table>"
+    }
+  ]
+}

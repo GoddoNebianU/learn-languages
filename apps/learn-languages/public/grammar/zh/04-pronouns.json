@@ -1,0 +1,30 @@
+{
+  "title": "代词",
+  "sections": [
+    {
+      "id": "personal-pronouns",
+      "title": "人称代词",
+      "content": "<p>维吾尔语人称代词区分三个人称、两个数（单数/复数），第二人称还有正式/非正式的区别：</p><table><thead><tr><th>人称</th><th>ULY</th><th>UEY</th><th>汉语</th></tr></thead><tbody><tr><td>第一人称单数</td><td>men</td><td><span dir=\"rtl\">مەن</span></td><td>我</td></tr><tr><td>第二人称单数（非正式）</td><td>sen</td><td><span dir=\"rtl\">سەن</span></td><td>你</td></tr><tr><td>第二人称单数（尊称）</td><td>siz</td><td><span dir=\"rtl\">سىز</span></td><td>您</td></tr><tr><td>第三人称单数</td><td>u</td><td><span dir=\"rtl\">ئۇ</span></td><td>他 / 她 / 它</td></tr><tr><td>第一人称复数</td><td>biz</td><td><span dir=\"rtl\">بىز</span></td><td>我们</td></tr><tr><td>第二人称复数（非正式）</td><td>siler</td><td><span dir=\"rtl\">سىلەر</span></td><td>你们</td></tr><tr><td>第二人称复数（尊称）</td><td>sizler</td><td><span dir=\"rtl\">سىزلەر</span></td><td>您们</td></tr><tr><td>第三人称复数</td><td>ular</td><td><span dir=\"rtl\">ئۇلار</span></td><td>他们 / 她们 / 它们</td></tr></tbody></table><p>人称代词像名词一样有格变化：</p><table><thead><tr><th>格</th><th>第一人称单数（men）</th><th>第二人称单数（sen）</th><th>第三人称单数（u）</th><th>第一人称复数（biz）</th></tr></thead><tbody><tr><td>主格</td><td>men</td><td>sen</td><td>u</td><td>biz</td></tr><tr><td>属格</td><td>mening</td><td>sening</td><td>uning</td><td>bizning</td></tr><tr><td>与格</td><td>manga</td><td>sanga</td><td>uningha</td><td>bizge</td></tr><tr><td>宾格</td><td>meni</td><td>seni</td><td>uni</td><td>bizni</td></tr><tr><td>位格</td><td>mende</td><td>sende</td><td>unda</td><td>bizde</td></tr><tr><td>从格</td><td>mendin</td><td>sendin</td><td>undin</td><td>bizdin</td></tr></tbody></table><p>注意：<em>men</em> 和 <em>sen</em> 的与格是不规则的：<em>manga</em>（不是 *menge）和 <em>sanga</em>（不是 *senge）。</p>"
+    },
+    {
+      "id": "demonstrative",
+      "title": "指示代词",
+      "content": "<p>维吾尔语有四层指示系统，区分不同的距离等级：</p><table><thead><tr><th>代词</th><th>含义</th><th>示例</th></tr></thead><tbody><tr><td><strong>bu</strong></td><td>这个（靠近说话者）</td><td><em>Bu kitab.</em>（这是书。）</td></tr><tr><td><strong>shu</strong></td><td>这个/那个（靠近听话者或刚刚提到的）</td><td><em>Shu yerde.</em>（就在那儿。）</td></tr><tr><td><strong>u</strong></td><td>那个（离双方都远）</td><td><em>U adem.</em>（那个人。）</td></tr><tr><td><strong>awu</strong></td><td>那个（非常远）</td><td><em>Awu tagh.</em>（那边那座山。）</td></tr></tbody></table><p>这些词既可作为代词使用，也可放在名词前作指示形容词：</p><ul><li><em><strong>Bu</strong> kitab yaxshi.</em>（这本书好。）——形容词用法</li><li><em><strong>Bu</strong> yaxshi.</em>（这个好。）——代词用法</li></ul>"
+    },
+    {
+      "id": "interrogative",
+      "title": "疑问代词",
+      "content": "<table><thead><tr><th>代词</th><th>含义</th></tr></thead><tbody><tr><td>kim</td><td>谁</td></tr><tr><td>nime</td><td>什么</td></tr><tr><td>qaysi</td><td>哪个</td></tr><tr><td>qancha</td><td>多少</td></tr><tr><td>qandaq</td><td>怎样</td></tr><tr><td>qachan</td><td>什么时候</td></tr><tr><td>qeyer / ne</td><td>哪里</td></tr><tr><td>nemishqa / nime üchün</td><td>为什么</td></tr></tbody></table><p>示例：</p><ul><li><em><strong>Kim</strong> keldi?</em>（谁来了？）</li><li><em>Bu <strong>nime</strong>?</em>（这是什么？）</li><li><em><strong>Qachan</strong> barisiz?</em>（您什么时候去？）</li><li><em><strong>Qeyer</strong>de turisiz?</em>（您住在哪里？）</li></ul>"
+    },
+    {
+      "id": "reflexive",
+      "title": "反身代词：öz",
+      "content": "<p>反身代词 <strong>öz</strong> 意为"自己"，通过领属后缀来表示人称：</p><table><thead><tr><th>形式</th><th>含义</th></tr></thead><tbody><tr><td>özem</td><td>我自己</td></tr><tr><td>özeng</td><td>你自己（非正式）</td></tr><tr><td>özingiz</td><td>您自己（尊称）</td></tr><tr><td>özi</td><td>他自己 / 她自己 / 它自己</td></tr><tr><td>özimiz</td><td>我们自己</td></tr><tr><td>özengler</td><td>你们自己</td></tr><tr><td>özliri</td><td>他们自己</td></tr></tbody></table><p>示例：<em>Men bunu <strong>özem</strong> qildim.</em>（这是我自己做的。）</p>"
+    },
+    {
+      "id": "indefinite",
+      "title": "不定代词及其他",
+      "content": "<table><thead><tr><th>代词</th><th>含义</th></tr></thead><tbody><tr><td>hemme / barliq</td><td>所有，一切，所有人</td></tr><tr><td>biraz</td><td>一些，一点儿</td></tr><tr><td>bir qanche</td><td>几个</td></tr><tr><td>hechkim</td><td>没有人</td></tr><tr><td>hechnime</td><td>没有东西</td></tr><tr><td>hechqaysi</td><td>一个也没有</td></tr><tr><td>biri</td><td>其中一个，某人</td></tr><tr><td>biri-biri</td><td>互相</td></tr><tr><td>bashqa</td><td>其他的，另一个</td></tr><tr><td>herkim</td><td>每个人</td></tr></tbody></table><p>否定代词使用 <strong>hech-</strong> 前缀：<em>hechkim</em>（没有人），<em>hechnime</em>（没有东西）。这类词要求动词必须否定：</p><ul><li><em><strong>Hechkim</strong> kel<strong>midi</strong>.</em>（没有人来。——字面：没有人没来。）</li></ul>"
+    }
+  ]
+}
