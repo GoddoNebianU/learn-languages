@@ -20,6 +20,7 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
   const [result, setResult] = useState<{
     standardForm: string;
     entries: Array<{ ipa?: string; definition: string; partOfSpeech?: string; example: string }>;
+    inflectionNote?: string;
   } | null>(null);
 
   useEffect(() => {
@@ -76,6 +77,11 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
             <div className="space-y-3">
               {result.standardForm !== word && (
                 <p className="text-sm text-gray-500">{t("standardForm")} <span className="font-medium text-gray-700">{result.standardForm}</span></p>
+              )}
+              {result.inflectionNote && (
+                <p className="text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
+                  {result.inflectionNote}
+                </p>
               )}
               {result.entries.map((entry, i) => (
                 <div key={i} className="rounded-lg bg-gray-50 p-3">
