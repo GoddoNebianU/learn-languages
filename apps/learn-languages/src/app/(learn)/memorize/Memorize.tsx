@@ -27,9 +27,10 @@ import { MemorizeCard } from "./MemorizeCard";
 interface MemorizeProps {
   deckId: number;
   deckName: string;
+  currentUserId?: string | null;
 }
 
-const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
+const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId }) => {
   const t = useTranslations("memorize.review");
   const router = useRouter();
 
@@ -340,6 +341,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
         isDictation={isDictation}
         isCardMode={isCardMode}
         isAudioLoading={isAudioLoading}
+        isLoggedIn={!!currentUserId}
         onPlayText={playTTS}
       />
 

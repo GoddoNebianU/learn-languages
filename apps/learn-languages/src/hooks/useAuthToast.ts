@@ -50,7 +50,13 @@ export function useAuthToast() {
    */
   const handleError = useCallback(
     (error: unknown, fallback: string): void => {
-      if (error instanceof Error && isUnauthorizedMessage(error.message)) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof error === "object" && error !== null && "message" in error
+            ? String((error as Record<string, unknown>).message)
+            : null;
+      if (message && isUnauthorizedMessage(message)) {
         showLoginToast();
         return;
       }

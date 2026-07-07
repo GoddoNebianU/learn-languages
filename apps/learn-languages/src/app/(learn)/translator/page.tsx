@@ -40,7 +40,7 @@ export default function TranslatorPage() {
     targetLanguage: string;
   } | null>(null);
   const { speak } = useAudioPlayer();
-  const { handleResultMessage } = useAuthToast();
+  const { handleResultMessage, showLoginToast } = useAuthToast();
 
   const { data: session } = authClient.useSession();
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
@@ -59,6 +59,10 @@ export default function TranslatorPage() {
   }, [isLoggedIn]);
 
   const tts = async (text: string) => {
+    if (!isLoggedIn) {
+      showLoginToast();
+      return;
+    }
     try {
       await speak(text);
     } catch {

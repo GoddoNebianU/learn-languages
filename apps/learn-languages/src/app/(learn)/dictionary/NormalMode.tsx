@@ -193,7 +193,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
               <div className="flex-1">
                 <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
                   {searchResult.standardForm}
-                  <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={(err) => handleError(err, t("unexpectedError"))} />
+                  <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
                 </h2>
                 {searchResult.inflectionNote && (
                   <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
@@ -237,7 +237,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             <div className="space-y-6">
               {searchResult.entries.map((entry, index) => (
                 <div key={index} className="border-t border-gray-200 pt-4">
-                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} onError={(err) => handleError(err, t("unexpectedError"))} />
+                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
                 </div>
               ))}
             </div>

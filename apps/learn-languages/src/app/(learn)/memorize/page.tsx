@@ -50,5 +50,5 @@ export default async function MemorizePage({
     redirect("/decks");
   }
 
-  return <Memorize deckId={deckId} deckName={deckInfo.name} />;
+  return <Memorize deckId={deckId} deckName={deckInfo.name} currentUserId={userId} />;
 }

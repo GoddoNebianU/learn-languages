@@ -14,6 +14,8 @@ interface SpeakButtonsProps {
   className?: string;
   /** Called when play/regenerate fails. Use isAuthError() to distinguish auth failures. */
   onError?: (error: unknown) => void;
+  /** When false, shows auth error immediately instead of attempting TTS. Default true. */
+  isLoggedIn?: boolean;
 }
 
 export function SpeakButtons({
@@ -24,16 +26,21 @@ export function SpeakButtons({
   size = 16,
   className = "",
   onError,
+  isLoggedIn = true,
 }: SpeakButtonsProps) {
   const t = useTranslations("common");
 
   const safeCall = useCallback(
     (fn: (text: string) => Promise<void>) => {
+      if (!isLoggedIn) {
+        onError?.(new Error("Unauthorized"));
+        return;
+      }
       fn(text).catch((err) => {
         if (onError) onError(err);
       });
     },
-    [text, onError],
+    [text, onError, isLoggedIn],
   );
 
   return (

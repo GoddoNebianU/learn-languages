@@ -32,6 +32,7 @@ function getBackContent(
   card: ActionOutputCard,
   isReversed: boolean,
   isAudioLoading: boolean,
+  isLoggedIn: boolean | undefined,
   onPlayText: (text: string, regenerate?: boolean) => void,
 ): React.ReactNode {
   if (isReversed) {
@@ -74,6 +75,7 @@ function getBackContent(
                   playOrReplay={async (text) => onPlayText(text)}
                   regenerate={async (text) => onPlayText(text, true)}
                   isLoading={isAudioLoading}
+                  isLoggedIn={isLoggedIn}
                   size={14}
                   className="shrink-0"
                 />
@@ -93,6 +95,7 @@ interface MemorizeCardProps {
   isDictation: boolean;
   isCardMode: boolean;
   isAudioLoading: boolean;
+  isLoggedIn?: boolean;
   onPlayText: (text: string, regenerate?: boolean) => void;
 }
 
@@ -103,6 +106,7 @@ function MemorizeCard({
   isDictation,
   isCardMode,
   isAudioLoading,
+  isLoggedIn,
   onPlayText,
 }: MemorizeCardProps) {
   const displayFront = getFrontText(card, isReversed);
@@ -142,7 +146,7 @@ function MemorizeCard({
                   <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
                     {displayFront}
                   </div>
-                  {getBackContent(card, isReversed, isAudioLoading, onPlayText)}
+                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText)}
                 </VStack>
               </>
             )}
@@ -161,6 +165,7 @@ function MemorizeCard({
                 playOrReplay={handlePlay}
                 regenerate={handleRegenerate}
                 isLoading={isAudioLoading}
+                isLoggedIn={isLoggedIn}
                 size={20}
               />
             </VStack>
@@ -173,13 +178,14 @@ function MemorizeCard({
                   justify="center"
                   className="min-h-[20dvh] compact:min-h-[12dvh] rounded-b-xl bg-gray-50 p-8"
                 >
-                  {getBackContent(card, isReversed, isAudioLoading, onPlayText)}
+                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText)}
                   {isReversed && (
                     <SpeakButtons
                       text={backText}
                       playOrReplay={handlePlay}
                       regenerate={handleRegenerate}
                       isLoading={isAudioLoading}
+                      isLoggedIn={isLoggedIn}
                       size={20}
                     />
                   )}

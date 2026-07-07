@@ -7,6 +7,7 @@ import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { TextSpeakerArraySchema, TextSpeakerItemSchema } from "@/lib/interfaces";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import z from "zod";
@@ -15,6 +16,8 @@ import { SaveList } from "./SaveList";
 import { useTranslations } from "next-intl";
 import { getLocalStorageOperator } from "@/lib/browser/localStorageOperators";
 import { genIPA, genLanguage } from "@/modules/translator/translator-action";
+import { authClient } from "@/lib/auth/auth-client";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 const TTS_LANGUAGES = [
   { value: "Auto", label: "auto", key: "languages.auto" },
   { value: "Chinese", label: "chinese", key: "languages.chinese" },
@@ -44,6 +47,11 @@ export default function TextSpeakerPage() {
   const [customLanguage, setCustomLanguage] = useState<string>("");
   const [ipa, setIPA] = useState<string>("");
   const { speak, replay, stop, reset, isPlaying, isLoading, hasAudio, audioRef, setSpeed: applySpeed } = useAudioPlayer();
+  const { showLoginToast } = useAuthToast();
+
+  const { data: session } = authClient.useSession();
+  const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
+  const isLoggedIn = noSignup || !!session?.user?.id;
 
   const { get: getFromLocalStorage, set: setIntoLocalStorage } = getLocalStorageOperator<
     typeof TextSpeakerArraySchema
@@ -66,6 +74,11 @@ export default function TextSpeakerPage() {
 
   const handleSpeak = async () => {
     if (isLoading) return;
+
+    if (!isLoggedIn) {
+      showLoginToast();
+      return;
+    }
 
     if (isPlaying) {
       stop();
