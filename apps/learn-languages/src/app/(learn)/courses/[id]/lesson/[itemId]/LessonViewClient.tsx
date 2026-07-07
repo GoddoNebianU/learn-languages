@@ -20,6 +20,7 @@ import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/cou
 import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
+import { lessonContentSchema } from "@/modules/course/course-content-schemas";
 import { getDictDefLang } from "@/shared/constants/dictionary";
 
 const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto", "kurdish", "sindhi"];
@@ -29,25 +30,13 @@ interface LessonViewClientProps {
   courseTitle: string;
   courseId: number;
   courseLanguage?: string;
+  currentUserId?: string | null;
 }
 
-function parseLesson(content: unknown): LessonContent {
-  if (!content || typeof content !== "object") return {};
-  const c = content as Record<string, unknown>;
-  const result: LessonContent = {};
-  if (c.article && typeof c.article === "object" && typeof (c.article as { body?: unknown }).body === "string") {
-    const a = c.article as { body: string; translation?: unknown };
-    result.article = { body: a.body, translation: typeof a.translation === "string" ? a.translation : undefined };
-  }
-  if (c.dialogue && typeof c.dialogue === "object" && Array.isArray((c.dialogue as { lines?: unknown }).lines))
-    result.dialogue = { lines: (c.dialogue as { lines: DialogueLine[] }).lines };
-  if (c.vocabulary && typeof c.vocabulary === "object" && Array.isArray((c.vocabulary as { items?: unknown }).items))
-    result.vocabulary = { items: (c.vocabulary as { items: VocabularyItem[] }).items };
-  if (c.grammar && typeof c.grammar === "object" && typeof (c.grammar as { body?: unknown }).body === "string")
-    result.grammar = { body: (c.grammar as { body: string }).body };
-  if (c.exercises && typeof c.exercises === "object" && Array.isArray((c.exercises as { questions?: unknown }).questions))
-    result.exercises = { questions: (c.exercises as { questions: ExerciseQuestion[] }).questions };
-  return result;
+function parseLesson(content: LessonContent | null): LessonContent {
+  if (!content) return {};
+  const result = lessonContentSchema.safeParse(content);
+  return result.success ? result.data : {};
 }
 
 function stripMarkdown(md: string): string {
@@ -90,8 +79,9 @@ function ClickableWords({ children, onClick }: { children: React.ReactNode; onCl
   return <>{children}</>;
 }
 
-export function LessonViewClient({ lesson, courseTitle, courseLanguage }: LessonViewClientProps) {
+export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentUserId }: LessonViewClientProps) {
   const t = useTranslations("courses.lesson");
+  const te = useTranslations("courses.lesson.exerciseQuestions");
   const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
   const content = useMemo(() => parseLesson(lesson.content), [lesson.content]);
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
@@ -113,8 +103,14 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       content.vocabulary?.items ?? [],
       content.dialogue?.lines ?? [],
       content.exercises?.questions ?? [],
+      {
+        whatDoesItMean: (word: string) => te("whatDoesItMean", { word }),
+        fillBlank: (example: string) => te("fillBlank", { example }),
+        arrangeWords: te("arrangeWords"),
+        translateToTarget: te("translateToTarget"),
+      },
     ),
-    [content],
+    [content, te],
   );
 
   useEffect(() => {
@@ -127,7 +123,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
     if (res.success) setCompleted(true);
     setMarkingDone(false);
   };
-  const proseClass = "prose prose-sm max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600 [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:border-gray-300 [&_td]:px-2 [&_td]:py-1";
+  const proseClass = "prose max-w-none text-gray-800 [&_p]:my-2 [&_h1]:text-2xl [&_h2]:text-xl [&_h3]:text-lg [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-gray-50 [&_pre]:p-3 [&_blockquote]:border-l-2 [&_blockquote]:border-gray-300 [&_blockquote]:pl-3 [&_blockquote]:text-gray-600 [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:border-gray-300 [&_td]:px-2 [&_td]:py-1";
   const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={setDictWord}>{children}</ClickableWords></p>,
     li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords onClick={setDictWord}>{children}</ClickableWords></li>,
@@ -178,7 +174,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
                     <span className="text-xs font-semibold text-gray-700">{line.speaker}</span>
                     <SpeakButtons text={line.text} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
                   </HStack>
-                  <p className="text-sm text-gray-800" dir={dir}>{line.text}</p>
+                  <p className="text-base text-gray-800" dir={dir}>{line.text}</p>
                   {line.translation && <p className="text-xs italic text-gray-400">{line.translation}</p>}
                 </VStack>
               </HStack>
@@ -200,7 +196,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
           {content.article.translation && content.article.translation.trim() && (
             <div className="rounded-lg bg-gray-50 p-4">
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{t("translation")}</div>
-              <div className="prose prose-sm max-w-none text-gray-600 [&_p]:my-1.5 [&_h1]:text-base [&_h2]:text-sm">
+              <div className="prose max-w-none text-gray-600 [&_p]:my-1.5 [&_h1]:text-xl [&_h2]:text-lg">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{content.article.translation}</ReactMarkdown>
               </div>
             </div>
@@ -224,7 +220,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
             )}
           </HStack>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+            <table className="w-full border-collapse text-base">
               <thead>
                 <tr className="border-b-2 border-gray-200">
                   <th className="py-2 px-3 text-left font-semibold text-gray-700">{t("word")}</th>
@@ -293,7 +289,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
       </div>
 
       <div className="border-t border-gray-200 pt-6 mt-4">
-        <CommentSection courseId={lesson.chapterId} chapterItemId={lesson.id} />
+        <CommentSection courseId={lesson.chapterId} chapterItemId={lesson.id} currentUserId={currentUserId} />
       </div>
     </VStack>
 

@@ -31,7 +31,7 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
             <VStack gap={3} align="stretch">
               <HStack gap={2} align="center">
                 <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
-                <span className="text-sm font-semibold text-gray-800 whitespace-pre-line">{idx + 1}. {q.question}</span>
+                <span className="text-base font-semibold text-gray-800 whitespace-pre-line">{idx + 1}. {q.question}</span>
               </HStack>
               {q.type === "MULTIPLE_CHOICE" && q.options && (
                 <VStack gap={1} align="stretch">
@@ -42,14 +42,14 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
                     return (
                       <button key={oi} type="button" disabled={wasSubmitted}
                         onClick={() => setAnswers((p) => ({ ...p, [idx]: oi }))}
-                        className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
+                        className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-base transition-colors ${
                           showResult ? (correct ? "border-success-300 bg-success-50" : "border-error-300 bg-error-50")
                           : showCorrect ? "border-success-300 bg-success-50"
                           : selected ? "border-primary-400 bg-primary-50" : "border-gray-200 hover:bg-gray-50"
                         } ${wasSubmitted ? "cursor-default" : "cursor-pointer"}`}
                       >
                         <span className="font-mono text-xs text-gray-500">{String.fromCharCode(65 + oi)}</span>
-                        <span className="text-gray-800">{opt}</span>
+                        <span className="text-base text-gray-800">{opt}</span>
                       </button>
                     );
                   })}
