@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Letter, SupportedAlphabets } from "@/lib/interfaces";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { AlphabetCard } from "./AlphabetCard";
 
@@ -25,8 +24,8 @@ export default function AlphabetClient({ alphabets }: AlphabetClientProps) {
   // 语言选择界面
   if (!chosenAlphabet) {
     return (
-      <PageLayout>
-        <PageHeader title={t("chooseCharacters")} subtitle={t("chooseAlphabetHint")} />
+      <>
+      <PageHeader title={t("chooseCharacters")} subtitle={t("chooseAlphabetHint")} />
 
         <div className="grid grid-cols-2 gap-4">
           {alphabetOptions.map((option) => (
@@ -45,7 +44,7 @@ export default function AlphabetClient({ alphabets }: AlphabetClientProps) {
             </button>
           ))}
         </div>
-      </PageLayout>
+      </>
     );
   }
 

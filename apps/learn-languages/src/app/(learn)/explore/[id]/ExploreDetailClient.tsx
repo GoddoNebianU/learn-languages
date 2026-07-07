@@ -2,7 +2,6 @@
 
 import { Layers, Heart, ExternalLink, ArrowLeft } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -63,7 +62,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
   };
 
   return (
-    <PageLayout>
+    <>
       <div className="mb-6 flex items-center gap-3">
         <IconButton className="rounded-full" onClick={() => router.push("/decks")}>
           <ArrowLeft size={18} />
@@ -127,6 +126,6 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
           {t("viewContent")}
         </Link>
       </div>
-    </PageLayout>
+    </>
   );
 }

@@ -20,7 +20,6 @@ import { Input } from "@/design-system/input";
 import { IconButton } from "@/design-system/icon-button";
 import { Switch } from "@/design-system/switch";
 import { Field } from "@/design-system/field";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCapabilityStore } from "@/lib/capability/capability-store";
 import { useTranslations } from "next-intl";
@@ -149,10 +148,10 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
   }
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
-      <div className="max-w-2xl space-y-6">
+      <div className="space-y-6">
         <Link href="/admin/users" className="block">
           <Card variant="bordered" padding="md">
             <div className="flex items-center gap-3">
@@ -229,6 +228,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
           </Button>
         </div>
       </div>
-    </PageLayout>
+    </>
   );
 }

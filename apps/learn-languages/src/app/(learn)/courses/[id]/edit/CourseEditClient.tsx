@@ -9,7 +9,6 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/design-system/button";
 import { VStack, HStack } from "@/design-system/stack";
 import { Modal } from "@/design-system/modal";
-import { PageLayout } from "@/components/ui/PageLayout";
 import {
   actionCreateChapter,
   actionUpdateChapter,
@@ -231,7 +230,7 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
   };
 
   return (
-    <PageLayout>
+    <>
       <VStack gap={4} align="stretch">
         <HStack justify="between" align="center" wrap>
           <Link href={`/courses/${course.id}`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary-500">
@@ -301,6 +300,6 @@ export function CourseEditClient({ course, chapters: initial }: CourseEditClient
           <Button variant="danger" size="sm" onClick={handleConfirmDelete}>{t("delete")}</Button>
         </Modal.Footer>
       </Modal>
-    </PageLayout>
+    </>
   );
 }

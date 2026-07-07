@@ -10,7 +10,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { actionSearchPublicDecks } from "@/modules/deck/deck-action";
 import { actionToggleDeckFavorite, actionCheckDeckFavorites } from "@/modules/deck/deck-favorite-action";
@@ -167,7 +166,7 @@ export function ExploreClient({ initialPublicDecks }: ExploreClientProps) {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <HStack align="center" gap={2} className="mb-6">
@@ -222,6 +221,6 @@ export function ExploreClient({ initialPublicDecks }: ExploreClientProps) {
           ))}
         </div>
       )}
-    </PageLayout>
+    </>
   );
 }

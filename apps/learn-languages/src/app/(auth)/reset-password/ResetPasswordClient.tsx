@@ -62,68 +62,59 @@ export function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-start justify-center pt-8">
-        <div className="w-96 bg-white p-8">
-            <VStack gap={4} align="center" justify="center">
-              <h1 className="w-full text-center text-2xl font-bold">
-                {t("resetPasswordSuccessTitle")}
-              </h1>
-              <p className="text-center text-gray-600">{t("resetPasswordSuccessHint")}</p>
-              <Link href="/login" className="text-primary-500 hover:underline">
-                {t("backToLogin")}
-              </Link>
-            </VStack>
-          
+      <div className="w-96 max-w-full">
+          <VStack gap={4} align="center" justify="center">
+            <h1 className="w-full text-center text-2xl font-bold">
+              {t("resetPasswordSuccessTitle")}
+            </h1>
+            <p className="text-center text-gray-600">{t("resetPasswordSuccessHint")}</p>
+            <Link href="/login" className="text-primary-500 hover:underline">
+              {t("backToLogin")}
+            </Link>
+          </VStack>
         </div>
-      </div>
     );
   }
 
   if (!token) {
     return (
-      <div className="flex min-h-screen items-start justify-center pt-8">
-        <div className="w-96 bg-white p-8">
-            <VStack gap={4} align="center" justify="center">
-              <h1 className="w-full text-center text-2xl font-bold">{t("invalidToken")}</h1>
-              <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
-              <Link href="/forgot-password" className="text-primary-500 hover:underline">
-                {t("requestNewToken")}
-              </Link>
-            </VStack>
-          
+      <div className="w-96 max-w-full">
+          <VStack gap={4} align="center" justify="center">
+            <h1 className="w-full text-center text-2xl font-bold">{t("invalidToken")}</h1>
+            <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
+            <Link href="/forgot-password" className="text-primary-500 hover:underline">
+              {t("requestNewToken")}
+            </Link>
+          </VStack>
         </div>
-      </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center pt-8">
-      <div className="w-96 bg-white p-8">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-3xl font-bold">{t("resetPassword")}</h1>
-            <VStack gap={0} align="center" justify="center" className="w-full">
-              <Input
-                type="password"
-                placeholder={t("newPassword")}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <Input
-                type="password"
-                placeholder={t("confirmPassword")}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </VStack>
-            <Button variant="primary" onClick={handleResetPassword} loading={loading} fullWidth>
-              {t("resetPassword")}
-            </Button>
-            <Link href="/login" className="text-center text-primary-500 hover:underline">
-              {t("backToLogin")}
-            </Link>
+    <div className="w-96 max-w-full">
+        <VStack gap={4} align="center" justify="center">
+          <h1 className="w-full text-center text-3xl font-bold">{t("resetPassword")}</h1>
+          <VStack gap={0} align="center" justify="center" className="w-full">
+            <Input
+              type="password"
+              placeholder={t("newPassword")}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <Input
+              type="password"
+              placeholder={t("confirmPassword")}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
           </VStack>
-        
+          <Button variant="primary" onClick={handleResetPassword} loading={loading} fullWidth>
+            {t("resetPassword")}
+          </Button>
+          <Link href="/login" className="text-center text-primary-500 hover:underline">
+            {t("backToLogin")}
+          </Link>
+        </VStack>
       </div>
-    </div>
   );
 }

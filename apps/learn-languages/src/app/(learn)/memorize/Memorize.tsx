@@ -15,7 +15,6 @@ import {
   BookOpen,
   LayoutGrid,
 } from "lucide-react";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { Button } from "@/design-system/button";
 import { Skeleton } from "@/design-system/skeleton";
 import { HStack, VStack } from "@/design-system/stack";
@@ -143,7 +142,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
 
   if (isLoading) {
     return (
-      <PageLayout>
+      <>
         <VStack align="center" gap={4} className="py-12">
           <Skeleton variant="circular" className="mb-4 h-12 w-12" />
           <p className="text-gray-600">
@@ -156,13 +155,13 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
             />
           </div>
         </VStack>
-      </PageLayout>
+      </>
     );
   }
 
   if (error) {
     return (
-      <PageLayout>
+      <>
         <VStack align="center" className="py-12">
           <div className="mb-4 max-w-md rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-600">
             {error}
@@ -171,13 +170,13 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
             {t("backToDecks")}
           </Button>
         </VStack>
-      </PageLayout>
+      </>
     );
   }
 
   if (cards.length === 0) {
     return (
-      <PageLayout>
+      <>
         <VStack align="center" className="py-12">
           <div className="mb-4 text-green-500">
             <Check className="mx-auto h-16 w-16" />
@@ -188,7 +187,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
             {t("backToDecks")}
           </Button>
         </VStack>
-      </PageLayout>
+      </>
     );
   }
 
@@ -202,7 +201,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
   ];
 
   return (
-    <PageLayout>
+    <>
       <HStack justify="between" className="mb-4">
         <HStack gap={2} className="text-gray-600">
           <Layers className="h-5 w-5" />
@@ -371,7 +370,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
           </HStack>
         )}
       </HStack>
-    </PageLayout>
+    </>
   );
 };
 

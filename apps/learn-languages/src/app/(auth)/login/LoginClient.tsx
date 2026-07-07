@@ -102,57 +102,54 @@ export function LoginClient() {
   };
 
   return (
-    <div className="flex min-h-screen items-start justify-center pt-8">
-      <div className="w-96 bg-white p-8">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-3xl font-bold">{t("title")}</h1>
+    <div className="w-96 max-w-full">
+        <VStack gap={4} align="center" justify="center">
+          <h1 className="w-full text-center text-3xl font-bold">{t("title")}</h1>
 
-            <VStack gap={0} align="center" justify="center" className="w-full">
-              <Input
-                placeholder={t("usernameOrEmailPlaceholder")}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
+          <VStack gap={0} align="center" justify="center" className="w-full">
+            <Input
+              placeholder={t("usernameOrEmailPlaceholder")}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
 
-              <Input
-                type="password"
-                placeholder={t("passwordPlaceholder")}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </VStack>
-
-            <Link
-              href="/forgot-password"
-              className="self-end text-sm text-gray-500 hover:text-primary-500"
-            >
-              {t("forgotPassword")}
-            </Link>
-
-            {showResendOption && (
-              <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm dark:bg-yellow-900/20">
-                <p className="mb-2 text-yellow-800 dark:text-yellow-200">
-                  {t("emailNotVerifiedHint")}
-                </p>
-                <LinkButton onClick={handleResendVerification} className="text-sm">
-                  {t("resendVerification")}
-                </LinkButton>
-              </div>
-            )}
-
-            <Button variant="primary" onClick={handleLogin} loading={loading} fullWidth>
-              {t("confirm")}
-            </Button>
-
-            <Link
-              href={"/signup" + (redirectTo ? `?redirect=${redirectTo}` : "")}
-              className="text-center text-primary-500 hover:underline"
-            >
-              {t("noAccountLink")}
-            </Link>
+            <Input
+              type="password"
+              placeholder={t("passwordPlaceholder")}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </VStack>
-        
+
+          <Link
+            href="/forgot-password"
+            className="self-end text-sm text-gray-500 hover:text-primary-500"
+          >
+            {t("forgotPassword")}
+          </Link>
+
+          {showResendOption && (
+            <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm dark:bg-yellow-900/20">
+              <p className="mb-2 text-yellow-800 dark:text-yellow-200">
+                {t("emailNotVerifiedHint")}
+              </p>
+              <LinkButton onClick={handleResendVerification} className="text-sm">
+                {t("resendVerification")}
+              </LinkButton>
+            </div>
+          )}
+
+          <Button variant="primary" onClick={handleLogin} loading={loading} fullWidth>
+            {t("confirm")}
+          </Button>
+
+          <Link
+            href={"/signup" + (redirectTo ? `?redirect=${redirectTo}` : "")}
+            className="text-center text-primary-500 hover:underline"
+          >
+            {t("noAccountLink")}
+          </Link>
+        </VStack>
       </div>
-    </div>
   );
 }

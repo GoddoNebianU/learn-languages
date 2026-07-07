@@ -35,44 +35,38 @@ export function ForgotPasswordClient() {
 
   if (sent) {
     return (
-      <div className="flex min-h-screen items-start justify-center pt-8">
-        <div className="w-96 bg-white p-8">
-            <VStack gap={4} align="center" justify="center">
-              <h1 className="w-full text-center text-2xl font-bold">{t("checkYourEmail")}</h1>
-              <p className="text-center text-gray-600">{t("resetPasswordEmailSentHint")}</p>
-              <Link href="/login" className="text-primary-500 hover:underline">
-                {t("backToLogin")}
-              </Link>
-            </VStack>
-          
+      <div className="w-96 max-w-full">
+          <VStack gap={4} align="center" justify="center">
+            <h1 className="w-full text-center text-2xl font-bold">{t("checkYourEmail")}</h1>
+            <p className="text-center text-gray-600">{t("resetPasswordEmailSentHint")}</p>
+            <Link href="/login" className="text-primary-500 hover:underline">
+              {t("backToLogin")}
+            </Link>
+          </VStack>
         </div>
-      </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center pt-8">
-      <div className="w-96 bg-white p-8">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-3xl font-bold">{t("forgotPassword")}</h1>
-            <p className="text-center text-sm text-gray-600">{t("forgotPasswordHint")}</p>
-            <VStack gap={0} align="center" justify="center" className="w-full">
-              <Input
-                type="email"
-                placeholder={t("emailPlaceholder")}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </VStack>
-            <Button variant="primary" onClick={handleResetRequest} loading={loading} fullWidth>
-              {t("sendResetEmail")}
-            </Button>
-            <Link href="/login" className="text-center text-primary-500 hover:underline">
-              {t("backToLogin")}
-            </Link>
+    <div className="w-96 max-w-full">
+        <VStack gap={4} align="center" justify="center">
+          <h1 className="w-full text-center text-3xl font-bold">{t("forgotPassword")}</h1>
+          <p className="text-center text-sm text-gray-600">{t("forgotPasswordHint")}</p>
+          <VStack gap={0} align="center" justify="center" className="w-full">
+            <Input
+              type="email"
+              placeholder={t("emailPlaceholder")}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </VStack>
-        
+          <Button variant="primary" onClick={handleResetRequest} loading={loading} fullWidth>
+            {t("sendResetEmail")}
+          </Button>
+          <Link href="/login" className="text-center text-primary-500 hover:underline">
+            {t("backToLogin")}
+          </Link>
+        </VStack>
       </div>
-    </div>
   );
 }

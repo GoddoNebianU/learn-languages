@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { actionGetCourseById } from "@/modules/course/course-action";
 import { actionGetChapterItemById } from "@/modules/course/course-chapter-action";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { LessonViewClient } from "./LessonViewClient";
 import type { Metadata } from "next";
 
@@ -39,7 +38,7 @@ export default async function LessonPage({
   const userId = await getCurrentUserId();
 
   return (
-    <PageLayout>
+    <>
       <div className="mb-4">
         <Link
           href={`/courses/${courseId}`}
@@ -56,6 +55,6 @@ export default async function LessonPage({
         courseLanguage={courseResult.data.language}
         currentUserId={userId}
       />
-    </PageLayout>
+    </>
   );
 }

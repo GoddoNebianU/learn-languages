@@ -11,7 +11,6 @@ import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
 import { IconButton } from "@/design-system/icon-button";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
   actionGetPublicCourses,
@@ -196,7 +195,7 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
   }, [tab, publicCourses, myCourses, enrolledCourses]);
 
   return (
-    <PageLayout>
+    <>
       <VStack gap={4} align="stretch">
         <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
@@ -247,6 +246,6 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
           <CourseGrid courses={displayed} />
         )}
       </VStack>
-    </PageLayout>
+    </>
   );
 }

@@ -23,7 +23,6 @@ import { Spinner } from "@/design-system/spinner";
 import { Progress } from "@/design-system/progress";
 import { RatingSection } from "./RatingSection";
 import { CommentSection } from "./CommentSection";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { useTranslations } from "next-intl";
 import {
   actionCheckEnrollment,
@@ -95,7 +94,7 @@ export function CourseDetailClient({
   };
 
   return (
-    <PageLayout>
+    <>
       <VStack gap={6} align="stretch">
         {/* Course header */}
         <Card variant="bordered" padding="lg" className="flex flex-col gap-4">
@@ -249,6 +248,6 @@ export function CourseDetailClient({
           <CommentSection courseId={course.id} currentUserId={currentUserId} />
         </div>
       </VStack>
-    </PageLayout>
+    </>
   );
 }

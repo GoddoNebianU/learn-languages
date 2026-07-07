@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { CardList } from "@/components/ui/CardList";
 import { VStack } from "@/design-system/stack";
@@ -95,7 +94,7 @@ export function FavoritesClient({ initialFavorites }: FavoritesClientProps) {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <CardList>
@@ -121,6 +120,6 @@ export function FavoritesClient({ initialFavorites }: FavoritesClientProps) {
           ))
         )}
       </CardList>
-    </PageLayout>
+    </>
   );
 }

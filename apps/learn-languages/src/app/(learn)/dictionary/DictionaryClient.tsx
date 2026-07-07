@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore } from "./stores/dictionaryStore";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
@@ -66,7 +65,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("description")} />
 
       {/* Mode Toggle */}
@@ -117,7 +116,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
       ) : (
         <NormalMode {...modeProps} />
       )}
-    </PageLayout>
+    </>
   );
 }
 
@@ -125,11 +124,9 @@ export function DictionaryClient({ initialDecks }: DictionaryClientProps) {
   return (
     <Suspense
       fallback={
-        <PageLayout>
-          <div className="flex min-h-[50vh] items-center justify-center">
-            <p>Loading...</p>
-          </div>
-        </PageLayout>
+        <div className="flex min-h-[50vh] items-center justify-center">
+          <p>Loading...</p>
+        </div>
       }
     >
       <DictionaryClientInner initialDecks={initialDecks} />

@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/utils/cn";
 import { Button } from "@/design-system/button";
 import { Select } from "@/design-system/select";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ApiKeysSection } from "./ApiKeysSection";
 import { UsageSection } from "./UsageSection";
@@ -40,8 +39,8 @@ export default function SettingsPage() {
   };
 
   return (
-    <PageLayout>
-      <PageHeader title={t("title")} subtitle={t("themeColorDescription")} />
+    <>
+    <PageHeader title={t("title")} subtitle={t("themeColorDescription")} />
 
       <div>
         <h2 className="mb-3 text-lg font-semibold text-gray-800">{t("themeColor")}</h2>
@@ -91,6 +90,6 @@ export default function SettingsPage() {
 
       <UsageSection />
       <ApiKeysSection />
-    </PageLayout>
+    </>
   );
 }

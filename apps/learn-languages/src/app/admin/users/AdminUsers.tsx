@@ -19,7 +19,6 @@ import { Field } from "@/design-system/field";
 import { IconButton } from "@/design-system/icon-button";
 import { Modal } from "@/design-system/modal";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
 import {
@@ -152,7 +151,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
   const canUpdate = editName && editEmail && editUsername.length >= 3 && !isUpdating;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <div className="max-w-4xl space-y-6">
@@ -326,6 +325,6 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
           </Button>
         </Modal.Footer>
       </Modal>
-    </PageLayout>
+    </>
   );
 }

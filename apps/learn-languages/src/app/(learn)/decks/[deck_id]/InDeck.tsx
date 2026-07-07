@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardItem } from "./CardItem";
 import { useTranslations } from "next-intl";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { Button } from "@/design-system/button";
 import { IconButton } from "@/design-system/icon-button";
 import { LinkButton } from "@/design-system/link-button";
@@ -194,7 +193,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
   };
 
   return (
-    <PageLayout>
+    <>
       <div className="mb-6">
         <LinkButton onClick={router.back} className="mb-4 flex items-center gap-2">
           <ArrowLeft size={16} />
@@ -301,6 +300,6 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
           </div>
         </div>
       </Modal>
-    </PageLayout>
+    </>
   );
 }

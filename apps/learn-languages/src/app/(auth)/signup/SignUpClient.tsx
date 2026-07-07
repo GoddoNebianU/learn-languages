@@ -103,74 +103,68 @@ export function SignUpClient() {
 
   if (verificationSent) {
     return (
-      <div className="flex min-h-screen items-start justify-center pt-8">
-        <div className="w-96 bg-white p-8">
-            <VStack gap={4} align="center" justify="center">
-              <h1 className="w-full text-center text-2xl font-bold">{t("verifyYourEmail")}</h1>
-              <p className="text-center text-gray-600">
-                {t("verificationEmailSentHint", { email })}
-              </p>
-              <Link href="/login" className="text-primary-500 hover:underline">
-                {t("backToLogin")}
-              </Link>
-              <Button variant="light" onClick={handleResendVerification} loading={resendLoading}>
-                {t("resendVerification")}
-              </Button>
-            </VStack>
-          
+      <div className="w-96 max-w-full">
+          <VStack gap={4} align="center" justify="center">
+            <h1 className="w-full text-center text-2xl font-bold">{t("verifyYourEmail")}</h1>
+            <p className="text-center text-gray-600">
+              {t("verificationEmailSentHint", { email })}
+            </p>
+            <Link href="/login" className="text-primary-500 hover:underline">
+              {t("backToLogin")}
+            </Link>
+            <Button variant="light" onClick={handleResendVerification} loading={resendLoading}>
+              {t("resendVerification")}
+            </Button>
+          </VStack>
         </div>
-      </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center pt-8">
-      <div className="w-96 bg-white p-8">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-3xl font-bold">{t("signUpTitle")}</h1>
+    <div className="w-96 max-w-full">
+        <VStack gap={4} align="center" justify="center">
+          <h1 className="w-full text-center text-3xl font-bold">{t("signUpTitle")}</h1>
 
-            <VStack gap={0} align="center" justify="center" className="w-full">
-              <Input
-                placeholder={t("usernamePlaceholder")}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
+          <VStack gap={0} align="center" justify="center" className="w-full">
+            <Input
+              placeholder={t("usernamePlaceholder")}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
 
-              <Input
-                type="email"
-                placeholder={t("emailPlaceholder")}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+            <Input
+              type="email"
+              placeholder={t("emailPlaceholder")}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-              <Input
-                type="password"
-                placeholder={t("passwordPlaceholder")}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+            <Input
+              type="password"
+              placeholder={t("passwordPlaceholder")}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
-              <Input
-                type="password"
-                placeholder={t("confirmPasswordPlaceholder")}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </VStack>
-
-            <Button variant="primary" onClick={handleSignUp} loading={loading} fullWidth>
-              {t("confirm")}
-            </Button>
-
-            <Link
-              href={"/login" + (redirectTo ? `?redirect=${redirectTo}` : "")}
-              className="text-center text-primary-500 hover:underline"
-            >
-              {t("hasAccountLink")}
-            </Link>
+            <Input
+              type="password"
+              placeholder={t("confirmPasswordPlaceholder")}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
           </VStack>
-        
+
+          <Button variant="primary" onClick={handleSignUp} loading={loading} fullWidth>
+            {t("confirm")}
+          </Button>
+
+          <Link
+            href={"/login" + (redirectTo ? `?redirect=${redirectTo}` : "")}
+            className="text-center text-primary-500 hover:underline"
+          >
+            {t("hasAccountLink")}
+          </Link>
+        </VStack>
       </div>
-    </div>
   );
 }

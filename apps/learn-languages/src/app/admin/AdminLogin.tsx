@@ -8,7 +8,6 @@ import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Field } from "@/design-system/field";
 import { IconButton } from "@/design-system/icon-button";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
 import { actionAdminLogin } from "./admin-action";
@@ -46,7 +45,7 @@ export function AdminLogin(_props: AdminLoginProps) {
   }
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={t("title")}
         subtitle={t("subtitle")}
@@ -92,6 +91,6 @@ export function AdminLogin(_props: AdminLoginProps) {
           </form>
         </Card>
       </div>
-    </PageLayout>
+    </>
   );
 }

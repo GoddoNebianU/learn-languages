@@ -15,8 +15,6 @@ import { SaveList } from "./SaveList";
 import { useTranslations } from "next-intl";
 import { getLocalStorageOperator } from "@/lib/browser/localStorageOperators";
 import { genIPA, genLanguage } from "@/modules/translator/translator-action";
-import { PageLayout } from "@/components/ui/PageLayout";
-
 const TTS_LANGUAGES = [
   { value: "Auto", label: "auto", key: "languages.auto" },
   { value: "Chinese", label: "chinese", key: "languages.chinese" },
@@ -176,7 +174,7 @@ export default function TextSpeakerPage() {
   };
 
   return (
-    <PageLayout className="items-start py-4">
+    <>
       {/* 文本输入区域 */}
       <Card
         variant="bordered"
@@ -331,6 +329,6 @@ export default function TextSpeakerPage() {
           <SaveList show={showSaveList} handleUse={handleUseItem}></SaveList>
         </div>
       )}
-    </PageLayout>
+    </>
   );
 }

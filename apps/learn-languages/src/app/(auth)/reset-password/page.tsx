@@ -7,11 +7,7 @@ export default async function ResetPasswordPage() {
   if (!(await hasCapability("email"))) notFound();
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-start justify-center pt-8">
-          <p>Loading...</p>
-        </div>
-      }
+      fallback={<p>Loading...</p>}
     >
       <ResetPasswordClient />
     </Suspense>

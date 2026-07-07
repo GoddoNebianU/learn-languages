@@ -2,7 +2,6 @@
 
 import React, { useState, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { Spinner } from "@/design-system/spinner";
@@ -226,10 +225,10 @@ export function ReadingClient() {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("description")} />
 
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto space-y-6">
         <ReadingInputForm
           targetLanguage={targetLanguage}
           onTargetLanguageChange={setTargetLanguage}
@@ -300,6 +299,6 @@ export function ReadingClient() {
           </div>
         )}
       </div>
-    </PageLayout>
+    </>
   );
 }

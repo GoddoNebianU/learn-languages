@@ -3,7 +3,6 @@
 import { useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { HStack } from "@/design-system/stack";
@@ -97,14 +96,14 @@ export default function SrtPlayerPage() {
   const currentSubtitle = currentIndex !== null ? subtitleData[currentIndex] : null;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("srtPlayer.name")} subtitle={t("srtPlayer.description")} />
 
-      <video ref={videoRef} width="85%" className="mx-auto" playsInline />
+      <video ref={videoRef} className="mx-auto w-full max-w-4xl" playsInline />
 
-      {canPlay && <SubtitleProgressBar className="mx-auto mt-2 w-[85%]" />}
+      {canPlay && <SubtitleProgressBar className="mx-auto mt-2 w-full max-w-4xl" />}
 
-      <div className="items-begin mx-auto flex h-20 w-[85%] flex-wrap justify-center overflow-y-auto rounded shadow">
+      <div className="items-begin mx-auto flex h-20 w-full max-w-4xl flex-wrap justify-center overflow-y-auto rounded shadow">
         {currentSubtitle &&
           currentSubtitle.text.split(" ").map((word, i) => (
             <Link
@@ -119,7 +118,7 @@ export default function SrtPlayerPage() {
           ))}
       </div>
 
-      <div className="mx-auto mt-4 flex w-[85%] items-center justify-center gap-4">
+      <div className="mx-auto mt-4 flex w-full max-w-4xl flex-wrap items-center justify-center gap-4">
         <div className="flex items-center gap-3 rounded border-2 border-gray-200 px-3 py-2">
           <Video size={16} />
           <span className="text-sm">{srtT("videoFile")}</span>
@@ -166,6 +165,6 @@ export default function SrtPlayerPage() {
           </Button>
         </HStack>
       )}
-    </PageLayout>
+    </>
   );
 }

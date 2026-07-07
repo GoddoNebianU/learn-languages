@@ -20,7 +20,6 @@ import { TSharedTranslationResult } from "@/shared/types/translator-type";
 import { Plus } from "lucide-react";
 import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export default function TranslatorPage() {
@@ -167,7 +166,7 @@ export default function TranslatorPage() {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader title={t("title")} subtitle={t("description")} />
 
       <div className="flex flex-col gap-2 md:flex-row md:justify-between">
@@ -360,6 +359,6 @@ export default function TranslatorPage() {
           </div>
         </div>
       </Modal>
-    </PageLayout>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import { VStack } from "@/design-system/stack";
 
 export default function Loading() {
   return (
-    <VStack gap={6} className="mx-auto w-full max-w-2xl p-4 py-6">
+    <VStack gap={6}>
       <div className="flex items-center justify-between">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-10 w-28 rounded-md" />

@@ -7,7 +7,6 @@ import { Button } from "@/design-system/button";
 import { IconButton } from "@/design-system/icon-button";
 import { IMAGES } from "@/config/images";
 import { ChevronLeft, ChevronRight, LayoutGrid, Square } from "lucide-react";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { Card } from "@/design-system/card";
 
 interface AlphabetCardProps {
@@ -102,7 +101,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
   };
 
   return (
-    <PageLayout className="relative">
+    <div className="relative">
       {/* 右上角返回按钮 - outside the white card */}
       <div className="mb-4 flex justify-end">
         <IconButton
@@ -267,6 +266,6 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       />
-    </PageLayout>
+    </div>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { LinkButton } from "@/design-system/link-button";
@@ -67,7 +66,7 @@ export default async function UserPage({ params }: UserPageProps) {
     followStatus.success && followStatus.data ? followStatus.data.isFollowing : false;
 
   return (
-    <PageLayout>
+    <>
       <Card variant="bordered" padding="md" className="mb-6">
         <div className="mb-4 flex items-center justify-between">
           <div></div>
@@ -197,6 +196,6 @@ export default async function UserPage({ params }: UserPageProps) {
           </div>
         )}
       </Card>
-    </PageLayout>
+    </>
   );
 }

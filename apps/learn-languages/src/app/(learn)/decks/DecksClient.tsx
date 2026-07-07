@@ -10,7 +10,6 @@ import { IconButton } from "@/design-system/icon-button";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { CardList } from "@/components/ui/CardList";
 import {
@@ -290,8 +289,7 @@ export function DecksClient({ userId }: DecksClientProps) {
 
   return (
     <>
-      <PageLayout>
-        <PageHeader title={dt("title")} subtitle={dt("subtitle")} />
+      <PageHeader title={dt("title")} subtitle={dt("subtitle")} />
 
         {/* Tab bar */}
         <div className="mb-4 flex items-center gap-2">
@@ -351,7 +349,6 @@ export function DecksClient({ userId }: DecksClientProps) {
 
         {/* Favorites tab */}
         {tab === "favorites" && <CardList>{renderFavoritesContent()}</CardList>}
-      </PageLayout>
 
       {/* Create Deck Modal */}
       <Modal open={showCreateModal} onClose={() => setShowCreateModal(false)}>
