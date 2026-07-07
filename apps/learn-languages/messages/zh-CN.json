@@ -840,8 +840,6 @@
     "login": {
       "title": "管理员登录",
       "subtitle": "输入管理员密码以访问系统设置",
-      "authenticationRequired": "需要身份验证",
-      "enterPassword": "输入您的管理员密码",
       "password": "密码",
       "enterPasswordPlaceholder": "输入密码",
       "passwordMinLength": "密码至少需要 6 个字符",

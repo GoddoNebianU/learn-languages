@@ -838,8 +838,6 @@
     "login": {
       "title": "Admin Login",
       "subtitle": "Enter the admin password to access system settings",
-      "authenticationRequired": "Authentication Required",
-      "enterPassword": "Enter your admin password",
       "password": "Password",
       "enterPasswordPlaceholder": "Enter password",
       "passwordMinLength": "Password must be at least 6 characters",
