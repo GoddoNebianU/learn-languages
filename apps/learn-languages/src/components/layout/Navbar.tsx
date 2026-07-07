@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Home, Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { hasCapability } from "@/lib/capability";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";

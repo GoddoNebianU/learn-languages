@@ -1,7 +1,7 @@
 "use server";
 
-import { auth } from "@/auth";
-import { getSingleUserId } from "@/lib/auth-mode";
+import { auth } from "@/lib/auth";
+import { getSingleUserId } from "@/lib/auth/auth-mode";
 import { headers } from "next/headers";
 
 export async function getCurrentUserId(): Promise<string | null> {

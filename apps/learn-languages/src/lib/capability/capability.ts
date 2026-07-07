@@ -1,11 +1,11 @@
-import { prisma } from "./db";
-import { createLogger } from "./logger";
+import { prisma } from "../db";
+import { createLogger } from "../logger";
 import {
   CAPABILITY_KEYS,
   DEFAULT_CAPABILITIES,
   type Services,
   servicesSchema,
-} from "./services-schema";
+} from "../services-schema";
 import { CAPABILITY } from "@/config/app";
 
 const log = createLogger("capability");

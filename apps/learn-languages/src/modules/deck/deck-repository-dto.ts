@@ -1,6 +1,6 @@
 import { Visibility } from "../../../generated/prisma/enums";
 
-import type { DictionaryItemWithEntries } from "@/shared/card-type";
+import type { DictionaryItemWithEntries } from "@/shared/types/card-type";
 
 export interface RepoInputCreateDeck {
   name: string;

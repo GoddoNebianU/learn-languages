@@ -1,6 +1,6 @@
 "use client";
 
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 interface CapabilityHydratorProps {
   capabilities: Record<string, boolean>;

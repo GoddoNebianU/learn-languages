@@ -44,8 +44,8 @@ import { SortableDeckCard } from "./DeckCard";
 import { PublicDeckCard, type FavoriteState } from "./PublicDeckCard";
 import { FavoriteCard } from "./FavoriteCard";
 import { LoginPrompt } from "./LoginPrompt";
-import { authClient } from "@/lib/auth-client";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { authClient } from "@/lib/auth/auth-client";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

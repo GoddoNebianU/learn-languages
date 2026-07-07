@@ -16,10 +16,10 @@ import { actionGetMyDecks } from "@/modules/deck/deck-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 import type { CardType } from "@/modules/card/card-action-dto";
 import { toast } from "sonner";
-import { TSharedTranslationResult } from "@/shared/translator-type";
+import { TSharedTranslationResult } from "@/shared/types/translator-type";
 import { Plus } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { authClient } from "@/lib/auth/auth-client";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 

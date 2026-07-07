@@ -1,5 +1,5 @@
-import { prisma } from "./db";
-import { createLogger } from "./logger";
+import { prisma } from "../db";
+import { createLogger } from "../logger";
 import { randomUUID } from "crypto";
 
 const log = createLogger("auth-mode");

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/api-auth";
+import { getApiUserId } from "@/lib/auth/api-auth";
 import { prisma } from "@/lib/db";
 import { repoGetChaptersByCourseId, repoCreateChapter } from "@/modules/course/course-repository";
 

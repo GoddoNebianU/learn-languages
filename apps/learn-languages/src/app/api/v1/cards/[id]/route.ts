@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/api-auth";
+import { getApiUserId } from "@/lib/auth/api-auth";
 import { serviceCheckOwnership } from "@/modules/deck/deck-service";
 import {
   serviceGetCardById,

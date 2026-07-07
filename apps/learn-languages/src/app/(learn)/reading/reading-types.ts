@@ -1,4 +1,4 @@
-import type { ReadingSentencePair } from "@/shared/reading-type";
+import type { ReadingSentencePair } from "@/shared/types/reading-type";
 
 export interface ParagraphData {
   sentences: ReadingSentencePair[];

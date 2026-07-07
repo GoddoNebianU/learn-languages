@@ -3,23 +3,19 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { username } from "better-auth/plugins";
 import { createAuthMiddleware, APIError } from "better-auth/api";
-import { prisma } from "./lib/db";
-import { createLogger } from "./lib/logger";
-import { checkIpLimit, recordFailedIp, clearIp, getRequestIp } from "./lib/ip-limiter";
+import { prisma } from "../db";
+import { createLogger } from "../logger";
+import { checkIpLimit, recordFailedIp, clearIp, getRequestIp } from "../ip-limiter";
 import { AUTH } from "@/config/app";
 
 const log = createLogger("auth");
 
 const { SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS } = AUTH;
 
-import { sendEmail } from "./lib/providers/smtp";
-import {
-  generateVerificationEmailHtml,
-  generateResetPasswordEmailHtml,
-  type EmailTemplateTranslations,
-} from "./lib/email";
-import { logActivity } from "./modules/activity/activity-service";
-import { ACTIVITY_ACTIONS } from "./modules/activity/activity-constants";
+import { sendEmail, generateVerificationEmailHtml, generateResetPasswordEmailHtml } from "../email";
+import type { EmailTemplateTranslations } from "../email";
+import { logActivity } from "../../modules/activity/activity-service";
+import { ACTIVITY_ACTIONS } from "../../modules/activity/activity-constants";
 import { getTranslations } from "next-intl/server";
 
 async function getVerificationEmailTranslations(): Promise<EmailTemplateTranslations> {

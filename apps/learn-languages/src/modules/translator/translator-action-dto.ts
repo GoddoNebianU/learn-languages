@@ -1,10 +1,10 @@
-import { TSharedTranslationResult } from "@/shared/translator-type";
+import { TSharedTranslationResult } from "@/shared/types/translator-type";
 import {
   LENGTH_MAX_LANGUAGE,
   LENGTH_MIN_LANGUAGE,
   LENGTH_MAX_TRANSLATOR_TEXT,
   LENGTH_MIN_TRANSLATOR_TEXT,
-} from "@/shared/constant";
+} from "@/shared/constants/constant";
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
 

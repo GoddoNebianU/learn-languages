@@ -8,7 +8,7 @@ import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { actionGetCardByWord, actionCreateCard, actionUpdateCard, actionDeleteCard } from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 import type { CardType } from "@/modules/card/card-action-dto";
-import type { TSharedItem } from "@/shared/dictionary-type";
+import type { TSharedItem } from "@/shared/types/dictionary-type";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
@@ -20,7 +20,7 @@ import { Modal } from "@/design-system/modal";
 import { Spinner } from "@/design-system/spinner";
 import { RefreshCw, Trash2, ClipboardPaste, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
-import { getNativeName } from "@/shared/languages";
+import { getNativeName } from "@/shared/constants/languages";
 interface ReadingModeProps {
   queryLang: string;
   definitionLang: string;

@@ -16,7 +16,7 @@ import { HStack, VStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
 import { Plus, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { getNativeName } from "@/shared/languages";
+import { getNativeName } from "@/shared/constants/languages";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 

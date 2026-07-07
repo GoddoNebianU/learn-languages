@@ -1,4 +1,4 @@
-import { TSharedTranslationResult } from "@/shared/translator-type";
+import { TSharedTranslationResult } from "@/shared/types/translator-type";
 
 export type ServiceInputTranslateText = {
   sourceText: string;

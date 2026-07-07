@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { createLogger } from "@/lib/logger";
 import { repoFindUserByEmail } from "./forgot-password-repository";
 import {

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { LanguageSelector as SharedLanguageSelector } from "@/components/ui/LanguageSelector";
 
-export { POPULAR_LANGUAGES } from "@/shared/languages";
+export { POPULAR_LANGUAGES } from "@/shared/constants/languages";
 
 interface LanguageSelectorProps {
   label: string;

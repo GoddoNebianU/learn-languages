@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { hasCapability } from "@/lib/capability";
 import { toNextJsHandler } from "better-auth/next-js";
 import { NextResponse } from "next/server";

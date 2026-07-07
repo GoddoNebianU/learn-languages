@@ -20,7 +20,7 @@ import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/cou
 import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
-import { getDictDefLang } from "@/shared/dictionary";
+import { getDictDefLang } from "@/shared/constants/dictionary";
 
 const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto", "kurdish", "sindhi"];
 

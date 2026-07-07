@@ -12,7 +12,7 @@ import { actionGetFollowStatus } from "@/modules/follow/follow-action";
 import { notFound } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { getTranslations, getLocale } from "next-intl/server";
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { FollowStats } from "@/components/follow/FollowStats";
 import { BadgeCheck } from "lucide-react";

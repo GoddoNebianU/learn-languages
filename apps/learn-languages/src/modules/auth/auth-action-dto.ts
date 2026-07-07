@@ -1,6 +1,6 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
-import { LENGTH_MAX_USERNAME, LENGTH_MIN_USERNAME } from "@/shared/constant";
+import { LENGTH_MAX_USERNAME, LENGTH_MIN_USERNAME } from "@/shared/constants/constant";
 
 const schemaActionInputGetUserProfileByUsername = z.object({
   username: z.string().min(LENGTH_MIN_USERNAME).max(LENGTH_MAX_USERNAME),

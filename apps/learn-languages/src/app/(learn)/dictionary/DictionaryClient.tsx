@@ -12,8 +12,8 @@ import { HStack } from "@/design-system/stack";
 import { LanguageSelector } from "./LanguageSelector";
 import { ReadingMode } from "./ReadingMode";
 import { NormalMode } from "./NormalMode";
-import { authClient } from "@/lib/auth-client";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { authClient } from "@/lib/auth/auth-client";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { actionGetMyDecks } from "@/modules/deck/deck-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 

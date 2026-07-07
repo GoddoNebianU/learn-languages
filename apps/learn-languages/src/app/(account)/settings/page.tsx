@@ -9,7 +9,7 @@ import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ApiKeysSection } from "./ApiKeysSection";
 import { UsageSection } from "./UsageSection";
-import { DICT_LANGUAGES, getDictDefLang, setDictDefLang } from "@/shared/dictionary";
+import { DICT_LANGUAGES, getDictDefLang, setDictDefLang } from "@/shared/constants/dictionary";
 import { useEffect, useState } from "react";
 
 export default function SettingsPage() {

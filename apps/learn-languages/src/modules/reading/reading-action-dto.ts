@@ -1,4 +1,4 @@
-import type { ReadingResult } from "@/shared/reading-type";
+import type { ReadingResult } from "@/shared/types/reading-type";
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
 

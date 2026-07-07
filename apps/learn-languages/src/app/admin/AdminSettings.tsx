@@ -22,7 +22,7 @@ import { Switch } from "@/design-system/switch";
 import { Field } from "@/design-system/field";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { useCapabilityStore } from "@/lib/capability-store";
+import { useCapabilityStore } from "@/lib/capability/capability-store";
 import { useTranslations } from "next-intl";
 import { actionAdminLogout, actionUpdateAdminSettings } from "./admin-action";
 

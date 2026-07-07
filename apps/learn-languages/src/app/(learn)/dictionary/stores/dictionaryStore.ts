@@ -2,10 +2,10 @@
 
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import { TSharedItem } from "@/shared/dictionary-type";
+import { TSharedItem } from "@/shared/types/dictionary-type";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { toast } from "sonner";
-import { getNativeName } from "@/shared/languages";
+import { getNativeName } from "@/shared/constants/languages";
 
 export { getNativeName };
 

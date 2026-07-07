@@ -15,8 +15,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { actionSearchPublicDecks } from "@/modules/deck/deck-action";
 import { actionToggleDeckFavorite, actionCheckDeckFavorites } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";
-import { authClient } from "@/lib/auth-client";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { authClient } from "@/lib/auth/auth-client";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 type FavoriteState = { isFavorited: boolean; favoriteCount: number };
 

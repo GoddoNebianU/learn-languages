@@ -2,7 +2,7 @@
 
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
-import { POPULAR_LANGUAGES } from "@/shared/languages";
+import { POPULAR_LANGUAGES } from "@/shared/constants/languages";
 
 interface LanguageSelectorProps {
   label: string;

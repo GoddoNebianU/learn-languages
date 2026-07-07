@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { repoFindUserByUsername, repoFindUserById, repoDeleteUserCascade } from "./auth-repository";
 import {
   ServiceInputGetUserProfileByUsername,

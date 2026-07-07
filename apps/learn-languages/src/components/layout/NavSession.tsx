@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth/auth-client";
 import { MobileMenu } from "./MobileMenu";
 import type { NavigationItem } from "./Navbar";
-import { useCapabilityStore, type CapabilityState } from "@/lib/capability-store";
+import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 const navLinkClass =
   "inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors";

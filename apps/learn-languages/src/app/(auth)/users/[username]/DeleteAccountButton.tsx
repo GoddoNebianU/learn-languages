@@ -8,7 +8,7 @@ import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { LinkButton } from "@/design-system/link-button";
 import { Modal } from "@/design-system/modal";
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth/auth-client";
 import { actionDeleteAccount } from "@/modules/auth/auth-action";
 
 interface DeleteAccountButtonProps {

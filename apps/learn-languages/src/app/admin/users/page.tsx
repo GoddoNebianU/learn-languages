@@ -1,4 +1,4 @@
-import { verifyAdminSession } from "@/lib/admin-auth";
+import { verifyAdminSession } from "@/lib/auth/admin-auth";
 import { repoListUsers } from "@/modules/admin/admin-repository";
 import { AdminLogin } from "../AdminLogin";
 import { AdminUsers } from "./AdminUsers";

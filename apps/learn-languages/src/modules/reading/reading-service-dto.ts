@@ -1,4 +1,4 @@
-import type { ReadingResult } from "@/shared/reading-type";
+import type { ReadingResult } from "@/shared/types/reading-type";
 
 export type ServiceInputReadText = {
   text: string;

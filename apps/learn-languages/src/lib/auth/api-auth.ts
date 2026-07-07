@@ -1,4 +1,4 @@
-import { prisma } from "./db";
+import { prisma } from "../db";
 import { hashApiKey } from "@/modules/api-key/api-key-service";
 
 /**

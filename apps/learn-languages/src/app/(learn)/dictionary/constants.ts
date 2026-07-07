@@ -1,1 +1,1 @@
-export { POPULAR_LANGUAGES } from "@/shared/languages";
+export { POPULAR_LANGUAGES } from "@/shared/constants/languages";

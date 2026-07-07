@@ -10,7 +10,7 @@ import {
   verifyAdminSession,
   clearAdminSession,
   getAdminPassword,
-} from "@/lib/admin-auth";
+} from "@/lib/auth/admin-auth";
 import {
   serviceGetAdminSettings,
   serviceUpdateAdminSettings,
@@ -187,7 +187,7 @@ export async function actionUpdateAdminSettings(input: unknown) {
 
   const updateResult = await serviceUpdateAdminSettings(result.data);
   if (updateResult.success) {
-    const { clearSmtpTransporter } = await import("@/lib/providers/smtp");
+    const { clearSmtpTransporter } = await import("@/lib/email/smtp");
     clearSmtpTransporter();
     await logActivity({
       userId: null,

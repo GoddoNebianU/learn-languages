@@ -1,4 +1,4 @@
-import { verifyAdminSession } from "@/lib/admin-auth";
+import { verifyAdminSession } from "@/lib/auth/admin-auth";
 import { prisma } from "@/lib/db";
 import { AdminLogin } from "./AdminLogin";
 import { AdminSettings } from "./AdminSettings";
