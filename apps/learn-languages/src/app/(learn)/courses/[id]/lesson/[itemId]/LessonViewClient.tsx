@@ -11,6 +11,8 @@ import { Button } from "@/design-system/button";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
+import { Heading } from "@/design-system/heading";
+import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DictionaryModal } from "./DictionaryModal";
 import { ExerciseSection } from "./ExerciseSection";
@@ -41,10 +43,6 @@ function parseLesson(content: LessonContent | null): LessonContent {
 
 function stripMarkdown(md: string): string {
   return md.replace(/[#*`>\-_~\[\]]/g, "").replace(/\|/g, " ").replace(/\n{2,}/g, ". ").trim();
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="border-b border-gray-200 pb-2 text-lg font-bold text-gray-900">{children}</h2>;
 }
 
 function ClickableWords({ children, onClick }: { children: React.ReactNode; onClick: (word: string) => void }) {
@@ -135,8 +133,8 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       <div>
         <HStack justify="between" align="start" wrap>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900" dir={dir}>{lesson.title}</h1>
-            <p className="mt-1 text-sm text-gray-400">{courseTitle}</p>
+            <Heading level="h1" dir={dir}>{lesson.title}</Heading>
+            <Text as="p" size="sm" tone="muted" className="mt-1">{courseTitle}</Text>
           </div>
           <HStack gap={1} align="center" className="shrink-0">
             {[0.5, 0.75, 1, 1.25, 1.5].map((rate) => (
@@ -160,7 +158,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       {content.dialogue && content.dialogue.lines.length > 0 && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>{t("dialogue")}</SectionTitle>
+            <Heading level="h2" className="border-b border-gray-200 pb-2">{t("dialogue")}</Heading>
             <SpeakButtons text={content.dialogue.lines.map((l) => l.text).join(". ")} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <VStack gap={3} align="stretch">
@@ -171,11 +169,11 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
                 </div>
                 <VStack gap={0.5} align="stretch" className="flex-1">
                   <HStack gap={2} align="center">
-                    <span className="text-xs font-semibold text-gray-700">{line.speaker}</span>
+                    <Text size="xs" weight="semibold" className="text-gray-700">{line.speaker}</Text>
                     <SpeakButtons text={line.text} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
                   </HStack>
-                  <p className="text-base text-gray-800" dir={dir}>{line.text}</p>
-                  {line.translation && <p className="text-xs italic text-gray-400">{line.translation}</p>}
+                  <Text as="p" dir={dir}>{line.text}</Text>
+                  {line.translation && <Text as="p" size="xs" className="italic text-gray-400">{line.translation}</Text>}
                 </VStack>
               </HStack>
             ))}
@@ -187,7 +185,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       {content.article && content.article.body.trim() && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>{t("article")}</SectionTitle>
+            <Heading level="h2" className="border-b border-gray-200 pb-2">{t("article")}</Heading>
             <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <div dir={dir} className={proseClass}>
@@ -195,7 +193,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
           </div>
           {content.article.translation && content.article.translation.trim() && (
             <div className="rounded-lg bg-gray-50 p-4">
-              <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{t("translation")}</div>
+              <Text size="xs" weight="semibold" className="uppercase tracking-wide text-gray-400 mb-1">{t("translation")}</Text>
               <div className="prose max-w-none text-gray-600 [&_p]:my-1.5 [&_h1]:text-xl [&_h2]:text-lg">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{content.article.translation}</ReactMarkdown>
               </div>
@@ -208,7 +206,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       {content.vocabulary && content.vocabulary.items.length > 0 && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>{t("vocabulary")}</SectionTitle>
+            <Heading level="h2" className="border-b border-gray-200 pb-2">{t("vocabulary")}</Heading>
             {lesson.deckId && (
               <Link
                 href={`/memorize?deck_id=${lesson.deckId}`}
@@ -252,7 +250,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       {content.grammar && content.grammar.body.trim() && (
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
-            <SectionTitle>{t("grammar")}</SectionTitle>
+            <Heading level="h2" className="border-b border-gray-200 pb-2">{t("grammar")}</Heading>
             <SpeakButtons text={stripMarkdown(content.grammar.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
           </HStack>
           <div className={proseClass}>
@@ -264,7 +262,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       {/* Exercises */}
       {generatedQuestions.length > 0 && (
         <VStack gap={3} align="stretch">
-          <SectionTitle>{t("exercises")}</SectionTitle>
+          <Heading level="h2" className="border-b border-gray-200 pb-2">{t("exercises")}</Heading>
           <ExerciseSection questions={generatedQuestions} />
         </VStack>
       )}

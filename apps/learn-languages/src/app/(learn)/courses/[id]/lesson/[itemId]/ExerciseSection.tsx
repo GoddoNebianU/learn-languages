@@ -8,6 +8,7 @@ import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Alert } from "@/design-system/alert";
+import { Text } from "@/design-system/text";
 import { VStack, HStack } from "@/design-system/stack";
 import type { ExerciseQuestion } from "@/modules/course/course-repository-dto";
 
@@ -31,7 +32,7 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
             <VStack gap={3} align="stretch">
               <HStack gap={2} align="center">
                 <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
-                <span className="text-base font-semibold text-gray-800 whitespace-pre-line">{idx + 1}. {q.question}</span>
+                <Text weight="semibold" className="whitespace-pre-line">{idx + 1}. {q.question}</Text>
               </HStack>
               {q.type === "MULTIPLE_CHOICE" && q.options && (
                 <VStack gap={1} align="stretch">
@@ -49,7 +50,7 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
                         } ${wasSubmitted ? "cursor-default" : "cursor-pointer"}`}
                       >
                         <span className="font-mono text-xs text-gray-500">{String.fromCharCode(65 + oi)}</span>
-                        <span className="text-base text-gray-800">{opt}</span>
+                        <Text>{opt}</Text>
                       </button>
                     );
                   })}
@@ -71,11 +72,11 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
                   <HStack gap={2} align="center">
                     {correct ? (
                       <HStack gap={1} align="center" className="text-success-600">
-                        <CheckCircle2 size={16} /><span className="text-sm font-medium">{t("correct")}</span>
+                        <CheckCircle2 size={16} /><Text size="sm" weight="medium">{t("correct")}</Text>
                       </HStack>
                     ) : (
                       <HStack gap={1} align="center" className="text-error-600">
-                        <XCircle size={16} /><span className="text-sm font-medium">{t("answerLabel", { answer: String(q.answer) })}</span>
+                        <XCircle size={16} /><Text size="sm" weight="medium">{t("answerLabel", { answer: String(q.answer) })}</Text>
                       </HStack>
                     )}
                     <Button variant="light" size="sm"
