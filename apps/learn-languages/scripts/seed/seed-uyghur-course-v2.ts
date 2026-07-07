@@ -1,6 +1,6 @@
 /**
  * Seed an Uyghur (维吾尔语) course for Chinese learners from
- * uyghur-course-data.json in the same directory.
+ * uyghur-course/meta.json + per-lesson files in the same directory.
  *
  * 8 chapters x 3 lessons = 24 lessons. Each lesson is a LESSON chapter-item
  * with article + dialogue + vocabulary + grammar + exercises content. Each
@@ -10,7 +10,7 @@
  * Idempotent: deletes any existing course with the same title+user first.
  *
  * Usage:
- *   DATABASE_URL=xxx npx tsx scripts/seed-uyghur-course-v2.ts
+ *   DATABASE_URL=xxx npx tsx scripts/seed/seed-uyghur-course-v2.ts
  */
 
 import { readFileSync } from "node:fs";
@@ -32,7 +32,7 @@ const prisma = new PrismaClient({ adapter });
 const USERNAME = "goddonebianu";
 const COURSE_TITLE = "ئۇيغۇر تىلى ئۆگىنىش — 维吾尔语课程";
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_PATH = join(__dirname, "uyghur-course-data.json");
+const DATA_DIR = join(__dirname, "uyghur-course");
 
 type DialogueLine = { speaker: string; text: string; translation?: string };
 type VocabItem = {
@@ -59,19 +59,21 @@ type LessonData = {
   exercises: { questions: Question[] };
 };
 
-type CourseFile = {
-  course: {
-    title: string;
-    description: string;
-    language: string;
-    learnerLanguage: string;
-  };
-  chapters: { title: string; lessons: LessonData[] }[];
+type ChapterData = { title: string; lessons: LessonData[] };
+type CourseMeta = {
+  course: { title: string; description: string; language: string; learnerLanguage: string };
+  chapters: { title: string; lessons: string[] }[];
 };
 
-function loadCourse(): CourseFile {
-  const raw = readFileSync(DATA_PATH, "utf8");
-  return JSON.parse(raw) as CourseFile;
+function loadCourse(): { course: CourseMeta["course"]; chapters: ChapterData[] } {
+  const meta: CourseMeta = JSON.parse(readFileSync(join(DATA_DIR, "meta.json"), "utf8"));
+  const chapters = meta.chapters.map((ch) => ({
+    title: ch.title,
+    lessons: ch.lessons.map((file) =>
+      JSON.parse(readFileSync(join(DATA_DIR, file), "utf8")) as LessonData,
+    ),
+  }));
+  return { course: meta.course, chapters };
 }
 
 function buildLessonContent(lesson: LessonData) {
