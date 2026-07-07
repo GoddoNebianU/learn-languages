@@ -16,10 +16,7 @@
 7. pnpm build             # 构建验证
 ```
 
-**关键规则**：
-- 不要跳过 lint 直接 commit —— lint 失败说明代码有问题
-- 不要跳过 build 直接结束 —— build 失败说明改动破坏了项目
-- 改动后检查代码与文档对齐（新功能的用法是否在 AGENTS.md 中体现）
+> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。
 
 ## 硬约束
 
@@ -29,20 +26,17 @@
 - **schema 不允许裸 FK**，必须用 Prisma relation + `onDelete` 规则
 - **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）
 - **schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库**
-- **AI 相关代码统一在 `src/lib/ai/`**（gateway、llm、tts、orchestrators），不再使用 `bigmodel/` 或 `providers/llm|tts`
+- **AI 相关代码统一在 `src/lib/ai/`**（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
 
 ## 反模式（禁止）
 
-| 禁止 | 原因 |
-|------|------|
-| `as any`, `@ts-ignore`, `@ts-expect-error` | 绕过类型系统 |
-| `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`） | 显式导入路径 |
-| `"use server"` 文件中使用 `type` 别名或 `export *` | Turbopack 运行时 ReferenceError |
-| `console.log` 在服务端代码 | 用 Winston `createLogger("module")` |
-| 原生 `confirm()` / `prompt()` / `alert()` | 用设计系统组件 |
-| 内联 SVG 图标 | 用 Lucide React |
-| 用 API routes 做数据操作 | 用 Server Actions |
-| 不缓存 AI 结果 | translate/dictionary/ipa/language/tts 必须走 ai_cache |
+- **`as any` / `@ts-ignore` / `@ts-expect-error`**：绕过类型系统
+- **`index.ts` barrel exports**（例外：`logger/`, `db/`, `email/`, `capability/`）：必须用显式导入路径
+- **`"use server"` 文件中使用 `type` 别名或 `export *`**：Turbopack 运行时会报 ReferenceError
+- **`console.log` 在服务端代码**：用 Winston `createLogger("module")` 替代
+- **原生 `confirm()` / `prompt()` / `alert()`**：用设计系统组件替代
+- **内联 SVG 图标**：用 Lucide React
+- **用 API routes 做数据操作**：用 Server Actions
 
 ## AI 网关：`callAI()`
 
@@ -53,6 +47,8 @@ const result = await callAI("translate", { sourceText, sourceLanguage, targetLan
 ```
 
 `callAI` 自动处理：认证 → 缓存命中返回 → 限流 → 执行 → 写缓存 → 日志。加新 AI 功能只需调一次。
+
+**缓存是强制的**：translate/dictionary/ipa/language/tts/reading 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
 
 **缓存容错**：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
 
@@ -69,6 +65,8 @@ if (!userId) return { success: false, message: "Unauthorized" };
 `getCurrentUserId()` 自动适配单/多用户模式。**公开内容对未登录用户开放；AI 功能和个人内容需要登录。**
 
 **公开访问模式**：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
+
+**登录跳转**：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。
 
 ## 关键业务规则
 
