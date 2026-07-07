@@ -11,6 +11,7 @@ export interface Capabilities {
   userProfile: boolean;
   social: boolean;
   email: boolean;
+  compact: boolean;
 }
 
 export interface RepoOutputSystemConfig {
@@ -19,6 +20,7 @@ export interface RepoOutputSystemConfig {
   userProfile: boolean;
   social: boolean;
   email: boolean;
+  compact: boolean;
   services: Prisma.JsonValue;
   createdAt: Date;
   updatedAt: Date;
@@ -44,6 +46,7 @@ export async function repoUpdateSystemConfig(input: RepoInputUpdateSystemConfig)
       userProfile: input.capabilities.userProfile,
       social: input.capabilities.social,
       email: input.capabilities.email,
+      compact: input.capabilities.compact,
       services: input.services as Prisma.InputJsonValue,
     },
     create: {
@@ -52,6 +55,7 @@ export async function repoUpdateSystemConfig(input: RepoInputUpdateSystemConfig)
       userProfile: input.capabilities.userProfile,
       social: input.capabilities.social,
       email: input.capabilities.email,
+      compact: input.capabilities.compact,
       services: input.services as Prisma.InputJsonValue,
     },
   });

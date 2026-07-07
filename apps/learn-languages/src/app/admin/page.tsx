@@ -24,6 +24,7 @@ export default async function AdminPage() {
       userProfile: config?.userProfile ?? true,
       social: config?.social ?? true,
       email: config?.email ?? true,
+      compact: config?.compact ?? true,
     },
     services: {
       llm: {

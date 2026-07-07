@@ -19,6 +19,7 @@ import {
   serviceSetUserEmailVerified,
   serviceUpdateUser,
 } from "@/modules/admin/admin-service";
+import { invalidateCapabilityCache } from "@/lib/capability";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 
@@ -155,6 +156,7 @@ const settingsSchema = z.object({
       userProfile: z.boolean(),
       social: z.boolean(),
       email: z.boolean(),
+      compact: z.boolean(),
     })
     .optional(),
   services: z
@@ -189,6 +191,7 @@ export async function actionUpdateAdminSettings(input: unknown) {
   if (updateResult.success) {
     const { clearSmtpTransporter } = await import("@/lib/email/smtp");
     clearSmtpTransporter();
+    invalidateCapabilityCache();
     await logActivity({
       userId: null,
       action: ACTIVITY_ACTIONS.ADMIN.CONFIG_UPDATE,
