@@ -100,7 +100,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId }) 
 
     loadedTextRef.current = text;
     try {
-      await speak(text);
+      await speak(text, regenerate);
     } catch (e) {
       console.error("TTS playback failed", e);
     }
