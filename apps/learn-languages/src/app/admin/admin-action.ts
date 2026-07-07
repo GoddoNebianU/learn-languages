@@ -4,6 +4,7 @@ import { timingSafeEqual } from "crypto";
 import { headers } from "next/headers";
 import z from "zod";
 import { createLogger } from "@/lib/logger";
+import { llmSchema, ttsSchema, smtpSchema } from "@/lib/services-schema";
 import {
   createAdminSession,
   verifyAdminSession,
@@ -158,18 +159,9 @@ const settingsSchema = z.object({
     .optional(),
   services: z
     .object({
-      llm: z.object({ apiKey: z.string(), apiUrl: z.string(), modelName: z.string() }).optional(),
-      tts: z.object({ apiKey: z.string() }).optional(),
-      smtp: z
-        .object({
-          host: z.string(),
-          port: z.number(),
-          secure: z.boolean(),
-          user: z.string(),
-          pass: z.string(),
-          from: z.string(),
-        })
-        .optional(),
+      llm: llmSchema.optional(),
+      tts: ttsSchema.optional(),
+      smtp: smtpSchema.optional(),
       rateLimit: z
         .object({
           dailyLimit: z.union([z.string(), z.number()]),

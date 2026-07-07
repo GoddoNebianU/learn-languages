@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { hashPassword } from "better-auth/crypto";
 import { createLogger } from "@/lib/logger";
 import { invalidateCapabilityCache } from "@/lib/capability";
+import { DEFAULT_CAPABILITIES, DEFAULT_SERVICES } from "@/lib/services-schema";
 import {
   repoGetSystemConfig,
   repoUpdateSystemConfig,
@@ -17,13 +18,6 @@ import {
 import type { Capabilities, AdminUserRow } from "./admin-repository";
 
 const log = createLogger("admin-service");
-
-const DEFAULT_CAPABILITIES: Capabilities = {
-  signup: true,
-  userProfile: true,
-  social: true,
-  email: true,
-};
 
 // --- H4: secret masking helpers ---
 
@@ -94,7 +88,7 @@ export async function serviceGetAdminSettings(): Promise<{
   try {
     let config = await repoGetSystemConfig();
     if (!config) {
-      await repoUpdateSystemConfig({ services: {}, capabilities: DEFAULT_CAPABILITIES });
+      await repoUpdateSystemConfig({ services: DEFAULT_SERVICES, capabilities: DEFAULT_CAPABILITIES });
       config = await repoGetSystemConfig();
       if (!config) {
         return { success: false, message: "Failed to initialize system config" };

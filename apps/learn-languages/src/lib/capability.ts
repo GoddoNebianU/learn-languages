@@ -1,22 +1,20 @@
 import { prisma } from "./db";
+import { createLogger } from "./logger";
+import {
+  CAPABILITY_KEYS,
+  DEFAULT_CAPABILITIES,
+  type Services,
+  servicesSchema,
+} from "./services-schema";
+import { CAPABILITY } from "@/config/app";
 
-const CAPABILITY_KEYS = ["signup", "userProfile", "social", "email"] as const;
-export type CapabilityKey = (typeof CAPABILITY_KEYS)[number];
+const log = createLogger("capability");
 
-// --- Defaults (must match schema @default values) ---
-const DEFAULT_CAPABILITIES: Record<string, boolean> = {
-  signup: true,
-  userProfile: true,
-  social: true,
-  email: true,
-};
-
-// --- Cache with TTL + single-flight ---
-const CACHE_TTL_MS = 60_000; // 60 seconds
+const CACHE_TTL_MS = CAPABILITY.CACHE_TTL_MS;
 
 interface CachedState {
   capabilities: Map<string, boolean>;
-  services: Record<string, unknown>;
+  services: Services;
   cachedAt: number;
 }
 
@@ -30,12 +28,21 @@ function isCacheValid(): boolean {
 async function doLoad(): Promise<CachedState> {
   const config = await prisma.systemConfig.findUnique({ where: { id: 1 } });
 
-  const services = (config?.services ?? {}) as Record<string, unknown>;
+  // Validate services JSON from DB; fall back to defaults on parse failure
+  const parseResult = servicesSchema.safeParse(config?.services ?? {});
+  let services: Services;
+  if (parseResult.success) {
+    services = parseResult.data;
+  } else {
+    log.warn("system_config.services validation failed — using defaults", {
+      issues: parseResult.error.issues,
+    });
+    services = servicesSchema.parse({}); // safe: all sub-schemas have defaults
+  }
 
   const capabilities = new Map<string, boolean>();
   for (const key of CAPABILITY_KEYS) {
-    // If config row exists use its values; otherwise use defaults (matching schema @default)
-    capabilities.set(key, config ? config[key] : DEFAULT_CAPABILITIES[key]);
+    capabilities.set(key, config ? (config[key] as boolean) : DEFAULT_CAPABILITIES[key]);
   }
 
   return { capabilities, services, cachedAt: Date.now() };
@@ -58,7 +65,7 @@ export function invalidateCapabilityCache(): void {
   _cache = null;
 }
 
-// --- Public API ---
+// ─── Public API ─────────────────────────────────────────
 
 export async function getCapabilities(): Promise<Record<string, boolean>> {
   const { capabilities } = await loadCapabilities();
@@ -74,44 +81,25 @@ export async function hasCapability(name: string): Promise<boolean> {
   return capabilities.get(name) ?? false;
 }
 
-export async function getServices(): Promise<Record<string, unknown>> {
+export async function getServices(): Promise<Services> {
   const { services } = await loadCapabilities();
   return services;
 }
 
-// --- Service config accessors (no hardcoded vendor defaults) ---
+// ─── Service config accessors (typed, no more `as` casting) ──
 
-export function getLlmConfig(services: Record<string, unknown>) {
-  const llm = (services.llm ?? {}) as Record<string, unknown>;
-  return {
-    apiKey: (llm.apiKey as string) ?? "",
-    apiUrl: (llm.apiUrl as string) ?? "",
-    modelName: (llm.modelName as string) ?? "",
-  };
+export function getLlmConfig(services: Services) {
+  return services.llm;
 }
 
-export function getTtsConfig(services: Record<string, unknown>) {
-  const tts = (services.tts ?? {}) as Record<string, unknown>;
-  return {
-    apiKey: (tts.apiKey as string) ?? "",
-  };
+export function getTtsConfig(services: Services) {
+  return services.tts;
 }
 
-export function getSmtpConfig(services: Record<string, unknown>) {
-  const smtp = (services.smtp ?? {}) as Record<string, unknown>;
-  return {
-    host: (smtp.host as string) ?? "",
-    port: (smtp.port as number) ?? 587,
-    secure: (smtp.secure as boolean) ?? false,
-    user: (smtp.user as string) ?? "",
-    pass: (smtp.pass as string) ?? "",
-    from: (smtp.from as string) ?? "",
-  };
+export function getSmtpConfig(services: Services) {
+  return services.smtp;
 }
 
-export function getRateLimitConfig(services: Record<string, unknown>) {
-  const rl = (services.rateLimit ?? {}) as Record<string, unknown>;
-  return {
-    dailyLimit: (rl.dailyLimit as number) ?? 30,
-  };
+export function getRateLimitConfig(services: Services) {
+  return services.rateLimit;
 }

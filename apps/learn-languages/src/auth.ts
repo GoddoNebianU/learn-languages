@@ -6,13 +6,11 @@ import { createAuthMiddleware, APIError } from "better-auth/api";
 import { prisma } from "./lib/db";
 import { createLogger } from "./lib/logger";
 import { checkIpLimit, recordFailedIp, clearIp, getRequestIp } from "./lib/ip-limiter";
+import { AUTH } from "@/config/app";
 
 const log = createLogger("auth");
 
-const SIGNUP_MAX_PER_IP = 3;
-const SIGNUP_WINDOW = 24 * 60 * 60 * 1000;
-const LOGIN_MAX_FAILS = 5;
-const LOGIN_WINDOW = 15 * 60 * 1000;
+const { SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS } = AUTH;
 
 import { sendEmail } from "./lib/providers/smtp";
 import {
@@ -80,7 +78,7 @@ export const auth = betterAuth({
       if (ctx.path === "/sign-up/email" || ctx.path === "/update-user") {
         if (ctx.path === "/sign-up/email") {
           const ip = await getRequestIp();
-          if (ip && !checkIpLimit(`signup:${ip}`, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW)) {
+          if (ip && !checkIpLimit(`signup:${ip}`, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS)) {
             throw new APIError("TOO_MANY_REQUESTS", {
               message: "Too many registrations from this IP. Please try again tomorrow.",
             });
@@ -102,7 +100,7 @@ export const auth = betterAuth({
 
       if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
         const ip = await getRequestIp();
-        if (ip && !checkIpLimit(`login:${ip}`, LOGIN_MAX_FAILS, LOGIN_WINDOW)) {
+        if (ip && !checkIpLimit(`login:${ip}`, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS)) {
           throw new APIError("TOO_MANY_REQUESTS", {
             message: "Too many login attempts. Please try again in 15 minutes.",
           });
@@ -119,7 +117,7 @@ export const auth = betterAuth({
           });
 
           if (user && !user.emailVerified) {
-            if (ip) recordFailedIp(`login:${ip}`, LOGIN_WINDOW);
+            if (ip) recordFailedIp(`login:${ip}`, LOGIN_WINDOW_MS);
             await logActivity({
               userId: null,
               action: ACTIVITY_ACTIONS.AUTH.LOGIN_FAILED,
@@ -142,7 +140,7 @@ export const auth = betterAuth({
           if (status && status < 400) {
             clearIp(`login:${ip}`);
           } else {
-            recordFailedIp(`login:${ip}`, LOGIN_WINDOW);
+            recordFailedIp(`login:${ip}`, LOGIN_WINDOW_MS);
           }
         }
       }

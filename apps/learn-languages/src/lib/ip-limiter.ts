@@ -1,5 +1,17 @@
+import { IP_LIMITER } from "@/config/app";
+
+/**
+ * In-memory IP rate limiter.
+ *
+ * DESIGN NOTE: This is a memory-only implementation. All rate-limit state
+ * is lost on server restart. For production multi-instance deployments,
+ * consider migrating to Redis or another shared store.
+ *
+ * The current design is adequate for single-instance deployments and low
+ * to moderate traffic. The in-process Map has O(1) lookup and zero external
+ * dependencies, which is a valid tradeoff at this scale.
+ */
 const attempts = new Map<string, { count: number; resetAt: number }>();
-const SWEEP_THRESHOLD = 500;
 
 function sweep() {
   const now = Date.now();
@@ -9,7 +21,7 @@ function sweep() {
 }
 
 export function checkIpLimit(key: string, max: number, windowMs: number): boolean {
-  if (attempts.size > SWEEP_THRESHOLD) sweep();
+  if (attempts.size > IP_LIMITER.SWEEP_THRESHOLD) sweep();
   const now = Date.now();
   const entry = attempts.get(key);
   if (!entry || now > entry.resetAt) {
