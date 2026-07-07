@@ -19,7 +19,7 @@
     {
       "id": "syllable-structure",
       "title": "音节结构",
-      "content": "<p>维吾尔语音节遵循 (C)V(C)(C) 的模式。最常见的音节类型有：</p><ul><li><strong>V</strong>：<em>a-ta</em>（父亲），<em>u</em>（他/她）</li><li><strong>CV</strong>：<em>ba-la</em>（孩子），<em>su</em>（水）</li><li><strong>CVC</strong>：<em>kitab</em>（书），<em>öy</em>（房子）</li><li><strong>VCC</strong>：<em>üst</em>（上面），<em>ast</em>（下面）</li><li><strong>CVCC</strong>：<em>tört</em>（四），<em>dost</em>（朋友）</li></ul><p>辅音丛只允许出现在音节末尾（韵尾）。本土维吾尔语词开头不允许出现辅音丛。违反此规则的借词（如俄语 <em>stol</em> "桌子"）会添加增音：<em>istol</em> 或 <em>üstəl</em>。</p>"
+      "content": "<p>维吾尔语音节遵循 (C)V(C)(C) 的模式。最常见的音节类型有：</p><ul><li><strong>V</strong>：<em>a-ta</em>（父亲），<em>u</em>（他/她）</li><li><strong>CV</strong>：<em>ba-la</em>（孩子），<em>su</em>（水）</li><li><strong>CVC</strong>：<em>kitab</em>（书），<em>öy</em>（房子）</li><li><strong>VCC</strong>：<em>üst</em>（上面），<em>ast</em>（下面）</li><li><strong>CVCC</strong>：<em>tört</em>（四），<em>dost</em>（朋友）</li></ul><p>辅音丛只允许出现在音节末尾（韵尾）。本土维吾尔语词开头不允许出现辅音丛。违反此规则的借词（如俄语 <em>stol</em> “桌子”）会添加增音：<em>istol</em> 或 <em>üstəl</em>。</p>"
     },
     {
       "id": "sound-changes",

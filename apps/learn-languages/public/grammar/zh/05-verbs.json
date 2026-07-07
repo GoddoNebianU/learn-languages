@@ -24,7 +24,7 @@
     {
       "id": "conditional",
       "title": "条件式",
-      "content": "<p>条件式表示"如果"或假设情况。由 <strong>-sa/-se</strong> + 人称后缀构成：</p><table><thead><tr><th>人称</th><th>yaz-（写）</th><th>kel-（来）</th></tr></thead><tbody><tr><td>men</td><td>yaz<strong>sam</strong></td><td>kel<strong>sem</strong></td></tr><tr><td>sen</td><td>yaz<strong>sang</strong></td><td>kel<strong>seng</strong></td></tr><tr><td>siz</td><td>yaz<strong>singiz</strong></td><td>kel<strong>singiz</strong></td></tr><tr><td>u</td><td>yaz<strong>sa</strong></td><td>kel<strong>se</strong></td></tr><tr><td>biz</td><td>yaz<strong>saq</strong></td><td>kel<strong>sek</strong></td></tr><tr><td>siler</td><td>yaz<strong>sanglar</strong></td><td>kel<strong>sengler</strong></td></tr></tbody></table><p>示例：</p><ul><li><em>U kel<strong>se</strong>, men barimen.</em>（如果他/她来，我就去。）</li><li><em>Pulungiz bol<strong>sa</strong>...</em>（如果您有钱的话……）</li></ul>"
+      "content": "<p>条件式表示“如果”或假设情况。由 <strong>-sa/-se</strong> + 人称后缀构成：</p><table><thead><tr><th>人称</th><th>yaz-（写）</th><th>kel-（来）</th></tr></thead><tbody><tr><td>men</td><td>yaz<strong>sam</strong></td><td>kel<strong>sem</strong></td></tr><tr><td>sen</td><td>yaz<strong>sang</strong></td><td>kel<strong>seng</strong></td></tr><tr><td>siz</td><td>yaz<strong>singiz</strong></td><td>kel<strong>singiz</strong></td></tr><tr><td>u</td><td>yaz<strong>sa</strong></td><td>kel<strong>se</strong></td></tr><tr><td>biz</td><td>yaz<strong>saq</strong></td><td>kel<strong>sek</strong></td></tr><tr><td>siler</td><td>yaz<strong>sanglar</strong></td><td>kel<strong>sengler</strong></td></tr></tbody></table><p>示例：</p><ul><li><em>U kel<strong>se</strong>, men barimen.</em>（如果他/她来，我就去。）</li><li><em>Pulungiz bol<strong>sa</strong>...</em>（如果您有钱的话……）</li></ul>"
     },
     {
       "id": "imperative",
@@ -39,7 +39,7 @@
     {
       "id": "ability",
       "title": "能力：-ala- / -ele-",
-      "content": "<p>能力后缀 <strong>-ala-</strong>（后元音）/ <strong>-ele-</strong>（前元音）表示"能、会"：</p><ul><li><em>yaz<strong>ala</strong>ymen</em>（我能写）</li><li><em>yaz<strong>al</strong>midim</em>（我没能写）——ala + ma + di → almidi</li><li><em>oq<strong>uya</strong>laysen?</em>（你能读吗？）</li></ul><p>无能通过否定能力后缀来表达：<em>-alma-/-elme-</em>。</p>"
+      "content": "<p>能力后缀 <strong>-ala-</strong>（后元音）/ <strong>-ele-</strong>（前元音）表示“能、会”：</p><ul><li><em>yaz<strong>ala</strong>ymen</em>（我能写）</li><li><em>yaz<strong>al</strong>midim</em>（我没能写）——ala + ma + di → almidi</li><li><em>oq<strong>uya</strong>laysen?</em>（你能读吗？）</li></ul><p>无能通过否定能力后缀来表达：<em>-alma-/-elme-</em>。</p>"
     }
   ]
 }
