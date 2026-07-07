@@ -141,6 +141,10 @@
       "name": "Pli da Funkcioj",
       "description": "En evoluo, restu atentaj"
     },
+    "grammar": {
+      "name": "Gramatiko",
+      "description": "Ampleksa gramatika referenco por la ujgura lingvo"
+    },
     "courses": {
       "name": "Kursoj",
       "description": "Strukturitaj lecionoj kun dialogoj, artikoloj, vortprovizo kaj ekzercoj"
@@ -939,5 +943,11 @@
       "buttonText": "Restarigi pasvorton",
       "footer": "Se vi ne petis restarigon de pasvorto, vi povas ignori ĉi tiun retpoŝton."
     }
+  },
+  "grammar": {
+    "title": "Ujgura Gramatiko",
+    "subtitle": "Ampleksa referenco por la ujgura lingva gramatiko",
+    "toc": "Enhavtabelo",
+    "loadError": "Malsukcesis ŝargi gramatikan enhavon. Bonvolu reprovi poste."
   }
 }

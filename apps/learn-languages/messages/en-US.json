@@ -142,6 +142,10 @@
       "name": "More Features",
       "description": "Under development, stay tuned"
     },
+    "grammar": {
+      "name": "Grammar",
+      "description": "Comprehensive grammar reference for Uyghur language"
+    },
     "courses": {
       "name": "Courses",
       "description": "Structured lessons with dialogue, articles, vocabulary, and exercises"
@@ -942,5 +946,11 @@
       "buttonText": "Reset Password",
       "footer": "If you didn't request a password reset, you can ignore this email."
     }
+  },
+  "grammar": {
+    "title": "Uyghur Grammar",
+    "subtitle": "A comprehensive reference for Uyghur language grammar",
+    "toc": "Table of Contents",
+    "loadError": "Failed to load grammar content. Please try again later."
   }
 }

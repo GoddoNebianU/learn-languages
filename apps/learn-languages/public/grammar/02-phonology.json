@@ -1,0 +1,30 @@
+{
+  "title": "Phonology & Vowel Harmony",
+  "sections": [
+    {
+      "id": "vowel-harmony",
+      "title": "Vowel Harmony",
+      "content": "<p>Vowel harmony is the most fundamental phonological rule in Uyghur. Every suffix must harmonize with the last vowel of the stem it attaches to. This affects the choice of suffix variant in two dimensions:</p><h4>1. Front/Back Harmony (Palatal Harmony)</h4><p>All native Uyghur words contain either only front vowels (<em>e, ë, i, ö, ü</em>) or only back vowels (<em>a, o, u</em>). The letter <em>i</em> is neutral and can appear in both front and back words. Suffixes come in front and back variants:</p><table><thead><tr><th>Suffix Function</th><th>Back Variant</th><th>Front Variant</th></tr></thead><tbody><tr><td>Plural</td><td><strong>-lar</strong></td><td><strong>-ler</strong></td></tr><tr><td>Dative</td><td><strong>-gha / -qa</strong></td><td><strong>-ge / -ke</strong></td></tr><tr><td>Ablative</td><td><strong>-din</strong></td><td><strong>-tin</strong></td></tr><tr><td>Locative</td><td><strong>-da</strong></td><td><strong>-de / -ta / -te</strong></td></tr></tbody></table><p>Examples:</p><ul><li><em>kitab</em> (book, back) → <em>kitab<strong>lar</strong></em> (books)</li><li><em>öy</em> (house, front) → <em>öy<strong>ler</strong></em> (houses)</li><li><em>mektep</em> (school, front) → <em>mektep<strong>ke</strong></em> (to school)</li><li><em>bazar</em> (market, back) → <em>bazar<strong>gha</strong></em> (to market)</li></ul><h4>2. Consonant Harmony</h4><p>Some suffixes also harmonize in voicing or in the backness of their consonants. For example:</p><ul><li>The dative suffix is <strong>-gha/-ge</strong> after voiced consonants and vowels, but <strong>-qa/-ke</strong> after voiceless consonants.</li><li>The locative is <strong>-da/-de</strong> after voiced consonants and vowels, but <strong>-ta/-te</strong> after voiceless consonants.</li></ul><p>Examples:</p><ul><li><em>öy<strong>de</strong></em> (in the house) — after voiced</li><li><em>mektep<strong>te</strong></em> (in the school) — after voiceless p</li></ul>"
+    },
+    {
+      "id": "rounding-harmony",
+      "title": "Rounding Harmony (Labial Harmony)",
+      "content": "<p>In addition to front/back harmony, Uyghur has <strong>labial (rounding) harmony</strong> in the spoken language: if the stem's last vowel is rounded (<em>o, u, ö, ü</em>), then certain suffix vowels also become rounded. However, in the standard written language (ULY), rounding harmony is <strong>not consistently represented</strong> — suffixes are typically written in their unrounded forms.</p><p>In speech:</p><ul><li><em>qol</em> (hand) + plural → <em>qollar</em> (hands, written and spoken)</li><li><em>köz</em> (eye) + plural → <em>közler</em> (eyes, written) → [køzlør] (spoken)</li><li><em>üy</em> (home) + locative → <em>üyde</em> (written) → [ydø] (spoken)</li></ul><p>In the standard ULY orthography followed here, we use the unrounded written forms for consistency.</p>"
+    },
+    {
+      "id": "stress",
+      "title": "Stress",
+      "content": "<p>Word stress in Uyghur generally falls on the <strong>last syllable</strong> of the word. As suffixes are added, the stress shifts to the new final syllable:</p><ul><li><em>ba<strong>LA</strong></em> (child)</li><li><em>bala<strong>LAR</strong></em> (children)</li><li><em>balili<strong>RIM</strong></em> (my children)</li></ul><p>Exceptions include certain suffixes that are inherently unstressed (such as the negative suffix <em>-ma/-me</em> and the question particle <em>-mu</em>), and some loanwords preserve their original stress patterns.</p>"
+    },
+    {
+      "id": "syllable-structure",
+      "title": "Syllable Structure",
+      "content": "<p>Uyghur syllables follow the pattern (C)V(C)(C). The most common syllable types are:</p><ul><li><strong>V</strong>: <em>a-ta</em> (father), <em>u</em> (he/she)</li><li><strong>CV</strong>: <em>ba-la</em> (child), <em>su</em> (water)</li><li><strong>CVC</strong>: <em>kitab</em> (book), <em>öy</em> (house)</li><li><strong>VCC</strong>: <em>üst</em> (top), <em>ast</em> (bottom)</li><li><strong>CVCC</strong>: <em>tört</em> (four), <em>dost</em> (friend)</li></ul><p>Consonant clusters are only permitted at the end of syllables (coda position). No native Uyghur words begin with consonant clusters. Loanwords that violate this (e.g., Russian <em>stol</em> \"table\") may receive a prosthetic vowel: <em>istol</em> or <em>üstəl</em>.</p>"
+    },
+    {
+      "id": "sound-changes",
+      "title": "Common Sound Changes",
+      "content": "<p>Several predictable sound changes occur when suffixes are attached:</p><h4>Voicing Assimilation</h4><p>When a suffix beginning with a voiced consonant (d, g, gh) is attached to a stem ending in a voiceless consonant, the suffix initial becomes voiceless:</p><ul><li><em>mektep</em> + locative <em>-de</em> → <em>mektep<strong>te</strong></em> (in the school)</li><li><em>ish</em> + past <em>-di</em> → <em>ish<strong>ti</strong></em> (worked)</li></ul><h4>Vowel Devoicing / Reduction</h4><p>High vowels (<em>i, u, ü</em>) in open syllables between voiceless consonants may become devoiced or dropped in rapid speech:</p><ul><li><em>kishi</em> (person) → often [kʃi] in fast speech</li></ul><h4>Consonant Alternation</h4><p>Some stems exhibit final consonant alternation when a vowel-initial suffix is added:</p><ul><li><em>kitab</em> (book) → <em>kiti<strong>w</strong>im</em> (my book) — b → w before vowel</li><li><em>mektep</em> (school) → <em>mekti<strong>w</strong>im</em> (my school) — p → w before vowel</li></ul>"
+    }
+  ]
+}

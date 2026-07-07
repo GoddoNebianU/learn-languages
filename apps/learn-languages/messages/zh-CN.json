@@ -142,6 +142,10 @@
       "name": "更多功能",
       "description": "开发中，敬请期待"
     },
+    "grammar": {
+      "name": "语法",
+      "description": "维吾尔语语法全面参考"
+    },
     "courses": {
       "name": "课程",
       "description": "包含对话、短文、词汇和练习的结构化课程"
@@ -942,5 +946,11 @@
       "buttonText": "重置密码",
       "footer": "如果您没有请求重置密码，请忽略此邮件，您的密码不会被更改。"
     }
+  },
+  "grammar": {
+    "title": "维吾尔语语法",
+    "subtitle": "维吾尔语语法全面参考",
+    "toc": "目录",
+    "loadError": "加载语法内容失败，请稍后重试。"
   }
 }
