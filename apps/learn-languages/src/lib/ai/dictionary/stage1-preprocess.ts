@@ -112,7 +112,8 @@ ${retrySection}
   "inputType": "word" | "phrase",
   "standardForm": "词典原形（必须是查询语言）",
   "confidence": "high" | "medium" | "low",
-  "reason": "错误原因，成功时为空字符串"
+  "reason": "错误原因，成功时为空字符串",
+  "inflectionNote": "如果用户输入不是原形，简要说明变形过程（如：'cats' 是 'cat' 的复数形式；'ran' 是 'run' 的过去式；'走った' 是 '走る' 的过去形）。如果输入本身就是原形或只做了翻译，留空字符串"
 }
 
 注意：
@@ -147,6 +148,7 @@ function validatePreprocessResult(result: PreprocessResult): PreprocessResult {
     standardForm: result.standardForm,
     confidence,
     reason: typeof result.reason === "string" ? result.reason : "",
+    inflectionNote: typeof result.inflectionNote === "string" && result.inflectionNote.trim() ? result.inflectionNote.trim() : undefined,
   };
 }
 

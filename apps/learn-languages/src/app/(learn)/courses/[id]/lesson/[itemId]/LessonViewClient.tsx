@@ -4,22 +4,20 @@ import { useMemo, useState, useEffect } from "react";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { CheckCircle2, XCircle, GraduationCap, Check } from "lucide-react";
+import { GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/design-system/badge";
 import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { Input } from "@/design-system/input";
-import { Alert } from "@/design-system/alert";
 import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DictionaryModal } from "./DictionaryModal";
+import { ExerciseSection } from "./ExerciseSection";
+import { CommentSection } from "../../CommentSection";
 import { useTranslations } from "next-intl";
 import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
 import { generateExercises } from "@/lib/exercise-generator";
-import { CommentSection } from "../../CommentSection";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "@/modules/course/course-repository-dto";
 import { getDictDefLang } from "@/shared/dictionary";
@@ -92,104 +90,9 @@ function ClickableWords({ children, onClick }: { children: React.ReactNode; onCl
   return <>{children}</>;
 }
 
-function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
-  const t = useTranslations("courses.lesson");
-  const [answers, setAnswers] = useState<Record<number, string | number>>({});
-  const [submitted, setSubmitted] = useState<Record<number, boolean>>({});
-  if (questions.length === 0) return null;
-
-  return (
-    <VStack gap={4} align="stretch">
-      {questions.map((q, idx) => {
-        const wasSubmitted = submitted[idx] ?? false;
-        const correct = wasSubmitted && (
-          q.type === "MULTIPLE_CHOICE"
-            ? Number(answers[idx]) === Number(q.answer)
-            : String(answers[idx] ?? "").trim().toLowerCase() === String(q.answer).trim().toLowerCase()
-        );
-        return (
-          <Card key={idx} variant="bordered" padding="md">
-            <VStack gap={3} align="stretch">
-              <HStack gap={2} align="center">
-                <Badge variant="neutral">{q.type === "MULTIPLE_CHOICE" ? t("choice") : t("fill")}</Badge>
-                <span className="text-sm font-semibold text-gray-800 whitespace-pre-line">{idx + 1}. {q.question}</span>
-              </HStack>
-              {q.type === "MULTIPLE_CHOICE" && q.options && (
-                <VStack gap={1} align="stretch">
-                  {q.options.map((opt, oi) => {
-                    const selected = answers[idx] === oi;
-                    const showResult = wasSubmitted && selected;
-                    const showCorrect = wasSubmitted && oi === Number(q.answer);
-                    return (
-                      <button key={oi} type="button" disabled={wasSubmitted}
-                        onClick={() => setAnswers((p) => ({ ...p, [idx]: oi }))}
-                        className={`flex items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
-                          showResult ? (correct ? "border-success-300 bg-success-50" : "border-error-300 bg-error-50")
-                          : showCorrect ? "border-success-300 bg-success-50"
-                          : selected ? "border-primary-400 bg-primary-50" : "border-gray-200 hover:bg-gray-50"
-                        } ${wasSubmitted ? "cursor-default" : "cursor-pointer"}`}
-                      >
-                        <span className="font-mono text-xs text-gray-500">{String.fromCharCode(65 + oi)}</span>
-                        <span className="text-gray-800">{opt}</span>
-                      </button>
-                    );
-                  })}
-                </VStack>
-              )}
-              {q.type === "FILL_BLANK" && (
-                <Input
-                  variant="bordered"
-                  disabled={wasSubmitted}
-                  value={typeof answers[idx] === "string" ? (answers[idx] as string) : ""}
-                  onChange={(e) => setAnswers((p) => ({ ...p, [idx]: e.target.value }))}
-                  placeholder={t("typeAnswer")}
-                />
-              )}
-              <HStack gap={2} align="center">
-                {!wasSubmitted ? (
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    disabled={answers[idx] === undefined || answers[idx] === ""}
-                    onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}
-                  >
-                    {t("check")}
-                  </Button>
-                ) : (
-                  <HStack gap={2} align="center">
-                    {correct ? (
-                      <HStack gap={1} align="center" className="text-success-600">
-                        <CheckCircle2 size={16} /><span className="text-sm font-medium">{t("correct")}</span>
-                      </HStack>
-                    ) : (
-                      <HStack gap={1} align="center" className="text-error-600">
-                        <XCircle size={16} /><span className="text-sm font-medium">{t("answerLabel", { answer: String(q.answer) })}</span>
-                      </HStack>
-                    )}
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => { setSubmitted((p) => ({ ...p, [idx]: false })); setAnswers((p) => { const n = { ...p }; delete n[idx]; return n; }); }}
-                    >
-                      {t("retry")}
-                    </Button>
-                  </HStack>
-                )}
-              </HStack>
-              {wasSubmitted && q.explanation && (
-                <Alert variant="info" className="text-sm">{q.explanation}</Alert>
-              )}
-            </VStack>
-          </Card>
-        );
-      })}
-    </VStack>
-  );
-}
-
 export function LessonViewClient({ lesson, courseTitle, courseLanguage }: LessonViewClientProps) {
   const t = useTranslations("courses.lesson");
-  const { speak, playOrReplay, isLoading } = useAudioPlayer();
+  const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
   const content = useMemo(() => parseLesson(lesson.content), [lesson.content]);
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
@@ -198,6 +101,12 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
   const [dictWord, setDictWord] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
+
+  const handleSpeedChange = (rate: number) => {
+    setPlaybackRate(rate);
+    setSpeed(rate);
+  };
 
   const generatedQuestions = useMemo(
     () => generateExercises(
@@ -228,8 +137,27 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage }: Lesson
     <>
     <VStack gap={8} align="stretch">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900" dir={dir}>{lesson.title}</h1>
-        <p className="mt-1 text-sm text-gray-400">{courseTitle}</p>
+        <HStack justify="between" align="start" wrap>
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900" dir={dir}>{lesson.title}</h1>
+            <p className="mt-1 text-sm text-gray-400">{courseTitle}</p>
+          </div>
+          <HStack gap={1} align="center" className="shrink-0">
+            {[0.5, 0.75, 1, 1.25, 1.5].map((rate) => (
+              <button
+                key={rate}
+                onClick={() => handleSpeedChange(rate)}
+                className={`rounded px-2 py-1 text-xs font-medium transition-colors ${
+                  playbackRate === rate
+                    ? "bg-primary-500 text-white"
+                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                }`}
+              >
+                {rate}×
+              </button>
+            ))}
+          </HStack>
+        </HStack>
       </div>
 
       {/* Dialogue */}

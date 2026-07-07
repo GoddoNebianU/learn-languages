@@ -9,6 +9,7 @@ export interface PreprocessResult {
   standardForm: string;
   confidence: "high" | "medium" | "low";
   reason: string;
+  inflectionNote?: string;
 }
 
 export interface EntriesGenerationResult {

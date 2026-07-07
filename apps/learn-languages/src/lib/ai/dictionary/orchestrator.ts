@@ -64,6 +64,7 @@ export async function executeDictionaryLookup(
     const finalResult: ServiceOutputLookUp = {
       standardForm: preprocessed.standardForm,
       entries: entriesResult.entries,
+      inflectionNote: preprocessed.inflectionNote,
     };
 
     log.info("Dictionary lookup completed successfully");

@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { DictionaryEntry } from "./DictionaryEntry";
@@ -22,16 +21,13 @@ import { Spinner } from "@/design-system/spinner";
 import { RefreshCw, Trash2, ClipboardPaste, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { getNativeName } from "@/shared/languages";
-
 interface ReadingModeProps {
   queryLang: string;
   definitionLang: string;
   decks: ActionOutputDeck[];
   isLoggedIn: boolean;
 }
-
 type ProcessingState = "idle" | "looking-up" | "saving" | "done" | "error";
-
 export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: ReadingModeProps) {
   const t = useTranslations("dictionary");
   const { speak, playOrReplay, isLoading } = useAudioPlayer();
@@ -346,6 +342,11 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
                 {readingSearchResult.standardForm}
                 <SpeakButtons text={readingSearchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
               </h2>
+              {readingSearchResult.inflectionNote && (
+                <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
+                  {readingSearchResult.inflectionNote}
+                </p>
+              )}
             </div>
             {currentCardId && (
               <HStack align="center" gap={2} className="ml-4">

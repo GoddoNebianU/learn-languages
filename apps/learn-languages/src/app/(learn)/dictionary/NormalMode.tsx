@@ -192,6 +192,11 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
                   {searchResult.standardForm}
                   <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} />
                 </h2>
+                {searchResult.inflectionNote && (
+                  <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
+                    {searchResult.inflectionNote}
+                  </p>
+                )}
               </div>
               <HStack align="center" gap={2} className="ml-4">
                 {isLoggedIn && decks.length > 0 && (

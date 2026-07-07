@@ -24,5 +24,6 @@ export type ActionOutputLookUpDictionary = {
       example: string;
     }>;
     alreadyExists?: boolean;
+    inflectionNote?: string;
   };
 };
