@@ -13,13 +13,6 @@ pnpm lint:max-lines   # 文件 ≤400 行
 pnpm build            # 构建
 ```
 
-## push 后必查
-
-```bash
-gh run list --limit 1
-# CI 失败必须立即修复
-```
-
 ## 硬约束
 
 - **所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
