@@ -112,13 +112,15 @@ export function CourseDetailClient({
               )}
             </VStack>
             <HStack gap={2} align="center">
-              {isOwner && (
+              {isOwner && !course.isOfficial && (
                 <Button variant="light" href={`/courses/${course.id}/edit`}>
                   <Pencil size={16} />
                   {t("editCourse")}
                 </Button>
               )}
-              {isOwner ? (
+              {isOwner && course.isOfficial ? (
+                <Badge variant="success">{tc("official")}</Badge>
+              ) : isOwner ? (
                 <Badge variant="info">{t("owner")}</Badge>
               ) : enrollLoading ? (
                 <Spinner size={18} />

@@ -36,6 +36,7 @@ type CardCourse = {
   description: string;
   language: string;
   visibility: "PRIVATE" | "PUBLIC";
+  isOfficial?: boolean;
   userName?: string | null;
   userUsername?: string | null;
   chapterCount?: number;
@@ -49,6 +50,7 @@ function toCardCourse(c: ActionOutputPublicCourse | ActionOutputCourse): CardCou
       description: c.description,
       language: c.language,
       visibility: c.visibility,
+      isOfficial: c.isOfficial,
       userName: c.userName,
       userUsername: c.userUsername,
       chapterCount: c.chapterCount,
@@ -60,6 +62,7 @@ function toCardCourse(c: ActionOutputPublicCourse | ActionOutputCourse): CardCou
     description: c.description,
     language: c.language,
     visibility: c.visibility,
+    isOfficial: c.isOfficial,
   };
 }
 
@@ -80,11 +83,14 @@ function CourseCard({ course }: { course: CardCourse }) {
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-500">
           <BookOpen size={20} />
         </div>
-        {course.visibility === "PUBLIC" ? (
-          <Globe size={16} className="text-gray-400" />
-        ) : (
-          <Lock size={16} className="text-gray-400" />
-        )}
+        <HStack gap={1} align="center">
+          {course.isOfficial && <Badge variant="success">{t("official")}</Badge>}
+          {course.visibility === "PUBLIC" ? (
+            <Globe size={16} className="text-gray-400" />
+          ) : (
+            <Lock size={16} className="text-gray-400" />
+          )}
+        </HStack>
       </div>
 
       <h3 className="line-clamp-2 font-semibold text-gray-900">{course.title}</h3>
@@ -100,10 +106,12 @@ function CourseCard({ course }: { course: CardCourse }) {
         )}
       </HStack>
 
-      <HStack gap={1} align="center" className="text-xs text-gray-400">
-        <User size={12} />
-        <span>{author}</span>
-      </HStack>
+      {!course.isOfficial && (
+        <HStack gap={1} align="center" className="text-xs text-gray-400">
+          <User size={12} />
+          <span>{author}</span>
+        </HStack>
+      )}
     </Card>
   );
 }

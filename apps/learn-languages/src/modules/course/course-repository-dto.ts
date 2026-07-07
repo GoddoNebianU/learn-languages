@@ -28,6 +28,7 @@ export interface RepoInputCreateCourse {
   learnerLanguage?: string;
   userId: string;
   visibility?: Visibility;
+  isOfficial?: boolean;
   coverImage?: string;
 }
 
@@ -72,6 +73,7 @@ export type RepoOutputCourse = {
   learnerLanguage: string;
   userId: string;
   visibility: Visibility;
+  isOfficial: boolean;
   coverImage: string | null;
   createdAt: Date;
   updatedAt: Date;

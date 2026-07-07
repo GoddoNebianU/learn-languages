@@ -44,6 +44,7 @@ export type CourseWithPublicIncludes = {
   learnerLanguage: string;
   userId: string;
   visibility: Visibility;
+  isOfficial: boolean;
   coverImage: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -60,6 +61,7 @@ export function mapCourseToPublicOutput(course: CourseWithPublicIncludes): RepoO
     learnerLanguage: course.learnerLanguage,
     userId: course.userId,
     visibility: course.visibility,
+    isOfficial: course.isOfficial,
     coverImage: course.coverImage,
     createdAt: course.createdAt,
     updatedAt: course.updatedAt,
@@ -83,6 +85,7 @@ export async function repoCreateCourse(input: RepoInputCreateCourse): Promise<nu
       learnerLanguage: input.learnerLanguage ?? "",
       userId: input.userId,
       visibility: input.visibility ?? Visibility.PRIVATE,
+      isOfficial: input.isOfficial ?? false,
       coverImage: input.coverImage ?? null,
     },
   });
@@ -126,6 +129,7 @@ export async function repoGetCourseById(
     learnerLanguage: course.learnerLanguage,
     userId: course.userId,
     visibility: course.visibility,
+    isOfficial: course.isOfficial,
     coverImage: course.coverImage,
     createdAt: course.createdAt,
     updatedAt: course.updatedAt,
@@ -149,6 +153,7 @@ export async function repoGetCoursesByUserId(
     learnerLanguage: course.learnerLanguage,
     userId: course.userId,
     visibility: course.visibility,
+    isOfficial: course.isOfficial,
     coverImage: course.coverImage,
     createdAt: course.createdAt,
     updatedAt: course.updatedAt,

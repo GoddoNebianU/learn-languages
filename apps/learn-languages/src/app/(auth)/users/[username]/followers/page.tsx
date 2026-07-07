@@ -13,6 +13,7 @@ interface FollowersPageProps {
 export default async function FollowersPage({ params }: FollowersPageProps) {
   if (!(await hasCapability("userProfile"))) notFound();
   const { username } = await params;
+  if (username === "learn-languages") notFound();
   const t = await getTranslations("follow");
 
   const userResult = await actionGetUserProfileByUsername({ username });

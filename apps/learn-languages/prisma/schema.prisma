@@ -277,6 +277,7 @@ model Course {
   learnerLanguage String   @default("")
   userId          String
   visibility      Visibility @default(PRIVATE)
+  isOfficial      Boolean    @default(false)
   coverImage      String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt

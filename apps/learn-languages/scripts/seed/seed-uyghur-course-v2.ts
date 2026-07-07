@@ -29,7 +29,8 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-const USERNAME = "goddonebianu";
+const SYSTEM_USERNAME = "learn-languages";
+const SYSTEM_USERNAME_DISPLAY = "官方课程";
 const COURSE_TITLE = "ئۇيغۇر تىلى ئۆگىنىش — 维吾尔语课程";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "uyghur-course");
@@ -157,12 +158,21 @@ async function main() {
   console.log(`Seeding Uyghur course: "${COURSE_TITLE}"`);
   console.log(`Chapters: ${chapterCount}, lessons: ${lessonCount}`);
 
-  const user = await prisma.user.findFirst({ where: { username: USERNAME } });
+  // Get or create the system user for official courses
+  let user = await prisma.user.findFirst({ where: { username: SYSTEM_USERNAME } });
   if (!user) {
-    console.error(`User "${USERNAME}" not found`);
-    process.exit(1);
+    user = await prisma.user.create({
+      data: {
+        id: "system-learn-languages",
+        username: SYSTEM_USERNAME,
+        name: SYSTEM_USERNAME_DISPLAY,
+        email: "system@learn-languages.local",
+      },
+    });
+    console.log(`Created system user: ${user.id} (${user.username})`);
+  } else {
+    console.log(`Found system user: ${user.id} (${user.username})`);
   }
-  console.log(`Found user: ${user.id} (${user.username})`);
 
   const existing = await prisma.course.findMany({
     where: { userId: user.id, title: COURSE_TITLE },
@@ -185,40 +195,56 @@ async function main() {
       learnerLanguage: data.course.learnerLanguage,
       userId: user.id,
       visibility: "PUBLIC",
+      isOfficial: true,
     },
   });
   console.log(`Created course id=${course.id}`);
 
-  let lessonIdx = 0;
+  // Pre-compute all lesson metadata (flat index for deck sortOrder)
+  const allLessons: { ci: number; li: number; lesson: (typeof data.chapters)[number]["lessons"][number] }[] = [];
+  for (let ci = 0; ci < data.chapters.length; ci++) {
+    for (let li = 0; li < data.chapters[ci].lessons.length; li++) {
+      allLessons.push({ ci, li, lesson: data.chapters[ci].lessons[li] });
+    }
+  }
+
+  // Phase 1: Create all 24 decks in parallel
+  console.log("Creating decks...");
+  const deckIds = await Promise.all(
+    allLessons.map(({ lesson }, i) =>
+      createDeckForLesson(user.id, COURSE_TITLE, lesson, i),
+    ),
+  );
+  console.log(`Created ${deckIds.length} decks`);
+
+  // Phase 2: Create chapters + items (chapters sequential, items parallel per chapter)
   for (let ci = 0; ci < data.chapters.length; ci++) {
     const ch = data.chapters[ci];
     const chapter = await prisma.chapter.create({
       data: { courseId: course.id, title: ch.title, sortOrder: ci },
     });
 
-    for (let li = 0; li < ch.lessons.length; li++) {
-      const lesson = ch.lessons[li];
-      const deckId = await createDeckForLesson(
-        user.id,
-        COURSE_TITLE,
-        lesson,
-        lessonIdx,
-      );
+    const items = await Promise.all(
+      ch.lessons.map((lesson, li) => {
+        const globalIdx = allLessons.findIndex(
+          (l) => l.ci === ci && l.li === li,
+        );
+        return prisma.chapterItem.create({
+          data: {
+            chapterId: chapter.id,
+            type: "LESSON",
+            title: lesson.title,
+            sortOrder: li,
+            deckId: deckIds[globalIdx],
+            content: buildLessonContent(lesson),
+          },
+        });
+      }),
+    );
 
-      const item = await prisma.chapterItem.create({
-        data: {
-          chapterId: chapter.id,
-          type: "LESSON",
-          title: lesson.title,
-          sortOrder: li,
-          deckId,
-          content: buildLessonContent(lesson),
-        },
-      });
-
-      lessonIdx++;
+    for (let li = 0; li < items.length; li++) {
       console.log(
-        `  Ch${ci + 1} L${li + 1}: id=${item.id}, deck=${deckId} (${lesson.title})`,
+        `  Ch${ci + 1} L${li + 1}: id=${items[li].id}, deck=${deckIds[allLessons.findIndex((l) => l.ci === ci && l.li === li)]} (${ch.lessons[li].title})`,
       );
     }
   }

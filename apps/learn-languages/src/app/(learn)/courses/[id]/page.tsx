@@ -45,8 +45,9 @@ export default async function CourseDetailPage({
   const course = courseResult.data;
   const isOwner = userId === course.userId;
   const isPublic = course.visibility === "PUBLIC";
+  const isOfficial = course.isOfficial;
 
-  if (!isOwner && !isPublic) {
+  if (!isOwner && !isPublic && !isOfficial) {
     redirect("/courses");
   }
 

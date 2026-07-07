@@ -36,6 +36,9 @@ interface UserPageProps {
 export default async function UserPage({ params }: UserPageProps) {
   if (!(await hasCapability("userProfile"))) notFound();
   const { username } = await params;
+
+  if (username === "learn-languages") notFound();
+
   const t = await getTranslations("user_profile");
   const locale = await getLocale();
 

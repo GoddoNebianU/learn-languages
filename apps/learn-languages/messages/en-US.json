@@ -693,6 +693,7 @@
     "noDescription": "No description",
     "chaptersCount": "{count} chapters",
     "unknownAuthor": "Unknown",
+    "official": "Official",
     "detail": {
       "public": "Public",
       "private": "Private",

@@ -189,6 +189,7 @@ export type ActionOutputCourse = {
   language: string;
   userId: string;
   visibility: "PRIVATE" | "PUBLIC";
+  isOfficial: boolean;
   coverImage: string | null;
   createdAt: Date;
   updatedAt: Date;
