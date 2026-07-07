@@ -38,6 +38,12 @@
 - **内联 SVG 图标**：用 Lucide React
 - **用 API routes 做数据操作**：用 Server Actions
 
+## 修改原则
+
+**跨切面问题必须统一解决，禁止到处复制粘贴。** 需要在 3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
+
+> 例：未登录用户调用 AI 功能显示 "Unauthorized" — 不应在每个页面写 `if (message === "Unauthorized") toast.error(...)`。正确做法：`isUnauthorizedMessage()` 检测函数 + `useAuthToast()` hook + `handleResultMessage()` 工具，每处调用改成一行。
+
 ## AI 网关：`callAI()`
 
 所有 6 个 AI 操作（translate / dictionary / ipa / language / tts / reading）通过 `callAI()` 统一入口：
