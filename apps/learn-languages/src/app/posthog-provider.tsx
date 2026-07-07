@@ -32,7 +32,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     } else {
       posthog.reset();
     }
-  }, [session?.user?.id]);
+  }, [session?.user?.id, session?.user]);
 
   useEffect(() => {
     if (pathname && process.env.NEXT_PUBLIC_POSTHOG_KEY) {

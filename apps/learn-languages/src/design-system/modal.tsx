@@ -61,14 +61,14 @@ export function Modal({
     setHasTitle(true);
   }, []);
 
-  const getFocusableElements = () => {
+  const getFocusableElements = useCallback(() => {
     if (!dialogRef.current) return [];
     return Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter(
       (el) => !el.hasAttribute("disabled") && el.tabIndex >= 0
     );
-  };
+  }, []);
 
-  const handleTrapFocus = (e: KeyboardEvent) => {
+  const handleTrapFocus = useCallback((e: KeyboardEvent) => {
     if (e.key !== "Tab") return;
 
     const focusable = getFocusableElements();
@@ -91,7 +91,7 @@ export function Modal({
         first.focus();
       }
     }
-  };
+  }, [getFocusableElements]);
 
   useEffect(() => {
     if (open) {

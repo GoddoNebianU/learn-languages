@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Star, MessageSquare, Send, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -30,14 +30,14 @@ export function CommentSection({ courseId, chapterItemId }: CommentSectionProps)
   const [content, setContent] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const load = () => {
+  const load = useCallback(() => {
     actionGetCourseComments(courseId, chapterItemId).then((res) => {
       if (res.success && res.data) setComments(res.data as CommentData[]);
       setLoading(false);
     });
-  };
+  }, [courseId, chapterItemId]);
 
-  useEffect(() => { load(); }, [courseId, chapterItemId]);
+  useEffect(() => { load(); }, [courseId, chapterItemId, load]);
 
   const handleSubmit = async () => {
     if (!content.trim()) return;

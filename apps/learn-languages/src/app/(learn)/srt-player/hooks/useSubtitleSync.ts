@@ -87,13 +87,13 @@ export function useSubtitleSync() {
 
   useEffect(() => {
     scheduleAutoPause();
-  }, [isPlaying, autoPause]);
+  }, [isPlaying, autoPause, scheduleAutoPause]);
 
   useEffect(() => {
     if (isPlaying && autoPause) {
       scheduleAutoPause();
     }
-  }, [playbackRate, currentTime]);
+  }, [playbackRate, currentTime, autoPause, isPlaying, scheduleAutoPause]);
 
   useEffect(() => {
     return () => {

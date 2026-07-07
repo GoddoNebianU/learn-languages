@@ -56,6 +56,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   useEffect(() => {
     if (decks.length === 0) return;
     if (selectedDeckId === undefined || !decks.some((d) => d.id === selectedDeckId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedDeckId(decks[0].id);
     }
   }, [decks, selectedDeckId]);

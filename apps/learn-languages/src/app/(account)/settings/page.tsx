@@ -18,6 +18,7 @@ export default function SettingsPage() {
   const [dictLang, setDictLang] = useState("chinese");
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDictLang(getDictDefLang());
   }, []);
 

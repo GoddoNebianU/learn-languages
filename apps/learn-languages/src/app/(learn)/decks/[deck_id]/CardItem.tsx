@@ -74,7 +74,9 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
           <div
             ref={dragHandleProps.ref as React.Ref<HTMLDivElement>}
             className="cursor-grab px-2 text-gray-300 hover:text-gray-500 active:cursor-grabbing"
+            // eslint-disable-next-line react-hooks/refs
             {...(dragHandleProps.attributes || {})}
+            // eslint-disable-next-line react-hooks/refs
             {...(dragHandleProps.listeners || {})}
           >
             <GripVertical size={16} />

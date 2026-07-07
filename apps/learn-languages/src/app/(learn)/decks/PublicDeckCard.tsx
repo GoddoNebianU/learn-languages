@@ -3,7 +3,6 @@
 import { Layers, Heart } from "lucide-react";
 import { Card } from "@/design-system/card";
 import { IconButton } from "@/design-system/icon-button";
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -27,23 +26,14 @@ export function PublicDeckCard({
 }: PublicDeckCardProps) {
   const router = useRouter();
   const et = useTranslations("explore");
-  const [isFavorited, setIsFavorited] = useState(favoriteState?.isFavorited ?? false);
-  const [favoriteCount, setFavoriteCount] = useState(favoriteState?.favoriteCount ?? deck.favoriteCount);
-
-  useEffect(() => {
-    if (favoriteState) {
-      setIsFavorited(favoriteState.isFavorited);
-      setFavoriteCount(favoriteState.favoriteCount);
-    }
-  }, [favoriteState]);
+  const isFavorited = favoriteState?.isFavorited ?? false;
+  const favoriteCount = favoriteState?.favoriteCount ?? deck.favoriteCount;
 
   const handleToggleFavorite = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!currentUserId) { toast.error(et("pleaseLogin")); return; }
     const result = await actionToggleDeckFavorite({ deckId: deck.id });
     if (result.success && result.data) {
-      setIsFavorited(result.data.isFavorited);
-      setFavoriteCount(result.data.favoriteCount);
       onUpdateFavorite(deck.id, result.data.isFavorited, result.data.favoriteCount);
     } else { toast.error(result.message); }
   };

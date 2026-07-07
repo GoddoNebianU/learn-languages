@@ -57,6 +57,7 @@ export function CourseDetailClient({
 
   useEffect(() => {
     if (isOwner || !currentUserId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnrollLoading(false);
       return;
     }

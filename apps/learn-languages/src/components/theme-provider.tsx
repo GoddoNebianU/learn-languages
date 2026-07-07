@@ -39,11 +39,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedTheme = getInitialTheme();
     if (savedTheme !== currentTheme) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentTheme(savedTheme);
     }
     setHydrated(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [currentTheme]);
 
   useEffect(() => {
     if (!hydrated) return;

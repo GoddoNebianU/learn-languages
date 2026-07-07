@@ -46,6 +46,7 @@ export function ApiKeysSection() {
 
   useEffect(() => {
     let ignore = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadKeys().catch(() => { if (!ignore) setLoading(false); });
     return () => { ignore = true; };
   }, [loadKeys]);

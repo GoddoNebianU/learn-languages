@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
@@ -68,24 +68,24 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
   const { speak, replay, reset, isLoading: isAudioLoading } = useAudioPlayer();
   const loadedTextRef = useRef<string>("");
 
-  const clearAudio = () => {
+  const clearAudio = useCallback(() => {
     loadedTextRef.current = "";
     reset();
-  };
+  }, [reset]);
 
-  const handleShowAnswer = () => {
+  const handleShowAnswer = useCallback(() => {
     setShowAnswer(true);
-  };
+  }, [setShowAnswer]);
 
-  const handleNextCard = () => {
+  const handleNextCard = useCallback(() => {
     nextCard();
     clearAudio();
-  };
+  }, [nextCard, clearAudio]);
 
-  const handlePrevCard = () => {
+  const handlePrevCard = useCallback(() => {
     prevCard();
     clearAudio();
-  };
+  }, [prevCard, clearAudio]);
 
   const playTTS = async (text: string, regenerate = false) => {
     if (isAudioLoading) return;
@@ -130,7 +130,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName }) => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showAnswer, isCardMode, handleShowAnswer, handleNextCard, handlePrevCard]);
+  }, [showAnswer, isCardMode, studyMode, handleShowAnswer, handleNextCard, handlePrevCard]);
 
   useEffect(() => {
     if (!isDictation || !currentCard) return;

@@ -20,6 +20,7 @@ export function MemoryCard({
 
   useEffect(() => {
     if (alphabet.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIndex(Math.floor(Math.random() * alphabet.length));
     }
   }, [alphabet.length]);

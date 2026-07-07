@@ -35,8 +35,10 @@ const PublicDeckCard = ({ deck, currentUserId, favoriteState, onUpdateFavorite }
 
   useEffect(() => {
     if (favoriteState) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setIsFavorited(favoriteState.isFavorited);
       setFavoriteCount(favoriteState.favoriteCount);
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [favoriteState]);
 

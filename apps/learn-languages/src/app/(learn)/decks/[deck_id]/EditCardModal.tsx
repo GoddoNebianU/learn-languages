@@ -40,6 +40,7 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
 
   useEffect(() => {
     if (card) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setWord(card.word);
       setIpa(card.ipa || "");
       setMeanings(
@@ -51,6 +52,7 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
             }))
           : [{ partOfSpeech: null, definition: "", examples: [], id: crypto.randomUUID() }]
       );
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [card]);
 

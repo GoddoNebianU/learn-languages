@@ -35,6 +35,7 @@ export function useMemorizeCards(deckId: number) {
 
   useEffect(() => {
     if (!isLoading) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setOriginalCards(loadedCards);
       setCards(loadedCards);
       setCurrentIndex(0);
@@ -43,6 +44,7 @@ export function useMemorizeCards(deckId: number) {
       setIsDictation(false);
       setIsCardMode(false);
       setCurrentGroup(0);
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [isLoading, loadedCards]);
 

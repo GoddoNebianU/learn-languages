@@ -91,52 +91,59 @@ export function DecksClient({ userId }: DecksClientProps) {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
-  // ── Loaders ─────────────────────────────────────────────────────────────────
-
-  const loadMyDecks = async () => {
-    if (!currentUserId) return;
-    setMyLoading(true);
-    const result = await actionGetDecksByUserId({ userId: currentUserId });
-    if (result.success && result.data) {
-      setMyDecks(result.data.filter((d) => !d.source));
-    }
-    setMyLoading(false);
-    setMyLoaded(true);
-  };
-
-  const loadPublicDecks = async () => {
-    setExploreLoading(true);
-    const result = await actionGetPublicDecks();
-    if (result.success && result.data) {
-      const filtered = result.data.filter((d) => !d.source);
-      setPublicDecks(filtered);
-      if (currentUserId && filtered.length > 0) {
-        actionCheckDeckFavorites({ deckIds: filtered.map((d) => d.id) }).then((r) => {
-          if (r.success && r.data) setFavoritesMap((prev) => ({ ...prev, ...r.data }));
-        }).catch(() => {});
-      }
-    }
-    setExploreLoading(false);
-    setExploreLoaded(true);
-  };
-
-  const loadFavorites = async () => {
-    if (!currentUserId) return;
-    setFavLoading(true);
-    const result = await actionGetUserFavoriteDecks();
-    if (result.success && result.data) {
-      setFavorites(result.data.filter((f) => !f.source));
-    }
-    setFavLoading(false);
-    setFavLoaded(true);
-  };
-
-  // Lazy load on tab switch
   useEffect(() => {
-    if (tab === "my" && !myLoaded) loadMyDecks();
-    else if (tab === "explore" && !exploreLoaded) loadPublicDecks();
-    else if (tab === "favorites" && !favLoaded) loadFavorites();
-  }, [tab]);
+    if (tab !== "my" || myLoaded || !currentUserId) return;
+    let cancelled = false;
+    (async () => {
+      setMyLoading(true);
+      const result = await actionGetDecksByUserId({ userId: currentUserId });
+      if (cancelled) return;
+      if (result.success && result.data) {
+        setMyDecks(result.data.filter((d) => !d.source));
+      }
+      setMyLoading(false);
+      setMyLoaded(true);
+    })();
+    return () => { cancelled = true; };
+  }, [tab, myLoaded, currentUserId]);
+
+  useEffect(() => {
+    if (tab !== "explore" || exploreLoaded) return;
+    let cancelled = false;
+    (async () => {
+      setExploreLoading(true);
+      const result = await actionGetPublicDecks();
+      if (cancelled) return;
+      if (result.success && result.data) {
+        const filtered = result.data.filter((d) => !d.source);
+        setPublicDecks(filtered);
+        if (currentUserId && filtered.length > 0) {
+          actionCheckDeckFavorites({ deckIds: filtered.map((d) => d.id) }).then((r) => {
+            if (r.success && r.data) setFavoritesMap((prev) => ({ ...prev, ...r.data }));
+          }).catch(() => {});
+        }
+      }
+      setExploreLoading(false);
+      setExploreLoaded(true);
+    })();
+    return () => { cancelled = true; };
+  }, [tab, exploreLoaded, currentUserId]);
+
+  useEffect(() => {
+    if (tab !== "favorites" || favLoaded || !currentUserId) return;
+    let cancelled = false;
+    (async () => {
+      setFavLoading(true);
+      const result = await actionGetUserFavoriteDecks();
+      if (cancelled) return;
+      if (result.success && result.data) {
+        setFavorites(result.data.filter((f) => !f.source));
+      }
+      setFavLoading(false);
+      setFavLoaded(true);
+    })();
+    return () => { cancelled = true; };
+  }, [tab, favLoaded, currentUserId]);
 
   // ── My Decks handlers ───────────────────────────────────────────────────────
 
@@ -151,7 +158,7 @@ export function DecksClient({ userId }: DecksClientProps) {
     newOrder.splice(newIndex, 0, moved);
     setMyDecks(newOrder);
     const result = await actionReorderDecks({ deckIds: newOrder.map((d) => d.id) });
-    if (!result.success) { toast.error(result.message); loadMyDecks(); }
+    if (!result.success) { toast.error(result.message); setMyLoaded(false); }
   };
 
   const handleUpdateDeck = (deckId: number, updates: Partial<ActionOutputDeck>) => {
@@ -178,7 +185,7 @@ export function DecksClient({ userId }: DecksClientProps) {
   // ── Explore handlers ────────────────────────────────────────────────────────
 
   const handleSearch = async () => {
-    if (!searchQuery.trim()) { loadPublicDecks(); return; }
+    if (!searchQuery.trim()) { setExploreLoaded(false); return; }
     setExploreLoading(true);
     const result = await actionSearchPublicDecks({ query: searchQuery.trim() });
     if (result.success && result.data) {
