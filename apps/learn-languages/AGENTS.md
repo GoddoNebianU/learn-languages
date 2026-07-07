@@ -2,16 +2,24 @@
 
 全栈语言学习平台。AI 翻译、词典、TTS、课程系统、牌组背单词。Next.js 16 App Router + PostgreSQL + better-auth + next-intl。
 
-## 提交前必跑
+## 任务完成流程
 
-```bash
-pnpm lint             # ESLint
-pnpm lint:auth        # 所有 server action 必须有认证检查
-pnpm lint:ai-gateway  # 所有 AI 调用必须走 callAI 网关
-pnpm lint:i18n        # i18n 死键检查
-pnpm lint:max-lines   # 文件 ≤400 行
-pnpm build            # 构建
+**每次代码修改完成后，必须按顺序执行：**
+
 ```
+1. pnpm lint              # 代码质量
+2. pnpm lint:auth         # 认证检查
+3. pnpm lint:ai-gateway   # AI 网关检查
+4. pnpm lint:i18n         # i18n 死键检查
+5. pnpm lint:max-lines    # 文件行数检查
+6. git commit             # 提交改动
+7. pnpm build             # 构建验证
+```
+
+**关键规则**：
+- 不要跳过 lint 直接 commit —— lint 失败说明代码有问题
+- 不要跳过 build 直接结束 —— build 失败说明改动破坏了项目
+- 改动后检查代码与文档对齐（新功能的用法是否在 AGENTS.md 中体现）
 
 ## 硬约束
 
@@ -21,7 +29,6 @@ pnpm build            # 构建
 - **schema 不允许裸 FK**，必须用 Prisma relation + `onDelete` 规则
 - **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）
 - **schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库**
-- **每次完整改动后 git commit**；改动后检查代码与文档对齐
 - **AI 相关代码统一在 `src/lib/ai/`**（gateway、llm、tts、orchestrators），不再使用 `bigmodel/` 或 `providers/llm|tts`
 
 ## 反模式（禁止）
