@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { Card, CardBody } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { VStack } from "@/design-system/stack";
@@ -63,9 +62,8 @@ export function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Card className="w-96" padding="lg">
-          <CardBody>
+      <div className="flex min-h-screen items-start justify-center pt-8">
+        <div className="w-96 bg-white p-8">
             <VStack gap={4} align="center" justify="center">
               <h1 className="w-full text-center text-2xl font-bold">
                 {t("resetPasswordSuccessTitle")}
@@ -75,17 +73,16 @@ export function ResetPasswordClient() {
                 {t("backToLogin")}
               </Link>
             </VStack>
-          </CardBody>
-        </Card>
+          
+        </div>
       </div>
     );
   }
 
   if (!token) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Card className="w-96" padding="lg">
-          <CardBody>
+      <div className="flex min-h-screen items-start justify-center pt-8">
+        <div className="w-96 bg-white p-8">
             <VStack gap={4} align="center" justify="center">
               <h1 className="w-full text-center text-2xl font-bold">{t("invalidToken")}</h1>
               <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
@@ -93,16 +90,15 @@ export function ResetPasswordClient() {
                 {t("requestNewToken")}
               </Link>
             </VStack>
-          </CardBody>
-        </Card>
+          
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <Card className="w-96" padding="lg">
-        <CardBody>
+    <div className="flex min-h-screen items-start justify-center pt-8">
+      <div className="w-96 bg-white p-8">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-3xl font-bold">{t("resetPassword")}</h1>
             <VStack gap={0} align="center" justify="center" className="w-full">
@@ -126,8 +122,8 @@ export function ResetPasswordClient() {
               {t("backToLogin")}
             </Link>
           </VStack>
-        </CardBody>
-      </Card>
+        
+      </div>
     </div>
   );
 }

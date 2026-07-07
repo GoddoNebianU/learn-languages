@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { Card, CardBody } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { LinkButton } from "@/design-system/link-button";
@@ -103,9 +102,8 @@ export function LoginClient() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <Card className="w-96" padding="lg">
-        <CardBody>
+    <div className="flex min-h-screen items-start justify-center pt-8">
+      <div className="w-96 bg-white p-8">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-3xl font-bold">{t("title")}</h1>
 
@@ -153,8 +151,8 @@ export function LoginClient() {
               {t("noAccountLink")}
             </Link>
           </VStack>
-        </CardBody>
-      </Card>
+        
+      </div>
     </div>
   );
 }

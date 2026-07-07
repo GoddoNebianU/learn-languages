@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { Card, CardBody } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { LinkButton } from "@/design-system/link-button";
@@ -104,9 +103,8 @@ export function SignUpClient() {
 
   if (verificationSent) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Card className="w-96" padding="lg">
-          <CardBody>
+      <div className="flex min-h-screen items-start justify-center pt-8">
+        <div className="w-96 bg-white p-8">
             <VStack gap={4} align="center" justify="center">
               <h1 className="w-full text-center text-2xl font-bold">{t("verifyYourEmail")}</h1>
               <p className="text-center text-gray-600">
@@ -119,16 +117,15 @@ export function SignUpClient() {
                 {t("resendVerification")}
               </Button>
             </VStack>
-          </CardBody>
-        </Card>
+          
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <Card className="w-96" padding="lg">
-        <CardBody>
+    <div className="flex min-h-screen items-start justify-center pt-8">
+      <div className="w-96 bg-white p-8">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-3xl font-bold">{t("signUpTitle")}</h1>
 
@@ -172,8 +169,8 @@ export function SignUpClient() {
               {t("hasAccountLink")}
             </Link>
           </VStack>
-        </CardBody>
-      </Card>
+        
+      </div>
     </div>
   );
 }

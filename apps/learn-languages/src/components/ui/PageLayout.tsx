@@ -25,7 +25,7 @@ export function PageLayout({
   children,
   className,
   variant = "centered-card",
-  align = "center",
+  align = "start",
 }: PageLayoutProps) {
   if (variant === "centered-card") {
     return (

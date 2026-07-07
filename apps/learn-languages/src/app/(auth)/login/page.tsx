@@ -8,7 +8,7 @@ export default async function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center">
+        <div className="flex min-h-screen items-start justify-center pt-8">
           <p>Loading...</p>
         </div>
       }
