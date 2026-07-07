@@ -6,48 +6,107 @@
 
 ```bash
 pnpm lint             # ESLint
-pnpm lint:auth        # server action 认证检查
-pnpm lint:ai-gateway  # AI 调用是否走 callAI 网关
+pnpm lint:auth        # 所有 server action 必须有认证检查
+pnpm lint:ai-gateway  # 所有 AI 调用必须走 callAI 网关
 pnpm lint:i18n        # i18n 死键检查
 pnpm lint:max-lines   # 文件 ≤400 行
 pnpm build            # 构建
 ```
 
-**CI 自动执行以上全部检查。本地提交前也应跑一遍。**
-
 ## push 后必查
 
 ```bash
-gh run list --limit 1   # 查 CI 是否通过
+gh run list --limit 1
+# CI 失败必须立即修复
 ```
 
-**push 后必须等 CI 通过才能认为任务完成。CI 失败必须立即修复。**
+## 硬约束
 
-## 约定
+- **所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
+- **所有 server action 必须有认证检查**（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
+- **所有 API 路由必须校验 ownership**（GET 也不例外），请求体用 Zod 校验
+- **schema 不允许裸 FK**，必须用 Prisma relation + `onDelete` 规则
+- **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）
+- **schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库**
+- **每次完整改动后 git commit**；改动后检查代码与文档对齐
+- **AI 相关代码统一在 `src/lib/ai/`**（gateway、llm、tts、orchestrators），不再使用 `bigmodel/` 或 `providers/llm|tts`
 
-- 每次完整改动后 git commit
-- 改动后检查文档与代码是否对齐
-- schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库
-- `.ts` / `.tsx` 不超过 400 行
-- 公开内容对未登录用户开放；AI 功能和个人内容需要登录
-- **所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 检查
-- **所有 server action 必须有认证检查**（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。公开函数用 `// @public` 标记。`lint:auth` 检查
-- **所有 API 路由必须校验 ownership**（GET 也不例外）。请求体用 Zod 校验
-- **schema 中不允许裸 FK**。必须用 Prisma relation + `onDelete` 规则
-- AI 相关代码统一在 `src/lib/ai/`（gateway、llm、tts、orchestrators）。不再使用 `bigmodel/` 或 `providers/llm|tts`
+## 反模式（禁止）
 
-## 命令
+| 禁止 | 原因 |
+|------|------|
+| `as any`, `@ts-ignore`, `@ts-expect-error` | 绕过类型系统 |
+| `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`） | 显式导入路径 |
+| `"use server"` 文件中使用 `type` 别名或 `export *` | Turbopack 运行时 ReferenceError |
+| `console.log` 在服务端代码 | 用 Winston `createLogger("module")` |
+| 原生 `confirm()` / `prompt()` / `alert()` | 用设计系统组件 |
+| 内联 SVG 图标 | 用 Lucide React |
+| 用 API routes 做数据操作 | 用 Server Actions |
+| 不缓存 AI 结果 | translate/dictionary/ipa/language/tts 必须走 ai_cache |
+
+## AI 网关：`callAI()`
+
+所有 6 个 AI 操作（translate / dictionary / ipa / language / tts / reading）通过 `callAI()` 统一入口：
+
+```typescript
+const result = await callAI("translate", { sourceText, sourceLanguage, targetLanguage }, forceRefresh, () => serviceTranslateText(validated));
+```
+
+`callAI` 自动处理：认证 → 缓存命中返回 → 限流 → 执行 → 写缓存 → 日志。加新 AI 功能只需调一次。
+
+**缓存容错**：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
+
+**TTS**：`synthesizeTts(text, forceRefresh)` server action，`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
+
+## 认证
+
+```typescript
+import { getCurrentUserId } from "@/modules/shared/action-utils";
+const userId = await getCurrentUserId();
+if (!userId) return { success: false, message: "Unauthorized" };
+```
+
+`getCurrentUserId()` 自动适配单/多用户模式。**公开内容对未登录用户开放；AI 功能和个人内容需要登录。**
+
+**公开访问模式**：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
+
+## 关键业务规则
+
+- **SpeakButtons**（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
+- **能力系统**：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
+- **牌组 source 过滤**：`source="course"` 的课程牌组在 `/decks` 页所有标签中必须被过滤掉
+- **Course-Chapter-ChapterItem 三级结构**：`ChapterItem.type` 主用 `"LESSON"`，`content` JSON 含 article/dialogue/vocabulary/grammar/exercises 块。`ChapterItem.deckId` 引用自动生成的词汇 Deck（`onDelete: SetNull`）
+- **管理后台**：独立 JWT 认证（`/admin`），配置热改后必须调 `invalidateCapabilityCache()`
+
+## 模块架构
+
+业务模块遵循 action → service → repository 三层：
+
+```
+src/modules/{name}/
+├── {name}-action.ts       # Server Actions, "use server"
+├── {name}-action-dto.ts   # Zod schemas + 类型
+├── {name}-service.ts      # 业务逻辑
+├── {name}-service-dto.ts  # Service 类型
+├── {name}-repository.ts   # Prisma 查询
+└── {name}-repository-dto.ts
+```
+
+组件分为两层：设计原语 `src/design-system/`（CVA 基础组件，导入路径 `@/design-system/{name}`）和业务组件 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
+
+## 数据库
 
 ```bash
-pnpm dev              # 开发服务器
-pnpm build            # 生产构建
-pnpm lint             # ESLint
-pnpm lint:auth        # 认证检查
-pnpm lint:ai-gateway  # AI 网关检查
-pnpm lint:i18n        # i18n 死键检查
-pnpm lint:max-lines   # 文件行数检查
+# schema 变更
+DATABASE_URL=dev_db_url  pnpm prisma db push
+DATABASE_URL=prod_db_url pnpm prisma db push
 ```
 
-## 文档
+- 用 `prisma db push`，不用 migration
+- Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`
+- `SystemConfig` 是单行表（id=1），存 4 个功能开关 + services JSON
+- `AiCache` 用 `cacheKey @unique` upsert，`@@index([operation])`
 
-详细文档在 `docs/` 目录，索引见 [`docs/AGENTS.md`](./docs/AGENTS.md)。
+## 技术栈
+
+Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7 · better-auth · next-intl (9 语言) · ESLint ^9
