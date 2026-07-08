@@ -1,16 +1,17 @@
 "use server";
 
-import { executeDictionaryLookup } from "@/lib/ai/dictionary/orchestrator";
 import { createLogger } from "@/lib/logger";
 import { LookUpError } from "@/lib/errors";
 import {
   ActionOutputLookUpDictionary,
   validateActionInputLookUpDictionary,
 } from "./dictionary-action-dto";
+import { serviceDictionaryLookup } from "./dictionary-service";
 import { serviceGetCardByWord } from "@/modules/card/card-service";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { repoGetUserIdByDeckId } from "@/modules/deck/deck-repository";
 import { callAI, AIGatewayError } from "@/lib/ai/gateway";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 
 const log = createLogger("dictionary-action");
 
@@ -19,14 +20,14 @@ export async function actionLookUpDictionary(
 ): Promise<ActionOutputLookUpDictionary> {
   try {
     const userId = await getCurrentUserId();
-    if (!userId) return { success: false, message: "Unauthorized" };
+    if (!userId) return UNAUTHORIZED_RESULT;
 
     const validated = validateActionInputLookUpDictionary(input);
 
     if (validated.deckId) {
       const deckOwnerId = await repoGetUserIdByDeckId(validated.deckId);
       if (!deckOwnerId || deckOwnerId !== userId) {
-        return { success: false, message: "Unauthorized" };
+        return UNAUTHORIZED_RESULT;
       }
     }
 
@@ -38,30 +39,32 @@ export async function actionLookUpDictionary(
         definitionLang: validated.definitionLang,
       },
       validated.forceRefresh,
-      () => executeDictionaryLookup(
-        validated.text,
-        validated.queryLang,
-        validated.definitionLang,
-        validated.deckId
-          ? {
-              shouldContinue: async (standardForm: string) => {
-                const card = await serviceGetCardByWord({
-                  deckId: validated.deckId!,
-                  word: standardForm,
-                });
-                if (card) {
-                  const cachedEntries = card.meanings.map((m) => ({
-                    ipa: card.ipa ?? undefined,
-                    definition: m.definition,
-                    partOfSpeech: m.partOfSpeech ?? undefined,
-                    example: m.examples[0]?.example ?? "",
-                  }));
-                  return { continue: false, cachedEntries };
-                }
-                return { continue: true };
-              },
-            }
-          : undefined
+      () => serviceDictionaryLookup(
+        {
+          text: validated.text,
+          queryLang: validated.queryLang,
+          definitionLang: validated.definitionLang,
+          options: validated.deckId
+            ? {
+                shouldContinue: async (standardForm: string) => {
+                  const card = await serviceGetCardByWord({
+                    deckId: validated.deckId!,
+                    word: standardForm,
+                  });
+                  if (card) {
+                    const cachedEntries = card.meanings.map((m) => ({
+                      ipa: card.ipa ?? undefined,
+                      definition: m.definition,
+                      partOfSpeech: m.partOfSpeech ?? undefined,
+                      example: m.examples[0]?.example ?? "",
+                    }));
+                    return { continue: false, cachedEntries };
+                  }
+                  return { continue: true };
+                },
+              }
+            : undefined,
+        }
       ),
     );
 
