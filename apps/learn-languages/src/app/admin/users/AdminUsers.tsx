@@ -28,6 +28,7 @@ import {
   actionUpdateUser,
 } from "../admin-action";
 import type { AdminUserRow } from "@/modules/admin/admin-repository";
+import { UserForm, type UserFormValues } from "./UserForm";
 
 interface AdminUsersProps {
   initialUsers: AdminUserRow[];
@@ -41,22 +42,10 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
   const [search, setSearch] = useState(initialSearch);
   const [showCreate, setShowCreate] = useState(false);
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [isCreating, startCreateTransition] = useTransition();
-  const [isDeleting, startDeleteTransition] = useTransition();
-  const [togglingId, setTogglingId] = useState<string | null>(null);
-  const [isToggling, startToggleTransition] = useTransition();
-
   const [editingUser, setEditingUser] = useState<AdminUserRow | null>(null);
-  const [editName, setEditName] = useState("");
-  const [editEmail, setEditEmail] = useState("");
-  const [editUsername, setEditUsername] = useState("");
-  const [editPassword, setEditPassword] = useState("");
-  const [isUpdating, startUpdateTransition] = useTransition();
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [isDeleting, startDeleteTransition] = useTransition();
+  const [isToggling, startToggleTransition] = useTransition();
 
   function handleSearch(value: string) {
     setSearch(value);
@@ -64,21 +53,39 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
     router.replace(`/admin/users?${params.toString()}`);
   }
 
-  function handleCreate() {
-    startCreateTransition(async () => {
-      const result = await actionCreateUser({ name, email, username, password });
-      if (result.success && result.data) {
-        setUsers((prev) => [result.data as AdminUserRow, ...prev]);
-        setName("");
-        setEmail("");
-        setUsername("");
-        setPassword("");
-        setShowCreate(false);
-        toast.success(result.message);
-      } else {
-        toast.error(result.message);
-      }
+  async function handleCreate(data: UserFormValues) {
+    const result = await actionCreateUser(data);
+    if (result.success && result.data) {
+      setUsers((prev) => [result.data as AdminUserRow, ...prev]);
+      setShowCreate(false);
+      toast.success(result.message);
+    } else {
+      toast.error(result.message);
+    }
+  }
+
+  async function handleUpdate(data: UserFormValues) {
+    if (!editingUser) return;
+    const result = await actionUpdateUser({
+      userId: editingUser.id,
+      name: data.name,
+      email: data.email,
+      username: data.username,
+      password: data.password || undefined,
     });
+    if (result.success) {
+      setUsers((prev) =>
+        prev.map((u) =>
+          u.id === editingUser.id
+            ? { ...u, name: data.name, email: data.email, username: data.username }
+            : u
+        )
+      );
+      setEditingUser(null);
+      toast.success(result.message);
+    } else {
+      toast.error(result.message);
+    }
   }
 
   function handleDelete(userId: string) {
@@ -110,45 +117,8 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
     });
   }
 
-  function openEdit(user: AdminUserRow) {
-    setEditingUser(user);
-    setEditName(user.name);
-    setEditEmail(user.email);
-    setEditUsername(user.username);
-    setEditPassword("");
-  }
-
-  function handleUpdate() {
-    if (!editingUser) return;
-    startUpdateTransition(async () => {
-      const result = await actionUpdateUser({
-        userId: editingUser.id,
-        name: editName,
-        email: editEmail,
-        username: editUsername,
-        password: editPassword || undefined,
-      });
-      if (result.success) {
-        setUsers((prev) =>
-          prev.map((u) =>
-            u.id === editingUser.id
-              ? { ...u, name: editName, email: editEmail, username: editUsername }
-              : u
-          )
-        );
-        setEditingUser(null);
-        toast.success(result.message);
-      } else {
-        toast.error(result.message);
-      }
-    });
-  }
-
   const isSingleUserMode = process.env.NEXT_PUBLIC_AUTH_MODE === "single";
   const isSystemAdmin = (u: { username: string }) => isSingleUserMode && u.username === "admin";
-
-  const canCreate = name && email && username.length >= 3 && password.length >= 8 && !isCreating;
-  const canUpdate = editName && editEmail && editUsername.length >= 3 && !isUpdating;
 
   return (
     <>
@@ -171,26 +141,19 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
         {showCreate && (
           <Card variant="bordered" padding="md">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t("newUser")}</h2>
-            <div className="grid grid-cols-2 gap-4">
-              <Field label={t("name")}>
-                <Input variant="bordered" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("namePlaceholder")} />
-              </Field>
-              <Field label={t("username")}>
-                <Input variant="bordered" value={username} onChange={(e) => setUsername(e.target.value)} placeholder={t("usernamePlaceholder")} />
-              </Field>
-              <Field label={t("email")}>
-                <Input variant="bordered" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="user@example.com" />
-              </Field>
-              <Field label={t("password")}>
-                <Input variant="bordered" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("passwordPlaceholder")} />
-              </Field>
-            </div>
-            <div className="mt-4 flex gap-2">
-              <Button variant="primary" onClick={handleCreate} disabled={!canCreate} loading={isCreating}>
-                {t("create")}
-              </Button>
-              <Button variant="light" onClick={() => setShowCreate(false)}>{t("cancel")}</Button>
-            </div>
+            <UserForm
+              mode="create"
+              submitLabel={t("create")}
+              onSubmit={handleCreate}
+              onCancel={() => setShowCreate(false)}
+            >
+              {({ fields, actions }) => (
+                <>
+                  {fields}
+                  <div className="mt-4 flex gap-2">{actions}</div>
+                </>
+              )}
+            </UserForm>
           </Card>
         )}
 
@@ -264,7 +227,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                             tone="muted"
                             shape="round"
                             icon={<Pencil size={16} />}
-                            onClick={() => openEdit(user)}
+                            onClick={() => setEditingUser(user)}
                             aria-label={t("editUser")}
                             title={t("editUser")}
                           />
@@ -295,35 +258,29 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
           <Modal.Title>{t("editUser")}</Modal.Title>
           <Modal.CloseButton onClick={() => setEditingUser(null)} />
         </Modal.Header>
-        <Modal.Body>
-          <div className="space-y-4">
-            <Field label={t("name")}>
-              <Input variant="bordered" value={editName} onChange={(e) => setEditName(e.target.value)} placeholder={t("namePlaceholder")} />
-            </Field>
-            <Field
-              label={t("username")}
-              helperText={
-                editingUser && isSystemAdmin(editingUser)
-                  ? t("systemAdminLocked")
-                  : undefined
-              }
-            >
-              <Input variant="bordered" value={editUsername} onChange={(e) => setEditUsername(e.target.value)} placeholder={t("usernamePlaceholder")} disabled={editingUser ? isSystemAdmin(editingUser) : false} />
-            </Field>
-            <Field label={t("email")}>
-              <Input variant="bordered" type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="user@example.com" />
-            </Field>
-            <Field label={t("newPassword")} helperText={t("newPasswordHint")}>
-              <Input variant="bordered" type="password" value={editPassword} onChange={(e) => setEditPassword(e.target.value)} placeholder={t("passwordKeepBlank")} />
-            </Field>
-          </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="light" onClick={() => setEditingUser(null)}>{t("cancel")}</Button>
-          <Button variant="primary" onClick={handleUpdate} disabled={!canUpdate} loading={isUpdating}>
-            {t("saveChanges")}
-          </Button>
-        </Modal.Footer>
+        <UserForm
+          key={editingUser?.id ?? "none"}
+          mode="edit"
+          initialValues={
+            editingUser
+              ? { name: editingUser.name, email: editingUser.email, username: editingUser.username }
+              : undefined
+          }
+          isUsernameLocked={editingUser ? isSystemAdmin(editingUser) : false}
+          usernameHelperText={
+            editingUser && isSystemAdmin(editingUser) ? t("systemAdminLocked") : undefined
+          }
+          submitLabel={t("saveChanges")}
+          onSubmit={handleUpdate}
+          onCancel={() => setEditingUser(null)}
+        >
+          {({ fields, actions }) => (
+            <>
+              <Modal.Body>{fields}</Modal.Body>
+              <Modal.Footer>{actions}</Modal.Footer>
+            </>
+          )}
+        </UserForm>
       </Modal>
     </>
   );
