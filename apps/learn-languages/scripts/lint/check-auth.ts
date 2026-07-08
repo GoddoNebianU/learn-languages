@@ -15,6 +15,8 @@ const AUTH_PATTERNS = [
   "serviceCheckOwnership",
   "getApiUserId",
   "callAI",
+  "requireUserId",
+  "requireAdmin",
 ];
 
 function walk(dir: string, out: string[]) {
