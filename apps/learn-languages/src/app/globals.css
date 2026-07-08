@@ -2,20 +2,14 @@
 @plugin "@tailwindcss/typography";
 
 /**
- * Compact 密度模式 — 自定义 Tailwind variant
- * 启用 compact: 前缀,仅在 [data-density="compact"] 下生效
- */
-@custom-variant compact (&:where([data-density="compact"], [data-density="compact"] *));
-
-/**
- * Compact 密度模式 — 运行时 token 覆盖
+ * 紧凑密度 — 全站默认设计 token
  *
  * 非分层 CSS (unlayered),优先级高于 @layer theme 的 :root 默认值
  * 覆盖 --spacing 基准单位 → 全站间距类按比例收紧
  * 覆盖 --text- 及其 --line-height 对 → 字号整体下移一档
  * 覆盖 --radius- → 圆角更锐利 (更"数据表"感)
  */
-[data-density="compact"] {
+:root {
   --spacing: 0.1875rem;
 
   --text-xs: 0.6875rem;
@@ -45,9 +39,8 @@
 /**
  * Reading content — comfortable text sizes for course lessons and articles.
  *
- * Overrides compact density text variables when the parent layout runs
- * [data-density="compact"].  Sits slightly above Tailwind defaults for
- * readability of language-learning / long-form content.
+ * Overrides the default text variables in :root for readability
+ * of language-learning / long-form content.
  */
 .reading-content {
   --text-xs: 0.8125rem;
@@ -71,12 +64,12 @@
  *
  * By default @tailwindcss/typography hardcodes em-based font sizes for
  * prose headings (e.g. h1=2.25em, h2=1.5em). These are independent of the
- * --text-* CSS variables used by the Heading design component and compact
- * density mode, causing visual hierarchy inversion — content sub-headings
+ * --text-* CSS variables used by the Heading design component and :root,
+ * causing visual hierarchy inversion — content sub-headings
  * appear larger than their parent section headings.
  *
  * Mapping prose headings to --text-* variables fixes this: prose headings
- * automatically adapt to reading-content / compact / any future text-scale
+ * automatically adapt to reading-content / default / any future text-scale
  * contexts, and stay visually subordinate to the corresponding page-level
  * Heading component (which uses one size level above).
  *

@@ -65,7 +65,7 @@ export default async function RootLayout({
   const capabilities = await getCapabilities();
 
   return (
-    <html lang={locale} data-density={capabilities.compact ? "compact" : "comfortable"} suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={`antialiased`}>
         <StrictMode>
           <PostHogProvider>
