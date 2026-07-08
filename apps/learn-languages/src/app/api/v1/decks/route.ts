@@ -1,17 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseBody } from "@/lib/api-route-helpers";
+import { visibilitySchema } from "@/lib/validation";
 import { serviceGetDecksByUserId, serviceCreateDeck, serviceGetDeckById } from "@/modules/deck/deck-service";
 
 const deckCreateSchema = z.object({
   name: z.string().min(1),
   desc: z.string().optional().default(""),
-  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+  visibility: visibilitySchema.optional(),
 });
 
 export async function GET(request: NextRequest) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
   const result = await serviceGetDecksByUserId({ userId });
   if (!result.success || !result.data) return NextResponse.json({ error: result.message }, { status: 500 });
@@ -20,13 +21,11 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const body = await request.json().catch(() => null);
-  const parsed = deckCreateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, deckCreateSchema);
+  if (data instanceof NextResponse) return data;
 
   const created = await serviceCreateDeck({
     name: data.name,

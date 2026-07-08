@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound } from "@/lib/api-route-helpers";
+import { visibilitySchema } from "@/lib/validation";
 import { prisma } from "@/lib/db";
 import { repoGetCourseById, repoUpdateCourse, repoDeleteCourse } from "@/modules/course/course-repository";
 
@@ -9,21 +10,20 @@ const courseUpdateSchema = z.object({
   description: z.string().optional(),
   language: z.string().optional(),
   learnerLanguage: z.string().optional(),
-  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+  visibility: visibilitySchema.optional(),
 });
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const courseId = parseInt(id, 10);
-  if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const courseId = await parseIdParam(params, "course ID");
+  if (courseId instanceof NextResponse) return courseId;
 
   const course = await repoGetCourseById({ id: courseId });
-  if (!course) return NextResponse.json({ error: "Course not found" }, { status: 404 });
+  if (!course) return notFound("Course not found");
   if (course.userId !== userId && course.visibility !== "PUBLIC")
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return forbidden();
 
   const chapters = await prisma.chapter.findMany({
     where: { courseId },
@@ -35,21 +35,18 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const courseId = parseInt(id, 10);
-  if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const courseId = await parseIdParam(params, "course ID");
+  if (courseId instanceof NextResponse) return courseId;
 
   const course = await repoGetCourseById({ id: courseId });
-  if (!course) return NextResponse.json({ error: "Course not found" }, { status: 404 });
-  if (course.userId !== userId) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!course) return notFound("Course not found");
+  if (course.userId !== userId) return forbidden();
 
-  const body = await request.json().catch(() => null);
-  const parsed = courseUpdateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, courseUpdateSchema);
+  if (data instanceof NextResponse) return data;
 
   await repoUpdateCourse({
     id: courseId,
@@ -65,16 +62,15 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const courseId = parseInt(id, 10);
-  if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const courseId = await parseIdParam(params, "course ID");
+  if (courseId instanceof NextResponse) return courseId;
 
   const course = await repoGetCourseById({ id: courseId });
-  if (!course) return NextResponse.json({ error: "Course not found" }, { status: 404 });
-  if (course.userId !== userId) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!course) return notFound("Course not found");
+  if (course.userId !== userId) return forbidden();
 
   await repoDeleteCourse({ id: courseId });
   return new NextResponse(null, { status: 204 });

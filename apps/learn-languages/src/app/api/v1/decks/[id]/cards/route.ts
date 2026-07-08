@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound } from "@/lib/api-route-helpers";
 import { serviceCheckOwnership, serviceGetDeckById } from "@/modules/deck/deck-service";
 import {
   serviceGetCardsByDeckId,
@@ -25,22 +25,29 @@ const cardCreateSchema = z.object({
   meanings: z.array(cardMeaningSchema).optional().default([]),
 });
 
+function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; definition: string; examples: Array<{ example: string; translation?: string | null }> }>) {
+  return meanings.map((m) => ({
+    partOfSpeech: m.partOfSpeech,
+    definition: m.definition,
+    examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })),
+  }));
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const deckId = parseInt(id, 10);
-  if (isNaN(deckId)) return NextResponse.json({ error: "Invalid deck ID" }, { status: 400 });
+  const deckId = await parseIdParam(params, "deck ID");
+  if (deckId instanceof NextResponse) return deckId;
 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
   if (!isOwner) {
     const deck = await serviceGetDeckById({ deckId });
-    if (!deck.success || !deck.data) return NextResponse.json({ error: "Deck not found" }, { status: 404 });
-    if (deck.data.visibility !== "PUBLIC") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (!deck.success || !deck.data) return notFound("Deck not found");
+    if (deck.data.visibility !== "PUBLIC") return forbidden();
   }
 
   const cards = await serviceGetCardsByDeckId({ deckId, includeHidden: isOwner });
@@ -54,11 +61,7 @@ export async function GET(
       queryLang: c.queryLang,
       cardType: c.cardType,
       hidden: c.hidden,
-      meanings: (c.meanings ?? []).map((m) => ({
-        partOfSpeech: m.partOfSpeech,
-        definition: m.definition,
-        examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })),
-      })),
+      meanings: serializeCardMeanings(c.meanings ?? []),
     })),
   });
 }
@@ -67,20 +70,17 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const deckId = parseInt(id, 10);
-  if (isNaN(deckId)) return NextResponse.json({ error: "Invalid deck ID" }, { status: 400 });
+  const deckId = await parseIdParam(params, "deck ID");
+  if (deckId instanceof NextResponse) return deckId;
 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
-  if (!isOwner) return NextResponse.json({ error: "Forbidden — not deck owner" }, { status: 403 });
+  if (!isOwner) return forbidden("Forbidden — not deck owner");
 
-  const body = await request.json().catch(() => null);
-  const parsed = cardCreateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, cardCreateSchema);
+  if (data instanceof NextResponse) return data;
 
   const created = await serviceCreateCard({
     deckId,
@@ -99,7 +99,7 @@ export async function POST(
     card: {
       id: card.id, deckId: card.deckId, word: card.word, ipa: card.ipa,
       queryLang: card.queryLang, cardType: card.cardType, hidden: card.hidden,
-      meanings: (card.meanings ?? []).map((m) => ({ partOfSpeech: m.partOfSpeech, definition: m.definition, examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })) })),
+      meanings: serializeCardMeanings(card.meanings ?? []),
     },
   }, { status: 201 });
 }

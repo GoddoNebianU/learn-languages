@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound } from "@/lib/api-route-helpers";
 import { prisma } from "@/lib/db";
 import { repoGetChapterItemById, repoUpdateChapterItem, repoDeleteChapterItem } from "@/modules/course/course-repository";
 import { lessonContentSchema } from "@/modules/course/course-content-schemas";
@@ -22,37 +22,33 @@ async function checkItemAccess(itemId: number, userId: string) {
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const itemId = parseInt(id, 10);
-  if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
+  const itemId = await parseIdParam(params, "item ID");
+  if (itemId instanceof NextResponse) return itemId;
 
   const access = await checkItemAccess(itemId, userId);
-  if (!access.owner && !access.public) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!access.owner && !access.public) return forbidden();
 
   const item = await repoGetChapterItemById(itemId);
-  if (!item) return NextResponse.json({ error: "Item not found" }, { status: 404 });
+  if (!item) return notFound("Item not found");
 
   return NextResponse.json({ item });
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const itemId = parseInt(id, 10);
-  if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
+  const itemId = await parseIdParam(params, "item ID");
+  if (itemId instanceof NextResponse) return itemId;
 
   const access = await checkItemAccess(itemId, userId);
-  if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!access.owner) return forbidden();
 
-  const body = await request.json().catch(() => null);
-  const parsed = itemUpdateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, itemUpdateSchema);
+  if (data instanceof NextResponse) return data;
 
   await repoUpdateChapterItem({
     id: itemId,
@@ -67,15 +63,14 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const itemId = parseInt(id, 10);
-  if (isNaN(itemId)) return NextResponse.json({ error: "Invalid item ID" }, { status: 400 });
+  const itemId = await parseIdParam(params, "item ID");
+  if (itemId instanceof NextResponse) return itemId;
 
   const access = await checkItemAccess(itemId, userId);
-  if (!access.owner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!access.owner) return forbidden();
 
   await repoDeleteChapterItem({ id: itemId });
   return new NextResponse(null, { status: 204 });

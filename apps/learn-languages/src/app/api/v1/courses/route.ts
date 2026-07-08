@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseBody } from "@/lib/api-route-helpers";
+import { visibilitySchema } from "@/lib/validation";
 import { repoGetCoursesByUserId, repoCreateCourse } from "@/modules/course/course-repository";
 
 const courseCreateSchema = z.object({
@@ -8,25 +9,23 @@ const courseCreateSchema = z.object({
   description: z.string().optional().default(""),
   language: z.string().optional().default(""),
   learnerLanguage: z.string().optional().default(""),
-  visibility: z.enum(["PUBLIC", "PRIVATE"]).optional(),
+  visibility: visibilitySchema.optional(),
 });
 
 export async function GET(request: NextRequest) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
   const courses = await repoGetCoursesByUserId({ userId });
   return NextResponse.json({ courses });
 }
 
 export async function POST(request: NextRequest) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const body = await request.json().catch(() => null);
-  const parsed = courseCreateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, courseCreateSchema);
+  if (data instanceof NextResponse) return data;
 
   const courseId = await repoCreateCourse({
     title: data.title,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden } from "@/lib/api-route-helpers";
 import { prisma } from "@/lib/db";
 import { repoUpdateChapter, repoDeleteChapter } from "@/modules/course/course-repository";
 
@@ -18,35 +18,31 @@ async function checkChapterOwner(chapterId: number, userId: string) {
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const chapterId = parseInt(id, 10);
-  if (isNaN(chapterId)) return NextResponse.json({ error: "Invalid chapter ID" }, { status: 400 });
+  const chapterId = await parseIdParam(params, "chapter ID");
+  if (chapterId instanceof NextResponse) return chapterId;
 
   const isOwner = await checkChapterOwner(chapterId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwner) return forbidden();
 
-  const body = await request.json().catch(() => null);
-  const parsed = chapterUpdateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, chapterUpdateSchema);
+  if (data instanceof NextResponse) return data;
 
   await repoUpdateChapter({ id: chapterId, title: data.title, sortOrder: data.sortOrder });
   return NextResponse.json({ success: true });
 }
 
 export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const chapterId = parseInt(id, 10);
-  if (isNaN(chapterId)) return NextResponse.json({ error: "Invalid chapter ID" }, { status: 400 });
+  const chapterId = await parseIdParam(params, "chapter ID");
+  if (chapterId instanceof NextResponse) return chapterId;
 
   const isOwner = await checkChapterOwner(chapterId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwner) return forbidden();
 
   await repoDeleteChapter({ id: chapterId });
   return new NextResponse(null, { status: 204 });

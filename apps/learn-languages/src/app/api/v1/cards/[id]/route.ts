@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound, actionError } from "@/lib/api-route-helpers";
 import { serviceCheckOwnership } from "@/modules/deck/deck-service";
 import {
   serviceGetCardById,
@@ -26,6 +26,14 @@ const cardUpdateSchema = z.object({
   meanings: z.array(cardMeaningSchema).optional(),
 });
 
+function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; definition: string; examples: Array<{ example: string; translation?: string | null }> }>) {
+  return meanings.map((m) => ({
+    partOfSpeech: m.partOfSpeech,
+    definition: m.definition,
+    examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })),
+  }));
+}
+
 async function getCardDeckId(cardId: number): Promise<number | null> {
   const card = await serviceGetCardById(cardId);
   return card?.deckId ?? null;
@@ -35,23 +43,20 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const cardId = parseInt(id, 10);
-  if (isNaN(cardId)) return NextResponse.json({ error: "Invalid card ID" }, { status: 400 });
+  const cardId = await parseIdParam(params, "card ID");
+  if (cardId instanceof NextResponse) return cardId;
 
   const deckId = await getCardDeckId(cardId);
-  if (!deckId) return NextResponse.json({ error: "Card not found" }, { status: 404 });
+  if (!deckId) return notFound("Card not found");
 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwner) return forbidden();
 
-  const body = await request.json().catch(() => null);
-  const parsed = cardUpdateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, cardUpdateSchema);
+  if (data instanceof NextResponse) return data;
 
   const result = await serviceUpdateCard({
     cardId,
@@ -60,7 +65,8 @@ export async function PUT(
     hidden: data.hidden,
     meanings: data.meanings,
   });
-  if (!result.success) return NextResponse.json({ error: result.message }, { status: 500 });
+  const err = actionError(result);
+  if (err) return err;
 
   const card = await serviceGetCardById(cardId);
   if (!card) return NextResponse.json({ error: "Failed to fetch updated card" }, { status: 500 });
@@ -69,7 +75,7 @@ export async function PUT(
     card: {
       id: card.id, deckId: card.deckId, word: card.word, ipa: card.ipa,
       queryLang: card.queryLang, cardType: card.cardType, hidden: card.hidden,
-      meanings: (card.meanings ?? []).map((m) => ({ partOfSpeech: m.partOfSpeech, definition: m.definition, examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })) })),
+      meanings: serializeCardMeanings(card.meanings ?? []),
     },
   });
 }
@@ -78,21 +84,21 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const cardId = parseInt(id, 10);
-  if (isNaN(cardId)) return NextResponse.json({ error: "Invalid card ID" }, { status: 400 });
+  const cardId = await parseIdParam(params, "card ID");
+  if (cardId instanceof NextResponse) return cardId;
 
   const deckId = await getCardDeckId(cardId);
-  if (!deckId) return NextResponse.json({ error: "Card not found" }, { status: 404 });
+  if (!deckId) return notFound("Card not found");
 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwner) return forbidden();
 
   const result = await serviceDeleteCard({ cardId });
-  if (!result.success) return NextResponse.json({ error: result.message }, { status: 500 });
+  const err = actionError(result);
+  if (err) return err;
 
   return new NextResponse(null, { status: 204 });
 }

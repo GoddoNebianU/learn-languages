@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { getApiUserId } from "@/lib/auth/api-auth";
+import { requireAuth, parseIdParam, parseBody, forbidden } from "@/lib/api-route-helpers";
 import { prisma } from "@/lib/db";
 import { repoGetChaptersByCourseId, repoCreateChapter } from "@/modules/course/course-repository";
 
@@ -16,35 +16,31 @@ async function checkCourseOwner(courseId: number, userId: string) {
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const courseId = parseInt(id, 10);
-  if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const courseId = await parseIdParam(params, "course ID");
+  if (courseId instanceof NextResponse) return courseId;
 
   const access = await checkCourseOwner(courseId, userId);
-  if (!access.owner && !access.public) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!access.owner && !access.public) return forbidden();
 
   const chapters = await repoGetChaptersByCourseId({ courseId });
   return NextResponse.json({ chapters });
 }
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const userId = await getApiUserId(request);
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = await requireAuth(request);
+  if (userId instanceof NextResponse) return userId;
 
-  const { id } = await params;
-  const courseId = parseInt(id, 10);
-  if (isNaN(courseId)) return NextResponse.json({ error: "Invalid course ID" }, { status: 400 });
+  const courseId = await parseIdParam(params, "course ID");
+  if (courseId instanceof NextResponse) return courseId;
 
   const isOwner = await checkCourseOwner(courseId, userId);
-  if (!isOwner) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!isOwner) return forbidden();
 
-  const body = await request.json().catch(() => null);
-  const parsed = chapterCreateSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request body", issues: parsed.error.issues }, { status: 400 });
-  const data = parsed.data;
+  const data = await parseBody(request, chapterCreateSchema);
+  if (data instanceof NextResponse) return data;
 
   const chapterId = await repoCreateChapter({
     courseId,
