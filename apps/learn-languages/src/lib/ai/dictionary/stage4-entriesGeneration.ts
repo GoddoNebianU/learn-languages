@@ -1,19 +1,11 @@
 import { getAnswer } from "@/lib/ai/llm";
+import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { stripIpaBrackets } from "@/utils/string";
 import { EntriesGenerationResult } from "./types";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-entries");
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 export async function generateEntries(
   standardForm: string,

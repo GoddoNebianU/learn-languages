@@ -2,6 +2,7 @@
 "use server";
 
 import { getAnswer } from "@/lib/ai/llm";
+import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { createLogger } from "@/lib/logger";
 import type {
@@ -10,15 +11,6 @@ import type {
   Stage1Response,
 } from "./types";
 const log = createLogger("reading-orchestrator");
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 async function translateAndSplit(
   sourceText: string,

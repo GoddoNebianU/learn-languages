@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
+import { Prisma } from "../../../generated/prisma/client";
 
 const log = createLogger("ai-cache");
 
@@ -46,11 +47,11 @@ export async function setCached<T>(
       create: {
         operation,
         cacheKey: key,
-        input: JSON.parse(JSON.stringify(params)),
-        output: JSON.parse(JSON.stringify(output)),
+        input: structuredClone(params) as Prisma.InputJsonValue,
+        output: structuredClone(output) as Prisma.InputJsonValue,
       },
       update: {
-        output: JSON.parse(JSON.stringify(output)),
+        output: structuredClone(output) as Prisma.InputJsonValue,
       },
     });
   } catch (e) {

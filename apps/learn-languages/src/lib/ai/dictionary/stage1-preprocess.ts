@@ -1,18 +1,10 @@
 import { getAnswer } from "@/lib/ai/llm";
+import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { PreprocessResult } from "./types";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-preprocess");
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 type ScriptFamily = "latin" | "cjk" | "korean" | "arabic" | "cyrillic" | "unknown";
 

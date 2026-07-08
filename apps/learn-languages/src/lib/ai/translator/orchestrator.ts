@@ -1,19 +1,11 @@
 import { getAnswer } from "@/lib/ai/llm";
+import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { stripIpaBrackets } from "@/utils/string";
 import { LanguageDetectionResult, TranslationLLMResponse } from "./types";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("translator-orchestrator");
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 async function detectLanguage(text: string): Promise<LanguageDetectionResult> {
   const prompt = `
