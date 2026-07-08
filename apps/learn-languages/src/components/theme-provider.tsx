@@ -36,14 +36,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [currentTheme, setCurrentTheme] = useState<string>(DEFAULT_THEME);
   const [hydrated, setHydrated] = useState(false);
 
+  // Mount-only hydration from localStorage. Do NOT add currentTheme to deps —
+  // it would read a stale localStorage value (persist effect runs after this
+  // one) and revert the user's color pick, causing an infinite flicker.
   useEffect(() => {
-    const savedTheme = getInitialTheme();
-    if (savedTheme !== currentTheme) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCurrentTheme(savedTheme);
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurrentTheme(getInitialTheme());
     setHydrated(true);
-  }, [currentTheme]);
+  }, []);
 
   useEffect(() => {
     if (!hydrated) return;
