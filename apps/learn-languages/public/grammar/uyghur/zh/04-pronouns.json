@@ -1,0 +1,1259 @@
+{
+  "title": "代词",
+  "sections": [
+    {
+      "id": "personal-pronouns",
+      "title": "人称代词",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语人称代词区分三个人称、两个数（单数/复数），第二人称还有正式/非正式的区别："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "ULY"
+              }
+            ],
+            [
+              {
+                "text": "UEY"
+              }
+            ],
+            [
+              {
+                "text": "汉语"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "第一人称单数"
+                }
+              ],
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "مەن",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "我"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称单数（非正式）"
+                }
+              ],
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "سەن",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "你"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称单数（尊称）"
+                }
+              ],
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "سىز",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "您"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第三人称单数"
+                }
+              ],
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "ئۇ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "他 / 她 / 它"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第一人称复数"
+                }
+              ],
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "بىز",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "我们"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称复数（非正式）"
+                }
+              ],
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "سىلەر",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "你们"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称复数（尊称）"
+                }
+              ],
+              [
+                {
+                  "text": "sizler"
+                }
+              ],
+              [
+                {
+                  "text": "سىزلەر",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "您们"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第三人称复数"
+                }
+              ],
+              [
+                {
+                  "text": "ular"
+                }
+              ],
+              [
+                {
+                  "text": "ئۇلار",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "他们 / 她们 / 它们"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "人称代词像名词一样有格变化："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "格"
+              }
+            ],
+            [
+              {
+                "text": "第一人称单数（men）"
+              }
+            ],
+            [
+              {
+                "text": "第二人称单数（sen）"
+              }
+            ],
+            [
+              {
+                "text": "第三人称单数（u）"
+              }
+            ],
+            [
+              {
+                "text": "第一人称复数（biz）"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "主格"
+                }
+              ],
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "biz"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "属格"
+                }
+              ],
+              [
+                {
+                  "text": "mening"
+                }
+              ],
+              [
+                {
+                  "text": "sening"
+                }
+              ],
+              [
+                {
+                  "text": "uning"
+                }
+              ],
+              [
+                {
+                  "text": "bizning"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "与格"
+                }
+              ],
+              [
+                {
+                  "text": "manga"
+                }
+              ],
+              [
+                {
+                  "text": "sanga"
+                }
+              ],
+              [
+                {
+                  "text": "uningha"
+                }
+              ],
+              [
+                {
+                  "text": "bizge"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "宾格"
+                }
+              ],
+              [
+                {
+                  "text": "meni"
+                }
+              ],
+              [
+                {
+                  "text": "seni"
+                }
+              ],
+              [
+                {
+                  "text": "uni"
+                }
+              ],
+              [
+                {
+                  "text": "bizni"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "位格"
+                }
+              ],
+              [
+                {
+                  "text": "mende"
+                }
+              ],
+              [
+                {
+                  "text": "sende"
+                }
+              ],
+              [
+                {
+                  "text": "unda"
+                }
+              ],
+              [
+                {
+                  "text": "bizde"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "从格"
+                }
+              ],
+              [
+                {
+                  "text": "mendin"
+                }
+              ],
+              [
+                {
+                  "text": "sendin"
+                }
+              ],
+              [
+                {
+                  "text": "undin"
+                }
+              ],
+              [
+                {
+                  "text": "bizdin"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "注意："
+            },
+            {
+              "text": "men",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 和 "
+            },
+            {
+              "text": "sen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 的与格是不规则的："
+            },
+            {
+              "text": "manga",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（不是 *menge）和 "
+            },
+            {
+              "text": "sanga",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（不是 *senge）。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demonstrative",
+      "title": "指示代词",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语有四层指示系统，区分不同的距离等级："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "代词"
+              }
+            ],
+            [
+              {
+                "text": "含义"
+              }
+            ],
+            [
+              {
+                "text": "示例"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "bu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "这个（靠近说话者）"
+                }
+              ],
+              [
+                {
+                  "text": "Bu kitab.",
+                  "marks": [
+                    "em"
+                  ]
+                },
+                {
+                  "text": "（这是书。）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "shu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "这个/那个（靠近听话者或刚刚提到的）"
+                }
+              ],
+              [
+                {
+                  "text": "Shu yerde.",
+                  "marks": [
+                    "em"
+                  ]
+                },
+                {
+                  "text": "（就在那儿。）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "那个（离双方都远）"
+                }
+              ],
+              [
+                {
+                  "text": "U adem.",
+                  "marks": [
+                    "em"
+                  ]
+                },
+                {
+                  "text": "（那个人。）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "awu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "那个（非常远）"
+                }
+              ],
+              [
+                {
+                  "text": "Awu tagh.",
+                  "marks": [
+                    "em"
+                  ]
+                },
+                {
+                  "text": "（那边那座山。）"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "这些词既可作为代词使用，也可放在名词前作指示形容词："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Bu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kitab yaxshi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（这本书好。）——形容词用法"
+              }
+            ],
+            [
+              {
+                "text": "Bu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " yaxshi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（这个好。）——代词用法"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interrogative",
+      "title": "疑问代词",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "代词"
+              }
+            ],
+            [
+              {
+                "text": "含义"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "kim"
+                }
+              ],
+              [
+                {
+                  "text": "谁"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "nime"
+                }
+              ],
+              [
+                {
+                  "text": "什么"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "qaysi"
+                }
+              ],
+              [
+                {
+                  "text": "哪个"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "qancha"
+                }
+              ],
+              [
+                {
+                  "text": "多少"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "qandaq"
+                }
+              ],
+              [
+                {
+                  "text": "怎样"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "qachan"
+                }
+              ],
+              [
+                {
+                  "text": "什么时候"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "qeyer / ne"
+                }
+              ],
+              [
+                {
+                  "text": "哪里"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "nemishqa / nime üchün"
+                }
+              ],
+              [
+                {
+                  "text": "为什么"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Kim",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " keldi?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（谁来了？）"
+              }
+            ],
+            [
+              {
+                "text": "Bu ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "nime",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（这是什么？）"
+              }
+            ],
+            [
+              {
+                "text": "Qachan",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " barisiz?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（您什么时候去？）"
+              }
+            ],
+            [
+              {
+                "text": "Qeyer",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "de turisiz?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（您住在哪里？）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflexive",
+      "title": "反身代词：öz",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "反身代词 "
+            },
+            {
+              "text": "öz",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " 意为“自己”，通过领属后缀来表示人称："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "形式"
+              }
+            ],
+            [
+              {
+                "text": "含义"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "özem"
+                }
+              ],
+              [
+                {
+                  "text": "我自己"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özeng"
+                }
+              ],
+              [
+                {
+                  "text": "你自己（非正式）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özingiz"
+                }
+              ],
+              [
+                {
+                  "text": "您自己（尊称）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özi"
+                }
+              ],
+              [
+                {
+                  "text": "他自己 / 她自己 / 它自己"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özimiz"
+                }
+              ],
+              [
+                {
+                  "text": "我们自己"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özengler"
+                }
+              ],
+              [
+                {
+                  "text": "你们自己"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "özliri"
+                }
+              ],
+              [
+                {
+                  "text": "他们自己"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            },
+            {
+              "text": "Men bunu ",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "özem",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": " qildim.",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（这是我自己做的。）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indefinite",
+      "title": "不定代词及其他",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "代词"
+              }
+            ],
+            [
+              {
+                "text": "含义"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "hemme / barliq"
+                }
+              ],
+              [
+                {
+                  "text": "所有，一切，所有人"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biraz"
+                }
+              ],
+              [
+                {
+                  "text": "一些，一点儿"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "bir qanche"
+                }
+              ],
+              [
+                {
+                  "text": "几个"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "hechkim"
+                }
+              ],
+              [
+                {
+                  "text": "没有人"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "hechnime"
+                }
+              ],
+              [
+                {
+                  "text": "没有东西"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "hechqaysi"
+                }
+              ],
+              [
+                {
+                  "text": "一个也没有"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biri"
+                }
+              ],
+              [
+                {
+                  "text": "其中一个，某人"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biri-biri"
+                }
+              ],
+              [
+                {
+                  "text": "互相"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "bashqa"
+                }
+              ],
+              [
+                {
+                  "text": "其他的，另一个"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "herkim"
+                }
+              ],
+              [
+                {
+                  "text": "每个人"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "否定代词使用 "
+            },
+            {
+              "text": "hech-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " 前缀："
+            },
+            {
+              "text": "hechkim",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（没有人），"
+            },
+            {
+              "text": "hechnime",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（没有东西）。这类词要求动词必须否定："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Hechkim",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "midi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（没有人来。——字面：没有人没来。）"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1077 @@
+{
+  "title": "音系与元音和谐",
+  "sections": [
+    {
+      "id": "vowel-harmony",
+      "title": "元音和谐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "元音和谐是维吾尔语最根本的音系规则。每个后缀必须与它所附着的词干的最后一个元音和谐一致。和谐涉及两个维度："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "1. 前后和谐（腭和谐）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "所有本土维吾尔语词中，要么只包含前元音（"
+            },
+            {
+              "text": "e, ë, i, ö, ü",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "），要么只包含后元音（"
+            },
+            {
+              "text": "a, o, u",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "）。字母 "
+            },
+            {
+              "text": "i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 是中性元音，可出现在前元音词和后元音词中。后缀有前、后两种变体："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "后缀功能"
+              }
+            ],
+            [
+              {
+                "text": "后元音变体"
+              }
+            ],
+            [
+              {
+                "text": "前元音变体"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "复数"
+                }
+              ],
+              [
+                {
+                  "text": "-lar",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "-ler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "与格"
+                }
+              ],
+              [
+                {
+                  "text": "-gha / -qa",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "-ge / -ke",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "从格"
+                }
+              ],
+              [
+                {
+                  "text": "-din",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "-tin",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "位格"
+                }
+              ],
+              [
+                {
+                  "text": "-da",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "-de / -ta / -te",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "kitab",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（书，后元音）→ "
+              },
+              {
+                "text": "kitab",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "lar",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（多本书）"
+              }
+            ],
+            [
+              {
+                "text": "öy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（房子，前元音）→ "
+              },
+              {
+                "text": "öy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ler",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（多座房子）"
+              }
+            ],
+            [
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（学校，前元音）→ "
+              },
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ke",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（向学校）"
+              }
+            ],
+            [
+              {
+                "text": "bazar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（市场，后元音）→ "
+              },
+              {
+                "text": "bazar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gha",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（向市场）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "2. 辅音和谐"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "部分后缀还会根据词干末尾辅音的清浊或前后进行和谐变化。例如："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "与格后缀在浊辅音和元音后为 "
+              },
+              {
+                "text": "-gha/-ge",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "，在清辅音后为 "
+              },
+              {
+                "text": "-qa/-ke",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "。"
+              }
+            ],
+            [
+              {
+                "text": "位格后缀在浊辅音和元音后为 "
+              },
+              {
+                "text": "-da/-de",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "，在清辅音后为 "
+              },
+              {
+                "text": "-ta/-te",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "öy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "de",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（在房子里）——浊音后"
+              }
+            ],
+            [
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "te",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（在学校里）——清辅音 p 后"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rounding-harmony",
+      "title": "圆唇和谐（唇和谐）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "除了前后和谐外，维吾尔语口语中还存在"
+            },
+            {
+              "text": "圆唇和谐",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "：如果词干最后一个元音是圆唇元音（"
+            },
+            {
+              "text": "o, u, ö, ü",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "），那么某些后缀的元音也会变成圆唇。但在标准书面语（ULY）中，圆唇和谐"
+            },
+            {
+              "text": "并不一致地反映在拼写上",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "——后缀通常写成非圆唇形式。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "口语中："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "qol",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（手）+ 复数 → "
+              },
+              {
+                "text": "qollar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（多只手，书面和口语）"
+              }
+            ],
+            [
+              {
+                "text": "köz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（眼睛）+ 复数 → "
+              },
+              {
+                "text": "közler",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（多只眼睛，书面）→ [køzlør]（口语）"
+              }
+            ],
+            [
+              {
+                "text": "üy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（家）+ 位格 → "
+              },
+              {
+                "text": "üyde",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（书面）→ [ydø]（口语）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "本语法遵循的标准 ULY 正字法中，为了一致性使用非圆唇的书写形式。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "title": "重音",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语的词重音通常落在词的"
+            },
+            {
+              "text": "最后一个音节",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "上。随着后缀的添加，重音会移到新的末音节："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "ba",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "LA",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（孩子）"
+              }
+            ],
+            [
+              {
+                "text": "bala",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "LAR",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（孩子们）"
+              }
+            ],
+            [
+              {
+                "text": "balili",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "RIM",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（我的孩子们）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "例外：某些后缀本身不承载重音（如否定后缀 "
+            },
+            {
+              "text": "-ma/-me",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 和疑问助词 "
+            },
+            {
+              "text": "-mu",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "），部分借词保留来源语的重音模式。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syllable-structure",
+      "title": "音节结构",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语音节遵循 (C)V(C)(C) 的模式。最常见的音节类型有："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "V",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "a-ta",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（父亲），"
+              },
+              {
+                "text": "u",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她）"
+              }
+            ],
+            [
+              {
+                "text": "CV",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "ba-la",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（孩子），"
+              },
+              {
+                "text": "su",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（水）"
+              }
+            ],
+            [
+              {
+                "text": "CVC",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "kitab",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（书），"
+              },
+              {
+                "text": "öy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（房子）"
+              }
+            ],
+            [
+              {
+                "text": "VCC",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "üst",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（上面），"
+              },
+              {
+                "text": "ast",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（下面）"
+              }
+            ],
+            [
+              {
+                "text": "CVCC",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": "："
+              },
+              {
+                "text": "tört",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（四），"
+              },
+              {
+                "text": "dost",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（朋友）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "辅音丛只允许出现在音节末尾（韵尾）。本土维吾尔语词开头不允许出现辅音丛。违反此规则的借词（如俄语 "
+            },
+            {
+              "text": "stol",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " “桌子”）会添加增音："
+            },
+            {
+              "text": "istol",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 或 "
+            },
+            {
+              "text": "üstəl",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sound-changes",
+      "title": "常见音变",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "添加后缀时会发生一些可预测的音变："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "清浊同化"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "以浊辅音（d, g, gh）开头的后缀，当附着于以清辅音结尾的词干时，后缀首辅音变为清音："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " + 位格 "
+              },
+              {
+                "text": "-de",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " → "
+              },
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "te",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（在学校）"
+              }
+            ],
+            [
+              {
+                "text": "ish",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " + 过去时 "
+              },
+              {
+                "text": "-di",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " → "
+              },
+              {
+                "text": "ish",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ti",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "（工作了）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "元音清化/弱化"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "清辅音之间的开音节中的高元音（"
+            },
+            {
+              "text": "i, u, ü",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "）在快速口语中可能清化或脱落："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "kishi",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（人）→ 快速语流中常读作 [kʃi]"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "辅音交替"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "某些词干在添加元音开头的后缀时，末尾辅音会发生变化："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "kitab",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（书）→ "
+              },
+              {
+                "text": "kiti",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "w",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "im",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我的书）——元音前 b → w"
+              }
+            ],
+            [
+              {
+                "text": "mektep",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（学校）→ "
+              },
+              {
+                "text": "mekti",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "w",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "im",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我的学校）——元音前 p → w"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

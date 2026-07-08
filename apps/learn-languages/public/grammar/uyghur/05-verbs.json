@@ -1,0 +1,2165 @@
+{
+  "title": "Verbs: Tenses, Aspects & Moods",
+  "sections": [
+    {
+      "id": "verb-overview",
+      "title": "Verb Structure Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The Uyghur verb is highly complex and can take multiple suffixes in a fixed order. The basic template is:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "STEM → VOICE → NEGATION → ASPECT → ABILITY → TENSE/MOOD → PERSON",
+              "marks": [
+                "strong"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Example: "
+            },
+            {
+              "text": "yaz",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "dur",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "al",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "ma",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "y",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "wat",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "men",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": " (I am not able to have [someone] write) = yaz- (write) + -dur- (causative) + -ala- (ability) + -ma- (negation) + -wat- (continuous) + -i- (auxiliary) + -men (1SG person)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The dictionary form (infinitive) ends in "
+            },
+            {
+              "text": "-maq",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (back vowels) or "
+            },
+            {
+              "text": "-mek",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (front vowels): "
+            },
+            {
+              "text": "yazmaq",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " (to write), "
+            },
+            {
+              "text": "körmek",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " (to see). The "
+            },
+            {
+              "text": "verb stem",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " is obtained by removing this ending: "
+            },
+            {
+              "text": "yaz-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "kör-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-future",
+      "title": "Present-Future Tense (Aorist)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The present-future (aorist) tense expresses habitual actions, general truths, and future events. It is formed with "
+            },
+            {
+              "text": "-i-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " or "
+            },
+            {
+              "text": "-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + personal ending:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "Person"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq (to write)"
+              }
+            ],
+            [
+              {
+                "text": "ishlimek (to work)"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "imen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eymen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "idu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eydu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "imiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eymiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isiler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysiler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ular"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "idu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eydu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The connector "
+            },
+            {
+              "text": "-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " is used after vowel-final stems; "
+            },
+            {
+              "text": "-i-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " after consonant-final stems."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Examples:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men her küni kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I read books every day.)"
+              }
+            ],
+            [
+              {
+                "text": "U ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ëte",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " keli",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "du",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He/She will come tomorrow.)"
+              }
+            ],
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "idu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (It rains / It will rain.)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simple-past",
+      "title": "Simple Past Tense",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The simple past expresses completed actions. It is formed with "
+            },
+            {
+              "text": "-di",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (or "
+            },
+            {
+              "text": "-ti",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " after voiceless consonants) + personal ending:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "Person"
+              }
+            ],
+            [
+              {
+                "text": "After Vowel/Voiced"
+              }
+            ],
+            [
+              {
+                "text": "After Voiceless"
+              }
+            ],
+            [
+              {
+                "text": "Example (yaz-)"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "-dim"
+                }
+              ],
+              [
+                {
+                  "text": "-tim"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dim",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "-ding"
+                }
+              ],
+              [
+                {
+                  "text": "-ting"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ding",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "-dingiz"
+                }
+              ],
+              [
+                {
+                  "text": "-tingiz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dingiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "-di"
+                }
+              ],
+              [
+                {
+                  "text": "-ti"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "di",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "-duq"
+                }
+              ],
+              [
+                {
+                  "text": "-tuq"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "duq",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "-dinglar"
+                }
+              ],
+              [
+                {
+                  "text": "-tinglar"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dinglar",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ular"
+                }
+              ],
+              [
+                {
+                  "text": "-di"
+                }
+              ],
+              [
+                {
+                  "text": "-ti"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "di",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Examples:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men tünügün kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dum",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I read a book yesterday.)"
+              }
+            ],
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "midi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He/She did not come.) — note: -ma- (negation) before -di"
+              }
+            ],
+            [
+              {
+                "text": "Biz bazargha bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "duq",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (We went to the market.)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "title": "Present Continuous (Progressive)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The present continuous expresses an action in progress. It is formed with "
+            },
+            {
+              "text": "-wat-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (back) / "
+            },
+            {
+              "text": "-wet-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (front) / "
+            },
+            {
+              "text": "-wat-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (after consonants) + auxiliary "
+            },
+            {
+              "text": "-i-/-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + personal ending:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "Person"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq"
+              }
+            ],
+            [
+              {
+                "text": "ishlimek"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatimen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatimen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatisen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatisen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatidu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatidu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatimiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatimiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The full form includes the gerund marker "
+            },
+            {
+              "text": "-ip/-p",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " + "
+            },
+            {
+              "text": "yat-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " (to lie) + aux. Contracted: "
+            },
+            {
+              "text": "yazip yatimen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " → "
+            },
+            {
+              "text": "yaziwatimen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Examples:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men hazir kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "watimen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I am reading a book now.)"
+              }
+            ],
+            [
+              {
+                "text": "U nime ishl",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ewatidu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (What is he/she doing?)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditional",
+      "title": "Conditional Mood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The conditional expresses \"if\" or hypothetical situations. Formed with "
+            },
+            {
+              "text": "-sa/-se",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + personal ending:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "Person"
+              }
+            ],
+            [
+              {
+                "text": "yaz- (write)"
+              }
+            ],
+            [
+              {
+                "text": "kel- (come)"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sam",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sem",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sang",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "seng",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "singiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "singiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sa",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "se",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "saq",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sek",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sanglar",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sengler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Examples:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "se",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", men barimen.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (If he/she comes, I will go.)"
+              }
+            ],
+            [
+              {
+                "text": "Pulungiz bol",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "sa",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "...",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (If you have money...)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperative",
+      "title": "Imperative & Optative Mood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The imperative has distinct forms for each person:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "Person"
+              }
+            ],
+            [
+              {
+                "text": "Suffix"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq"
+              }
+            ],
+            [
+              {
+                "text": "Meaning"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "1SG"
+                }
+              ],
+              [
+                {
+                  "text": "-ay / -ey"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ay",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Let me write"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2SG (informal)"
+                }
+              ],
+              [
+                {
+                  "text": "(bare stem)"
+                }
+              ],
+              [
+                {
+                  "text": "yaz!"
+                }
+              ],
+              [
+                {
+                  "text": "Write!"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2SG (polite)"
+                }
+              ],
+              [
+                {
+                  "text": "-ng / -ing"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ing",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "Write! (polite)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "3SG"
+                }
+              ],
+              [
+                {
+                  "text": "-sun"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sun",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Let him/her write"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "1PL"
+                }
+              ],
+              [
+                {
+                  "text": "-ayli / -eyli"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ayli",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Let us write"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2PL (informal)"
+                }
+              ],
+              [
+                {
+                  "text": "-nglar / -inglar"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "inglar",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "Write! (plural)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2PL (polite)"
+                }
+              ],
+              [
+                {
+                  "text": "-sila"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sila",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "Write! (very polite)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "3PL"
+                }
+              ],
+              [
+                {
+                  "text": "-sun"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sun",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Let them write"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Negative imperative: "
+            },
+            {
+              "text": "-ma/-me",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " before the imperative/optative ending:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Don't write!)"
+              }
+            ],
+            [
+              {
+                "text": "Kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Don't come!)"
+              }
+            ],
+            [
+              {
+                "text": "Yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "may",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Let me not write!)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "Verbal Negation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Verbal negation uses the suffix "
+            },
+            {
+              "text": "-ma",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (back) / "
+            },
+            {
+              "text": "-me",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (front), placed after the verb stem and voice suffixes but before tense/aspect:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (write) → "
+              },
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (not write)"
+              }
+            ],
+            [
+              {
+                "text": "kel-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (come) → "
+              },
+              {
+                "text": "kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (not come)"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I don't write / I won't write)"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "mi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "dim",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I didn't write) — -ma- + -di- → -mi- (vowel merge)"
+              }
+            ],
+            [
+              {
+                "text": "kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ydu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (he/she doesn't come)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Note: The vowel of "
+            },
+            {
+              "text": "-ma/-me",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " may merge with following "
+            },
+            {
+              "text": "-i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "yaz-ma-imen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " → surface "
+            },
+            {
+              "text": "yazmaymen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ability",
+      "title": "Ability: -ala- / -ele-",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The ability suffix "
+            },
+            {
+              "text": "-ala-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (back) / "
+            },
+            {
+              "text": "-ele-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (front) means \"can, be able to\":"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ala",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I can write)"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "al",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "midim",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I couldn't write) — ala + ma + di → almidi"
+              }
+            ],
+            [
+              {
+                "text": "oq",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "uya",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "laysen?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Can you read?)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The inability is formed by negating the ability suffix: "
+            },
+            {
+              "text": "-alma-/-elme-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

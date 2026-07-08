@@ -1,0 +1,1276 @@
+{
+  "title": "Introduction to the Uyghur Language",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur ("
+            },
+            {
+              "text": "ئۇيغۇر تىلى",
+              "marks": [
+                "rtl"
+              ]
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Uyghur tili",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ") is a Turkic language spoken by approximately 10–15 million people, primarily in the Xinjiang Uyghur Autonomous Region of northwestern China. Significant diaspora communities exist in Kazakhstan, Kyrgyzstan, Uzbekistan, Turkey, and elsewhere."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur belongs to the Karluk (Southeastern) branch of the Turkic language family, making it closely related to Uzbek. It is an "
+            },
+            {
+              "text": "agglutinative",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " language: grammatical relationships are expressed primarily through suffixes attached to word stems in a fixed order. Uyghur is also characterized by "
+            },
+            {
+              "text": "vowel harmony",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "SOV word order",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (Subject–Object–Verb), and a complete lack of grammatical gender."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "title": "Writing Systems",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur has been written in several scripts throughout history. Today, three main scripts are recognized:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "UEY (Uyghur Ereb Yëziqi)",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Arabic-based script, the official script in Xinjiang. Written right-to-left, with 32 letters including 8 vowels."
+              }
+            ],
+            [
+              {
+                "text": "ULY (Uyghur Latin Yëziqi)",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Latin-based script, widely used online and in academic contexts. Uses 26 letters of the basic Latin alphabet plus additional characters."
+              }
+            ],
+            [
+              {
+                "text": "USY (Uyghur Siril Yëziqi)",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Cyrillic-based script, used primarily by Uyghur communities in Kazakhstan and other former Soviet republics."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "In this grammar guide, we primarily use the "
+            },
+            {
+              "text": "Latin (ULY)",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " script for explanation and examples, with Arabic (UEY) equivalents provided where helpful."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typology",
+      "title": "Typological Features",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Key typological features of Uyghur:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Agglutination",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Suffixes are added to a root in sequence, each carrying a single grammatical meaning. For example: "
+              },
+              {
+                "text": "öy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (house) → "
+              },
+              {
+                "text": "öylirimizdiki",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (the one in our houses) = öy-ler-imiz-diki."
+              }
+            ],
+            [
+              {
+                "text": "Vowel Harmony",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Suffix vowels change to match the last vowel of the stem in frontness/backness and sometimes roundedness."
+              }
+            ],
+            [
+              {
+                "text": "SOV Word Order",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — The verb always comes at the end of the clause."
+              }
+            ],
+            [
+              {
+                "text": "Head-Final",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Modifiers precede the modified: adjectives before nouns, genitives before possessees, relative clauses before head nouns."
+              }
+            ],
+            [
+              {
+                "text": "No Gender",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Uyghur has no grammatical gender. Even the third-person singular pronoun "
+              },
+              {
+                "text": "u",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " means both \"he\" and \"she\"."
+              }
+            ],
+            [
+              {
+                "text": "No Articles",
+                "marks": [
+                  "strong"
+                ]
+              },
+              {
+                "text": " — Definiteness is inferred from context, or indicated by the accusative case on direct objects."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vowels-list",
+      "title": "Vowel Inventory (ULY)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur has 8 vowel phonemes, distinguished by three features: front/back, high/low, and rounded/unrounded."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "ULY"
+              }
+            ],
+            [
+              {
+                "text": "IPA"
+              }
+            ],
+            [
+              {
+                "text": "Front/Back"
+              }
+            ],
+            [
+              {
+                "text": "High/Low"
+              }
+            ],
+            [
+              {
+                "text": "Rounded"
+              }
+            ],
+            [
+              {
+                "text": "Arabic (UEY)"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "a"
+                }
+              ],
+              [
+                {
+                  "text": "[ɑ]"
+                }
+              ],
+              [
+                {
+                  "text": "back"
+                }
+              ],
+              [
+                {
+                  "text": "low"
+                }
+              ],
+              [
+                {
+                  "text": "unrounded"
+                }
+              ],
+              [
+                {
+                  "text": "ا / ـا",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "e"
+                }
+              ],
+              [
+                {
+                  "text": "[ɛ]"
+                }
+              ],
+              [
+                {
+                  "text": "front"
+                }
+              ],
+              [
+                {
+                  "text": "low"
+                }
+              ],
+              [
+                {
+                  "text": "unrounded"
+                }
+              ],
+              [
+                {
+                  "text": "ە / ـە",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ë"
+                }
+              ],
+              [
+                {
+                  "text": "[e]"
+                }
+              ],
+              [
+                {
+                  "text": "front"
+                }
+              ],
+              [
+                {
+                  "text": "mid"
+                }
+              ],
+              [
+                {
+                  "text": "unrounded"
+                }
+              ],
+              [
+                {
+                  "text": "ې / ـې",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "i"
+                }
+              ],
+              [
+                {
+                  "text": "[i] / [ɨ]"
+                }
+              ],
+              [
+                {
+                  "text": "front/back"
+                }
+              ],
+              [
+                {
+                  "text": "high"
+                }
+              ],
+              [
+                {
+                  "text": "unrounded"
+                }
+              ],
+              [
+                {
+                  "text": "ى / ـى",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "o"
+                }
+              ],
+              [
+                {
+                  "text": "[o]"
+                }
+              ],
+              [
+                {
+                  "text": "back"
+                }
+              ],
+              [
+                {
+                  "text": "mid"
+                }
+              ],
+              [
+                {
+                  "text": "rounded"
+                }
+              ],
+              [
+                {
+                  "text": "و / ـو",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "[u]"
+                }
+              ],
+              [
+                {
+                  "text": "back"
+                }
+              ],
+              [
+                {
+                  "text": "high"
+                }
+              ],
+              [
+                {
+                  "text": "rounded"
+                }
+              ],
+              [
+                {
+                  "text": "ۇ / ـۇ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ö"
+                }
+              ],
+              [
+                {
+                  "text": "[ø]"
+                }
+              ],
+              [
+                {
+                  "text": "front"
+                }
+              ],
+              [
+                {
+                  "text": "mid"
+                }
+              ],
+              [
+                {
+                  "text": "rounded"
+                }
+              ],
+              [
+                {
+                  "text": "ۆ / ـۆ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ü"
+                }
+              ],
+              [
+                {
+                  "text": "[y]"
+                }
+              ],
+              [
+                {
+                  "text": "front"
+                }
+              ],
+              [
+                {
+                  "text": "high"
+                }
+              ],
+              [
+                {
+                  "text": "rounded"
+                }
+              ],
+              [
+                {
+                  "text": "ۈ / ـۈ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Note: the letter "
+            },
+            {
+              "text": "i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " represents two allophones: [i] (front, after front vowels) and [ɨ] (back, after back vowels). The letter "
+            },
+            {
+              "text": "ë",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " (sometimes written as "
+            },
+            {
+              "text": "é",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " in older systems) represents [e]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consonants-list",
+      "title": "Consonant Inventory",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur has 24 consonant phonemes:"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "ULY"
+              }
+            ],
+            [
+              {
+                "text": "IPA"
+              }
+            ],
+            [
+              {
+                "text": "Arabic (UEY)"
+              }
+            ],
+            [
+              {
+                "text": "Notes"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "b"
+                }
+              ],
+              [
+                {
+                  "text": "[b]"
+                }
+              ],
+              [
+                {
+                  "text": "ب",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "p"
+                }
+              ],
+              [
+                {
+                  "text": "[p]"
+                }
+              ],
+              [
+                {
+                  "text": "پ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "t"
+                }
+              ],
+              [
+                {
+                  "text": "[t]"
+                }
+              ],
+              [
+                {
+                  "text": "ت",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "j"
+                }
+              ],
+              [
+                {
+                  "text": "[dʒ]"
+                }
+              ],
+              [
+                {
+                  "text": "ج",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like English \"j\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ch"
+                }
+              ],
+              [
+                {
+                  "text": "[tʃ]"
+                }
+              ],
+              [
+                {
+                  "text": "چ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like English \"ch\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "x"
+                }
+              ],
+              [
+                {
+                  "text": "[x]"
+                }
+              ],
+              [
+                {
+                  "text": "خ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like Scottish \"loch\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "d"
+                }
+              ],
+              [
+                {
+                  "text": "[d]"
+                }
+              ],
+              [
+                {
+                  "text": "د",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "r"
+                }
+              ],
+              [
+                {
+                  "text": "[r]"
+                }
+              ],
+              [
+                {
+                  "text": "ر",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Trilled"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "z"
+                }
+              ],
+              [
+                {
+                  "text": "[z]"
+                }
+              ],
+              [
+                {
+                  "text": "ز",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "zh"
+                }
+              ],
+              [
+                {
+                  "text": "[ʒ]"
+                }
+              ],
+              [
+                {
+                  "text": "ژ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like French \"j\" in "
+                },
+                {
+                  "text": "je",
+                  "marks": [
+                    "em"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "s"
+                }
+              ],
+              [
+                {
+                  "text": "[s]"
+                }
+              ],
+              [
+                {
+                  "text": "س",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "sh"
+                }
+              ],
+              [
+                {
+                  "text": "[ʃ]"
+                }
+              ],
+              [
+                {
+                  "text": "ش",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like English \"sh\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "gh"
+                }
+              ],
+              [
+                {
+                  "text": "[ʁ]"
+                }
+              ],
+              [
+                {
+                  "text": "غ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Voiced uvular fricative"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "f"
+                }
+              ],
+              [
+                {
+                  "text": "[f]"
+                }
+              ],
+              [
+                {
+                  "text": "ف",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Mainly in loanwords"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "q"
+                }
+              ],
+              [
+                {
+                  "text": "[q]"
+                }
+              ],
+              [
+                {
+                  "text": "ق",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Uvular, deeper than \"k\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "k"
+                }
+              ],
+              [
+                {
+                  "text": "[k]"
+                }
+              ],
+              [
+                {
+                  "text": "ك",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "g"
+                }
+              ],
+              [
+                {
+                  "text": "[ɡ]"
+                }
+              ],
+              [
+                {
+                  "text": "گ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "ng"
+                }
+              ],
+              [
+                {
+                  "text": "[ŋ]"
+                }
+              ],
+              [
+                {
+                  "text": "ڭ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like English \"sing\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "l"
+                }
+              ],
+              [
+                {
+                  "text": "[l]"
+                }
+              ],
+              [
+                {
+                  "text": "ل",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "m"
+                }
+              ],
+              [
+                {
+                  "text": "[m]"
+                }
+              ],
+              [
+                {
+                  "text": "م",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "n"
+                }
+              ],
+              [
+                {
+                  "text": "[n]"
+                }
+              ],
+              [
+                {
+                  "text": "ن",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "h"
+                }
+              ],
+              [
+                {
+                  "text": "[h]"
+                }
+              ],
+              [
+                {
+                  "text": "ھ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "w"
+                }
+              ],
+              [
+                {
+                  "text": "[w]"
+                }
+              ],
+              [
+                {
+                  "text": "ۋ",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              []
+            ],
+            [
+              [
+                {
+                  "text": "y"
+                }
+              ],
+              [
+                {
+                  "text": "[j]"
+                }
+              ],
+              [
+                {
+                  "text": "ي",
+                  "marks": [
+                    "rtl"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "Like English \"y\" in \"yes\""
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Key phonological features: Uyghur distinguishes between uvular "
+            },
+            {
+              "text": "q",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "gh",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " and velar "
+            },
+            {
+              "text": "k",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "g",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": ". The uvular consonants only appear in back-vowel words (as a result of consonant harmony). The letter "
+            },
+            {
+              "text": "x",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " represents [x] (voiceless velar/uvular fricative), and "
+            },
+            {
+              "text": "h",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " represents [h]."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2165 @@
+{
+  "title": "动词：时态、体与式",
+  "sections": [
+    {
+      "id": "verb-overview",
+      "title": "动词结构概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语动词极为复杂，可按固定顺序添加多个后缀。基本模板为："
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "词干 → 语态 → 否定 → 体 → 能力 → 时态/式 → 人称",
+              "marks": [
+                "strong"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            },
+            {
+              "text": "yaz",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "dur",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "al",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "ma",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "y",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "wat",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "men",
+              "marks": [
+                "em",
+                "strong"
+              ]
+            },
+            {
+              "text": "（我没能让[某人]写）= yaz-（写）+ -dur-（使动）+ -ala-（能力）+ -ma-（否定）+ -wat-（进行）+ -i-（助动）+ -men（第一人称单数）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "词典形式（不定式）以 "
+            },
+            {
+              "text": "-maq",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（后元音）或 "
+            },
+            {
+              "text": "-mek",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（前元音）结尾："
+            },
+            {
+              "text": "yazmaq",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（写），"
+            },
+            {
+              "text": "körmek",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（看）。去掉这个结尾就得到"
+            },
+            {
+              "text": "动词词干",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "："
+            },
+            {
+              "text": "yaz-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "kör-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-future",
+      "title": "现在—将来时（泛时时）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "现在—将来时表示习惯性动作、一般事实和将来事件。由 "
+            },
+            {
+              "text": "-i-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " 或 "
+            },
+            {
+              "text": "-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + 人称后缀构成："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq（写）"
+              }
+            ],
+            [
+              {
+                "text": "ishlimek（工作）"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "imen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eymen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "idu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eydu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "imiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eymiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "isiler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eysiler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ular"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "idu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "eydu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "元音结尾词干后用连接成分 "
+            },
+            {
+              "text": "-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "；辅音结尾词干后用 "
+            },
+            {
+              "text": "-i-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men her küni kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我每天读书。）"
+              }
+            ],
+            [
+              {
+                "text": "U ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ëte",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " keli",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "du",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她明天来。）"
+              }
+            ],
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "idu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（下雨了 / 会下雨的。）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simple-past",
+      "title": "一般过去时",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "一般过去时表示完成的动作。由 "
+            },
+            {
+              "text": "-di",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（清辅音后为 "
+            },
+            {
+              "text": "-ti",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "）+ 人称后缀构成："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "元音/浊辅音后"
+              }
+            ],
+            [
+              {
+                "text": "清辅音后"
+              }
+            ],
+            [
+              {
+                "text": "示例（yaz-）"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "-dim"
+                }
+              ],
+              [
+                {
+                  "text": "-tim"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dim",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "-ding"
+                }
+              ],
+              [
+                {
+                  "text": "-ting"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ding",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "-dingiz"
+                }
+              ],
+              [
+                {
+                  "text": "-tingiz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dingiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "-di"
+                }
+              ],
+              [
+                {
+                  "text": "-ti"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "di",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "-duq"
+                }
+              ],
+              [
+                {
+                  "text": "-tuq"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "duq",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "-dinglar"
+                }
+              ],
+              [
+                {
+                  "text": "-tinglar"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "dinglar",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ular"
+                }
+              ],
+              [
+                {
+                  "text": "-di"
+                }
+              ],
+              [
+                {
+                  "text": "-ti"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "di",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men tünügün kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dum",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我昨天读了一本书。）"
+              }
+            ],
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "midi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她没有来。）——注意：-ma-（否定）在 -di 之前"
+              }
+            ],
+            [
+              {
+                "text": "Biz bazargha bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "duq",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我们去了市场。）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "title": "现在进行时（进行体）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "现在进行时表示正在进行的动作。由 "
+            },
+            {
+              "text": "-wat-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（后）/ "
+            },
+            {
+              "text": "-wet-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（前）/ "
+            },
+            {
+              "text": "-wat-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（辅音后）+ 助动 "
+            },
+            {
+              "text": "-i-/-y-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + 人称后缀构成："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq"
+              }
+            ],
+            [
+              {
+                "text": "ishlimek"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatimen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatimen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatisen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatisen",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatidu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatidu",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "iwatimiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "ishl"
+                },
+                {
+                  "text": "ewatimiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "完整形式包含副动词标记 "
+            },
+            {
+              "text": "-ip/-p",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " + "
+            },
+            {
+              "text": "yat-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "（躺）+ 助动词。缩合："
+            },
+            {
+              "text": "yazip yatimen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " → "
+            },
+            {
+              "text": "yaziwatimen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men hazir kitab oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "watimen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我现在正在看书。）"
+              }
+            ],
+            [
+              {
+                "text": "U nime ishl",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ewatidu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她在做什么？）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditional",
+      "title": "条件式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "条件式表示“如果”或假设情况。由 "
+            },
+            {
+              "text": "-sa/-se",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " + 人称后缀构成："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "yaz-（写）"
+              }
+            ],
+            [
+              {
+                "text": "kel-（来）"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "men"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sam",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sem",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "sen"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sang",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "seng",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "singiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "singiz",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "u"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sa",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "se",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "biz"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "saq",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sek",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "siler"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sanglar",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "kel"
+                },
+                {
+                  "text": "sengler",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "示例："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "se",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", men barimen.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（如果他/她来，我就去。）"
+              }
+            ],
+            [
+              {
+                "text": "Pulungiz bol",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "sa",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "...",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（如果您有钱的话……）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperative",
+      "title": "命令—愿望式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "命令式在不同人称有不同的形式："
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            [
+              {
+                "text": "人称"
+              }
+            ],
+            [
+              {
+                "text": "后缀"
+              }
+            ],
+            [
+              {
+                "text": "yazmaq"
+              }
+            ],
+            [
+              {
+                "text": "含义"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "第一人称单数"
+                }
+              ],
+              [
+                {
+                  "text": "-ay / -ey"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ay",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "让我写吧"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称单数（非正式）"
+                }
+              ],
+              [
+                {
+                  "text": "（词干）"
+                }
+              ],
+              [
+                {
+                  "text": "yaz!"
+                }
+              ],
+              [
+                {
+                  "text": "写！"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称单数（尊称）"
+                }
+              ],
+              [
+                {
+                  "text": "-ng / -ing"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ing",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "请您写！"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第三人称单数"
+                }
+              ],
+              [
+                {
+                  "text": "-sun"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sun",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "让他/她写吧"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第一人称复数"
+                }
+              ],
+              [
+                {
+                  "text": "-ayli / -eyli"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "ayli",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "我们写吧"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称复数（非正式）"
+                }
+              ],
+              [
+                {
+                  "text": "-nglar / -inglar"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "inglar",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "你们写！"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第二人称复数（尊称）"
+                }
+              ],
+              [
+                {
+                  "text": "-sila"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sila",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "text": "!"
+                }
+              ],
+              [
+                {
+                  "text": "您们请写！"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "第三人称复数"
+                }
+              ],
+              [
+                {
+                  "text": "-sun"
+                }
+              ],
+              [
+                {
+                  "text": "yaz"
+                },
+                {
+                  "text": "sun",
+                  "marks": [
+                    "strong"
+                  ]
+                }
+              ],
+              [
+                {
+                  "text": "让他们写吧"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "否定命令式：在命令/愿望式结尾前加 "
+            },
+            {
+              "text": "-ma/-me",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（别写！）"
+              }
+            ],
+            [
+              {
+                "text": "Kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（别来！）"
+              }
+            ],
+            [
+              {
+                "text": "Yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "may",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "!",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（别让我写！）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "动词否定",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "动词否定使用后缀 "
+            },
+            {
+              "text": "-ma",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（后元音）/ "
+            },
+            {
+              "text": "-me",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（前元音），置于动词词干和语态后缀之后、时态/体之前："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（写）→ "
+              },
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（不写）"
+              }
+            ],
+            [
+              {
+                "text": "kel-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（来）→ "
+              },
+              {
+                "text": "kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（不来）"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ma",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我不写 / 我不会写）"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "mi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "dim",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我没有写）——-ma- + -di- → -mi-（元音融合）"
+              }
+            ],
+            [
+              {
+                "text": "kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "me",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ydu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她不来）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "注意："
+            },
+            {
+              "text": "-ma/-me",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 的元音可能与后面的 "
+            },
+            {
+              "text": "-i",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 融合："
+            },
+            {
+              "text": "yaz-ma-imen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " → 表层 "
+            },
+            {
+              "text": "yazmaymen",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ability",
+      "title": "能力：-ala- / -ele-",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "能力后缀 "
+            },
+            {
+              "text": "-ala-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（后元音）/ "
+            },
+            {
+              "text": "-ele-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（前元音）表示“能、会”："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ala",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ymen",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我能写）"
+              }
+            ],
+            [
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "al",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "midim",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我没能写）——ala + ma + di → almidi"
+              }
+            ],
+            [
+              {
+                "text": "oq",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "uya",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "laysen?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（你能读吗？）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "无能通过否定能力后缀来表达："
+            },
+            {
+              "text": "-alma-/-elme-",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1695 @@
+{
+  "title": "Verbs: Voice, Converbs & Compounds",
+  "sections": [
+    {
+      "id": "voice",
+      "title": "Grammatical Voice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur has five grammatical voices expressed through derivational suffixes on the verb stem. Multiple voice suffixes can be stacked:"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "1. Passive (-l- / -il- / -ul- / -ül-)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The passive voice de-emphasizes or omits the agent. After vowels, use "
+            },
+            {
+              "text": "-l-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "; after consonants, use "
+            },
+            {
+              "text": "-il-/-ul-/-ül-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (with vowel harmony):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "oqu-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (read) → "
+              },
+              {
+                "text": "oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "l",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (be read)"
+              }
+            ],
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (write) → "
+              },
+              {
+                "text": "yëz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "il",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (be written)"
+              }
+            ],
+            [
+              {
+                "text": "Bu kitab yëz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "il",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "di.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (This book was written.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "2. Causative (-dur- / -tur- / -ghuz- / -güz- / -quz- / -küz- / -t-)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The causative adds the meaning \"make someone do\" or \"have something done\":"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (write) → "
+              },
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dur",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (make [someone] write)"
+              }
+            ],
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (see) → "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "set",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (show = make see)"
+              }
+            ],
+            [
+              {
+                "text": "oqu-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (read) → "
+              },
+              {
+                "text": "oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "t",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (teach = make read)"
+              }
+            ],
+            [
+              {
+                "text": "U balisigha xet yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dur",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "di.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He had his child write a letter.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "3. Reflexive (-n- / -in- / -un- / -ün-)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Indicates the subject acts upon itself:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yuy-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (wash [something]) → "
+              },
+              {
+                "text": "yuy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "un",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (wash oneself)"
+              }
+            ],
+            [
+              {
+                "text": "kiy-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (dress [someone]) → "
+              },
+              {
+                "text": "kiy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "in",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (dress oneself)"
+              }
+            ],
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (see) → "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ün",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (appear, be seen)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "4. Reciprocal (-sh- / -ish- / -ush- / -üsh-)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Indicates mutual or joint action:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (see) → "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üsh",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (see each other, meet)"
+              }
+            ],
+            [
+              {
+                "text": "sora-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (ask) → "
+              },
+              {
+                "text": "sor",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ash",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (ask each other, discuss)"
+              }
+            ],
+            [
+              {
+                "text": "Ular kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üsh",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ti.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (They met.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "5. Impersonal / Stative (no distinct suffix)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Some verbs have inherent stative meaning; the passive voice is sometimes used impersonally."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "converbs",
+      "title": "Converbs (Verbal Adverbs)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Converbs are non-finite verb forms that link clauses. They express how, when, or under what conditions the main action occurs:"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "Simple Converb: -p / -ip / -up / -üp"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The most common converb, expressing sequential or simultaneous action. After vowels: "
+            },
+            {
+              "text": "-p",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "; after consonants: "
+            },
+            {
+              "text": "-ip/-up/-üp",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Tur",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "up",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", ketti.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He stood up and left.)"
+              }
+            ],
+            [
+              {
+                "text": "Oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "p",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " boldum.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I finished reading.)"
+              }
+            ],
+            [
+              {
+                "text": "Kül",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üp",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " sözledi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He spoke while smiling.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "Converb -a / -e / -y"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Forms adverbial modifiers, often used with auxiliary verbs:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "y",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-oquy...",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (reading and reading...)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "Converb -ghach / -qach / -gech / -kech"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Expresses cause or reason (\"since\", \"because\"):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "qach",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", baralmidim.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Since it rained, I couldn't go.)"
+              }
+            ],
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gech",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", biz bashlaymiz.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Because he came, we'll start.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "Converb -ghili / -qili / -gili / -kili"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Expresses purpose (\"in order to\"):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghili",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " keldim.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I came in order to read/study.)"
+              }
+            ],
+            [
+              {
+                "text": "Kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gili",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " bar.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He went to see.)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auxiliary-verbs",
+      "title": "Compound Verbs (Auxiliary Constructions)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur uses auxiliary verbs following the converb form (-p/-ip) to express aspectual nuances. The main verb takes the converb form, and the auxiliary verb carries the tense and person:"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "bol- (to be, become) → completion"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "boldum",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I finished writing.)"
+              }
+            ],
+            [
+              {
+                "text": "Oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "boldingizmu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Have you finished reading?)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "qal- (to remain, stay) → unexpectedness, suddenness"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kelip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "qaldi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He suddenly showed up.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "kör- (to see) → attempt (\"try to\")"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Try writing it.)"
+              }
+            ],
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "kördüm",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I tried writing it.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "tur- (to stand) → continuous, habitual action"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "turidu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He keeps reading / He usually reads.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "chiq- (to go out) → completion of an action thoroughly"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Hemmini oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "chiqti",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He read everything [thoroughly].)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "yür- (to walk, move) → repeated, ongoing over time"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Shu yerde ishlep ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "yüridu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He works there [over a period of time].)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "ber- (to give) → action for someone's benefit; sustained"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Manga oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ber",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Read it to me.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "két- (to leave, go away) → action completed decisively"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U ölüp ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ketti",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He passed away.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "yät- (to lie down) → progressive (source of -wat- suffix)"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "The continuous suffix "
+              },
+              {
+                "text": "-wat-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " historically derives from "
+              },
+              {
+                "text": "-p + yat-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necessitative",
+      "title": "Necessitative Mood (\"must, should\")",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The necessitative expresses obligation or necessity. It can be formed in several ways:"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "With -ish + kërek"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The verbal noun in "
+            },
+            {
+              "text": "-ish",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (gerund) followed by "
+            },
+            {
+              "text": "kërek",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (must, should):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ishim kërek",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I must go. — literally: my going is necessary.)"
+              }
+            ],
+            [
+              {
+                "text": "Siz oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "shingiz kërek",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (You should read.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "With gerund + lazim / zerür"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Két",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ishim lazim",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I need to leave.)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "With -sa bol- (conditional + \"to be\")"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "sa",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " bolamdu?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (May I go? — Is it OK if I go?)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidential",
+      "title": "Evidential Past: -iptu / -ptu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Uyghur has an evidential (indirect) past tense used for events the speaker did not witness directly. Formed with "
+            },
+            {
+              "text": "-iptu/-ptu",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (back) / "
+            },
+            {
+              "text": "-iptu/-ptu",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " (front, sometimes written as "
+            },
+            {
+              "text": "-iptu",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": "):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "iptu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (Apparently he came. / I heard he came.)"
+              }
+            ],
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "iptu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (It has rained [I infer from the wet ground].)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Compare:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U keldi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He came. — I witnessed it.)"
+              }
+            ],
+            [
+              {
+                "text": "U kelip",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "tu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He came. — I heard/realize it indirectly.)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive",
+      "title": "Subjunctive / Narrative Past: -ghan / -gen / -qan / -ken",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "The -ghan/-gen suffix forms a past participle used in relative clauses and as a narrative past. It can also express a state resulting from a past action:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kino.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (The movie that I saw.)"
+              }
+            ],
+            [
+              {
+                "text": "U yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghan",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kitab.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (The book that he/she wrote.)"
+              }
+            ],
+            [
+              {
+                "text": "Men Urumchide tur",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghan",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (I have lived in Ürümchi [and still might].)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "With the copula "
+            },
+            {
+              "text": "-dur",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " or personal endings, it can function as a perfect:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " (He has come / He came [and is still here].)"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

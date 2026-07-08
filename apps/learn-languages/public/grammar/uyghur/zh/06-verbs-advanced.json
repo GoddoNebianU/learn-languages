@@ -1,0 +1,1632 @@
+{
+  "title": "动词：语态、副动词与复合动词",
+  "sections": [
+    {
+      "id": "voice",
+      "title": "语法语态",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语通过动词词干上的派生后缀表达五种语态。多个语态后缀可以叠加："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "1. 被动态（-l- / -il- / -ul- / -ül-）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "被动态弱化或省略施事者。元音后用 "
+            },
+            {
+              "text": "-l-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "；辅音后用 "
+            },
+            {
+              "text": "-il-/-ul-/-ül-",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（按元音和谐选择）："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "oqu-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（读）→ "
+              },
+              {
+                "text": "oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "l",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（被读）"
+              }
+            ],
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（写）→ "
+              },
+              {
+                "text": "yëz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "il",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（被写）"
+              }
+            ],
+            [
+              {
+                "text": "Bu kitab yëz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "il",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "di.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（这本书被写了。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "2. 使动态（-dur- / -tur- / -ghuz- / -güz- / -quz- / -küz- / -t-）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "使动态增加“让某人做”或“使某物被做”的含义："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yaz-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（写）→ "
+              },
+              {
+                "text": "yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dur",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（让[某人]写）"
+              }
+            ],
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（看）→ "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "set",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（展示 = 让看）"
+              }
+            ],
+            [
+              {
+                "text": "oqu-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（读）→ "
+              },
+              {
+                "text": "oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "t",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（教 = 让读）"
+              }
+            ],
+            [
+              {
+                "text": "U balisigha xet yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "dur",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "di.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他让孩子写了封信。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "3. 反身态（-n- / -in- / -un- / -ün-）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "表示主语作用于自身："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "yuy-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（洗[某物]）→ "
+              },
+              {
+                "text": "yuy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "un",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（洗澡 = 洗自己）"
+              }
+            ],
+            [
+              {
+                "text": "kiy-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（穿[给别人]）→ "
+              },
+              {
+                "text": "kiy",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "in",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（穿衣 = 给自己穿）"
+              }
+            ],
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（看）→ "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ün",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（出现 = 被看到）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "4. 交互态（-sh- / -ish- / -ush- / -üsh-）"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "表示相互或共同动作："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "kör-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（看）→ "
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üsh",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（互相看到，见面）"
+              }
+            ],
+            [
+              {
+                "text": "sora-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（问）→ "
+              },
+              {
+                "text": "sor",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ash",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（互相问，讨论）"
+              }
+            ],
+            [
+              {
+                "text": "Ular kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üsh",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "ti.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他们见面了。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "5. 无人称/状态态"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "部分动词本身具有状态意义；被动态有时用于无人称表达。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "converbs",
+      "title": "副动词（动副词）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "副动词是连接从句的非限定动词形式，表达主要动作发生的方式、时间或条件："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "简单副动词：-p / -ip / -up / -üp"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "最常用的副动词形式，表示相继或同时发生的动作。元音后用 "
+            },
+            {
+              "text": "-p",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "；辅音后用 "
+            },
+            {
+              "text": "-ip/-up/-üp",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Tur",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "up",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", ketti.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他站起来，走了。）"
+              }
+            ],
+            [
+              {
+                "text": "Oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "p",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " boldum.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我读完了。）"
+              }
+            ],
+            [
+              {
+                "text": "Kül",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "üp",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " sözledi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他笑着说。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "副动词 -ghach / -qach / -gech / -kech"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "表达原因（“因为、既然”）："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "qach",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", baralmidim.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（因为下雨了，我没能去。）"
+              }
+            ],
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gech",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ", biz bashlaymiz.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（因为他来了，我们开始吧。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "目的副动词 -ghili / -qili / -gili / -kili"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "表达目的（“为了”）："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghili",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " keldim.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我来学习。）"
+              }
+            ],
+            [
+              {
+                "text": "Kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gili",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " bar.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他去看去了。）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auxiliary-verbs",
+      "title": "复合动词（助动词结构）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语使用副动词形式（-p/-ip）后的助动词来表达体的细微差别。主要动词采用副动词形式，助动词承担时态和人称标记："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "bol-（是、成为）→ 完成"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "boldum",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我写完了。）"
+              }
+            ],
+            [
+              {
+                "text": "Oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "boldingizmu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": "?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（您读完了吗？）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "qal-（留下）→ 意外、突然"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kelip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "qaldi",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他突然来了。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "kör-（看）→ 尝试"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "kör",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（试着写写看。）"
+              }
+            ],
+            [
+              {
+                "text": "Yëzip ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "kördüm",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我试着写了写。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "tur-（站）→ 持续、经常性动作"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "turidu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他一直在读书 / 他经常读书。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "chiq-（出去）→ 彻底完成"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Hemmini oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "chiqti",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他把所有的都读完了。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "yür-（走）→ 一段时间内反复进行"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Shu yerde ishlep ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "yüridu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他在那里工作了[一段时间]。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "ber-（给）→ 为某人做某事；持续"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Manga oqup ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ber",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（读给我听。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "két-（离开）→ 彻底、不可逆地完成"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U ölüp ",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ketti",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他去世了。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "yät-（躺）→ 进行（-wat- 后缀的来源）"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "进行体后缀 "
+              },
+              {
+                "text": "-wat-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": " 历史上来自 "
+              },
+              {
+                "text": "-p + yat-",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "。"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necessitative",
+      "title": "必须式（“必须、应该”）",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "必须式表达义务或必要性。可通过多种方式构成："
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "用 -ish + kërek"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "动词名物化后缀 "
+            },
+            {
+              "text": "-ish",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " 后跟 "
+            },
+            {
+              "text": "kërek",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": "（必须、应该）："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ishim kërek",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我必须去。——字面：我的去是必要的。）"
+              }
+            ],
+            [
+              {
+                "text": "Siz oqu",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "shingiz kërek",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（您应该读。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "用动名词 + lazim / zerür"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Két",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ishim lazim",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我需要离开。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "children": [
+            {
+              "text": "用 -sa bol-（条件式 + “成为”）"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Bar",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "sa",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " bolamdu?",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我可以去吗？——如果我去了可以吗？）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidential",
+      "title": "转述过去时：-iptu / -ptu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "维吾尔语有一种转述（间接）过去时，用于表示说话者没有直接目击的事件。由 "
+            },
+            {
+              "text": "-iptu/-ptu",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "text": " 构成："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "iptu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（据说他来了。/ 我听说他来了。）"
+              }
+            ],
+            [
+              {
+                "text": "Yamghur yagh",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "iptu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（下过雨了[从湿地面推断]。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "比较："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U keldi.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他来了。——我亲眼看到。）"
+              }
+            ],
+            [
+              {
+                "text": "U kelip",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "tu",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他来了。——我听说的 / 我间接得知的。）"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive",
+      "title": "形动词 / 叙述过去：-ghan / -gen / -qan / -ken",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "-ghan/-gen 后缀构成过去分词，用于关系从句和叙述过去。也可以表达由过去动作导致的状态："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Men kör",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kino.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我看过的电影。）"
+              }
+            ],
+            [
+              {
+                "text": "U yaz",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghan",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": " kitab.",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他/她写的书。）"
+              }
+            ],
+            [
+              {
+                "text": "Men Urumchide tur",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "ghan",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（我在乌鲁木齐住过[可能还在住]。）"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "与系词 "
+            },
+            {
+              "text": "-dur",
+              "marks": [
+                "em"
+              ]
+            },
+            {
+              "text": " 或人称后缀连用，可以作为完成体："
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "U kel",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "gen",
+                "marks": [
+                  "em",
+                  "strong"
+                ]
+              },
+              {
+                "text": ".",
+                "marks": [
+                  "em"
+                ]
+              },
+              {
+                "text": "（他已经来了 / 他来了[且还在]。）"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
