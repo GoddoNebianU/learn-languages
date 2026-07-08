@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { hashPassword } from "better-auth/crypto";
 import { createLogger } from "@/lib/logger";
 import { invalidateCapabilityCache } from "@/lib/capability";
-import { DEFAULT_CAPABILITIES, DEFAULT_SERVICES } from "@/lib/services-schema";
+import { DEFAULT_CAPABILITIES, DEFAULT_SERVICES, safeParseServices } from "@/lib/services-schema";
 import {
   repoGetSystemConfig,
   repoUpdateSystemConfig,
@@ -96,11 +96,7 @@ export async function serviceGetAdminSettings(): Promise<{
       log.info("Auto-created default SystemConfig");
     }
 
-    const services = (config.services ?? {}) as Record<string, unknown>;
-    const llm = (services.llm ?? {}) as Record<string, string>;
-    const tts = (services.tts ?? {}) as Record<string, string>;
-    const smtp = (services.smtp ?? {}) as Record<string, unknown>;
-    const rateLimit = (services.rateLimit ?? {}) as Record<string, unknown>;
+    const services = safeParseServices(config.services);
 
     return {
       success: true,
@@ -115,23 +111,23 @@ export async function serviceGetAdminSettings(): Promise<{
         },
         services: {
           llm: {
-            apiKey: maskSecret(llm.apiKey),
-            apiUrl: llm.apiUrl ?? "",
-            modelName: llm.modelName ?? "",
+            apiKey: maskSecret(services.llm.apiKey),
+            apiUrl: services.llm.apiUrl,
+            modelName: services.llm.modelName,
           },
           tts: {
-            apiKey: maskSecret(tts.apiKey),
+            apiKey: maskSecret(services.tts.apiKey),
           },
           smtp: {
-            host: (smtp.host as string) ?? "",
-            port: (smtp.port as number) ?? 587,
-            secure: (smtp.secure as boolean) ?? false,
-            user: (smtp.user as string) ?? "",
-            pass: maskSecret(smtp.pass as string | undefined),
-            from: (smtp.from as string) ?? "",
+            host: services.smtp.host,
+            port: services.smtp.port,
+            secure: services.smtp.secure,
+            user: services.smtp.user,
+            pass: maskSecret(services.smtp.pass),
+            from: services.smtp.from,
           },
           rateLimit: {
-            dailyLimit: String(rateLimit.dailyLimit ?? "30"),
+            dailyLimit: String(services.rateLimit.dailyLimit),
           },
         },
       },
@@ -147,7 +143,7 @@ export async function serviceUpdateAdminSettings(
 ): Promise<{ success: boolean; message: string }> {
   try {
     const config = await repoGetSystemConfig();
-    const currentServices = (config?.services ?? {}) as Record<string, unknown>;
+    const currentServices = safeParseServices(config?.services);
     const currentCaps: Capabilities = config
       ? {
           signup: config.signup,
@@ -158,26 +154,22 @@ export async function serviceUpdateAdminSettings(
         }
       : DEFAULT_CAPABILITIES;
 
-    const currentLlm = (currentServices.llm ?? {}) as Record<string, string>;
-    const currentTts = (currentServices.tts ?? {}) as Record<string, string>;
-    const currentSmtp = (currentServices.smtp ?? {}) as Record<string, unknown>;
-
     const mergedServices: Record<string, unknown> = { ...currentServices };
     if (input.services?.llm) {
       mergedServices.llm = {
         ...input.services.llm,
-        apiKey: preserveSecret(input.services.llm.apiKey, currentLlm.apiKey),
+        apiKey: preserveSecret(input.services.llm.apiKey, currentServices.llm.apiKey),
       };
     }
     if (input.services?.tts) {
       mergedServices.tts = {
-        apiKey: preserveSecret(input.services.tts.apiKey, currentTts.apiKey),
+        apiKey: preserveSecret(input.services.tts.apiKey, currentServices.tts.apiKey),
       };
     }
     if (input.services?.smtp) {
       mergedServices.smtp = {
         ...input.services.smtp,
-        pass: preserveSecret(input.services.smtp.pass, currentSmtp.pass as string | undefined),
+        pass: preserveSecret(input.services.smtp.pass, currentServices.smtp.pass),
       };
     }
     if (input.services?.rateLimit) {

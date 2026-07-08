@@ -5,6 +5,8 @@ import { headers } from "next/headers";
 import z from "zod";
 import { createLogger } from "@/lib/logger";
 import { llmSchema, ttsSchema, smtpSchema } from "@/lib/services-schema";
+import { requireAdmin } from "@/lib/action-guards";
+import { AUTH } from "@/config/app";
 import {
   createAdminSession,
   verifyAdminSession,
@@ -35,8 +37,8 @@ function safeCompare(a: string, b: string): boolean {
 
 // --- H2: in-memory login rate limiter (per IP, max 5 attempts / 15 min) ---
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000;
+const MAX_ATTEMPTS = AUTH.LOGIN_MAX_FAILS;
+const WINDOW_MS = AUTH.LOGIN_WINDOW_MS;
 
 function checkRateLimit(key: string): boolean {
   const now = Date.now();
@@ -137,10 +139,8 @@ export async function actionCheckAdminAuth() {
 }
 
 export async function actionGetAdminSettings() {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   const result = await serviceGetAdminSettings();
   if (result.success) {
@@ -174,10 +174,8 @@ const settingsSchema = z.object({
 });
 
 export async function actionUpdateAdminSettings(input: unknown) {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   const result = settingsSchema.safeParse(input);
   if (!result.success) {
@@ -210,10 +208,8 @@ const createUserSchema = z.object({
 });
 
 export async function actionCreateUser(input: unknown) {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   const result = createUserSchema.safeParse(input);
   if (!result.success) {
@@ -236,10 +232,8 @@ export async function actionCreateUser(input: unknown) {
 }
 
 export async function actionDeleteUser(userId: string) {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   if (!userId || typeof userId !== "string") {
     return { success: false as const, message: "Invalid user id" };
@@ -258,10 +252,8 @@ export async function actionDeleteUser(userId: string) {
 }
 
 export async function actionSetUserEmailVerified(userId: string, verified: boolean) {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   if (!userId || typeof userId !== "string") {
     return { success: false as const, message: "Invalid user id" };
@@ -292,10 +284,8 @@ const updateUserSchema = z.object({
 });
 
 export async function actionUpdateUser(input: unknown) {
-  const isAuth = await verifyAdminSession();
-  if (!isAuth) {
-    return { success: false as const, message: "Unauthorized" };
-  }
+  const auth = await requireAdmin();
+  if (auth !== true) return auth;
 
   const result = updateUserSchema.safeParse(input);
   if (!result.success) {
