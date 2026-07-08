@@ -2,6 +2,7 @@
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { Visibility } from "../../../generated/prisma/enums";
@@ -48,7 +49,7 @@ export async function actionCreateCourse(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validatedInput = validateActionInputCreateCourse(input);
@@ -76,7 +77,7 @@ export async function actionCreateCourse(
       return { success: false, message: e.message };
     }
     log.error("Failed to create course", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -115,7 +116,7 @@ export async function actionUpdateCourse(
       return { success: false, message: e.message };
     }
     log.error("Failed to update course", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -147,7 +148,7 @@ export async function actionDeleteCourse(
       return { success: false, message: e.message };
     }
     log.error("Failed to delete course", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -179,7 +180,7 @@ export async function actionGetCourseById(
     };
   } catch (e) {
     log.error("Failed to get course", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -187,7 +188,7 @@ export async function actionGetMyCourses(): Promise<ActionOutputGetMyCourses> {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const result = await serviceGetCoursesByUserId({ userId });
@@ -209,7 +210,7 @@ export async function actionGetMyCourses(): Promise<ActionOutputGetMyCourses> {
       return { success: false, message: e.message };
     }
     log.error("Failed to get my courses", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -238,7 +239,7 @@ export async function actionGetPublicCourses(
       return { success: false, message: e.message };
     }
     log.error("Failed to get public courses", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -267,6 +268,6 @@ export async function actionSearchPublicCourses(
       return { success: false, message: e.message };
     }
     log.error("Failed to search public courses", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }

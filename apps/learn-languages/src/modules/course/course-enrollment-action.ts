@@ -2,6 +2,7 @@
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { prisma } from "@/lib/db";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -29,7 +30,7 @@ export async function actionEnrollCourse(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validatedInput = validateActionInputEnrollCourse(input);
@@ -63,7 +64,7 @@ export async function actionEnrollCourse(
       return { success: false, message: e.message };
     }
     log.error("Failed to enroll", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -73,7 +74,7 @@ export async function actionUnenrollCourse(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validatedInput = validateActionInputUnenrollCourse(input);
@@ -104,7 +105,7 @@ export async function actionUnenrollCourse(
       return { success: false, message: e.message };
     }
     log.error("Failed to unenroll", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -112,7 +113,7 @@ export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolle
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const result = await serviceGetEnrolledCourses({ userId });
@@ -131,7 +132,7 @@ export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolle
     };
   } catch (e) {
     log.error("Failed to get enrolled courses", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -147,6 +148,6 @@ export async function actionCheckEnrollment(
     return serviceCheckEnrollment({ userId, courseId });
   } catch (e) {
     log.error("Failed to check enrollment", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }

@@ -1,6 +1,7 @@
 "use server";
 
 import { ValidateError } from "@/lib/errors";
+import { UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { prisma } from "@/lib/db";
 import { Visibility } from "../../../generated/prisma/enums";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
@@ -67,7 +68,7 @@ export async function actionCreateChapter(
       return { success: false, message: e.message };
     }
     log.error("Failed to create chapter", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -92,7 +93,7 @@ export async function actionUpdateChapter(
       return { success: false, message: e.message };
     }
     log.error("Failed to update chapter", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -113,7 +114,7 @@ export async function actionDeleteChapter(
       return { success: false, message: e.message };
     }
     log.error("Failed to delete chapter", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -144,7 +145,7 @@ export async function actionGetChaptersByCourseId(
     return { success: true, message: result.message, data: result.data };
   } catch (e) {
     log.error("Failed to get chapters", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -171,7 +172,7 @@ export async function actionCreateChapterItem(
       return { success: false, message: e.message };
     }
     log.error("Failed to create chapter item", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -197,7 +198,7 @@ export async function actionUpdateChapterItem(
       return { success: false, message: e.message };
     }
     log.error("Failed to update chapter item", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -218,7 +219,7 @@ export async function actionDeleteChapterItem(
       return { success: false, message: e.message };
     }
     log.error("Failed to delete chapter item", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -251,7 +252,7 @@ export async function actionGetChapterItems(
     return { success: true, message: result.message, data: result.data };
   } catch (e) {
     log.error("Failed to get chapter items", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -275,6 +276,6 @@ export async function actionGetChapterItemById(itemId: number) {
     return { success: true, message: "OK", data: item };
   } catch (e) {
     log.error("Failed to get chapter item", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }

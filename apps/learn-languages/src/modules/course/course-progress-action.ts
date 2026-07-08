@@ -3,12 +3,13 @@
 import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 
 const log = createLogger("course-progress-action");
 
 export async function actionMarkLessonViewed(itemId: number) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   await prisma.lessonProgress.upsert({
     where: { userId_chapterItemId: { userId, chapterItemId: itemId } },
@@ -22,7 +23,7 @@ export async function actionMarkLessonViewed(itemId: number) {
 
 export async function actionMarkLessonCompleted(itemId: number) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   await prisma.lessonProgress.upsert({
     where: { userId_chapterItemId: { userId, chapterItemId: itemId } },
@@ -36,7 +37,7 @@ export async function actionMarkLessonCompleted(itemId: number) {
 
 export async function actionGetCourseProgress(courseId: number) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   const items = await prisma.chapterItem.findMany({
     where: { chapter: { courseId } },
@@ -68,7 +69,7 @@ export async function actionGetCourseProgress(courseId: number) {
 
 export async function actionGetStreak() {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   const user = await prisma.user.findUnique({
     where: { id: userId },

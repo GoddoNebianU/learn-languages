@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { validateActionInputAddComment, validateActionInputSubmitRating } from "./course-action-dto";
 
 const log = createLogger("course-community-action");
@@ -23,7 +24,7 @@ export async function actionGetCourseComments(courseId: number, chapterItemId?: 
 
 export async function actionAddComment(input: { courseId: number; content: string; chapterItemId?: number }) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   try {
     const validatedInput = validateActionInputAddComment(input);
@@ -47,7 +48,7 @@ export async function actionAddComment(input: { courseId: number; content: strin
 
 export async function actionDeleteComment(commentId: string) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   const comment = await prisma.courseComment.findUnique({ where: { id: commentId }, select: { userId: true } });
   if (!comment || comment.userId !== userId) {
@@ -83,7 +84,7 @@ export async function actionGetCourseRating(courseId: number) {
 
 export async function actionSubmitRating(input: { courseId: number; rating: number; review?: string }) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   try {
     const validatedInput = validateActionInputSubmitRating(input);
