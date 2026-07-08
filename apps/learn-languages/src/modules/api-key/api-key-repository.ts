@@ -1,5 +1,8 @@
 import { prisma } from "@/lib/db";
+import { createLogger } from "@/lib/logger";
 import type { RepoInputCreateApiKey, RepoOutputApiKey } from "./api-key-repository-dto";
+
+const log = createLogger("api-key-repository");
 
 export async function repoCreateApiKey(input: RepoInputCreateApiKey): Promise<RepoOutputApiKey> {
   return prisma.apiKey.create({
@@ -34,8 +37,14 @@ export async function repoRevokeApiKey(id: string, userId: string): Promise<void
 }
 
 export async function repoTouchApiKey(id: string): Promise<void> {
-  await prisma.apiKey.update({
-    where: { id },
-    data: { lastUsedAt: new Date() },
-  }).catch(() => {});
+  await prisma.apiKey
+    .update({
+      where: { id },
+      data: { lastUsedAt: new Date() },
+    })
+    .catch((error) => {
+      log.warn("Failed to touch API key", {
+        error: error instanceof Error ? error.message : String(error),
+      });
+    });
 }

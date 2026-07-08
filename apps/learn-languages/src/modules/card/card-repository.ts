@@ -76,17 +76,18 @@ export async function repoUpdateCard(input: RepoInputUpdateCard): Promise<void> 
         orderBy: { createdAt: "asc" },
         select: { id: true },
       });
-      for (let i = 0; i < input.meanings.length; i++) {
-        const examples = input.meanings[i].examples ?? [];
-        if (examples.length > 0 && createdMeanings[i]) {
-          await tx.cardExample.createMany({
-            data: examples.map((e) => ({
-              meaningId: createdMeanings[i].id,
-              example: e.example,
-              translation: e.translation ?? null,
-            })),
-          });
-        }
+      const meanings = input.meanings;
+      const allExamples = createdMeanings
+        .slice(0, meanings.length)
+        .flatMap((meaning, i) =>
+          (meanings[i].examples ?? []).map((e) => ({
+            meaningId: meaning.id,
+            example: e.example,
+            translation: e.translation ?? null,
+          }))
+        );
+      if (allExamples.length > 0) {
+        await tx.cardExample.createMany({ data: allExamples });
       }
     }
     if (input.hidden !== undefined) {

@@ -3,9 +3,10 @@
 import { createLogger } from "@/lib/logger";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
-import { Visibility } from "../../../generated/prisma/enums";
+import { mapVisibility, mapVisibilityToService } from "@/modules/course/course-action-helpers";
 import {
   ActionInputCreateDeck,
   ActionInputUpdateDeck,
@@ -50,14 +51,6 @@ import {
 
 const log = createLogger("deck-action");
 
-function mapVisibility(v: string): "PRIVATE" | "PUBLIC" {
-  return v as "PRIVATE" | "PUBLIC";
-}
-
-function mapVisibilityToService(v: string | undefined): Visibility | undefined {
-  return v as Visibility | undefined;
-}
-
 async function checkDeckOwnership(deckId: number): Promise<boolean> {
   const userId = await getCurrentUserId();
   if (!userId) return false;
@@ -70,7 +63,7 @@ export async function actionCreateDeck(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validatedInput = validateActionInputCreateDeck(input);
@@ -96,7 +89,7 @@ export async function actionCreateDeck(
       return { success: false, message: e.message };
     }
     log.error("Failed to create deck", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -133,7 +126,7 @@ export async function actionUpdateDeck(
       return { success: false, message: e.message };
     }
     log.error("Failed to update deck", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -165,7 +158,7 @@ export async function actionDeleteDeck(
       return { success: false, message: e.message };
     }
     log.error("Failed to delete deck", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -197,7 +190,7 @@ export async function actionGetDeckById(
     };
   } catch (e) {
     log.error("Failed to get deck", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -234,21 +227,21 @@ export async function actionGetDecksByUserId(
       return { success: false, message: e.message };
     }
     log.error("Failed to get decks", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
 export async function actionGetMyDecks(): Promise<ActionOutputGetDecksByUserId> {
   try {
     const userId = await getCurrentUserId();
-    if (!userId) return { success: false, message: "未授权" };
+    if (!userId) return UNAUTHORIZED_RESULT;
     return actionGetDecksByUserId({ userId });
   } catch (e) {
     if (e instanceof ValidateError) {
       return { success: false, message: e.message };
     }
     log.error("Failed to get my decks", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -277,7 +270,7 @@ export async function actionGetPublicDecks(
       return { success: false, message: e.message };
     }
     log.error("Failed to get public decks", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -306,7 +299,7 @@ export async function actionGetPublicDeckById(
       return { success: false, message: e.message };
     }
     log.error("Failed to get public deck", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -335,7 +328,7 @@ export async function actionSearchPublicDecks(
       return { success: false, message: e.message };
     }
     log.error("Failed to search public decks", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -345,7 +338,7 @@ export async function actionReorderDecks(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputReorderDecks(input);
     const result = await serviceGetDecksByUserId({ userId });

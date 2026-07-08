@@ -5,6 +5,7 @@ import { repoGetCardHash } from "./card-repository";
 import { repoIsDeckPublic } from "@/modules/deck/deck-repository";
 import { createLogger } from "@/lib/logger";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -73,7 +74,7 @@ export async function actionCreateCard(input: unknown) {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputCreateCard(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
@@ -209,7 +210,7 @@ export async function actionGetRandomCard(input: unknown) {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputGetRandomCard(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
@@ -238,7 +239,7 @@ export async function actionCheckCardExistsByWord(input: unknown) {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputCheckCardExistsByWord(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
@@ -267,7 +268,7 @@ export async function actionGetCardByWord(input: unknown): Promise<ActionOutputG
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputCheckCardExistsByWord(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
@@ -324,7 +325,7 @@ export async function actionReorderCards(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
     const validated = validateActionInputReorderCards(input);
     const isOwner = await checkDeckOwnership(validated.deckId);

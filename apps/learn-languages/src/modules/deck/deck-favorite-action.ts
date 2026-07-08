@@ -3,8 +3,10 @@
 import { createLogger } from "@/lib/logger";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { mapVisibility } from "@/modules/course/course-action-helpers";
 import {
   ActionInputToggleDeckFavorite,
   ActionInputCheckDeckFavorite,
@@ -26,17 +28,13 @@ import {
 
 const log = createLogger("deck-action");
 
-function mapVisibility(v: string): "PRIVATE" | "PUBLIC" {
-  return v as "PRIVATE" | "PUBLIC";
-}
-
 export async function actionToggleDeckFavorite(
   input: ActionInputToggleDeckFavorite
 ): Promise<ActionOutputToggleDeckFavorite> {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validatedInput = validateActionInputToggleDeckFavorite(input);
@@ -60,7 +58,7 @@ export async function actionToggleDeckFavorite(
       return { success: false, message: e.message };
     }
     log.error("Failed to toggle deck favorite", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -89,7 +87,7 @@ export async function actionCheckDeckFavorite(
       return { success: false, message: e.message };
     }
     log.error("Failed to check deck favorite", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -118,7 +116,7 @@ export async function actionCheckDeckFavorites(
       return { success: false, message: e.message };
     }
     log.error("Failed to check deck favorites batch", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
 
@@ -126,7 +124,7 @@ export async function actionGetUserFavoriteDecks(): Promise<ActionOutputGetUserF
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const result = await serviceGetUserFavoriteDecks(userId);
@@ -145,6 +143,6 @@ export async function actionGetUserFavoriteDecks(): Promise<ActionOutputGetUserF
     };
   } catch (e) {
     log.error("Failed to get user favorite decks", { error: e });
-    return { success: false, message: "Unknown error occurred" };
+    return UNKNOWN_ERROR_RESULT;
   }
 }
