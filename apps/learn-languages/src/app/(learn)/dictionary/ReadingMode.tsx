@@ -57,170 +57,160 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
     }
   }, [readingSearchResult]);
 
+  function resetInputState() {
+    prevLengthRef.current = 0;
+    setInputValue("");
+  }
+
+  async function lookupExistingCard(deckId: number, word: string) {
+    const result = await actionGetCardByWord({ deckId, word });
+    if (!result.success || !result.data) return null;
+    const card = result.data;
+    const cachedResult: TSharedItem = {
+      standardForm: card.word,
+      entries: card.meanings.map((m) => ({
+        ipa: card.ipa ?? undefined,
+        definition: m.definition,
+        partOfSpeech: m.partOfSpeech ?? undefined,
+        example: m.examples[0]?.example ?? "",
+      })),
+    };
+    return { card, cachedResult };
+  }
+
+  function buildCardPayload(data: TSharedItem) {
+    const hasIpa = data.entries.some((e) => e.ipa);
+    const hasSpaces = data.standardForm.includes(" ");
+    let cardType: CardType = "WORD";
+    if (!hasIpa) {
+      cardType = "SENTENCE";
+    } else if (hasSpaces) {
+      cardType = "PHRASE";
+    }
+    const ipa = data.entries.find((e) => e.ipa)?.ipa || null;
+    const meanings = data.entries.map((e) => ({
+      partOfSpeech: e.partOfSpeech || null,
+      definition: e.definition,
+      examples: e.example ? [{ example: e.example }] : [],
+    }));
+    return { cardType, ipa, meanings };
+  }
+
+  function getStatusDisplay(state: ProcessingState): { icon: React.ReactNode; text: string } {
+    switch (state) {
+      case "looking-up":
+        return { icon: <Spinner size={20} className="text-primary-500" />, text: t("lookingUp") };
+      case "saving":
+        return { icon: <Spinner size={20} className="text-primary-500" />, text: t("saving") };
+      case "done":
+        return {
+          icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
+          text: lastResult ? t("savedStatus", { word: lastResult.word, deckName: lastResult.deckName }) : "",
+        };
+      case "error":
+        return {
+          icon: <AlertCircle className="h-5 w-5 text-red-500" />,
+          text: t("saveFailed"),
+        };
+      default:
+        return {
+          icon: <ClipboardPaste className="h-5 w-5 text-gray-400" />,
+          text: t("pasteHint"),
+        };
+    }
+  }
+
   const handleReadingChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     const prevLength = prevLengthRef.current;
     const newLength = newValue.length;
 
-    if (prevLength === 0 && newLength >= 2) {
-      prevLengthRef.current = newLength;
-      setInputValue(newValue);
-
-      if (!hasDeck) {
-        toast.error(t("selectDeckFirst"));
-        prevLengthRef.current = 0;
-        setInputValue("");
-        return;
-      }
-
-      setProcessingState("looking-up");
-      setLastResult(null);
-      setReadingSearchResult(null);
-      setCurrentCardId(null);
-
-      try {
-        const existingCard = await actionGetCardByWord({
-          deckId: selectedDeckId!,
-          word: newValue.trim(),
-        });
-
-        if (existingCard.success && existingCard.data) {
-          const card = existingCard.data;
-          const cachedResult: TSharedItem = {
-            standardForm: card.word,
-            entries: card.meanings.map((m) => ({
-              ipa: card.ipa ?? undefined,
-              definition: m.definition,
-              partOfSpeech: m.partOfSpeech ?? undefined,
-              example: m.examples[0]?.example ?? "",
-            })),
-          };
-          setReadingSearchResult(cachedResult);
-          setCurrentCardId(card.id);
-          toast.info(t("wordAlreadyExists", { word: card.word }));
-          setProcessingState("done");
-          prevLengthRef.current = 0;
-          setInputValue("");
-          return;
-        }
-
-        const lookupResult = await actionLookUpDictionary({
-          text: newValue.trim(),
-          queryLang: getNativeName(queryLang),
-          definitionLang: getNativeName(definitionLang),
-          deckId: selectedDeckId!,
-        });
-
-        if (!lookupResult.success || !lookupResult.data) {
-          handleResultMessage(lookupResult.message, t("lookupFailed"));
-          setProcessingState("error");
-          prevLengthRef.current = 0;
-          setInputValue("");
-          return;
-        }
-
-        const lookupData = lookupResult.data;
-        setReadingSearchResult(lookupData);
-
-        if (lookupData.alreadyExists) {
-          const existingByForm = await actionGetCardByWord({
-            deckId: selectedDeckId!,
-            word: lookupData.standardForm,
-          });
-          if (existingByForm.success && existingByForm.data) {
-            setCurrentCardId(existingByForm.data.id);
-          }
-          toast.info(t("wordAlreadyExists", { word: lookupData.standardForm }));
-          setProcessingState("done");
-          prevLengthRef.current = 0;
-          setInputValue("");
-          return;
-        }
-
-        const word = lookupData.standardForm;
-
-        setProcessingState("saving");
-        const hasIpa = lookupData.entries.some((e) => e.ipa);
-        const hasSpaces = lookupData.standardForm.includes(" ");
-        let cardType: CardType = "WORD";
-        if (!hasIpa) {
-          cardType = "SENTENCE";
-        } else if (hasSpaces) {
-          cardType = "PHRASE";
-        }
-
-        const ipa = lookupData.entries.find((e) => e.ipa)?.ipa || null;
-        const meanings = lookupData.entries.map((e) => ({
-          partOfSpeech: e.partOfSpeech || null,
-          definition: e.definition,
-          examples: e.example ? [{ example: e.example }] : [],
-        }));
-
-        const cardResult = await actionCreateCard({
-          deckId: selectedDeckId!,
-          word,
-          ipa,
-          queryLang: getNativeName(queryLang),
-          cardType,
-          meanings,
-        });
-
-        if (!cardResult.success) {
-          toast.error(cardResult.message || t("saveFailed"));
-          setProcessingState("error");
-          prevLengthRef.current = 0;
-          setInputValue("");
-          return;
-        }
-
-        setCurrentCardId(cardResult.cardId ?? null);
-
-        const deckName = decks.find((d) => d.id === selectedDeckId)?.name || "";
-        setLastResult({ word, deckName });
-        setProcessingState("done");
-        toast.success(t("savedStatus", { word, deckName }));
-      } catch {
-        toast.error(t("unexpectedError"));
-        setProcessingState("error");
-      } finally {
-        prevLengthRef.current = 0;
-        setInputValue("");
-      }
-    } else {
-      setInputValue("");
-      prevLengthRef.current = 0;
+    if (prevLength !== 0 || newLength < 2) {
+      resetInputState();
       if (newLength > 0) {
         toast.error(t("pasteOnly"));
       }
+      return;
     }
-  };
 
-  const getStatusIcon = () => {
-    switch (processingState) {
-      case "looking-up":
-      case "saving":
-        return <Spinner size={20} className="text-primary-500" />;
-      case "done":
-        return <CheckCircle2 className="h-5 w-5 text-green-500" />;
-      case "error":
-        return <AlertCircle className="h-5 w-5 text-red-500" />;
-      default:
-        return <ClipboardPaste className="h-5 w-5 text-gray-400" />;
+    prevLengthRef.current = newLength;
+    setInputValue(newValue);
+
+    if (!hasDeck) {
+      toast.error(t("selectDeckFirst"));
+      resetInputState();
+      return;
     }
-  };
 
-  const getStatusText = () => {
-    switch (processingState) {
-      case "looking-up":
-        return t("lookingUp");
-      case "saving":
-        return t("saving");
-      case "done":
-        return lastResult ? t("savedStatus", { word: lastResult.word, deckName: lastResult.deckName }) : "";
-      case "error":
-        return t("saveFailed");
-      default:
-        return t("pasteHint");
+    setProcessingState("looking-up");
+    setLastResult(null);
+    setReadingSearchResult(null);
+    setCurrentCardId(null);
+
+    try {
+      const existing = await lookupExistingCard(selectedDeckId!, newValue.trim());
+      if (existing) {
+        setReadingSearchResult(existing.cachedResult);
+        setCurrentCardId(existing.card.id);
+        toast.info(t("wordAlreadyExists", { word: existing.card.word }));
+        setProcessingState("done");
+        return;
+      }
+
+      const lookupResult = await actionLookUpDictionary({
+        text: newValue.trim(),
+        queryLang: getNativeName(queryLang),
+        definitionLang: getNativeName(definitionLang),
+        deckId: selectedDeckId!,
+      });
+
+      if (!lookupResult.success || !lookupResult.data) {
+        handleResultMessage(lookupResult.message, t("lookupFailed"));
+        setProcessingState("error");
+        return;
+      }
+
+      const lookupData = lookupResult.data;
+      setReadingSearchResult(lookupData);
+
+      if (lookupData.alreadyExists) {
+        const existingByForm = await lookupExistingCard(selectedDeckId!, lookupData.standardForm);
+        if (existingByForm) {
+          setCurrentCardId(existingByForm.card.id);
+        }
+        toast.info(t("wordAlreadyExists", { word: lookupData.standardForm }));
+        setProcessingState("done");
+        return;
+      }
+
+      setProcessingState("saving");
+      const { cardType, ipa, meanings } = buildCardPayload(lookupData);
+
+      const cardResult = await actionCreateCard({
+        deckId: selectedDeckId!,
+        word: lookupData.standardForm,
+        ipa,
+        queryLang: getNativeName(queryLang),
+        cardType,
+        meanings,
+      });
+
+      if (!cardResult.success) {
+        toast.error(cardResult.message || t("saveFailed"));
+        setProcessingState("error");
+        return;
+      }
+
+      setCurrentCardId(cardResult.cardId ?? null);
+      const deckName = decks.find((d) => d.id === selectedDeckId)?.name || "";
+      setLastResult({ word: lookupData.standardForm, deckName });
+      setProcessingState("done");
+      toast.success(t("savedStatus", { word: lookupData.standardForm, deckName }));
+    } catch {
+      toast.error(t("unexpectedError"));
+      setProcessingState("error");
+    } finally {
+      resetInputState();
     }
   };
 
@@ -242,18 +232,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       }
 
       const newResult = result.data;
-      const hasIpa = newResult.entries.some((e) => e.ipa);
-      const hasSpaces = newResult.standardForm.includes(" ");
-      let cardType: CardType = "WORD";
-      if (!hasIpa) cardType = "SENTENCE";
-      else if (hasSpaces) cardType = "PHRASE";
-
-      const ipa = newResult.entries.find((e) => e.ipa)?.ipa || null;
-      const meanings = newResult.entries.map((e) => ({
-        partOfSpeech: e.partOfSpeech || null,
-        definition: e.definition,
-        examples: e.example ? [{ example: e.example }] : [],
-      }));
+      const { ipa, meanings } = buildCardPayload(newResult);
 
       const updateResult = await actionUpdateCard({
         cardId: currentCardId,
@@ -295,6 +274,8 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
     setShowDeleteConfirm(false);
   };
 
+  const statusDisplay = getStatusDisplay(processingState);
+
   return (
     <>
       <div className="mb-4">
@@ -325,14 +306,14 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
           placeholder={hasDeck ? t("pastePlaceholder") : t("selectDeckFirst")}
           className="w-full text-lg"
           disabled={!hasDeck || isProcessing}
-          rightIcon={getStatusIcon()}
+          rightIcon={statusDisplay.icon}
           containerClassName="w-full"
         />
       </div>
 
       <div className="mb-6 flex items-start justify-center gap-2 text-sm text-gray-600">
         {isProcessing && <Skeleton variant="text" className="h-4 w-32" />}
-        {!isProcessing && !readingSearchResult && <span>{getStatusText()}</span>}
+        {!isProcessing && !readingSearchResult && <span>{statusDisplay.text}</span>}
       </div>
 
       {readingSearchResult ? (
