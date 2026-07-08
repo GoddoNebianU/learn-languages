@@ -10,7 +10,7 @@
 1. pnpm lint              # 代码质量
 2. pnpm lint:auth         # 认证检查
 3. pnpm lint:ai-gateway   # AI 网关检查
-4. pnpm lint:i18n         # i18n 死键检查
+4. pnpm lint:i18n         # i18n 死键 + 翻译完整性检查
 5. pnpm lint:max-lines    # 文件行数检查
 6. git commit             # 提交改动
 7. pnpm build             # 构建验证
@@ -24,9 +24,10 @@
 - **所有 server action 必须有认证检查**（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
 - **所有 API 路由必须校验 ownership**（GET 也不例外），请求体用 Zod 校验
 - **schema 不允许裸 FK**，必须用 Prisma relation + `onDelete` 规则
-- **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）
+- **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）。超限时**优先拆分**为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
 - **schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库**
 - **AI 相关代码统一在 `src/lib/ai/`**（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
+- **新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译**（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，**不走 baseline**（缺失翻译永远是 bug）
 
 ## 反模式（禁止）
 
@@ -113,4 +114,4 @@ DATABASE_URL=prod_db_url pnpm prisma db push
 
 ## 技术栈
 
-Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7 · better-auth · next-intl (9 语言) · ESLint ^9
+Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7 · better-auth · next-intl (4 语言: en-US/zh-CN/ug-CN/eo) · ESLint ^9
