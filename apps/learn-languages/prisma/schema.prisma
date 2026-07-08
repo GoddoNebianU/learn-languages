@@ -319,6 +319,7 @@ model ChapterItem {
   chapter    Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
   deck       Deck?    @relation("ChapterItemDeck", fields: [deckId], references: [id], onDelete: SetNull)
   progress   LessonProgress[]
+  comments   CourseComment[]
 
   @@index([chapterId])
   @@index([deckId])
@@ -349,8 +350,9 @@ model CourseComment {
   chapterItemId Int?
   content       String   @db.Text
   createdAt     DateTime @default(now())
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  chapterItem   ChapterItem? @relation(fields: [chapterItemId], references: [id], onDelete: SetNull)
 
   @@index([courseId, chapterItemId])
   @@map("course_comments")
