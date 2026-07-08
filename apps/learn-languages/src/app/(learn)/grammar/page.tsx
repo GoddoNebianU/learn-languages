@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/design-system/card";
 import { VStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
+import { IconButton } from "@/design-system/icon-button";
+import { ChevronLeft } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 interface Section {
@@ -28,6 +30,20 @@ interface GrammarFileData {
 interface LoadedSection extends GrammarFileData {
   fileId: string;
 }
+
+type GrammarLanguage = "uyghur" | "english" | "japanese" | "esperanto";
+
+const grammarOptions: {
+  value: GrammarLanguage;
+  label: string;
+  color: string;
+  available: boolean;
+}[] = [
+  { value: "uyghur", label: "ئۇيغۇر", color: "#3c988d", available: true },
+  { value: "english", label: "ABC", color: "#578aad", available: false },
+  { value: "japanese", label: "あいうえお", color: "#a56068", available: false },
+  { value: "esperanto", label: "ABCĜĤ", color: "#dd7486", available: false },
+];
 
 function TocItem({
   fileId,
@@ -56,16 +72,13 @@ function TocItem({
           const el = document.getElementById(sectionId);
           if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "start" });
-            // Offset for fixed header
             window.scrollBy(0, -80);
           }
         }}
         className={cn(
           "block rounded px-2 py-1 text-sm transition-colors hover:bg-primary-50 hover:text-primary-700",
           indent ? "pl-6" : "font-semibold",
-          isActive
-            ? "bg-primary-100 text-primary-700"
-            : "text-gray-600"
+          isActive ? "bg-primary-100 text-primary-700" : "text-gray-600"
         )}
         title={fileTitle}
       >
@@ -79,16 +92,21 @@ export default function GrammarPage() {
   const t = useTranslations("grammar");
   const locale = useLocale();
   const localePrefix = locale === "zh-CN" ? "/zh" : "";
+  const [chosenLanguage, setChosenLanguage] = useState<GrammarLanguage | null>(null);
   const [loadedSections, setLoadedSections] = useState<LoadedSection[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string>("");
   const [tocOpen, setTocOpen] = useState(true);
 
   useEffect(() => {
+    if (!chosenLanguage) return;
     let cancelled = false;
 
     async function loadAll() {
+      setLoading(true);
+      setError(null);
+      setLoadedSections([]);
       try {
         const indexRes = await fetch(`/grammar${localePrefix}/index.json`);
         if (!indexRes.ok) throw new Error("Failed to load grammar index");
@@ -115,33 +133,26 @@ export default function GrammarPage() {
     }
 
     loadAll();
-    return () => { cancelled = true; };
-  }, [localePrefix]);
+    return () => {
+      cancelled = true;
+    };
+  }, [chosenLanguage, localePrefix]);
 
-  // Track active section on scroll
   useEffect(() => {
     if (loadedSections.length === 0) return;
-
-    const sectionIds = loadedSections
-      .flatMap((file) => file.sections)
-      .map((s) => s.id);
-
+    const sectionIds = loadedSections.flatMap((file) => file.sections).map((s) => s.id);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveId(entry.target.id);
         }
       },
       { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
     );
-
     for (const id of sectionIds) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
-
     return () => observer.disconnect();
   }, [loadedSections]);
 
@@ -153,9 +164,59 @@ export default function GrammarPage() {
     }
   }, []);
 
+  const handleBack = useCallback(() => {
+    setChosenLanguage(null);
+    setLoadedSections([]);
+    setLoading(false);
+    setError(null);
+  }, []);
+
+  // Language selection screen
+  if (!chosenLanguage) {
+    return (
+      <>
+        <PageHeader title={t("chooseLanguage")} subtitle={t("chooseLanguageHint")} />
+        <div className="grid grid-cols-2 gap-4">
+          {grammarOptions.map((option) => (
+            <button
+              key={option.value}
+              onClick={() => option.available && setChosenLanguage(option.value)}
+              disabled={!option.available}
+              className={cn(
+                "group rounded-lg border border-gray-200 bg-white p-4 text-center transition-all sm:border-2 sm:p-6",
+                option.available
+                  ? "cursor-pointer hover:border-primary-300 hover:shadow-md"
+                  : "cursor-not-allowed opacity-60"
+              )}
+            >
+              <span
+                className="mb-2 block text-3xl font-bold sm:text-4xl"
+                style={{ color: option.color }}
+              >
+                {option.label}
+              </span>
+              <span className="text-sm text-gray-600 sm:text-base">{t(option.value)}</span>
+              {!option.available && (
+                <span className="mt-2 inline-block rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-500">
+                  {t("comingSoon")}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </>
+    );
+  }
+
+  // Loading state
   if (loading) {
     return (
       <>
+        <div className="mb-4 flex justify-start">
+          <IconButton onClick={handleBack} aria-label={t("backToLanguages")}>
+            <ChevronLeft size={20} />
+          </IconButton>
+        </div>
         <PageHeader title={t("title")} subtitle={t("subtitle")} />
         <VStack gap={4}>
           <Skeleton className="h-8 w-64 rounded" />
@@ -167,9 +228,15 @@ export default function GrammarPage() {
     );
   }
 
+  // Error state
   if (error) {
     return (
       <>
+        <div className="mb-4 flex justify-start">
+          <IconButton onClick={handleBack} aria-label={t("backToLanguages")}>
+            <ChevronLeft size={20} />
+          </IconButton>
+        </div>
         <PageHeader title={t("title")} />
         <Card variant="bordered" padding="md">
           <p className="text-red-600">{t("loadError")}</p>
@@ -178,11 +245,16 @@ export default function GrammarPage() {
     );
   }
 
+  // Grammar content
   return (
     <>
+      <div className="mb-4 flex justify-start">
+        <IconButton onClick={handleBack} aria-label={t("backToLanguages")}>
+          <ChevronLeft size={20} />
+        </IconButton>
+      </div>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
-      {/* Table of Contents */}
       <Card variant="bordered" padding="md" className="mb-8">
         <button
           onClick={() => setTocOpen(!tocOpen)}
@@ -223,15 +295,14 @@ export default function GrammarPage() {
         )}
       </Card>
 
-      {/* Grammar Content */}
       <VStack gap={8}>
         {loadedSections.map((file) => (
           <Card key={file.fileId} variant="bordered" padding="lg" id={file.fileId}>
-            <h2 className="mb-6 text-2xl font-bold text-gray-800 border-b pb-3 border-gray-200">
+            <h2 className="mb-6 border-b pb-3 text-2xl font-bold text-gray-800 border-gray-200">
               {file.title}
             </h2>
             {file.sections.map((section) => (
-              <section key={section.id} id={section.id} className="mb-6 last:mb-0 scroll-mt-20">
+              <section key={section.id} id={section.id} className="mb-6 scroll-mt-20 last:mb-0">
                 <h3 className="mb-3 text-xl font-semibold text-gray-700">{section.title}</h3>
                 <div
                   className="prose prose-gray max-w-none text-gray-700 leading-relaxed

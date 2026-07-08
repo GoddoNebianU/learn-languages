@@ -143,7 +143,7 @@
     },
     "grammar": {
       "name": "Gramatiko",
-      "description": "Ampleksa gramatika referenco por la ujgura lingvo"
+      "description": "Ampleksaj gramatikaj referencoj por diversaj lingvoj"
     },
     "courses": {
       "name": "Kursoj",
@@ -945,9 +945,17 @@
     }
   },
   "grammar": {
-    "title": "Ujgura Gramatiko",
-    "subtitle": "Ampleksa referenco por la ujgura lingva gramatiko",
+    "title": "Gramatiko",
+    "subtitle": "Ampleksaj gramatikaj referencoj por diversaj lingvoj",
     "toc": "Enhavtabelo",
-    "loadError": "Malsukcesis ŝargi gramatikan enhavon. Bonvolu reprovi poste."
+    "loadError": "Malsukcesis ŝargi gramatikan enhavon. Bonvolu reprovi poste.",
+    "chooseLanguage": "Elektu Lingvon",
+    "chooseLanguageHint": "Elektu lingvon por vidi ĝian gramatikan referencon",
+    "comingSoon": "Baldaŭ",
+    "backToLanguages": "Reen al lingvoj",
+    "uyghur": "Ujgura",
+    "english": "Angla",
+    "japanese": "Japana",
+    "esperanto": "Esperanto"
   }
 }

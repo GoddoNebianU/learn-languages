@@ -144,7 +144,7 @@
     },
     "grammar": {
       "name": "Grammar",
-      "description": "Comprehensive grammar reference for Uyghur language"
+      "description": "Comprehensive grammar references for various languages"
     },
     "courses": {
       "name": "Courses",
@@ -948,9 +948,17 @@
     }
   },
   "grammar": {
-    "title": "Uyghur Grammar",
-    "subtitle": "A comprehensive reference for Uyghur language grammar",
+    "title": "Grammar",
+    "subtitle": "Comprehensive grammar references for various languages",
     "toc": "Table of Contents",
-    "loadError": "Failed to load grammar content. Please try again later."
+    "loadError": "Failed to load grammar content. Please try again later.",
+    "chooseLanguage": "Choose a Language",
+    "chooseLanguageHint": "Select a language to view its grammar reference",
+    "comingSoon": "Coming Soon",
+    "backToLanguages": "Back to Languages",
+    "uyghur": "Uyghur",
+    "english": "English",
+    "japanese": "Japanese",
+    "esperanto": "Esperanto"
   }
 }

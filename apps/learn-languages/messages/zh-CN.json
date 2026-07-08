@@ -144,7 +144,7 @@
     },
     "grammar": {
       "name": "语法",
-      "description": "维吾尔语语法全面参考"
+      "description": "多种语言的全面语法参考"
     },
     "courses": {
       "name": "课程",
@@ -948,9 +948,17 @@
     }
   },
   "grammar": {
-    "title": "维吾尔语语法",
-    "subtitle": "维吾尔语语法全面参考",
+    "title": "语法",
+    "subtitle": "多种语言的全面语法参考",
     "toc": "目录",
-    "loadError": "加载语法内容失败，请稍后重试。"
+    "loadError": "加载语法内容失败，请稍后重试。",
+    "chooseLanguage": "选择语言",
+    "chooseLanguageHint": "选择一种语言查看其语法参考",
+    "comingSoon": "敬请期待",
+    "backToLanguages": "返回语言选择",
+    "uyghur": "维吾尔语",
+    "english": "英语",
+    "japanese": "日语",
+    "esperanto": "世界语"
   }
 }
