@@ -11,6 +11,7 @@ const STATIC_ROUTES = [
   { path: "/alphabet", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/decks", priority: 0.9, changeFrequency: "daily" as const },
   { path: "/grammar", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/grammar/uyghur", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/reading", priority: 0.8, changeFrequency: "weekly" as const },
   { path: "/courses", priority: 0.9, changeFrequency: "daily" as const },
   { path: "/explore", priority: 0.8, changeFrequency: "daily" as const },
