@@ -62,7 +62,7 @@ const PublicDeckCard = ({ deck, currentUserId, favoriteState, onUpdateFavorite }
       variant="bordered"
       padding="md"
       clickable
-      className="group overflow-hidden compact:overflow-visible hover:border-primary-300 sm:border-2"
+      className="group overflow-visible hover:border-primary-300 sm:border-2"
       onClick={() => {
         router.push(`/explore/${deck.id}`);
       }}
@@ -84,11 +84,11 @@ const PublicDeckCard = ({ deck, currentUserId, favoriteState, onUpdateFavorite }
         </IconButton>
       </div>
 
-      <h3 className="mb-1 truncate compact:truncate-none compact:line-clamp-2 text-sm font-semibold text-gray-900 sm:mb-2 sm:text-base">
+      <h3 className="mb-1 line-clamp-2 text-sm font-semibold text-gray-900 sm:mb-2 sm:text-base">
         {deck.name}
       </h3>
 
-      <p className="mb-2 line-clamp-2 compact:line-clamp-4 text-xs text-gray-500 sm:mb-3 sm:text-sm">
+      <p className="mb-2 line-clamp-4 text-xs text-gray-500 sm:mb-3 sm:text-sm">
         {t("deckInfo", {
           userName: deck.userName ?? deck.userUsername ?? t("unknownUser"),
           cardCount: deck.cardCount ?? 0,
@@ -209,7 +209,7 @@ export function ExploreClient({ initialPublicDecks }: ExploreClientProps) {
           <p className="text-sm">{t("noDecks")}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 compact:grid-cols-2 compact:gap-2 compact:sm:grid-cols-3 compact:lg:grid-cols-4 compact:xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {sortedDecks.map((deck) => (
             <PublicDeckCard
               key={deck.id}
