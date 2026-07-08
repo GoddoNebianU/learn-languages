@@ -100,7 +100,7 @@ export default async function HomePage() {
           href="/grammar"
           name={t("grammar.name")}
           description={t("grammar.description")}
-          color="#7469b6"
+          color="#8a8a5c"
         ></LinkArea>
       </div>
     </>
