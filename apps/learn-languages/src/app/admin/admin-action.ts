@@ -156,7 +156,6 @@ const settingsSchema = z.object({
       userProfile: z.boolean(),
       social: z.boolean(),
       email: z.boolean(),
-      compact: z.boolean(),
     })
     .optional(),
   services: z

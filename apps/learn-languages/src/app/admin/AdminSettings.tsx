@@ -27,7 +27,7 @@ import { actionAdminLogout, actionUpdateAdminSettings } from "./admin-action";
 
 interface AdminSettingsProps {
   initialSettings: {
-    capabilities: { signup: boolean; userProfile: boolean; social: boolean; email: boolean; compact: boolean };
+    capabilities: { signup: boolean; userProfile: boolean; social: boolean; email: boolean };
     services: {
       llm: { apiKey: string; apiUrl: string; modelName: string };
       tts: {
@@ -130,7 +130,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
           userProfile: caps.userProfile,
           social: caps.social,
           email: caps.email,
-          compact: caps.compact,
         });
         router.refresh();
         toast.success(result.message);
@@ -170,7 +169,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
             <ToggleField label={t("userProfiles")} description={t("userProfilesDesc")} checked={caps.userProfile} onChange={(v) => setCaps((p) => ({ ...p, userProfile: v }))} />
             <ToggleField label={t("socialFeatures")} description={t("socialFeaturesDesc")} checked={caps.social} onChange={(v) => setCaps((p) => ({ ...p, social: v }))} />
             <ToggleField label={t("emailFeatures")} description={t("emailFeaturesDesc")} checked={caps.email} onChange={(v) => setCaps((p) => ({ ...p, email: v }))} />
-            <ToggleField label="Compact Mode" description="Enable compact learning interface" checked={caps.compact} onChange={(v) => setCaps((p) => ({ ...p, compact: v }))} />
           </div>
         </SectionCard>
 

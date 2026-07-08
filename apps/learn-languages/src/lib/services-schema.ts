@@ -48,7 +48,7 @@ export const servicesSchema = z.object({
 export type Services = z.infer<typeof servicesSchema>;
 
 // ─── Capabilities ────────────────────────────────────────
-export const CAPABILITY_KEYS = ["signup", "userProfile", "social", "email", "compact"] as const;
+export const CAPABILITY_KEYS = ["signup", "userProfile", "social", "email"] as const;
 export type CapabilityKey = (typeof CAPABILITY_KEYS)[number];
 
 export const DEFAULT_CAPABILITIES: Record<CapabilityKey, boolean> = {
@@ -56,7 +56,6 @@ export const DEFAULT_CAPABILITIES: Record<CapabilityKey, boolean> = {
   userProfile: true,
   social: true,
   email: true,
-  compact: true,
 };
 
 // ─── Services Defaults (canonical source - keep in sync with schema @default) ──

@@ -107,7 +107,6 @@ export async function serviceGetAdminSettings(): Promise<{
           userProfile: config.userProfile,
           social: config.social,
           email: config.email,
-          compact: config.compact,
         },
         services: {
           llm: {
@@ -150,7 +149,6 @@ export async function serviceUpdateAdminSettings(
           userProfile: config.userProfile,
           social: config.social,
           email: config.email,
-          compact: config.compact,
         }
       : DEFAULT_CAPABILITIES;
 

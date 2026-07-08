@@ -17,7 +17,6 @@ model SystemConfig {
   userProfile Boolean  @default(true)
   social      Boolean  @default(true)
   email       Boolean  @default(true)
-  compact     Boolean  @default(true)
   services    Json     @default("{}")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
