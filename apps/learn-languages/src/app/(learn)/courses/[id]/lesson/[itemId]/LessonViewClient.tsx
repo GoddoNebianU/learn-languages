@@ -116,7 +116,9 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
   );
 
   useEffect(() => {
-    actionMarkLessonViewed(lesson.id).catch(() => {});
+    actionMarkLessonViewed(lesson.id).catch((error) => {
+      console.warn("Failed to mark lesson as viewed", error);
+    });
   }, [lesson.id]);
 
   const handleMarkComplete = async () => {

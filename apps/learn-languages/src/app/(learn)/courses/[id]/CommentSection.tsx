@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Star, MessageSquare, Send, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { formatDate } from "@/lib/format-date";
 import { VStack, HStack } from "@/design-system/stack";
 import { Card } from "@/design-system/card";
 import { Badge } from "@/design-system/badge";
@@ -97,7 +98,7 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
                       {c.user.displayUsername || c.user.username || "Anonymous"}
                     </span>
                     <span className="text-xs text-gray-400">
-                      {new Date(c.createdAt).toLocaleDateString()}
+                      {formatDate(c.createdAt)}
                     </span>
                   </HStack>
                   <p className="text-sm text-gray-800">{c.content}</p>

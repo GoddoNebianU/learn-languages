@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { formatDate } from "@/lib/format-date";
 import { VStack, HStack } from "@/design-system/stack";
 import { Card } from "@/design-system/card";
 import { Button } from "@/design-system/button";
@@ -115,7 +116,7 @@ export function RatingSection({ courseId }: RatingSectionProps) {
                   <span className="text-xs font-medium text-gray-600">
                     {r.user.displayUsername || r.user.username || "Anonymous"}
                   </span>
-                  <span className="text-xs text-gray-400">{new Date(r.createdAt).toLocaleDateString()}</span>
+                  <span className="text-xs text-gray-400">{formatDate(r.createdAt)}</span>
                 </HStack>
                 <p className="text-sm text-gray-700">{r.review}</p>
               </VStack>

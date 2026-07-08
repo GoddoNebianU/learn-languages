@@ -144,9 +144,9 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
         return;
       }
 
-      const deckName = decks.find((d) => d.id === deckId)?.name || "Unknown";
+      const deckName = decks.find((d) => d.id === deckId)?.name ?? "";
       toast.success(t("savedToFolder", { folderName: deckName }));
-    } catch (error) {
+    } catch {
       toast.error(t("saveFailed"));
     } finally {
       setIsSaving(false);

@@ -6,6 +6,7 @@ import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Field } from "@/design-system/field";
 import { Spinner } from "@/design-system/spinner";
+import { formatDate } from "@/lib/format-date";
 import { Alert } from "@/design-system/alert";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -162,8 +163,8 @@ export function ApiKeysSection() {
                   <code className="text-xs text-gray-400">{key.keyPrefix}...</code>
                 </div>
                 <div className="text-xs text-gray-400">
-                  {t("created", { date: new Date(key.createdAt).toLocaleDateString() })}
-                  {key.lastUsedAt && ` · ${t("lastUsed", { date: new Date(key.lastUsedAt).toLocaleDateString() })}`}
+{t("created", { date: formatDate(key.createdAt) })}
+        {key.lastUsedAt && ` · ${t("lastUsed", { date: formatDate(key.lastUsedAt) })}`}
                 </div>
               </div>
               <Button

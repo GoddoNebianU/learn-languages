@@ -8,6 +8,7 @@ import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
 import { actionGetUserProfileByUsername } from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";
+import { formatDate } from "@/lib/format-date";
 import { notFound } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -109,7 +110,7 @@ export default async function UserPage({ params }: UserPageProps) {
             {user.bio && <p className="mt-2 mb-2 text-gray-700">{user.bio}</p>}
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
               <span className="text-gray-500">
-                {t("joined")}: {new Date(user.createdAt).toLocaleDateString(locale)}
+                {t("joined")}: {formatDate(user.createdAt, locale)}
               </span>
               {user.emailVerified && (
                 <span className="flex items-center text-green-600">
@@ -155,7 +156,7 @@ export default async function UserPage({ params }: UserPageProps) {
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("memberSince")}</dt>
             <dd className="mt-1 text-sm text-gray-900">
-              {new Date(user.createdAt).toLocaleDateString(locale)}
+              {formatDate(user.createdAt, locale)}
             </dd>
           </div>
         </dl>
@@ -185,7 +186,7 @@ export default async function UserPage({ params }: UserPageProps) {
                     </TD>
                     <TD className="whitespace-nowrap">{deck.cardCount ?? 0}</TD>
                     <TD className="whitespace-nowrap">
-                      {new Date(deck.createdAt).toLocaleDateString(locale)}
+                      {formatDate(deck.createdAt, locale)}
                     </TD>
                     <TD className="whitespace-nowrap text-right">
                       <Link href={`/decks/${deck.id}`}>

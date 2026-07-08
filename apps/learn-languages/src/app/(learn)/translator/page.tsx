@@ -9,6 +9,7 @@ import { Modal } from "@/design-system/modal";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
+import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { actionTranslateText } from "@/modules/translator/translator-action";
@@ -27,6 +28,7 @@ export default function TranslatorPage() {
   const t = useTranslations("translator");
 
   const taref = useRef<HTMLTextAreaElement>(null);
+  const [inputText, setInputText] = useState("");
   const [sourceLanguage, setSourceLanguage] = useState<string>("Auto");
   const [targetLanguage, setTargetLanguage] = useState<string>("Chinese");
   const [customSourceLanguage, setCustomSourceLanguage] = useState<string>("");
@@ -39,8 +41,8 @@ export default function TranslatorPage() {
     sourceLanguage: string;
     targetLanguage: string;
   } | null>(null);
-  const { speak } = useAudioPlayer();
-  const { handleResultMessage, showLoginToast } = useAuthToast();
+  const { speak, isLoading: isTtsLoading } = useAudioPlayer();
+  const { handleResultMessage, showLoginToast, handleError } = useAuthToast();
 
   const { data: session } = authClient.useSession();
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
@@ -58,15 +60,15 @@ export default function TranslatorPage() {
     });
   }, [isLoggedIn]);
 
-  const tts = async (text: string) => {
+  const tts = async (text: string, forceRefresh = false) => {
     if (!isLoggedIn) {
       showLoginToast();
       return;
     }
     try {
-      await speak(text);
-    } catch {
-      toast.error("Failed to generate audio");
+      await speak(text, forceRefresh);
+    } catch (error) {
+      handleError(error, t("audioFailed"));
     }
   };
 
@@ -75,7 +77,7 @@ export default function TranslatorPage() {
 
     setProcessing(true);
 
-    const sourceText = taref.current.value;
+    const sourceText = inputText;
     const effectiveSourceLanguage = customSourceLanguage.trim() || sourceLanguage;
     const effectiveTargetLanguage = customTargetLanguage.trim() || targetLanguage;
 
@@ -104,9 +106,8 @@ export default function TranslatorPage() {
       } else {
         handleResultMessage(result.message, t("translationFailed"));
       }
-    } catch (error) {
+    } catch {
       toast.error(t("translationFailed"));
-      console.error("翻译错误:", error);
     } finally {
       setProcessing(false);
     }
@@ -161,10 +162,10 @@ export default function TranslatorPage() {
         ],
       });
 
-      const deckName = decks.find((d) => d.id === deckId)?.name || "Unknown";
+      const deckName = decks.find((d) => d.id === deckId)?.name ?? "";
       toast.success(t("savedToDeck", { deckName }));
       setShowSaveModal(false);
-    } catch (error) {
+    } catch {
       toast.error(t("saveFailed"));
     } finally {
       setIsSaving(false);
@@ -181,6 +182,8 @@ export default function TranslatorPage() {
             <Textarea
               className="h-8/12 compact:h-auto compact:min-h-32 w-full resize-none"
               ref={taref}
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
               onKeyDown={(e) => {
                 if (e.ctrlKey && e.key === "Enter") translate();
               }}
@@ -193,18 +196,17 @@ export default function TranslatorPage() {
                 iconSrc={IMAGES.copy_all}
                 iconAlt="copy"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(taref.current?.value || "");
+                  await navigator.clipboard.writeText(inputText);
                 }}
               ></IconButton>
-              <IconButton
-                iconSrc={IMAGES.play_arrow}
-                iconAlt="play"
-                onClick={() => {
-                  const text = taref.current?.value;
-                  if (!text) return;
-                  tts(text);
-                }}
-              ></IconButton>
+              <SpeakButtons
+                text={inputText}
+                playOrReplay={(text) => tts(text, false)}
+                regenerate={(text) => tts(text, true)}
+                isLoading={isTtsLoading}
+                isLoggedIn={isLoggedIn}
+                onError={(error) => handleError(error, t("audioFailed"))}
+              />
             </div>
           </div>
           <div className="flex w-full items-center gap-1 overflow-hidden">
@@ -268,14 +270,16 @@ export default function TranslatorPage() {
                   await navigator.clipboard.writeText(translationResult?.translatedText || "");
                 }}
               ></IconButton>
-              <IconButton
-                iconSrc={IMAGES.play_arrow}
-                iconAlt="play"
-                onClick={() => {
-                  if (!translationResult) return;
-                  tts(translationResult.translatedText);
-                }}
-              ></IconButton>
+              {translationResult && (
+                <SpeakButtons
+                  text={translationResult.translatedText}
+                  playOrReplay={(text) => tts(text, false)}
+                  regenerate={(text) => tts(text, true)}
+                  isLoading={isTtsLoading}
+                  isLoggedIn={isLoggedIn}
+                  onError={(error) => handleError(error, t("audioFailed"))}
+                />
+              )}
             </div>
           </div>
           <div className="flex w-full items-center gap-1 overflow-hidden">
