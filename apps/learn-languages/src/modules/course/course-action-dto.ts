@@ -1,5 +1,7 @@
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
+import type { ActionResult } from "@/lib/action-result";
+import { visibilitySchema, positiveId, paginationSchema } from "@/lib/validation";
 import type { ChapterItemType, LessonContent } from "./course-repository-dto";
 import { lessonContentSchema } from "./course-content-schemas";
 
@@ -12,40 +14,37 @@ export const schemaActionInputCreateCourse = z.object({
   description: z.string().max(5000).optional(),
   language: z.string().max(50).optional(),
   learnerLanguage: z.string().max(50).optional(),
-  visibility: z.enum(["PRIVATE", "PUBLIC"]).optional(),
+  visibility: visibilitySchema.optional(),
   coverImage: z.string().url().max(1000).optional(),
 });
 export type ActionInputCreateCourse = z.infer<typeof schemaActionInputCreateCourse>;
 export const validateActionInputCreateCourse = generateValidator(schemaActionInputCreateCourse);
 
 export const schemaActionInputUpdateCourse = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
   title: z.string().min(1).max(200).optional(),
   description: z.string().max(5000).optional(),
   language: z.string().max(50).optional(),
   learnerLanguage: z.string().max(50).optional(),
-  visibility: z.enum(["PRIVATE", "PUBLIC"]).optional(),
+  visibility: visibilitySchema.optional(),
   coverImage: z.string().url().max(1000).nullable().optional(),
 });
 export type ActionInputUpdateCourse = z.infer<typeof schemaActionInputUpdateCourse>;
 export const validateActionInputUpdateCourse = generateValidator(schemaActionInputUpdateCourse);
 
 export const schemaActionInputDeleteCourse = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
 });
 export type ActionInputDeleteCourse = z.infer<typeof schemaActionInputDeleteCourse>;
 export const validateActionInputDeleteCourse = generateValidator(schemaActionInputDeleteCourse);
 
 export const schemaActionInputGetCourseById = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
 });
 export type ActionInputGetCourseById = z.infer<typeof schemaActionInputGetCourseById>;
 export const validateActionInputGetCourseById = generateValidator(schemaActionInputGetCourseById);
 
-export const schemaActionInputGetPublicCourses = z.object({
-  limit: z.number().int().positive().optional(),
-  offset: z.number().int().nonnegative().optional(),
-});
+export const schemaActionInputGetPublicCourses = paginationSchema;
 export type ActionInputGetPublicCourses = z.infer<typeof schemaActionInputGetPublicCourses>;
 export const validateActionInputGetPublicCourses = generateValidator(
   schemaActionInputGetPublicCourses
@@ -53,8 +52,7 @@ export const validateActionInputGetPublicCourses = generateValidator(
 
 export const schemaActionInputSearchPublicCourses = z.object({
   query: z.string().min(1).max(500),
-  limit: z.number().int().positive().optional(),
-  offset: z.number().int().nonnegative().optional(),
+  ...paginationSchema.shape,
 });
 export type ActionInputSearchPublicCourses = z.infer<typeof schemaActionInputSearchPublicCourses>;
 export const validateActionInputSearchPublicCourses = generateValidator(
@@ -66,15 +64,15 @@ export const validateActionInputSearchPublicCourses = generateValidator(
 // ============================================
 
 export const schemaActionInputAddComment = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
   content: z.string().min(1).max(2000),
-  chapterItemId: z.number().int().positive().optional(),
+  chapterItemId: positiveId.optional(),
 });
 export type ActionInputAddComment = z.infer<typeof schemaActionInputAddComment>;
 export const validateActionInputAddComment = generateValidator(schemaActionInputAddComment);
 
 export const schemaActionInputSubmitRating = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
   rating: z.number().int().min(1).max(5),
   review: z.string().max(1000).optional(),
 });
@@ -86,14 +84,14 @@ export const validateActionInputSubmitRating = generateValidator(schemaActionInp
 // ============================================
 
 export const schemaActionInputCreateChapter = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
   title: z.string().min(1).max(200),
 });
 export type ActionInputCreateChapter = z.infer<typeof schemaActionInputCreateChapter>;
 export const validateActionInputCreateChapter = generateValidator(schemaActionInputCreateChapter);
 
 export const schemaActionInputUpdateChapter = z.object({
-  chapterId: z.number().int().positive(),
+  chapterId: positiveId,
   title: z.string().min(1).max(200).optional(),
   sortOrder: z.number().int().nonnegative().optional(),
 });
@@ -101,13 +99,13 @@ export type ActionInputUpdateChapter = z.infer<typeof schemaActionInputUpdateCha
 export const validateActionInputUpdateChapter = generateValidator(schemaActionInputUpdateChapter);
 
 export const schemaActionInputDeleteChapter = z.object({
-  chapterId: z.number().int().positive(),
+  chapterId: positiveId,
 });
 export type ActionInputDeleteChapter = z.infer<typeof schemaActionInputDeleteChapter>;
 export const validateActionInputDeleteChapter = generateValidator(schemaActionInputDeleteChapter);
 
 export const schemaActionInputGetChaptersByCourseId = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
 });
 export type ActionInputGetChaptersByCourseId = z.infer<
   typeof schemaActionInputGetChaptersByCourseId
@@ -123,11 +121,11 @@ export const validateActionInputGetChaptersByCourseId = generateValidator(
 const chapterItemTypeSchema = z.enum(["ARTICLE", "DIALOGUE", "MEMORIZE", "EXERCISE", "LESSON"]);
 
 export const schemaActionInputCreateChapterItem = z.object({
-  chapterId: z.number().int().positive(),
+  chapterId: positiveId,
   type: chapterItemTypeSchema,
   title: z.string().min(1).max(200),
   content: lessonContentSchema,
-  deckId: z.number().int().positive().nullable().optional(),
+  deckId: positiveId.nullable().optional(),
 });
 export type ActionInputCreateChapterItem = z.infer<typeof schemaActionInputCreateChapterItem>;
 export const validateActionInputCreateChapterItem = generateValidator(
@@ -135,10 +133,10 @@ export const validateActionInputCreateChapterItem = generateValidator(
 );
 
 export const schemaActionInputUpdateChapterItem = z.object({
-  chapterItemId: z.number().int().positive(),
+  chapterItemId: positiveId,
   title: z.string().min(1).max(200).optional(),
   content: lessonContentSchema.optional(),
-  deckId: z.number().int().positive().nullable().optional(),
+  deckId: positiveId.nullable().optional(),
 });
 export type ActionInputUpdateChapterItem = z.infer<typeof schemaActionInputUpdateChapterItem>;
 export const validateActionInputUpdateChapterItem = generateValidator(
@@ -146,7 +144,7 @@ export const validateActionInputUpdateChapterItem = generateValidator(
 );
 
 export const schemaActionInputDeleteChapterItem = z.object({
-  chapterItemId: z.number().int().positive(),
+  chapterItemId: positiveId,
 });
 export type ActionInputDeleteChapterItem = z.infer<typeof schemaActionInputDeleteChapterItem>;
 export const validateActionInputDeleteChapterItem = generateValidator(
@@ -154,7 +152,7 @@ export const validateActionInputDeleteChapterItem = generateValidator(
 );
 
 export const schemaActionInputGetChapterItems = z.object({
-  chapterId: z.number().int().positive(),
+  chapterId: positiveId,
   summary: z.boolean().optional(),
 });
 export type ActionInputGetChapterItems = z.infer<typeof schemaActionInputGetChapterItems>;
@@ -165,13 +163,13 @@ export const validateActionInputGetChapterItems = generateValidator(schemaAction
 // ============================================
 
 export const schemaActionInputEnrollCourse = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
 });
 export type ActionInputEnrollCourse = z.infer<typeof schemaActionInputEnrollCourse>;
 export const validateActionInputEnrollCourse = generateValidator(schemaActionInputEnrollCourse);
 
 export const schemaActionInputUnenrollCourse = z.object({
-  courseId: z.number().int().positive(),
+  courseId: positiveId,
 });
 export type ActionInputUnenrollCourse = z.infer<typeof schemaActionInputUnenrollCourse>;
 export const validateActionInputUnenrollCourse = generateValidator(
@@ -228,39 +226,17 @@ export type ActionOutputCreateCourse = {
   courseId?: number;
 };
 
-export type ActionOutputUpdateCourse = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputUpdateCourse = ActionResult;
 
-export type ActionOutputDeleteCourse = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputDeleteCourse = ActionResult;
 
-export type ActionOutputGetCourseById = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputCourse;
-};
+export type ActionOutputGetCourseById = ActionResult<ActionOutputCourse>;
 
-export type ActionOutputGetMyCourses = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputCourse[];
-};
+export type ActionOutputGetMyCourses = ActionResult<ActionOutputCourse[]>;
 
-export type ActionOutputGetPublicCourses = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputPublicCourse[];
-};
+export type ActionOutputGetPublicCourses = ActionResult<ActionOutputPublicCourse[]>;
 
-export type ActionOutputSearchPublicCourses = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputPublicCourse[];
-};
+export type ActionOutputSearchPublicCourses = ActionResult<ActionOutputPublicCourse[]>;
 
 export type ActionOutputCreateChapter = {
   success: boolean;
@@ -268,21 +244,11 @@ export type ActionOutputCreateChapter = {
   chapterId?: number;
 };
 
-export type ActionOutputUpdateChapter = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputUpdateChapter = ActionResult;
 
-export type ActionOutputDeleteChapter = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputDeleteChapter = ActionResult;
 
-export type ActionOutputGetChaptersByCourseId = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputChapter[];
-};
+export type ActionOutputGetChaptersByCourseId = ActionResult<ActionOutputChapter[]>;
 
 export type ActionOutputCreateChapterItem = {
   success: boolean;
@@ -290,40 +256,16 @@ export type ActionOutputCreateChapterItem = {
   chapterItemId?: number;
 };
 
-export type ActionOutputUpdateChapterItem = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputUpdateChapterItem = ActionResult;
 
-export type ActionOutputDeleteChapterItem = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputDeleteChapterItem = ActionResult;
 
-export type ActionOutputGetChapterItems = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputChapterItem[];
-};
+export type ActionOutputGetChapterItems = ActionResult<ActionOutputChapterItem[]>;
 
-export type ActionOutputEnrollCourse = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputEnrollCourse = ActionResult;
 
-export type ActionOutputUnenrollCourse = {
-  success: boolean;
-  message: string;
-};
+export type ActionOutputUnenrollCourse = ActionResult;
 
-export type ActionOutputGetEnrolledCourses = {
-  success: boolean;
-  message: string;
-  data?: ActionOutputPublicCourse[];
-};
+export type ActionOutputGetEnrolledCourses = ActionResult<ActionOutputPublicCourse[]>;
 
-export type ActionOutputCheckEnrollment = {
-  success: boolean;
-  message: string;
-  data?: { enrolled: boolean };
-};
+export type ActionOutputCheckEnrollment = ActionResult<{ enrolled: boolean }>;

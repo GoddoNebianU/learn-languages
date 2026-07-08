@@ -1,39 +1,38 @@
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
+import type { ActionResult } from "@/lib/action-result";
+import { visibilitySchema, positiveId, paginationSchema } from "@/lib/validation";
 
 export const schemaActionInputCreateDeck = z.object({
   name: z.string().min(1).max(100),
   desc: z.string().max(500).optional(),
-  visibility: z.enum(["PRIVATE", "PUBLIC"]).optional(),
+  visibility: visibilitySchema.optional(),
 });
 export type ActionInputCreateDeck = z.infer<typeof schemaActionInputCreateDeck>;
 export const validateActionInputCreateDeck = generateValidator(schemaActionInputCreateDeck);
 
 export const schemaActionInputUpdateDeck = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
   name: z.string().min(1).max(100).optional(),
   desc: z.string().max(500).optional(),
-  visibility: z.enum(["PRIVATE", "PUBLIC"]).optional(),
+  visibility: visibilitySchema.optional(),
 });
 export type ActionInputUpdateDeck = z.infer<typeof schemaActionInputUpdateDeck>;
 export const validateActionInputUpdateDeck = generateValidator(schemaActionInputUpdateDeck);
 
 export const schemaActionInputDeleteDeck = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
 });
 export type ActionInputDeleteDeck = z.infer<typeof schemaActionInputDeleteDeck>;
 export const validateActionInputDeleteDeck = generateValidator(schemaActionInputDeleteDeck);
 
 export const schemaActionInputGetDeckById = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
 });
 export type ActionInputGetDeckById = z.infer<typeof schemaActionInputGetDeckById>;
 export const validateActionInputGetDeckById = generateValidator(schemaActionInputGetDeckById);
 
-export const schemaActionInputGetPublicDecks = z.object({
-  limit: z.number().int().positive().optional(),
-  offset: z.number().int().nonnegative().optional(),
-});
+export const schemaActionInputGetPublicDecks = paginationSchema;
 export type ActionInputGetPublicDecks = z.infer<typeof schemaActionInputGetPublicDecks>;
 export const validateActionInputGetPublicDecks = generateValidator(schemaActionInputGetPublicDecks);
 
@@ -56,26 +55,16 @@ export type ActionOutputPublicDeck = ActionOutputDeck & {
 };
 
 export type ActionOutputCreateDeck = {
-  message: string;
   success: boolean;
+  message: string;
   deckId?: number;
 };
 
-export type ActionOutputUpdateDeck = {
-  message: string;
-  success: boolean;
-};
+export type ActionOutputUpdateDeck = ActionResult;
 
-export type ActionOutputDeleteDeck = {
-  message: string;
-  success: boolean;
-};
+export type ActionOutputDeleteDeck = ActionResult;
 
-export type ActionOutputGetDeckById = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputDeck;
-};
+export type ActionOutputGetDeckById = ActionResult<ActionOutputDeck>;
 
 export const schemaActionInputGetDecksByUserId = z.object({
   userId: z.string(),
@@ -85,22 +74,13 @@ export const validateActionInputGetDecksByUserId = generateValidator(
   schemaActionInputGetDecksByUserId
 );
 
-export type ActionOutputGetDecksByUserId = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputDeck[];
-};
+export type ActionOutputGetDecksByUserId = ActionResult<ActionOutputDeck[]>;
 
-export type ActionOutputGetPublicDecks = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputPublicDeck[];
-};
+export type ActionOutputGetPublicDecks = ActionResult<ActionOutputPublicDeck[]>;
 
 export const schemaActionInputSearchPublicDecks = z.object({
   query: z.string().min(1),
-  limit: z.number().int().positive().optional(),
-  offset: z.number().int().nonnegative().optional(),
+  ...paginationSchema.shape,
 });
 export type ActionInputSearchPublicDecks = z.infer<typeof schemaActionInputSearchPublicDecks>;
 export const validateActionInputSearchPublicDecks = generateValidator(
@@ -108,7 +88,7 @@ export const validateActionInputSearchPublicDecks = generateValidator(
 );
 
 export const schemaActionInputGetPublicDeckById = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
 });
 export type ActionInputGetPublicDeckById = z.infer<typeof schemaActionInputGetPublicDeckById>;
 export const validateActionInputGetPublicDeckById = generateValidator(
@@ -116,7 +96,7 @@ export const validateActionInputGetPublicDeckById = generateValidator(
 );
 
 export const schemaActionInputToggleDeckFavorite = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
 });
 export type ActionInputToggleDeckFavorite = z.infer<typeof schemaActionInputToggleDeckFavorite>;
 export const validateActionInputToggleDeckFavorite = generateValidator(
@@ -124,7 +104,7 @@ export const validateActionInputToggleDeckFavorite = generateValidator(
 );
 
 export const schemaActionInputCheckDeckFavorite = z.object({
-  deckId: z.number().int().positive(),
+  deckId: positiveId,
 });
 export type ActionInputCheckDeckFavorite = z.infer<typeof schemaActionInputCheckDeckFavorite>;
 export const validateActionInputCheckDeckFavorite = generateValidator(
@@ -132,7 +112,7 @@ export const validateActionInputCheckDeckFavorite = generateValidator(
 );
 
 export const schemaActionInputCheckDeckFavorites = z.object({
-  deckIds: z.array(z.number().int().positive()).min(1),
+  deckIds: z.array(positiveId).min(1),
 });
 export type ActionInputCheckDeckFavorites = z.infer<typeof schemaActionInputCheckDeckFavorites>;
 export const validateActionInputCheckDeckFavorites = generateValidator(
@@ -144,48 +124,24 @@ export type ActionOutputDeckFavorite = {
   favoriteCount: number;
 };
 
-export type ActionOutputSearchPublicDecks = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputPublicDeck[];
-};
+export type ActionOutputSearchPublicDecks = ActionResult<ActionOutputPublicDeck[]>;
 
-export type ActionOutputGetPublicDeckById = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputPublicDeck;
-};
+export type ActionOutputGetPublicDeckById = ActionResult<ActionOutputPublicDeck>;
 
-export type ActionOutputToggleDeckFavorite = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputDeckFavorite;
-};
+export type ActionOutputToggleDeckFavorite = ActionResult<ActionOutputDeckFavorite>;
 
-export type ActionOutputCheckDeckFavorite = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputDeckFavorite;
-};
+export type ActionOutputCheckDeckFavorite = ActionResult<ActionOutputDeckFavorite>;
 
-export type ActionOutputCheckDeckFavorites = {
-  message: string;
-  success: boolean;
-  data?: Record<number, ActionOutputDeckFavorite>;
-};
+export type ActionOutputCheckDeckFavorites = ActionResult<Record<number, ActionOutputDeckFavorite>>;
 
 export type ActionOutputUserFavoriteDeck = ActionOutputPublicDeck & {
   favoritedAt: Date;
 };
 
-export type ActionOutputGetUserFavoriteDecks = {
-  message: string;
-  success: boolean;
-  data?: ActionOutputUserFavoriteDeck[];
-};
+export type ActionOutputGetUserFavoriteDecks = ActionResult<ActionOutputUserFavoriteDeck[]>;
 
 export const schemaActionInputReorderDecks = z.object({
-  deckIds: z.array(z.number().int().positive()).min(1),
+  deckIds: z.array(positiveId).min(1),
 });
 export type ActionInputReorderDecks = z.infer<typeof schemaActionInputReorderDecks>;
 export const validateActionInputReorderDecks = generateValidator(schemaActionInputReorderDecks);
