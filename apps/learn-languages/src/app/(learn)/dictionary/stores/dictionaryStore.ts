@@ -72,10 +72,12 @@ export const useDictionaryStore = create<DictionaryStore>()(
             set({ searchResult: result.data });
           } else {
             set({ searchResult: null });
+            // TODO: i18n - pass translated message from component (common.searchFailed)
             handleResultMessage(result.message, "Search failed");
           }
         } catch (error) {
           set({ searchResult: null });
+          // TODO: i18n - pass translated message from component (common.searchFailed)
           toast.error("Search failed");
         } finally {
           set({ isSearching: false });
@@ -101,11 +103,14 @@ export const useDictionaryStore = create<DictionaryStore>()(
 
           if (result.success && result.data) {
             set({ searchResult: result.data });
+            // TODO: i18n - pass translated message from component (common.reLookupSuccessful)
             toast.success("Re-lookup successful");
           } else {
+            // TODO: i18n - pass translated message from component (common.reLookupFailed)
             handleResultMessage(result.message, "Re-lookup failed");
           }
         } catch (error) {
+          // TODO: i18n - pass translated message from component (common.reLookupFailed)
           toast.error("Re-lookup failed");
         } finally {
           set({ isSearching: false });

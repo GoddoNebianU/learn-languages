@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { Languages } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -12,6 +13,7 @@ const languages = [
 ];
 
 export function LanguageSettings() {
+  const t = useTranslations("common");
   const [isOpen, setIsOpen] = useState(false);
   const [pendingLocale, setPendingLocale] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -90,7 +92,7 @@ export function LanguageSettings() {
           }
         }}
         className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
-        aria-label="切换语言"
+        aria-label={t("switchLanguage")}
         aria-expanded={isOpen}
         aria-haspopup="menu"
       >

@@ -294,7 +294,8 @@
     "save": "Konservi",
     "savedToDeck": "Karto konservita al {deckName}",
     "saveFailed": "Malsukcesis konservi karton",
-    "translationFailed": "Tradukado malsukcesis, bonvolu reprovi"
+    "translationFailed": "Tradukado malsukcesis, bonvolu reprovi",
+    "audioFailed": "Aŭdludado malsukcesis"
   },
   "reading": {
     "title": "Lectado",
@@ -479,6 +480,20 @@
     "regenerateAudio": "Regenerate audio",
     "pleaseLogin": "Bonvolu unue ensaluti",
     "login": "Ensaluti",
+    "uploadVideoAndSubtitleFirst": "Bonvolu unue alŝuti videon kaj subtitolon",
+    "videoPlaybackFailed": "Videoludado malsukcesis",
+    "fileSizeExceedsLimit": "Dosiergrandeco superas limon",
+    "uploadFailed": "Dosieralŝuto malsukcesis",
+    "selectValidVideoFile": "Bonvolu elekti validan videodosieron",
+    "fileSelectionFailed": "Dosierselektado malsukcesis",
+    "selectSrtFile": "Bonvolu elekti .srt-formatan subtitolon",
+    "searchFailed": "Serĉo malsukcesis",
+    "reLookupSuccessful": "Re-serĉo sukcesis",
+    "reLookupFailed": "Re-serĉo malsukcesis",
+    "switchLanguage": "Ŝanĝi lingvon",
+    "closeMenu": "Fermi menuon",
+    "openMenu": "Malfermi menuon",
+    "unknownError": "Nekonata eraro",
     "errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

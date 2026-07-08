@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { NavigationItem } from "./Navbar";
@@ -32,6 +33,7 @@ function getMenuItems(container: HTMLElement): HTMLElement[] {
 
 export function MobileMenu({ items }: MobileMenuProps) {
   const pathname = usePathname();
+  const t = useTranslations("common");
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
@@ -124,7 +126,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
-          aria-label={isOpen ? "关闭菜单" : "打开菜单"}
+          aria-label={isOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isOpen}
           aria-haspopup="menu"
         >

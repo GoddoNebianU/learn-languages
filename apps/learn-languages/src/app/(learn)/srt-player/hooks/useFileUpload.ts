@@ -1,24 +1,27 @@
 "use client";
 
 import { useCallback } from "react";
+import { useTranslations } from "next-intl";
 
 export function useFileUpload() {
+  const t = useTranslations("common");
+
   const uploadFile = useCallback(
     (file: File, onSuccess: (url: string) => void, onError?: (error: Error) => void) => {
       try {
         const maxSize = 1000 * 1024 * 1024;
         if (file.size > maxSize) {
-          throw new Error(`文件大小超过限制 (${(file.size / 1024 / 1024).toFixed(2)}MB > 1000MB)`);
+          throw new Error(`${t("fileSizeExceedsLimit")} (${(file.size / 1024 / 1024).toFixed(2)}MB > 1000MB)`);
         }
 
         const url = URL.createObjectURL(file);
         onSuccess(url);
       } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "文件上传失败";
+        const errorMessage = error instanceof Error ? error.message : t("uploadFailed");
         onError?.(new Error(errorMessage));
       }
     },
-    []
+    [t]
   );
 
   const uploadVideo = useCallback(
@@ -31,7 +34,7 @@ export function useFileUpload() {
         const file = (e.target as HTMLInputElement).files?.[0];
         if (file) {
           if (!file.type.startsWith("video/")) {
-            onError?.(new Error("请选择有效的视频文件"));
+            onError?.(new Error(t("selectValidVideoFile")));
             return;
           }
           uploadFile(file, onVideoUpload, onError);
@@ -39,12 +42,12 @@ export function useFileUpload() {
       };
 
       input.onerror = () => {
-        onError?.(new Error("文件选择失败"));
+        onError?.(new Error(t("fileSelectionFailed")));
       };
 
       input.click();
     },
-    [uploadFile]
+    [uploadFile, t]
   );
 
   const uploadSubtitle = useCallback(
@@ -57,7 +60,7 @@ export function useFileUpload() {
         const file = (e.target as HTMLInputElement).files?.[0];
         if (file) {
           if (!file.name.toLowerCase().endsWith(".srt")) {
-            onError?.(new Error("请选择.srt格式的字幕文件"));
+            onError?.(new Error(t("selectSrtFile")));
             return;
           }
           uploadFile(file, onSubtitleUpload, onError);
@@ -65,12 +68,12 @@ export function useFileUpload() {
       };
 
       input.onerror = () => {
-        onError?.(new Error("文件选择失败"));
+        onError?.(new Error(t("fileSelectionFailed")));
       };
 
       input.click();
     },
-    [uploadFile]
+    [uploadFile, t]
   );
 
   return {

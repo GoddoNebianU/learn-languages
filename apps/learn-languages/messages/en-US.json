@@ -294,7 +294,8 @@
     "save": "Save",
     "savedToDeck": "Card saved to {deckName}",
     "saveFailed": "Failed to save card",
-    "translationFailed": "Translation failed, please try again"
+    "translationFailed": "Translation failed, please try again",
+    "audioFailed": "Audio playback failed"
   },
   "reading": {
     "title": "Reading",
@@ -479,6 +480,20 @@
     "regenerateAudio": "Regenerate audio",
     "pleaseLogin": "Please log in first",
     "login": "Login",
+    "uploadVideoAndSubtitleFirst": "Please upload video and subtitle files first",
+    "videoPlaybackFailed": "Video playback failed",
+    "fileSizeExceedsLimit": "File size exceeds limit",
+    "uploadFailed": "File upload failed",
+    "selectValidVideoFile": "Please select a valid video file",
+    "fileSelectionFailed": "File selection failed",
+    "selectSrtFile": "Please select .srt format subtitle file",
+    "searchFailed": "Search failed",
+    "reLookupSuccessful": "Re-lookup successful",
+    "reLookupFailed": "Re-lookup failed",
+    "switchLanguage": "Switch language",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "unknownError": "Unknown error",
     "errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

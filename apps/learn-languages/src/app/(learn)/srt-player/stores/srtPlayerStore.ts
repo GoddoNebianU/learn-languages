@@ -83,12 +83,14 @@ export const useSrtPlayerStore = create<SrtPlayerStore>()(
       play: () => {
         const state = get();
         if (!state.video.url || !state.subtitle.url || state.subtitle.data.length === 0) {
-          toast.error("请先上传视频和字幕文件");
+          // TODO: i18n - pass translated message from component (common.uploadVideoAndSubtitleFirst)
+          toast.error("Please upload video and subtitle files first");
           return;
         }
         if (videoRef?.current) {
           videoRef.current.play().catch((error) => {
-            toast.error("视频播放失败: " + error.message);
+            // TODO: i18n - pass translated message from component (common.videoPlaybackFailed)
+            toast.error("Video playback failed: " + error.message);
           });
           set({ video: { ...state.video, isPlaying: true } });
         }
