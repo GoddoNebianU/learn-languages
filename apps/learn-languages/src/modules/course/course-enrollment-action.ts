@@ -3,7 +3,7 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { ValidateError } from "@/lib/errors";
 import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
-import { prisma } from "@/lib/db";
+import { createLogger } from "@/lib/logger";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -17,52 +17,41 @@ import {
   validateActionInputUnenrollCourse,
 } from "./course-action-dto";
 import {
-  serviceEnrollCourse,
-  serviceUnenrollCourse,
-  serviceGetEnrolledCourses,
-  serviceCheckEnrollment,
-} from "./course-service";
-import { log, mapVisibility } from "./course-action-helpers";
+  repoCreateEnrollment,
+  repoDeleteEnrollment,
+  repoCheckEnrollment,
+  repoGetEnrolledCourseIds,
+} from "./course-enrollment-repository";
+import { getCourse } from "./course-data";
+
+const log = createLogger("course-enrollment-action");
 
 export async function actionEnrollCourse(
   input: ActionInputEnrollCourse
 ): Promise<ActionOutputEnrollCourse> {
   try {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
 
     const validatedInput = validateActionInputEnrollCourse(input);
 
-    const course = await prisma.course.findUnique({
-      where: { id: validatedInput.courseId },
-      select: { userId: true, visibility: true },
-    });
+    const course = getCourse(validatedInput.courseId);
     if (!course) return { success: false, message: "Course not found" };
-    if (course.visibility !== "PUBLIC" && course.userId !== userId) {
-      return { success: false, message: "Forbidden" };
-    }
 
-    const result = await serviceEnrollCourse({
+    const alreadyEnrolled = await repoCheckEnrollment(userId, validatedInput.courseId);
+    if (alreadyEnrolled) return { success: false, message: "Already enrolled" };
+
+    await repoCreateEnrollment(userId, validatedInput.courseId);
+    await logActivity({
       userId,
-      courseId: validatedInput.courseId,
+      action: ACTIVITY_ACTIONS.COURSE.ENROLL,
+      entityType: "course",
+      entityId: validatedInput.courseId,
     });
 
-    if (result.success) {
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.COURSE.ENROLL,
-        entityType: "course",
-        entityId: validatedInput.courseId,
-      });
-    }
-
-    return result;
+    return { success: true, message: "Enrolled successfully" };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
+    if (e instanceof ValidateError) return { success: false, message: e.message };
     log.error("Failed to enroll", { error: e });
     return UNKNOWN_ERROR_RESULT;
   }
@@ -73,37 +62,23 @@ export async function actionUnenrollCourse(
 ): Promise<ActionOutputUnenrollCourse> {
   try {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
 
     const validatedInput = validateActionInputUnenrollCourse(input);
 
-    const course = await prisma.course.findUnique({
-      where: { id: validatedInput.courseId },
-      select: { id: true },
-    });
-    if (!course) return { success: false, message: "Course not found" };
+    const deleted = await repoDeleteEnrollment(userId, validatedInput.courseId);
+    if (!deleted) return { success: false, message: "Not enrolled" };
 
-    const result = await serviceUnenrollCourse({
+    await logActivity({
       userId,
-      courseId: validatedInput.courseId,
+      action: ACTIVITY_ACTIONS.COURSE.UNENROLL,
+      entityType: "course",
+      entityId: validatedInput.courseId,
     });
 
-    if (result.success) {
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.COURSE.UNENROLL,
-        entityType: "course",
-        entityId: validatedInput.courseId,
-      });
-    }
-
-    return result;
+    return { success: true, message: "Unenrolled successfully" };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
+    if (e instanceof ValidateError) return { success: false, message: e.message };
     log.error("Failed to unenroll", { error: e });
     return UNKNOWN_ERROR_RESULT;
   }
@@ -112,24 +87,22 @@ export async function actionUnenrollCourse(
 export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolledCourses> {
   try {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
 
-    const result = await serviceGetEnrolledCourses({ userId });
+    const courseIds = await repoGetEnrolledCourseIds(userId);
+    const courses = courseIds
+      .map((id) => getCourse(id))
+      .filter((c): c is NonNullable<typeof c> => c !== null)
+      .map((c) => ({
+        id: c.id,
+        title: c.title,
+        description: c.description,
+        language: c.language,
+        learnerLanguage: c.learnerLanguage,
+        chapterCount: c.chapterCount,
+      }));
 
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    return {
-      success: true,
-      message: result.message,
-      data: result.data.map((course) => ({
-        ...course,
-        visibility: mapVisibility(course.visibility),
-      })),
-    };
+    return { success: true, message: "OK", data: courses };
   } catch (e) {
     log.error("Failed to get enrolled courses", { error: e });
     return UNKNOWN_ERROR_RESULT;
@@ -137,15 +110,15 @@ export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolle
 }
 
 export async function actionCheckEnrollment(
-  courseId: number
+  courseId: string
 ): Promise<ActionOutputCheckEnrollment> {
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
       return { success: true, message: "Not logged in", data: { enrolled: false } };
     }
-
-    return serviceCheckEnrollment({ userId, courseId });
+    const enrolled = await repoCheckEnrollment(userId, courseId);
+    return { success: true, message: "OK", data: { enrolled } };
   } catch (e) {
     log.error("Failed to check enrollment", { error: e });
     return UNKNOWN_ERROR_RESULT;

@@ -10,7 +10,7 @@ import { Input } from "@/design-system/input";
 import { Alert } from "@/design-system/alert";
 import { Text } from "@/design-system/text";
 import { VStack, HStack } from "@/design-system/stack";
-import type { ExerciseQuestion } from "@/modules/course/course-repository-dto";
+import type { ExerciseQuestion } from "@/modules/course/course-content-schemas";
 
 export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
   const t = useTranslations("courses.lesson");

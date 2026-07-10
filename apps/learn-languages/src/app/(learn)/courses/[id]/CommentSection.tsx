@@ -22,8 +22,8 @@ interface CommentData {
 }
 
 interface CommentSectionProps {
-  courseId: number;
-  chapterItemId?: number;
+  courseId: string;
+  chapterItemId?: string;
   currentUserId?: string | null;
 }
 

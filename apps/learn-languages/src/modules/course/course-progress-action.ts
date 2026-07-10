@@ -4,10 +4,11 @@ import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
+import { getChapters, getChapterItems } from "./course-data";
 
 const log = createLogger("course-progress-action");
 
-export async function actionMarkLessonViewed(itemId: number) {
+export async function actionMarkLessonViewed(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -21,7 +22,7 @@ export async function actionMarkLessonViewed(itemId: number) {
   return { success: true, message: "OK" };
 }
 
-export async function actionMarkLessonCompleted(itemId: number) {
+export async function actionMarkLessonCompleted(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -35,18 +36,15 @@ export async function actionMarkLessonCompleted(itemId: number) {
   return { success: true, message: "OK" };
 }
 
-export async function actionGetCourseProgress(courseId: number) {
+export async function actionGetCourseProgress(courseId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const items = await prisma.chapterItem.findMany({
-    where: { chapter: { courseId } },
-    select: { id: true, sortOrder: true, chapter: { select: { sortOrder: true } } },
-    orderBy: [{ chapter: { sortOrder: "asc" } }, { sortOrder: "asc" }],
-  });
+  const chapters = getChapters(courseId);
+  const allItems = chapters.flatMap((ch) => getChapterItems(courseId, ch.id));
 
   const progress = await prisma.lessonProgress.findMany({
-    where: { userId, chapterItem: { chapter: { courseId } } },
+    where: { userId, chapterItemId: { in: allItems.map((i) => i.id) } },
     select: { chapterItemId: true, status: true, completedAt: true, lastViewedAt: true },
   });
 
@@ -55,13 +53,13 @@ export async function actionGetCourseProgress(courseId: number) {
     success: true,
     message: "OK",
     data: {
-      items: items.map((item) => ({
+      items: allItems.map((item) => ({
         id: item.id,
         status: progressMap.get(item.id)?.status ?? "not_started",
         completedAt: progressMap.get(item.id)?.completedAt ?? null,
         lastViewedAt: progressMap.get(item.id)?.lastViewedAt ?? null,
       })),
-      totalItems: items.length,
+      totalItems: allItems.length,
       completedItems: progress.filter((p) => p.status === "completed").length,
     },
   };

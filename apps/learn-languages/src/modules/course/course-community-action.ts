@@ -10,7 +10,7 @@ import { validateActionInputAddComment, validateActionInputSubmitRating } from "
 const log = createLogger("course-community-action");
 
 // @public
-export async function actionGetCourseComments(courseId: number, chapterItemId?: number) {
+export async function actionGetCourseComments(courseId: string, chapterItemId?: string) {
   const comments = await prisma.courseComment.findMany({
     where: { courseId, chapterItemId: chapterItemId ?? null },
     include: {
@@ -22,7 +22,7 @@ export async function actionGetCourseComments(courseId: number, chapterItemId?: 
   return { success: true, message: "OK", data: comments };
 }
 
-export async function actionAddComment(input: { courseId: number; content: string; chapterItemId?: number }) {
+export async function actionAddComment(input: { courseId: string; content: string; chapterItemId?: string }) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -38,9 +38,7 @@ export async function actionAddComment(input: { courseId: number; content: strin
     });
     return { success: true, message: "OK", data: comment };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
+    if (e instanceof ValidateError) return { success: false, message: e.message };
     log.error("Failed to add comment", { error: e });
     return { success: false, message: "Failed to add comment" };
   }
@@ -60,7 +58,7 @@ export async function actionDeleteComment(commentId: string) {
 }
 
 // @public
-export async function actionGetCourseRating(courseId: number) {
+export async function actionGetCourseRating(courseId: string) {
   const ratings = await prisma.courseRating.findMany({
     where: { courseId },
     include: {
@@ -82,7 +80,7 @@ export async function actionGetCourseRating(courseId: number) {
   };
 }
 
-export async function actionSubmitRating(input: { courseId: number; rating: number; review?: string }) {
+export async function actionSubmitRating(input: { courseId: string; rating: number; review?: string }) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -95,9 +93,7 @@ export async function actionSubmitRating(input: { courseId: number; rating: numb
     });
     return { success: true, message: "OK" };
   } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
+    if (e instanceof ValidateError) return { success: false, message: e.message };
     log.error("Failed to submit rating", { error: e });
     return { success: false, message: "Failed to submit rating" };
   }

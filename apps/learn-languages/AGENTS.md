@@ -80,7 +80,7 @@ if (!userId) return { success: false, message: "Unauthorized" };
 - **SpeakButtons**（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
 - **能力系统**：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
 - **牌组 source 过滤**：`source="course"` 的课程牌组在 `/decks` 页所有标签中必须被过滤掉
-- **Course-Chapter-ChapterItem 三级结构**：`ChapterItem.type` 主用 `"LESSON"`，`content` JSON 含 article/dialogue/vocabulary/grammar/exercises 块。`ChapterItem.deckId` 引用自动生成的词汇 Deck（`onDelete: SetNull`）
+- **Course-Chapter-ChapterItem 三级结构**：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。词汇 Deck 通过 `Deck.sourceCourseId` + `Deck.sourceChapterItemId` 关联课程课时
 - **管理后台**：独立 JWT 认证（`/admin`），配置热改后必须调 `invalidateCapabilityCache()`
 
 ## 模块架构

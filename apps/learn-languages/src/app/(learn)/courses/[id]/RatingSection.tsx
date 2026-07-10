@@ -20,7 +20,7 @@ interface RatingData {
 }
 
 interface RatingSectionProps {
-  courseId: number;
+  courseId: string;
 }
 
 export function RatingSection({ courseId }: RatingSectionProps) {

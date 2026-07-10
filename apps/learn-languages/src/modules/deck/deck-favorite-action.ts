@@ -6,7 +6,7 @@ import { ValidateError } from "@/lib/errors";
 import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
-import { mapVisibility } from "@/modules/course/course-action-helpers";
+import { mapVisibility } from "./deck-helpers";
 import {
   ActionInputToggleDeckFavorite,
   ActionInputCheckDeckFavorite,

@@ -1,4 +1,4 @@
-import type { DialogueLine, VocabularyItem, ExerciseQuestion } from "@/modules/course/course-repository-dto";
+import type { DialogueLine, VocabularyItem, ExerciseQuestion } from "@/modules/course/course-content-schemas";
 
 function createRng(seed: number): () => number {
   let s = seed | 0;
@@ -6,6 +6,15 @@ function createRng(seed: number): () => number {
     s = (s * 1664525 + 1013904223) | 0;
     return (s >>> 0) / 0x100000000;
   };
+}
+
+function hashSeed(seed: string | number): number {
+  if (typeof seed === "number") return seed;
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) {
+    h = (h * 31 + seed.charCodeAt(i)) | 0;
+  }
+  return h;
 }
 
 function shuffle<T>(arr: T[], rng: () => number): T[] {
@@ -38,9 +47,9 @@ export function generateExercises(
   dialogue: DialogueLine[],
   custom: ExerciseQuestion[],
   messages: ExerciseMessages,
-  seed: number,
+  seed: string | number,
 ): ExerciseQuestion[] {
-  const rng = createRng(seed);
+  const rng = createRng(hashSeed(seed));
   const questions: ExerciseQuestion[] = [];
 
   if (vocab.length >= 4) {

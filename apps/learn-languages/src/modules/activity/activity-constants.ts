@@ -24,9 +24,6 @@ export const ACTIVITY_ACTIONS = {
     REORDER: "deck.reorder",
   },
   COURSE: {
-    CREATE: "course.create",
-    UPDATE: "course.update",
-    DELETE: "course.delete",
     ENROLL: "course.enroll",
     UNENROLL: "course.unenroll",
   },

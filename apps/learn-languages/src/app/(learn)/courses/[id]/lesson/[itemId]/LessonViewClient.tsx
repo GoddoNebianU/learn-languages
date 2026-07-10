@@ -21,7 +21,7 @@ import { useTranslations } from "next-intl";
 import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
 import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
-import type { LessonContent } from "@/modules/course/course-repository-dto";
+import type { LessonContent } from "@/modules/course/course-content-schemas";
 import { lessonContentSchema } from "@/modules/course/course-content-schemas";
 import { getDictDefLang } from "@/shared/constants/dictionary";
 
@@ -30,7 +30,7 @@ const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto"
 interface LessonViewClientProps {
   lesson: ActionOutputChapterItem;
   courseTitle: string;
-  courseId: number;
+  courseId: string;
   courseLanguage?: string;
   currentUserId?: string | null;
 }
@@ -77,7 +77,7 @@ function ClickableWords({ children, onClick }: { children: React.ReactNode; onCl
   return <>{children}</>;
 }
 
-export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentUserId }: LessonViewClientProps) {
+export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage, currentUserId }: LessonViewClientProps) {
   const t = useTranslations("courses.lesson");
   const te = useTranslations("courses.lesson.exerciseQuestions");
   const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
@@ -288,7 +288,7 @@ export function LessonViewClient({ lesson, courseTitle, courseLanguage, currentU
       </div>
 
       <div className="border-t border-gray-200 pt-6 mt-4">
-        <CommentSection courseId={lesson.chapterId} chapterItemId={lesson.id} currentUserId={currentUserId} />
+        <CommentSection courseId={courseId} chapterItemId={lesson.id} currentUserId={currentUserId} />
       </div>
     </VStack>
 
