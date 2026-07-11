@@ -1,594 +1,626 @@
 {
   "id": "uyghur-ai",
   "course": {
-    "title": "维吾尔语入门到中级 (Uyghur Beginner to Intermediate)",
-    "description": "从零开始学习维吾尔语，掌握基础语法和日常会话，达到中级水平。",
+    "title": "Uyghur for Chinese Speakers (ئۇيغۇرچە)",
+    "description": "A comprehensive 12-chapter course from beginner to intermediate level, covering essential grammar, vocabulary, and real-life dialogues in Uyghur using the Uyghur Arabic script.",
     "language": "Uyghur",
     "learnerLanguage": "Chinese"
   },
   "languageAnalysis": {
-    "script": "Arabic (Perso-Arabic)",
-    "scriptEnforcement": "所有课文必须使用维吾尔语阿拉伯字母（例如：ئە، ب، پ، ت، ج، چ، خ، د، ر، ز، ژ، س، ش، غ، ف، ق، ك، گ، ڭ، ل، م، ن، ھ، ئو، ئۇ، ئۆ، ئۈ، ۋ، ئې، ئى، ي），禁止使用拉丁字母或西里尔字母转写。",
-    "teachingPrinciples": "维吾尔语是黏着语，语序为主宾谓，有元音和谐。建议先学习名词的格和数，再学习动词时态；元音和谐规则（前后元音匹配）应贯穿始终，在介绍后缀时重点强调。先掌握名词主格、属格、宾格，再学位格、与格、从格；动词先学现在时，再学过去时、未来时和命令式。词汇学习应结合主题场景。"
+    "script": "Arabic (Uyghur Arabic script)",
+    "scriptEnforcement": "Use only the Uyghur Arabic script (e.g., ئا, ب, پ, ت, ج, چ, خ, د, ر, ز, ژ, س, ش, غ, ف, ق, ك, گ, ڭ, ل, م, ن, ھ, ئو, ئۇ, ئۆ, ئۈ, ۋ, ئې, ئى, ي). Do not use Latin ULY, Cyrillic, or any other script. All example words and sentences must be written in Uyghur Arabic letters.",
+    "teachingPrinciples": "Uyghur is an agglutinative language with vowel harmony. Start with noun morphology (cases) before verb tenses, and teach vowel harmony patterns early (front/back vowels). Introduce suffixes gradually: plural, then cases (nominative, accusative, dative, locative, ablative), then possessive, then verb personal endings. Verb tenses: present/future, past, then auxiliary verbs. Use contrastive analysis with Chinese to highlight differences (e.g., word order SOV, lack of articles). Reinforce vowel harmony in every chapter."
   },
   "chapters": [
     {
       "id": "ch01",
-      "title": "第一章：问候与自我介绍",
-      "goal": "掌握基本问候语、人称代词、动词“是”的现在时肯定、否定及疑问形式。",
+      "title": "بىرىنچى باب: تونۇشۇش ۋە سالاملاشقان 第一章：问候与介绍",
+      "goal": "掌握基本问候语、人称代词、系动词，能用Uyghur自我介绍和问候",
       "lessons": [
         {
           "id": "l01",
-          "title": "第1课：你好！",
+          "title": "بىرىنچى دەرس: ئۇنۇش ئاڭلاش ۋە سالاملاشقان 第1课：元音和谐与问候",
           "role": "intro",
           "grammarPoints": [
-            "人称代词 (men, sen, u, biz, sizler, ular)",
-            "动词“是” (bolmaq) 现在时肯定式 (men...men 等)"
+            "元音和谐规则：前元音（ئۆ، ئۈ، ئې، ئى）和后元音（ئا، ئو، ئۇ），后缀根据词干最后一个元音选择前后变体",
+            "基本问候语：ئەسسالامۇئەلەيكۇم، ياخشىمۇسىز، خوش، كۆرۈشكەندە"
           ],
-          "vocabularyDomain": "问候语、人称",
-          "dialogueScene": "两人在街上相遇，互相打招呼并介绍名字"
+          "vocabularyDomain": "ئەسسالامۇئەلەيكۇم, ياخشىمۇسىز, ياخشى, رەھمەت, خوش, كۆرۈشكەندە, ھەئە, ياق, بىر, ئىككى",
+          "dialogueScene": "两人初次见面的问候，包含元音和谐示例"
         },
         {
           "id": "l02",
-          "title": "第2课：你叫什么？",
+          "title": "ئىككىنچى دەرس: ئىسىم ۋە كىملىك 第2课：姓名与身份",
           "role": "expand",
           "grammarPoints": [
-            "疑问句加 -mu",
-            "动词“是”否定式 (emes)"
+            "人称代词（مەن، سەن، ئۇ）",
+            "系动词完整形式（-دۇر）及口语省略"
           ],
-          "vocabularyDomain": "名字、身份",
-          "dialogueScene": "询问对方的名字和身份"
+          "vocabularyDomain": "ئوقۇغۇچى, خىزمەتچى, دوختۇر, ئوقۇتقۇچى, ئىشچى, ساتقۇچى, ئۆي بىكى, پىروگرامما, ئىستۇدېنت, كەسپىي",
+          "dialogueScene": "询问姓名和职业"
         },
         {
           "id": "l03",
-          "title": "第3课：他是我的朋友",
+          "title": "ئۈچىنچى دەرس: مەن تونۇشتۇرۇش 第3课：自我介绍",
           "role": "synthesis",
           "grammarPoints": [
-            "名词主格",
-            "简单主谓句"
+            "人称代词与系动词结合",
+            "否定（ئەمەس）"
           ],
-          "vocabularyDomain": "朋友、家人",
-          "dialogueScene": "介绍一个朋友给另一个人"
+          "vocabularyDomain": "جۇڭگو, ئۇيغۇرچە, خەنزۇچە, ئىنگلىزچە, ياپونىيە, كورىيە, ئەنگلىيە, فرانسىيە, ئالمانىيە, رۇسىيە",
+          "dialogueScene": "自我介绍并询问对方信息"
         },
         {
           "id": "l04",
-          "title": "第4课：见面寒暄",
+          "title": "تۆتىنچى دەرس: قايتا كۆرۈشكەندە 第4课：再见与告别",
           "role": "review",
           "grammarPoints": [
-            "复习第1-3课语法"
+            "复习元音和谐、人称代词、系动词、否定",
+            "告别用语（仅复用已学词汇）"
           ],
-          "vocabularyDomain": "见面寒暄",
-          "dialogueScene": "真实场景：初次见面，自我介绍并问候对方家人"
+          "vocabularyDomain": "ئەسسالامۇئەلەيكۇم, ياخشىمۇسىز, ياخشى, رەھمەت, خوش, كۆرۈشكەندە, ھەئە, ياق, مەن, سەن",
+          "dialogueScene": "完整对话：从问候到告别"
         }
       ]
     },
     {
       "id": "ch02",
-      "title": "第二章：家庭与物品",
-      "goal": "学习名词复数、属格，表达所属关系。",
+      "title": "ئىككىنچى باب: ئائىلە ۋە قېرىنداشلار 第二章：家庭与亲属",
+      "goal": "掌握名词复数、指示代词和基本疑问句，能描述家庭成员",
       "lessons": [
         {
           "id": "l05",
-          "title": "第1课：我的家人",
+          "title": "بەشىنچى دەرس: بۇ نېمە؟ 第5课：这是什么？",
           "role": "intro",
           "grammarPoints": [
-            "名词复数后缀 -lar/-ler (元音和谐)"
+            "名词复数（-لار/-لەر），结合元音和谐",
+            "指示代词（بۇ، شۇ، ئۇ）"
           ],
-          "vocabularyDomain": "家庭成员",
-          "dialogueScene": "介绍家庭成员"
+          "vocabularyDomain": "كۈندۈز, قەلەم, كىتاب, پارتىۋىن, ئۆستەل, ئىشىك, دېرىزە, رەسىم, گۈل, قەغەز",
+          "dialogueScene": "指着物品提问"
         },
         {
           "id": "l06",
-          "title": "第2课：你的书",
+          "title": "ئالتىنچى دەرس: ئائىلە ئەزالىرى 第6课：家庭成员",
           "role": "expand",
           "grammarPoints": [
-            "属格后缀 -ning",
-            "人称代词属格 (meniŋ, seniŋ 等)"
+            "所有格（-نىڭ），注意元音和谐（-نىڭ固定，但前接词需和谐）",
+            "疑问词（كىم）"
           ],
-          "vocabularyDomain": "物品",
-          "dialogueScene": "询问物品的归属"
+          "vocabularyDomain": "دادا, ئانا, ئاكا, ئاچا, ئۇكا, سىڭىل, بوۋا, موماي, نەۋرە, تاغا",
+          "dialogueScene": "介绍自己家庭成员"
         },
         {
           "id": "l07",
-          "title": "第3课：这是我们的房子",
+          "title": "يەتتىنچى دەرس: قانچە؟ 第7课：几个？",
           "role": "synthesis",
           "grammarPoints": [
-            "属格+名词结构",
-            "复数与属格结合"
+            "疑问词（قانچە، نەچچە）",
+            "数词1-10"
           ],
-          "vocabularyDomain": "房子、家具",
-          "dialogueScene": "参观新房子并描述物品归属"
+          "vocabularyDomain": "بىر, ئىككى, ئۈچ, تۆت, بەش, ئالتە, يەتتە, سەككىز, توققۇز, ئون",
+          "dialogueScene": "询问有几个兄弟姐妹"
         },
         {
           "id": "l08",
-          "title": "第4课：家庭照片",
+          "title": "سەككىزىنچى دەرس: ئائىلە سۈرەتلىرى 第8课：家庭照片",
           "role": "review",
           "grammarPoints": [
-            "复习复数与属格"
+            "复习复数、指示代词、所有格、疑问词",
+            "元音和谐复习"
           ],
-          "vocabularyDomain": "照片、家庭",
-          "dialogueScene": "看家庭照片，介绍每个人和物品"
+          "vocabularyDomain": "سۈرەت, كىشى, دادا, ئانا, ئاكا, ئاچا, ئۇكا, بۇ, شۇ, ئۇ",
+          "dialogueScene": "边看照片边介绍家人"
         }
       ]
     },
     {
       "id": "ch03",
-      "title": "第三章：日常活动",
-      "goal": "学习动词现在时和宾格，掌握主宾谓结构。",
+      "title": "ئۈچىنچى باب: رەڭ ۋە چوڭ-كىچىك 第三章：颜色与大小",
+      "goal": "掌握形容词修饰名词、否定句和形容词谓语句",
       "lessons": [
         {
           "id": "l09",
-          "title": "第1课：我吃饭",
+          "title": "توققۇزىنچى دەرس: بۇ قانداق رەڭ؟ 第9课：这是什么颜色？",
           "role": "intro",
           "grammarPoints": [
-            "动词现在时 (词干+ -idu/-ydu)"
+            "形容词作定语（位置在名词前）",
+            "颜色词汇"
           ],
-          "vocabularyDomain": "常见动作",
-          "dialogueScene": "描述日常活动"
+          "vocabularyDomain": "قىزىل, كۆك, يېشىل, سېرىق, قارا, ئاق, قوڭۇر, گۈل رەڭ, زەيتۇن رەڭ, كۈل رەڭ",
+          "dialogueScene": "描述物体颜色"
         },
         {
           "id": "l10",
-          "title": "第2课：你喝茶吗？",
+          "title": "ئونىنچى دەرس: چوڭ-كىچىك 第10课：大小",
           "role": "expand",
           "grammarPoints": [
-            "宾格后缀 -ni",
-            "宾语位置"
+            "形容词谓语句（... -دۇر）",
+            "否定句（ئەمەس）"
           ],
-          "vocabularyDomain": "食物、饮料",
-          "dialogueScene": "询问对方喝什么"
+          "vocabularyDomain": "چوڭ, كىچىك, ئۇزۇن, قىسقا, ئېغىر, يېنىك, يۇقىرى, تۆۋەن, كەڭ, تار",
+          "dialogueScene": "比较物品大小"
         },
         {
           "id": "l11",
-          "title": "第3课：他看书",
+          "title": "ئون بىرىنچى دەرس: قانداق؟ 第11课：怎么样？",
           "role": "synthesis",
           "grammarPoints": [
-            "主宾谓结构",
-            "现在时与宾格结合"
+            "疑问词（قانداق）",
+            "形容词的疑问形式"
           ],
-          "vocabularyDomain": "阅读、学习",
-          "dialogueScene": "谈论日常学习和工作"
+          "vocabularyDomain": "ياخشى, ئېسىل, ناچار, كۆركەم, چىرايلىق, يامان, جىمجىت, قايغۇلۇق, خۇشال, بەختلىك",
+          "dialogueScene": "询问物品怎么样"
         },
         {
           "id": "l12",
-          "title": "第4课：一天的生活",
+          "title": "ئون ئىككىنچى دەرس: ياخشى كىرىشكەن 第12课：搭配得很好",
           "role": "review",
           "grammarPoints": [
-            "复习现在时与宾格"
+            "复习形容词用法",
+            "否定句与疑问句结合"
           ],
-          "vocabularyDomain": "日常作息",
-          "dialogueScene": "描述一整天从早到晚的活动"
+          "vocabularyDomain": "قىزىل, كۆك, يېشىل, چوڭ, كىچىك, ئۇزۇن, قىسقا, ياخشى, ناچار, بۇ",
+          "dialogueScene": "评论穿着搭配"
         }
       ]
     },
     {
       "id": "ch04",
-      "title": "第四章：位置与方向",
-      "goal": "学习位格和与格，表达位置和方向。",
+      "title": "تۆتىنچى باب: ئورۇن ۋە يۆنىلىش 第四章：位置与方向",
+      "goal": "掌握基本格（主格、宾格、与格、位格）的用法，能询问和表达位置",
       "lessons": [
         {
           "id": "l13",
-          "title": "第1课：我在教室",
+          "title": "ئون ئۈچىنچى دەرس: قەيەردە؟ 第13课：在哪里？",
           "role": "intro",
           "grammarPoints": [
-            "位格后缀 -da/-de/-ta/-te (元音和谐与清浊)"
+            "位格（-دا/-دە，-تا/-تە），结合元音和谐",
+            "位置词（ئۈستى، ئاستى، ئىچى）"
           ],
-          "vocabularyDomain": "地名、房间",
-          "dialogueScene": "询问和说明位置"
+          "vocabularyDomain": "ئۆي, ئۆتەك, كرېۋەت, كۈنئاي, پارتىۋىن, ئىشىك, دېرىزە, ئۆستەل, ئورۇندۇق, ياستۇق",
+          "dialogueScene": "描述物品在房间的位置"
         },
         {
           "id": "l14",
-          "title": "第2课：去市场",
+          "title": "ئون تۆتىنچى دەرس: نەگە بارىسەن؟ 第14课：你去哪里？",
           "role": "expand",
           "grammarPoints": [
-            "与格后缀 -gha/-ge/-qa/-ke"
+            "与格（-غا/-گە，-قا/-كە），结合元音和谐",
+            "方向词（بېرىش، كېلىش）"
           ],
-          "vocabularyDomain": "地点、交通",
-          "dialogueScene": "问路和指方向"
+          "vocabularyDomain": "مەكتەپ, بازار, دوختۇر, كۈتۈپخانا, مۇزېي, سەمەتئەرگىشى, دۇكان, بارلىق, ئىستانسا, ئايرودروم",
+          "dialogueScene": "询问目的地"
         },
         {
           "id": "l15",
-          "title": "第3课：从家到学校",
+          "title": "ئون بەشىنچى دەرس: نىمىنى كۆردۈڭ؟ 第15课：你看到了什么？",
           "role": "synthesis",
           "grammarPoints": [
-            "位格与与格的区别",
-            "方向表达"
+            "宾格（-نى），结合元音和谐",
+            "宾语位置在动词前"
           ],
-          "vocabularyDomain": "路线",
-          "dialogueScene": "描述从家到学校的路线"
+          "vocabularyDomain": "تاغ, دەريا, دەرەخ, گۈل, قۇش, بۇلۇت, يۇلتۇز, ئاي, شەھەر, كۆك",
+          "dialogueScene": "描述看到的景物"
         },
         {
           "id": "l16",
-          "title": "第4课：问路",
+          "title": "ئون ئالتىنچى دەرس: چايخانا تېپىش 第16课：找茶馆",
           "role": "review",
           "grammarPoints": [
-            "复习位格与与格"
+            "复习位格、与格、宾格",
+            "综合问答"
           ],
-          "vocabularyDomain": "方位词",
-          "dialogueScene": "真实场景：向陌生人问路并指路"
+          "vocabularyDomain": "چايخانا, بازار, ئۆي, مەكتەپ, كۈتۈپخانا, ئۈستى, ئاستى, ئىچى, قەيەردە, نەگە",
+          "dialogueScene": "问路和指路（维吾尔茶馆场景，包含رەھمەت、ئەسسالامۇئەلەيكۇم等礼貌用语）"
         }
       ]
     },
     {
       "id": "ch05",
-      "title": "第五章：时间与日期",
-      "goal": "学习数词、时间表达和序数词。",
+      "title": "بەشىنچى باب: كۈندىلىك پائالىيەتلەر 第五章：日常活动",
+      "goal": "掌握动词现在时（含人称词尾），能描述日常习惯",
       "lessons": [
         {
           "id": "l17",
-          "title": "第1课：现在几点？",
+          "title": "ئون يەتتىنچى دەرس: نېمە قىلىسەن؟ 第17课：你做什么？",
           "role": "intro",
           "grammarPoints": [
-            "基数词 1-10",
-            "时点表达 (-da/-de 位格)"
+            "动词词干",
+            "现在时人称词尾（-مەن، -سەن، -دۇ），结合元音和谐"
           ],
-          "vocabularyDomain": "数字、时间单位",
-          "dialogueScene": "询问和回答时间"
+          "vocabularyDomain": "بارماق, كەلمەك, ئوقۇماق, يازماق, كۆرمەك, ئاڭلىماق, سۆزلەشمەك, يېمەك, ئىچمەك, ئۇخلىماق",
+          "dialogueScene": "问日常活动"
         },
         {
           "id": "l18",
-          "title": "第2课：今天星期几？",
+          "title": "ئون سەككىزىنچى دەرس: قاچان؟ 第18课：什么时候？",
           "role": "expand",
           "grammarPoints": [
-            "序数词 (-inchi/-nchi)",
-            "星期表达"
+            "时间表达（سائەت، كۈن）",
+            "疑问词（قاچان）"
           ],
-          "vocabularyDomain": "星期、月份",
-          "dialogueScene": "讨论日程安排"
+          "vocabularyDomain": "ئەتىگەن, چۈشتە, ئاخشام, سەھەر, كەچ, بۈگۈن, ئەتە, تۈنۈگۈن, ھەپتە, ئاي",
+          "dialogueScene": "询问时间安排"
         },
         {
           "id": "l19",
-          "title": "第3课：我的生日",
+          "title": "ئون توققۇزىنچى دەرس: ھەر كۈنى 第19课：每天",
           "role": "synthesis",
           "grammarPoints": [
-            "日期表达",
-            "时间状语从句 (-da/-de)"
+            "频率副词（ھەر كۈنى، بەزىدە）",
+            "现在时否定（-مايمەن）"
           ],
-          "vocabularyDomain": "节日、生日",
-          "dialogueScene": "计划生日聚会"
+          "vocabularyDomain": "ھەر, بەزىدە, ھەرگىز, ھەمىشە, گاھىدا, ئادەتتە, ناھايىتى, بەك, ئاز, كۆپ",
+          "dialogueScene": "谈论每天的习惯"
         },
         {
           "id": "l20",
-          "title": "第4课：约会",
+          "title": "يىگىرمىنچى دەرس: بىر كۈنىم 第20课：我的一天",
           "role": "review",
           "grammarPoints": [
-            "复习时间表达和时间从句"
+            "复习现在时所有形式",
+            "时间顺序"
           ],
-          "vocabularyDomain": "约会活动",
-          "dialogueScene": "约定见面时间和地点"
+          "vocabularyDomain": "يۇيۇنماق, تاماق يېمەك, ئىشلىمەك, ئوقۇماق, ئۇخلىماق, ئويلىماق, ئەتىگەن, چۈش, ئاخشام, كەچ",
+          "dialogueScene": "描述一整天日程"
         }
       ]
     },
     {
       "id": "ch06",
-      "title": "第六章：食物与购物",
-      "goal": "学习过去时和从格。",
+      "title": "ئالتىنچى باب: ئۆتكەن ۋەقەلەر 第六章：过去事件",
+      "goal": "掌握动词过去时（肯定、否定）及疑问句",
       "lessons": [
         {
           "id": "l21",
-          "title": "第1课：你吃了什么？",
+          "title": "يىگىرمە بىرىنچى دەرس: نېمە قىلدىڭ؟ 第21课：你做了什么？",
           "role": "intro",
           "grammarPoints": [
-            "动词过去时 (词干+ -di/-ti/-qi)"
+            "过去时人称词尾（-دىم، -دىڭ، -دى），结合元音和谐",
+            "过去时肯定"
           ],
-          "vocabularyDomain": "食物",
-          "dialogueScene": "谈论早餐"
+          "vocabularyDomain": "ئوقۇدۇم, يازدىم, كۆردۈم, ئاڭلىدىم, يەدىم, ئىچتىم, كەلدىم, باردىم, ئىشلىدىم, ئويلىدىم",
+          "dialogueScene": "问昨天做了什么"
         },
         {
           "id": "l22",
-          "title": "第2课：从超市买的",
+          "title": "يىگىرمە ئىككىنچى دەرس: قەيەرگە باردىڭ؟ 第22课：你去了哪里？",
           "role": "expand",
           "grammarPoints": [
-            "从格后缀 -din/-tin"
+            "过去时与位格/与格结合",
+            "疑问句（...دىڭمۇ؟）"
           ],
-          "vocabularyDomain": "购物、商品",
-          "dialogueScene": "询问东西从哪里买的"
+          "vocabularyDomain": "مۇزېي, سەمەتئەرگىشى, چايخانا, بازار, مەكتەپ, كۈتۈپخانا, دوختۇر, ئۆي, دۇكان, ئىستانسا",
+          "dialogueScene": "询问旅行经历"
         },
         {
           "id": "l23",
-          "title": "第3课：昨天我去市场了",
+          "title": "يىگىرمە ئۈچىنچى دەرس: بىلمەي قالدىم 第23课：我不知道",
           "role": "synthesis",
           "grammarPoints": [
-            "过去时与从格结合",
-            "时间顺序表达"
+            "过去时否定（-مىدىم）",
+            "动词 بىل 的过去形式"
           ],
-          "vocabularyDomain": "市场、价格",
-          "dialogueScene": "描述昨天的购物经历"
+          "vocabularyDomain": "بىل, كۆر, ئاڭلا, تۇت, ئېنىق, مەلۇم, چۈشەن, بىلمەك, كۆرمەك, ئاڭلىمەك",
+          "dialogueScene": "谈论没做的事情"
         },
         {
           "id": "l24",
-          "title": "第4课：餐馆点餐",
+          "title": "يىگىرمە تۆتىنچى دەرس: ھەپتەئاخىرى 第24课：周末",
           "role": "review",
           "grammarPoints": [
-            "复习过去时与从格"
+            "复习过去时全部",
+            "时间副词（كەچە، تۈنۈگۈن）"
           ],
-          "vocabularyDomain": "点餐用语",
-          "dialogueScene": "在餐馆点餐并结账"
+          "vocabularyDomain": "كىنو, سەير قىلىش, ئوقۇش, يازماق, ئۇخلىماق, كەچە, تۈنۈگۈن, بۈگۈن, ئەتە, يەر",
+          "dialogueScene": "分享周末活动"
         }
       ]
     },
     {
       "id": "ch07",
-      "title": "第七章：旅行与交通",
-      "goal": "学习将来时和命令式。",
+      "title": "يەتتىنچى باب: كەلگۈسى پىلانلار 第七章：未来计划",
+      "goal": "掌握将来时、祈使式和意愿表达",
       "lessons": [
         {
           "id": "l25",
-          "title": "第1课：我明天去北京",
+          "title": "يىگىرمە بەشىنچى دەرس: نېمە قىلماقچى؟ 第25课：打算做什么？",
           "role": "intro",
           "grammarPoints": [
-            "将来时 (现在时形式表将来，或 -maqchi 结构)"
+            "将来时（-ماقچى）",
+            "意愿动词"
           ],
-          "vocabularyDomain": "旅行、城市",
-          "dialogueScene": "谈论旅行计划"
+          "vocabularyDomain": "ئوقۇماقچى, خىزمەت قىلماقچى, ساۋاق قىلماقچى, سۆزلەشمەكچى, كۆرمەكچى, ئۇچرىماقچى, چىقماقچى, كەلمەكچى, بارماقچى, ئالماقچى",
+          "dialogueScene": "表达打算"
         },
         {
           "id": "l26",
-          "title": "第2课：请坐！",
+          "title": "يىگىرمە ئالتىنچى دەرس: كەل، قىلايلى 第26课：来，我们一起做",
           "role": "expand",
           "grammarPoints": [
-            "命令式 (动词词干+ 零形或加 -iŋ/-iŋlar 等)"
+            "祈使式（-ايلى/-ەيلى）",
+            "建议表达"
           ],
-          "vocabularyDomain": "交通指令",
-          "dialogueScene": "司机和乘客对话"
+          "vocabularyDomain": "ئاشخانا, قوللىشىش, بىرلىكتە, بىز, سىز, سىلەر, ئۇلار, كەل, قىل, ئوقۇ",
+          "dialogueScene": "邀请一起行动"
         },
         {
           "id": "l27",
-          "title": "第3课：我要买票",
+          "title": "يىگىرمە يەتتىنچى دەرس: ئەگەر ...لىك 第27课：如果…",
           "role": "synthesis",
           "grammarPoints": [
-            "将来时与命令式结合",
-            "请求与回应"
+            "条件-将来（ئەگەر ...سا）",
+            "将来时条件句"
           ],
-          "vocabularyDomain": "车站、票务",
-          "dialogueScene": "在火车站买票"
+          "vocabularyDomain": "يامغۇر, قار, ئىسسىق, سوغۇق, شامال, بۇلۇت, ئوچۇق, قارا, يورۇق, نەم",
+          "dialogueScene": "讨论天气对计划的影响（新疆典型气候如قار، شامال）"
         },
         {
           "id": "l28",
-          "title": "第4课：乘出租车",
+          "title": "يىگىرمە سەككىزىنچى دەرس: دەم ئېلىش پىلانى 第28课：度假计划",
           "role": "review",
           "grammarPoints": [
-            "复习将来时与命令式"
+            "复习将来时、祈使式、条件",
+            "时间状语"
           ],
-          "vocabularyDomain": "出租车用语",
-          "dialogueScene": "乘出租车去目的地"
+          "vocabularyDomain": "مېھمانخانا, پلاژ, تاغ, دەريا, سەپەر, پىلان, كۈن, ئاي, يىل, شەھەر",
+          "dialogueScene": "制定度假计划"
         }
       ]
     },
     {
       "id": "ch08",
-      "title": "第八章：爱好与能力",
-      "goal": "学习能愿动词和愿望表达。",
+      "title": "سەككىزىنچى باب: سېلىشتۇرما ۋە ئەڭ 第八章：比较与最高级",
+      "goal": "掌握形容词比较级、最高级和多种疑问词",
       "lessons": [
         {
           "id": "l29",
-          "title": "第1课：我会说维吾尔语",
+          "title": "يىگىرمە توققۇزىنچى دەرس: ...دىن چوڭ 第29课：比…大",
           "role": "intro",
           "grammarPoints": [
-            "能力结构 (动词词干+ -ala-)"
+            "比较级（...دىن ...راق/-رەك），结合元音和谐",
+            "从格（-دىن）"
           ],
-          "vocabularyDomain": "语言、技能",
-          "dialogueScene": "谈论会说什么语言"
+          "vocabularyDomain": "ئېگىز, تېمپېراتۇرا, چوڭ, كىچىك, ئۇزۇن, قىسقا, ياخشى, ناچار, ئېسىل, پىششىق",
+          "dialogueScene": "比较两个事物"
         },
         {
           "id": "l30",
-          "title": "第2课：我想去游泳",
+          "title": "ئوتتۇزىنچى دەرس: ئەڭ ياخشى 第30课：最好的",
           "role": "expand",
           "grammarPoints": [
-            "愿望动词 xalimaq (想要) + 动词原型"
+            "最高级（ئەڭ + 形容词）",
+            "疑问词（قايسى， نە）"
           ],
-          "vocabularyDomain": "运动、爱好",
-          "dialogueScene": "表达兴趣和愿望"
+          "vocabularyDomain": "ئېسىل, پىششىق, چىرايلىق, ئېگىز, تېز, ئېنىق, قايسى, نە, قانداق, نېمە",
+          "dialogueScene": "选择最好的"
         },
         {
           "id": "l31",
-          "title": "第3课：你必须学习",
+          "title": "ئوتتۇز بىرىنچى دەرس: قانچىلەر بار؟ 第31课：有多少？",
           "role": "synthesis",
           "grammarPoints": [
-            "必须 (lazim) 结构",
-            "能愿与愿望结合"
+            "数量比较（قانچە ...）",
+            "程度副词（بەك، ناھايىتى）"
           ],
-          "vocabularyDomain": "学习、工作",
-          "dialogueScene": "讨论必须做的事情"
+          "vocabularyDomain": "بىر, ئون, يىگىرمە, ئوتتۇز, قىرىق, ئەللىك, ئاتمىش, يەتمىش, سەكسەن, توقسان",
+          "dialogueScene": "比较价格"
         },
         {
           "id": "l32",
-          "title": "第4课：周末计划",
+          "title": "ئوتتۇز ئىككىنچى دەرس: بازاردا 第32课：在市场上",
           "role": "review",
           "grammarPoints": [
-            "复习能力、愿望、必须"
+            "复习比较级、最高级",
+            "购物用语"
           ],
-          "vocabularyDomain": "周末活动",
-          "dialogueScene": "讨论周末安排，使用多种表达"
+          "vocabularyDomain": "ئۈزۈم, كۆكتات, نان, گۆش, سۈت, قەنت, چاي, ياغ, كىيىم, بەك",
+          "dialogueScene": "讨价还价（包含维吾尔市场典型用语如ئوچۇق，رەھمەت）"
         }
       ]
     },
     {
       "id": "ch09",
-      "title": "第九章：健康与身体",
-      "goal": "学习比较级、最高级和疑问词。",
+      "title": "توققۇزىنچى باب: قاتناش ۋە يول 第九章：交通与路线",
+      "goal": "掌握后置词用法和并列句",
       "lessons": [
         {
           "id": "l33",
-          "title": "第1课：她比我高",
+          "title": "ئوتتۇز ئۈچىنچى دەرس: قانداق بېرىش 第33课：怎么去",
           "role": "intro",
           "grammarPoints": [
-            "形容词比较级 (-raq/-rek)"
+            "后置词（بىلەن، ئۈچۈن）",
+            "工具格（-بىلەن）"
           ],
-          "vocabularyDomain": "身体特征",
-          "dialogueScene": "比较身高和年龄"
+          "vocabularyDomain": "ئاپتوموبىل, پويىز, ئايروپىلان, ۋېلىسپىت, ماشىنا, تاكسى, ئوتتۇرا, قاتناش, يول, بېكەت",
+          "dialogueScene": "问路和交通方式"
         },
         {
           "id": "l34",
-          "title": "第2课：最好的医院",
+          "title": "ئوتتۇز تۆتىنچى دەرس: چۈشىنىش 第34课：理解",
           "role": "expand",
           "grammarPoints": [
-            "最高级 (eng + 形容词)"
+            "后置词（ھەققىدە، توغرىسىدا）",
+            "并列连词（ۋە، ھەم، ...سىز）"
           ],
-          "vocabularyDomain": "医院、健康",
-          "dialogueScene": "讨论最好的选择"
+          "vocabularyDomain": "ئېغىر, قىسقا, چېتىشلىق, ئاسان, تېز, ئاستا, روشەن, قاراڭغۇ, يورۇق, قىزىق",
+          "dialogueScene": "问路时听不懂"
         },
         {
           "id": "l35",
-          "title": "第3课：你哪里疼？",
+          "title": "ئوتتۇز بەشىنچى دەرس: بۇ تۇرۇبا يولى 第35课：这是地铁线",
           "role": "synthesis",
           "grammarPoints": [
-            "疑问词 (kim, nima, qandaq, qani, qachan 等)"
+            "后置词与名词结合",
+            "并列句连接（...، ...）"
           ],
-          "vocabularyDomain": "身体部位、症状",
-          "dialogueScene": "看医生时描述症状"
+          "vocabularyDomain": "بېكەت, لىنىيە, تۇرۇبا, ئىستانسا, ماشىنا, پويىز, ئايروپىلان, ۋېلىسپىت, تاكسى, ئاپتوبۇس",
+          "dialogueScene": "讨论地铁换乘"
         },
         {
           "id": "l36",
-          "title": "第4课：看病",
+          "title": "ئوتتۇز ئالتىنچى دەرس: سەپەر ھېكايىسى 第36课：旅行故事",
           "role": "review",
           "grammarPoints": [
-            "复习比较级、最高级、疑问词"
+            "复习后置词、并列句",
+            "综合描述"
           ],
-          "vocabularyDomain": "就医对话",
-          "dialogueScene": "真实场景：去医院看病，询问病情并拿药"
+          "vocabularyDomain": "جوغراپىيە, يولۇچى, سەپەر, ئاپتوموبىل, پويىز, ئايروپىلان, مېھمانخانا, چايخانا, بازار, تاغ",
+          "dialogueScene": "分享一次旅行"
         }
       ]
     },
     {
       "id": "ch10",
-      "title": "第十章：文化与节日",
-      "goal": "学习条件式和假设句。",
+      "title": "ئونىنچى باب: ماھارەت ۋە رۇخسەت 第十章：能力与许可",
+      "goal": "掌握情态动词（能、可以、必须）和动词不定式",
       "lessons": [
         {
           "id": "l37",
-          "title": "第1课：如果你来...",
+          "title": "ئوتتۇز يەتتىنچى دەرس: قىلالايمسەن؟ 第37课：你能吗？",
           "role": "intro",
           "grammarPoints": [
-            "条件式 (动词词干+ -sa/-se)"
+            "能力情态（-الاي/-ەلەي）",
+            "动词不定式（-ماق）"
           ],
-          "vocabularyDomain": "节日、庆祝",
-          "dialogueScene": "邀请朋友参加节日活动"
+          "vocabularyDomain": "ئۇقۇماق, يازماق, سۆزلەش, ئۇچۇش, يۈزۈش, پىشۇرۇش, سېلىش, توتۇش, ئالتۇن, كۇمپيۇتېر",
+          "dialogueScene": "询问会不会做某事"
         },
         {
           "id": "l38",
-          "title": "第2课：如果下雨，我就不去",
+          "title": "ئوتتۇز سەككىزىنچى دەرس: رۇخسەت قىلماق 第38课：许可",
           "role": "expand",
           "grammarPoints": [
-            "假设句 (条件+结果)"
+            "许可能愿（-سىز بولمايدۇ）",
+            "禁止表达（مەنئى قىلىش）"
           ],
-          "vocabularyDomain": "天气、决定",
-          "dialogueScene": "根据天气做计划"
+          "vocabularyDomain": "قائىدە, رۇخسەت, مەنئى, بولمايدۇ, يارايدۇ, كېرەك, چوقۇم, مەجبۇر, ئەمەس, ياخشى",
+          "dialogueScene": "请求许可"
         },
         {
           "id": "l39",
-          "title": "第3课：当新年时...",
+          "title": "ئوتتۇز توققۇزىنچى دەرس: چوقۇم قىلىش 第39课：必须做",
           "role": "synthesis",
           "grammarPoints": [
-            "时间从句 (-ganda/-gende)",
-            "条件与时间结合"
+            "义务情态（چوقۇم）",
+            "情态否定"
           ],
-          "vocabularyDomain": "传统习俗",
-          "dialogueScene": "描述节日习俗"
+          "vocabularyDomain": "مەجبۇر, كېرەك, چوقۇم, يارايدۇ, بولمايدۇ, ئەمەس, زۆرۈر, لازىم, مۇھىم, ئورتاق",
+          "dialogueScene": "谈论必须做的事"
         },
         {
           "id": "l40",
-          "title": "第4课：节日聚会",
+          "title": "قىرىقىنچى دەرس: سەمىمىي تەكلىپ 第40课：诚挚邀请",
           "role": "review",
           "grammarPoints": [
-            "复习条件式、假设句、时间从句"
+            "复习情态动词",
+            "礼貌请求"
           ],
-          "vocabularyDomain": "聚会活动",
-          "dialogueScene": "参加节日聚会，谈论假设和条件"
+          "vocabularyDomain": "تەكلىپ, مېھمان, كەل, قىل, ئوقۇ, ياخشى, رەھمەت, ئەسسالامۇئەلەيكۇم, خوش, كۆرۈشكەندە",
+          "dialogueScene": "邀请朋友做客（包含维吾尔习俗：请客人坐上位、喝茶礼仪）"
         }
       ]
     },
     {
       "id": "ch11",
-      "title": "第十一章：工作与职业",
-      "goal": "学习后置词和动词进行体。",
+      "title": "ئون بىرىنچى باب: سەۋەب ۋە نەتىجە 第十一章：原因与结果",
+      "goal": "掌握原因、条件、让步从句，能表达复杂逻辑关系",
       "lessons": [
         {
           "id": "l41",
-          "title": "第1课：用电脑工作",
+          "title": "قىرىق بىرىنچى دەرس: نېمە ئۈچۈن؟ 第41课：为什么？",
           "role": "intro",
           "grammarPoints": [
-            "后置词 (bilan, üchün, haqqida 等)"
+            "原因从句（چۈنكى، چونكا）",
+            "连接词（شۇڭا）"
           ],
-          "vocabularyDomain": "办公室设备",
-          "dialogueScene": "谈论工作方式"
+          "vocabularyDomain": "سەۋەب, نەتىجە, چۈنكى, شۇڭا, چونكا, ئەمما, بىراق, لېكىن, پەقەت, يەنى",
+          "dialogueScene": "解释原因"
         },
         {
           "id": "l42",
-          "title": "第2课：我正在写报告",
+          "title": "قىرىق ئىككىنچى دەرس: ئەگەر بولسا 第42课：如果是这样",
           "role": "expand",
           "grammarPoints": [
-            "动词进行体 (-ivat-)"
+            "条件从句（ئەگەر ...سا، ...غاندا）",
+            "虚拟语气"
           ],
-          "vocabularyDomain": "工作活动",
-          "dialogueScene": "描述正在进行的工作"
+          "vocabularyDomain": "پەرەز, پىكرى, ئەگەر, بولسا, كەلسە, بارسا, قىلسا, ئوقۇسا, يازسا, كۆرسە",
+          "dialogueScene": "假设条件讨论"
         },
         {
           "id": "l43",
-          "title": "第3课：他为了项目加班",
+          "title": "قىرىق ئۈچىنچى دەرس: گەرچە بولسىمۇ 第43课：尽管",
           "role": "synthesis",
           "grammarPoints": [
-            "后置词与进行体结合",
-            "原因和目的"
+            "让步从句（گەرچە ...سىمۇ）",
+            "转折（بىراق، ئەمما）"
           ],
-          "vocabularyDomain": "项目、加班",
-          "dialogueScene": "讨论工作压力和原因"
+          "vocabularyDomain": "لېكىن, پەقەت, ئەمما, بىراق, گەرچە, بولسىمۇ, قارسى, قوبۇل, رەت, ئوخشاش",
+          "dialogueScene": "表达然而"
         },
         {
           "id": "l44",
-          "title": "第4课：面试",
+          "title": "قىرىق تۆتىنچى دەرس: بىر قارار چىقىرىش 第44课：做决定",
           "role": "review",
           "grammarPoints": [
-            "复习后置词和进行体"
+            "复习原因、条件、让步",
+            "综合使用"
           ],
-          "vocabularyDomain": "面试用语",
-          "dialogueScene": "模拟求职面试，介绍工作经验"
+          "vocabularyDomain": "قارار, تاللاش, تەكلىپ, ئەڭ, ياخشى, ناچار, ئەگەر, چۈنكى, شۇڭا, لېكىن",
+          "dialogueScene": "讨论并做出决定"
         }
       ]
     },
     {
       "id": "ch12",
-      "title": "第十二章：综合应用",
-      "goal": "综合复习所有语法点，掌握复合句和间接引语。",
+      "title": "ئون ئىككىنچى باب: ئومۇمىي تەكرار ۋە چوڭقۇرلاشتۇرۇش 第十二章：综合复习与深化",
+      "goal": "综合运用所有语法点，能进行较复杂的日常对话",
       "lessons": [
         {
           "id": "l45",
-          "title": "第1课：并列句",
-          "role": "intro",
+          "title": "قىرىق بەشىنچى دەرس: ئىش-ئوقۇش ھەققىدە 第45课：关于工作学习",
+          "role": "review",
           "grammarPoints": [
-            "并列连词 (we, yaki, lekin 等)"
+            "复习格、时态混合",
+            "话题扩展（仅复用已学语法）"
           ],
-          "vocabularyDomain": "综合场景",
-          "dialogueScene": "描述多件事情"
+          "vocabularyDomain": "خىزمەت, ئوقۇش, تەجرىبە, مەكتەپ, دوختۇر, ئوقۇتقۇچى, ئىشچى, ئۆرتەك, ياخشى, ناچار",
+          "dialogueScene": "谈论工作学习经历"
         },
         {
           "id": "l46",
-          "title": "第2课：定语从句",
-          "role": "expand",
+          "title": "قىرىق ئالتىنچى دەرس: ئىجتىمائىي مۇناسىۋەت 第46课：社交关系",
+          "role": "review",
           "grammarPoints": [
-            "定语从句 (使用 -gha/-gen 等)"
+            "复习情态、从句",
+            "礼貌用语"
           ],
-          "vocabularyDomain": "描述人物",
-          "dialogueScene": "谈论某个特定的人或物"
+          "vocabularyDomain": "دوست, ھەمسۆھبەت, تونۇش, كۆرۈش, سۆزلەش, ئەسسالامۇئەلەيكۇم, رەھمەت, خوش, ياخشى, كەل",
+          "dialogueScene": "结交新朋友"
         },
         {
           "id": "l47",
-          "title": "第3课：间接引语",
-          "role": "synthesis",
+          "title": "قىرىق يەتتىنچى دەرس: مەدەنىيەت پەرقلىرى 第47课：文化差异",
+          "role": "review",
           "grammarPoints": [
-            "转述别人的话 (de- 结构)"
+            "比较、条件、让步综合",
+            "文化表达（仅复用已学）"
           ],
-          "vocabularyDomain": "新闻、消息",
-          "dialogueScene": "转述一个事件或对话"
+          "vocabularyDomain": "ئادەت, دەسكۈر, تەقدىر, مەدەنىيەت, ئائىلە, تاماق, كىيىم, ئىسلام, ئۇيغۇر, جۇڭگو",
+          "dialogueScene": "讨论文化习俗"
         },
         {
           "id": "l48",
-          "title": "第4课：自由对话",
+          "title": "قىرىق سەككىزىنچى دەرس: كەلگۈسى پىلان 第48课：未来计划",
           "role": "review",
           "grammarPoints": [
-            "综合复习所有语法"
+            "综合所有语法",
+            "自由表达"
           ],
-          "vocabularyDomain": "综合",
-          "dialogueScene": "真实场景长对话：旅行、购物、工作等综合情景"
+          "vocabularyDomain": "ئارزۇ, نىشان, پىلان, كەلگۈسى, ئوقۇش, خىزمەت, سەپەر, دەم ئېلىش, ئائىلە, دوست",
+          "dialogueScene": "分享未来梦想和计划"
         }
       ]
     }

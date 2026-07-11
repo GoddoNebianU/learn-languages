@@ -11,7 +11,7 @@ import { z } from "zod";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { callDeepSeek, stripMarkdownJson, printCost } from "./deepseek-client";
+import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "./deepseek-client";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");
@@ -161,6 +161,32 @@ async function main() {
   if (!syllabus) {
     console.error("All attempts failed.");
     process.exit(1);
+  }
+
+  console.log("Self-critique pass (thinking mode ON)...");
+  const critiquePrompt = `请审查以下教学大纲 JSON 的教学质量，逐一检查并指出具体问题：
+
+1. 【语法递进】对于${opts.lang}的形态特点，教学顺序是否最优？前置语法点是否在后续课程中反复出现？有没有语法点引入过早或过晚？
+2. 【章节结构】每章第4课（review角色）是否为纯应用课？是否有至少一章是应用导向（真实场景，不引入新语法）？
+3. 【形态音系】元音和谐/性数配合等规则是否在第1章引入？后续相关后缀章节是否复习？
+4. 【词汇分布】每课词汇量是否均匀（10-12词）？词汇主题是否有连贯性？
+5. 【对话场景】是否具有文化真实性？
+
+请列出所有问题和改进建议。`;
+
+  const originalJson = JSON.stringify(syllabus, null, 2);
+  const revisedJson = await critiqueAndRevise(originalJson, critiquePrompt);
+  try {
+    const revisedRaw = JSON.parse(stripMarkdownJson(revisedJson));
+    const revisedResult = syllabusSchema.safeParse(revisedRaw);
+    if (revisedResult.success) {
+      syllabus = revisedResult.data;
+      console.log("Syllabus improved after self-critique");
+    } else {
+      console.log("Self-critique output invalid, keeping original");
+    }
+  } catch {
+    console.log("Self-critique JSON parse failed, keeping original");
   }
 
   const courseDir = join(DATA_DIR, syllabus.id);
