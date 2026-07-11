@@ -463,7 +463,21 @@
       "actions": "مەشغۇلاتلار",
       "view": "كۆرۈش"
     },
-    "joined": "قوشۇلدى"
+    "stats": {
+      "title": "ئۆگىنىش ستاتىستىكىسى",
+      "currentStreak": "ئۇدا كۈن",
+      "longestStreak": "ئەڭ ئۇزۇن ئۇدا",
+      "decksCreated": "دېكلار",
+      "totalCards": "كارتا",
+      "coursesEnrolled": "دەرسلىكلەر",
+      "lessonsCompleted": "تاماملانغان دەرس",
+      "translations": "تەرجىمىلەر",
+      "lookups": "سۆز ئىزدەش"
+    },
+    "joined": "قوشۇلدى",
+    "lastActive": "ئاخىرقى ئاكتىپ",
+    "profileUpdated": "ئۇچۇر يېڭىلانغان",
+    "never": "ئەسلا"
   },
   "follow": {
     "follow": "ئەگىشىش",

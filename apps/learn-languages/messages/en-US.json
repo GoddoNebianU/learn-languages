@@ -409,6 +409,9 @@
     "notSet": "Not Set",
     "memberSince": "Member Since",
     "joined": "Joined",
+    "lastActive": "Last Active",
+    "profileUpdated": "Profile Updated",
+    "never": "Never",
     "logout": "Logout",
     "deleteAccount": {
       "button": "Delete Account",
@@ -432,6 +435,17 @@
       "createdAt": "Created At",
       "actions": "Actions",
       "view": "View"
+    },
+    "stats": {
+      "title": "Study Stats",
+      "currentStreak": "Day Streak",
+      "longestStreak": "Best Streak",
+      "decksCreated": "Decks",
+      "totalCards": "Cards",
+      "coursesEnrolled": "Courses",
+      "lessonsCompleted": "Lessons Done",
+      "translations": "Translations",
+      "lookups": "Lookups"
     }
   },
   "decks": {

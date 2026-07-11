@@ -1,12 +1,15 @@
 import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
+import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
   RepoInputFindUserByEmail,
   RepoInputFindUserById,
   RepoInputFindUserByUsername,
   RepoInputDeleteUserCascade,
+  RepoInputGetUserProfileStats,
   RepoOutputUserProfile,
   RepoOutputDeleteUserCascade,
+  RepoOutputUserProfileStats,
 } from "./auth-repository-dto";
 
 const log = createLogger("auth-repository");
@@ -20,6 +23,9 @@ const USER_PUBLIC_SELECT = {
   bio: true,
   createdAt: true,
   updatedAt: true,
+  currentStreak: true,
+  longestStreak: true,
+  lastActiveDate: true,
 } as const;
 
 export async function repoFindUserByUsername(
@@ -51,6 +57,31 @@ export async function repoFindUserByEmail(
   });
 
   return user;
+}
+
+export async function repoGetUserProfileStats(
+  dto: RepoInputGetUserProfileStats
+): Promise<RepoOutputUserProfileStats> {
+  const [enrolledCoursesCount, completedLessonsCount, activityGroups] = await Promise.all([
+    prisma.courseEnrollment.count({ where: { userId: dto.userId } }),
+    prisma.lessonProgress.count({ where: { userId: dto.userId, status: "completed" } }),
+    prisma.activityLog.groupBy({
+      by: ["action"],
+      where: { userId: dto.userId },
+      _count: { _all: true },
+    }),
+  ]);
+
+  const countsByAction = new Map(
+    activityGroups.map((g) => [g.action, g._count._all] as const)
+  );
+
+  return {
+    enrolledCoursesCount,
+    completedLessonsCount,
+    translationsCount: countsByAction.get(ACTIVITY_ACTIONS.TRANSLATOR.TRANSLATE) ?? 0,
+    lookupsCount: countsByAction.get(ACTIVITY_ACTIONS.DICTIONARY.LOOKUP) ?? 0,
+  };
 }
 
 export async function repoDeleteUserCascade(

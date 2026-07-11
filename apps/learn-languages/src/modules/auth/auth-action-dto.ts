@@ -14,6 +14,18 @@ export const validateActionInputGetUserProfileByUsername = generateValidator(
   schemaActionInputGetUserProfileByUsername
 );
 
+const schemaActionInputGetUserProfileStats = z.object({
+  userId: z.string().min(1),
+});
+
+export type ActionInputGetUserProfileStats = z.infer<
+  typeof schemaActionInputGetUserProfileStats
+>;
+
+export const validateActionInputGetUserProfileStats = generateValidator(
+  schemaActionInputGetUserProfileStats
+);
+
 export type ActionOutputUserProfile = {
   success: boolean;
   message: string;
@@ -26,6 +38,20 @@ export type ActionOutputUserProfile = {
     bio: string | null;
     createdAt: Date;
     updatedAt: Date;
+    currentStreak: number;
+    longestStreak: number;
+    lastActiveDate: Date | null;
+  };
+};
+
+export type ActionOutputUserProfileStats = {
+  success: boolean;
+  message: string;
+  data?: {
+    enrolledCoursesCount: number;
+    completedLessonsCount: number;
+    translationsCount: number;
+    lookupsCount: number;
   };
 };
 

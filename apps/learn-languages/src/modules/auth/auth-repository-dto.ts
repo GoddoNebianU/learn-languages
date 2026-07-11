@@ -10,7 +10,21 @@ export type RepoOutputUserProfile = {
   bio: string | null;
   createdAt: Date;
   updatedAt: Date;
+  currentStreak: number;
+  longestStreak: number;
+  lastActiveDate: Date | null;
 } | null;
+
+export type RepoInputGetUserProfileStats = {
+  userId: string;
+};
+
+export type RepoOutputUserProfileStats = {
+  enrolledCoursesCount: number;
+  completedLessonsCount: number;
+  translationsCount: number;
+  lookupsCount: number;
+};
 
 // Input types
 export type RepoInputFindUserByUsername = {

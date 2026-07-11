@@ -1,11 +1,18 @@
 import { auth } from "@/lib/auth";
-import { repoFindUserByUsername, repoFindUserById, repoDeleteUserCascade } from "./auth-repository";
+import {
+  repoFindUserByUsername,
+  repoFindUserById,
+  repoDeleteUserCascade,
+  repoGetUserProfileStats,
+} from "./auth-repository";
 import {
   ServiceInputGetUserProfileByUsername,
   ServiceInputGetUserProfileById,
   ServiceInputDeleteAccount,
+  ServiceInputGetUserProfileStats,
   ServiceOutputUserProfile,
   ServiceOutputDeleteAccount,
+  ServiceOutputUserProfileStats,
 } from "./auth-service-dto";
 import { createLogger } from "@/lib/logger";
 
@@ -23,6 +30,13 @@ export async function serviceGetUserProfileById(
 ): Promise<ServiceOutputUserProfile> {
   log.debug("Getting user profile by id", { id: dto.id });
   return await repoFindUserById(dto);
+}
+
+export async function serviceGetUserProfileStats(
+  dto: ServiceInputGetUserProfileStats
+): Promise<ServiceOutputUserProfileStats> {
+  log.debug("Getting user profile stats", { userId: dto.userId });
+  return await repoGetUserProfileStats(dto);
 }
 
 export async function serviceDeleteAccount(

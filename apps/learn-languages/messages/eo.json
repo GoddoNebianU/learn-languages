@@ -409,6 +409,9 @@
     "notSet": "Ne Agordita",
     "memberSince": "Membro De",
     "joined": "Aliĝis",
+    "lastActive": "Laste Aktiva",
+    "profileUpdated": "Profilo Ĝisdatigita",
+    "never": "Neniam",
     "logout": "Elsaluti",
     "deleteAccount": {
       "button": "Forigi Konton",
@@ -432,6 +435,17 @@
       "createdAt": "Kreita Je",
       "actions": "Agoj",
       "view": "Vidi"
+    },
+    "stats": {
+      "title": "Lernostatistikoj",
+      "currentStreak": "Sinsekvaj Tagoj",
+      "longestStreak": "Plej Longa Sinsekvo",
+      "decksCreated": "Kartaroj",
+      "totalCards": "Kartoj",
+      "coursesEnrolled": "Kursoj",
+      "lessonsCompleted": "Lecionoj Faritaj",
+      "translations": "Tradukoj",
+      "lookups": "Serĉoj"
     }
   },
   "decks": {

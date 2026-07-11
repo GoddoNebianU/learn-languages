@@ -5,7 +5,7 @@ import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { LinkButton } from "@/design-system/link-button";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
-import { actionGetUserProfileByUsername } from "@/modules/auth/auth-action";
+import { actionGetUserProfileByUsername, actionGetUserProfileStats } from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";
 import { formatDate } from "@/lib/format-date";
@@ -15,7 +15,17 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { FollowStats } from "@/components/follow/FollowStats";
-import { BadgeCheck } from "lucide-react";
+import {
+  BadgeCheck,
+  BookOpen,
+  CheckCircle2,
+  Flame,
+  GraduationCap,
+  Languages,
+  Layers,
+  Library,
+  Trophy,
+} from "lucide-react";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 
 export async function generateMetadata({
@@ -53,12 +63,32 @@ export default async function UserPage({ params }: UserPageProps) {
 
   const user = result.data;
 
-  const [decksResult, followStatus] = await Promise.all([
+  const [decksResult, followStatus, statsResult] = await Promise.all([
     actionGetDecksByUserId({ userId: user.id }),
     actionGetFollowStatus({ targetUserId: user.id }),
+    actionGetUserProfileStats({ userId: user.id }),
   ]);
 
   const decks = decksResult.success && decksResult.data ? decksResult.data : [];
+
+  const profileStats =
+    statsResult.success && statsResult.data
+      ? statsResult.data
+      : { enrolledCoursesCount: 0, completedLessonsCount: 0, translationsCount: 0, lookupsCount: 0 };
+
+  const decksCount = decks.length;
+  const totalCards = decks.reduce((sum, deck) => sum + (deck.cardCount ?? 0), 0);
+
+  const stats = [
+    { icon: Flame, value: user.currentStreak, label: t("stats.currentStreak"), iconClass: "text-orange-500" },
+    { icon: Trophy, value: user.longestStreak, label: t("stats.longestStreak"), iconClass: "text-amber-500" },
+    { icon: Library, value: decksCount, label: t("stats.decksCreated"), iconClass: "text-blue-500" },
+    { icon: Layers, value: totalCards, label: t("stats.totalCards"), iconClass: "text-violet-500" },
+    { icon: GraduationCap, value: profileStats.enrolledCoursesCount, label: t("stats.coursesEnrolled"), iconClass: "text-emerald-500" },
+    { icon: CheckCircle2, value: profileStats.completedLessonsCount, label: t("stats.lessonsCompleted"), iconClass: "text-green-500" },
+    { icon: Languages, value: profileStats.translationsCount, label: t("stats.translations"), iconClass: "text-cyan-500" },
+    { icon: BookOpen, value: profileStats.lookupsCount, label: t("stats.lookups"), iconClass: "text-rose-500" },
+  ];
 
   const isOwnProfile = session?.user?.username === username || session?.user?.email === username;
 
@@ -135,12 +165,24 @@ export default async function UserPage({ params }: UserPageProps) {
       </Card>
 
       <Card variant="bordered" padding="md" className="mb-6">
+        <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("stats.title")}</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, label, iconClass }) => (
+            <div
+              key={label}
+              className="flex flex-col items-center rounded-lg border border-gray-200 bg-gray-50 p-4 text-center"
+            >
+              <Icon className={`mb-2 h-6 w-6 ${iconClass}`} aria-hidden />
+              <span className="text-2xl font-bold text-gray-900">{value}</span>
+              <span className="mt-1 text-xs text-gray-500">{label}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card variant="bordered" padding="md" className="mb-6">
         <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("accountInfo")}</h2>
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-sm font-medium text-gray-500">{t("userId")}</dt>
-            <dd className="mt-1 font-mono text-sm break-all text-gray-900">{user.id}</dd>
-          </div>
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("username")}</dt>
             <dd className="mt-1 text-sm text-gray-900">
@@ -158,6 +200,22 @@ export default async function UserPage({ params }: UserPageProps) {
             <dd className="mt-1 text-sm text-gray-900">
               {formatDate(user.createdAt, locale)}
             </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-medium text-gray-500">{t("lastActive")}</dt>
+            <dd className="mt-1 text-sm text-gray-900">
+              {user.lastActiveDate ? formatDate(user.lastActiveDate, locale) : t("never")}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-medium text-gray-500">{t("profileUpdated")}</dt>
+            <dd className="mt-1 text-sm text-gray-900">
+              {formatDate(user.updatedAt, locale)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-medium text-gray-500">{t("userId")}</dt>
+            <dd className="mt-1 font-mono text-sm break-all text-gray-900">{user.id}</dd>
           </div>
         </dl>
       </Card>

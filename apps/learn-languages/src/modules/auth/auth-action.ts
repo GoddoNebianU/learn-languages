@@ -6,12 +6,16 @@ import { redirect } from "next/navigation";
 import { createLogger } from "@/lib/logger";
 import {
   ActionInputGetUserProfileByUsername,
+  ActionInputGetUserProfileStats,
   ActionOutputDeleteAccount,
   ActionOutputUserProfile,
+  ActionOutputUserProfileStats,
   validateActionInputGetUserProfileByUsername,
+  validateActionInputGetUserProfileStats,
 } from "./auth-action-dto";
 import {
   serviceGetUserProfileByUsername,
+  serviceGetUserProfileStats,
   serviceDeleteAccount,
 } from "./auth-service";
 import { logActivity } from "@/modules/activity/activity-service";
@@ -67,6 +71,28 @@ export async function actionGetUserProfileByUsername(
     return {
       success: false,
       message: "Failed to retrieve user profile",
+    };
+  }
+}
+
+// @public
+export async function actionGetUserProfileStats(
+  dto: ActionInputGetUserProfileStats
+): Promise<ActionOutputUserProfileStats> {
+  try {
+    const validated = validateActionInputGetUserProfileStats(dto);
+    const stats = await serviceGetUserProfileStats(validated);
+
+    return {
+      success: true,
+      message: "User profile stats retrieved successfully",
+      data: stats,
+    };
+  } catch (e) {
+    log.error("Get user profile stats failed", { error: e });
+    return {
+      success: false,
+      message: "Failed to retrieve user profile stats",
     };
   }
 }
