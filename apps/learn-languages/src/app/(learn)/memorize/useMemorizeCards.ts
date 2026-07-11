@@ -4,17 +4,16 @@ import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 
 export type StudyMode = "order-infinite" | "random-infinite";
 
-export function useMemorizeCards(deckId: number) {
+export function useMemorizeCards(deckId?: number, initialCards?: ActionOutputCard[]) {
   const {
     cards: loadedCards,
-    total,
-    loaded,
-    isLoading,
-    error,
-    progress,
-  } = useBatchedCards(deckId);
-  const [originalCards, setOriginalCards] = useState<ActionOutputCard[]>([]);
-  const [cards, setCards] = useState<ActionOutputCard[]>([]);
+    total: batchedTotal,
+    loaded: batchedLoaded,
+    isLoading: batchedIsLoading,
+    error: batchedError,
+  } = useBatchedCards(deckId ?? null);
+  const [originalCards, setOriginalCards] = useState<ActionOutputCard[]>(initialCards ?? []);
+  const [cards, setCards] = useState<ActionOutputCard[]>(initialCards ?? []);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [isReversed, setIsReversed] = useState(false);
@@ -23,6 +22,12 @@ export function useMemorizeCards(deckId: number) {
   const [studyMode, setStudyMode] = useState<StudyMode>("order-infinite");
   const [groupSize, setGroupSizeState] = useState(0);
   const [currentGroup, setCurrentGroup] = useState(0);
+
+  const total = initialCards ? initialCards.length : batchedTotal;
+  const loaded = initialCards ? initialCards.length : batchedLoaded;
+  const isLoading = initialCards ? false : batchedIsLoading;
+  const error = initialCards ? null : batchedError;
+  const progress = total > 0 ? Math.round((loaded / total) * 100) : 0;
 
   const shuffleCards = useCallback((cardArray: ActionOutputCard[]): ActionOutputCard[] => {
     const shuffled = [...cardArray];
@@ -34,7 +39,8 @@ export function useMemorizeCards(deckId: number) {
   }, []);
 
   useEffect(() => {
-    if (!isLoading) {
+    if (initialCards) return;
+    if (!batchedIsLoading) {
       /* eslint-disable react-hooks/set-state-in-effect */
       setOriginalCards(loadedCards);
       setCards(loadedCards);
@@ -46,7 +52,7 @@ export function useMemorizeCards(deckId: number) {
       setCurrentGroup(0);
       /* eslint-enable react-hooks/set-state-in-effect */
     }
-  }, [isLoading, loadedCards]);
+  }, [batchedIsLoading, loadedCards, initialCards]);
 
   const totalGroups = groupSize > 0 ? Math.ceil(cards.length / groupSize) : 1;
   const groupStart = groupSize > 0 ? currentGroup * groupSize : 0;

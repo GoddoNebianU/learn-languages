@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   FileText,
   GraduationCap,
+  Layers,
   MessagesSquare,
   ListChecks,
 } from "lucide-react";
@@ -151,28 +152,37 @@ export function CourseDetailClient({
               const status = progress[singleItem.id];
               return (
                 <Card key={chapter.id} variant="bordered" padding="none">
-                  <Link
-                    href={`/courses/${course.id}/lesson/${singleItem.id}`}
-                    className="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-gray-50"
-                  >
-                    <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                        status === "completed"
-                          ? "bg-success-100 text-success-700"
-                          : "bg-primary-100 text-primary-700"
-                      }`}
+                  <div className="flex items-center">
+                    <Link
+                      href={`/courses/${course.id}/lesson/${singleItem.id}`}
+                      className="flex flex-1 items-center gap-3 px-5 py-4 transition-colors hover:bg-gray-50"
                     >
-                      {status === "completed" ? <CheckCircle2 size={16} className="text-success-500" /> : idx + 1}
-                    </span>
-                    <BookOpen size={16} className="shrink-0 text-gray-400" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-gray-900">{singleItem.title}</span>
-                      {titlesDiffer && (
-                        <span className="block text-xs text-gray-400">{chapter.title}</span>
-                      )}
-                    </span>
-                    <ChevronRight size={16} className="shrink-0 text-gray-300" />
-                  </Link>
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                          status === "completed"
+                            ? "bg-success-100 text-success-700"
+                            : "bg-primary-100 text-primary-700"
+                        }`}
+                      >
+                        {status === "completed" ? <CheckCircle2 size={16} className="text-success-500" /> : idx + 1}
+                      </span>
+                      <BookOpen size={16} className="shrink-0 text-gray-400" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-gray-900">{singleItem.title}</span>
+                        {titlesDiffer && (
+                          <span className="block text-xs text-gray-400">{chapter.title}</span>
+                        )}
+                      </span>
+                      <ChevronRight size={16} className="shrink-0 text-gray-300" />
+                    </Link>
+                    <Link
+                      href={`/memorize?course=${course.id}&chapter=${chapter.id}`}
+                      className="flex shrink-0 items-center gap-1.5 border-l border-gray-100 px-4 py-4 text-sm font-medium text-primary-600 transition-colors hover:bg-primary-50"
+                    >
+                      <Layers size={16} />
+                      <span className="hidden sm:inline">{t("studyVocab")}</span>
+                    </Link>
+                  </div>
                 </Card>
               );
             }
@@ -183,8 +193,15 @@ export function CourseDetailClient({
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-700">
                     {idx + 1}
                   </span>
-                  <span className="font-semibold text-gray-900">{chapter.title}</span>
+                  <span className="flex-1 font-semibold text-gray-900">{chapter.title}</span>
                   <Badge variant="neutral">{t("lessonsCount", { count: chapter.items.length })}</Badge>
+                  <Link
+                    href={`/memorize?course=${course.id}&chapter=${chapter.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
+                  >
+                    <Layers size={16} />
+                    <span className="hidden sm:inline">{t("studyVocab")}</span>
+                  </Link>
                 </div>
 
                 {chapter.items.length === 0 ? (

@@ -7,7 +7,7 @@ import { useCardCache } from "@/lib/browser/card-cache";
 
 const BATCH_SIZE = 200;
 
-export function useBatchedCards(deckId: number, includeHidden: boolean = false) {
+export function useBatchedCards(deckId: number | null, includeHidden: boolean = false) {
   const [cards, setCards] = useState<ActionOutputCard[]>([]);
   const [total, setTotal] = useState(0);
   const [loaded, setLoaded] = useState(0);
@@ -18,11 +18,21 @@ export function useBatchedCards(deckId: number, includeHidden: boolean = false) 
   const cacheSet = useCardCache((s) => s.set);
 
   useEffect(() => {
+    if (deckId === null) {
+      /* eslint-disable react-hooks/set-state-in-effect */
+      setCards([]);
+      setTotal(0);
+      setLoaded(0);
+      setIsLoading(false);
+      /* eslint-enable react-hooks/set-state-in-effect */
+      return;
+    }
+    const id = deckId;
     let ignore = false;
 
     async function loadAll() {
       // Serve cached cards instantly (stale-while-revalidate)
-      const cached = cacheGet(deckId, includeHidden);
+      const cached = cacheGet(id, includeHidden);
       if (cached) {
         setCards(cached.cards);
         setLoaded(cached.cards.length);
@@ -37,7 +47,7 @@ export function useBatchedCards(deckId: number, includeHidden: boolean = false) 
 
       try {
         // Fetch cheap hash from server
-        const hashResult = await actionGetCardHash({ deckId, includeHidden });
+        const hashResult = await actionGetCardHash({ deckId: id, includeHidden });
         if (ignore) return;
         if (!hashResult.success || !hashResult.data) {
           setError(hashResult.message);
@@ -64,7 +74,7 @@ export function useBatchedCards(deckId: number, includeHidden: boolean = false) 
         let offset = 0;
         const allCards: ActionOutputCard[] = [];
         while (true) {
-          const result = await actionGetCardsByDeckId({ deckId, limit: BATCH_SIZE, offset, includeHidden });
+          const result = await actionGetCardsByDeckId({ deckId: id, limit: BATCH_SIZE, offset, includeHidden });
           if (ignore) return;
           if (!result.success || !result.data) {
             setError(result.message);
@@ -78,7 +88,7 @@ export function useBatchedCards(deckId: number, includeHidden: boolean = false) 
           offset += BATCH_SIZE;
         }
 
-        cacheSet(deckId, includeHidden, serverHash, allCards);
+        cacheSet(id, includeHidden, serverHash, allCards);
         if (!ignore) setIsLoading(false);
       } catch (e) {
         if (!ignore) {

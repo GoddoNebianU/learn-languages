@@ -23,14 +23,16 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useMemorizeCards } from "./useMemorizeCards";
 import type { StudyMode } from "./useMemorizeCards";
 import { MemorizeCard } from "./MemorizeCard";
+import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 
 interface MemorizeProps {
-  deckId: number;
   deckName: string;
   currentUserId?: string | null;
+  deckId?: number;
+  initialCards?: ActionOutputCard[];
 }
 
-const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId }) => {
+const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, initialCards }) => {
   const t = useTranslations("memorize.review");
   const router = useRouter();
 
@@ -63,7 +65,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId }) 
     nextCard,
     prevCard,
     currentCard,
-  } = useMemorizeCards(deckId);
+  } = useMemorizeCards(deckId, initialCards);
 
   const { speak, replay, reset, isLoading: isAudioLoading } = useAudioPlayer();
   const loadedTextRef = useRef<string>("");

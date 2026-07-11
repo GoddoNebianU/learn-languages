@@ -521,7 +521,8 @@
       "unenrolled": "Unenrolled",
       "noContent": "This course has no content yet.",
       "lessonsCount": "{count} lessons",
-      "noLessonsInChapter": "No lessons in this chapter."
+      "noLessonsInChapter": "No lessons in this chapter.",
+      "studyVocab": "Study Words"
     },
     "lesson": {
       "dialogue": "Dialogue",

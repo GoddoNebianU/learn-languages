@@ -521,7 +521,8 @@
       "unenrolled": "已取消报名",
       "noContent": "此课程暂无内容。",
       "lessonsCount": "{count} 节课",
-      "noLessonsInChapter": "此章节暂无课程。"
+      "noLessonsInChapter": "此章节暂无课程。",
+      "studyVocab": "背单词"
     },
     "lesson": {
       "dialogue": "对话",

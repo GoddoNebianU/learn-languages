@@ -4,6 +4,7 @@ import { z } from "zod";
 import {
   lessonContentSchema,
   type LessonContent,
+  type VocabularyItem,
 } from "./course-content-schemas";
 
 // ============================================
@@ -243,4 +244,34 @@ export function searchCourses(query: string): OfficialCourseSummary[] {
       c.title.toLowerCase().includes(q) ||
       c.description.toLowerCase().includes(q)
   );
+}
+
+/**
+ * Loads all vocabulary items from every lesson in a chapter, merged and
+ * deduplicated by normalized word (trim + lowercase). First occurrence wins.
+ * Returns an empty array if the course or chapter is not found.
+ */
+export function getChapterVocabulary(
+  courseId: string,
+  chapterId: string
+): VocabularyItem[] {
+  const meta = loadCourseMeta(courseId);
+  if (!meta) return [];
+  const chapter = meta.chapters.find((ch) => ch.id === chapterId);
+  if (!chapter) return [];
+
+  const seen = new Set<string>();
+  const merged: VocabularyItem[] = [];
+  for (const lesson of chapter.lessons) {
+    const file = loadLessonFile(courseId, lesson.file);
+    const items = file?.vocabulary?.items ?? [];
+    for (const item of items) {
+      const key = item.word.trim().toLowerCase();
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        merged.push(item);
+      }
+    }
+  }
+  return merged;
 }
