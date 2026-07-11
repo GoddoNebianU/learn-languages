@@ -1,0 +1,199 @@
+{
+  "article": {
+    "body": "Ogni giorno, Maria si alza alle sette. Fa colazione con caffè e pane. Poi va al lavoro in autobus. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno mangia un panino con i colleghi. Dopo il lavoro, torna a casa e fa la spesa. La sera, guarda la televisione o legge un libro. A volte fa una passeggiata nel parco. Cena alle otto e poi va a letto alle dieci.",
+    "translation": "每天，玛丽亚七点起床。她吃早餐，有咖啡和面包。然后她乘公交车去上班。她在办公室从九点工作到五点。中午她和同事们吃一个三明治。下班后，她回家并购物。晚上，她看电视或读书。有时她在公园散步。她八点吃晚饭，然后十点上床睡觉。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "text": "Ciao, Luca! Che fai oggi?",
+        "translation": "你好，卢卡！你今天做什么？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Ciao, Maria! Oggi ho molto da fare. La mattina vado in palestra.",
+        "translation": "你好，玛丽亚！今天我有好多事要做。早上去健身房。"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Ah, che bravo! E dopo la palestra?",
+        "translation": "啊，真棒！那健身房之后呢？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Poi vado in biblioteca a studiare. Ho un esame la settimana prossima.",
+        "translation": "然后我去图书馆学习。我下周有个考试。"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Capisco. Anch'io studio spesso in biblioteca. A che ora mangi?",
+        "translation": "我明白。我也经常在图书馆学习。你几点吃饭？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Di solito mangio alle tredici, un panino al bar vicino all'università.",
+        "translation": "我通常一点吃，在大学附近的酒吧吃个三明治。"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Anch'io mangio un panino a volte. Ma oggi ho portato la pasta da casa.",
+        "translation": "我有时也吃三明治。但今天我从家带了意面。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Che fortuna! La pasta è più buona. Beh, io vado ora. A dopo!",
+        "translation": "真幸运！意面更好吃。好了，我现在走了。回头见！"
+      },
+      {
+        "speaker": "Maria",
+        "text": "A dopo! Buona giornata!",
+        "translation": "回头见！祝你有美好的一天！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "alzarsi",
+        "pronunciation": "/alˈtsarsi/",
+        "translation": "起床",
+        "partOfSpeech": "动词（反身）",
+        "example": "Mi alzo alle sette ogni giorno.",
+        "exampleTranslation": "我每天七点起床。"
+      },
+      {
+        "word": "fare colazione",
+        "pronunciation": "/ˈfare kolaˈtsjone/",
+        "translation": "吃早餐",
+        "partOfSpeech": "短语",
+        "example": "Faccio colazione con latte e biscotti.",
+        "exampleTranslation": "我喝牛奶吃饼干当早餐。"
+      },
+      {
+        "word": "andare",
+        "pronunciation": "/anˈdare/",
+        "translation": "去",
+        "partOfSpeech": "动词（不规则）",
+        "example": "Vado a scuola in bici.",
+        "exampleTranslation": "我骑自行车去学校。"
+      },
+      {
+        "word": "lavorare",
+        "pronunciation": "/lavoˈrare/",
+        "translation": "工作",
+        "partOfSpeech": "动词（-are）",
+        "example": "Lavoro in un ospedale.",
+        "exampleTranslation": "我在一家医院工作。"
+      },
+      {
+        "word": "mangiare",
+        "pronunciation": "/manˈdʒare/",
+        "translation": "吃",
+        "partOfSpeech": "动词（-are）",
+        "example": "Mangio la pizza il sabato.",
+        "exampleTranslation": "我周六吃披萨。"
+      },
+      {
+        "word": "tornare",
+        "pronunciation": "/torˈnare/",
+        "translation": "返回",
+        "partOfSpeech": "动词（-are）",
+        "example": "Torno a casa alle cinque.",
+        "exampleTranslation": "我五点回家。"
+      },
+      {
+        "word": "fare la spesa",
+        "pronunciation": "/ˈfare la ˈspesa/",
+        "translation": "购物（食品）",
+        "partOfSpeech": "短语",
+        "example": "Faccio la spesa al supermercato.",
+        "exampleTranslation": "我在超市购物。"
+      },
+      {
+        "word": "guardare",
+        "pronunciation": "/ɡwarˈdare/",
+        "translation": "看",
+        "partOfSpeech": "动词（-are）",
+        "example": "Guardo la televisione la sera.",
+        "exampleTranslation": "我晚上看电视。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "阅读",
+        "partOfSpeech": "动词（不规则）",
+        "example": "Leggo un libro prima di dormire.",
+        "exampleTranslation": "我睡前读一本书。"
+      },
+      {
+        "word": "cena",
+        "pronunciation": "/ˈtʃena/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La cena è pronta alle otto.",
+        "exampleTranslation": "晚餐八点准备好。"
+      },
+      {
+        "word": "andare a letto",
+        "pronunciation": "/anˈdare a ˈletto/",
+        "translation": "上床睡觉",
+        "partOfSpeech": "短语",
+        "example": "Vado a letto alle undici.",
+        "exampleTranslation": "我十一点上床睡觉。"
+      },
+      {
+        "word": "avere",
+        "pronunciation": "/aˈvere/",
+        "translation": "有",
+        "partOfSpeech": "动词（不规则）",
+        "example": "Ho un gatto e un cane.",
+        "exampleTranslation": "我有一只猫和一只狗。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：动词avere、-are规则动词、fare和andare的现在时\n\n### 1. 动词avere（有）的变位\n\n| 人称 | 变位 | 例句 |\n|------|------|------|\n| io | ho | Io **ho** un libro. |\n| tu | hai | Tu **hai** una penna. |\n| lui/lei/Lei | ha | Lui **ha** una macchina. |\n| noi | abbiamo | Noi **abbiamo** una casa. |\n| voi | avete | Voi **avete** due cani. |\n| loro | hanno | Loro **hanno** molti amici. |\n\n### 2. 第一组规则动词（-are）的变位\n\n以parlare（说话）为例：\n\n| 人称 | 变位 | 例句 |\n|------|------|------|\n| io | parlo | Io **parlo** italiano. |\n| tu | parli | Tu **parli** inglese? |\n| lui/lei/Lei | parla | Lei **parla** francese. |\n| noi | parliamo | Noi **parliamo** molto. |\n| voi | parlate | Voi **parlate** troppo. |\n| loro | parlano | Loro **parlano** al telefono. |\n\n其他常见-are动词：mangiare（吃）、lavorare（工作）、studiare（学习）、giocare（玩）、cucinare（烹饪）。\n\n### 3. 不规则动词fare（做）和andare（去）\n\n**fare**的变位：\n\n| 人称 | 变位 | 例句 |\n|------|------|------|\n| io | faccio | Io **faccio** i compiti. |\n| tu | fai | Tu **fai** colazione? |\n| lui/lei/Lei | fa | Lui **fa** una passeggiata. |\n| noi | facciamo | Noi **facciamo** sport. |\n| voi | fate | Voi **fate** un viaggio. |\n| loro | fanno | Loro **fanno** la spesa. |\n\n**andare**的变位：\n\n| 人称 | 变位 | 例句 |\n|------|------|------|\n| io | vado | Io **vado** a scuola. |\n| tu | vai | Tu **vai** al lavoro? |\n| lui/lei/Lei | va | Lei **va** in palestra. |\n| noi | andiamo | Noi **andiamo** al cinema. |\n| voi | andate | Voi **andate** a casa? |\n| loro | vanno | Loro **vanno** in vacanza. |\n\n### 4. 否定句\n\n在动词前加\"non\"：\n- Io **non** ho fame. (我不饿)\n- Tu **non** parli cinese. (你不说中文)\n- Lui **non** fa sport. (他不做运动)\n- Noi **non** andiamo al mare. (我们不去海边)\n\n### 5. 常用短语\n\n- **fare colazione**：吃早餐\n- **fare la spesa**：购物（食品）\n- **fare una passeggiata**：散步\n- **andare a letto**：上床睡觉\n- **avere fame/sete**：饿/渴\n- **avere fretta**：匆忙\n\n### 6. 时间表达\n\n- **alle** + 时间：在...点（如alle sette在七点）\n- **di mattina/pomeriggio/sera**：早上/下午/晚上\n- **oggi**：今天\n- **domani**：明天\n- **ogni giorno**：每天\n- **di solito**：通常\n- **a volte**：有时\n\n### 7. 综合示例\n\n**Ogni giorno, Maria si alza alle sette. Fa colazione con caffè e pane. Poi va al lavoro in autobus. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno mangia un panino con i colleghi. Dopo il lavoro, torna a casa e fa la spesa. La sera, guarda la televisione o legge un libro. A volte fa una passeggiata nel parco. Cena alle otto e poi va a letto alle dieci.**\n\n翻译：每天，玛丽亚七点起床。她吃早餐，有咖啡和面包。然后她乘公交车去上班。她在办公室从九点工作到五点。中午她和同事们吃一个三明治。下班后，她回家并购物。晚上，她看电视或读书。有时她在公园散步。她八点吃晚饭，然后十点上床睡觉。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: \"Io _____ (avere) un gatto.\"",
+        "options": [
+          "ho",
+          "hai",
+          "ha",
+          "hanno"
+        ],
+        "answer": 0,
+        "explanation": "La forma corretta per \"io\" è \"ho\"."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: \"Loro _____ (andare) al cinema stasera.\"",
+        "options": [
+          "vado",
+          "vai",
+          "va",
+          "vanno"
+        ],
+        "answer": 3,
+        "explanation": "La forma corretta per \"loro\" è \"vanno\"."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: \"Noi _____ (fare) colazione alle sette.\"",
+        "answer": "facciamo",
+        "explanation": "La forma corretta per \"noi\" di \"fare\" è \"facciamo\"."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: \"Tu _____ (mangiare) la pizza?\"",
+        "answer": "mangi",
+        "explanation": "La forma corretta per \"tu\" di \"mangiare\" è \"mangi\"."
+      }
+    ]
+  },
+  "title": "第4课：综合复习——描述一日常规"
+}

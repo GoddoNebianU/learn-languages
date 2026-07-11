@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Oggi è sabato e non devo lavorare. Posso dormire fino a tardi, ma voglio alzarmi presto per fare una passeggiata al parco. Mia sorella deve studiare per l'esame di matematica, ma non può concentrarsi perché c'è troppo rumore. Io posso aiutarla? Lei dice: 'Sì, puoi spiegarmi i problemi.' Dopo pranzo, vogliamo andare al cinema. Mio fratello non vuole venire perché deve finire un progetto. Alla fine, decidiamo di andare tutti insieme domani.",
+    "translation": "今天是星期六，我不必工作。我可以睡到很晚，但我想早起去公园散步。我妹妹必须为数学考试学习，但她无法集中注意力，因为太吵了。我能帮她吗？她说：“是的，你可以给我解释问题。”午饭后，我们想去电影院。我哥哥不想来，因为他必须完成一个项目。最后，我们决定明天一起去。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao, Anna! Oggi possiamo andare al mare?",
+        "translation": "你好，安娜！今天我们可以去海边吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Mi dispiace, non posso. Devo finire i compiti di italiano.",
+        "translation": "对不起，我不能。我必须完成意大利语作业。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Capisco. Vuoi che ti aiuti?",
+        "translation": "我明白。你想让我帮你吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, grazie! Puoi spiegarmi la grammatica?",
+        "translation": "是的，谢谢！你能给我解释语法吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Certo! Dobbiamo studiare i verbi modali oggi.",
+        "translation": "当然！我们今天必须学习情态动词。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Perfetto. Dopo possiamo andare al mare?",
+        "translation": "完美。之后我们可以去海边吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, se vuoi. Ma io devo tornare a casa per le sei.",
+        "translation": "是的，如果你愿意。但我必须在六点前回家。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Va bene. Allora, cominciamo a studiare!",
+        "translation": "好的。那么，我们开始学习吧！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "potere",
+        "pronunciation": "/poˈteːre/",
+        "translation": "可以，能够",
+        "partOfSpeech": "动词",
+        "example": "Posso entrare?",
+        "exampleTranslation": "我可以进来吗？"
+      },
+      {
+        "word": "volere",
+        "pronunciation": "/voˈleːre/",
+        "translation": "想要",
+        "partOfSpeech": "动词",
+        "example": "Voglio un caffè.",
+        "exampleTranslation": "我想要一杯咖啡。"
+      },
+      {
+        "word": "dovere",
+        "pronunciation": "/doˈveːre/",
+        "translation": "必须，应该",
+        "partOfSpeech": "动词",
+        "example": "Devi studiare di più.",
+        "exampleTranslation": "你必须更努力学习。"
+      },
+      {
+        "word": "aiutare",
+        "pronunciation": "/ajuˈtaːre/",
+        "translation": "帮助",
+        "partOfSpeech": "动词",
+        "example": "Lui aiuta sempre gli amici.",
+        "exampleTranslation": "他总是帮助朋友。"
+      },
+      {
+        "word": "spiegare",
+        "pronunciation": "/spjeˈɡaːre/",
+        "translation": "解释",
+        "partOfSpeech": "动词",
+        "example": "Mi spieghi questo problema?",
+        "exampleTranslation": "你给我解释一下这个问题吗？"
+      },
+      {
+        "word": "concentrarsi",
+        "pronunciation": "/kontʃenˈtrarsi/",
+        "translation": "集中注意力",
+        "partOfSpeech": "动词",
+        "example": "Non riesco a concentrarmi.",
+        "exampleTranslation": "我无法集中注意力。"
+      },
+      {
+        "word": "rumore",
+        "pronunciation": "/ruˈmoːre/",
+        "translation": "噪音",
+        "partOfSpeech": "名词（阳性）",
+        "example": "C'è troppo rumore qui.",
+        "exampleTranslation": "这里太吵了。"
+      },
+      {
+        "word": "passeggiata",
+        "pronunciation": "/passedˈdʒaːta/",
+        "translation": "散步",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Facciamo una passeggiata?",
+        "exampleTranslation": "我们去散步吗？"
+      },
+      {
+        "word": "esame",
+        "pronunciation": "/eˈzaːme/",
+        "translation": "考试",
+        "partOfSpeech": "名词（阳性）",
+        "example": "L'esame di matematica è difficile.",
+        "exampleTranslation": "数学考试很难。"
+      },
+      {
+        "word": "progetto",
+        "pronunciation": "/proˈdʒɛtto/",
+        "translation": "项目",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Devo finire il progetto per domani.",
+        "exampleTranslation": "我必须在明天之前完成项目。"
+      },
+      {
+        "word": "decidere",
+        "pronunciation": "/deˈtʃiːdere/",
+        "translation": "决定",
+        "partOfSpeech": "动词",
+        "example": "Decidiamo di andare al cinema.",
+        "exampleTranslation": "我们决定去电影院。"
+      },
+      {
+        "word": "insieme",
+        "pronunciation": "/inˈsjɛːme/",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "Andiamo insieme a scuola.",
+        "exampleTranslation": "我们一起去学校。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 情态动词（Verbi Modali）\n\n情态动词用于表达可能性、意愿、义务等。意大利语中三个主要情态动词是 **potere**（可以/能够）、**volere**（想要）和 **dovere**（必须/应该）。它们通常后接不定式（动词原形），构成动词短语。\n\n### 变位\n\n情态动词的变位不规则，需要记忆。以下是现在时变位：\n\n| 人称 | potere | volere | dovere |\n|------|--------|--------|--------|\n| io   | posso  | voglio | devo   |\n| tu   | puoi   | vuoi   | devi   |\n| lui/lei/Lei | può | vuole | deve |\n| noi  | possiamo | vogliamo | dobbiamo |\n| voi  | potete | volete | dovete |\n| loro | possono | vogliono | devono |\n\n### 用法\n\n1. **potere + 不定式**：表示能力或允许。\n   - *Posso parlare italiano.*（我会说意大利语。）\n   - *Puoi entrare?*（你可以进来吗？）\n\n2. **volere + 不定式**：表示意愿或希望。\n   - *Voglio mangiare una pizza.*（我想吃披萨。）\n   - *Vuoi venire con me?*（你想跟我来吗？）\n\n3. **dovere + 不定式**：表示义务或必要性。\n   - *Devo studiare.*（我必须学习。）\n   - *Dovete finire i compiti.*（你们必须完成作业。）\n\n### 否定形式\n\n情态动词的否定直接在动词前加 **non**：\n- *Non posso venire.*（我不能来。）\n- *Non voglio dormire.*（我不想睡觉。）\n- *Non devi preoccuparti.*（你不必担心。）\n\n### 注意\n\n- 情态动词后接不定式时，不定式不需要变位。\n- 情态动词本身根据主语变位。\n- 在复合时态（如近过去时）中，情态动词后接不定式时，助动词通常用 **avere**，但若不定式是 **essere** 或 **andare** 等移动动词，助动词可用 **essere**。例如：*Ho potuto parlare.*（我能够说话。）但 *Sono dovuto andare.*（我不得不去。）\n\n### 对比表格\n\n| 情态动词 | 含义 | 例句 | 翻译 |\n|----------|------|------|------|\n| potere   | 可以/能够 | Posso uscire? | 我可以出去吗？ |\n| volere   | 想要 | Voglio un gelato. | 我想要一个冰淇淋。 |\n| dovere   | 必须/应该 | Devi fare i compiti. | 你必须做作业。 |\n\n### 练习提示\n\n在对话中，情态动词常用于请求、提议和表达义务。例如：\n- *Posso aiutarti?*（我能帮你吗？）\n- *Vuoi che ti spieghi?*（你想让我解释吗？）\n- *Dobbiamo partire presto.*（我们必须早点出发。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: 'Io ______ andare al cinema stasera.' (volere)",
+        "options": [
+          "voglio",
+          "vuole",
+          "vogliamo",
+          "volete"
+        ],
+        "answer": 0,
+        "explanation": "Con 'io' si usa 'voglio'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Lui può parlare italiano.",
+          "Lui potere parlare italiano.",
+          "Lui possono parlare italiano.",
+          "Lui possiamo parlare italiano."
+        ],
+        "answer": 0,
+        "explanation": "La forma corretta è 'può' per la terza persona singolare."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Noi ______ (dovere) studiare per l'esame.'",
+        "answer": "dobbiamo",
+        "explanation": "Con 'noi' si usa 'dobbiamo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Tu ______ (potere) venire con me?'",
+        "answer": "puoi",
+        "explanation": "Con 'tu' si usa 'puoi'."
+      }
+    ]
+  },
+  "title": "第3课：情态动词（potere, volere, dovere）"
+}

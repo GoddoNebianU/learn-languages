@@ -1,0 +1,201 @@
+{
+  "article": {
+    "body": "Se vincessi alla lotteria, comprerei una casa al mare. Andrei in vacanza ogni mese e porterei tutta la famiglia. Mio marito smetterebbe di lavorare e si dedicherebbe ai suoi hobby. I bambini frequenterebbero una scuola privata. Io aprirei una piccola libreria in centro. Con i soldi rimanenti, faremmo un viaggio intorno al mondo. Visiteremmo posti esotici come le Maldive e il Giappone. Alla fine, doneremmo una parte ai poveri. Sarebbe una vita fantastica!",
+    "translation": "如果我中了彩票，我会在海边买一栋房子。我会每个月去度假，带上全家人。我丈夫会停止工作，专心于他的爱好。孩子们会上私立学校。我会在市中心开一家小书店。用剩下的钱，我们会环游世界。我们会去马尔代夫和日本等异国他乡。最后，我们会捐一部分给穷人。那将是很棒的生活！"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Cosa faresti se vincessi alla lotteria?",
+        "translation": "如果你中了彩票，你会做什么？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Se vincessi, comprerei una casa al mare e andrei in vacanza ogni mese.",
+        "translation": "如果我中了，我会在海边买一栋房子，每个月去度假。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anch'io! Ma prima pagherei tutti i debiti. E tu, cosa faresti con i soldi?",
+        "translation": "我也是！但我会先还清所有债务。你呢，你会用这些钱做什么？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Aprirò un ristorante? No, se avessi abbastanza, aprirei una libreria. Mi piace leggere.",
+        "translation": "我会开一家餐馆？不，如果我有足够的钱，我会开一家书店。我喜欢阅读。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Buona idea! Se io avessi una libreria, organizzerei eventi con scrittori famosi.",
+        "translation": "好主意！如果我有一家书店，我会组织著名作家的活动。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "E se tu potessi viaggiare, dove andresti?",
+        "translation": "如果你能旅行，你会去哪里？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Andrei in Giappone. Ho sempre sognato di vedere i ciliegi in fiore.",
+        "translation": "我会去日本。我一直梦想着看樱花。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Anch'io! Se avessi tempo, partirei domani.",
+        "translation": "我也是！如果我有时间，我明天就出发。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ma per ora dobbiamo lavorare. Forse un giorno...",
+        "translation": "是的，但现在我们必须工作。也许有一天……"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vincere",
+        "pronunciation": "/ˈvintʃere/",
+        "translation": "赢，中奖",
+        "partOfSpeech": "动词",
+        "example": "Se vincessi alla lotteria, sarei felice.",
+        "exampleTranslation": "如果我中了彩票，我会很高兴。"
+      },
+      {
+        "word": "lotteria",
+        "pronunciation": "/lotteˈria/",
+        "translation": "彩票",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Ha comprato un biglietto della lotteria.",
+        "exampleTranslation": "他买了一张彩票。"
+      },
+      {
+        "word": "debito",
+        "pronunciation": "/ˈdebito/",
+        "translation": "债务",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Devo pagare tutti i debiti.",
+        "exampleTranslation": "我必须还清所有债务。"
+      },
+      {
+        "word": "libreria",
+        "pronunciation": "/libreˈria/",
+        "translation": "书店",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Aprirei una libreria in centro.",
+        "exampleTranslation": "我会在市中心开一家书店。"
+      },
+      {
+        "word": "viaggio",
+        "pronunciation": "/ˈvjadʒo/",
+        "translation": "旅行",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Farei un viaggio intorno al mondo.",
+        "exampleTranslation": "我会环游世界。"
+      },
+      {
+        "word": "sognare",
+        "pronunciation": "/soɲˈɲare/",
+        "translation": "梦想",
+        "partOfSpeech": "动词",
+        "example": "Ho sempre sognato di visitare il Giappone.",
+        "exampleTranslation": "我一直梦想着去日本。"
+      },
+      {
+        "word": "organizzare",
+        "pronunciation": "/orɡanidˈdzare/",
+        "translation": "组织",
+        "partOfSpeech": "动词",
+        "example": "Organizzerei eventi con scrittori famosi.",
+        "exampleTranslation": "我会组织著名作家的活动。"
+      },
+      {
+        "word": "scrittore",
+        "pronunciation": "/skritˈtore/",
+        "translation": "作家",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Incontrerò uno scrittore famoso.",
+        "exampleTranslation": "我会见一位著名作家。"
+      },
+      {
+        "word": "ciliegio",
+        "pronunciation": "/tʃiˈljɛdʒo/",
+        "translation": "樱桃树",
+        "partOfSpeech": "名词（阳性）",
+        "example": "I ciliegi in fiore sono bellissimi.",
+        "exampleTranslation": "盛开的樱花树非常美丽。"
+      },
+      {
+        "word": "domani",
+        "pronunciation": "/doˈmani/",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "Partirei domani se potessi.",
+        "exampleTranslation": "如果可以，我明天就出发。"
+      },
+      {
+        "word": "forse",
+        "pronunciation": "/ˈforse/",
+        "translation": "也许",
+        "partOfSpeech": "副词",
+        "example": "Forse un giorno realizzerò il mio sogno.",
+        "exampleTranslation": "也许有一天我会实现我的梦想。"
+      },
+      {
+        "word": "dovere",
+        "pronunciation": "/doˈvere/",
+        "translation": "必须，应该",
+        "partOfSpeech": "动词",
+        "example": "Per ora dobbiamo lavorare.",
+        "exampleTranslation": "现在我们必须工作。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 条件式现在时与未完成时构成假设句（Periodo ipotetico della possibilità）\n\n在意大利语中，表示可能实现的假设（可能性假设）时，从句使用未完成时（congiuntivo imperfetto），主句使用条件式现在时（condizionale presente）。这种结构对应中文的“如果……就……”。\n\n### 结构\n- **Se + 未完成时（congiuntivo imperfetto），条件式现在时（condizionale presente）**\n\n### 动词变位回顾\n\n#### 未完成时（congiuntivo imperfetto）\n| 人称 | parlare | vedere | partire | essere | avere |\n|------|---------|--------|---------|--------|-------|\n| io   | parlassi| vedessi| partissi| fossi  | avessi|\n| tu   | parlassi| vedessi| partissi| fossi  | avessi|\n| lui/lei | parlasse | vedesse | partisse | fosse | avesse |\n| noi  | parlassimo | vedessimo | partissimo | fossimo | avessimo |\n| voi  | parlaste | vedeste | partiste | foste | aveste |\n| loro | parlassero | vedessero | partissero | fossero | avessero |\n\n#### 条件式现在时（condizionale presente）\n| 人称 | parlare | vedere | partire | essere | avere |\n|------|---------|--------|---------|--------|-------|\n| io   | parlerei| vedrei | partirei| sarei  | avrei |\n| tu   | parleresti | vedresti | partiresti | saresti | avresti |\n| lui/lei | parlerebbe | vedrebbe | partirebbe | sarebbe | avrebbe |\n| noi  | parleremmo | vedremmo | partiremmo | saremmo | avremmo |\n| voi  | parlereste | vedreste | partireste | sareste | avreste |\n| loro | parlerebbero | vedrebbero | partirebbero | sarebbero | avrebbero |\n\n### 例句\n- **Se avessi tempo, andrei al cinema.**（如果我有时间，我就去看电影。）\n- **Se potessi, comprerei una macchina nuova.**（如果我能，我就买一辆新车。）\n- **Se fossi ricco, viaggerei per il mondo.**（如果我有钱，我就环游世界。）\n\n### 注意\n- 从句中的动词必须用未完成时（congiuntivo imperfetto），主句用条件式现在时。\n- 这种假设表示说话者认为有可能实现，但不确定。\n- 与真实条件句（se + 现在时，现在时/将来时）不同，可能性假设句表达的是不太确定或不太可能的情况。\n\n### 对比\n| 真实条件句（现实） | 可能性假设句（可能但不肯定） |\n|-------------------|---------------------------|\n| Se ho tempo, vado al cinema. | Se avessi tempo, andrei al cinema. |\n| 如果我有时间，我就去看电影。（通常如此） | 如果我有时间，我就会去看电影。（但可能没时间） |\n| Se piove, prendo l'ombrello. | Se piovesse, prenderei l'ombrello. |\n| 如果下雨，我就带伞。（习惯） | 如果下雨，我就会带伞。（但可能不下） |"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: Se _______ (io/avere) tempo, _______ (io/andare) al mare.",
+        "options": [
+          "avessi, andrei",
+          "avevo, andavo",
+          "ho, vado",
+          "avrò, andrò"
+        ],
+        "answer": 0,
+        "explanation": "Nella frase ipotetica della possibilità, si usa il congiuntivo imperfetto nella subordinata e il condizionale presente nella principale. 'Se avessi tempo, andrei al mare.'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta per esprimere un'ipotesi possibile?",
+        "options": [
+          "Se vincessi alla lotteria, comprerei una casa.",
+          "Se vincevo alla lotteria, compravo una casa.",
+          "Se vincerò alla lotteria, comprerò una casa.",
+          "Se vinco alla lotteria, compro una casa."
+        ],
+        "answer": 0,
+        "explanation": "La frase corretta per un'ipotesi possibile è 'Se vincessi alla lotteria, comprerei una casa.' (congiuntivo imperfetto + condizionale presente)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Se tu (potere) ______, (fare) ______ un viaggio in Giappone.",
+        "options": [],
+        "answer": "potessi, faresti",
+        "explanation": "Si usa 'potessi' (congiuntivo imperfetto) e 'faresti' (condizionale presente)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Se noi (essere) ______ ricchi, (comprare) ______ una villa al mare.",
+        "options": [],
+        "answer": "fossimo, compreremmo",
+        "explanation": "Si usa 'fossimo' (congiuntivo imperfetto di essere) e 'compreremmo' (condizionale presente di comprare)."
+      }
+    ]
+  },
+  "title": "第3课：条件式用于假设句（se + imperfetto）"
+}

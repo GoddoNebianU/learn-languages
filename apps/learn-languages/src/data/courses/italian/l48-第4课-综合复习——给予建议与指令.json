@@ -1,0 +1,204 @@
+{
+  "article": {
+    "body": "Oggi Marco insegna a Lucia a cucinare la pasta alla carbonara. 'Prima, taglia il guanciale a pezzetti,' dice Marco. 'Poi, metti l'acqua a bollire.' Lucia segue le istruzioni con attenzione. 'Non dimenticare di aggiungere il sale,' aggiunge Marco. 'Quando l'acqua bolle, butta la pasta.' Lucia mescola la pasta di tanto in tanto. 'Ora, sbatti le uova in una ciotola,' continua Marco. 'Aggiungi il pepe e il formaggio grattugiato.' Quando la pasta è pronta, la scola e la versa nella padella con il guanciale. 'Versa il composto di uova sopra la pasta e mescola velocemente,' ordina Marco. Alla fine, la carbonara è cremosa e deliziosa. Lucia è molto soddisfatta.",
+    "translation": "今天马可教露西亚做意大利面carbonara。‘首先，把猪脸肉切成小块，’马可说。‘然后，把水烧开。’露西亚仔细地跟着指示。‘别忘了加盐，’马可补充道。‘水开了之后，下面条。’露西亚时不时搅拌面条。‘现在，把鸡蛋打在一个碗里，’马可继续说。‘加入胡椒和磨碎的奶酪。’面条煮好后，她沥干水分，倒入有猪脸肉的平底锅里。‘把蛋液倒在面条上，快速搅拌，’马可命令道。最后，carbonara变得奶油般顺滑美味。露西亚非常满意。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Lucia, oggi ti insegno a fare la carbonara. Prima di tutto, taglia il guanciale a striscioline.",
+        "translation": "露西亚，今天我来教你做carbonara。首先，把猪脸肉切成条。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Va bene. Lo taglio così?",
+        "translation": "好的。我这样切行吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Perfetto. Ora metti l'acqua sul fuoco e portala a bollore. Non dimenticare di salarla!",
+        "translation": "完美。现在把水放在火上烧开。别忘了加盐！"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Quanto sale devo mettere?",
+        "translation": "我要放多少盐？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Mettine un pugno, circa dieci grammi. Intanto, in una ciotola, sbatti due uova con il pepe e il parmigiano.",
+        "translation": "放一把，大约十克。同时，在一个碗里，打两个鸡蛋，加入胡椒和帕尔马干酪。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Fatto. E adesso?",
+        "translation": "做好了。现在呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Quando l'acqua bolle, butta gli spaghetti. Cuocili al dente. Poi scolali e versali nella padella con il guanciale.",
+        "translation": "水开后，下面条。煮到有嚼劲。然后沥干，倒入有猪脸肉的平底锅里。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "E poi aggiungo le uova?",
+        "translation": "然后加鸡蛋吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ma togli la padella dal fuoco prima di versare le uova. Mescola velocemente e servi subito.",
+        "translation": "是的，但在倒鸡蛋之前要把锅从火上拿开。快速搅拌，然后立即上桌。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Che buona! Grazie, Marco, per la lezione.",
+        "translation": "真好吃！谢谢你，马可，教我这道菜。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "insegnare",
+        "pronunciation": "/inseɲˈɲaːre/",
+        "translation": "教",
+        "partOfSpeech": "动词",
+        "example": "Marco insegna a Lucia a cucinare.",
+        "exampleTranslation": "马可教露西亚做饭。"
+      },
+      {
+        "word": "tagliare",
+        "pronunciation": "/taʎˈʎaːre/",
+        "translation": "切",
+        "partOfSpeech": "动词",
+        "example": "Taglia il guanciale a pezzetti.",
+        "exampleTranslation": "把猪脸肉切成小块。"
+      },
+      {
+        "word": "guanciale",
+        "pronunciation": "/ɡwanˈtʃaːle/",
+        "translation": "猪脸肉",
+        "partOfSpeech": "名词",
+        "example": "Il guanciale è un ingrediente tipico della carbonara.",
+        "exampleTranslation": "猪脸肉是carbonara的典型配料。"
+      },
+      {
+        "word": "bollire",
+        "pronunciation": "/bolˈliːre/",
+        "translation": "煮沸",
+        "partOfSpeech": "动词",
+        "example": "L'acqua bolle a 100 gradi.",
+        "exampleTranslation": "水在100度沸腾。"
+      },
+      {
+        "word": "dimenticare",
+        "pronunciation": "/dimentiˈkaːre/",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "Non dimenticare di salare l'acqua.",
+        "exampleTranslation": "别忘了给水加盐。"
+      },
+      {
+        "word": "aggiungere",
+        "pronunciation": "/adˈdʒundʒere/",
+        "translation": "添加",
+        "partOfSpeech": "动词",
+        "example": "Aggiungi il pepe e il formaggio.",
+        "exampleTranslation": "加入胡椒和奶酪。"
+      },
+      {
+        "word": "sbattere",
+        "pronunciation": "/ˈzbattere/",
+        "translation": "打（蛋）",
+        "partOfSpeech": "动词",
+        "example": "Sbatti le uova in una ciotola.",
+        "exampleTranslation": "把鸡蛋打在碗里。"
+      },
+      {
+        "word": "scolare",
+        "pronunciation": "/skoˈlaːre/",
+        "translation": "沥干",
+        "partOfSpeech": "动词",
+        "example": "Scola la pasta e versala nella padella.",
+        "exampleTranslation": "沥干面条，倒入平底锅。"
+      },
+      {
+        "word": "mescolare",
+        "pronunciation": "/meskoˈlaːre/",
+        "translation": "搅拌",
+        "partOfSpeech": "动词",
+        "example": "Mescola velocemente il composto.",
+        "exampleTranslation": "快速搅拌混合物。"
+      },
+      {
+        "word": "cremoso",
+        "pronunciation": "/kreˈmoːzo/",
+        "translation": "奶油状的",
+        "partOfSpeech": "形容词",
+        "example": "La carbonara deve essere cremosa.",
+        "exampleTranslation": "Carbonara应该是奶油状的。"
+      },
+      {
+        "word": "delizioso",
+        "pronunciation": "/deliˈtsjoːzo/",
+        "translation": "美味的",
+        "partOfSpeech": "形容词",
+        "example": "Questa pasta è deliziosa.",
+        "exampleTranslation": "这面条很好吃。"
+      },
+      {
+        "word": "soddisfatto",
+        "pronunciation": "/soddisˈfatto/",
+        "translation": "满意的",
+        "partOfSpeech": "形容词",
+        "example": "Lucia è molto soddisfatta del risultato.",
+        "exampleTranslation": "露西亚对结果非常满意。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 命令式（Imperativo）综合复习\n\n命令式用于给出指令、建议或邀请。本课复习第二人称单数（tu）、尊称（Lei）和复数（voi）的命令式，以及代词附着规则。\n\n### 1. 第二人称单数命令式（tu）\n\n规则动词：\n- -are动词：去掉词尾 -are，加 -a（如 parlare → parla）\n- -ere动词：去掉词尾 -ere，加 -i（如 leggere → leggi）\n- -ire动词：去掉词尾 -ire，加 -i 或 -isci（如 dormire → dormi; finire → finisci）\n\n不规则动词：\n- fare → fa' 或 fai\n- dire → di'\n- andare → va'\n- dare → da'\n- stare → sta'\n- essere → sii\n- avere → abbi\n\n否定命令式：Non + 不定式（如 Non parlare!）\n\n### 2. 尊称形式（Lei）命令式\n\n与第三人称单数现在时变位相同，但使用虚拟式（congiuntivo）形式。\n规则动词：\n- -are动词：parli\n- -ere动词：legga\n- -ire动词：dorma / finisca\n\n不规则动词：\n- essere → sia\n- avere → abbia\n- fare → faccia\n- dare → dia\n- andare → vada\n- dire → dica\n\n否定命令式：Non + 命令式（如 Non parli!）\n\n### 3. 复数形式（voi）命令式\n\n与第二人称复数现在时变位相同（除 essere 和 avere 外）。\n- parlare → parlate\n- leggere → leggete\n- dormire → dormite\n- finire → finite\n\n不规则动词：\n- essere → siate\n- avere → abbiate\n- fare → fate\n- dire → dite\n- andare → andate\n- dare → date\n- stare → state\n\n否定命令式：Non + 命令式（如 Non parlate!）\n\n### 4. 命令式与代词\n\n代词（直接宾语、间接宾语、反身代词）附着于肯定命令式之后，并构成一个单词。\n- 肯定：Parlami!（跟我说！）\n- 否定：Non mi parlare!（别跟我说！）\n\n双代词组合：\n- Me lo dia!（把它给我！）\n- Glielo dica!（告诉他/她这个！）\n\n注意：在否定命令式中，代词可以放在动词前或后，但通常放在动词前。\n\n### 对比表格\n\n| 人称 | 规则动词（parlare） | 不规则动词（fare） | 否定形式 |\n|------|---------------------|-------------------|----------|\n| tu   | parla               | fa' / fai         | non parlare |\n| Lei  | parli               | faccia            | non parli |\n| voi  | parlate             | fate              | non parlate |\n\n### 例句\n- Taglia il guanciale!（切猪脸肉！）\n- Non dimenticare il sale!（别忘了盐！）\n- Mi dia il pepe!（请给我胡椒！）\n- Ditelo a Marco!（告诉马可！）\n- Non lo fare!（别做！）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si forma l'imperativo negativo per la seconda persona singolare (tu) del verbo 'parlare'?",
+        "options": [
+          "Non parla!",
+          "Non parlare!",
+          "Non parli!",
+          "Non parlate!"
+        ],
+        "answer": 1,
+        "explanation": "L'imperativo negativo per 'tu' si forma con 'non' + infinito: 'Non parlare!'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma corretta dell'imperativo (Lei) del verbo 'dire' con il pronome 'lo'?",
+        "options": [
+          "Dillo!",
+          "Lo dica!",
+          "Dicalo!",
+          "Lo dica!"
+        ],
+        "answer": 2,
+        "explanation": "Per 'Lei', l'imperativo di 'dire' è 'dica', e il pronome si attacca: 'Dicalo!'"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa la frase con l'imperativo (tu) del verbo 'aggiungere' e il pronome 'lo': '______ alla pasta!' (Aggiungilo)",
+        "answer": "Aggiungilo",
+        "explanation": "L'imperativo di 'aggiungere' per 'tu' è 'aggiungi', e con il pronome 'lo' diventa 'Aggiungilo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa la frase con l'imperativo negativo (voi) del verbo 'dimenticare' e il pronome 'mi': '______ !' (Non mi dimenticate)",
+        "answer": "Non mi dimenticate",
+        "explanation": "L'imperativo negativo per 'voi' si forma con 'non' + imperativo: 'Non mi dimenticate'."
+      }
+    ]
+  },
+  "title": "第4课：综合复习——给予建议与指令"
+}

@@ -1,0 +1,196 @@
+{
+  "article": {
+    "body": "La mia camera è abbastanza grande. Il mio letto è vicino alla finestra. Sulla scrivania ci sono i miei libri e il mio computer. La mia sedia è comoda. Nell'armadio ci sono i miei vestiti e le mie scarpe. I miei poster preferiti sono appesi al muro. Il mio tappeto è morbido. La mia lampada è sul comodino. Questa è la mia stanza, mi piace molto.",
+    "translation": "我的房间相当大。我的床靠近窗户。书桌上有我的书和我的电脑。我的椅子很舒服。衣柜里有我的衣服和我的鞋子。我最喜欢的海报挂在墙上。我的地毯很柔软。我的台灯在床头柜上。这是我的房间，我非常喜欢。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao, Anna! Questa è la tua camera?",
+        "translation": "你好，安娜！这是你的房间吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, è la mia camera. Benvenuto!",
+        "translation": "是的，这是我的房间。欢迎！"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Che bella! Di chi è questa scrivania?",
+        "translation": "真漂亮！这张书桌是谁的？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "È la mia scrivania. I miei libri sono qui.",
+        "translation": "这是我的书桌。我的书在这里。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "E questi poster? Sono tuoi?",
+        "translation": "这些海报呢？是你的吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, sono i miei poster preferiti. E quello è il mio letto.",
+        "translation": "是的，它们是我最喜欢的海报。那是我的床。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Il tuo letto è molto grande! Di chi è questa sedia?",
+        "translation": "你的床很大！这把椅子是谁的？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "È la sedia del mio fratello. Lui studia qui a volte.",
+        "translation": "这是我哥哥的椅子。他有时在这里学习。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Capisco. E l'armadio? È tuo?",
+        "translation": "我明白了。衣柜呢？是你的吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, è il mio armadio. I miei vestiti sono dentro.",
+        "translation": "是的，是我的衣柜。我的衣服在里面。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "camera",
+        "pronunciation": "/ˈkaːmera/",
+        "translation": "房间",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mia camera è piccola.",
+        "exampleTranslation": "我的房间很小。"
+      },
+      {
+        "word": "letto",
+        "pronunciation": "/ˈletto/",
+        "translation": "床",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il tuo letto è comodo.",
+        "exampleTranslation": "你的床很舒服。"
+      },
+      {
+        "word": "scrivania",
+        "pronunciation": "/skriˈvaːnja/",
+        "translation": "书桌",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Sulla scrivania ci sono i miei libri.",
+        "exampleTranslation": "书桌上有我的书。"
+      },
+      {
+        "word": "sedia",
+        "pronunciation": "/ˈsɛːdja/",
+        "translation": "椅子",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La sedia del mio amico è rotta.",
+        "exampleTranslation": "我朋友的椅子坏了。"
+      },
+      {
+        "word": "armadio",
+        "pronunciation": "/arˈmaːdjo/",
+        "translation": "衣柜",
+        "partOfSpeech": "名词（阳性）",
+        "example": "I suoi vestiti sono nell'armadio.",
+        "exampleTranslation": "他的衣服在衣柜里。"
+      },
+      {
+        "word": "poster",
+        "pronunciation": "/ˈpɔster/",
+        "translation": "海报",
+        "partOfSpeech": "名词（阳性）",
+        "example": "I miei poster sono sul muro.",
+        "exampleTranslation": "我的海报在墙上。"
+      },
+      {
+        "word": "tappeto",
+        "pronunciation": "/tapˈpeːto/",
+        "translation": "地毯",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il tappeto della sala è rosso.",
+        "exampleTranslation": "客厅的地毯是红色的。"
+      },
+      {
+        "word": "lampada",
+        "pronunciation": "/ˈlampada/",
+        "translation": "台灯",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La tua lampada è accesa.",
+        "exampleTranslation": "你的台灯亮着。"
+      },
+      {
+        "word": "comodino",
+        "pronunciation": "/komoˈdiːno/",
+        "translation": "床头柜",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Sul comodino ci sono le mie chiavi.",
+        "exampleTranslation": "床头柜上有我的钥匙。"
+      },
+      {
+        "word": "vestiti",
+        "pronunciation": "/vesˈtiːti/",
+        "translation": "衣服（复数）",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "I suoi vestiti sono nuovi.",
+        "exampleTranslation": "她的衣服是新的。"
+      },
+      {
+        "word": "di chi",
+        "pronunciation": "/di ki/",
+        "translation": "谁的",
+        "partOfSpeech": "疑问短语",
+        "example": "Di chi è questa borsa?",
+        "exampleTranslation": "这个包是谁的？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 物主形容词与所有格结构（复习）\n\n### 1. 物主形容词\n物主形容词表示所属关系，必须与所修饰的名词在性和数上一致。通常前面要加定冠词，但修饰单数亲属名词时（如mio padre, mia madre）不加冠词。\n\n**物主形容词形式：**\n\n| 人称 | 阳性单数 | 阴性单数 | 阳性复数 | 阴性复数 |\n|------|----------|----------|----------|----------|\n| 我的 | mio | mia | miei | mie |\n| 你的 | tuo | tua | tuoi | tue |\n| 他/她/它的 | suo | sua | suoi | sue |\n| 我们的 | nostro | nostra | nostri | nostre |\n| 你们的 | vostro | vostra | vostri | vostre |\n| 他们的 | loro | loro | loro | loro |\n\n**例句：**\n- Il mio libro è interessante. (我的书很有趣。)\n- La tua casa è grande. (你的房子很大。)\n- I suoi amici sono simpatici. (他的朋友们很友好。)\n- Le nostre camere sono pulite. (我们的房间很干净。)\n\n注意：loro 永远不变，且前面必须加定冠词，如：il loro libro, la loro casa, i loro libri, le loro case.\n\n### 2. 所有格结构（di + 名词）\n当所有者是名词而不是代词时，使用 di + 名词表示所属。\n\n**结构：** 名词 + di + 所有者名词\n\n**例句：**\n- La camera di Maria è grande. (玛利亚的房间很大。)\n- I libri del professore sono nuovi. (教授的书是新的。)\n- La macchina di Luca è rossa. (卢卡的车是红色的。)\n\n注意：di 与定冠词结合形成缩合前置词：\n- di + il = del\n- di + la = della\n- di + l' = dell'\n- di + i = dei\n- di + gli = degli\n- di + le = delle\n\n**对比：**\n\n| 物主形容词 | 所有格结构 |\n|------------|------------|\n| Il mio libro | Il libro di me (不常用，通常用物主形容词) |\n| La sua casa | La casa di lui/di lei |\n| I tuoi amici | Gli amici di te (不常用) |\n| La nostra macchina | La macchina di noi (不常用) |\n\n在实际使用中，物主形容词更简洁，而所有格结构用于强调所有者或当所有者是名词时。\n\n### 3. 练习提示\n在描述房间时，可以交替使用物主形容词和所有格结构，例如：\n- Questa è la mia scrivania. (这是我的书桌。)\n- La scrivania di Anna è grande. (安娜的书桌很大。)\n- I miei poster sono belli. (我的海报很漂亮。)\n- I poster del mio amico sono interessanti. (我朋友的海报很有趣。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta: (选择正确的句子)",
+        "options": [
+          "La mio camera è grande.",
+          "La mia camera è grande.",
+          "Il mia camera è grande.",
+          "La mie camera è grande."
+        ],
+        "answer": 1,
+        "explanation": "Camera是阴性单数，所以物主形容词要用mia，且前面加定冠词la。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice '你的书' in italiano? (如何用意大利语说'你的书'?)",
+        "options": [
+          "Il tuo libro",
+          "La tua libro",
+          "I tuoi libri",
+          "Le tue libri"
+        ],
+        "answer": 0,
+        "explanation": "Libro是阳性单数，所以用tuo，前面加定冠词il。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'aggettivo possessivo corretto: (用正确的物主形容词填空) Questa è _____ (我的) sedia.",
+        "answer": "la mia",
+        "explanation": "Sedia是阴性单数，所以用la mia。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la struttura possessiva: (用所有格结构填空) Il libro _____ (di + Maria) è interessante.",
+        "answer": "di Maria",
+        "explanation": "Maria是专有名词，前面不加冠词，所以直接用di Maria。"
+      }
+    ]
+  },
+  "title": "第4课：综合复习——描述房间及物品"
+}

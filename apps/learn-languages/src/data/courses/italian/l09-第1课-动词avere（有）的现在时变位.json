@@ -1,0 +1,199 @@
+{
+  "article": {
+    "body": "Marco ha una macchina rossa. La macchina è nuova e bella. Marco ha anche un libro blu. Il libro è interessante. Lui ha vent'anni. La sua amica Lucia ha una bicicletta verde. La bicicletta è vecchia ma funziona bene. Lucia ha diciannove anni. Marco e Lucia hanno molti amici. Gli amici hanno cani e gatti. I cani sono grandi e i gatti sono piccoli.",
+    "translation": "Marco有一辆红色的车。车是新的且漂亮。Marco还有一本蓝色的书。书很有趣。他20岁。他的朋友Lucia有一辆绿色的自行车。自行车旧但运行良好。Lucia19岁。Marco和Lucia有很多朋友。朋友们有狗和猫。狗大，猫小。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Lucia! Che cosa hai?",
+        "translation": "你好Lucia！你有什么？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ciao Marco! Ho una bicicletta verde. E tu? Hai una macchina?",
+        "translation": "你好Marco！我有一辆绿色的自行车。你呢？你有一辆车吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ho una macchina rossa. È molto bella. Quanti anni hai?",
+        "translation": "是的，我有一辆红色的车。它非常漂亮。你多少岁？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ho diciannove anni. E tu?",
+        "translation": "我19岁。你呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io ho vent'anni. I tuoi amici hanno animali?",
+        "translation": "我20岁。你的朋友们有宠物吗？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Sì, alcuni hanno cani, altri hanno gatti. E i tuoi amici?",
+        "translation": "是的，一些人有狗，其他人有猫。你的朋友们呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anche loro hanno cani e gatti. I cani sono grandi e i gatti sono piccoli.",
+        "translation": "他们也有狗和猫。狗大，猫小。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Che bello! Hai un libro blu?",
+        "translation": "真棒！你有一本蓝色的书吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ho un libro blu. È molto interessante.",
+        "translation": "是的，我有一本蓝色的书。它非常有趣。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "avere",
+        "pronunciation": "/aˈve.re/",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Io ho un libro.",
+        "exampleTranslation": "我有一本书。"
+      },
+      {
+        "word": "macchina",
+        "pronunciation": "/ˈmak.ki.na/",
+        "translation": "车",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La macchina è rossa.",
+        "exampleTranslation": "车是红色的。"
+      },
+      {
+        "word": "rosso",
+        "pronunciation": "/ˈros.so/",
+        "translation": "红色的",
+        "partOfSpeech": "形容词",
+        "example": "Ho una penna rossa.",
+        "exampleTranslation": "我有一支红色的笔。"
+      },
+      {
+        "word": "blu",
+        "pronunciation": "/blu/",
+        "translation": "蓝色的",
+        "partOfSpeech": "形容词",
+        "example": "Il cielo è blu.",
+        "exampleTranslation": "天空是蓝色的。"
+      },
+      {
+        "word": "bicicletta",
+        "pronunciation": "/bi.tʃiˈklet.ta/",
+        "translation": "自行车",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La bicicletta è verde.",
+        "exampleTranslation": "自行车是绿色的。"
+      },
+      {
+        "word": "verde",
+        "pronunciation": "/ˈver.de/",
+        "translation": "绿色的",
+        "partOfSpeech": "形容词",
+        "example": "L'erba è verde.",
+        "exampleTranslation": "草是绿色的。"
+      },
+      {
+        "word": "anno",
+        "pronunciation": "/ˈan.no/",
+        "translation": "年，岁",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Ho vent'anni.",
+        "exampleTranslation": "我20岁。"
+      },
+      {
+        "word": "amico",
+        "pronunciation": "/aˈmi.ko/",
+        "translation": "朋友（阳性）",
+        "partOfSpeech": "名词",
+        "example": "Marco è un amico.",
+        "exampleTranslation": "Marco是一个朋友。"
+      },
+      {
+        "word": "cane",
+        "pronunciation": "/ˈka.ne/",
+        "translation": "狗",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il cane è grande.",
+        "exampleTranslation": "狗是大的。"
+      },
+      {
+        "word": "gatto",
+        "pronunciation": "/ˈɡat.to/",
+        "translation": "猫",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il gatto è piccolo.",
+        "exampleTranslation": "猫是小的。"
+      },
+      {
+        "word": "grande",
+        "pronunciation": "/ˈɡran.de/",
+        "translation": "大的",
+        "partOfSpeech": "形容词",
+        "example": "La casa è grande.",
+        "exampleTranslation": "房子是大的。"
+      },
+      {
+        "word": "piccolo",
+        "pronunciation": "/ˈpik.ko.lo/",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "Il gatto è piccolo.",
+        "exampleTranslation": "猫是小的。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词avere的现在时变位\n\n动词avere（有）是不规则动词，其现在时变位需要记忆。以下是avere的六个人称变位：\n\n| 人称 | 变位 | 中文 |\n|------|------|------|\n| io (我) | ho | 我有 |\n| tu (你) | hai | 你有 |\n| lui/lei/Lei (他/她/您) | ha | 他/她/您有 |\n| noi (我们) | abbiamo | 我们有 |\n| voi (你们) | avete | 你们有 |\n| loro (他们) | hanno | 他们有 |\n\n注意：第三人称单数ha和第三人称复数hanno的发音：ha /a/，hanno /ˈan.no/。h不发音。\n\n### 用avere表达年龄\n\n意大利语中，表达年龄使用动词avere，而不是essere。结构为：主语 + avere + 数字 + anni。\n例如：\n- Io ho vent'anni. (我20岁。)\n- Lucia ha diciannove anni. (Lucia19岁。)\n- Quanti anni hai? (你多少岁？)\n\n注意：数字20 venti在元音前省略最后一个字母，变为vent'anni。数字19 diciannove不变。\n\n### 与essere的对比\n\n之前我们学习了essere（是）用于描述身份、状态等。avere用于表示拥有或年龄。两者不可混淆。\n\n| 句子 | 含义 |\n|------|------|\n| Io sono Marco. | 我是Marco。 |\n| Io ho una macchina. | 我有一辆车。 |\n| Lui è alto. | 他很高。 |\n| Lui ha un libro. | 他有一本书。 |\n\n### 例句\n\n- Ho un gatto nero. (我有一只黑猫。)\n- Hai una penna? (你有一支笔吗？)\n- Marco ha una sorella. (Marco有一个姐妹。)\n- Noi abbiamo molti amici. (我们有很多朋友。)\n- Voi avete una casa grande? (你们有一所大房子吗？)\n- Loro hanno cani e gatti. (他们有狗和猫。)\n\n### 否定形式\n\n否定avere时，在变位前加non：\n- Non ho una macchina. (我没有车。)\n- Non hai un libro? (你没有书吗？)\n- Lui non ha animali. (他没有宠物。)\n\n### 疑问形式\n\n疑问句只需在句末加问号，语调上升：\n- Hai una bicicletta? (你有一辆自行车吗？)\n- Quanti anni ha Lucia? (Lucia多少岁？)\n\n注意：疑问词quanto（多少）需要与名词性数一致：quanti（阳性复数）用于anni（阳性复数）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Marco ___ una macchina rossa.",
+        "options": [
+          "ho",
+          "hai",
+          "ha",
+          "hanno"
+        ],
+        "answer": 2,
+        "explanation": "Marco è terza persona singolare, quindi si usa 'ha'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Io ___ vent'anni.",
+        "options": [
+          "ho",
+          "hai",
+          "ha",
+          "hanno"
+        ],
+        "answer": 0,
+        "explanation": "Io richiede la forma 'ho'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la forma corretta di avere: Loro ___ un gatto nero.",
+        "answer": "hanno",
+        "explanation": "Loro (loro) richiede la forma 'hanno'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la forma corretta di avere: Tu ___ una bicicletta?",
+        "answer": "hai",
+        "explanation": "Tu richiede la forma 'hai'."
+      }
+    ]
+  },
+  "title": "第1课：动词avere（有）的现在时变位"
+}

@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Maria è una ragazza italiana. Lei è alta e bella. I suoi occhi sono azzurri e i suoi capelli sono biondi. Oggi Maria è felice perché incontra un amico. L'amico si chiama Luca. Luca è basso e magro, ma è molto simpatico. Loro sono studenti all'università. Maria è intelligente e Luca è divertente. Insieme sono una bella coppia.",
+    "translation": "玛丽亚是一个意大利女孩。她个子高，很漂亮。她的眼睛是蓝色的，头发是金色的。今天玛丽亚很开心，因为她要见一个朋友。朋友叫卢卡。卢卡个子矮，瘦瘦的，但他非常友好。他们是大学的学生。玛丽亚聪明，卢卡有趣。他们在一起是一对漂亮的组合。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "text": "Ciao Luca! Come stai?",
+        "translation": "你好卢卡！你好吗？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Ciao Maria! Sto bene, grazie. E tu?",
+        "translation": "你好玛丽亚！我很好，谢谢。你呢？"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Anch'io sto bene. Sei contento di vedermi?",
+        "translation": "我也很好。你见到我开心吗？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Certo! Sei sempre bella. Oggi sei molto elegante.",
+        "translation": "当然！你总是很漂亮。今天你非常优雅。"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Grazie! Anche tu sei simpatico. Ma sei stanco? Hai occhiaie.",
+        "translation": "谢谢！你也很友好。但是你累了吗？你有黑眼圈。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Sì, sono stanco perché ho studiato molto. Ma ora sono felice con te.",
+        "translation": "是的，我累了，因为我学习了很多。但现在和你在一起我很开心。"
+      },
+      {
+        "speaker": "Maria",
+        "text": "Allora andiamo a prendere un caffè. Sei d'accordo?",
+        "translation": "那我们去喝杯咖啡吧。你同意吗？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Buona idea! Andiamo!",
+        "translation": "好主意！我们走吧！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "alto",
+        "pronunciation": "/ˈal.to/",
+        "translation": "高的",
+        "partOfSpeech": "形容词",
+        "example": "Luca è alto.",
+        "exampleTranslation": "卢卡个子高。"
+      },
+      {
+        "word": "bello",
+        "pronunciation": "/ˈbɛl.lo/",
+        "translation": "漂亮的，好看的",
+        "partOfSpeech": "形容词",
+        "example": "Maria è bella.",
+        "exampleTranslation": "玛丽亚很漂亮。"
+      },
+      {
+        "word": "azzurro",
+        "pronunciation": "/adˈd͡zur.ro/",
+        "translation": "天蓝色的",
+        "partOfSpeech": "形容词",
+        "example": "I suoi occhi sono azzurri.",
+        "exampleTranslation": "她的眼睛是天蓝色的。"
+      },
+      {
+        "word": "biondo",
+        "pronunciation": "/ˈbjon.do/",
+        "translation": "金色的（头发）",
+        "partOfSpeech": "形容词",
+        "example": "I capelli di Maria sono biondi.",
+        "exampleTranslation": "玛丽亚的头发是金色的。"
+      },
+      {
+        "word": "felice",
+        "pronunciation": "/feˈli.t͡ʃe/",
+        "translation": "快乐的",
+        "partOfSpeech": "形容词",
+        "example": "Oggi sono felice.",
+        "exampleTranslation": "今天我很开心。"
+      },
+      {
+        "word": "basso",
+        "pronunciation": "/ˈbas.so/",
+        "translation": "矮的",
+        "partOfSpeech": "形容词",
+        "example": "Luca è basso.",
+        "exampleTranslation": "卢卡个子矮。"
+      },
+      {
+        "word": "magro",
+        "pronunciation": "/ˈma.ɡro/",
+        "translation": "瘦的",
+        "partOfSpeech": "形容词",
+        "example": "Lui è magro.",
+        "exampleTranslation": "他很瘦。"
+      },
+      {
+        "word": "simpatico",
+        "pronunciation": "/simˈpa.ti.ko/",
+        "translation": "友好的，讨人喜欢的",
+        "partOfSpeech": "形容词",
+        "example": "Luca è simpatico.",
+        "exampleTranslation": "卢卡很友好。"
+      },
+      {
+        "word": "intelligente",
+        "pronunciation": "/in.tel.liˈd͡ʒɛn.te/",
+        "translation": "聪明的",
+        "partOfSpeech": "形容词",
+        "example": "Maria è intelligente.",
+        "exampleTranslation": "玛丽亚很聪明。"
+      },
+      {
+        "word": "divertente",
+        "pronunciation": "/di.verˈtɛn.te/",
+        "translation": "有趣的",
+        "partOfSpeech": "形容词",
+        "example": "Luca è divertente.",
+        "exampleTranslation": "卢卡很有趣。"
+      },
+      {
+        "word": "stanco",
+        "pronunciation": "/ˈstan.ko/",
+        "translation": "累的",
+        "partOfSpeech": "形容词",
+        "example": "Sono stanco.",
+        "exampleTranslation": "我累了。"
+      },
+      {
+        "word": "elegante",
+        "pronunciation": "/e.leˈɡan.te/",
+        "translation": "优雅的",
+        "partOfSpeech": "形容词",
+        "example": "Oggi sei elegante.",
+        "exampleTranslation": "今天你很优雅。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词与名词的性数一致\n\n在意大利语中，形容词必须与所修饰的名词在性和数上保持一致。形容词通常有四种形式：阳性单数、阴性单数、阳性复数、阴性复数。\n\n### 形容词的变化规则\n\n大多数形容词以 -o 结尾，其变化如下：\n\n| 性数 | 词尾 | 示例 |\n|------|------|------|\n| 阳性单数 | -o | alto |\n| 阴性单数 | -a | alta |\n| 阳性复数 | -i | alti |\n| 阴性复数 | -e | alte |\n\n以 -e 结尾的形容词（如 intelligente, divertente）单数形式不变，复数形式变为 -i：\n\n| 性数 | 词尾 | 示例 |\n|------|------|------|\n| 单数 | -e | intelligente |\n| 复数 | -i | intelligenti |\n\n### essere + 形容词\n\n动词 essere（是）与形容词连用，构成主语的表语。形容词必须与主语一致。\n\n**例句：**\n- Io sono alto. (我个子高。)\n- Tu sei alta. (你个子高。)\n- Lui è simpatico. (他友好。)\n- Lei è simpatica. (她友好。)\n- Noi siamo felici. (我们快乐。)\n- Voi siete intelligenti. (你们聪明。)\n- Loro sono belli. (他们漂亮。)\n\n注意：形容词 bello 在阳性单数时是 bello，但修饰名词时有时变为 bel（如 bel ragazzo），但作为表语时用 bello。\n\n### 颜色形容词\n\n颜色形容词也遵循性数一致规则，但有些颜色（如 blu, rosa）不变。\n\n**例句：**\n- I miei occhi sono azzurri. (我的眼睛是蓝色的。)\n- I suoi capelli sono biondi. (她的头发是金色的。)\n\n### 位置\n\n形容词通常放在名词之后，但有些常用形容词（如 bello, buono）可以放在名词前，且形式可能变化。本课中，形容词主要放在名词后或作表语。\n\n**总结：** 使用 essere + 形容词时，务必根据主语的性和数选择正确的形容词形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Maria è ______.",
+        "options": [
+          "alto",
+          "alta",
+          "alti",
+          "alte"
+        ],
+        "answer": 1,
+        "explanation": "Maria è femminile singolare, quindi l'aggettivo deve essere 'alta'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: I ragazzi sono ______.",
+        "options": [
+          "simpatico",
+          "simpatica",
+          "simpatici",
+          "simpatiche"
+        ],
+        "answer": 2,
+        "explanation": "'Ragazzi' è maschile plurale, quindi 'simpatici'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Luca e Maria sono ______ (felice).",
+        "answer": "felici",
+        "explanation": "'Luca e Maria' è plurale, e 'felice' diventa 'felici' al plurale."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: I miei occhi sono ______ (azzurro).",
+        "answer": "azzurri",
+        "explanation": "'Occhi' è maschile plurale, quindi 'azzurri'."
+      }
+    ]
+  },
+  "title": "第3课：形容词与essere的搭配"
+}

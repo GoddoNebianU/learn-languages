@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Oggi Marco e Lucia si incontrano al bar. Si vedono spesso dopo il lavoro. Marco dice: \"Ci vediamo alle sette?\" Lucia risponde: \"Sì, ci vediamo alle sette.\" Poi si salutano e vanno a casa. Domani si incontreranno di nuovo. Si vogliono bene e si aiutano sempre. Anche i loro amici si incontrano spesso. Tutti insieme si divertono molto.",
+    "translation": "今天马可和露琪亚在酒吧见面。他们下班后经常见面。马可说：“我们七点见？”露琪亚回答：“好的，我们七点见。”然后他们互相告别，各自回家。明天他们会再次见面。他们彼此相爱，总是互相帮助。他们的朋友们也经常见面。大家一起玩得很开心。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Lucia! Ci vediamo stasera?",
+        "translation": "你好露琪亚！我们今晚见面吗？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ciao Marco! Sì, ci vediamo. A che ora ci incontriamo?",
+        "translation": "你好马可！好的，我们见面。我们几点碰头？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Alle otto, va bene? Ci incontriamo al solito bar.",
+        "translation": "八点，好吗？我们在老地方酒吧碰头。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Perfetto. Allora ci vediamo alle otto. Non vedo l'ora!",
+        "translation": "完美。那我们八点见。我等不及了！"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anch'io. Porta Anna, così ci conosciamo tutti.",
+        "translation": "我也是。带上安娜，这样我们都认识一下。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Buona idea. Ci conosciamo da tanto tempo, ma non si sono mai incontrati.",
+        "translation": "好主意。我们认识很久了，但他们从未见过面。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Esatto. Ci vediamo stasera!",
+        "translation": "没错。今晚见！"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "A dopo!",
+        "translation": "回头见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "incontrarsi",
+        "pronunciation": "/inkonˈtrarsi/",
+        "translation": "见面，碰头",
+        "partOfSpeech": "反身动词",
+        "example": "Ci incontriamo al parco.",
+        "exampleTranslation": "我们在公园见面。"
+      },
+      {
+        "word": "vedersi",
+        "pronunciation": "/ˈvedersi/",
+        "translation": "互相看见，见面",
+        "partOfSpeech": "反身动词",
+        "example": "Loro si vedono ogni giorno.",
+        "exampleTranslation": "他们每天见面。"
+      },
+      {
+        "word": "salutarsi",
+        "pronunciation": "/saluˈtarsi/",
+        "translation": "互相问候，告别",
+        "partOfSpeech": "反身动词",
+        "example": "Dopo la festa, tutti si salutano.",
+        "exampleTranslation": "聚会后，大家互相告别。"
+      },
+      {
+        "word": "aiutarsi",
+        "pronunciation": "/ajuˈtarsi/",
+        "translation": "互相帮助",
+        "partOfSpeech": "反身动词",
+        "example": "Noi ci aiutiamo sempre.",
+        "exampleTranslation": "我们总是互相帮助。"
+      },
+      {
+        "word": "conoscersi",
+        "pronunciation": "/koˈnoʃʃersi/",
+        "translation": "互相认识",
+        "partOfSpeech": "反身动词",
+        "example": "Loro si conoscono da bambini.",
+        "exampleTranslation": "他们从小就认识。"
+      },
+      {
+        "word": "volersi bene",
+        "pronunciation": "/voˈlersi ˈbɛne/",
+        "translation": "彼此相爱，互相关心",
+        "partOfSpeech": "短语",
+        "example": "I due fratelli si vogliono molto bene.",
+        "exampleTranslation": "两兄弟非常相爱。"
+      },
+      {
+        "word": "divertirsi",
+        "pronunciation": "/divɛrˈtirsi/",
+        "translation": "玩得开心",
+        "partOfSpeech": "反身动词",
+        "example": "Ci divertiamo molto al mare.",
+        "exampleTranslation": "我们在海边玩得很开心。"
+      },
+      {
+        "word": "stasera",
+        "pronunciation": "/staˈzera/",
+        "translation": "今晚",
+        "partOfSpeech": "副词",
+        "example": "Stasera andiamo al cinema.",
+        "exampleTranslation": "今晚我们去电影院。"
+      },
+      {
+        "word": "solito",
+        "pronunciation": "/ˈsɔlito/",
+        "translation": "通常的，老地方的",
+        "partOfSpeech": "形容词",
+        "example": "Al solito bar, come sempre.",
+        "exampleTranslation": "在老地方酒吧，像往常一样。"
+      },
+      {
+        "word": "non vedo l'ora",
+        "pronunciation": "/non ˈvedo ˈlora/",
+        "translation": "我等不及了",
+        "partOfSpeech": "短语",
+        "example": "Non vedo l'ora di vederti!",
+        "exampleTranslation": "我等不及要见你！"
+      },
+      {
+        "word": "portare",
+        "pronunciation": "/porˈtare/",
+        "translation": "带来，带领",
+        "partOfSpeech": "动词",
+        "example": "Porta un amico alla festa.",
+        "exampleTranslation": "带一个朋友来聚会。"
+      },
+      {
+        "word": "a dopo",
+        "pronunciation": "/a ˈdopo/",
+        "translation": "回头见",
+        "partOfSpeech": "短语",
+        "example": "A dopo, ci vediamo più tardi.",
+        "exampleTranslation": "回头见，我们晚点见。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 互相反身与代词位置\n\n### 1. 互相反身动词\n\n互相反身动词表示两个或更多人之间的相互动作。它们使用反身代词，但意义是“互相”。常见的互相反身动词有：\n\n- **vedersi** (互相看见，见面)\n- **incontrarsi** (互相碰面)\n- **conoscersi** (互相认识)\n- **aiutarsi** (互相帮助)\n- **salutarsi** (互相问候/告别)\n- **volersi bene** (互相关爱)\n\n**变位示例：**\n\n| 人称 | vedersi | incontrarsi |\n|------|---------|-------------|\n| io | mi vedo | mi incontro |\n| tu | ti vedi | ti incontri |\n| lui/lei/Lei | si vede | si incontra |\n| noi | ci vediamo | ci incontriamo |\n| voi | vi vedete | vi incontrate |\n| loro | si vedono | si incontrano |\n\n**例句：**\n- Noi **ci vediamo** ogni giorno. (我们每天见面。)\n- Voi **vi aiutate** sempre. (你们总是互相帮助。)\n- Loro **si conoscono** da molto tempo. (他们认识很久了。)\n\n### 2. 代词在动词前后的位置\n\n在意大利语中，反身代词通常放在动词前面。但在以下情况下，代词可以放在动词后面：\n\n- **不定式动词**：当反身动词以不定式形式出现时，代词可以放在不定式后面，并去掉不定式结尾的 -e。\n  - 例如：**incontrarsi** → **incontrarci** (我们见面)\n  - 例句：Vogliamo **incontrarci** domani. (我们想明天见面。)\n\n- **情态动词 + 不定式**：代词可以放在情态动词前面，或者放在不定式后面。\n  - 例如：**ci possiamo vedere** 或 **possiamo vederci** (我们可以见面)\n  - 例句：**Ci possiamo vedere** stasera? = Possiamo **vederci** stasera? (我们今晚能见面吗？)\n\n- **命令式**：在肯定命令式中，代词放在动词后面并连写。\n  - 例如：**Vediamoci**! (我们见面吧！)\n  - 例句：**Incontratevi** alle otto! (你们八点碰头吧！)\n\n**对比表格：**\n\n| 结构 | 代词位置 | 例句 |\n|------|----------|------|\n| 简单时态 | 动词前 | **Ci** vediamo. |\n| 情态动词 + 不定式 | 情态动词前或不定式后 | **Ci** possiamo vedere. / Possiamo **vederci**. |\n| 不定式 | 不定式后（去掉 -e） | Vogliamo **incontrarci**. |\n| 肯定命令式 | 动词后连写 | **Vediamoci**! |\n\n**注意：** 在否定命令式中，代词可以放在动词前或后。\n- Non **ci** vediamo! = Non **vediamoci**! (我们不见面！)\n\n### 3. 日常用语中的互相反身\n\n在社交场景中，互相反身动词非常常用。例如：\n- **Ci vediamo** dopo? (我们待会见？)\n- **Ci incontriamo** al bar. (我们在酒吧碰头。)\n- **Si salutano** con un bacio. (他们互相亲吻问候。)\n\n记住：互相反身动词的主语必须是复数（或隐含复数）。\n\n**练习：** 将下列句子改为互相反身形式。\n1. Io vedo te. → Noi **ci vediamo**.\n2. Tu aiuti me. → Noi **ci aiutiamo**.\n3. Lui conosce lei. → Loro **si conoscono**."
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta: \"Noi _____ ogni giorno.\" (我们每天见面。)",
+        "options": [
+          "ci vediamo",
+          "vediamo ci",
+          "si vediamo",
+          "vederci"
+        ],
+        "answer": 0,
+        "explanation": "在简单时态中，反身代词放在动词前。'ci' 是 noi 的反身代词，'vediamo' 是 vedere 的变位。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta? (哪句是正确的？)",
+        "options": [
+          "Loro si aiutano sempre.",
+          "Loro aiutano si sempre.",
+          "Loro si aiutarsi sempre.",
+          "Loro aiutarsi si sempre."
+        ],
+        "answer": 0,
+        "explanation": "反身代词 'si' 放在动词 'aiutano' 前面。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: \"Domani noi _____ (incontrarsi) al parco.\" (明天我们在公园见面。)",
+        "answer": "ci incontriamo",
+        "explanation": "反身动词 incontrarsi 的 noi 变位是 ci incontriamo。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: \"Voi _____ (volersi bene) molto, vero?\" (你们很相爱，对吗？)",
+        "answer": "vi volete bene",
+        "explanation": "volersi bene 的 voi 变位是 vi volete bene。"
+      }
+    ]
+  },
+  "title": "第3课：互相反身与代词位置"
+}

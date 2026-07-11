@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Il dottor Rossi dà istruzioni al paziente. 'Signore, prenda queste medicine tre volte al giorno. Non mangi cibi grassi. Beva molta acqua. Faccia una passeggiata ogni mattina. Non fumi, per favore. Riposi molto. Se ha febbre, mi chiami subito. Segua questi consigli e guarirà presto.'",
+    "translation": "罗西医生给病人指示。‘先生，请每天服用这些药三次。不要吃油腻的食物。多喝水。每天早上散步。请不要吸烟。多休息。如果发烧，立即给我打电话。遵循这些建议，您很快就会康复。’"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Dottor Rossi",
+        "text": "Buongiorno, signore. Si sieda, prego.",
+        "translation": "早上好，先生。请坐。"
+      },
+      {
+        "speaker": "Paziente",
+        "text": "Buongiorno, dottore. Ho un forte mal di testa.",
+        "translation": "早上好，医生。我头痛得厉害。"
+      },
+      {
+        "speaker": "Dottor Rossi",
+        "text": "Capisco. Mi dica, da quanto tempo ha questo dolore?",
+        "translation": "我明白了。告诉我，这个疼痛持续多久了？"
+      },
+      {
+        "speaker": "Paziente",
+        "text": "Da tre giorni. Ho anche un po' di febbre.",
+        "translation": "三天了。我还有点发烧。"
+      },
+      {
+        "speaker": "Dottor Rossi",
+        "text": "Prenda questa medicina due volte al giorno. Non beva alcolici.",
+        "translation": "每天服用这种药两次。不要喝酒。"
+      },
+      {
+        "speaker": "Paziente",
+        "text": "Va bene. E per la febbre?",
+        "translation": "好的。那发烧呢？"
+      },
+      {
+        "speaker": "Dottor Rossi",
+        "text": "Se la febbre supera i 38 gradi, mi chiami subito. Riposi molto.",
+        "translation": "如果体温超过38度，立即给我打电话。多休息。"
+      },
+      {
+        "speaker": "Paziente",
+        "text": "Grazie, dottore. Seguirò i suoi consigli.",
+        "translation": "谢谢医生。我会遵循您的建议。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "si sieda",
+        "pronunciation": "/si ˈsjɛːda/",
+        "translation": "请坐（对您）",
+        "partOfSpeech": "动词短语",
+        "example": "Si sieda, signora.",
+        "exampleTranslation": "请坐，女士。"
+      },
+      {
+        "word": "mi dica",
+        "pronunciation": "/mi ˈdiːka/",
+        "translation": "请告诉我（对您）",
+        "partOfSpeech": "动词短语",
+        "example": "Mi dica, cosa è successo?",
+        "exampleTranslation": "请告诉我，发生了什么？"
+      },
+      {
+        "word": "prenda",
+        "pronunciation": "/ˈprɛnda/",
+        "translation": "请服用（对您）",
+        "partOfSpeech": "动词",
+        "example": "Prenda questa pillola.",
+        "exampleTranslation": "请服用这颗药丸。"
+      },
+      {
+        "word": "non beva",
+        "pronunciation": "/non ˈbɛːva/",
+        "translation": "不要喝（对您）",
+        "partOfSpeech": "动词短语",
+        "example": "Non beva caffè la sera.",
+        "exampleTranslation": "晚上不要喝咖啡。"
+      },
+      {
+        "word": "mi chiami",
+        "pronunciation": "/mi ˈkjaːmi/",
+        "translation": "给我打电话（对您）",
+        "partOfSpeech": "动词短语",
+        "example": "Mi chiami domani.",
+        "exampleTranslation": "明天给我打电话。"
+      },
+      {
+        "word": "faccia",
+        "pronunciation": "/ˈfattʃa/",
+        "translation": "请做（对您）",
+        "partOfSpeech": "动词",
+        "example": "Faccia una passeggiata.",
+        "exampleTranslation": "请散步。"
+      },
+      {
+        "word": "non fumi",
+        "pronunciation": "/non ˈfuːmi/",
+        "translation": "不要吸烟（对您）",
+        "partOfSpeech": "动词短语",
+        "example": "Non fumi in ospedale.",
+        "exampleTranslation": "请不要在医院吸烟。"
+      },
+      {
+        "word": "segua",
+        "pronunciation": "/ˈseːɡwa/",
+        "translation": "请遵循（对您）",
+        "partOfSpeech": "动词",
+        "example": "Segua le istruzioni.",
+        "exampleTranslation": "请遵循说明。"
+      },
+      {
+        "word": "riposi",
+        "pronunciation": "/riˈpɔːzi/",
+        "translation": "请休息（对您）",
+        "partOfSpeech": "动词",
+        "example": "Riposi per due ore.",
+        "exampleTranslation": "请休息两小时。"
+      },
+      {
+        "word": "alcolici",
+        "pronunciation": "/alˈkɔːlitʃi/",
+        "translation": "酒精饮料",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "Non beva alcolici.",
+        "exampleTranslation": "不要喝含酒精的饮料。"
+      },
+      {
+        "word": "febbre",
+        "pronunciation": "/ˈfebbre/",
+        "translation": "发烧",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Ha la febbre alta.",
+        "exampleTranslation": "他发高烧。"
+      },
+      {
+        "word": "consigli",
+        "pronunciation": "/konˈsiʎʎi/",
+        "translation": "建议（复数）",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "Seguirò i suoi consigli.",
+        "exampleTranslation": "我会遵循您的建议。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 尊称命令式（Lei）\n\n在正式场合，对长辈、上级或不熟悉的人使用尊称“Lei”（您）。Lei的命令式形式与第三人称单数现在时虚拟式相同（但实际使用中常与第三人称单数现在时陈述式相似，需注意不规则动词）。\n\n### 规则动词\n- **-are动词**：将词尾 -a 改为 -i。例如：parlare → parli（请说）\n- **-ere动词**：将词尾 -e 改为 -a。例如：leggere → legga（请读）\n- **-ire动词**：将词尾 -e 改为 -a。例如：dormire → dorma（请睡）\n\n### 不规则动词\n- essere → sia（请是）\n- avere → abbia（请有）\n- fare → faccia（请做）\n- andare → vada（请去）\n- dare → dia（请给）\n- dire → dica（请说）\n- stare → stia（请保持）\n\n### 否定形式\n在动词前加“non”，动词形式不变。例如：Non parli.（请不要说。）\n\n## 复数命令式（voi）\n\n对一群人（无论熟悉或正式）使用“voi”。Voi的命令式形式与现在时陈述式第二人称复数相同，但去掉主语代词。\n\n### 规则动词\n- **-are动词**：parlare → parlate（请说）\n- **-ere动词**：leggere → leggete（请读）\n- **-ire动词**：dormire → dormite（请睡）\n\n### 不规则动词\n- essere → siate（请是）\n- avere → abbiate（请有）\n- fare → fate（请做）\n- andare → andate（请去）\n- dare → date（请给）\n- dire → dite（请说）\n- stare → state（请保持）\n\n### 否定形式\n在动词前加“non”，动词形式不变。例如：Non parlate.（请不要说。）\n\n## 尊称复数（Loro）\n\nLoro是极正式的复数“您们”，在现代意大利语中较少使用，通常用voi代替。Loro的命令式形式与第三人称复数现在时虚拟式相同。\n\n### 示例\n- parlare → parlino（请说）\n- leggere → leggano（请读）\n- dormire → dormano（请睡）\n\n### 否定形式\nNon parlino.（请不要说。）\n\n## 对比表格\n\n| 人称 | 动词 | 肯定命令式 | 否定命令式 |\n|------|------|------------|------------|\n| Lei  | parlare | parli | non parli |\n| Lei  | leggere | legga | non legga |\n| Lei  | dormire | dorma | non dorma |\n| Lei  | fare | faccia | non faccia |\n| voi  | parlare | parlate | non parlate |\n| voi  | leggere | leggete | non leggete |\n| voi  | dormire | dormite | non dormite |\n| voi  | fare | fate | non fate |\n| Loro | parlare | parlino | non parlino |\n| Loro | leggere | leggano | non leggano |\n| Loro | dormire | dormano | non dormano |\n| Loro | fare | facciano | non facciano |\n\n## 注意\n- 代词附着在肯定命令式后，但否定命令式中代词可前可后。例如：Lo dica.（请说它。）/ Non lo dica.（请不要说它。）\n- 在正式场合，使用Lei形式；在非正式场合，使用tu形式（已学）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si forma l'imperativo di 'parlare' per la forma di cortesia (Lei)?",
+        "options": [
+          "parla",
+          "parli",
+          "parlate",
+          "parlino"
+        ],
+        "answer": 1,
+        "explanation": "Per la forma di cortesia (Lei), i verbi in -are cambiano la desinenza in -i: parli."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma negativa dell'imperativo di 'leggere' per voi?",
+        "options": [
+          "Non legga",
+          "Non leggete",
+          "Non leggere",
+          "Non leggiamo"
+        ],
+        "answer": 1,
+        "explanation": "Per voi, l'imperativo negativo si forma con 'non' + imperativo affermativo: non leggete."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Signore, ______ (prendere) questa medicina tre volte al giorno.' (forma di cortesia)",
+        "answer": "prenda",
+        "explanation": "Per Lei, il verbo prendere ( -ere) diventa prenda."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Ragazzi, non ______ (fumare) in classe.' (voi)",
+        "answer": "fumate",
+        "explanation": "Per voi, l'imperativo negativo di fumare è 'non fumate'."
+      }
+    ]
+  },
+  "title": "第2课：尊称形式（Lei）与复数形式（voi, Loro）"
+}

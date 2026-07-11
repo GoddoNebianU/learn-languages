@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Oggi vado all'ufficio postale per spedire una lettera a mia nonna. Ho comprato una busta e un francobollo. La lettera è molto importante, quindi la spedisco per raccomandata. L'impiegato mi chiede: 'Vuole assicurarla?' Io gli rispondo di sì. Lui mi dà il modulo e lo compilo subito. Pago cinque euro e lui mi dà la ricevuta. La metto nella borsa e me ne vado contento.",
+    "translation": "今天我去邮局寄一封信给我奶奶。我买了一个信封和一张邮票。这封信非常重要，所以我用挂号信寄出。职员问我：‘您要保价吗？’我回答他说是的。他给我表格，我马上填写。我付了五欧元，他给我收据。我把它放进包里，高兴地离开了。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Cliente",
+        "text": "Buongiorno, vorrei spedire questa lettera a mia nonna.",
+        "translation": "早上好，我想寄这封信给我奶奶。"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Certamente. La vuole spedire per raccomandata?",
+        "translation": "当然。您想用挂号信寄吗？"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Sì, la spedisco per raccomandata. Quanto costa?",
+        "translation": "是的，我用挂号信寄。多少钱？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Costa cinque euro. Me li dà ora?",
+        "translation": "五欧元。您现在给我吗？"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Ecco cinque euro. Mi dà la ricevuta?",
+        "translation": "给您五欧元。您给我收据吗？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Certo, gliela do subito. Ecco a lei.",
+        "translation": "当然，我马上给您。给您。"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Grazie. La metto nella borsa.",
+        "translation": "谢谢。我把它放进包里。"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Prego. Buona giornata!",
+        "translation": "不客气。祝您有美好的一天！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ufficio postale",
+        "pronunciation": "/ufˈfiːtʃo posˈtaːle/",
+        "translation": "邮局",
+        "partOfSpeech": "名词",
+        "example": "Vado all'ufficio postale.",
+        "exampleTranslation": "我去邮局。"
+      },
+      {
+        "word": "spedire",
+        "pronunciation": "/speˈdiːre/",
+        "translation": "寄送",
+        "partOfSpeech": "动词",
+        "example": "Spedisco una lettera.",
+        "exampleTranslation": "我寄一封信。"
+      },
+      {
+        "word": "lettera",
+        "pronunciation": "/ˈlettera/",
+        "translation": "信",
+        "partOfSpeech": "名词",
+        "example": "La lettera è per mia nonna.",
+        "exampleTranslation": "这封信是给我奶奶的。"
+      },
+      {
+        "word": "busta",
+        "pronunciation": "/ˈbusta/",
+        "translation": "信封",
+        "partOfSpeech": "名词",
+        "example": "Compro una busta.",
+        "exampleTranslation": "我买一个信封。"
+      },
+      {
+        "word": "francobollo",
+        "pronunciation": "/frankoˈbɔllo/",
+        "translation": "邮票",
+        "partOfSpeech": "名词",
+        "example": "Attacco il francobollo sulla busta.",
+        "exampleTranslation": "我把邮票贴在信封上。"
+      },
+      {
+        "word": "raccomandata",
+        "pronunciation": "/rakkomandaˈta/",
+        "translation": "挂号信",
+        "partOfSpeech": "名词",
+        "example": "Spedisco la lettera per raccomandata.",
+        "exampleTranslation": "我用挂号信寄信。"
+      },
+      {
+        "word": "impiegato",
+        "pronunciation": "/impjeˈɡato/",
+        "translation": "职员",
+        "partOfSpeech": "名词",
+        "example": "L'impiegato mi aiuta.",
+        "exampleTranslation": "职员帮助我。"
+      },
+      {
+        "word": "modulo",
+        "pronunciation": "/ˈmɔdulo/",
+        "translation": "表格",
+        "partOfSpeech": "名词",
+        "example": "Compilo il modulo.",
+        "exampleTranslation": "我填写表格。"
+      },
+      {
+        "word": "ricevuta",
+        "pronunciation": "/ritʃeˈvuta/",
+        "translation": "收据",
+        "partOfSpeech": "名词",
+        "example": "L'impiegato mi dà la ricevuta.",
+        "exampleTranslation": "职员给我收据。"
+      },
+      {
+        "word": "borsa",
+        "pronunciation": "/ˈborsa/",
+        "translation": "包",
+        "partOfSpeech": "名词",
+        "example": "Metto la ricevuta nella borsa.",
+        "exampleTranslation": "我把收据放进包里。"
+      },
+      {
+        "word": "contento",
+        "pronunciation": "/konˈtɛnto/",
+        "translation": "高兴的",
+        "partOfSpeech": "形容词",
+        "example": "Sono contento.",
+        "exampleTranslation": "我很高兴。"
+      },
+      {
+        "word": "glielo",
+        "pronunciation": "/ˈʎeːlo/",
+        "translation": "给他/她它（代词组合）",
+        "partOfSpeech": "代词",
+        "example": "Glielo do subito.",
+        "exampleTranslation": "我马上给他/她它。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 直接宾语代词与间接宾语代词的综合运用\n\n### 1. 直接宾语代词（Pronomi diretti）\n直接宾语代词代替直接宾语（动作的直接承受者）。弱读形式：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (我) | ci (我们) |\n| 第二人称 | ti (你) | vi (你们) |\n| 第三人称 | lo (他/它阳性), la (她/它阴性) | li (他们/它们阳性), le (她们/它们阴性) |\n\n位置：通常放在动词前，或附着在不定式后（去掉不定式词尾-e）。\n\n**例句：**\n- Vedo il libro. → **Lo** vedo. (我看见书。→ 我看见它。)\n- Compro la lettera. → **La** compro. (我买信。→ 我买它。)\n\n### 2. 间接宾语代词（Pronomi indiretti）\n间接宾语代词代替间接宾语（动作的接受者）。弱读形式：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (给我) | ci (给我们) |\n| 第二人称 | ti (给你) | vi (给你们) |\n| 第三人称 | gli (给他/它), le (给她/它) | loro (给他们/她们/它们) 或 gli (口语) |\n\n位置：同直接宾语代词。\n\n**例句：**\n- Do un libro a Maria. → **Le** do un libro. (我给玛丽一本书。→ 我给**她**一本书。)\n- Scrivo a te. → **Ti** scrivo. (我写信给你。→ 我写给你。)\n\n### 3. 代词组合（Pronomi combinati）\n当直接宾语代词和间接宾语代词同时出现时，间接宾语代词变为特殊形式，并放在直接宾语代词前。\n\n| 间接代词 | mi | ti | gli/le | ci | vi | loro/gli |\n|----------|----|----|--------|----|----|----------|\n| lo | me lo | te lo | glielo | ce lo | ve lo | glielo |\n| la | me la | te la | gliela | ce la | ve la | gliela |\n| li | me li | te li | glieli | ce li | ve li | glieli |\n| le | me le | te le | gliele | ce le | ve le | gliele |\n\n注意：第三人称间接宾语代词gli/le与直接宾语代词组合时，统一变为glie-，然后加上直接宾语代词（lo, la, li, le）。\n\n**例句：**\n- Do il libro a lui. → **Glielo** do. (我把书给他。→ 我把它给他。)\n- Compro la lettera per te. → **Te la** compro. (我为你买信。→ 我为你买它。)\n\n### 4. 位置规则总结\n- 在简单动词前：**Lo vedo.** (我看见它。)\n- 在情态动词后，可放在不定式前或附着在不定式后：**Lo voglio vedere.** 或 **Voglio vederlo.** (我想看见它。)\n- 在命令式中，附着在动词后：**Dammelo!** (把它给我！)\n\n### 5. 本课场景中的代词运用\n在邮局对话中，代词频繁出现：\n- **La** vuole spedire? (您想寄它？) — la 代替 la lettera\n- **Me li** dà? (您把它们给我？) — me li 代替 i cinque euro\n- **Gliela** do. (我把它给您。) — gliela 代替 la ricevuta a lei\n\n掌握这些代词能让你表达更简洁自然。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta: 'Voglio dare il libro a Maria.' Come si dice con i pronomi?",
+        "options": [
+          "Voglio darle lo.",
+          "Glielo voglio dare.",
+          "Voglio darglielo.",
+          "Lo voglio dare a lei."
+        ],
+        "answer": 2,
+        "explanation": "La forma corretta è 'Voglio darglielo' (darle + lo = darglielo) oppure 'Glielo voglio dare'. L'opzione 2 è corretta."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente il pronome combinato?",
+        "options": [
+          "Mi lo dai?",
+          "Me lo dai?",
+          "Dai mi lo?",
+          "Lo mi dai?"
+        ],
+        "answer": 1,
+        "explanation": "La forma corretta del pronome combinato per mi + lo è 'me lo'. Quindi 'Me lo dai?' è giusto."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Compro la lettera per te.' → '_____ compro.' (usa i pronomi)",
+        "answer": "Te la",
+        "explanation": "La combinazione di ti (indiretto) + la (diretto) è 'te la'. Quindi 'Te la compro.'"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'L'impiegato dà la ricevuta a me.' → 'L'impiegato _____ dà.' (usa i pronomi)",
+        "answer": "me la",
+        "explanation": "La combinazione di mi (indiretto) + la (diretto) è 'me la'. Quindi 'L'impiegato me la dà.'"
+      }
+    ]
+  },
+  "title": "第4课：综合复习——代词综合运用"
+}

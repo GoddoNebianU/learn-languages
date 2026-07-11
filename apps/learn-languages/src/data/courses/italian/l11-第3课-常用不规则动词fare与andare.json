@@ -1,0 +1,204 @@
+{
+  "article": {
+    "body": "Oggi è sabato. Marco e Lucia non vanno a scuola. Loro fanno una gita al mare. Marco prende la macchina e va a prendere Lucia. Lucia fa colazione con il caffè e i biscotti. Poi loro vanno alla stazione. Lì prendono il treno per la spiaggia. Sul treno, Marco legge un libro e Lucia ascolta musica. Arrivano alla spiaggia e fanno una passeggiata. Poi mangiano un gelato. Che bella giornata!",
+    "translation": "今天是星期六。马可和露西亚不去上学。他们去海边郊游。马可开车去接露西亚。露西亚吃早餐，喝咖啡吃饼干。然后他们去车站。在那里他们坐火车去海滩。在火车上，马可看书，露西亚听音乐。他们到达海滩并散步。然后他们吃了一个冰淇淋。多么美好的一天！"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Lucia, che fai questo fine settimana?",
+        "translation": "你好露西亚，这个周末你做什么？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ciao Marco, non so ancora. Forse vado al cinema. E tu?",
+        "translation": "你好马可，还不知道。也许我去看电影。你呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io vado al mare con la mia famiglia. Vuoi venire?",
+        "translation": "我和家人去海边。你想来吗？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Volentieri! Che giorno andate?",
+        "translation": "很乐意！你们哪天去？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Andiamo sabato mattina. Facciamo colazione insieme e poi partiamo.",
+        "translation": "我们周六早上出发。一起吃早餐然后出发。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Perfetto! Allora vengo con voi. Cosa porto?",
+        "translation": "完美！那我和你们一起去。我带什么？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Porta un costume da bagno e un asciugamano. Io porto il pranzo.",
+        "translation": "带泳衣和毛巾。我带午餐。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Va bene. A che ora ci vediamo?",
+        "translation": "好的。我们几点见？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Alle otto davanti a casa tua. Ciao!",
+        "translation": "八点在你家门前。再见！"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ciao Marco, a sabato!",
+        "translation": "再见马可，周六见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "fare",
+        "pronunciation": "/ˈfaːre/",
+        "translation": "做，干",
+        "partOfSpeech": "动词",
+        "example": "Che cosa fai oggi?",
+        "exampleTranslation": "你今天做什么？"
+      },
+      {
+        "word": "andare",
+        "pronunciation": "/anˈdaːre/",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "Vado a casa.",
+        "exampleTranslation": "我回家。"
+      },
+      {
+        "word": "gita",
+        "pronunciation": "/ˈdʒiːta/",
+        "translation": "郊游，短途旅行",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Facciamo una gita al mare.",
+        "exampleTranslation": "我们去海边郊游。"
+      },
+      {
+        "word": "mare",
+        "pronunciation": "/ˈmaːre/",
+        "translation": "海",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il mare è bello.",
+        "exampleTranslation": "大海很美。"
+      },
+      {
+        "word": "macchina",
+        "pronunciation": "/ˈmakkina/",
+        "translation": "汽车",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La macchina è rossa.",
+        "exampleTranslation": "汽车是红色的。"
+      },
+      {
+        "word": "treno",
+        "pronunciation": "/ˈtrɛːno/",
+        "translation": "火车",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il treno parte alle otto.",
+        "exampleTranslation": "火车八点出发。"
+      },
+      {
+        "word": "spiaggia",
+        "pronunciation": "/ˈspjaddʒa/",
+        "translation": "海滩",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La spiaggia è affollata.",
+        "exampleTranslation": "海滩很拥挤。"
+      },
+      {
+        "word": "colazione",
+        "pronunciation": "/kolaˈtsjoːne/",
+        "translation": "早餐",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Faccio colazione alle sette.",
+        "exampleTranslation": "我七点吃早餐。"
+      },
+      {
+        "word": "caffè",
+        "pronunciation": "/kafˈfɛ/",
+        "translation": "咖啡",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il caffè è caldo.",
+        "exampleTranslation": "咖啡是热的。"
+      },
+      {
+        "word": "biscotto",
+        "pronunciation": "/bisˈkɔtto/",
+        "translation": "饼干",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mangio un biscotto.",
+        "exampleTranslation": "我吃一块饼干。"
+      },
+      {
+        "word": "passeggiata",
+        "pronunciation": "/passedˈdʒaːta/",
+        "translation": "散步",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Facciamo una passeggiata.",
+        "exampleTranslation": "我们散步。"
+      },
+      {
+        "word": "gelato",
+        "pronunciation": "/dʒeˈlaːto/",
+        "translation": "冰淇淋",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il gelato è buono.",
+        "exampleTranslation": "冰淇淋很好吃。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 不规则动词 fare 和 andare 的现在时变位\n\n在意大利语中，动词 fare（做）和 andare（去）是常用的不规则动词。它们的变位不遵循规则动词的模式，需要单独记忆。\n\n### fare 的变位\n\n| 人称 | 变位 | 中文翻译 |\n|------|------|----------|\n| io | faccio | 我做 |\n| tu | fai | 你做 |\n| lui/lei/Lei | fa | 他/她/您做 |\n| noi | facciamo | 我们做 |\n| voi | fate | 你们做 |\n| loro | fanno | 他们做 |\n\n**例句：**\n- Io faccio colazione alle sette. (我七点吃早餐。)\n- Che cosa fai stasera? (你今晚做什么？)\n- Loro fanno una gita. (他们去郊游。)\n\n### andare 的变位\n\n| 人称 | 变位 | 中文翻译 |\n|------|------|----------|\n| io | vado | 我去 |\n| tu | vai | 你去 |\n| lui/lei/Lei | va | 他/她/您去 |\n| noi | andiamo | 我们去 |\n| voi | andate | 你们去 |\n| loro | vanno | 他们去 |\n\n**例句：**\n- Vado a scuola. (我去上学。)\n- Dove vai? (你去哪里？)\n- Lucia va al mare. (露西亚去海边。)\n\n### 动词 + 名词搭配\n\nfare 和 andare 常与名词搭配，形成固定短语。例如：\n- fare colazione (吃早餐)\n- fare una passeggiata (散步)\n- fare una gita (郊游)\n- andare al mare (去海边)\n- andare in macchina (开车去)\n- andare in treno (坐火车去)\n\n注意：andare 后常跟介词 a 或 in，表示方向或方式。例如：\n- Vado a casa. (我回家。)\n- Andiamo in spiaggia. (我们去海滩。)\n- Vanno in treno. (他们坐火车去。)\n\n### 与之前学过的语法点结合\n\n本课中，我们还使用了之前学过的名词性数、冠词以及动词 essere 和 avere。例如：\n- La macchina è rossa. (汽车是红色的。) —— 使用 essere 和形容词一致。\n- Marco ha una macchina. (马可有一辆车。) —— 使用 avere。\n\n通过本课，你将能够用意大利语谈论日常活动和出行计划。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Noi _____ al mare sabato.",
+        "options": [
+          "vado",
+          "vai",
+          "andiamo",
+          "vanno"
+        ],
+        "answer": 2,
+        "explanation": "Noi 对应 andiamo。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Che cosa _____ tu oggi?",
+        "options": [
+          "faccio",
+          "fai",
+          "fa",
+          "fanno"
+        ],
+        "answer": 1,
+        "explanation": "Tu 对应 fai。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Io _____ (fare) colazione alle sette.",
+        "answer": "faccio",
+        "explanation": "Io 对应 faccio。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Loro _____ (andare) in treno.",
+        "answer": "vanno",
+        "explanation": "Loro 对应 vanno。"
+      }
+    ]
+  },
+  "title": "第3课：常用不规则动词fare与andare"
+}

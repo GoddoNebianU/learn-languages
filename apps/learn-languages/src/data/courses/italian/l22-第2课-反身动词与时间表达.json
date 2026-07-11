@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Ogni mattina, Maria si sveglia alle sette. Poi si alza e si lava il viso. Dopo, fa colazione con caffè e pane. Alle otto, esce di casa e va al lavoro. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno, pranza con i colleghi. La sera, torna a casa e si riposa. Alle dieci, si addormenta. La sua giornata è molto regolare.",
+    "translation": "每天早上，玛丽亚七点醒来。然后她起床并洗脸。之后，她吃早餐，有咖啡和面包。八点，她出门去上班。她在办公室从九点工作到五点。中午，她和同事们一起吃午餐。晚上，她回家休息。十点，她入睡。她的一天非常有规律。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Che ora è, per favore?",
+        "translation": "请问几点了？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sono le otto e un quarto. Perché?",
+        "translation": "八点一刻。怎么了？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Devo andare a lezione alle nove. Mi sveglio tardi oggi.",
+        "translation": "我九点要去上课。今天起晚了。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Allora sbrigati! Ti alzi sempre tardi?",
+        "translation": "那快点儿！你总是起得晚吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "No, di solito mi alzo alle sette. Ma ieri sera mi sono addormentato tardi.",
+        "translation": "不，我通常七点起床。但昨晚我睡得很晚。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Capisco. Anche io a volte mi addormento tardi. Che ora finisce la lezione?",
+        "translation": "我明白了。我有时也睡得晚。课几点结束？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Alle undici e mezza. Poi pranzo con gli amici.",
+        "translation": "十一点半。然后我和朋友们吃午饭。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Bene, divertiti! Io devo prepararmi per l'esame.",
+        "translation": "好的，玩得开心！我得准备考试了。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "svegliarsi",
+        "pronunciation": "/zveʎˈʎarsi/",
+        "translation": "醒来",
+        "partOfSpeech": "反身动词",
+        "example": "Mi sveglio alle sette ogni giorno.",
+        "exampleTranslation": "我每天七点醒来。"
+      },
+      {
+        "word": "alzarsi",
+        "pronunciation": "/alˈtsarsi/",
+        "translation": "起床",
+        "partOfSpeech": "反身动词",
+        "example": "Dopo essermi svegliato, mi alzo subito.",
+        "exampleTranslation": "醒来后，我立刻起床。"
+      },
+      {
+        "word": "addormentarsi",
+        "pronunciation": "/addormentˈtarsi/",
+        "translation": "入睡",
+        "partOfSpeech": "反身动词",
+        "example": "Ieri sera mi sono addormentato tardi.",
+        "exampleTranslation": "昨晚我睡得很晚。"
+      },
+      {
+        "word": "ora",
+        "pronunciation": "/ˈɔra/",
+        "translation": "小时；时间",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Che ora è?",
+        "exampleTranslation": "几点了？"
+      },
+      {
+        "word": "minuto",
+        "pronunciation": "/miˈnuto/",
+        "translation": "分钟",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mancano dieci minuti alle tre.",
+        "exampleTranslation": "差十分到三点。"
+      },
+      {
+        "word": "mezzogiorno",
+        "pronunciation": "/ˌmɛddzoˈdʒorno/",
+        "translation": "中午",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Pranziamo a mezzogiorno.",
+        "exampleTranslation": "我们在中午吃午饭。"
+      },
+      {
+        "word": "mezzanotte",
+        "pronunciation": "/ˌmɛddzaˈnɔtte/",
+        "translation": "午夜",
+        "partOfSpeech": "名词（阴性）",
+        "example": "A mezzanotte tutti dormono.",
+        "exampleTranslation": "午夜时分，所有人都在睡觉。"
+      },
+      {
+        "word": "sbrigarsi",
+        "pronunciation": "/zbriˈɡarsi/",
+        "translation": "赶紧",
+        "partOfSpeech": "反身动词",
+        "example": "Sbrigati, siamo in ritardo!",
+        "exampleTranslation": "快点儿，我们迟到了！"
+      },
+      {
+        "word": "prepararsi",
+        "pronunciation": "/prepaˈrarsi/",
+        "translation": "准备",
+        "partOfSpeech": "反身动词",
+        "example": "Mi preparo per l'esame di italiano.",
+        "exampleTranslation": "我正在准备意大利语考试。"
+      },
+      {
+        "word": "divertirsi",
+        "pronunciation": "/divertˈtirsi/",
+        "translation": "玩得开心",
+        "partOfSpeech": "反身动词",
+        "example": "Ci divertiamo molto al parco.",
+        "exampleTranslation": "我们在公园玩得很开心。"
+      },
+      {
+        "word": "colazione",
+        "pronunciation": "/kolaˈtsjone/",
+        "translation": "早餐",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Faccio colazione alle sette e mezza.",
+        "exampleTranslation": "我七点半吃早餐。"
+      },
+      {
+        "word": "cena",
+        "pronunciation": "/ˈtʃena/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La cena è pronta alle otto.",
+        "exampleTranslation": "晚餐八点准备好。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 时间表达（Che ora è?）\n\n在意大利语中，询问时间常用“Che ora è?”或“Che ore sono?”。回答时，除了1点（una）和中午/午夜外，都用复数“sono le”。\n\n### 基本规则\n- 1点：È l’una. (注意：l’una 是 la una 的缩合)\n- 2-12点：Sono le due/tre/.../dodici.\n- 中午：È mezzogiorno.\n- 午夜：È mezzanotte.\n\n### 分钟表达\n- 整点：Sono le tre. (三点)\n- 半点：Sono le tre e mezza. (三点半)\n- 一刻：Sono le tre e un quarto. (三点一刻)\n- 差几分：Sono le tre meno dieci. (差十分三点)\n- 过几分：Sono le tre e dieci. (三点十分)\n\n注意：15分钟用“un quarto”，30分钟用“mezza”，45分钟用“tre quarti”或“meno un quarto”。\n\n### 例句对比\n| 时间 | 意大利语 |\n|------|----------|\n| 1:00 | È l’una. |\n| 2:15 | Sono le due e un quarto. |\n| 3:30 | Sono le tre e mezza. |\n| 4:45 | Sono le cinque meno un quarto. |\n| 12:00 | È mezzogiorno. |\n\n## 反身动词与时间状语\n\n反身动词（verbi riflessivi）表示动作作用于主语自身。其变位需配合反身代词（mi, ti, si, ci, vi, si）。\n\n### 反身代词位置\n- 在简单时态（如现在时）中，反身代词位于动词前。\n- 例如：Mi sveglio alle sette. (我七点醒来。)\n- 在复合时态（如近过去时）中，反身代词位于助动词前。\n- 例如：Mi sono svegliato alle sette. (我七点醒了。)\n\n### 常见反身动词\n| 动词 | 意思 |\n|------|------|\n| svegliarsi | 醒来 |\n| alzarsi | 起床 |\n| lavarsi | 洗（自己） |\n| vestirsi | 穿衣 |\n| addormentarsi | 入睡 |\n| prepararsi | 准备 |\n| divertirsi | 玩得开心 |\n\n### 时间状语位置\n时间状语通常放在句末或句首。例如：\n- Mi alzo alle sette. (我七点起床。)\n- Alle sette mi alzo. (七点我起床。)\n\n注意：时间状语前一般用介词“a”，但“mezzogiorno”和“mezzanotte”前不加介词。例如：\n- A mezzogiorno pranzo. (中午我吃午饭。)\n- A mezzanotte dormo. (午夜我睡觉。)\n\n### 练习示例\n将下列句子翻译成意大利语：\n1. 我每天六点半起床。\n   → Mi alzo alle sei e mezza ogni giorno.\n2. 你几点睡觉？\n   → A che ora ti addormenti?"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Che ora è? (Sono le otto e un quarto) 意思是：",
+        "options": [
+          "八点整",
+          "八点一刻",
+          "八点半",
+          "差一刻八点"
+        ],
+        "answer": 1,
+        "explanation": "‘e un quarto’表示过一刻，所以是八点一刻。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子是正确的？",
+        "options": [
+          "Mi sveglio alle sette.",
+          "Sveglio mi alle sette.",
+          "Mi sveglio a sette.",
+          "Sveglio alle sette mi."
+        ],
+        "answer": 0,
+        "explanation": "反身代词mi应放在动词前，时间用‘alle’。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complete: Ogni giorno, Maria _____ (svegliarsi) alle sette.",
+        "answer": "si sveglia",
+        "explanation": "第三人称单数反身动词：si sveglia。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complete: A che ora _____ (tu, addormentarsi) di solito?",
+        "answer": "ti addormenti",
+        "explanation": "第二人称单数反身动词：ti addormenti。"
+      }
+    ]
+  },
+  "title": "第2课：反身动词与时间表达"
+}

@@ -1,0 +1,199 @@
+{
+  "article": {
+    "body": "Oggi è una bella giornata. Marco presenta la sua famiglia a Lucia. Lui dice: \"Questa è mia madre, Maria. Lei è molto gentile. Questo è mio padre, Antonio. Lui è un medico. Ecco mio fratello, Luca. Lui è uno studente. E questa è mia sorella, Sofia. Lei è piccola.\" Lucia sorride e dice: \"La tua famiglia è molto simpatica!\"",
+    "translation": "今天是个好天气。马尔科向露西亚介绍他的家人。他说：“这是我的母亲，玛丽亚。她很和蔼。这是我的父亲，安东尼奥。他是一名医生。这是我的兄弟，卢卡。他是一名学生。这是我的妹妹，索菲亚。她很小。”露西亚笑着说：“你的家人很友好！”"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Lucia! Oggi ti presento la mia famiglia.",
+        "translation": "你好露西亚！今天我给你介绍我的家人。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ciao Marco! Sono contenta. Chi è questa signora?",
+        "translation": "你好马尔科！我很高兴。这位女士是谁？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "È mia madre, Maria. Lei è insegnante.",
+        "translation": "她是我的母亲，玛丽亚。她是老师。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Piacere, signora Maria. E lui? È tuo padre?",
+        "translation": "很高兴认识您，玛丽亚女士。那他呢？是你父亲吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, è mio padre, Antonio. Lui è medico.",
+        "translation": "是的，他是我的父亲，安东尼奥。他是医生。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "E i ragazzi? Sono tuoi fratelli?",
+        "translation": "那这些年轻人呢？是你的兄弟姐妹吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, il ragazzo alto è mio fratello Luca, e la bambina è mia sorella Sofia.",
+        "translation": "是的，高个子男孩是我的兄弟卢卡，小女孩是我的妹妹索菲亚。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Che bella famiglia! Il gatto è vostro?",
+        "translation": "多好的家庭啊！这只猫是你们的吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, il gatto si chiama Romeo. È molto simpatico.",
+        "translation": "是的，这只猫叫罗密欧。它很可爱。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "madre",
+        "pronunciation": "/ˈma.dre/",
+        "translation": "母亲",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La madre di Marco è gentile.",
+        "exampleTranslation": "马尔科的母亲很和蔼。"
+      },
+      {
+        "word": "padre",
+        "pronunciation": "/ˈpa.dre/",
+        "translation": "父亲",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il padre di Lucia è medico.",
+        "exampleTranslation": "露西亚的父亲是医生。"
+      },
+      {
+        "word": "fratello",
+        "pronunciation": "/fraˈtɛl.lo/",
+        "translation": "兄弟",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mio fratello studia all'università.",
+        "exampleTranslation": "我的兄弟在大学学习。"
+      },
+      {
+        "word": "sorella",
+        "pronunciation": "/soˈrɛl.la/",
+        "translation": "姐妹",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La sorella di Marco è piccola.",
+        "exampleTranslation": "马尔科的妹妹很小。"
+      },
+      {
+        "word": "famiglia",
+        "pronunciation": "/faˈmiʎ.ʎa/",
+        "translation": "家庭",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La famiglia di Marco è grande.",
+        "exampleTranslation": "马尔科的家庭很大。"
+      },
+      {
+        "word": "gatto",
+        "pronunciation": "/ˈɡat.to/",
+        "translation": "猫",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il gatto dorme sul divano.",
+        "exampleTranslation": "猫在沙发上睡觉。"
+      },
+      {
+        "word": "simpatico",
+        "pronunciation": "/simˈpa.ti.ko/",
+        "translation": "可爱的，友好的",
+        "partOfSpeech": "形容词",
+        "example": "Luca è molto simpatico.",
+        "exampleTranslation": "卢卡很友好。"
+      },
+      {
+        "word": "insegnante",
+        "pronunciation": "/in.seɲˈɲan.te/",
+        "translation": "老师",
+        "partOfSpeech": "名词（阴阳同形）",
+        "example": "La signora Maria è insegnante.",
+        "exampleTranslation": "玛丽亚女士是老师。"
+      },
+      {
+        "word": "medico",
+        "pronunciation": "/ˈmɛ.di.ko/",
+        "translation": "医生",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mio padre è medico.",
+        "exampleTranslation": "我的父亲是医生。"
+      },
+      {
+        "word": "studente",
+        "pronunciation": "/stuˈdɛn.te/",
+        "translation": "学生",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Luca è studente all'università.",
+        "exampleTranslation": "卢卡是大学学生。"
+      },
+      {
+        "word": "bambina",
+        "pronunciation": "/bamˈbi.na/",
+        "translation": "小女孩",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La bambina gioca con il gatto.",
+        "exampleTranslation": "小女孩和猫玩耍。"
+      },
+      {
+        "word": "ragazzo",
+        "pronunciation": "/raˈɡat.tso/",
+        "translation": "男孩，年轻人",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il ragazzo alto è mio fratello.",
+        "exampleTranslation": "高个子男孩是我的兄弟。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 名词的阴阳性\n\n意大利语名词有语法性别：阳性（maschile）和阴性（femminile）。通常，以 -o 结尾的名词为阳性，以 -a 结尾的名词为阴性。但有许多例外，例如：\n- 以 -e 结尾的名词可能是阳性或阴性，需记忆。\n- 以 -ione 结尾的名词多为阴性（如 la lezione）。\n- 以 -ista 结尾的名词常为阴阳同形（如 il/la turista）。\n\n### 常见名词性别规律\n\n| 结尾 | 性别 | 示例 | 翻译 |\n|------|------|------|------|\n| -o | 阳性 | il libro | 书 |\n| -a | 阴性 | la casa | 房子 |\n| -e | 不定 | il padre (阳), la madre (阴) | 父亲，母亲 |\n| -ione | 阴性 | la stazione | 车站 |\n\n## 定冠词\n\n定冠词相当于英语的“the”，需与名词的性和数一致。\n\n### 单数定冠词\n\n| 冠词 | 使用条件 | 示例 |\n|------|----------|------|\n| il | 阳性单数，辅音开头（除s+辅音、z、gn、ps、x等） | il libro |\n| lo | 阳性单数，s+辅音、z、gn、ps、x、y开头 | lo studente, lo zio |\n| l' | 阳性或阴性单数，元音开头 | l'amico (阳), l'amica (阴) |\n| la | 阴性单数，辅音开头 | la madre |\n\n注意：l' 用于元音开头的名词，无论阴阳性。\n\n### 复数定冠词\n\n| 冠词 | 使用条件 | 示例 |\n|------|----------|------|\n| i | 阳性复数，对应 il | i libri |\n| gli | 阳性复数，对应 lo 和 l'（元音开头） | gli studenti, gli amici |\n| le | 阴性复数，对应 la 和 l' | le madri, le amiche |\n\n### 示例对比\n\n| 单数 | 复数 | 翻译 |\n|------|------|------|\n| il padre | i padri | 父亲们 |\n| la madre | le madri | 母亲们 |\n| lo studente | gli studenti | 学生们 |\n| l'amico | gli amici | 朋友们（阳） |\n| l'amica | le amiche | 朋友们（阴） |\n\n## 本课重点\n\n- 名词性别：以 -o 结尾多为阳性，-a 结尾多为阴性，-e 结尾需记忆。\n- 定冠词：根据名词的性、数以及首音素选择。\n- 注意：家庭成员的称呼如 padre, madre, fratello, sorella 均为规则名词。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale articolo è corretto per la parola 'studente'?",
+        "options": [
+          "il studente",
+          "lo studente",
+          "la studente",
+          "l'studente"
+        ],
+        "answer": 1,
+        "explanation": "'Studente' è un nome maschile che inizia con 's+consonante', quindi richiede l'articolo 'lo'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Il madre è gentile.",
+          "La madre è gentile.",
+          "Lo madre è gentile.",
+          "L'madre è gentile."
+        ],
+        "answer": 1,
+        "explanation": "'Madre' è un nome femminile che inizia con consonante, quindi l'articolo è 'la'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'articolo determinativo: _____ gatto (il gatto).",
+        "answer": "il",
+        "explanation": "'Gatto' è maschile singolare e inizia con consonante, quindi 'il'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'articolo determinativo: _____ sorella (la sorella).",
+        "answer": "la",
+        "explanation": "'Sorella' è femminile singolare e inizia con consonante, quindi 'la'."
+      }
+    ]
+  },
+  "title": "第2课：名词的性别与定冠词"
+}

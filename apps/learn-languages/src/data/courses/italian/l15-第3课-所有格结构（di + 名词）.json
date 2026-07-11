@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "La camera di Marco è molto grande. Il letto di Marco è vicino alla finestra. La scrivania di Maria è nell'angolo. Sulla scrivania ci sono i libri di Maria. La sedia di Marco è davanti alla scrivania. L'armadio di Maria è accanto alla porta. I vestiti di Maria sono nell'armadio. Il tappeto di Marco è sotto il letto. La lampada di Maria è sul comodino. Questa è la casa di Marco e Maria.",
+    "translation": "马可的房间非常大。马可的床靠近窗户。玛丽的书桌在角落里。书桌上有玛丽的书。马可的椅子在书桌前面。玛丽的衣柜在门旁边。玛丽的衣服在衣柜里。马可的地毯在床底下。玛丽的台灯在床头柜上。这是马可和玛丽的家。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Di chi è questa camera?",
+        "translation": "这是谁的房间？"
+      },
+      {
+        "speaker": "Maria",
+        "text": "È la camera di Luca. Lui è il mio amico.",
+        "translation": "这是卢卡的房间。他是我的朋友。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "E di chi è quel libro sulla scrivania?",
+        "translation": "那么书桌上那本书是谁的？"
+      },
+      {
+        "speaker": "Maria",
+        "text": "È il libro di Luca. Lui studia sempre qui.",
+        "translation": "是卢卡的书。他总是在这里学习。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Dov'è la sedia di Luca?",
+        "translation": "卢卡的椅子在哪里？"
+      },
+      {
+        "speaker": "Maria",
+        "text": "La sedia di Luca è sotto la finestra. Ma ora lui non c'è.",
+        "translation": "卢卡的椅子在窗户下面。但现在他不在。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Capisco. E questa è la tua camera?",
+        "translation": "我明白了。这是你的房间吗？"
+      },
+      {
+        "speaker": "Maria",
+        "text": "No, la mia camera è accanto a questa. La camera di Luca è più grande.",
+        "translation": "不，我的房间在这间旁边。卢卡的房间更大。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "camera",
+        "pronunciation": "/ˈkaːmera/",
+        "translation": "房间",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La camera di Maria è pulita.",
+        "exampleTranslation": "玛丽的房间很干净。"
+      },
+      {
+        "word": "letto",
+        "pronunciation": "/ˈletto/",
+        "translation": "床",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il letto di Marco è comodo.",
+        "exampleTranslation": "马可的床很舒服。"
+      },
+      {
+        "word": "scrivania",
+        "pronunciation": "/skriˈvaːnja/",
+        "translation": "书桌",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Sulla scrivania ci sono molti libri.",
+        "exampleTranslation": "书桌上有许多书。"
+      },
+      {
+        "word": "sedia",
+        "pronunciation": "/ˈsɛːdja/",
+        "translation": "椅子",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La sedia di legno è vecchia.",
+        "exampleTranslation": "木椅子是旧的。"
+      },
+      {
+        "word": "armadio",
+        "pronunciation": "/arˈmaːdjo/",
+        "translation": "衣柜",
+        "partOfSpeech": "名词（阳性）",
+        "example": "I vestiti sono nell'armadio.",
+        "exampleTranslation": "衣服在衣柜里。"
+      },
+      {
+        "word": "tappeto",
+        "pronunciation": "/tapˈpeːto/",
+        "translation": "地毯",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il tappeto è sotto il tavolo.",
+        "exampleTranslation": "地毯在桌子下面。"
+      },
+      {
+        "word": "lampada",
+        "pronunciation": "/ˈlampada/",
+        "translation": "台灯",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La lampada è sul comodino.",
+        "exampleTranslation": "台灯在床头柜上。"
+      },
+      {
+        "word": "comodino",
+        "pronunciation": "/komoˈdiːno/",
+        "translation": "床头柜",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Sul comodino c'è un libro.",
+        "exampleTranslation": "床头柜上有一本书。"
+      },
+      {
+        "word": "finestra",
+        "pronunciation": "/fiˈnɛstra/",
+        "translation": "窗户",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La finestra è aperta.",
+        "exampleTranslation": "窗户是开着的。"
+      },
+      {
+        "word": "porta",
+        "pronunciation": "/ˈpɔrta/",
+        "translation": "门",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La porta è chiusa.",
+        "exampleTranslation": "门是关着的。"
+      },
+      {
+        "word": "di",
+        "pronunciation": "/di/",
+        "translation": "的（所有格介词）",
+        "partOfSpeech": "介词",
+        "example": "Il libro di Maria è interessante.",
+        "exampleTranslation": "玛丽的书很有趣。"
+      },
+      {
+        "word": "di chi",
+        "pronunciation": "/di ki/",
+        "translation": "谁的",
+        "partOfSpeech": "疑问短语",
+        "example": "Di chi è questa borsa?",
+        "exampleTranslation": "这个包是谁的？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 所有格结构：di + 名词\n\n在意大利语中，要表达“某人的某物”，通常使用介词 **di** 加上名词或人名。这种结构相当于中文的“的”。\n\n### 基本结构\n\n**名词（物品） + di + 名词（所有者）**\n\n例如：\n- Il libro **di Maria** （玛丽的书）\n- La camera **di Luca** （卢卡的房间）\n\n注意：物品名词的性数由物品本身决定，与所有者无关。例如：\n- I libri **di Maria** （玛丽的书，复数）\n- La sedia **di Marco** （马可的椅子，单数阴性）\n\n### 与物主形容词的对比\n\n物主形容词（mio, tuo, suo等）也表达所属，但用法不同。物主形容词前通常需要定冠词（除单数亲属名词外），而di结构不需要冠词。\n\n| 结构 | 示例 | 翻译 |\n|------|------|------|\n| di + 名词 | Il libro di Maria | 玛丽的书 |\n| 物主形容词 | Il mio libro | 我的书 |\n\n注意：物主形容词强调所有者的人称，而di结构强调所有者的具体身份。\n\n### 疑问形式：Di chi è...?\n\n要询问“这是谁的？”，使用 **Di chi è...?** 结构。\n\n例如：\n- **Di chi è** questa camera? （这是谁的房间？）\n- **Di chi sono** questi libri? （这些书是谁的？）\n\n回答时用 **È di...** 或 **Sono di...**。\n\n### 与定冠词的搭配\n\n在di结构中，如果所有者是复数名词或需要定冠词，则使用 **di + 定冠词** 的缩合形式。例如：\n- Il libro **del** ragazzo （男孩的书，del = di + il）\n- La casa **della** signora （女士的房子，della = di + la）\n- I libri **degli** studenti （学生们的书，degli = di + gli）\n\n但本课主要关注简单形式（di + 名词/人名），缩合形式将在后续课程中详细讲解。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice 'La sedia di Maria' in cinese?",
+        "options": [
+          "玛丽的椅子",
+          "马可的椅子",
+          "我的椅子",
+          "卢卡的椅子"
+        ],
+        "answer": 0,
+        "explanation": "'La sedia di Maria' 意为'玛丽的椅子'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta per dire '这是谁的书？'?",
+        "options": [
+          "Di chi è questo libro?",
+          "Di chi sono questi libri?",
+          "Chi è questo libro?",
+          "Questo libro di chi?"
+        ],
+        "answer": 0,
+        "explanation": "'Di chi è questo libro?' 是询问单数物品所有者的正确形式。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Il letto ___ Marco è grande. (用di填写)",
+        "answer": "di",
+        "explanation": "所有格结构使用di连接物品和所有者。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Di chi ___ questa penna? (用essere的适当形式填写)",
+        "answer": "è",
+        "explanation": "询问单数物品所有者时，动词essere用第三人称单数è。"
+      }
+    ]
+  },
+  "title": "第3课：所有格结构（di + 名词）"
+}
