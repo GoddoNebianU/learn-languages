@@ -4,7 +4,7 @@
 
 ## 任务完成流程
 
-**每次代码修改完成后，必须按顺序执行：**
+每次代码修改完成后，必须按顺序执行：
 
 ```
 1. pnpm lint              # 代码质量
@@ -12,36 +12,36 @@
 3. pnpm lint:ai-gateway   # AI 网关检查
 4. pnpm lint:i18n         # i18n 死键 + 翻译完整性检查
 5. pnpm lint:max-lines    # 文件行数检查
-6. git commit             # 提交改动
-7. pnpm build             # 构建验证
+6. pnpm build             # 构建验证
+7. git commit             # 提交改动
 ```
 
 > 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。
 
 ## 硬约束
 
-- **所有 AI 调用必须经过 `callAI` 网关**（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
-- **所有 server action 必须有认证检查**（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
-- **所有 API 路由必须校验 ownership**（GET 也不例外），请求体用 Zod 校验
-- **schema 不允许裸 FK**，必须用 Prisma relation + `onDelete` 规则
-- **`.ts` / `.tsx` 不超过 400 行**（`lint:max-lines` 强制）。超限时**优先拆分**为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
-- **schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库**
-- **AI 相关代码统一在 `src/lib/ai/`**（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
-- **新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译**（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，**不走 baseline**（缺失翻译永远是 bug）
+- 所有 AI 调用必须经过 `callAI` 网关（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
+- 所有 server action 必须有认证检查（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
+- 所有 API 路由必须校验 ownership（GET 也不例外），请求体用 Zod 校验
+- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则
+- `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
+- schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库
+- AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
+- 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
 
 ## 反模式（禁止）
 
-- **`as any` / `@ts-ignore` / `@ts-expect-error`**：绕过类型系统
-- **`index.ts` barrel exports**（例外：`logger/`, `db/`, `email/`, `capability/`）：必须用显式导入路径
-- **`"use server"` 文件中使用 `type` 别名或 `export *`**：Turbopack 运行时会报 ReferenceError
-- **`console.log` 在服务端代码**：用 Winston `createLogger("module")` 替代
-- **原生 `confirm()` / `prompt()` / `alert()`**：用设计系统组件替代
-- **内联 SVG 图标**：用 Lucide React
-- **用 API routes 做数据操作**：用 Server Actions
+- `as any` / `@ts-ignore` / `@ts-expect-error`：绕过类型系统
+- `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`）：必须用显式导入路径
+- `"use server"` 文件只能 export async function；禁止 `export type` / `export *`（Turbopack 运行时报 ReferenceError，`import type` 进来用是安全的）
+- `console.log` 在服务端代码：用 Winston `createLogger("module")` 替代
+- 原生 `confirm()` / `prompt()` / `alert()`：用设计系统组件替代
+- 内联 SVG 图标：用 Lucide React
+- 用 API routes 做数据操作：用 Server Actions
 
 ## 修改原则
 
-**跨切面问题必须统一解决，禁止到处复制粘贴。** 需要在 3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
+跨切面问题必须统一解决，禁止到处复制粘贴。 需要在 3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
 
 > 例：未登录用户调用 AI 功能显示 "Unauthorized" — 不应在每个页面写 `if (message === "Unauthorized") toast.error(...)`。正确做法：`isUnauthorizedMessage()` 检测函数 + `useAuthToast()` hook + `handleResultMessage()` 工具，每处调用改成一行。
 
@@ -55,11 +55,11 @@ const result = await callAI("translate", { sourceText, sourceLanguage, targetLan
 
 `callAI` 自动处理：认证 → 缓存命中返回 → 限流 → 执行 → 写缓存 → 日志。加新 AI 功能只需调一次。
 
-**缓存是强制的**：translate/dictionary/ipa/language/tts/reading 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
+缓存是强制的：translate/dictionary/ipa/language/tts/reading 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
 
-**缓存容错**：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
+缓存容错：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
 
-**TTS**：`synthesizeTts(text, forceRefresh)` server action，`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
+TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young）；课程对话行 / 文章的 `gender` 字段标记朗读者性别传入，未标记一律 female。`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
 
 ## 认证
 
@@ -69,19 +69,19 @@ const userId = await getCurrentUserId();
 if (!userId) return { success: false, message: "Unauthorized" };
 ```
 
-`getCurrentUserId()` 自动适配单/多用户模式。**公开内容对未登录用户开放；AI 功能和个人内容需要登录。**
+`getCurrentUserId()` 自动适配单/多用户模式。公开内容对未登录用户开放；AI 功能和个人内容需要登录。
 
-**公开访问模式**：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
+公开访问模式：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
 
-**登录跳转**：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。
+登录跳转：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。
 
 ## 关键业务规则
 
-- **SpeakButtons**（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
-- **能力系统**：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
-- **牌组 source 过滤**：`source="course"` 的课程牌组在 `/decks` 页所有标签中必须被过滤掉
-- **Course-Chapter-ChapterItem 三级结构**：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。词汇 Deck 通过 `Deck.sourceCourseId` + `Deck.sourceChapterItemId` 关联课程课时
-- **管理后台**：独立 JWT 认证（`/admin`），配置热改后必须调 `invalidateCapabilityCache()`
+- SpeakButtons（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
+- 能力系统：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
+- 牌组 source 过滤：`source="course"` 的课程牌组在 `/decks` 页所有标签中必须被过滤掉
+- Course-Chapter-ChapterItem 三级结构：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。词汇 Deck 通过 `Deck.sourceCourseId` + `Deck.sourceChapterItemId` 关联课程课时
+- 管理后台：独立 JWT 认证（`/admin`），配置热改后必须调 `invalidateCapabilityCache()`
 
 ## 模块架构
 
