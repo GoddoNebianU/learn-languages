@@ -1,9 +1,3 @@
 {
-  "unused": [
-    "common.reLookupFailed",
-    "common.reLookupSuccessful",
-    "common.searchFailed",
-    "common.uploadVideoAndSubtitleFirst",
-    "common.videoPlaybackFailed"
-  ]
+  "unused": []
 }
