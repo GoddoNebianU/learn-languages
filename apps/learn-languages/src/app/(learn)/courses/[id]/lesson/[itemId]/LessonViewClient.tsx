@@ -175,7 +175,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                 <VStack gap={0.5} align="stretch" className="flex-1">
                   <HStack gap={2} align="center">
                     <Text size="xs" weight="semibold" className="text-gray-700">{line.speaker}</Text>
-                    <SpeakButtons text={line.text} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
+                    <SpeakButtons text={line.text} voice={line.gender} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
                   </HStack>
                   <Text as="p" dir={dir}>{line.text}</Text>
                   {line.translation && <Text as="p" size="xs" className="italic text-gray-400">{line.translation}</Text>}
@@ -191,7 +191,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("article")}</Heading>
-            <SpeakButtons text={stripMarkdown(content.article.body)} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
+            <SpeakButtons text={stripMarkdown(content.article.body)} voice={content.article.gender} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
           </HStack>
           <div dir={dir}>
             <MarkdownRenderer components={markdownComponents}>{content.article.body}</MarkdownRenderer>
