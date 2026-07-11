@@ -20,6 +20,7 @@ import { Skeleton } from "@/design-system/skeleton";
 import { HStack, VStack } from "@/design-system/stack";
 import { Range } from "@/design-system/range";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 import { useMemorizeCards } from "./useMemorizeCards";
 import type { StudyMode } from "./useMemorizeCards";
 import { MemorizeCard } from "./MemorizeCard";
@@ -102,7 +103,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
 
     loadedTextRef.current = text;
     try {
-      await speak(text, regenerate);
+      await speak(text, DEFAULT_TTS_VOICE, regenerate);
     } catch (e) {
       console.error("TTS playback failed", e);
     }

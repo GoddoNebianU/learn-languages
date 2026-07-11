@@ -1,6 +1,8 @@
 import { useRef, useEffect, useState, useCallback } from "react";
 import { synthesizeTts } from "@/lib/ai/tts";
 import { getTtsSpeed } from "@/shared/constants/preferences";
+import type { TtsVoice } from "@/shared/constants/preferences";
+import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 
 /**
  * 可复用的音频播放 hook。
@@ -19,6 +21,7 @@ export function useAudioPlayer() {
   const blobUrlRef = useRef<string | null>(null);
   const speedRef = useRef(getTtsSpeed());
   const lastSpokenTextRef = useRef<string | null>(null);
+  const lastSpokenVoiceRef = useRef<TtsVoice>(DEFAULT_TTS_VOICE);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -99,7 +102,7 @@ export function useAudioPlayer() {
     }
   }, []);
 
-  const speak = useCallback(async (text: string, forceRefresh = true): Promise<void> => {
+  const speak = useCallback(async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE, forceRefresh = true): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -107,13 +110,14 @@ export function useAudioPlayer() {
     setError(null);
 
     try {
-      const result = await synthesizeTts(text, forceRefresh);
+      const result = await synthesizeTts(text, voice, forceRefresh);
       if (!result) throw new Error("TTS unavailable");
 
       const blob = await (await fetch(`data:${result.contentType};base64,${result.audio}`)).blob();
       await loadFromBlob(blob);
       setHasAudio(true);
       lastSpokenTextRef.current = text;
+      lastSpokenVoiceRef.current = voice;
       setIsLoading(false);
       await audio.play();
     } catch (err) {
@@ -156,11 +160,11 @@ export function useAudioPlayer() {
   }, []);
 
   const playOrReplay = useCallback(
-    async (text: string): Promise<void> => {
-      if (blobUrlRef.current && lastSpokenTextRef.current === text) {
+    async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE): Promise<void> => {
+      if (blobUrlRef.current && lastSpokenTextRef.current === text && lastSpokenVoiceRef.current === voice) {
         await replay();
       } else {
-        await speak(text, false);
+        await speak(text, voice, false);
       }
     },
     [replay, speak]

@@ -8,6 +8,7 @@ import { Select } from "@/design-system/select";
 import { Modal } from "@/design-system/modal";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useTranslations } from "next-intl";
@@ -66,7 +67,7 @@ export default function TranslatorPage() {
       return;
     }
     try {
-      await speak(text, forceRefresh);
+      await speak(text, DEFAULT_TTS_VOICE, forceRefresh);
     } catch (error) {
       handleError(error, t("audioFailed"));
     }
