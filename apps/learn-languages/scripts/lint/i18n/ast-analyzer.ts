@@ -60,20 +60,27 @@ function literalStringValues(node: ts.Node): string[] | null {
   return null;
 }
 
+function extractStringLiteralValues(type: ts.Type): string[] | null {
+  if (type.isStringLiteral()) return [type.value];
+  if (type.isUnion()) {
+    const values: string[] = [];
+    for (const t of type.types) {
+      if (!t.isStringLiteral()) return null;
+      values.push(t.value);
+    }
+    return values.length > 0 ? values : null;
+  }
+  return null;
+}
+
 function analyzeFile(
   filePath: string,
+  sf: ts.SourceFile,
+  checker: ts.TypeChecker,
   usedKeys: Set<string>,
   dynamicKeySites: string[],
   rootNamespaceSites: string[],
 ): void {
-  const text = fs.readFileSync(filePath, "utf8");
-  const sf = ts.createSourceFile(
-    filePath,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
-  );
 
   const walk = (visit: (n: ts.Node) => void) => {
     const go = (n: ts.Node) => {
@@ -232,6 +239,12 @@ function analyzeFile(
       }
     }
 
+    const resolved = extractStringLiteralValues(checker.getTypeAtLocation(arg));
+    if (resolved) {
+      resolved.forEach((v) => markUsed(namespaces, v));
+      return;
+    }
+
     dynamicKeySites.push(
       `${filePath}:${sf.getLineAndCharacterOfPosition(node.getStart()).line + 1}`,
     );
@@ -243,15 +256,34 @@ export function analyzeCodeReferences(srcDir: string): CodeReferences {
   const dynamicKeySites: string[] = [];
   const rootNamespaceSites: string[] = [];
 
+  const files: string[] = [];
   const walkSrc = (dir: string) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walkSrc(full);
-      else if (/\.[tc]sx?$/.test(entry.name))
-        analyzeFile(full, usedKeys, dynamicKeySites, rootNamespaceSites);
+      else if (/\.[tc]sx?$/.test(entry.name)) files.push(full);
     }
   };
   walkSrc(srcDir);
+
+  const root = path.resolve(srcDir, "..");
+  const configPath = path.join(root, "tsconfig.json");
+  let compilerOptions: ts.CompilerOptions = {};
+  if (fs.existsSync(configPath)) {
+    const cfg = ts.readConfigFile(configPath, ts.sys.readFile);
+    if (!cfg.error && cfg.config) {
+      const parsed = ts.parseJsonConfigFileContent(cfg.config, ts.sys, root);
+      compilerOptions = { ...parsed.options, skipLibCheck: true, noEmit: true };
+    }
+  }
+  const program = ts.createProgram(files, compilerOptions);
+  const checker = program.getTypeChecker();
+
+  for (const filePath of files) {
+    const sf = program.getSourceFile(filePath);
+    if (!sf) continue;
+    analyzeFile(filePath, sf, checker, usedKeys, dynamicKeySites, rootNamespaceSites);
+  }
 
   return { usedKeys, dynamicKeySites, rootNamespaceSites };
 }
