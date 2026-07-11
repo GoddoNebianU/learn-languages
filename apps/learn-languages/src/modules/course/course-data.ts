@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import {
@@ -114,12 +114,23 @@ function loadLessonFile(
   }
 }
 
-/** All course directory slugs shipped with the project. */
-const COURSE_SLUGS = ["uyghur"];
+let _courseSlugs: string[] | null = null;
+
+function getCourseSlugs(): string[] {
+  if (_courseSlugs) return _courseSlugs;
+  try {
+    _courseSlugs = readdirSync(DATA_DIR, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && existsSync(join(DATA_DIR, e.name, "meta.json")))
+      .map((e) => e.name);
+  } catch {
+    _courseSlugs = [];
+  }
+  return _courseSlugs;
+}
 
 /** Returns summaries of all official courses. */
 export function getAllCourses(): OfficialCourseSummary[] {
-  return COURSE_SLUGS.flatMap((slug) => {
+  return getCourseSlugs().flatMap((slug) => {
     const meta = loadCourseMeta(slug);
     if (!meta) return [];
     return [
@@ -224,7 +235,7 @@ export function getChapterItem(
 export function findItemLocation(
   itemId: string
 ): { courseId: string; chapterId: string } | null {
-  for (const slug of COURSE_SLUGS) {
+  for (const slug of getCourseSlugs()) {
     const meta = loadCourseMeta(slug);
     if (!meta) continue;
     for (const chapter of meta.chapters) {

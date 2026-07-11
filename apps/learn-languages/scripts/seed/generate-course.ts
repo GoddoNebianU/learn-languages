@@ -227,7 +227,6 @@ async function main() {
 
   console.log(`\nDone! Succeeded: ${succeeded}, Failed: ${failed}, Skipped: ${skipped}`);
   if (failed > 0) console.log("Re-run to retry failed lessons (completed ones will be skipped).");
-  console.log(`\nReminder: add "${syllabus.id}" to COURSE_SLUGS in src/modules/course/course-data.ts`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
