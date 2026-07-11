@@ -13,6 +13,7 @@ export const dialogueLineSchema = z.object({
   speaker: z.string(),
   text: z.string(),
   translation: z.string().optional(),
+  gender: z.enum(["male", "female"]).optional(),
 });
 
 export const exerciseQuestionSchema = z.object({
@@ -28,6 +29,7 @@ export const lessonContentSchema = z.object({
     .object({
       body: z.string(),
       translation: z.string().optional(),
+      gender: z.enum(["male", "female"]).optional(),
     })
     .optional(),
   dialogue: z
