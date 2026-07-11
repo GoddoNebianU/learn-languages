@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ساتقۇچى", "text": "مەرھەمەت، قېنى كۆرۈڭ!", "translation": "欢迎，请看！" },
-      { "speaker": "گۈلى", "text": "بۇ قاچا قانچە پۇل؟", "translation": "这个碗多少钱？" },
-      { "speaker": "ساتقۇچى", "text": "بۇ قاچا بەك چىرايلىق، ئەللىك يۈەن.", "translation": "这个碗很漂亮，五十元。" },
-      { "speaker": "گۈلى", "text": "بەك قىممەتكەن! ئەرزانراقى يوقمۇ؟", "translation": "太贵了！没有便宜点的吗？" },
-      { "speaker": "ساتقۇچى", "text": "مانداق قاچا بار، يىگىرمە يۈەن.", "translation": "有这样的碗，二十元。" },
-      { "speaker": "گۈلى", "text": "لېكىن بۇنىڭ سۈپىتى ناچار.", "translation": "但这个质量差。" },
-      { "speaker": "ساتقۇچى", "text": "ئۇنداقتا بۇنى كۆرۈڭ، ئوتتۇز يۈەن، ئىنتايىن ياخشى.", "translation": "那看这个，三十元，非常好。" },
-      { "speaker": "گۈلى", "text": "ماقۇل، مۇۋاپىق. بۇنى ئالاي.", "translation": "好的，合适。我买这个。" }
+      {
+        "speaker": "ساتقۇچى",
+        "text": "مەرھەمەت، قېنى كۆرۈڭ!",
+        "translation": "欢迎，请看！"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ قاچا قانچە پۇل؟",
+        "translation": "这个碗多少钱？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بۇ قاچا بەك چىرايلىق، ئەللىك يۈەن.",
+        "translation": "这个碗很漂亮，五十元。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بەك قىممەتكەن! ئەرزانراقى يوقمۇ؟",
+        "translation": "太贵了！没有便宜点的吗？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "مانداق قاچا بار، يىگىرمە يۈەن.",
+        "translation": "有这样的碗，二十元。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "لېكىن بۇنىڭ سۈپىتى ناچار.",
+        "translation": "但这个质量差。"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "ئۇنداقتا بۇنى كۆرۈڭ، ئوتتۇز يۈەن، ئىنتايىن ياخشى.",
+        "translation": "那看这个，三十元，非常好。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ماقۇل، مۇۋاپىق. بۇنى ئالاي.",
+        "translation": "好的，合适。我买这个。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "چىرايلىق", "translation": "漂亮", "partOfSpeech": "形容词", "example": "بەك چىرايلىق." },
-      { "word": "قىممەت", "translation": "贵", "partOfSpeech": "形容词", "example": "بەك قىممەت." },
-      { "word": "ئەرزان", "translation": "便宜", "partOfSpeech": "形容词", "example": "ئەرزان قاچا." },
-      { "word": "ناچار", "translation": "差／劣", "partOfSpeech": "形容词", "example": "سۈپىتى ناچار." },
-      { "word": "ياخشى", "translation": "好", "partOfSpeech": "形容词", "example": "ئىنتايىن ياخشى." },
-      { "word": "سۈپەت", "translation": "质量", "partOfSpeech": "名词", "example": "سۈپىتى ناچار." },
-      { "word": "باھا", "translation": "价格", "partOfSpeech": "名词", "example": "باھاسى مۇۋاپىق." },
-      { "word": "مۇۋاپىق", "translation": "合适／合理", "partOfSpeech": "形容词", "example": "باھاسى مۇۋاپىق." },
-      { "word": "پۇل", "translation": "钱", "partOfSpeech": "名词", "example": "قانچە پۇل？" },
-      { "word": "يۈەن", "translation": "元（货币）", "partOfSpeech": "名词", "example": "ئەللىك يۈەن." },
-      { "word": "ساتقۇچى", "translation": "卖家／售货员", "partOfSpeech": "名词", "example": "ساتقۇچى دېدى." },
-      { "word": "ئالماق", "translation": "买／拿", "partOfSpeech": "动词", "example": "بۇنى ئالاي." }
+      {
+        "word": "چىرايلىق",
+        "translation": "漂亮",
+        "partOfSpeech": "形容词",
+        "example": "بەك چىرايلىق.",
+        "exampleTranslation": "很漂亮。"
+      },
+      {
+        "word": "قىممەت",
+        "translation": "贵",
+        "partOfSpeech": "形容词",
+        "example": "بەك قىممەت.",
+        "exampleTranslation": "很贵。"
+      },
+      {
+        "word": "ئەرزان",
+        "translation": "便宜",
+        "partOfSpeech": "形容词",
+        "example": "ئەرزان قاچا.",
+        "exampleTranslation": "便宜货。"
+      },
+      {
+        "word": "ناچار",
+        "translation": "差／劣",
+        "partOfSpeech": "形容词",
+        "example": "سۈپىتى ناچار.",
+        "exampleTranslation": "质量差。"
+      },
+      {
+        "word": "ياخشى",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "ئىنتايىن ياخشى.",
+        "exampleTranslation": "非常好。"
+      },
+      {
+        "word": "سۈپەت",
+        "translation": "质量",
+        "partOfSpeech": "名词",
+        "example": "سۈپىتى ناچار.",
+        "exampleTranslation": "质量差。"
+      },
+      {
+        "word": "باھا",
+        "translation": "价格",
+        "partOfSpeech": "名词",
+        "example": "باھاسى مۇۋاپىق.",
+        "exampleTranslation": "价格合适。"
+      },
+      {
+        "word": "مۇۋاپىق",
+        "translation": "合适／合理",
+        "partOfSpeech": "形容词",
+        "example": "باھاسى مۇۋاپىق.",
+        "exampleTranslation": "价格合适。"
+      },
+      {
+        "word": "پۇل",
+        "translation": "钱",
+        "partOfSpeech": "名词",
+        "example": "قانچە پۇل？",
+        "exampleTranslation": "多少钱？"
+      },
+      {
+        "word": "يۈەن",
+        "translation": "元（货币）",
+        "partOfSpeech": "名词",
+        "example": "ئەللىك يۈەن.",
+        "exampleTranslation": "五十元。"
+      },
+      {
+        "word": "ساتقۇچى",
+        "translation": "卖家／售货员",
+        "partOfSpeech": "名词",
+        "example": "ساتقۇچى دېدى.",
+        "exampleTranslation": "卖家说。"
+      },
+      {
+        "word": "ئالماق",
+        "translation": "买／拿",
+        "partOfSpeech": "动词",
+        "example": "بۇنى ئالاي.",
+        "exampleTranslation": "我要买这个。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"قىممەت\" 是什么意思？",
-        "options": ["贵", "便宜", "好", "差"],
+        "options": [
+          "贵",
+          "便宜",
+          "好",
+          "差"
+        ],
         "answer": 0,
         "explanation": "قىممەت = 贵。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بەك چىرايلىق\" 中 بەك 是？",
-        "options": ["程度副词\"很\"", "名词", "动词", "代词"],
+        "options": [
+          "程度副词\"很\"",
+          "名词",
+          "动词",
+          "代词"
+        ],
         "answer": 0,
         "explanation": "بەك 是程度副词，表\"很\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ناچار\" 的反义词是？",
-        "options": ["ياخشى", "چوڭ", "كىچىك", "يېڭى"],
+        "options": [
+          "ياخشى",
+          "چوڭ",
+          "كىچىك",
+          "يېڭى"
+        ],
         "answer": 0,
         "explanation": "ناچار（差）的反义词是 ياخشى（好）。"
       }

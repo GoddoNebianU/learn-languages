@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ بىر يىلدا نېمە ئۆگەندىڭ؟", "translation": "这一年你学了什么？" },
-      { "speaker": "ئەلى", "text": "مەن ئۇيغۇرچە ئۆگەندىم. خۇشالمەن!", "translation": "我学了维吾尔语。我很高兴！" },
-      { "speaker": "گۈلى", "text": "نېمىلەرنى بىلىسەن؟", "translation": "你会什么？" },
-      { "speaker": "ئەلى", "text": "سالام بېرىمەن، ئىسمىمنى دەيمەن، ئائىلەمنى تونۇشتۇرىمەن.", "translation": "问好、说名字、介绍家庭。" },
-      { "speaker": "گۈلى", "text": "سانىيالامسەن؟ ۋاقىتنى دېيەلەمسەن؟", "translation": "你能数数吗？能说时间吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، سانىيالايمەن، ۋاقىتنى دەيمەن.", "translation": "是的，能数数，能说时间。" },
-      { "speaker": "گۈلى", "text": "تاماق بۇيرۇتالامسەن؟ يول سورىيالامسەن؟", "translation": "你能点餐吗？能问路吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بۇلارنىڭ ھەممىسىنى قىلالايمەن. رەھمەت ساڭا!", "translation": "是的，这些我都会了。谢谢你！" }
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ بىر يىلدا نېمە ئۆگەندىڭ؟",
+        "translation": "这一年你学了什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئۇيغۇرچە ئۆگەندىم. خۇشالمەن!",
+        "translation": "我学了维吾尔语。我很高兴！"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "نېمىلەرنى بىلىسەن؟",
+        "translation": "你会什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سالام بېرىمەن، ئىسمىمنى دەيمەن، ئائىلەمنى تونۇشتۇرىمەن.",
+        "translation": "问好、说名字、介绍家庭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سانىيالامسەن؟ ۋاقىتنى دېيەلەمسەن؟",
+        "translation": "你能数数吗？能说时间吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، سانىيالايمەن، ۋاقىتنى دەيمەن.",
+        "translation": "是的，能数数，能说时间。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "تاماق بۇيرۇتالامسەن؟ يول سورىيالامسەن؟",
+        "translation": "你能点餐吗？能问路吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بۇلارنىڭ ھەممىسىنى قىلالايمەن. رەھمەت ساڭا!",
+        "translation": "是的，这些我都会了。谢谢你！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بىر يىل", "translation": "一年", "partOfSpeech": "名词词组", "example": "بىر يىل ئۆگەندىم." },
-      { "word": "ئارقىلىق", "translation": "通过／经由", "partOfSpeech": "后置词", "example": "ئۆگىنىش ئارقىلىق." },
-      { "word": "خېلى", "translation": "相当／挺", "partOfSpeech": "副词", "example": "خېلى ياخشى." },
-      { "word": "ئەمدى", "translation": "现在／今后", "partOfSpeech": "副词", "example": "ئەمدى بىلىمەن." },
-      { "word": "بېرىش", "translation": "给（动名词）", "partOfSpeech": "动词", "example": "سالام بېرىمەن." },
-      { "word": "تونۇشتۇرماق", "translation": "介绍", "partOfSpeech": "动词", "example": "ئائىلەمنى تونۇشتۇرىمەن." },
-      { "word": "ساناش", "translation": "数（动名词）", "partOfSpeech": "动词", "example": "سانىيالايمەن." },
-      { "word": "بۇيرۇتماق", "translation": "点／订", "partOfSpeech": "动词", "example": "تاماق بۇيرۇتالايمەن." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "يول سورىيالايمەن." },
-      { "word": "بازارلىشىش", "translation": "买东西／购物", "partOfSpeech": "动词", "example": "بازارلىشالايمەن." },
-      { "word": "دوست تۇتماق", "translation": "交朋友", "partOfSpeech": "词组", "example": "دوست تۇتالايمەن." },
-      { "word": "كۆۋرۈك", "translation": "桥／桥梁", "partOfSpeech": "名词", "example": "دوستلۇق كۆۋرۈكى." }
+      {
+        "word": "بىر يىل",
+        "translation": "一年",
+        "partOfSpeech": "名词词组",
+        "example": "بىر يىل ئۆگەندىم.",
+        "exampleTranslation": "我学了一年。"
+      },
+      {
+        "word": "ئارقىلىق",
+        "translation": "通过／经由",
+        "partOfSpeech": "后置词",
+        "example": "ئۆگىنىش ئارقىلىق.",
+        "exampleTranslation": "通过学习。"
+      },
+      {
+        "word": "خېلى",
+        "translation": "相当／挺",
+        "partOfSpeech": "副词",
+        "example": "خېلى ياخشى.",
+        "exampleTranslation": "挺好的。"
+      },
+      {
+        "word": "ئەمدى",
+        "translation": "现在／今后",
+        "partOfSpeech": "副词",
+        "example": "ئەمدى بىلىمەن.",
+        "exampleTranslation": "现在我知道了。"
+      },
+      {
+        "word": "بېرىش",
+        "translation": "给（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سالام بېرىمەن.",
+        "exampleTranslation": "我打招呼。"
+      },
+      {
+        "word": "تونۇشتۇرماق",
+        "translation": "介绍",
+        "partOfSpeech": "动词",
+        "example": "ئائىلەمنى تونۇشتۇرىمەن.",
+        "exampleTranslation": "我介绍我的家庭。"
+      },
+      {
+        "word": "ساناش",
+        "translation": "数（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سانىيالايمەن.",
+        "exampleTranslation": "我会数数。"
+      },
+      {
+        "word": "بۇيرۇتماق",
+        "translation": "点／订",
+        "partOfSpeech": "动词",
+        "example": "تاماق بۇيرۇتالايمەن.",
+        "exampleTranslation": "我会点餐。"
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "يول سورىيالايمەن.",
+        "exampleTranslation": "我会问路。"
+      },
+      {
+        "word": "بازارلىشىش",
+        "translation": "买东西／购物",
+        "partOfSpeech": "动词",
+        "example": "بازارلىشالايمەن.",
+        "exampleTranslation": "我会讨价还价。"
+      },
+      {
+        "word": "دوست تۇتماق",
+        "translation": "交朋友",
+        "partOfSpeech": "词组",
+        "example": "دوست تۇتالايمەن.",
+        "exampleTranslation": "我会交朋友。"
+      },
+      {
+        "word": "كۆۋرۈك",
+        "translation": "桥／桥梁",
+        "partOfSpeech": "名词",
+        "example": "دوستلۇق كۆۋرۈكى.",
+        "exampleTranslation": "友谊的桥梁。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "学完本课程，你掌握了多少个格？",
-        "options": ["5个（主、宾、向、位、从）", "3个", "2个", "7个"],
+        "options": [
+          "5个（主、宾、向、位、从）",
+          "3个",
+          "2个",
+          "7个"
+        ],
         "answer": 0,
         "explanation": "本课程教了五个格：主格、宾格、向格、位格、从格。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"چۈنكى...شۇڭا\" 表达什么关系？",
-        "options": ["因果（因为…所以）", "转折", "条件", "假设"],
+        "options": [
+          "因果（因为…所以）",
+          "转折",
+          "条件",
+          "假设"
+        ],
         "answer": 0,
         "explanation": "چۈنكى（因为）+ شۇڭا（所以）构成因果句。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "表达\"如果\"，用什么？",
-        "options": ["ئەگەر + -سا", "چۈنكى", "شۇڭا", "ئۈچۈن"],
+        "options": [
+          "ئەگەر + -سا",
+          "چۈنكى",
+          "شۇڭا",
+          "ئۈچۈن"
+        ],
         "answer": 0,
         "explanation": "ئەگەر（如果）+ 条件式 -سا 构成条件句。"
       }

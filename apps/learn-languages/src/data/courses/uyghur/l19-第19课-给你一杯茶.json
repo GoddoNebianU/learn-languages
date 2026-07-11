@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئانام", "text": "ئەلى، مېھمانغا چاي بەر!", "translation": "艾力，给客人茶！" },
-      { "speaker": "ئەلى", "text": "ماقۇل، ئاپا. مېھمانغا چاي بېرەي.", "translation": "好的，妈妈。我给客人茶。" },
-      { "speaker": "مېھمان", "text": "رەھمەت، چاينى ئىچتىم. بەك ئىسسىق.", "translation": "谢谢，我喝了茶。很热。" },
-      { "speaker": "ئەلى", "text": "نانمۇ يەڭ! ئالە، بۇ نان.", "translation": "也吃馕！来，这是馕。" },
-      { "speaker": "مېھمان", "text": "رەھمەت، ناننى يېدىم. بەك تاتلىق.", "translation": "谢谢，我吃了馕。很香。" },
-      { "speaker": "ئانام", "text": "سىزگە پولۇ ئەكەلدىم. ياقتۇرامسىز؟", "translation": "我给您端来抓饭。您喜欢吗？" },
-      { "speaker": "مېھمان", "text": "پولۇنى ياقتۇردۇم. بەك ئوخشاپتۇ!", "translation": "我喜欢抓饭。做得真好！" },
-      { "speaker": "ئەلى", "text": "بىزگە يەنە كېلىڭ!", "translation": "请再来我们家！" }
+      {
+        "speaker": "ئانام",
+        "text": "ئەلى، مېھمانغا چاي بەر!",
+        "translation": "艾力，给客人茶！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ماقۇل، ئاپا. مېھمانغا چاي بېرەي.",
+        "translation": "好的，妈妈。我给客人茶。"
+      },
+      {
+        "speaker": "مېھمان",
+        "text": "رەھمەت، چاينى ئىچتىم. بەك ئىسسىق.",
+        "translation": "谢谢，我喝了茶。很热。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "نانمۇ يەڭ! ئالە، بۇ نان.",
+        "translation": "也吃馕！来，这是馕。"
+      },
+      {
+        "speaker": "مېھمان",
+        "text": "رەھمەت، ناننى يېدىم. بەك تاتلىق.",
+        "translation": "谢谢，我吃了馕。很香。"
+      },
+      {
+        "speaker": "ئانام",
+        "text": "سىزگە پولۇ ئەكەلدىم. ياقتۇرامسىز؟",
+        "translation": "我给您端来抓饭。您喜欢吗？"
+      },
+      {
+        "speaker": "مېھمان",
+        "text": "پولۇنى ياقتۇردۇم. بەك ئوخشاپتۇ!",
+        "translation": "我喜欢抓饭。做得真好！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بىزگە يەنە كېلىڭ!",
+        "translation": "请再来我们家！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "مېھمان", "translation": "客人／宾客", "partOfSpeech": "名词", "example": "مېھمان كەلدى." },
-      { "word": "چاي", "translation": "茶", "partOfSpeech": "名词", "example": "چاي ئىچتىم." },
-      { "word": "پولۇ", "translation": "抓饭／波罗", "partOfSpeech": "名词", "example": "پولۇ ياقتۇردۇم." },
-      { "word": "ياقتۇرماق", "translation": "喜欢／喜爱", "partOfSpeech": "动词", "example": "پولۇنى ياقتۇردۇم." },
-      { "word": "ئەكەلمەك", "translation": "带来／端来", "partOfSpeech": "动词", "example": "پولۇ ئەكەلدىم." },
-      { "word": "تاتلىق", "translation": "甜／香（食）", "partOfSpeech": "形容词", "example": "بەك تاتلىق." },
-      { "word": "ئوخشىماق", "translation": "像／相似", "partOfSpeech": "动词", "example": "بەك ئوخشاپتۇ." },
-      { "word": "ئالە", "translation": "来／拿去（命令）", "partOfSpeech": "感叹词／动词", "example": "ئالە، بۇ نان." },
-      { "word": "يەنە", "translation": "又／再", "partOfSpeech": "副词", "example": "يەنە كېلىڭ." },
-      { "word": "كەلمەك", "translation": "来", "partOfSpeech": "动词", "example": "مېھمان كەلدى." },
-      { "word": "ئىسسىق", "translation": "热／烫", "partOfSpeech": "形容词", "example": "چاي ئىسسىق." },
-      { "word": "سوغۇق", "translation": "冷", "partOfSpeech": "形容词", "example": "سۇ سوغۇق." }
+      {
+        "word": "مېھمان",
+        "translation": "客人／宾客",
+        "partOfSpeech": "名词",
+        "example": "مېھمان كەلدى.",
+        "exampleTranslation": "客人来了。"
+      },
+      {
+        "word": "چاي",
+        "translation": "茶",
+        "partOfSpeech": "名词",
+        "example": "چاي ئىچتىم.",
+        "exampleTranslation": "我喝茶了。"
+      },
+      {
+        "word": "پولۇ",
+        "translation": "抓饭／波罗",
+        "partOfSpeech": "名词",
+        "example": "پولۇ ياقتۇردۇم.",
+        "exampleTranslation": "我喜欢抓饭。"
+      },
+      {
+        "word": "ياقتۇرماق",
+        "translation": "喜欢／喜爱",
+        "partOfSpeech": "动词",
+        "example": "پولۇنى ياقتۇردۇم.",
+        "exampleTranslation": "我喜欢抓饭。"
+      },
+      {
+        "word": "ئەكەلمەك",
+        "translation": "带来／端来",
+        "partOfSpeech": "动词",
+        "example": "پولۇ ئەكەلدىم.",
+        "exampleTranslation": "我带来了抓饭。"
+      },
+      {
+        "word": "تاتلىق",
+        "translation": "甜／香（食）",
+        "partOfSpeech": "形容词",
+        "example": "بەك تاتلىق.",
+        "exampleTranslation": "很甜。"
+      },
+      {
+        "word": "ئوخشىماق",
+        "translation": "像／相似",
+        "partOfSpeech": "动词",
+        "example": "بەك ئوخشاپتۇ.",
+        "exampleTranslation": "很像。"
+      },
+      {
+        "word": "ئالە",
+        "translation": "来／拿去（命令）",
+        "partOfSpeech": "感叹词／动词",
+        "example": "ئالە، بۇ نان.",
+        "exampleTranslation": "哎呀，这个馕。"
+      },
+      {
+        "word": "يەنە",
+        "translation": "又／再",
+        "partOfSpeech": "副词",
+        "example": "يەنە كېلىڭ.",
+        "exampleTranslation": "再来。"
+      },
+      {
+        "word": "كەلمەك",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "مېھمان كەلدى.",
+        "exampleTranslation": "客人来了。"
+      },
+      {
+        "word": "ئىسسىق",
+        "translation": "热／烫",
+        "partOfSpeech": "形容词",
+        "example": "چاي ئىسسىق.",
+        "exampleTranslation": "茶是热的。"
+      },
+      {
+        "word": "سوغۇق",
+        "translation": "冷",
+        "partOfSpeech": "形容词",
+        "example": "سۇ سوغۇق.",
+        "exampleTranslation": "水是凉的。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مېھمانغا چاي بەر\" 中 مېھمانغا 是？",
-        "options": ["给客人（向格）", "看见客人（宾格）", "客人的（属格）", "比客人（从格）"],
+        "options": [
+          "给客人（向格）",
+          "看见客人（宾格）",
+          "客人的（属格）",
+          "比客人（从格）"
+        ],
         "answer": 0,
         "explanation": "مېھمانغا 是向格，表\"给客人\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"چاينى ئىچتىم\" 中 چاينى 为什么用宾格？",
-        "options": ["因为是特指的茶", "因为是泛指", "因为是主语", "因为是时间"],
+        "options": [
+          "因为是特指的茶",
+          "因为是泛指",
+          "因为是主语",
+          "因为是时间"
+        ],
         "answer": 0,
         "explanation": "特指的宾语必须加宾格。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "评价食物做得好，应说？",
-        "options": ["بەك ئوخشاپتۇ!", "بەك ئىسسىق!", "بەك سوغۇق!", "بەك تېز!"],
+        "options": [
+          "بەك ئوخشاپتۇ!",
+          "بەك ئىسسىق!",
+          "بەك سوغۇق!",
+          "بەك تېز!"
+        ],
         "answer": 0,
         "explanation": "ئوخشاپتۇ 在评价食物时意为\"做得真好\"。"
       }

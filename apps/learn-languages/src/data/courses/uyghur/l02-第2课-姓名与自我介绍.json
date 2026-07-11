@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ياخشىمۇسىز! ئىسمىڭىز نېمە؟", "translation": "您好！您叫什么名字？" },
-      { "speaker": "گۈلى", "text": "مېنىڭ ئىسمىم گۈلى. سىزچۇ؟", "translation": "我叫古丽。您呢？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ ئىسمىم ئەلى. سىز نەدىن كەلدىڭىز؟", "translation": "我叫艾力。您从哪里来？" },
-      { "speaker": "گۈلى", "text": "مەن ئۇرۇمچىدىن كەلدىم. سىزمۇ ئوقۇغۇچىمۇ؟", "translation": "我从乌鲁木齐来。您也是学生吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەنمۇ ئوقۇغۇچى. دادىڭىز نېمە ئىش قىلىدۇ؟", "translation": "是的，我也是学生。您爸爸做什么工作？" },
-      { "speaker": "گۈلى", "text": "دادام دوختۇر، ئانام خىزمەتچى.", "translation": "我爸爸是医生，妈妈是职员。" },
-      { "speaker": "ئەلى", "text": "رەھمەت! خوش!", "translation": "谢谢！再见！" },
-      { "speaker": "گۈلى", "text": "خەيرى-خوش!", "translation": "再见！" }
+      {
+        "speaker": "ئەلى",
+        "text": "ياخشىمۇسىز! ئىسمىڭىز نېمە؟",
+        "translation": "您好！您叫什么名字？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مېنىڭ ئىسمىم گۈلى. سىزچۇ؟",
+        "translation": "我叫古丽。您呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ ئىسمىم ئەلى. سىز نەدىن كەلدىڭىز؟",
+        "translation": "我叫艾力。您从哪里来？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئۇرۇمچىدىن كەلدىم. سىزمۇ ئوقۇغۇچىمۇ؟",
+        "translation": "我从乌鲁木齐来。您也是学生吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەنمۇ ئوقۇغۇچى. دادىڭىز نېمە ئىش قىلىدۇ؟",
+        "translation": "是的，我也是学生。您爸爸做什么工作？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام دوختۇر، ئانام خىزمەتچى.",
+        "translation": "我爸爸是医生，妈妈是职员。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت! خوش!",
+        "translation": "谢谢！再见！"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "خەيرى-خوش!",
+        "translation": "再见！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئىسىم", "translation": "名字", "partOfSpeech": "名词", "example": "مېنىڭ ئىسمىم ئەلى." },
-      { "word": "كىم", "translation": "谁", "partOfSpeech": "代词", "example": "سىز كىم؟" },
-      { "word": "نېمە", "translation": "什么", "partOfSpeech": "代词", "example": "بۇ نېمە؟" },
-      { "word": "كەلمەك", "translation": "来", "partOfSpeech": "动词", "example": "مەن ئۇرۇمچىدىن كەلدىم." },
-      { "word": "شىنجاڭ", "translation": "新疆", "partOfSpeech": "专有名词", "example": "ئۇ شىنجاڭلىق." },
-      { "word": "ئۇرۇمچى", "translation": "乌鲁木齐", "partOfSpeech": "专有名词", "example": "ئۇرۇمچى چوڭ شەھەر." },
-      { "word": "خىزمەتچى", "translation": "职员／工作人员", "partOfSpeech": "名词", "example": "ئانام خىزمەتچى." },
-      { "word": "سودىگەر", "translation": "商人", "partOfSpeech": "名词", "example": "ئۇ سودىگەر ئەمەس." },
-      { "word": "دوختۇر", "translation": "医生", "partOfSpeech": "名词", "example": "دادام دوختۇر." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "مەن سەندىن سورايمەن." },
-      { "word": "دېمەك", "translation": "说／讲", "partOfSpeech": "动词", "example": "ئۇ نېمە دەيدۇ؟" },
-      { "word": "ھەئە", "translation": "是的", "partOfSpeech": "感叹词", "example": "ھەئە، مەن ئوقۇغۇچى." }
+      {
+        "word": "ئىسىم",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئىسمىم ئەلى.",
+        "exampleTranslation": "我叫阿里。"
+      },
+      {
+        "word": "كىم",
+        "translation": "谁",
+        "partOfSpeech": "代词",
+        "example": "سىز كىم؟",
+        "exampleTranslation": "你是谁？"
+      },
+      {
+        "word": "نېمە",
+        "translation": "什么",
+        "partOfSpeech": "代词",
+        "example": "بۇ نېمە؟",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "كەلمەك",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇرۇمچىدىن كەلدىم.",
+        "exampleTranslation": "我从乌鲁木齐来。"
+      },
+      {
+        "word": "شىنجاڭ",
+        "translation": "新疆",
+        "partOfSpeech": "专有名词",
+        "example": "ئۇ شىنجاڭلىق.",
+        "exampleTranslation": "他是新疆人。"
+      },
+      {
+        "word": "ئۇرۇمچى",
+        "translation": "乌鲁木齐",
+        "partOfSpeech": "专有名词",
+        "example": "ئۇرۇمچى چوڭ شەھەر.",
+        "exampleTranslation": "乌鲁木齐是大城市。"
+      },
+      {
+        "word": "خىزمەتچى",
+        "translation": "职员／工作人员",
+        "partOfSpeech": "名词",
+        "example": "ئانام خىزمەتچى.",
+        "exampleTranslation": "我妈妈是职工。"
+      },
+      {
+        "word": "سودىگەر",
+        "translation": "商人",
+        "partOfSpeech": "名词",
+        "example": "ئۇ سودىگەر ئەمەس.",
+        "exampleTranslation": "他不是商人。"
+      },
+      {
+        "word": "دوختۇر",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "دادام دوختۇر.",
+        "exampleTranslation": "我爸爸是医生。"
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "مەن سەندىن سورايمەن.",
+        "exampleTranslation": "我问你。"
+      },
+      {
+        "word": "دېمەك",
+        "translation": "说／讲",
+        "partOfSpeech": "动词",
+        "example": "ئۇ نېمە دەيدۇ؟",
+        "exampleTranslation": "他说什么？"
+      },
+      {
+        "word": "ھەئە",
+        "translation": "是的",
+        "partOfSpeech": "感叹词",
+        "example": "ھەئە، مەن ئوقۇغۇچى.",
+        "exampleTranslation": "是的，我是学生。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "询问对方姓名，最礼貌的说法是？",
-        "options": ["ئىسمىڭىز نېمە؟", "سەن كىم؟", "بۇ نېمە؟", "سەن نەدىن؟"],
+        "options": [
+          "ئىسمىڭىز نېمە؟",
+          "سەن كىم؟",
+          "بۇ نېمە؟",
+          "سەن نەدىن؟"
+        ],
         "answer": 0,
         "explanation": "ئىسمىڭىز نېمە 是礼貌的问姓名方式。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن ئۇرۇمچىدىن كەلدىم\" 中的 دىن 表示？",
-        "options": ["从", "到", "在", "的"],
+        "options": [
+          "从",
+          "到",
+          "在",
+          "的"
+        ],
         "answer": 0,
         "explanation": "دىن 是从格后缀，表示起点\"从\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "要把\"ئۇ سودىگەر\"（他是商人）变成否定，应说？",
-        "options": ["ئۇ سودىگەر ئەمەس", "ئۇ سودىگەر مۇ", "ئۇ سودىگەر ھەئە", "ئۇ سودىگەر ياق"],
+        "options": [
+          "ئۇ سودىگەر ئەمەس",
+          "ئۇ سودىگەر مۇ",
+          "ئۇ سودىگەر ھەئە",
+          "ئۇ سودىگەر ياق"
+        ],
         "answer": 0,
         "explanation": "加 ئەمەس 构成名词谓语句的否定。"
       }

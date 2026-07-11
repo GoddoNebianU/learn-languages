@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "سەن ناشتا قىلامسەن؟", "translation": "你吃早饭吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، نان يەيمەن، قەھۋە ئىچىمەن.", "translation": "是的，吃馕，喝咖啡。" },
-      { "speaker": "گۈلى", "text": "چۈشتە نېمە يەيسەن؟", "translation": "中午你吃什么？" },
-      { "speaker": "ئەلى", "text": "چۈشتە پولۇ ياكى لەغمەن يەيمەن.", "translation": "中午吃抓饭或拉面。" },
-      { "speaker": "گۈلى", "text": "پولۇنى ياقتۇرامسەن؟", "translation": "你喜欢抓饭吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، پولۇنى بەك ياقتۇرىمەن.", "translation": "是的，我很喜欢抓饭。" },
-      { "speaker": "گۈلى", "text": "كەچتە نېمە يەيسەن؟", "translation": "晚上你吃什么？" },
-      { "speaker": "ئەلى", "text": "كەچتە شورپا ئىچىمەن، مېۋە يەيمەن.", "translation": "晚上喝汤，吃水果。" }
+      {
+        "speaker": "گۈلى",
+        "text": "سەن ناشتا قىلامسەن؟",
+        "translation": "你吃早饭吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، نان يەيمەن، قەھۋە ئىچىمەن.",
+        "translation": "是的，吃馕，喝咖啡。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "چۈشتە نېمە يەيسەن؟",
+        "translation": "中午你吃什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشتە پولۇ ياكى لەغمەن يەيمەن.",
+        "translation": "中午吃抓饭或拉面。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "پولۇنى ياقتۇرامسەن؟",
+        "translation": "你喜欢抓饭吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، پولۇنى بەك ياقتۇرىمەن.",
+        "translation": "是的，我很喜欢抓饭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كەچتە نېمە يەيسەن؟",
+        "translation": "晚上你吃什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "كەچتە شورپا ئىچىمەن، مېۋە يەيمەن.",
+        "translation": "晚上喝汤，吃水果。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ناشتا", "translation": "早饭／早餐", "partOfSpeech": "名词", "example": "ناشتا قىلىمەن." },
-      { "word": "چۈشلۈك", "translation": "午饭", "partOfSpeech": "名词", "example": "چۈشلۈك تاماق." },
-      { "word": "كەچلىك", "translation": "晚饭", "partOfSpeech": "名词", "example": "كەچلىك تاماق." },
-      { "word": "پولۇ", "translation": "抓饭", "partOfSpeech": "名词", "example": "پولۇ ياقتۇرىمەن." },
-      { "word": "لەغمەن", "translation": "拉面／拌面", "partOfSpeech": "名词", "example": "لەغمەن يەيمەن." },
-      { "word": "شورپا", "translation": "汤", "partOfSpeech": "名词", "example": "شورپا ئىچىمەن." },
-      { "word": "قەھۋە", "translation": "咖啡", "partOfSpeech": "名词", "example": "قەھۋە ئىچىمەن." },
-      { "word": "تۇخۇم", "translation": "鸡蛋", "partOfSpeech": "名词", "example": "تۇخۇم يەيمەن." },
-      { "word": "مېۋە", "translation": "水果", "partOfSpeech": "名词", "example": "مېۋە يەيمەن." },
-      { "word": "ياقتۇرماق", "translation": "喜欢", "partOfSpeech": "动词", "example": "پولۇنى ياقتۇرىمەن." },
-      { "word": "يېنىك", "translation": "清淡／轻", "partOfSpeech": "形容词", "example": "يېنىك تاماق." },
-      { "word": "تاتلىق", "translation": "香／甜", "partOfSpeech": "形容词", "example": "بەك تاتلىق." }
+      {
+        "word": "ناشتا",
+        "translation": "早饭／早餐",
+        "partOfSpeech": "名词",
+        "example": "ناشتا قىلىمەن.",
+        "exampleTranslation": "我吃早餐。"
+      },
+      {
+        "word": "چۈشلۈك",
+        "translation": "午饭",
+        "partOfSpeech": "名词",
+        "example": "چۈشلۈك تاماق.",
+        "exampleTranslation": "午餐。"
+      },
+      {
+        "word": "كەچلىك",
+        "translation": "晚饭",
+        "partOfSpeech": "名词",
+        "example": "كەچلىك تاماق.",
+        "exampleTranslation": "晚餐。"
+      },
+      {
+        "word": "پولۇ",
+        "translation": "抓饭",
+        "partOfSpeech": "名词",
+        "example": "پولۇ ياقتۇرىمەن.",
+        "exampleTranslation": "我喜欢抓饭。"
+      },
+      {
+        "word": "لەغمەن",
+        "translation": "拉面／拌面",
+        "partOfSpeech": "名词",
+        "example": "لەغمەن يەيمەن.",
+        "exampleTranslation": "我吃拉面。"
+      },
+      {
+        "word": "شورپا",
+        "translation": "汤",
+        "partOfSpeech": "名词",
+        "example": "شورپا ئىچىمەن.",
+        "exampleTranslation": "我喝汤。"
+      },
+      {
+        "word": "قەھۋە",
+        "translation": "咖啡",
+        "partOfSpeech": "名词",
+        "example": "قەھۋە ئىچىمەن.",
+        "exampleTranslation": "我喝咖啡。"
+      },
+      {
+        "word": "تۇخۇم",
+        "translation": "鸡蛋",
+        "partOfSpeech": "名词",
+        "example": "تۇخۇم يەيمەن.",
+        "exampleTranslation": "我吃鸡蛋。"
+      },
+      {
+        "word": "مېۋە",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "مېۋە يەيمەن.",
+        "exampleTranslation": "我吃水果。"
+      },
+      {
+        "word": "ياقتۇرماق",
+        "translation": "喜欢",
+        "partOfSpeech": "动词",
+        "example": "پولۇنى ياقتۇرىمەن.",
+        "exampleTranslation": "我喜欢抓饭。"
+      },
+      {
+        "word": "يېنىك",
+        "translation": "清淡／轻",
+        "partOfSpeech": "形容词",
+        "example": "يېنىك تاماق.",
+        "exampleTranslation": "便餐。"
+      },
+      {
+        "word": "تاتلىق",
+        "translation": "香／甜",
+        "partOfSpeech": "形容词",
+        "example": "بەك تاتلىق.",
+        "exampleTranslation": "太甜了。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"پولۇنى ياقتۇرىمەن\" 中 پولۇنى 是？",
-        "options": ["抓饭（宾格，特指）", "抓饭（主格）", "抓饭（向格）", "抓饭（位格）"],
+        "options": [
+          "抓饭（宾格，特指）",
+          "抓饭（主格）",
+          "抓饭（向格）",
+          "抓饭（位格）"
+        ],
         "answer": 0,
         "explanation": "ياقتۇرماق 的宾语用宾格 -نى：پولۇنى。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ناشتا\" 是哪一餐？",
-        "options": ["早饭", "午饭", "晚饭", "夜宵"],
+        "options": [
+          "早饭",
+          "午饭",
+          "晚饭",
+          "夜宵"
+        ],
         "answer": 0,
         "explanation": "ناشتا = 早饭。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"چاي ياكى قەھۋە？\" 是问什么？",
-        "options": ["茶还是咖啡？", "茶和咖啡", "茶是咖啡", "茶给咖啡"],
+        "options": [
+          "茶还是咖啡？",
+          "茶和咖啡",
+          "茶是咖啡",
+          "茶给咖啡"
+        ],
         "answer": 0,
         "explanation": "ياكى 表示\"或、还是\"，用于选择疑问。"
       }

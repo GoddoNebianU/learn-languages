@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ كىتاب كىم تەرىپىدىن يېزىلدى؟", "translation": "这本书是谁写的？" },
-      { "speaker": "ئەلى", "text": "ئۇ ئوقۇتقۇچى تەرىپىدىن يېزىلدى.", "translation": "它由老师写的。" },
-      { "speaker": "گۈلى", "text": "قانداق تىلدا يېزىلدى؟", "translation": "用什么语言写的？" },
-      { "speaker": "ئەلى", "text": "ئۇيغۇرچىدا يېزىلدى.", "translation": "用维吾尔语写的。" },
-      { "speaker": "گۈلى", "text": "دەرسلىك نەدە ئوقۇلىدۇ؟", "translation": "课本在哪里被读？" },
-      { "speaker": "ئەلى", "text": "مەكتەپتە ئوقۇلىدۇ.", "translation": "在学校被读。" },
-      { "speaker": "گۈلى", "text": "جاۋابلار كىمگە بېرىلدى؟", "translation": "答案给谁了？" },
-      { "speaker": "ئەلى", "text": "ئوقۇغۇچىلارغا بېرىلدى.", "translation": "发给学生了。" }
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ كىتاب كىم تەرىپىدىن يېزىلدى؟",
+        "translation": "这本书是谁写的？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ ئوقۇتقۇچى تەرىپىدىن يېزىلدى.",
+        "translation": "它由老师写的。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "قانداق تىلدا يېزىلدى؟",
+        "translation": "用什么语言写的？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇيغۇرچىدا يېزىلدى.",
+        "translation": "用维吾尔语写的。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دەرسلىك نەدە ئوقۇلىدۇ؟",
+        "translation": "课本在哪里被读？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپتە ئوقۇلىدۇ.",
+        "translation": "在学校被读。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "جاۋابلار كىمگە بېرىلدى؟",
+        "translation": "答案给谁了？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئوقۇغۇچىلارغا بېرىلدى.",
+        "translation": "发给学生了。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "يېزىلماق", "translation": "被写（被动）", "partOfSpeech": "动词", "example": "كىتاب يېزىلدى." },
-      { "word": "ئوقۇلماق", "translation": "被读", "partOfSpeech": "动词", "example": "دەرسلىك ئوقۇلىدۇ." },
-      { "word": "بېرىلمەك", "translation": "被给", "partOfSpeech": "动词", "example": "سوئاللار بېرىلدى." },
-      { "word": "كۆرۈلمەك", "translation": "被看", "partOfSpeech": "动词", "example": "بۇ كۆرۈلدى." },
-      { "word": "بىلىنمەك", "translation": "被知道", "partOfSpeech": "动词", "example": "بىلدۈرۈلدى." },
-      { "word": "تەرىپىدىن", "translation": "由……（被动 agent）", "partOfSpeech": "后置词", "example": "ئوقۇتقۇچى تەرىپىدىن." },
-      { "word": "يېزىلدى", "translation": "（被）写了", "partOfSpeech": "动词", "example": "كىتاب يېزىلدى." },
-      { "word": "دەرسلىك", "translation": "课本", "partOfSpeech": "名词", "example": "دەرسلىك ئوقۇلىدۇ." },
-      { "word": "جاۋاب", "translation": "答案／回答", "partOfSpeech": "名词", "example": "جاۋابلار بېرىلدى." },
-      { "word": "خەت", "translation": "信／字", "partOfSpeech": "名词", "example": "خەتلەر يەتكۈزۈلدى." },
-      { "word": "يەتكۈزۈلمەك", "translation": "被送达", "partOfSpeech": "动词", "example": "تېز يەتكۈزۈلدى." },
-      { "word": "تىل", "translation": "语言", "partOfSpeech": "名词", "example": "تىل ئۆگىنىلىدۇ." }
+      {
+        "word": "يېزىلماق",
+        "translation": "被写（被动）",
+        "partOfSpeech": "动词",
+        "example": "كىتاب يېزىلدى.",
+        "exampleTranslation": "书被写了。"
+      },
+      {
+        "word": "ئوقۇلماق",
+        "translation": "被读",
+        "partOfSpeech": "动词",
+        "example": "دەرسلىك ئوقۇلىدۇ.",
+        "exampleTranslation": "课本被阅读。"
+      },
+      {
+        "word": "بېرىلمەك",
+        "translation": "被给",
+        "partOfSpeech": "动词",
+        "example": "سوئاللار بېرىلدى.",
+        "exampleTranslation": "问题被提出了。"
+      },
+      {
+        "word": "كۆرۈلمەك",
+        "translation": "被看",
+        "partOfSpeech": "动词",
+        "example": "بۇ كۆرۈلدى.",
+        "exampleTranslation": "这个被看到了。"
+      },
+      {
+        "word": "بىلىنمەك",
+        "translation": "被知道",
+        "partOfSpeech": "动词",
+        "example": "بىلدۈرۈلدى.",
+        "exampleTranslation": "被通知了。"
+      },
+      {
+        "word": "تەرىپىدىن",
+        "translation": "由……（被动 agent）",
+        "partOfSpeech": "后置词",
+        "example": "ئوقۇتقۇچى تەرىپىدىن.",
+        "exampleTranslation": "由老师。"
+      },
+      {
+        "word": "يېزىلدى",
+        "translation": "（被）写了",
+        "partOfSpeech": "动词",
+        "example": "كىتاب يېزىلدى.",
+        "exampleTranslation": "书被写了。"
+      },
+      {
+        "word": "دەرسلىك",
+        "translation": "课本",
+        "partOfSpeech": "名词",
+        "example": "دەرسلىك ئوقۇلىدۇ.",
+        "exampleTranslation": "课本被阅读。"
+      },
+      {
+        "word": "جاۋاب",
+        "translation": "答案／回答",
+        "partOfSpeech": "名词",
+        "example": "جاۋابلار بېرىلدى.",
+        "exampleTranslation": "答案被给出了。"
+      },
+      {
+        "word": "خەت",
+        "translation": "信／字",
+        "partOfSpeech": "名词",
+        "example": "خەتلەر يەتكۈزۈلدى.",
+        "exampleTranslation": "信件被送达了。"
+      },
+      {
+        "word": "يەتكۈزۈلمەك",
+        "translation": "被送达",
+        "partOfSpeech": "动词",
+        "example": "تېز يەتكۈزۈلدى.",
+        "exampleTranslation": "快速送达了。"
+      },
+      {
+        "word": "تىل",
+        "translation": "语言",
+        "partOfSpeech": "名词",
+        "example": "تىل ئۆگىنىلىدۇ.",
+        "exampleTranslation": "语言被学习。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"يېزىلماق\" 是什么意思？",
-        "options": ["被写（被动）", "写（主动）", "使写（使役）", "能写（能力）"],
+        "options": [
+          "被写（被动）",
+          "写（主动）",
+          "使写（使役）",
+          "能写（能力）"
+        ],
         "answer": 0,
         "explanation": "يېزىلماق 是 يازماق（写）的被动态。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئوقۇتقۇچى تەرىپىدىن يېزىلدى\" 中 تەرىپىدىن 表示？",
-        "options": ["由……（被动施事）", "给……（向格）", "比……（从格）", "在……（位格）"],
+        "options": [
+          "由……（被动施事）",
+          "给……（向格）",
+          "比……（从格）",
+          "在……（位格）"
+        ],
         "answer": 0,
         "explanation": "تەرىپىدىن 引出被动句的施事者\"由\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "下列哪个是被动态？",
-        "options": ["كۆرۈلمەك", "كۆرسەتمەك", "كۆرەلەيمەن", "كۆرۈڭ"],
+        "options": [
+          "كۆرۈلمەك",
+          "كۆرسەتمەك",
+          "كۆرەلەيمەن",
+          "كۆرۈڭ"
+        ],
         "answer": 0,
         "explanation": "كۆرۈلمەk（被看）是被动态。"
       }

@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئوقۇتقۇچى", "text": "ساناپ بېرىڭلار، ئوندىن يۈزگىچە.", "translation": "数一数，从十到一百。" },
-      { "speaker": "ئەلى", "text": "ئون، يىگىرمە، ئوتتۇز... يۈز.", "translation": "十、二十、三十……一百。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "يارايسەن! سەن نەچچىنچى ئوقۇغۇچى؟", "translation": "真棒！你是第几个学生？" },
-      { "speaker": "ئەلى", "text": "مەن ئۈچىنچى. گۈلى بىرىنچى.", "translation": "我第三。古丽第一。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "گۈلى، سەن قانچىنچى نۆۋەت؟", "translation": "古丽，你第几轮？" },
-      { "speaker": "گۈلى", "text": "مەن بىرىنچى نۆۋەت.", "translation": "我第一轮。" },
-      { "speaker": "ئەلى", "text": "يۈز قانچە؟ يۈز چوڭ سان.", "translation": "一百是多少？一百是大数。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "ھەئە، يۈز = 100.", "translation": "是的，一百 = 100。" }
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "ساناپ بېرىڭلار، ئوندىن يۈزگىچە.",
+        "translation": "数一数，从十到一百。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئون، يىگىرمە، ئوتتۇز... يۈز.",
+        "translation": "十、二十、三十……一百。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "يارايسەن! سەن نەچچىنچى ئوقۇغۇچى؟",
+        "translation": "真棒！你是第几个学生？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئۈچىنچى. گۈلى بىرىنچى.",
+        "translation": "我第三。古丽第一。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "گۈلى، سەن قانچىنچى نۆۋەت؟",
+        "translation": "古丽，你第几轮？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن بىرىنچى نۆۋەت.",
+        "translation": "我第一轮。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "يۈز قانچە؟ يۈز چوڭ سان.",
+        "translation": "一百是多少？一百是大数。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "ھەئە، يۈز = 100.",
+        "translation": "是的，一百 = 100。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "يىگىرمە", "translation": "二十", "partOfSpeech": "数词", "example": "يىگىرمە ئوقۇغۇچى." },
-      { "word": "ئوتتۇز", "translation": "三十", "partOfSpeech": "数词", "example": "ئوتتۇز كىتاب." },
-      { "word": "قىرىق", "translation": "四十", "partOfSpeech": "数词", "example": "قىرىق يىل." },
-      { "word": "ئەللىك", "translation": "五十", "partOfSpeech": "数词", "example": "ئەللىك ئادەم." },
-      { "word": "ئاتمىش", "translation": "六十", "partOfSpeech": "数词", "example": "ئاتمىش ياش." },
-      { "word": "يەتمىش", "translation": "七十", "partOfSpeech": "数词", "example": "يەتمىش ياشقا كىردى." },
-      { "word": "سەكسەن", "translation": "八十", "partOfSpeech": "数词", "example": "سەكسەن پۇڭ." },
-      { "word": "توقسان", "translation": "九十", "partOfSpeech": "数词", "example": "توقسان سان." },
-      { "word": "يۈز", "translation": "一百", "partOfSpeech": "数词", "example": "يۈز ئوقۇغۇچى." },
-      { "word": "نۆۋەت", "translation": "轮次／顺序", "partOfSpeech": "名词", "example": "بىرىنچى نۆۋەت." },
-      { "word": "بىرىنچى", "translation": "第一", "partOfSpeech": "序数词", "example": "گۈلى بىرىنچى." },
-      { "word": "ئىككىنچى", "translation": "第二", "partOfSpeech": "序数词", "example": "مەن ئىككىنچى." }
+      {
+        "word": "يىگىرمە",
+        "translation": "二十",
+        "partOfSpeech": "数词",
+        "example": "يىگىرمە ئوقۇغۇچى.",
+        "exampleTranslation": "二十名学生。"
+      },
+      {
+        "word": "ئوتتۇز",
+        "translation": "三十",
+        "partOfSpeech": "数词",
+        "example": "ئوتتۇز كىتاب.",
+        "exampleTranslation": "三十本书。"
+      },
+      {
+        "word": "قىرىق",
+        "translation": "四十",
+        "partOfSpeech": "数词",
+        "example": "قىرىق يىل.",
+        "exampleTranslation": "四十年。"
+      },
+      {
+        "word": "ئەللىك",
+        "translation": "五十",
+        "partOfSpeech": "数词",
+        "example": "ئەللىك ئادەم.",
+        "exampleTranslation": "五十个人。"
+      },
+      {
+        "word": "ئاتمىش",
+        "translation": "六十",
+        "partOfSpeech": "数词",
+        "example": "ئاتمىش ياش.",
+        "exampleTranslation": "六十岁。"
+      },
+      {
+        "word": "يەتمىش",
+        "translation": "七十",
+        "partOfSpeech": "数词",
+        "example": "يەتمىش ياشقا كىردى.",
+        "exampleTranslation": "七十岁了。"
+      },
+      {
+        "word": "سەكسەن",
+        "translation": "八十",
+        "partOfSpeech": "数词",
+        "example": "سەكسەن پۇڭ.",
+        "exampleTranslation": "八十块钱。"
+      },
+      {
+        "word": "توقسان",
+        "translation": "九十",
+        "partOfSpeech": "数词",
+        "example": "توقسان سان.",
+        "exampleTranslation": "九十个数。"
+      },
+      {
+        "word": "يۈز",
+        "translation": "一百",
+        "partOfSpeech": "数词",
+        "example": "يۈز ئوقۇغۇچى.",
+        "exampleTranslation": "一百名学生。"
+      },
+      {
+        "word": "نۆۋەت",
+        "translation": "轮次／顺序",
+        "partOfSpeech": "名词",
+        "example": "بىرىنچى نۆۋەت.",
+        "exampleTranslation": "第一班。"
+      },
+      {
+        "word": "بىرىنچى",
+        "translation": "第一",
+        "partOfSpeech": "序数词",
+        "example": "گۈلى بىرىنچى.",
+        "exampleTranslation": "古丽第一。"
+      },
+      {
+        "word": "ئىككىنچى",
+        "translation": "第二",
+        "partOfSpeech": "序数词",
+        "example": "مەن ئىككىنچى.",
+        "exampleTranslation": "我第二。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئەللىك\" 是多少？",
-        "options": ["50", "40", "60", "15"],
+        "options": [
+          "50",
+          "40",
+          "60",
+          "15"
+        ],
         "answer": 0,
         "explanation": "ئەللىك = 50。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بىر\" 的序数词形式是？",
-        "options": ["بىرىنچى", "بىرنچى", "بىرلەر", "بىرىم"],
+        "options": [
+          "بىرىنچى",
+          "بىرنچى",
+          "بىرلەر",
+          "بىرىم"
+        ],
         "answer": 0,
         "explanation": "بىر + -نچى（加连接元音 ى）= بىرىنچى（第一）。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"يۈز\" 表示？",
-        "options": ["100", "10", "20", "1000"],
+        "options": [
+          "100",
+          "10",
+          "20",
+          "1000"
+        ],
         "answer": 0,
         "explanation": "يۈز = 100（一百）。"
       }

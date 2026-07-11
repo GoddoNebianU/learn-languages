@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ۋەي، گۈلى؟ نېمە قىلىۋاتىسەن؟", "translation": "喂，古丽？你在做什么？" },
-      { "speaker": "گۈلى", "text": "كىتاب ئوقۇۋاتىمەن. سەنچۇ؟", "translation": "我在读书。你呢？" },
-      { "speaker": "ئەلى", "text": "مەن تاپشۇرۇق ئىشلەۋاتىمەن.", "translation": "我在写作业。" },
-      { "speaker": "گۈلى", "text": "ئەخمەت نېمە قىلىۋاتىدۇ؟", "translation": "艾合麦特在做什么？" },
-      { "speaker": "ئەلى", "text": "ئۇ پۇتبول ئويناۋاتىدۇ.", "translation": "他在踢足球。" },
-      { "speaker": "گۈلى", "text": "داداڭچۇ؟ ئۇ نەدە؟", "translation": "你爸爸呢？他在哪里？" },
-      { "speaker": "ئەلى", "text": "دادام ئىشلەۋاتىدۇ. ئىشخانىدا.", "translation": "我爸爸在工作。在办公室。" },
-      { "speaker": "گۈلى", "text": "ماقۇل، ساڭا دەخلى قىلماي. خوش!", "translation": "好的，不打扰你了。再见！" }
+      {
+        "speaker": "ئەلى",
+        "text": "ۋەي، گۈلى؟ نېمە قىلىۋاتىسەن؟",
+        "translation": "喂，古丽？你在做什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كىتاب ئوقۇۋاتىمەن. سەنچۇ؟",
+        "translation": "我在读书。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن تاپشۇرۇق ئىشلەۋاتىمەن.",
+        "translation": "我在写作业。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەخمەت نېمە قىلىۋاتىدۇ؟",
+        "translation": "艾合麦特在做什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ پۇتبول ئويناۋاتىدۇ.",
+        "translation": "他在踢足球。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "داداڭچۇ؟ ئۇ نەدە؟",
+        "translation": "你爸爸呢？他在哪里？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دادام ئىشلەۋاتىدۇ. ئىشخانىدا.",
+        "translation": "我爸爸在工作。在办公室。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ماقۇل، ساڭا دەخلى قىلماي. خوش!",
+        "translation": "好的，不打扰你了。再见！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تېلېفون", "translation": "电话", "partOfSpeech": "名词", "example": "تېلېفون قىلدىم." },
-      { "word": "قىلىۋاتماق", "translation": "正在做（进行时）", "partOfSpeech": "动词", "example": "نېمە قىلىۋاتىسەن？" },
-      { "word": "ئوقۇۋاتماق", "translation": "正在读", "partOfSpeech": "动词", "example": "ئوقۇۋاتىمەن." },
-      { "word": "ئىشلەۋاتماق", "translation": "正在做／工作", "partOfSpeech": "动词", "example": "ئىشلەۋاتىدۇ." },
-      { "word": "ئويناۋاتماق", "translation": "正在玩", "partOfSpeech": "动词", "example": "ئويناۋاتىدۇ." },
-      { "word": "ئېلىش", "translation": "接（电话）／拿", "partOfSpeech": "动词", "example": "تېلېفوننى ئالدى." },
-      { "word": "پۇتبول", "translation": "足球", "partOfSpeech": "名词", "example": "پۇتبول ئوينايمەن." },
-      { "word": "دەخلى", "translation": "打扰／妨碍", "partOfSpeech": "名词", "example": "دەخلى قىلماي." },
-      { "word": "ۋەي", "translation": "喂（电话）", "partOfSpeech": "感叹词", "example": "ۋەي، گۈلى？" },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "مەن سورىدىم." },
-      { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "نېمە قىلىۋاتىسەن？" },
-      { "word": "خەۋەر", "translation": "消息／音讯", "partOfSpeech": "名词", "example": "خەۋىرىڭ بارمۇ？" }
+      {
+        "word": "تېلېفون",
+        "translation": "电话",
+        "partOfSpeech": "名词",
+        "example": "تېلېفون قىلدىم.",
+        "exampleTranslation": "我打了电话。"
+      },
+      {
+        "word": "قىلىۋاتماق",
+        "translation": "正在做（进行时）",
+        "partOfSpeech": "动词",
+        "example": "نېمە قىلىۋاتىسەن？",
+        "exampleTranslation": "你在干什么？"
+      },
+      {
+        "word": "ئوقۇۋاتماق",
+        "translation": "正在读",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇۋاتىمەن.",
+        "exampleTranslation": "我在读。"
+      },
+      {
+        "word": "ئىشلەۋاتماق",
+        "translation": "正在做／工作",
+        "partOfSpeech": "动词",
+        "example": "ئىشلەۋاتىدۇ.",
+        "exampleTranslation": "他在工作。"
+      },
+      {
+        "word": "ئويناۋاتماق",
+        "translation": "正在玩",
+        "partOfSpeech": "动词",
+        "example": "ئويناۋاتىدۇ.",
+        "exampleTranslation": "他在玩。"
+      },
+      {
+        "word": "ئېلىش",
+        "translation": "接（电话）／拿",
+        "partOfSpeech": "动词",
+        "example": "تېلېفوننى ئالدى.",
+        "exampleTranslation": "他接了电话。"
+      },
+      {
+        "word": "پۇتبول",
+        "translation": "足球",
+        "partOfSpeech": "名词",
+        "example": "پۇتبول ئوينايمەن.",
+        "exampleTranslation": "我踢足球。"
+      },
+      {
+        "word": "دەخلى",
+        "translation": "打扰／妨碍",
+        "partOfSpeech": "名词",
+        "example": "دەخلى قىلماي.",
+        "exampleTranslation": "别打扰。"
+      },
+      {
+        "word": "ۋەي",
+        "translation": "喂（电话）",
+        "partOfSpeech": "感叹词",
+        "example": "ۋەي، گۈلى？",
+        "exampleTranslation": "喂，古丽？"
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "مەن سورىدىم.",
+        "exampleTranslation": "我问了。"
+      },
+      {
+        "word": "قىلماق",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "نېمە قىلىۋاتىسەن？",
+        "exampleTranslation": "你在干什么？"
+      },
+      {
+        "word": "خەۋەر",
+        "translation": "消息／音讯",
+        "partOfSpeech": "名词",
+        "example": "خەۋىرىڭ بارمۇ？",
+        "exampleTranslation": "你有消息吗？"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن ئوقۇۋاتىمەن\" 表示？",
-        "options": ["我正在读（进行时）", "我读书（习惯）", "我读了（过去）", "我会读（将来）"],
+        "options": [
+          "我正在读（进行时）",
+          "我读书（习惯）",
+          "我读了（过去）",
+          "我会读（将来）"
+        ],
         "answer": 0,
         "explanation": "-ۋاتىمەن 是进行时，表\"正在读\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"你正在做什么\"，应说？",
-        "options": ["نېمە قىلىۋاتىسەن؟", "نېمە قىلىسەن؟", "نېمە قىلدىڭ؟", "نېمە قىلارمەن؟"],
+        "options": [
+          "نېمە قىلىۋاتىسەن؟",
+          "نېمە قىلىسەن؟",
+          "نېمە قىلدىڭ؟",
+          "نېمە قىلارمەن؟"
+        ],
         "answer": 0,
         "explanation": "قىلىۋاتىسەن 是进行时第二人称。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "进行时和现在-未来时的区别是？",
-        "options": ["进行时表此刻，现在-未来时表习惯/将来", "两者完全相同", "进行时表过去", "现在-未来时表此刻"],
+        "options": [
+          "进行时表此刻，现在-未来时表习惯/将来",
+          "两者完全相同",
+          "进行时表过去",
+          "现在-未来时表此刻"
+        ],
         "answer": 0,
         "explanation": "进行时 -ۋات- 表此刻，aorist 表习惯或将来。"
       }

@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "بۈگۈن نېمە كۈن؟", "translation": "今天星期几？" },
-      { "speaker": "گۈلى", "text": "بۈگۈن جۈمە. سائەت نەچچە بولدى؟", "translation": "今天星期五。几点了？" },
-      { "speaker": "ئەلى", "text": "سائەت سەككىز بولدى. دەرس باشلىنامدۇ؟", "translation": "八点了。要开始上课了吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، سائەت توققۇزدا باشلىنىدۇ.", "translation": "是的，九点开始。" },
-      { "speaker": "ئەلى", "text": "چۈشتە نېمە قىلىمىز؟", "translation": "中午我们做什么？" },
-      { "speaker": "گۈلى", "text": "سائەت ئون ئىككى يېرىمدا تاماق يەيمىز.", "translation": "十二点半我们吃饭。" },
-      { "speaker": "ئەلى", "text": "شەنبە دەم ئالامسەن؟", "translation": "星期六你休息吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، شەنبە، يەكشەنبە دەم ئېلىش كۈنلىرى.", "translation": "是的，星期六、日是休息日。" }
+      {
+        "speaker": "ئەلى",
+        "text": "بۈگۈن نېمە كۈن؟",
+        "translation": "今天星期几？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۈگۈن جۈمە. سائەت نەچچە بولدى؟",
+        "translation": "今天星期五。几点了？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سائەت سەككىز بولدى. دەرس باشلىنامدۇ؟",
+        "translation": "八点了。要开始上课了吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، سائەت توققۇزدا باشلىنىدۇ.",
+        "translation": "是的，九点开始。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشتە نېمە قىلىمىز؟",
+        "translation": "中午我们做什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سائەت ئون ئىككى يېرىمدا تاماق يەيمىز.",
+        "translation": "十二点半我们吃饭。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "شەنبە دەم ئالامسەن؟",
+        "translation": "星期六你休息吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، شەنبە، يەكشەنبە دەم ئېلىش كۈنلىرى.",
+        "translation": "是的，星期六、日是休息日。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "سائەت", "translation": "小时／钟点", "partOfSpeech": "名词", "example": "سائەت نەچچە？" },
-      { "word": "كۈن", "translation": "天／日／星期几", "partOfSpeech": "名词", "example": "نېمە كۈن？" },
-      { "word": "دۈشەنبە", "translation": "星期一", "partOfSpeech": "名词", "example": "بۈگۈن دۈشەنبە." },
-      { "word": "سەيشەنبە", "translation": "星期二", "partOfSpeech": "名词", "example": "ئەتە سەيشەنبە." },
-      { "word": "چارشەنبە", "translation": "星期三", "partOfSpeech": "名词", "example": "چارشەنبە كۈنى." },
-      { "word": "پەيشەنبە", "translation": "星期四", "partOfSpeech": "名词", "example": "پەيشەنبە بازار." },
-      { "word": "جۈمە", "translation": "星期五", "partOfSpeech": "名词", "example": "بۈگۈن جۈمە." },
-      { "word": "شەنبە", "translation": "星期六", "partOfSpeech": "名词", "example": "شەنبە دەم ئالىمەن." },
-      { "word": "يەكشەنبە", "translation": "星期日", "partOfSpeech": "名词", "example": "يەكشەنبە دەم ئېلىش." },
-      { "word": "يېرىم", "translation": "半", "partOfSpeech": "名词／数词", "example": "سائەت ئىككى يېرىم." },
-      { "word": "چارەك", "translation": "刻／四分之一", "partOfSpeech": "名词", "example": "سائەت ئىككى چارەك." },
-      { "word": "بولماق", "translation": "成为／是（时间）", "partOfSpeech": "动词", "example": "سائەت سەككىز بولدى." }
+      {
+        "word": "سائەت",
+        "translation": "小时／钟点",
+        "partOfSpeech": "名词",
+        "example": "سائەت نەچچە？",
+        "exampleTranslation": "几点了？"
+      },
+      {
+        "word": "كۈن",
+        "translation": "天／日／星期几",
+        "partOfSpeech": "名词",
+        "example": "نېمە كۈن？",
+        "exampleTranslation": "今天星期几？"
+      },
+      {
+        "word": "دۈشەنبە",
+        "translation": "星期一",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن دۈشەنبە.",
+        "exampleTranslation": "今天是星期一。"
+      },
+      {
+        "word": "سەيشەنبە",
+        "translation": "星期二",
+        "partOfSpeech": "名词",
+        "example": "ئەتە سەيشەنبە.",
+        "exampleTranslation": "明天是星期二。"
+      },
+      {
+        "word": "چارشەنبە",
+        "translation": "星期三",
+        "partOfSpeech": "名词",
+        "example": "چارشەنبە كۈنى.",
+        "exampleTranslation": "星期三。"
+      },
+      {
+        "word": "پەيشەنبە",
+        "translation": "星期四",
+        "partOfSpeech": "名词",
+        "example": "پەيشەنبە بازار.",
+        "exampleTranslation": "星期四赶集。"
+      },
+      {
+        "word": "جۈمە",
+        "translation": "星期五",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن جۈمە.",
+        "exampleTranslation": "今天是星期五。"
+      },
+      {
+        "word": "شەنبە",
+        "translation": "星期六",
+        "partOfSpeech": "名词",
+        "example": "شەنبە دەم ئالىمەن.",
+        "exampleTranslation": "星期六我休息。"
+      },
+      {
+        "word": "يەكشەنبە",
+        "translation": "星期日",
+        "partOfSpeech": "名词",
+        "example": "يەكشەنبە دەم ئېلىش.",
+        "exampleTranslation": "星期日休息。"
+      },
+      {
+        "word": "يېرىم",
+        "translation": "半",
+        "partOfSpeech": "名词／数词",
+        "example": "سائەت ئىككى يېرىم.",
+        "exampleTranslation": "两点半。"
+      },
+      {
+        "word": "چارەك",
+        "translation": "刻／四分之一",
+        "partOfSpeech": "名词",
+        "example": "سائەت ئىككى چارەك.",
+        "exampleTranslation": "两点一刻。"
+      },
+      {
+        "word": "بولماق",
+        "translation": "成为／是（时间）",
+        "partOfSpeech": "动词",
+        "example": "سائەت سەككىز بولدى.",
+        "exampleTranslation": "八点了。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"几点了\"，应说？",
-        "options": ["سائەت نەچچە؟", "نېمە كۈن؟", "قانچە پۇل؟", "كىم؟"],
+        "options": [
+          "سائەت نەچچە؟",
+          "نېمە كۈن؟",
+          "قانچە پۇل؟",
+          "كىم؟"
+        ],
         "answer": 0,
         "explanation": "سائەت نەچچە 意为\"几点了\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"جۈمە\" 是星期几？",
-        "options": ["星期五", "星期一", "星期日", "星期三"],
+        "options": [
+          "星期五",
+          "星期一",
+          "星期日",
+          "星期三"
+        ],
         "answer": 0,
         "explanation": "جۈمە = 星期五。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"今天星期几\"，应说？",
-        "options": ["بۈگۈن نېمە كۈن؟", "سائەت نەچچە؟", "قانچە ياش؟", "بۇ نېمە؟"],
+        "options": [
+          "بۈگۈن نېمە كۈن؟",
+          "سائەت نەچچە؟",
+          "قانچە ياش؟",
+          "بۇ نېمە؟"
+        ],
         "answer": 0,
         "explanation": "بۈگۈن نېمە كۈن = 今天星期几。"
       }

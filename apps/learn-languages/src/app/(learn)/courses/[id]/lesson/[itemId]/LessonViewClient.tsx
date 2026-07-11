@@ -235,7 +235,12 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                     <td className="py-2 px-3 font-medium text-gray-900" dir={dir}>{item.word}</td>
                     <td className="py-2 px-3 text-gray-500">{item.pronunciation || "—"}</td>
                     <td className="py-2 px-3 text-gray-700">{item.translation}</td>
-                    <td className="py-2 px-3 text-gray-500" dir={dir}>{item.example || "—"}</td>
+                    <td className="py-2 px-3 text-gray-500" dir={dir}>
+                      {item.example || "—"}
+                      {item.exampleTranslation && (
+                        <div className="text-xs italic text-gray-400">{item.exampleTranslation}</div>
+                      )}
+                    </td>
                     <td className="py-2 px-3">
                       <SpeakButtons text={item.word} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
                     </td>

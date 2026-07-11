@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "ئەتىگەندە نەگە باردىڭ؟", "translation": "早上你去了哪里？" },
-      { "speaker": "ئەلى", "text": "مەكتەپكە باردىم. ئۆيدىن چىقتىم.", "translation": "去了学校。从家出来。" },
-      { "speaker": "گۈلى", "text": "چۈشتە نەدە بولدۇڭ؟", "translation": "中午你在哪里？" },
-      { "speaker": "ئەلى", "text": "چۈشتە ئاشخانىدا. تاماق يېدىم.", "translation": "中午在餐厅。吃了饭。" },
-      { "speaker": "گۈلى", "text": "چۈشتىن كېيىنچۇ؟", "translation": "下午呢？" },
-      { "speaker": "ئەلى", "text": "مەيداندا ئوينىدىم. دوستلار بىلەن.", "translation": "在广场玩。和朋友们。" },
-      { "speaker": "گۈلى", "text": "كەچتە نەدە؟", "translation": "晚上在哪里？" },
-      { "speaker": "ئەلى", "text": "كەچتە ئۆيدە. ئۇخلىدىم.", "translation": "晚上在家。睡觉了。" }
+      {
+        "speaker": "گۈلى",
+        "text": "ئەتىگەندە نەگە باردىڭ؟",
+        "translation": "早上你去了哪里？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپكە باردىم. ئۆيدىن چىقتىم.",
+        "translation": "去了学校。从家出来。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "چۈشتە نەدە بولدۇڭ؟",
+        "translation": "中午你在哪里？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشتە ئاشخانىدا. تاماق يېدىم.",
+        "translation": "中午在餐厅。吃了饭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "چۈشتىن كېيىنچۇ؟",
+        "translation": "下午呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەيداندا ئوينىدىم. دوستلار بىلەن.",
+        "translation": "在广场玩。和朋友们。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كەچتە نەدە؟",
+        "translation": "晚上在哪里？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "كەچتە ئۆيدە. ئۇخلىدىم.",
+        "translation": "晚上在家。睡觉了。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئەتىگەن", "translation": "早上", "partOfSpeech": "名词／副词", "example": "ئەتىگەندە." },
-      { "word": "چىقمىقى", "translation": "出／出去", "partOfSpeech": "动词", "example": "ئۆيدىن چىقتىم." },
-      { "word": "ئوينىماق", "translation": "玩／玩耍", "partOfSpeech": "动词", "example": "مەيداندا ئوينىدىم." },
-      { "word": "مەيدان", "translation": "广场／操场", "partOfSpeech": "名词", "example": "مەيداندا." },
-      { "word": "ئۇخلىماق", "translation": "睡觉", "partOfSpeech": "动词", "example": "ئۇخلىدىم." },
-      { "word": "بولماق", "translation": "是／成为", "partOfSpeech": "动词", "example": "نەدە بولدۇڭ？" },
-      { "word": "قايتىش", "translation": "回／返回", "partOfSpeech": "动词", "example": "ئۆيگە قايتتىم." },
-      { "word": "كەچ", "translation": "晚上／傍晚", "partOfSpeech": "名词", "example": "كەچتە." },
-      { "word": "بىر كۈن", "translation": "一天", "partOfSpeech": "名词词组", "example": "بىر كۈنۈم." },
-      { "word": "سىرت", "translation": "外面／外", "partOfSpeech": "名词", "example": "سىرتقا چىقتىم." },
-      { "word": "ئىچى", "translation": "里面／内", "partOfSpeech": "名词", "example": "ئۆينىڭ ئىچىدە." },
-      { "word": "دوستلار", "translation": "朋友们", "partOfSpeech": "名词复数", "example": "دوستلار بىلەن." }
+      {
+        "word": "ئەتىگەن",
+        "translation": "早上",
+        "partOfSpeech": "名词／副词",
+        "example": "ئەتىگەندە.",
+        "exampleTranslation": "早上。"
+      },
+      {
+        "word": "چىقمىقى",
+        "translation": "出／出去",
+        "partOfSpeech": "动词",
+        "example": "ئۆيدىن چىقتىم.",
+        "exampleTranslation": "我从家里出来了。"
+      },
+      {
+        "word": "ئوينىماق",
+        "translation": "玩／玩耍",
+        "partOfSpeech": "动词",
+        "example": "مەيداندا ئوينىدىم.",
+        "exampleTranslation": "我在广场上玩了。"
+      },
+      {
+        "word": "مەيدان",
+        "translation": "广场／操场",
+        "partOfSpeech": "名词",
+        "example": "مەيداندا.",
+        "exampleTranslation": "在广场上。"
+      },
+      {
+        "word": "ئۇخلىماق",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "ئۇخلىدىم.",
+        "exampleTranslation": "我睡觉了。"
+      },
+      {
+        "word": "بولماق",
+        "translation": "是／成为",
+        "partOfSpeech": "动词",
+        "example": "نەدە بولدۇڭ？",
+        "exampleTranslation": "你去哪里了？"
+      },
+      {
+        "word": "قايتىش",
+        "translation": "回／返回",
+        "partOfSpeech": "动词",
+        "example": "ئۆيگە قايتتىم.",
+        "exampleTranslation": "我回家了。"
+      },
+      {
+        "word": "كەچ",
+        "translation": "晚上／傍晚",
+        "partOfSpeech": "名词",
+        "example": "كەچتە.",
+        "exampleTranslation": "晚上。"
+      },
+      {
+        "word": "بىر كۈن",
+        "translation": "一天",
+        "partOfSpeech": "名词词组",
+        "example": "بىر كۈنۈم.",
+        "exampleTranslation": "我的一天。"
+      },
+      {
+        "word": "سىرت",
+        "translation": "外面／外",
+        "partOfSpeech": "名词",
+        "example": "سىرتقا چىقتىم.",
+        "exampleTranslation": "我出去了。"
+      },
+      {
+        "word": "ئىچى",
+        "translation": "里面／内",
+        "partOfSpeech": "名词",
+        "example": "ئۆينىڭ ئىچىدە.",
+        "exampleTranslation": "在房子里面。"
+      },
+      {
+        "word": "دوستلار",
+        "translation": "朋友们",
+        "partOfSpeech": "名词复数",
+        "example": "دوستلار بىلەن.",
+        "exampleTranslation": "和朋友们一起。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"نەگە باردىڭ？\" 是问什么？",
-        "options": ["到哪里去了？", "在哪里？", "从哪里？", "是谁？"],
+        "options": [
+          "到哪里去了？",
+          "在哪里？",
+          "从哪里？",
+          "是谁？"
+        ],
         "answer": 0,
         "explanation": "نەگە = 到哪里（向格疑问）。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "表示\"在学校\"（位格），正确的是？",
-        "options": ["مەكتەپتە", "مەكتەپكە", "مەكتەپتىن", "مەكتەپ"],
+        "options": [
+          "مەكتەپتە",
+          "مەكتەپكە",
+          "مەكتەپتىن",
+          "مەكتەپ"
+        ],
         "answer": 0,
         "explanation": "位格 -تە 表示\"在\"：مەكتەپتە。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۆيدىن مەكتەپكە\" 表示？",
-        "options": ["从家到学校", "从学校到家", "在学校在家", "家的学校"],
+        "options": [
+          "从家到学校",
+          "从学校到家",
+          "在学校在家",
+          "家的学校"
+        ],
         "answer": 0,
         "explanation": "ئۆيدىن（从家，从格）+ مەكتەپكە（到学校，向格）。"
       }

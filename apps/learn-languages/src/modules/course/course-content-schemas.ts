@@ -6,6 +6,7 @@ export const vocabularyItemSchema = z.object({
   translation: z.string(),
   partOfSpeech: z.string().optional(),
   example: z.string().optional(),
+  exampleTranslation: z.string().optional(),
 });
 
 export const dialogueLineSchema = z.object({

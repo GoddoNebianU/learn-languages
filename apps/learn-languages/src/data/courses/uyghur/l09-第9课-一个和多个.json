@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "قاراڭ، بۇ مېنىڭ ئۆيۈم.", "translation": "看，这是我的房间。" },
-      { "speaker": "گۈلى", "text": "نېمە بار؟ كىتاب بارمۇ؟", "translation": "有什么？有书吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، نۇرغۇن كىتابلار بار.", "translation": "有，有很多书。" },
-      { "speaker": "گۈلى", "text": "دەپتەرلەرمۇ بارمۇ؟", "translation": "也有本子吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، تۆت دەپتەر بار. قەلەملەرمۇ بار.", "translation": "有，有四个本子。也有笔。" },
-      { "speaker": "گۈلى", "text": "ئورۇندۇقلار قانچە؟", "translation": "椅子几个？" },
-      { "speaker": "ئەلى", "text": "ئىككى ئورۇندۇق. ئۈستەل بىر.", "translation": "两把椅子。桌子一张。" },
-      { "speaker": "گۈلى", "text": "بەك رەتلىك ئىكەن!", "translation": "真整齐！" }
+      {
+        "speaker": "ئەلى",
+        "text": "قاراڭ، بۇ مېنىڭ ئۆيۈم.",
+        "translation": "看，这是我的房间。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "نېمە بار؟ كىتاب بارمۇ؟",
+        "translation": "有什么？有书吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، نۇرغۇن كىتابلار بار.",
+        "translation": "有，有很多书。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دەپتەرلەرمۇ بارمۇ؟",
+        "translation": "也有本子吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، تۆت دەپتەر بار. قەلەملەرمۇ بار.",
+        "translation": "有，有四个本子。也有笔。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئورۇندۇقلار قانچە؟",
+        "translation": "椅子几个？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئىككى ئورۇندۇق. ئۈستەل بىر.",
+        "translation": "两把椅子。桌子一张。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بەك رەتلىك ئىكەن!",
+        "translation": "真整齐！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئۈستەل", "translation": "桌子", "partOfSpeech": "名词", "example": "بىر ئۈستەل." },
-      { "word": "ئورۇندۇق", "translation": "椅子", "partOfSpeech": "名词", "example": "ئىككى ئورۇندۇق." },
-      { "word": "كىتاب", "translation": "书", "partOfSpeech": "名词", "example": "نۇرغۇن كىتابلار." },
-      { "word": "دەپتەر", "translation": "本子／笔记本", "partOfSpeech": "名词", "example": "تۆت دەپتەر." },
-      { "word": "قەلەم", "translation": "笔", "partOfSpeech": "名词", "example": "ئۈچ قەلەم." },
-      { "word": "نەرسە", "translation": "东西／事物", "partOfSpeech": "名词", "example": "بۇ نەرسىلەر." },
-      { "word": "نۇرغۇن", "translation": "很多／许多", "partOfSpeech": "形容词／数词", "example": "نۇرغۇن كىتابلار." },
-      { "word": "رەتلىك", "translation": "整齐的／有条理的", "partOfSpeech": "形容词", "example": "بەك رەتلىك." },
-      { "word": "قېلىن", "translation": "厚的", "partOfSpeech": "形容词", "example": "دەپتەرلەر قېلىن." },
-      { "word": "ئىنچىكە", "translation": "细的／精细的", "partOfSpeech": "形容词", "example": "قەلەملەر ئىنچىكە." },
-      { "word": "يېڭى", "translation": "新的", "partOfSpeech": "形容词", "example": "كىتابلار يېڭى." },
-      { "word": "كونا", "translation": "旧的", "partOfSpeech": "形容词", "example": "كونا كىتاب." }
+      {
+        "word": "ئۈستەل",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "بىر ئۈستەل.",
+        "exampleTranslation": "一张桌子。"
+      },
+      {
+        "word": "ئورۇندۇق",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "ئىككى ئورۇندۇق.",
+        "exampleTranslation": "两把椅子。"
+      },
+      {
+        "word": "كىتاب",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "نۇرغۇن كىتابلار.",
+        "exampleTranslation": "很多书。"
+      },
+      {
+        "word": "دەپتەر",
+        "translation": "本子／笔记本",
+        "partOfSpeech": "名词",
+        "example": "تۆت دەپتەر.",
+        "exampleTranslation": "四个本子。"
+      },
+      {
+        "word": "قەلەم",
+        "translation": "笔",
+        "partOfSpeech": "名词",
+        "example": "ئۈچ قەلەم.",
+        "exampleTranslation": "三支笔。"
+      },
+      {
+        "word": "نەرسە",
+        "translation": "东西／事物",
+        "partOfSpeech": "名词",
+        "example": "بۇ نەرسىلەر.",
+        "exampleTranslation": "这些东西。"
+      },
+      {
+        "word": "نۇرغۇن",
+        "translation": "很多／许多",
+        "partOfSpeech": "形容词／数词",
+        "example": "نۇرغۇن كىتابلار.",
+        "exampleTranslation": "很多书。"
+      },
+      {
+        "word": "رەتلىك",
+        "translation": "整齐的／有条理的",
+        "partOfSpeech": "形容词",
+        "example": "بەك رەتلىك.",
+        "exampleTranslation": "非常整齐。"
+      },
+      {
+        "word": "قېلىن",
+        "translation": "厚的",
+        "partOfSpeech": "形容词",
+        "example": "دەپتەرلەر قېلىن.",
+        "exampleTranslation": "本子很厚。"
+      },
+      {
+        "word": "ئىنچىكە",
+        "translation": "细的／精细的",
+        "partOfSpeech": "形容词",
+        "example": "قەلەملەر ئىنچىكە.",
+        "exampleTranslation": "笔很细。"
+      },
+      {
+        "word": "يېڭى",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "كىتابلار يېڭى.",
+        "exampleTranslation": "书是新的。"
+      },
+      {
+        "word": "كونا",
+        "translation": "旧的",
+        "partOfSpeech": "形容词",
+        "example": "كونا كىتاب.",
+        "exampleTranslation": "旧书。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بالا\" 的复数形式是？",
-        "options": ["بالىلار", "بالىلەر", "بالىم", "بالىسى"],
+        "options": [
+          "بالىلار",
+          "بالىلەر",
+          "بالىم",
+          "بالىسى"
+        ],
         "answer": 0,
         "explanation": "بالا 含后元音 a，复数用 -لار：بالىلار。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "下列哪个词的复数用 -لەر？",
-        "options": ["گۈل", "بالا", "ئوقۇغۇچى", "قىز"],
+        "options": [
+          "گۈل",
+          "بالا",
+          "ئوقۇغۇچى",
+          "قىز"
+        ],
         "answer": 0,
         "explanation": "گۈل 含前元音 ü，复数用 -لەر：گۈللەر。其余含后元音用 -لار。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "含哪个元音的词，复数后缀用 -لار？",
-        "options": ["a（后元音）", "ü（前元音）", "ö（前元音）", "ä（前元音）"],
+        "options": [
+          "a（后元音）",
+          "ü（前元音）",
+          "ö（前元音）",
+          "ä（前元音）"
+        ],
         "answer": 0,
         "explanation": "后元音 a/o/u/ı 对应 -لار，前元音 ä/ö/ü/i 对应 -لەر。"
       }

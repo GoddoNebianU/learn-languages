@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "كەلگەن ئادەم كىم؟", "translation": "来的人是谁？" },
-      { "speaker": "ئەلى", "text": "ئۇ مېنىڭ تونۇيدىغان ئۇستازىم.", "translation": "他是我认识的老师。" },
-      { "speaker": "گۈلى", "text": "ئۇ ساڭا نېمە ئۆگەتتى؟", "translation": "他教你什么？" },
-      { "speaker": "ئەلى", "text": "ئۇ ماڭا ئۆگەتكەن بىلىملەرنى ئۇنتۇمىدىم.", "translation": "他教我的知识我没忘。" },
-      { "speaker": "گۈلى", "text": "ئۇ سۆزلىگەن گەپلەر قانداق؟", "translation": "他说的话怎么样？" },
-      { "speaker": "ئەلى", "text": "ئۇ سۆزلىگەن گەپلەر بەك ئورۇنلۇق.", "translation": "他说的话很有道理。" },
-      { "speaker": "گۈلى", "text": "سەن ئوقۇغان كىتابلار قىزىقارلىقمۇ؟", "translation": "你读的书有趣吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەن ئوقۇغان كىتابلار بەك قىزىقارلىق.", "translation": "是的，我读的书很有趣。" }
+      {
+        "speaker": "گۈلى",
+        "text": "كەلگەن ئادەم كىم؟",
+        "translation": "来的人是谁？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ مېنىڭ تونۇيدىغان ئۇستازىم.",
+        "translation": "他是我认识的老师。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ ساڭا نېمە ئۆگەتتى؟",
+        "translation": "他教你什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ ماڭا ئۆگەتكەن بىلىملەرنى ئۇنتۇمىدىم.",
+        "translation": "他教我的知识我没忘。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ سۆزلىگەن گەپلەر قانداق؟",
+        "translation": "他说的话怎么样？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ سۆزلىگەن گەپلەر بەك ئورۇنلۇق.",
+        "translation": "他说的话很有道理。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەن ئوقۇغان كىتابلار قىزىقارلىقمۇ؟",
+        "translation": "你读的书有趣吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەن ئوقۇغان كىتابلار بەك قىزىقارلىق.",
+        "translation": "是的，我读的书很有趣。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تونۇماق", "translation": "认识／结识", "partOfSpeech": "动词", "example": "مەن تونۇيمەن." },
-      { "word": "ئۇستاز", "translation": "大师／导师", "partOfSpeech": "名词", "example": "مېنىڭ ئۇستازىم." },
-      { "word": "بىلىم", "translation": "知识", "partOfSpeech": "名词", "example": "ئۆگەتكەن بىلىملەر." },
-      { "word": "ئۇنتۇماق", "translation": "忘记", "partOfSpeech": "动词", "example": "ئۇنتۇمىدىم." },
-      { "word": "ئورۇنلۇق", "translation": "有道理的／恰当的", "partOfSpeech": "形容词", "example": "بەك ئورۇنلۇق." },
-      { "word": "ھېكايە", "translation": "故事", "partOfSpeech": "名词", "example": "يېزىلغان ھېكايىلەر." },
-      { "word": "ئېسىم", "translation": "记忆／印象", "partOfSpeech": "名词", "example": "ئېسىمدە." },
-      { "word": "ناخشا", "translation": "歌曲", "partOfSpeech": "名词", "example": "ئاڭلىغان ناخشىلار." },
-      { "word": "گەپ", "translation": "话／言语", "partOfSpeech": "名词", "example": "سۆزلىگەن گەپلەر." },
-      { "word": "كىچىك", "translation": "小的", "partOfSpeech": "形容词", "example": "كىچىك ۋاقتىمدا." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "ئاڭلىغان ناخشىلار." },
-      { "word": "ياد", "translation": "记忆", "partOfSpeech": "名词", "example": "يادىمدا." }
+      {
+        "word": "تونۇماق",
+        "translation": "认识／结识",
+        "partOfSpeech": "动词",
+        "example": "مەن تونۇيمەن.",
+        "exampleTranslation": "我认识。"
+      },
+      {
+        "word": "ئۇستاز",
+        "translation": "大师／导师",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئۇستازىم.",
+        "exampleTranslation": "我的老师。"
+      },
+      {
+        "word": "بىلىم",
+        "translation": "知识",
+        "partOfSpeech": "名词",
+        "example": "ئۆگەتكەن بىلىملەر.",
+        "exampleTranslation": "学到的知识。"
+      },
+      {
+        "word": "ئۇنتۇماق",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "ئۇنتۇمىدىم.",
+        "exampleTranslation": "我没忘记。"
+      },
+      {
+        "word": "ئورۇنلۇق",
+        "translation": "有道理的／恰当的",
+        "partOfSpeech": "形容词",
+        "example": "بەك ئورۇنلۇق.",
+        "exampleTranslation": "非常恰当。"
+      },
+      {
+        "word": "ھېكايە",
+        "translation": "故事",
+        "partOfSpeech": "名词",
+        "example": "يېزىلغان ھېكايىلەر.",
+        "exampleTranslation": "写的故事。"
+      },
+      {
+        "word": "ئېسىم",
+        "translation": "记忆／印象",
+        "partOfSpeech": "名词",
+        "example": "ئېسىمدە.",
+        "exampleTranslation": "我记得。"
+      },
+      {
+        "word": "ناخشا",
+        "translation": "歌曲",
+        "partOfSpeech": "名词",
+        "example": "ئاڭلىغان ناخشىلار.",
+        "exampleTranslation": "听过的歌曲。"
+      },
+      {
+        "word": "گەپ",
+        "translation": "话／言语",
+        "partOfSpeech": "名词",
+        "example": "سۆزلىگەن گەپلەر.",
+        "exampleTranslation": "说的话。"
+      },
+      {
+        "word": "كىچىك",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "كىچىك ۋاقتىمدا.",
+        "exampleTranslation": "小时候。"
+      },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئاڭلىغان ناخشىلار.",
+        "exampleTranslation": "听过的歌曲。"
+      },
+      {
+        "word": "ياد",
+        "translation": "记忆",
+        "partOfSpeech": "名词",
+        "example": "يادىمدا.",
+        "exampleTranslation": "在我记忆中。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن تونۇيدىغان ئادەم\" 是什么意思？",
-        "options": ["我认识的人", "认识我的人", "我不认识的人", "认识的人（泛指）"],
+        "options": [
+          "我认识的人",
+          "认识我的人",
+          "我不认识的人",
+          "认识的人（泛指）"
+        ],
         "answer": 0,
         "explanation": "تونۇيدىغان 是定语从句\"认识的\"，修饰 ئادەم。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"كەلگەن ئادەم\" 中 -گەن 的作用？",
-        "options": ["作定语（来了的人）", "作主语", "作宾语", "作状语"],
+        "options": [
+          "作定语（来了的人）",
+          "作主语",
+          "作宾语",
+          "作状语"
+        ],
         "answer": 0,
         "explanation": "-گەن 形式作定语修饰名词。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئېسىمدە\" 是什么意思？",
-        "options": ["我记得", "我忘记", "我知道", "我想"],
+        "options": [
+          "我记得",
+          "我忘记",
+          "我知道",
+          "我想"
+        ],
         "answer": 0,
         "explanation": "ئېسىمدە = 我记得（ئېسىم + 位格 -دە）。"
       }

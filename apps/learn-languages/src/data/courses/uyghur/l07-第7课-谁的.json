@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "بۇ كىمنىڭ سۈرىتى؟", "translation": "这是谁的照片？" },
-      { "speaker": "گۈلى", "text": "بۇ مېنىڭ سۈرىتىم.", "translation": "这是我的照片。" },
-      { "speaker": "ئەلى", "text": "بۇ كىم؟ ئۇمۇ سىزنىڭ تونۇشىڭىزمۇ؟", "translation": "这是谁？他也是你的熟人吗？" },
-      { "speaker": "گۈلى", "text": "ياق، ئۇ مېنىڭ ئاپام. ئۇ ئوقۇتقۇچى.", "translation": "不，那是我妈妈。她是老师。" },
-      { "speaker": "ئەلى", "text": "دادىڭىز نېمە ئىش قىلىدۇ؟", "translation": "你爸爸做什么工作？" },
-      { "speaker": "گۈلى", "text": "دادام سودىگەر. ئۇنىڭ دۇكىنى بار.", "translation": "我爸爸是商人。他有店铺。" },
-      { "speaker": "ئەلى", "text": "ئىنىڭىز ياكى سىڭلىڭىز بارمۇ؟", "translation": "你有弟弟或妹妹吗？" },
-      { "speaker": "گۈلى", "text": "ئىككى ئىنىم بار، سىڭلىم يوق.", "translation": "我有两个弟弟，没有妹妹。" }
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ كىمنىڭ سۈرىتى؟",
+        "translation": "这是谁的照片？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ مېنىڭ سۈرىتىم.",
+        "translation": "这是我的照片。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ كىم؟ ئۇمۇ سىزنىڭ تونۇشىڭىزمۇ؟",
+        "translation": "这是谁？他也是你的熟人吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ياق، ئۇ مېنىڭ ئاپام. ئۇ ئوقۇتقۇچى.",
+        "translation": "不，那是我妈妈。她是老师。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دادىڭىز نېمە ئىش قىلىدۇ؟",
+        "translation": "你爸爸做什么工作？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام سودىگەر. ئۇنىڭ دۇكىنى بار.",
+        "translation": "我爸爸是商人。他有店铺。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئىنىڭىز ياكى سىڭلىڭىز بارمۇ؟",
+        "translation": "你有弟弟或妹妹吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئىككى ئىنىم بار، سىڭلىم يوق.",
+        "translation": "我有两个弟弟，没有妹妹。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "كىم", "translation": "谁", "partOfSpeech": "代词", "example": "بۇ كىمنىڭ？" },
-      { "word": "كىمنىڭ", "translation": "谁的", "partOfSpeech": "代词＋属格", "example": "بۇ كىمنىڭ سۈرىتى？" },
-      { "word": "ئاپا", "translation": "妈妈（亲昵）", "partOfSpeech": "名词", "example": "ئۇ مېنىڭ ئاپام." },
-      { "word": "ئىنى", "translation": "弟弟（男对）", "partOfSpeech": "名词", "example": "ئىككى ئىنىم بار." },
-      { "word": "ساۋاقداش", "translation": "同学", "partOfSpeech": "名词", "example": "ساۋاقداشلىرىم." },
-      { "word": "سودىگەر", "translation": "商人", "partOfSpeech": "名词", "example": "دادام سودىگەر." },
-      { "word": "دۇكان", "translation": "店铺／商店", "partOfSpeech": "名词", "example": "ئۇنىڭ دۇكىنى بار." },
-      { "word": "ياكى", "translation": "或／或者", "partOfSpeech": "连词", "example": "ئىنىڭىز ياكى سىڭلىڭىز？" },
-      { "word": "توغرىسىدا", "translation": "关于", "partOfSpeech": "后置词", "example": "ئائىلە توغرىسىدا." },
-      { "word": "سۆزلەشمەك", "translation": "谈论／交谈", "partOfSpeech": "动词", "example": "بىز سۆزلەشتۇق." },
-      { "word": "پەقەت", "translation": "只／仅", "partOfSpeech": "副词", "example": "پەقەت بىرلا." },
-      { "word": "ئىككى", "translation": "二／两个", "partOfSpeech": "数词", "example": "ئىككى ئىنىم." }
+      {
+        "word": "كىم",
+        "translation": "谁",
+        "partOfSpeech": "代词",
+        "example": "بۇ كىمنىڭ？",
+        "exampleTranslation": "这是谁的？"
+      },
+      {
+        "word": "كىمنىڭ",
+        "translation": "谁的",
+        "partOfSpeech": "代词＋属格",
+        "example": "بۇ كىمنىڭ سۈرىتى？",
+        "exampleTranslation": "这是谁的照片？"
+      },
+      {
+        "word": "ئاپا",
+        "translation": "妈妈（亲昵）",
+        "partOfSpeech": "名词",
+        "example": "ئۇ مېنىڭ ئاپام.",
+        "exampleTranslation": "那是我妈妈。"
+      },
+      {
+        "word": "ئىنى",
+        "translation": "弟弟（男对）",
+        "partOfSpeech": "名词",
+        "example": "ئىككى ئىنىم بار.",
+        "exampleTranslation": "我有两个弟弟。"
+      },
+      {
+        "word": "ساۋاقداش",
+        "translation": "同学",
+        "partOfSpeech": "名词",
+        "example": "ساۋاقداشلىرىم.",
+        "exampleTranslation": "我的同学们。"
+      },
+      {
+        "word": "سودىگەر",
+        "translation": "商人",
+        "partOfSpeech": "名词",
+        "example": "دادام سودىگەر.",
+        "exampleTranslation": "我爸爸是商人。"
+      },
+      {
+        "word": "دۇكان",
+        "translation": "店铺／商店",
+        "partOfSpeech": "名词",
+        "example": "ئۇنىڭ دۇكىنى بار.",
+        "exampleTranslation": "他有商店。"
+      },
+      {
+        "word": "ياكى",
+        "translation": "或／或者",
+        "partOfSpeech": "连词",
+        "example": "ئىنىڭىز ياكى سىڭلىڭىز？",
+        "exampleTranslation": "你的弟弟还是妹妹？"
+      },
+      {
+        "word": "توغرىسىدا",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "ئائىلە توغرىسىدا.",
+        "exampleTranslation": "关于家庭。"
+      },
+      {
+        "word": "سۆزلەشمەك",
+        "translation": "谈论／交谈",
+        "partOfSpeech": "动词",
+        "example": "بىز سۆزلەشتۇق.",
+        "exampleTranslation": "我们聊了天。"
+      },
+      {
+        "word": "پەقەت",
+        "translation": "只／仅",
+        "partOfSpeech": "副词",
+        "example": "پەقەت بىرلا.",
+        "exampleTranslation": "只有一个。"
+      },
+      {
+        "word": "ئىككى",
+        "translation": "二／两个",
+        "partOfSpeech": "数词",
+        "example": "ئىككى ئىنىم.",
+        "exampleTranslation": "我的两个弟弟。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مېنىڭ دادام\" 中的 \"نىڭ\" 是？",
-        "options": ["属格（的）", "领属后缀", "疑问词", "连词"],
+        "options": [
+          "属格（的）",
+          "领属后缀",
+          "疑问词",
+          "连词"
+        ],
         "answer": 0,
         "explanation": "نىڭ 是属格后缀，表示\"的\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۇنىڭ ئاپىسى\" 中表示\"她的\"领属后缀是？",
-        "options": ["-سى", "-م", "-ڭ", "-مىز"],
+        "options": [
+          "-سى",
+          "-م",
+          "-ڭ",
+          "-مىز"
+        ],
         "answer": 0,
         "explanation": "-سى 是第三人称领属后缀，不分单复数。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مېنىڭ سىڭلىم ___\"（我没有妹妹），横线处填？",
-        "options": ["يوق", "بار", "مۇ", "ئەمەس"],
+        "options": [
+          "يوق",
+          "بار",
+          "مۇ",
+          "ئەمەس"
+        ],
         "answer": 0,
         "explanation": "يوق 表示\"没有\"，用于领属句的否定。"
       }

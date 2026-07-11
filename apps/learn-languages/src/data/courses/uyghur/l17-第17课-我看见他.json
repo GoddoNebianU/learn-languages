@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "بۈگۈن كىمنى كۆردۈڭ؟", "translation": "今天你看见了谁？" },
-      { "speaker": "گۈلى", "text": "مەن ئەخمەتنى كۆردۈم. سەنچۇ؟", "translation": "我看见了艾合麦提。你呢？" },
-      { "speaker": "ئەلى", "text": "مەن سېنى كۆردۈم. يولدا.", "translation": "我看见了你。在路上。" },
-      { "speaker": "گۈلى", "text": "راستمۇ؟ مېنى چاقىردىڭمۇ؟", "translation": "真的吗？你叫了我吗？" },
-      { "speaker": "ئەلى", "text": "ياق، چاقىرمىدىم. لېكىن ساڭا قارىدىم.", "translation": "没有，没叫。但是我看了你。" },
-      { "speaker": "گۈلى", "text": "مېنى كۆرۈپ خۇشال بولدۇڭمۇ؟", "translation": "看见我你高兴吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بەك خۇشال بولدۇم.", "translation": "是的，很高兴。" },
-      { "speaker": "گۈلى", "text": "مېنى ئىزدىگىن، بىللە ئوينايلى.", "translation": "找我，我们一起玩。" }
+      {
+        "speaker": "ئەلى",
+        "text": "بۈگۈن كىمنى كۆردۈڭ؟",
+        "translation": "今天你看见了谁？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئەخمەتنى كۆردۈم. سەنچۇ؟",
+        "translation": "我看见了艾合麦提。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن سېنى كۆردۈم. يولدا.",
+        "translation": "我看见了你。在路上。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "راستمۇ؟ مېنى چاقىردىڭمۇ؟",
+        "translation": "真的吗？你叫了我吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ياق، چاقىرمىدىم. لېكىن ساڭا قارىدىم.",
+        "translation": "没有，没叫。但是我看了你。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مېنى كۆرۈپ خۇشال بولدۇڭمۇ؟",
+        "translation": "看见我你高兴吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بەك خۇشال بولدۇم.",
+        "translation": "是的，很高兴。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مېنى ئىزدىگىن، بىللە ئوينايلى.",
+        "translation": "找我，我们一起玩。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "كۆرمەك", "translation": "看见／看", "partOfSpeech": "动词", "example": "مەن سېنى كۆردۈم." },
-      { "word": "چاقىرماق", "translation": "叫／呼唤", "partOfSpeech": "动词", "example": "ئوقۇتقۇچى مېنى چاقىردى." },
-      { "word": "ئىزدىمەك", "translation": "寻找／找", "partOfSpeech": "动词", "example": "سېنى ئىزدىدىم." },
-      { "word": "قارىماق", "translation": "看／朝向", "partOfSpeech": "动词", "example": "ماڭا قارا." },
-      { "word": "كۈلمەك", "translation": "笑", "partOfSpeech": "动词", "example": "ماڭا قاراپ كۈلدى." },
-      { "word": "يازماق", "translation": "写", "partOfSpeech": "动词", "example": "دەپتەرنى يازدىم." },
-      { "word": "ئوقۇماق", "translation": "读／学习", "partOfSpeech": "动词", "example": "كىتابنى ئوقۇدۇم." },
-      { "word": "يول", "translation": "路", "partOfSpeech": "名词", "example": "يولدا ماڭدىم." },
-      { "word": "راست", "translation": "真的", "partOfSpeech": "形容词", "example": "راستمۇ？" },
-      { "word": "يېنى", "translation": "旁边／身边", "partOfSpeech": "名词", "example": "ئوقۇتقۇچىنىڭ يېنىغا." },
-      { "word": "بېرىش", "translation": "去／前往", "partOfSpeech": "动词", "example": "مەكتەپكە باردىم." },
-      { "word": "لېكىن", "translation": "但是／然而", "partOfSpeech": "连词", "example": "لېكىن مەن يوق." }
+      {
+        "word": "كۆرمەك",
+        "translation": "看见／看",
+        "partOfSpeech": "动词",
+        "example": "مەن سېنى كۆردۈم.",
+        "exampleTranslation": "我看见了你。"
+      },
+      {
+        "word": "چاقىرماق",
+        "translation": "叫／呼唤",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇتقۇچى مېنى چاقىردى.",
+        "exampleTranslation": "老师叫了我。"
+      },
+      {
+        "word": "ئىزدىمەك",
+        "translation": "寻找／找",
+        "partOfSpeech": "动词",
+        "example": "سېنى ئىزدىدىم.",
+        "exampleTranslation": "我找了你。"
+      },
+      {
+        "word": "قارىماق",
+        "translation": "看／朝向",
+        "partOfSpeech": "动词",
+        "example": "ماڭا قارا.",
+        "exampleTranslation": "看着我。"
+      },
+      {
+        "word": "كۈلمەك",
+        "translation": "笑",
+        "partOfSpeech": "动词",
+        "example": "ماڭا قاراپ كۈلدى.",
+        "exampleTranslation": "看着我笑了。"
+      },
+      {
+        "word": "يازماق",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "دەپتەرنى يازدىم.",
+        "exampleTranslation": "我写了作业本。"
+      },
+      {
+        "word": "ئوقۇماق",
+        "translation": "读／学习",
+        "partOfSpeech": "动词",
+        "example": "كىتابنى ئوقۇدۇم.",
+        "exampleTranslation": "我读了书。"
+      },
+      {
+        "word": "يول",
+        "translation": "路",
+        "partOfSpeech": "名词",
+        "example": "يولدا ماڭدىم.",
+        "exampleTranslation": "我在路上走了。"
+      },
+      {
+        "word": "راست",
+        "translation": "真的",
+        "partOfSpeech": "形容词",
+        "example": "راستمۇ？",
+        "exampleTranslation": "真的吗？"
+      },
+      {
+        "word": "يېنى",
+        "translation": "旁边／身边",
+        "partOfSpeech": "名词",
+        "example": "ئوقۇتقۇچىنىڭ يېنىغا.",
+        "exampleTranslation": "到老师旁边。"
+      },
+      {
+        "word": "بېرىش",
+        "translation": "去／前往",
+        "partOfSpeech": "动词",
+        "example": "مەكتەپكە باردىم.",
+        "exampleTranslation": "我去了学校。"
+      },
+      {
+        "word": "لېكىن",
+        "translation": "但是／然而",
+        "partOfSpeech": "连词",
+        "example": "لېكىن مەن يوق.",
+        "exampleTranslation": "但是我不在。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"كىتاب\" 的宾格形式是？",
-        "options": ["كىتابنى", "كىتابقا", "كىتابدا", "كىتابنىڭ"],
+        "options": [
+          "كىتابنى",
+          "كىتابقا",
+          "كىتابدا",
+          "كىتابنىڭ"
+        ],
         "answer": 0,
         "explanation": "宾格后缀是 -نى：كىتابنى。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن سېنى كۆردۈم\" 的语序是？",
-        "options": ["主-宾-动", "主-动-宾", "宾-主-动", "动-主-宾"],
+        "options": [
+          "主-宾-动",
+          "主-动-宾",
+          "宾-主-动",
+          "动-主-宾"
+        ],
         "answer": 0,
         "explanation": "维吾尔语是 SOV 语序：مەن（主）سېنى（宾）كۆردۈم（动）。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "泛指宾语（如\"我读了书\"）的宾格？",
-        "options": ["可省略", "必须加", "不能加", "必须重复"],
+        "options": [
+          "可省略",
+          "必须加",
+          "不能加",
+          "必须重复"
+        ],
         "answer": 0,
         "explanation": "泛指宾语可省略宾格：مەن كىتاب ئوقۇدۇم。"
       }

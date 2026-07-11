@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ئەخمەت تۈنۈگۈن نېمە دېدى؟", "translation": "艾合麦特昨天说什么？" },
-      { "speaker": "گۈلى", "text": "ئۇ «مەن ئەتە كېلىمەن» دېدى.", "translation": "他说「我明天来」。" },
-      { "speaker": "ئەلى", "text": "لېكىن ئۇ كەلمىدى.", "translation": "但他没来。" },
-      { "speaker": "گۈلى", "text": "ئۇ ساڭا نېمە دېدى؟", "translation": "他对你说什么？" },
-      { "speaker": "ئەلى", "text": "ئۇ «مەن ئاغرىپ قالدىم» دېدى.", "translation": "他说「我病了」。" },
-      { "speaker": "گۈلى", "text": "سەن ئۇنىڭغا ئىشەندىڭمۇ؟", "translation": "你相信他吗？" },
-      { "speaker": "ئەلى", "text": "ئىشەندىم، لېكىن...", "translation": "信了，但是……" },
-      { "speaker": "گۈلى", "text": "ئۇ يالغان ئېيتتى.", "translation": "他撒谎了。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ئەخمەت تۈنۈگۈن نېمە دېدى؟",
+        "translation": "艾合麦特昨天说什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ «مەن ئەتە كېلىمەن» دېدى.",
+        "translation": "他说「我明天来」。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "لېكىن ئۇ كەلمىدى.",
+        "translation": "但他没来。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ ساڭا نېمە دېدى؟",
+        "translation": "他对你说什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ «مەن ئاغرىپ قالدىم» دېدى.",
+        "translation": "他说「我病了」。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەن ئۇنىڭغا ئىشەندىڭمۇ؟",
+        "translation": "你相信他吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئىشەندىم، لېكىن...",
+        "translation": "信了，但是……"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ يالغان ئېيتتى.",
+        "translation": "他撒谎了。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "دېمەك", "translation": "说／讲", "partOfSpeech": "动词", "example": "ئۇ ماڭا دېدى." },
-      { "word": "ئىشەنمەك", "translation": "相信", "partOfSpeech": "动词", "example": "ئۇنىڭغا ئىشەندىم." },
-      { "word": "يالغان", "translation": "谎言／假", "partOfSpeech": "名词／形容词", "example": "يالغان ئېيتتى." },
-      { "word": "ئېيتماق", "translation": "说／讲述", "partOfSpeech": "动词", "example": "يالغان ئېيتتى." },
-      { "word": "ئويلەشمەك", "translation": "想／思考", "partOfSpeech": "动词", "example": "مەن ئويلەپ قالدىم." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "مەن سورىدىم." },
-      { "word": "نېمىشقا", "translation": "为什么", "partOfSpeech": "疑问词", "example": "نېمىشقا كەلمىدىڭ？" },
-      { "word": "راست", "translation": "真的", "partOfSpeech": "形容词", "example": "راستمۇ？" },
-      { "word": "يالغانچى", "translation": "骗子／爱说谎的", "partOfSpeech": "名词", "example": "ئۇ يالغانچى." },
-      { "word": "كېلىش", "translation": "来（动名词）", "partOfSpeech": "动词", "example": "ئۇ كەلمىدى." },
-      { "word": "شۇنداقمۇ", "translation": "是那样吗", "partOfSpeech": "语气词", "example": "راست شۇنداقمۇ？" },
-      { "word": "ئەتە", "translation": "明天", "partOfSpeech": "副词", "example": "ئەتە كېلىمەن." }
+      {
+        "word": "دېمەك",
+        "translation": "说／讲",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ماڭا دېدى.",
+        "exampleTranslation": "他跟我说了。"
+      },
+      {
+        "word": "ئىشەنمەك",
+        "translation": "相信",
+        "partOfSpeech": "动词",
+        "example": "ئۇنىڭغا ئىشەندىم.",
+        "exampleTranslation": "我相信了他。"
+      },
+      {
+        "word": "يالغان",
+        "translation": "谎言／假",
+        "partOfSpeech": "名词／形容词",
+        "example": "يالغان ئېيتتى.",
+        "exampleTranslation": "他说谎了。"
+      },
+      {
+        "word": "ئېيتماق",
+        "translation": "说／讲述",
+        "partOfSpeech": "动词",
+        "example": "يالغان ئېيتتى.",
+        "exampleTranslation": "他说谎了。"
+      },
+      {
+        "word": "ئويلەشمەك",
+        "translation": "想／思考",
+        "partOfSpeech": "动词",
+        "example": "مەن ئويلەپ قالدىم.",
+        "exampleTranslation": "我思考了一下。"
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "مەن سورىدىم.",
+        "exampleTranslation": "我问了。"
+      },
+      {
+        "word": "نېمىشقا",
+        "translation": "为什么",
+        "partOfSpeech": "疑问词",
+        "example": "نېمىشقا كەلمىدىڭ？",
+        "exampleTranslation": "你为什么没来？"
+      },
+      {
+        "word": "راست",
+        "translation": "真的",
+        "partOfSpeech": "形容词",
+        "example": "راستمۇ？",
+        "exampleTranslation": "真的吗？"
+      },
+      {
+        "word": "يالغانچى",
+        "translation": "骗子／爱说谎的",
+        "partOfSpeech": "名词",
+        "example": "ئۇ يالغانچى.",
+        "exampleTranslation": "他是个骗子。"
+      },
+      {
+        "word": "كېلىش",
+        "translation": "来（动名词）",
+        "partOfSpeech": "动词",
+        "example": "ئۇ كەلمىدى.",
+        "exampleTranslation": "他没来。"
+      },
+      {
+        "word": "شۇنداقمۇ",
+        "translation": "是那样吗",
+        "partOfSpeech": "语气词",
+        "example": "راست شۇنداقمۇ？",
+        "exampleTranslation": "真的是这样吗？"
+      },
+      {
+        "word": "ئەتە",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "ئەتە كېلىمەن.",
+        "exampleTranslation": "我明天来。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۇ «مەن كېلىمەن» دېدى\" 中 «» 内是？",
-        "options": ["直接引语", "间接引语", "疑问句", "否定句"],
+        "options": [
+          "直接引语",
+          "间接引语",
+          "疑问句",
+          "否定句"
+        ],
         "answer": 0,
         "explanation": "«...» 引号内是直接引语。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"你为什么没来\"，应说？",
-        "options": ["نېمىشقا كەلمىدىڭ؟", "نېمە بولدۇڭ؟", "قاچان كېلىسەن؟", "نەدە سەن؟"],
+        "options": [
+          "نېمىشقا كەلمىدىڭ؟",
+          "نېمە بولدۇڭ؟",
+          "قاچان كېلىسەن؟",
+          "نەدە سەن؟"
+        ],
         "answer": 0,
         "explanation": "نېمىشقا = 为什么。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"باردىم\" 和 \"باراتتىم\" 的区别？",
-        "options": ["باردىم表具体过去，باراتتىم表过去常去", "两者相同", "باردىم表将来", "باراتتىم表现在"],
+        "options": [
+          "باردىم表具体过去，باراتتىم表过去常去",
+          "两者相同",
+          "باردىم表将来",
+          "باراتتىم表现在"
+        ],
         "answer": 0,
         "explanation": "-دى 表具体过去动作，-اتتى 表过去经常。"
       }

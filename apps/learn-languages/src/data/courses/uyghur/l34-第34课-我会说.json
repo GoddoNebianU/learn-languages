@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "سەن ئۇيغۇرچە سۆزلەمسەن؟", "translation": "你说维吾尔语吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەن سۆزلەيمەن، لېكىن ياخشى سۆزلىيەلمەيمەن.", "translation": "是的，我说，但说不好。" },
-      { "speaker": "گۈلى", "text": "ئوقۇيالامسەن؟ يازالامسەن؟", "translation": "你能读吗？能写吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئوقۇيالايمەن، يازالايمەن.", "translation": "是的，能读，能写。" },
-      { "speaker": "گۈلى", "text": "ئەخمەتچۇ؟ ئۇ سۆزلەمدۇ؟", "translation": "艾合麦特呢？他说吗？" },
-      { "speaker": "ئەلى", "text": "ئۇ بەك ياخشى سۆزلەيدۇ. تېز سۆزلەيدۇ.", "translation": "他说得很好。说得快。" },
-      { "speaker": "گۈلى", "text": "سەنمۇ شۇنداق سۆزلىيەلەمسەن؟", "translation": "你也能那样说吗？" },
-      { "speaker": "ئەلى", "text": "ياق، مەن تېخى تېز سۆزلىيەلمەيمەن.", "translation": "不，我还不能说得快。" }
+      {
+        "speaker": "گۈلى",
+        "text": "سەن ئۇيغۇرچە سۆزلەمسەن؟",
+        "translation": "你说维吾尔语吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەن سۆزلەيمەن، لېكىن ياخشى سۆزلىيەلمەيمەن.",
+        "translation": "是的，我说，但说不好。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئوقۇيالامسەن؟ يازالامسەن؟",
+        "translation": "你能读吗？能写吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئوقۇيالايمەن، يازالايمەن.",
+        "translation": "是的，能读，能写。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەخمەتچۇ؟ ئۇ سۆزلەمدۇ؟",
+        "translation": "艾合麦特呢？他说吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ بەك ياخشى سۆزلەيدۇ. تېز سۆزلەيدۇ.",
+        "translation": "他说得很好。说得快。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەنمۇ شۇنداق سۆزلىيەلەمسەن؟",
+        "translation": "你也能那样说吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ياق، مەن تېخى تېز سۆزلىيەلمەيمەن.",
+        "translation": "不，我还不能说得快。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "سۆزلىمەك", "translation": "说／讲", "partOfSpeech": "动词", "example": "مەن سۆزلەيمەن." },
-      { "word": "بىلمەك", "translation": "知道／懂", "partOfSpeech": "动词", "example": "مەن بىلىمەن." },
-      { "word": "ئوقۇيالايمەن", "translation": "我能读", "partOfSpeech": "动词＋能力态", "example": "ئوقۇيالايمەن." },
-      { "word": "يازالايمەن", "translation": "我能写", "partOfSpeech": "动词＋能力态", "example": "يازالايمەن." },
-      { "word": "سۆزلىيەلەيمەن", "translation": "我能说", "partOfSpeech": "动词＋能力态", "example": "سۆزلىيەلەيمەن." },
-      { "word": "تېز", "translation": "快／迅速", "partOfSpeech": "形容词", "example": "تېز سۆزلەيدۇ." },
-      { "word": "ئۇيغۇرچە", "translation": "维吾尔语", "partOfSpeech": "名词", "example": "ئۇيغۇرچە سۆزلەيمەن." },
-      { "word": "خەنزۇچە", "translation": "汉语", "partOfSpeech": "名词", "example": "خەنزۇچە بىلىمەن." },
-      { "word": "ئىنگلىزچە", "translation": "英语", "partOfSpeech": "名词", "example": "ئىنگلىزچە سۆزلەيمەن." },
-      { "word": "ياخشى", "translation": "好", "partOfSpeech": "形容词／副词", "example": "ياخشى سۆزلەيمەن." },
-      { "word": "تېخى", "translation": "还（未）", "partOfSpeech": "副词", "example": "تېخى سۆزلىيەلمەيمەن." },
-      { "word": "شۇنداق", "translation": "那样／如此", "partOfSpeech": "副词", "example": "شۇنداق سۆزلەيدۇ." }
+      {
+        "word": "سۆزلىمەك",
+        "translation": "说／讲",
+        "partOfSpeech": "动词",
+        "example": "مەن سۆزلەيمەن.",
+        "exampleTranslation": "我说。"
+      },
+      {
+        "word": "بىلمەك",
+        "translation": "知道／懂",
+        "partOfSpeech": "动词",
+        "example": "مەن بىلىمەن.",
+        "exampleTranslation": "我知道。"
+      },
+      {
+        "word": "ئوقۇيالايمەن",
+        "translation": "我能读",
+        "partOfSpeech": "动词＋能力态",
+        "example": "ئوقۇيالايمەن.",
+        "exampleTranslation": "我能读。"
+      },
+      {
+        "word": "يازالايمەن",
+        "translation": "我能写",
+        "partOfSpeech": "动词＋能力态",
+        "example": "يازالايمەن.",
+        "exampleTranslation": "我能写。"
+      },
+      {
+        "word": "سۆزلىيەلەيمەن",
+        "translation": "我能说",
+        "partOfSpeech": "动词＋能力态",
+        "example": "سۆزلىيەلەيمەن.",
+        "exampleTranslation": "我能说。"
+      },
+      {
+        "word": "تېز",
+        "translation": "快／迅速",
+        "partOfSpeech": "形容词",
+        "example": "تېز سۆزلەيدۇ.",
+        "exampleTranslation": "他说得快。"
+      },
+      {
+        "word": "ئۇيغۇرچە",
+        "translation": "维吾尔语",
+        "partOfSpeech": "名词",
+        "example": "ئۇيغۇرچە سۆزلەيمەن.",
+        "exampleTranslation": "我说维吾尔语。"
+      },
+      {
+        "word": "خەنزۇچە",
+        "translation": "汉语",
+        "partOfSpeech": "名词",
+        "example": "خەنزۇچە بىلىمەن.",
+        "exampleTranslation": "我会汉语。"
+      },
+      {
+        "word": "ئىنگلىزچە",
+        "translation": "英语",
+        "partOfSpeech": "名词",
+        "example": "ئىنگلىزچە سۆزلەيمەن.",
+        "exampleTranslation": "我说英语。"
+      },
+      {
+        "word": "ياخشى",
+        "translation": "好",
+        "partOfSpeech": "形容词／副词",
+        "example": "ياخشى سۆزلەيمەن.",
+        "exampleTranslation": "我说得好。"
+      },
+      {
+        "word": "تېخى",
+        "translation": "还（未）",
+        "partOfSpeech": "副词",
+        "example": "تېخى سۆزلىيەلمەيمەن.",
+        "exampleTranslation": "我还不会说。"
+      },
+      {
+        "word": "شۇنداق",
+        "translation": "那样／如此",
+        "partOfSpeech": "副词",
+        "example": "شۇنداق سۆزلەيدۇ.",
+        "exampleTranslation": "他那样说。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"يازالايمەن\" 表示？",
-        "options": ["我能写（能力态）", "我写（习惯）", "我写了（过去）", "我正在写"],
+        "options": [
+          "我能写（能力态）",
+          "我写（习惯）",
+          "我写了（过去）",
+          "我正在写"
+        ],
         "answer": 0,
         "explanation": "-الا- 是能力态后缀，يازالايمەن = 我能写。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "能力态后缀是？",
-        "options": ["-(ي)الا-/-(ي)ەلە-", "-ماق/-مەك", "-ۋات-", "-دۇر"],
+        "options": [
+          "-(ي)الا-/-(ي)ەلە-",
+          "-ماق/-مەك",
+          "-ۋات-",
+          "-دۇر"
+        ],
         "answer": 0,
         "explanation": "-(ي)الا-/-(ي)ەلە- 是能力态后缀。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن سۆزلىيەلمەيمەن\" 是什么意思？",
-        "options": ["我不会说（能力态否定）", "我说（习惯）", "我说了", "我正在说"],
+        "options": [
+          "我不会说（能力态否定）",
+          "我说（习惯）",
+          "我说了",
+          "我正在说"
+        ],
         "answer": 0,
         "explanation": "能力态 + 否定：سۆزلىيەلمەيمەن = 我不能说。"
       }

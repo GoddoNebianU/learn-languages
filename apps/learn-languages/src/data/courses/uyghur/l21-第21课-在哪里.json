@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "گۈلى، سەن نەدە؟", "translation": "古丽，你在哪里？" },
-      { "speaker": "گۈلى", "text": "مەن ئۆيدە. سەنچۇ؟", "translation": "我在家里。你呢？" },
-      { "speaker": "ئەلى", "text": "مەن مەكتەپتە، سىنىپتا.", "translation": "我在学校，在教室。" },
-      { "speaker": "گۈلى", "text": "ئەخمەت نەدە؟ ئۆيدىمۇ؟", "translation": "艾合麦特在哪里？在家吗？" },
-      { "speaker": "ئەلى", "text": "ياق، ئۇ دۇكاندا.", "translation": "不，他在商店。" },
-      { "speaker": "گۈلى", "text": "ئوقۇتقۇچىچۇ؟", "translation": "老师呢？" },
-      { "speaker": "ئەلى", "text": "ئوقۇتقۇچى ئىشخانىدا. كىتابىڭ نەدە؟", "translation": "老师在办公室。你的书在哪里？" },
-      { "speaker": "گۈلى", "text": "كىتابىم سومكىدا، ئۈستەلدە ئەمەس.", "translation": "我的书在包里，不在桌上。" }
+      {
+        "speaker": "ئەلى",
+        "text": "گۈلى، سەن نەدە؟",
+        "translation": "古丽，你在哪里？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئۆيدە. سەنچۇ؟",
+        "translation": "我在家里。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن مەكتەپتە، سىنىپتا.",
+        "translation": "我在学校，在教室。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەخمەت نەدە؟ ئۆيدىمۇ؟",
+        "translation": "艾合麦特在哪里？在家吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ياق، ئۇ دۇكاندا.",
+        "translation": "不，他在商店。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئوقۇتقۇچىچۇ؟",
+        "translation": "老师呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئوقۇتقۇچى ئىشخانىدا. كىتابىڭ نەدە؟",
+        "translation": "老师在办公室。你的书在哪里？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كىتابىم سومكىدا، ئۈستەلدە ئەمەس.",
+        "translation": "我的书在包里，不在桌上。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "مەكتەپ", "translation": "学校", "partOfSpeech": "名词", "example": "مەكتەپتە." },
-      { "word": "سىنىپ", "translation": "教室", "partOfSpeech": "名词", "example": "سىنىپتا." },
-      { "word": "ئۆي", "translation": "家／房子", "partOfSpeech": "名词", "example": "ئۆيدە." },
-      { "word": "دۇكان", "translation": "商店／店铺", "partOfSpeech": "名词", "example": "دۇكاندا." },
-      { "word": "ئىشخانا", "translation": "办公室", "partOfSpeech": "名词", "example": "ئىشخانىدا." },
-      { "word": "ئۈستەل", "translation": "桌子", "partOfSpeech": "名词", "example": "ئۈستەلدە." },
-      { "word": "سومكا", "translation": "书包／包", "partOfSpeech": "名词", "example": "سومكىدا." },
-      { "word": "ئورۇندۇق", "translation": "椅子", "partOfSpeech": "名词", "example": "ئورۇندۇقتا." },
-      { "word": "يېنى", "translation": "旁边／身边", "partOfSpeech": "名词", "example": "يېنىمدا." },
-      { "word": "نەدە", "translation": "在哪里", "partOfSpeech": "疑问词", "example": "سەن نەدە？" },
-      { "word": "ئولتۇرماق", "translation": "坐", "partOfSpeech": "动词", "example": "ئورۇندۇقتا ئولتۇرىمەن." },
-      { "word": "قېشى", "translation": "身旁／附近", "partOfSpeech": "名词", "example": "قېشىمدا." }
+      {
+        "word": "مەكتەپ",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "مەكتەپتە.",
+        "exampleTranslation": "在学校。"
+      },
+      {
+        "word": "سىنىپ",
+        "translation": "教室",
+        "partOfSpeech": "名词",
+        "example": "سىنىپتا.",
+        "exampleTranslation": "在教室。"
+      },
+      {
+        "word": "ئۆي",
+        "translation": "家／房子",
+        "partOfSpeech": "名词",
+        "example": "ئۆيدە.",
+        "exampleTranslation": "在家里。"
+      },
+      {
+        "word": "دۇكان",
+        "translation": "商店／店铺",
+        "partOfSpeech": "名词",
+        "example": "دۇكاندا.",
+        "exampleTranslation": "在商店。"
+      },
+      {
+        "word": "ئىشخانا",
+        "translation": "办公室",
+        "partOfSpeech": "名词",
+        "example": "ئىشخانىدا.",
+        "exampleTranslation": "在办公室。"
+      },
+      {
+        "word": "ئۈستەل",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "ئۈستەلدە.",
+        "exampleTranslation": "在桌子上。"
+      },
+      {
+        "word": "سومكا",
+        "translation": "书包／包",
+        "partOfSpeech": "名词",
+        "example": "سومكىدا.",
+        "exampleTranslation": "在包里。"
+      },
+      {
+        "word": "ئورۇندۇق",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "ئورۇندۇقتا.",
+        "exampleTranslation": "在椅子上。"
+      },
+      {
+        "word": "يېنى",
+        "translation": "旁边／身边",
+        "partOfSpeech": "名词",
+        "example": "يېنىمدا.",
+        "exampleTranslation": "在我旁边。"
+      },
+      {
+        "word": "نەدە",
+        "translation": "在哪里",
+        "partOfSpeech": "疑问词",
+        "example": "سەن نەدە？",
+        "exampleTranslation": "你在哪里？"
+      },
+      {
+        "word": "ئولتۇرماق",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ئورۇندۇقتا ئولتۇرىمەن.",
+        "exampleTranslation": "我坐在椅子上。"
+      },
+      {
+        "word": "قېشى",
+        "translation": "身旁／附近",
+        "partOfSpeech": "名词",
+        "example": "قېشىمدا.",
+        "exampleTranslation": "在我身边。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەكتەپ\"（p清辅音，前元音）的位格是？",
-        "options": ["مەكتەپتە", "مەكتەپتا", "مەكتەپدە", "مەكتەپكە"],
+        "options": [
+          "مەكتەپتە",
+          "مەكتەپتا",
+          "مەكتەپدە",
+          "مەكتەپكە"
+        ],
         "answer": 0,
         "explanation": "清辅音 p + 前元音 → -تە：مەكتەپتە。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"你在哪里\"，应说？",
-        "options": ["سەن نەدە؟", "سەن كىم؟", "سەن نەگە؟", "سەن نەدىن؟"],
+        "options": [
+          "سەن نەدە؟",
+          "سەن كىم؟",
+          "سەن نەگە؟",
+          "سەن نەدىن؟"
+        ],
         "answer": 0,
         "explanation": "نەدە = 在哪里（位格疑问）。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"دۇكان\" 的位格是？",
-        "options": ["دۇكاندا", "دۇكانتا", "دۇكاندە", "دۇكانتە"],
+        "options": [
+          "دۇكاندا",
+          "دۇكانتا",
+          "دۇكاندە",
+          "دۇكانتە"
+        ],
         "answer": 0,
         "explanation": "دۇكان（n 浊辅音，后元音）→ -دا：دۇكاندا。"
       }

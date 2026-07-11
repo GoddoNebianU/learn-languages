@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "ۋاھ! بۇ چوڭ ئائىلە سۈرىتىكەن!", "translation": "哇！这是大家庭的照片啊！" },
-      { "speaker": "ئەلى", "text": "ھەئە، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.", "translation": "是的，这是我们的全家福。" },
-      { "speaker": "گۈلى", "text": "بۇ بوۋاڭمۇ؟ ئۇ نەچچە ياشقا كىردى؟", "translation": "这是你爷爷吗？他多大了？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئۇ بوۋام، 70 ياشقا كىردى. ئۇ ياندىكى مومام.", "translation": "是的，他是我爷爷，70岁了。旁边的是我奶奶。" },
-      { "speaker": "گۈلى", "text": "سىلەرنىڭ بالىلىرىڭلار كۆپ ئىكەن. سىز نەچچىنچى؟", "translation": "你们孩子很多啊。你排第几？" },
-      { "speaker": "ئەلى", "text": "مەن ئەڭ كىچىك، تۆتىنچى. ئۈچ ئاكا-ئاچام بار.", "translation": "我最小，第四。我有三个哥哥姐姐。" },
-      { "speaker": "گۈلى", "text": "سىلەر بەك بەختلىك ئىكەنسىلەر!", "translation": "你们真幸福！" },
-      { "speaker": "ئەلى", "text": "رەھمەت! سىزمۇ بىر كۈنۈڭىزنى ئۆيگە ئېلىپ كېلىڭ.", "translation": "谢谢！你也找个时间来我家。" }
+      {
+        "speaker": "گۈلى",
+        "text": "ۋاھ! بۇ چوڭ ئائىلە سۈرىتىكەن!",
+        "translation": "哇！这是大家庭的照片啊！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.",
+        "translation": "是的，这是我们的全家福。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ بوۋاڭمۇ؟ ئۇ نەچچە ياشقا كىردى؟",
+        "translation": "这是你爷爷吗？他多大了？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئۇ بوۋام، 70 ياشقا كىردى. ئۇ ياندىكى مومام.",
+        "translation": "是的，他是我爷爷，70岁了。旁边的是我奶奶。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سىلەرنىڭ بالىلىرىڭلار كۆپ ئىكەن. سىز نەچچىنچى؟",
+        "translation": "你们孩子很多啊。你排第几？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئەڭ كىچىك، تۆتىنچى. ئۈچ ئاكا-ئاچام بار.",
+        "translation": "我最小，第四。我有三个哥哥姐姐。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سىلەر بەك بەختلىك ئىكەنسىلەر!",
+        "translation": "你们真幸福！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت! سىزمۇ بىر كۈنۈڭىزنى ئۆيگە ئېلىپ كېلىڭ.",
+        "translation": "谢谢！你也找个时间来我家。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بوۋا", "translation": "爷爷／老人", "partOfSpeech": "名词", "example": "مېنىڭ بوۋام." },
-      { "word": "موما", "translation": "奶奶", "partOfSpeech": "名词", "example": "مومام 68 ياشتا." },
-      { "word": "ياش", "translation": "年龄／岁", "partOfSpeech": "名词", "example": "نەچچە ياشقا كىردى？" },
-      { "word": "ياشقا كىرمەك", "translation": "满…岁", "partOfSpeech": "词组", "example": "70 ياشقا كىردى." },
-      { "word": "بەختلىك", "translation": "幸福的", "partOfSpeech": "形容词", "example": "بىز بەختلىك." },
-      { "word": "ياندىكى", "translation": "旁边的", "partOfSpeech": "形容词", "example": "ياندىكى ئادەم." },
-      { "word": "نەچچە", "translation": "几／多少（数）", "partOfSpeech": "代词／数词", "example": "نەچچە ياش？" },
-      { "word": "نەچچىنچى", "translation": "第几", "partOfSpeech": "序数词", "example": "سىز نەچچىنچى？" },
-      { "word": "تۆتىنچى", "translation": "第四", "partOfSpeech": "序数词", "example": "مەن تۆتىنچى." },
-      { "word": "ئاكا-ئاچا", "translation": "哥哥姐姐（合）", "partOfSpeech": "名词", "example": "ئاكا-ئاچىلىرىم." },
-      { "word": "ۋاھ", "translation": "哇／惊叹", "partOfSpeech": "感叹词", "example": "ۋاھ، چوڭ ئائىلە!" },
-      { "word": "بىر كۈنى", "translation": "某天／改天", "partOfSpeech": "词组", "example": "بىر كۈنى كېلىڭ." }
+      {
+        "word": "بوۋا",
+        "translation": "爷爷／老人",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ بوۋام.",
+        "exampleTranslation": "我的爷爷。"
+      },
+      {
+        "word": "موما",
+        "translation": "奶奶",
+        "partOfSpeech": "名词",
+        "example": "مومام 68 ياشتا.",
+        "exampleTranslation": "我奶奶68岁。"
+      },
+      {
+        "word": "ياش",
+        "translation": "年龄／岁",
+        "partOfSpeech": "名词",
+        "example": "نەچچە ياشقا كىردى？",
+        "exampleTranslation": "你多大了？"
+      },
+      {
+        "word": "ياشقا كىرمەك",
+        "translation": "满…岁",
+        "partOfSpeech": "词组",
+        "example": "70 ياشقا كىردى.",
+        "exampleTranslation": "70岁了。"
+      },
+      {
+        "word": "بەختلىك",
+        "translation": "幸福的",
+        "partOfSpeech": "形容词",
+        "example": "بىز بەختلىك.",
+        "exampleTranslation": "我们很幸福。"
+      },
+      {
+        "word": "ياندىكى",
+        "translation": "旁边的",
+        "partOfSpeech": "形容词",
+        "example": "ياندىكى ئادەم.",
+        "exampleTranslation": "旁边的人。"
+      },
+      {
+        "word": "نەچچە",
+        "translation": "几／多少（数）",
+        "partOfSpeech": "代词／数词",
+        "example": "نەچچە ياش？",
+        "exampleTranslation": "多大年纪？"
+      },
+      {
+        "word": "نەچچىنچى",
+        "translation": "第几",
+        "partOfSpeech": "序数词",
+        "example": "سىز نەچچىنچى？",
+        "exampleTranslation": "你排行第几？"
+      },
+      {
+        "word": "تۆتىنچى",
+        "translation": "第四",
+        "partOfSpeech": "序数词",
+        "example": "مەن تۆتىنچى.",
+        "exampleTranslation": "我排行第四。"
+      },
+      {
+        "word": "ئاكا-ئاچا",
+        "translation": "哥哥姐姐（合）",
+        "partOfSpeech": "名词",
+        "example": "ئاكا-ئاچىلىرىم.",
+        "exampleTranslation": "我的兄弟姐妹们。"
+      },
+      {
+        "word": "ۋاھ",
+        "translation": "哇／惊叹",
+        "partOfSpeech": "感叹词",
+        "example": "ۋاھ، چوڭ ئائىلە!",
+        "exampleTranslation": "哇，大家庭！"
+      },
+      {
+        "word": "بىر كۈنى",
+        "translation": "某天／改天",
+        "partOfSpeech": "词组",
+        "example": "بىر كۈنى كېلىڭ.",
+        "exampleTranslation": "改天来玩。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بىزنىڭ ئۆي___\"（我们的家），横线处领属后缀？",
-        "options": ["-مىز", "-م", "-ڭ", "-سى"],
+        "options": [
+          "-مىز",
+          "-م",
+          "-ڭ",
+          "-سى"
+        ],
         "answer": 0,
         "explanation": "-مىز 是第一人称复数领属\"我们的\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "询问对方年龄，礼貌的说法是？",
-        "options": ["نەچچە ياشقا كىردىڭىز؟", "سەن كىم؟", "بۇ نېمە؟", "قانچە پۇل؟"],
+        "options": [
+          "نەچچە ياشقا كىردىڭىز؟",
+          "سەن كىم؟",
+          "بۇ نېمە؟",
+          "قانچە پۇل؟"
+        ],
         "answer": 0,
         "explanation": "نەچچە ياشقا كىردىڭىز 是礼貌问年龄的方式。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۇنىڭ ئاپىسى\" 中 -سى 是？",
-        "options": ["第三人称领属", "第一人称领属", "属格", "疑问词"],
+        "options": [
+          "第三人称领属",
+          "第一人称领属",
+          "属格",
+          "疑问词"
+        ],
         "answer": 0,
         "explanation": "-سى 是第三人称领属后缀。"
       }

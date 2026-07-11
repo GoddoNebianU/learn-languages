@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ساڭا كىم ئۆگەتتى؟", "translation": "谁教你的？" },
-      { "speaker": "گۈلى", "text": "دادام ماڭا ئۆگەتتى. سۇ ئۈزۈشنى.", "translation": "我爸爸教我。游泳。" },
-      { "speaker": "ئەلى", "text": "ئاپاڭ ساڭا نېمە ئۆگەتتى؟", "translation": "你妈妈教你什么？" },
-      { "speaker": "گۈلى", "text": "ئاپام ماڭا تاماق ئېتىشنى ئۆگەتتى.", "translation": "我妈妈教我做饭。" },
-      { "speaker": "ئەلى", "text": "سەن دوستۇڭغا ئۆگىتەمسەن؟", "translation": "你教朋友吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، مەن ئەخمەتكە ئۇيغۇرچە ئۆگىتىمەن.", "translation": "是的，我教艾合麦特维吾尔语。" },
-      { "speaker": "ئەلى", "text": "مۇئەللىم سىلەرنى سۆزلىتەمدۇ؟", "translation": "老师让你们说吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، مۇئەللىم بىزنى دائىم سۆزلىتىدۇ.", "translation": "是的，老师经常让我们说。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ساڭا كىم ئۆگەتتى؟",
+        "translation": "谁教你的？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام ماڭا ئۆگەتتى. سۇ ئۈزۈشنى.",
+        "translation": "我爸爸教我。游泳。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئاپاڭ ساڭا نېمە ئۆگەتتى؟",
+        "translation": "你妈妈教你什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئاپام ماڭا تاماق ئېتىشنى ئۆگەتتى.",
+        "translation": "我妈妈教我做饭。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سەن دوستۇڭغا ئۆگىتەمسەن؟",
+        "translation": "你教朋友吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، مەن ئەخمەتكە ئۇيغۇرچە ئۆگىتىمەن.",
+        "translation": "是的，我教艾合麦特维吾尔语。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مۇئەللىم سىلەرنى سۆزلىتەمدۇ؟",
+        "translation": "老师让你们说吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، مۇئەللىم بىزنى دائىم سۆزلىتىدۇ.",
+        "translation": "是的，老师经常让我们说。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئۆگەتمەك", "translation": "教（使役）", "partOfSpeech": "动词", "example": "دادام ماڭا ئۆگەتتى." },
-      { "word": "ئوقۇتماق", "translation": "教读／使读", "partOfSpeech": "动词", "example": "بالىلارغا ئوقۇتتى." },
-      { "word": "سۆزلىتىش", "translation": "使说", "partOfSpeech": "动词", "example": "بىزنى سۆزلىتىدۇ." },
-      { "word": "كۆرسەتمەك", "translation": "展示／给看", "partOfSpeech": "动词", "example": "ماڭا كۆرسەتتى." },
-      { "word": "ئاڭلاتماق", "translation": "让听／使听", "partOfSpeech": "动词", "example": "مۇئەللىمگە ئاڭلىتىپ." },
-      { "word": "ئۆگىنىش", "translation": "学", "partOfSpeech": "动词", "example": "مەن ئۆگىنىمەن." },
-      { "word": "ھەيدىمەك", "translation": "驾驶", "partOfSpeech": "动词", "example": "ماشىنا ھەيدەش." },
-      { "word": "ئېتىش", "translation": "做（饭）／烹饪", "partOfSpeech": "动词", "example": "تاماق ئېتىش." },
-      { "word": "مۇئەللىم", "translation": "老师／先生", "partOfSpeech": "名词", "example": "مۇئەللىم دېدى." },
-      { "word": "سۇ ئۈزۈش", "translation": "游泳", "partOfSpeech": "动词词组", "example": "سۇ ئۈزۈشنى ئۆگەتتى." },
-      { "word": "دائىم", "translation": "经常", "partOfSpeech": "副词", "example": "دائىم سۆزلىتىدۇ." },
-      { "word": "يېڭى", "translation": "新的", "partOfSpeech": "形容词", "example": "يېڭى دەرس." }
+      {
+        "word": "ئۆگەتمەك",
+        "translation": "教（使役）",
+        "partOfSpeech": "动词",
+        "example": "دادام ماڭا ئۆگەتتى.",
+        "exampleTranslation": "我父亲教了我。"
+      },
+      {
+        "word": "ئوقۇتماق",
+        "translation": "教读／使读",
+        "partOfSpeech": "动词",
+        "example": "بالىلارغا ئوقۇتتى.",
+        "exampleTranslation": "他教了孩子们。"
+      },
+      {
+        "word": "سۆزلىتىش",
+        "translation": "使说",
+        "partOfSpeech": "动词",
+        "example": "بىزنى سۆزلىتىدۇ.",
+        "exampleTranslation": "他让我们说话。"
+      },
+      {
+        "word": "كۆرسەتمەك",
+        "translation": "展示／给看",
+        "partOfSpeech": "动词",
+        "example": "ماڭا كۆرسەتتى.",
+        "exampleTranslation": "他给我看了。"
+      },
+      {
+        "word": "ئاڭلاتماق",
+        "translation": "让听／使听",
+        "partOfSpeech": "动词",
+        "example": "مۇئەللىمگە ئاڭلىتىپ.",
+        "exampleTranslation": "让老师听到。"
+      },
+      {
+        "word": "ئۆگىنىش",
+        "translation": "学",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۆگىنىمەن.",
+        "exampleTranslation": "我学习。"
+      },
+      {
+        "word": "ھەيدىمەك",
+        "translation": "驾驶",
+        "partOfSpeech": "动词",
+        "example": "ماشىنا ھەيدەش.",
+        "exampleTranslation": "开车。"
+      },
+      {
+        "word": "ئېتىش",
+        "translation": "做（饭）／烹饪",
+        "partOfSpeech": "动词",
+        "example": "تاماق ئېتىش.",
+        "exampleTranslation": "做饭。"
+      },
+      {
+        "word": "مۇئەللىم",
+        "translation": "老师／先生",
+        "partOfSpeech": "名词",
+        "example": "مۇئەللىم دېدى.",
+        "exampleTranslation": "老师说了。"
+      },
+      {
+        "word": "سۇ ئۈزۈش",
+        "translation": "游泳",
+        "partOfSpeech": "动词词组",
+        "example": "سۇ ئۈزۈشنى ئۆگەتتى.",
+        "exampleTranslation": "他教了游泳。"
+      },
+      {
+        "word": "دائىم",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "دائىم سۆزلىتىدۇ.",
+        "exampleTranslation": "经常让他说话。"
+      },
+      {
+        "word": "يېڭى",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "يېڭى دەرس.",
+        "exampleTranslation": "新课。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۆگەتمەك\" 是什么意思？",
-        "options": ["教（使役）", "学", "看", "听"],
+        "options": [
+          "教（使役）",
+          "学",
+          "看",
+          "听"
+        ],
         "answer": 0,
         "explanation": "ئۆگەتمەك 是 ئۆگەنمەك（学）的使役态，意为\"教\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"كۆرسەتمەك\" 与 \"كۆرمەك\" 的关系？",
-        "options": ["使役与原动词", "复数与单数", "否定与肯定", "过去与现在"],
+        "options": [
+          "使役与原动词",
+          "复数与单数",
+          "否定与肯定",
+          "过去与现在"
+        ],
         "answer": 0,
         "explanation": "كۆرسەتمەك（展示）是 كۆرمەك（看）的使役态。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مۇئەللىم بىزنى سۆزلىتىدۇ\" 中 سۆزلىتىدۇ 是？",
-        "options": ["使说（使役态）", "说（原动词）", "被说（被动态）", "能说（能力态）"],
+        "options": [
+          "使说（使役态）",
+          "说（原动词）",
+          "被说（被动态）",
+          "能说（能力态）"
+        ],
         "answer": 0,
         "explanation": "سۆزلىتىش 是使役态\"使说\"。"
       }

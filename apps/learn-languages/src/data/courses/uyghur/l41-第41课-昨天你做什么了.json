@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "تۈنۈگۈن نېمە قىلدىڭ؟", "translation": "昨天你做了什么？" },
-      { "speaker": "ئەلى", "text": "مەكتەپكە باردىم، دەرس ئاڭلىدىم.", "translation": "去了学校，听课。" },
-      { "speaker": "گۈلى", "text": "چۈشتە نېمە يېدىڭ؟", "translation": "中午你吃了什么？" },
-      { "speaker": "ئەلى", "text": "دوستلار بىلەن پولۇ يېدىم.", "translation": "和朋友吃了抓饭。" },
-      { "speaker": "گۈلى", "text": "چۈشتىن كېيىن نەگە باردىڭ؟", "translation": "下午你去了哪里？" },
-      { "speaker": "ئەلى", "text": "كۇتۇپخانىغا باردىم، كىتاب ئوقۇدۇم.", "translation": "去了图书馆，读书。" },
-      { "speaker": "گۈلى", "text": "كەچتە نېمە قىلدىڭ؟", "translation": "晚上你做了什么？" },
-      { "speaker": "ئەلى", "text": "ئۆيگە قايتتىم، ئۇخلىدىم.", "translation": "回家，睡觉。" }
+      {
+        "speaker": "گۈلى",
+        "text": "تۈنۈگۈن نېمە قىلدىڭ؟",
+        "translation": "昨天你做了什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپكە باردىم، دەرس ئاڭلىدىم.",
+        "translation": "去了学校，听课。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "چۈشتە نېمە يېدىڭ؟",
+        "translation": "中午你吃了什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دوستلار بىلەن پولۇ يېدىم.",
+        "translation": "和朋友吃了抓饭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "چۈشتىن كېيىن نەگە باردىڭ؟",
+        "translation": "下午你去了哪里？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "كۇتۇپخانىغا باردىم، كىتاب ئوقۇدۇم.",
+        "translation": "去了图书馆，读书。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كەچتە نېمە قىلدىڭ؟",
+        "translation": "晚上你做了什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۆيگە قايتتىم، ئۇخلىدىم.",
+        "translation": "回家，睡觉。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تۈنۈگۈن", "translation": "昨天", "partOfSpeech": "副词", "example": "تۈنۈگۈن باردىم." },
-      { "word": "باردىم", "translation": "我去了", "partOfSpeech": "动词过去时", "example": "مەكتەپكە باردىم." },
-      { "word": "كۇتۇپخانا", "translation": "图书馆", "partOfSpeech": "名词", "example": "كۇتۇپخانىغا باردىم." },
-      { "word": "چارچىماق", "translation": "累／疲劳", "partOfSpeech": "动词", "example": "بەك چارچىدىم." },
-      { "word": "قايتتىم", "translation": "我回了", "partOfSpeech": "动词过去时", "example": "ئۆيگە قايتتىم." },
-      { "word": "ئاڭلىدىم", "translation": "我听了", "partOfSpeech": "动词过去时", "example": "دەرس ئاڭلىدىم." },
-      { "word": "يازدىم", "translation": "我写了", "partOfSpeech": "动词过去时", "example": "خاتىرە يازدىم." },
-      { "word": "يېدىم", "translation": "我吃了", "partOfSpeech": "动词过去时", "example": "پولۇ يېدىم." },
-      { "word": "ئوقۇدۇم", "translation": "我读了", "partOfSpeech": "动词过去时", "example": "كىتاب ئوقۇدۇم." },
-      { "word": "ئۇخلىدىم", "translation": "我睡了", "partOfSpeech": "动词过去时", "example": "ئۇخلىدىم." },
-      { "word": "ئىشلىدىم", "translation": "我做了", "partOfSpeech": "动词过去时", "example": "تاپشۇرۇق ئىشلىدىم." },
-      { "word": "بولدۇم", "translation": "我（成）了", "partOfSpeech": "动词过去时", "example": "خۇشال بولدۇم." }
+      {
+        "word": "تۈنۈگۈن",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "تۈنۈگۈن باردىم.",
+        "exampleTranslation": "昨天我去了。"
+      },
+      {
+        "word": "باردىم",
+        "translation": "我去了",
+        "partOfSpeech": "动词过去时",
+        "example": "مەكتەپكە باردىم.",
+        "exampleTranslation": "我去学校了。"
+      },
+      {
+        "word": "كۇتۇپخانا",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "كۇتۇپخانىغا باردىم.",
+        "exampleTranslation": "我去图书馆了。"
+      },
+      {
+        "word": "چارچىماق",
+        "translation": "累／疲劳",
+        "partOfSpeech": "动词",
+        "example": "بەك چارچىدىم.",
+        "exampleTranslation": "我非常累了。"
+      },
+      {
+        "word": "قايتتىم",
+        "translation": "我回了",
+        "partOfSpeech": "动词过去时",
+        "example": "ئۆيگە قايتتىم.",
+        "exampleTranslation": "我回家了。"
+      },
+      {
+        "word": "ئاڭلىدىم",
+        "translation": "我听了",
+        "partOfSpeech": "动词过去时",
+        "example": "دەرس ئاڭلىدىم.",
+        "exampleTranslation": "我听课了。"
+      },
+      {
+        "word": "يازدىم",
+        "translation": "我写了",
+        "partOfSpeech": "动词过去时",
+        "example": "خاتىرە يازدىم.",
+        "exampleTranslation": "我写笔记了。"
+      },
+      {
+        "word": "يېدىم",
+        "translation": "我吃了",
+        "partOfSpeech": "动词过去时",
+        "example": "پولۇ يېدىم.",
+        "exampleTranslation": "我吃了抓饭。"
+      },
+      {
+        "word": "ئوقۇدۇم",
+        "translation": "我读了",
+        "partOfSpeech": "动词过去时",
+        "example": "كىتاب ئوقۇدۇم.",
+        "exampleTranslation": "我读书了。"
+      },
+      {
+        "word": "ئۇخلىدىم",
+        "translation": "我睡了",
+        "partOfSpeech": "动词过去时",
+        "example": "ئۇخلىدىم.",
+        "exampleTranslation": "我睡觉了。"
+      },
+      {
+        "word": "ئىشلىدىم",
+        "translation": "我做了",
+        "partOfSpeech": "动词过去时",
+        "example": "تاپشۇرۇق ئىشلىدىم.",
+        "exampleTranslation": "我做作业了。"
+      },
+      {
+        "word": "بولدۇم",
+        "translation": "我（成）了",
+        "partOfSpeech": "动词过去时",
+        "example": "خۇشال بولدۇم.",
+        "exampleTranslation": "我很高兴。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"باردىم\" 的主语是？",
-        "options": ["مەن（我）", "سەن（你）", "ئۇ（他）", "بىز（我们）"],
+        "options": [
+          "مەن（我）",
+          "سەن（你）",
+          "ئۇ（他）",
+          "بىز（我们）"
+        ],
         "answer": 0,
         "explanation": "-دىم 是第一人称单数过去时后缀。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"كەل\" 的过去时第一人称是？",
-        "options": ["كەلدىم", "كەلمەن", "كەلگەنمەن", "كېلىمەن"],
+        "options": [
+          "كەلدىم",
+          "كەلمەن",
+          "كەلگەنمەن",
+          "كېلىمەن"
+        ],
         "answer": 0,
         "explanation": "كەل + دىم = كەلدىم（我来了）。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"تۈنۈگۈن\" 是什么意思？",
-        "options": ["昨天", "今天", "明天", "后天"],
+        "options": [
+          "昨天",
+          "今天",
+          "明天",
+          "后天"
+        ],
         "answer": 0,
         "explanation": "تۈنۈگۈن = 昨天。"
       }

@@ -36,6 +36,7 @@ type VocabItem = {
   translation: string;
   partOfSpeech?: string;
   example?: string;
+  exampleTranslation?: string;
 };
 
 type LessonFile = {
@@ -91,7 +92,9 @@ async function createDeckForLesson(
           create: [{
             partOfSpeech: v.partOfSpeech ?? null,
             definition: v.translation,
-            examples: v.example ? { create: [{ example: v.example }] } : undefined,
+            examples: v.example
+              ? { create: [{ example: v.example, translation: v.exampleTranslation ?? null }] }
+              : undefined,
           }],
         },
       },

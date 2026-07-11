@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "سېنىڭ ئۆيۈڭ قانداق؟", "translation": "你的房间怎么样？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ ئۆيۈم چوڭ ھەم رەتلىك.", "translation": "我的房间又大又整齐。" },
-      { "speaker": "گۈلى", "text": "نېمە بار؟", "translation": "有什么？" },
-      { "speaker": "ئەلى", "text": "بىر ئۈستەل، ئىككى ئورۇندۇق، بىر كارىۋات بار.", "translation": "有一张桌子、两把椅子、一张床。" },
-      { "speaker": "گۈلى", "text": "ئۈستەلدە نېمە بار؟", "translation": "桌上有什么？" },
-      { "speaker": "ئەلى", "text": "نۇرغۇن كىتابلار، بەش قەلەم، ئۈچ دەپتەر.", "translation": "很多书、五支笔、三个本子。" },
-      { "speaker": "گۈلى", "text": "كىتابلار يېڭىمۇ؟", "translation": "书是新的吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، يېڭى. دەپتەرلەر قېلىن. تاملاردا سۈرەتلەر بار.", "translation": "是的，新的。本子厚。墙上有照片。" }
+      {
+        "speaker": "گۈلى",
+        "text": "سېنىڭ ئۆيۈڭ قانداق؟",
+        "translation": "你的房间怎么样？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ ئۆيۈم چوڭ ھەم رەتلىك.",
+        "translation": "我的房间又大又整齐。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "نېمە بار؟",
+        "translation": "有什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بىر ئۈستەل، ئىككى ئورۇندۇق، بىر كارىۋات بار.",
+        "translation": "有一张桌子、两把椅子、一张床。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۈستەلدە نېمە بار؟",
+        "translation": "桌上有什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "نۇرغۇن كىتابلار، بەش قەلەم، ئۈچ دەپتەر.",
+        "translation": "很多书、五支笔、三个本子。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كىتابلار يېڭىمۇ؟",
+        "translation": "书是新的吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، يېڭى. دەپتەرلەر قېلىن. تاملاردا سۈرەتلەر بار.",
+        "translation": "是的，新的。本子厚。墙上有照片。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "كارىۋات", "translation": "床", "partOfSpeech": "名词", "example": "بىر كارىۋات." },
-      { "word": "تام", "translation": "墙", "partOfSpeech": "名词", "example": "تاملاردا سۈرەتلەر." },
-      { "word": "ئۈستى", "translation": "上面／之上", "partOfSpeech": "名词／后置词", "example": "ئۈستەل ئۈستىدە." },
-      { "word": "چىرايلىق", "translation": "漂亮的／美丽的", "partOfSpeech": "形容词", "example": "چىرايلىق سۈرەتلەر." },
-      { "word": "ھەم", "translation": "和／也（连）", "partOfSpeech": "连词", "example": "چوڭ ھەم رەتلىك." },
-      { "word": "قانداق", "translation": "怎么样", "partOfSpeech": "疑问词", "example": "ئۆيۈڭ قانداق？" },
-      { "word": "سانىماق", "translation": "数／计算", "partOfSpeech": "动词", "example": "ساناپ باق." },
-      { "word": "يارايسەن", "translation": "真棒／做得好", "partOfSpeech": "感叹词／动词", "example": "يارايسەن!" },
-      { "word": "ئۆگەتمەك", "translation": "教／教授", "partOfSpeech": "动词", "example": "ماڭا ئۆگەت." },
-      { "word": "سىنىپ", "translation": "教室／班级", "partOfSpeech": "名词", "example": "سىنىپتا ئوقۇغۇچىلار." },
-      { "word": "قول", "translation": "手", "partOfSpeech": "名词", "example": "بەش قول." },
-      { "word": "كۈن", "translation": "天／日／太阳", "partOfSpeech": "名词", "example": "يەتتە كۈن." }
+      {
+        "word": "كارىۋات",
+        "translation": "床",
+        "partOfSpeech": "名词",
+        "example": "بىر كارىۋات.",
+        "exampleTranslation": "一张床。"
+      },
+      {
+        "word": "تام",
+        "translation": "墙",
+        "partOfSpeech": "名词",
+        "example": "تاملاردا سۈرەتلەر.",
+        "exampleTranslation": "墙上有画。"
+      },
+      {
+        "word": "ئۈستى",
+        "translation": "上面／之上",
+        "partOfSpeech": "名词／后置词",
+        "example": "ئۈستەل ئۈستىدە.",
+        "exampleTranslation": "桌子上。"
+      },
+      {
+        "word": "چىرايلىق",
+        "translation": "漂亮的／美丽的",
+        "partOfSpeech": "形容词",
+        "example": "چىرايلىق سۈرەتلەر.",
+        "exampleTranslation": "漂亮的画。"
+      },
+      {
+        "word": "ھەم",
+        "translation": "和／也（连）",
+        "partOfSpeech": "连词",
+        "example": "چوڭ ھەم رەتلىك.",
+        "exampleTranslation": "又大又整齐。"
+      },
+      {
+        "word": "قانداق",
+        "translation": "怎么样",
+        "partOfSpeech": "疑问词",
+        "example": "ئۆيۈڭ قانداق？",
+        "exampleTranslation": "你家怎么样？"
+      },
+      {
+        "word": "سانىماق",
+        "translation": "数／计算",
+        "partOfSpeech": "动词",
+        "example": "ساناپ باق.",
+        "exampleTranslation": "数一数。"
+      },
+      {
+        "word": "يارايسەن",
+        "translation": "真棒／做得好",
+        "partOfSpeech": "感叹词／动词",
+        "example": "يارايسەن!",
+        "exampleTranslation": "你真棒！"
+      },
+      {
+        "word": "ئۆگەتمەك",
+        "translation": "教／教授",
+        "partOfSpeech": "动词",
+        "example": "ماڭا ئۆگەت.",
+        "exampleTranslation": "教我。"
+      },
+      {
+        "word": "سىنىپ",
+        "translation": "教室／班级",
+        "partOfSpeech": "名词",
+        "example": "سىنىپتا ئوقۇغۇچىلار.",
+        "exampleTranslation": "教室里有学生。"
+      },
+      {
+        "word": "قول",
+        "translation": "手",
+        "partOfSpeech": "名词",
+        "example": "بەش قول.",
+        "exampleTranslation": "五只手。"
+      },
+      {
+        "word": "كۈن",
+        "translation": "天／日／太阳",
+        "partOfSpeech": "名词",
+        "example": "يەتتە كۈن.",
+        "exampleTranslation": "七天。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"سۈرەت\" 的复数是？",
-        "options": ["سۈرەتلەر", "سۈرەتلار", "سۈرىتىم", "سۈرەتچى"],
+        "options": [
+          "سۈرەتلەر",
+          "سۈرەتلار",
+          "سۈرىتىم",
+          "سۈرەتچى"
+        ],
         "answer": 0,
         "explanation": "سۈرەت 含前元音 ü，复数用 -لەر：سۈرەتلەر。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بەش قەلەم\" 中，قەلەم 为什么不加复数？",
-        "options": ["因为前面有数字", "因为是不可数名词", "因为是专有名词", "因为是形容词"],
+        "options": [
+          "因为前面有数字",
+          "因为是不可数名词",
+          "因为是专有名词",
+          "因为是形容词"
+        ],
         "answer": 0,
         "explanation": "数字 + 名词时，名词保持单数。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "描述\"又大又整齐\"，应说？",
-        "options": ["چوڭ ھەم رەتلىك", "چوڭ مۇ رەتلىك", "چوڭ ئەمەس رەتلىك", "چوڭ دىن رەتلىك"],
+        "options": [
+          "چوڭ ھەم رەتلىك",
+          "چوڭ مۇ رەتلىك",
+          "چوڭ ئەمەس رەتلىك",
+          "چوڭ دىن رەتلىك"
+        ],
         "answer": 0,
         "explanation": "ھەم 连接并列形容词，表\"又……又……\"。"
       }

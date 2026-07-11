@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئوقۇتقۇچى", "text": "بالىلار، ئولتۇرۇڭلار!", "translation": "孩子们，坐下！" },
-      { "speaker": "ئوقۇغۇچىلار", "text": "ماقۇل، ئوقۇتقۇچى.", "translation": "好的，老师。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "كىتابنى ئېچىڭلار، دەرسنى ئاڭلاڭلار.", "translation": "打开书，听课。" },
-      { "speaker": "ئوقۇغۇچىلار", "text": "ماقۇل. بىز ئاڭلايمىز.", "translation": "好的。我们听。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "سوئال سوراڭلار، تەپىلماڭلار!", "translation": "提问吧，别害羞！" },
-      { "speaker": "ئەلى", "text": "ئوقۇتقۇچى، مەن سوراي.", "translation": "老师，我问。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "سورا، ئەلى! ياخشى!", "translation": "问吧，艾力！好！" },
-      { "speaker": "ئەلى", "text": "رەھمەت! مەن چۈشەندىم.", "translation": "谢谢！我明白了。" }
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "بالىلار، ئولتۇرۇڭلار!",
+        "translation": "孩子们，坐下！"
+      },
+      {
+        "speaker": "ئوقۇغۇچىلار",
+        "text": "ماقۇل، ئوقۇتقۇچى.",
+        "translation": "好的，老师。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "كىتابنى ئېچىڭلار، دەرسنى ئاڭلاڭلار.",
+        "translation": "打开书，听课。"
+      },
+      {
+        "speaker": "ئوقۇغۇچىلار",
+        "text": "ماقۇل. بىز ئاڭلايمىز.",
+        "translation": "好的。我们听。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "سوئال سوراڭلار، تەپىلماڭلار!",
+        "translation": "提问吧，别害羞！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئوقۇتقۇچى، مەن سوراي.",
+        "translation": "老师，我问。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "سورا، ئەلى! ياخشى!",
+        "translation": "问吧，艾力！好！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت! مەن چۈشەندىم.",
+        "translation": "谢谢！我明白了。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئولتۇرماق", "translation": "坐", "partOfSpeech": "动词", "example": "ئولتۇرۇڭلار." },
-      { "word": "ئاچماق", "translation": "打开", "partOfSpeech": "动词", "example": "كىتابنى ئېچىڭلار." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "سوئال سوراڭلار." },
-      { "word": "تەپىلماق", "translation": "害羞／畏缩", "partOfSpeech": "动词", "example": "تەپىلماڭلار." },
-      { "word": "بالىلار", "translation": "孩子们", "partOfSpeech": "名词", "example": "بالىلار، ئولتۇرۇڭلار." },
-      { "word": "سوئال", "translation": "问题", "partOfSpeech": "名词", "example": "سوئال سوراڭ." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "دەرسنى ئاڭلاڭلار." },
-      { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "تاپشۇرۇقنى قىلىڭلار." },
-      { "word": "چۈشەنمەك", "translation": "明白", "partOfSpeech": "动词", "example": "چۈشەندىم." },
-      { "word": "سوراش", "translation": "问（动名词）", "partOfSpeech": "动词", "example": "سوراڭلار." },
-      { "word": "ئوقۇتقۇچى", "translation": "老师", "partOfSpeech": "名词", "example": "ئوقۇتقۇچى دېدى." },
-      { "word": "ماقۇل", "translation": "好的／同意", "partOfSpeech": "感叹词", "example": "ماقۇل، ئوقۇتقۇچى." }
+      {
+        "word": "ئولتۇرماق",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ئولتۇرۇڭلار.",
+        "exampleTranslation": "请坐。"
+      },
+      {
+        "word": "ئاچماق",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "كىتابنى ئېچىڭلار.",
+        "exampleTranslation": "打开书。"
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "سوئال سوراڭلار.",
+        "exampleTranslation": "请提问。"
+      },
+      {
+        "word": "تەپىلماق",
+        "translation": "害羞／畏缩",
+        "partOfSpeech": "动词",
+        "example": "تەپىلماڭلار.",
+        "exampleTranslation": "不要着急。"
+      },
+      {
+        "word": "بالىلار",
+        "translation": "孩子们",
+        "partOfSpeech": "名词",
+        "example": "بالىلار، ئولتۇرۇڭلار.",
+        "exampleTranslation": "孩子们，请坐。"
+      },
+      {
+        "word": "سوئال",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "سوئال سوراڭ.",
+        "exampleTranslation": "请提问。"
+      },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "دەرسنى ئاڭلاڭلار.",
+        "exampleTranslation": "听课。"
+      },
+      {
+        "word": "قىلماق",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "تاپشۇرۇقنى قىلىڭلار.",
+        "exampleTranslation": "做作业。"
+      },
+      {
+        "word": "چۈشەنمەك",
+        "translation": "明白",
+        "partOfSpeech": "动词",
+        "example": "چۈشەندىم.",
+        "exampleTranslation": "我明白了。"
+      },
+      {
+        "word": "سوراش",
+        "translation": "问（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سوراڭلار.",
+        "exampleTranslation": "请问。"
+      },
+      {
+        "word": "ئوقۇتقۇچى",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ئوقۇتقۇچى دېدى.",
+        "exampleTranslation": "老师说了。"
+      },
+      {
+        "word": "ماقۇل",
+        "translation": "好的／同意",
+        "partOfSpeech": "感叹词",
+        "example": "ماقۇل، ئوقۇتقۇچى.",
+        "exampleTranslation": "好的，老师。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "礼貌命令\"请坐\"（对一人），应说？",
-        "options": ["ئولتۇرۇڭ!", "ئولتۇر!", "ئولتۇرۇڭلار!", "ئولتۇرايلى!"],
+        "options": [
+          "ئولتۇرۇڭ!",
+          "ئولتۇر!",
+          "ئولتۇرۇڭلار!",
+          "ئولتۇرايلى!"
+        ],
         "answer": 0,
         "explanation": "敬称命令式 -ڭ/-ڭىز：ئولتۇرۇڭ（请坐）。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بارما!\" 是什么意思？",
-        "options": ["别去！（否定命令）", "去吧！（命令）", "他去。", "我去。"],
+        "options": [
+          "别去！（否定命令）",
+          "去吧！（命令）",
+          "他去。",
+          "我去。"
+        ],
         "answer": 0,
         "explanation": "-ما 是否定命令后缀，بارما = 别去。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "对多人说\"坐下\"，应说？",
-        "options": ["ئولتۇرۇڭلار!", "ئولتۇرۇڭ!", "ئولتۇر!", "ئولتۇرسۇن!"],
+        "options": [
+          "ئولتۇرۇڭلار!",
+          "ئولتۇرۇڭ!",
+          "ئولتۇر!",
+          "ئولتۇرسۇن!"
+        ],
         "answer": 0,
         "explanation": "第二人称复数命令式 -ڭلار：ئولتۇرۇڭلار。"
       }

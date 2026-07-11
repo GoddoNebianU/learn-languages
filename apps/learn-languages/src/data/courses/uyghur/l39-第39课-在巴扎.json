@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ نېمە؟", "translation": "这是什么？" },
-      { "speaker": "ساتقۇچى", "text": "بۇ ئالما. شىنجاڭنىڭ ئالمىسى.", "translation": "这是苹果。新疆的苹果。" },
-      { "speaker": "گۈلى", "text": "قانچە پۇل؟", "translation": "多少钱？" },
-      { "speaker": "ساتقۇچى", "text": "بىر كىلو ئون يۈەن.", "translation": "一公斤十元。" },
-      { "speaker": "گۈلى", "text": "قايسى ئالمىدىن ياخشىراقى؟", "translation": "哪个苹果更好？" },
-      { "speaker": "ساتقۇچى", "text": "بۇ قىزىل ئالما ياخشىراق، تاتلىقراق.", "translation": "这红苹果更好，更甜。" },
-      { "speaker": "گۈلى", "text": "ئەرزانراق قىلغىلى بولامدۇ؟", "translation": "能便宜点吗？" },
-      { "speaker": "ساتقۇچى", "text": "بولىدۇ، ساڭا سەككىز يۈەن.", "translation": "可以，给你八元。" }
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ نېمە؟",
+        "translation": "这是什么？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بۇ ئالما. شىنجاڭنىڭ ئالمىسى.",
+        "translation": "这是苹果。新疆的苹果。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "قانچە پۇل؟",
+        "translation": "多少钱？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بىر كىلو ئون يۈەن.",
+        "translation": "一公斤十元。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "قايسى ئالمىدىن ياخشىراقى؟",
+        "translation": "哪个苹果更好？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بۇ قىزىل ئالما ياخشىراق، تاتلىقراق.",
+        "translation": "这红苹果更好，更甜。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەرزانراق قىلغىلى بولامدۇ؟",
+        "translation": "能便宜点吗？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بولىدۇ، ساڭا سەككىز يۈەن.",
+        "translation": "可以，给你八元。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بازار", "translation": "市场／巴扎", "partOfSpeech": "名词", "example": "بازارغا باردىم." },
-      { "word": "ساتقۇچى", "translation": "卖家／售货员", "partOfSpeech": "名词", "example": "ساتقۇچىدىن سورىدىم." },
-      { "word": "ئالما", "translation": "苹果", "partOfSpeech": "名词", "example": "شىنجاڭنىڭ ئالمىسى." },
-      { "word": "كىلو", "translation": "公斤／千克", "partOfSpeech": "名词", "example": "بىر كىلو." },
-      { "word": "قىزىل", "translation": "红的", "partOfSpeech": "形容词", "example": "قىزىل ئالما." },
-      { "word": "تاتلىقراق", "translation": "更甜", "partOfSpeech": "形容词＋比较级", "example": "تاتلىقراق." },
-      { "word": "قانچە", "translation": "多少（钱／数）", "partOfSpeech": "疑问词", "example": "قانچە پۇل？" },
-      { "word": "قايسى", "translation": "哪个", "partOfSpeech": "疑问词", "example": "قايسى ياخشى？" },
-      { "word": "نېمە", "translation": "什么", "partOfSpeech": "疑问词", "example": "بۇ نېمە？" },
-      { "word": "ئەرزانراق", "translation": "更便宜", "partOfSpeech": "形容词＋比较级", "example": "ئەرزانراق قىلغىلى." },
-      { "word": "بولماق", "translation": "可以／行", "partOfSpeech": "动词", "example": "بولىدۇ." },
-      { "word": "قىلماق", "translation": "做／弄", "partOfSpeech": "动词", "example": "ئەرزانراق قىلىڭ." }
+      {
+        "word": "بازار",
+        "translation": "市场／巴扎",
+        "partOfSpeech": "名词",
+        "example": "بازارغا باردىم.",
+        "exampleTranslation": "我去了市场。"
+      },
+      {
+        "word": "ساتقۇچى",
+        "translation": "卖家／售货员",
+        "partOfSpeech": "名词",
+        "example": "ساتقۇچىدىن سورىدىم.",
+        "exampleTranslation": "我问了卖家。"
+      },
+      {
+        "word": "ئالما",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "شىنجاڭنىڭ ئالمىسى.",
+        "exampleTranslation": "新疆的苹果。"
+      },
+      {
+        "word": "كىلو",
+        "translation": "公斤／千克",
+        "partOfSpeech": "名词",
+        "example": "بىر كىلو.",
+        "exampleTranslation": "一公斤。"
+      },
+      {
+        "word": "قىزىل",
+        "translation": "红的",
+        "partOfSpeech": "形容词",
+        "example": "قىزىل ئالما.",
+        "exampleTranslation": "红苹果。"
+      },
+      {
+        "word": "تاتلىقراق",
+        "translation": "更甜",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "تاتلىقراق.",
+        "exampleTranslation": "甜一点的。"
+      },
+      {
+        "word": "قانچە",
+        "translation": "多少（钱／数）",
+        "partOfSpeech": "疑问词",
+        "example": "قانچە پۇل？",
+        "exampleTranslation": "多少钱？"
+      },
+      {
+        "word": "قايسى",
+        "translation": "哪个",
+        "partOfSpeech": "疑问词",
+        "example": "قايسى ياخشى？",
+        "exampleTranslation": "哪个好？"
+      },
+      {
+        "word": "نېمە",
+        "translation": "什么",
+        "partOfSpeech": "疑问词",
+        "example": "بۇ نېمە？",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "ئەرزانراق",
+        "translation": "更便宜",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "ئەرزانراق قىلغىلى.",
+        "exampleTranslation": "能便宜点吗？"
+      },
+      {
+        "word": "بولماق",
+        "translation": "可以／行",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ.",
+        "exampleTranslation": "可以。"
+      },
+      {
+        "word": "قىلماق",
+        "translation": "做／弄",
+        "partOfSpeech": "动词",
+        "example": "ئەرزانراق قىلىڭ.",
+        "exampleTranslation": "便宜点吧。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"多少钱\"，应说？",
-        "options": ["قانچە پۇل؟", "نېمە؟", "قايسى؟", "نەدە؟"],
+        "options": [
+          "قانچە پۇل؟",
+          "نېمە؟",
+          "قايسى؟",
+          "نەدە؟"
+        ],
         "answer": 0,
         "explanation": "قانچە پۇل = 多少钱。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئەرزانراق قىلغىلى بولامدۇ？\" 是什么意思？",
-        "options": ["能便宜点吗？", "多少钱？", "这是什么？", "哪个好？"],
+        "options": [
+          "能便宜点吗？",
+          "多少钱？",
+          "这是什么？",
+          "哪个好？"
+        ],
         "answer": 0,
         "explanation": "ئەرزانراق（更便宜）+ قىلغىلى بولامدۇ（能做吗）= 能便宜点吗。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"نەدە\" 是问什么？",
-        "options": ["在哪里", "什么", "多少", "何时"],
+        "options": [
+          "在哪里",
+          "什么",
+          "多少",
+          "何时"
+        ],
         "answer": 0,
         "explanation": "نەدە = 在哪里（位格疑问）。"
       }

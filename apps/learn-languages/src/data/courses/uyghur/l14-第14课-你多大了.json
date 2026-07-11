@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ئەخمەت، سەن نەچچە ياشقا كىردىڭ؟", "translation": "艾合麦提，你几岁了？" },
-      { "speaker": "ئەخمەت", "text": "مەن ئون ئىككى ياشقا كىردىم. سەنچۇ؟", "translation": "我十二岁了。你呢？" },
-      { "speaker": "ئەلى", "text": "مەن ئون بىر ياشتا. سەندىن بىر ياش كىچىك.", "translation": "我十一岁。比你小一岁。" },
-      { "speaker": "ئەخمەت", "text": "گۈلىچۇ؟ ئۇ نەچچە ياش؟", "translation": "古丽呢？她几岁？" },
-      { "speaker": "ئەلى", "text": "ئۇ ئون ئۈچ ياشتا. ئۇ بىزدىن چوڭ.", "translation": "她十三岁。她比我们大。" },
-      { "speaker": "ئەخمەت", "text": "كىم ئەڭ چوڭ؟", "translation": "谁最大？" },
-      { "speaker": "ئەلى", "text": "گۈلى ئەڭ چوڭ، مەن ئەڭ كىچىك.", "translation": "古丽最大，我最小。" },
-      { "speaker": "ئەخمەت", "text": "چۈشەندىم، رەھمەت!", "translation": "我明白了，谢谢！" }
+      {
+        "speaker": "ئەلى",
+        "text": "ئەخمەت، سەن نەچچە ياشقا كىردىڭ؟",
+        "translation": "艾合麦提，你几岁了？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەن ئون ئىككى ياشقا كىردىم. سەنچۇ؟",
+        "translation": "我十二岁了。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئون بىر ياشتا. سەندىن بىر ياش كىچىك.",
+        "translation": "我十一岁。比你小一岁。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "گۈلىچۇ؟ ئۇ نەچچە ياش؟",
+        "translation": "古丽呢？她几岁？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ ئون ئۈچ ياشتا. ئۇ بىزدىن چوڭ.",
+        "translation": "她十三岁。她比我们大。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "كىم ئەڭ چوڭ؟",
+        "translation": "谁最大？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "گۈلى ئەڭ چوڭ، مەن ئەڭ كىچىك.",
+        "translation": "古丽最大，我最小。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "چۈشەندىم، رەھمەت!",
+        "translation": "我明白了，谢谢！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ياشقا كىرمەك", "translation": "满…岁", "partOfSpeech": "词组", "example": "ئون ئىككى ياشقا كىردىم." },
-      { "word": "ياش（名词）", "translation": "岁／年龄", "partOfSpeech": "名词", "example": "نەچچە ياش？" },
-      { "word": "ياش（形容词）", "translation": "年轻的", "partOfSpeech": "形容词", "example": "ئۇ ياش ئادەم." },
-      { "word": "چوڭ", "translation": "大／年长", "partOfSpeech": "形容词", "example": "ئۇ چوڭ." },
-      { "word": "كىچىك", "translation": "小／年幼", "partOfSpeech": "形容词", "example": "مەن كىچىك." },
-      { "word": "قېرى", "translation": "老／年老", "partOfSpeech": "形容词", "example": "بوۋام قېرى." },
-      { "word": "چۈشەنمەك", "translation": "明白／理解", "partOfSpeech": "动词", "example": "چۈشەندىم." },
-      { "word": "كىم", "translation": "谁", "partOfSpeech": "代词", "example": "كىم ئەڭ چوڭ？" },
-      { "word": "سەندىن", "translation": "比你（从格）", "partOfSpeech": "代词＋从格", "example": "سەندىن چوڭ." },
-      { "word": "بىزدىن", "translation": "比我们（从格）", "partOfSpeech": "代词＋从格", "example": "بىزدىن كىچىك." },
-      { "word": "مەندىن", "translation": "比我（从格）", "partOfSpeech": "代词＋从格", "example": "ئۇ مەندىن چوڭ." },
-      { "word": "ئەڭ", "translation": "最", "partOfSpeech": "副词", "example": "ئەڭ چوڭ." }
+      {
+        "word": "ياشقا كىرمەك",
+        "translation": "满…岁",
+        "partOfSpeech": "词组",
+        "example": "ئون ئىككى ياشقا كىردىم.",
+        "exampleTranslation": "我十二岁了。"
+      },
+      {
+        "word": "ياش（名词）",
+        "translation": "岁／年龄",
+        "partOfSpeech": "名词",
+        "example": "نەچچە ياش？",
+        "exampleTranslation": "几岁？"
+      },
+      {
+        "word": "ياش（形容词）",
+        "translation": "年轻的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ياش ئادەم.",
+        "exampleTranslation": "他年轻。"
+      },
+      {
+        "word": "چوڭ",
+        "translation": "大／年长",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ چوڭ.",
+        "exampleTranslation": "他大。"
+      },
+      {
+        "word": "كىچىك",
+        "translation": "小／年幼",
+        "partOfSpeech": "形容词",
+        "example": "مەن كىچىك.",
+        "exampleTranslation": "我小。"
+      },
+      {
+        "word": "قېرى",
+        "translation": "老／年老",
+        "partOfSpeech": "形容词",
+        "example": "بوۋام قېرى.",
+        "exampleTranslation": "我爷爷老了。"
+      },
+      {
+        "word": "چۈشەنمەك",
+        "translation": "明白／理解",
+        "partOfSpeech": "动词",
+        "example": "چۈشەندىم.",
+        "exampleTranslation": "明白了。"
+      },
+      {
+        "word": "كىم",
+        "translation": "谁",
+        "partOfSpeech": "代词",
+        "example": "كىم ئەڭ چوڭ？",
+        "exampleTranslation": "谁最大？"
+      },
+      {
+        "word": "سەندىن",
+        "translation": "比你（从格）",
+        "partOfSpeech": "代词＋从格",
+        "example": "سەندىن چوڭ.",
+        "exampleTranslation": "比你大。"
+      },
+      {
+        "word": "بىزدىن",
+        "translation": "比我们（从格）",
+        "partOfSpeech": "代词＋从格",
+        "example": "بىزدىن كىچىك.",
+        "exampleTranslation": "比我们小。"
+      },
+      {
+        "word": "مەندىن",
+        "translation": "比我（从格）",
+        "partOfSpeech": "代词＋从格",
+        "example": "ئۇ مەندىن چوڭ.",
+        "exampleTranslation": "他比我大。"
+      },
+      {
+        "word": "ئەڭ",
+        "translation": "最",
+        "partOfSpeech": "副词",
+        "example": "ئەڭ چوڭ.",
+        "exampleTranslation": "最大。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "礼貌问对方年龄，应说？",
-        "options": ["نەچچە ياشقا كىردىڭىز؟", "سەن كىم؟", "بۇ نېمە؟", "قانچە پۇل؟"],
+        "options": [
+          "نەچچە ياشقا كىردىڭىز؟",
+          "سەن كىم؟",
+          "بۇ نېمە؟",
+          "قانچە پۇل؟"
+        ],
         "answer": 0,
         "explanation": "نەچچە ياشقا كىردىڭىز 是礼貌问年龄的方式。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن سەندىن بىر ياش كىچىك\" 中 سەندىن 表示？",
-        "options": ["比你", "和你", "你的", "给你"],
+        "options": [
+          "比你",
+          "和你",
+          "你的",
+          "给你"
+        ],
         "answer": 0,
         "explanation": "سەندىن 是 سەن + 从格 دىن，表\"比你\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "回答\"我12岁\"，应说？",
-        "options": ["مەن 12 ياشتا.", "مەن 12 ياش.", "مەن 12 ياشقا.", "مەن 12 يىل."],
+        "options": [
+          "مەن 12 ياشتا.",
+          "مەن 12 ياش.",
+          "مەن 12 ياشقا.",
+          "مەن 12 يىل."
+        ],
         "answer": 0,
         "explanation": "ياشتا（在…岁）是回答年龄的标准形式。"
       }

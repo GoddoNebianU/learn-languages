@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "كۈتكۈچى", "text": "خۇش كەپسىز! مەرھەمەت، ئولتۇرۇڭ!", "translation": "欢迎光临！请坐！" },
-      { "speaker": "دادام", "text": "رەھمەت. بىزگە تىزىملىكنى ئەكىلىڭ.", "translation": "谢谢。给我们拿菜单。" },
-      { "speaker": "كۈتكۈچى", "text": "ماقۇل، مانا تىزىملىك. نېمە يەيسىلەر؟", "translation": "好的，这是菜单。你们吃什么？" },
-      { "speaker": "دادام", "text": "ماڭا شورپا بېرىڭ. ئوغلۇمغا پولۇ بېرىڭ.", "translation": "给我汤。给我儿子抓饭。" },
-      { "speaker": "كۈتكۈچى", "text": "نانمۇ ئالامسىلەر؟", "translation": "也要馕吗？" },
-      { "speaker": "دادام", "text": "ھەئە، ئىككى نان بېرىڭ.", "translation": "是的，给两个馕。" },
-      { "speaker": "كۈتكۈچى", "text": "چاي ئىچەمسىلەر؟", "translation": "喝茶吗？" },
-      { "speaker": "دادام", "text": "ھەئە، ئىككى چاي. ھېسابنى ئېلىپ كېلىڭ.", "translation": "是的，两杯茶。拿账单来。" }
+      {
+        "speaker": "كۈتكۈچى",
+        "text": "خۇش كەپسىز! مەرھەمەت، ئولتۇرۇڭ!",
+        "translation": "欢迎光临！请坐！"
+      },
+      {
+        "speaker": "دادام",
+        "text": "رەھمەت. بىزگە تىزىملىكنى ئەكىلىڭ.",
+        "translation": "谢谢。给我们拿菜单。"
+      },
+      {
+        "speaker": "كۈتكۈچى",
+        "text": "ماقۇل، مانا تىزىملىك. نېمە يەيسىلەر؟",
+        "translation": "好的，这是菜单。你们吃什么？"
+      },
+      {
+        "speaker": "دادام",
+        "text": "ماڭا شورپا بېرىڭ. ئوغلۇمغا پولۇ بېرىڭ.",
+        "translation": "给我汤。给我儿子抓饭。"
+      },
+      {
+        "speaker": "كۈتكۈچى",
+        "text": "نانمۇ ئالامسىلەر؟",
+        "translation": "也要馕吗？"
+      },
+      {
+        "speaker": "دادام",
+        "text": "ھەئە، ئىككى نان بېرىڭ.",
+        "translation": "是的，给两个馕。"
+      },
+      {
+        "speaker": "كۈتكۈچى",
+        "text": "چاي ئىچەمسىلەر؟",
+        "translation": "喝茶吗？"
+      },
+      {
+        "speaker": "دادام",
+        "text": "ھەئە، ئىككى چاي. ھېسابنى ئېلىپ كېلىڭ.",
+        "translation": "是的，两杯茶。拿账单来。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئاشخانا", "translation": "餐厅／饭馆", "partOfSpeech": "名词", "example": "ئاشخانىغا باردىم." },
-      { "word": "كۈتكۈچى", "translation": "服务员", "partOfSpeech": "名词", "example": "كۈتكۈچى چاي ئەكەلدى." },
-      { "word": "تىزىملىك", "translation": "菜单", "partOfSpeech": "名词", "example": "تىزىملىكنى ئەكەلدى." },
-      { "word": "بۇيرۇتماق", "translation": "点／订购", "partOfSpeech": "动词", "example": "پولۇ بۇيرۇتتۇم." },
-      { "word": "شورپا", "translation": "汤", "partOfSpeech": "名词", "example": "شورپا ئىچتۇق." },
-      { "word": "ھېساب", "translation": "账单／账", "partOfSpeech": "名词", "example": "ھېسابنى تۆلىدىم." },
-      { "word": "تۆلىمەك", "translation": "付款／支付", "partOfSpeech": "动词", "example": "ھېسابنى تۆلىدىم." },
-      { "word": "مەرھەمەت", "translation": "请／欢迎", "partOfSpeech": "感叹词", "example": "مەرھەمەت، كىرىڭ." },
-      { "word": "خۇش كەپسىز", "translation": "欢迎", "partOfSpeech": "感叹词", "example": "خۇش كەپسىز!" },
-      { "word": "مانا", "translation": "这是／给", "partOfSpeech": "副词／代词", "example": "مانا تىزىملىك." },
-      { "word": "ئوغلۇم", "translation": "我的儿子", "partOfSpeech": "名词＋领属", "example": "ئوغلۇمغا پولۇ." },
-      { "word": "ئىككى نان", "translation": "两个馕", "partOfSpeech": "数＋名", "example": "ئىككى نان بېرىڭ." }
+      {
+        "word": "ئاشخانا",
+        "translation": "餐厅／饭馆",
+        "partOfSpeech": "名词",
+        "example": "ئاشخانىغا باردىم.",
+        "exampleTranslation": "我去了厨房。"
+      },
+      {
+        "word": "كۈتكۈچى",
+        "translation": "服务员",
+        "partOfSpeech": "名词",
+        "example": "كۈتكۈچى چاي ئەكەلدى.",
+        "exampleTranslation": "服务员端来了茶。"
+      },
+      {
+        "word": "تىزىملىك",
+        "translation": "菜单",
+        "partOfSpeech": "名词",
+        "example": "تىزىملىكنى ئەكەلدى.",
+        "exampleTranslation": "他把菜单拿来了。"
+      },
+      {
+        "word": "بۇيرۇتماق",
+        "translation": "点／订购",
+        "partOfSpeech": "动词",
+        "example": "پولۇ بۇيرۇتتۇم.",
+        "exampleTranslation": "我点了抓饭。"
+      },
+      {
+        "word": "شورپا",
+        "translation": "汤",
+        "partOfSpeech": "名词",
+        "example": "شورپا ئىچتۇق.",
+        "exampleTranslation": "我们喝了汤。"
+      },
+      {
+        "word": "ھېساب",
+        "translation": "账单／账",
+        "partOfSpeech": "名词",
+        "example": "ھېسابنى تۆلىدىم.",
+        "exampleTranslation": "我付了账。"
+      },
+      {
+        "word": "تۆلىمەك",
+        "translation": "付款／支付",
+        "partOfSpeech": "动词",
+        "example": "ھېسابنى تۆلىدىم.",
+        "exampleTranslation": "我付了账。"
+      },
+      {
+        "word": "مەرھەمەت",
+        "translation": "请／欢迎",
+        "partOfSpeech": "感叹词",
+        "example": "مەرھەمەت، كىرىڭ.",
+        "exampleTranslation": "请进。"
+      },
+      {
+        "word": "خۇش كەپسىز",
+        "translation": "欢迎",
+        "partOfSpeech": "感叹词",
+        "example": "خۇش كەپسىز!",
+        "exampleTranslation": "欢迎光临！"
+      },
+      {
+        "word": "مانا",
+        "translation": "这是／给",
+        "partOfSpeech": "副词／代词",
+        "example": "مانا تىزىملىك.",
+        "exampleTranslation": "这是菜单。"
+      },
+      {
+        "word": "ئوغلۇم",
+        "translation": "我的儿子",
+        "partOfSpeech": "名词＋领属",
+        "example": "ئوغلۇمغا پولۇ.",
+        "exampleTranslation": "给我儿子抓饭。"
+      },
+      {
+        "word": "ئىككى نان",
+        "translation": "两个馕",
+        "partOfSpeech": "数＋名",
+        "example": "ئىككى نان بېرىڭ.",
+        "exampleTranslation": "请给我两个馕。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "服务员说\"请坐\"，应说？",
-        "options": ["ئولتۇرۇڭ!", "كەل!", "يېگىن!", "ئىچ!"],
+        "options": [
+          "ئولتۇرۇڭ!",
+          "كەل!",
+          "يېگىن!",
+          "ئىچ!"
+        ],
         "answer": 0,
         "explanation": "ئولتۇرۇڭ 是 ئولتۇرماق 的礼貌命令式。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ماڭا شورپا بېرىڭ\" 中 ماڭا 是？",
-        "options": ["给我（向格）", "看见我（宾格）", "我的（属格）", "比我（从格）"],
+        "options": [
+          "给我（向格）",
+          "看见我（宾格）",
+          "我的（属格）",
+          "比我（从格）"
+        ],
         "answer": 0,
         "explanation": "ماڭا 是 مەن 的与格，表\"给我\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"كۈتكۈچى بىزگە تىزىملىكنى ئەكەلدى\" 的语序是？",
-        "options": ["主-向格-宾格-动", "主-宾格-向格-动", "主-动-宾", "宾-主-动"],
+        "options": [
+          "主-向格-宾格-动",
+          "主-宾格-向格-动",
+          "主-动-宾",
+          "宾-主-动"
+        ],
         "answer": 0,
         "explanation": "كۈتكۈچى(主) بىزگە(向格) تىزىملىكنى(宾格) ئەكەلدى(动)。"
       }

@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "سالام! ياخشىمۇسىز؟", "translation": "你好！您好？" },
-      { "speaker": "گۈلى", "text": "ياخشى، رەھمەت. ئۆزىڭىزچۇ؟", "translation": "很好，谢谢。您呢？" },
-      { "speaker": "ئەلى", "text": "مەنمۇ ياخشى، رەھمەت.", "translation": "我也很好，谢谢。" },
-      { "speaker": "گۈلى", "text": "سىز ئوقۇغۇچىمۇ؟", "translation": "您是学生吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەن ئوقۇغۇچى. سىزچۇ؟", "translation": "是的，我是学生。您呢？" },
-      { "speaker": "گۈلى", "text": "مەنمۇ ئوقۇغۇچى. ئۇ ئوقۇتقۇچى ئەمەس.", "translation": "我也是学生。他不是老师。" },
-      { "speaker": "ئەلى", "text": "خوش، ئەتە كۆرۈشەيلى!", "translation": "再见，明天见！" },
-      { "speaker": "گۈلى", "text": "خەيرى-خوش!", "translation": "再见！" }
+      {
+        "speaker": "ئەلى",
+        "text": "سالام! ياخشىمۇسىز؟",
+        "translation": "你好！您好？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ياخشى، رەھمەت. ئۆزىڭىزچۇ؟",
+        "translation": "很好，谢谢。您呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەنمۇ ياخشى، رەھمەت.",
+        "translation": "我也很好，谢谢。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سىز ئوقۇغۇچىمۇ؟",
+        "translation": "您是学生吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەن ئوقۇغۇچى. سىزچۇ؟",
+        "translation": "是的，我是学生。您呢？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەنمۇ ئوقۇغۇچى. ئۇ ئوقۇتقۇچى ئەمەس.",
+        "translation": "我也是学生。他不是老师。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "خوش، ئەتە كۆرۈشەيلى!",
+        "translation": "再见，明天见！"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "خەيرى-خوش!",
+        "translation": "再见！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "سالام", "translation": "你好（问候）", "partOfSpeech": "感叹词", "example": "سالام! ياخشىمۇسىز؟" },
-      { "word": "ياخشىمۇسىز", "translation": "您好", "partOfSpeech": "感叹词", "example": "ياخشىمۇسىز، ئەلى!" },
-      { "word": "خوش", "translation": "再见", "partOfSpeech": "感叹词", "example": "خوش، ئەتە كۆرۈشەيلى!" },
-      { "word": "خەيرى-خوش", "translation": "再见／珍重", "partOfSpeech": "感叹词", "example": "خەيرى-خوش، دوستۇم!" },
-      { "word": "رەھمەت", "translation": "谢谢", "partOfSpeech": "感叹词", "example": "رەھمەت سىزگە!" },
-      { "word": "ئەڭسە", "translation": "不客气／请", "partOfSpeech": "感叹词", "example": "ئەڭسە، كىرىڭ!" },
-      { "word": "ياخشى", "translation": "好／好的", "partOfSpeech": "形容词", "example": "ئۇ ياخشى دوست." },
-      { "word": "يامان", "translation": "坏／糟糕", "partOfSpeech": "形容词", "example": "بۇ يامان ئەمەس." },
-      { "word": "ئوقۇغۇچى", "translation": "学生", "partOfSpeech": "名词", "example": "مەن ئوقۇغۇچى." },
-      { "word": "ئوقۇتقۇچى", "translation": "老师", "partOfSpeech": "名词", "example": "ئۇ ئوقۇتقۇچى." },
-      { "word": "دوست", "translation": "朋友", "partOfSpeech": "名词", "example": "ئۇ مېنىڭ دوستۇم." },
-      { "word": "تونۇش", "translation": "熟人／认识", "partOfSpeech": "名词", "example": "بىز تونۇش." }
+      {
+        "word": "سالام",
+        "translation": "你好（问候）",
+        "partOfSpeech": "感叹词",
+        "example": "سالام! ياخشىمۇسىز؟",
+        "exampleTranslation": "你好！您好吗？"
+      },
+      {
+        "word": "ياخشىمۇسىز",
+        "translation": "您好",
+        "partOfSpeech": "感叹词",
+        "example": "ياخشىمۇسىز، ئەلى!",
+        "exampleTranslation": "您好，阿里！"
+      },
+      {
+        "word": "خوش",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "خوش، ئەتە كۆرۈشەيلى!",
+        "exampleTranslation": "再见，明天见！"
+      },
+      {
+        "word": "خەيرى-خوش",
+        "translation": "再见／珍重",
+        "partOfSpeech": "感叹词",
+        "example": "خەيرى-خوش، دوستۇم!",
+        "exampleTranslation": "再见，我的朋友！"
+      },
+      {
+        "word": "رەھمەت",
+        "translation": "谢谢",
+        "partOfSpeech": "感叹词",
+        "example": "رەھمەت سىزگە!",
+        "exampleTranslation": "谢谢您！"
+      },
+      {
+        "word": "ئەڭسە",
+        "translation": "不客气／请",
+        "partOfSpeech": "感叹词",
+        "example": "ئەڭسە، كىرىڭ!",
+        "exampleTranslation": "请进，进来吧！"
+      },
+      {
+        "word": "ياخشى",
+        "translation": "好／好的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ياخشى دوست.",
+        "exampleTranslation": "他是个好朋友。"
+      },
+      {
+        "word": "يامان",
+        "translation": "坏／糟糕",
+        "partOfSpeech": "形容词",
+        "example": "بۇ يامان ئەمەس.",
+        "exampleTranslation": "这不坏。"
+      },
+      {
+        "word": "ئوقۇغۇچى",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "مەن ئوقۇغۇچى.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "ئوقۇتقۇچى",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوقۇتقۇچى.",
+        "exampleTranslation": "他是老师。"
+      },
+      {
+        "word": "دوست",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "ئۇ مېنىڭ دوستۇم.",
+        "exampleTranslation": "他是我的朋友。"
+      },
+      {
+        "word": "تونۇش",
+        "translation": "熟人／认识",
+        "partOfSpeech": "名词",
+        "example": "بىز تونۇش.",
+        "exampleTranslation": "我们认识。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"سالام\" 是什么意思？",
-        "options": ["你好", "再见", "谢谢", "对不起"],
+        "options": [
+          "你好",
+          "再见",
+          "谢谢",
+          "对不起"
+        ],
         "answer": 0,
         "explanation": "سالام 是常用的问候语，意为\"你好\"。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "礼貌回应\"ياخشىمۇسىز\"最恰当的说法是？",
-        "options": ["خوش", "ياخشى، رەھمەت", "ياق", "ئەمەس"],
+        "options": [
+          "خوش",
+          "ياخشى، رەھمەت",
+          "ياق",
+          "ئەمەس"
+        ],
         "answer": 1,
         "explanation": "礼貌回应应说\"很好，谢谢\"。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"مەن ئوقۇتقۇچى ئەمەس\" 中的 \"ئەمەس\" 表示？",
-        "options": ["不是", "是的", "也是", "也许"],
+        "options": [
+          "不是",
+          "是的",
+          "也是",
+          "也许"
+        ],
         "answer": 0,
         "explanation": "ئەمەس 是否定系词\"不是\"。"
       }

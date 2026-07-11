@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "ھەر كۈنى نېمە قىلىسەن؟", "translation": "每天你做什么？" },
-      { "speaker": "ئەلى", "text": "ئەتىگەندە ئورنۇمدىن تۇرىمەن.", "translation": "早上我起床。" },
-      { "speaker": "گۈلى", "text": "ناشتا قىلامسەن؟", "translation": "你吃早饭吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، نان يەيمەن، چاي ئىچىمەن.", "translation": "是的，吃馕，喝茶。" },
-      { "speaker": "گۈلى", "text": "مەكتەپكە بارامسەن؟", "translation": "你去学校吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەكتەپتە دەرس ئاڭلايمەن.", "translation": "是的，在学校听课。" },
-      { "speaker": "گۈلى", "text": "كەچتە نېمە قىلىسەن؟", "translation": "晚上你做什么？" },
-      { "speaker": "ئەلى", "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.", "translation": "写作业，读书。" }
+      {
+        "speaker": "گۈلى",
+        "text": "ھەر كۈنى نېمە قىلىسەن؟",
+        "translation": "每天你做什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئەتىگەندە ئورنۇمدىن تۇرىمەن.",
+        "translation": "早上我起床。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ناشتا قىلامسەن؟",
+        "translation": "你吃早饭吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، نان يەيمەن، چاي ئىچىمەن.",
+        "translation": "是的，吃馕，喝茶。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەكتەپكە بارامسەن؟",
+        "translation": "你去学校吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەكتەپتە دەرس ئاڭلايمەن.",
+        "translation": "是的，在学校听课。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كەچتە نېمە قىلىسەن؟",
+        "translation": "晚上你做什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.",
+        "translation": "写作业，读书。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "ئىش قىلىمەن." },
-      { "word": "تۇرماق", "translation": "站／起", "partOfSpeech": "动词", "example": "ئورنۇمدىن تۇرىمەن." },
-      { "word": "يۇيماق", "translation": "洗", "partOfSpeech": "动词", "example": "يۈزۈمنى يۇيىمەن." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "دەرس ئاڭلايمەن." },
-      { "word": "ئوينىماق", "translation": "玩", "partOfSpeech": "动词", "example": "ئوينايمەن." },
-      { "word": "ئىشلىمەك", "translation": "做（事）／工作", "partOfSpeech": "动词", "example": "ئىشلەيمەن." },
-      { "word": "ئورۇن", "translation": "床／座位", "partOfSpeech": "名词", "example": "ئورنۇمدىن." },
-      { "word": "يۈز", "translation": "脸", "partOfSpeech": "名词", "example": "يۈزۈمنى." },
-      { "word": "چىش", "translation": "牙／齿", "partOfSpeech": "名词", "example": "چىشىمنى." },
-      { "word": "ناشتا", "translation": "早饭", "partOfSpeech": "名词", "example": "ناشتا قىلىمەن." },
-      { "word": "تاپشۇرۇق", "translation": "作业", "partOfSpeech": "名词", "example": "تاپشۇرۇق ئىشلەيمەن." },
-      { "word": "ھەر كۈنى", "translation": "每天", "partOfSpeech": "副词词组", "example": "ھەر كۈنى." }
+      {
+        "word": "قىلماق",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "ئىش قىلىمەن.",
+        "exampleTranslation": "我工作。"
+      },
+      {
+        "word": "تۇرماق",
+        "translation": "站／起",
+        "partOfSpeech": "动词",
+        "example": "ئورنۇمدىن تۇرىمەن.",
+        "exampleTranslation": "我起床。"
+      },
+      {
+        "word": "يۇيماق",
+        "translation": "洗",
+        "partOfSpeech": "动词",
+        "example": "يۈزۈمنى يۇيىمەن.",
+        "exampleTranslation": "我洗脸。"
+      },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "دەرس ئاڭلايمەن.",
+        "exampleTranslation": "我听课。"
+      },
+      {
+        "word": "ئوينىماق",
+        "translation": "玩",
+        "partOfSpeech": "动词",
+        "example": "ئوينايمەن.",
+        "exampleTranslation": "我玩。"
+      },
+      {
+        "word": "ئىشلىمەك",
+        "translation": "做（事）／工作",
+        "partOfSpeech": "动词",
+        "example": "ئىشلەيمەن.",
+        "exampleTranslation": "我干活。"
+      },
+      {
+        "word": "ئورۇن",
+        "translation": "床／座位",
+        "partOfSpeech": "名词",
+        "example": "ئورنۇمدىن.",
+        "exampleTranslation": "从床上。"
+      },
+      {
+        "word": "يۈز",
+        "translation": "脸",
+        "partOfSpeech": "名词",
+        "example": "يۈزۈمنى.",
+        "exampleTranslation": "我的脸。"
+      },
+      {
+        "word": "چىش",
+        "translation": "牙／齿",
+        "partOfSpeech": "名词",
+        "example": "چىشىمنى.",
+        "exampleTranslation": "我的牙。"
+      },
+      {
+        "word": "ناشتا",
+        "translation": "早饭",
+        "partOfSpeech": "名词",
+        "example": "ناشتا قىلىمەن.",
+        "exampleTranslation": "我吃早餐。"
+      },
+      {
+        "word": "تاپشۇرۇق",
+        "translation": "作业",
+        "partOfSpeech": "名词",
+        "example": "تاپشۇرۇق ئىشلەيمەن.",
+        "exampleTranslation": "我做作业。"
+      },
+      {
+        "word": "ھەر كۈنى",
+        "translation": "每天",
+        "partOfSpeech": "副词词组",
+        "example": "ھەر كۈنى.",
+        "exampleTranslation": "每天。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بارماق\" 的词干是？",
-        "options": ["بار", "بارى", "بارما", "بارم"],
+        "options": [
+          "بار",
+          "بارى",
+          "بارما",
+          "بارم"
+        ],
         "answer": 0,
         "explanation": "去掉不定式后缀 -ماق 得词干 بار。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "动词不定式的后缀是？",
-        "options": ["-ماق／-مەك", "-دۇ／-دۈ", "-مەن／-سەن", "-لار／-لەر"],
+        "options": [
+          "-ماق／-مەك",
+          "-دۇ／-دۈ",
+          "-مەن／-سەن",
+          "-لار／-لەر"
+        ],
         "answer": 0,
         "explanation": "动词不定式以 -ماق（后元音）/ -مەك（前元音）结尾。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "下列哪个是动词不定式？",
-        "options": ["يازماق", "ياز", "يازىمەن", "يازدى"],
+        "options": [
+          "يازماق",
+          "ياز",
+          "يازىمەن",
+          "يازدى"
+        ],
         "answer": 0,
         "explanation": "يازماق（写）是不定式，带 -ماق 后缀。"
       }

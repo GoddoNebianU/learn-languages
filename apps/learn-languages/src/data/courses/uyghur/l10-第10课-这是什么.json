@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "بۇ نېمە؟", "translation": "这是什么？" },
-      { "speaker": "گۈلى", "text": "بۇ كىتاب. ئۇ نېمە؟", "translation": "这是书。那是什么？" },
-      { "speaker": "ئەلى", "text": "ئۇ قەلەم. ئاۋۇ نېمە؟", "translation": "那是笔。那个是什么？" },
-      { "speaker": "گۈلى", "text": "ئاۋۇ ئۈستەل. شۇ نېمە؟", "translation": "那是桌子。那个是什么？" },
-      { "speaker": "ئەلى", "text": "شۇ ئورۇندۇق. بۇلار سېنىڭمۇ؟", "translation": "那是椅子。这些是你的吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، ھەممىسى مېنىڭ. يېڭىمۇ؟", "translation": "是的，都是我的。是新的吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بەك ياخشى. كونىلىرى قېنى؟", "translation": "是的，很好。旧的呢？" },
-      { "speaker": "گۈلى", "text": "كونىلىرى ئۆيدە.", "translation": "旧的在家里。" }
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ نېمە؟",
+        "translation": "这是什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ كىتاب. ئۇ نېمە؟",
+        "translation": "这是书。那是什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ قەلەم. ئاۋۇ نېمە؟",
+        "translation": "那是笔。那个是什么？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئاۋۇ ئۈستەل. شۇ نېمە؟",
+        "translation": "那是桌子。那个是什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "شۇ ئورۇندۇق. بۇلار سېنىڭمۇ؟",
+        "translation": "那是椅子。这些是你的吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، ھەممىسى مېنىڭ. يېڭىمۇ؟",
+        "translation": "是的，都是我的。是新的吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بەك ياخشى. كونىلىرى قېنى؟",
+        "translation": "是的，很好。旧的呢？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كونىلىرى ئۆيدە.",
+        "translation": "旧的在家里。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بۇلار", "translation": "这些", "partOfSpeech": "代词", "example": "بۇلار مېنىڭ." },
-      { "word": "ئۇلار", "translation": "那些／他们", "partOfSpeech": "代词", "example": "ئۇلار يېڭى." },
-      { "word": "شۇلار", "translation": "那些（特定）", "partOfSpeech": "代词", "example": "شۇلار كېرەك." },
-      { "word": "ئاۋۇلار", "translation": "那些（更远）", "partOfSpeech": "代词", "example": "ئاۋۇلار كىمنىڭ？" },
-      { "word": "ھەممە", "translation": "全部／所有", "partOfSpeech": "代词", "example": "ھەممىسى يېڭى." },
-      { "word": "ھەممىسى", "translation": "都是", "partOfSpeech": "代词", "example": "ھەممىسى مېنىڭ." },
-      { "word": "نەرسە", "translation": "东西", "partOfSpeech": "名词", "example": "بۇ نېمە نەرسە？" },
-      { "word": "كېرەك", "translation": "需要／必要", "partOfSpeech": "形容词／动词", "example": "شۇلار كېرەك." },
-      { "word": "قېنى", "translation": "呢／在哪儿", "partOfSpeech": "副词／语气词", "example": "كونىلىرى قېنى？" },
-      { "word": "سېنىڭ", "translation": "你的", "partOfSpeech": "代词＋属格", "example": "بۇلار سېنىڭمۇ？" },
-      { "word": "كونا", "translation": "旧的", "partOfSpeech": "形容词", "example": "كونا كىتاب." },
-      { "word": "ئىچى", "translation": "里面／内", "partOfSpeech": "名词", "example": "ئۆينىڭ ئىچىدە." }
+      {
+        "word": "بۇلار",
+        "translation": "这些",
+        "partOfSpeech": "代词",
+        "example": "بۇلار مېنىڭ.",
+        "exampleTranslation": "这些是我的。"
+      },
+      {
+        "word": "ئۇلار",
+        "translation": "那些／他们",
+        "partOfSpeech": "代词",
+        "example": "ئۇلار يېڭى.",
+        "exampleTranslation": "那些是新的。"
+      },
+      {
+        "word": "شۇلار",
+        "translation": "那些（特定）",
+        "partOfSpeech": "代词",
+        "example": "شۇلار كېرەك.",
+        "exampleTranslation": "那些是需要的。"
+      },
+      {
+        "word": "ئاۋۇلار",
+        "translation": "那些（更远）",
+        "partOfSpeech": "代词",
+        "example": "ئاۋۇلار كىمنىڭ？",
+        "exampleTranslation": "那些是谁的？"
+      },
+      {
+        "word": "ھەممە",
+        "translation": "全部／所有",
+        "partOfSpeech": "代词",
+        "example": "ھەممىسى يېڭى.",
+        "exampleTranslation": "全都是新的。"
+      },
+      {
+        "word": "ھەممىسى",
+        "translation": "都是",
+        "partOfSpeech": "代词",
+        "example": "ھەممىسى مېنىڭ.",
+        "exampleTranslation": "全都是我的。"
+      },
+      {
+        "word": "نەرسە",
+        "translation": "东西",
+        "partOfSpeech": "名词",
+        "example": "بۇ نېمە نەرسە？",
+        "exampleTranslation": "这是什么东西？"
+      },
+      {
+        "word": "كېرەك",
+        "translation": "需要／必要",
+        "partOfSpeech": "形容词／动词",
+        "example": "شۇلار كېرەك.",
+        "exampleTranslation": "那些是需要的。"
+      },
+      {
+        "word": "قېنى",
+        "translation": "呢／在哪儿",
+        "partOfSpeech": "副词／语气词",
+        "example": "كونىلىرى قېنى？",
+        "exampleTranslation": "旧的呢？"
+      },
+      {
+        "word": "سېنىڭ",
+        "translation": "你的",
+        "partOfSpeech": "代词＋属格",
+        "example": "بۇلار سېنىڭمۇ？",
+        "exampleTranslation": "这些也是你的吗？"
+      },
+      {
+        "word": "كونا",
+        "translation": "旧的",
+        "partOfSpeech": "形容词",
+        "example": "كونا كىتاب.",
+        "exampleTranslation": "旧书。"
+      },
+      {
+        "word": "ئىچى",
+        "translation": "里面／内",
+        "partOfSpeech": "名词",
+        "example": "ئۆينىڭ ئىچىدە.",
+        "exampleTranslation": "在房子里面。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بۇ\" 的复数形式是？",
-        "options": ["بۇلار", "ئۇلار", "شۇلار", "ئاۋۇلار"],
+        "options": [
+          "بۇلار",
+          "ئۇلار",
+          "شۇلار",
+          "ئاۋۇلار"
+        ],
         "answer": 0,
         "explanation": "بۇ（这）的复数是 بۇلار（这些）。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "问\"那是什么\"（远指），应说？",
-        "options": ["ئۇ نېمە؟", "بۇ نېمە؟", "شۇ كىم؟", "ئاۋۇ كىم؟"],
+        "options": [
+          "ئۇ نېمە؟",
+          "بۇ نېمە؟",
+          "شۇ كىم؟",
+          "ئاۋۇ كىم؟"
+        ],
         "answer": 0,
         "explanation": "ئۇ 是远指代词，ئۇ نېمە = 那是什么。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئۇلار\" 可以表示？",
-        "options": ["他们／那些", "这", "谁", "什么"],
+        "options": [
+          "他们／那些",
+          "这",
+          "谁",
+          "什么"
+        ],
         "answer": 0,
         "explanation": "ئۇلار 既是\"那些\"，也是第三人称复数\"他们\"。"
       }

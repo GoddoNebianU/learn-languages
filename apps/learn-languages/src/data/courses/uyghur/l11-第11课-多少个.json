@@ -6,30 +6,134 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "سىنىپتا قانچە ئوقۇغۇچى بار؟", "translation": "教室里有多少学生？" },
-      { "speaker": "گۈلى", "text": "يىگىرمە ئوقۇغۇچى بار. سەنچۇ، سانىيالامسەن؟", "translation": "有二十个学生。你呢，你会数吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بىر، ئىككى، ئۈچ... ئون.", "translation": "会，一、二、三……十。" },
-      { "speaker": "گۈلى", "text": "يارايسەن! ئون بارماق بارمۇ؟", "translation": "真棒！有十个手指吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئون بارماق. بەش قول.", "translation": "是的，十个手指。五只手。" },
-      { "speaker": "گۈلى", "text": "ئۈستەلدە نەچچە كىتاب؟", "translation": "桌上有几本书？" },
-      { "speaker": "ئەلى", "text": "تۆت كىتاب. قەلەم ئۈچ.", "translation": "四本书。笔三支。" },
-      { "speaker": "گۈلى", "text": "بەك ياخشى! ماڭا ئۆگەت!", "translation": "太好了！教我！" }
+      {
+        "speaker": "ئەلى",
+        "text": "سىنىپتا قانچە ئوقۇغۇچى بار؟",
+        "translation": "教室里有多少学生？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "يىگىرمە ئوقۇغۇچى بار. سەنچۇ، سانىيالامسەن؟",
+        "translation": "有二十个学生。你呢，你会数吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بىر، ئىككى، ئۈچ... ئون.",
+        "translation": "会，一、二、三……十。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "يارايسەن! ئون بارماق بارمۇ؟",
+        "translation": "真棒！有十个手指吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئون بارماق. بەش قول.",
+        "translation": "是的，十个手指。五只手。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۈستەلدە نەچچە كىتاب؟",
+        "translation": "桌上有几本书？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "تۆت كىتاب. قەلەم ئۈچ.",
+        "translation": "四本书。笔三支。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بەك ياخشى! ماڭا ئۆگەت!",
+        "translation": "太好了！教我！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بىر", "translation": "一", "partOfSpeech": "数词", "example": "بىر كىتاب." },
-      { "word": "ئىككى", "translation": "二", "partOfSpeech": "数词", "example": "ئىككى ئورۇندۇق." },
-      { "word": "ئۈچ", "translation": "三", "partOfSpeech": "数词", "example": "ئۈچ قەلەم." },
-      { "word": "تۆت", "translation": "四", "partOfSpeech": "数词", "example": "تۆت كىتاب." },
-      { "word": "بەش", "translation": "五", "partOfSpeech": "数词", "example": "بەش قول." },
-      { "word": "ئالتە", "translation": "六", "partOfSpeech": "数词", "example": "ئالتە ئوقۇغۇچى." },
-      { "word": "يەتتە", "translation": "七", "partOfSpeech": "数词", "example": "يەتتە كۈن." },
-      { "word": "سەككىز", "translation": "八", "partOfSpeech": "数词", "example": "سەككىز دەپتەر." },
-      { "word": "توققۇز", "translation": "九", "partOfSpeech": "数词", "example": "توققۇز قىز." },
-      { "word": "ئون", "translation": "十", "partOfSpeech": "数词", "example": "ئون بارماق." },
-      { "word": "يىگىرمە", "translation": "二十", "partOfSpeech": "数词", "example": "يىگىرمە ئوقۇغۇچى." },
-      { "word": "بارماق", "translation": "手指", "partOfSpeech": "名词", "example": "ئون بارمىقىم بار." }
+      {
+        "word": "بىر",
+        "translation": "一",
+        "partOfSpeech": "数词",
+        "example": "بىر كىتاب.",
+        "exampleTranslation": "一本书。"
+      },
+      {
+        "word": "ئىككى",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "ئىككى ئورۇندۇق.",
+        "exampleTranslation": "两把椅子。"
+      },
+      {
+        "word": "ئۈچ",
+        "translation": "三",
+        "partOfSpeech": "数词",
+        "example": "ئۈچ قەلەم.",
+        "exampleTranslation": "三支笔。"
+      },
+      {
+        "word": "تۆت",
+        "translation": "四",
+        "partOfSpeech": "数词",
+        "example": "تۆت كىتاب.",
+        "exampleTranslation": "四本书。"
+      },
+      {
+        "word": "بەش",
+        "translation": "五",
+        "partOfSpeech": "数词",
+        "example": "بەش قول.",
+        "exampleTranslation": "五只手。"
+      },
+      {
+        "word": "ئالتە",
+        "translation": "六",
+        "partOfSpeech": "数词",
+        "example": "ئالتە ئوقۇغۇچى.",
+        "exampleTranslation": "六个学生。"
+      },
+      {
+        "word": "يەتتە",
+        "translation": "七",
+        "partOfSpeech": "数词",
+        "example": "يەتتە كۈن.",
+        "exampleTranslation": "七天。"
+      },
+      {
+        "word": "سەككىز",
+        "translation": "八",
+        "partOfSpeech": "数词",
+        "example": "سەككىز دەپتەر.",
+        "exampleTranslation": "八个本子。"
+      },
+      {
+        "word": "توققۇز",
+        "translation": "九",
+        "partOfSpeech": "数词",
+        "example": "توققۇز قىز.",
+        "exampleTranslation": "九个女孩。"
+      },
+      {
+        "word": "ئون",
+        "translation": "十",
+        "partOfSpeech": "数词",
+        "example": "ئون بارماق.",
+        "exampleTranslation": "十个手指。"
+      },
+      {
+        "word": "يىگىرمە",
+        "translation": "二十",
+        "partOfSpeech": "数词",
+        "example": "يىگىرمە ئوقۇغۇچى.",
+        "exampleTranslation": "二十个学生。"
+      },
+      {
+        "word": "بارماق",
+        "translation": "手指",
+        "partOfSpeech": "名词",
+        "example": "ئون بارمىقىم بار.",
+        "exampleTranslation": "我有十个手指。"
+      }
     ]
   },
   "grammar": {
@@ -40,14 +144,24 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بەش\" 是数字几？",
-        "options": ["5", "4", "6", "7"],
+        "options": [
+          "5",
+          "4",
+          "6",
+          "7"
+        ],
         "answer": 0,
         "explanation": "بەش = 5。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"三本书\" 维吾尔语正确说法是？",
-        "options": ["ئۈچ كىتاب", "ئۈچ كىتابلار", "كىتاب ئۈچ", "ئۈچىنچى كىتاب"],
+        "options": [
+          "ئۈچ كىتاب",
+          "ئۈچ كىتابلار",
+          "كىتاب ئۈچ",
+          "ئۈچىنچى كىتاب"
+        ],
         "answer": 0,
         "explanation": "数字 + 名词（单数），不加复数后缀。"
       },
@@ -60,7 +174,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئون ئىككى\" 等于？",
-        "options": ["12", "20", "2", "21"],
+        "options": [
+          "12",
+          "20",
+          "2",
+          "21"
+        ],
         "answer": 0,
         "explanation": "ئون（10）+ ئىككى（2）= 12。"
       }
