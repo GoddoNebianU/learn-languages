@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "저는 학생입니다. 이것은 책입니다. 저는 책을 읽습니다. 저는 연필을 가지고 있습니다. 저는 가방에 책을 넣습니다. 저는 교실에서 공부합니다. 이것은 연필입니까? 네, 그것은 연필입니다.",
+    "translation": "我是学生。这是书。我读书。我有铅笔。我把书放进书包。我在教室学习。这是铅笔吗？是的，那是铅笔。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "가영",
+        "text": "안녕하세요? 이것은 무엇입니까?",
+        "translation": "你好。这是什么？"
+      },
+      {
+        "speaker": "민수",
+        "text": "안녕하세요? 그것은 책입니다.",
+        "translation": "你好。那是书。"
+      },
+      {
+        "speaker": "가영",
+        "text": "책을 읽습니까?",
+        "translation": "你读书吗？"
+      },
+      {
+        "speaker": "민수",
+        "text": "네, 저는 책을 읽습니다. 이것은 연필입니까?",
+        "translation": "是的，我读书。这是铅笔吗？"
+      },
+      {
+        "speaker": "가영",
+        "text": "아니요, 그것은 연필이 아닙니다. 그것은 펜입니다.",
+        "translation": "不，那不是铅笔。那是钢笔。"
+      },
+      {
+        "speaker": "민수",
+        "text": "아, 네. 저는 펜을 가지고 있습니다.",
+        "translation": "啊，好的。我有钢笔。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "책",
+        "pronunciation": "ch'aek",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "이것은 책입니다.",
+        "exampleTranslation": "这是书。"
+      },
+      {
+        "word": "연필",
+        "pronunciation": "yŏnp'il",
+        "translation": "铅笔",
+        "partOfSpeech": "名词",
+        "example": "저는 연필을 가지고 있습니다.",
+        "exampleTranslation": "我有铅笔。"
+      },
+      {
+        "word": "펜",
+        "pronunciation": "p'en",
+        "translation": "钢笔",
+        "partOfSpeech": "名词",
+        "example": "이것은 펜입니까?",
+        "exampleTranslation": "这是钢笔吗？"
+      },
+      {
+        "word": "가방",
+        "pronunciation": "kabang",
+        "translation": "书包",
+        "partOfSpeech": "名词",
+        "example": "가방에 책이 있습니다.",
+        "exampleTranslation": "书包里有书。"
+      },
+      {
+        "word": "교실",
+        "pronunciation": "kyosil",
+        "translation": "教室",
+        "partOfSpeech": "名词",
+        "example": "저는 교실에서 공부합니다.",
+        "exampleTranslation": "我在教室学习。"
+      },
+      {
+        "word": "읽다",
+        "pronunciation": "iktta",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "저는 책을 읽습니다.",
+        "exampleTranslation": "我读书。"
+      },
+      {
+        "word": "가지다",
+        "pronunciation": "kajida",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "저는 연필을 가지고 있습니다.",
+        "exampleTranslation": "我有铅笔。"
+      },
+      {
+        "word": "넣다",
+        "pronunciation": "nŏt'a",
+        "translation": "放进去",
+        "partOfSpeech": "动词",
+        "example": "저는 가방에 책을 넣습니다.",
+        "exampleTranslation": "我把书放进书包。"
+      },
+      {
+        "word": "공부하다",
+        "pronunciation": "kongbuhada",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "저는 교실에서 공부합니다.",
+        "exampleTranslation": "我在教室学习。"
+      },
+      {
+        "word": "이/가",
+        "pronunciation": "i/ga",
+        "translation": "主格助词",
+        "partOfSpeech": "助词",
+        "example": "책이 있습니다.",
+        "exampleTranslation": "有书。"
+      },
+      {
+        "word": "을/를",
+        "pronunciation": "eul/reul",
+        "translation": "宾格助词",
+        "partOfSpeech": "助词",
+        "example": "책을 읽습니다.",
+        "exampleTranslation": "读书。"
+      },
+      {
+        "word": "학생",
+        "pronunciation": "haksaeng",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "저는 학생입니다.",
+        "exampleTranslation": "我是学生。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 1. 韩语基本语序：主语 + 宾语 + 动词 (SOV)\n\n韩语的句子结构是主语-宾语-动词（SOV），与汉语的主-谓-宾（SVO）不同。\n\n| 韩语句子 | 语序 | 翻译 |\n|----------|------|------|\n| 저는 책을 읽습니다. | 주어 + 목적어 + 동사 | 我读书。 |\n| 저는 연필을 가지고 있습니다. | 주어 + 목적어 + 동사 | 我有铅笔。 |\n\n## 2. 主格助词 이/가\n\n- 用于名词后，表示主语。\n- 名词以辅音结尾用 **이**，以元音结尾用 **가**。\n\n| 名词 | 助词 | 例句 |\n|------|------|------|\n| 책 (辅音结尾) | 이 | 책이 있습니다. (有书。) |\n| 연필 (辅音结尾) | 이 | 연필이 있습니다. (有铅笔。) |\n| 가방 (辅音结尾) | 이 | 가방이 있습니다. (有书包。) |\n| 교실 (辅音结尾) | 이 | 교실이 있습니다. (有教室。) |\n\n## 3. 宾格助词 을/를\n\n- 用于名词后，表示宾语。\n- 名词以辅音结尾用 **을**，以元音结尾用 **를**。\n\n| 名词 | 助词 | 例句 |\n|------|------|------|\n| 책 (辅音结尾) | 을 | 책을 읽습니다. (读书。) |\n| 연필 (辅音结尾) | 을 | 연필을 가지고 있습니다. (有铅笔。) |\n| 가방 (辅音结尾) | 을 | 가방에 넣습니다. (放进书包。) |\n| 펜 (辅音结尾) | 을 | 펜을 가지고 있습니다. (有钢笔。) |\n\n## 4. 否定句：~이/가 아닙니다\n\n- 表示“不是”。\n- 名词 + 이/가 + 아닙니다\n\n| 肯定 | 否定 |\n|------|------|\n| 이것은 책입니다. (这是书。) | 이것은 책이 아닙니다. (这不是书。) |\n| 그것은 연필입니다. (那是铅笔。) | 그것은 연필이 아닙니다. (那不是铅笔。) |\n\n## 5. 疑问句：~입니까?\n\n- 将叙述句的终结词尾 **~입니다** 换成 **~입니까?** 即可。\n\n| 叙述句 | 疑问句 |\n|--------|--------|\n| 이것은 책입니다. | 이것은 책입니까? |\n| 저는 학생입니다. | 저는 학생입니까? |"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "다음 중 올바른 문장은? (下列哪句是正确的？)",
+        "options": [
+          "저는 책 읽습니다.",
+          "저는 책을 읽습니다.",
+          "저는 책이 읽습니다.",
+          "저는 책를 읽습니다."
+        ],
+        "answer": 1,
+        "explanation": "宾语后应使用宾格助词 '을/를'。'책' 以辅音结尾，所以用 '을'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "'이것은 연필이 아닙니다.' 의 의미는? (这句话的意思是什么？)",
+        "options": [
+          "这是铅笔。",
+          "这不是铅笔。",
+          "这是钢笔。",
+          "那不是铅笔。"
+        ],
+        "answer": 1,
+        "explanation": "'이/가 아닙니다' 表示否定，意为 '不是'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "저는 가방___ 책을 넣습니다. (填入适当的助词)",
+        "answer": "에",
+        "explanation": "'에' 表示方向或地点，意为 '在/到'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "그것은 펜___ 아닙니다. (填入适当的助词)",
+        "answer": "이",
+        "explanation": "'펜' 以辅音结尾，否定句中使用主格助词 '이'。"
+      }
+    ]
+  },
+  "title": "第2课：基本句子结构"
+}

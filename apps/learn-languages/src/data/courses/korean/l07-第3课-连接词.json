@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "어제는 학교에 갔습니다. 그리고 친구를 만났습니다. 친구는 한국어를 공부했습니다. 그래서 저도 한국어를 공부했습니다. 그런데 시간이 없었습니다. 그래서 집에 일찍 왔습니다. 집에서 숙제를 했습니다. 그리고 텔레비전을 봤습니다.",
+    "translation": "昨天我去了学校。然后见了朋友。朋友学习了韩语。所以我也学习了韩语。但是时间不够。所以早早回家了。在家做了作业。然后看了电视。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "A",
+        "text": "어제 뭐 했어요?",
+        "translation": "昨天做了什么？"
+      },
+      {
+        "speaker": "B",
+        "text": "도서관에 갔어요. 그리고 책을 읽었어요.",
+        "translation": "去了图书馆。然后读了书。"
+      },
+      {
+        "speaker": "A",
+        "text": "친구도 만났어요?",
+        "translation": "也见了朋友吗？"
+      },
+      {
+        "speaker": "B",
+        "text": "아니요, 친구는 안 만났어요. 그런데 선생님을 만났어요.",
+        "translation": "不，没见朋友。但是见了老师。"
+      },
+      {
+        "speaker": "A",
+        "text": "선생님하고 뭐 했어요?",
+        "translation": "和老师做了什么？"
+      },
+      {
+        "speaker": "B",
+        "text": "선생님은 한국어를 가르치셨어요. 그래서 저는 열심히 공부했어요.",
+        "translation": "老师教了韩语。所以我努力学习了。"
+      },
+      {
+        "speaker": "A",
+        "text": "재미있었어요?",
+        "translation": "有趣吗？"
+      },
+      {
+        "speaker": "B",
+        "text": "네, 재미있었어요. 그런데 좀 어려웠어요.",
+        "translation": "是的，很有趣。但是有点难。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "그리고",
+        "pronunciation": "geurigo",
+        "translation": "而且，然后",
+        "partOfSpeech": "连接副词",
+        "example": "학교에 가고 그리고 공부해요.",
+        "exampleTranslation": "去学校然后学习。"
+      },
+      {
+        "word": "그런데",
+        "pronunciation": "geureonde",
+        "translation": "但是，可是",
+        "partOfSpeech": "连接副词",
+        "example": "날씨가 좋아요. 그런데 추워요.",
+        "exampleTranslation": "天气好。但是冷。"
+      },
+      {
+        "word": "그래서",
+        "pronunciation": "geuraeseo",
+        "translation": "所以，因此",
+        "partOfSpeech": "连接副词",
+        "example": "비가 왔어요. 그래서 집에 있었어요.",
+        "exampleTranslation": "下雨了。所以待在家里。"
+      },
+      {
+        "word": "그러면",
+        "pronunciation": "geureomyeon",
+        "translation": "那么，那样的话",
+        "partOfSpeech": "连接副词",
+        "example": "시간이 없어요. 그러면 빨리 가요.",
+        "exampleTranslation": "没时间了。那么快走吧。"
+      },
+      {
+        "word": "그러나",
+        "pronunciation": "geureona",
+        "translation": "但是，然而",
+        "partOfSpeech": "连接副词",
+        "example": "그는 부자예요. 그러나 행복하지 않아요.",
+        "exampleTranslation": "他是富人。但是不幸福。"
+      },
+      {
+        "word": "그럼",
+        "pronunciation": "geureom",
+        "translation": "那么",
+        "partOfSpeech": "连接副词",
+        "example": "그럼 이따 봐요.",
+        "exampleTranslation": "那么待会见。"
+      },
+      {
+        "word": "도서관",
+        "pronunciation": "doseogwan",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "도서관에서 책을 빌렸어요.",
+        "exampleTranslation": "在图书馆借了书。"
+      },
+      {
+        "word": "선생님",
+        "pronunciation": "seonsaengnim",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "선생님이 한국어를 가르쳐요.",
+        "exampleTranslation": "老师教韩语。"
+      },
+      {
+        "word": "가르치다",
+        "pronunciation": "gareuchida",
+        "translation": "教",
+        "partOfSpeech": "动词",
+        "example": "어머니가 요리를 가르치셨어요.",
+        "exampleTranslation": "妈妈教了料理。"
+      },
+      {
+        "word": "열심히",
+        "pronunciation": "yeolsimhi",
+        "translation": "努力地",
+        "partOfSpeech": "副词",
+        "example": "열심히 공부했어요.",
+        "exampleTranslation": "努力学习了。"
+      },
+      {
+        "word": "재미있다",
+        "pronunciation": "jaemiitda",
+        "translation": "有趣",
+        "partOfSpeech": "形容词",
+        "example": "영화가 재미있었어요.",
+        "exampleTranslation": "电影有趣。"
+      },
+      {
+        "word": "어렵다",
+        "pronunciation": "eoryeopda",
+        "translation": "难",
+        "partOfSpeech": "形容词",
+        "example": "한국어가 어려워요.",
+        "exampleTranslation": "韩语难。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 连接词 (연결사)\n\n连接词用于连接两个句子或短语，表示并列、转折、因果等关系。\n\n### 1. -고 (表示并列、顺序)\n- 用于动词/形容词词干后，连接两个动作或状态。\n- 相当于汉语的“而且”、“然后”。\n\n| 用法 | 例句 | 翻译 |\n|------|------|------|\n| 动词 + -고 | 학교에 가고 공부해요. | 去学校然后学习。 |\n| 形容词 + -고 | 예쁘고 착해요. | 漂亮而且善良。 |\n| 过去时 + -고 | 밥을 먹었고 영화를 봤어요. | 吃了饭然后看了电影。 |\n\n### 2. -지만 (表示转折)\n- 用于动词/形容词词干后，表示转折关系。\n- 相当于汉语的“但是”。\n\n| 用法 | 例句 | 翻译 |\n|------|------|------|\n| 动词 + -지만 | 비가 오지만 나가요. | 下雨但是出去。 |\n| 形容词 + -지만 | 작지만 예뻐요. | 小但是漂亮。 |\n| 过去时 + -지만 | 어제 갔지만 오늘 안 가요. | 昨天去了但是今天不去。 |\n\n### 3. -서 (表示原因、顺序)\n- 用于动词词干后，表示原因或先后顺序。\n- 表示原因时相当于“因为…所以…”，表示顺序时相当于“然后”。\n\n| 用法 | 例句 | 翻译 |\n|------|------|------|\n| 原因 | 피곤해서 일찍 잤어요. | 因为累所以早睡了。 |\n| 顺序 | 학교에 가서 공부해요. | 去学校然后学习。 |\n\n注意：-서 在表示原因时，前句不能是过去时（-았/었-），但后句可以是过去时。\n\n### 常用连接副词\n除了上述连接词尾，还有以下连接副词常用于句首：\n- **그리고**：而且，然后（并列/顺序）\n- **그런데**：但是（转折）\n- **그래서**：所以（因果）\n- **그러면**：那么（条件）\n- **그러나**：但是（正式转折）\n- **그럼**：那么（口语）\n\n例句：\n- 어제 영화를 봤어요. **그리고** 책을 읽었어요. (昨天看了电影。然后读了书。)\n- 날씨가 좋아요. **그런데** 추워요. (天气好。但是冷。)\n- 비가 왔어요. **그래서** 집에 있었어요. (下雨了。所以待在家里。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "다음 중 '그리고'와 의미가 비슷한 것은? (下列哪个与'그리고'意思相似？)",
+        "options": [
+          "그런데",
+          "그래서",
+          "그러면",
+          "-고"
+        ],
+        "answer": 3,
+        "explanation": "'그리고'和连接词尾'-고'都表示并列或顺序。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "빈칸에 알맞은 것을 고르세요. (选择正确的选项填空.)\n날씨가 좋아요. _____ 추워요.",
+        "options": [
+          "그리고",
+          "그런데",
+          "그래서",
+          "그러면"
+        ],
+        "answer": 1,
+        "explanation": "前后句是转折关系，所以用'그런데'（但是）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "다음 문장을 연결하세요. (连接下列句子.)\n학교에 갔어요. 그리고 친구를 만났어요. → 학교에 가_____ 친구를 만났어요.",
+        "answer": "서",
+        "explanation": "表示顺序时，可用'-서'连接，'가서'表示'去了然后'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "다음 문장을 연결하세요. (连接下列句子.)\n비가 왔어요. 그래서 집에 있었어요. → 비가 와_____ 집에 있었어요.",
+        "answer": "서",
+        "explanation": "表示原因时，用'-서'，'와서'表示'因为下雨'。"
+      }
+    ]
+  },
+  "title": "第3课：连接词"
+}

@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "한국어에는 존댓말과 반말이 있습니다. 존댓말은 나이가 많거나 처음 만난 사람에게 사용합니다. '-습니다'와 '-아요/어요'는 대표적인 존댓말 표현입니다. 오늘은 이 두 가지 존댓말을 배우겠습니다. 존댓말을 사용하면 상대방에게 예의를 갖출 수 있습니다. 예를 들어, '가다'는 '갑니다' 또는 '가요'가 됩니다. '먹다'는 '먹습니다' 또는 '먹어요'가 됩니다. 연습을 통해 자연스럽게 사용해 봅시다.",
+    "translation": "韩语中有敬语和非敬语。敬语用于年长者或初次见面的人。'-습니다'和'-아요/어요'是代表性的敬语表达。今天我们来学习这两种敬语。使用敬语可以向对方表示礼貌。例如，'가다'变成'갑니다'或'가요'。'먹다'变成'먹습니다'或'먹어요'。通过练习来自然地使用吧。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "A",
+        "text": "안녕하세요? 저는 김민수입니다.",
+        "translation": "您好？我是金敏秀。"
+      },
+      {
+        "speaker": "B",
+        "text": "안녕하세요? 저는 이영희입니다. 만나서 반갑습니다.",
+        "translation": "您好？我是李英熙。很高兴见到您。"
+      },
+      {
+        "speaker": "A",
+        "text": "네, 반갑습니다. 오늘 날씨가 좋습니다.",
+        "translation": "是的，很高兴见到您。今天天气很好。"
+      },
+      {
+        "speaker": "B",
+        "text": "네, 그렇습니다. 점심을 먹었습니까?",
+        "translation": "是的，是的。您吃午饭了吗？"
+      },
+      {
+        "speaker": "A",
+        "text": "아니요, 아직 안 먹었습니다. 같이 먹을래요?",
+        "translation": "不，还没吃。一起吃吗？"
+      },
+      {
+        "speaker": "B",
+        "text": "좋습니다. 어디로 갈까요?",
+        "translation": "好的。去哪里呢？"
+      },
+      {
+        "speaker": "A",
+        "text": "학교 근처 식당에 갑시다.",
+        "translation": "去学校附近的餐厅吧。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "존댓말",
+        "pronunciation": "jondaenmal",
+        "translation": "敬语",
+        "partOfSpeech": "名词",
+        "example": "한국어에는 존댓말이 있습니다.",
+        "exampleTranslation": "韩语中有敬语。"
+      },
+      {
+        "word": "반말",
+        "pronunciation": "banmal",
+        "translation": "非敬语，半语",
+        "partOfSpeech": "名词",
+        "example": "친구에게는 반말을 사용합니다.",
+        "exampleTranslation": "对朋友使用非敬语。"
+      },
+      {
+        "word": "사용하다",
+        "pronunciation": "sayonghada",
+        "translation": "使用",
+        "partOfSpeech": "动词",
+        "example": "저는 이 책을 사용합니다.",
+        "exampleTranslation": "我使用这本书。"
+      },
+      {
+        "word": "예의",
+        "pronunciation": "yeui",
+        "translation": "礼貌",
+        "partOfSpeech": "名词",
+        "example": "예의를 갖추는 것이 중요합니다.",
+        "exampleTranslation": "保持礼貌很重要。"
+      },
+      {
+        "word": "가다",
+        "pronunciation": "gada",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "학교에 갑니다.",
+        "exampleTranslation": "去学校。"
+      },
+      {
+        "word": "먹다",
+        "pronunciation": "meokda",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "밥을 먹습니다.",
+        "exampleTranslation": "吃饭。"
+      },
+      {
+        "word": "좋다",
+        "pronunciation": "jota",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "날씨가 좋습니다.",
+        "exampleTranslation": "天气好。"
+      },
+      {
+        "word": "그렇다",
+        "pronunciation": "geureota",
+        "translation": "那样，是的",
+        "partOfSpeech": "形容词",
+        "example": "그렇습니다.",
+        "exampleTranslation": "是的。"
+      },
+      {
+        "word": "점심",
+        "pronunciation": "jeomsim",
+        "translation": "午餐",
+        "partOfSpeech": "名词",
+        "example": "점심을 먹었습니다.",
+        "exampleTranslation": "吃了午餐。"
+      },
+      {
+        "word": "아직",
+        "pronunciation": "ajik",
+        "translation": "还，仍然",
+        "partOfSpeech": "副词",
+        "example": "아직 안 먹었습니다.",
+        "exampleTranslation": "还没吃。"
+      },
+      {
+        "word": "같이",
+        "pronunciation": "gachi",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "같이 갑시다.",
+        "exampleTranslation": "一起去吧。"
+      },
+      {
+        "word": "식당",
+        "pronunciation": "sikdang",
+        "translation": "餐厅",
+        "partOfSpeech": "名词",
+        "example": "식당에 갑니다.",
+        "exampleTranslation": "去餐厅。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 1. 敬语体 -습니다/습니까\n\n用于动词和形容词词干后，表示正式敬语。\n- 陈述句：-습니다\n- 疑问句：-습니까?\n\n**用法：**\n- 动词/形容词词干 + -습니다 / -습니까?\n- 词干以辅音结尾时，直接加 -습니다 / -습니까?\n- 词干以元音结尾时，加 -ㅂ니다 / -ㅂ니까?\n\n**例句：**\n| 词干 | 陈述句 | 疑问句 |\n|------|--------|--------|\n| 가다 (去) | 갑니다 | 갑니까? |\n| 먹다 (吃) | 먹습니다 | 먹습니까? |\n| 좋다 (好) | 좋습니다 | 좋습니까? |\n| 있다 (有) | 있습니다 | 있습니까? |\n\n### 2. 敬语体 -아요/어요\n\n用于动词和形容词词干后，表示非正式敬语，更常用。\n- 词干末音节元音为 ㅏ, ㅗ 时，加 -아요\n- 其他元音（ㅓ, ㅜ, ㅡ, ㅣ等）加 -어요\n- 하다 动词变为 해요\n\n**例句：**\n| 词干 | -아요/어요 |\n|------|-----------|\n| 가다 (去) | 가요 |\n| 먹다 (吃) | 먹어요 |\n| 좋다 (好) | 좋아요 |\n| 하다 (做) | 해요 |\n\n**对比：**\n- -습니다/습니까 更正式，用于书面语或正式场合。\n- -아요/어요 更口语化，日常对话常用。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "다음 중 올바른 존댓말 표현은? (以下哪个是正确的敬语表达？)",
+        "options": [
+          "가다 → 갑니다",
+          "가다 → 가습니다",
+          "먹다 → 먹습니다",
+          "먹다 → 먹어요"
+        ],
+        "answer": 0,
+        "explanation": "'가다'의 존댓말은 '갑니다'입니다. '먹습니다'는 맞지만 '먹어요'도 맞습니다. 문제는 '올바른' 하나를 고르는 것이므로 '갑니다'가 정답입니다."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "'읽다'의 '-아요/어요' 형태는? (读的'-아요/어요'形式是？)",
+        "options": [
+          "읽아요",
+          "읽어요",
+          "읽습니다",
+          "읽습니까"
+        ],
+        "answer": 1,
+        "explanation": "'읽다'의 어간 '읽-'은 'ㅣ' 모음이므로 '-어요'가 붙어 '읽어요'가 됩니다."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "저는 학교에 (갑니다 / 가요). (填上合适的敬语形式)",
+        "answer": "갑니다",
+        "explanation": "正式场合常用'-습니다'形式，'가다'的敬语陈述是'갑니다'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "오늘 날씨가 (좋습니다 / 좋아요). (填上合适的敬语形式)",
+        "answer": "좋아요",
+        "explanation": "日常对话常用'-아요/어요'，'좋다'的词干末音节元音是'ㅗ'，加'-아요'变成'좋아요'。"
+      }
+    ]
+  },
+  "title": "第1课：敬语体"
+}

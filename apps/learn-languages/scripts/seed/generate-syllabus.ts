@@ -1,0 +1,155 @@
+/**
+ * Stage 1: Generate a course syllabus (syllabus.json) via DeepSeek.
+ * Thinking mode ON — curriculum design requires deep reasoning.
+ *
+ * Usage:
+ *   DEEPSEEK_API_KEY=REDACTED
+ *     --lang "Japanese" --learner "Chinese" --chapters 12 --level "beginner to intermediate"
+ */
+
+import { z } from "zod";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { callDeepSeek, stripMarkdownJson } from "./deepseek-client";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");
+
+const syllabusSchema = z.object({
+  id: z.string(),
+  course: z.object({
+    title: z.string(),
+    description: z.string(),
+    language: z.string(),
+    learnerLanguage: z.string(),
+  }),
+  chapters: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    goal: z.string(),
+    lessons: z.array(z.object({
+      id: z.string(),
+      title: z.string(),
+      role: z.enum(["intro", "expand", "synthesis", "review"]),
+      grammarPoints: z.array(z.string()),
+      vocabularyDomain: z.string(),
+      dialogueScene: z.string(),
+    })),
+  })),
+});
+
+type Syllabus = z.infer<typeof syllabusSchema>;
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const get = (key: string, fallback = ""): string => {
+    const i = args.indexOf(`--${key}`);
+    return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+  };
+  const lang = get("lang");
+  const learner = get("learner", "Chinese");
+  const chapters = parseInt(get("chapters", "12"), 10);
+  const level = get("level", "beginner to intermediate");
+
+  if (!lang) {
+    console.error("Usage: npx tsx scripts/seed/generate-syllabus.ts --lang <language> [--learner Chinese] [--chapters 12] [--level 'beginner to intermediate']");
+    process.exit(1);
+  }
+  return { lang, learner, chapters, level };
+}
+
+function buildPrompt(opts: { lang: string; learner: string; chapters: number; level: string }): string {
+  return `你是一位语言课程设计专家，精通外语教学法。请为以下语言学习课程设计完整的教学大纲。
+
+## 课程信息
+- 目标语言：${opts.lang}
+- 学习者母语：${opts.learner}
+- 级别：${opts.level}
+- 章节数：${opts.chapters}
+- 每章课时：4（共 ${opts.chapters * 4} 课）
+
+## 设计原则
+1. 语法全覆盖：根据${opts.lang}的语法特点设计从基础到高级的完整递进路线。
+2. 难度曲线平缓：每章只引入 1-3 个新语法点；前置语法点在后课反复出现。
+3. 章内交叉重叠：每章 4 课遵循模板：
+   - 第1课（intro/引入）：核心语法点 A + 主题词域
+   - 第2课（expand/扩展）：语法点 B（与 A 相关）+ 复习 A
+   - 第3课（synthesis/综合）：语法点 C + 融合 A、B
+   - 第4课（review/复习）：A+B+C 综合应用 + 真实场景
+4. 应用导向：每章第4课用真实生活场景固化语法。
+5. 词汇量：每课 10-12 个高频词汇，全课程覆盖 400-500 词。
+
+## 输出格式
+返回 JSON，结构如下：
+{
+  "id": "课程slug（小写英文，如 japanese）",
+  "course": {
+    "title": "课程标题（包含${opts.lang}和${opts.learner}）",
+    "description": "课程描述（1-2句话）",
+    "language": "${opts.lang}英文名",
+    "learnerLanguage": "${opts.learner}英文名"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：...",
+      "goal": "本章学习目标",
+      "lessons": [
+        { "id": "l01", "title": "第1课：...", "role": "intro", "grammarPoints": ["..."], "vocabularyDomain": "...", "dialogueScene": "..." },
+        { "id": "l02", "title": "第2课：...", "role": "expand", "grammarPoints": ["..."], "vocabularyDomain": "...", "dialogueScene": "..." },
+        { "id": "l03", "title": "第3课：...", "role": "synthesis", "grammarPoints": ["..."], "vocabularyDomain": "...", "dialogueScene": "..." },
+        { "id": "l04", "title": "第4课：...", "role": "review", "grammarPoints": ["..."], "vocabularyDomain": "...", "dialogueScene": "..." }
+      ]
+    }
+  ]
+}
+
+要求：
+- 章节编号 ch01, ch02, ...；课程编号 l01, l02, ...
+- 每章恰好 4 课，role 分别为 intro, expand, synthesis, review
+- grammarPoints 用目标语言描述
+- 只返回 JSON，不要任何其他文字。`;
+}
+
+async function main() {
+  const opts = parseArgs();
+  console.log(`Generating syllabus: ${opts.lang} → ${opts.learner}, ${opts.chapters} chapters, ${opts.level}`);
+  console.log("Calling DeepSeek (thinking mode ON)...");
+
+  const content = await callDeepSeek(
+    [
+      { role: "system", content: "你是一位语言课程设计专家，只返回 JSON 格式的教学大纲。" },
+      { role: "user", content: buildPrompt(opts) },
+    ],
+    { jsonMode: true, thinking: true, temperature: 0.5 },
+  );
+
+  const jsonStr = stripMarkdownJson(content);
+  const raw = JSON.parse(jsonStr);
+  const result = syllabusSchema.safeParse(raw);
+
+  if (!result.success) {
+    console.error("Validation failed:", JSON.stringify(result.error.issues, null, 2));
+    mkdirSync(DATA_DIR, { recursive: true });
+    writeFileSync(join(DATA_DIR, "_syllabus_raw.json"), jsonStr, "utf8");
+    console.error("Raw output saved to src/data/courses/_syllabus_raw.json for debugging");
+    process.exit(1);
+  }
+
+  const syllabus: Syllabus = result.data;
+  const courseDir = join(DATA_DIR, syllabus.id);
+  mkdirSync(courseDir, { recursive: true });
+  const syllabusPath = join(courseDir, "syllabus.json");
+  writeFileSync(syllabusPath, JSON.stringify(syllabus, null, 2) + "\n", "utf8");
+
+  const totalLessons = syllabus.chapters.reduce((sum, ch) => sum + ch.lessons.length, 0);
+  console.log(`\nSyllabus saved: ${syllabusPath}`);
+  console.log(`Course: ${syllabus.course.title}`);
+  console.log(`Chapters: ${syllabus.chapters.length}, Lessons: ${totalLessons}`);
+  console.log(`\nNext steps:`);
+  console.log(`  1. Review and edit ${syllabusPath}`);
+  console.log(`  2. Run: DEEPSEEK_API_KEY=REDACTED
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

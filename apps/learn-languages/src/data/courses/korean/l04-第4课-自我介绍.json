@@ -1,0 +1,196 @@
+{
+  "article": {
+    "body": "안녕하세요? 저는 김민수입니다. 저는 한국 사람입니다. 저는 학생입니다. 한국어를 공부합니다. 저는 중국어를 안 공부합니다. 제 친구는 중국 사람입니다. 친구는 중국어를 공부합니다.",
+    "translation": "您好？我是金敏秀。我是韩国人。我是学生。我学习韩语。我不学习中文。我的朋友是中国人。朋友学习中文。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "민수",
+        "text": "안녕하세요? 저는 김민수입니다.",
+        "translation": "您好？我是金敏秀。"
+      },
+      {
+        "speaker": "리리",
+        "text": "안녕하세요? 저는 리리입니다. 민수 씨는 학생입니까?",
+        "translation": "您好？我是李丽。敏秀先生是学生吗？"
+      },
+      {
+        "speaker": "민수",
+        "text": "네, 저는 학생입니다. 리리 씨는 학생입니까?",
+        "translation": "是的，我是学生。李丽先生是学生吗？"
+      },
+      {
+        "speaker": "리리",
+        "text": "아니요, 저는 학생이 아닙니다. 저는 회사원입니다.",
+        "translation": "不，我不是学生。我是公司职员。"
+      },
+      {
+        "speaker": "민수",
+        "text": "리리 씨는 중국 사람입니까?",
+        "translation": "李丽先生是中国人吗？"
+      },
+      {
+        "speaker": "리리",
+        "text": "네, 저는 중국 사람입니다. 민수 씨는 한국 사람입니까?",
+        "translation": "是的，我是中国人。敏秀先生是韩国人吗？"
+      },
+      {
+        "speaker": "민수",
+        "text": "네, 저는 한국 사람입니다. 저는 한국어를 공부합니다. 리리 씨는 한국어를 공부합니까?",
+        "translation": "是的，我是韩国人。我学习韩语。李丽先生学习韩语吗？"
+      },
+      {
+        "speaker": "리리",
+        "text": "네, 저도 한국어를 공부합니다. 그런데 중국어는 안 공부합니다.",
+        "translation": "是的，我也学习韩语。但是不学习中文。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "이름",
+        "pronunciation": "ireum",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "제 이름은 민수입니다.",
+        "exampleTranslation": "我的名字是敏秀。"
+      },
+      {
+        "word": "직업",
+        "pronunciation": "jigeop",
+        "translation": "职业",
+        "partOfSpeech": "名词",
+        "example": "당신의 직업은 무엇입니까?",
+        "exampleTranslation": "您的职业是什么？"
+      },
+      {
+        "word": "국적",
+        "pronunciation": "gukjeok",
+        "translation": "国籍",
+        "partOfSpeech": "名词",
+        "example": "저는 한국 국적입니다.",
+        "exampleTranslation": "我是韩国国籍。"
+      },
+      {
+        "word": "학생",
+        "pronunciation": "haksaeng",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "저는 학생입니다.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "회사원",
+        "pronunciation": "hoesawon",
+        "translation": "公司职员",
+        "partOfSpeech": "名词",
+        "example": "그는 회사원입니다.",
+        "exampleTranslation": "他是公司职员。"
+      },
+      {
+        "word": "한국어",
+        "pronunciation": "hangugeo",
+        "translation": "韩语",
+        "partOfSpeech": "名词",
+        "example": "한국어를 공부합니다.",
+        "exampleTranslation": "学习韩语。"
+      },
+      {
+        "word": "중국어",
+        "pronunciation": "junggugeo",
+        "translation": "中文",
+        "partOfSpeech": "名词",
+        "example": "중국어를 안 공부합니다.",
+        "exampleTranslation": "不学习中文。"
+      },
+      {
+        "word": "공부하다",
+        "pronunciation": "gongbuhada",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "저는 한국어를 공부합니다.",
+        "exampleTranslation": "我学习韩语。"
+      },
+      {
+        "word": "사람",
+        "pronunciation": "saram",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "저는 한국 사람입니다.",
+        "exampleTranslation": "我是韩国人。"
+      },
+      {
+        "word": "친구",
+        "pronunciation": "chingu",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "제 친구는 중국 사람입니다.",
+        "exampleTranslation": "我的朋友是中国人。"
+      },
+      {
+        "word": "저",
+        "pronunciation": "jeo",
+        "translation": "我（谦称）",
+        "partOfSpeech": "代词",
+        "example": "저는 학생입니다.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "제",
+        "pronunciation": "je",
+        "translation": "我的（谦称）",
+        "partOfSpeech": "代词",
+        "example": "제 이름은 민수입니다.",
+        "exampleTranslation": "我的名字是敏秀。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 1. 主语+宾语+动词 语序\n韩语的基本语序是 **主语 + 宾语 + 动词**。\n\n| 成分 | 韩语 | 中文翻译 |\n|------|------|----------|\n| 主语 | 저 | 我 |\n| 宾语 | 한국어를 | 韩语 |\n| 动词 | 공부합니다 | 学习 |\n\n例句：\n- 저는 한국어를 공부합니다. (我学习韩语。)\n- 친구는 중국어를 공부합니다. (朋友学习中文。)\n\n## 2. 主格助词 이/가\n- 用于名词后，表示主语。\n- 名词以辅音结尾用 **이**，以元音结尾用 **가**。\n\n| 名词 | 主格助词 | 例句 |\n|------|----------|------|\n| 학생 (辅音) | 학생이 | 학생이 공부합니다. (学生学习。)\n| 친구 (元音) | 친구가 | 친구가 옵니다. (朋友来。)\n\n## 3. 宾格助词 을/를\n- 用于名词后，表示宾语。\n- 名词以辅音结尾用 **을**，以元音结尾用 **를**。\n\n| 名词 | 宾格助词 | 例句 |\n|------|----------|------|\n| 한국어 (元音) | 한국어를 | 한국어를 공부합니다. (学习韩语。)\n| 중국어 (元音) | 중국어를 | 중국어를 안 공부합니다. (不学习中文。)\n\n## 4. 否定句 안 + 동사\n- 在动词前加 **안** 表示否定。\n- 例句：\n  - 저는 중국어를 **안** 공부합니다. (我不学习中文。)\n  - 친구는 한국어를 **안** 공부합니다. (朋友不学习韩语。)\n\n## 5. 疑问句\n- 用 **입니까?** 或 **합니까?** 构成疑问句。\n- 例句：\n  - 학생입니까? (是学生吗？)\n  - 한국어를 공부합니까? (学习韩语吗？)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "다음 중 올바른 문장은? (以下哪个句子是正确的？)",
+        "options": [
+          "저는 학생을 공부합니다.",
+          "저는 학생입니다.",
+          "저는 학생이 공부합니다.",
+          "저는 학생가 공부합니다."
+        ],
+        "answer": 1,
+        "explanation": "正确的句子是'저는 학생입니다.'，意为'我是学生。'。其他选项助词使用错误或语序错误。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "'저는 중국어를 안 공부합니다.'의 의미는? (这句话的意思是什么？)",
+        "options": [
+          "我学习中文。",
+          "我不学习中文。",
+          "我学习韩语。",
+          "我不学习韩语。"
+        ],
+        "answer": 1,
+        "explanation": "'안 공부합니다'是否定形式，意为'不学习'，所以句子意思是'我不学习中文。'"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "저는 한국 사람______. (我______韩国人。)",
+        "options": [],
+        "answer": "입니다",
+        "explanation": "需要填入'입니다'，构成'저는 한국 사람입니다.'（我是韩国人。）"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "친구______ 중국어______ 공부합니다. (朋友学习中文。)",
+        "options": [],
+        "answer": "는, 를",
+        "explanation": "第一个空填主格助词'는'（친구는），第二个空填宾格助词'를'（중국어를）。"
+      }
+    ]
+  },
+  "title": "第4课：自我介绍"
+}

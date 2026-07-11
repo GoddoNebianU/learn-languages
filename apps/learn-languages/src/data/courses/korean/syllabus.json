@@ -1,0 +1,117 @@
+{
+  "id": "korean",
+  "course": {
+    "title": "初级韩语 (초급 한국어)",
+    "description": "从零开始学习韩语，掌握基础语法和日常会话。",
+    "language": "Korean",
+    "learnerLanguage": "Chinese"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：基础入门",
+      "goal": "掌握韩文字母发音和基本句子结构，能进行简单自我介绍。",
+      "lessons": [
+        {
+          "id": "l01",
+          "title": "第1课：韩文字母与问候",
+          "role": "intro",
+          "grammarPoints": [
+            "한글 자모",
+            "기본 인사 표현"
+          ],
+          "vocabularyDomain": "问候语和礼貌用语",
+          "dialogueScene": "初次见面互相问候"
+        },
+        {
+          "id": "l02",
+          "title": "第2课：基本句子结构",
+          "role": "expand",
+          "grammarPoints": [
+            "주어+목적어+동사 어순",
+            "주격 조사 이/가",
+            "목적격 조사 을/를"
+          ],
+          "vocabularyDomain": "日常物品和常见动词",
+          "dialogueScene": "在教室询问物品"
+        },
+        {
+          "id": "l03",
+          "title": "第3课：否定句",
+          "role": "synthesis",
+          "grammarPoints": [
+            "안 + 동사",
+            "-지 않다"
+          ],
+          "vocabularyDomain": "动作和状态形容词",
+          "dialogueScene": "讨论兴趣爱好"
+        },
+        {
+          "id": "l04",
+          "title": "第4课：自我介绍",
+          "role": "review",
+          "grammarPoints": [
+            "주어+목적어+동사",
+            "이/가, 을/를",
+            "안 + 동사"
+          ],
+          "vocabularyDomain": "名字、职业、国籍等个人信息",
+          "dialogueScene": "自我介绍并询问对方信息"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：敬语与过去时",
+      "goal": "学会使用敬语体和过去时态，能描述过去的事件。",
+      "lessons": [
+        {
+          "id": "l05",
+          "title": "第1课：敬语体",
+          "role": "intro",
+          "grammarPoints": [
+            "-습니다/습니까",
+            "-아요/어요"
+          ],
+          "vocabularyDomain": "常用动词和形容词的敬语形式",
+          "dialogueScene": "与长辈或陌生人交谈"
+        },
+        {
+          "id": "l06",
+          "title": "第2课：过去时",
+          "role": "expand",
+          "grammarPoints": [
+            "-았/었-"
+          ],
+          "vocabularyDomain": "表示过去动作的动词",
+          "dialogueScene": "谈论昨天做了什么"
+        },
+        {
+          "id": "l07",
+          "title": "第3课：连接词",
+          "role": "synthesis",
+          "grammarPoints": [
+            "-고",
+            "-지만",
+            "-서"
+          ],
+          "vocabularyDomain": "时间、原因、转折相关词汇",
+          "dialogueScene": "解释原因或描述连续动作"
+        },
+        {
+          "id": "l08",
+          "title": "第4课：日常回忆",
+          "role": "review",
+          "grammarPoints": [
+            "-습니다/습니까",
+            "-았/었-",
+            "-고",
+            "-지만"
+          ],
+          "vocabularyDomain": "日常生活活动词汇",
+          "dialogueScene": "和朋友分享上周末的经历"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,9 @@ function mapVocabToCards(items: VocabularyItem[], queryLang: string): ActionOutp
       {
         partOfSpeech: item.partOfSpeech ?? null,
         definition: item.translation,
-        examples: item.example ? [{ example: item.example, translation: null }] : [],
+        examples: item.example
+          ? [{ example: item.example, translation: item.exampleTranslation ?? null }]
+          : [],
       },
     ],
     hidden: false,
