@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "مەن ھازىر دوكلات يېزىۋاتىمەن. ئۇ خىزمەتخانىدا ھېسابات تەكشۈرۈۋاتىدۇ. بىز بۈگۈن يىغىن ئۆتكۈزۈۋاتىمىز. سىز نېمە قىلىۋاتىسىز؟ ئۇلار يېڭى لايىھە ئۈستىدە ئىشلەۋاتىدۇ. مەن ھەپتىدە بىر قېتىم دوكلات تاپشۇرۇۋاتىمەن.",
+    "translation": "我现在正在写报告。他正在办公室检查账目。我们今天正在开会。你在做什么？他们正在做新项目。我每周交一次报告。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "سالام، نېمە قىلىۋاتىسەن؟",
+        "translation": "你好，你在做什么？"
+      },
+      {
+        "speaker": "گۈلنۇر",
+        "text": "مەن دوكلات يېزىۋاتىمەن. سەنچە؟",
+        "translation": "我正在写报告。你呢？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەن ھېسابات تەكشۈرۈۋاتىمەن. بۈگۈن يىغىن بارمۇ؟",
+        "translation": "我正在检查账目。今天有会议吗？"
+      },
+      {
+        "speaker": "گۈلنۇر",
+        "text": "ھەئە، سائەت ئۈچتە يىغىن باشلىنىۋاتىدۇ. سەن كېلىۋاتامسەن؟",
+        "translation": "是的，三点会议就要开始了。你来吗？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ھەئە، مەن كېلىۋاتىمەن. ئەمما ئالدى بىلەن دوكلاتنى تاماملاۋاتىمەن.",
+        "translation": "是的，我正要去。但我要先完成报告。"
+      },
+      {
+        "speaker": "گۈلنۇر",
+        "text": "ماقۇل، كېيىن كۆرۈشەيلى.",
+        "translation": "好的，回头见。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "دوكلات",
+        "pronunciation": "doklat",
+        "translation": "报告",
+        "partOfSpeech": "名词",
+        "example": "مەن دوكلات يېزىۋاتىمەن.",
+        "exampleTranslation": "我正在写报告。"
+      },
+      {
+        "word": "يېزىۋاتماق",
+        "pronunciation": "yéziwatmaq",
+        "translation": "正在写",
+        "partOfSpeech": "动词",
+        "example": "ئۇ خەت يېزىۋاتىدۇ.",
+        "exampleTranslation": "他正在写信。"
+      },
+      {
+        "word": "تەكشۈرۈۋاتماق",
+        "pronunciation": "tekshürüwatmaq",
+        "translation": "正在检查",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ھېسابات تەكشۈرۈۋاتىدۇ.",
+        "exampleTranslation": "他正在检查账目。"
+      },
+      {
+        "word": "ھېسابات",
+        "pronunciation": "hisabat",
+        "translation": "账目",
+        "partOfSpeech": "名词",
+        "example": "بۇ ھېسابات توغرا.",
+        "exampleTranslation": "这个账目正确。"
+      },
+      {
+        "word": "يىغىن",
+        "pronunciation": "yighin",
+        "translation": "会议",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن يىغىن بار.",
+        "exampleTranslation": "今天有会议。"
+      },
+      {
+        "word": "ئۆتكۈزۈۋاتماق",
+        "pronunciation": "ötküzüwatmaq",
+        "translation": "正在举行",
+        "partOfSpeech": "动词",
+        "example": "بىز يىغىن ئۆتكۈزۈۋاتىمىز.",
+        "exampleTranslation": "我们正在开会。"
+      },
+      {
+        "word": "لايىھە",
+        "pronunciation": "layihe",
+        "translation": "项目",
+        "partOfSpeech": "名词",
+        "example": "بۇ يېڭى لايىھە.",
+        "exampleTranslation": "这是新项目。"
+      },
+      {
+        "word": "ئۈستىدە",
+        "pronunciation": "üstide",
+        "translation": "在...上面；关于",
+        "partOfSpeech": "后置词",
+        "example": "ئۇ لايىھە ئۈستىدە ئىشلەۋاتىدۇ.",
+        "exampleTranslation": "他正在做项目。"
+      },
+      {
+        "word": "تاپشۇرۇۋاتماق",
+        "pronunciation": "tapshuruwatmaq",
+        "translation": "正在提交",
+        "partOfSpeech": "动词",
+        "example": "مەن دوكلات تاپشۇرۇۋاتىمەن.",
+        "exampleTranslation": "我正在提交报告。"
+      },
+      {
+        "word": "ھەپتە",
+        "pronunciation": "hepte",
+        "translation": "星期",
+        "partOfSpeech": "名词",
+        "example": "ھەپتىدە بىر قېتىم.",
+        "exampleTranslation": "每周一次。"
+      },
+      {
+        "word": "قېتىم",
+        "pronunciation": "qétim",
+        "translation": "次",
+        "partOfSpeech": "量词",
+        "example": "بىر قېتىم كەلدىم.",
+        "exampleTranslation": "我来了一次。"
+      },
+      {
+        "word": "ئالدى بىلەن",
+        "pronunciation": "aldi bilen",
+        "translation": "首先",
+        "partOfSpeech": "副词",
+        "example": "ئالدى بىلەن تاماق يەيلى.",
+        "exampleTranslation": "先吃饭吧。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词进行体 (-ivat-)\n\n进行体表示动作正在进行。由动词词干加 **-ivat-** 再加人称后缀构成。注意元音和谐：\n- 词干以元音结尾时，-ivat- 变为 **-wat-**（如 ياز + -wat- = يازۋات-）\n- 词干以辅音结尾时，-ivat- 变为 **-ivat-**（如 ئىشلە + -ivat- = ئىشلەۋات-）\n\n### 变位示例：يازماق（写）\n| 人称 | 进行体形式 | 翻译 |\n|------|------------|------|\n| مەن | يازۋاتىمەن | 我正在写 |\n| سەن | يازۋاتىسەن | 你正在写 |\n| ئۇ | يازۋاتىدۇ | 他/她正在写 |\n| بىز | يازۋاتىمىز | 我们正在写 |\n| سىلەر | يازۋاتىسىلەر | 你们正在写 |\n| ئۇلار | يازۋاتىدۇ | 他们正在写 |\n\n### 否定形式\n在词干后加 **-ma-/-me-**（元音和谐），再加 -ivat-。例如：\n- يازماۋاتىمەن（我没在写）\n- ئىشلىمەۋاتىدۇ（他没在工作）\n\n### 疑问形式\n句末加 **-mu** 或使用疑问代词。例如：\n- سەن نېمە قىلىۋاتىسەن؟（你在做什么？）\n- ئۇ يازۋاتامدۇ؟（他在写吗？）\n\n### 与后置词结合\n后置词如 **ئۈستىدە**（在...上/关于）常与进行体连用，表示正在从事某事。例如：\n- ئۇ لايىھە ئۈستىدە ئىشلەۋاتىدۇ.（他正在做项目。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن دوكلات ______ (我正在写报告)。",
+        "options": [
+          "يازىمەن",
+          "يازۋاتىمەن",
+          "يازدىم",
+          "يازماقچىمەن"
+        ],
+        "answer": 1,
+        "explanation": "进行体表示正在进行的动作，应选 يازۋاتىمەن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ ھازىر نېمە قىلىۋاتىدۇ؟ (他正在做什么？) 最合适的回答是：",
+        "options": [
+          "ئۇ خىزمەتخانىدا.",
+          "ئۇ ھېسابات تەكشۈرۈۋاتىدۇ.",
+          "ئۇ ئەتىگەندە كەلدى.",
+          "ئۇ خىزمەت قىلىدۇ."
+        ],
+        "answer": 1,
+        "explanation": "问句是进行体，回答也应用进行体。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىز يىغىن ______ (我们在开会)。",
+        "answer": "ئۆتكۈزۈۋاتىمىز",
+        "explanation": "ئۆتكۈز- + -ۋات- + -ىمىز → ئۆتكۈزۈۋاتىمىز。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇلار يېڭى لايىھە ______ (他们正在做新项目)。",
+        "answer": "ئۈستىدە ئىشلەۋاتىدۇ",
+        "explanation": "ئىشلە- + -ۋات- + -ىدۇ，后置词 ئۈستىدە 表示'在...上'。"
+      }
+    ]
+  },
+  "title": "第2课：我正在写报告"
+}

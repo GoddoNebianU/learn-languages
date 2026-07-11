@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "مەن بۈگۈن بازارغا بارماقچى. لېكىن يولنى بىلمەيمەن. مەن بىر ئادەمدىن سورايمەن. ئۇ ماڭا يولنى كۆرسىتىدۇ. بازار مەكتەپنىڭ ئالدىدا. مەن توغرا بېرىمەن.",
+    "translation": "我今天想去市场。但是我不知道路。我问一个人。他给我指路。市场在学校前面。我直走。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەر",
+        "text": "كەچۈرۈڭ، بازار قەيەردە؟",
+        "translation": "对不起，市场在哪里？"
+      },
+      {
+        "speaker": "ئايال",
+        "text": "بازار مەكتەپنىڭ ئالدىدا. سىز توغرا بېرىڭ.",
+        "translation": "市场在学校前面。您直走。"
+      },
+      {
+        "speaker": "ئەر",
+        "text": "مەكتەپ قەيەردە؟",
+        "translation": "学校在哪里？"
+      },
+      {
+        "speaker": "ئايال",
+        "text": "مەكتەپ دوختۇرخانىنىڭ يېنىدا. سىز بۇ كوچىدىن ئۆتۈڭ.",
+        "translation": "学校在医院旁边。您从这条街过去。"
+      },
+      {
+        "speaker": "ئەر",
+        "text": "رەھمەت. دوختۇرخانا قەيەردە؟",
+        "translation": "谢谢。医院在哪里？"
+      },
+      {
+        "speaker": "ئايال",
+        "text": "دوختۇرخانا بۇ يەردىن ئۇزاق ئەمەس. سولغا بۇرۇلۇڭ.",
+        "translation": "医院离这儿不远。向左拐。"
+      },
+      {
+        "speaker": "ئەر",
+        "text": "رەھمەت سىزگە.",
+        "translation": "谢谢您。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "قەيەردە",
+        "pronunciation": "qäyär-dä",
+        "translation": "在哪里",
+        "partOfSpeech": "疑问副词",
+        "example": "سىز قەيەردە؟",
+        "exampleTranslation": "您在哪里？"
+      },
+      {
+        "word": "ئالدىدا",
+        "pronunciation": "aldi-da",
+        "translation": "在前面",
+        "partOfSpeech": "方位词",
+        "example": "مەكتەپ ئالدىدا.",
+        "exampleTranslation": "学校在前面。"
+      },
+      {
+        "word": "يېنىدا",
+        "pronunciation": "yäni-da",
+        "translation": "在旁边",
+        "partOfSpeech": "方位词",
+        "example": "ئۇ مېنىڭ يېنىدا.",
+        "exampleTranslation": "他在我旁边。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "toɣra",
+        "translation": "直",
+        "partOfSpeech": "形容词",
+        "example": "توغرا بېرىڭ.",
+        "exampleTranslation": "直走。"
+      },
+      {
+        "word": "بۇرۇلماق",
+        "pronunciation": "burul-maq",
+        "translation": "拐弯",
+        "partOfSpeech": "动词",
+        "example": "سولغا بۇرۇلۇڭ.",
+        "exampleTranslation": "向左拐。"
+      },
+      {
+        "word": "ئۆتمەك",
+        "pronunciation": "öt-mäk",
+        "translation": "经过，穿过",
+        "partOfSpeech": "动词",
+        "example": "بۇ كوچىدىن ئۆتۈڭ.",
+        "exampleTranslation": "从这条街过去。"
+      },
+      {
+        "word": "كۆرسەتمەك",
+        "pronunciation": "körsät-mäk",
+        "translation": "指，指示",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ماڭا يولنى كۆرسەتتى.",
+        "exampleTranslation": "他给我指了路。"
+      },
+      {
+        "word": "ئۇزاق",
+        "pronunciation": "uzaq",
+        "translation": "远",
+        "partOfSpeech": "形容词",
+        "example": "بۇ يەردىن ئۇزاق.",
+        "exampleTranslation": "离这儿远。"
+      },
+      {
+        "word": "سول",
+        "pronunciation": "sol",
+        "translation": "左",
+        "partOfSpeech": "名词",
+        "example": "سولغا بۇرۇلۇڭ.",
+        "exampleTranslation": "向左拐。"
+      },
+      {
+        "word": "ئوڭ",
+        "pronunciation": "oŋ",
+        "translation": "右",
+        "partOfSpeech": "名词",
+        "example": "ئوڭغا بۇرۇلۇڭ.",
+        "exampleTranslation": "向右拐。"
+      },
+      {
+        "word": "ئارقىدا",
+        "pronunciation": "arqi-da",
+        "translation": "在后面",
+        "partOfSpeech": "方位词",
+        "example": "مەكتەپ ئارقىدا.",
+        "exampleTranslation": "学校在后面。"
+      },
+      {
+        "word": "ئىچىدە",
+        "pronunciation": "ichi-dä",
+        "translation": "在里面",
+        "partOfSpeech": "方位词",
+        "example": "ئۇ ئۆي ئىچىدە.",
+        "exampleTranslation": "他在房子里面。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 位格与与格复习\n\n#### 位格 (Locative case)\n表示“在……地方”，后缀为 **-دا/-دە/-تا/-تە**，根据元音和谐和辅音清浊选择：\n- 词末为清辅音 (p, t, k, q, s, ş, ç, f, h) 时用 **-تا/-تە**\n- 其他情况用 **-دا/-دە**\n- 前元音 (ä, e, i, ö, ü) 后用 **-دە/-تە**；后元音 (a, o, u) 后用 **-دا/-تا**\n\n| 例子 | 翻译 |\n|------|------|\n| مەكتەپتە | 在学校 |\n| بازاردا | 在市场 |\n| ئۆيدە | 在家里 |\n| دوختۇرخانىدا | 在医院 |\n\n#### 与格 (Dative case)\n表示“向……，到……”，后缀为 **-غا/-گە/-قا/-كە**：\n- 词末为清辅音时用 **-قا/-كە**\n- 其他情况用 **-غا/-گە**\n- 前元音后用 **-گە/-كە**；后元音后用 **-غا/-قا**\n\n| 例子 | 翻译 |\n|------|------|\n| مەكتەپكە | 向学校 |\n| بازارغا | 向市场 |\n| ئۆيگە | 向家 |\n| دوختۇرخانىغا | 向医院 |\n\n#### 方位词\n方位词常与位格连用，表示具体位置：\n- ئالدىدا (在前面)\n- يېنىدا (在旁边)\n- ئارقىدا (在后面)\n- ئىچىدە (在里面)\n\n例如：\n- مەكتەپ دوختۇرخانىنىڭ يېنىدا. (学校在医院旁边。)\n- بازار مەكتەپنىڭ ئالدىدا. (市场在学校前面。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەكتەپ _____ (在学校) 空处应填什么？",
+        "options": [
+          "-دا",
+          "-دە",
+          "-تا",
+          "-تە"
+        ],
+        "answer": 1,
+        "explanation": "مەكتەپ 以清辅音 p 结尾，且元音为前元音 ä，所以用 -تە。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بازار _____ (向市场) 空处应填什么？",
+        "options": [
+          "-غا",
+          "-گە",
+          "-قا",
+          "-كە"
+        ],
+        "answer": 0,
+        "explanation": "بازار 以浊辅音 r 结尾，元音为后元音 a，所以用 -غا。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ دوختۇرخانا _____ (在医院) 空处应填位格后缀。",
+        "answer": "دا",
+        "explanation": "دوختۇرخانا 以元音 a 结尾，用 -دا。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۆي _____ (向家) 空处应填与格后缀。",
+        "answer": "گە",
+        "explanation": "ئۆي 以半元音 y 结尾，元音为前元音 ö，用 -گە。"
+      }
+    ]
+  },
+  "title": "第4课：问路"
+}

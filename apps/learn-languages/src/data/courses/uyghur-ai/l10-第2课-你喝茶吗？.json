@@ -1,0 +1,168 @@
+{
+  "article": {
+    "body": "مەن چاي ئىچىمەن. سەن چاي ئىچەمسەن؟ ئۇ قەھۋە ئىچىدۇ. بىز شەربەت ئىچىمىز. سىزلەر نېمە ئىچىسىزلەر؟ ئۇلار سۈت ئىچىدۇ.",
+    "translation": "我喝茶。你喝茶吗？他喝咖啡。我们喝果汁。你们喝什么？他们喝牛奶。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "سەن چاي ئىچەمسەن؟",
+        "translation": "你喝茶吗？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ھەئە، مەن چاي ئىچىمەن. سەنچۇ؟",
+        "translation": "是的，我喝茶。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن قەھۋە ئىچىمەن. قەھۋە ياخشى.",
+        "translation": "我喝咖啡。咖啡很好。"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بۇ نېمە؟",
+        "translation": "这是什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ شەربەت. سەن شەربەتنى ئىچەمسەن؟",
+        "translation": "这是果汁。你喝果汁吗？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ياق، مەن شەربەتنى ئىچمەيمەن. مەن سۈتنى ئىچىمەن.",
+        "translation": "不，我不喝果汁。我喝牛奶。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "چاي",
+        "pronunciation": "tʃɑj",
+        "translation": "茶",
+        "partOfSpeech": "名词",
+        "example": "مەن چاي ئىچىمەن.",
+        "exampleTranslation": "我喝茶。"
+      },
+      {
+        "word": "قەھۋە",
+        "pronunciation": "qæhwæ",
+        "translation": "咖啡",
+        "partOfSpeech": "名词",
+        "example": "ئۇ قەھۋە ئىچىدۇ.",
+        "exampleTranslation": "他喝咖啡。"
+      },
+      {
+        "word": "شەربەت",
+        "pronunciation": "ʃærbæt",
+        "translation": "果汁",
+        "partOfSpeech": "名词",
+        "example": "بىز شەربەت ئىچىمىز.",
+        "exampleTranslation": "我们喝果汁。"
+      },
+      {
+        "word": "سۈت",
+        "pronunciation": "syt",
+        "translation": "牛奶",
+        "partOfSpeech": "名词",
+        "example": "ئۇلار سۈت ئىچىدۇ.",
+        "exampleTranslation": "他们喝牛奶。"
+      },
+      {
+        "word": "ئىچمەك",
+        "pronunciation": "itʃmæk",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "سەن نېمە ئىچەمسەن؟",
+        "exampleTranslation": "你喝什么？"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "nemæ",
+        "translation": "什么",
+        "partOfSpeech": "疑问代词",
+        "example": "بۇ نېمە؟",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "ھەئە",
+        "pronunciation": "hæʔæ",
+        "translation": "是，对",
+        "partOfSpeech": "叹词",
+        "example": "ھەئە، مەن چاي ئىچىمەن.",
+        "exampleTranslation": "是的，我喝茶。"
+      },
+      {
+        "word": "ياق",
+        "pronunciation": "jɑq",
+        "translation": "不，不是",
+        "partOfSpeech": "叹词",
+        "example": "ياق، مەن قەھۋە ئىچمەيمەن.",
+        "exampleTranslation": "不，我不喝咖啡。"
+      },
+      {
+        "word": "بۇ",
+        "pronunciation": "bu",
+        "translation": "这",
+        "partOfSpeech": "代词",
+        "example": "بۇ شەربەت.",
+        "exampleTranslation": "这是果汁。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "jɑχʃi",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "قەھۋە ياخشى.",
+        "exampleTranslation": "咖啡很好。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 宾格后缀 -ni\n\n宾格表示动作的直接宾语。在维吾尔语中，宾语通常放在动词之前。宾格后缀根据元音和谐规则有两种形式：\n- 前元音词后加 **-ni**（如：چاي → چاينى）\n- 后元音词后加 **-ni**（实际上所有词都加 -ni，但注意元音和谐不影响 -ni 本身，因为 -ni 中的 i 是前元音，所以前元音词干加 -ni，后元音词干加 -ni 但词干元音不变）\n\n**规则**：\n- 如果名词以元音结尾，直接加 -ni。\n- 如果名词以辅音结尾，加 -ni。\n\n**例句**：\n- مەن چاينى ئىچىمەن. (我喝茶。)\n- ئۇ قەھۋىنى ئىچىدۇ. (他喝咖啡。)\n- سەن شەربەتنى ئىچەمسەن؟ (你喝果汁吗？)\n\n**注意**：在否定句中，宾语仍然使用宾格。\n- مەن سۈتنى ئىچمەيمەن. (我不喝牛奶。)\n\n### 宾语位置\n\n在维吾尔语的主宾谓结构中，宾语通常位于主语之后、动词之前。\n\n| 主语 | 宾语（宾格） | 动词 |\n|------|--------------|------|\n| مەن | چاينى | ئىچىمەن |\n| سەن | قەھۋىنى | ئىچەمسەن؟ |\n| ئۇ | شەربەتنى | ئىچىدۇ |\n\n**疑问句**：在疑问句中，宾语位置不变，句末加疑问语气词 -mu 或使用疑问代词。\n- سەن چاينى ئىچەمسەن؟ (你喝茶吗？)\n- سەن نېمىنى ئىچەمسەن؟ (你喝什么？)\n\n**否定句**：动词变否定形式，宾语仍用宾格。\n- مەن قەھۋىنى ئىچمەيمەن. (我不喝咖啡。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن چاينى ئىچىمەن. 这句话中，宾语是什么？",
+        "options": [
+          "مەن",
+          "چاينى",
+          "ئىچىمەن",
+          "چاي"
+        ],
+        "answer": 1,
+        "explanation": "چاينى 是宾格形式，意为“茶”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的句子：“你喝咖啡吗？”",
+        "options": [
+          "سەن قەھۋە ئىچەمسەن؟",
+          "سەن قەھۋىنى ئىچەمسەن؟",
+          "سەن قەھۋە ئىچىدۇ؟",
+          "سەن قەھۋىنى ئىچىدۇ؟"
+        ],
+        "answer": 1,
+        "explanation": "宾语“咖啡”应加宾格后缀 -ni，所以是 قەھۋىنى。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ _____ ئىچىدۇ. (他喝果汁。)",
+        "answer": "شەربەتنى",
+        "explanation": "果汁是 شەربەت，加宾格后缀 -ni 变成 شەربەتنى。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن سۈتنى ئىچمەيمەن. 翻译成中文：",
+        "answer": "我不喝牛奶。",
+        "explanation": "否定句，宾语“牛奶”用宾格。"
+      }
+    ]
+  },
+  "title": "第2课：你喝茶吗？"
+}

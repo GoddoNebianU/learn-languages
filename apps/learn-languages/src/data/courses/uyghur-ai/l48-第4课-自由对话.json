@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "مەن بۈگۈن بازارغا باردىم. ئۇ يەردە كۆپلىگەن مېۋە-چېۋىلەرنى كۆردۈم. ئەڭ ياخشى مېۋە ئۈزۈم ئىدى. مەن بىر كىلو ئۈزۈمنى سېتىۋالدىم. ساتقۇچى ماڭا ئۈزۈمنىڭ يېڭى ئىكەنلىكىنى ئېيتتى. ئەگەر ئۈزۈم يېڭى بولمىسا، مەن ئالمايدىغان ئىدىم. بۈگۈنكى سەپەر ناھايىتى خۇشاللىق بىلەن ئۆتتى.",
+    "translation": "我今天去了市场。在那里我看到了很多水果。最好的水果是葡萄。我买了一公斤葡萄。卖家告诉我葡萄是新鲜的。如果葡萄不新鲜，我就不会买。今天的旅行非常愉快地度过了。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "سەن بۈگۈن قەيەرگە باردىڭ؟",
+        "translation": "你今天去了哪里？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن بازارغا باردىم. ئۇ يەردە كۆپ نەرسىلەرنى كۆردۈم.",
+        "translation": "我去了市场。在那里我看到了很多东西。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "نېمە سېتىۋالدىڭ؟",
+        "translation": "你买了什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بىر كىلو ئۈزۈم سېتىۋالدىم. ساتقۇچى ئۈزۈمنىڭ يېڭى ئىكەنلىكىنى ئېيتتى.",
+        "translation": "我买了一公斤葡萄。卖家说葡萄是新鲜的。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئەگەر ئۈزۈم يېڭى بولمىسا، سەن ئالمايدىغانمۇ؟",
+        "translation": "如果葡萄不新鲜，你就不买吗？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ھەئە، مەن پەقەت يېڭى مېۋىلەرنىلا ئالىمەن.",
+        "translation": "是的，我只买新鲜的水果。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "بازار",
+        "pronunciation": "bazar",
+        "translation": "市场",
+        "partOfSpeech": "名词",
+        "example": "مەن بازارغا بارىمەن.",
+        "exampleTranslation": "我去市场。"
+      },
+      {
+        "word": "مېۋە",
+        "pronunciation": "mëwe",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "بۇ مېۋە تاتلىق.",
+        "exampleTranslation": "这个水果很甜。"
+      },
+      {
+        "word": "ئۈزۈم",
+        "pronunciation": "üzüm",
+        "translation": "葡萄",
+        "partOfSpeech": "名词",
+        "example": "ئۈزۈم يېڭىمۇ؟",
+        "exampleTranslation": "葡萄新鲜吗？"
+      },
+      {
+        "word": "ساتقۇچى",
+        "pronunciation": "satquchi",
+        "translation": "卖家",
+        "partOfSpeech": "名词",
+        "example": "ساتقۇچى ماڭا باھانى ئېيتتى.",
+        "exampleTranslation": "卖家告诉了我价格。"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "yëngi",
+        "translation": "新鲜的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ نان يېڭى ئەمەس.",
+        "exampleTranslation": "这个面包不新鲜。"
+      },
+      {
+        "word": "سېتىۋالماق",
+        "pronunciation": "setiw almaq",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "مەن كىتاب سېتىۋالدىم.",
+        "exampleTranslation": "我买了一本书。"
+      },
+      {
+        "word": "كۆرمەك",
+        "pronunciation": "körmek",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇنى كۆردۈم.",
+        "exampleTranslation": "我看见了他。"
+      },
+      {
+        "word": "ئېيتمەك",
+        "pronunciation": "eytmek",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ماڭا بىر نەرسە ئېيتتى.",
+        "exampleTranslation": "他对我说了一件事。"
+      },
+      {
+        "word": "ئەگەر",
+        "pronunciation": "eger",
+        "translation": "如果",
+        "partOfSpeech": "连词",
+        "example": "ئەگەر يامغۇر ياغسا، مەن بارمايمەن.",
+        "exampleTranslation": "如果下雨，我就不去。"
+      },
+      {
+        "word": "خۇشاللىق",
+        "pronunciation": "xushalliq",
+        "translation": "愉快",
+        "partOfSpeech": "名词",
+        "example": "ئۇ خۇشاللىق بىلەن كۈلدى.",
+        "exampleTranslation": "他愉快地笑了。"
+      },
+      {
+        "word": "بىلەن",
+        "pronunciation": "bilan",
+        "translation": "和，用",
+        "partOfSpeech": "后置词",
+        "example": "مەن قەلەم بىلەن يازىمەن.",
+        "exampleTranslation": "我用笔写。"
+      },
+      {
+        "word": "ئىكەنلىكىنى",
+        "pronunciation": "ikenlikini",
+        "translation": "是...的（间接引语）",
+        "partOfSpeech": "名词化形式",
+        "example": "ئۇ ئۈزۈمنىڭ يېڭى ئىكەنلىكىنى ئېيتتى.",
+        "exampleTranslation": "他说葡萄是新鲜的。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习\n\n本课复习以下语法点：\n\n### 1. 过去时\n动词过去时由词干加后缀 -di/-ti/-qi 构成，根据元音和谐和清浊选择。\n\n| 人称 | 后缀 | 示例 |\n|------|------|------|\n| men | -dim | باردىم (bardim) |\n| sen | -ding | باردىڭ (barding) |\n| u | -di | باردى (bardi) |\n| biz | -duq | باردۇق (barduq) |\n| sizler | -dinglar | باردىڭلار (bardinglar) |\n| ular | -di | باردى (bardi) |\n\n### 2. 条件式\n条件式由动词词干加 -sa/-se 构成，表示“如果”。\n\n| 人称 | 后缀 | 示例 |\n|------|------|------|\n| men | -sam | بارسام (barsam) |\n| sen | -sang | بارساڭ (barsang) |\n| u | -sa | بارسا (barsa) |\n| biz | -saq | بارساق (barsaq) |\n| sizler | -sanglar | بارساڭلار (barsanglar) |\n| ular | -sa | بارسا (barsa) |\n\n### 3. 间接引语\n转述别人的话时，使用 de- 结构或名词化形式 -likini。\n\n例如：\n- ئۇ ئۈزۈمنىڭ يېڭى ئىكەنلىكىنى ئېيتتى。 (U üzümning yëngi ikenlikini eytti.) 他说葡萄是新鲜的。\n\n### 4. 后置词\n后置词如 بىلەن (bilan) 表示“和、用”。\n\n例如：\n- خۇشاللىق بىلەن (xushalliq bilan) 愉快地\n\n### 5. 比较级和最高级\n比较级用 -raq/-rek，最高级用 eng + 形容词。\n\n例如：\n- ئەڭ ياخشى (eng yaxshi) 最好的\n\n### 6. 疑问词\n疑问词如 قەيەر (qeyer) 哪里，نېمە (nëme) 什么。\n\n例如：\n- سەن بۈگۈن قەيەرگە باردىڭ؟ (Sen bügün qeyerge barding?) 你今天去了哪里？"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن بازارغا باردىم. جۈملىدىكى «باردىم» نىڭ زامانىسى نېمە؟",
+        "options": [
+          "ھازىرقى زامان",
+          "ئۆتكەن زامان",
+          "كەلگۈسى زامان",
+          "بۇيرۇق"
+        ],
+        "answer": 1,
+        "explanation": "باردىم 过去时，表示过去的动作。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "«ئەگەر ئۈزۈم يېڭى بولمىسا، مەن ئالمايدىغان ئىدىم.» بۇ جۈملە قانداق قۇرۇلما؟",
+        "options": [
+          "شەرت جۈملىسى",
+          "تولۇقسىز جۈملە",
+          "سوراق جۈملىسى",
+          "بۇيرۇق جۈملىسى"
+        ],
+        "answer": 0,
+        "explanation": "ئەگەر 引导条件句，表示假设。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ ئۈزۈمنىڭ يېڭى ____ ئېيتتى.",
+        "answer": "ئىكەنلىكىنى",
+        "explanation": "间接引语用名词化形式 ئىكەنلىكىنى。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن خۇشاللىق ____ سەپەر قىلدىم.",
+        "answer": "بىلەن",
+        "explanation": "后置词 بىلەن 表示方式。"
+      }
+    ]
+  },
+  "title": "第4课：自由对话"
+}

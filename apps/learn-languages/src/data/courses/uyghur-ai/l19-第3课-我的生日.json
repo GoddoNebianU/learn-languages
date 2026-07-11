@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "بۈگۈن مېنىڭ تۇغۇلغان كۈنۈم. مەن ھازىر 20 ياشقا كىردىم. دوستلىرىم ماڭا بىر تورتنى ساتىۋالدى. بىز تورتنى ئۆيدە يەيدىغان بولدۇق. كەچتە سائەت 7دە يىغىلىمىز. ھەممەيلەن خۇشال بولىدۇ.",
+    "translation": "今天是我的生日。我现在20岁了。朋友们给我买了一个蛋糕。我们决定在家吃蛋糕。晚上7点集合。大家都会很开心。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەرتىگە",
+        "text": "بۈگۈن سېنىڭ تۇغۇلغان كۈنۈڭمۇ؟",
+        "translation": "今天是你生日吗？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ھەئە، بۈگۈن مېنىڭ تۇغۇلغان كۈنۈم. مەن 20 ياشقا كىردىم.",
+        "translation": "是的，今天是我的生日。我20岁了。"
+      },
+      {
+        "speaker": "ئەرتىگە",
+        "text": "تۇغۇلغان كۈنۈڭ مۇبارەك! قانداق پىلانىڭ بار؟",
+        "translation": "生日快乐！你有什么计划？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "رەھمەت. كەچتە سائەت 7دە دوستلىرىم بىلەن تورتنى يەيمىز. سەنمۇ كەلەمسەن؟",
+        "translation": "谢谢。晚上7点我和朋友们吃蛋糕。你也来吗？"
+      },
+      {
+        "speaker": "ئەرتىگە",
+        "text": "ئەلۋەتتە كېلىمەن. قەيەردە يىغىلىمىز؟",
+        "translation": "当然来。我们在哪里集合？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مېنىڭ ئۆيۈمدە. سائەت 7دە كەلگىن.",
+        "translation": "在我家。7点来吧。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "تۇغۇلغان كۈن",
+        "pronunciation": "tuʁulʁan kyn",
+        "translation": "生日",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن مېنىڭ تۇغۇلغان كۈنۈم.",
+        "exampleTranslation": "今天是我的生日。"
+      },
+      {
+        "word": "ياش",
+        "pronunciation": "jaʃ",
+        "translation": "岁，年龄",
+        "partOfSpeech": "名词",
+        "example": "مەن 20 ياشقا كىردىم.",
+        "exampleTranslation": "我20岁了。"
+      },
+      {
+        "word": "كىرمەك",
+        "pronunciation": "kirmɛk",
+        "translation": "进入，变成（年龄）",
+        "partOfSpeech": "动词",
+        "example": "ئۇ 18 ياشقا كىردى.",
+        "exampleTranslation": "他18岁了。"
+      },
+      {
+        "word": "تورتنى",
+        "pronunciation": "tortni",
+        "translation": "蛋糕（宾格）",
+        "partOfSpeech": "名词",
+        "example": "دوستلىرىم تورتنى ساتىۋالدى.",
+        "exampleTranslation": "朋友们买了蛋糕。"
+      },
+      {
+        "word": "ساتىۋالماق",
+        "pronunciation": "satiwalmaq",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "ئۇ كىتابنى ساتىۋالدى.",
+        "exampleTranslation": "他买了书。"
+      },
+      {
+        "word": "يەيدىغان بولدۇق",
+        "pronunciation": "jejdiʁan bolduq",
+        "translation": "决定吃",
+        "partOfSpeech": "短语",
+        "example": "بىز تورتنى يەيدىغان بولدۇق.",
+        "exampleTranslation": "我们决定吃蛋糕。"
+      },
+      {
+        "word": "كەچتە",
+        "pronunciation": "kɛtʃtɛ",
+        "translation": "在晚上",
+        "partOfSpeech": "副词",
+        "example": "كەچتە سائەت 7دە يىغىلىمىز.",
+        "exampleTranslation": "晚上7点集合。"
+      },
+      {
+        "word": "يىغىلماق",
+        "pronunciation": "jiʁilmaq",
+        "translation": "集合，聚会",
+        "partOfSpeech": "动词",
+        "example": "بىز ئۆيدە يىغىلىمىز.",
+        "exampleTranslation": "我们在家集合。"
+      },
+      {
+        "word": "ھەممەيلەن",
+        "pronunciation": "hɛmmɛjlɛn",
+        "translation": "大家",
+        "partOfSpeech": "代词",
+        "example": "ھەممەيلەن خۇشال بولىدۇ.",
+        "exampleTranslation": "大家都会开心。"
+      },
+      {
+        "word": "خۇشال",
+        "pronunciation": "χuʃal",
+        "translation": "高兴的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ خۇشال.",
+        "exampleTranslation": "他高兴。"
+      },
+      {
+        "word": "مۇبارەك",
+        "pronunciation": "mubarɛk",
+        "translation": "祝贺，祝福",
+        "partOfSpeech": "形容词",
+        "example": "تۇغۇلغان كۈنۈڭ مۇبارەك!",
+        "exampleTranslation": "生日快乐！"
+      },
+      {
+        "word": "پىلان",
+        "pronunciation": "pilan",
+        "translation": "计划",
+        "partOfSpeech": "名词",
+        "example": "قانداق پىلانىڭ بار؟",
+        "exampleTranslation": "你有什么计划？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 日期表达\n\n维吾尔语中表达日期时，使用基数词后加后缀 `-inchi/-nchi` 构成序数词，然后加上名词。例如：\n\n- 1-ئىنچى (بىرىنچى) كۈن (第一天)\n- 20-ئىنچى (يىگىرمىنچى) ياش (20岁)\n\n但表达“生日”时，常用 `تۇغۇلغان كۈن`，其中 `تۇغۇلغان` 是动词 `تۇغۇلماق`（出生）的过去分词。\n\n## 时间状语从句 (-da/-de)\n\n时间状语从句使用位格后缀 `-da/-de`（根据元音和谐选择），表示“在……时候”。例如：\n\n- سائەت 7دە (在7点)\n- كەچتە (在晚上)\n\n注意：`-da/-de` 用于名词后，若名词以清辅音结尾，则变为 `-ta/-te`。\n\n| 名词 | 位格形式 | 翻译 |\n|------|----------|------|\n| سائەت | سائەتتە | 在……点 |\n| كەچ | كەچتە | 在晚上 |\n| ئۆي | ئۆيدە | 在家里 |\n\n## 年龄表达\n\n表达年龄时，用 `ياشقا كىرمەك` 结构，意为“进入……岁”。例如：\n\n- مەن 20 ياشقا كىردىم. (我20岁了。)\n- ئۇ 18 ياشقا كىردى. (他18岁了。)\n\n其中 `ياشقا` 是 `ياش`（年龄）的与格形式，`كىرمەك` 是动词“进入”。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“بۈگۈن مېنىڭ تۇغۇلغان كۈنۈم” 的汉语翻译是？",
+        "options": [
+          "今天是我的生日。",
+          "今天是你生日吗？",
+          "今天是我的节日。",
+          "今天是你的生日。"
+        ],
+        "answer": 0,
+        "explanation": "“مېنىڭ” 是“我的”，“تۇغۇلغان كۈن” 是“生日”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“سائەت 7دە” 中的位格后缀是什么？",
+        "options": [
+          "-دە",
+          "-تە",
+          "-دا",
+          "-تا"
+        ],
+        "answer": 1,
+        "explanation": "“سائەت” 以清辅音结尾，所以位格后缀是 -تە。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“مەن 20 ______ كىردىم.” 填入正确的形式。",
+        "answer": "ياشقا",
+        "explanation": "“ياش” 的与格形式是 “ياشقا”，表示“进入……岁”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“كەچتە سائەت 7دە يىغىلىمىز.” 中的 “كەچتە” 意思是 ______。",
+        "answer": "在晚上",
+        "explanation": "“كەچ” 加位格后缀 -تە 表示“在晚上”。"
+      }
+    ]
+  },
+  "title": "第3课：我的生日"
+}

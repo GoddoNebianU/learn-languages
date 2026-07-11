@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "بۈگۈن دۈشەنبە. ئەتە سەيشەنبە. مەن دۈشەنبە كۈنى مەكتەپكە بارىمەن. سەيشەنبە كۈنى تىل دەرسى ئۆگىنىمەن. چارشەنبە كۈنى دوستۇم بىلەن ئۇچرىشىمەن. پەيشەنبە كۈنى كىتاب ئوقۇيمەن. جۈمە كۈنى ئائىلەم بىلەن تاماق يەيمەن. شەنبە كۈنى ئىستىرەھەت قىلىمەن. يەكشەنبە كۈنى سەيلە قىلىمەن.",
+    "translation": "今天是星期一。明天是星期二。我星期一去学校。星期二学习语言课。星期三和朋友见面。星期四看书。星期五和家人吃饭。星期六休息。星期天散步。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "بۈگۈن قايسى كۈن؟",
+        "translation": "今天星期几？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بۈگۈن دۈشەنبە. ئەتە سەيشەنبە.",
+        "translation": "今天是星期一。明天是星期二。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سەيشەنبە كۈنى نېمە قىلىسەن؟",
+        "translation": "星期二你做什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن سەيشەنبە كۈنى تىل دەرسى ئۆگىنىمەن. سەنچە؟",
+        "translation": "我星期二学习语言课。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن سەيشەنبە كۈنى دوستۇم بىلەن ئۇچرىشىمەن. چارشەنبە كۈنى كىتاب ئوقۇيمەن.",
+        "translation": "我星期二和朋友见面。星期三看书。"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "جۈمە كۈنى نېمە قىلىسەن؟",
+        "translation": "星期五你做什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "جۈمە كۈنى ئائىلەم بىلەن تاماق يەيمەن. يەكشەنبە كۈنى سەيلە قىلىمەن.",
+        "translation": "星期五和家人吃饭。星期天散步。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "بۈگۈن",
+        "pronunciation": "bygyn",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "بۈگۈن ھاۋا ئىسسىق.",
+        "exampleTranslation": "今天天气热。"
+      },
+      {
+        "word": "ئەتە",
+        "pronunciation": "ete",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "ئەتە مەن مەكتەپكە بارىمەن.",
+        "exampleTranslation": "明天我去学校。"
+      },
+      {
+        "word": "دۈشەنبە",
+        "pronunciation": "düshenbe",
+        "translation": "星期一",
+        "partOfSpeech": "名词",
+        "example": "دۈشەنبە كۈنى دەرس بار.",
+        "exampleTranslation": "星期一有课。"
+      },
+      {
+        "word": "سەيشەنبە",
+        "pronunciation": "seyshenbe",
+        "translation": "星期二",
+        "partOfSpeech": "名词",
+        "example": "سەيشەنبە كۈنى تىل دەرسى ئۆگىنىمەن.",
+        "exampleTranslation": "星期二我学习语言课。"
+      },
+      {
+        "word": "چارشەنبە",
+        "pronunciation": "charshenbe",
+        "translation": "星期三",
+        "partOfSpeech": "名词",
+        "example": "چارشەنبە كۈنى دوستۇم بىلەن ئۇچرىشىمەن.",
+        "exampleTranslation": "星期三我和朋友见面。"
+      },
+      {
+        "word": "پەيشەنبە",
+        "pronunciation": "peyshenbe",
+        "translation": "星期四",
+        "partOfSpeech": "名词",
+        "example": "پەيشەنبە كۈنى كىتاب ئوقۇيمەن.",
+        "exampleTranslation": "星期四我看书。"
+      },
+      {
+        "word": "جۈمە",
+        "pronunciation": "jüme",
+        "translation": "星期五",
+        "partOfSpeech": "名词",
+        "example": "جۈمە كۈنى ئائىلەم بىلەن تاماق يەيمەن.",
+        "exampleTranslation": "星期五我和家人吃饭。"
+      },
+      {
+        "word": "شەنبە",
+        "pronunciation": "shenbe",
+        "translation": "星期六",
+        "partOfSpeech": "名词",
+        "example": "شەنبە كۈنى ئىستىرەھەت قىلىمەن.",
+        "exampleTranslation": "星期六我休息。"
+      },
+      {
+        "word": "يەكشەنبە",
+        "pronunciation": "yekshenbe",
+        "translation": "星期天",
+        "partOfSpeech": "名词",
+        "example": "يەكشەنبە كۈنى سەيلە قىلىمەن.",
+        "exampleTranslation": "星期天我散步。"
+      },
+      {
+        "word": "كۈن",
+        "pronunciation": "kün",
+        "translation": "天，日",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن قايسى كۈن؟",
+        "exampleTranslation": "今天星期几？"
+      },
+      {
+        "word": "ھەپتە",
+        "pronunciation": "hepte",
+        "translation": "星期，周",
+        "partOfSpeech": "名词",
+        "example": "بۇ ھەپتە نېمە قىلىسەن؟",
+        "exampleTranslation": "这周你做什么？"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "qaysi",
+        "translation": "哪个",
+        "partOfSpeech": "疑问代词",
+        "example": "بۈگۈن قايسى كۈن؟",
+        "exampleTranslation": "今天星期几？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 序数词 (-inchi/-nchi)\n\n序数词由基数词加后缀 `-inchi` 或 `-nchi` 构成。元音和谐规则：若基数词以元音结尾，加 `-nchi`；若以辅音结尾，加 `-inchi`。\n\n| 基数词 | 序数词 | 翻译 |\n|--------|--------|------|\n| بىر (1) | بىرىنچى | 第一 |\n| ئىككى (2) | ئىككىنچى | 第二 |\n| ئۈچ (3) | ئۈچىنچى | 第三 |\n| تۆت (4) | تۆتىنچى | 第四 |\n| بەش (5) | بەشىنچى | 第五 |\n| ئالتە (6) | ئالتىنچى | 第六 |\n| يەتتە (7) | يەتتىنچى | 第七 |\n| سەككىز (8) | سەككىزىنچى | 第八 |\n| توققۇز (9) | توققۇزىنچى | 第九 |\n| ئون (10) | ئونىنچى | 第十 |\n\n例句：\n- بۇ مېنىڭ بىرىنچى دەرسىم. (这是我的第一课。)\n- ئۇ ئىككىنچى قاتتا تۇرىدۇ. (他住在二楼。)\n\n## 星期表达\n\n星期名称直接使用，询问星期几用 `قايسى كۈن`。\n\n- بۈگۈن قايسى كۈن؟ (今天星期几？)\n- بۈگۈن دۈشەنبە. (今天是星期一。)\n\n表示“在星期几”用位格后缀 `-دا/-دە`：\n- دۈشەنبە كۈنىدە (在星期一) 但通常省略后缀，直接用 `دۈشەنبە كۈنى`。\n\n例句：\n- مەن دۈشەنبە كۈنى مەكتەپكە بارىمەن. (我星期一去学校。)\n- ئەتە سەيشەنبە. (明天是星期二。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۈگۈن دۈشەنبە بولسا، ئەتە قايسى كۈن؟",
+        "options": [
+          "چارشەنبە",
+          "سەيشەنبە",
+          "پەيشەنبە",
+          "جۈمە"
+        ],
+        "answer": 1,
+        "explanation": "如果今天是星期一，明天是星期二（سەيشەنبە）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "«بىرىنچى» نېمىنى كۆرسىتىدۇ؟",
+        "options": [
+          "بىر",
+          "بىرىنچى",
+          "ئىككىنچى",
+          "ئۈچىنچى"
+        ],
+        "answer": 1,
+        "explanation": "«بىرىنچى» 是第一的意思。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۈگۈن ______ كۈنى. (今天星期三)",
+        "answer": "چارشەنبە",
+        "explanation": "星期三的维吾尔语是 چارشەنبە。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن ______ كۈنى كىتاب ئوقۇيمەن. (我在星期四看书)",
+        "answer": "پەيشەنبە",
+        "explanation": "星期四的维吾尔语是 پەيشەنبە。"
+      }
+    ]
+  },
+  "title": "第2课：今天星期几？"
+}

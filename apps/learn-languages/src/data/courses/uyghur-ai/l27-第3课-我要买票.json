@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "مەن ئەتە ئۈرۈمچىگە بېرىمەن. بېلەتنى كاسسىدىن سېتىۋالىمەن. بېلەت باھاسى قانچە؟ بىر بېلەت يۈز يۈەن. مەن ئىككى بېلەت سېتىۋالىمەن. قايتىش بېلىتىنىمۇ سېتىۋالىمەن. پويىز سەھەر سەككىزدە قوزغىلىدۇ.",
+    "translation": "我明天去乌鲁木齐。我在售票处买票。票价多少？一张票一百元。我买两张票。回程票也买。火车早上八点出发。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "خېرىدار",
+        "text": "كەچۈرۈڭ، مەن ئەتە ئۈرۈمچىگە بارىمەن. بېلەت بارمۇ؟",
+        "translation": "打扰一下，我明天去乌鲁木齐。有票吗？"
+      },
+      {
+        "speaker": "كاسسىر",
+        "text": "ھەئە، بار. نەچچە بېلەت ئالىسىز؟",
+        "translation": "是的，有。您要几张票？"
+      },
+      {
+        "speaker": "خېرىدار",
+        "text": "ئىككى بېلەت ئېلىمەن. بىر بېلەت قانچە پۇل؟",
+        "translation": "我买两张票。一张票多少钱？"
+      },
+      {
+        "speaker": "كاسسىر",
+        "text": "بىر بېلەت يۈز يۈەن. ئىككى بېلەت ئىككى يۈز يۈەن بولىدۇ.",
+        "translation": "一张票一百元。两张票是两百元。"
+      },
+      {
+        "speaker": "خېرىدار",
+        "text": "ماقۇل. قايتىش بېلىتىنىمۇ ئېلىمەن. قايتىش بېلىتى قانچە؟",
+        "translation": "好的。我也买回程票。回程票多少钱？"
+      },
+      {
+        "speaker": "كاسسىر",
+        "text": "قايتىش بېلىتىمۇ يۈز يۈەن. جەمئىي تۆت يۈز يۈەن بولىدۇ.",
+        "translation": "回程票也是一百元。总共是四百元。"
+      },
+      {
+        "speaker": "خېرىدار",
+        "text": "تۆت يۈز يۈەن. مانا پۇل. بېلەتلەرنى بېرىڭ.",
+        "translation": "四百元。给您钱。请把票给我。"
+      },
+      {
+        "speaker": "كاسسىر",
+        "text": "تېخىمۇ ياخشى. بېلەتلەرنى ئېلىڭ. پويىز سەھەر سەككىزدە قوزغىلىدۇ، كېچىكمەڭ.",
+        "translation": "好的。请拿好票。火车早上八点出发，别迟到。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "بېلەت",
+        "pronunciation": "bilet",
+        "translation": "票",
+        "partOfSpeech": "名词",
+        "example": "مەن بېلەت سېتىۋالىمەن.",
+        "exampleTranslation": "我买票。"
+      },
+      {
+        "word": "كاسسا",
+        "pronunciation": "kassa",
+        "translation": "售票处",
+        "partOfSpeech": "名词",
+        "example": "كاسسىدىن بېلەت ئېلىڭ.",
+        "exampleTranslation": "从售票处买票。"
+      },
+      {
+        "word": "پويىز",
+        "pronunciation": "poyiz",
+        "translation": "火车",
+        "partOfSpeech": "名词",
+        "example": "پويىز قوزغىلىدۇ.",
+        "exampleTranslation": "火车出发。"
+      },
+      {
+        "word": "قوزغىلماق",
+        "pronunciation": "qozghilmaq",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "پويىز سەھەردە قوزغىلىدۇ.",
+        "exampleTranslation": "火车早上出发。"
+      },
+      {
+        "word": "ئەتە",
+        "pronunciation": "ete",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "ئەتە مەن ئۈرۈمچىگە بارىمەن.",
+        "exampleTranslation": "明天我去乌鲁木齐。"
+      },
+      {
+        "word": "ئۈرۈمچى",
+        "pronunciation": "Ürümchi",
+        "translation": "乌鲁木齐",
+        "partOfSpeech": "专有名词",
+        "example": "ئۈرۈمچى جۇڭگونىڭ غەربىي شىمالىدا.",
+        "exampleTranslation": "乌鲁木齐在中国西北部。"
+      },
+      {
+        "word": "بارماق",
+        "pronunciation": "barmaq",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "مەن بازارغا بارىمەن.",
+        "exampleTranslation": "我去市场。"
+      },
+      {
+        "word": "ئالماق",
+        "pronunciation": "almaq",
+        "translation": "买，拿",
+        "partOfSpeech": "动词",
+        "example": "بېلەت ئېلىڭ.",
+        "exampleTranslation": "请买票。"
+      },
+      {
+        "word": "بەرمەك",
+        "pronunciation": "bermek",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "ماڭا بېلەت بېرىڭ.",
+        "exampleTranslation": "请给我票。"
+      },
+      {
+        "word": "قانچە",
+        "pronunciation": "qanche",
+        "translation": "多少",
+        "partOfSpeech": "疑问代词",
+        "example": "بۇ قانچە پۇل؟",
+        "exampleTranslation": "这个多少钱？"
+      },
+      {
+        "word": "يۈەن",
+        "pronunciation": "yüen",
+        "translation": "元",
+        "partOfSpeech": "量词",
+        "example": "بىر بېلەت يۈز يۈەن.",
+        "exampleTranslation": "一张票一百元。"
+      },
+      {
+        "word": "قايتىش بېلىتى",
+        "pronunciation": "qaytish biliti",
+        "translation": "回程票",
+        "partOfSpeech": "名词短语",
+        "example": "قايتىش بېلىتىنىمۇ ئېلىمەن.",
+        "exampleTranslation": "我也买回程票。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 将来时\n维吾尔语将来时常用现在时形式表示，即动词词干加 `-idu/-ydu`（元音和谐）。例如：\n- بارماق (去) → بارىدۇ (去，现在时/将来时)\n- ئالماق (买) → ئالىدۇ (买，现在时/将来时)\n\n但更明确的将来时结构是 `-maqchi` 或 `-makchi`，表示“打算做”。例如：\n- مەن ئۈرۈمچىگە بارماقچى. (我打算去乌鲁木齐。)\n- ئۇ بېلەت ئالماقچى. (他打算买票。)\n\n## 命令式\n命令式由动词词干加后缀构成：\n- 单数第二人称：词干 + 零形（或 `-iŋ` 敬体）\n- 复数第二人称：词干 + `-iŋlar`\n- 第一人称复数：词干 + `-ayli/-eyli`（让我们）\n\n例如：\n- بار (去！) / بېرىڭ (请去！)\n- ئال (买！) / ئېلىڭ (请买！)\n- بەر (给！) / بېرىڭ (请给！)\n- كەل (来！) / كېلىڭ (请来！)\n\n注意元音和谐：\n- 词干元音为前元音时，后缀用 `-iŋ`，如 كەل → كېلىڭ\n- 词干元音为后元音时，后缀用 `-iŋ` 但元音变为后元音，如 بار → بېرىڭ（实际变化不规则，需记忆）\n\n## 请求与回应\n常用礼貌表达：\n- كەچۈرۈڭ (对不起/打扰一下)\n- ... بېرىڭ (请给...)\n- ... ئېلىڭ (请拿...)\n- راھمەت (谢谢)\n- ماقۇل (好的)\n\n## 例句\n- مەن ئەتە بېلەت ئېلىمەن. (我明天买票。)\n- سىز قاچان بارىسىز؟ (您什么时候去？)\n- بېلەتنى بېرىڭ. (请把票给我。)\n- پويىز سەھەر سەككىزدە قوزغىلىدۇ. (火车早上八点出发。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن ئەتە ئۈرۈمچىگە ______. (我明天去乌鲁木齐。)",
+        "options": [
+          "بارىمەن",
+          "باردىم",
+          "بارماقچى",
+          "بار"
+        ],
+        "answer": 0,
+        "explanation": "将来时用现在时形式，第一人称单数加 -مەن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بېلەتنى ______. (请把票给我。)",
+        "options": [
+          "بېرىڭ",
+          "بەر",
+          "بېرىمەن",
+          "بەردى"
+        ],
+        "answer": 0,
+        "explanation": "命令式敬体用词干加 -ىڭ。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىر بېلەت ______ يۈەن؟ (一张票多少钱？)",
+        "answer": "قانچە",
+        "explanation": "疑问代词 قانچە 表示“多少”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "پويىز سەھەر ______ قوزغىلىدۇ. (火车早上八点出发。)",
+        "answer": "سەككىزدە",
+        "explanation": "位格后缀 -دە 表示时间点。"
+      }
+    ]
+  },
+  "title": "第3课：我要买票"
+}

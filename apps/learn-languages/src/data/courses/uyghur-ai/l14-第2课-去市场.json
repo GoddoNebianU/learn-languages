@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "بۈگۈن مەن بازارغا بارىمەن. بازار بۇ يەردىن يىراق ئەمەس. مەن ئاۋۋال بازارغا بېرىمەن، ئاندىن ئۆيگە قايتىمەن. بازاردا نۇرغۇن كىشىلەر بار. مەن بازاردا ئالما ۋە ئانار سېتىۋالىمەن. كېيىن مەن دوستۇمنىڭ ئۆيىگە بارىمەن. دوستۇم مەن بىلەن بىرگە بازارغا بارىدۇ.",
+    "translation": "今天我去市场。市场离这里不远。我先去市场，然后回家。市场里有很多人。我在市场买苹果和石榴。然后我去朋友家。我的朋友和我一起去市场。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "كەچۈرۈڭ، بازارغا قانداق بارىمەن؟",
+        "translation": "对不起，请问去市场怎么走？"
+      },
+      {
+        "speaker": "رەھىمە",
+        "text": "بۇ يەردىن توغرا ماڭسىڭىز، بازارغا يېتىسىز. ئۇ يەردىن سولغا بۇرۇلۇڭ.",
+        "translation": "从这里直走，就能到市场。在那里向左拐。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت. بازار يېقىنمۇ؟",
+        "translation": "谢谢。市场近吗？"
+      },
+      {
+        "speaker": "رەھىمە",
+        "text": "ھەئە، بەك يېقىن. پىيادە ئون مىنۇتتا بارىسىز.",
+        "translation": "是的，很近。步行十分钟就到。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ياخشى، مەن ئۇ يەرگە بارىمەن. سىز بازارغا بارامسىز؟",
+        "translation": "好的，我去那里。您去市场吗？"
+      },
+      {
+        "speaker": "رەھىمە",
+        "text": "ياق، مەن ئۆيگە قايتىمەن. خوش!",
+        "translation": "不，我回家。再见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "بازار",
+        "pronunciation": "bazar",
+        "translation": "市场",
+        "partOfSpeech": "名词",
+        "example": "بازاردا نۇرغۇن كىشىلەر بار.",
+        "exampleTranslation": "市场里有很多人。"
+      },
+      {
+        "word": "بارماق",
+        "pronunciation": "barmaq",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "مەن بازارغا بارىمەن.",
+        "exampleTranslation": "我去市场。"
+      },
+      {
+        "word": "بۇ يەر",
+        "pronunciation": "bu yär",
+        "translation": "这里",
+        "partOfSpeech": "词组",
+        "example": "بۇ يەردىن توغرا ماڭسىڭىز.",
+        "exampleTranslation": "从这里直走。"
+      },
+      {
+        "word": "يىراق",
+        "pronunciation": "yiraq",
+        "translation": "远",
+        "partOfSpeech": "形容词",
+        "example": "بازار بۇ يەردىن يىراق ئەمەس.",
+        "exampleTranslation": "市场离这里不远。"
+      },
+      {
+        "word": "يېقىن",
+        "pronunciation": "yéqin",
+        "translation": "近",
+        "partOfSpeech": "形容词",
+        "example": "بازار بەك يېقىن.",
+        "exampleTranslation": "市场很近。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "toğra",
+        "translation": "直",
+        "partOfSpeech": "副词",
+        "example": "توغرا ماڭسىڭىز.",
+        "exampleTranslation": "请直走。"
+      },
+      {
+        "word": "سول",
+        "pronunciation": "sol",
+        "translation": "左",
+        "partOfSpeech": "名词",
+        "example": "سولغا بۇرۇلۇڭ.",
+        "exampleTranslation": "向左拐。"
+      },
+      {
+        "word": "بۇرۇلماق",
+        "pronunciation": "burulmaq",
+        "translation": "拐弯",
+        "partOfSpeech": "动词",
+        "example": "ئۇ يەردىن سولغا بۇرۇلۇڭ.",
+        "exampleTranslation": "在那里向左拐。"
+      },
+      {
+        "word": "پىيادە",
+        "pronunciation": "piyadä",
+        "translation": "步行",
+        "partOfSpeech": "副词",
+        "example": "پىيادە ئون مىنۇتتا بارىسىز.",
+        "exampleTranslation": "步行十分钟就到。"
+      },
+      {
+        "word": "مىنۇت",
+        "pronunciation": "minut",
+        "translation": "分钟",
+        "partOfSpeech": "名词",
+        "example": "ئون مىنۇتتا بارىمەن.",
+        "exampleTranslation": "十分钟后到。"
+      },
+      {
+        "word": "ئۆي",
+        "pronunciation": "öy",
+        "translation": "家",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۆيگە قايتىمەن.",
+        "exampleTranslation": "我回家。"
+      },
+      {
+        "word": "قايتماق",
+        "pronunciation": "qaytmaq",
+        "translation": "回",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن ئۆيگە قايتىمەن.",
+        "exampleTranslation": "然后我回家。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 与格后缀 -gha/-ge/-qa/-ke\n\n与格表示动作的方向或目标，相当于汉语的“到...”、“向...”。后缀形式根据词尾元音和辅音的清浊变化：\n\n- 词尾元音为前元音（ä, e, i, ö, ü）时，用 **-ge** 或 **-ke**（词尾为清辅音时用 -ke）。\n- 词尾元音为后元音（a, o, u）时，用 **-gha** 或 **-qa**（词尾为清辅音时用 -qa）。\n\n### 示例\n\n| 名词 | 与格形式 | 翻译 |\n|------|----------|------|\n| بازار (bazar) | بازار**غا** | 到市场 |\n| ئۆي (öy) | ئۆي**گە** | 到家 |\n| مەكتەپ (mäktäp) | مەكتەپ**كە** | 到学校 |\n| دوختۇر (doxtur) | دوختۇر**غا** | 到医生（处） |\n| قار (qar) | قار**غا** | 到雪里 |\n\n### 用法\n\n与格常与表示移动的动词连用，如 **بارماق**（去）、**كەلمەك**（来）、**قايتماق**（回）等。\n\n- مەن بازار**غا** بارىمەن. （我去市场。）\n- ئۇ ئۆي**گە** قايتىدۇ. （他回家。）\n- سىز مەكتەپ**كە** بارامسىز؟ （您去学校吗？）\n\n### 注意\n\n与格后缀的元音要与名词最后一个元音和谐。例如：\n- ئۆي (öy) 中的 ö 是前元音，所以加 **-ge**。\n- بازار (bazar) 中的 a 是后元音，所以加 **-gha**。\n- مەكتەپ (mäktäp) 中的 ä 是前元音，但词尾 پ 是清辅音，所以加 **-ke**。\n- قار (qar) 中的 a 是后元音，词尾 ر 是浊辅音，所以加 **-gha**。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن بازار___ بارىمەن. 空白处应填：",
+        "options": [
+          "-غا",
+          "-گە",
+          "-قا",
+          "-كە"
+        ],
+        "answer": 0,
+        "explanation": "بازار 词尾元音 a 是后元音，且 ر 是浊辅音，所以用 -غا。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ ئۆي___ قايتىدۇ. 空白处应填：",
+        "options": [
+          "-غا",
+          "-گە",
+          "-قا",
+          "-كە"
+        ],
+        "answer": 1,
+        "explanation": "ئۆي 词尾元音 ö 是前元音，且 ي 是浊辅音，所以用 -گە。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن مەكتەپ___ بارىمەن. (填与格后缀)",
+        "answer": "كە",
+        "explanation": "مەكتەپ 词尾元音 ä 是前元音，且 پ 是清辅音，所以用 -كە。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "سىز دوختۇر___ بارامسىز؟ (填与格后缀)",
+        "answer": "غا",
+        "explanation": "دوختۇر 词尾元音 u 是后元音，且 ر 是浊辅音，所以用 -غا。"
+      }
+    ]
+  },
+  "title": "第2课：去市场"
+}

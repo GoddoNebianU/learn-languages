@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "بىز بۈگۈن بىر رېستورانغا باردۇق. مەن قورۇما تەلەپ قىلدىم. سەن نېمە يېدىڭ؟ ئۇ بەلگىلىك تاماق يېدى. بىز ھەممىمىز ياخشى يېدىك. ھېساباتنى كىم تۆلىدى؟ ئۇ ھېساباتنى تۆلىدى.",
+    "translation": "我们今天去了一家餐馆。我点了烤肉。你吃了什么？他吃了特色菜。我们所有人都吃得很好。谁付了账单？他付了账单。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "خىزمەتچى",
+        "text": "خۇش كەلدىڭىز! نېمە تەلەپ قىلىسىز؟",
+        "translation": "欢迎光临！您要点什么？"
+      },
+      {
+        "speaker": "مەن",
+        "text": "مەن قورۇما تەلەپ قىلىمەن. سىزچە؟",
+        "translation": "我点烤肉。您呢？"
+      },
+      {
+        "speaker": "سەن",
+        "text": "مەن پولۇ تەلەپ قىلىمەن. بىز ئىككىمىز تاماق يېدۇق.",
+        "translation": "我点抓饭。我们俩吃了饭。"
+      },
+      {
+        "speaker": "خىزمەتچى",
+        "text": "تاماقلار تەييار. مەن ئۇلارنى ئېلىپ كېلىمەن.",
+        "translation": "饭菜准备好了。我端上来。"
+      },
+      {
+        "speaker": "مەن",
+        "text": "بۇ تاماق ناھايىتى تەملىك. سەن قانداق بىلدىڭ؟",
+        "translation": "这菜非常好吃。你怎么知道的？"
+      },
+      {
+        "speaker": "سەن",
+        "text": "مەن بۇ رېستوراندىن ئىلگىرى يېگەن ئىدىم.",
+        "translation": "我以前在这家餐馆吃过。"
+      },
+      {
+        "speaker": "مەن",
+        "text": "ھېساباتنى كىم تۆلىدى؟",
+        "translation": "谁付了账单？"
+      },
+      {
+        "speaker": "سەن",
+        "text": "مەن تۆلىدىم. بۇ سەننىڭ تامىقىڭدىن تۆۋەن بولدى.",
+        "translation": "我付了。这比你的饭便宜。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "رېستوران",
+        "pronunciation": "restoran",
+        "translation": "餐馆",
+        "partOfSpeech": "名词",
+        "example": "بىز رېستورانغا باردۇق.",
+        "exampleTranslation": "我们去了餐馆。"
+      },
+      {
+        "word": "تەلەپ قىلماق",
+        "pronunciation": "telep qilmaq",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "مەن قورۇما تەلەپ قىلدىم.",
+        "exampleTranslation": "我点了烤肉。"
+      },
+      {
+        "word": "قورۇما",
+        "pronunciation": "qoruma",
+        "translation": "烤肉",
+        "partOfSpeech": "名词",
+        "example": "قورۇما تەملىك.",
+        "exampleTranslation": "烤肉好吃。"
+      },
+      {
+        "word": "پولۇ",
+        "pronunciation": "polu",
+        "translation": "抓饭",
+        "partOfSpeech": "名词",
+        "example": "پولۇ ئۇيغۇر تامىقى.",
+        "exampleTranslation": "抓饭是维吾尔菜。"
+      },
+      {
+        "word": "تاماق",
+        "pronunciation": "tamaq",
+        "translation": "饭，菜",
+        "partOfSpeech": "名词",
+        "example": "تاماق يېدىم.",
+        "exampleTranslation": "我吃了饭。"
+      },
+      {
+        "word": "تەملىك",
+        "pronunciation": "temlik",
+        "translation": "好吃的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ تاماق تەملىك.",
+        "exampleTranslation": "这菜好吃。"
+      },
+      {
+        "word": "ھېسابات",
+        "pronunciation": "hesabat",
+        "translation": "账单",
+        "partOfSpeech": "名词",
+        "example": "ھېساباتنى تۆلىدىم.",
+        "exampleTranslation": "我付了账单。"
+      },
+      {
+        "word": "تۆلىمەك",
+        "pronunciation": "tölimäk",
+        "translation": "支付",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ھېساباتنى تۆلىدى.",
+        "exampleTranslation": "他付了账单。"
+      },
+      {
+        "word": "ئىلگىرى",
+        "pronunciation": "ilgiri",
+        "translation": "以前",
+        "partOfSpeech": "副词",
+        "example": "مەن ئىلگىرى بۇ يەرگە كەلگەن.",
+        "exampleTranslation": "我以前来过这里。"
+      },
+      {
+        "word": "تۆۋەن",
+        "pronunciation": "töwen",
+        "translation": "低，便宜",
+        "partOfSpeech": "形容词",
+        "example": "بۇ نەرسە تۆۋەن.",
+        "exampleTranslation": "这个东西便宜。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "yaxshi",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "بىز ياخشى يېدۇق.",
+        "exampleTranslation": "我们吃得很好。"
+      },
+      {
+        "word": "تەييار",
+        "pronunciation": "teyyar",
+        "translation": "准备好的",
+        "partOfSpeech": "形容词",
+        "example": "تاماق تەييار.",
+        "exampleTranslation": "饭准备好了。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 过去时\n\n动词过去时表示过去发生的动作。构成方式：动词词干 + 过去时后缀 -di/-ti/-qi + 人称后缀。\n\n| 人称 | 后缀 | 示例（يە- \"吃\"） |\n|------|------|-------------------|\n| مەن | -dim | يېدىم |\n| سەن | -diŋ | يېدىڭ |\n| ئۇ | -di | يېدى |\n| بىز | -duq | يېدۇق |\n| سىلەر | -diŋlar | يېدىڭلار |\n| ئۇلار | -di | يېدى |\n\n注意：清辅音后用 -ti/-qi，浊辅音后用 -di。例如：\n- ئېچىلماق (开) → ئېچىلدى (开了)\n- تۇرماق (站) → تۇردى (站了)\n\n## 从格\n\n从格表示“从……（地方/时间）”，后缀为 -din/-tin。\n\n| 词干 | 从格形式 | 翻译 |\n|------|----------|------|\n| رېستوران | رېستوراندىن | 从餐馆 |\n| بازار | بازاردىن | 从市场 |\n| ئۆي | ئۆيدىن | 从家 |\n| مەكتەپ | مەكتەپتىن | 从学校 |\n\n从格也可用于比较：\n- بۇ ئۇنىڭدىن ياخشى. (这比那个好。)\n\n## 过去时与从格结合\n\n例句：\n- مەن رېستوراندىن كەلدىم. (我从餐馆来了。)\n- ئۇ بازاردىن نەرسە ئالدى. (他从市场买了东西。)\n- بىز ئۆيدىن تاماق يېدۇق. (我们在家吃了饭。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن رېستوراندىن ______.",
+        "options": [
+          "كەلدىم",
+          "كېلىمەن",
+          "كەلدىڭ",
+          "كەلدى"
+        ],
+        "answer": 0,
+        "explanation": "句子意为“我从餐馆来了”，过去时第一人称单数应为 كەلدىم。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ تاماق ئۇ تاماقتىن ______.",
+        "options": [
+          "تەملىك",
+          "تەملىكرەك",
+          "تەملىك بولدى",
+          "تەملىك ئەمەس"
+        ],
+        "answer": 1,
+        "explanation": "从格用于比较，意为“比……”，所以用比较级形式 تەملىكرەك。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ بازار______ كەلدى. (从格)",
+        "answer": "دىن",
+        "explanation": "بازار 后加从格后缀 -دىن，构成 بازاردىن。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىز تاماق ______. (过去时，يە- \"吃\")",
+        "answer": "يېدۇق",
+        "explanation": "بىز 第一人称复数过去时，يە- 词干加 -دۇق 得 يېدۇق。"
+      }
+    ]
+  },
+  "title": "第4课：餐馆点餐"
+}

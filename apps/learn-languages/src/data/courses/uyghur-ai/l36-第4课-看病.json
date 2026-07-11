@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "بۈگۈن مەن دوختۇرخانىغا باردىم. باشقا قارىغاندا، بۇ دوختۇرخانا ئەڭ ياخشى دوختۇرخانا. مېنىڭ باشقا قارىغاندا، بۇ دوختۇر ئەڭ ياخشى دوختۇر. ئۇ مەندىن: «نېمە بولدى؟» دەپ سورىدى. مەن: «بېشىم ئاغرىۋاتىدۇ» دېدىم. دوختۇر مېنىڭ تېمپېراتۇرىمنى ئۆلچەپ، ماڭا دورا بەردى. مەن دورىنى ئىچىپ، ئۆزۈمنى ياخشىراق ھېس قىلدىم.",
+    "translation": "今天我去医院了。相比之下，这家医院是最好的医院。相比之下，这位医生是最好的医生。他问我：“怎么了？”我说：“我头疼。”医生量了我的体温，给了我药。我吃了药，感觉好多了。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "بېمار",
+        "text": "سالام، دوختۇر. مەن ئاغرىپ قالدىم.",
+        "translation": "你好，医生。我生病了。"
+      },
+      {
+        "speaker": "دوختۇر",
+        "text": "قانداق ئاغرىق؟ بېشىڭىز ئاغرىۋاتامدۇ؟",
+        "translation": "哪里疼？您头疼吗？"
+      },
+      {
+        "speaker": "بېمار",
+        "text": "ھەئە، بېشىم ئاغرىۋاتىدۇ، ھەمدە قىزىتم بار.",
+        "translation": "是的，我头疼，而且发烧。"
+      },
+      {
+        "speaker": "دوختۇر",
+        "text": "تېمپېراتۇرىڭىزنى ئۆلچەيلى. (ئۆلچەيدۇ) 38 گىرادۇس، قىزىتمىڭىز بار. بۇ دورىنى ئىچىڭ، ئۈچ كۈندە ياخشى بولىسىز.",
+        "translation": "量一下体温。（量体温）38度，您发烧了。吃这个药，三天后就会好。"
+      },
+      {
+        "speaker": "بېمار",
+        "text": "بۇ دورا باشقا دورىلاردىن ياخشىراقمۇ؟",
+        "translation": "这个药比其他药更好吗？"
+      },
+      {
+        "speaker": "دوختۇر",
+        "text": "ھەئە، بۇ ئەڭ ياخشى دورا. ھەر كۈنى ئۈچ قېتىم ئىچىڭ.",
+        "translation": "是的，这是最好的药。每天喝三次。"
+      },
+      {
+        "speaker": "بېمار",
+        "text": "رەھمەت، دوختۇر. خوش ئەمدى.",
+        "translation": "谢谢，医生。再见。"
+      },
+      {
+        "speaker": "دوختۇر",
+        "text": "خوش، تېز ساقىيىڭ.",
+        "translation": "再见，祝您早日康复。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "دوختۇر",
+        "pronunciation": "doχtur",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "بۇ دوختۇر ئەڭ ياخشى.",
+        "exampleTranslation": "这位医生最好。"
+      },
+      {
+        "word": "دوختۇرخانا",
+        "pronunciation": "doχturχana",
+        "translation": "医院",
+        "partOfSpeech": "名词",
+        "example": "مەن دوختۇرخانىغا باردىم.",
+        "exampleTranslation": "我去了医院。"
+      },
+      {
+        "word": "ئاغرىق",
+        "pronunciation": "aɣriq",
+        "translation": "疼痛",
+        "partOfSpeech": "名词",
+        "example": "بېشىم ئاغرىۋاتىدۇ.",
+        "exampleTranslation": "我头疼。"
+      },
+      {
+        "word": "قىزىتما",
+        "pronunciation": "qizitma",
+        "translation": "发烧",
+        "partOfSpeech": "名词",
+        "example": "قىزىتمىڭىز بار.",
+        "exampleTranslation": "您发烧了。"
+      },
+      {
+        "word": "تېمپېراتۇرا",
+        "pronunciation": "tɛmpɛratura",
+        "translation": "体温",
+        "partOfSpeech": "名词",
+        "example": "تېمپېراتۇرىڭىزنى ئۆلچەڭ.",
+        "exampleTranslation": "量一下体温。"
+      },
+      {
+        "word": "دورا",
+        "pronunciation": "dora",
+        "translation": "药",
+        "partOfSpeech": "名词",
+        "example": "بۇ دورا ئەڭ ياخشى.",
+        "exampleTranslation": "这个药最好。"
+      },
+      {
+        "word": "ئىچمەك",
+        "pronunciation": "iʧmɛk",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "دورىنى ئىچىڭ.",
+        "exampleTranslation": "请吃药。"
+      },
+      {
+        "word": "ئۆلچەمەك",
+        "pronunciation": "ølʧɛmɛk",
+        "translation": "量",
+        "partOfSpeech": "动词",
+        "example": "تېمپېراتۇرىنى ئۆلچەيدۇ.",
+        "exampleTranslation": "量体温。"
+      },
+      {
+        "word": "ياخشىراق",
+        "pronunciation": "jaxʃiraq",
+        "translation": "更好",
+        "partOfSpeech": "形容词比较级",
+        "example": "بۇ دورا باشقىدىن ياخشىراق.",
+        "exampleTranslation": "这个药比其他的好。"
+      },
+      {
+        "word": "ئەڭ ياخشى",
+        "pronunciation": "æŋ jaxʃi",
+        "translation": "最好",
+        "partOfSpeech": "形容词最高级",
+        "example": "بۇ ئەڭ ياخشى دوختۇر.",
+        "exampleTranslation": "这是最好的医生。"
+      },
+      {
+        "word": "ساقايماق",
+        "pronunciation": "saqajmaq",
+        "translation": "康复",
+        "partOfSpeech": "动词",
+        "example": "تېز ساقىيىڭ.",
+        "exampleTranslation": "祝您早日康复。"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "neme",
+        "translation": "什么",
+        "partOfSpeech": "疑问词",
+        "example": "نېمە بولدى؟",
+        "exampleTranslation": "怎么了？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 比较级\n形容词比较级由词干加后缀 **-راق/-رەك** 构成，根据元音和谐选择。\n- 前元音词干加 **-رەك** (如 ياخشى → ياخشىراق)\n- 后元音词干加 **-راق** (如 كىچىك → كىچىكرەك)\n\n比较结构：A [名词] B[从格] + 形容词比较级\n例如：\n- بۇ دوختۇر ئۇ دوختۇردىن ياخشىراق. (这位医生比那位医生好。)\n- بۇ دورا باشقا دورىلاردىن ياخشىراق. (这个药比其他药好。)\n\n### 最高级\n最高级由 **ئەڭ** + 形容词原级构成。\n例如：\n- ئەڭ ياخشى دوختۇر (最好的医生)\n- ئەڭ ياخشى دورا (最好的药)\n\n### 疑问词\n本课出现的疑问词：\n- **نېمە** (什么) 问事物\n- **قانداق** (怎样) 问方式或状态\n- **قانچە** (多少) 问数量\n- **قايسى** (哪个) 问选择\n\n例句：\n- نېمە بولدى؟ (怎么了？)\n- قانداق ئاغرىق؟ (哪里疼？)\n- قانچە گىرادۇس؟ (多少度？)\n- قايسى دورا ياخشى؟ (哪个药好？)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ دوختۇر ئۇ دوختۇردىن ______.",
+        "options": [
+          "ياخشى",
+          "ياخشىراق",
+          "ئەڭ ياخشى",
+          "ياخشىمۇ"
+        ],
+        "answer": 1,
+        "explanation": "比较级用 -راق/-رەك，ياخشىراق 表示更好。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ دوختۇرخانا ______ ياخشى دوختۇرخانا.",
+        "options": [
+          "ئەڭ",
+          "نېمە",
+          "قانداق",
+          "قانچە"
+        ],
+        "answer": 0,
+        "explanation": "最高级用 ئەڭ + 形容词。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بېشىم ______. (头疼)",
+        "answer": "ئاغرىۋاتىدۇ",
+        "explanation": "ئاغرىماق 的现在进行时。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "تېمپېراتۇرىڭىز ______ گىرادۇس؟ (多少度)",
+        "answer": "قانچە",
+        "explanation": "疑问词 قانچە 问数量。"
+      }
+    ]
+  },
+  "title": "第4课：看病"
+}

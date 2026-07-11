@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "مەن كىتاب ئوقۇيمەن. سەن گېزىت ئوقۇيسەن. ئۇ كىتاب ئوقۇيدۇ. بىز دەرس ئوقۇيمىز. سىلەر خەت يېزىسىلەر. ئۇلار رومان ئوقۇيدۇ. مەن خىزمەت قىلىمەن. سەن ئوقۇغۇچىسەن.",
+    "translation": "我读书。你看报纸。他看书。我们上课。你们写信。他们读小说。我工作。你是学生。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەھمەد",
+        "text": "مەن كىتاب ئوقۇيمەن. سەن نېمە قىلىسەن؟",
+        "translation": "我读书。你做什么？"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "مەن گېزىت ئوقۇيمەن. سەن قانداق كىتاب ئوقۇيسەن؟",
+        "translation": "我看报纸。你读什么书？"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "مەن رومان ئوقۇيمەن. سەن گېزىتنى ئوقۇيسەنمۇ؟",
+        "translation": "我读小说。你看报纸吗？"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "ھەئە، مەن گېزىتنى ئوقۇيمەن. بۇ گېزىت يېڭىمۇ؟",
+        "translation": "是的，我看报纸。这份报纸是新的吗？"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "ياق، ئۇ گېزىت كونا. مەن يېڭى كىتابنى ئوقۇيمەن.",
+        "translation": "不，那份报纸是旧的。我读新书。"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "سەن كىتابنى ياخشى كۆرەمسەن؟",
+        "translation": "你喜欢书吗？"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "ھەئە، مەن كىتابنى ياخشى كۆرىمەن. سەنچە؟",
+        "translation": "是的，我喜欢书。你呢？"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "مەنمۇ كىتابنى ياخشى كۆرىمەن. بىز بىرلىكتە ئوقۇيالايمىز.",
+        "translation": "我也喜欢书。我们可以一起读。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئوقۇماق",
+        "pronunciation": "oqumaq",
+        "translation": "读，学习",
+        "partOfSpeech": "动词",
+        "example": "مەن كىتاب ئوقۇيمەن.",
+        "exampleTranslation": "我读书。"
+      },
+      {
+        "word": "كىتاب",
+        "pronunciation": "kitab",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "بۇ كىتاب ياخشى.",
+        "exampleTranslation": "这本书很好。"
+      },
+      {
+        "word": "گېزىت",
+        "pronunciation": "gēzit",
+        "translation": "报纸",
+        "partOfSpeech": "名词",
+        "example": "مەن گېزىت ئوقۇيمەن.",
+        "exampleTranslation": "我看报纸。"
+      },
+      {
+        "word": "رومان",
+        "pronunciation": "roman",
+        "translation": "小说",
+        "partOfSpeech": "名词",
+        "example": "ئۇ رومان ئوقۇيدۇ.",
+        "exampleTranslation": "他读小说。"
+      },
+      {
+        "word": "خەت",
+        "pronunciation": "xet",
+        "translation": "信",
+        "partOfSpeech": "名词",
+        "example": "سەن خەت يېزىسەن.",
+        "exampleTranslation": "你写信。"
+      },
+      {
+        "word": "يازماق",
+        "pronunciation": "yazmaq",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "ئۇ خەت يازىدۇ.",
+        "exampleTranslation": "他写信。"
+      },
+      {
+        "word": "دەرس",
+        "pronunciation": "ders",
+        "translation": "课，功课",
+        "partOfSpeech": "名词",
+        "example": "بىز دەرس ئوقۇيمىز.",
+        "exampleTranslation": "我们上课。"
+      },
+      {
+        "word": "خىزمەت",
+        "pronunciation": "xizmet",
+        "translation": "工作",
+        "partOfSpeech": "名词",
+        "example": "مەن خىزمەت قىلىمەن.",
+        "exampleTranslation": "我工作。"
+      },
+      {
+        "word": "قىلماق",
+        "pronunciation": "qilmaq",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "سەن نېمە قىلىسەن؟",
+        "exampleTranslation": "你做什么？"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "yéngi",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ كىتاب يېڭى.",
+        "exampleTranslation": "这本书是新的。"
+      },
+      {
+        "word": "كونا",
+        "pronunciation": "kona",
+        "translation": "旧的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ گېزىت كونا.",
+        "exampleTranslation": "那份报纸是旧的。"
+      },
+      {
+        "word": "ياخشى كۆرمەك",
+        "pronunciation": "yaxshi körmek",
+        "translation": "喜欢",
+        "partOfSpeech": "动词短语",
+        "example": "مەن كىتابنى ياخشى كۆرىمەن.",
+        "exampleTranslation": "我喜欢书。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 主宾谓结构与宾格\n\n维吾尔语的基本语序是**主-宾-谓**。宾语通常放在动词之前。\n\n### 宾格后缀 -ni\n\n宾格用于标记动词的直接宾语。后缀形式为 **-ni**，遵循元音和谐：\n- 前元音词后：-ni (如 كىتابنى)\n- 后元音词后：-ni (如 گېزىتنى)\n\n注意：-ni 本身只有一种形式，但前面的词可能发生元音变化。\n\n### 例句\n\n| 维吾尔语 | 翻译 |\n|----------|------|\n| مەن كىتابنى ئوقۇيمەن. | 我读那本书。 |\n| سەن گېزىتنى ئوقۇيسەن. | 你看那份报纸。 |\n| ئۇ روماننى ئوقۇيدۇ. | 他读那本小说。 |\n\n### 现在时动词变位\n\n动词现在时由词干加后缀 **-idu/-ydu** 构成，并随人称变化。\n\n以 ئوقۇماق (读) 为例：\n\n| 人称 | 后缀 | 示例 |\n|------|------|------|\n| مەن | -يمەن | ئوقۇيمەن |\n| سەن | -يسەن | ئوقۇيسەن |\n| ئۇ | -يدۇ | ئوقۇيدۇ |\n| بىز | -يمىز | ئوقۇيمىز |\n| سىلەر | -يسىلەر | ئوقۇيسىلەر |\n| ئۇلار | -يدۇ | ئوقۇيدۇ |\n\n注意：第三人称单复数形式相同。\n\n### 元音和谐\n\n后缀中的元音要与词干的元音和谐。例如：\n- يازماق (写) → يازىمەن (我写)\n- قىلماق (做) → قىلىمەن (我做)\n\n### 否定形式\n\n动词现在时的否定式在词干后加 **-ما/-مە**，再加人称后缀。例如：\n- ئوقۇمايمەن (我不读)\n- يازمايمەن (我不写)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن كىتاب ____. (我读书。)",
+        "options": [
+          "ئوقۇيمەن",
+          "ئوقۇيسەن",
+          "ئوقۇيدۇ",
+          "ئوقۇيمىز"
+        ],
+        "answer": 0,
+        "explanation": "第一人称单数现在时是 -يمەن，所以选 ئوقۇيمەن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ ____ ئوقۇيدۇ. (他读小说。)",
+        "options": [
+          "روماننى",
+          "رومان",
+          "رومانلار",
+          "روماندا"
+        ],
+        "answer": 0,
+        "explanation": "宾语需要宾格后缀 -ni，所以是 روماننى。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "سەن گېزىت ____؟ (你看报纸吗？) (提示：使用现在时疑问式，加 -mu)",
+        "answer": "ئوقۇيسەنمۇ",
+        "explanation": "现在时第二人称单数 + 疑问词 -mu：ئوقۇيسەن + mu = ئوقۇيسەنمۇ。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىز ____ ئوقۇيمىز. (我们上课。) (提示：使用宾格)",
+        "answer": "دەرسنى",
+        "explanation": "دەرس 加宾格 -ni 变成 دەرسنى。"
+      }
+    ]
+  },
+  "title": "第3课：他看书"
+}

@@ -1,0 +1,179 @@
+{
+  "article": {
+    "body": "مەن ئەخمەت. سىزنىڭ ئىسمىڭىز نېمە؟ مەن ئوقۇغۇچى. بۇ مېنىڭ دوستۇم. ئۇنىڭ ئىسمى ئايگۈل. ئۇ ئوقۇتقۇچى ئەمەس، ئۇ تالانت. بىز خوش ئامىقىدەك.",
+    "translation": "我是艾合买提。您叫什么名字？我是学生。这是我的朋友。她叫阿依古丽。她不是老师，她是学生。我们是好朋友。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "ياخشىمۇسىز! مەن ئەخمەت. سىزنىڭ ئىسمىڭىز نېمە؟",
+        "translation": "您好！我是艾合买提。您叫什么名字？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ياخشىمۇسىز! مەن ئايگۈل. سىز ئوقۇغۇچىمۇ؟",
+        "translation": "您好！我是阿依古丽。您是学生吗？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ھەئە، مەن ئوقۇغۇچى. سىزچۇ؟",
+        "translation": "是的，我是学生。您呢？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن ئوقۇتقۇچى ئەمەس. مەن تالانت.",
+        "translation": "我不是老师。我是学生。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ئۇنداقتا، بىز ھەممىمىز ئوقۇغۇچى. خۇش كەلدىڭىز!",
+        "translation": "那么，我们都是学生。欢迎您！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئىسىم",
+        "pronunciation": "isim",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "سىزنىڭ ئىسمىڭىز نېمە؟",
+        "exampleTranslation": "您叫什么名字？"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "neme",
+        "translation": "什么",
+        "partOfSpeech": "疑问代词",
+        "example": "بۇ نېمە؟",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "ئوقۇغۇچى",
+        "pronunciation": "oqughuchi",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "مەن ئوقۇغۇچى.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "ئوقۇتقۇچى",
+        "pronunciation": "oqutquchi",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوقۇتقۇچى.",
+        "exampleTranslation": "他是老师。"
+      },
+      {
+        "word": "دوست",
+        "pronunciation": "dost",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "بۇ مېنىڭ دوستۇم.",
+        "exampleTranslation": "这是我的朋友。"
+      },
+      {
+        "word": "تالانت",
+        "pronunciation": "talant",
+        "translation": "学生（口语）",
+        "partOfSpeech": "名词",
+        "example": "مەن تالانت.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "خوش",
+        "pronunciation": "xosh",
+        "translation": "好，愉快",
+        "partOfSpeech": "形容词",
+        "example": "بىز خوش ئامىقىدەك.",
+        "exampleTranslation": "我们是好朋友。"
+      },
+      {
+        "word": "ئامىقىدەك",
+        "pronunciation": "amiqidek",
+        "translation": "朋友（复数）",
+        "partOfSpeech": "名词",
+        "example": "ئۇلار ئامىقىدەك.",
+        "exampleTranslation": "他们是朋友。"
+      },
+      {
+        "word": "ئەمەس",
+        "pronunciation": "emes",
+        "translation": "不是",
+        "partOfSpeech": "否定词",
+        "example": "ئۇ ئوقۇتقۇچى ئەمەس.",
+        "exampleTranslation": "他不是老师。"
+      },
+      {
+        "word": "-مۇ",
+        "pronunciation": "-mu",
+        "translation": "吗（疑问后缀）",
+        "partOfSpeech": "后缀",
+        "example": "سىز ئوقۇغۇچىمۇ؟",
+        "exampleTranslation": "您是学生吗？"
+      },
+      {
+        "word": "ھەئە",
+        "pronunciation": "he'e",
+        "translation": "是，对",
+        "partOfSpeech": "感叹词",
+        "example": "ھەئە، مەن ئوقۇغۇچى.",
+        "exampleTranslation": "是的，我是学生。"
+      },
+      {
+        "word": "ئۇنداقتا",
+        "pronunciation": "undaqta",
+        "translation": "那么",
+        "partOfSpeech": "连词",
+        "example": "ئۇنداقتا، بىز ھەممىمىز ئوقۇغۇچى.",
+        "exampleTranslation": "那么，我们都是学生。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 疑问句加 -mu\n在陈述句末尾加上疑问后缀 **-mu** 即可构成一般疑问句。注意元音和谐：如果词末元音是前元音（ئە، ئې، ئى، ئۆ، ئۈ），则用 **-mu**；如果是后元音（ئا، ئو، ئۇ），则用 **-mu**（实际上 -mu 不变，但需注意与词末元音和谐）。例如：\n- مەن ئوقۇغۇچى. → مەن ئوقۇغۇچىمۇ؟ (我是学生吗？)\n- سىز ئوقۇتقۇچى. → سىز ئوقۇتقۇچىمۇ؟ (您是老师吗？)\n\n### 动词“是”的否定式 (emes)\n维吾尔语中，否定“是”用 **ئەمەس**，放在名词或形容词之后，人称后缀加在 **ئەمەس** 上。否定式的人称后缀与肯定式相同：\n\n| 人称 | 肯定式 | 否定式 |\n|------|--------|--------|\n| مەن | مەن ئوقۇغۇچى | مەن ئوقۇغۇچى ئەمەس |\n| سەن | سەن ئوقۇغۇچى | سەن ئوقۇغۇچى ئەمەس |\n| ئۇ | ئۇ ئوقۇغۇچى | ئۇ ئوقۇغۇچى ئەمەس |\n| بىز | بىز ئوقۇغۇچى | بىز ئوقۇغۇچى ئەمەس |\n| سىز | سىز ئوقۇغۇچى | سىز ئوقۇغۇچى ئەمەس |\n| سىزلەر | سىزلەر ئوقۇغۇچى | سىزلەر ئوقۇغۇچى ئەمەس |\n| ئۇلار | ئۇلار ئوقۇغۇچى | ئۇلار ئوقۇغۇچى ئەمەس |\n\n注意：否定式 **ئەمەس** 本身不变化，人称通过上下文体现。例如：\n- ئۇ ئوقۇتقۇچى ئەمەس. (他不是老师。)\n- بىز دوست ئەمەس. (我们不是朋友。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "سىز ئوقۇغۇچىمۇ؟ 的肯定回答是？",
+        "options": [
+          "ھەئە، مەن ئوقۇغۇچى.",
+          "ياق، مەن ئوقۇغۇچى ئەمەس.",
+          "ھەئە، مەن ئوقۇتقۇچى.",
+          "ياق، مەن ئوقۇتقۇچى."
+        ],
+        "answer": 0,
+        "explanation": "问句是“您是学生吗？”，肯定回答应为“是的，我是学生。”"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子表示“他不是老师”？",
+        "options": [
+          "ئۇ ئوقۇتقۇچى.",
+          "ئۇ ئوقۇتقۇچى ئەمەس.",
+          "ئۇ ئوقۇغۇچى.",
+          "ئۇ ئوقۇغۇچى ئەمەس."
+        ],
+        "answer": 1,
+        "explanation": "否定式用 emes，所以“他不是老师”是“ئۇ ئوقۇتقۇچى ئەمەس”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن ئوقۇغۇچى ______. (我不是学生)",
+        "answer": "ئەمەس",
+        "explanation": "否定式用 emes，放在名词后。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "______ ئىسمىڭىز نېمە؟ (你的名字是什么？) 填入合适的人称代词。",
+        "answer": "سىزنىڭ",
+        "explanation": "尊称“您”的属格是 سىزنىڭ。"
+      }
+    ]
+  },
+  "title": "第2课：你叫什么？"
+}

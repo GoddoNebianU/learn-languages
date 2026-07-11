@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "مەن ئۆيدىن مەكتەپكە بارىمەن. ئۆي بۇلۇڭدا، مەكتەپ شەرق تەرەپتە. ئاۋۋال توغرا ماڭىمەن، ئاندىن سولغا بۇرۇلىمەن. كوچا بويىدا بىر چوڭ دۇكان بار. دۇكاننىڭ ئارقىسىدا مەكتەپ بار. مەكتەپكە يېتىپ بارغاندا، سائەت سەككىز بولىدۇ.",
+    "translation": "我从家去学校。家在一个角落，学校在东边。我先直走，然后左转。路边有一个大商店。商店后面是学校。到达学校时，时间是八点。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "سەن مەكتەپكە قانداق بارىسەن؟",
+        "translation": "你怎么去学校？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "مەن ئۆيدىن مەكتەپكە پىيادە بارىمەن. ئاۋۋال توغرا ماڭىمەن، ئاندىن سولغا بۇرۇلىمەن.",
+        "translation": "我从家步行去学校。我先直走，然后左转。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "سولغا بۇرۇلغاندىن كېيىن، نېمە كۆرۈسەن؟",
+        "translation": "左转之后，你看到什么？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "بىر چوڭ دۇكاننى كۆرىمەن. دۇكاننىڭ ئارقىسىدا مەكتەپ بار.",
+        "translation": "我看到一个大商店。商店后面是学校。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەكتەپ دۇكاننىڭ قەي تەرىپىدە؟",
+        "translation": "学校在商店的哪边？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "مەكتەپ دۇكاننىڭ ئارقىسىدا. شۇڭا مەن دۇكاننىڭ يېنىدىن ئۆتۈپ، ئارقىسىغا بارىمەن.",
+        "translation": "学校在商店后面。所以我经过商店旁边，去它的后面。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئۆي",
+        "pronunciation": "öy",
+        "translation": "家，房子",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۆيدە ئوقۇيمەن.",
+        "exampleTranslation": "我在家学习。"
+      },
+      {
+        "word": "مەكتەپ",
+        "pronunciation": "mektep",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "مەكتەپ چوڭ.",
+        "exampleTranslation": "学校很大。"
+      },
+      {
+        "word": "بارماق",
+        "pronunciation": "barmaq",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "ئۇ مەكتەپكە بارىدۇ.",
+        "exampleTranslation": "他去学校。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "toğra",
+        "translation": "直，正确",
+        "partOfSpeech": "形容词",
+        "example": "توغرا ماڭ!",
+        "exampleTranslation": "直走！"
+      },
+      {
+        "word": "سول",
+        "pronunciation": "sol",
+        "translation": "左",
+        "partOfSpeech": "名词",
+        "example": "سولغا بۇرۇل.",
+        "exampleTranslation": "向左转。"
+      },
+      {
+        "word": "بۇرۇلماق",
+        "pronunciation": "burulmaq",
+        "translation": "转弯",
+        "partOfSpeech": "动词",
+        "example": "ئۇ بۇلۇڭدا بۇرۇلىدۇ.",
+        "exampleTranslation": "他在拐角转弯。"
+      },
+      {
+        "word": "دۇكان",
+        "pronunciation": "dukan",
+        "translation": "商店",
+        "partOfSpeech": "名词",
+        "example": "بۇ دۇكان چوڭ.",
+        "exampleTranslation": "这个商店大。"
+      },
+      {
+        "word": "ئارقا",
+        "pronunciation": "arqa",
+        "translation": "后面",
+        "partOfSpeech": "名词",
+        "example": "دۇكاننىڭ ئارقىسىدا مەكتەپ بار.",
+        "exampleTranslation": "商店后面有学校。"
+      },
+      {
+        "word": "يېنىدا",
+        "pronunciation": "yénida",
+        "translation": "在……旁边",
+        "partOfSpeech": "后置词",
+        "example": "مەكتەپنىڭ يېنىدا دۇكان بار.",
+        "exampleTranslation": "学校旁边有商店。"
+      },
+      {
+        "word": "ئۆتمەك",
+        "pronunciation": "ötmek",
+        "translation": "经过，通过",
+        "partOfSpeech": "动词",
+        "example": "مەن دۇكاننىڭ يېنىدىن ئۆتىمەن.",
+        "exampleTranslation": "我经过商店旁边。"
+      },
+      {
+        "word": "پىيادە",
+        "pronunciation": "piyade",
+        "translation": "步行",
+        "partOfSpeech": "副词",
+        "example": "ئۇ مەكتەپكە پىيادە بارىدۇ.",
+        "exampleTranslation": "他步行去学校。"
+      },
+      {
+        "word": "ئاۋۋال",
+        "pronunciation": "awwal",
+        "translation": "首先",
+        "partOfSpeech": "副词",
+        "example": "ئاۋۋال توغرا ماڭ، ئاندىن سولغا بۇرۇل.",
+        "exampleTranslation": "先直走，然后左转。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 位格与与格的区别\n\n### 位格 (-دا/-دە/-تا/-تە)\n表示“在……地方”或“在……时间”。\n- 元音和谐：前元音词后加 -دە/-تە，后元音词后加 -دا/-تا。\n- 清辅音结尾的词用 -تا/-تە，浊辅音或元音结尾用 -دا/-دە。\n\n**例句：**\n- ئۆيدە (öyde) 在家\n- مەكتەپتە (mektepte) 在学校\n- كوچىدا (koçida) 在街上\n\n### 与格 (-غا/-گە/-قا/-كە)\n表示“向……方向”或“到……地方”。\n- 元音和谐：前元音词后加 -گە/-كە，后元音词后加 -غا/-قا。\n- 清辅音结尾用 -قا/-كە，浊辅音或元音结尾用 -غا/-گە。\n\n**例句：**\n- ئۆيگە (öyge) 向家/到家\n- مەكتەپكە (mektepke) 向学校/到学校\n- بازارغا (bazarğa) 向市场/到市场\n\n### 对比表格\n| 格 | 后缀 | 意义 | 例句 |\n|----|------|------|------|\n| 位格 | -دا/-دە/-تا/-تە | 在……（位置/时间） | ئۆيدە (在家) |\n| 与格 | -غا/-گە/-قا/-كە | 向……/到……（方向/目的地） | ئۆيگە (向家) |\n\n### 方向表达\n常用方位词：\n- ئالدى (aldi) 前面\n- ئارقا (arqa) 后面\n- ئۈستى (üsti) 上面\n- ئاستى (asti) 下面\n- ئىچى (içi) 里面\n- تاشقى (taşqi) 外面\n- يېنى (yéni) 旁边\n- شەرق (şerq) 东\n- غەرب (ğerb) 西\n- جەنۇب (cenub) 南\n- شىمال (şimal) 北\n\n**结构：** 名词 + 属格 + 方位词 + 位格/与格\n例如：\n- دۇكاننىڭ ئارقىسىدا (dukanniŋ arqisida) 在商店后面\n- مەكتەپنىڭ ئالدىغا (mektepniŋ aldığa) 向学校前面\n\n**例句：**\n- كىتاب ئۈستەلدە. (kitap üstelde) 书在桌子上。\n- ئۇ مەكتەپنىڭ ئالدىغا بارىدۇ. (u mektepniŋ aldığa baridu) 他到学校前面去。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن مەكتەپ______ بارىمەن. 空格处应填：",
+        "options": [
+          "-تە",
+          "-كە",
+          "-دا",
+          "-غا"
+        ],
+        "answer": 1,
+        "explanation": "与格表示方向，مەكتەپ 以清辅音 پ 结尾，前元音，故用 -كە。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ دۇكان______ تۇرىدۇ. (他站在商店里) 空格处应填：",
+        "options": [
+          "-غا",
+          "-دا",
+          "-گە",
+          "-تە"
+        ],
+        "answer": 1,
+        "explanation": "位格表示位置，دۇكان 以 ن 结尾（浊辅音），后元音，故用 -دا。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "مەن ئۆي______ مەكتەپ______ بارىمەن. (我从家去学校)",
+        "answer": "دىن, كە",
+        "explanation": "从格 -دىن (从家)，与格 -كە (到学校)。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "دۇكان______ ئارقىسى______ مەكتەپ بار. (商店后面有学校)",
+        "answer": "نىڭ, دا",
+        "explanation": "属格 -نىڭ (商店的)，位格 -دا (在……)。"
+      }
+    ]
+  },
+  "title": "第3课：从家到学校"
+}

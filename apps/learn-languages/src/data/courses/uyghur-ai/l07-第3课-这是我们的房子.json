@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "بۇ بىزنىڭ ئۆيىمىز. ئۆي ئىككى قەۋەت. ئاستىنقى قەۋەتتە ئاشخانا ۋە مېھمانخانا بار. ئۈستۈنكى قەۋەتتە ياتاقخانا ۋە بالىلارنىڭ ئۆيى بار. بىزنىڭ ئۆيىمىزنىڭ ئالدىدا باغچە بار. باغچىدە گۈللەر ۋە دەرەخلەر بار. بۇ ئۆي بىزنىڭ ئائىلىمىزنىڭ ئۆيى.",
+    "translation": "这是我们的房子。房子有两层。楼下有厨房和客厅。楼上有卧室和孩子们的房间。我们房子的前面有一个花园。花园里有花和树。这房子是我们家的房子。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "بۇ سىلەرنىڭ ئۆيۈڭلارمۇ؟",
+        "translation": "这是你们的房子吗？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "ھەئە، بۇ بىزنىڭ ئۆيىمىز. كىرىڭ!",
+        "translation": "是的，这是我们的房子。请进！"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "بۇ ئاشخانمۇ؟",
+        "translation": "这是厨房吗？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "ياق، بۇ مېھمانخانا. ئاشخانا ئۇ يەردە.",
+        "translation": "不，这是客厅。厨房在那边。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "بۇ ياتاقخانىڭ ئىشىكىمۇ؟",
+        "translation": "这是卧室的门吗？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "ھەئە، بۇ مېنىڭ ياتاقخانىم. ئۇ بالىلارنىڭ ئۆيى.",
+        "translation": "是的，这是我的卧室。那是孩子们的房间。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "باغچە چوڭمۇ؟",
+        "translation": "花园大吗？"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "ھەئە، باغچە چوڭ. بۇ بىزنىڭ باغچىمىز.",
+        "translation": "是的，花园很大。这是我们的花园。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئۆي",
+        "pronunciation": "öy",
+        "translation": "房子，家",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئۆي چوڭ.",
+        "exampleTranslation": "这房子大。"
+      },
+      {
+        "word": "قەۋەت",
+        "pronunciation": "qewet",
+        "translation": "层",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئۆي ئۈچ قەۋەت.",
+        "exampleTranslation": "这房子三层。"
+      },
+      {
+        "word": "ئاشخانا",
+        "pronunciation": "ashxana",
+        "translation": "厨房",
+        "partOfSpeech": "名词",
+        "example": "ئاشخانا كىچىك.",
+        "exampleTranslation": "厨房小。"
+      },
+      {
+        "word": "مېھمانخانا",
+        "pronunciation": "mëhmanxana",
+        "translation": "客厅",
+        "partOfSpeech": "名词",
+        "example": "مېھمانخانا چوڭ.",
+        "exampleTranslation": "客厅大。"
+      },
+      {
+        "word": "ياتاقخانا",
+        "pronunciation": "yataqxana",
+        "translation": "卧室",
+        "partOfSpeech": "名词",
+        "example": "ياتاقخانا تازا.",
+        "exampleTranslation": "卧室干净。"
+      },
+      {
+        "word": "بالىلار",
+        "pronunciation": "balilar",
+        "translation": "孩子们",
+        "partOfSpeech": "名词（复数）",
+        "example": "بالىلار باغچىدا.",
+        "exampleTranslation": "孩子们在花园里。"
+      },
+      {
+        "word": "باغچە",
+        "pronunciation": "baghche",
+        "translation": "花园",
+        "partOfSpeech": "名词",
+        "example": "باغچە گۈزەل.",
+        "exampleTranslation": "花园漂亮。"
+      },
+      {
+        "word": "گۈل",
+        "pronunciation": "gül",
+        "translation": "花",
+        "partOfSpeech": "名词",
+        "example": "گۈللەر قىزىل.",
+        "exampleTranslation": "花是红色的。"
+      },
+      {
+        "word": "دەرەخ",
+        "pronunciation": "derex",
+        "translation": "树",
+        "partOfSpeech": "名词",
+        "example": "دەرەخلەر ئېگىز.",
+        "exampleTranslation": "树高。"
+      },
+      {
+        "word": "ئالدى",
+        "pronunciation": "aldi",
+        "translation": "前面",
+        "partOfSpeech": "名词（方位）",
+        "example": "ئۆينىڭ ئالدىدا باغچە بار.",
+        "exampleTranslation": "房子前面有花园。"
+      },
+      {
+        "word": "ئىشىك",
+        "pronunciation": "ishik",
+        "translation": "门",
+        "partOfSpeech": "名词",
+        "example": "ئىشىك ئېچىق.",
+        "exampleTranslation": "门开着。"
+      },
+      {
+        "word": "چوڭ",
+        "pronunciation": "chong",
+        "translation": "大",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئۆي چوڭ.",
+        "exampleTranslation": "这房子大。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 属格 + 名词结构\n\n属格后缀 **-ning** 用于表示所属关系，相当于汉语的“的”。\n\n### 人称代词属格\n\n| 人称 | 主格 | 属格 | 意思 |\n|------|------|------|------|\n| 第一人称单数 | men | meniŋ | 我的 |\n| 第二人称单数 | sen | seniŋ | 你的 |\n| 第三人称单数 | u | uniŋ | 他/她/它的 |\n| 第一人称复数 | biz | bizniŋ | 我们的 |\n| 第二人称复数 | sizler | sizlerniŋ | 你们的 |\n| 第三人称复数 | ular | ularniŋ | 他/她/它们的 |\n\n### 名词属格\n\n名词后加 **-ning** 构成属格。注意元音和谐：前元音词加 **-ning**，后元音词加 **-ning**（实际上 -ning 只有一种形式，但前面的名词需符合元音和谐）。\n\n- 例如：\n  - ئۆي (öy) → ئۆينىڭ (öyniŋ) “房子的”\n  - باغچە (baghche) → باغچىنىڭ (baghchiniŋ) “花园的”\n\n### 属格 + 名词结构\n\n属格修饰的名词后需加相应的人称领属后缀（表示“某人的”）。人称领属后缀如下：\n\n| 人称 | 后缀 | 示例 |\n|------|------|------|\n| 第一人称单数 | -m | ئۆيۈم (öyüm) “我的房子” |\n| 第二人称单数 | -ŋ | ئۆيۈڭ (öyüŋ) “你的房子” |\n| 第三人称单数 | -si/-i | ئۆيى (öyi) “他/她的房子” |\n| 第一人称复数 | -miz | ئۆيىمىز (öyimiz) “我们的房子” |\n| 第二人称复数 | -ŋlar | ئۆيۈڭلار (öyüŋlar) “你们的房子” |\n| 第三人称复数 | -si/-i | ئۆيى (öyi) “他/她们的房子” |\n\n注意：第三人称单复数后缀相同。\n\n### 例句\n\n- بۇ مېنىڭ كىتابىم. (Bu meniŋ kitabim.) “这是我的书。”\n- ئۇ سېنىڭ قەلىمىڭ. (U seniŋ qëlimiŋ.) “那是你的笔。”\n- بۇ بىزنىڭ ئۆيىمىز. (Bu bizniŋ öyimiz.) “这是我们的房子。”\n- ئۇلارنىڭ باغچىسى چوڭ. (Ularniŋ baghchisi chong.) “他们的花园大。”\n\n### 复数与属格结合\n\n名词先加复数后缀 **-lar/-ler**，再加属格 **-ning**，最后加人称领属后缀。\n\n- 例如：\n  - بالىلار (balilar) “孩子们” → بالىلارنىڭ (balilarniŋ) “孩子们的” → بالىلارنىڭ ئۆيى (balilarniŋ öyi) “孩子们的房间”\n  - گۈللەر (güller) “花” → گۈللەرنىڭ (güllerniŋ) “花的” → گۈللەرنىڭ رەڭگى (güllerniŋ renggi) “花的颜色”\n\n### 注意\n\n- 元音和谐：后缀 -lar/-ler 根据词干元音选择；-ning 不变；人称领属后缀也需符合元音和谐。\n- 在口语中，属格 -ning 有时省略，但书面语中通常保留。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ ( ) ئۆيىمۇ؟ (这是你的房子吗？)",
+        "options": [
+          "مېنىڭ",
+          "سېنىڭ",
+          "بىزنىڭ",
+          "ئۇنىڭ"
+        ],
+        "answer": 1,
+        "explanation": "问“你的”，用第二人称单数属格 سېنىڭ。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇلارنىڭ باغچىسىدا گۈللەر ( )؟ (他们的花园里有花吗？)",
+        "options": [
+          "بار",
+          "يوق",
+          "چوڭ",
+          "كىچىك"
+        ],
+        "answer": 0,
+        "explanation": "表示“有”用بار。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ ( ) ( ) ئۆيى. (这是我们的房子。)",
+        "answer": "بىزنىڭ",
+        "explanation": "第一人称复数属格是بىزنىڭ。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بالىلارنىڭ ( ) چوڭ. (孩子们的房间大。)",
+        "answer": "ئۆيى",
+        "explanation": "ئۆي加第三人称领属后缀 -ى。"
+      }
+    ]
+  },
+  "title": "第3课：这是我们的房子"
+}

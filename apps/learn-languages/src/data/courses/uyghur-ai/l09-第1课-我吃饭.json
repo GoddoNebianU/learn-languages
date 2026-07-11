@@ -1,0 +1,168 @@
+{
+  "article": {
+    "body": "مەن تاماق يەيمەن. سەن تاماق يەيسەن. ئۇ تاماق يەيدۇ. بىز تاماق يەيمىز. سىلەر تاماق يەيسىلەر. ئۇلار تاماق يەيدۇ. مەن كىتاب ئوقۇيمەن. سەن خەت يازىسەن.",
+    "translation": "我吃饭。你吃饭。他吃饭。我们吃饭。你们吃饭。他们吃饭。我读书。你写信。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "مەن تاماق يەيمەن. سەن نېمە قىلىسەن؟",
+        "translation": "我吃饭。你做什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن كىتاب ئوقۇيمەن. سەن قايسى تاماقنى يەيسەن؟",
+        "translation": "我读书。你吃什么饭？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن پولۇ يەيمەن. ئۇ نېمە قىلىدۇ؟",
+        "translation": "我吃抓饭。他做什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ئۇ خەت يازىدۇ. بىز تاماق يەيمىز.",
+        "translation": "他写信。我们吃饭。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سىلەر نېمە قىلىسىلەر؟",
+        "translation": "你们做什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بىز تاماق يەيمىز. ئۇلار كىتاب ئوقۇيدۇ.",
+        "translation": "我们吃饭。他们读书。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "تاماق",
+        "pronunciation": "tamaq",
+        "translation": "饭",
+        "partOfSpeech": "名词",
+        "example": "مەن تاماق يەيمەن.",
+        "exampleTranslation": "我吃饭。"
+      },
+      {
+        "word": "يە-",
+        "pronunciation": "yä-",
+        "translation": "吃",
+        "partOfSpeech": "动词词干",
+        "example": "ئۇ تاماق يەيدۇ.",
+        "exampleTranslation": "他吃饭。"
+      },
+      {
+        "word": "ئوقۇ-",
+        "pronunciation": "oqu-",
+        "translation": "读",
+        "partOfSpeech": "动词词干",
+        "example": "مەن كىتاب ئوقۇيمەن.",
+        "exampleTranslation": "我读书。"
+      },
+      {
+        "word": "ياز-",
+        "pronunciation": "yaz-",
+        "translation": "写",
+        "partOfSpeech": "动词词干",
+        "example": "سەن خەت يازىسەن.",
+        "exampleTranslation": "你写信。"
+      },
+      {
+        "word": "كىتاب",
+        "pronunciation": "kitab",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "بىز كىتاب ئوقۇيمىز.",
+        "exampleTranslation": "我们读书。"
+      },
+      {
+        "word": "خەت",
+        "pronunciation": "xät",
+        "translation": "信",
+        "partOfSpeech": "名词",
+        "example": "ئۇ خەت يازىدۇ.",
+        "exampleTranslation": "他写信。"
+      },
+      {
+        "word": "پولۇ",
+        "pronunciation": "polu",
+        "translation": "抓饭",
+        "partOfSpeech": "名词",
+        "example": "مەن پولۇ يەيمەن.",
+        "exampleTranslation": "我吃抓饭。"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "nëme",
+        "translation": "什么",
+        "partOfSpeech": "疑问代词",
+        "example": "سەن نېمە قىلىسەن؟",
+        "exampleTranslation": "你做什么？"
+      },
+      {
+        "word": "قىل-",
+        "pronunciation": "qil-",
+        "translation": "做",
+        "partOfSpeech": "动词词干",
+        "example": "ئۇ نېمە قىلىدۇ؟",
+        "exampleTranslation": "他做什么？"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "qaysi",
+        "translation": "哪个",
+        "partOfSpeech": "疑问代词",
+        "example": "سەن قايسى تاماقنى يەيسەن؟",
+        "exampleTranslation": "你吃哪个饭？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词现在时\n\n维吾尔语动词现在时表示正在进行的动作或一般事实。构成方式：动词词干 + 现在时后缀 + 人称后缀。\n\n### 现在时后缀\n- 元音结尾词干：-ydu（第三人称单数）\n- 辅音结尾词干：-idu（第三人称单数）\n\n### 人称后缀\n| 人称 | 后缀 | 示例（يە-） | 翻译 |\n|------|------|-------------|------|\n| 单数第一人称 | -men | يەيمەن | 我吃 |\n| 单数第二人称 | -sen | يەيسەن | 你吃 |\n| 单数第三人称 | -du | يەيدۇ | 他吃 |\n| 复数第一人称 | -miz | يەيمىز | 我们吃 |\n| 复数第二人称 | -siler | يەيسىلەر | 你们吃 |\n| 复数第三人称 | -du | يەيدۇ | 他们吃 |\n\n注意：第三人称单复数形式相同。\n\n### 元音和谐\n后缀中的元音要与词干元音和谐。例如：\n- ئوقۇ- (读) + -idu → ئوقۇيدۇ (他读)\n- ياز- (写) + -idu → يازىدۇ (他写)（因为词干元音a，后缀用i）\n\n### 例句\n- مەن تاماق يەيمەن. (我吃饭。)\n- سەن كىتاب ئوقۇيسەن. (你读书。)\n- ئۇ خەت يازىدۇ. (他写信。)\n- بىز پولۇ يەيمىز. (我们吃抓饭。)\n- سىلەر نېمە قىلىسىلەر؟ (你们做什么？)\n- ئۇلار كىتاب ئوقۇيدۇ. (他们读书。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن تاماق ______.",
+        "options": [
+          "يەيمەن",
+          "يەيسەن",
+          "يەيدۇ",
+          "يەيمىز"
+        ],
+        "answer": 0,
+        "explanation": "第一人称单数用 -men，所以是 يەيمەن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ ______ ئوقۇيدۇ.",
+        "options": [
+          "تاماق",
+          "كىتاب",
+          "خەت",
+          "پولۇ"
+        ],
+        "answer": 1,
+        "explanation": "ئوقۇيدۇ 是“读”，所以宾语应为 كىتاب（书）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "سەن خەت ______. (ياز-)",
+        "answer": "يازىسەن",
+        "explanation": "第二人称单数，词干 ياز- 加 -idu 再变为人称 -sen，元音和谐后为 يازىسەن。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىز پولۇ ______. (يە-)",
+        "answer": "يەيمىز",
+        "explanation": "第一人称复数，词干 يە- 加 -ydu 再变为人称 -miz，得到 يەيمىز。"
+      }
+    ]
+  },
+  "title": "第1课：我吃饭"
+}

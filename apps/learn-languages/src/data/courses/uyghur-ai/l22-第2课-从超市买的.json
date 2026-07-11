@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "مەن بۈگۈن بازارغا باردىم. ئۇ يەردە كۆپ نەرسىلەر سېتىۋالدىم. مەن ئالما، ئانار ۋە كۆكتاتلارنى سېتىۋالدىم. بۇ نەرسىلەرنى بازاردىن سېتىۋالدىم. سەن قەيەردىن سېتىۋالدىڭ؟ مەن سېتىۋالغان نەرسىلەرنى ئۆيگە ئېلىپ كەلدىم. ئۇلارنىڭ ھەممىسى يېڭى ئىدى.",
+    "translation": "我今天去了市场。在那里买了很多东西。我买了苹果、石榴和蔬菜。这些东西是从市场买的。你从哪里买的？我买的东西带回家了。它们都是新鲜的。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ ئالمىلارنى قەيەردىن سېتىۋالدىڭ؟",
+        "translation": "这些苹果你从哪里买的？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن ئۇلارنى بازاردىن سېتىۋالدىم. ئۇ يەردە ئالمىلار ئارزان ئىدى.",
+        "translation": "我从市场买的。那里苹果很便宜。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇنداقتا، بۇ ئانارنى قەيەردىن سېتىۋالدىڭ؟",
+        "translation": "那么，这个石榴你从哪里买的？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ئانارنى مەن سېتىۋالمىدىم. ئۇنى مېنىڭ ئاكام سېتىۋالدى. ئۇ ئانارنى سۇپېرماركەتتىن سېتىۋالدى.",
+        "translation": "石榴我没买。是我哥哥买的。他从超市买的石榴。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئاكاڭ يەنە نېمىلەرنى سېتىۋالدى؟",
+        "translation": "你哥哥还买了什么？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ئۇ يەنە گۆش ۋە سۈت سېتىۋالدى. گۆشنى قەسساپتىن، سۈتنى سۇپېرماركەتتىن سېتىۋالدى.",
+        "translation": "他还买了肉和牛奶。肉是从肉铺买的，牛奶是从超市买的。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "سەن بۈگۈن قەيەردىن كەلدىڭ؟",
+        "translation": "你今天从哪里来？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مەن ئۆيدىن كەلدىم. ئالدىراق بازارغا باردىم.",
+        "translation": "我从家里来。我先去了市场。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "سېتىۋالماق",
+        "pronunciation": "setiw almaq",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "مەن ئالما سېتىۋالدىم.",
+        "exampleTranslation": "我买了苹果。"
+      },
+      {
+        "word": "بازار",
+        "pronunciation": "bazar",
+        "translation": "市场",
+        "partOfSpeech": "名词",
+        "example": "بازاردا كۆپ كىشى بار.",
+        "exampleTranslation": "市场里有很多人。"
+      },
+      {
+        "word": "سۇپېرماركەت",
+        "pronunciation": "supermarket",
+        "translation": "超市",
+        "partOfSpeech": "名词",
+        "example": "سۇپېرماركەتتىن نەرسە سېتىۋالدىم.",
+        "exampleTranslation": "我从超市买了东西。"
+      },
+      {
+        "word": "ئالما",
+        "pronunciation": "alma",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "ئالما قىزىل.",
+        "exampleTranslation": "苹果是红的。"
+      },
+      {
+        "word": "ئانار",
+        "pronunciation": "anar",
+        "translation": "石榴",
+        "partOfSpeech": "名词",
+        "example": "ئانار تاتلىق.",
+        "exampleTranslation": "石榴是甜的。"
+      },
+      {
+        "word": "گۆش",
+        "pronunciation": "gösh",
+        "translation": "肉",
+        "partOfSpeech": "名词",
+        "example": "گۆشنى قەسساپتىن سېتىۋالدىم.",
+        "exampleTranslation": "我从肉铺买了肉。"
+      },
+      {
+        "word": "سۈت",
+        "pronunciation": "süt",
+        "translation": "牛奶",
+        "partOfSpeech": "名词",
+        "example": "سۈتنى سۇپېرماركەتتىن سېتىۋالدىم.",
+        "exampleTranslation": "我从超市买了牛奶。"
+      },
+      {
+        "word": "قەسساپ",
+        "pronunciation": "qessap",
+        "translation": "肉铺",
+        "partOfSpeech": "名词",
+        "example": "قەسساپتىن گۆش ئالدىم.",
+        "exampleTranslation": "我从肉铺买了肉。"
+      },
+      {
+        "word": "ئۆي",
+        "pronunciation": "öy",
+        "translation": "家",
+        "partOfSpeech": "名词",
+        "example": "ئۆيدىن كەلدىم.",
+        "exampleTranslation": "我从家里来。"
+      },
+      {
+        "word": "قەيەردىن",
+        "pronunciation": "qeyerdin",
+        "translation": "从哪里",
+        "partOfSpeech": "疑问词",
+        "example": "بۇنى قەيەردىن سېتىۋالدىڭ؟",
+        "exampleTranslation": "这个你从哪里买的？"
+      },
+      {
+        "word": "ئارزان",
+        "pronunciation": "arzan",
+        "translation": "便宜",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئالما ئارزان.",
+        "exampleTranslation": "这个苹果便宜。"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "yéngi",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ كۆكتات يېڭى.",
+        "exampleTranslation": "这个蔬菜是新鲜的。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 从格后缀 -din/-tin\n\n从格表示动作的起点或来源，相当于汉语的“从……”。后缀形式根据元音和谐和辅音清浊规则变化：\n\n- 元音和谐：前元音后加 -din，后元音后加 -tin。\n- 辅音清浊：以清辅音结尾的词后加 -tin，以浊辅音或元音结尾的词后加 -din。\n\n### 规则总结\n\n| 词尾类型 | 后缀 | 示例 |\n|---------|------|------|\n| 元音结尾 | -din | ئۆيدىن (öydin) \"从家\" |\n| 浊辅音结尾 | -din | بازاردىن (bazardin) \"从市场\" |\n| 清辅音结尾 | -tin | سۇپېرماركەتتىن (supermarkettin) \"从超市\" |\n\n### 例句\n\n1. مەن بازار**دىن** كەلدىم. (我从市场来。)\n2. ئۇ سۇپېرماركەت**تىن** سېتىۋالدى. (他从超市买的。)\n3. سەن قەيەر**دىن** كەلدىڭ؟ (你从哪里来？)\n\n### 与位格、与格的区别\n\n- 位格 (-da/-de/-ta/-te) 表示“在……地方”。\n- 与格 (-gha/-ge/-qa/-ke) 表示“向……地方”。\n- 从格 (-din/-tin) 表示“从……地方”。\n\n例如：\n- ئۆيدە (在屋里)\n- ئۆيگە (向屋里)\n- ئۆيدىن (从屋里)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مەن ئالمىلارنى ______ سېتىۋالدىم. (我从市场买了苹果。)",
+        "options": [
+          "بازاردا",
+          "بازاردىن",
+          "بازارغا",
+          "بازار"
+        ],
+        "answer": 1,
+        "explanation": "从格表示来源，所以用بازاردىن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ سۈتنى ______ سېتىۋالدى. (他从超市买了牛奶。)",
+        "options": [
+          "سۇپېرماركەتتە",
+          "سۇپېرماركەتكە",
+          "سۇپېرماركەتتىن",
+          "سۇپېرماركەت"
+        ],
+        "answer": 2,
+        "explanation": "从格用سۇپېرماركەتتىن。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "سەن قەيەردىن كەلدىڭ؟ مەن ______ كەلدىم. (我从家里来。)",
+        "answer": "ئۆيدىن",
+        "explanation": "从格：ئۆي + دىن = ئۆيدىن。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ گۆشنى ______ سېتىۋالدىڭ؟ (这个肉你从哪里买的？) مەن ______ سېتىۋالدىم. (我从肉铺买的。)",
+        "answer": "قەيەردىن, قەسساپتىن",
+        "explanation": "第一个空用疑问词قەيەردىن，第二个空用从格قەسساپتىن。"
+      }
+    ]
+  },
+  "title": "第2课：从超市买的"
+}

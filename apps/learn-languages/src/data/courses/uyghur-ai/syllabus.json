@@ -1,0 +1,596 @@
+{
+  "id": "uyghur-ai",
+  "course": {
+    "title": "维吾尔语入门到中级 (Uyghur Beginner to Intermediate)",
+    "description": "从零开始学习维吾尔语，掌握基础语法和日常会话，达到中级水平。",
+    "language": "Uyghur",
+    "learnerLanguage": "Chinese"
+  },
+  "languageAnalysis": {
+    "script": "Arabic (Perso-Arabic)",
+    "scriptEnforcement": "所有课文必须使用维吾尔语阿拉伯字母（例如：ئە، ب، پ، ت، ج، چ، خ، د، ر، ز، ژ، س، ش، غ، ف، ق، ك، گ، ڭ، ل، م، ن، ھ، ئو، ئۇ، ئۆ، ئۈ، ۋ، ئې، ئى، ي），禁止使用拉丁字母或西里尔字母转写。",
+    "teachingPrinciples": "维吾尔语是黏着语，语序为主宾谓，有元音和谐。建议先学习名词的格和数，再学习动词时态；元音和谐规则（前后元音匹配）应贯穿始终，在介绍后缀时重点强调。先掌握名词主格、属格、宾格，再学位格、与格、从格；动词先学现在时，再学过去时、未来时和命令式。词汇学习应结合主题场景。"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：问候与自我介绍",
+      "goal": "掌握基本问候语、人称代词、动词“是”的现在时肯定、否定及疑问形式。",
+      "lessons": [
+        {
+          "id": "l01",
+          "title": "第1课：你好！",
+          "role": "intro",
+          "grammarPoints": [
+            "人称代词 (men, sen, u, biz, sizler, ular)",
+            "动词“是” (bolmaq) 现在时肯定式 (men...men 等)"
+          ],
+          "vocabularyDomain": "问候语、人称",
+          "dialogueScene": "两人在街上相遇，互相打招呼并介绍名字"
+        },
+        {
+          "id": "l02",
+          "title": "第2课：你叫什么？",
+          "role": "expand",
+          "grammarPoints": [
+            "疑问句加 -mu",
+            "动词“是”否定式 (emes)"
+          ],
+          "vocabularyDomain": "名字、身份",
+          "dialogueScene": "询问对方的名字和身份"
+        },
+        {
+          "id": "l03",
+          "title": "第3课：他是我的朋友",
+          "role": "synthesis",
+          "grammarPoints": [
+            "名词主格",
+            "简单主谓句"
+          ],
+          "vocabularyDomain": "朋友、家人",
+          "dialogueScene": "介绍一个朋友给另一个人"
+        },
+        {
+          "id": "l04",
+          "title": "第4课：见面寒暄",
+          "role": "review",
+          "grammarPoints": [
+            "复习第1-3课语法"
+          ],
+          "vocabularyDomain": "见面寒暄",
+          "dialogueScene": "真实场景：初次见面，自我介绍并问候对方家人"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：家庭与物品",
+      "goal": "学习名词复数、属格，表达所属关系。",
+      "lessons": [
+        {
+          "id": "l05",
+          "title": "第1课：我的家人",
+          "role": "intro",
+          "grammarPoints": [
+            "名词复数后缀 -lar/-ler (元音和谐)"
+          ],
+          "vocabularyDomain": "家庭成员",
+          "dialogueScene": "介绍家庭成员"
+        },
+        {
+          "id": "l06",
+          "title": "第2课：你的书",
+          "role": "expand",
+          "grammarPoints": [
+            "属格后缀 -ning",
+            "人称代词属格 (meniŋ, seniŋ 等)"
+          ],
+          "vocabularyDomain": "物品",
+          "dialogueScene": "询问物品的归属"
+        },
+        {
+          "id": "l07",
+          "title": "第3课：这是我们的房子",
+          "role": "synthesis",
+          "grammarPoints": [
+            "属格+名词结构",
+            "复数与属格结合"
+          ],
+          "vocabularyDomain": "房子、家具",
+          "dialogueScene": "参观新房子并描述物品归属"
+        },
+        {
+          "id": "l08",
+          "title": "第4课：家庭照片",
+          "role": "review",
+          "grammarPoints": [
+            "复习复数与属格"
+          ],
+          "vocabularyDomain": "照片、家庭",
+          "dialogueScene": "看家庭照片，介绍每个人和物品"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：日常活动",
+      "goal": "学习动词现在时和宾格，掌握主宾谓结构。",
+      "lessons": [
+        {
+          "id": "l09",
+          "title": "第1课：我吃饭",
+          "role": "intro",
+          "grammarPoints": [
+            "动词现在时 (词干+ -idu/-ydu)"
+          ],
+          "vocabularyDomain": "常见动作",
+          "dialogueScene": "描述日常活动"
+        },
+        {
+          "id": "l10",
+          "title": "第2课：你喝茶吗？",
+          "role": "expand",
+          "grammarPoints": [
+            "宾格后缀 -ni",
+            "宾语位置"
+          ],
+          "vocabularyDomain": "食物、饮料",
+          "dialogueScene": "询问对方喝什么"
+        },
+        {
+          "id": "l11",
+          "title": "第3课：他看书",
+          "role": "synthesis",
+          "grammarPoints": [
+            "主宾谓结构",
+            "现在时与宾格结合"
+          ],
+          "vocabularyDomain": "阅读、学习",
+          "dialogueScene": "谈论日常学习和工作"
+        },
+        {
+          "id": "l12",
+          "title": "第4课：一天的生活",
+          "role": "review",
+          "grammarPoints": [
+            "复习现在时与宾格"
+          ],
+          "vocabularyDomain": "日常作息",
+          "dialogueScene": "描述一整天从早到晚的活动"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：位置与方向",
+      "goal": "学习位格和与格，表达位置和方向。",
+      "lessons": [
+        {
+          "id": "l13",
+          "title": "第1课：我在教室",
+          "role": "intro",
+          "grammarPoints": [
+            "位格后缀 -da/-de/-ta/-te (元音和谐与清浊)"
+          ],
+          "vocabularyDomain": "地名、房间",
+          "dialogueScene": "询问和说明位置"
+        },
+        {
+          "id": "l14",
+          "title": "第2课：去市场",
+          "role": "expand",
+          "grammarPoints": [
+            "与格后缀 -gha/-ge/-qa/-ke"
+          ],
+          "vocabularyDomain": "地点、交通",
+          "dialogueScene": "问路和指方向"
+        },
+        {
+          "id": "l15",
+          "title": "第3课：从家到学校",
+          "role": "synthesis",
+          "grammarPoints": [
+            "位格与与格的区别",
+            "方向表达"
+          ],
+          "vocabularyDomain": "路线",
+          "dialogueScene": "描述从家到学校的路线"
+        },
+        {
+          "id": "l16",
+          "title": "第4课：问路",
+          "role": "review",
+          "grammarPoints": [
+            "复习位格与与格"
+          ],
+          "vocabularyDomain": "方位词",
+          "dialogueScene": "真实场景：向陌生人问路并指路"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：时间与日期",
+      "goal": "学习数词、时间表达和序数词。",
+      "lessons": [
+        {
+          "id": "l17",
+          "title": "第1课：现在几点？",
+          "role": "intro",
+          "grammarPoints": [
+            "基数词 1-10",
+            "时点表达 (-da/-de 位格)"
+          ],
+          "vocabularyDomain": "数字、时间单位",
+          "dialogueScene": "询问和回答时间"
+        },
+        {
+          "id": "l18",
+          "title": "第2课：今天星期几？",
+          "role": "expand",
+          "grammarPoints": [
+            "序数词 (-inchi/-nchi)",
+            "星期表达"
+          ],
+          "vocabularyDomain": "星期、月份",
+          "dialogueScene": "讨论日程安排"
+        },
+        {
+          "id": "l19",
+          "title": "第3课：我的生日",
+          "role": "synthesis",
+          "grammarPoints": [
+            "日期表达",
+            "时间状语从句 (-da/-de)"
+          ],
+          "vocabularyDomain": "节日、生日",
+          "dialogueScene": "计划生日聚会"
+        },
+        {
+          "id": "l20",
+          "title": "第4课：约会",
+          "role": "review",
+          "grammarPoints": [
+            "复习时间表达和时间从句"
+          ],
+          "vocabularyDomain": "约会活动",
+          "dialogueScene": "约定见面时间和地点"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：食物与购物",
+      "goal": "学习过去时和从格。",
+      "lessons": [
+        {
+          "id": "l21",
+          "title": "第1课：你吃了什么？",
+          "role": "intro",
+          "grammarPoints": [
+            "动词过去时 (词干+ -di/-ti/-qi)"
+          ],
+          "vocabularyDomain": "食物",
+          "dialogueScene": "谈论早餐"
+        },
+        {
+          "id": "l22",
+          "title": "第2课：从超市买的",
+          "role": "expand",
+          "grammarPoints": [
+            "从格后缀 -din/-tin"
+          ],
+          "vocabularyDomain": "购物、商品",
+          "dialogueScene": "询问东西从哪里买的"
+        },
+        {
+          "id": "l23",
+          "title": "第3课：昨天我去市场了",
+          "role": "synthesis",
+          "grammarPoints": [
+            "过去时与从格结合",
+            "时间顺序表达"
+          ],
+          "vocabularyDomain": "市场、价格",
+          "dialogueScene": "描述昨天的购物经历"
+        },
+        {
+          "id": "l24",
+          "title": "第4课：餐馆点餐",
+          "role": "review",
+          "grammarPoints": [
+            "复习过去时与从格"
+          ],
+          "vocabularyDomain": "点餐用语",
+          "dialogueScene": "在餐馆点餐并结账"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：旅行与交通",
+      "goal": "学习将来时和命令式。",
+      "lessons": [
+        {
+          "id": "l25",
+          "title": "第1课：我明天去北京",
+          "role": "intro",
+          "grammarPoints": [
+            "将来时 (现在时形式表将来，或 -maqchi 结构)"
+          ],
+          "vocabularyDomain": "旅行、城市",
+          "dialogueScene": "谈论旅行计划"
+        },
+        {
+          "id": "l26",
+          "title": "第2课：请坐！",
+          "role": "expand",
+          "grammarPoints": [
+            "命令式 (动词词干+ 零形或加 -iŋ/-iŋlar 等)"
+          ],
+          "vocabularyDomain": "交通指令",
+          "dialogueScene": "司机和乘客对话"
+        },
+        {
+          "id": "l27",
+          "title": "第3课：我要买票",
+          "role": "synthesis",
+          "grammarPoints": [
+            "将来时与命令式结合",
+            "请求与回应"
+          ],
+          "vocabularyDomain": "车站、票务",
+          "dialogueScene": "在火车站买票"
+        },
+        {
+          "id": "l28",
+          "title": "第4课：乘出租车",
+          "role": "review",
+          "grammarPoints": [
+            "复习将来时与命令式"
+          ],
+          "vocabularyDomain": "出租车用语",
+          "dialogueScene": "乘出租车去目的地"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：爱好与能力",
+      "goal": "学习能愿动词和愿望表达。",
+      "lessons": [
+        {
+          "id": "l29",
+          "title": "第1课：我会说维吾尔语",
+          "role": "intro",
+          "grammarPoints": [
+            "能力结构 (动词词干+ -ala-)"
+          ],
+          "vocabularyDomain": "语言、技能",
+          "dialogueScene": "谈论会说什么语言"
+        },
+        {
+          "id": "l30",
+          "title": "第2课：我想去游泳",
+          "role": "expand",
+          "grammarPoints": [
+            "愿望动词 xalimaq (想要) + 动词原型"
+          ],
+          "vocabularyDomain": "运动、爱好",
+          "dialogueScene": "表达兴趣和愿望"
+        },
+        {
+          "id": "l31",
+          "title": "第3课：你必须学习",
+          "role": "synthesis",
+          "grammarPoints": [
+            "必须 (lazim) 结构",
+            "能愿与愿望结合"
+          ],
+          "vocabularyDomain": "学习、工作",
+          "dialogueScene": "讨论必须做的事情"
+        },
+        {
+          "id": "l32",
+          "title": "第4课：周末计划",
+          "role": "review",
+          "grammarPoints": [
+            "复习能力、愿望、必须"
+          ],
+          "vocabularyDomain": "周末活动",
+          "dialogueScene": "讨论周末安排，使用多种表达"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：健康与身体",
+      "goal": "学习比较级、最高级和疑问词。",
+      "lessons": [
+        {
+          "id": "l33",
+          "title": "第1课：她比我高",
+          "role": "intro",
+          "grammarPoints": [
+            "形容词比较级 (-raq/-rek)"
+          ],
+          "vocabularyDomain": "身体特征",
+          "dialogueScene": "比较身高和年龄"
+        },
+        {
+          "id": "l34",
+          "title": "第2课：最好的医院",
+          "role": "expand",
+          "grammarPoints": [
+            "最高级 (eng + 形容词)"
+          ],
+          "vocabularyDomain": "医院、健康",
+          "dialogueScene": "讨论最好的选择"
+        },
+        {
+          "id": "l35",
+          "title": "第3课：你哪里疼？",
+          "role": "synthesis",
+          "grammarPoints": [
+            "疑问词 (kim, nima, qandaq, qani, qachan 等)"
+          ],
+          "vocabularyDomain": "身体部位、症状",
+          "dialogueScene": "看医生时描述症状"
+        },
+        {
+          "id": "l36",
+          "title": "第4课：看病",
+          "role": "review",
+          "grammarPoints": [
+            "复习比较级、最高级、疑问词"
+          ],
+          "vocabularyDomain": "就医对话",
+          "dialogueScene": "真实场景：去医院看病，询问病情并拿药"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：文化与节日",
+      "goal": "学习条件式和假设句。",
+      "lessons": [
+        {
+          "id": "l37",
+          "title": "第1课：如果你来...",
+          "role": "intro",
+          "grammarPoints": [
+            "条件式 (动词词干+ -sa/-se)"
+          ],
+          "vocabularyDomain": "节日、庆祝",
+          "dialogueScene": "邀请朋友参加节日活动"
+        },
+        {
+          "id": "l38",
+          "title": "第2课：如果下雨，我就不去",
+          "role": "expand",
+          "grammarPoints": [
+            "假设句 (条件+结果)"
+          ],
+          "vocabularyDomain": "天气、决定",
+          "dialogueScene": "根据天气做计划"
+        },
+        {
+          "id": "l39",
+          "title": "第3课：当新年时...",
+          "role": "synthesis",
+          "grammarPoints": [
+            "时间从句 (-ganda/-gende)",
+            "条件与时间结合"
+          ],
+          "vocabularyDomain": "传统习俗",
+          "dialogueScene": "描述节日习俗"
+        },
+        {
+          "id": "l40",
+          "title": "第4课：节日聚会",
+          "role": "review",
+          "grammarPoints": [
+            "复习条件式、假设句、时间从句"
+          ],
+          "vocabularyDomain": "聚会活动",
+          "dialogueScene": "参加节日聚会，谈论假设和条件"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：工作与职业",
+      "goal": "学习后置词和动词进行体。",
+      "lessons": [
+        {
+          "id": "l41",
+          "title": "第1课：用电脑工作",
+          "role": "intro",
+          "grammarPoints": [
+            "后置词 (bilan, üchün, haqqida 等)"
+          ],
+          "vocabularyDomain": "办公室设备",
+          "dialogueScene": "谈论工作方式"
+        },
+        {
+          "id": "l42",
+          "title": "第2课：我正在写报告",
+          "role": "expand",
+          "grammarPoints": [
+            "动词进行体 (-ivat-)"
+          ],
+          "vocabularyDomain": "工作活动",
+          "dialogueScene": "描述正在进行的工作"
+        },
+        {
+          "id": "l43",
+          "title": "第3课：他为了项目加班",
+          "role": "synthesis",
+          "grammarPoints": [
+            "后置词与进行体结合",
+            "原因和目的"
+          ],
+          "vocabularyDomain": "项目、加班",
+          "dialogueScene": "讨论工作压力和原因"
+        },
+        {
+          "id": "l44",
+          "title": "第4课：面试",
+          "role": "review",
+          "grammarPoints": [
+            "复习后置词和进行体"
+          ],
+          "vocabularyDomain": "面试用语",
+          "dialogueScene": "模拟求职面试，介绍工作经验"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：综合应用",
+      "goal": "综合复习所有语法点，掌握复合句和间接引语。",
+      "lessons": [
+        {
+          "id": "l45",
+          "title": "第1课：并列句",
+          "role": "intro",
+          "grammarPoints": [
+            "并列连词 (we, yaki, lekin 等)"
+          ],
+          "vocabularyDomain": "综合场景",
+          "dialogueScene": "描述多件事情"
+        },
+        {
+          "id": "l46",
+          "title": "第2课：定语从句",
+          "role": "expand",
+          "grammarPoints": [
+            "定语从句 (使用 -gha/-gen 等)"
+          ],
+          "vocabularyDomain": "描述人物",
+          "dialogueScene": "谈论某个特定的人或物"
+        },
+        {
+          "id": "l47",
+          "title": "第3课：间接引语",
+          "role": "synthesis",
+          "grammarPoints": [
+            "转述别人的话 (de- 结构)"
+          ],
+          "vocabularyDomain": "新闻、消息",
+          "dialogueScene": "转述一个事件或对话"
+        },
+        {
+          "id": "l48",
+          "title": "第4课：自由对话",
+          "role": "review",
+          "grammarPoints": [
+            "综合复习所有语法"
+          ],
+          "vocabularyDomain": "综合",
+          "dialogueScene": "真实场景长对话：旅行、购物、工作等综合情景"
+        }
+      ]
+    }
+  ]
+}

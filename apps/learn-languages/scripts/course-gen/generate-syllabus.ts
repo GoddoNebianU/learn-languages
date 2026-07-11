@@ -11,7 +11,7 @@ import { z } from "zod";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { callDeepSeek, stripMarkdownJson } from "./deepseek-client";
+import { callDeepSeek, stripMarkdownJson, printCost } from "./deepseek-client";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");
@@ -23,6 +23,11 @@ const syllabusSchema = z.object({
     description: z.string(),
     language: z.string(),
     learnerLanguage: z.string(),
+  }),
+  languageAnalysis: z.object({
+    script: z.string(),
+    scriptEnforcement: z.string(),
+    teachingPrinciples: z.string(),
   }),
   chapters: z.array(z.object({
     id: z.string(),
@@ -69,14 +74,20 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
 - 章节数：${opts.chapters}
 - 每章课时：4（共 ${opts.chapters * 4} 课）
 
-## 设计原则
+## 第一步：语言分析
+请先分析${opts.lang}的语言特性，在 JSON 的 languageAnalysis 字段中返回：
+- script: 该语言使用的文字系统名称（如 "Arabic"、"Latin"、"Cyrillic"、"Devanagari"）
+- scriptEnforcement: 给课文生成AI的明确指令，要求使用什么文字、给出该文字的示例字符、明确禁止其他文字
+- teachingPrinciples: 基于该语言形态特点的教学顺序建议（如黏着语应先名词形态后动词时态、元音和谐贯穿等）
+
+## 第二步：设计原则
 1. 语法全覆盖：根据${opts.lang}的语法特点设计从基础到高级的完整递进路线。
 2. 难度曲线平缓：每章只引入 1-3 个新语法点；前置语法点在后课反复出现。
 3. 章内交叉重叠：每章 4 课遵循模板：
    - 第1课（intro/引入）：核心语法点 A + 主题词域
    - 第2课（expand/扩展）：语法点 B（与 A 相关）+ 复习 A
    - 第3课（synthesis/综合）：语法点 C + 融合 A、B
-   - 第4课（review/复习）：A+B+C 综合应用 + 真实场景
+   - 第4课（review/复习）：A+B+C 综合应用 + 真实场景，不引入新语法
 4. 应用导向：每章第4课用真实生活场景固化语法。
 5. 词汇量：每课 10-12 个高频词汇，全课程覆盖 400-500 词。
 
@@ -89,6 +100,11 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
     "description": "课程描述（1-2句话）",
     "language": "${opts.lang}英文名",
     "learnerLanguage": "${opts.learner}英文名"
+  },
+  "languageAnalysis": {
+    "script": "该语言的文字系统名称",
+    "scriptEnforcement": "给课文生成AI的指令，明确要求使用什么文字，给出示例字符，禁止其他文字",
+    "teachingPrinciples": "基于语言形态特点的教学顺序建议"
   },
   "chapters": [
     {
@@ -106,9 +122,10 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
 }
 
 要求：
-- 章节编号 ch01, ch02, ...；课程编号 l01, l02, ...
+- 章节编号 ch01, ch02, ...
+- 课程编号全局连续递增 l01-l${opts.chapters * 4}（不要每章重新编号！第1章 l01-l04，第2章 l05-l08，依此类推）
 - 每章恰好 4 课，role 分别为 intro, expand, synthesis, review
-- grammarPoints 用目标语言描述
+- grammarPoints 用中文描述
 - 只返回 JSON，不要任何其他文字。`;
 }
 
@@ -117,27 +134,35 @@ async function main() {
   console.log(`Generating syllabus: ${opts.lang} → ${opts.learner}, ${opts.chapters} chapters, ${opts.level}`);
   console.log("Calling DeepSeek (thinking mode ON)...");
 
-  const content = await callDeepSeek(
-    [
-      { role: "system", content: "你是一位语言课程设计专家，只返回 JSON 格式的教学大纲。" },
-      { role: "user", content: buildPrompt(opts) },
-    ],
-    { jsonMode: true, thinking: true, temperature: 0.5 },
-  );
+  let syllabus: Syllabus | null = null;
 
-  const jsonStr = stripMarkdownJson(content);
-  const raw = JSON.parse(jsonStr);
-  const result = syllabusSchema.safeParse(raw);
+  for (let attempt = 0; attempt <= 2; attempt++) {
+    const { content } = await callDeepSeek(
+      [
+        { role: "system", content: "你是一位语言课程设计专家，只返回 JSON 格式的教学大纲。" },
+        { role: "user", content: buildPrompt(opts) },
+      ],
+      { jsonMode: true, thinking: true, temperature: 0.5 },
+    );
 
-  if (!result.success) {
-    console.error("Validation failed:", JSON.stringify(result.error.issues, null, 2));
-    mkdirSync(DATA_DIR, { recursive: true });
-    writeFileSync(join(DATA_DIR, "_syllabus_raw.json"), jsonStr, "utf8");
-    console.error("Raw output saved to src/data/courses/_syllabus_raw.json for debugging");
+    try {
+      const raw = JSON.parse(stripMarkdownJson(content));
+      const result = syllabusSchema.safeParse(raw);
+      if (result.success) {
+        syllabus = result.data;
+        break;
+      }
+      console.error(`Attempt ${attempt + 1}: validation failed: ${JSON.stringify(result.error.issues.slice(0, 2))}`);
+    } catch (e) {
+      console.error(`Attempt ${attempt + 1}: JSON parse failed: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+
+  if (!syllabus) {
+    console.error("All attempts failed.");
     process.exit(1);
   }
 
-  const syllabus: Syllabus = result.data;
   const courseDir = join(DATA_DIR, syllabus.id);
   mkdirSync(courseDir, { recursive: true });
   const syllabusPath = join(courseDir, "syllabus.json");
@@ -150,6 +175,7 @@ async function main() {
   console.log(`\nNext steps:`);
   console.log(`  1. Review and edit ${syllabusPath}`);
   console.log(`  2. Run: DEEPSEEK_API_KEY=REDACTED
+  printCost("Syllabus generation");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

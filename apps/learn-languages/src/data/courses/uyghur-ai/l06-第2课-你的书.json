@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "بۇ مېنىڭ كىتابىم. ئۇ سېنىڭ قەلىمىڭ. بىزنىڭ ئۆيىمىز چوڭ. ئۇلارنىڭ مەكتىپى يېڭى. سېنىڭ قېرىندىشىڭ كىچىك. مېنىڭ ئاكام ئوقۇغۇچى.",
+    "translation": "这是我的书。那是你的笔。我们的房子很大。他们的学校是新的。你的弟弟/妹妹小。我的哥哥是学生。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ كىتاب سېنىڭمۇ؟",
+        "translation": "这本书是你的吗？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ياق، بۇ مېنىڭ كىتابىم ئەمەس. بۇ ئەلىنىڭ كىتابى.",
+        "translation": "不，这不是我的书。这是阿里的书。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ قەلەم كىمنىڭ؟",
+        "translation": "那支笔是谁的？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ئۇ قەلەم مېنىڭ. بۇ يەردە سېنىڭ قەلىمىڭ بارمۇ؟",
+        "translation": "那支笔是我的。这里你的笔有吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مېنىڭ قەلىمىم بار. رەھمەت.",
+        "translation": "是的，我有笔。谢谢。"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بىزنىڭ ئۆيىمىزگە كەل. ئۇ يەردە كۆپ كىتاب بار.",
+        "translation": "来我们家。那里有很多书。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "كىتاب",
+        "pronunciation": "kitab",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "بۇ كىتاب مېنىڭ.",
+        "exampleTranslation": "这本书是我的。"
+      },
+      {
+        "word": "قەلەم",
+        "pronunciation": "qelem",
+        "translation": "笔",
+        "partOfSpeech": "名词",
+        "example": "سېنىڭ قەلىمىڭ قەيەردە؟",
+        "exampleTranslation": "你的笔在哪里？"
+      },
+      {
+        "word": "ئۆي",
+        "pronunciation": "öy",
+        "translation": "房子，家",
+        "partOfSpeech": "名词",
+        "example": "بىزنىڭ ئۆيىمىز چوڭ.",
+        "exampleTranslation": "我们的房子很大。"
+      },
+      {
+        "word": "مەكتەپ",
+        "pronunciation": "mektep",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "ئۇلارنىڭ مەكتىپى يېڭى.",
+        "exampleTranslation": "他们的学校是新的。"
+      },
+      {
+        "word": "قېرىنداش",
+        "pronunciation": "qerindash",
+        "translation": "兄弟姐妹",
+        "partOfSpeech": "名词",
+        "example": "سېنىڭ قېرىندىشىڭ كىچىك.",
+        "exampleTranslation": "你的弟弟/妹妹小。"
+      },
+      {
+        "word": "ئاكا",
+        "pronunciation": "aka",
+        "translation": "哥哥",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئاكام ئوقۇغۇچى.",
+        "exampleTranslation": "我的哥哥是学生。"
+      },
+      {
+        "word": "ئوقۇغۇچى",
+        "pronunciation": "oqughuchi",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوقۇغۇچى.",
+        "exampleTranslation": "他是学生。"
+      },
+      {
+        "word": "چوڭ",
+        "pronunciation": "chong",
+        "translation": "大的",
+        "partOfSpeech": "形容词",
+        "example": "بىزنىڭ ئۆيىمىز چوڭ.",
+        "exampleTranslation": "我们的房子很大。"
+      },
+      {
+        "word": "كىچىك",
+        "pronunciation": "kichik",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "سېنىڭ قېرىندىشىڭ كىچىك.",
+        "exampleTranslation": "你的弟弟/妹妹小。"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "yéngi",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇلارنىڭ مەكتىپى يېڭى.",
+        "exampleTranslation": "他们的学校是新的。"
+      },
+      {
+        "word": "بار",
+        "pronunciation": "bar",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "مېنىڭ كىتابىم بار.",
+        "exampleTranslation": "我有书。"
+      },
+      {
+        "word": "يوق",
+        "pronunciation": "yoq",
+        "translation": "没有",
+        "partOfSpeech": "动词",
+        "example": "مېنىڭ قەلىمىم يوق.",
+        "exampleTranslation": "我没有笔。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 属格后缀 -ning\n\n维吾尔语中，属格表示“的”，后缀为 **-ning**。根据元音和谐规则，有 **-ning** 和 **-ning** 两种形式（实际书写相同，但前接元音影响发音）。\n\n### 人称代词属格\n\n| 人称 | 主格 | 属格 | 翻译 |\n|------|------|------|------|\n| 第一人称单数 | men | مېنىڭ (meniŋ) | 我的 |\n| 第二人称单数 | sen | سېنىڭ (seniŋ) | 你的 |\n| 第三人称单数 | u | ئۇنىڭ (uniŋ) | 他/她/它的 |\n| 第一人称复数 | biz | بىزنىڭ (bizniŋ) | 我们的 |\n| 第二人称复数 | sizler | سىزلەرنىڭ (sizlerniŋ) | 你们（尊敬）的 |\n| 第三人称复数 | ular | ئۇلارنىڭ (ularniŋ) | 他/她/它们的 |\n\n### 名词属格\n\n名词后加 **-ning** 构成属格。例如：\n- ئەلى + ning = ئەلىنىڭ (Alining) 阿里的\n- كىتاب + ning = كىتابنىڭ (kitabning) 书的\n\n### 所属关系表达\n\n“A的B” 结构：A属格 + B + 人称后缀（表示B属于A）。\n例如：\n- مېنىڭ كىتابىم (meniŋ kitabim) 我的书\n- سېنىڭ قەلىمىڭ (seniŋ qelemiŋ) 你的笔\n- ئەلىنىڭ كىتابى (Alining kitabi) 阿里的书\n\n注意：当属格名词是第三人称时，被修饰的名词后加第三人称后缀 **-i/-si**（根据元音和谐）。\n\n### 例句\n- بۇ مېنىڭ كىتابىم. (Bu meniŋ kitabim.) 这是我的书。\n- ئۇ سېنىڭ قەلىمىڭ. (U seniŋ qelemiŋ.) 那是你的笔。\n- بىزنىڭ ئۆيىمىز چوڭ. (Bizniŋ öyimiz chong.) 我们的房子很大。\n- ئۇلارنىڭ مەكتىپى يېڭى. (Ularniŋ mektipi yéngi.) 他们的学校是新的。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "مېنىڭ كىتابىم 的意思是？",
+        "options": [
+          "你的书",
+          "我的书",
+          "他的书",
+          "我们的书"
+        ],
+        "answer": 1,
+        "explanation": "مېنىڭ 是“我的”，كىتابىم 是“书”加第一人称后缀，所以是“我的书”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是“他的笔”的正确形式？",
+        "options": [
+          "ئۇنىڭ قەلىمى",
+          "سېنىڭ قەلىمىڭ",
+          "مېنىڭ قەلىمىم",
+          "بىزنىڭ قەلىمىمىز"
+        ],
+        "answer": 0,
+        "explanation": "ئۇنىڭ 是“他的”，قەلىمى 是“笔”加第三人称后缀，所以正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ ( ) كىتابى. (这是阿里的书。)",
+        "answer": "ئەلىنىڭ",
+        "explanation": "需要属格形式“阿里的”，即 ئەلى + ning = ئەلىنىڭ。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بىزنىڭ ( ) چوڭ. (我们的房子很大。)",
+        "answer": "ئۆيىمىز",
+        "explanation": "“房子”是 ئۆي，加第一人称复数后缀 -ىمىز 变成 ئۆيىمىز。"
+      }
+    ]
+  },
+  "title": "第2课：你的书"
+}

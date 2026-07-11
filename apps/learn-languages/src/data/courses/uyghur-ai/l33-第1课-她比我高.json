@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "مېنىڭ بويۇم ئۇزۇن. ئەمما ئۇنىڭ بويۇ مېنىڭكىدىن ئۇزۇنرەق. ئۇ مەندىن ئېگىزرەك. مەن ئۇنىڭدىن كىچىكرەك. ئۇ مېنىڭ ئاچام. بىزنىڭ ئائىلىمىزدە ئەڭ ئېگىز ئادەم ئۇ.",
+    "translation": "我的个子高。但是她的个子比我的更高。她比我高。我比她小。她是我的姐姐。我们家最高的人是她。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "سەن قانچىلىك بوي؟",
+        "translation": "你多高？"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "مېنىڭ بويۇم 170 سانتىمېتىر. سەنچە؟",
+        "translation": "我身高170厘米。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ بويۇم 165 سانتىمېتىر. سەن مەندىن ئېگىزرەك.",
+        "translation": "我身高165厘米。你比我高。"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ھەئە، مەن سەندىن ئېگىزرەق. ئەمما سەن مەندىن ياشانراقمۇ؟",
+        "translation": "是的，我比你高。但是你比我大吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ياق، مەن سەندىن كىچىكرەك. مەن 20 ياش، سەن 22 ياش.",
+        "translation": "不，我比你小。我20岁，你22岁。"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "شۇنداق، مەن سەندىن چوڭرەق. بىزنىڭ ئۆيدە ئەڭ چوڭ كىشى دادام.",
+        "translation": "是的，我比你大。我们家最大的人是爸爸。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "بوي",
+        "pronunciation": "boy",
+        "translation": "身高",
+        "partOfSpeech": "名词",
+        "example": "ئۇنىڭ بويى ئۇزۇن.",
+        "exampleTranslation": "他的个子高。"
+      },
+      {
+        "word": "ئېگىز",
+        "pronunciation": "egiz",
+        "translation": "高的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ تاغ ئېگىز.",
+        "exampleTranslation": "这座山高。"
+      },
+      {
+        "word": "ئۇزۇن",
+        "pronunciation": "uzun",
+        "translation": "长的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ يول ئۇزۇن.",
+        "exampleTranslation": "这条路长。"
+      },
+      {
+        "word": "كىچىك",
+        "pronunciation": "kichik",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ قۇتى كىچىك.",
+        "exampleTranslation": "这个盒子小。"
+      },
+      {
+        "word": "چوڭ",
+        "pronunciation": "chong",
+        "translation": "大的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئۆي چوڭ.",
+        "exampleTranslation": "这个房子大。"
+      },
+      {
+        "word": "ياش",
+        "pronunciation": "yash",
+        "translation": "年龄",
+        "partOfSpeech": "名词",
+        "example": "ئۇنىڭ يېشى نەچچە؟",
+        "exampleTranslation": "他几岁？"
+      },
+      {
+        "word": "ئېگىزرەك",
+        "pronunciation": "egizrek",
+        "translation": "更高",
+        "partOfSpeech": "形容词比较级",
+        "example": "ئۇ مەندىن ئېگىزرەك.",
+        "exampleTranslation": "他比我高。"
+      },
+      {
+        "word": "كىچىكرەك",
+        "pronunciation": "kichikrek",
+        "translation": "更小",
+        "partOfSpeech": "形容词比较级",
+        "example": "بۇ قۇتى ئۇنىڭدىن كىچىكرەك.",
+        "exampleTranslation": "这个盒子比那个小。"
+      },
+      {
+        "word": "چوڭرەق",
+        "pronunciation": "chongreq",
+        "translation": "更大",
+        "partOfSpeech": "形容词比较级",
+        "example": "بۇ ئۆي ئۇنىڭدىن چوڭرەق.",
+        "exampleTranslation": "这个房子比那个大。"
+      },
+      {
+        "word": "ئەڭ",
+        "pronunciation": "eng",
+        "translation": "最",
+        "partOfSpeech": "副词",
+        "example": "ئۇ ئەڭ ئېگىز.",
+        "exampleTranslation": "他最高。"
+      },
+      {
+        "word": "قانچىلىك",
+        "pronunciation": "qanchilik",
+        "translation": "多少（程度）",
+        "partOfSpeech": "疑问词",
+        "example": "سەن قانچىلىك بوي؟",
+        "exampleTranslation": "你多高？"
+      },
+      {
+        "word": "سانتىمېتىر",
+        "pronunciation": "santimetir",
+        "translation": "厘米",
+        "partOfSpeech": "名词",
+        "example": "بويۇم 170 سانتىمېتىر.",
+        "exampleTranslation": "我的身高170厘米。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 形容词比较级 (-raq/-rek)\n\n维吾尔语中，形容词的比较级通过在词干后添加后缀 **-raq** 或 **-rek** 构成。选择哪个后缀取决于元音和谐：\n- 如果形容词词干包含前元音 (e, i, ö, ü)，则加 **-rek**。\n- 如果形容词词干包含后元音 (a, o, u, ï)，则加 **-raq**。\n\n#### 示例：\n| 原级 | 比较级 | 中文 |\n|------|--------|------|\n| ئېگىز (高) | ئېگىزرەك (更高) | 更高 |\n| كىچىك (小) | كىچىكرەك (更小) | 更小 |\n| چوڭ (大) | چوڭرەق (更大) | 更大 |\n| ئۇزۇن (长) | ئۇزۇنراق (更长) | 更长 |\n\n#### 比较结构：\n比较时，被比较的对象使用从格后缀 **-din/-tin**。\n\n结构：**A + B + -din/-tin + 形容词比较级**\n\n例如：\n- ئۇ مەندىن ئېگىزرەك. (他比我高。)\n- بۇ قۇتى ئۇنىڭدىن كىچىكرەك. (这个盒子比那个小。)\n\n#### 最高级：\n最高级通过在形容词前加 **ئەڭ** (最) 构成，形容词用原级。\n\n例如：\n- ئۇ ئەڭ ئېگىز. (他最高。)\n- بۇ ئەڭ چوڭ. (这个最大。)\n\n#### 疑问词：\n- **قانچىلىك** (多少，用于询问程度)\n  例如：سەن قانچىلىك بوي؟ (你多高？)\n- **نەچچە** (多少，用于询问数量)\n  例如：ئۇنىڭ يېشى نەچچە؟ (他几岁？)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ مەندىن ئېگىزرەك. بۇ جۈملىنىڭ مەنىسى نېمە؟",
+        "options": [
+          "他比我矮。",
+          "他比我高。",
+          "他和我一样高。",
+          "他比我胖。"
+        ],
+        "answer": 1,
+        "explanation": "ئېگىزرەك 是 ئېگىز 的比较级，意为“更高”，所以句子意思是“他比我高”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ قۇتى ئۇنىڭدىن كىچىكرەك. بۇ جۈملىنىڭ مەنىسى نېمە؟",
+        "options": [
+          "这个盒子比那个大。",
+          "这个盒子比那个小。",
+          "这个盒子和那个一样大。",
+          "这个盒子比那个长。"
+        ],
+        "answer": 1,
+        "explanation": "كىچىكرەك 是 كىچىك 的比较级，意为“更小”，所以句子意思是“这个盒子比那个小”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ مەندىن ________. (ئېگىز 的比较级)",
+        "answer": "ئېگىزرەك",
+        "explanation": "ئېگىز 的比较级是 ئېگىزرەك，因为词干包含前元音，所以加 -rek。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ ئۆي ئۇنىڭدىن ________. (چوڭ 的比较级)",
+        "answer": "چوڭرەق",
+        "explanation": "چوڭ 的比较级是 چوڭرەق，因为词干包含后元音，所以加 -raq。"
+      }
+    ]
+  },
+  "title": "第1课：她比我高"
+}
