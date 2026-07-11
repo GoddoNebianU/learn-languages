@@ -27,7 +27,6 @@ import {
   Trophy,
 } from "lucide-react";
 import { DeleteAccountButton } from "./DeleteAccountButton";
-import { ProfileEditor } from "./ProfileEditor";
 
 export async function generateMetadata({
   params,
@@ -164,14 +163,6 @@ export default async function UserPage({ params }: UserPageProps) {
           </div>
         </div>
       </Card>
-
-      {isOwnProfile && (
-        <ProfileEditor
-          initialDisplayUsername={user.displayUsername}
-          initialBio={user.bio}
-          initialImage={user.image}
-        />
-      )}
 
       <Card variant="bordered" padding="md" className="mb-6">
         <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("stats.title")}</h2>

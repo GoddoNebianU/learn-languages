@@ -9,6 +9,7 @@ import {
   ActionInputGetUserProfileStats,
   ActionInputUpdateOwnProfile,
   ActionOutputDeleteAccount,
+  ActionOutputGetCurrentUserProfile,
   ActionOutputUserProfile,
   ActionOutputUserProfileStats,
   ActionOutputUpdateOwnProfile,
@@ -18,6 +19,7 @@ import {
 } from "./auth-action-dto";
 import {
   serviceGetUserProfileByUsername,
+  serviceGetUserProfileById,
   serviceGetUserProfileStats,
   serviceDeleteAccount,
   serviceUpdateOwnProfile,
@@ -165,5 +167,32 @@ export async function actionUpdateOwnProfile(
   } catch (e) {
     log.error("Update own profile failed", { error: e });
     return { success: false, message: "Failed to update profile" };
+  }
+}
+
+export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurrentUserProfile> {
+  try {
+    const userId = await getCurrentUserId();
+    if (!userId) {
+      return { success: false, message: "Unauthorized" };
+    }
+
+    const profile = await serviceGetUserProfileById({ id: userId });
+    if (!profile) {
+      return { success: false, message: "User not found" };
+    }
+
+    return {
+      success: true,
+      message: "Profile retrieved successfully",
+      data: {
+        displayUsername: profile.displayUsername,
+        bio: profile.bio,
+        image: profile.image,
+      },
+    };
+  } catch (e) {
+    log.error("Get current user profile failed", { error: e });
+    return { success: false, message: "Failed to retrieve profile" };
   }
 }

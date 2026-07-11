@@ -84,3 +84,13 @@ export type ActionOutputUpdateOwnProfile = {
   success: boolean;
   message: string;
 };
+
+export type ActionOutputGetCurrentUserProfile = {
+  success: boolean;
+  message: string;
+  data?: {
+    displayUsername: string | null;
+    bio: string | null;
+    image: string | null;
+  };
+};
