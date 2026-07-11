@@ -210,15 +210,13 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
         <VStack gap={3} align="stretch">
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("vocabulary")}</Heading>
-            {lesson.deckId && (
-              <Link
-                href={`/memorize?deck_id=${lesson.deckId}`}
-                className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
-              >
-                <GraduationCap size={16} />
-                {t("study")}
-              </Link>
-            )}
+            <Link
+              href={`/memorize?course=${courseId}&chapter=${lesson.chapterId}`}
+              className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
+            >
+              <GraduationCap size={16} />
+              {t("study")}
+            </Link>
           </HStack>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-base">
