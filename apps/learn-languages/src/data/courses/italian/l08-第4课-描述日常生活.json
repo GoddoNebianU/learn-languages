@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "Ogni mattina mi sveglio alle sette e faccio colazione. Poi vado al lavoro in autobus. Di solito lavoro fino alle cinque e poi torno a casa. La sera mi piace leggere un libro o guardare la televisione. Preferisco i film comici. Il fine settimana esco con gli amici e andiamo al cinema. A volte cucino la cena per la mia famiglia. Questa è la mia routine quotidiana.",
+    "translation": "每天早上我七点起床并吃早餐。然后我坐公交车去上班。通常我工作到五点然后回家。晚上我喜欢读书或看电视。我更喜欢喜剧电影。周末我和朋友出去，我们去看电影。有时我为家人做晚饭。这就是我的日常生活。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Anna, come passi la giornata?",
+        "translation": "你好安娜，你一天怎么过？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Beh, mi sveglio presto, faccio colazione e poi vado in palestra. A te piace fare sport?",
+        "translation": "嗯，我早起，吃早餐，然后去健身房。你喜欢运动吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, mi piace correre. Preferisco correre al parco la mattina.",
+        "translation": "是的，我喜欢跑步。我更喜欢早上在公园跑步。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Che bello! Io preferisco lo yoga. Dopo la palestra, lavoro fino alle tre.",
+        "translation": "太棒了！我更喜欢瑜伽。健身房之后，我工作到三点。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "E la sera cosa fai?",
+        "translation": "那晚上你做什么？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Di solito leggo o guardo un film. A volte cucino qualcosa di speciale.",
+        "translation": "通常我读书或看电影。有时我会做点特别的菜。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anche a me piace cucinare. Cucino spesso la pasta.",
+        "translation": "我也喜欢做饭。我经常做意大利面。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "svegliarsi",
+        "pronunciation": "/zveʎˈʎarsi/",
+        "translation": "醒来",
+        "partOfSpeech": "动词",
+        "example": "Mi sveglio alle sette.",
+        "exampleTranslation": "我七点醒来。"
+      },
+      {
+        "word": "colazione",
+        "pronunciation": "/kolaˈtsjone/",
+        "translation": "早餐",
+        "partOfSpeech": "名词",
+        "example": "Faccio colazione con caffè e biscotti.",
+        "exampleTranslation": "我喝咖啡吃饼干当早餐。"
+      },
+      {
+        "word": "andare",
+        "pronunciation": "/anˈdare/",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "Vado al lavoro in autobus.",
+        "exampleTranslation": "我坐公交车去上班。"
+      },
+      {
+        "word": "lavorare",
+        "pronunciation": "/lavoˈrare/",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "Lavoro dalle nove alle cinque.",
+        "exampleTranslation": "我从九点工作到五点。"
+      },
+      {
+        "word": "tornare",
+        "pronunciation": "/torˈnare/",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "Torno a casa dopo il lavoro.",
+        "exampleTranslation": "我下班后回家。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈleddʒere/",
+        "translation": "阅读",
+        "partOfSpeech": "动词",
+        "example": "Leggo un libro ogni sera.",
+        "exampleTranslation": "我每晚读一本书。"
+      },
+      {
+        "word": "guardare",
+        "pronunciation": "/ɡwarˈdare/",
+        "translation": "看",
+        "partOfSpeech": "动词",
+        "example": "Guardo la televisione.",
+        "exampleTranslation": "我看电视。"
+      },
+      {
+        "word": "preferire",
+        "pronunciation": "/prefeˈrire/",
+        "translation": "更喜欢",
+        "partOfSpeech": "动词",
+        "example": "Preferisco i film comici.",
+        "exampleTranslation": "我更喜欢喜剧电影。"
+      },
+      {
+        "word": "uscire",
+        "pronunciation": "/uˈʃire/",
+        "translation": "出去",
+        "partOfSpeech": "动词",
+        "example": "Esco con gli amici il sabato.",
+        "exampleTranslation": "我周六和朋友出去。"
+      },
+      {
+        "word": "cucinare",
+        "pronunciation": "/kutʃiˈnare/",
+        "translation": "烹饪",
+        "partOfSpeech": "动词",
+        "example": "Cucino la cena per la famiglia.",
+        "exampleTranslation": "我为家人做晚饭。"
+      },
+      {
+        "word": "piacere",
+        "pronunciation": "/pjaˈtʃere/",
+        "translation": "喜欢",
+        "partOfSpeech": "动词",
+        "example": "Mi piace leggere.",
+        "exampleTranslation": "我喜欢阅读。"
+      },
+      {
+        "word": "spesso",
+        "pronunciation": "/ˈspɛsso/",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "Cucino spesso la pasta.",
+        "exampleTranslation": "我经常做意大利面。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 复习：规则动词现在时、piacere 和 preferire\n\n#### 1. 规则动词现在时变位\n意大利语规则动词分为三类：-are, -ere, -ire。\n\n| 人称 | -are (parlare) | -ere (leggere) | -ire (dormire) |\n|------|----------------|----------------|----------------|\n| io   | parlo          | leggo          | dormo          |\n| tu   | parli          | leggi          | dormi          |\n| lui/lei | parla      | legge          | dorme          |\n| noi  | parliamo       | leggiamo       | dormiamo       |\n| voi  | parlate        | leggete        | dormite        |\n| loro | parlano        | leggono        | dormono        |\n\n**例句：**\n- Io **parlo** italiano. (我说意大利语。)\n- Loro **leggono** un libro. (他们读一本书。)\n- Noi **dormiamo** bene. (我们睡得好。)\n\n#### 2. 动词 piacere\nPiacere 意为“喜欢”，结构为：**mi/ti/gli/le/ci/vi/gli piace + 单数名词/动词原形**；**piacciono + 复数名词**。\n\n**例句：**\n- **Mi piace** il caffè. (我喜欢咖啡。)\n- **Ti piacciono** i film? (你喜欢电影吗？)\n- **Le piace** leggere. (她喜欢阅读。)\n\n#### 3. 动词 preferire\nPreferire 是 -ire 动词，变位与 dormire 相同，但注意词干变化：preferisco, preferisci, preferisce, preferiamo, preferite, preferiscono。\n\n**例句：**\n- **Preferisco** il tè. (我更喜欢茶。)\n- **Preferisci** andare al cinema? (你更喜欢去看电影吗？)\n\n#### 4. 频率副词\n常用频率副词：sempre (总是), spesso (经常), di solito (通常), a volte (有时), mai (从不)。\n\n**例句：**\n- **Di solito** mi sveglio alle sette. (我通常七点起床。)\n- **A volte** cucino la cena. (有时我做晚饭。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: A Maria ______ (piacere) i libri di avventura.",
+        "options": [
+          "piace",
+          "piacciono",
+          "piaci",
+          "piaccio"
+        ],
+        "answer": 1,
+        "explanation": "Il soggetto è 'i libri' (plurale), quindi si usa 'piacciono'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Noi ______ (preferire) il mare alla montagna.",
+        "options": [
+          "preferiamo",
+          "preferite",
+          "preferiscono",
+          "preferisci"
+        ],
+        "answer": 0,
+        "explanation": "Noi preferiamo: verbo preferire, prima persona plurale."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Coniuga il verbo tra parentesi: Loro ______ (leggere) il giornale ogni mattina.",
+        "answer": "leggono",
+        "explanation": "Loro leggono: verbo leggere, terza persona plurale."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la forma corretta di piacere: A voi ______ (piacere) viaggiare?",
+        "answer": "piace",
+        "explanation": "Il verbo è seguito da un verbo all'infinito (viaggiare), quindi si usa 'piace'."
+      }
+    ]
+  },
+  "title": "第4课：描述日常生活"
+}

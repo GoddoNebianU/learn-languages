@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Oggi parliamo dei nostri gusti e preferenze. A me piace molto la pizza, ma preferisco la pasta. A Maria piacciono i dolci, mentre a Luca non piace il caffè. Al ristorante, io preferisco ordinare un piatto di pesce. A voi piace la cucina italiana? Spero di sì!",
+    "translation": "今天我们谈论我们的喜好和偏好。我非常喜欢披萨，但我更喜欢意面。玛丽亚喜欢甜点，而卢卡不喜欢咖啡。在餐厅，我更喜欢点一道鱼。你们喜欢意大利菜吗？我希望是的！"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Cameriere",
+        "text": "Buonasera, cosa desiderate?",
+        "translation": "晚上好，你们想要什么？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Buonasera. A me piace la pasta al pomodoro. E a te, Anna?",
+        "translation": "晚上好。我喜欢番茄意面。你呢，安娜？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Io preferisco la pizza margherita. Non mi piace molto la pasta.",
+        "translation": "我更喜欢玛格丽特披萨。我不太喜欢意面。"
+      },
+      {
+        "speaker": "Cameriere",
+        "text": "Perfetto. E da bere? Vi piace l'acqua o il vino?",
+        "translation": "完美。喝的呢？你们喜欢水还是酒？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "A me piace il vino rosso. Preferisco il Chianti.",
+        "translation": "我喜欢红酒。我更喜欢基安蒂。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Per me, un'acqua naturale, grazie. Non bevo vino spesso.",
+        "translation": "给我来一瓶天然水，谢谢。我不常喝酒。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "piacere",
+        "pronunciation": "pjaˈtʃeːre",
+        "translation": "喜欢",
+        "partOfSpeech": "动词",
+        "example": "Mi piace il gelato.",
+        "exampleTranslation": "我喜欢冰淇淋。"
+      },
+      {
+        "word": "preferire",
+        "pronunciation": "prefeˈriːre",
+        "translation": "更喜欢",
+        "partOfSpeech": "动词",
+        "example": "Preferisco il tè al caffè.",
+        "exampleTranslation": "比起咖啡我更喜欢茶。"
+      },
+      {
+        "word": "gusto",
+        "pronunciation": "ˈɡusto",
+        "translation": "口味，喜好",
+        "partOfSpeech": "名词",
+        "example": "I miei gusti sono semplici.",
+        "exampleTranslation": "我的口味很简单。"
+      },
+      {
+        "word": "preferenza",
+        "pronunciation": "prefeˈrɛntsa",
+        "translation": "偏好",
+        "partOfSpeech": "名词",
+        "example": "Qual è la tua preferenza?",
+        "exampleTranslation": "你的偏好是什么？"
+      },
+      {
+        "word": "dolce",
+        "pronunciation": "ˈdoltʃe",
+        "translation": "甜的；甜点",
+        "partOfSpeech": "形容词/名词",
+        "example": "Mi piacciono i dolci.",
+        "exampleTranslation": "我喜欢甜点。"
+      },
+      {
+        "word": "salato",
+        "pronunciation": "saˈlato",
+        "translation": "咸的",
+        "partOfSpeech": "形容词",
+        "example": "Preferisco il cibo salato.",
+        "exampleTranslation": "我更喜欢咸的食物。"
+      },
+      {
+        "word": "cucina",
+        "pronunciation": "kuˈtʃiːna",
+        "translation": "厨房；菜肴",
+        "partOfSpeech": "名词",
+        "example": "La cucina italiana è famosa.",
+        "exampleTranslation": "意大利菜很有名。"
+      },
+      {
+        "word": "ordinare",
+        "pronunciation": "ordiˈnaːre",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "Ordino una pizza.",
+        "exampleTranslation": "我点一份披萨。"
+      },
+      {
+        "word": "cameriere",
+        "pronunciation": "kameˈrjɛːre",
+        "translation": "服务员",
+        "partOfSpeech": "名词",
+        "example": "Il cameriere è gentile.",
+        "exampleTranslation": "服务员很友好。"
+      },
+      {
+        "word": "vino",
+        "pronunciation": "ˈviːno",
+        "translation": "酒",
+        "partOfSpeech": "名词",
+        "example": "Mi piace il vino bianco.",
+        "exampleTranslation": "我喜欢白葡萄酒。"
+      },
+      {
+        "word": "acqua",
+        "pronunciation": "ˈakkwa",
+        "translation": "水",
+        "partOfSpeech": "名词",
+        "example": "L'acqua è fresca.",
+        "exampleTranslation": "水是凉的。"
+      },
+      {
+        "word": "spesso",
+        "pronunciation": "ˈspɛsso",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "Vado spesso al ristorante.",
+        "exampleTranslation": "我经常去餐厅。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 动词 piacere（喜欢）\n\n动词 **piacere** 意为“使喜欢”，其用法与中文不同：主语是被人喜欢的事物，而间接宾语是喜欢的人。结构为：**mi/ti/gli/le/ci/vi/gli piace + 单数名词/动词不定式**；**mi/ti/gli/le/ci/vi/gli piacciono + 复数名词**。\n\n| 代词 | 单数 | 复数 |\n|------|------|------|\n| a me (mi) | mi piace | mi piacciono |\n| a te (ti) | ti piace | ti piacciono |\n| a lui/lei (gli/le) | gli/le piace | gli/le piacciono |\n| a noi (ci) | ci piace | ci piacciono |\n| a voi (vi) | vi piace | vi piacciono |\n| a loro (gli) | gli piace | gli piacciono |\n\n**例句：**\n- Mi piace la pizza. (我喜欢披萨。)\n- Ti piacciono i libri? (你喜欢书吗？)\n- A Luca non piace il caffè. (卢卡不喜欢咖啡。)\n\n### 动词 preferire（更喜欢）\n\n**preferire** 是 -ire 动词，变位规则：io preferisco, tu preferisci, lui/lei preferisce, noi preferiamo, voi preferite, loro preferiscono。\n\n**例句：**\n- Preferisco il tè. (我更喜欢茶。)\n- Preferisci la pasta o la pizza? (你更喜欢意面还是披萨？)\n- Loro preferiscono il vino rosso. (他们更喜欢红葡萄酒。)\n\n### 频率副词\n\n常用频率副词：**sempre** (总是), **spesso** (经常), **qualche volta** (有时), **raramente** (很少), **mai** (从不)。\n\n**例句：**\n- Mangio sempre la pizza il venerdì. (我周五总是吃披萨。)\n- Non bevo mai caffè. (我从不喝咖啡。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "A Maria ___ i dolci.",
+        "options": [
+          "piace",
+          "piacciono",
+          "preferisce",
+          "preferiscono"
+        ],
+        "answer": 1,
+        "explanation": "i dolci 是复数，所以用 piacciono。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Io ___ il gelato al cioccolato.",
+        "options": [
+          "preferisco",
+          "preferisci",
+          "preferisce",
+          "preferiamo"
+        ],
+        "answer": 0,
+        "explanation": "io 对应 preferisco。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "A voi ___ (piacere) la musica classica?",
+        "answer": "piace",
+        "explanation": "la musica 是单数，所以用 piace。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Loro ___ (preferire) il vino bianco.",
+        "answer": "preferiscono",
+        "explanation": "loro 对应 preferiscono。"
+      }
+    ]
+  },
+  "title": "第3课：动词piacere e preferire"
+}

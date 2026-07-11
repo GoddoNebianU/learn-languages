@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Oggi impariamo i numeri da 0 a 100 e gli articoli indeterminativi. I numeri sono importanti per parlare di prezzi e quantità. Gli articoli indeterminativi (un, una, un') si usano per indicare una persona o una cosa non specifica. Per esempio: 'un libro' (un libro) e 'una penna' (una penna). Quando la parola inizia per vocale, usiamo 'un' per il maschile e 'un' per il femminile (un'amica). Ora andiamo a fare acquisti al mercato!",
+    "translation": "今天我们学习数字0到100和不定冠词。数字对于谈论价格和数量很重要。不定冠词（un, una, un'）用于指代一个不特定的人或物。例如：'un libro'（一本书）和 'una penna'（一支笔）。当单词以元音开头时，阳性用'un'，阴性也用'un'（un'amica）。现在我们去市场购物吧！"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Cliente",
+        "text": "Buongiorno, quanto costa questa mela?",
+        "translation": "早上好，这个苹果多少钱？"
+      },
+      {
+        "speaker": "Venditore",
+        "text": "Costa un euro. È una mela molto buona.",
+        "translation": "一欧元。这是一个非常好的苹果。"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Vorrei comprare tre mele e due banane. Quanto fa?",
+        "translation": "我想买三个苹果和两个香蕉。一共多少钱？"
+      },
+      {
+        "speaker": "Venditore",
+        "text": "Tre mele fanno tre euro, due banane fanno un euro. Totale quattro euro.",
+        "translation": "三个苹果三欧元，两个香蕉一欧元。总共四欧元。"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Ecco cinque euro. Grazie!",
+        "translation": "给您五欧元。谢谢！"
+      },
+      {
+        "speaker": "Venditore",
+        "text": "Grazie a lei. Ecco il resto: un euro.",
+        "translation": "谢谢您。这是找零：一欧元。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "numero",
+        "pronunciation": "ˈnu.me.ro",
+        "translation": "数字",
+        "partOfSpeech": "名词",
+        "example": "Imparo i numeri da 0 a 100.",
+        "exampleTranslation": "我学习0到100的数字。"
+      },
+      {
+        "word": "zero",
+        "pronunciation": "ˈd͡zɛ.ro",
+        "translation": "零",
+        "partOfSpeech": "名词",
+        "example": "Il numero zero è importante.",
+        "exampleTranslation": "数字零很重要。"
+      },
+      {
+        "word": "uno",
+        "pronunciation": "ˈu.no",
+        "translation": "一",
+        "partOfSpeech": "数词",
+        "example": "Ho un libro.",
+        "exampleTranslation": "我有一本书。"
+      },
+      {
+        "word": "due",
+        "pronunciation": "ˈdu.e",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "Lui ha due penne.",
+        "exampleTranslation": "他有两支笔。"
+      },
+      {
+        "word": "tre",
+        "pronunciation": "tre",
+        "translation": "三",
+        "partOfSpeech": "数词",
+        "example": "Lei compra tre mele.",
+        "exampleTranslation": "她买了三个苹果。"
+      },
+      {
+        "word": "cento",
+        "pronunciation": "ˈt͡ʃen.to",
+        "translation": "一百",
+        "partOfSpeech": "数词",
+        "example": "Cento euro è molto.",
+        "exampleTranslation": "一百欧元很多。"
+      },
+      {
+        "word": "prezzo",
+        "pronunciation": "ˈpret.t͡so",
+        "translation": "价格",
+        "partOfSpeech": "名词",
+        "example": "Il prezzo della mela è un euro.",
+        "exampleTranslation": "苹果的价格是一欧元。"
+      },
+      {
+        "word": "euro",
+        "pronunciation": "ˈɛu.ro",
+        "translation": "欧元",
+        "partOfSpeech": "名词",
+        "example": "Quanto costa? Dieci euro.",
+        "exampleTranslation": "多少钱？十欧元。"
+      },
+      {
+        "word": "mela",
+        "pronunciation": "ˈme.la",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "Una mela costa un euro.",
+        "exampleTranslation": "一个苹果一欧元。"
+      },
+      {
+        "word": "banana",
+        "pronunciation": "baˈna.na",
+        "translation": "香蕉",
+        "partOfSpeech": "名词",
+        "example": "Preferisco una banana.",
+        "exampleTranslation": "我更喜欢一根香蕉。"
+      },
+      {
+        "word": "comprare",
+        "pronunciation": "komˈpra.re",
+        "translation": "购买",
+        "partOfSpeech": "动词",
+        "example": "Voglio comprare un libro.",
+        "exampleTranslation": "我想买一本书。"
+      },
+      {
+        "word": "resto",
+        "pronunciation": "ˈrɛ.sto",
+        "translation": "找零",
+        "partOfSpeech": "名词",
+        "example": "Ecco il resto di due euro.",
+        "exampleTranslation": "这是两欧元的找零。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 数字 0-100\n\n### 0-10\n0 zero, 1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci\n\n### 11-20\n11 undici, 12 dodici, 13 tredici, 14 quattordici, 15 quindici, 16 sedici, 17 diciassette, 18 diciotto, 19 diciannove, 20 venti\n\n### 20-100 (十位数)\n20 venti, 30 trenta, 40 quaranta, 50 cinquanta, 60 sessanta, 70 settanta, 80 ottanta, 90 novanta, 100 cento\n\n注意：21 是 ventuno（去掉 venti 的 i），28 是 ventotto（双写 t），31 是 trentuno，以此类推。\n\n## 不定冠词 (Articoli indeterminativi)\n\n| 阳性 | 阴性 | 用法 |\n|------|------|------|\n| un | una | 一般情况 |\n| un | un' | 以元音开头的阴性名词 |\n\n**注意：** 阳性名词前用 un，不论是否以元音开头（un amico, un libro）。阴性名词前用 una，但若以元音开头则用 un'（un'amica, un'ora）。\n\n**例句：**\n- Ho **un** libro. (我有一本书。)\n- Lei è **un'amica**. (她是一个朋友。)\n- C'è **una** mela. (有一个苹果。)\n\n不定冠词用于初次提及或非特定的人或物。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli l'articolo indeterminativo corretto: ___ penna.",
+        "options": [
+          "un",
+          "una",
+          "un'",
+          "uno"
+        ],
+        "answer": 1,
+        "explanation": "Penna è femminile e inizia per consonante, quindi si usa 'una'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quanto fa 20 + 30?",
+        "options": [
+          "cinquanta",
+          "sessanta",
+          "quaranta",
+          "trenta"
+        ],
+        "answer": 0,
+        "explanation": "20 + 30 = 50, che in italiano è 'cinquanta'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Ho ___ (un/una) amico.",
+        "answer": "un",
+        "explanation": "Amico è maschile, quindi si usa 'un'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Scrivi il numero: 47 in italiano.",
+        "answer": "quarantasette",
+        "explanation": "47 = quaranta + sette, ma quaranta perde la a finale: quarantasette."
+      }
+    ]
+  },
+  "title": "第1课：数字与不定冠词"
+}

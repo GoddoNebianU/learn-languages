@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Oggi impariamo le preposizioni semplici: di, a, da, in, con. Queste parole sono molto importanti per parlare di luoghi e direzioni. Per esempio, 'Vado a Roma' significa 'I go to Rome'. 'Vengo da Milano' significa 'I come from Milan'. 'Sono in biblioteca' significa 'I am in the library'. 'Parlo con Maria' significa 'I speak with Maria'. 'Il libro di Luca' significa 'Luca's book'. Usiamo queste preposizioni ogni giorno.",
+    "translation": "今天我们学习简单前置词：di, a, da, in, con。这些词对于谈论地点和方向非常重要。例如，'Vado a Roma' 意思是 '我去罗马'。'Vengo da Milano' 意思是 '我来自米兰'。'Sono in biblioteca' 意思是 '我在图书馆'。'Parlo con Maria' 意思是 '我和玛丽亚说话'。'Il libro di Luca' 意思是 '卢卡的书'。我们每天都会用到这些前置词。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Scusa, dove è la stazione?",
+        "translation": "打扰一下，车站在哪里？"
+      },
+      {
+        "speaker": "Giulia",
+        "text": "La stazione è in via Roma, vicino al parco.",
+        "translation": "车站在罗马路，靠近公园。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Grazie. E come arrivo da qui?",
+        "translation": "谢谢。我从这里怎么去？"
+      },
+      {
+        "speaker": "Giulia",
+        "text": "Vai dritto e poi gira a sinistra. La stazione è a due minuti.",
+        "translation": "直走然后左转。车站两分钟就到。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ah, perfetto. Vado con la mia amica Lucia.",
+        "translation": "啊，太好了。我和我的朋友露西亚一起去。"
+      },
+      {
+        "speaker": "Giulia",
+        "text": "Buona giornata!",
+        "translation": "祝您有美好的一天！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "di",
+        "pronunciation": "/di/",
+        "translation": "的；属于",
+        "partOfSpeech": "前置词",
+        "example": "Il libro di Maria è interessante.",
+        "exampleTranslation": "玛丽亚的书很有趣。"
+      },
+      {
+        "word": "a",
+        "pronunciation": "/a/",
+        "translation": "去；在（地点）",
+        "partOfSpeech": "前置词",
+        "example": "Vado a casa.",
+        "exampleTranslation": "我回家。"
+      },
+      {
+        "word": "da",
+        "pronunciation": "/da/",
+        "translation": "从；来自",
+        "partOfSpeech": "前置词",
+        "example": "Vengo da Roma.",
+        "exampleTranslation": "我来自罗马。"
+      },
+      {
+        "word": "in",
+        "pronunciation": "/in/",
+        "translation": "在……里面",
+        "partOfSpeech": "前置词",
+        "example": "Sono in classe.",
+        "exampleTranslation": "我在教室里。"
+      },
+      {
+        "word": "con",
+        "pronunciation": "/kon/",
+        "translation": "和；用",
+        "partOfSpeech": "前置词",
+        "example": "Parlo con Luca.",
+        "exampleTranslation": "我和卢卡说话。"
+      },
+      {
+        "word": "stazione",
+        "pronunciation": "/statˈtsjoːne/",
+        "translation": "车站",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La stazione è lontana.",
+        "exampleTranslation": "车站很远。"
+      },
+      {
+        "word": "via",
+        "pronunciation": "/ˈviːa/",
+        "translation": "路；街道",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Abito in via Garibaldi.",
+        "exampleTranslation": "我住在加里波第路。"
+      },
+      {
+        "word": "parco",
+        "pronunciation": "/ˈparko/",
+        "translation": "公园",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il parco è bello.",
+        "exampleTranslation": "公园很漂亮。"
+      },
+      {
+        "word": "dritto",
+        "pronunciation": "/ˈdritto/",
+        "translation": "直的；直走",
+        "partOfSpeech": "副词",
+        "example": "Vai dritto.",
+        "exampleTranslation": "直走。"
+      },
+      {
+        "word": "sinistra",
+        "pronunciation": "/siˈnistra/",
+        "translation": "左边",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Gira a sinistra.",
+        "exampleTranslation": "向左转。"
+      },
+      {
+        "word": "minuto",
+        "pronunciation": "/miˈnuːto/",
+        "translation": "分钟",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mancano cinque minuti.",
+        "exampleTranslation": "还有五分钟。"
+      },
+      {
+        "word": "amica",
+        "pronunciation": "/aˈmiːka/",
+        "translation": "朋友（女性）",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mia amica si chiama Anna.",
+        "exampleTranslation": "我的朋友叫安娜。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 简单前置词 (Preposizioni semplici)\n\n前置词是连接词语、表示关系的词。意大利语中最常用的简单前置词有：**di, a, da, in, con**。\n\n### 1. **di**\n- 表示所属关系：相当于中文的“的”。\n  - 例：Il libro **di** Luca. (卢卡的书)\n- 表示材料或内容：\n  - 例：Una tazza **di** caffè. (一杯咖啡)\n\n### 2. **a**\n- 表示方向或目的地：相当于“去”“到”。\n  - 例：Vado **a** Roma. (我去罗马)\n- 表示地点（静态）：\n  - 例：Sono **a** casa. (我在家)\n\n### 3. **da**\n- 表示来源或起点：相当于“从”“来自”。\n  - 例：Vengo **da** Milano. (我来自米兰)\n- 表示经过：\n  - 例：Passo **da** te. (我经过你那里)\n\n### 4. **in**\n- 表示在某个空间或地点内：相当于“在……里”。\n  - 例：Sono **in** biblioteca. (我在图书馆)\n- 表示交通工具（方式）：\n  - 例：Vado **in** treno. (我坐火车去)\n\n### 5. **con**\n- 表示伴随或工具：相当于“和”“用”。\n  - 例：Parlo **con** Maria. (我和玛丽亚说话)\n  - 例：Scrivo **con** la penna. (我用钢笔写字)\n\n### 表格总结\n\n| 前置词 | 主要用法 | 中文翻译 | 例句 |\n|--------|----------|----------|------|\n| di | 所属、材料 | 的 | Il libro **di** Anna. |\n| a | 方向、地点 | 去、在 | Vado **a** scuola. |\n| da | 来源、起点 | 从、来自 | Vengo **da** casa. |\n| in | 空间内、方式 | 在……里、用 | Sono **in** ufficio. |\n| con | 伴随、工具 | 和、用 | Mangio **con** la forchetta. |\n\n注意：前置词后面常跟冠词，形成**缩合前置词**（preposizioni articolate），但本课只学简单形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la preposizione corretta: 'Vado _____ biblioteca.'",
+        "options": [
+          "di",
+          "a",
+          "in",
+          "da"
+        ],
+        "answer": 2,
+        "explanation": "用 'in' 表示在图书馆里或去图书馆（静态）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la preposizione corretta: 'Il libro _____ Maria è rosso.'",
+        "options": [
+          "di",
+          "a",
+          "in",
+          "con"
+        ],
+        "answer": 0,
+        "explanation": "用 'di' 表示所属关系：玛丽亚的书。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Vengo _____ Roma.' (da)",
+        "answer": "da",
+        "explanation": "表示来源，用 'da'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Parlo _____ Luca.' (con)",
+        "answer": "con",
+        "explanation": "表示伴随，用 'con'。"
+      }
+    ]
+  },
+  "title": "第1课：前置词 di, a, da, in, con"
+}

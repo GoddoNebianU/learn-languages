@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "C'era una volta un piccolo drago di nome Fiamma. Viveva in una foresta magica con la sua famiglia. Ogni giorno, Fiamma giocava con gli altri animali e mangiava frutti dolci. Un giorno, mentre esplorava una grotta, trovò una pietra luminosa. La pietra era magica e poteva esaudire desideri. Fiamma desiderò di volare, e subito le crebbero le ali. Da quel giorno, volò felice sopra la foresta, raccontando la sua avventura a tutti.",
+    "translation": "从前有一条名叫Fiamma的小龙。它和家人在一片魔法森林里生活。每天，Fiamma和其他动物玩耍，吃甜美的水果。有一天，当它探索一个洞穴时，发现了一块发光的石头。这块石头是神奇的，可以实现愿望。Fiamma许愿能飞，立刻长出了翅膀。从那天起，它快乐地飞在森林上空，向所有人讲述它的冒险。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "text": "Ieri ho letto una fiaba molto bella. Parlava di un principe che cercava un tesoro.",
+        "translation": "昨天我读了一个很美的童话。讲的是一个王子寻找宝藏。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Che bello! Mentre il principe cercava, incontrava molti ostacoli?",
+        "translation": "真棒！王子在寻找的时候，遇到了很多障碍吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, una volta incontrò un drago che custodiva il tesoro, ma il drago era gentile e lo aiutò.",
+        "translation": "是的，有一次他遇到了一条守护宝藏的龙，但龙很友善，帮助了他。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ah, quindi il principe non ha combattuto? Ha solo chiesto aiuto?",
+        "translation": "啊，所以王子没有战斗？他只是请求帮助？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Esatto! Il drago gli ha dato una mappa magica e il principe ha trovato il tesoro facilmente.",
+        "translation": "没错！龙给了他一张魔法地图，王子轻松找到了宝藏。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Che storia interessante! Vorrei scrivere una fiaba simile un giorno.",
+        "translation": "真有趣的故事！我希望有一天也能写一个类似的童话。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "c'era una volta",
+        "pronunciation": "ˈtʃɛra ˈuna ˈvɔlta",
+        "translation": "从前",
+        "partOfSpeech": "expression",
+        "example": "C'era una volta un re molto saggio.",
+        "exampleTranslation": "从前有一位非常聪明的国王。"
+      },
+      {
+        "word": "drago",
+        "pronunciation": "ˈdraɡo",
+        "translation": "龙",
+        "partOfSpeech": "noun",
+        "example": "Il drago sputava fuoco.",
+        "exampleTranslation": "龙喷火。"
+      },
+      {
+        "word": "foresta",
+        "pronunciation": "foˈresta",
+        "translation": "森林",
+        "partOfSpeech": "noun",
+        "example": "La foresta era piena di alberi alti.",
+        "exampleTranslation": "森林里长满了高大的树木。"
+      },
+      {
+        "word": "pietra",
+        "pronunciation": "ˈpjɛtra",
+        "translation": "石头",
+        "partOfSpeech": "noun",
+        "example": "La pietra era molto pesante.",
+        "exampleTranslation": "那块石头很重。"
+      },
+      {
+        "word": "luminoso",
+        "pronunciation": "lumiˈnoso",
+        "translation": "发光的",
+        "partOfSpeech": "adjective",
+        "example": "La stanza era luminosa grazie alla finestra.",
+        "exampleTranslation": "房间因为窗户而明亮。"
+      },
+      {
+        "word": "esaudire",
+        "pronunciation": "ezauˈdire",
+        "translation": "实现（愿望）",
+        "partOfSpeech": "verb",
+        "example": "Il genio esaudì tre desideri.",
+        "exampleTranslation": "精灵实现了三个愿望。"
+      },
+      {
+        "word": "desiderio",
+        "pronunciation": "deziˈdɛrjo",
+        "translation": "愿望",
+        "partOfSpeech": "noun",
+        "example": "Il mio desiderio è viaggiare per il mondo.",
+        "exampleTranslation": "我的愿望是环游世界。"
+      },
+      {
+        "word": "volare",
+        "pronunciation": "voˈlare",
+        "translation": "飞",
+        "partOfSpeech": "verb",
+        "example": "Gli uccelli volano nel cielo.",
+        "exampleTranslation": "鸟儿在天空中飞翔。"
+      },
+      {
+        "word": "ala",
+        "pronunciation": "ˈala",
+        "translation": "翅膀",
+        "partOfSpeech": "noun",
+        "example": "L'uccello ha due ali.",
+        "exampleTranslation": "鸟有两只翅膀。"
+      },
+      {
+        "word": "avventura",
+        "pronunciation": "avvenˈtura",
+        "translation": "冒险",
+        "partOfSpeech": "noun",
+        "example": "L'avventura è stata emozionante.",
+        "exampleTranslation": "这次冒险很激动人心。"
+      },
+      {
+        "word": "raccontare",
+        "pronunciation": "rakkonˈtare",
+        "translation": "讲述",
+        "partOfSpeech": "verb",
+        "example": "Mi piace raccontare storie ai bambini.",
+        "exampleTranslation": "我喜欢给孩子们讲故事。"
+      },
+      {
+        "word": "fiaba",
+        "pronunciation": "ˈfjaba",
+        "translation": "童话",
+        "partOfSpeech": "noun",
+        "example": "Questa fiaba insegna una lezione importante.",
+        "exampleTranslation": "这个童话教了一个重要的道理。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Ripasso: imperfetto e passato prossimo\n\n### 1. Imperfetto (未完成过去时)\n- **用法**: 描述过去的背景、习惯、持续的状态或正在进行的动作。\n- **构成**: 去掉动词不定式词尾，加上相应后缀。\n\n| 人称 | -are (parlare) | -ere (credere) | -ire (dormire) |\n|------|----------------|----------------|----------------|\n| io   | parlavo        | credevo        | dormivo        |\n| tu   | parlavi        | credevi        | dormivi        |\n| lui/lei | parlava    | credeva        | dormiva        |\n| noi  | parlavamo      | credevamo      | dormivamo      |\n| voi  | parlavate      | credevate      | dormivate      |\n| loro | parlavano      | credevano      | dormivano      |\n\n- **不规则动词**: essere → ero, eri, era, eravamo, eravate, erano; fare → facevo; dire → dicevo.\n\n### 2. Passato prossimo (近过去时)\n- **用法**: 表示过去完成的、具体的、一次性的事件。\n- **构成**: 助动词 avere 或 essere 的现在时 + 过去分词。\n  - 大多数动词用 avere，过去分词以 -ato, -uto, -ito 结尾。\n  - 表示移动或状态变化的动词用 essere，过去分词需与主语性数一致。\n\n| 人称 | avere (parlare) | essere (andare) |\n|------|-----------------|-----------------|\n| io   | ho parlato      | sono andato/a   |\n| tu   | hai parlato     | sei andato/a    |\n| lui/lei | ha parlato | è andato/a      |\n| noi  | abbiamo parlato | siamo andati/e  |\n| voi  | avete parlato   | siete andati/e  |\n| loro | hanno parlato   | sono andati/e   |\n\n- **不规则过去分词**: fare → fatto, dire → detto, scrivere → scritto, aprire → aperto, prendere → preso.\n\n### 3. 对比\n- **Imperfetto**: 背景、习惯、持续状态；\"mentre\" 引导的从句。\n  - Es: Mentre **camminavo**, ho visto un gatto. (我正走着，看到了一只猫。)\n- **Passato prossimo**: 具体事件、动作的完成。\n  - Es: Ieri **ho mangiato** una pizza. (昨天我吃了一块披萨。)\n- **同时使用**: 背景用 imperfetto，事件用 passato prossimo。\n  - Es: **Era** una giornata di sole, quando **abbiamo deciso** di fare una passeggiata. (那是一个晴天，我们决定去散步。)\n\n### 4. 时间副词\n- **Con passato prossimo**: già (已经), ancora (还), mai (从未), appena (刚刚), prima (之前).\n  - Es: Non **ho ancora mangiato**. (我还没吃。)\n- **Con imperfetto**: spesso (经常), sempre (总是), di solito (通常).\n  - Es: Da bambino, **giocavo** spesso al parco. (小时候，我经常在公园玩。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: 'Mentre _______ (camminare) nel bosco, ho trovato un fungo gigante.'",
+        "options": [
+          "camminavo",
+          "camminai",
+          "ho camminato",
+          "camminerei"
+        ],
+        "answer": 0,
+        "explanation": "L'azione di camminare è lo sfondo (imperfetto) per l'evento 'ho trovato' (passato prossimo)."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente il passato prossimo?",
+        "options": [
+          "Ieri, mentre mangiavo, arrivava Maria.",
+          "Ieri, mentre mangiavo, è arrivata Maria.",
+          "Ieri, mentre mangiavo, arrivò Maria.",
+          "Ieri, mentre mangiavo, arriva Maria."
+        ],
+        "answer": 1,
+        "explanation": "L'evento specifico 'arrivare' va in passato prossimo (è arrivata), mentre 'mangiavo' è lo sfondo."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: 'Da piccolo, io _______ (avere) un cane bianco.'",
+        "answer": "avevo",
+        "explanation": "Si descrive una situazione passata abituale, quindi imperfetto."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il passato prossimo: 'Ieri loro _______ (andare) al mare.'",
+        "answer": "sono andati",
+        "explanation": "Verbo di movimento 'andare' con essere, concordato con soggetto plurale maschile."
+      }
+    ]
+  },
+  "title": "第4课：raccontare una storia"
+}

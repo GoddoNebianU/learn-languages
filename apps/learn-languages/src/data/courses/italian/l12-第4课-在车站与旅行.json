@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Oggi è lunedì 15 marzo. Marco e Lucia vanno alla stazione ferroviaria di Roma. Vogliono comprare due biglietti per Firenze. Il treno parte alle dieci e mezza. Quanto costa un biglietto? Costa trenta euro. Hanno poco tempo, ma comprano anche una bottiglia d'acqua. Che ora è? Sono le dieci meno un quarto. Presto, il treno arriva!",
+    "translation": "今天是3月15日星期一。马可和露西亚去罗马火车站。他们想买两张去佛罗伦萨的票。火车在十点半出发。一张票多少钱？三十欧元。他们时间不多，但还是买了一瓶水。几点了？差一刻十点。快，火车来了！"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Buongiorno, vorrei due biglietti per Firenze, per favore.",
+        "translation": "早上好，我想要两张去佛罗伦萨的票。"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Buongiorno. Andata e ritorno?",
+        "translation": "早上好。往返票吗？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "No, solo andata. Quanto costano?",
+        "translation": "不，单程。多少钱？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Trenta euro ciascuno, quindi sessanta euro in totale.",
+        "translation": "每张三十欧元，总共六十欧元。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Va bene. A che ora parte il treno?",
+        "translation": "好的。火车几点出发？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Il treno parte alle dieci e mezza dal binario 3.",
+        "translation": "火车十点半从3号站台出发。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Grazie. Abbiamo ancora venti minuti. Andiamo a prendere un caffè?",
+        "translation": "谢谢。我们还有二十分钟。去喝杯咖啡吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ma facciamo presto!",
+        "translation": "好的，但我们要快点！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "stazione ferroviaria",
+        "pronunciation": "/statˈtsjoːne ferroˈvjaːrja/",
+        "translation": "火车站",
+        "partOfSpeech": "名词",
+        "example": "La stazione ferroviaria è molto grande.",
+        "exampleTranslation": "火车站很大。"
+      },
+      {
+        "word": "biglietto",
+        "pronunciation": "/biʎˈʎetto/",
+        "translation": "票",
+        "partOfSpeech": "名词",
+        "example": "Ho comprato un biglietto per Milano.",
+        "exampleTranslation": "我买了一张去米兰的票。"
+      },
+      {
+        "word": "treno",
+        "pronunciation": "/ˈtrɛno/",
+        "translation": "火车",
+        "partOfSpeech": "名词",
+        "example": "Il treno parte alle otto.",
+        "exampleTranslation": "火车八点出发。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "Il treno parte dal binario 1.",
+        "exampleTranslation": "火车从1号站台出发。"
+      },
+      {
+        "word": "binario",
+        "pronunciation": "/biˈnaːrjo/",
+        "translation": "站台",
+        "partOfSpeech": "名词",
+        "example": "Il binario 3 è laggiù.",
+        "exampleTranslation": "3号站台在那边。"
+      },
+      {
+        "word": "andata",
+        "pronunciation": "/anˈdaːta/",
+        "translation": "单程",
+        "partOfSpeech": "名词",
+        "example": "Un biglietto di sola andata costa meno.",
+        "exampleTranslation": "单程票更便宜。"
+      },
+      {
+        "word": "ritorno",
+        "pronunciation": "/riˈtorno/",
+        "translation": "回程",
+        "partOfSpeech": "名词",
+        "example": "Preferisco un biglietto di andata e ritorno.",
+        "exampleTranslation": "我更喜欢往返票。"
+      },
+      {
+        "word": "caffè",
+        "pronunciation": "/kafˈfɛ/",
+        "translation": "咖啡",
+        "partOfSpeech": "名词",
+        "example": "Prendo un caffè al bar.",
+        "exampleTranslation": "我在酒吧喝杯咖啡。"
+      },
+      {
+        "word": "acqua",
+        "pronunciation": "/ˈakkwa/",
+        "translation": "水",
+        "partOfSpeech": "名词",
+        "example": "Una bottiglia d'acqua, per favore.",
+        "exampleTranslation": "请给我一瓶水。"
+      },
+      {
+        "word": "quanto",
+        "pronunciation": "/ˈkwanto/",
+        "translation": "多少",
+        "partOfSpeech": "疑问词",
+        "example": "Quanto costa questo biglietto?",
+        "exampleTranslation": "这张票多少钱？"
+      },
+      {
+        "word": "euro",
+        "pronunciation": "/ˈɛuro/",
+        "translation": "欧元",
+        "partOfSpeech": "名词",
+        "example": "Il biglietto costa trenta euro.",
+        "exampleTranslation": "票价为三十欧元。"
+      },
+      {
+        "word": "minuto",
+        "pronunciation": "/miˈnuːto/",
+        "translation": "分钟",
+        "partOfSpeech": "名词",
+        "example": "Mancano dieci minuti alla partenza.",
+        "exampleTranslation": "离出发还有十分钟。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：数字、不定冠词、时间与日期\n\n### 数字 (Numeri)\n- 0-10: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci\n- 11-20: undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti\n- 30: trenta, 40: quaranta, 50: cinquanta, 60: sessanta, 70: settanta, 80: ottanta, 90: novanta, 100: cento\n\n### 不定冠词 (Articoli indeterminativi)\n- 阳性单数: un (元音前用 un') -> un biglietto, un amico\n- 阴性单数: una (元音前用 un') -> una stazione, un'amica\n- 复数形式: 无不定冠词，但可用 alcuni/alcune 表示“一些”\n\n### 时间 (Ore e minuti)\n- 整点: Sono le due. (两点)\n- 半点: Sono le due e mezza. (两点半)\n- 刻钟: Sono le due e un quarto. (两点一刻); Sono le due meno un quarto. (差一刻两点)\n- 分钟: Sono le due e dieci. (两点十分)\n- 提问: Che ora è? / Che ore sono?\n\n### 日期 (Data)\n- 星期: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica\n- 月份: gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre\n- 表达日期: Oggi è lunedì 15 marzo. (今天是3月15日星期一)\n- 提问: Che giorno è oggi? / Quanti ne abbiamo oggi?\n\n### 数量表达 (Espressioni di quantità)\n- molto/a/i/e: 很多 (Ho molti biglietti.)\n- poco/a/i/e: 很少 (Ho poco tempo.)\n- troppo/a/i/e: 太多 (Il biglietto costa troppo.)\n- quanto/quanta: 多少 (Quanto costa? Quanta acqua?)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quanto costano due biglietti da 30 euro ciascuno?",
+        "options": [
+          "30 euro",
+          "60 euro",
+          "90 euro",
+          "15 euro"
+        ],
+        "answer": 1,
+        "explanation": "30 × 2 = 60 euro."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Che ora è se sono le dieci meno un quarto?",
+        "options": [
+          "10:15",
+          "9:45",
+          "10:30",
+          "9:30"
+        ],
+        "answer": 1,
+        "explanation": "Le dieci meno un quarto = 9:45."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Oggi è ______ 15 marzo. (day of the week)",
+        "answer": "lunedì",
+        "explanation": "Lunedì è il primo giorno della settimana."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Marco e Lucia comprano ______ biglietti per Firenze. (indefinite article + noun)",
+        "answer": "due biglietti",
+        "explanation": "Due è un numero, non richiede articolo. Ma la frase richiede 'due biglietti'."
+      }
+    ]
+  },
+  "title": "第4课：在车站与旅行"
+}

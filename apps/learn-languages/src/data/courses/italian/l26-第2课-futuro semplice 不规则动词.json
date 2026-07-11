@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "Domani il tempo sarà molto variabile. Al mattino farà freddo e ci sarà nebbia, ma nel pomeriggio il sole farà capolino. Le previsioni dicono che farà vento sulla costa, mentre in montagna farà più caldo. Stasera daranno le previsioni aggiornate in televisione. Dovremo stare attenti perché potrebbe piovere all'improvviso. Che tempo farà nel tuo paese?",
+    "translation": "明天天气将非常多变。早上会很冷，有雾，但下午太阳会露脸。天气预报说沿海地区会有风，而山区会更暖和。今晚电视上会播报最新的天气预报。我们必须小心，因为可能会突然下雨。你家乡的天气会怎么样？"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Che tempo farà domani? Ho sentito che sarà brutto.",
+        "translation": "明天天气怎么样？我听说会很糟糕。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Sì, secondo le previsioni farà molto freddo e pioverà.",
+        "translation": "是的，根据预报，会很冷而且会下雨。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Allora non potremo fare la gita in montagna. Che peccato!",
+        "translation": "那么我们就不能去山里郊游了。真可惜！"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Forse domenica farà bel tempo. Potremo riprogrammare.",
+        "translation": "也许周日天气会好。我们可以重新安排。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Speriamo! Io darò una notizia ai ragazzi stasera.",
+        "translation": "希望如此！我今晚会给孩子们发消息。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Va bene. Allora ci vediamo domani?",
+        "translation": "好的。那我们明天见？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, a domani!",
+        "translation": "好的，明天见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "essere",
+        "pronunciation": "/ˈɛs.sere/",
+        "translation": "是，在",
+        "partOfSpeech": "动词",
+        "example": "Domani sarà una bella giornata.",
+        "exampleTranslation": "明天将会是美好的一天。"
+      },
+      {
+        "word": "avere",
+        "pronunciation": "/aˈve.re/",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Avrò molto lavoro domani.",
+        "exampleTranslation": "明天我会有很多工作。"
+      },
+      {
+        "word": "fare",
+        "pronunciation": "/ˈfa.re/",
+        "translation": "做，干；天气（无人称）",
+        "partOfSpeech": "动词",
+        "example": "Farà caldo domani.",
+        "exampleTranslation": "明天会很热。"
+      },
+      {
+        "word": "dare",
+        "pronunciation": "/ˈda.re/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "Ti darò una mano domani.",
+        "exampleTranslation": "明天我会帮你一把。"
+      },
+      {
+        "word": "stare",
+        "pronunciation": "/ˈsta.re/",
+        "translation": "在，处于",
+        "partOfSpeech": "动词",
+        "example": "Staremo a casa se piove.",
+        "exampleTranslation": "如果下雨，我们就待在家里。"
+      },
+      {
+        "word": "previsioni",
+        "pronunciation": "/pre.viˈzjo.ni/",
+        "translation": "预报",
+        "partOfSpeech": "名词（阴性复数）",
+        "example": "Le previsioni dicono che nevicherà.",
+        "exampleTranslation": "预报说会下雪。"
+      },
+      {
+        "word": "tempo",
+        "pronunciation": "/ˈtɛm.po/",
+        "translation": "天气；时间",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Che tempo farà domani?",
+        "exampleTranslation": "明天天气怎么样？"
+      },
+      {
+        "word": "freddo",
+        "pronunciation": "/ˈfred.do/",
+        "translation": "冷的",
+        "partOfSpeech": "形容词",
+        "example": "Farà molto freddo stasera.",
+        "exampleTranslation": "今晚会很冷。"
+      },
+      {
+        "word": "caldo",
+        "pronunciation": "/ˈkal.do/",
+        "translation": "热的",
+        "partOfSpeech": "形容词",
+        "example": "D'estate fa caldo.",
+        "exampleTranslation": "夏天很热。"
+      },
+      {
+        "word": "vento",
+        "pronunciation": "/ˈvɛn.to/",
+        "translation": "风",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Oggi c'è molto vento.",
+        "exampleTranslation": "今天风很大。"
+      },
+      {
+        "word": "nebbia",
+        "pronunciation": "/ˈneb.bja/",
+        "translation": "雾",
+        "partOfSpeech": "名词（阴性）",
+        "example": "C'è nebbia in pianura.",
+        "exampleTranslation": "平原上有雾。"
+      },
+      {
+        "word": "pioggia",
+        "pronunciation": "/ˈpjɔd.dʒa/",
+        "translation": "雨",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Domani ci sarà pioggia.",
+        "exampleTranslation": "明天会有雨。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Futuro semplice 不规则动词\n\n在上一课中，我们学习了规则动词的futuro semplice变位。本课将学习几个常用不规则动词的变位：**essere, avere, fare, dare, stare**。这些动词的变位需要特殊记忆。\n\n### 变位表\n\n| 人称 | essere | avere | fare | dare | stare |\n|------|--------|-------|------|------|-------|\n| io | **sarò** | **avrò** | **farò** | **darò** | **starò** |\n| tu | **sarai** | **avrai** | **farai** | **darai** | **starai** |\n| lui/lei/Lei | **sarà** | **avrà** | **farà** | **darà** | **starà** |\n| noi | **saremo** | **avremo** | **faremo** | **daremo** | **staremo** |\n| voi | **sarete** | **avrete** | **farete** | **darete** | **starete** |\n| loro | **saranno** | **avranno** | **faranno** | **daranno** | **staranno** |\n\n### 用法\n\n1. **表示未来的动作或状态**：\n   - Domani **sarò** a casa. (明天我会在家。)\n   - Loro **avranno** tempo domani. (他们明天会有时间。)\n\n2. **表示天气（无人称）**：\n   - **Farà** bel tempo. (天气会很好。)\n   - **Ci sarà** nebbia. (会有雾。)\n\n3. **表示猜测或可能性**：\n   - **Sarà** vero? (是真的吗？)\n   - **Avrà** circa trent'anni. (他大概三十岁。)\n\n### 注意\n- 这些不规则动词的变位词尾与规则动词相同（-ò, -ai, -à, -emo, -ete, -anno），但词干发生变化。\n- 在天气预报中，常用**fare**（无人称）和**essere**（无人称）来表达天气状况。\n\n### 例句\n- **Sarò** a Roma la prossima settimana. (下周我将在罗马。)\n- **Avremo** una riunione domani. (明天我们有一个会议。)\n- **Farò** i compiti stasera. (今晚我会做作业。)\n- **Darò** il libro a Maria. (我会把书给玛丽亚。)\n- **Starò** attento. (我会小心的。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Domani ______ bel tempo, secondo le previsioni.",
+        "options": [
+          "farà",
+          "sarà",
+          "avrà",
+          "darà"
+        ],
+        "answer": 0,
+        "explanation": "在天气预报中，表示天气用无人称的fare，farà bel tempo意为‘天气会很好’。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Loro non ______ a casa domani sera.",
+        "options": [
+          "saranno",
+          "avranno",
+          "faranno",
+          "staranno"
+        ],
+        "answer": 0,
+        "explanation": "表示‘在家’用essere，loro saranno a casa意为‘他们会在家’。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Io ti ______ (dare) una mano domani.",
+        "answer": "darò",
+        "explanation": "dare的io变位是darò。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Noi ______ (stare) attenti durante la lezione.",
+        "answer": "staremo",
+        "explanation": "stare的noi变位是staremo。"
+      }
+    ]
+  },
+  "title": "第2课：futuro semplice 不规则动词"
+}

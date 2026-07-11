@@ -46,7 +46,7 @@ type Syllabus = z.infer<typeof syllabusSchema>;
 type LessonSpec = Syllabus["chapters"][0]["lessons"][0];
 
 function lessonFileName(lessonId: string, title: string): string {
-  return `${lessonId}-${title.replace(/[：:]/g, "-")}.json`;
+  return `${lessonId}-${title.replace(/[：:,/\\?%\*\|"<>\$]/g, "-")}.json`;
 }
 
 function buildPreviousContext(syllabus: Syllabus, chapterIdx: number, lessonIdx: number): string {

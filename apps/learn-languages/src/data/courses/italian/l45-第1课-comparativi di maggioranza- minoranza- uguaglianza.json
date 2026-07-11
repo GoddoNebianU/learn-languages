@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Roma e Milano sono due città italiane molto diverse. Roma è più antica di Milano, ma Milano è più moderna di Roma. Roma è tanto affascinante quanto Milano, ma ha un clima più caldo. Milano è meno caotica di Roma, ma è più costosa. Secondo me, Roma è più bella di Milano, ma Milano è più dinamica. Entrambe le città sono molto interessanti da visitare.",
+    "translation": "罗马和米兰是两个非常不同的意大利城市。罗马比米兰更古老，但米兰比罗马更现代。罗马和米兰一样迷人，但气候更温暖。米兰比罗马不那么混乱，但更昂贵。在我看来，罗马比米兰更美丽，但米兰更有活力。两个城市都非常值得参观。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao Lucia, secondo te, Roma è più bella di Milano?",
+        "translation": "你好露西亚，你觉得罗马比米兰更美吗？"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Mah, dipende. Roma è più antica e ha più monumenti, ma Milano è più moderna e vivace.",
+        "translation": "嗯，看情况。罗马更古老，有更多纪念碑，但米兰更现代、更热闹。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io penso che Roma sia tanto affascinante quanto Milano, ma il traffico è peggiore.",
+        "translation": "我认为罗马和米兰一样迷人，但交通更糟糕。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Sì, a Roma c'è più traffico che a Milano. Ma Milano è più cara di Roma.",
+        "translation": "是的，罗马的交通比米兰多。但米兰比罗马更贵。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Vero. Comunque, preferisco Roma perché ha più storia.",
+        "translation": "没错。不过，我更喜欢罗马，因为它有更多历史。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Anch'io amo Roma, ma Milano è più adatta per lavorare.",
+        "translation": "我也爱罗马，但米兰更适合工作。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "più",
+        "pronunciation": "pju",
+        "translation": "更",
+        "partOfSpeech": "avverbio",
+        "example": "Roma è più antica di Milano.",
+        "exampleTranslation": "罗马比米兰更古老。"
+      },
+      {
+        "word": "meno",
+        "pronunciation": "ˈmeːno",
+        "translation": "更少",
+        "partOfSpeech": "avverbio",
+        "example": "Milano è meno caotica di Roma.",
+        "exampleTranslation": "米兰比罗马不那么混乱。"
+      },
+      {
+        "word": "tanto...quanto",
+        "pronunciation": "ˈtanto ˈkwanto",
+        "translation": "和……一样",
+        "partOfSpeech": "locuzione",
+        "example": "Roma è tanto affascinante quanto Milano.",
+        "exampleTranslation": "罗马和米兰一样迷人。"
+      },
+      {
+        "word": "antico",
+        "pronunciation": "anˈtiːko",
+        "translation": "古老的",
+        "partOfSpeech": "aggettivo",
+        "example": "Roma è una città antica.",
+        "exampleTranslation": "罗马是一座古老的城市。"
+      },
+      {
+        "word": "moderno",
+        "pronunciation": "moˈdɛrno",
+        "translation": "现代的",
+        "partOfSpeech": "aggettivo",
+        "example": "Milano è una città moderna.",
+        "exampleTranslation": "米兰是一座现代城市。"
+      },
+      {
+        "word": "affascinante",
+        "pronunciation": "affaʃʃiˈnante",
+        "translation": "迷人的",
+        "partOfSpeech": "aggettivo",
+        "example": "Roma è molto affascinante.",
+        "exampleTranslation": "罗马非常迷人。"
+      },
+      {
+        "word": "caotico",
+        "pronunciation": "kaˈɔːtiko",
+        "translation": "混乱的",
+        "partOfSpeech": "aggettivo",
+        "example": "Il traffico a Roma è caotico.",
+        "exampleTranslation": "罗马的交通很混乱。"
+      },
+      {
+        "word": "caro",
+        "pronunciation": "ˈkaːro",
+        "translation": "昂贵的",
+        "partOfSpeech": "aggettivo",
+        "example": "Milano è più cara di Roma.",
+        "exampleTranslation": "米兰比罗马更贵。"
+      },
+      {
+        "word": "dinamico",
+        "pronunciation": "diˈnaːmiko",
+        "translation": "有活力的",
+        "partOfSpeech": "aggettivo",
+        "example": "Milano è una città dinamica.",
+        "exampleTranslation": "米兰是一座有活力的城市。"
+      },
+      {
+        "word": "secondo me",
+        "pronunciation": "seˈkondo me",
+        "translation": "在我看来",
+        "partOfSpeech": "locuzione",
+        "example": "Secondo me, Roma è più bella.",
+        "exampleTranslation": "在我看来，罗马更美。"
+      },
+      {
+        "word": "dipendere",
+        "pronunciation": "diˈpɛndere",
+        "translation": "取决于",
+        "partOfSpeech": "verbo",
+        "example": "Dipende dai gusti.",
+        "exampleTranslation": "取决于个人品味。"
+      },
+      {
+        "word": "preferire",
+        "pronunciation": "prefeˈriːre",
+        "translation": "更喜欢",
+        "partOfSpeech": "verbo",
+        "example": "Preferisco Roma a Milano.",
+        "exampleTranslation": "比起米兰我更喜欢罗马。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Comparativi（比较级）\n\n比较级用于比较两个人或事物。有三种类型：\n\n### 1. Comparativo di maggioranza（更……）\n结构：**più + aggettivo/avverbio + di**\n- Esempio: Roma è **più antica di** Milano. (罗马比米兰更古老。)\n\n### 2. Comparativo di minoranza（不那么……）\n结构：**meno + aggettivo/avverbio + di**\n- Esempio: Milano è **meno caotica di** Roma. (米兰比罗马不那么混乱。)\n\n### 3. Comparativo di uguaglianza（和……一样）\n结构：**tanto + aggettivo/avverbio + quanto** 或 **così + aggettivo + come**\n- Esempio: Roma è **tanto affascinante quanto** Milano. (罗马和米兰一样迷人。)\n\n**注意：**\n- 当比较对象是名词或代词时，使用 **di**（如：più di me）。\n- 当比较对象是数字或数量时，使用 **che**（如：più di 10 euro → 但更常见的是 più di + 数字）。\n- 比较级中形容词要与所修饰的名词性数一致。\n\n### 表格：比较级结构\n| 类型 | 结构 | 例句 |\n|------|------|------|\n|  maggioranza | più + agg. + di | Roma è più antica di Milano. |\n|  minoranza | meno + agg. + di | Milano è meno caotica di Roma. |\n|  uguaglianza | tanto + agg. + quanto | Roma è tanto affascinante quanto Milano. |\n\n### 不规则比较级\n一些形容词有特殊形式：\n- buono → migliore (更好)\n- cattivo → peggiore (更差)\n- grande → maggiore (更大)\n- piccolo → minore (更小)\n\n例如：Il traffico a Roma è **peggiore** di quello a Milano. (罗马的交通比米兰的更差。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Milano è ______ moderna di Roma.",
+        "options": [
+          "più",
+          "meno",
+          "tanto",
+          "quanto"
+        ],
+        "answer": 0,
+        "explanation": "Milano è più moderna di Roma. (米兰比罗马更现代。)"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Roma è tanto bella quanto Milano.",
+          "Roma è tanto bella di Milano.",
+          "Roma è più bella quanto Milano.",
+          "Roma è meno bella quanto Milano."
+        ],
+        "answer": 0,
+        "explanation": "L'uguaglianza si esprime con 'tanto...quanto'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Roma è ______ (più/meno) caotica di Milano? (Risposta: più)",
+        "answer": "più",
+        "explanation": "Roma è più caotica di Milano. (罗马比米兰更混乱。)"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Milano è ______ (tanto...quanto) cara ______ Roma? (Risposta: tanto, quanto)",
+        "answer": "tanto, quanto",
+        "explanation": "Milano è tanto cara quanto Roma. (米兰和罗马一样贵。)"
+      }
+    ]
+  },
+  "title": "第1课：comparativi di maggioranza, minoranza, uguaglianza"
+}

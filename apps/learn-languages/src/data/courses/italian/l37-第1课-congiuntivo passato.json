@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Ieri Marco non è venuto alla festa. Credo che sia stato molto impegnato. Forse ha avuto un imprevisto. Non sono sicuro che abbia ricevuto il mio messaggio. Spero che non si sia dimenticato. È possibile che sia partito per lavoro. In ogni caso, penso che abbia fatto la scelta giusta.",
+    "translation": "昨天马可没有来派对。我认为他非常忙。也许他遇到了意外情况。我不确定他是否收到了我的信息。希望他没有忘记。可能他出差了。无论如何，我认为他做出了正确的选择。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "text": "Ciao Luca, hai visto Marco ieri?",
+        "translation": "你好卢卡，你昨天看到马可了吗？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "No, non l'ho visto. Credo che sia stato molto impegnato.",
+        "translation": "没有，我没看到他。我认为他非常忙。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Davvero? Spero che non si sia dimenticato della festa.",
+        "translation": "真的吗？我希望他没有忘记派对。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Non lo so. Forse ha avuto un problema. Non sono sicuro che abbia ricevuto il mio invito.",
+        "translation": "我不知道。也许他遇到了问题。我不确定他是否收到了我的邀请。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "È possibile che sia partito per lavoro. Lui viaggia spesso.",
+        "translation": "可能他出差了。他经常旅行。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Sì, è vero. In ogni caso, penso che abbia fatto la scelta giusta.",
+        "translation": "是的，没错。无论如何，我认为他做出了正确的选择。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "credere",
+        "pronunciation": "/ˈkreːdere/",
+        "translation": "相信，认为",
+        "partOfSpeech": "动词",
+        "example": "Credo che sia stato un incidente.",
+        "exampleTranslation": "我认为这是一场事故。"
+      },
+      {
+        "word": "sperare",
+        "pronunciation": "/speˈraːre/",
+        "translation": "希望",
+        "partOfSpeech": "动词",
+        "example": "Spero che tu abbia capito.",
+        "exampleTranslation": "我希望你明白了。"
+      },
+      {
+        "word": "essere sicuro",
+        "pronunciation": "/ˈɛssere siˈkuːro/",
+        "translation": "确定",
+        "partOfSpeech": "短语",
+        "example": "Non sono sicuro che lui abbia finito.",
+        "exampleTranslation": "我不确定他是否完成了。"
+      },
+      {
+        "word": "possibile",
+        "pronunciation": "/posˈsiːbile/",
+        "translation": "可能的",
+        "partOfSpeech": "形容词",
+        "example": "È possibile che abbiano perso il treno.",
+        "exampleTranslation": "可能他们错过了火车。"
+      },
+      {
+        "word": "imprevisto",
+        "pronunciation": "/impreˈvisto/",
+        "translation": "意外情况",
+        "partOfSpeech": "名词",
+        "example": "Ha avuto un imprevisto.",
+        "exampleTranslation": "他遇到了一个意外情况。"
+      },
+      {
+        "word": "dimenticare",
+        "pronunciation": "/dimentiˈkaːre/",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "Non si è dimenticato di chiamarmi.",
+        "exampleTranslation": "他没有忘记给我打电话。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发，离开",
+        "partOfSpeech": "动词",
+        "example": "È partito per Roma.",
+        "exampleTranslation": "他出发去罗马了。"
+      },
+      {
+        "word": "ricevere",
+        "pronunciation": "/riˈtʃeːvere/",
+        "translation": "收到",
+        "partOfSpeech": "动词",
+        "example": "Non ho ricevuto la tua email.",
+        "exampleTranslation": "我没有收到你的邮件。"
+      },
+      {
+        "word": "scelta",
+        "pronunciation": "/ˈʃelta/",
+        "translation": "选择",
+        "partOfSpeech": "名词",
+        "example": "Ha fatto una buona scelta.",
+        "exampleTranslation": "他做了一个好的选择。"
+      },
+      {
+        "word": "in ogni caso",
+        "pronunciation": "/in ˈoɲɲi ˈkaːzo/",
+        "translation": "无论如何",
+        "partOfSpeech": "短语",
+        "example": "In ogni caso, ti voglio bene.",
+        "exampleTranslation": "无论如何，我爱你。"
+      },
+      {
+        "word": "forse",
+        "pronunciation": "/ˈforse/",
+        "translation": "也许",
+        "partOfSpeech": "副词",
+        "example": "Forse ha dimenticato.",
+        "exampleTranslation": "也许他忘了。"
+      },
+      {
+        "word": "invece",
+        "pronunciation": "/inˈveːtʃe/",
+        "translation": "相反，却",
+        "partOfSpeech": "副词",
+        "example": "Io invece credo che abbia ragione.",
+        "exampleTranslation": "相反，我认为他是对的。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Congiuntivo Passato (虚拟式过去时)\n\n### 构成\n虚拟式过去时由 **congiuntivo presente** 的助动词 (avere 或 essere) + **participio passato** 构成。\n\n| 人称 | avere | essere |\n|------|-------|--------|\n| io | abbia | sia |\n| tu | abbia | sia |\n| lui/lei/Lei | abbia | sia |\n| noi | abbiamo | siamo |\n| voi | abbiate | siate |\n| loro | abbiano | siano |\n\n**Participio passato** 的构成与 passato prossimo 相同。\n\n**例句：**\n- Credo che **abbia mangiato**. (我认为他吃了。)\n- Spero che **sia arrivato**. (我希望他到了。)\n\n### 用法\n虚拟式过去时用于表达对过去事件的怀疑、不确定、希望、情感等。通常用在以下结构中：\n- 动词 + che + congiuntivo passato (credere, pensare, sperare, dubitare, essere sicuro, etc.)\n- 无人称表达：è possibile che, è probabile che, sembra che, etc.\n\n**对比：**\n- **Indicativo passato prossimo:** So che **ha mangiato**. (我知道他吃了。)\n- **Congiuntivo passato:** Credo che **abbia mangiato**. (我认为他吃了。)\n\n**注意：** 主句动词为现在时或将来时，从句用虚拟式现在时或过去时；主句动词为过去时，从句用虚拟式过去时或愈过去时。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Credo che Marco ______ (partire) ieri.",
+        "options": [
+          "è partito",
+          "sia partito",
+          "partisse",
+          "parta"
+        ],
+        "answer": 1,
+        "explanation": "Dopo 'credere che' si usa il congiuntivo. 'Partire' usa essere, quindi 'sia partito'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Spero che hai ricevuto la lettera.",
+          "Spero che abbia ricevuto la lettera.",
+          "Spero che ha ricevuto la lettera.",
+          "Spero che ricevuto la lettera."
+        ],
+        "answer": 1,
+        "explanation": "Dopo 'sperare che' si usa il congiuntivo. 'Abbia ricevuto' è il congiuntivo passato."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Non sono sicuro che loro ______ (finire) il lavoro in tempo.",
+        "answer": "abbiano finito",
+        "explanation": "Il verbo 'finire' usa avere, congiuntivo passato: abbiano finito."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: È possibile che Maria non ______ (venire) alla festa ieri.",
+        "answer": "sia venuta",
+        "explanation": "'Venire' usa essere, participio passato 'venuto' accordato con Maria (femminile): sia venuta."
+      }
+    ]
+  },
+  "title": "第1课：congiuntivo passato"
+}

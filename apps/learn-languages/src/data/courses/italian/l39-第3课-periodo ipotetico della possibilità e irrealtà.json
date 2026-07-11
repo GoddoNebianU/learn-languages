@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "Se avessi studiato di più, ora parlerei italiano fluentemente. Purtroppo, non ho avuto tempo. Se avessi più tempo libero, viaggerei in Italia ogni anno. Ma lavoro troppo. Se fossi ricco, comprerei una casa in Toscana. Invece, devo risparmiare. Se avessi saputo prima, avrei scelto un corso diverso. Ora, però, è troppo tardi. Se potessi tornare indietro, studierei tutte le sere. Ma i rimpianti non servono a nulla.",
+    "translation": "如果当初我学习更努力，现在就能流利地说意大利语了。不幸的是，我没有时间。如果我有更多空闲时间，我会每年去意大利旅行。但我工作太忙。如果我有钱，我会在托斯卡纳买一栋房子。相反，我必须省钱。如果我早知道，我会选择不同的课程。但现在太晚了。如果我能回到过去，我会每晚学习。但后悔没有用。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "text": "Se avessi studiato di più all'università, ora avrei un lavoro migliore.",
+        "translation": "如果我在大学时学习更努力，现在就会有一份更好的工作。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anch'io ho dei rimpianti. Se fossi partito per l'Italia dieci anni fa, ora sarei già cittadino italiano.",
+        "translation": "我也有遗憾。如果我十年前去了意大利，现在已经是意大利公民了。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Ma se avessi più coraggio, cambierei vita domani stesso.",
+        "translation": "但如果我更有勇气，我明天就会改变生活。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Cosa faresti se potessi ricominciare?",
+        "translation": "如果你能重新开始，你会做什么？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Se potessi, aprirei una piccola libreria in un paese della Toscana.",
+        "translation": "如果可能的话，我会在托斯卡纳的一个小镇开一家小书店。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Che bello! Se avessi più soldi, investirei nella tua idea.",
+        "translation": "真美！如果我有更多钱，我会投资你的想法。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Grazie! Se avessimo iniziato prima, forse ora sarebbe realtà.",
+        "translation": "谢谢！如果我们早点开始，也许现在已经成为现实了。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "rimpianto",
+        "pronunciation": "/rimˈpjanto/",
+        "translation": "遗憾，后悔",
+        "partOfSpeech": "名词",
+        "example": "Ho molti rimpianti per il passato.",
+        "exampleTranslation": "我对过去有很多遗憾。"
+      },
+      {
+        "word": "studiare",
+        "pronunciation": "/stuˈdjaːre/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Se studiassi di più, capiresti meglio.",
+        "exampleTranslation": "如果你学习更努力，你会理解得更好。"
+      },
+      {
+        "word": "fluentemente",
+        "pronunciation": "/fluenteˈmente/",
+        "translation": "流利地",
+        "partOfSpeech": "副词",
+        "example": "Parla italiano fluentemente.",
+        "exampleTranslation": "他流利地说意大利语。"
+      },
+      {
+        "word": "viaggiare",
+        "pronunciation": "/vjadˈdʒaːre/",
+        "translation": "旅行",
+        "partOfSpeech": "动词",
+        "example": "Se avessi tempo, viaggerei in tutto il mondo.",
+        "exampleTranslation": "如果我有时间，我会环游世界。"
+      },
+      {
+        "word": "risparmiare",
+        "pronunciation": "/risparˈmjaːre/",
+        "translation": "节省，储蓄",
+        "partOfSpeech": "动词",
+        "example": "Devo risparmiare per comprare una casa.",
+        "exampleTranslation": "我必须存钱买房子。"
+      },
+      {
+        "word": "coraggio",
+        "pronunciation": "/koˈraddʒo/",
+        "translation": "勇气",
+        "partOfSpeech": "名词",
+        "example": "Se avessi più coraggio, cambierei lavoro.",
+        "exampleTranslation": "如果我有更多勇气，我会换工作。"
+      },
+      {
+        "word": "ricominciare",
+        "pronunciation": "/rikominˈtʃaːre/",
+        "translation": "重新开始",
+        "partOfSpeech": "动词",
+        "example": "Se potessi, ricomincerei da capo.",
+        "exampleTranslation": "如果我能，我会从头开始。"
+      },
+      {
+        "word": "libreria",
+        "pronunciation": "/libreˈriːa/",
+        "translation": "书店",
+        "partOfSpeech": "名词",
+        "example": "Aprirei una libreria in centro.",
+        "exampleTranslation": "我会在市中心开一家书店。"
+      },
+      {
+        "word": "investire",
+        "pronunciation": "/inveˈstiːre/",
+        "translation": "投资",
+        "partOfSpeech": "动词",
+        "example": "Se avessi soldi, investirei in borsa.",
+        "exampleTranslation": "如果我有钱，我会投资股票。"
+      },
+      {
+        "word": "realtà",
+        "pronunciation": "/realˈta/",
+        "translation": "现实",
+        "partOfSpeech": "名词",
+        "example": "I sogni a volte diventano realtà.",
+        "exampleTranslation": "梦想有时会变成现实。"
+      },
+      {
+        "word": "tornare indietro",
+        "pronunciation": "/torˈnaːre inˈdjeːtro/",
+        "translation": "回去，回到过去",
+        "partOfSpeech": "动词短语",
+        "example": "Se potessi tornare indietro, farei scelte diverse.",
+        "exampleTranslation": "如果我能回到过去，我会做出不同的选择。"
+      },
+      {
+        "word": "cittadino",
+        "pronunciation": "/tʃittaˈdiːno/",
+        "translation": "公民",
+        "partOfSpeech": "名词",
+        "example": "È diventato cittadino italiano dopo dieci anni.",
+        "exampleTranslation": "十年后他成为了意大利公民。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Periodo ipotetico (条件句)\n\n### 第二类条件句 (Possibilità)\n表示可能实现或与现在事实相反的假设。\n- 结构：**Se + congiuntivo imperfetto, condizionale presente**\n- 例句：\n  - Se **avessi** tempo, **viaggerei** di più. (如果我有时间，我会更多旅行。)\n  - Se **fossi** ricco, **comprerei** una casa. (如果我有钱，我会买房子。)\n\n### 第三类条件句 (Irrealtà)\n表示与过去事实相反的假设，无法实现。\n- 结构：**Se + trapassato congiuntivo, condizionale passato**\n- 例句：\n  - Se **avessi studiato** di più, **avrei passato** l'esame. (如果我学习更努力，就通过考试了。)\n  - Se **fossi andato** in Italia, **avrei imparato** l'italiano. (如果我去了意大利，就学会意大利语了。)\n\n### 对比表格\n| 类型 | 从句 (se) | 主句 | 含义 |\n|------|-----------|------|------|\n| 第二类 | congiuntivo imperfetto | condizionale presente | 现在/将来的可能假设 |\n| 第三类 | trapassato congiuntivo | condizionale passato | 过去的不可能假设 |\n\n注意：trapassato congiuntivo 由 **congiuntivo imperfetto di essere/avere + participio passato** 构成。\n- 例：avessi parlato, fossi andato/a"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: Se ______ più tempo, viaggerei in Italia.",
+        "options": [
+          "avessi",
+          "ho",
+          "avevo",
+          "avrò"
+        ],
+        "answer": 0,
+        "explanation": "第二类条件句：se + congiuntivo imperfetto (avessi)。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Se avessi studiato, ______ l'esame.",
+        "options": [
+          "passerei",
+          "passavo",
+          "avrei passato",
+          "passerò"
+        ],
+        "answer": 2,
+        "explanation": "第三类条件句：主句用 condizionale passato (avrei passato)。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Se (io, essere) ______ più coraggioso, cambierei lavoro.",
+        "answer": "fossi",
+        "explanation": "第二类条件句：essere 的 congiuntivo imperfetto 为 fossi。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Se loro (arrivare) ______ in tempo, avrebbero visto lo spettacolo.",
+        "answer": "fossero arrivati",
+        "explanation": "第三类条件句：trapassato congiuntivo 用 fossero arrivati (essere + participio)。"
+      }
+    ]
+  },
+  "title": "第3课：periodo ipotetico della possibilità e irrealtà"
+}

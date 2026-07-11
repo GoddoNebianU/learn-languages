@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Ogni giorno in ufficio, Marco scrive email e legge documenti. Lui apre la finestra ogni mattina per prendere aria fresca. I colleghi discutono progetti importanti e decidono insieme le strategie. Dopo pranzo, Marco dorme un po' sul divano? No, lui non dorme mai! Invece, lui finisce il lavoro e poi parte per casa. Anche tu lavori in ufficio? Cosa fai di solito?",
+    "translation": "每天在办公室，Marco写邮件和阅读文件。他每天早上打开窗户呼吸新鲜空气。同事们讨论重要项目并共同决定策略。午饭后，Marco在沙发上睡一会儿吗？不，他从不睡觉！相反，他完成工作然后出发回家。你也在办公室工作吗？你通常做什么？"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Buongiorno, Anna. Cosa fai?",
+        "translation": "早上好，Anna。你在做什么？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Buongiorno, Marco. Scrivo una relazione per il capo. E tu?",
+        "translation": "早上好，Marco。我在给老板写一份报告。你呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io leggo i documenti del progetto. Poi devo finire la presentazione.",
+        "translation": "我在阅读项目文件。然后我必须完成演示文稿。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "A che ora parti oggi?",
+        "translation": "你今天几点出发？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Di solito parto alle sei, ma oggi finisco tardi. E tu?",
+        "translation": "我通常六点出发，但今天我会晚点结束。你呢？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Io dormo poco, ma lavoro molto!",
+        "translation": "我睡得少，但工作得多！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "scrivere",
+        "pronunciation": "/ˈskriːvere/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Marco scrive una lettera.",
+        "exampleTranslation": "Marco写一封信。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "阅读",
+        "partOfSpeech": "动词",
+        "example": "Io leggo il giornale ogni mattina.",
+        "exampleTranslation": "我每天早上读报纸。"
+      },
+      {
+        "word": "aprire",
+        "pronunciation": "/aˈprire/",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "Lui apre la porta.",
+        "exampleTranslation": "他打开门。"
+      },
+      {
+        "word": "dormire",
+        "pronunciation": "/dorˈmiːre/",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "I bambini dormono presto.",
+        "exampleTranslation": "孩子们早睡。"
+      },
+      {
+        "word": "finire",
+        "pronunciation": "/fiˈniːre/",
+        "translation": "完成",
+        "partOfSpeech": "动词",
+        "example": "Noi finiamo il lavoro alle cinque.",
+        "exampleTranslation": "我们五点完成工作。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "Tu parti domani?",
+        "exampleTranslation": "你明天出发吗？"
+      },
+      {
+        "word": "discutere",
+        "pronunciation": "/diˈskutere/",
+        "translation": "讨论",
+        "partOfSpeech": "动词",
+        "example": "I colleghi discutono il progetto.",
+        "exampleTranslation": "同事们讨论项目。"
+      },
+      {
+        "word": "decidere",
+        "pronunciation": "/deˈtʃiːdere/",
+        "translation": "决定",
+        "partOfSpeech": "动词",
+        "example": "Loro decidono insieme.",
+        "exampleTranslation": "他们一起决定。"
+      },
+      {
+        "word": "prendere",
+        "pronunciation": "/ˈprɛndere/",
+        "translation": "拿，取",
+        "partOfSpeech": "动词",
+        "example": "Prendo un caffè.",
+        "exampleTranslation": "我喝杯咖啡。"
+      },
+      {
+        "word": "ufficio",
+        "pronunciation": "/ufˈfiːtʃo/",
+        "translation": "办公室",
+        "partOfSpeech": "名词",
+        "example": "Lavoro in un ufficio grande.",
+        "exampleTranslation": "我在一个大办公室工作。"
+      },
+      {
+        "word": "relazione",
+        "pronunciation": "/relaˈtsjoːne/",
+        "translation": "报告",
+        "partOfSpeech": "名词",
+        "example": "Anna scrive una relazione.",
+        "exampleTranslation": "Anna写一份报告。"
+      },
+      {
+        "word": "progetto",
+        "pronunciation": "/proˈdʒɛtto/",
+        "translation": "项目",
+        "partOfSpeech": "名词",
+        "example": "Il progetto è importante.",
+        "exampleTranslation": "这个项目很重要。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Presente indicativo dei verbi in -ere e -ire\n\n### 1. 动词变位规则\n\n规则动词的现在时变位通过去掉动词不定式词尾（-ere, -ire），加上人称词尾构成。\n\n#### -ere 动词变位（以 *leggere* 为例）\n\n| 人称 | 词尾 | 变位 | 翻译 |\n|------|------|------|------|\n| io   | -o   | leggo | 我读 |\n| tu   | -i   | leggi | 你读 |\n| lui/lei/Lei | -e | legge | 他/她/您读 |\n| noi  | -iamo | leggiamo | 我们读 |\n| voi  | -ete | leggete | 你们读 |\n| loro | -ono | leggono | 他们读 |\n\n#### -ire 动词变位（以 *dormire* 为例）\n\n| 人称 | 词尾 | 变位 | 翻译 |\n|------|------|------|------|\n| io   | -o   | dormo | 我睡 |\n| tu   | -i   | dormi | 你睡 |\n| lui/lei/Lei | -e | dorme | 他/她/您睡 |\n| noi  | -iamo | dormiamo | 我们睡 |\n| voi  | -ite | dormite | 你们睡 |\n| loro | -ono | dormono | 他们睡 |\n\n注意：部分 -ire 动词（如 *finire*）在单数人称和第三人称复数中插入 -isc-：\n\n| 人称 | 变位 | 翻译 |\n|------|------|------|\n| io   | finisco | 我完成 |\n| tu   | finisci | 你完成 |\n| lui/lei/Lei | finisce | 他/她/您完成 |\n| noi  | finiamo | 我们完成 |\n| voi  | finite | 你们完成 |\n| loro | finiscono | 他们完成 |\n\n### 2. 用法\n\n- 表示现在发生的动作或状态：\n  - *Marco legge un libro.* (Marco正在读一本书。)\n- 表示习惯性动作：\n  - *Ogni giorno dormo otto ore.* (我每天睡八小时。)\n- 表示普遍真理：\n  - *Il sole sorge a est.* (太阳从东方升起。)\n\n### 3. 例句\n\n- *Io scrivo una lettera.* (我写一封信。)\n- *Tu apri la finestra.* (你打开窗户。)\n- *Lui parte domani.* (他明天出发。)\n- *Noi discutiamo il problema.* (我们讨论问题。)\n- *Voi finite il lavoro.* (你们完成工作。)\n- *Loro decidono insieme.* (他们一起决定。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Marco _____ (leggere) un libro.",
+        "options": [
+          "leggo",
+          "leggi",
+          "legge",
+          "leggiamo"
+        ],
+        "answer": 2,
+        "explanation": "Marco è terza persona singolare, quindi 'legge'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Noi _____ (finire) il progetto oggi.",
+        "options": [
+          "finisco",
+          "finisci",
+          "finisce",
+          "finiamo"
+        ],
+        "answer": 3,
+        "explanation": "Noi è prima persona plurale, quindi 'finiamo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Tu _____ (dormire) molto?",
+        "answer": "dormi",
+        "explanation": "Tu è seconda persona singolare, quindi 'dormi'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Loro _____ (aprire) la porta.",
+        "answer": "aprono",
+        "explanation": "Loro è terza persona plurale, quindi 'aprono'."
+      }
+    ]
+  },
+  "title": "第2课：-ere e -ire动词现在时"
+}

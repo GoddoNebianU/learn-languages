@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Oggi al ristorante ho ordinato una pizza. Il cameriere l'ha portata subito. L'ho mangiata con molto piacere. Alla fine, ho chiamato il cameriere e l'ho pagato. Lui mi ha ringraziato. Ho lasciato anche una mancia. La mancia l'ho data al cameriere. Lui l'ha presa con un sorriso.",
+    "translation": "今天在餐厅我点了一份披萨。服务员立刻把它端了上来。我津津有味地吃了它。最后，我叫了服务员并付了钱。他感谢了我。我还留了小费。小费我给了服务员。他微笑着收下了它。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Buonasera, vorrei ordinare una pizza margherita.",
+        "translation": "晚上好，我想点一份玛格丽特披萨。"
+      },
+      {
+        "speaker": "Cameriere",
+        "text": "Certo, la preparo subito. E da bere?",
+        "translation": "当然，我马上准备。喝的呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Una bottiglia d'acqua, per favore. La prendo frizzante.",
+        "translation": "一瓶水，谢谢。我要气泡的。"
+      },
+      {
+        "speaker": "Cameriere",
+        "text": "Va bene. Ecco la pizza. La mangia qui o da asporto?",
+        "translation": "好的。这是披萨。您在这里吃还是带走？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "La mangio qui. Grazie.",
+        "translation": "我在这里吃。谢谢。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Il conto, per favore. Lo pago con carta.",
+        "translation": "请结账。我用卡支付。"
+      },
+      {
+        "speaker": "Cameriere",
+        "text": "Ecco il conto. Sono 15 euro. Mi dà la carta?",
+        "translation": "这是账单。15欧元。您把卡给我吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ecco la carta. La prenda pure.",
+        "translation": "给你卡。请拿去吧。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ordinare",
+        "pronunciation": "/ordiˈnare/",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "Oggi ho ordinato una pizza.",
+        "exampleTranslation": "今天我点了一份披萨。"
+      },
+      {
+        "word": "portare",
+        "pronunciation": "/porˈtare/",
+        "translation": "带来，端来",
+        "partOfSpeech": "动词",
+        "example": "Il cameriere ha portato l'acqua.",
+        "exampleTranslation": "服务员端来了水。"
+      },
+      {
+        "word": "mangiare",
+        "pronunciation": "/manˈdʒare/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "Ho mangiato la pizza.",
+        "exampleTranslation": "我吃了披萨。"
+      },
+      {
+        "word": "pagare",
+        "pronunciation": "/paˈɡare/",
+        "translation": "支付",
+        "partOfSpeech": "动词",
+        "example": "Ho pagato il conto.",
+        "exampleTranslation": "我付了账单。"
+      },
+      {
+        "word": "chiamare",
+        "pronunciation": "/kjaˈmare/",
+        "translation": "叫，打电话",
+        "partOfSpeech": "动词",
+        "example": "Ho chiamato il cameriere.",
+        "exampleTranslation": "我叫了服务员。"
+      },
+      {
+        "word": "lasciare",
+        "pronunciation": "/laʃˈʃare/",
+        "translation": "留下，离开",
+        "partOfSpeech": "动词",
+        "example": "Ho lasciato una mancia.",
+        "exampleTranslation": "我留了小费。"
+      },
+      {
+        "word": "prendere",
+        "pronunciation": "/ˈprɛndere/",
+        "translation": "拿，取",
+        "partOfSpeech": "动词",
+        "example": "Prendo l'acqua frizzante.",
+        "exampleTranslation": "我要气泡水。"
+      },
+      {
+        "word": "dare",
+        "pronunciation": "/ˈdare/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "Le do la carta.",
+        "exampleTranslation": "我把卡给您。"
+      },
+      {
+        "word": "conto",
+        "pronunciation": "/ˈkonto/",
+        "translation": "账单",
+        "partOfSpeech": "名词",
+        "example": "Il conto, per favore.",
+        "exampleTranslation": "请结账。"
+      },
+      {
+        "word": "mancia",
+        "pronunciation": "/ˈmantʃa/",
+        "translation": "小费",
+        "partOfSpeech": "名词",
+        "example": "Ho lasciato una mancia generosa.",
+        "exampleTranslation": "我留了慷慨的小费。"
+      },
+      {
+        "word": "carta",
+        "pronunciation": "/ˈkarta/",
+        "translation": "卡，纸",
+        "partOfSpeech": "名词",
+        "example": "Pago con carta di credito.",
+        "exampleTranslation": "我用信用卡支付。"
+      },
+      {
+        "word": "frizzante",
+        "pronunciation": "/fritˈtsante/",
+        "translation": "气泡的",
+        "partOfSpeech": "形容词",
+        "example": "Acqua frizzante o naturale?",
+        "exampleTranslation": "气泡水还是普通水？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 直接宾语代词（Pronomi diretti）\n\n直接宾语代词用来代替直接宾语（动词直接作用的对象），以避免重复。它们有重读形式（tonici）和非重读形式（atoni）。\n\n### 非重读形式（Atoni）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (我) | ci (我们) |\n| 第二人称 | ti (你) | vi (你们) |\n| 第三人称 | lo (他/它，阳性单数), la (她/它，阴性单数) | li (他们/它们，阳性复数), le (她们/它们，阴性复数) |\n\n**用法**：\n- 通常放在动词前面。\n- 在复合时态（如passato prossimo）中，过去分词必须与代词性数一致。\n\n**例句**：\n- **Vedo il libro.** → **Lo vedo.** （我看见它。）\n- **Ho comprato la pizza.** → **L'ho comprata.** （我买了它。）\n- **Chiamo i camerieri.** → **Li chiamo.** （我叫他们。）\n\n### 重读形式（Tonici）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | me (我) | noi (我们) |\n| 第二人称 | te (你) | voi (你们) |\n| 第三人称 | lui/lei (他/她), sé (自己) | loro (他们/她们), sé (自己) |\n\n**用法**：\n- 用于强调、介词之后或单独使用。\n- 例如：**Parlo di te.** （我谈论你。）**A me piace.** （我喜欢。）\n\n### 与不定式动词连用\n\n当直接宾语代词与不定式动词连用时，可以放在动词前面（作为单独的词）或附着在动词末尾（去掉不定式词尾 -e）。\n\n**例句**：\n- **Voglio comprare la mela.** → **La voglio comprare.** 或 **Voglio comprarla.** （我想买它。）\n- **Devi chiamare Maria.** → **La devi chiamare.** 或 **Devi chiamarla.** （你必须叫她。）\n\n### 与近过去时（passato prossimo）连用\n\n在近过去时中，直接宾语代词放在助动词（avere/essere）前面，过去分词必须与代词的性数一致。\n\n**例句**：\n- **Ho visto Maria.** → **L'ho vista.** （我看见了她。）\n- **Hai comprato i libri?** → **Li hai comprati?** （你买了它们吗？）\n- **Abbiamo chiamato le ragazze.** → **Le abbiamo chiamate.** （我们叫了她们。）\n\n注意：如果使用essere作助动词，过去分词与主语一致，但代词仍影响分词？实际上，当使用直接宾语代词时，助动词总是avere，即使动词通常用essere（如andare），但直接宾语代词只与及物动词连用，所以助动词为avere。\n\n### 总结表格\n\n| 代词 | 非重读 | 重读 |\n|------|--------|------|\n| 我 | mi | me |\n| 你 | ti | te |\n| 他/它(阳) | lo | lui |\n| 她/它(阴) | la | lei |\n| 我们 | ci | noi |\n| 你们 | vi | voi |\n| 他们(阳) | li | loro |\n| 她们(阴) | le | loro |\n| 自己 | si | sé |\n\n**练习**：将下列句子中的直接宾语替换为代词。\n1. Vedo il gatto. → ______ vedo.\n2. Ho comprato le mele. → ______ ho comprate.\n3. Vuoi chiamare Marco? → ______ vuoi chiamare? / Vuoi chiamar______?\n\n答案：1. Lo 2. Le 3. Lo / lo"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli il pronome diretto corretto: 'Ho visto Maria.' → '______ ho vista.'",
+        "options": [
+          "Lo",
+          "La",
+          "Li",
+          "Le"
+        ],
+        "answer": 1,
+        "explanation": "Maria è femminile singolare, quindi si usa 'la'. Inoltre, il participio 'vista' concorda con 'la'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Devo lo comprare.",
+          "Lo devo comprare.",
+          "Devo comprare lo.",
+          "Devo comprarlo."
+        ],
+        "answer": 3,
+        "explanation": "Con l'infinito, il pronome può essere attaccato alla fine (comprarlo) o messo prima del verbo modale (lo devo comprare). L'opzione 'Devo comprarlo' è corretta. Anche 'Lo devo comprare' sarebbe corretto, ma non è tra le opzioni."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il pronome diretto: 'I ragazzi? ______ ho visti ieri.'",
+        "answer": "Li",
+        "explanation": "'I ragazzi' è maschile plurale, quindi si usa 'li'. Il participio 'visti' concorda."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Trasforma: 'Voglio chiamare te.' → '______ voglio chiamare.'",
+        "answer": "Ti",
+        "explanation": "'Te' è la forma tonica di 'ti'. Nella frase con verbo modale, si usa la forma atona 'ti' prima del verbo."
+      }
+    ]
+  },
+  "title": "第2课：pronomi diretti (mi, ti, lo, la, ci, vi, li, le)"
+}

@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Oggi al supermercato compro molta frutta. Prendo poche mele perché costano troppo. Quanta verdura vuoi? Io voglio poca insalata e molti pomodori. Il pane è poco, ma ne compro abbastanza. Quanto latte prendiamo? Un litro è troppo per me. Alla fine, spendo poco e sono contento.",
+    "translation": "今天我在超市买了很多水果。我买了很少的苹果，因为它们太贵了。你想要多少蔬菜？我想要少量的生菜和很多西红柿。面包很少，但我买了足够的。我们买多少牛奶？一升对我来说太多了。最后，我花得很少，我很高兴。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mario",
+        "text": "Buongiorno, signora. Quanta frutta vuole?",
+        "translation": "早上好，女士。您要多少水果？"
+      },
+      {
+        "speaker": "Signora",
+        "text": "Buongiorno. Vorrei poca frutta, solo due mele e tre banane.",
+        "translation": "早上好。我想要少量水果，只要两个苹果和三根香蕉。"
+      },
+      {
+        "speaker": "Mario",
+        "text": "Ecco. Quanto pane prende?",
+        "translation": "给您。您要多少面包？"
+      },
+      {
+        "speaker": "Signora",
+        "text": "Prendo molto pane perché ho ospiti. Un chilo, per favore.",
+        "translation": "我要很多面包，因为我有客人。一公斤，谢谢。"
+      },
+      {
+        "speaker": "Mario",
+        "text": "Va bene. E quanta verdura? Abbiamo poca insalata oggi.",
+        "translation": "好的。那蔬菜呢？我们今天生菜很少。"
+      },
+      {
+        "speaker": "Signora",
+        "text": "Allora prendo molti pomodori e poco formaggio. Basta così.",
+        "translation": "那么我要很多西红柿和少量奶酪。够了。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "molto",
+        "pronunciation": "/ˈmol.to/",
+        "translation": "很多",
+        "partOfSpeech": "形容词/副词",
+        "example": "Ho molta fame.",
+        "exampleTranslation": "我很饿。"
+      },
+      {
+        "word": "poco",
+        "pronunciation": "/ˈpɔ.ko/",
+        "translation": "很少",
+        "partOfSpeech": "形容词/副词",
+        "example": "C'è poco zucchero.",
+        "exampleTranslation": "糖很少。"
+      },
+      {
+        "word": "troppo",
+        "pronunciation": "/ˈtrɔp.po/",
+        "translation": "太多",
+        "partOfSpeech": "形容词/副词",
+        "example": "Questo caffè è troppo caldo.",
+        "exampleTranslation": "这杯咖啡太烫了。"
+      },
+      {
+        "word": "quanto",
+        "pronunciation": "/ˈkwan.to/",
+        "translation": "多少（阳性单数）",
+        "partOfSpeech": "疑问形容词",
+        "example": "Quanto pane vuoi?",
+        "exampleTranslation": "你要多少面包？"
+      },
+      {
+        "word": "quanta",
+        "pronunciation": "/ˈkwan.ta/",
+        "translation": "多少（阴性单数）",
+        "partOfSpeech": "疑问形容词",
+        "example": "Quanta acqua bevi?",
+        "exampleTranslation": "你喝多少水？"
+      },
+      {
+        "word": "supermercato",
+        "pronunciation": "/su.per.merˈka.to/",
+        "translation": "超市",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Vado al supermercato.",
+        "exampleTranslation": "我去超市。"
+      },
+      {
+        "word": "frutta",
+        "pronunciation": "/ˈfrut.ta/",
+        "translation": "水果",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La frutta è fresca.",
+        "exampleTranslation": "水果很新鲜。"
+      },
+      {
+        "word": "verdura",
+        "pronunciation": "/verˈdu.ra/",
+        "translation": "蔬菜",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Mangia molta verdura.",
+        "exampleTranslation": "他吃很多蔬菜。"
+      },
+      {
+        "word": "pane",
+        "pronunciation": "/ˈpa.ne/",
+        "translation": "面包",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il pane è buono.",
+        "exampleTranslation": "面包很好吃。"
+      },
+      {
+        "word": "latte",
+        "pronunciation": "/ˈlat.te/",
+        "translation": "牛奶",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Bevo poco latte.",
+        "exampleTranslation": "我喝少量牛奶。"
+      },
+      {
+        "word": "formaggio",
+        "pronunciation": "/forˈmad.dʒo/",
+        "translation": "奶酪",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Quanto formaggio prendi?",
+        "exampleTranslation": "你拿多少奶酪？"
+      },
+      {
+        "word": "chilo",
+        "pronunciation": "/ˈki.lo/",
+        "translation": "公斤",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Un chilo di mele.",
+        "exampleTranslation": "一公斤苹果。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 数量表达 (Espressioni di quantità)\n\n### 1. 不定量形容词：molto, poco, troppo\n这些词表示数量，有性数变化，修饰名词时需与名词的性和数一致。\n\n| 形式 | 阳性单数 | 阴性单数 | 阳性复数 | 阴性复数 |\n|------|----------|----------|----------|----------|\n| 很多 | molto    | molta    | molti    | molte    |\n| 很少 | poco     | poca     | pochi    | poche    |\n| 太多 | troppo   | troppa   | troppi   | troppe   |\n\n**例句：**\n- Ho **molti** amici. (我有许多朋友。)\n- C'è **poca** acqua. (水很少。)\n- Ci sono **troppi** libri. (书太多了。)\n\n### 2. 疑问形容词：quanto/quanta\n用于询问数量，也有性数变化：quanto (阳性单数), quanta (阴性单数), quanti (阳性复数), quante (阴性复数)。\n\n**例句：**\n- **Quanto** pane vuoi? (你要多少面包？)\n- **Quanta** frutta compri? (你买多少水果？)\n- **Quanti** amici hai? (你有多少朋友？)\n- **Quante** mele prendi? (你拿多少个苹果？)\n\n### 3. 注意\n- 这些词也可以作副词，修饰动词或形容词，此时没有性数变化。\n  - 例如：Lavoro **molto**. (我工作很多。) / È **troppo** caro. (太贵了。)\n- 在超市场景中，常用疑问词询问数量，并用不定量词回答。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: 'Oggi al supermercato compro _____ frutta.'",
+        "options": [
+          "molto",
+          "molta",
+          "molti",
+          "molte"
+        ],
+        "answer": 1,
+        "explanation": "'frutta' 是阴性单数名词，所以用 'molta'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: '_____ mele vuoi?'",
+        "options": [
+          "Quanto",
+          "Quanta",
+          "Quanti",
+          "Quante"
+        ],
+        "answer": 3,
+        "explanation": "'mele' 是阴性复数名词，所以用 'Quante'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la parola giusta: 'C'è _____ zucchero. (poco/poca)'",
+        "answer": "poco",
+        "explanation": "'zucchero' 是阳性单数名词，所以用 'poco'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Prendo _____ pomodori. (troppo/troppi)'",
+        "answer": "troppi",
+        "explanation": "'pomodori' 是阳性复数名词，所以用 'troppi'。"
+      }
+    ]
+  },
+  "title": "第3课：数据与数量表达"
+}

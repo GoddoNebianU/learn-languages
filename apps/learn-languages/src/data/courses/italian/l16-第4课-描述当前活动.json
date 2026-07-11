@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "Al bar, Marco sta ordinando un caffè. La barista, Lucia, sta preparando il caffè con attenzione. Marco sta aspettando il suo caffè mentre parla con un amico. L'amico sta bevendo un tè e sta leggendo il giornale. Dopo un minuto, Lucia sta servendo il caffè a Marco. Lui sta pagando con una banconota da 5 euro. Ora stanno tutti chiacchierando allegramente.",
+    "translation": "在酒吧，马可正在点一杯咖啡。女服务员露西亚正在认真地准备咖啡。马可正在等他的咖啡，同时和一个朋友聊天。朋友正在喝茶，正在看报纸。一分钟后，露西亚正在给马可端上咖啡。他正在用一张5欧元的纸币付款。现在他们都在愉快地聊天。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Buongiorno, vorrei un caffè, per favore.",
+        "translation": "早上好，我想要一杯咖啡，谢谢。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Certo, lo sto preparando subito. E Lei, signore?",
+        "translation": "当然，我马上准备。您呢，先生？"
+      },
+      {
+        "speaker": "Amico",
+        "text": "Io sto bevendo un tè, grazie. Sto leggendo il giornale.",
+        "translation": "我正在喝茶，谢谢。我正在看报纸。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Ecco il caffè. Lo sta pagando con una banconota?",
+        "translation": "咖啡来了。您用纸币付款吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, con questa da 5 euro. Sto cercando il resto.",
+        "translation": "是的，用这张5欧元的。我正在找零钱。"
+      },
+      {
+        "speaker": "Lucia",
+        "text": "Va bene. Il conto è di 1,20 euro. Sto dando il resto.",
+        "translation": "好的。账单是1.20欧元。我正在找零。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Grazie. Ora stiamo chiacchierando un po'.",
+        "translation": "谢谢。现在我们聊一会儿。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ordinare",
+        "pronunciation": "/ordiˈnare/",
+        "translation": "点（餐）",
+        "partOfSpeech": "动词",
+        "example": "Sto ordinando un caffè.",
+        "exampleTranslation": "我正在点一杯咖啡。"
+      },
+      {
+        "word": "caffè",
+        "pronunciation": "/kafˈfɛ/",
+        "translation": "咖啡",
+        "partOfSpeech": "名词",
+        "example": "Il caffè è caldo.",
+        "exampleTranslation": "咖啡是热的。"
+      },
+      {
+        "word": "barista",
+        "pronunciation": "/baˈrista/",
+        "translation": "酒吧服务员",
+        "partOfSpeech": "名词",
+        "example": "La barista sta preparando il caffè.",
+        "exampleTranslation": "女服务员正在准备咖啡。"
+      },
+      {
+        "word": "preparare",
+        "pronunciation": "/prepaˈrare/",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "Sto preparando la colazione.",
+        "exampleTranslation": "我正在准备早餐。"
+      },
+      {
+        "word": "aspettare",
+        "pronunciation": "/aspetˈtare/",
+        "translation": "等待",
+        "partOfSpeech": "动词",
+        "example": "Sto aspettando il mio amico.",
+        "exampleTranslation": "我正在等我的朋友。"
+      },
+      {
+        "word": "tè",
+        "pronunciation": "/tɛ/",
+        "translation": "茶",
+        "partOfSpeech": "名词",
+        "example": "Lui sta bevendo un tè.",
+        "exampleTranslation": "他正在喝茶。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "阅读",
+        "partOfSpeech": "动词",
+        "example": "Sto leggendo il giornale.",
+        "exampleTranslation": "我正在看报纸。"
+      },
+      {
+        "word": "giornale",
+        "pronunciation": "/dʒorˈnale/",
+        "translation": "报纸",
+        "partOfSpeech": "名词",
+        "example": "Il giornale è sul tavolo.",
+        "exampleTranslation": "报纸在桌子上。"
+      },
+      {
+        "word": "servire",
+        "pronunciation": "/serˈvire/",
+        "translation": "服务，端上",
+        "partOfSpeech": "动词",
+        "example": "Sta servendo il caffè.",
+        "exampleTranslation": "他正在端上咖啡。"
+      },
+      {
+        "word": "pagare",
+        "pronunciation": "/paˈɡare/",
+        "translation": "付款",
+        "partOfSpeech": "动词",
+        "example": "Sto pagando con la carta.",
+        "exampleTranslation": "我正在用卡付款。"
+      },
+      {
+        "word": "banconota",
+        "pronunciation": "/baŋkoˈnɔta/",
+        "translation": "纸币",
+        "partOfSpeech": "名词",
+        "example": "Ho una banconota da 10 euro.",
+        "exampleTranslation": "我有一张10欧元的纸币。"
+      },
+      {
+        "word": "chiacchierare",
+        "pronunciation": "/kjakkjeˈrare/",
+        "translation": "聊天",
+        "partOfSpeech": "动词",
+        "example": "Stanno chiacchierando al bar.",
+        "exampleTranslation": "他们正在酒吧聊天。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：前置词与现在进行时\n\n### 1. 前置词 (Preposizioni)\n前置词用于连接名词、代词或动词，表示位置、时间、方式等。常见简单前置词：\n\n| 前置词 | 用法 | 例句 | 翻译 |\n|--------|------|------|------|\n| di | 所属、材料、主题 | Il libro **di** Marco. | 马可的书。 |\n| a | 方向、时间、地点 | Vado **a** Roma. | 我去罗马。 |\n| da | 来源、起始、原因 | Vengo **da** Milano. | 我从米兰来。 |\n| in | 地点、时间、方式 | Sono **in** Italia. | 我在意大利。 |\n| con | 伴随、工具 | Parlo **con** Lucia. | 我和露西亚说话。 |\n| su | 在…上面 | Il libro è **su** il tavolo. | 书在桌子上。 |\n| per | 为了、通过 | Questo è **per** te. | 这是给你的。 |\n| tra/fra | 在…之间 | **Tra** un minuto arrivo. | 一分钟后我到。 |\n\n前置词与定冠词结合形成缩合前置词 (preposizioni articolate)，如：**del, al, dal, nel, col, sul, per il, tra il** 等。\n\n### 2. 现在进行时 (Stare + Gerundio)\n构成：**stare** (变位) + **gerundio** (副动词)\n\n**stare** 的现在时变位：\n| 人称 | 变位 |\n|------|------|\n| io | sto |\n| tu | stai |\n| lui/lei | sta |\n| noi | stiamo |\n| voi | state |\n| loro | stanno |\n\n**gerundio** 构成：\n- -are 动词：去掉 -are 加 -ando (es. parlare → parlando)\n- -ere 动词：去掉 -ere 加 -endo (es. leggere → leggendo)\n- -ire 动词：去掉 -ire 加 -endo (es. servire → servendo)\n\n例句：\n- **Sto preparando** il caffè. (我正在准备咖啡。)\n- **Stai leggendo** il giornale? (你正在看报纸吗？)\n- **Sta pagando** con una banconota. (他正在用纸币付款。)\n- **Stiamo chiacchierando** al bar. (我们正在酒吧聊天。)\n\n注意：现在进行时强调正在进行的动作，常用于描述当前活动。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Marco _____ un caffè al bar.",
+        "options": [
+          "sta ordinando",
+          "ordina",
+          "sta ordinare",
+          "ordinando"
+        ],
+        "answer": 0,
+        "explanation": "现在进行时：stare + gerundio。'sta ordinando' 是正确的形式。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale preposizione è corretta? Vado _____ Roma.",
+        "options": [
+          "di",
+          "a",
+          "da",
+          "in"
+        ],
+        "answer": 1,
+        "explanation": "表示方向用 'a'。'Vado a Roma' 意为'我去罗马'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Noi _____ (stare + leggere) il giornale al bar.",
+        "answer": "stiamo leggendo",
+        "explanation": "Noi 的 stare 变位是 stiamo，leggere 的 gerundio 是 leggendo。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Il libro è _____ (su + il) tavolo.",
+        "answer": "sul",
+        "explanation": "su + il = sul，意为'在桌子上'。"
+      }
+    ]
+  },
+  "title": "第4课：描述当前活动"
+}

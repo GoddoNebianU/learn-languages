@@ -1,0 +1,275 @@
+{
+  "id": "italian",
+  "course": {
+    "title": "意大利语入门到进阶 (Italian from Beginner to Intermediate)",
+    "description": "覆盖从零基础到中级水平的意大利语课程，系统学习语法与交际用语。",
+    "language": "Italian",
+    "learnerLanguage": "Chinese"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：发音与基础问候",
+      "lessons": [
+        {
+          "id": "l01",
+          "file": "l01-第1课-字母与发音.json"
+        },
+        {
+          "id": "l02",
+          "file": "l02-第2课-名词的性与数.json"
+        },
+        {
+          "id": "l03",
+          "file": "l03-第3课-动词essere e avere.json"
+        },
+        {
+          "id": "l04",
+          "file": "l04-第4课-自我介绍与问候.json"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：动词现在时与日常活动",
+      "lessons": [
+        {
+          "id": "l05",
+          "file": "l05-第1课--are动词现在时.json"
+        },
+        {
+          "id": "l06",
+          "file": "l06-第2课--ere e -ire动词现在时.json"
+        },
+        {
+          "id": "l07",
+          "file": "l07-第3课-动词piacere e preferire.json"
+        },
+        {
+          "id": "l08",
+          "file": "l08-第4课-描述日常生活.json"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：数字、时间与日期",
+      "lessons": [
+        {
+          "id": "l09",
+          "file": "l09-第1课-数字与不定冠词.json"
+        },
+        {
+          "id": "l10",
+          "file": "l10-第2课-钟点与日期.json"
+        },
+        {
+          "id": "l11",
+          "file": "l11-第3课-数据与数量表达.json"
+        },
+        {
+          "id": "l12",
+          "file": "l12-第4课-在车站与旅行.json"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：前置词与现在进行时",
+      "lessons": [
+        {
+          "id": "l13",
+          "file": "l13-第1课-前置词 di- a- da- in- con.json"
+        },
+        {
+          "id": "l14",
+          "file": "l14-第2课-前置词 su- per- tra-fra.json"
+        },
+        {
+          "id": "l15",
+          "file": "l15-第3课-现在进行时 (stare + gerundio).json"
+        },
+        {
+          "id": "l16",
+          "file": "l16-第4课-描述当前活动.json"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：过去时 (passato prossimo)",
+      "lessons": [
+        {
+          "id": "l17",
+          "file": "l17-第1课-passato prossimo 构成与规则分词.json"
+        },
+        {
+          "id": "l18",
+          "file": "l18-第2课-passato prossimo con essere.json"
+        },
+        {
+          "id": "l19",
+          "file": "l19-第3课-avverbi di tempo con passato prossimo.json"
+        },
+        {
+          "id": "l20",
+          "file": "l20-第4课-回忆过去经历.json"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：未完成过去时与对比",
+      "lessons": [
+        {
+          "id": "l21",
+          "file": "l21-第1课-imperfetto 构成与用法.json"
+        },
+        {
+          "id": "l22",
+          "file": "l22-第2课-imperfetto vs passato prossimo.json"
+        },
+        {
+          "id": "l23",
+          "file": "l23-第3课-narrazione al passato.json"
+        },
+        {
+          "id": "l24",
+          "file": "l24-第4课-raccontare una storia.json"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：将来时",
+      "lessons": [
+        {
+          "id": "l25",
+          "file": "l25-第1课-futuro semplice 规则动词.json"
+        },
+        {
+          "id": "l26",
+          "file": "l26-第2课-futuro semplice 不规则动词.json"
+        },
+        {
+          "id": "l27",
+          "file": "l27-第3课-futuro anteriore.json"
+        },
+        {
+          "id": "l28",
+          "file": "l28-第4课-parlare del futuro.json"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：条件式",
+      "lessons": [
+        {
+          "id": "l29",
+          "file": "l29-第1课-condizionale presente 规则.json"
+        },
+        {
+          "id": "l30",
+          "file": "l30-第2课-condizionale presente irregolare.json"
+        },
+        {
+          "id": "l31",
+          "file": "l31-第3课-condizionale passato.json"
+        },
+        {
+          "id": "l32",
+          "file": "l32-第4课-esprimere cortesia e ipotesi.json"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：虚拟式现在时",
+      "lessons": [
+        {
+          "id": "l33",
+          "file": "l33-第1课-congiuntivo presente 规则动词.json"
+        },
+        {
+          "id": "l34",
+          "file": "l34-第2课-congiuntivo presente irregolare.json"
+        },
+        {
+          "id": "l35",
+          "file": "l35-第3课-uso del congiuntivo in frasi subordinate.json"
+        },
+        {
+          "id": "l36",
+          "file": "l36-第4课-discutere opinioni.json"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：虚拟式过去时与条件复合句",
+      "lessons": [
+        {
+          "id": "l37",
+          "file": "l37-第1课-congiuntivo passato.json"
+        },
+        {
+          "id": "l38",
+          "file": "l38-第2课-congiuntivo imperfetto.json"
+        },
+        {
+          "id": "l39",
+          "file": "l39-第3课-periodo ipotetico della possibilità e irrealtà.json"
+        },
+        {
+          "id": "l40",
+          "file": "l40-第4课-fare ipotesi.json"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：被动语态与代词",
+      "lessons": [
+        {
+          "id": "l41",
+          "file": "l41-第1课-voce passiva (presente e passato prossimo).json"
+        },
+        {
+          "id": "l42",
+          "file": "l42-第2课-pronomi diretti (mi- ti- lo- la- ci- vi- li- le).json"
+        },
+        {
+          "id": "l43",
+          "file": "l43-第3课-pronomi indiretti e combinati.json"
+        },
+        {
+          "id": "l44",
+          "file": "l44-第4课-comunicare con efficacia.json"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：比较级、最高级与关系代词",
+      "lessons": [
+        {
+          "id": "l45",
+          "file": "l45-第1课-comparativi di maggioranza- minoranza- uguaglianza.json"
+        },
+        {
+          "id": "l46",
+          "file": "l46-第2课-superlativo relativo e assoluto.json"
+        },
+        {
+          "id": "l47",
+          "file": "l47-第3课-pronomi relativi (che- cui- il quale).json"
+        },
+        {
+          "id": "l48",
+          "file": "l48-第4课-revisione finale- conversazione su vari argomenti.json"
+        }
+      ]
+    }
+  ]
+}

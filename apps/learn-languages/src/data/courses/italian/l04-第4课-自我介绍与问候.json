@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Ciao! Mi chiamo Marco. Sono italiano e sono uno studente. Ho vent'anni e una sorella. Lei si chiama Anna, è italiana e fa la dottoressa. Noi siamo di Roma. I miei genitori sono insegnanti. Tu come ti chiami? Di dove sei?",
+    "translation": "你好！我叫马可。我是意大利人，是一名学生。我二十岁，有一个妹妹。她叫安娜，是意大利人，是一名医生。我们来自罗马。我的父母是老师。你叫什么名字？你是哪里人？"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao! Io sono Marco. Tu come ti chiami?",
+        "translation": "你好！我是马可。你叫什么名字？"
+      },
+      {
+        "speaker": "Sofia",
+        "text": "Ciao Marco! Io sono Sofia. Piacere!",
+        "translation": "你好马可！我是索菲亚。很高兴认识你！"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Piacere mio! Di dove sei, Sofia?",
+        "translation": "我也很高兴！你是哪里人，索菲亚？"
+      },
+      {
+        "speaker": "Sofia",
+        "text": "Sono spagnola, di Madrid. E tu? Sei italiano?",
+        "translation": "我是西班牙人，来自马德里。你呢？你是意大利人吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, sono italiano, di Roma. Che lavoro fai?",
+        "translation": "是的，我是意大利人，来自罗马。你做什么工作？"
+      },
+      {
+        "speaker": "Sofia",
+        "text": "Faccio l'architetta. E tu? Sei studente?",
+        "translation": "我是建筑师。你呢？你是学生吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, sono studente all'università. Ho vent'anni. E tu quanti anni hai?",
+        "translation": "是的，我是大学生。我二十岁。你多大了？"
+      },
+      {
+        "speaker": "Sofia",
+        "text": "Ho venticinque anni. Bene, è stato un piacere! A presto!",
+        "translation": "我二十五岁。好了，很高兴认识你！回头见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "chiamarsi",
+        "pronunciation": "kjaˈmarsi",
+        "translation": "名叫，叫做",
+        "partOfSpeech": "动词",
+        "example": "Mi chiamo Luca.",
+        "exampleTranslation": "我叫卢卡。"
+      },
+      {
+        "word": "italiano",
+        "pronunciation": "itaˈljano",
+        "translation": "意大利人；意大利的",
+        "partOfSpeech": "形容词/名词",
+        "example": "Lui è italiano.",
+        "exampleTranslation": "他是意大利人。"
+      },
+      {
+        "word": "spagnolo",
+        "pronunciation": "spaɲˈɲɔlo",
+        "translation": "西班牙人；西班牙的",
+        "partOfSpeech": "形容词/名词",
+        "example": "Lei è spagnola.",
+        "exampleTranslation": "她是西班牙人。"
+      },
+      {
+        "word": "studente",
+        "pronunciation": "stuˈdɛnte",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "Marco è uno studente.",
+        "exampleTranslation": "马可是学生。"
+      },
+      {
+        "word": "architetto",
+        "pronunciation": "arkiˈtɛtto",
+        "translation": "建筑师",
+        "partOfSpeech": "名词",
+        "example": "Sofia fa l'architetta.",
+        "exampleTranslation": "索菲亚是建筑师。"
+      },
+      {
+        "word": "dottoressa",
+        "pronunciation": "dottoˈressa",
+        "translation": "女医生",
+        "partOfSpeech": "名词",
+        "example": "Anna è dottoressa.",
+        "exampleTranslation": "安娜是医生。"
+      },
+      {
+        "word": "insegnante",
+        "pronunciation": "inseɲˈɲante",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "I miei genitori sono insegnanti.",
+        "exampleTranslation": "我的父母是老师。"
+      },
+      {
+        "word": "avere",
+        "pronunciation": "aˈvere",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Ho un fratello.",
+        "exampleTranslation": "我有一个兄弟。"
+      },
+      {
+        "word": "essere",
+        "pronunciation": "ˈɛssere",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Tu sei italiano?",
+        "exampleTranslation": "你是意大利人吗？"
+      },
+      {
+        "word": "di",
+        "pronunciation": "di",
+        "translation": "来自；的",
+        "partOfSpeech": "介词",
+        "example": "Sono di Roma.",
+        "exampleTranslation": "我来自罗马。"
+      },
+      {
+        "word": "piacere",
+        "pronunciation": "pjaˈtʃere",
+        "translation": "高兴；喜欢",
+        "partOfSpeech": "名词/动词",
+        "example": "Piacere di conoscerti.",
+        "exampleTranslation": "很高兴认识你。"
+      },
+      {
+        "word": "presto",
+        "pronunciation": "ˈprɛsto",
+        "translation": "很快；早",
+        "partOfSpeech": "副词",
+        "example": "A presto!",
+        "exampleTranslation": "回头见！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### 复习：动词 essere 和 avere 的现在时\n\n**动词 essere（是）**\n| 人称 | 变位 |\n|------|------|\n| io | sono |\n| tu | sei |\n| lui/lei/Lei | è |\n| noi | siamo |\n| voi | siete |\n| loro | sono |\n\n**动词 avere（有）**\n| 人称 | 变位 |\n|------|------|\n| io | ho |\n| tu | hai |\n| lui/lei/Lei | ha |\n| noi | abbiamo |\n| voi | avete |\n| loro | hanno |\n\n**用法**\n- essere 用于描述身份、国籍、职业、来源等。\n  - Esempio: *Io sono studente.* (我是学生。)\n  - Esempio: *Lei è italiana.* (她是意大利人。)\n- avere 用于表示年龄、拥有等。\n  - Esempio: *Ho vent'anni.* (我二十岁。)\n  - Esempio: *Marco ha una sorella.* (马可有一个妹妹。)\n\n**名词与形容词的性数一致**\n- 名词有阴阳性（通常-o结尾阳性，-a结尾阴性）和单复数。\n- 形容词必须与所修饰的名词性数一致。\n  - Esempio: *Marco è italiano.* (马可是意大利人。)\n  - Esempio: *Sofia è spagnola.* (索菲亚是西班牙人。)\n  - Esempio: *I ragazzi sono italiani.* (男孩们是意大利人。)\n\n**定冠词**\n| 性数 | 冠词 |\n|------|------|\n| 阳性单数 | il / l' |\n| 阴性单数 | la / l' |\n| 阳性复数 | i / gli |\n| 阴性复数 | le |\n- 用于特指已知的人或物。\n  - Esempio: *Il libro è interessante.* (这本书很有趣。)\n  - Esempio: *Le ragazze sono simpatiche.* (女孩们很友好。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Io ______ italiano.",
+        "options": [
+          "sono",
+          "sei",
+          "è",
+          "siamo"
+        ],
+        "answer": 0,
+        "explanation": "Io 对应 sono。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Loro ______ studenti.",
+        "options": [
+          "ho",
+          "hai",
+          "ha",
+          "hanno"
+        ],
+        "answer": 3,
+        "explanation": "Loro 对应 hanno。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Lei ______ (essere) dottoressa.",
+        "answer": "è",
+        "explanation": "Lei 对应 è。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Noi ______ (avere) un gatto.",
+        "answer": "abbiamo",
+        "explanation": "Noi 对应 abbiamo。"
+      }
+    ]
+  },
+  "title": "第4课：自我介绍与问候"
+}

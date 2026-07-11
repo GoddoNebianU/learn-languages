@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Quando ero bambino, abitavo in una piccola città vicino al mare. Ogni estate andavo al mare con la mia famiglia. Il sole splendeva sempre e il cielo era azzurro. Giocavo sulla spiaggia con i miei amici e mangiavo il gelato. Mia nonna preparava sempre la pasta al forno la domenica. Era un periodo molto felice della mia vita.",
+    "translation": "当我还是孩子的时候，我住在海边的一个小城市。每年夏天我都和家人去海边。太阳总是照耀着，天空是蓝色的。我和朋友在沙滩上玩耍，吃冰淇淋。我奶奶总是在星期天做烤面条。那是我生命中非常快乐的一段时光。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "text": "Ciao Marco, cosa facevi quando eri piccolo?",
+        "translation": "你好马可，你小时候做什么？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ciao Anna! Quando ero piccolo, giocavo sempre a calcio con i miei amici.",
+        "translation": "你好安娜！我小时候总是和朋友们踢足球。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Anch'io giocavo a calcio! E dove abitavi?",
+        "translation": "我也踢足球！你住在哪里？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Abitavo in campagna, vicino a un lago. C'era molto verde.",
+        "translation": "我住在乡下，靠近一个湖。那里有很多绿色植物。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Che bello! Io invece abitavo in città. Andavo a scuola a piedi ogni giorno.",
+        "translation": "真美！而我住在城市里。我每天步行去上学。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Anch'io andavo a scuola a piedi, ma la scuola era lontana. Camminavo per mezz'ora.",
+        "translation": "我也步行去上学，但学校很远。我走了半小时。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "quando",
+        "pronunciation": "/ˈkwando/",
+        "translation": "当...时",
+        "partOfSpeech": "congiunzione",
+        "example": "Quando ero piccolo, giocavo al parco.",
+        "exampleTranslation": "当我小的时候，我在公园玩。"
+      },
+      {
+        "word": "bambino",
+        "pronunciation": "/bamˈbiːno/",
+        "translation": "孩子（男孩）",
+        "partOfSpeech": "sostantivo",
+        "example": "Da bambino, abitavo in una città.",
+        "exampleTranslation": "小时候，我住在一个城市。"
+      },
+      {
+        "word": "abitare",
+        "pronunciation": "/abiˈtaːre/",
+        "translation": "居住",
+        "partOfSpeech": "verbo",
+        "example": "Abitavo in una casa grande.",
+        "exampleTranslation": "我住在一所大房子里。"
+      },
+      {
+        "word": "sempre",
+        "pronunciation": "/ˈsɛmpre/",
+        "translation": "总是",
+        "partOfSpeech": "avverbio",
+        "example": "Mia nonna cucinava sempre la pasta.",
+        "exampleTranslation": "我奶奶总是做意大利面。"
+      },
+      {
+        "word": "giocare",
+        "pronunciation": "/dʒoˈkaːre/",
+        "translation": "玩",
+        "partOfSpeech": "verbo",
+        "example": "Giocavo con i miei amici.",
+        "exampleTranslation": "我和朋友们玩。"
+      },
+      {
+        "word": "spiaggia",
+        "pronunciation": "/ˈspjaddʒa/",
+        "translation": "海滩",
+        "partOfSpeech": "sostantivo",
+        "example": "Andavo alla spiaggia ogni estate.",
+        "exampleTranslation": "我每年夏天去海滩。"
+      },
+      {
+        "word": "gelato",
+        "pronunciation": "/dʒeˈlaːto/",
+        "translation": "冰淇淋",
+        "partOfSpeech": "sostantivo",
+        "example": "Mangiavo il gelato al cioccolato.",
+        "exampleTranslation": "我吃巧克力冰淇淋。"
+      },
+      {
+        "word": "preparare",
+        "pronunciation": "/prepaˈraːre/",
+        "translation": "准备",
+        "partOfSpeech": "verbo",
+        "example": "Mia madre preparava la cena.",
+        "exampleTranslation": "我妈妈准备晚餐。"
+      },
+      {
+        "word": "domenica",
+        "pronunciation": "/doˈmeːnika/",
+        "translation": "星期天",
+        "partOfSpeech": "sostantivo",
+        "example": "La domenica andavo in chiesa.",
+        "exampleTranslation": "星期天我去教堂。"
+      },
+      {
+        "word": "felice",
+        "pronunciation": "/feˈliːtʃe/",
+        "translation": "快乐的",
+        "partOfSpeech": "aggettivo",
+        "example": "Ero molto felice da bambino.",
+        "exampleTranslation": "我小时候非常快乐。"
+      },
+      {
+        "word": "vita",
+        "pronunciation": "/ˈviːta/",
+        "translation": "生活",
+        "partOfSpeech": "sostantivo",
+        "example": "La mia vita era semplice.",
+        "exampleTranslation": "我的生活很简单。"
+      },
+      {
+        "word": "mare",
+        "pronunciation": "/ˈmaːre/",
+        "translation": "海",
+        "partOfSpeech": "sostantivo",
+        "example": "Il mare era calmo.",
+        "exampleTranslation": "海很平静。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Imperfetto indicativo (未完成过去时)\n\n### 用法\nImperfetto 用于描述过去持续、习惯性或背景性的动作或状态。\n\n### 规则动词变位\n\n| 人称 | -are (parlare) | -ere (credere) | -ire (dormire) |\n|------|----------------|----------------|----------------|\n| io   | parlavo        | credevo        | dormivo        |\n| tu   | parlavi        | credevi        | dormivi        |\n| lui/lei/Lei | parlava | credeva | dormiva |\n| noi  | parlavamo      | credevamo      | dormivamo      |\n| voi  | parlavate      | credevate      | dormivate      |\n| loro | parlavano      | credevano      | dormivano      |\n\n### 不规则动词\n- **essere**: ero, eri, era, eravamo, eravate, erano\n- **fare**: facevo, facevi, faceva, facevamo, facevate, facevano\n- **dire**: dicevo, dicevi, diceva, dicevamo, dicevate, dicevano\n- **bere**: bevevo, bevevi, beveva, bevevamo, bevevate, bevevano\n- **tradurre**: traducevo, traducevi, traduceva, traducevamo, traducevate, traducevano\n\n### 例句\n- **Da bambino, giocavo sempre al parco.** (小时候我总是在公园玩。)\n- **Mentre studiavo, mio fratello guardava la TV.** (我学习的时候，我哥哥在看电视。)\n- **Era una giornata di sole.** (那是一个晴天。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente l'imperfetto?",
+        "options": [
+          "Ieri ho mangiato la pizza.",
+          "Da piccolo, mangiavo sempre la pizza il sabato.",
+          "Stasera mangio la pizza.",
+          "Domani mangerò la pizza."
+        ],
+        "answer": 1,
+        "explanation": "La frase 'Da piccolo, mangiavo sempre la pizza il sabato' descrive un'abitudine passata, quindi usa l'imperfetto."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Quando ______ (essere) bambino, ______ (abitare) in campagna.",
+        "options": [
+          "ero, abitavo",
+          "sono stato, ho abitato",
+          "ero, ho abitato",
+          "sono stato, abitavo"
+        ],
+        "answer": 0,
+        "explanation": "Per descrivere uno stato e un'abitudine nel passato si usa l'imperfetto: 'ero' e 'abitavo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: Ogni estate, noi ______ (andare) al mare.",
+        "answer": "andavamo",
+        "explanation": "Il verbo 'andare' al imperfetto per la prima persona plurale è 'andavamo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: Mentre tu ______ (leggere), io ______ (dormire).",
+        "answer": "leggevi, dormivo",
+        "explanation": "Verbi regolari: 'leggere' → leggevi (tu), 'dormire' → dormivo (io)."
+      }
+    ]
+  },
+  "title": "第1课：imperfetto 构成与用法"
+}

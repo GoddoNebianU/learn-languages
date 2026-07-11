@@ -1,0 +1,194 @@
+{
+  "article": {
+    "body": "Ieri ho parlato con un amico delle nostre esperienze passate. Lui ha viaggiato molto: è stato in Giappone, ha visitato Tokyo e ha mangiato sushi per la prima volta. Io invece ho studiato italiano per due anni e ho già letto tre libri in italiano. Non ho mai suonato il pianoforte, ma ho imparato a suonare la chitarra. Abbiamo anche parlato di sport: lui ha giocato a calcio da bambino, mentre io ho fatto nuoto per cinque anni. Alla fine, abbiamo deciso di fare una nuova esperienza insieme: andare a un corso di cucina italiana la prossima settimana.",
+    "translation": "昨天我和一个朋友谈论了我们过去的经历。他旅行了很多：去过日本，参观了东京，并第一次吃了寿司。而我学了两年意大利语，已经读了三本意大利语书。我从未弹过钢琴，但学会了弹吉他。我们还谈了运动：他小时候踢过足球，而我游泳游了五年。最后，我们决定一起做一次新体验：下周去参加一个意大利烹饪课程。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "text": "Ciao Marco, hai mai fatto un viaggio all'estero?",
+        "translation": "你好马可，你出过国吗？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, l'anno scorso sono andato in Francia con la mia famiglia. Abbiamo visitato Parigi e abbiamo mangiato delle ottime crêpes.",
+        "translation": "是的，去年我和家人去了法国。我们参观了巴黎，吃了很棒的薄饼。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Che bello! Io invece non sono mai stata in Francia, ma ho già visitato la Spagna due volte.",
+        "translation": "真棒！而我从未去过法国，但已经去过西班牙两次了。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "E hai imparato a parlare spagnolo?",
+        "translation": "那你学会说西班牙语了吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Non molto, ma ho studiato un po' prima di partire. Comunque, cosa hai fatto di interessante dopo il viaggio?",
+        "translation": "不太会，但出发前学了一点。不过，旅行后你做了什么有趣的事？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ho iniziato un corso di fotografia e ho già scattato molte foto. E tu?",
+        "translation": "我开始了一个摄影课程，已经拍了很多照片。你呢？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Io ho comprato una nuova chitarra e ho suonato in un concerto la settimana scorsa.",
+        "translation": "我买了一把新吉他，上周在一个音乐会上演奏了。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Che brava! Non ho mai suonato in pubblico, ma mi piacerebbe provare.",
+        "translation": "真厉害！我从未在公共场合演奏过，但我想试试。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "viaggio",
+        "pronunciation": "/ˈvjad.dʒo/",
+        "translation": "旅行",
+        "partOfSpeech": "名词",
+        "example": "Ho fatto un viaggio in Italia.",
+        "exampleTranslation": "我去意大利旅行了。"
+      },
+      {
+        "word": "all'estero",
+        "pronunciation": "/alˈlɛste.ro/",
+        "translation": "在国外",
+        "partOfSpeech": "副词短语",
+        "example": "Sei mai stato all'estero?",
+        "exampleTranslation": "你出过国吗？"
+      },
+      {
+        "word": "visitare",
+        "pronunciation": "/vi.ziˈta.re/",
+        "translation": "参观",
+        "partOfSpeech": "动词",
+        "example": "Abbiamo visitato il museo.",
+        "exampleTranslation": "我们参观了博物馆。"
+      },
+      {
+        "word": "ottimo",
+        "pronunciation": "/ˈɔt.ti.mo/",
+        "translation": "极好的",
+        "partOfSpeech": "形容词",
+        "example": "Abbiamo mangiato delle ottime crêpes.",
+        "exampleTranslation": "我们吃了很棒的薄饼。"
+      },
+      {
+        "word": "invece",
+        "pronunciation": "/inˈve.tʃe/",
+        "translation": "相反，而",
+        "partOfSpeech": "副词",
+        "example": "Io invece non sono mai stato in Francia.",
+        "exampleTranslation": "而我从未去过法国。"
+      },
+      {
+        "word": "imparare",
+        "pronunciation": "/im.paˈra.re/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Ho imparato a suonare la chitarra.",
+        "exampleTranslation": "我学会了弹吉他。"
+      },
+      {
+        "word": "corso",
+        "pronunciation": "/ˈkɔr.so/",
+        "translation": "课程",
+        "partOfSpeech": "名词",
+        "example": "Ho iniziato un corso di fotografia.",
+        "exampleTranslation": "我开始了一个摄影课程。"
+      },
+      {
+        "word": "scattare",
+        "pronunciation": "/skatˈta.re/",
+        "translation": "拍摄",
+        "partOfSpeech": "动词",
+        "example": "Ho scattato molte foto.",
+        "exampleTranslation": "我拍了很多照片。"
+      },
+      {
+        "word": "concerto",
+        "pronunciation": "/konˈtʃɛr.to/",
+        "translation": "音乐会",
+        "partOfSpeech": "名词",
+        "example": "Ho suonato in un concerto.",
+        "exampleTranslation": "我在一个音乐会上演奏了。"
+      },
+      {
+        "word": "pubblico",
+        "pronunciation": "/ˈpub.bli.ko/",
+        "translation": "公众，公共的",
+        "partOfSpeech": "名词/形容词",
+        "example": "Non ho mai suonato in pubblico.",
+        "exampleTranslation": "我从未在公共场合演奏过。"
+      },
+      {
+        "word": "provare",
+        "pronunciation": "/proˈva.re/",
+        "translation": "尝试",
+        "partOfSpeech": "动词",
+        "example": "Mi piacerebbe provare.",
+        "exampleTranslation": "我想试试。"
+      },
+      {
+        "word": "esperienza",
+        "pronunciation": "/e.speˈrjɛn.t͡sa/",
+        "translation": "经历",
+        "partOfSpeech": "名词",
+        "example": "Abbiamo parlato delle nostre esperienze.",
+        "exampleTranslation": "我们谈论了我们的经历。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Ripasso: Passato Prossimo\n\nIl **passato prossimo** si usa per esprimere azioni passate e concluse. Si forma con l'ausiliare **avere** o **essere** al presente indicativo + il **participio passato** del verbo.\n\n### Ausiliare avere (per la maggior parte dei verbi transitivi e alcuni intransitivi)\n\n| Pronome | avere |\n|---------|-------|\n| io      | ho    |\n| tu      | hai   |\n| lui/lei | ha    |\n| noi     | abbiamo |\n| voi     | avete |\n| loro    | hanno |\n\n### Ausiliare essere (per verbi di movimento, stato, riflessivi, e alcuni intransitivi)\n\nIl participio passato concorda in genere e numero con il soggetto.\n\n| Pronome | essere |\n|---------|--------|\n| io      | sono   |\n| tu      | sei    |\n| lui/lei | è      |\n| noi     | siamo  |\n| voi     | siete  |\n| loro    | sono   |\n\n### Participio passato regolare\n\n| Verbo | Participio |\n|-------|------------|\n| -are  | -ato (es. parlare → parlato) |\n| -ere  | -uto (es. credere → creduto) |\n| -ire  | -ito (es. finire → finito) |\n\n### Participi passati irregolari comuni\n\n| Verbo | Participio |\n|-------|------------|\n| fare  | fatto      |\n| dire  | detto      |\n| leggere | letto    |\n| scrivere | scritto |\n| prendere | preso   |\n| aprire | aperto    |\n| chiudere | chiuso  |\n| vedere | visto     |\n| venire | venuto    |\n| essere | stato     |\n| avere  | avuto     |\n| vivere | vissuto   |\n| morire | morto     |\n| rimanere | rimasto |\n| succedere | successo |\n\n### Avverbi di tempo con passato prossimo\n\n- **già** (already): Ho già mangiato.\n- **ancora** (yet/still): Non ho ancora finito.\n- **mai** (never): Non sono mai stato a Roma.\n- **appena** (just): Ho appena finito il lavoro.\n- **prima** (before): L'ho visto prima.\n\n### Esempi\n\n- **Con avere**: Ieri **ho mangiato** una pizza. (Yesterday I ate a pizza.)\n- **Con essere**: Lei **è andata** al cinema. (She went to the cinema.)\n- **Irregolare**: Loro **hanno scritto** una lettera. (They wrote a letter.)\n- **Avverbio**: **Hai già** visto quel film? (Have you already seen that movie?)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta del passato prossimo: 'Ieri noi ______ (andare) al mare.'",
+        "options": [
+          "siamo andati",
+          "abbiamo andato",
+          "sono andati",
+          "hanno andato"
+        ],
+        "answer": 0,
+        "explanation": "'Andare' usa l'ausiliare 'essere', e il participio passato 'andato' concorda con il soggetto 'noi' (maschile o femminile? Qui 'andati' è maschile plurale, ma se il gruppo è femminile si dice 'andate'). La forma corretta è 'siamo andati'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Lei ha già mangiato.",
+          "Lei è già mangiato.",
+          "Lei ha già mangiata.",
+          "Lei è già mangiata."
+        ],
+        "answer": 0,
+        "explanation": "'Mangiare' usa l'ausiliare 'avere', quindi 'ha mangiato'. Il participio passato non concorda con il soggetto quando l'ausiliare è 'avere' (a meno che non ci sia un complemento oggetto diretto prima del verbo)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il passato prossimo: 'Loro non ______ (leggere) mai quel libro.'",
+        "answer": "hanno letto",
+        "explanation": "'Leggere' è irregolare: participio passato 'letto'. Ausiliare 'avere' (loro hanno)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il passato prossimo: 'Io ______ (nascere) nel 1990.'",
+        "answer": "sono nato",
+        "explanation": "'Nascere' usa l'ausiliare 'essere' e ha participio passato irregolare 'nato'. Per 'io', si usa 'sono nato' (maschile) o 'sono nata' (femminile)."
+      }
+    ]
+  },
+  "title": "第4课：回忆过去经历"
+}

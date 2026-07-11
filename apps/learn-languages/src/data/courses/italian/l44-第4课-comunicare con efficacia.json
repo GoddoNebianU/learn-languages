@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "Oggi in banca, molti servizi vengono offerti ai clienti. I documenti vengono controllati dagli impiegati. Le pratiche vengono gestite con attenzione. I clienti vengono informati sulle procedure. Le richieste vengono elaborate rapidamente. I moduli vengono compilati dai clienti stessi. Il denaro viene consegnato allo sportello. Le operazioni vengono registrate nel sistema.",
+    "translation": "如今在银行，许多服务被提供给客户。文件被职员检查。手续被认真处理。客户被告知流程。请求被快速处理。表格由客户自己填写。钱款在窗口被交付。操作被记录在系统中。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Impiegato",
+        "text": "Buongiorno, in cosa posso aiutarla? I documenti le sono stati richiesti?",
+        "translation": "早上好，我能帮您什么？文件被要求给您了吗？"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Sì, mi sono stati inviati per email. Li ho portati con me.",
+        "translation": "是的，它们被通过电子邮件发送给我了。我随身带来了。"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Perfetto. Me li dia, per favore. Li controllerò subito.",
+        "translation": "完美。请把它们给我。我马上检查它们。"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Ecco. Mi serve anche un modulo per il bonifico. Me lo può dare?",
+        "translation": "给您。我还需要一张转账表格。您能给我吗？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Certo, glielo do subito. Lo compili e me lo restituisca.",
+        "translation": "当然，我马上给您。您填好它然后还给我。"
+      },
+      {
+        "speaker": "Cliente",
+        "text": "Grazie. Un'ultima cosa: la carta di credito mi è stata rubata. Cosa devo fare?",
+        "translation": "谢谢。最后一件事：我的信用卡被偷了。我该怎么办？"
+      },
+      {
+        "speaker": "Impiegato",
+        "text": "Mi dispiace. Le verrà bloccata immediatamente. Le sarà inviata una nuova.",
+        "translation": "很抱歉。它会被立即冻结。一张新的会被寄给您。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "servizio",
+        "pronunciation": "/serˈvit.t͡sjo/",
+        "translation": "服务",
+        "partOfSpeech": "名词",
+        "example": "Il servizio in banca è efficiente.",
+        "exampleTranslation": "银行的服务很高效。"
+      },
+      {
+        "word": "documento",
+        "pronunciation": "/do.kuˈmen.to/",
+        "translation": "文件",
+        "partOfSpeech": "名词",
+        "example": "I documenti vengono controllati.",
+        "exampleTranslation": "文件被检查。"
+      },
+      {
+        "word": "impiegato",
+        "pronunciation": "/im.pjeˈɡa.to/",
+        "translation": "职员",
+        "partOfSpeech": "名词",
+        "example": "L'impiegato mi ha aiutato.",
+        "exampleTranslation": "职员帮助了我。"
+      },
+      {
+        "word": "pratica",
+        "pronunciation": "/ˈpra.ti.ka/",
+        "translation": "手续",
+        "partOfSpeech": "名词",
+        "example": "La pratica viene gestita dall'impiegato.",
+        "exampleTranslation": "手续由职员处理。"
+      },
+      {
+        "word": "richiesta",
+        "pronunciation": "/riˈkje.sta/",
+        "translation": "请求",
+        "partOfSpeech": "名词",
+        "example": "La richiesta viene elaborata.",
+        "exampleTranslation": "请求被处理。"
+      },
+      {
+        "word": "modulo",
+        "pronunciation": "/ˈmɔ.du.lo/",
+        "translation": "表格",
+        "partOfSpeech": "名词",
+        "example": "Il modulo viene compilato dal cliente.",
+        "exampleTranslation": "表格由客户填写。"
+      },
+      {
+        "word": "bonifico",
+        "pronunciation": "/boˈni.fi.ko/",
+        "translation": "转账",
+        "partOfSpeech": "名词",
+        "example": "Faccio un bonifico in banca.",
+        "exampleTranslation": "我在银行做转账。"
+      },
+      {
+        "word": "carta di credito",
+        "pronunciation": "/ˈkar.ta di ˈkrɛ.di.to/",
+        "translation": "信用卡",
+        "partOfSpeech": "名词短语",
+        "example": "La carta di credito mi è stata rubata.",
+        "exampleTranslation": "我的信用卡被偷了。"
+      },
+      {
+        "word": "rubare",
+        "pronunciation": "/ruˈba.re/",
+        "translation": "偷",
+        "partOfSpeech": "动词",
+        "example": "Mi hanno rubato il portafoglio.",
+        "exampleTranslation": "他们偷了我的钱包。"
+      },
+      {
+        "word": "bloccare",
+        "pronunciation": "/blokˈka.re/",
+        "translation": "冻结",
+        "partOfSpeech": "动词",
+        "example": "La carta verrà bloccata.",
+        "exampleTranslation": "卡将被冻结。"
+      },
+      {
+        "word": "inviare",
+        "pronunciation": "/inˈvja.re/",
+        "translation": "发送",
+        "partOfSpeech": "动词",
+        "example": "I documenti le sono stati inviati.",
+        "exampleTranslation": "文件被发送给了她。"
+      },
+      {
+        "word": "restituire",
+        "pronunciation": "/re.stiˈtwi.re/",
+        "translation": "归还",
+        "partOfSpeech": "动词",
+        "example": "Mi restituisca il modulo compilato.",
+        "exampleTranslation": "请把填好的表格还给我。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 被动语态（Ripasso）\n\n被动语态由 **essere** + 过去分词构成，过去分词与主语性数一致。\n\n| 时态 | 构成 | 例句 |\n|------|------|------|\n| 现在时 | essere (presente) + participio passato | I documenti **sono controllati**. (文件被检查。) |\n| 近过去时 | essere (passato prossimo) + participio passato | I documenti **sono stati controllati**. (文件被检查过了。) |\n| 将来时 | essere (futuro) + participio passato | I documenti **saranno controllati**. (文件将被检查。) |\n\n**注意**：施动者由 **da** 引出，如：*I documenti sono controllati **dall'impiegato***。\n\n## 直接宾语代词（Ripasso）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (我) | ci (我们) |\n| 第二人称 | ti (你) | vi (你们) |\n| 第三人称 | lo (他/它), la (她/它) | li (他们/它们), le (她们/它们) |\n\n**位置**：\n- 在变位动词前：*Lo vedo.* (我看见它。)\n- 在不定式后并与之合并：*Voglio vederlo.* (我想看见它。)\n- 在复合时态中，过去分词需与代词性数一致：*L'ho vista.* (我看见了她。)\n\n## 间接宾语代词（Ripasso）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (给我) | ci (给我们) |\n| 第二人称 | ti (给你) | vi (给你们) |\n| 第三人称 | gli (给他), le (给她) | gli (给他们), loro (给她们，正式) |\n\n**位置**：与直接宾语代词相同。\n\n## 组合代词（Pronomi combinati）\n\n当间接宾语代词（mi, ti, gli, le, ci, vi, gli）与直接宾语代词（lo, la, li, le）连用时，组合形式如下：\n\n| 间接\\直接 | lo | la | li | le |\n|-----------|----|----|----|----|\n| mi | me lo | me la | me li | me le |\n| ti | te lo | te la | te li | te le |\n| gli/le | glielo | gliela | glieli | gliele |\n| ci | ce lo | ce la | ce li | ce le |\n| vi | ve lo | ve la | ve li | ve le |\n| gli (loro) | glielo (lo ... a loro) | ... | ... | ... |\n\n**例句**：\n- *Me lo dia.* (请把它给我。)\n- *Glielo dico.* (我告诉他/她这件事。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta:",
+        "options": [
+          "Il modulo è stato compilato dal cliente.",
+          "Il modulo ha compilato il cliente.",
+          "Il modulo compila il cliente.",
+          "Il modulo è compilato cliente."
+        ],
+        "answer": 0,
+        "explanation": "La frase corretta è passiva: 'Il modulo è stato compilato dal cliente.'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale pronome sostituisce 'il documento' nella frase 'Dai il documento all'impiegato'?",
+        "options": [
+          "Daglielo.",
+          "Dallo.",
+          "Dagli.",
+          "Dalle."
+        ],
+        "answer": 0,
+        "explanation": "'Dai il documento all'impiegato' diventa 'Daglielo' (a lui + lo)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il pronome diretto: 'I moduli? Li ho _______ (compilare) ieri.'",
+        "answer": "compilati",
+        "explanation": "Il participio passato concorda con 'li' (maschile plurale): compilati."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Trasforma in passivo: 'L'impiegato controlla i documenti.' -> 'I documenti _______ controllati _______ impiegato.'",
+        "answer": "sono dall'",
+        "explanation": "Passivo presente: 'I documenti sono controllati dall'impiegato.'"
+      }
+    ]
+  },
+  "title": "第4课：comunicare con efficacia"
+}

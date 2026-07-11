@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Oggi impariamo il congiuntivo presente dei verbi regolari. Il congiuntivo si usa dopo verbi che esprimono opinioni, emozioni o dubbi, come 'penso che', 'credo che', 'spero che'. Per i verbi in -are, le desinenze sono: -i, -i, -i, -iamo, -iate, -ino. Per i verbi in -ere, le desinenze sono: -a, -a, -a, -iamo, -iate, -ano. Per i verbi in -ire, le desinenze sono: -a, -a, -a, -iamo, -iate, -ano. Ad esempio: 'Penso che lui parli italiano.' (Penso che lui parli italiano.) 'Credo che voi leggiate molto.' (Credo che voi leggiate molto.) 'Spero che loro partano domani.' (Spero che loro partano domani.)",
+    "translation": "今天我们学习规则动词的虚拟式现在时。虚拟式用于表达意见、情感或怀疑的动词之后，如'penso che'、'credo che'、'spero che'。对于以-are结尾的动词，词尾是：-i, -i, -i, -iamo, -iate, -ino。对于以-ere结尾的动词，词尾是：-a, -a, -a, -iamo, -iate, -ano。对于以-ire结尾的动词，词尾是：-a, -a, -a, -iamo, -iate, -ano。例如：'Penso che lui parli italiano.'（我认为他说意大利语。）'Credo che voi leggiate molto.'（我相信你们读很多书。）'Spero che loro partano domani.'（我希望他们明天出发。）"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Penso che tu parli molto bene l'italiano.",
+        "translation": "我认为你意大利语说得很好。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Grazie! Ma credo che io debba ancora studiare molto.",
+        "translation": "谢谢！但我认为我还需要学习很多。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Spero che voi veniate alla festa stasera.",
+        "translation": "我希望你们今晚来参加派对。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Certo! Penso che sia una buona idea.",
+        "translation": "当然！我认为这是个好主意。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Temo che loro non arrivino in tempo.",
+        "translation": "我担心他们不能准时到达。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Non preoccuparti. Credo che prendano il treno delle 8.",
+        "translation": "别担心。我相信他们会坐8点的火车。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "pensare",
+        "pronunciation": "/penˈsaːre/",
+        "translation": "想，认为",
+        "partOfSpeech": "动词",
+        "example": "Penso che lui sia simpatico.",
+        "exampleTranslation": "我认为他很好相处。"
+      },
+      {
+        "word": "credere",
+        "pronunciation": "/ˈkreːdere/",
+        "translation": "相信，认为",
+        "partOfSpeech": "动词",
+        "example": "Credo che voi abbiate ragione.",
+        "exampleTranslation": "我相信你们是对的。"
+      },
+      {
+        "word": "sperare",
+        "pronunciation": "/speˈraːre/",
+        "translation": "希望",
+        "partOfSpeech": "动词",
+        "example": "Spero che loro arrivino presto.",
+        "exampleTranslation": "我希望他们早点到。"
+      },
+      {
+        "word": "temere",
+        "pronunciation": "/teˈmeːre/",
+        "translation": "害怕，担心",
+        "partOfSpeech": "动词",
+        "example": "Temo che tu non capisca.",
+        "exampleTranslation": "我担心你不明白。"
+      },
+      {
+        "word": "parlare",
+        "pronunciation": "/parˈlaːre/",
+        "translation": "说，讲",
+        "partOfSpeech": "动词",
+        "example": "Penso che lei parli francese.",
+        "exampleTranslation": "我认为她说法语。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "Credo che voi leggiate molti libri.",
+        "exampleTranslation": "我相信你们读很多书。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发，离开",
+        "partOfSpeech": "动词",
+        "example": "Spero che loro partano domani.",
+        "exampleTranslation": "我希望他们明天出发。"
+      },
+      {
+        "word": "dormire",
+        "pronunciation": "/dorˈmiːre/",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "Temo che tu dorma troppo.",
+        "exampleTranslation": "我担心你睡太多。"
+      },
+      {
+        "word": "che",
+        "pronunciation": "/ke/",
+        "translation": "（引导从句）",
+        "partOfSpeech": "连词",
+        "example": "Penso che sia tardi.",
+        "exampleTranslation": "我认为晚了。"
+      },
+      {
+        "word": "opinione",
+        "pronunciation": "/opiˈnjoːne/",
+        "translation": "意见",
+        "partOfSpeech": "名词",
+        "example": "La mia opinione è che lui abbia ragione.",
+        "exampleTranslation": "我的意见是他是对的。"
+      },
+      {
+        "word": "emozione",
+        "pronunciation": "/emotˈtsjoːne/",
+        "translation": "情感",
+        "partOfSpeech": "名词",
+        "example": "Esprimo le mie emozioni con il congiuntivo.",
+        "exampleTranslation": "我用虚拟式表达我的情感。"
+      },
+      {
+        "word": "dubbio",
+        "pronunciation": "/ˈdubbjo/",
+        "translation": "怀疑",
+        "partOfSpeech": "名词",
+        "example": "Ho il dubbio che lui non venga.",
+        "exampleTranslation": "我怀疑他不来。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Congiuntivo presente dei verbi regolari\n\nIl congiuntivo presente si usa in frasi subordinate dopo verbi o espressioni che indicano opinione, emozione, dubbio, desiderio, ecc. (es. *penso che, credo che, spero che, temo che*).\n\n### Formazione\n\nPer i verbi regolari, si toglie la desinenza dell'infinito (-are, -ere, -ire) e si aggiungono le seguenti desinenze:\n\n| Pronome | -are (parlare) | -ere (leggere) | -ire (partire) |\n|---------|----------------|----------------|----------------|\n| io      | parli          | legga          | parta          |\n| tu      | parli          | legga          | parta          |\n| lui/lei/Lei | parli      | legga          | parta          |\n| noi     | parliamo       | leggiamo       | partiamo       |\n| voi     | parliate       | leggiate       | partiate       |\n| loro    | parlino        | leggano        | partano        |\n\n**Nota:** Per i verbi in -ire, la desinenza è uguale a quella dei verbi in -ere, tranne per la terza persona plurale (-ano invece di -ono).\n\n### Esempi\n\n- Penso che **tu parli** italiano molto bene. (我认为你意大利语说得很好。)\n- Credo che **lui legga** molti libri. (我相信他读很多书。)\n- Spero che **voi partiate** domani. (我希望你们明天出发。)\n- Temo che **loro non dormano** abbastanza. (我担心他们睡得不够。)\n\n### Uso\n\nIl congiuntivo si usa dopo:\n- Verbi di opinione: *pensare, credere, ritenere* (affermativi)\n- Verbi di emozione: *sperare, temere, dispiacersi*\n- Verbi di dubbio: *dubitare, non essere sicuro*\n- Espressioni impersonali: *è importante che, è possibile che, è meglio che*\n\n**Attenzione:** Dopo verbi come *pensare* e *credere* in forma affermativa si usa il congiuntivo; in forma negativa (*non penso che, non credo che*) si usa ancora il congiuntivo."
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Penso che loro ______ (parlare) italiano.",
+        "options": [
+          "parlano",
+          "parlino",
+          "parlano",
+          "parlerebbero"
+        ],
+        "answer": 1,
+        "explanation": "Dopo 'penso che' si usa il congiuntivo. 'Loro' richiede la terza persona plurale: parlino."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Credo che tu leggi molto.",
+          "Credo che tu legga molto.",
+          "Credo che tu leggere molto.",
+          "Credo che tu leggerai molto."
+        ],
+        "answer": 1,
+        "explanation": "Dopo 'credo che' si usa il congiuntivo presente. 'Tu' richiede 'legga'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Spero che voi ______ (arrivare) presto.",
+        "answer": "arriviate",
+        "explanation": "Dopo 'spero che' si usa il congiuntivo. 'Voi' richiede la seconda persona plurale: arriviate."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Temo che lui non ______ (dormire) bene.",
+        "answer": "dorma",
+        "explanation": "Dopo 'temo che' si usa il congiuntivo. 'Lui' richiede la terza persona singolare: dorma."
+      }
+    ]
+  },
+  "title": "第1课：congiuntivo presente 规则动词"
+}

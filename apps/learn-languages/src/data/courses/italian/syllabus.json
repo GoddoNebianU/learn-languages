@@ -1,0 +1,595 @@
+{
+  "id": "italian",
+  "course": {
+    "title": "意大利语入门到进阶 (Italian from Beginner to Intermediate)",
+    "description": "覆盖从零基础到中级水平的意大利语课程，系统学习语法与交际用语。",
+    "language": "Italian",
+    "learnerLanguage": "Chinese"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：发音与基础问候",
+      "goal": "掌握意大利语字母发音、基本问候语及动词essere和avere的现在时。",
+      "lessons": [
+        {
+          "id": "l01",
+          "title": "第1课：字母与发音",
+          "role": "intro",
+          "grammarPoints": [
+            "Alfabeto italiano",
+            "Pronuncia delle vocali e consonanti"
+          ],
+          "vocabularyDomain": "Saluti e cortesia",
+          "dialogueScene": "Incontrarsi per la prima volta"
+        },
+        {
+          "id": "l02",
+          "title": "第2课：名词的性与数",
+          "role": "expand",
+          "grammarPoints": [
+            "Genere e numero dei sostantivi",
+            "Articoli determinativi"
+          ],
+          "vocabularyDomain": "Oggetti quotidiani",
+          "dialogueScene": "In classe"
+        },
+        {
+          "id": "l03",
+          "title": "第3课：动词essere e avere",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Presente indicativo di essere e avere",
+            "Concordanza aggettivo-sostantivo"
+          ],
+          "vocabularyDomain": "Descrizione personale",
+          "dialogueScene": "Presentarsi"
+        },
+        {
+          "id": "l04",
+          "title": "第4课：自我介绍与问候",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: alfabeto, articoli, essere/avere"
+          ],
+          "vocabularyDomain": "Nazionalità e professioni",
+          "dialogueScene": "Fare conoscenza in un contesto informale"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：动词现在时与日常活动",
+      "goal": "学习规则动词的现在时变位，并能描述日常活动。",
+      "lessons": [
+        {
+          "id": "l05",
+          "title": "第1课：-are动词现在时",
+          "role": "intro",
+          "grammarPoints": [
+            "Presente indicativo dei verbi in -are"
+          ],
+          "vocabularyDomain": "Azioni quotidiane",
+          "dialogueScene": "Una giornata tipica"
+        },
+        {
+          "id": "l06",
+          "title": "第2课：-ere e -ire动词现在时",
+          "role": "expand",
+          "grammarPoints": [
+            "Presente indicativo dei verbi in -ere e -ire"
+          ],
+          "vocabularyDomain": "Lavoro e studio",
+          "dialogueScene": "In ufficio"
+        },
+        {
+          "id": "l07",
+          "title": "第3课：动词piacere e preferire",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Verbo piacere",
+            "Verbo preferire",
+            "Avverbi di frequenza"
+          ],
+          "vocabularyDomain": "Gusti e preferenze",
+          "dialogueScene": "Al ristorante"
+        },
+        {
+          "id": "l08",
+          "title": "第4课：描述日常生活",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: presente regolare, piacere, preferire"
+          ],
+          "vocabularyDomain": "Tempo libero",
+          "dialogueScene": "Parlare della propria routine"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：数字、时间与日期",
+      "goal": "掌握数字、时间表达及日期相关词汇，使用不定冠词。",
+      "lessons": [
+        {
+          "id": "l09",
+          "title": "第1课：数字与不定冠词",
+          "role": "intro",
+          "grammarPoints": [
+            "Numeri da 0 a 100",
+            "Articoli indeterminativi"
+          ],
+          "vocabularyDomain": "Oggetti e prezzi",
+          "dialogueScene": "Fare acquisti"
+        },
+        {
+          "id": "l10",
+          "title": "第2课：钟点与日期",
+          "role": "expand",
+          "grammarPoints": [
+            "Ore e minuti",
+            "Giorni della settimana, mesi, stagioni"
+          ],
+          "vocabularyDomain": "Appuntamenti",
+          "dialogueScene": "Fissare un incontro"
+        },
+        {
+          "id": "l11",
+          "title": "第3课：数据与数量表达",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Espressioni di quantità (molto, poco, troppo)",
+            "Domande con quanto/quanta"
+          ],
+          "vocabularyDomain": "Al supermercato",
+          "dialogueScene": "Comprare generi alimentari"
+        },
+        {
+          "id": "l12",
+          "title": "第4课：在车站与旅行",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: numeri, articoli, data, tempo"
+          ],
+          "vocabularyDomain": "Viaggi e trasporti",
+          "dialogueScene": "Alla stazione ferroviaria"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：前置词与现在进行时",
+      "goal": "学习常用前置词和现在进行时的构成及用法。",
+      "lessons": [
+        {
+          "id": "l13",
+          "title": "第1课：前置词 di, a, da, in, con",
+          "role": "intro",
+          "grammarPoints": [
+            "Preposizioni semplici (di, a, da, in, con)"
+          ],
+          "vocabularyDomain": "Luoghi e direzioni",
+          "dialogueScene": "Chiedere indicazioni"
+        },
+        {
+          "id": "l14",
+          "title": "第2课：前置词 su, per, tra/fra",
+          "role": "expand",
+          "grammarPoints": [
+            "Altre preposizioni (su, per, tra/fra)",
+            "Preposizioni articolate"
+          ],
+          "vocabularyDomain": "Mobili e casa",
+          "dialogueScene": "Descrivere una stanza"
+        },
+        {
+          "id": "l15",
+          "title": "第3课：现在进行时 (stare + gerundio)",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Gerundio presente",
+            "Stare + gerundio"
+          ],
+          "vocabularyDomain": "Azioni in corso",
+          "dialogueScene": "Al telefono"
+        },
+        {
+          "id": "l16",
+          "title": "第4课：描述当前活动",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: preposizioni, stare + gerundio"
+          ],
+          "vocabularyDomain": "Al bar",
+          "dialogueScene": "Ordinare un caffè"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：过去时 (passato prossimo)",
+      "goal": "学习用passato prossimo表达过去事件，掌握常见不规则过去分词。",
+      "lessons": [
+        {
+          "id": "l17",
+          "title": "第1课：passato prossimo 构成与规则分词",
+          "role": "intro",
+          "grammarPoints": [
+            "Passato prossimo con avere",
+            "Participio passato regolare"
+          ],
+          "vocabularyDomain": "Eventi passati",
+          "dialogueScene": "Raccontare il fine settimana"
+        },
+        {
+          "id": "l18",
+          "title": "第2课：passato prossimo con essere",
+          "role": "expand",
+          "grammarPoints": [
+            "Participi irregolari comuni",
+            "Passato prossimo con essere"
+          ],
+          "vocabularyDomain": "Movimenti e cambiamenti",
+          "dialogueScene": "Parlare di un viaggio"
+        },
+        {
+          "id": "l19",
+          "title": "第3课：avverbi di tempo con passato prossimo",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Avverbi di tempo (già, ancora, mai, appena, prima)",
+            "Accordo del participio"
+          ],
+          "vocabularyDomain": "Vacanze",
+          "dialogueScene": "Descrivere una vacanza"
+        },
+        {
+          "id": "l20",
+          "title": "第4课：回忆过去经历",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: passato prossimo regolare e irregolare"
+          ],
+          "vocabularyDomain": "Hobby e interessi",
+          "dialogueScene": "Intervista su esperienze passate"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：未完成过去时与对比",
+      "goal": "学习imperfetto的用法，并与passato prossimo进行对比。",
+      "lessons": [
+        {
+          "id": "l21",
+          "title": "第1课：imperfetto 构成与用法",
+          "role": "intro",
+          "grammarPoints": [
+            "Imperfetto indicativo (verbi regolari e irregolari)"
+          ],
+          "vocabularyDomain": "Descrizioni nel passato",
+          "dialogueScene": "Raccontare l'infanzia"
+        },
+        {
+          "id": "l22",
+          "title": "第2课：imperfetto vs passato prossimo",
+          "role": "expand",
+          "grammarPoints": [
+            "Uso contrastivo: imperfetto vs passato prossimo"
+          ],
+          "vocabularyDomain": "Abitudini passate",
+          "dialogueScene": "Come era la vita prima"
+        },
+        {
+          "id": "l23",
+          "title": "第3课：narrazione al passato",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Sequenza di eventi: imperfetto e passato prossimo insieme"
+          ],
+          "vocabularyDomain": "Ricordi di famiglia",
+          "dialogueScene": "Fotografie d'infanzia"
+        },
+        {
+          "id": "l24",
+          "title": "第4课：raccontare una storia",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: imperfetto e passato prossimo"
+          ],
+          "vocabularyDomain": "Fiabe e aneddoti",
+          "dialogueScene": "Inventare una breve storia"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：将来时",
+      "goal": "学习futuro semplice和futuro anteriore的构成与使用场景。",
+      "lessons": [
+        {
+          "id": "l25",
+          "title": "第1课：futuro semplice 规则动词",
+          "role": "intro",
+          "grammarPoints": [
+            "Futuro semplice (verbi regolari)"
+          ],
+          "vocabularyDomain": "Piani e progetti",
+          "dialogueScene": "Programmare il weekend"
+        },
+        {
+          "id": "l26",
+          "title": "第2课：futuro semplice 不规则动词",
+          "role": "expand",
+          "grammarPoints": [
+            "Futuro semplice (verbi irregolari: essere, avere, fare, dare, stare)"
+          ],
+          "vocabularyDomain": "Previsioni meteo",
+          "dialogueScene": "Che tempo farà?"
+        },
+        {
+          "id": "l27",
+          "title": "第3课：futuro anteriore",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Futuro anteriore: formazione e uso"
+          ],
+          "vocabularyDomain": "Ipotesi e supposizioni",
+          "dialogueScene": "Pianificare una cena"
+        },
+        {
+          "id": "l28",
+          "title": "第4课：parlare del futuro",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: futuro semplice e anteriore"
+          ],
+          "vocabularyDomain": "Carriera e sogni",
+          "dialogueScene": "Colloquio di lavoro fittizio"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：条件式",
+      "goal": "学习condizionale presente e passato的构成及礼貌表达。",
+      "lessons": [
+        {
+          "id": "l29",
+          "title": "第1课：condizionale presente 规则",
+          "role": "intro",
+          "grammarPoints": [
+            "Condizionale presente (verbi regolari)"
+          ],
+          "vocabularyDomain": "Richieste e desideri",
+          "dialogueScene": "Al ristorante: ordinare con gentilezza"
+        },
+        {
+          "id": "l30",
+          "title": "第2课：condizionale presente irregolare",
+          "role": "expand",
+          "grammarPoints": [
+            "Condizionale presente (verbi irregolari)",
+            "Uso per consigli (dovresti, potresti)"
+          ],
+          "vocabularyDomain": "Consigli e suggerimenti",
+          "dialogueScene": "Chiedere un parere"
+        },
+        {
+          "id": "l31",
+          "title": "第3课：condizionale passato",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Condizionale passato: formazione e uso (rimpianti, ipotesi non realizzate)"
+          ],
+          "vocabularyDomain": "Rimpianti e desideri passati",
+          "dialogueScene": "Se avessi saputo..."
+        },
+        {
+          "id": "l32",
+          "title": "第4课：esprimere cortesia e ipotesi",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: condizionale presente e passato"
+          ],
+          "vocabularyDomain": "In viaggio",
+          "dialogueScene": "Prenotare un albergo"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：虚拟式现在时",
+      "goal": "学习congiuntivo presente的构成及在从句中的基本用法。",
+      "lessons": [
+        {
+          "id": "l33",
+          "title": "第1课：congiuntivo presente 规则动词",
+          "role": "intro",
+          "grammarPoints": [
+            "Congiuntivo presente (verbi regolari)"
+          ],
+          "vocabularyDomain": "Opinioni e emozioni",
+          "dialogueScene": "Penso che..."
+        },
+        {
+          "id": "l34",
+          "title": "第2课：congiuntivo presente irregolare",
+          "role": "expand",
+          "grammarPoints": [
+            "Congiuntivo presente (verbi irregolari: essere, avere, fare, dare, stare)"
+          ],
+          "vocabularyDomain": "Dubbio e incertezza",
+          "dialogueScene": "Non sono sicuro che..."
+        },
+        {
+          "id": "l35",
+          "title": "第3课：uso del congiuntivo in frasi subordinate",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Uso del congiuntivo dopo verbi di opinione, desiderio, emozione",
+            "congiunzioni che richiedono congiuntivo (che, benché, affinché)"
+          ],
+          "vocabularyDomain": "Relazioni e sentimenti",
+          "dialogueScene": "Esprimere sentimenti"
+        },
+        {
+          "id": "l36",
+          "title": "第4课：discutere opinioni",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: congiuntivo presente"
+          ],
+          "vocabularyDomain": "Società e cultura",
+          "dialogueScene": "Dibattito su un tema"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：虚拟式过去时与条件复合句",
+      "goal": "学习congiuntivo passato e imperfetto以及if从句的用法。",
+      "lessons": [
+        {
+          "id": "l37",
+          "title": "第1课：congiuntivo passato",
+          "role": "intro",
+          "grammarPoints": [
+            "Congiuntivo passato: formazione e uso"
+          ],
+          "vocabularyDomain": "Eventi passati incerti",
+          "dialogueScene": "Credo che sia successo..."
+        },
+        {
+          "id": "l38",
+          "title": "第2课：congiuntivo imperfetto",
+          "role": "expand",
+          "grammarPoints": [
+            "Congiuntivo imperfetto: formazione e uso"
+          ],
+          "vocabularyDomain": "Ipotesi nel passato",
+          "dialogueScene": "Se fossi ricco..."
+        },
+        {
+          "id": "l39",
+          "title": "第3课：periodo ipotetico della possibilità e irrealtà",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Periodo ipotetico: secondo tipo (se + imperfetto congiuntivo, condizionale presente)",
+            "terzo tipo (se + trapassato congiuntivo, condizionale passato)"
+          ],
+          "vocabularyDomain": "Sogni e rimpianti",
+          "dialogueScene": "Se avessi studiato di più..."
+        },
+        {
+          "id": "l40",
+          "title": "第4课：fare ipotesi",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: congiuntivo passato, imperfetto, periodo ipotetico"
+          ],
+          "vocabularyDomain": "Scelte di vita",
+          "dialogueScene": "Cosa faresti se..."
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：被动语态与代词",
+      "goal": "学习被动语态及直接/间接宾语代词。",
+      "lessons": [
+        {
+          "id": "l41",
+          "title": "第1课：voce passiva (presente e passato prossimo)",
+          "role": "intro",
+          "grammarPoints": [
+            "Voce passiva con essere (presente e passato prossimo)",
+            "Da + agente"
+          ],
+          "vocabularyDomain": "Notizie e cronaca",
+          "dialogueScene": "Leggere le notizie"
+        },
+        {
+          "id": "l42",
+          "title": "第2课：pronomi diretti (mi, ti, lo, la, ci, vi, li, le)",
+          "role": "expand",
+          "grammarPoints": [
+            "Pronomi diretti (atoni e tonici)",
+            "Posizione con verbo all'infinito e passato prossimo"
+          ],
+          "vocabularyDomain": "Oggetti e persone",
+          "dialogueScene": "Al ristorante: ordinare e pagare"
+        },
+        {
+          "id": "l43",
+          "title": "第3课：pronomi indiretti e combinati",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Pronomi indiretti (mi, ti, gli, le, ci, vi, loro)",
+            "Pronomi combinati (glielo, etc.)"
+          ],
+          "vocabularyDomain": "Regali e favori",
+          "dialogueScene": "Fare un regalo"
+        },
+        {
+          "id": "l44",
+          "title": "第4课：comunicare con efficacia",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso: passivo, pronomi diretti e indiretti"
+          ],
+          "vocabularyDomain": "Servizi e richieste",
+          "dialogueScene": "In banca o all'ufficio postale"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：比较级、最高级与关系代词",
+      "goal": "掌握比较级、最高级及关系代词，综合运用所学语法。",
+      "lessons": [
+        {
+          "id": "l45",
+          "title": "第1课：comparativi di maggioranza, minoranza, uguaglianza",
+          "role": "intro",
+          "grammarPoints": [
+            "Comparativi (più... di, meno... di, tanto... quanto)"
+          ],
+          "vocabularyDomain": "Confronti tra persone e cose",
+          "dialogueScene": "Confrontare due città"
+        },
+        {
+          "id": "l46",
+          "title": "第2课：superlativo relativo e assoluto",
+          "role": "expand",
+          "grammarPoints": [
+            "Superlativo relativo (il più, il meno)",
+            "Superlativo assoluto (-issimo)"
+          ],
+          "vocabularyDomain": "Eccellenze e record",
+          "dialogueScene": "Parlare del miglior ristorante"
+        },
+        {
+          "id": "l47",
+          "title": "第3课：pronomi relativi (che, cui, il quale)",
+          "role": "synthesis",
+          "grammarPoints": [
+            "Pronomi relativi: che, cui, il quale (e varianti)"
+          ],
+          "vocabularyDomain": "Descrizioni complesse",
+          "dialogueScene": "Parlare di un film"
+        },
+        {
+          "id": "l48",
+          "title": "第4课：revisione finale: conversazione su vari argomenti",
+          "role": "review",
+          "grammarPoints": [
+            "Ripasso generale: comparativi, superlativi, relativi e grammatica precedente"
+          ],
+          "vocabularyDomain": "Argomenti vari (viaggi, cultura, esperienze)",
+          "dialogueScene": "Intervista o dibattito su un tema a scelta"
+        }
+      ]
+    }
+  ]
+}

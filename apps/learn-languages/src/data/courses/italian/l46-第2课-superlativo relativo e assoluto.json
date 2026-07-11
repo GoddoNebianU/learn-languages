@@ -1,0 +1,184 @@
+{
+  "article": {
+    "body": "Il ristorante 'Da Mario' è il più famoso della città. I suoi piatti sono buonissimi e il servizio è ottimo. Molti dicono che sia il meno costoso tra i ristoranti di lusso. La pasta è freschissima e il tiramisù è il più dolce che abbia mai assaggiato. È il posto ideale per una cena speciale. Consiglio vivamente di provare il loro menu degustazione.",
+    "translation": "餐厅'Da Mario'是城里最著名的。它的菜肴非常美味，服务也很好。很多人说它是豪华餐厅中最不贵的。面条非常新鲜，提拉米苏是我尝过的最甜的。这是特别晚餐的理想场所。我强烈推荐尝试他们的品尝菜单。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Secondo te, qual è il miglior ristorante in città?",
+        "translation": "依你看，城里最好的餐厅是哪家？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Io penso che 'Da Mario' sia il più famoso e anche il più buono.",
+        "translation": "我认为'Da Mario'是最著名也是最好吃的。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Ma è carissimo! Non è il meno costoso?",
+        "translation": "但它非常贵！它不是最便宜的吗？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "No, in realtà è il meno caro tra i ristoranti stellati. I prezzi sono ragionevolissimi.",
+        "translation": "不，实际上它是星级餐厅中最不贵的。价格非常合理。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Allora andiamo stasera? Ho già prenotato un tavolo.",
+        "translation": "那我们今晚去？我已经订了桌。"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Perfetto! Sono felicissima di andare con te.",
+        "translation": "完美！我很高兴和你一起去。"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "famoso",
+        "pronunciation": "/faˈmo.zo/",
+        "translation": "著名的",
+        "partOfSpeech": "形容词",
+        "example": "Questo ristorante è famoso per la sua pasta.",
+        "exampleTranslation": "这家餐厅以其面条而闻名。"
+      },
+      {
+        "word": "buonissimo",
+        "pronunciation": "/bwoˈnis.si.mo/",
+        "translation": "非常好吃的",
+        "partOfSpeech": "形容词",
+        "example": "La pizza è buonissima.",
+        "exampleTranslation": "披萨非常好吃。"
+      },
+      {
+        "word": "costoso",
+        "pronunciation": "/kosˈto.zo/",
+        "translation": "昂贵的",
+        "partOfSpeech": "形容词",
+        "example": "Questo vino è molto costoso.",
+        "exampleTranslation": "这瓶酒非常昂贵。"
+      },
+      {
+        "word": "freschissimo",
+        "pronunciation": "/freˈskis.si.mo/",
+        "translation": "非常新鲜的",
+        "partOfSpeech": "形容词",
+        "example": "Il pesce è freschissimo.",
+        "exampleTranslation": "鱼非常新鲜。"
+      },
+      {
+        "word": "dolce",
+        "pronunciation": "/ˈdol.tʃe/",
+        "translation": "甜的",
+        "partOfSpeech": "形容词",
+        "example": "Il tiramisù è molto dolce.",
+        "exampleTranslation": "提拉米苏很甜。"
+      },
+      {
+        "word": "ideale",
+        "pronunciation": "/i.deˈa.le/",
+        "translation": "理想的",
+        "partOfSpeech": "形容词",
+        "example": "Questo è il posto ideale per una festa.",
+        "exampleTranslation": "这是聚会的理想场所。"
+      },
+      {
+        "word": "consigliare",
+        "pronunciation": "/kon.siʎˈʎa.re/",
+        "translation": "建议",
+        "partOfSpeech": "动词",
+        "example": "Ti consiglio di provare la pasta.",
+        "exampleTranslation": "我建议你尝尝面条。"
+      },
+      {
+        "word": "menu degustazione",
+        "pronunciation": "/meˈnu de.ɡu.statˈt͡sjo.ne/",
+        "translation": "品尝菜单",
+        "partOfSpeech": "名词",
+        "example": "Il menu degustazione è molto vario.",
+        "exampleTranslation": "品尝菜单非常多样。"
+      },
+      {
+        "word": "stellato",
+        "pronunciation": "/stelˈla.to/",
+        "translation": "星级（餐厅）",
+        "partOfSpeech": "形容词",
+        "example": "È un ristorante stellato Michelin.",
+        "exampleTranslation": "这是一家米其林星级餐厅。"
+      },
+      {
+        "word": "ragionevole",
+        "pronunciation": "/ra.d͡ʒoˈne.vo.le/",
+        "translation": "合理的",
+        "partOfSpeech": "形容词",
+        "example": "I prezzi sono ragionevoli.",
+        "exampleTranslation": "价格合理。"
+      },
+      {
+        "word": "prenotare",
+        "pronunciation": "/pre.noˈta.re/",
+        "translation": "预订",
+        "partOfSpeech": "动词",
+        "example": "Ho prenotato un tavolo per due.",
+        "exampleTranslation": "我预订了一张两人桌。"
+      },
+      {
+        "word": "felicissimo",
+        "pronunciation": "/fe.liˈt͡ʃis.si.mo/",
+        "translation": "非常高兴的",
+        "partOfSpeech": "形容词",
+        "example": "Sono felicissimo di vederti.",
+        "exampleTranslation": "我很高兴见到你。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "### Superlativo relativo e assoluto\n\n#### Superlativo relativo\nEsprime il grado massimo o minimo di una qualità all'interno di un gruppo.\n- **Formazione**: articolo determinativo + (più/meno) + aggettivo + (di/tra/fra)\n- Esempi:\n  - *Il più famoso* della città. (最著名的)\n  - *Il meno costoso* tra i ristoranti. (最不贵的)\n\n#### Superlativo assoluto\nEsprime il grado massimo di una qualità in modo assoluto, senza confronto.\n- **Formazione**: radice dell'aggettivo + -issimo (-a, -i, -e)\n- Esempi:\n  - buono → buonissimo (非常好)\n  - caro → carissimo (非常贵)\n  - fresco → freschissimo (非常新鲜)\n  - felice → felicissimo (非常高兴)\n\n#### Tabella riassuntiva\n| Tipo | Formazione | Esempio |\n|------|------------|---------|\n| Superlativo relativo di maggioranza | il più + aggettivo | il più famoso |\n| Superlativo relativo di minoranza | il meno + aggettivo | il meno costoso |\n| Superlativo assoluto | aggettivo + -issimo | buonissimo |\n\n**Nota**: Gli aggettivi che terminano in -co/-go aggiungono -h- per mantenere il suono: *simpatico* → *simpaticissimo*."
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è il superlativo assoluto di 'buono'?",
+        "options": [
+          "il più buono",
+          "buonissimo",
+          "il meno buono",
+          "buono"
+        ],
+        "answer": 1,
+        "explanation": "Il superlativo assoluto di 'buono' è 'buonissimo'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: 'Questo ristorante è ______ (il più / il meno) caro della zona.' (significa '最不贵的')",
+        "options": [
+          "il più",
+          "il meno",
+          "più",
+          "meno"
+        ],
+        "answer": 1,
+        "explanation": "'Il meno caro' significa '最不贵的'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il superlativo assoluto: 'La pasta è ______ (fresco).'",
+        "answer": "freschissima",
+        "explanation": "L'aggettivo 'fresco' diventa 'freschissimo' (concordato con 'pasta' femminile: freschissima)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il superlativo relativo: 'Marco è ______ (intelligente) della classe.' (最聪明的)",
+        "answer": "il più intelligente",
+        "explanation": "Si usa 'il più' + aggettivo per il superlativo relativo di maggioranza."
+      }
+    ]
+  },
+  "title": "第2课：superlativo relativo e assoluto"
+}

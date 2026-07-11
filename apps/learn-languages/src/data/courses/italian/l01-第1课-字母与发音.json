@@ -1,0 +1,189 @@
+{
+  "article": {
+    "body": "L'alfabeto italiano ha 21 lettere. Le vocali sono A, E, I, O, U. Le consonanti sono tutte le altre. La pronuncia è molto importante. Per esempio, la lettera 'C' si pronuncia come 'k' davanti a A, O, U, e come 'ch' davanti a E, I. La lettera 'G' si pronuncia come 'g' davanti a A, O, U, e come 'j' davanti a E, I. Oggi impariamo a salutare. 'Ciao' è un saluto informale. 'Buongiorno' si usa la mattina.",
+    "translation": "意大利语字母表有21个字母。元音是A、E、I、O、U。辅音是其他所有字母。发音非常重要。例如，字母'C'在A、O、U前发'k'音，在E、I前发'ch'音。字母'G'在A、O、U前发'g'音，在E、I前发'j'音。今天我们学习打招呼。'Ciao'是非正式问候。'Buongiorno'用于早上。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Ciao! Come ti chiami?",
+        "translation": "你好！你叫什么名字？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Ciao! Mi chiamo Anna. E tu?",
+        "translation": "你好！我叫安娜。你呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io sono Marco. Piacere!",
+        "translation": "我是马可。幸会！"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Piacere! Di dove sei?",
+        "translation": "幸会！你从哪里来？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sono di Roma. E tu?",
+        "translation": "我来自罗马。你呢？"
+      },
+      {
+        "speaker": "Anna",
+        "text": "Io sono di Milano. Buongiorno, Marco!",
+        "translation": "我来自米兰。早上好，马可！"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Buongiorno, Anna! Arrivederci!",
+        "translation": "早上好，安娜！再见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ciao",
+        "pronunciation": "/ˈtʃao/",
+        "translation": "你好/再见",
+        "partOfSpeech": "感叹词",
+        "example": "Ciao, come stai?",
+        "exampleTranslation": "你好，你好吗？"
+      },
+      {
+        "word": "buongiorno",
+        "pronunciation": "/bwonˈdʒorno/",
+        "translation": "早上好",
+        "partOfSpeech": "感叹词",
+        "example": "Buongiorno, signore!",
+        "exampleTranslation": "早上好，先生！"
+      },
+      {
+        "word": "arrivederci",
+        "pronunciation": "/arriveˈdertʃi/",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "Arrivederci, amico!",
+        "exampleTranslation": "再见，朋友！"
+      },
+      {
+        "word": "piacere",
+        "pronunciation": "/pjaˈtʃere/",
+        "translation": "幸会；高兴",
+        "partOfSpeech": "名词/动词",
+        "example": "Piacere di conoscerti.",
+        "exampleTranslation": "很高兴认识你。"
+      },
+      {
+        "word": "come",
+        "pronunciation": "/ˈkome/",
+        "translation": "如何，怎样",
+        "partOfSpeech": "副词",
+        "example": "Come ti chiami?",
+        "exampleTranslation": "你叫什么名字？"
+      },
+      {
+        "word": "chiamarsi",
+        "pronunciation": "/kjaˈmarsi/",
+        "translation": "名叫",
+        "partOfSpeech": "动词（反身）",
+        "example": "Mi chiamo Luca.",
+        "exampleTranslation": "我叫卢卡。"
+      },
+      {
+        "word": "io",
+        "pronunciation": "/ˈio/",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "Io sono studente.",
+        "exampleTranslation": "我是学生。"
+      },
+      {
+        "word": "tu",
+        "pronunciation": "/tu/",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "Tu sei italiano?",
+        "exampleTranslation": "你是意大利人吗？"
+      },
+      {
+        "word": "essere",
+        "pronunciation": "/ˈessere/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Io sono Marco.",
+        "exampleTranslation": "我是马可。"
+      },
+      {
+        "word": "di",
+        "pronunciation": "/di/",
+        "translation": "的；来自",
+        "partOfSpeech": "介词",
+        "example": "Sono di Roma.",
+        "exampleTranslation": "我来自罗马。"
+      },
+      {
+        "word": "dove",
+        "pronunciation": "/ˈdove/",
+        "translation": "哪里",
+        "partOfSpeech": "副词",
+        "example": "Di dove sei?",
+        "exampleTranslation": "你从哪里来？"
+      },
+      {
+        "word": "e",
+        "pronunciation": "/e/",
+        "translation": "和",
+        "partOfSpeech": "连词",
+        "example": "Io e tu.",
+        "exampleTranslation": "我和你。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 意大利语字母表\n\n意大利语字母表包含21个字母，不包括J、K、W、X、Y（这些字母只出现在外来词中）。\n\n| 字母 | 发音 | 例子 |\n|------|------|------|\n| A a | /a/ | **a**mico (朋友) |\n| B b | /b/ | **b**uono (好的) |\n| C c | /k/ 或 /tʃ/ | **c**asa (房子) / **c**iao (你好) |\n| D d | /d/ | **d**onna (女人) |\n| E e | /e/ 或 /ɛ/ | **e**ssere (是) |\n| F f | /f/ | **f**esta (节日) |\n| G g | /g/ 或 /dʒ/ | **g**atto (猫) / **g**ente (人们) |\n| H h | 不发音 | **h**o (我有) |\n| I i | /i/ | **i**taliano (意大利语) |\n| L l | /l/ | **l**una (月亮) |\n| M m | /m/ | **m**amma (妈妈) |\n| N n | /n/ | **n**otte (夜晚) |\n| O o | /o/ 或 /ɔ/ | **o**ra (现在) |\n| P p | /p/ | **p**adre (父亲) |\n| Q q | /k/ | **q**uando (何时) |\n| R r | /r/ | **r**oma (罗马) |\n| S s | /s/ 或 /z/ | **s**ole (太阳) / **s**baglio (错误) |\n| T t | /t/ | **t**avolo (桌子) |\n| U u | /u/ | **u**no (一) |\n| V v | /v/ | **v**ino (葡萄酒) |\n| Z z | /ts/ 或 /dz/ | **z**io (叔叔) / **z**ero (零) |\n\n### 元音发音\n- **A**: 类似英语 \"father\" 中的 a，但更短。\n- **E**: 有两种发音：闭口 /e/ (如 \"pesca\" 桃子) 和开口 /ɛ/ (如 \"pesca\" 钓鱼)。\n- **I**: 类似英语 \"machine\" 中的 i。\n- **O**: 有两种发音：闭口 /o/ (如 \"sole\" 太阳) 和开口 /ɔ/ (如 \"uomo\" 男人)。\n- **U**: 类似英语 \"rude\" 中的 u。\n\n### 辅音发音要点\n- **C** 和 **G**: 在 a, o, u 前发硬音 (c=/k/, g=/g/); 在 e, i 前发软音 (c=/tʃ/, g=/dʒ/)。\n- **H**: 不发音，用于改变 c 和 g 的发音 (如 \"che\" 发 /ke/)。\n- **S**: 在词首或清辅音前发 /s/; 在浊辅音或元音间常发 /z/。\n- **Z**: 通常发 /ts/ (如 \"pizza\") 或 /dz/ (如 \"zero\")。\n\n### 动词 essere (是) 的现在时变位\n| 人称 | 变位 | 翻译 |\n|------|------|------|\n| io | sono | 我是 |\n| tu | sei | 你是 |\n| lui/lei | è | 他/她是 |\n| noi | siamo | 我们是 |\n| voi | siete | 你们是 |\n| loro | sono | 他们是 |\n\n例句：\n- Io sono Marco. (我是马可。)\n- Tu sei di Roma? (你来自罗马吗？)\n- Lui è italiano. (他是意大利人。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice '你好' in italiano?",
+        "options": [
+          "Arrivederci",
+          "Ciao",
+          "Buongiorno",
+          "Piacere"
+        ],
+        "answer": 1,
+        "explanation": "'Ciao' 是常用的非正式问候，意为'你好/再见'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale lettera non fa parte dell'alfabeto italiano?",
+        "options": [
+          "A",
+          "B",
+          "K",
+          "C"
+        ],
+        "answer": 2,
+        "explanation": "意大利语字母表包含21个字母，K是外来字母，不属于基本字母表。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Io _____ di Roma. (essere)",
+        "answer": "sono",
+        "explanation": "动词essere的第一人称单数变位是sono。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Come ti _____? (chiamarsi)",
+        "answer": "chiami",
+        "explanation": "反身动词chiamarsi的变位：ti chiami (你叫)。"
+      }
+    ]
+  },
+  "title": "第1课：字母与发音"
+}

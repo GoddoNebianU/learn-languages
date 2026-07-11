@@ -1,0 +1,181 @@
+{
+  "article": {
+    "body": "Oggi è sabato e Marco sta lavorando in giardino. Sta tagliando l'erba mentre sua sorella sta annaffiando i fiori. Nel frattempo, la loro madre sta preparando il pranzo in cucina. Al telefono, un amico chiede: \"Cosa stai facendo?\" Marco risponde: \"Sto lavorando in giardino. E tu?\" L'amico dice: \"Sto studiando per l'esame.\" Tutti sono impegnati in attività diverse.",
+    "translation": "今天是星期六，马可正在花园里工作。他正在割草，而他的妹妹正在浇花。与此同时，他们的母亲正在厨房准备午餐。在电话里，一个朋友问：“你在做什么？”马可回答：“我正在花园里工作。你呢？”朋友说：“我正在为考试学习。”大家都在忙着不同的活动。"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "text": "Pronto? Ciao, Luca! Cosa stai facendo?",
+        "translation": "喂？你好，卢卡！你在做什么？"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Ciao Marco! Sto studiando per l'esame di storia. E tu?",
+        "translation": "你好马可！我正在为历史考试学习。你呢？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Io sto lavorando in giardino. Sto tagliando l'erba.",
+        "translation": "我正在花园里工作。我在割草。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Che fatica! Di solito preferisci studiare, vero?",
+        "translation": "真累啊！你通常更喜欢学习，对吧？"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Sì, ma oggi fa bel tempo e voglio stare all'aperto.",
+        "translation": "是的，但今天天气好，我想待在户外。"
+      },
+      {
+        "speaker": "Luca",
+        "text": "Capisco. Allora buon lavoro! A dopo.",
+        "translation": "我明白了。那么工作顺利！回头见。"
+      },
+      {
+        "speaker": "Marco",
+        "text": "Grazie, ciao!",
+        "translation": "谢谢，再见！"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "stare",
+        "pronunciation": "ˈstaːre",
+        "translation": "在，处于",
+        "partOfSpeech": "动词",
+        "example": "Sto bene, grazie.",
+        "exampleTranslation": "我很好，谢谢。"
+      },
+      {
+        "word": "gerundio",
+        "pronunciation": "dʒeˈrundjo",
+        "translation": "副动词",
+        "partOfSpeech": "名词",
+        "example": "Il gerundio si usa con stare.",
+        "exampleTranslation": "副动词与stare连用。"
+      },
+      {
+        "word": "tagliare",
+        "pronunciation": "taʎˈʎaːre",
+        "translation": "切，割",
+        "partOfSpeech": "动词",
+        "example": "Sto tagliando l'erba.",
+        "exampleTranslation": "我正在割草。"
+      },
+      {
+        "word": "annaffiare",
+        "pronunciation": "annafˈfjaːre",
+        "translation": "浇（水）",
+        "partOfSpeech": "动词",
+        "example": "Lei sta annaffiando i fiori.",
+        "exampleTranslation": "她正在浇花。"
+      },
+      {
+        "word": "preparare",
+        "pronunciation": "prepaˈraːre",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "La mamma sta preparando il pranzo.",
+        "exampleTranslation": "妈妈正在准备午餐。"
+      },
+      {
+        "word": "studiare",
+        "pronunciation": "stuˈdjaːre",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Luca sta studiando per l'esame.",
+        "exampleTranslation": "卢卡正在为考试学习。"
+      },
+      {
+        "word": "lavorare",
+        "pronunciation": "lavoˈraːre",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "Marco sta lavorando in giardino.",
+        "exampleTranslation": "马可正在花园里工作。"
+      },
+      {
+        "word": "giardino",
+        "pronunciation": "dʒarˈdiːno",
+        "translation": "花园",
+        "partOfSpeech": "名词",
+        "example": "Il giardino è grande.",
+        "exampleTranslation": "花园很大。"
+      },
+      {
+        "word": "esame",
+        "pronunciation": "eˈzaːme",
+        "translation": "考试",
+        "partOfSpeech": "名词",
+        "example": "L'esame di storia è difficile.",
+        "exampleTranslation": "历史考试很难。"
+      },
+      {
+        "word": "fatica",
+        "pronunciation": "faˈtiːka",
+        "translation": "疲劳，累",
+        "partOfSpeech": "名词",
+        "example": "Che fatica!",
+        "exampleTranslation": "真累啊！"
+      },
+      {
+        "word": "all'aperto",
+        "pronunciation": "all‿aˈpɛrto",
+        "translation": "在户外",
+        "partOfSpeech": "副词短语",
+        "example": "Mi piace stare all'aperto.",
+        "exampleTranslation": "我喜欢待在户外。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 现在进行时 (Stare + gerundio)\n\n现在进行时用于描述正在进行的动作，由助动词 **stare** 的变位加上动词的 **gerundio**（副动词）构成。\n\n### 构成\n1. **stare** 的现在时变位：\n   | 人称 | 变位 |\n   |------|------|\n   | io   | sto  |\n   | tu   | stai |\n   | lui/lei/Lei | sta |\n   | noi  | stiamo |\n   | voi  | state |\n   | loro | stanno |\n\n2. **gerundio** 的构成：\n   - **-are** 动词：去掉词尾 -are，加上 **-ando**\n     - parlare → parlando\n     - lavorare → lavorando\n   - **-ere** 动词：去掉词尾 -ere，加上 **-endo**\n     - leggere → leggendo\n     - scrivere → scrivendo\n   - **-ire** 动词：去掉词尾 -ire，加上 **-endo**\n     - dormire → dormendo\n     - finire → finendo\n\n### 用法\n- 表示说话时正在进行的动作：\n  - **Cosa stai facendo?** (你在做什么？)\n  - **Sto leggendo un libro.** (我正在读一本书。)\n- 注意：stare + gerundio 不能用于表示习惯性动作（应用一般现在时）。\n\n### 例句\n- **Marco sta tagliando l'erba.** (马可正在割草。)\n- **Noi stiamo studiando italiano.** (我们正在学习意大利语。)\n- **Voi state mangiando?** (你们正在吃吗？)\n\n### 与前置词连用\n本课对话中使用了前置词 **per** (为了) 和 **in** (在...里)：\n- **Sto studiando per l'esame.** (我正在为考试学习。)\n- **Sto lavorando in giardino.** (我正在花园里工作。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente 'stare + gerundio'?",
+        "options": [
+          "Io studio ogni giorno.",
+          "Io sto studiando ora.",
+          "Io ho studiato ieri.",
+          "Io studierò domani."
+        ],
+        "answer": 1,
+        "explanation": "现在进行时表示正在进行的动作，'sto studiando' 意为'我正在学习'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si forma il gerundio del verbo 'leggere'?",
+        "options": [
+          "leggando",
+          "leggendo",
+          "leggente",
+          "letto"
+        ],
+        "answer": 1,
+        "explanation": "'leggere' 是 -ere 动词，去掉 -ere 加 -endo 得到 'leggendo'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Loro ______ (stare) ______ (mangiare) in cucina.",
+        "answer": "stanno mangiando",
+        "explanation": "loro 的 stare 变位是 'stanno'，mangiare 的 gerundio 是 'mangiando'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Tu cosa ______ (stare) ______ (fare)?",
+        "answer": "stai facendo",
+        "explanation": "tu 的 stare 变位是 'stai'，fare 的 gerundio 是 'facendo'。"
+      }
+    ]
+  },
+  "title": "第3课：现在进行时 (stare + gerundio)"
+}
