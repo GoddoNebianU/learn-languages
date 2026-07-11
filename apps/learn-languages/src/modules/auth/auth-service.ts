@@ -4,15 +4,18 @@ import {
   repoFindUserById,
   repoDeleteUserCascade,
   repoGetUserProfileStats,
+  repoUpdateOwnProfile,
 } from "./auth-repository";
 import {
   ServiceInputGetUserProfileByUsername,
   ServiceInputGetUserProfileById,
   ServiceInputDeleteAccount,
   ServiceInputGetUserProfileStats,
+  ServiceInputUpdateOwnProfile,
   ServiceOutputUserProfile,
   ServiceOutputDeleteAccount,
   ServiceOutputUserProfileStats,
+  ServiceOutputUpdateOwnProfile,
 } from "./auth-service-dto";
 import { createLogger } from "@/lib/logger";
 
@@ -44,4 +47,12 @@ export async function serviceDeleteAccount(
 ): Promise<ServiceOutputDeleteAccount> {
   log.info("Deleting account", { userId: dto.userId });
   return await repoDeleteUserCascade({ userId: dto.userId });
+}
+
+export async function serviceUpdateOwnProfile(
+  dto: ServiceInputUpdateOwnProfile
+): Promise<ServiceOutputUpdateOwnProfile> {
+  log.debug("Updating own profile", { userId: dto.userId });
+  await repoUpdateOwnProfile(dto);
+  return { success: true };
 }

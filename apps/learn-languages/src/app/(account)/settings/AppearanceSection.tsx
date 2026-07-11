@@ -1,0 +1,64 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useTheme } from "@/components/theme-provider";
+import { cn } from "@/utils/cn";
+import { Button } from "@/design-system/button";
+import { Palette } from "lucide-react";
+import { SettingsSection } from "./SettingsSection";
+
+export function AppearanceSection() {
+  const t = useTranslations("settings");
+  const { currentTheme, setTheme, availableThemes } = useTheme();
+
+  const themeNames: Record<string, string> = {
+    teal: t("themeNames.teal"),
+    blue: t("themeNames.blue"),
+    violet: t("themeNames.violet"),
+    rose: t("themeNames.rose"),
+    amber: t("themeNames.amber"),
+    emerald: t("themeNames.emerald"),
+    orange: t("themeNames.orange"),
+    slate: t("themeNames.slate"),
+    sage: t("themeNames.sage"),
+    taupe: t("themeNames.taupe"),
+    mauve: t("themeNames.mauve"),
+    mist: t("themeNames.mist"),
+    dusty: t("themeNames.dusty"),
+    olive: t("themeNames.olive"),
+  };
+
+  return (
+    <SettingsSection
+      icon={<Palette size={18} />}
+      title={t("sectionAppearance")}
+      description={t("sectionAppearanceDesc")}
+    >
+      <h3 className="mb-3 text-sm font-medium text-gray-700">{t("themeColor")}</h3>
+      <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
+        {availableThemes.map((theme) => (
+          <Button
+            key={theme.id}
+            variant="light"
+            onClick={() => setTheme(theme.id)}
+            className={cn(
+              "group relative flex h-auto flex-col items-center gap-2 rounded-lg p-2 transition-all",
+              currentTheme === theme.id ? "ring-2 ring-offset-2" : "hover:bg-gray-50"
+            )}
+            style={{
+              ["--tw-ring-color" as string]: theme.colors[500],
+            }}
+          >
+            <div
+              className="h-8 w-8 rounded-full shadow-md ring-1 ring-black/10"
+              style={{ backgroundColor: theme.colors[500] }}
+            />
+            <span className="text-xs text-gray-600 group-hover:text-gray-900">
+              {themeNames[theme.id] ?? theme.id}
+            </span>
+          </Button>
+        ))}
+      </div>
+    </SettingsSection>
+  );
+}

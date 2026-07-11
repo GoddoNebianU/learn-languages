@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from "react";
 import { synthesizeTts } from "@/lib/ai/tts";
+import { getTtsSpeed } from "@/shared/constants/preferences";
 
 /**
  * 可复用的音频播放 hook。
@@ -16,7 +17,7 @@ import { synthesizeTts } from "@/lib/ai/tts";
 export function useAudioPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
-  const speedRef = useRef(1);
+  const speedRef = useRef(getTtsSpeed());
   const lastSpokenTextRef = useRef<string | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);

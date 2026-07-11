@@ -5,6 +5,7 @@ import { devtools } from "zustand/middleware";
 import { toast } from "sonner";
 import type { SrtPlayerStore, SubtitleEntry } from "../types";
 import type { RefObject } from "react";
+import { getSrtAutoPause } from "@/shared/constants/preferences";
 
 let videoRef: RefObject<HTMLVideoElement | null> | null;
 let autoPauseTimeoutId: ReturnType<typeof setTimeout> | null = null;
@@ -65,7 +66,7 @@ export const useSrtPlayerStore = create<SrtPlayerStore>()(
       },
 
       controls: {
-        autoPause: true,
+        autoPause: getSrtAutoPause(),
       },
 
       setVideoUrl: (url) =>

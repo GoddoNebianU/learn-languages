@@ -47,3 +47,10 @@ export type RepoInputDeleteUserCascade = {
 export type RepoOutputDeleteUserCascade = {
   success: boolean;
 };
+
+export type RepoInputUpdateOwnProfile = {
+  userId: string;
+  displayUsername: string | null;
+  bio: string | null;
+  image: string | null;
+};

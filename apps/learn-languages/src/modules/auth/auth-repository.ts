@@ -7,6 +7,7 @@ import {
   RepoInputFindUserByUsername,
   RepoInputDeleteUserCascade,
   RepoInputGetUserProfileStats,
+  RepoInputUpdateOwnProfile,
   RepoOutputUserProfile,
   RepoOutputDeleteUserCascade,
   RepoOutputUserProfileStats,
@@ -126,4 +127,18 @@ export async function repoDeleteUserCascade(
   log.info("Cascade delete completed for user", { userId });
 
   return { success: true };
+}
+
+export async function repoUpdateOwnProfile(
+  dto: RepoInputUpdateOwnProfile
+): Promise<void> {
+  await prisma.user.update({
+    where: { id: dto.userId },
+    data: {
+      displayUsername: dto.displayUsername,
+      bio: dto.bio,
+      image: dto.image,
+    },
+  });
+  log.info("User profile updated", { userId: dto.userId });
 }

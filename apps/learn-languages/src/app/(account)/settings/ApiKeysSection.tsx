@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition, useCallback } from "react";
-import { Copy, Check, Trash2, Plus, Key, AlertTriangle, BookOpen } from "lucide-react";
+import { Copy, Check, Trash2, Plus, AlertTriangle, BookOpen, KeyRound } from "lucide-react";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Field } from "@/design-system/field";
@@ -11,6 +11,7 @@ import { Alert } from "@/design-system/alert";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { actionCreateApiKey, actionListApiKeys, actionRevokeApiKey } from "@/modules/api-key/api-key-action";
+import { SettingsSection } from "./SettingsSection";
 
 interface ApiKeyDisplay {
   id: string;
@@ -82,23 +83,19 @@ export function ApiKeysSection() {
   }
 
   return (
-    <div className="mt-8">
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Key className="h-5 w-5 text-gray-500" />
-          <h2 className="text-lg font-semibold text-gray-800">{t("title")}</h2>
-        </div>
+    <SettingsSection
+      icon={<KeyRound size={18} />}
+      title={t("title")}
+      description={t.rich("description", {
+        code: (chunks) => <code className="rounded bg-gray-100 px-1">{chunks}</code>,
+      })}
+      headerExtra={
         <Link href="/api-docs" className="inline-flex items-center gap-1 text-sm text-primary-500 hover:text-primary-600 hover:underline">
           <BookOpen size={15} />
           {t("apiDocs")}
         </Link>
-      </div>
-      <p className="mb-4 text-sm text-gray-500">
-        {t.rich("description", {
-          code: (chunks) => <code className="rounded bg-gray-100 px-1">{chunks}</code>,
-        })}
-      </p>
-
+      }
+    >
       {/* Created key display */}
       {createdKey && (
         <Alert variant="warning" className="mb-4">
@@ -180,6 +177,6 @@ export function ApiKeysSection() {
           ))}
         </div>
       )}
-    </div>
+    </SettingsSection>
   );
 }

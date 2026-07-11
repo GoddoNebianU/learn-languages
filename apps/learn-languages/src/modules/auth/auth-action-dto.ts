@@ -1,6 +1,12 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
-import { LENGTH_MAX_USERNAME, LENGTH_MIN_USERNAME } from "@/shared/constants/constant";
+import {
+  LENGTH_MAX_USERNAME,
+  LENGTH_MIN_USERNAME,
+  LENGTH_MAX_DISPLAY_NAME,
+  LENGTH_MAX_BIO,
+  LENGTH_MAX_IMAGE_URL,
+} from "@/shared/constants/constant";
 
 const schemaActionInputGetUserProfileByUsername = z.object({
   username: z.string().min(LENGTH_MIN_USERNAME).max(LENGTH_MAX_USERNAME),
@@ -56,6 +62,25 @@ export type ActionOutputUserProfileStats = {
 };
 
 export type ActionOutputDeleteAccount = {
+  success: boolean;
+  message: string;
+};
+
+const schemaActionInputUpdateOwnProfile = z.object({
+  displayUsername: z.string().max(LENGTH_MAX_DISPLAY_NAME).trim().nullish(),
+  bio: z.string().max(LENGTH_MAX_BIO).trim().nullish(),
+  image: z.string().max(LENGTH_MAX_IMAGE_URL).trim().nullish(),
+});
+
+export type ActionInputUpdateOwnProfile = z.infer<
+  typeof schemaActionInputUpdateOwnProfile
+>;
+
+export const validateActionInputUpdateOwnProfile = generateValidator(
+  schemaActionInputUpdateOwnProfile
+);
+
+export type ActionOutputUpdateOwnProfile = {
   success: boolean;
   message: string;
 };

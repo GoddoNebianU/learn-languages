@@ -38,3 +38,14 @@ export type ServiceInputDeleteAccount = {
 export type ServiceOutputDeleteAccount = {
   success: boolean;
 };
+
+export type ServiceInputUpdateOwnProfile = {
+  userId: string;
+  displayUsername: string | null;
+  bio: string | null;
+  image: string | null;
+};
+
+export type ServiceOutputUpdateOwnProfile = {
+  success: boolean;
+};

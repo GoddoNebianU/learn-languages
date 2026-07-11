@@ -7,16 +7,20 @@ import { createLogger } from "@/lib/logger";
 import {
   ActionInputGetUserProfileByUsername,
   ActionInputGetUserProfileStats,
+  ActionInputUpdateOwnProfile,
   ActionOutputDeleteAccount,
   ActionOutputUserProfile,
   ActionOutputUserProfileStats,
+  ActionOutputUpdateOwnProfile,
   validateActionInputGetUserProfileByUsername,
   validateActionInputGetUserProfileStats,
+  validateActionInputUpdateOwnProfile,
 } from "./auth-action-dto";
 import {
   serviceGetUserProfileByUsername,
   serviceGetUserProfileStats,
   serviceDeleteAccount,
+  serviceUpdateOwnProfile,
 } from "./auth-service";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -129,5 +133,37 @@ export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> 
   } catch (e) {
     log.error("Delete account failed", { error: e });
     return { success: false, message: "Failed to delete account" };
+  }
+}
+
+export async function actionUpdateOwnProfile(
+  dto: ActionInputUpdateOwnProfile
+): Promise<ActionOutputUpdateOwnProfile> {
+  try {
+    const userId = await getCurrentUserId();
+    if (!userId) {
+      return { success: false, message: "Unauthorized" };
+    }
+
+    const validated = validateActionInputUpdateOwnProfile(dto);
+
+    await serviceUpdateOwnProfile({
+      userId,
+      displayUsername: validated.displayUsername ?? null,
+      bio: validated.bio ?? null,
+      image: validated.image ?? null,
+    });
+
+    await logActivity({
+      userId,
+      action: ACTIVITY_ACTIONS.AUTH.PROFILE_UPDATE,
+      entityType: "user",
+      entityId: userId,
+    });
+
+    return { success: true, message: "Profile updated successfully" };
+  } catch (e) {
+    log.error("Update own profile failed", { error: e });
+    return { success: false, message: "Failed to update profile" };
   }
 }

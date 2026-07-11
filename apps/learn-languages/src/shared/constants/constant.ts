@@ -20,3 +20,7 @@ export const LENGTH_MAX_USERNAME = 30;
 export const LENGTH_MIN_USERNAME = 3;
 export const LENGTH_MAX_PASSWORD = 100;
 export const LENGTH_MIN_PASSWORD = 8;
+
+export const LENGTH_MAX_DISPLAY_NAME = 50;
+export const LENGTH_MAX_BIO = 200;
+export const LENGTH_MAX_IMAGE_URL = 500;

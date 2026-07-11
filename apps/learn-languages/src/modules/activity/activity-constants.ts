@@ -13,6 +13,7 @@ export const ACTIVITY_ACTIONS = {
     SIGNUP: "auth.signup",
     LOGOUT: "auth.logout",
     DELETE_ACCOUNT: "auth.delete_account",
+    PROFILE_UPDATE: "auth.profile_update",
     PASSWORD_RESET_REQUEST: "auth.password_reset_request",
     EMAIL_VERIFY_SEND: "auth.email_verify_send",
   },
