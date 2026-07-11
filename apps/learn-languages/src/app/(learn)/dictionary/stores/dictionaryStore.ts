@@ -10,6 +10,16 @@ import { getNativeName } from "@/shared/constants/languages";
 
 export { getNativeName };
 
+let toastMessages = {
+  searchFailed: "Search failed",
+  reLookupSuccessful: "Re-lookup successful",
+  reLookupFailed: "Re-lookup failed",
+};
+
+export function setDictionaryToastMessages(messages: Partial<typeof toastMessages>) {
+  toastMessages = { ...toastMessages, ...messages };
+}
+
 export interface DictionaryState {
   query: string;
   queryLang: string;
@@ -72,13 +82,11 @@ export const useDictionaryStore = create<DictionaryStore>()(
             set({ searchResult: result.data });
           } else {
             set({ searchResult: null });
-            // TODO: i18n - pass translated message from component (common.searchFailed)
-            handleResultMessage(result.message, "Search failed");
+            handleResultMessage(result.message, toastMessages.searchFailed);
           }
         } catch (error) {
           set({ searchResult: null });
-          // TODO: i18n - pass translated message from component (common.searchFailed)
-          toast.error("Search failed");
+          toast.error(toastMessages.searchFailed);
         } finally {
           set({ isSearching: false });
         }
@@ -103,15 +111,12 @@ export const useDictionaryStore = create<DictionaryStore>()(
 
           if (result.success && result.data) {
             set({ searchResult: result.data });
-            // TODO: i18n - pass translated message from component (common.reLookupSuccessful)
-            toast.success("Re-lookup successful");
+            toast.success(toastMessages.reLookupSuccessful);
           } else {
-            // TODO: i18n - pass translated message from component (common.reLookupFailed)
-            handleResultMessage(result.message, "Re-lookup failed");
+            handleResultMessage(result.message, toastMessages.reLookupFailed);
           }
         } catch (error) {
-          // TODO: i18n - pass translated message from component (common.reLookupFailed)
-          toast.error("Re-lookup failed");
+          toast.error(toastMessages.reLookupFailed);
         } finally {
           set({ isSearching: false });
         }

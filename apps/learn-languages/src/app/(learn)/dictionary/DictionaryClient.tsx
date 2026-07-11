@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useDictionaryStore } from "./stores/dictionaryStore";
+import { useDictionaryStore, setDictionaryToastMessages } from "./stores/dictionaryStore";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
@@ -22,6 +22,7 @@ interface DictionaryClientProps {
 
 function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
   const t = useTranslations("dictionary");
+  const tc = useTranslations("common");
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -48,6 +49,14 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
       });
     }
   }, [session?.user?.id, noSignup]);
+
+  useEffect(() => {
+    setDictionaryToastMessages({
+      searchFailed: tc("searchFailed"),
+      reLookupSuccessful: tc("reLookupSuccessful"),
+      reLookupFailed: tc("reLookupFailed"),
+    });
+  }, [tc]);
 
   const handleModeToggle = (mode: "normal" | "reading") => {
     if (mode === "reading") {

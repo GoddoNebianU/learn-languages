@@ -37,6 +37,15 @@ export function markAutoPaused() {
   wasAutoPaused = true;
 }
 
+let toastMessages = {
+  uploadVideoAndSubtitleFirst: "Please upload video and subtitle files first",
+  videoPlaybackFailed: "Video playback failed",
+};
+
+export function setSrtPlayerToastMessages(messages: Partial<typeof toastMessages>) {
+  toastMessages = { ...toastMessages, ...messages };
+}
+
 export const useSrtPlayerStore = create<SrtPlayerStore>()(
   devtools(
     (set, get) => ({
@@ -83,14 +92,12 @@ export const useSrtPlayerStore = create<SrtPlayerStore>()(
       play: () => {
         const state = get();
         if (!state.video.url || !state.subtitle.url || state.subtitle.data.length === 0) {
-          // TODO: i18n - pass translated message from component (common.uploadVideoAndSubtitleFirst)
-          toast.error("Please upload video and subtitle files first");
+          toast.error(toastMessages.uploadVideoAndSubtitleFirst);
           return;
         }
         if (videoRef?.current) {
           videoRef.current.play().catch((error) => {
-            // TODO: i18n - pass translated message from component (common.videoPlaybackFailed)
-            toast.error("Video playback failed: " + error.message);
+            toast.error(`${toastMessages.videoPlaybackFailed}: ${error.message}`);
           });
           set({ video: { ...state.video, isPlaying: true } });
         }

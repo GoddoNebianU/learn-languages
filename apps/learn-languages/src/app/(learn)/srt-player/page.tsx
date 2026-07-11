@@ -11,7 +11,7 @@ import { useVideoSync } from "./hooks/useVideoSync";
 import { useSubtitleSync } from "./hooks/useSubtitleSync";
 import { useSrtPlayerShortcuts } from "./hooks/useKeyboardShortcuts";
 import { loadSubtitle } from "./utils/subtitleParser";
-import { useSrtPlayerStore, setVideoRef } from "./stores/srtPlayerStore";
+import { useSrtPlayerStore, setVideoRef, setSrtPlayerToastMessages } from "./stores/srtPlayerStore";
 import { useFileUpload } from "./hooks/useFileUpload";
 import { SubtitleProgressBar } from "./components/SubtitleProgressBar";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import Link from "next/link";
 export default function SrtPlayerPage() {
   const t = useTranslations("home");
   const srtT = useTranslations("srt_player");
+  const tc = useTranslations("common");
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const { uploadVideo, uploadSubtitle } = useFileUpload();
@@ -48,6 +49,13 @@ export default function SrtPlayerPage() {
   useEffect(() => {
     setVideoRef(videoRef);
   }, [videoRef]);
+
+  useEffect(() => {
+    setSrtPlayerToastMessages({
+      uploadVideoAndSubtitleFirst: tc("uploadVideoAndSubtitleFirst"),
+      videoPlaybackFailed: tc("videoPlaybackFailed"),
+    });
+  }, [tc]);
 
   const canPlay = !!videoUrl && !!subtitleUrl && subtitleData.length > 0;
 
