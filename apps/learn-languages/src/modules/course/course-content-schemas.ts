@@ -13,7 +13,7 @@ export const dialogueLineSchema = z.object({
   speaker: z.string(),
   text: z.string(),
   translation: z.string().optional(),
-  gender: z.enum(["male", "female"]).optional(),
+  gender: z.enum(["male", "female"]),
 });
 
 export const exerciseQuestionSchema = z.object({
@@ -29,7 +29,7 @@ export const lessonContentSchema = z.object({
     .object({
       body: z.string(),
       translation: z.string().optional(),
-      gender: z.enum(["male", "female"]).optional(),
+      gender: z.enum(["male", "female"]),
     })
     .optional(),
   dialogue: z
@@ -66,7 +66,7 @@ export type ExerciseQuestion = z.infer<typeof exerciseQuestionSchema>;
 export type LessonContent = z.infer<typeof lessonContentSchema>;
 
 export const EMPTY_LESSON_CONTENT: LessonContent = {
-  article: { body: "" },
+  article: { body: "", gender: "female" },
   dialogue: { lines: [] },
   vocabulary: { items: [] },
   grammar: { body: "" },

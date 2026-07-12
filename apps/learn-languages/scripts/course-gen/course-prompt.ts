@@ -64,7 +64,7 @@ ${chapter.title}
 ${previous}
 ${fewShot ? `\n${fewShot}\n` : ""}
 ## 生成要求
-1. article：8-10 句短文（${lang}），有完整的故事情节或场景描述（不是简单句型罗列），附${learner}翻译。若全文以男性视角朗读（如第一人称男性叙述者），在 article 加 "gender": "male"；否则不加（默认女性音色）
+1. article：8-10 句短文（${lang}），有完整的故事情节或场景描述（不是简单句型罗列），附${learner}翻译。在 article 必须加 "gender": "male" 或 "female"（第一人称按叙述者性别，第三人称按主要人物性别或默认 "female"），决定 TTS 朗读音色
 2. dialogue：8-10 行对话，自然流畅，有问答互动和上下文衔接（不是机械句型替换），每行含 speaker、text（${lang}）、translation（${learner}）、gender（按说话人性别填 "male" 或 "female"，决定 TTS 朗读音色，务必与角色性别一致）
 3. vocabulary：10-12 个词汇，每个含 word、pronunciation（IPA或罗马音）、translation（${learner}）、partOfSpeech、example（${lang}例句）、exampleTranslation（${learner}翻译）。例句要典型，体现该词的真实用法
 4. grammar：Markdown 格式语法讲解，含例句和对比表格，至少 800 字符
@@ -78,7 +78,7 @@ ${fewShot ? `\n${fewShot}\n` : ""}
 返回 JSON：
 {
   "title": "${lesson.title}",
-  "article": { "body": "...", "translation": "..." },
+  "article": { "body": "...", "translation": "...", "gender": "male" },
   "dialogue": { "lines": [{ "speaker": "...", "text": "...", "translation": "...", "gender": "female" }] },
   "vocabulary": { "items": [{ "word": "...", "pronunciation": "...", "translation": "...", "partOfSpeech": "...", "example": "...", "exampleTranslation": "..." }] },
   "grammar": { "body": "..." },

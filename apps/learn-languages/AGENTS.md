@@ -59,7 +59,7 @@ const result = await callAI("translate", { sourceText, sourceLanguage, targetLan
 
 缓存容错：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
 
-TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young）；课程对话行 / 文章的 `gender` 字段标记朗读者性别传入，未标记一律 female。`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
+TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young adult）；课程对话行 / 文章的 `gender` 字段为必选项（`"male"` / `"female"`），标记朗读者性别传入。`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
 
 ## 认证
 
