@@ -174,6 +174,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                 alt={content.illustration.dialogue.alt}
                 width={512}
                 height={512}
+                loading="eager"
                 className="h-auto w-full rounded-xl shadow-sm"
               />
             </div>
