@@ -1,0 +1,197 @@
+{
+  "article": {
+    "body": "بىز بۈگۈن كىتابخانىدا ئۇچرىشىپ، بىرلىكتە ئوقۇدۇق. مەن ئەسسالامۇئەلەيكۇم دەپ سالام بەردىم. ئۇ ياخشىمۇسىز دەپ جاۋاب بەردى. بىز كۆپ سۆزلەشتۇق. ئاخىرىدا، مەن خوش دەپ قايتىم. ئۇ كۆرۈشەيلى دېدى.",
+    "translation": "今天我们约在图书馆见面，一起学习了。我问候了你好。他回答你好吗。我们聊了很多。最后，我道别后回去了。他说回头见。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەھمەد",
+        "text": "ئەسسالامۇئەلەيكۇم! ياخشىمۇسىز؟",
+        "translation": "你好！你好吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ۋەئەلەيكۇم ئەسسالام! ياخشى، رەھمەت. سىزچۇ؟",
+        "translation": "你好！我很好，谢谢。您呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "مەنمۇ ياخشى. بۈگۈن كىتابخانىغا بارامسىز؟",
+        "translation": "我也很好。今天您去图书馆吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ھەئە، بارىمەن. بىرلىكتە بارايلى؟",
+        "translation": "是的，我去。我们一起去吧？",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "ماقۇل. كېتەيلى!",
+        "translation": "好的。我们走吧！",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "كىتابخانىدا كۆرۈشەيلى. خوش!",
+        "translation": "图书馆见。再见！",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەھمەد",
+        "text": "خوش! كۆرۈشەيلى!",
+        "translation": "再见！回头见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئەسسالامۇئەلەيكۇم",
+        "pronunciation": "essalamu eleykum",
+        "translation": "你好（伊斯兰问候）",
+        "partOfSpeech": "问候语",
+        "example": "ئەسسالامۇئەلەيكۇم! ياخشىمۇسىز؟",
+        "exampleTranslation": "你好！你好吗？"
+      },
+      {
+        "word": "ياخشىمۇسىز",
+        "pronunciation": "yaxshimusiz",
+        "translation": "你好吗？（正式）",
+        "partOfSpeech": "问候语",
+        "example": "ياخشىمۇسىز؟ مەن ياخشى.",
+        "exampleTranslation": "你好吗？我很好。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "yaxshi",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن ھاۋا ياخشى.",
+        "exampleTranslation": "今天天气好。"
+      },
+      {
+        "word": "رەھمەت",
+        "pronunciation": "rehmet",
+        "translation": "谢谢",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت، مەن ياخشى.",
+        "exampleTranslation": "谢谢，我很好。"
+      },
+      {
+        "word": "خوش",
+        "pronunciation": "xosh",
+        "translation": "再见",
+        "partOfSpeech": "告别语",
+        "example": "خوش! كۆرۈشەيلى!",
+        "exampleTranslation": "再见！回头见！"
+      },
+      {
+        "word": "كۆرۈشەيلى",
+        "pronunciation": "körüsheyli",
+        "translation": "回头见",
+        "partOfSpeech": "告别语",
+        "example": "ئەتە كۆرۈشەيلى.",
+        "exampleTranslation": "明天见。"
+      },
+      {
+        "word": "ھەئە",
+        "pronunciation": "hée",
+        "translation": "是",
+        "partOfSpeech": "副词",
+        "example": "ھەئە، مەن ئوقۇغۇچى.",
+        "exampleTranslation": "是的，我是学生。"
+      },
+      {
+        "word": "ياق",
+        "pronunciation": "yaq",
+        "translation": "不",
+        "partOfSpeech": "副词",
+        "example": "ياق، ئۇ ئوقۇغۇچى ئەمەس.",
+        "exampleTranslation": "不，他不是学生。"
+      },
+      {
+        "word": "مەن",
+        "pronunciation": "men",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "مەن ئەھمەد.",
+        "exampleTranslation": "我是艾合买提。"
+      },
+      {
+        "word": "سەن",
+        "pronunciation": "sen",
+        "translation": "你（非正式）",
+        "partOfSpeech": "代词",
+        "example": "سەن ياخشىمۇسەن؟",
+        "exampleTranslation": "你好吗？"
+      },
+      {
+        "word": "كىتابخانا",
+        "pronunciation": "kitabxana",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "بىز كىتابخانىدا ئوقۇيمىز.",
+        "exampleTranslation": "我们在图书馆学习。"
+      },
+      {
+        "word": "بىز",
+        "pronunciation": "biz",
+        "translation": "我们",
+        "partOfSpeech": "代词",
+        "example": "بىز ئوقۇغۇچىلار.",
+        "exampleTranslation": "我们是学生。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 元音和谐复习\n\nUyghur语有8个元音，分为前元音和后元音：\n- **前元音（ئالدى ئۈنۈك）**：ە، ئې، ئى، ئۆ، ئۈ\n- **后元音（ئارقا ئۈنۈك）**：ئا، ئو، ئۇ\n\n后缀根据词干最后一个元音选择前后变体。例如：\n- 复数后缀：后元音词干加 -لار，前元音词干加 -لەر\n  - ئوقۇغۇچى + لار → ئوقۇغۇچىلار (学生们)\n  - كىتاب + لار → كىتابلار (书们)\n  - ئۆي + لەر → ئۆيلەر (房子们)\n\n## 人称代词与系动词\n\n人称代词：\n- مەن (我)\n- سەن (你，非正式)\n- سىز (您，正式)\n- ئۇ (他/她)\n- بىز (我们)\n- سىلەر (你们)\n- ئۇلار (他们)\n\n系动词（名词/形容词作谓语时的人称后缀）：\n- 第一人称单数：-مەن (固定，无和谐变体)\n- 第二人称单数非正式：-سەن (固定)\n- 第二人称单数正式：-سىز (固定)\n- 第一人称复数：-مىز (固定)\n- 第二人称复数：-سىلەر (固定)\n- 第三人称：零形式 (默认) 或强调形式 -دۇر/-تۇر (后元音) / -دۈر/-تۈر (前元音)\n\n例如：\n- مەن ئوقۇغۇچىمەن. (我是学生。)\n- سەن ئوقۇغۇچىسەن. (你是学生。)\n- ئۇ ئوقۇغۇچى. (他是学生。)\n- بىز ئوقۇغۇچىمىز. (我们是学生。)\n\n## 否定\n\n否定用 ئەمەس，放在名词/形容词后，人称后缀加在 ئەمەس 上：\n- مەن ئوقۇغۇچى ئەمەسمەن. (我不是学生。)\n- ئۇ ئوقۇغۇچى ئەمەس. (他不是学生。)\n\n## 告别用语\n\n- خوش (再见)\n- كۆرۈشەيلى (回头见)\n\n注意：كۆرۈشەيلى 是动名词形式，用于告别时表示“我们见面吧”。\n\n## 对比表格\n\n| 中文 | Uyghur | 说明 |\n|------|--------|------|\n| 你好 | ئەسسالامۇئەلەيكۇم | 伊斯兰问候 |\n| 你好吗 | ياخشىمۇسىز | 正式 |\n| 我很好 | مەن ياخشى | 省略系动词 |\n| 谢谢 | رەھمەت | |\n| 再见 | خوش | |\n| 回头见 | كۆرۈشەيلى | |\n| 是 | ھەئە | |\n| 不是 | ياق | |"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“مەن ئوقۇغۇچىمەن.” 这句话中，系动词后缀是什么？",
+        "options": [
+          "-مەن",
+          "-سەن",
+          "-مىز",
+          "零形式"
+        ],
+        "answer": 0,
+        "explanation": "第一人称单数系动词后缀是 -مەن。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是前元音？",
+        "options": [
+          "ئا",
+          "ئو",
+          "ئۆ",
+          "ئۇ"
+        ],
+        "answer": 2,
+        "explanation": "ئۆ 是前元音，其他是后元音。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“ئۇ ئوقۇغۇچى ______.” (他不是学生) 请填入否定词和系动词。",
+        "answer": "ئەمەس",
+        "explanation": "第三人称否定用 ئەمەس，不加系动词后缀。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“بىز كىتابخانىدا ______.” (我们在图书馆见面) 请填入动词“见面”的适当形式。",
+        "answer": "كۆرۈشەيلى",
+        "explanation": "كۆرۈشەيلى 是“见面”的动名词形式，用于告别或约定。"
+      }
+    ]
+  },
+  "title": "تۆتىنچى دەرس: قايتا كۆرۈشەيلى 第4课：再见与告别"
+}

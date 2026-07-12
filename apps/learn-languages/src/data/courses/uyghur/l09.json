@@ -1,0 +1,209 @@
+{
+  "article": {
+    "body": "بۈگۈن مەن بازارغا باردىم. بازاردا نۇرغۇن مېۋە-چېۋە بار ئىدى. مەن بىر قىزىل ئالما كۆردۈم. ئۇ بەك چىرايلىق ئىدى. يەنە بىر سېرىق لىمون بار ئىدى. ئۇنىڭ رەڭگى يورۇق ئىدى. مەن يېشىل ئۈزۈممۇ كۆردۈم. ئۈزۈملەر تاتلىق ئىدى. بازاردا كۆك ئەنجۈرمۇ بار ئىدى. مەن بىر قارا ئانار ئالدىم. ئانارنىڭ رەڭگى قىزىل ئەمەس، قارا ئىدى. مەن ئۆيگە قايتىپ، مېۋىلەرنى يۈيدۈم.",
+    "translation": "今天我去市场了。市场里有很多水果。我看见一个红苹果。它很漂亮。还有一个黄色的柠檬。它的颜色是明亮的。我也看见了绿色的葡萄。葡萄很甜。市场里还有蓝色的无花果。我买了一个黑色的石榴。石榴的颜色不是红色，是黑色。我回到家，洗了水果。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ قانداق رەڭ؟",
+        "translation": "这是什么颜色？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "بۇ قىزىل رەڭ. بۇ قىزىل ئالما.",
+        "translation": "这是红色。这是红苹果。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ قانداق رەڭ؟",
+        "translation": "那是什么颜色？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ئۇ سېرىق رەڭ. ئۇ سېرىق لىمون.",
+        "translation": "那是黄色。那是黄柠檬。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ يېشىل ئۈزۈممۇ؟",
+        "translation": "这是绿葡萄吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ھەئە، بۇ يېشىل ئۈزۈم. ئۈزۈملەر تاتلىق.",
+        "translation": "是的，这是绿葡萄。葡萄很甜。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ ئاق گۈلمۇ؟",
+        "translation": "这是白花吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "ئايگۈل",
+        "text": "ياق، بۇ ئاق گۈل ئەمەس، بۇ قوڭۇر گۈل.",
+        "translation": "不，这不是白花，这是棕色的花。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت، ئايگۈل! مەن ئەمدى رەڭلەرنى بىلىمەن.",
+        "translation": "谢谢，阿依古丽！我现在知道颜色了。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "قىزىل",
+        "pronunciation": "qizil",
+        "translation": "红色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ قىزىل ئالما.",
+        "exampleTranslation": "这是红苹果。"
+      },
+      {
+        "word": "كۆك",
+        "pronunciation": "kök",
+        "translation": "蓝色的",
+        "partOfSpeech": "adjective",
+        "example": "ئاسمان كۆك.",
+        "exampleTranslation": "天空是蓝色的。"
+      },
+      {
+        "word": "يېشىل",
+        "pronunciation": "yéshil",
+        "translation": "绿色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ يېشىل ئۈزۈم.",
+        "exampleTranslation": "这是绿葡萄。"
+      },
+      {
+        "word": "سېرىق",
+        "pronunciation": "sériq",
+        "translation": "黄色的",
+        "partOfSpeech": "adjective",
+        "example": "ئۇ سېرىق لىمون.",
+        "exampleTranslation": "那是黄柠檬。"
+      },
+      {
+        "word": "قارا",
+        "pronunciation": "qara",
+        "translation": "黑色的",
+        "partOfSpeech": "adjective",
+        "example": "مەن قارا ئانار ئالدىم.",
+        "exampleTranslation": "我买了黑石榴。"
+      },
+      {
+        "word": "ئاق",
+        "pronunciation": "aq",
+        "translation": "白色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ ئاق گۈل.",
+        "exampleTranslation": "这是白花。"
+      },
+      {
+        "word": "قوڭۇر",
+        "pronunciation": "qoñur",
+        "translation": "棕色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ قوڭۇر گۈل.",
+        "exampleTranslation": "这是棕色的花。"
+      },
+      {
+        "word": "گۈل رەڭ",
+        "pronunciation": "gül reng",
+        "translation": "粉红色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ گۈل رەڭ كۆڭلەك.",
+        "exampleTranslation": "这是粉红色的衬衫。"
+      },
+      {
+        "word": "زەيتۇن رەڭ",
+        "pronunciation": "zeytun reng",
+        "translation": "橄榄色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ زەيتۇن رەڭ كىتاب.",
+        "exampleTranslation": "这是橄榄色的书。"
+      },
+      {
+        "word": "كۈل رەڭ",
+        "pronunciation": "kül reng",
+        "translation": "灰色的",
+        "partOfSpeech": "adjective",
+        "example": "بۇ كۈل رەڭ قەلەم.",
+        "exampleTranslation": "这是灰色的笔。"
+      },
+      {
+        "word": "رەڭ",
+        "pronunciation": "reng",
+        "translation": "颜色",
+        "partOfSpeech": "noun",
+        "example": "بۇ قانداق رەڭ؟",
+        "exampleTranslation": "这是什么颜色？"
+      },
+      {
+        "word": "ئالما",
+        "pronunciation": "alma",
+        "translation": "苹果",
+        "partOfSpeech": "noun",
+        "example": "بۇ قىزىل ئالما.",
+        "exampleTranslation": "这是红苹果。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词作定语\n\n在维吾尔语中，形容词修饰名词时，放在名词之前，与汉语语序相同。例如：\n\n| 维吾尔语 | 汉语 |\n|----------|------|\n| قىزىل ئالما | 红苹果 |\n| سېرىق لىمون | 黄柠檬 |\n| يېشىل ئۈزۈم | 绿葡萄 |\n\n注意：形容词没有性、数、格的变化，直接放在名词前即可。\n\n## 颜色词汇\n\n本课学习了以下颜色词汇：\n\n- قىزىل (红色)\n- كۆك (蓝色)\n- يېشىل (绿色)\n- سېرىق (黄色)\n- قارا (黑色)\n- ئاق (白色)\n- قوڭۇر (棕色)\n- گۈل رەڭ (粉红色)\n- زەيتۇن رەڭ (橄榄色)\n- كۈل رەڭ (灰色)\n\n## 形容词谓语句\n\n形容词可以直接作谓语，构成形容词谓语句。此时，形容词后加人称后缀（系动词）表示主语的人称。例如：\n\n| 维吾尔语 | 汉语 |\n|----------|------|\n| بۇ ئالما قىزىل. | 这个苹果是红色的。 |\n| ئۇ لىمون سېرىق. | 那个柠檬是黄色的。 |\n| مەن ياخشىمەن. | 我很好。 |\n\n注意：第三人称单数通常用零形式（不加后缀），但强调时可用 -دۇر/-تۇر（后元音词干）或 -دۈر/-تۈر（前元音词干）。例如：\n\n- بۇ قىزىلدۈر. (这是红色的。)\n- ئۇ كۆكتۈر. (那是蓝色的。)\n\n## 否定句\n\n形容词谓语句的否定形式是在形容词后加 ئەمەس，然后加人称后缀。例如：\n\n| 肯定 | 否定 |\n|------|------|\n| بۇ قىزىل. | بۇ قىزىل ئەمەس. |\n| ئۇ سېرىق. | ئۇ سېرىق ئەمەس. |\n| مەن ياخشىمەن. | مەن ياخشى ئەمەسمەن. |\n\n注意：ئەمەس 放在形容词之后，人称后缀之前。\n\n## 元音和谐复习\n\n颜色词汇中，注意元音和谐：\n- 前元音词：قىزىل (ئى, ئى), سېرىق (ئې, ئى), كۆك (ئۆ), يېشىل (ئې, ئى), گۈل رەڭ (ئۈ, ئە), كۈل رەڭ (ئۈ, ئە)\n- 后元音词：قارا (ئا), ئاق (ئا), قوڭۇر (ئو, ئۇ), زەيتۇن رەڭ (ئە, ئۇ)\n\n后缀的选择取决于词干最后一个元音的前后。例如：\n- قىزىل + -دۈر (前元音) → قىزىلدۈر\n- كۆك + -تۈر (前元音) → كۆكتۈر"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ قانداق رەڭ؟ (بۇ قىزىل ئالما.)",
+        "options": [
+          "قىزىل",
+          "سېرىق",
+          "يېشىل",
+          "كۆك"
+        ],
+        "answer": 0,
+        "explanation": "بۇ قىزىل ئالما، شۇڭا رەڭ قىزىل."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "ئۇ قانداق رەڭ؟ (ئۇ سېرىق لىمون.)",
+        "options": [
+          "قىزىل",
+          "سېرىق",
+          "يېشىل",
+          "قارا"
+        ],
+        "answer": 1,
+        "explanation": "ئۇ سېرىق لىمون، شۇڭا رەڭ سېرىق."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ _______ ئالما. (红色)",
+        "answer": "قىزىل",
+        "explanation": "قىزىل '红色'，修饰 ئالما '苹果'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ _______ ئەمەس، ئۇ كۆك. (不是蓝色)",
+        "answer": "كۆك",
+        "explanation": "否定句：كۆك ئەمەس '不是蓝色'。"
+      }
+    ]
+  },
+  "title": "توققۇزىنچى دەرس: بۇ قانداق رەڭ؟ 第9课：这是什么颜色？"
+}

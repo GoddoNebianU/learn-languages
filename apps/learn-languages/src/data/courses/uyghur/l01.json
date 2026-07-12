@@ -1,0 +1,203 @@
+{
+  "article": {
+    "body": "مەن ئەخمەت. مەن ئوقۇغۇچى. بۈگۈن مەن كىتابخانىدا ئوقۇيمەن. ئۇ يەردە مەن يېڭى دوست تېپىمەن. ئۇنىڭ ئىسمى پەرىدە. پەرىدە مۇ ئوقۇغۇچى. بىز بىرلىكتە ئاشخانىدا تاماق يەيمىز. كېيىن بىز كۆرۈشەيلى دەپ خوشلىشىمىز.",
+    "translation": "我是艾合买提。我是学生。今天我在图书馆学习。在那里我找到了新朋友。她的名字叫帕丽黛。帕丽黛也是学生。我们一起在食堂吃饭。之后我们告别说再见。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "ئەسسالامۇئەلەيكۇم! ياخشىمۇسىز؟",
+        "translation": "你好！你好吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "ۋەئەلەيكۇم ئەسسالام! ياخشى، رەھمەت. سىزچۇ؟",
+        "translation": "你好！我很好，谢谢。您呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەنمۇ ياخشى. مەن ئەخمەت. سىزنىڭ ئىسمىڭىز نېمە؟",
+        "translation": "我也很好。我是艾合买提。您叫什么名字？",
+        "gender": "male"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "مەن پەرىدە. مەن ئوقۇغۇچى. سىزچۇ؟",
+        "translation": "我是帕丽黛。我是学生。您呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەنمۇ ئوقۇغۇچى. بىز بىرلىكتە ئاشخانىغا بارايلىمۇ؟",
+        "translation": "我也是学生。我们一起去食堂好吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "ھەئە، ياخشى. كېتەيلى!",
+        "translation": "好的，走吧！",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "بۈگۈن كۈن ياخشى. بىز ئاشخانىدا تاماق يەيمىز.",
+        "translation": "今天天气好。我们在食堂吃饭。",
+        "gender": "male"
+      },
+      {
+        "speaker": "پەرىدە",
+        "text": "شۇنداق، كۆرۈشەيلى!",
+        "translation": "是的，回头见！",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئەسسالامۇئەلەيكۇم",
+        "pronunciation": "essalamu eleykum",
+        "translation": "你好（伊斯兰问候）",
+        "partOfSpeech": "问候语",
+        "example": "ئەسسالامۇئەلەيكۇم! ياخشىمۇسىز؟",
+        "exampleTranslation": "你好！你好吗？"
+      },
+      {
+        "word": "ياخشىمۇسىز",
+        "pronunciation": "yaxshimusiz",
+        "translation": "你好吗（正式）",
+        "partOfSpeech": "问候语",
+        "example": "ياخشىمۇسىز؟ مەن ياخشى.",
+        "exampleTranslation": "你好吗？我很好。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "yaxshi",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن كۈن ياخشى.",
+        "exampleTranslation": "今天天气好。"
+      },
+      {
+        "word": "رەھمەت",
+        "pronunciation": "rehmet",
+        "translation": "谢谢",
+        "partOfSpeech": "名词/感叹词",
+        "example": "رەھمەت، مەن ياخشى.",
+        "exampleTranslation": "谢谢，我很好。"
+      },
+      {
+        "word": "خوش",
+        "pronunciation": "xosh",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "خوش، كۆرۈشەيلى!",
+        "exampleTranslation": "再见，回头见！"
+      },
+      {
+        "word": "كۆرۈشەيلى",
+        "pronunciation": "körüsheyli",
+        "translation": "回头见",
+        "partOfSpeech": "动词（祈愿式）",
+        "example": "كۆرۈشەيلى!",
+        "exampleTranslation": "回头见！"
+      },
+      {
+        "word": "ھەئە",
+        "pronunciation": "hée",
+        "translation": "是",
+        "partOfSpeech": "副词",
+        "example": "ھەئە، مەن ئوقۇغۇچى.",
+        "exampleTranslation": "是的，我是学生。"
+      },
+      {
+        "word": "ياق",
+        "pronunciation": "yaq",
+        "translation": "不",
+        "partOfSpeech": "副词",
+        "example": "ياق، مەن ئوقۇغۇچى ئەمەس.",
+        "exampleTranslation": "不，我不是学生。"
+      },
+      {
+        "word": "بىر",
+        "pronunciation": "bir",
+        "translation": "一",
+        "partOfSpeech": "数词",
+        "example": "بىر كىتاب.",
+        "exampleTranslation": "一本书。"
+      },
+      {
+        "word": "ئىككى",
+        "pronunciation": "ikki",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "ئىككى ئوقۇغۇچى.",
+        "exampleTranslation": "两个学生。"
+      },
+      {
+        "word": "مەن",
+        "pronunciation": "men",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "مەن ئەخمەت.",
+        "exampleTranslation": "我是艾合买提。"
+      },
+      {
+        "word": "سىز",
+        "pronunciation": "siz",
+        "translation": "您",
+        "partOfSpeech": "代词",
+        "example": "سىز ياخشىمۇسىز؟",
+        "exampleTranslation": "您好吗？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 元音和谐 (ئۈنۈك ماسلىقى)\n\n维吾尔语有8个元音，分为前元音和后元音两组：\n\n| 前元音 (ئالدى ئۈنۈكلەر) | 后元音 (ئارقا ئۈنۈكلەر) |\n|------------------------|------------------------|\n| ئې, ئى, ئۆ, ئۈ, ە     | ئا, ئو, ئۇ            |\n\n**规则**：后缀中的元音必须与词干的最后一个元音在前后性上保持一致。如果词干最后一个元音是前元音，后缀用前元音变体；如果是后元音，后缀用后元音变体。\n\n### 示例：复数后缀 -لار/-لەر\n- 后元音词干：\n  - ئاشخانا (ashxana) + -لار → ئاشخانىلار (ashxanilar) '食堂们'\n  - كىتاب (kitab) + -لار → كىتابلار (kitablar) '书们'\n- 前元音词干：\n  - ئۆي (öy) + -لەر → ئۆيلەر (öyler) '房子们'\n  - كۆل (köl) + -لەر → كۆللەر (köller) '湖们'\n\n### 问候语中的元音和谐\n问候语本身也体现元音和谐：\n- ئەسسالامۇئەلەيكۇم (essalamu eleykum) 中的元音主要为后元音。\n- ياخشىمۇسىز (yaxshimusiz) 中的 -مۇ- 是疑问词，但 -سىز 是固定形式。\n\n### 系动词后缀\n名词或形容词作谓语时，需要加人称后缀。第一、二人称后缀是固定的，不随元音和谐变化：\n- مەن ئوقۇغۇچىمەن. (men oqughuchimen) '我是学生。'\n- سىز ئوقۇغۇچىسىز. (siz oqughuchisiz) '您是学生。'\n- ئۇ ئوقۇغۇچى. (u oqughuchi) '他是学生。'（零形式）\n\n第三人称强调形式有和谐变体：-دۇر/-تۇر (后元音) 和 -دۈر/-تۈر (前元音)，但日常使用中常省略。\n\n### 练习提示\n注意词干末尾辅音的清浊会影响某些后缀（如位置格 -دا/-تا），但本课暂不涉及。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个词是前元音词干？",
+        "options": [
+          "ئاشخانا",
+          "كىتاب",
+          "ئۆي",
+          "قوغۇن"
+        ],
+        "answer": 2,
+        "explanation": "ئۆي 的元音是前元音 ئۆ，而其他选项的元音是后元音。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“食堂们”的正确形式是？",
+        "options": [
+          "ئاشخانىلار",
+          "ئاشخانىلەر",
+          "ئاشخانىلار",
+          "ئاشخانىلەر"
+        ],
+        "answer": 0,
+        "explanation": "ئاشخانا 是后元音词干，复数后缀应为 -لار，所以是 ئاشخانىلار。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“我是学生。”的维吾尔语是：مەن ______.",
+        "answer": "ئوقۇغۇچىمەن",
+        "explanation": "第一人称单数系动词后缀是 -مەن，固定形式。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "“房子们”的维吾尔语是：______.",
+        "answer": "ئۆيلەر",
+        "explanation": "ئۆي 是前元音词干，复数加 -لەر。"
+      }
+    ]
+  },
+  "title": "بىرىنچى دەرس: ئۈنۈك ماسلىقى ۋە سالاملىشىش 第1课：元音和谐与问候"
+}

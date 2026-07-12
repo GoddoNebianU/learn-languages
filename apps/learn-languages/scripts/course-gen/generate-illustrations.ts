@@ -28,7 +28,7 @@ import {
   buildImagePrompt,
   type IllustrationTarget,
 } from "./illustration-prompt";
-import { lessonFileName } from "./course-prompt";
+import { loadManifest } from "./manifest";
 import { loadSyllabus } from "./generate-course";
 import type { Syllabus, LessonFile } from "./course-types";
 
@@ -96,12 +96,17 @@ function buildWorkItems(
   const items: TargetWorkItem[] = [];
   let skipped = 0;
   const chapterLimit = Math.min(chapterCount, syllabus.chapters.length);
+  const manifest = loadManifest(courseDir);
 
   for (let ci = 0; ci < chapterLimit; ci++) {
     const chapter = syllabus.chapters[ci];
     for (let li = 0; li < chapter.lessons.length; li++) {
       const lesson = chapter.lessons[li];
-      const lessonPath = join(courseDir, lessonFileName(lesson.id, lesson.title));
+      const lessonPath = manifest.get(lesson.id);
+      if (!lessonPath || !existsSync(lessonPath)) {
+        skipped++;
+        continue;
+      }
 
       for (const target of TARGETS) {
         const fileName = `${lesson.id}-${target}.png`;

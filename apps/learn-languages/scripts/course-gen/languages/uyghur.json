@@ -1,0 +1,131 @@
+{
+  "language": "Uyghur",
+  "script": "Arabic",
+  "phonology": {
+    "vowels": {
+      "front": ["ە", "ئې", "ئى", "ئۆ", "ئۈ"],
+      "back": ["ئا", "ئو", "ئۇ"]
+    },
+    "vowelLetterPattern": "[اەېىوۇۆۈ]"
+  },
+  "suffixParadigms": [
+    {
+      "name": "位置格 locative（在…里/上/处）",
+      "forms": [
+        { "env": "后元音 + 浊辅音尾", "suffix": "-دا", "latin": "-da" },
+        { "env": "后元音 + 清辅音尾", "suffix": "-تا", "latin": "-ta" },
+        { "env": "前元音 + 浊辅音尾", "suffix": "-دە", "latin": "-de" },
+        { "env": "前元音 + 清辅音尾", "suffix": "-تە", "latin": "-te" }
+      ],
+      "rule": "د/ت 的选择只由词干末辅音的清浊决定（浊→د，清→ت），与'里/上'语义无关。-دە/-دا 和 -تە/-تا 是同一个格的辅音和谐变体，禁止按语义拆成两个格。"
+    },
+    {
+      "name": "从格 ablative（从…）",
+      "forms": [
+        { "env": "浊辅音尾", "suffix": "-دىن", "latin": "-din" },
+        { "env": "清辅音尾", "suffix": "-تىن", "latin": "-tin" }
+      ],
+      "rule": "从格永远用 -دىن/-تىن（ئى 为前元音，不随词干和谐变化）。不存在 *-دان 形式，这是严重错误。"
+    },
+    {
+      "name": "向格 dative（向…/给…）",
+      "forms": [
+        { "env": "后元音 + 浊尾", "suffix": "-غا", "latin": "-gha" },
+        { "env": "后元音 + 清尾", "suffix": "-قا", "latin": "-qa" },
+        { "env": "前元音 + 浊尾", "suffix": "-گە", "latin": "-ge" },
+        { "env": "前元音 + 清尾", "suffix": "-كە", "latin": "-ke" }
+      ],
+      "rule": "غ/ق/گ/ك 由清浊决定，元音和谐决定 a/e。完整范式有四个变体，不能只给两个。"
+    },
+    {
+      "name": "属格 genitive（的）",
+      "forms": [{ "env": "所有词干", "suffix": "-نىڭ", "latin": "-ning" }],
+      "rule": "属格固定为 -نىڭ，无前后变体。"
+    },
+    {
+      "name": "宾格 accusative（把…）",
+      "forms": [{ "env": "所有词干", "suffix": "-نى", "latin": "-ni" }],
+      "rule": "宾格固定为 -نى，无前后变体。"
+    },
+    {
+      "name": "复数 plural",
+      "forms": [
+        { "env": "后元音词干", "suffix": "-لار", "latin": "-lar" },
+        { "env": "前元音词干", "suffix": "-لەر", "latin": "-ler" }
+      ],
+      "rule": "复数由词干末元音决定 -لار/-لەر。"
+    },
+    {
+      "name": "系动词/谓语人称后缀 copula（名词/形容词作谓语时的人称后缀）",
+      "forms": [
+        { "env": "第一人称单数", "suffix": "-مەن", "latin": "-men" },
+        { "env": "第二人称单数（非正式）", "suffix": "-سەن", "latin": "-sen" },
+        { "env": "第二人称单数（正式）", "suffix": "-سىز", "latin": "-siz" },
+        { "env": "第一人称复数", "suffix": "-مىز", "latin": "-miz" },
+        { "env": "第二人称复数", "suffix": "-سىلەر", "latin": "-siler" },
+        { "env": "第三人称单数（强调）后元音", "suffix": "-دۇر/-تۇر", "latin": "-dur/-tur" },
+        { "env": "第三人称单数（强调）前元音", "suffix": "-دۈر/-تۈر", "latin": "-dür/-tür" },
+        { "env": "第三人称单数/复数（默认）", "suffix": "零形式", "latin": "无后缀" }
+      ],
+      "rule": "-مەن/-سەن/-سىز/-مىز/-سىلەر 是固定形式，不随元音和谐变化，绝对没有 *-مان/*-سان 等后元音变体（这是常见幻觉，必须避免）。只有强调系动词 -دۇر/-تۇر(后)/-دۈر/-تۈر(前) 有前后变体。第三人称最常用零形式（مەن ئوقۇغۇچىمەن '我是学生'，ئۇ ئوقۇغۇچى '他是学生'）。"
+    }
+  ],
+  "terminology": [
+    { "concept": "元音 vowel", "native": "ئۈنۈك", "latin": "ünük" },
+    { "concept": "辅音 consonant", "native": "تۇغۇق", "latin": "tuğuq" },
+    { "concept": "元音和谐 vowel harmony", "native": "ئۈنۈك ماسلىقى", "latin": "ünük masliqi" },
+    { "concept": "前元音 front vowel", "native": "ئالدى ئۈنۈك", "latin": "aldi ünük" },
+    { "concept": "后元音 back vowel", "native": "ئارقا ئۈنۈك", "latin": "arka ünük" },
+    { "concept": "问候 greeting", "native": "سالاملىشىش", "latin": "salamlishish" },
+    { "concept": "后缀 suffix", "native": "قوشۇمچە", "latin": "qoshumche" },
+    { "concept": "名词 noun", "native": "ئىسىم", "latin": "isim" },
+    { "concept": "动词 verb", "native": "پېئىل", "latin": "pe'il" },
+    { "concept": "形容词 adjective", "native": "سۈپەت", "latin": "süpet" }
+  ],
+  "standardLexicon": [
+    { "concept": "你好（伊斯兰问候）", "native": "ئەسسالامۇئەلەيكۇم", "latin": "essalamu eleykum" },
+    { "concept": "你好（回应）", "native": "ۋەئەلەيكۇم ئەسسالام", "latin": "ve eleykum essalam" },
+    { "concept": "你好吗", "native": "ياخشىمۇسىز", "latin": "yaxshimusiz" },
+    { "concept": "谢谢", "native": "رەھمەت", "latin": "rehmet" },
+    { "concept": "再见", "native": "خوش", "latin": "xosh" },
+    { "concept": "回头见/再见", "native": "كۆرۈشەيلى", "latin": "körüsheyli" },
+    { "concept": "是", "native": "ھەئە", "latin": "hée" },
+    { "concept": "不", "native": "ياق", "latin": "yaq" },
+    { "concept": "图书馆", "native": "كىتابخانا", "latin": "kitabxana" },
+    { "concept": "食堂/餐厅", "native": "ئاشخانا", "latin": "ashxana" },
+    { "concept": "驴", "native": "ئېشەك", "latin": "éshék" },
+    { "concept": "他/她（第三人称单数）", "native": "ئۇ", "latin": "u" },
+    { "concept": "我（第一人称单数）", "native": "مەن", "latin": "men" },
+    { "concept": "你（第二人称单数非正式）", "native": "سەن", "latin": "sen" },
+    { "concept": "您（第二人称单数正式）", "native": "سىز", "latin": "siz" },
+    { "concept": "我们（第一人称复数）", "native": "بىز", "latin": "biz" },
+    { "concept": "你们（第二人称复数）", "native": "سىلەر", "latin": "siler" },
+    { "concept": "他们（第三人称复数）", "native": "ئۇلار", "latin": "ular" },
+    { "concept": "他/她的位置格（在他那里）", "native": "ئۇنىڭدا", "latin": "uningda" }
+  ],
+  "forbiddenForms": [
+    { "form": "كۈتۈپخانا", "reason": "受土耳其语 kütüphane 影响的非标准形式", "useInstead": "كىتابخانا" },
+    { "form": "ئېشىك", "reason": "元音错误，ئى 应为 ە", "useInstead": "ئېشەك" },
+    { "form": "ئۇنۇش", "reason": "非标准术语，'元音'的标准学术用语是 ئۈنۈك", "useInstead": "ئۈنۈك" },
+    { "form": "ئۇنۇشلار", "reason": "非标准术语（ئۇنۇش 的复数）", "useInstead": "ئۈنۈكلەر" },
+    { "form": "ئۇنۇش ماسلىشىش", "reason": "'元音和谐'的标准说法是 ئۈنۈك ماسلىقى", "useInstead": "ئۈنۈك ماسلىقى" },
+    { "form": "سالاملاشقان", "reason": "过去分词形式，作标题/名词时应用动名词 سالاملىشىش", "useInstead": "سالاملىشىش" },
+    { "form": "كۆرۈشكەندە", "reason": "字面'见面的时候'，非标准告别语", "useInstead": "كۆرۈشەيلى" },
+    { "form": "ئۇدا", "reason": "代词不直接接后缀，第三人称位置格应为 ئۇنىڭدا", "useInstead": "ئۇنىڭدا" }
+  ],
+  "draftHedgePhrases": ["示例有误", "正确应为", "这里示例", "有误，正确", "省略？", "应为正确"],
+  "accuracyChecklist": [
+    "元音共 8 个：前元音 ە ئې ئى ئۆ ئۈ，后元音 ئا ئو ئۇ。ە(e/æ) 是独立前元音，绝不能与 ئې 混淆或遗漏。",
+    "位置格 -دە/-دا 与 -تە/-تا 是同一格的辅音和谐变体：浊辅音尾→د(دا/دە)，清辅音尾→ت(تا/تە)。不是'里/上'语义之分。",
+    "从格永远是 -دىن/-تىن（ئى 固定，不随元音和谐变化），不存在 -دان。",
+    "系动词人称后缀 -مەن/-سەن/-سىز/-مىز/-سىلەر 固定不变，没有 -مان/-سان 等后元音变体。3 单强调式是 -دۇر(后)/-دۈر(前)。",
+    "元音结尾的词接辅音起首后缀要插入增音：كىتابخانا+مۇ→كىتابخانىمۇ（非 كىتابخانامۇ）；ئانا+سى→ئانىسى；كىتابخانا+دا→كىتابخانىدا。",
+    "标准术语：元音=ئۈنۈك（非 ئۇنۇش），元音和谐=ئۈنۈك ماسلىقى（非 ئۇنۇش ماسلىشىش），辅音=تۇغۇق，后缀=قوشۇمچە。",
+    "标准用词：图书馆=كىتابخانا（非土耳其语 كۈتۈپخانا）；食堂/餐厅=ئاشخانا（ماكان 意为'地方'，不是食堂）；驴=ئېشەك（非 ئېشىك）。",
+    "告别'回头见'=كۆرۈشەيلى（非 كۆرۈشكەندە）；第三人称位置格=ئۇنىڭدا（非 ئۇدا，代词不直接接格后缀）。",
+    "'在路上走着'用位置格 يولدا（非从格 يولدىن）；标题/名词里的'问候'用动名词 سالاملىشىش（非过去分词 سالاملاشقان）。",
+    "拉丁转写逐音节核对：ئوقۇدۇم=oqudum（3音节，非 oquludum）；كۆردۈم=kördüm。过去时变位：ئوقۇ-+过去1单→ئوقۇدۇم；كۆر-+过去1单→كۆردۈم。",
+    "词汇与翻译必须语义对应：每个 word 的 translation 必须是该词的真实含义，不能用近义/相关词顶替（如把'地方'ماكان 标为'食堂'）。"
+  ]
+}
+

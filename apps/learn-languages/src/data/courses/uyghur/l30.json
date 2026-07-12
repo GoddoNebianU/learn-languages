@@ -1,0 +1,191 @@
+{
+  "article": {
+    "body": "مەن بۈگۈن دوستۇم بىلەن كىتابخانىغا باردىم. ئۇ يەردە نۇرغۇن كىتابلار بار ئىدى. مەن ئەڭ ياخشى كىتابنى تاللىماقچى بولدۇم. دوستۇم ماڭا: «قايسى كىتاب ئەڭ قىزىقارلىق؟» دەپ سورىدى. مەن: «بۇ كىتاب ئەڭ قىزىقارلىق، ئەمما ئۇ كىتاب ئەڭ پايدىلىق» دېدىم. ئاخىرىدا بىز ئەڭ ياخشى كىتابنى سېتىۋالدۇق.",
+    "translation": "今天我和朋友去了图书馆。那里有很多书。我想选最好的书。朋友问我：“哪本书最有趣？”我说：“这本书最有趣，但那本书最有用。”最后我们买了最好的书。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "text": "بۇ يەردە نۇرغۇن كىتابلار بار. قايسىسى ئەڭ ياخشى؟",
+        "translation": "这里有很多书。哪一本最好？",
+        "gender": "male"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "مېنىڭچە، بۇ كىتاب ئەڭ قىزىقارلىق. سەن نېمە دەيسەن؟",
+        "translation": "我觉得这本书最有趣。你说呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ھەئە، لېكىن ئۇ كىتاب ئەڭ پايدىلىق. قايسىسىنى تاللايمىز؟",
+        "translation": "是的，但那本书最有用。我们选哪一本？",
+        "gender": "male"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "ئەڭ ياخشى كىتابنى تاللايلى. بۇ كىتاب ئەڭ ياخشى دەپ ئويلايمەن.",
+        "translation": "我们选最好的书。我认为这本书最好。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ماقۇل. بىز بۇ كىتابنى سېتىۋالايلى. نەدە تۆلەيمىز؟",
+        "translation": "好的。我们买这本书吧。在哪里付钱？",
+        "gender": "male"
+      },
+      {
+        "speaker": "گۈلنار",
+        "text": "تۆلەش جايى ئۇ يەردە. كېلىڭ، بىز بارىمىز.",
+        "translation": "付款处在那里。来，我们去。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئەڭ",
+        "pronunciation": "eng",
+        "translation": "最",
+        "partOfSpeech": "副词",
+        "example": "بۇ كىتاب ئەڭ ياخشى.",
+        "exampleTranslation": "这本书最好。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "yaxshi",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ئەڭ ياخشى ئوقۇغۇچى.",
+        "exampleTranslation": "他是最好的学生。"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "qaysi",
+        "translation": "哪个",
+        "partOfSpeech": "疑问代词",
+        "example": "قايسى كىتاب ئەڭ قىزىقارلىق؟",
+        "exampleTranslation": "哪本书最有趣？"
+      },
+      {
+        "word": "نە",
+        "pronunciation": "ne",
+        "translation": "哪里",
+        "partOfSpeech": "疑问代词",
+        "example": "سەن نەدە ئوقۇيسەن؟",
+        "exampleTranslation": "你在哪里学习？"
+      },
+      {
+        "word": "قانداق",
+        "pronunciation": "qandaq",
+        "translation": "怎样",
+        "partOfSpeech": "疑问代词",
+        "example": "بۇ كىتاب قانداق؟",
+        "exampleTranslation": "这本书怎么样？"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "néme",
+        "translation": "什么",
+        "partOfSpeech": "疑问代词",
+        "example": "بۇ نېمە؟",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "ئېسىل",
+        "pronunciation": "ésil",
+        "translation": "优秀",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ئەڭ ئېسىل ئادەم.",
+        "exampleTranslation": "他是最优秀的人。"
+      },
+      {
+        "word": "پىششىق",
+        "pronunciation": "pishshiq",
+        "translation": "熟练",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ئەڭ پىششىق ئۇستا.",
+        "exampleTranslation": "他是最熟练的师傅。"
+      },
+      {
+        "word": "چىرايلىق",
+        "pronunciation": "chirayliq",
+        "translation": "漂亮",
+        "partOfSpeech": "形容词",
+        "example": "بۇ گۈل ئەڭ چىرايلىق.",
+        "exampleTranslation": "这朵花最漂亮。"
+      },
+      {
+        "word": "ئېگىز",
+        "pronunciation": "égiz",
+        "translation": "高",
+        "partOfSpeech": "形容词",
+        "example": "بۇ بىنا ئەڭ ئېگىز.",
+        "exampleTranslation": "这座楼最高。"
+      },
+      {
+        "word": "تېز",
+        "pronunciation": "téz",
+        "translation": "快",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ماشىنا ئەڭ تېز.",
+        "exampleTranslation": "这辆车最快。"
+      },
+      {
+        "word": "ئېنىق",
+        "pronunciation": "éniq",
+        "translation": "清楚",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئاۋاز ئەڭ ئېنىق.",
+        "exampleTranslation": "这个声音最清楚。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 最高级（ئەڭ + 形容词）\n\n最高级表示“最……”，由副词 **ئەڭ** 放在形容词前面构成。例如：\n- ئەڭ ياخشى (最好)\n- ئەڭ چىرايلىق (最漂亮)\n- ئەڭ ئېگىز (最高)\n\n注意：ئەڭ 本身不变化，形容词也不加后缀。\n\n## 疑问词（قايسى，نە）\n\n- **قايسى** 意为“哪个”，用于选择疑问。例如：\n  - قايسى كىتاب ئەڭ قىزىقارلىق؟ (哪本书最有趣？)\n- **نە** 意为“哪里”，用于询问地点。例如：\n  - سەن نەدە تۇرىسەن؟ (你住在哪里？)\n\n其他疑问词复习：\n- **قانداق** (怎样)：بۇ كىتاب قانداق؟ (这本书怎么样？)\n- **نېمە** (什么)：بۇ نېمە؟ (这是什么？)\n\n## 比较级与最高级对比\n\n| 比较级 | 最高级 |\n|--------|--------|\n| بۇ كىتاب ئۇ كىتابدىن ياخشى. (这本书比那本书好。) | بۇ كىتاب ئەڭ ياخشى. (这本书最好。) |\n| ئۇ مەندىن ئېگىز. (他比我高。) | ئۇ ئەڭ ئېگىز. (他最高。) |\n\n## 元音和谐复习\n\n后缀根据词干最后一个元音的前后选择变体。例如：\n- 从格：-دىن (浊尾) / -تىن (清尾)，但元音固定为 ئى。\n- 位格：-دا/-تا (后元音) / -دە/-تە (前元音)。\n\n最高级中，ئەڭ 的元音是前元音，不影响后续形容词。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "بۇ كىتاب ئەڭ ______. (这本书最好。)",
+        "options": [
+          "ياخشى",
+          "ياخشىراق",
+          "ياخشىدۇر",
+          "ياخشىمۇ"
+        ],
+        "answer": 0,
+        "explanation": "最高级用 ئەڭ + 形容词原级，不加后缀。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "______ كىتاب ئەڭ قىزىقارلىق؟ (哪本书最有趣？)",
+        "options": [
+          "قانداق",
+          "نېمە",
+          "قايسى",
+          "نە"
+        ],
+        "answer": 2,
+        "explanation": "قايسى 用于选择疑问，意为“哪个”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۇ ئەڭ ______ ئوقۇغۇچى. (他是最好的学生。)",
+        "answer": "ياخشى",
+        "explanation": "最高级用 ئەڭ + 形容词原级。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "سەن ______ تۇرىسەن؟ (你住在哪里？)",
+        "answer": "نەدە",
+        "explanation": "نە 加位格后缀 -دە 表示“在哪里”。"
+      }
+    ]
+  },
+  "title": "ئوتتۇزىنچى دەرس: ئەڭ ياخشى 第30课：最好的"
+}

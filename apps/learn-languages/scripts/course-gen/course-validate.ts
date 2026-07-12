@@ -8,7 +8,13 @@ const SCRIPT_RANGES: Record<string, RegExp> = {
   Cyrillic: /[\u0400-\u04FF]/,
   Devanagari: /[\u0900-\u097F]/,
   Hangul: /[\uAC00-\uD7AF\u1100-\u11FF]/,
+  Latin: /[A-Za-z\u00C0-\u024F]/,
 };
+
+/** Letter-class regex for a script name (e.g. "Arabic"). Null if unknown. */
+export function scriptLetterRange(script: string): RegExp | null {
+  return SCRIPT_RANGES[script] ?? null;
+}
 
 export function validateScript(data: LessonFile, script: string): string | null {
   const regex = SCRIPT_RANGES[script];
