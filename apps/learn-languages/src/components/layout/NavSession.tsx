@@ -12,8 +12,8 @@ const navLinkClass =
 
 function useIsLoggedIn(initialSession: boolean) {
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
-  if (noSignup) return true;
   const { data: session, isPending } = authClient.useSession();
+  if (noSignup) return true;
   return isPending ? initialSession : !!session;
 }
 
