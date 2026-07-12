@@ -58,7 +58,7 @@ export default function TranslatorPage() {
       if (result.success && result.data) {
         setDecks(result.data);
       }
-    });
+    }).catch(() => {});
   }, [isLoggedIn]);
 
   const tts = async (text: string, forceRefresh = false) => {

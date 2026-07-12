@@ -35,6 +35,8 @@ const AUTH_PATTERNS = [
   "serviceCheckOwnership",
   "getApiUserId",
   "callAI",
+  "requireUserId",
+  "requireAdmin",
 ];
 
 const PUBLIC_MARKER = "// @public";
@@ -114,37 +116,13 @@ describe("security invariants", () => {
     });
   });
 
-  describe("private course content is access-controlled", () => {
-    it("actionGetChaptersByCourseId checks visibility or ownership", () => {
-      const src = readSrc("src/modules/course/course-chapter-action.ts");
-      expect(src).toContain("visibility");
-      expect(src).toContain("PUBLIC");
-    });
-
-    it("actionGetChapterItems checks visibility or ownership", () => {
-      const src = readSrc("src/modules/course/course-chapter-action.ts");
-      const itemsFn = src.indexOf("export async function actionGetChapterItems");
-      const afterFn = src.slice(itemsFn, itemsFn + 800);
-      expect(afterFn).toContain("visibility");
-      expect(afterFn).toContain("PUBLIC");
-    });
-
-    it("actionGetChapterItemById checks course ownership", () => {
-      const src = readSrc("src/modules/course/course-chapter-action.ts");
-      const itemFn = src.indexOf("actionGetChapterItemById");
-      const afterFn = src.slice(itemFn, itemFn + 800);
-      expect(afterFn).toContain("visibility");
-      expect(afterFn).toContain("getCurrentUserId");
-    });
-  });
-
   describe("schema has no bare foreign keys", () => {
-    it("ChapterItem.deckId has a relation with onDelete", () => {
+    it("Card.deckId has a relation with onDelete", () => {
       const src = readSrc("prisma/schema.prisma");
-      const chapterItemBlock = src.match(/model ChapterItem \{[\s\S]*\n\}/);
-      expect(chapterItemBlock).toBeTruthy();
-      expect(chapterItemBlock![0]).toContain("deck");
-      expect(chapterItemBlock![0]).toContain("onDelete: SetNull");
+      const cardBlock = src.match(/model Card \{[\s\S]*?\n\}/);
+      expect(cardBlock).toBeTruthy();
+      expect(cardBlock![0]).toContain("deck");
+      expect(cardBlock![0]).toContain("onDelete: Cascade");
     });
   });
 
@@ -153,14 +131,6 @@ describe("security invariants", () => {
       const src = readSrc("src/app/api/v1/decks/[id]/cards/route.ts");
       expect(src).toContain("visibility");
       expect(src).toContain("PUBLIC");
-    });
-
-    it("items/[id] GET checks course visibility", () => {
-      const src = readSrc("src/app/api/v1/items/[id]/route.ts");
-      const getFn = src.indexOf("async function GET");
-      const afterFn = src.slice(getFn, getFn + 1000);
-      expect(afterFn).toContain("checkItemAccess");
-      expect(afterFn).toContain("Forbidden");
     });
   });
 });

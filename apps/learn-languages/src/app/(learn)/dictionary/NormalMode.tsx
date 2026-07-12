@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore } from "./stores/dictionaryStore";
+import { useShallow } from "zustand/react/shallow";
 import { DictionaryEntry } from "./DictionaryEntry";
 import { actionCreateCard } from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
@@ -43,7 +44,17 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
     search,
     relookup,
     syncFromUrl,
-  } = useDictionaryStore();
+  } = useDictionaryStore(
+    useShallow((s) => ({
+      query: s.query,
+      searchResult: s.searchResult,
+      isSearching: s.isSearching,
+      setQuery: s.setQuery,
+      search: s.search,
+      relookup: s.relookup,
+      syncFromUrl: s.syncFromUrl,
+    }))
+  );
 
   const [isSaving, setIsSaving] = useState(false);
   const [selectedDeckId, setSelectedDeckId] = useState<number | undefined>(

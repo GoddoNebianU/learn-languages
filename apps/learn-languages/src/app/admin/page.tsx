@@ -1,5 +1,5 @@
 import { verifyAdminSession } from "@/lib/auth/admin-auth";
-import { prisma } from "@/lib/db";
+import { serviceGetAdminSettings } from "@/modules/admin/admin-service";
 import { AdminLogin } from "./AdminLogin";
 import { AdminSettings } from "./AdminSettings";
 
@@ -10,43 +10,12 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  const config = await prisma.systemConfig.findUnique({ where: { id: 1 } });
-  const services = (config?.services ?? {}) as Record<string, unknown>;
+  // Read through the service layer so secrets (LLM/TTS API keys, SMTP
+  // password) are masked via maskSecret() before reaching the client bundle.
+  const result = await serviceGetAdminSettings();
+  if (!result.success || !result.data) {
+    return <AdminLogin />;
+  }
 
-  const llm = (services.llm ?? {}) as Record<string, string>;
-  const tts = (services.tts ?? {}) as Record<string, string>;
-  const smtp = (services.smtp ?? {}) as Record<string, unknown>;
-  const rateLimit = (services.rateLimit ?? {}) as Record<string, unknown>;
-
-  const initialSettings = {
-    capabilities: {
-      signup: config?.signup ?? true,
-      userProfile: config?.userProfile ?? true,
-      social: config?.social ?? true,
-      email: config?.email ?? true,
-    },
-    services: {
-      llm: {
-        apiKey: llm.apiKey ?? "",
-        apiUrl: llm.apiUrl ?? "https://api.deepseek.com/chat/completions",
-        modelName: llm.modelName ?? "deepseek-v3",
-      },
-      tts: {
-        apiKey: tts.apiKey ?? "",
-      },
-      smtp: {
-        host: (smtp.host as string) ?? "",
-        port: (smtp.port as number) ?? 587,
-        secure: (smtp.secure as boolean) ?? false,
-        user: (smtp.user as string) ?? "",
-        pass: (smtp.pass as string) ?? "",
-        from: (smtp.from as string) ?? "",
-      },
-      rateLimit: {
-        dailyLimit: String(rateLimit.dailyLimit ?? "30"),
-      },
-    },
-  };
-
-  return <AdminSettings initialSettings={initialSettings} />;
+  return <AdminSettings initialSettings={result.data} />;
 }

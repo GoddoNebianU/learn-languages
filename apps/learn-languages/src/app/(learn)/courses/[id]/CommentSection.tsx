@@ -38,7 +38,7 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
     actionGetCourseComments(courseId, chapterItemId).then((res) => {
       if (res.success && res.data) setComments(res.data as CommentData[]);
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, [courseId, chapterItemId]);
 
   useEffect(() => { load(); }, [courseId, chapterItemId, load]);

@@ -16,6 +16,7 @@ import {
   schemaActionInputToggleFollow,
 } from "./follow-action-dto";
 import { createLogger } from "@/lib/logger";
+import { errorMessage } from "@/lib/errors";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 
@@ -42,7 +43,7 @@ export async function actionToggleFollow(input: unknown) {
     });
     return { success: true, message: "Follow toggled successfully", data: result };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to toggle follow";
+    const message = errorMessage(error, "Failed to toggle follow");
     log.error("Failed to toggle follow", { error });
     return { success: false, message };
   }
@@ -60,7 +61,7 @@ export async function actionGetFollowStatus(input: unknown) {
     });
     return { success: true, message: "Follow status retrieved successfully", data: result };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to get follow status";
+    const message = errorMessage(error, "Failed to get follow status");
     log.error("Failed to get follow status", { error });
     return { success: false, message };
   }
@@ -77,7 +78,7 @@ export async function actionGetFollowers(input: unknown) {
     });
     return { success: true, message: "Followers retrieved successfully", data: result };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to get followers";
+    const message = errorMessage(error, "Failed to get followers");
     log.error("Failed to get followers", { error });
     return { success: false, message };
   }
@@ -94,7 +95,7 @@ export async function actionGetFollowing(input: unknown) {
     });
     return { success: true, message: "Following retrieved successfully", data: result };
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to get following";
+    const message = errorMessage(error, "Failed to get following");
     log.error("Failed to get following", { error });
     return { success: false, message };
   }

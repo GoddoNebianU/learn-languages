@@ -34,7 +34,7 @@ export function RatingSection({ courseId }: RatingSectionProps) {
   useEffect(() => {
     actionGetCourseRating(courseId).then((res) => {
       if (res.success && res.data) setData(res.data as typeof data);
-    });
+    }).catch(() => {});
   }, [courseId]);
 
   const handleSubmit = async () => {
@@ -47,7 +47,7 @@ export function RatingSection({ courseId }: RatingSectionProps) {
       setMyReview("");
       actionGetCourseRating(courseId).then((res) => {
         if (res.success && res.data) setData(res.data as typeof data);
-      });
+      }).catch(() => {});
     }
     setSubmitting(false);
   };

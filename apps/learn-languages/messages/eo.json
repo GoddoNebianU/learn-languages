@@ -8,10 +8,6 @@
     "esperanto": "Esperanta Alfabeto",
     "loading": "Ŝargado...",
     "loadFailed": "Ŝargado malsukcesis, bonvolu reprovi",
-    "hideLetter": "Kaŝi Literon",
-    "showLetter": "Montri Literon",
-    "hideIPA": "Kaŝi IFA-n",
-    "showIPA": "Montri IFA-n",
     "roman": "Latinigo",
     "letter": "Litero",
     "random": "Hazarda Reĝimo",
@@ -374,20 +370,6 @@
     "deleteCardSuccess": "Karto forigita",
     "deleteCardFailed": "Malsukcesis forigi karton"
   },
-  "explore": {
-    "title": "Esplori",
-    "subtitle": "Malkovru publikajn kartarojn",
-    "searchPlaceholder": "Serĉi publikajn kartarojn...",
-    "loading": "Ŝargado...",
-    "noDecks": "Neniuj publikaj kartaroj trovitaj",
-    "deckInfo": "{userName} • {cardCount} kartoj",
-    "unknownUser": "Nekonata Uzanto",
-    "favorite": "Favori",
-    "unfavorite": "Malfavori",
-    "pleaseLogin": "Bonvolu unue ensaluti",
-    "sortByFavorites": "Ordigi laŭ favoroj",
-    "sortByFavoritesActive": "Malfari ordigon laŭ favoroj"
-  },
   "exploreDetail": {
     "title": "Kartaraj Detaloj",
     "createdBy": "Kreita de: {name}",
@@ -401,14 +383,6 @@
     "favorited": "Favorita",
     "unfavorited": "Malfavorita",
     "pleaseLogin": "Bonvolu unue ensaluti"
-  },
-  "favorites": {
-    "title": "Miaj Favoratoj",
-    "subtitle": "Kartaroj, kiujn vi favoris",
-    "loading": "Ŝargado...",
-    "noFavorites": "Ankoraŭ neniuj favoratoj",
-    "folderInfo": "{userName} • {totalPairs} paroj",
-    "unknownUser": "Nekonata Uzanto"
   },
   "user_profile": {
     "anonymous": "Sennoma",
@@ -741,5 +715,16 @@
     "english": "Angla",
     "japanese": "Japana",
     "esperanto": "Esperanto"
+  },
+  "explore": {
+    "deckInfo": "{userName} • {cardCount} kartoj",
+    "unknownUser": "Nekonata Uzanto",
+    "favorite": "Favori",
+    "unfavorite": "Malfavori",
+    "pleaseLogin": "Bonvolu unue ensaluti"
+  },
+  "favorites": {
+    "folderInfo": "{userName} • {totalPairs} paroj",
+    "unknownUser": "Nekonata Uzanto"
   }
 }

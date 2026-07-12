@@ -13,7 +13,7 @@ export function UsageSection() {
   useEffect(() => {
     actionGetUsage().then((res) => {
       if (res.success && res.data) setUsage(res.data);
-    });
+    }).catch(() => {});
   }, []);
 
   if (!usage) return null;

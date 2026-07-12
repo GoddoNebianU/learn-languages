@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 interface CapabilityHydratorProps {
@@ -9,6 +10,8 @@ interface CapabilityHydratorProps {
 
 export function CapabilityHydrator({ capabilities, children }: CapabilityHydratorProps) {
   const hydrate = useCapabilityStore((s: CapabilityState) => s.hydrate);
-  hydrate(capabilities);
+  useEffect(() => {
+    hydrate(capabilities);
+  }, [hydrate, capabilities]);
   return <>{children}</>;
 }

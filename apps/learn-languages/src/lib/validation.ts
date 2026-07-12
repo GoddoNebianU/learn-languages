@@ -21,14 +21,3 @@ export const paginationSchema = z.object({
   limit: z.number().int().positive().optional(),
   offset: z.number().int().nonnegative().optional(),
 });
-
-/** Extract pagination args for Prisma queries. */
-export function paginationArgs(opts: {
-  limit?: number;
-  offset?: number;
-}): { take?: number; skip?: number } {
-  return {
-    ...(opts.limit !== undefined ? { take: opts.limit } : {}),
-    ...(opts.offset !== undefined ? { skip: opts.offset } : {}),
-  };
-}

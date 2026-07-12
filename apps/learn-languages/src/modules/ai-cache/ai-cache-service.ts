@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
 import { Prisma } from "../../../generated/prisma/client";
+import type { ZodType } from "zod";
 
 const log = createLogger("ai-cache");
 
@@ -17,6 +18,7 @@ function makeCacheKey(operation: string, params: Record<string, string>): string
 export async function getCached<T>(
   operation: string,
   params: Record<string, string>,
+  schema?: ZodType<T>,
 ): Promise<T | null> {
   try {
     const key = makeCacheKey(operation, params);
@@ -26,6 +28,9 @@ export async function getCached<T>(
     });
     if (entry) {
       log.debug("Cache hit", { operation, key });
+      if (schema) {
+        return schema.parse(entry.output);
+      }
       return entry.output as T;
     }
     return null;

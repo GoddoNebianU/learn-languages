@@ -8,10 +8,6 @@
     "esperanto": "世界语字母",
     "loading": "加载中...",
     "loadFailed": "加载失败，请重试",
-    "hideLetter": "隐藏字母",
-    "showLetter": "显示字母",
-    "hideIPA": "隐藏IPA",
-    "showIPA": "显示IPA",
     "roman": "罗马音",
     "letter": "字母",
     "random": "随机模式",
@@ -374,20 +370,6 @@
     "deleteCardSuccess": "卡片已删除",
     "deleteCardFailed": "删除卡片失败"
   },
-  "explore": {
-    "title": "探索",
-    "subtitle": "发现公开牌组",
-    "searchPlaceholder": "搜索公开牌组...",
-    "loading": "加载中...",
-    "noDecks": "暂无公开卡组",
-    "deckInfo": "{userName} · {cardCount} 张",
-    "unknownUser": "未知用户",
-    "favorite": "收藏",
-    "unfavorite": "取消收藏",
-    "pleaseLogin": "请先登录",
-    "sortByFavorites": "按收藏数排序",
-    "sortByFavoritesActive": "取消按收藏数排序"
-  },
   "exploreDetail": {
     "title": "牌组详情",
     "createdBy": "创建者：{name}",
@@ -401,14 +383,6 @@
     "favorited": "已收藏",
     "unfavorited": "已取消收藏",
     "pleaseLogin": "请先登录"
-  },
-  "favorites": {
-    "title": "我的收藏",
-    "subtitle": "收藏的公开文件夹",
-    "loading": "加载中...",
-    "noFavorites": "还没有收藏任何文件夹",
-    "folderInfo": "{userName} • {totalPairs} 个文本对",
-    "unknownUser": "未知用户"
   },
   "user_profile": {
     "anonymous": "匿名",
@@ -741,5 +715,16 @@
     "english": "英语",
     "japanese": "日语",
     "esperanto": "世界语"
+  },
+  "explore": {
+    "deckInfo": "{userName} · {cardCount} 张",
+    "unknownUser": "未知用户",
+    "favorite": "收藏",
+    "unfavorite": "取消收藏",
+    "pleaseLogin": "请先登录"
+  },
+  "favorites": {
+    "folderInfo": "{userName} • {totalPairs} 个文本对",
+    "unknownUser": "未知用户"
   }
 }

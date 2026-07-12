@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore, setDictionaryToastMessages } from "./stores/dictionaryStore";
+import { useShallow } from "zustand/react/shallow";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
@@ -28,12 +29,15 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
 
   const isReadingMode = searchParams.get("mode") === "reading";
 
-  const {
-    queryLang,
-    definitionLang,
-    setQueryLang,
-    setDefinitionLang,
-  } = useDictionaryStore();
+  const { queryLang, definitionLang, setQueryLang, setDefinitionLang } =
+    useDictionaryStore(
+      useShallow((s) => ({
+        queryLang: s.queryLang,
+        definitionLang: s.definitionLang,
+        setQueryLang: s.setQueryLang,
+        setDefinitionLang: s.setDefinitionLang,
+      }))
+    );
 
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
   const { data: session } = authClient.useSession();
@@ -46,7 +50,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
         if (result.success && result.data) {
           setDecks(result.data);
         }
-      });
+      }).catch(() => {});
     }
   }, [session?.user?.id, noSignup]);
 

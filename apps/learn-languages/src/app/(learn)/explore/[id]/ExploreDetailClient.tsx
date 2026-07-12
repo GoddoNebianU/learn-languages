@@ -34,7 +34,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
           setIsFavorited(result.data.isFavorited);
           setFavoriteCount(result.data.favoriteCount);
         }
-      });
+      }).catch(() => {});
     }
   }, [deck.id, currentUserId]);
 

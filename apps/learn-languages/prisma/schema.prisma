@@ -262,6 +262,7 @@ model ActivityLog {
   @@index([userId])
   @@index([action])
   @@index([createdAt])
+  @@index([userId, createdAt])
   @@map("activity_logs")
 }
 
@@ -297,6 +298,7 @@ model CourseComment {
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([courseId, chapterItemId])
+  @@index([userId])
   @@map("course_comments")
 }
 

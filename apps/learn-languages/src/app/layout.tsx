@@ -46,14 +46,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  alternates: {
-    languages: {
-      "en-US": `${BASE_URL}/en-US`,
-      "zh-CN": `${BASE_URL}/zh-CN`,
-      "ug-CN": `${BASE_URL}/ug-CN`,
-      eo: `${BASE_URL}/eo`,
-    },
-  },
 };
 
 export default async function RootLayout({

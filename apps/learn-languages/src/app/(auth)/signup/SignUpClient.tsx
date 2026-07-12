@@ -10,6 +10,7 @@ import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { LinkButton } from "@/design-system/link-button";
 import { VStack } from "@/design-system/stack";
+import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export function SignUpClient() {
   const t = useTranslations("auth");
@@ -21,7 +22,7 @@ export function SignUpClient() {
   const [verificationSent, setVerificationSent] = useState(false);
 
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect");
+  const redirectTo = getSafeRedirectPath(searchParams.get("redirect"));
 
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();

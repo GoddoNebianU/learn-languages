@@ -89,11 +89,16 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
   const ql = (courseLanguage || "").toLowerCase();
-  const dl = typeof window !== "undefined" ? getDictDefLang() : "chinese";
+  const [dl, setDl] = useState("chinese");
   const [dictWord, setDictWord] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only available post-mount
+    setDl(getDictDefLang());
+  }, []);
 
   const handleSpeedChange = (rate: number) => {
     setPlaybackRate(rate);

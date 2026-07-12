@@ -5,6 +5,7 @@ import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
+import type { ZodType } from "zod";
 
 const log = createLogger("ai-gateway");
 
@@ -31,6 +32,7 @@ export async function callAI<T>(
   rawParams: Record<string, string>,
   forceRefresh: boolean,
   executor: () => Promise<T>,
+  schema?: ZodType<T>,
 ): Promise<T> {
   const userId = await getCurrentUserId();
   if (!userId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
@@ -41,7 +43,7 @@ export async function callAI<T>(
   }
 
   if (!forceRefresh) {
-    const cached = await getCached<T>(operation, params);
+    const cached = await getCached<T>(operation, params, schema);
     if (cached !== null) {
       log.debug("Cache hit", { operation });
       return cached;

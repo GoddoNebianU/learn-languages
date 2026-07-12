@@ -84,6 +84,7 @@ const _metaCache = new Map<string, ParsedCourseMeta>();
 const _lessonCache = new Map<string, ParsedLessonFile>();
 
 function loadCourseMeta(courseId: string): ParsedCourseMeta | null {
+  if (!getCourseSlugs().includes(courseId)) return null;
   const cached = _metaCache.get(courseId);
   if (cached) return cached;
 
@@ -101,6 +102,8 @@ function loadLessonFile(
   courseId: string,
   file: string
 ): ParsedLessonFile | null {
+  if (!getCourseSlugs().includes(courseId)) return null;
+  if (!file || file.includes("/") || file.includes("\\") || file.includes("..")) return null;
   const cacheKey = `${courseId}/${file}`;
   const cached = _lessonCache.get(cacheKey);
   if (cached) return cached;
@@ -249,22 +252,6 @@ export function getChapterItem(
         illustration: computeIllustration(meta.id, lesson.id, file.title),
       },
     };
-  }
-  return null;
-}
-
-/** Finds the course+chapter that contains a given lesson item ID. */
-export function findItemLocation(
-  itemId: string
-): { courseId: string; chapterId: string } | null {
-  for (const slug of getCourseSlugs()) {
-    const meta = loadCourseMeta(slug);
-    if (!meta) continue;
-    for (const chapter of meta.chapters) {
-      if (chapter.lessons.some((l) => l.id === itemId)) {
-        return { courseId: meta.id, chapterId: chapter.id };
-      }
-    }
   }
   return null;
 }

@@ -13,3 +13,9 @@ export class LookUpError extends Error {
     this.name = "LookUpError";
   }
 }
+
+export function errorMessage(e: unknown, fallback = "Unknown error"): string {
+  if (e instanceof Error) return e.message;
+  if (typeof e === "string") return e;
+  return fallback;
+}

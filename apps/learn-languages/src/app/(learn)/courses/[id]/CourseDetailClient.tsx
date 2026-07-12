@@ -59,7 +59,7 @@ export function CourseDetailClient({
     actionCheckEnrollment(course.id).then((res) => {
       if (res.success && res.data) setEnrolled(res.data.enrolled);
       setEnrollLoading(false);
-    });
+    }).catch(() => setEnrollLoading(false));
   }, [course.id, currentUserId]);
 
   useEffect(() => {
@@ -71,8 +71,8 @@ export function CourseDetailClient({
           for (const item of res.data.items) map[item.id] = item.status;
           setProgress(map);
         }
-      });
-    });
+      }).catch(() => {});
+    }).catch(() => {});
   }, [course.id, currentUserId]);
 
   const handleToggleEnroll = async () => {

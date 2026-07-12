@@ -8,10 +8,6 @@
     "esperanto": "Esperanto Alphabet",
     "loading": "Loading...",
     "loadFailed": "Loading failed, please try again",
-    "hideLetter": "Hide Letter",
-    "showLetter": "Show Letter",
-    "hideIPA": "Hide IPA",
-    "showIPA": "Show IPA",
     "roman": "Romanization",
     "letter": "Letter",
     "random": "Random Mode",
@@ -374,20 +370,6 @@
     "deleteCardSuccess": "Card deleted",
     "deleteCardFailed": "Failed to delete card"
   },
-  "explore": {
-    "title": "Explore",
-    "subtitle": "Discover public decks",
-    "searchPlaceholder": "Search public decks...",
-    "loading": "Loading...",
-    "noDecks": "No public decks found",
-    "deckInfo": "{userName} • {cardCount} cards",
-    "unknownUser": "Unknown User",
-    "favorite": "Favorite",
-    "unfavorite": "Unfavorite",
-    "pleaseLogin": "Please login first",
-    "sortByFavorites": "Sort by favorites",
-    "sortByFavoritesActive": "Undo sort by favorites"
-  },
   "exploreDetail": {
     "title": "Deck Details",
     "createdBy": "Created by: {name}",
@@ -401,14 +383,6 @@
     "favorited": "Favorited",
     "unfavorited": "Unfavorited",
     "pleaseLogin": "Please login first"
-  },
-  "favorites": {
-    "title": "My Favorites",
-    "subtitle": "Folders you've favorited",
-    "loading": "Loading...",
-    "noFavorites": "No favorites yet",
-    "folderInfo": "{userName} • {totalPairs} pairs",
-    "unknownUser": "Unknown User"
   },
   "user_profile": {
     "anonymous": "Anonymous",
@@ -741,5 +715,16 @@
     "english": "English",
     "japanese": "Japanese",
     "esperanto": "Esperanto"
+  },
+  "explore": {
+    "deckInfo": "{userName} • {cardCount} cards",
+    "unknownUser": "Unknown User",
+    "favorite": "Favorite",
+    "unfavorite": "Unfavorite",
+    "pleaseLogin": "Please login first"
+  },
+  "favorites": {
+    "folderInfo": "{userName} • {totalPairs} pairs",
+    "unknownUser": "Unknown User"
   }
 }

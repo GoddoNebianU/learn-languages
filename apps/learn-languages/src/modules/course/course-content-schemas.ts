@@ -64,11 +64,3 @@ export type VocabularyItem = z.infer<typeof vocabularyItemSchema>;
 export type DialogueLine = z.infer<typeof dialogueLineSchema>;
 export type ExerciseQuestion = z.infer<typeof exerciseQuestionSchema>;
 export type LessonContent = z.infer<typeof lessonContentSchema>;
-
-export const EMPTY_LESSON_CONTENT: LessonContent = {
-  article: { body: "", gender: "female" },
-  dialogue: { lines: [] },
-  vocabulary: { items: [] },
-  grammar: { body: "" },
-  exercises: { questions: [] },
-};

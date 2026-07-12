@@ -4,13 +4,14 @@ import { redirect, notFound } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export default async function LogoutPage(props: {
   searchParams: Promise<{ [key: string]: string | undefined }>;
 }) {
   if (!(await hasCapability("signup"))) notFound();
   const searchParams = await props.searchParams;
-  const redirectTo = searchParams.redirect ?? null;
+  const redirectTo = getSafeRedirectPath(searchParams.redirect);
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -24,7 +25,7 @@ export default async function LogoutPage(props: {
     await auth.api.signOut({
       headers: await headers(),
     });
-    redirect("/login" + (redirectTo ? `?redirect=${redirectTo}` : ""));
+    redirect("/login" + (redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : ""));
   } else {
     redirect("/profile");
   }

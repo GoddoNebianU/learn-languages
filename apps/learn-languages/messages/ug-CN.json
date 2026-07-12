@@ -8,10 +8,6 @@
     "esperanto": "ئېسپېرانتو ئېلىپبەسى",
     "loading": "يۈكلىنىۋاتىدۇ...",
     "loadFailed": "يۈكلەش مەغلۇپ بولدى، قايتا سىناڭ",
-    "hideLetter": "ھەرپنى يوشۇر",
-    "showLetter": "ھەرپنى كۆرسەت",
-    "hideIPA": "IPA نى يوشۇر",
-    "showIPA": "IPA نى كۆرسەت",
     "roman": "لاتىن يېزىقى",
     "letter": "ھەرپ",
     "random": "ئىختىيارىي ھالەت",
@@ -405,20 +401,6 @@
     "deleteCardSuccess": "كارتا ئۆچۈرۈلدى",
     "deleteCardFailed": "كارتا ئۆچۈرۈش مەغلۇب بولدى"
   },
-  "explore": {
-    "title": "ئىزدىنىش",
-    "subtitle": "ئاممىۋى قىسقۇچلارنى بايقاڭ",
-    "searchPlaceholder": "ئاممىۋى قىسقۇچلارنى ئىزدەڭ...",
-    "loading": "يۈكلىنىۋاتىدۇ...",
-    "unknownUser": "نامەلۇم ئىشلەتكۈچى",
-    "favorite": "يىغىپ ساقلا",
-    "unfavorite": "يىغىپ ساقلاشنى بىكار قىل",
-    "pleaseLogin": "ئاۋۋال تىزىمغا كىرىڭ",
-    "sortByFavorites": "يىغىپ ساقلاش بويىچە تەرتىپلەش",
-    "sortByFavoritesActive": "يىغىپ ساقلاش بويىچە تەرتىپلەشنى بىكار قىلىش",
-    "noDecks": "ئاممىۋىي دېك يوق",
-    "deckInfo": "{userName} · {cardCount} كارتا"
-  },
   "exploreDetail": {
     "title": "قىسقۇچ تەپسىلاتلىرى",
     "createdBy": "قۇرغۇچى: {name}",
@@ -432,14 +414,6 @@
     "unfavorited": "يىغىپ ساقلاش بىكار قىلىندى",
     "pleaseLogin": "ئاۋۋال تىزىمغا كىرىڭ",
     "totalCards": "بارلىق كارتا"
-  },
-  "favorites": {
-    "title": "يىغىپ ساقلىغانلىرىم",
-    "subtitle": "يىغىپ ساقلىغان قىسقۇچلىرىڭىز",
-    "loading": "يۈكلىنىۋاتىدۇ...",
-    "noFavorites": "تېخى يىغىپ ساقلانمىغان",
-    "folderInfo": "{userName} • {totalPairs} جۈپ",
-    "unknownUser": "نامەلۇم ئىشلەتكۈچى"
   },
   "user_profile": {
     "anonymous": "نامسىز",
@@ -741,5 +715,16 @@
     "english": "ئىنگلىز تىلى",
     "japanese": "ياپون تىلى",
     "esperanto": "ئېسپېرانتو تىلى"
+  },
+  "explore": {
+    "deckInfo": "{userName} · {cardCount} كارتا",
+    "unknownUser": "نامەلۇم ئىشلەتكۈچى",
+    "favorite": "يىغىپ ساقلا",
+    "unfavorite": "يىغىپ ساقلاشنى بىكار قىل",
+    "pleaseLogin": "ئاۋۋال تىزىمغا كىرىڭ"
+  },
+  "favorites": {
+    "folderInfo": "{userName} • {totalPairs} جۈپ",
+    "unknownUser": "نامەلۇم ئىشلەتكۈچى"
   }
 }

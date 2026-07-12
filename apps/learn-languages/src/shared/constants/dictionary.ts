@@ -1,11 +1,3 @@
-export function openDictionary(word: string, queryLang?: string, defLang?: string) {
-  const params = new URLSearchParams();
-  params.set("q", word);
-  if (queryLang) params.set("ql", queryLang);
-  if (defLang) params.set("dl", defLang);
-  window.open(`/dictionary?${params.toString()}`, "_blank");
-}
-
 export const DICT_LANGUAGES = [
   { value: "chinese", label: "中文" },
   { value: "english", label: "English" },
