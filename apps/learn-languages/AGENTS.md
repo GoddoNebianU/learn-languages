@@ -16,7 +16,7 @@
 7. git commit             # 提交改动
 ```
 
-> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。
+> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。删除/重命名文件时，必须同步更新引用该文件的测试和导入。
 
 ## 硬约束
 
@@ -28,6 +28,12 @@
 - schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库
 - AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
+- 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 和 `getCached<T>()` 支持可选 `schema` 参数，传入时自动校验
+- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`
+- Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传
+- 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统
+- `?redirect=` 参数必须经 `getSafeRedirectPath()`（`src/lib/safe-redirect.ts`）校验后才能用于 `router.push()` / `redirect()`
+- 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`。高频查询（如每次 AI 调用的限流 count）必须有复合索引
 
 ## 反模式（禁止）
 
@@ -38,10 +44,25 @@
 - 原生 `confirm()` / `prompt()` / `alert()`：用设计系统组件替代
 - 内联 SVG 图标：用 Lucide React
 - 用 API routes 做数据操作：用 Server Actions
+- 手动 `useMemo` / `useCallback` / `memo()`：React Compiler 已开启（`reactCompiler: true`），编译器自动处理所有 memoization。不要手动添加。`react-hooks/exhaustive-deps` 规则已关闭
+- 渲染阶段调用 `setState` / 读写 `localStorage` / `window` / `document`：浏览器 API 只能在 `useEffect` 或事件处理函数中使用。SSR 安全的初始值用 `useState(default) + useEffect(update)` 模式
+- `.then()` 无 `.catch()`：用 `async/await` + try/catch，或链式 `.catch(() => {})`。拒绝未处理的 Promise rejection
+- 内联 `{ success: false, message: "Unauthorized" }`：用 `UNAUTHORIZED_RESULT` 常量或 `requireUserId()` 守卫函数
+- 手写 `try/catch` 处理 `ValidateError` + 通用错误：用 `withActionErrorHandling(async () => { ... }, "log label")` HOF
 
 ## 修改原则
 
 跨切面问题必须统一解决，禁止到处复制粘贴。 需要在 3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
+
+写新代码前，先检查是否已有共享工具可直接使用：
+
+- **错误处理**：`withActionErrorHandling()`（action try/catch HOF）、`errorMessage(e, fallback?)`（安全提取 unknown 错误消息）
+- **认证守卫**：`requireUserId()` / `requireAdmin()`（返回 userId/admin 或 `UNAUTHORIZED_RESULT`）
+- **结果常量**：`UNAUTHORIZED_RESULT` / `UNKNOWN_ERROR_RESULT`（`@/lib/action-result`）
+- **安全重定向**：`getSafeRedirectPath()`（`@/lib/safe-redirect`）
+- **TTS UI**：`SpeakButtons`（项目唯一 TTS 组件）
+- **页面标题**：`PageHeader`（统一页面头部）
+- **AI 网关**：`callAI()`（统一入口，含认证/缓存/限流/日志）
 
 > 例：未登录用户调用 AI 功能显示 "Unauthorized" — 不应在每个页面写 `if (message === "Unauthorized") toast.error(...)`。正确做法：`isUnauthorizedMessage()` 检测函数 + `useAuthToast()` hook + `handleResultMessage()` 工具，每处调用改成一行。
 
@@ -64,16 +85,17 @@ TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定�
 ## 认证
 
 ```typescript
-import { getCurrentUserId } from "@/modules/shared/action-utils";
-const userId = await getCurrentUserId();
-if (!userId) return { success: false, message: "Unauthorized" };
+import { requireUserId } from "@/lib/action-guards";
+const auth = await requireUserId();
+if (typeof auth !== "string") return auth; // returns UNAUTHORIZED_RESULT
+const userId = auth;
 ```
 
-`getCurrentUserId()` 自动适配单/多用户模式。公开内容对未登录用户开放；AI 功能和个人内容需要登录。
+`requireUserId()` 自动适配单/多用户模式，返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。
 
 公开访问模式：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
 
-登录跳转：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。
+登录跳转：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。消费端（`router.push(redirect)` / `redirect(url)`）必须先用 `getSafeRedirectPath()` 校验，防止开放重定向攻击。
 
 ## 关键业务规则
 
@@ -99,6 +121,8 @@ src/modules/{name}/
 ```
 
 组件分为两层：设计原语 `src/design-system/`（CVA 基础组件，导入路径 `@/design-system/{name}`）和业务组件 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
+
+`page.tsx` 是薄壳组件：如果页面需要客户端交互，提取 `*Client.tsx` 组件，`page.tsx` 只负责渲染壳和传递初始 props，不应超过 ~50 行。禁止在 `page.tsx` 中堆砌 10+ 个 state 和复杂业务逻辑。
 
 ## 数据库
 
