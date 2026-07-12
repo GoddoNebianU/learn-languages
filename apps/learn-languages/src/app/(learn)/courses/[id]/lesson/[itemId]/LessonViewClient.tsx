@@ -4,6 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import React from "react";
 import { GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Badge } from "@/design-system/badge";
 import { Button } from "@/design-system/button";
 import { VStack, HStack } from "@/design-system/stack";
@@ -166,6 +167,17 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("dialogue")}</Heading>
             <SpeakButtons text={content.dialogue.lines.map((l) => l.text).join(". ")} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
           </HStack>
+          {content.illustration?.dialogue?.path && (
+            <div className="mx-auto max-w-xs">
+              <Image
+                src={content.illustration.dialogue.path}
+                alt={content.illustration.dialogue.alt}
+                width={512}
+                height={512}
+                className="h-auto w-full rounded-xl shadow-sm"
+              />
+            </div>
+          )}
           <VStack gap={3} align="stretch">
             {content.dialogue.lines.map((line, i) => (
               <HStack key={i} gap={3} align="start">
@@ -193,6 +205,17 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("article")}</Heading>
             <SpeakButtons text={stripMarkdown(content.article.body)} voice={content.article.gender} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
           </HStack>
+          {content.illustration?.article?.path && (
+            <div className="mx-auto max-w-xs">
+              <Image
+                src={content.illustration.article.path}
+                alt={content.illustration.article.alt}
+                width={512}
+                height={512}
+                className="h-auto w-full rounded-xl shadow-sm"
+              />
+            </div>
+          )}
           <div dir={dir}>
             <MarkdownRenderer components={markdownComponents}>{content.article.body}</MarkdownRenderer>
           </div>
