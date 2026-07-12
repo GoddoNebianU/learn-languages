@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Oggi è il compleanno di Marco. La sua amica Lucia gli regala un libro. Marco le dice: \"Grazie, mi piace molto!\" Poi Marco regala a Lucia un mazzo di fiori. Lei gli sorride e dice: \"Che bello! Mi piacciono i fiori.\" Dopo, vanno a cena insieme. Il cameriere gli porta due menu. Marco ordina la pizza e Lucia ordina la pasta. Alla fine, Marco paga il conto e dice: \"Vi invito io!\" Lucia risponde: \"Grazie, sei molto gentile.\"",
-    "translation": "今天是马可的生日。他的朋友露西亚送给他一本书。马可对她说：\"谢谢，我很喜欢！\"然后马可送给露西亚一束花。她对他微笑并说：\"真漂亮！我喜欢花。\"之后，他们一起去吃晚餐。服务员给他们拿来两份菜单。马可点了披萨，露西亚点了意大利面。最后，马可付了账单并说：\"我请你们！\"露西亚回答：\"谢谢，你真好。\""
+    "translation": "今天是马可的生日。他的朋友露西亚送给他一本书。马可对她说：\"谢谢，我很喜欢！\"然后马可送给露西亚一束花。她对他微笑并说：\"真漂亮！我喜欢花。\"之后，他们一起去吃晚餐。服务员给他们拿来两份菜单。马可点了披萨，露西亚点了意大利面。最后，马可付了账单并说：\"我请你们！\"露西亚回答：\"谢谢，你真好。\"",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Lucia",
         "text": "Buon compleanno, Marco! Ti regalo questo libro.",
-        "translation": "生日快乐，马可！我送你这本书。"
+        "translation": "生日快乐，马可！我送你这本书。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Grazie, Lucia! Mi piace molto. E tu, cosa desideri?",
-        "translation": "谢谢，露西亚！我很喜欢。你呢，你想要什么？"
+        "translation": "谢谢，露西亚！我很喜欢。你呢，你想要什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Non lo so... forse dei fiori?",
-        "translation": "我不知道...也许一些花？"
+        "translation": "我不知道...也许一些花？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Allora ti regalo un mazzo di rose.",
-        "translation": "那么我送你一束玫瑰。"
+        "translation": "那么我送你一束玫瑰。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Che bello! Mi piacciono molto le rose. Grazie!",
-        "translation": "真漂亮！我非常喜欢玫瑰。谢谢！"
+        "translation": "真漂亮！我非常喜欢玫瑰。谢谢！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Prego. Andiamo a cena? Ti invito io.",
-        "translation": "不客气。我们去吃晚餐吧？我请你。"
+        "translation": "不客气。我们去吃晚餐吧？我请你。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Volentieri! Ma prima devo dare un regalo a mia sorella. Le mando un messaggio.",
-        "translation": "很乐意！但首先我得给我妹妹一份礼物。我给她发条信息。"
+        "translation": "很乐意！但首先我得给我妹妹一份礼物。我给她发条信息。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Va bene. Intanto io ordino un taxi. Vi aspetto fuori?",
-        "translation": "好的。同时我叫一辆出租车。我在外面等你们？"
+        "translation": "好的。同时我叫一辆出租车。我在外面等你们？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, grazie. Ci vediamo tra cinque minuti.",
-        "translation": "好的，谢谢。我们五分钟后见。"
+        "translation": "好的，谢谢。我们五分钟后见。",
+        "gender": "female"
       }
     ]
   },

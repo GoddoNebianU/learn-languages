@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Oggi è una bella giornata. Marco e Lucia sono a casa. Marco ha un libro. Il libro è suo. Lucia ha una penna. La penna è sua. Poi Marco prende il telefono. Il telefono è suo. Lucia chiede: 'Dov'è la mia borsa?' Marco risponde: 'La tua borsa è sul tavolo.' Lucia guarda e vede la borsa. È la sua borsa. Sono felici.",
-    "translation": "今天是个好天气。马可和露西亚在家。马可有一本书。书是他的。露西亚有一支笔。笔是她的。然后马可拿起电话。电话是他的。露西亚问：“我的包在哪里？”马可回答：“你的包在桌子上。”露西亚看了看，看到了包。是她的包。他们很开心。"
+    "translation": "今天是个好天气。马可和露西亚在家。马可有一本书。书是他的。露西亚有一支笔。笔是她的。然后马可拿起电话。电话是他的。露西亚问：“我的包在哪里？”马可回答：“你的包在桌子上。”露西亚看了看，看到了包。是她的包。他们很开心。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Lucia, questo è il mio libro?",
-        "translation": "你好露西亚，这是我的书吗？"
+        "translation": "你好露西亚，这是我的书吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "No, Marco, quel libro è mio. Il tuo libro è sulla sedia.",
-        "translation": "不，马可，那本书是我的。你的书在椅子上。"
+        "translation": "不，马可，那本书是我的。你的书在椅子上。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Ah, scusa! E questa penna? È tua?",
-        "translation": "啊，对不起！这支笔呢？是你的吗？"
+        "translation": "啊，对不起！这支笔呢？是你的吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, è la mia penna. Grazie. E il tuo telefono? Dov'è?",
-        "translation": "是的，是我的笔。谢谢。你的电话呢？在哪里？"
+        "translation": "是的，是我的笔。谢谢。你的电话呢？在哪里？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Il mio telefono è nella mia tasca. Ecco!",
-        "translation": "我的电话在我的口袋里。看！"
+        "translation": "我的电话在我的口袋里。看！",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Bene. Ora, dove sono i nostri libri?",
-        "translation": "好的。现在，我们的书在哪里？"
+        "translation": "好的。现在，我们的书在哪里？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "I nostri libri sono sul tavolo. Vedi?",
-        "translation": "我们的书在桌子上。看到了吗？"
+        "translation": "我们的书在桌子上。看到了吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, grazie. E le vostre penne? Sono qui?",
-        "translation": "是的，谢谢。你们的笔呢？在这里吗？"
+        "translation": "是的，谢谢。你们的笔呢？在这里吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Le nostre penne sono nella borsa. Le tue penne sono sul banco.",
-        "translation": "我们的笔在包里。你的笔在桌子上。"
+        "translation": "我们的笔在包里。你的笔在桌子上。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Perfetto. Allora, tutto è in ordine.",
-        "translation": "完美。那么，一切井然有序。"
+        "translation": "完美。那么，一切井然有序。",
+        "gender": "female"
       }
     ]
   },

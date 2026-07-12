@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Era una giornata d'estate. Faceva molto caldo e il sole splendeva alto nel cielo. Le strade erano tranquille e poche persone passeggiavano. Ogni giorno, a quell'ora, i bambini giocavano nel parco. Ma quel giorno non c'erano bambini. Forse erano in vacanza. Mentre camminavo, sentivo il canto degli uccelli. Ricordo che spesso, da bambino, andavo al mare con la mia famiglia. Il mare era calmo e l'acqua era limpida.",
-    "translation": "那是一个夏日。天气很热，太阳高高地照耀着天空。街道很安静，只有少数人在散步。每天那个时候，孩子们都在公园里玩耍。但那天没有孩子。也许他们在度假。我走路时，听到鸟儿的歌声。我记得小时候，我经常和家人去海边。海面平静，海水清澈。"
+    "translation": "那是一个夏日。天气很热，太阳高高地照耀着天空。街道很安静，只有少数人在散步。每天那个时候，孩子们都在公园里玩耍。但那天没有孩子。也许他们在度假。我走路时，听到鸟儿的歌声。我记得小时候，我经常和家人去海边。海面平静，海水清澈。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Anna, come stai?",
-        "translation": "你好安娜，你好吗？"
+        "translation": "你好安娜，你好吗？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Bene, grazie. Stavo pensando a quando eravamo bambini.",
-        "translation": "很好，谢谢。我在想我们小时候。"
+        "translation": "很好，谢谢。我在想我们小时候。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anch'io. Ricordi quando andavamo sempre al parco?",
-        "translation": "我也是。你记得我们总去公园吗？"
+        "translation": "我也是。你记得我们总去公园吗？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Certo! Ogni pomeriggio giocavamo a calcio. Faceva sempre bel tempo.",
-        "translation": "当然！每天下午我们都踢足球。天气总是很好。"
+        "translation": "当然！每天下午我们都踢足球。天气总是很好。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ma un giorno ha piovuto molto. Eravamo bagnati ma felici.",
-        "translation": "是的，但有一天下了很大的雨。我们湿透了但很开心。"
+        "translation": "是的，但有一天下了很大的雨。我们湿透了但很开心。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Ah, mi ricordo. Dopo la pioggia, il cielo era bellissimo.",
-        "translation": "啊，我记得。雨后，天空很美。"
+        "translation": "啊，我记得。雨后，天空很美。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "E poi mangiavamo il gelato. Che ricordi!",
-        "translation": "然后我们吃冰淇淋。多么美好的回忆！"
+        "translation": "然后我们吃冰淇淋。多么美好的回忆！",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Ora non ci vediamo spesso. Ma i ricordi restano.",
-        "translation": "现在我们不常见面。但回忆永存。"
+        "translation": "现在我们不常见面。但回忆永存。",
+        "gender": "female"
       }
     ]
   },

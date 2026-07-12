@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Oggi è una bella giornata. Marco e Lucia vanno al ristorante per cena. Marco vorrebbe ordinare una pizza, ma non è sicuro. Lucia invece preferirebbe un piatto di pasta. Il cameriere si avvicina e chiede: «Buonasera, desiderate?» Marco dice: «Buonasera, vorremmo un tavolo per due, per favore.» Il cameriere li accompagna al tavolo. Dopo qualche minuto, il cameriere torna. Marco dice: «Scusi, potrei avere il menu?» Il cameriere sorride e risponde: «Certo, eccolo.» Lucia guarda il menu e dice: «Io prenderei gli spaghetti alle vongole.» Marco pensa e poi dice: «Io prenderei una margherita.» Il cameriere scrive e dice: «Va bene, grazie.»",
-    "translation": "今天天气很好。马可和露西亚去餐厅吃晚餐。马可想要点一份披萨，但不确定。露西亚则更喜欢一盘意面。服务员走近问：“晚上好，你们想要什么？”马可说：“晚上好，我们想要一张两人桌，谢谢。”服务员带他们到桌子旁。几分钟后，服务员回来。马可说：“打扰一下，我可以看看菜单吗？”服务员微笑着回答：“当然，给您。”露西亚看着菜单说：“我要蛤蜊意面。”马可想了一下说：“我要一份玛格丽特披萨。”服务员记下来说：“好的，谢谢。”"
+    "translation": "今天天气很好。马可和露西亚去餐厅吃晚餐。马可想要点一份披萨，但不确定。露西亚则更喜欢一盘意面。服务员走近问：“晚上好，你们想要什么？”马可说：“晚上好，我们想要一张两人桌，谢谢。”服务员带他们到桌子旁。几分钟后，服务员回来。马可说：“打扰一下，我可以看看菜单吗？”服务员微笑着回答：“当然，给您。”露西亚看着菜单说：“我要蛤蜊意面。”马可想了一下说：“我要一份玛格丽特披萨。”服务员记下来说：“好的，谢谢。”",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Cameriere",
         "text": "Buonasera, desiderate?",
-        "translation": "晚上好，你们想要什么？"
+        "translation": "晚上好，你们想要什么？",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Buonasera, vorremmo un tavolo per due, per favore.",
-        "translation": "晚上好，我们想要一张两人桌，谢谢。"
+        "translation": "晚上好，我们想要一张两人桌，谢谢。",
+        "gender": "male"
       },
       {
         "speaker": "Cameriere",
         "text": "Certo, venite con me. Ecco il vostro tavolo.",
-        "translation": "当然，跟我来。这是你们的桌子。"
+        "translation": "当然，跟我来。这是你们的桌子。",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Grazie. Scusi, potrei avere il menu?",
-        "translation": "谢谢。打扰一下，我可以看看菜单吗？"
+        "translation": "谢谢。打扰一下，我可以看看菜单吗？",
+        "gender": "male"
       },
       {
         "speaker": "Cameriere",
         "text": "Certo, eccolo. Vi lascio qualche minuto per decidere.",
-        "translation": "当然，给您。我给你们几分钟决定。"
+        "translation": "当然，给您。我给你们几分钟决定。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Grazie. Marco, cosa prenderesti?",
-        "translation": "谢谢。马可，你会点什么？"
+        "translation": "谢谢。马可，你会点什么？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Non so. Forse prenderei una pizza margherita. E tu?",
-        "translation": "我不知道。也许我会点一份玛格丽特披萨。你呢？"
+        "translation": "我不知道。也许我会点一份玛格丽特披萨。你呢？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Io prenderei gli spaghetti alle vongole. Mi piacciono molto.",
-        "translation": "我会点蛤蜊意面。我非常喜欢。"
+        "translation": "我会点蛤蜊意面。我非常喜欢。",
+        "gender": "female"
       },
       {
         "speaker": "Cameriere",
         "text": "Allora, avete deciso?",
-        "translation": "那么，你们决定了吗？"
+        "translation": "那么，你们决定了吗？",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Sì, io vorrei una pizza margherita e lei gli spaghetti alle vongole.",
-        "translation": "是的，我想要一份玛格丽特披萨，她要蛤蜊意面。"
+        "translation": "是的，我想要一份玛格丽特披萨，她要蛤蜊意面。",
+        "gender": "male"
       }
     ]
   },

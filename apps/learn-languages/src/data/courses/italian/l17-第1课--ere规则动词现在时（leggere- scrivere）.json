@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Oggi è una giornata tranquilla all'università. Maria e Luca sono nella biblioteca. Maria legge un libro di storia. Luca scrive una lettera alla sua famiglia. Loro studiano insieme ogni giorno. La biblioteca è silenziosa. Maria ama leggere romanzi. Luca preferisce scrivere poesie. Dopo lo studio, loro parlano dei loro progetti. È bello studiare con gli amici.",
-    "translation": "今天在大学里是平静的一天。玛丽亚和卢卡在图书馆。玛丽亚读一本历史书。卢卡给家人写信。他们每天一起学习。图书馆很安静。玛丽亚喜欢读小说。卢卡更喜欢写诗。学习之后，他们谈论他们的计划。和朋友一起学习很好。"
+    "translation": "今天在大学里是平静的一天。玛丽亚和卢卡在图书馆。玛丽亚读一本历史书。卢卡给家人写信。他们每天一起学习。图书馆很安静。玛丽亚喜欢读小说。卢卡更喜欢写诗。学习之后，他们谈论他们的计划。和朋友一起学习很好。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
         "text": "Ciao Luca, cosa leggi?",
-        "translation": "你好卢卡，你在读什么？"
+        "translation": "你好卢卡，你在读什么？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Leggo una lettera di mia madre. È molto bella.",
-        "translation": "我在读我妈妈的一封信。非常美。"
+        "translation": "我在读我妈妈的一封信。非常美。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Che bello! Io leggo un libro di storia. È interessante.",
-        "translation": "真棒！我在读一本历史书。很有趣。"
+        "translation": "真棒！我在读一本历史书。很有趣。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Anche tu scrivi spesso?",
-        "translation": "你也经常写吗？"
+        "translation": "你也经常写吗？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Sì, scrivo ogni giorno nel mio diario.",
-        "translation": "是的，我每天写日记。"
+        "translation": "是的，我每天写日记。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Io scrivo poesie. Vuoi leggere una?",
-        "translation": "我写诗。你想读一首吗？"
+        "translation": "我写诗。你想读一首吗？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Certo! Leggo volentieri.",
-        "translation": "当然！我很乐意读。"
+        "translation": "当然！我很乐意读。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Ecco. Spero che ti piaccia.",
-        "translation": "给你。希望你喜欢。"
+        "translation": "给你。希望你喜欢。",
+        "gender": "male"
       }
     ]
   },

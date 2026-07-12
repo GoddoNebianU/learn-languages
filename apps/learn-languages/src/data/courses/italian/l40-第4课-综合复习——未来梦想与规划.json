@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Quando sarò grande, diventerò un architetto. Progetterò case ecologiche e parchi verdi. Lavorerò in uno studio moderno a Milano. Ogni giorno incontrerò clienti e discuterò progetti. Quando avrò trent'anni, viaggerò per il mondo per studiare edifici famosi. Forse un giorno costruirò un grattacielo a New York. Ma prima, finirò l'università e imparerò molte lingue. La mia vita sarà piena di avventure e successi.",
-    "translation": "Quando sarò grande, diventerò un architetto. Progetterò case ecologiche e parchi verdi. Lavorerò in uno studio moderno a Milano. Ogni giorno incontrerò clienti e discuterò progetti. Quando avrò trent'anni, viaggerò per il mondo per studiare edifici famosi. Forse un giorno costruirò un grattacielo a New York. Ma prima, finirò l'università e imparerò molte lingue. La mia vita sarà piena di avventure e successi."
+    "translation": "Quando sarò grande, diventerò un architetto. Progetterò case ecologiche e parchi verdi. Lavorerò in uno studio moderno a Milano. Ogni giorno incontrerò clienti e discuterò progetti. Quando avrò trent'anni, viaggerò per il mondo per studiare edifici famosi. Forse un giorno costruirò un grattacielo a New York. Ma prima, finirò l'università e imparerò molte lingue. La mia vita sarà piena di avventure e successi.",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Cosa farai quando finirai l'università?",
-        "translation": "Cosa farai quando finirai l'università?"
+        "translation": "Cosa farai quando finirai l'università?",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Diventerò una giornalista. Lavorerò per un giornale importante.",
-        "translation": "Diventerò una giornalista. Lavorerò per un giornale importante."
+        "translation": "Diventerò una giornalista. Lavorerò per un giornale importante.",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Che bello! Io invece aprirò un ristorante italiano a Tokyo.",
-        "translation": "Che bello! Io invece aprirò un ristorante italiano a Tokyo."
+        "translation": "Che bello! Io invece aprirò un ristorante italiano a Tokyo.",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Davvero? Quando lo farai?",
-        "translation": "Davvero? Quando lo farai?"
+        "translation": "Davvero? Quando lo farai?",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Appena avrò abbastanza soldi. Prima lavorerò come chef in un ristorante famoso.",
-        "translation": "Appena avrò abbastanza soldi. Prima lavorerò come chef in un ristorante famoso."
+        "translation": "Appena avrò abbastanza soldi. Prima lavorerò come chef in un ristorante famoso.",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "E dove vivrai?",
-        "translation": "E dove vivrai?"
+        "translation": "E dove vivrai?",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Vivrò a Tokyo, vicino al ristorante. Sarà un'avventura!",
-        "translation": "Vivrò a Tokyo, vicino al ristorante. Sarà un'avventura!"
+        "translation": "Vivrò a Tokyo, vicino al ristorante. Sarà un'avventura!",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Spero che i tuoi sogni si realizzino!",
-        "translation": "Spero che i tuoi sogni si realizzino!"
+        "translation": "Spero che i tuoi sogni si realizzino!",
+        "gender": "female"
       }
     ]
   },

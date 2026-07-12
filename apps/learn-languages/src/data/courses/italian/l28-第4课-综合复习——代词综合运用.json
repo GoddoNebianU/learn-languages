@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Oggi vado all'ufficio postale per spedire una lettera a mia nonna. Ho comprato una busta e un francobollo. La lettera è molto importante, quindi la spedisco per raccomandata. L'impiegato mi chiede: 'Vuole assicurarla?' Io gli rispondo di sì. Lui mi dà il modulo e lo compilo subito. Pago cinque euro e lui mi dà la ricevuta. La metto nella borsa e me ne vado contento.",
-    "translation": "今天我去邮局寄一封信给我奶奶。我买了一个信封和一张邮票。这封信非常重要，所以我用挂号信寄出。职员问我：‘您要保价吗？’我回答他说是的。他给我表格，我马上填写。我付了五欧元，他给我收据。我把它放进包里，高兴地离开了。"
+    "translation": "今天我去邮局寄一封信给我奶奶。我买了一个信封和一张邮票。这封信非常重要，所以我用挂号信寄出。职员问我：‘您要保价吗？’我回答他说是的。他给我表格，我马上填写。我付了五欧元，他给我收据。我把它放进包里，高兴地离开了。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Cliente",
         "text": "Buongiorno, vorrei spedire questa lettera a mia nonna.",
-        "translation": "早上好，我想寄这封信给我奶奶。"
+        "translation": "早上好，我想寄这封信给我奶奶。",
+        "gender": "female"
       },
       {
         "speaker": "Impiegato",
         "text": "Certamente. La vuole spedire per raccomandata?",
-        "translation": "当然。您想用挂号信寄吗？"
+        "translation": "当然。您想用挂号信寄吗？",
+        "gender": "male"
       },
       {
         "speaker": "Cliente",
         "text": "Sì, la spedisco per raccomandata. Quanto costa?",
-        "translation": "是的，我用挂号信寄。多少钱？"
+        "translation": "是的，我用挂号信寄。多少钱？",
+        "gender": "female"
       },
       {
         "speaker": "Impiegato",
         "text": "Costa cinque euro. Me li dà ora?",
-        "translation": "五欧元。您现在给我吗？"
+        "translation": "五欧元。您现在给我吗？",
+        "gender": "male"
       },
       {
         "speaker": "Cliente",
         "text": "Ecco cinque euro. Mi dà la ricevuta?",
-        "translation": "给您五欧元。您给我收据吗？"
+        "translation": "给您五欧元。您给我收据吗？",
+        "gender": "female"
       },
       {
         "speaker": "Impiegato",
         "text": "Certo, gliela do subito. Ecco a lei.",
-        "translation": "当然，我马上给您。给您。"
+        "translation": "当然，我马上给您。给您。",
+        "gender": "male"
       },
       {
         "speaker": "Cliente",
         "text": "Grazie. La metto nella borsa.",
-        "translation": "谢谢。我把它放进包里。"
+        "translation": "谢谢。我把它放进包里。",
+        "gender": "female"
       },
       {
         "speaker": "Impiegato",
         "text": "Prego. Buona giornata!",
-        "translation": "不客气。祝您有美好的一天！"
+        "translation": "不客气。祝您有美好的一天！",
+        "gender": "male"
       }
     ]
   },

@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Se vincessi alla lotteria, comprerei una casa al mare. Andrei in vacanza ogni mese e porterei tutta la famiglia. Mio marito smetterebbe di lavorare e si dedicherebbe ai suoi hobby. I bambini frequenterebbero una scuola privata. Io aprirei una piccola libreria in centro. Con i soldi rimanenti, faremmo un viaggio intorno al mondo. Visiteremmo posti esotici come le Maldive e il Giappone. Alla fine, doneremmo una parte ai poveri. Sarebbe una vita fantastica!",
-    "translation": "如果我中了彩票，我会在海边买一栋房子。我会每个月去度假，带上全家人。我丈夫会停止工作，专心于他的爱好。孩子们会上私立学校。我会在市中心开一家小书店。用剩下的钱，我们会环游世界。我们会去马尔代夫和日本等异国他乡。最后，我们会捐一部分给穷人。那将是很棒的生活！"
+    "translation": "如果我中了彩票，我会在海边买一栋房子。我会每个月去度假，带上全家人。我丈夫会停止工作，专心于他的爱好。孩子们会上私立学校。我会在市中心开一家小书店。用剩下的钱，我们会环游世界。我们会去马尔代夫和日本等异国他乡。最后，我们会捐一部分给穷人。那将是很棒的生活！",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Cosa faresti se vincessi alla lotteria?",
-        "translation": "如果你中了彩票，你会做什么？"
+        "translation": "如果你中了彩票，你会做什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Se vincessi, comprerei una casa al mare e andrei in vacanza ogni mese.",
-        "translation": "如果我中了，我会在海边买一栋房子，每个月去度假。"
+        "translation": "如果我中了，我会在海边买一栋房子，每个月去度假。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anch'io! Ma prima pagherei tutti i debiti. E tu, cosa faresti con i soldi?",
-        "translation": "我也是！但我会先还清所有债务。你呢，你会用这些钱做什么？"
+        "translation": "我也是！但我会先还清所有债务。你呢，你会用这些钱做什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Aprirò un ristorante? No, se avessi abbastanza, aprirei una libreria. Mi piace leggere.",
-        "translation": "我会开一家餐馆？不，如果我有足够的钱，我会开一家书店。我喜欢阅读。"
+        "translation": "我会开一家餐馆？不，如果我有足够的钱，我会开一家书店。我喜欢阅读。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Buona idea! Se io avessi una libreria, organizzerei eventi con scrittori famosi.",
-        "translation": "好主意！如果我有一家书店，我会组织著名作家的活动。"
+        "translation": "好主意！如果我有一家书店，我会组织著名作家的活动。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "E se tu potessi viaggiare, dove andresti?",
-        "translation": "如果你能旅行，你会去哪里？"
+        "translation": "如果你能旅行，你会去哪里？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Andrei in Giappone. Ho sempre sognato di vedere i ciliegi in fiore.",
-        "translation": "我会去日本。我一直梦想着看樱花。"
+        "translation": "我会去日本。我一直梦想着看樱花。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Anch'io! Se avessi tempo, partirei domani.",
-        "translation": "我也是！如果我有时间，我明天就出发。"
+        "translation": "我也是！如果我有时间，我明天就出发。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ma per ora dobbiamo lavorare. Forse un giorno...",
-        "translation": "是的，但现在我们必须工作。也许有一天……"
+        "translation": "是的，但现在我们必须工作。也许有一天……",
+        "gender": "male"
       }
     ]
   },

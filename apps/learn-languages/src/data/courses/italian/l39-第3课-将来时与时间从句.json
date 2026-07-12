@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "L'anno prossimo, quando arriverà l'estate, la famiglia Rossi andrà in vacanza al mare. Maria e Luca, i loro figli, sono molto entusiasti. Quando partiranno, prenderanno il treno per la costa. Maria dice: 'Quando saremo in spiaggia, nuoteremo ogni giorno.' Luca aggiunge: 'E quando torneremo a casa, porteremo molti souvenir.' I genitori sorridono e dicono: 'Quando avremo tempo, visiteremo anche un museo.' Tutti sono felici e non vedono l'ora che arrivi il viaggio.",
-    "translation": "明年，当夏天到来时，罗西一家将去海边度假。他们的孩子玛丽亚和卢卡非常兴奋。当他们出发时，他们将乘火车去海岸。玛丽亚说：‘当我们在海滩上时，我们每天都会游泳。’卢卡补充道：‘当我们回家时，我们会带很多纪念品。’父母笑着说：‘当有时我们也会参观博物馆。’大家都很开心，迫不及待地等待旅行的到来。"
+    "translation": "明年，当夏天到来时，罗西一家将去海边度假。他们的孩子玛丽亚和卢卡非常兴奋。当他们出发时，他们将乘火车去海岸。玛丽亚说：‘当我们在海滩上时，我们每天都会游泳。’卢卡补充道：‘当我们回家时，我们会带很多纪念品。’父母笑着说：‘当有时我们也会参观博物馆。’大家都很开心，迫不及待地等待旅行的到来。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
         "text": "Ciao Luca, quando partiremo per le vacanze estive?",
-        "translation": "你好卢卡，我们什么时候出发去暑假？"
+        "translation": "你好卢卡，我们什么时候出发去暑假？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Partiremo il primo luglio, quando finirà la scuola.",
-        "translation": "我们将在7月1日出发，那时学校会结束。"
+        "translation": "我们将在7月1日出发，那时学校会结束。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "E quando arriveremo in spiaggia, cosa faremo?",
-        "translation": "当我们到达海滩时，我们会做什么？"
+        "translation": "当我们到达海滩时，我们会做什么？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Quando saremo lì, nuoteremo e giocheremo sulla sabbia.",
-        "translation": "当我们在那里时，我们会游泳并在沙滩上玩耍。"
+        "translation": "当我们在那里时，我们会游泳并在沙滩上玩耍。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "E quando torneremo a casa, porteremo dei regali per i nonni?",
-        "translation": "当我们回家时，我们会给祖父母带礼物吗？"
+        "translation": "当我们回家时，我们会给祖父母带礼物吗？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Sì, quando vedremo i nonni, daremo loro dei souvenir.",
-        "translation": "是的，当我们见到祖父母时，我们会给他们纪念品。"
+        "translation": "是的，当我们见到祖父母时，我们会给他们纪念品。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Che bello! Non vedo l'ora che arrivi il viaggio.",
-        "translation": "太棒了！我迫不及待地等待旅行的到来。"
+        "translation": "太棒了！我迫不及待地等待旅行的到来。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Anch'io. Quando saremo in vacanza, ci divertiremo molto.",
-        "translation": "我也是。当我们在度假时，我们会玩得很开心。"
+        "translation": "我也是。当我们在度假时，我们会玩得很开心。",
+        "gender": "male"
       }
     ]
   },

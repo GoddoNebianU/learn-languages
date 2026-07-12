@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Da bambino, io giocavo sempre nel parco con i miei amici. Ogni giorno, dopo la scuola, correvamo a casa e mangiavamo la merenda. Poi, studiavamo insieme i compiti. Mia sorella leggeva i libri di fiabe, mentre io scrivevo le lettere ai nonni. La sera, guardavamo la televisione e ridevamo molto. A volte, i miei genitori ci portavano al cinema. Ricordo che dormivo tardi durante le vacanze. Che bei ricordi!",
-    "translation": "小时候，我经常和朋友们在公园里玩。每天放学后，我们跑回家吃点心。然后，我们一起做作业。我姐姐读童话书，而我给祖父母写信。晚上，我们看电视，笑得很开心。有时，我的父母带我们去看电影。我记得假期里我睡得很晚。多么美好的回忆！"
+    "translation": "小时候，我经常和朋友们在公园里玩。每天放学后，我们跑回家吃点心。然后，我们一起做作业。我姐姐读童话书，而我给祖父母写信。晚上，我们看电视，笑得很开心。有时，我的父母带我们去看电影。我记得假期里我睡得很晚。多么美好的回忆！",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Anna, cosa facevi da piccola?",
-        "translation": "你好安娜，你小时候做什么？"
+        "translation": "你好安娜，你小时候做什么？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Ciao Marco! Da bambina, giocavo spesso con i miei cugini.",
-        "translation": "你好马可！小时候，我经常和我的表兄弟姐妹们玩。"
+        "translation": "你好马可！小时候，我经常和我的表兄弟姐妹们玩。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anch'io giocavo con i miei cugini. Dove giocavate?",
-        "translation": "我也和我的表兄弟姐妹们玩。你们在哪里玩？"
+        "translation": "我也和我的表兄弟姐妹们玩。你们在哪里玩？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Giocavamo nel giardino della nonna. C'era un grande albero.",
-        "translation": "我们在奶奶的花园里玩。有一棵大树。"
+        "translation": "我们在奶奶的花园里玩。有一棵大树。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Che bello! Io e mio fratello giocavamo a calcio nel parco.",
-        "translation": "真棒！我和我哥哥在公园里踢足球。"
+        "translation": "真棒！我和我哥哥在公园里踢足球。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Anche tu studiavi molto? Io studiavo ogni giorno dopo cena.",
-        "translation": "你也学习很多吗？我每天晚饭后学习。"
+        "translation": "你也学习很多吗？我每天晚饭后学习。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, studiavo sempre, ma a volte guardavo la TV.",
-        "translation": "是的，我总是在学习，但有时我看电视。"
+        "translation": "是的，我总是在学习，但有时我看电视。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Anch'io guardavo i cartoni animati. Mi piacevano tanto!",
-        "translation": "我也看动画片。我非常喜欢它们！"
+        "translation": "我也看动画片。我非常喜欢它们！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Che bei ricordi! Ora dobbiamo studiare l'imperfetto.",
-        "translation": "多么美好的回忆！现在我们必须学习未完成过去时。"
+        "translation": "多么美好的回忆！现在我们必须学习未完成过去时。",
+        "gender": "male"
       }
     ]
   },

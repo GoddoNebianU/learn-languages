@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Oggi è una bella giornata. Marco e Lucia si incontrano per la prima volta. Marco dice: 'Ciao, sono Marco.' Lucia risponde: 'Ciao, sono Lucia. Piacere di conoscerti.' Marco chiede: 'Di dove sei?' Lucia dice: 'Sono di Roma. E tu?' Marco risponde: 'Sono di Milano.' Poi si salutano: 'Arrivederci!'",
-    "translation": "今天是个好天气。马可和露琪亚第一次见面。马可说：‘你好，我是马可。’露琪亚回答：‘你好，我是露琪亚。很高兴认识你。’马可问：‘你从哪里来？’露琪亚说：‘我来自罗马。你呢？’马可回答：‘我来自米兰。’然后他们道别：‘再见！’"
+    "translation": "今天是个好天气。马可和露琪亚第一次见面。马可说：‘你好，我是马可。’露琪亚回答：‘你好，我是露琪亚。很高兴认识你。’马可问：‘你从哪里来？’露琪亚说：‘我来自罗马。你呢？’马可回答：‘我来自米兰。’然后他们道别：‘再见！’",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao! Sono Marco. E tu?",
-        "translation": "你好！我是马可。你呢？"
+        "translation": "你好！我是马可。你呢？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Ciao Marco! Io sono Lucia. Piacere.",
-        "translation": "你好马可！我是露琪亚。很高兴认识你。"
+        "translation": "你好马可！我是露琪亚。很高兴认识你。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Piacere mio. Di dove sei?",
-        "translation": "我也很高兴。你从哪里来？"
+        "translation": "我也很高兴。你从哪里来？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sono di Roma. E tu?",
-        "translation": "我来自罗马。你呢？"
+        "translation": "我来自罗马。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Io sono di Milano. È una bella città.",
-        "translation": "我来自米兰。那是一个美丽的城市。"
+        "translation": "我来自米兰。那是一个美丽的城市。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, Milano è bella. Ma Roma è più antica.",
-        "translation": "是的，米兰很美。但罗马更古老。"
+        "translation": "是的，米兰很美。但罗马更古老。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Vero. Bene, devo andare. Arrivederci!",
-        "translation": "没错。好了，我得走了。再见！"
+        "translation": "没错。好了，我得走了。再见！",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Arrivederci! È stato un piacere.",
-        "translation": "再见！很高兴认识你。"
+        "translation": "再见！很高兴认识你。",
+        "gender": "female"
       }
     ]
   },

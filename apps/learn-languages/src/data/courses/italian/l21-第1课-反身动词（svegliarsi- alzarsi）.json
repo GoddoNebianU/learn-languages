@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Ogni mattina, Maria si sveglia alle sette. Poi si alza e va in bagno. Si lava la faccia e si lava i denti. Dopo, si veste e fa colazione. Alle otto, esce di casa e va al lavoro. La sera, torna a casa, si rilassa e guarda la televisione. Prima di dormire, si lava i denti e si mette il pigiama. Infine, si addormenta.",
-    "translation": "每天早上，玛丽亚七点醒来。然后她起床去浴室。她洗脸并刷牙。之后，她穿衣服并吃早餐。八点，她出门去上班。晚上，她回家，放松并看电视。睡觉前，她刷牙并穿上睡衣。最后，她入睡。"
+    "translation": "每天早上，玛丽亚七点醒来。然后她起床去浴室。她洗脸并刷牙。之后，她穿衣服并吃早餐。八点，她出门去上班。晚上，她回家，放松并看电视。睡觉前，她刷牙并穿上睡衣。最后，她入睡。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
         "text": "Buongiorno, Luca! A che ora ti svegli di solito?",
-        "translation": "早上好，卢卡！你通常几点醒来？"
+        "translation": "早上好，卢卡！你通常几点醒来？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Ciao, Maria! Di solito mi sveglio alle sei e mezza. E tu?",
-        "translation": "你好，玛丽亚！我通常六点半醒来。你呢？"
+        "translation": "你好，玛丽亚！我通常六点半醒来。你呢？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Io mi sveglio alle sette. Poi mi alzo subito e vado in bagno.",
-        "translation": "我七点醒来。然后我立刻起床去浴室。"
+        "translation": "我七点醒来。然后我立刻起床去浴室。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Anch'io. Mi lavo la faccia e mi lavo i denti. E dopo faccio colazione.",
-        "translation": "我也是。我洗脸并刷牙。之后我吃早餐。"
+        "translation": "我也是。我洗脸并刷牙。之后我吃早餐。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Che cosa mangi di solito?",
-        "translation": "你通常吃什么？"
+        "translation": "你通常吃什么？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Mangio pane e marmellata e bevo un caffè. E tu?",
-        "translation": "我吃面包和果酱，喝一杯咖啡。你呢？"
+        "translation": "我吃面包和果酱，喝一杯咖啡。你呢？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Io mangio biscotti e bevo un tè. Poi mi vesto ed esco.",
-        "translation": "我吃饼干，喝一杯茶。然后我穿衣服出门。"
+        "translation": "我吃饼干，喝一杯茶。然后我穿衣服出门。",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "A che ora cominci a lavorare?",
-        "translation": "你几点开始工作？"
+        "translation": "你几点开始工作？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Comincio alle nove. E tu?",
-        "translation": "我九点开始。你呢？"
+        "translation": "我九点开始。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Luca",
         "text": "Io comincio alle otto e mezza. Devo andare, ciao!",
-        "translation": "我八点半开始。我得走了，再见！"
+        "translation": "我八点半开始。我得走了，再见！",
+        "gender": "male"
       }
     ]
   },

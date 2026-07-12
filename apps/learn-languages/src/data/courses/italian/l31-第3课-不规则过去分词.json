@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Ieri ho fatto una torta per la festa. Ho detto a mia madre che l'avrei preparata io. Ho preso la farina, le uova e lo zucchero. Ho scritto la ricetta su un foglio. Poi ho aperto il forno e ho messo la torta dentro. Dopo mezz'ora, ho visto che era cotta. Ho chiuso il forno e ho aspettato. Alla fine, ho offerto la torta a tutti. È stata una bella serata.",
-    "translation": "昨天我做了一个蛋糕给聚会。我告诉我妈妈我会自己准备。我拿了面粉、鸡蛋和糖。我把食谱写在一张纸上。然后我打开了烤箱，把蛋糕放了进去。半小时后，我看到它烤好了。我关掉了烤箱，等了一会儿。最后，我把蛋糕分给了大家。那是一个美好的夜晚。"
+    "translation": "昨天我做了一个蛋糕给聚会。我告诉我妈妈我会自己准备。我拿了面粉、鸡蛋和糖。我把食谱写在一张纸上。然后我打开了烤箱，把蛋糕放了进去。半小时后，我看到它烤好了。我关掉了烤箱，等了一会儿。最后，我把蛋糕分给了大家。那是一个美好的夜晚。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Anna",
         "text": "Cosa hai fatto ieri sera?",
-        "translation": "你昨晚做了什么？"
+        "translation": "你昨晚做了什么？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Ho cucinato la cena per i miei amici. Ho fatto la pasta al forno.",
-        "translation": "我给我的朋友们做了晚餐。我做了烤意面。"
+        "translation": "我给我的朋友们做了晚餐。我做了烤意面。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Che bello! Hai detto loro che eri tu il cuoco?",
-        "translation": "真棒！你告诉他们你是厨师了吗？"
+        "translation": "真棒！你告诉他们你是厨师了吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ho detto che l'avevo preparata io. Hanno apprezzato molto.",
-        "translation": "是的，我告诉他们是我准备的。他们很欣赏。"
+        "translation": "是的，我告诉他们是我准备的。他们很欣赏。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "E cosa hai bevuto?",
-        "translation": "那你喝了什么？"
+        "translation": "那你喝了什么？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Abbiamo bevuto vino rosso. Ho anche scritto una poesia per l'occasione.",
-        "translation": "我们喝了红酒。我还为此写了一首诗。"
+        "translation": "我们喝了红酒。我还为此写了一首诗。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Hai scritto una poesia? Che bravo!",
-        "translation": "你写了一首诗？真棒！"
+        "translation": "你写了一首诗？真棒！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Grazie. Ho letto la poesia dopo cena. È stata una serata speciale.",
-        "translation": "谢谢。晚餐后我读了那首诗。那是一个特别的夜晚。"
+        "translation": "谢谢。晚餐后我读了那首诗。那是一个特别的夜晚。",
+        "gender": "male"
       }
     ]
   },

@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Marco ha una macchina rossa. La macchina è nuova e bella. Marco ha anche un libro blu. Il libro è interessante. Lui ha vent'anni. La sua amica Lucia ha una bicicletta verde. La bicicletta è vecchia ma funziona bene. Lucia ha diciannove anni. Marco e Lucia hanno molti amici. Gli amici hanno cani e gatti. I cani sono grandi e i gatti sono piccoli.",
-    "translation": "Marco有一辆红色的车。车是新的且漂亮。Marco还有一本蓝色的书。书很有趣。他20岁。他的朋友Lucia有一辆绿色的自行车。自行车旧但运行良好。Lucia19岁。Marco和Lucia有很多朋友。朋友们有狗和猫。狗大，猫小。"
+    "translation": "Marco有一辆红色的车。车是新的且漂亮。Marco还有一本蓝色的书。书很有趣。他20岁。他的朋友Lucia有一辆绿色的自行车。自行车旧但运行良好。Lucia19岁。Marco和Lucia有很多朋友。朋友们有狗和猫。狗大，猫小。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Lucia! Che cosa hai?",
-        "translation": "你好Lucia！你有什么？"
+        "translation": "你好Lucia！你有什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Ciao Marco! Ho una bicicletta verde. E tu? Hai una macchina?",
-        "translation": "你好Marco！我有一辆绿色的自行车。你呢？你有一辆车吗？"
+        "translation": "你好Marco！我有一辆绿色的自行车。你呢？你有一辆车吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ho una macchina rossa. È molto bella. Quanti anni hai?",
-        "translation": "是的，我有一辆红色的车。它非常漂亮。你多少岁？"
+        "translation": "是的，我有一辆红色的车。它非常漂亮。你多少岁？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Ho diciannove anni. E tu?",
-        "translation": "我19岁。你呢？"
+        "translation": "我19岁。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Io ho vent'anni. I tuoi amici hanno animali?",
-        "translation": "我20岁。你的朋友们有宠物吗？"
+        "translation": "我20岁。你的朋友们有宠物吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, alcuni hanno cani, altri hanno gatti. E i tuoi amici?",
-        "translation": "是的，一些人有狗，其他人有猫。你的朋友们呢？"
+        "translation": "是的，一些人有狗，其他人有猫。你的朋友们呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anche loro hanno cani e gatti. I cani sono grandi e i gatti sono piccoli.",
-        "translation": "他们也有狗和猫。狗大，猫小。"
+        "translation": "他们也有狗和猫。狗大，猫小。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Che bello! Hai un libro blu?",
-        "translation": "真棒！你有一本蓝色的书吗？"
+        "translation": "真棒！你有一本蓝色的书吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ho un libro blu. È molto interessante.",
-        "translation": "是的，我有一本蓝色的书。它非常有趣。"
+        "translation": "是的，我有一本蓝色的书。它非常有趣。",
+        "gender": "male"
       }
     ]
   },

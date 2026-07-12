@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Oggi è sabato. Marco e Lucia sono a casa. Marco sa cantare molto bene. Lucia sa ballare bene. Marco vuole cantare una canzone per Lucia. Lucia vuole ballare con Marco. Loro possono fare molte cose insieme. Marco dice: \"Io posso cantare e tu puoi ballare.\" Lucia risponde: \"Sì, è vero. Noi possiamo divertirci insieme.\"",
-    "translation": "今天是星期六。马可和露西亚在家。马可很会唱歌。露西亚很会跳舞。马可想为露西亚唱一首歌。露西亚想和马可跳舞。他们可以一起做很多事情。马可说：“我会唱歌，你会跳舞。”露西亚回答：“是的，没错。我们可以一起玩得开心。”"
+    "translation": "今天是星期六。马可和露西亚在家。马可很会唱歌。露西亚很会跳舞。马可想为露西亚唱一首歌。露西亚想和马可跳舞。他们可以一起做很多事情。马可说：“我会唱歌，你会跳舞。”露西亚回答：“是的，没错。我们可以一起玩得开心。”",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Lucia! Oggi è sabato. Cosa vuoi fare?",
-        "translation": "你好露西亚！今天是星期六。你想做什么？"
+        "translation": "你好露西亚！今天是星期六。你想做什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Ciao Marco! Io voglio ballare. Tu sai ballare?",
-        "translation": "你好马可！我想跳舞。你会跳舞吗？"
+        "translation": "你好马可！我想跳舞。你会跳舞吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "No, non so ballare molto bene. Ma so cantare. Posso cantare una canzone per te.",
-        "translation": "不，我不太会跳舞。但我会唱歌。我可以为你唱一首歌。"
+        "translation": "不，我不太会跳舞。但我会唱歌。我可以为你唱一首歌。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Che bello! Quale canzone vuoi cantare?",
-        "translation": "太棒了！你想唱哪首歌？"
+        "translation": "太棒了！你想唱哪首歌？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Voglio cantare 'Volare'. È una canzone famosa. Tu la conosci?",
-        "translation": "我想唱《Volare》。这是一首著名的歌。你知道它吗？"
+        "translation": "我想唱《Volare》。这是一首著名的歌。你知道它吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, la conosco! È bellissima. Allora, io ballo mentre tu canti.",
-        "translation": "是的，我知道！它很美。那么，你唱歌的时候我跳舞。"
+        "translation": "是的，我知道！它很美。那么，你唱歌的时候我跳舞。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Perfetto! Possiamo iniziare adesso?",
-        "translation": "完美！我们现在可以开始吗？"
+        "translation": "完美！我们现在可以开始吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, certo! Io sono pronta. E tu?",
-        "translation": "是的，当然！我准备好了。你呢？"
+        "translation": "是的，当然！我准备好了。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anch'io. Cominciamo!",
-        "translation": "我也是。我们开始吧！"
+        "translation": "我也是。我们开始吧！",
+        "gender": "male"
       }
     ]
   },

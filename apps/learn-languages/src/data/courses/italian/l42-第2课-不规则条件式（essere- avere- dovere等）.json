@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Se potessi, viaggerei per il mondo. Ma prima dovrei finire gli studi. Vorrei visitare il Giappone e la Corea. Saresti disposto a venire con me? Io e mio fratello partiremmo l'anno prossimo. Lui vorrebbe imparare il giapponese. Noi dovremmo risparmiare molti soldi. Tu che cosa faresti?",
-    "translation": "如果我能，我会环游世界。但我首先应该完成学业。我想去日本和韩国。你愿意和我一起去吗？我和我哥哥明年会出发。他想学日语。我们需要存很多钱。你会做什么？"
+    "translation": "如果我能，我会环游世界。但我首先应该完成学业。我想去日本和韩国。你愿意和我一起去吗？我和我哥哥明年会出发。他想学日语。我们需要存很多钱。你会做什么？",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Buongiorno, signora Rossi. Potrebbe aiutarmi con questa valigia?",
-        "translation": "早上好，罗西女士。您能帮我拿这个行李箱吗？"
+        "translation": "早上好，罗西女士。您能帮我拿这个行李箱吗？",
+        "gender": "male"
       },
       {
         "speaker": "Signora Rossi",
         "text": "Certo, Marco. Dove vorresti metterla?",
-        "translation": "当然，马可。你想把它放在哪里？"
+        "translation": "当然，马可。你想把它放在哪里？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "La metterei sul sedile accanto a me, se fosse possibile.",
-        "translation": "如果可能的话，我会把它放在我旁边的座位上。"
+        "translation": "如果可能的话，我会把它放在我旁边的座位上。",
+        "gender": "male"
       },
       {
         "speaker": "Signora Rossi",
         "text": "D'accordo. Ma dovresti chiedere al controllore. Lui potrebbe avere delle regole.",
-        "translation": "好的。但你应该问问列车员。他可能有规定。"
+        "translation": "好的。但你应该问问列车员。他可能有规定。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Ha ragione. Che cosa farei senza di lei?",
-        "translation": "您说得对。没有您我该怎么办？"
+        "translation": "您说得对。没有您我该怎么办？",
+        "gender": "male"
       },
       {
         "speaker": "Signora Rossi",
         "text": "Figurati. Se avessi bisogno di altro, sarei qui.",
-        "translation": "别客气。如果你还需要什么，我会在这里。"
+        "translation": "别客气。如果你还需要什么，我会在这里。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Grazie mille. Vorrei anche un caffè, ma non ho monete.",
-        "translation": "非常感谢。我还想要一杯咖啡，但我没有硬币。"
+        "translation": "非常感谢。我还想要一杯咖啡，但我没有硬币。",
+        "gender": "male"
       },
       {
         "speaker": "Signora Rossi",
         "text": "Ti presterei dei soldi, ma ho solo banconote. Potresti chiedere al barista di cambiare.",
-        "translation": "我会借给你钱，但我只有纸币。你可以请酒吧服务员换开。"
+        "translation": "我会借给你钱，但我只有纸币。你可以请酒吧服务员换开。",
+        "gender": "female"
       }
     ]
   },

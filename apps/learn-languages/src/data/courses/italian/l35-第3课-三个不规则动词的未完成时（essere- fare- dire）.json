@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Quando ero piccolo, abitavo in una casa con un grande giardino. Ogni estate, io e i miei amici giocavamo a calcio nel prato. Mia nonna faceva sempre la torta di mele per noi. Lei diceva che eravamo i suoi nipoti preferiti. Il sabato sera, mio padre raccontava storie divertenti. Io e mia sorella ascoltavamo con attenzione. A volte, lui diceva che eravamo troppo rumorosi. Ma in realtà, era molto felice. Ricordo quei giorni con nostalgia.",
-    "translation": "当我小的时候，我住在一所有大花园的房子里。每年夏天，我和朋友们在草地上踢足球。我的奶奶总是为我们做苹果派。她说我们是她最喜欢的孙子孙女。星期六晚上，我爸爸讲有趣的故事。我和妹妹认真听。有时，他说我们太吵了。但实际上，他非常开心。我怀念那些日子。"
+    "translation": "当我小的时候，我住在一所有大花园的房子里。每年夏天，我和朋友们在草地上踢足球。我的奶奶总是为我们做苹果派。她说我们是她最喜欢的孙子孙女。星期六晚上，我爸爸讲有趣的故事。我和妹妹认真听。有时，他说我们太吵了。但实际上，他非常开心。我怀念那些日子。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao, Anna! Come stai?",
-        "translation": "你好，安娜！你好吗？"
+        "translation": "你好，安娜！你好吗？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Bene, grazie. Stavo pensando ai vecchi tempi. Quando eravamo bambini, giocavamo sempre insieme.",
-        "translation": "很好，谢谢。我在想过去的日子。当我们还是孩子时，总是一起玩。"
+        "translation": "很好，谢谢。我在想过去的日子。当我们还是孩子时，总是一起玩。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, mi ricordo. Tu eri molto brava a nascondino. Io facevo sempre il cercatore.",
-        "translation": "是的，我记得。你捉迷藏很厉害。我总是当找的人。"
+        "translation": "是的，我记得。你捉迷藏很厉害。我总是当找的人。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "E tu dicevi sempre: 'Non riesco a trovarti!' E poi ridevi.",
-        "translation": "而你总是说：‘我找不到你！’然后你就笑了。"
+        "translation": "而你总是说：‘我找不到你！’然后你就笑了。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Che bei ricordi! La nonna faceva i biscotti per noi. Erano buonissimi.",
-        "translation": "多么美好的回忆！奶奶为我们做饼干。非常好吃。"
+        "translation": "多么美好的回忆！奶奶为我们做饼干。非常好吃。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Sì, lei era molto generosa. Ogni volta che andavamo a casa sua, ci dava qualcosa.",
-        "translation": "是的，她非常慷慨。每次我们去她家，她都会给我们东西。"
+        "translation": "是的，她非常慷慨。每次我们去她家，她都会给我们东西。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Adesso non ci vediamo spesso. Ma quando ci incontriamo, sembra che il tempo non sia passato.",
-        "translation": "现在我们不常见面。但当我们见面时，仿佛时间没有流逝。"
+        "translation": "现在我们不常见面。但当我们见面时，仿佛时间没有流逝。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "È vero. Dovremmo vederci più spesso. Che ne dici di andare a cena insieme venerdì?",
-        "translation": "没错。我们应该更常见面。周五一起吃晚饭怎么样？"
+        "translation": "没错。我们应该更常见面。周五一起吃晚饭怎么样？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Ottima idea! Allora ci vediamo venerdì. Ciao, Anna!",
-        "translation": "好主意！那周五见。再见，安娜！"
+        "translation": "好主意！那周五见。再见，安娜！",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Ciao, Marco! A venerdì!",
-        "translation": "再见，马可！周五见！"
+        "translation": "再见，马可！周五见！",
+        "gender": "female"
       }
     ]
   },

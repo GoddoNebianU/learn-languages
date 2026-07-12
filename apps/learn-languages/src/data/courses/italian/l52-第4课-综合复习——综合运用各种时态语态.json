@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Il direttore ha detto che è importante che tutti i candidati arrivino puntuali al colloquio. Maria spera che il suo curriculum sia stato notato. Se avesse studiato di più, sarebbe stata più sicura. Quando avrà finito l'università, cercherà un lavoro in una banca. Ieri ha parlato con un amico che lavora già in una multinazionale. Lui le ha consigliato di prepararsi bene per le domande difficili. Maria pensa che sia fondamentale mostrare entusiasmo. Alla fine, il colloquio è andato bene e lei è stata assunta.",
-    "translation": "经理说所有候选人准时到达面试很重要。玛丽亚希望她的简历已经被注意到。如果她学习更努力，她会更自信。当她大学毕业时，她会找一份银行的工作。昨天她和一位已经在跨国公司工作的朋友谈了话。他建议她为难题做好准备。玛丽亚认为表现出热情至关重要。最后，面试进行得很顺利，她被录用了。"
+    "translation": "经理说所有候选人准时到达面试很重要。玛丽亚希望她的简历已经被注意到。如果她学习更努力，她会更自信。当她大学毕业时，她会找一份银行的工作。昨天她和一位已经在跨国公司工作的朋友谈了话。他建议她为难题做好准备。玛丽亚认为表现出热情至关重要。最后，面试进行得很顺利，她被录用了。",
+    "gender": "female"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
         "text": "Buongiorno, signor Rossi. Sono Maria, la candidata per la posizione di analista.",
-        "translation": "早上好，罗西先生。我是玛丽亚，应聘分析师的候选人。"
+        "translation": "早上好，罗西先生。我是玛丽亚，应聘分析师的候选人。",
+        "gender": "female"
       },
       {
         "speaker": "Signor Rossi",
         "text": "Buongiorno, Maria. Prego, si accomodi. Mi dica, perché ha scelto la nostra azienda?",
-        "translation": "早上好，玛丽亚。请坐。告诉我，你为什么选择我们公司？"
+        "translation": "早上好，玛丽亚。请坐。告诉我，你为什么选择我们公司？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Credo che la vostra azienda sia leader nel settore e spero di poter contribuire con le mie competenze.",
-        "translation": "我相信贵公司是行业领导者，并希望我能贡献我的技能。"
+        "translation": "我相信贵公司是行业领导者，并希望我能贡献我的技能。",
+        "gender": "female"
       },
       {
         "speaker": "Signor Rossi",
         "text": "Bene. Se avesse più esperienza, sarebbe un vantaggio. Ma vedo che ha studiato molto. Che cosa pensa delle sfide future?",
-        "translation": "很好。如果你有更多经验，那会是一个优势。但我看到你学习了很多。你对未来的挑战有什么看法？"
+        "translation": "很好。如果你有更多经验，那会是一个优势。但我看到你学习了很多。你对未来的挑战有什么看法？",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Penso che sia importante essere flessibili e imparare continuamente. Sono pronta ad affrontare nuove sfide.",
-        "translation": "我认为灵活和持续学习很重要。我准备好迎接新的挑战。"
+        "translation": "我认为灵活和持续学习很重要。我准备好迎接新的挑战。",
+        "gender": "female"
       },
       {
         "speaker": "Signor Rossi",
         "text": "Le farò sapere la nostra decisione entro venerdì. Grazie per essere venuta.",
-        "translation": "我会在周五前通知你我们的决定。谢谢你的到来。"
+        "translation": "我会在周五前通知你我们的决定。谢谢你的到来。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "La ringrazio per l'opportunità. Spero che la mia candidatura sia considerata favorevolmente.",
-        "translation": "感谢您给我这个机会。希望我的申请能得到积极考虑。"
+        "translation": "感谢您给我这个机会。希望我的申请能得到积极考虑。",
+        "gender": "female"
       },
       {
         "speaker": "Signor Rossi",
         "text": "Arrivederci, Maria. Buona giornata.",
-        "translation": "再见，玛丽亚。祝您愉快。"
+        "translation": "再见，玛丽亚。祝您愉快。",
+        "gender": "male"
       },
       {
         "speaker": "Maria",
         "text": "Arrivederci, signor Rossi.",
-        "translation": "再见，罗西先生。"
+        "translation": "再见，罗西先生。",
+        "gender": "female"
       }
     ]
   },

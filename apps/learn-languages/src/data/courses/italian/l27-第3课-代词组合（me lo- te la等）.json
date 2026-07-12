@@ -1,64 +1,76 @@
 {
   "article": {
     "body": "Oggi Marco e Lucia vanno al ristorante. Il cameriere porta il menu e loro ordinano. Marco dice: 'Io prendo la pasta, per favore.' Lucia dice: 'Io prendo l'insalata.' Dopo, Marco chiede: 'Puoi passarmi il sale?' Lucia glielo passa. Poi Lucia dice: 'Il cameriere ci porta l'acqua.' Marco risponde: 'Grazie, me la verso.' Alla fine, chiedono il conto. Il cameriere glielo dà. Pagano e se ne vanno.",
-    "translation": "今天Marco和Lucia去餐厅。服务员拿来菜单，他们点菜。Marco说：'我要意大利面，请。' Lucia说：'我要沙拉。' 之后，Marco问：'你能把盐递给我吗？' Lucia把它递给他。然后Lucia说：'服务员给我们拿水来。' Marco回答：'谢谢，我把它倒给自己。' 最后，他们要账单。服务员把它给他们。他们付了钱就走了。"
+    "translation": "今天Marco和Lucia去餐厅。服务员拿来菜单，他们点菜。Marco说：'我要意大利面，请。' Lucia说：'我要沙拉。' 之后，Marco问：'你能把盐递给我吗？' Lucia把它递给他。然后Lucia说：'服务员给我们拿水来。' Marco回答：'谢谢，我把它倒给自己。' 最后，他们要账单。服务员把它给他们。他们付了钱就走了。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Buonasera, vorremmo ordinare.",
-        "translation": "晚上好，我们想点菜。"
+        "translation": "晚上好，我们想点菜。",
+        "gender": "male"
       },
       {
         "speaker": "Cameriere",
         "text": "Certo, cosa desiderano?",
-        "translation": "当然，您想要什么？"
+        "translation": "当然，您想要什么？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Io prendo l'insalata mista. E tu, Marco?",
-        "translation": "我要混合沙拉。你呢，Marco？"
+        "translation": "我要混合沙拉。你呢，Marco？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Io prendo la pasta al pomodoro. Per favore, mi porti anche del pane?",
-        "translation": "我要番茄意大利面。请也给我拿些面包来？"
+        "translation": "我要番茄意大利面。请也给我拿些面包来？",
+        "gender": "male"
       },
       {
         "speaker": "Cameriere",
         "text": "Va bene. Glielo porto subito.",
-        "translation": "好的。我马上给您拿来。"
+        "translation": "好的。我马上给您拿来。",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Lucia, puoi passarmi il sale?",
-        "translation": "Lucia，你能把盐递给我吗？"
+        "translation": "Lucia，你能把盐递给我吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Certo, te lo passo. Ecco.",
-        "translation": "当然，我把它递给你。给你。"
+        "translation": "当然，我把它递给你。给你。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Grazie. Il cameriere ci ha portato l'acqua. Me la verso?",
-        "translation": "谢谢。服务员给我们拿来了水。我把它倒给自己吗？"
+        "translation": "谢谢。服务员给我们拿来了水。我把它倒给自己吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Sì, versamela, per favore.",
-        "translation": "是的，请把它倒给我。"
+        "translation": "是的，请把它倒给我。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Cameriere, il conto, per favore.",
-        "translation": "服务员，请拿账单来。"
+        "translation": "服务员，请拿账单来。",
+        "gender": "male"
       },
       {
         "speaker": "Cameriere",
         "text": "Ecco, glielo porto.",
-        "translation": "给您，我把它拿来。"
+        "translation": "给您，我把它拿来。",
+        "gender": "male"
       }
     ]
   },

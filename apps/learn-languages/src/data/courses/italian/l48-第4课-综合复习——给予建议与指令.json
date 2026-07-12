@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Oggi Marco insegna a Lucia a cucinare la pasta alla carbonara. 'Prima, taglia il guanciale a pezzetti,' dice Marco. 'Poi, metti l'acqua a bollire.' Lucia segue le istruzioni con attenzione. 'Non dimenticare di aggiungere il sale,' aggiunge Marco. 'Quando l'acqua bolle, butta la pasta.' Lucia mescola la pasta di tanto in tanto. 'Ora, sbatti le uova in una ciotola,' continua Marco. 'Aggiungi il pepe e il formaggio grattugiato.' Quando la pasta è pronta, la scola e la versa nella padella con il guanciale. 'Versa il composto di uova sopra la pasta e mescola velocemente,' ordina Marco. Alla fine, la carbonara è cremosa e deliziosa. Lucia è molto soddisfatta.",
-    "translation": "今天马可教露西亚做意大利面carbonara。‘首先，把猪脸肉切成小块，’马可说。‘然后，把水烧开。’露西亚仔细地跟着指示。‘别忘了加盐，’马可补充道。‘水开了之后，下面条。’露西亚时不时搅拌面条。‘现在，把鸡蛋打在一个碗里，’马可继续说。‘加入胡椒和磨碎的奶酪。’面条煮好后，她沥干水分，倒入有猪脸肉的平底锅里。‘把蛋液倒在面条上，快速搅拌，’马可命令道。最后，carbonara变得奶油般顺滑美味。露西亚非常满意。"
+    "translation": "今天马可教露西亚做意大利面carbonara。‘首先，把猪脸肉切成小块，’马可说。‘然后，把水烧开。’露西亚仔细地跟着指示。‘别忘了加盐，’马可补充道。‘水开了之后，下面条。’露西亚时不时搅拌面条。‘现在，把鸡蛋打在一个碗里，’马可继续说。‘加入胡椒和磨碎的奶酪。’面条煮好后，她沥干水分，倒入有猪脸肉的平底锅里。‘把蛋液倒在面条上，快速搅拌，’马可命令道。最后，carbonara变得奶油般顺滑美味。露西亚非常满意。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Lucia, oggi ti insegno a fare la carbonara. Prima di tutto, taglia il guanciale a striscioline.",
-        "translation": "露西亚，今天我来教你做carbonara。首先，把猪脸肉切成条。"
+        "translation": "露西亚，今天我来教你做carbonara。首先，把猪脸肉切成条。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Va bene. Lo taglio così?",
-        "translation": "好的。我这样切行吗？"
+        "translation": "好的。我这样切行吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Perfetto. Ora metti l'acqua sul fuoco e portala a bollore. Non dimenticare di salarla!",
-        "translation": "完美。现在把水放在火上烧开。别忘了加盐！"
+        "translation": "完美。现在把水放在火上烧开。别忘了加盐！",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Quanto sale devo mettere?",
-        "translation": "我要放多少盐？"
+        "translation": "我要放多少盐？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Mettine un pugno, circa dieci grammi. Intanto, in una ciotola, sbatti due uova con il pepe e il parmigiano.",
-        "translation": "放一把，大约十克。同时，在一个碗里，打两个鸡蛋，加入胡椒和帕尔马干酪。"
+        "translation": "放一把，大约十克。同时，在一个碗里，打两个鸡蛋，加入胡椒和帕尔马干酪。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Fatto. E adesso?",
-        "translation": "做好了。现在呢？"
+        "translation": "做好了。现在呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Quando l'acqua bolle, butta gli spaghetti. Cuocili al dente. Poi scolali e versali nella padella con il guanciale.",
-        "translation": "水开后，下面条。煮到有嚼劲。然后沥干，倒入有猪脸肉的平底锅里。"
+        "translation": "水开后，下面条。煮到有嚼劲。然后沥干，倒入有猪脸肉的平底锅里。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "E poi aggiungo le uova?",
-        "translation": "然后加鸡蛋吗？"
+        "translation": "然后加鸡蛋吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Sì, ma togli la padella dal fuoco prima di versare le uova. Mescola velocemente e servi subito.",
-        "translation": "是的，但在倒鸡蛋之前要把锅从火上拿开。快速搅拌，然后立即上桌。"
+        "translation": "是的，但在倒鸡蛋之前要把锅从火上拿开。快速搅拌，然后立即上桌。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Che buona! Grazie, Marco, per la lezione.",
-        "translation": "真好吃！谢谢你，马可，教我这道菜。"
+        "translation": "真好吃！谢谢你，马可，教我这道菜。",
+        "gender": "female"
       }
     ]
   },

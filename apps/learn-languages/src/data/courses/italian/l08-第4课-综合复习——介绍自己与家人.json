@@ -1,59 +1,70 @@
 {
   "article": {
     "body": "Oggi Marco mostra una foto della sua famiglia a Luca. Nella foto ci sono i suoi genitori, sua sorella e suo fratello. Suo padre è un ingegnere e sua madre è una professoressa. Sua sorella è studentessa all'università. Suo fratello è piccolo, ha solo dieci anni. Marco è molto felice di parlare della sua famiglia. Luca è contento di conoscere la famiglia di Marco. La foto è molto bella e tutti sorridono.",
-    "translation": "今天马可向卢卡展示了一张他家人的照片。照片里有他的父母、他的妹妹和他的弟弟。他的父亲是工程师，母亲是教授。他的妹妹是大学生。他的弟弟很小，只有十岁。马可很高兴谈论他的家人。卢卡很高兴认识马可的家人。照片很漂亮，所有人都在微笑。"
+    "translation": "今天马可向卢卡展示了一张他家人的照片。照片里有他的父母、他的妹妹和他的弟弟。他的父亲是工程师，母亲是教授。他的妹妹是大学生。他的弟弟很小，只有十岁。马可很高兴谈论他的家人。卢卡很高兴认识马可的家人。照片很漂亮，所有人都在微笑。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Luca, guarda questa foto della mia famiglia!",
-        "translation": "你好卢卡，看看这张我家人的照片！"
+        "translation": "你好卢卡，看看这张我家人的照片！",
+        "gender": "male"
       },
       {
         "speaker": "Luca",
         "text": "Che bella foto! Chi sono queste persone?",
-        "translation": "多漂亮的照片！这些人是谁？"
+        "translation": "多漂亮的照片！这些人是谁？",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Questi sono i miei genitori. Mio padre è ingegnere e mia madre è professoressa.",
-        "translation": "这是我的父母。我父亲是工程师，我母亲是教授。"
+        "translation": "这是我的父母。我父亲是工程师，我母亲是教授。",
+        "gender": "male"
       },
       {
         "speaker": "Luca",
         "text": "E loro? Sono i tuoi fratelli?",
-        "translation": "他们呢？是你的兄弟姐妹吗？"
+        "translation": "他们呢？是你的兄弟姐妹吗？",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Sì, questa è mia sorella Maria e questo è mio fratello Paolo. Maria è studentessa all'università.",
-        "translation": "是的，这是我妹妹玛丽亚，这是我弟弟保罗。玛丽亚是大学生。"
+        "translation": "是的，这是我妹妹玛丽亚，这是我弟弟保罗。玛丽亚是大学生。",
+        "gender": "male"
       },
       {
         "speaker": "Luca",
         "text": "Quanti anni ha Paolo?",
-        "translation": "保罗几岁？"
+        "translation": "保罗几岁？",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Paolo ha dieci anni. È molto piccolo.",
-        "translation": "保罗十岁。他很小。"
+        "translation": "保罗十岁。他很小。",
+        "gender": "male"
       },
       {
         "speaker": "Luca",
         "text": "La vostra famiglia è molto bella. Siete tutti felici nella foto.",
-        "translation": "你们的家庭很美好。照片里你们都很开心。"
+        "translation": "你们的家庭很美好。照片里你们都很开心。",
+        "gender": "male"
       },
       {
         "speaker": "Marco",
         "text": "Grazie, Luca! Anche la tua famiglia è bella?",
-        "translation": "谢谢，卢卡！你的家庭也美好吗？"
+        "translation": "谢谢，卢卡！你的家庭也美好吗？",
+        "gender": "male"
       },
       {
         "speaker": "Luca",
         "text": "Sì, anche la mia famiglia è bella. Mio padre è medico e mia madre è infermiera.",
-        "translation": "是的，我的家庭也很美好。我父亲是医生，我母亲是护士。"
+        "translation": "是的，我的家庭也很美好。我父亲是医生，我母亲是护士。",
+        "gender": "male"
       }
     ]
   },

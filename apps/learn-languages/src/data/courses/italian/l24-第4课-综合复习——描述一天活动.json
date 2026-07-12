@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Oggi è una giornata tipica per Marco. Si sveglia alle sette e mezza. Poi si alza e va in bagno per lavarsi. Dopo, fa colazione con caffè e biscotti. Alle otto e un quarto esce di casa e va al lavoro. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno pranza con i colleghi in una trattoria. Alle cinque e mezza torna a casa. La sera si riposa guardando la televisione. Alle undici si prepara per andare a letto e si addormenta subito.",
-    "translation": "今天是Marco典型的一天。他七点半醒来。然后他起床去洗手间洗漱。之后，他吃早餐，喝咖啡吃饼干。八点一刻他出门去上班。他在办公室从九点工作到五点。中午他和同事在一家小餐馆吃午饭。五点半他回家。晚上他看电视休息。十一点他准备上床睡觉，很快就睡着了。"
+    "translation": "今天是Marco典型的一天。他七点半醒来。然后他起床去洗手间洗漱。之后，他吃早餐，喝咖啡吃饼干。八点一刻他出门去上班。他在办公室从九点工作到五点。中午他和同事在一家小餐馆吃午饭。五点半他回家。晚上他看电视休息。十一点他准备上床睡觉，很快就睡着了。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Anna, come va la tua giornata?",
-        "translation": "你好Anna，你今天过得怎么样？"
+        "translation": "你好Anna，你今天过得怎么样？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Ciao Marco, tutto bene. Stamattina mi sono svegliata tardi, alle otto!",
-        "translation": "你好Marco，一切都好。今天早上我醒得很晚，八点！"
+        "translation": "你好Marco，一切都好。今天早上我醒得很晚，八点！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Ah, che fortuna! Io mi alzo sempre alle sette. Poi ti sei lavata subito?",
-        "translation": "啊，真幸运！我总是七点起床。然后你马上洗漱了吗？"
+        "translation": "啊，真幸运！我总是七点起床。然后你马上洗漱了吗？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Sì, mi sono lavata e vestita in fretta. Poi ho fatto colazione con un cornetto.",
-        "translation": "是的，我快速洗漱穿衣。然后我吃了一个羊角面包当早餐。"
+        "translation": "是的，我快速洗漱穿衣。然后我吃了一个羊角面包当早餐。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "E dopo colazione, cosa hai fatto?",
-        "translation": "早餐后，你做了什么？"
+        "translation": "早餐后，你做了什么？",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Sono andata in università. Ho studiato fino a mezzogiorno. E tu?",
-        "translation": "我去了大学。我学习到中午。你呢？"
+        "translation": "我去了大学。我学习到中午。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Io ho lavorato tutto il giorno. Alle cinque mi sono riposato un po'.",
-        "translation": "我工作了一整天。五点时我休息了一会儿。"
+        "translation": "我工作了一整天。五点时我休息了一会儿。",
+        "gender": "male"
       },
       {
         "speaker": "Anna",
         "text": "Che noia! Stasera ci vediamo per cena?",
-        "translation": "真无聊！今晚我们见面吃晚饭吗？"
+        "translation": "真无聊！今晚我们见面吃晚饭吗？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Volentieri! Ci incontriamo alle otto al solito ristorante.",
-        "translation": "很乐意！我们八点在老地方餐厅见。"
+        "translation": "很乐意！我们八点在老地方餐厅见。",
+        "gender": "male"
       }
     ]
   },

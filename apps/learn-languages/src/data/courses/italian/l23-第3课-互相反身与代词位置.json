@@ -1,49 +1,58 @@
 {
   "article": {
     "body": "Oggi Marco e Lucia si incontrano al bar. Si vedono spesso dopo il lavoro. Marco dice: \"Ci vediamo alle sette?\" Lucia risponde: \"Sì, ci vediamo alle sette.\" Poi si salutano e vanno a casa. Domani si incontreranno di nuovo. Si vogliono bene e si aiutano sempre. Anche i loro amici si incontrano spesso. Tutti insieme si divertono molto.",
-    "translation": "今天马可和露琪亚在酒吧见面。他们下班后经常见面。马可说：“我们七点见？”露琪亚回答：“好的，我们七点见。”然后他们互相告别，各自回家。明天他们会再次见面。他们彼此相爱，总是互相帮助。他们的朋友们也经常见面。大家一起玩得很开心。"
+    "translation": "今天马可和露琪亚在酒吧见面。他们下班后经常见面。马可说：“我们七点见？”露琪亚回答：“好的，我们七点见。”然后他们互相告别，各自回家。明天他们会再次见面。他们彼此相爱，总是互相帮助。他们的朋友们也经常见面。大家一起玩得很开心。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao Lucia! Ci vediamo stasera?",
-        "translation": "你好露琪亚！我们今晚见面吗？"
+        "translation": "你好露琪亚！我们今晚见面吗？",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Ciao Marco! Sì, ci vediamo. A che ora ci incontriamo?",
-        "translation": "你好马可！好的，我们见面。我们几点碰头？"
+        "translation": "你好马可！好的，我们见面。我们几点碰头？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Alle otto, va bene? Ci incontriamo al solito bar.",
-        "translation": "八点，好吗？我们在老地方酒吧碰头。"
+        "translation": "八点，好吗？我们在老地方酒吧碰头。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Perfetto. Allora ci vediamo alle otto. Non vedo l'ora!",
-        "translation": "完美。那我们八点见。我等不及了！"
+        "translation": "完美。那我们八点见。我等不及了！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anch'io. Porta Anna, così ci conosciamo tutti.",
-        "translation": "我也是。带上安娜，这样我们都认识一下。"
+        "translation": "我也是。带上安娜，这样我们都认识一下。",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "Buona idea. Ci conosciamo da tanto tempo, ma non si sono mai incontrati.",
-        "translation": "好主意。我们认识很久了，但他们从未见过面。"
+        "translation": "好主意。我们认识很久了，但他们从未见过面。",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Esatto. Ci vediamo stasera!",
-        "translation": "没错。今晚见！"
+        "translation": "没错。今晚见！",
+        "gender": "male"
       },
       {
         "speaker": "Lucia",
         "text": "A dopo!",
-        "translation": "回头见！"
+        "translation": "回头见！",
+        "gender": "female"
       }
     ]
   },

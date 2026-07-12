@@ -1,54 +1,64 @@
 {
   "article": {
     "body": "Oggi è una bella giornata. Marco va a una festa. Lui incontra una ragazza. La ragazza si chiama Sofia. Marco dice: \"Ciao, sono Marco. Piacere!\" Sofia risponde: \"Piacere mio!\" Loro parlano di musica. La musica è italiana. Marco e Sofia ballano insieme. È una serata divertente.",
-    "translation": "今天是个好天气。马可去参加一个聚会。他遇到一个女孩。女孩叫索菲亚。马可说：“你好，我是马可。很高兴认识你！”索菲亚回答：“很高兴认识你！”他们谈论音乐。音乐是意大利的。马可和索菲亚一起跳舞。这是一个愉快的夜晚。"
+    "translation": "今天是个好天气。马可去参加一个聚会。他遇到一个女孩。女孩叫索菲亚。马可说：“你好，我是马可。很高兴认识你！”索菲亚回答：“很高兴认识你！”他们谈论音乐。音乐是意大利的。马可和索菲亚一起跳舞。这是一个愉快的夜晚。",
+    "gender": "male"
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
         "text": "Ciao! Io sono Marco. E tu?",
-        "translation": "你好！我是马可。你呢？"
+        "translation": "你好！我是马可。你呢？",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Ciao Marco! Io sono Sofia. Piacere!",
-        "translation": "你好马可！我是索菲亚。很高兴认识你！"
+        "translation": "你好马可！我是索菲亚。很高兴认识你！",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Piacere mio! Sei di Roma?",
-        "translation": "很高兴认识你！你是罗马人吗？"
+        "translation": "很高兴认识你！你是罗马人吗？",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "No, sono di Milano. E tu?",
-        "translation": "不，我是米兰人。你呢？"
+        "translation": "不，我是米兰人。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Io sono di Napoli. Che musica ti piace?",
-        "translation": "我是那不勒斯人。你喜欢什么音乐？"
+        "translation": "我是那不勒斯人。你喜欢什么音乐？",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Mi piace la musica pop. E a te?",
-        "translation": "我喜欢流行音乐。你呢？"
+        "translation": "我喜欢流行音乐。你呢？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Anche a me piace la musica pop. È una bella festa, vero?",
-        "translation": "我也喜欢流行音乐。这是个很棒的聚会，对吧？"
+        "translation": "我也喜欢流行音乐。这是个很棒的聚会，对吧？",
+        "gender": "male"
       },
       {
         "speaker": "Sofia",
         "text": "Sì, è molto divertente. Balliamo?",
-        "translation": "是的，非常有趣。我们跳舞吧？"
+        "translation": "是的，非常有趣。我们跳舞吧？",
+        "gender": "female"
       },
       {
         "speaker": "Marco",
         "text": "Certo! Andiamo!",
-        "translation": "当然！我们走吧！"
+        "translation": "当然！我们走吧！",
+        "gender": "male"
       }
     ]
   },
