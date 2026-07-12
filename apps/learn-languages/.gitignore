@@ -59,3 +59,4 @@ certificates
 /.sisyphus
 /.omo
 /.idea
+/secrets.txt
