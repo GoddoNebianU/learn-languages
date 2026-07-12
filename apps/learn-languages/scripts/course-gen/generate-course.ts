@@ -28,7 +28,7 @@ function parseArgs() {
   return { course, phase, genConcurrency, critConcurrency, limit };
 }
 
-function loadSyllabus(courseSlug: string): Syllabus {
+export function loadSyllabus(courseSlug: string): Syllabus {
   const syllabusPath = join(DATA_DIR, courseSlug, "syllabus.json");
   if (!existsSync(syllabusPath)) {
     console.error(`syllabus.json not found: ${syllabusPath}`);
@@ -245,4 +245,7 @@ async function main() {
   console.log(`\nLog: ${getLogPath() ?? "n/a"}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// ESM entry-point guard — allows importing loadSyllabus without side effects.
+if (fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
