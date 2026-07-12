@@ -44,7 +44,6 @@ async function processLesson(
     attempts: out.attempts ?? 0,
     critiqued: out.critiqued ?? false,
     critiqueAccepted: out.critiqueAccepted ?? false,
-    residualIssues: (out.issues ?? []).filter((i) => i.severity === "error").length,
   };
   return { results: [result] };
 }

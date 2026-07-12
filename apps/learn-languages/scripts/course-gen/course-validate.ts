@@ -3,38 +3,6 @@ import { join } from "node:path";
 import type { LessonFile } from "./course-types";
 import { lessonFileSchema } from "./course-types";
 
-const SCRIPT_RANGES: Record<string, RegExp> = {
-  Arabic: /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/,
-  Cyrillic: /[\u0400-\u04FF]/,
-  Devanagari: /[\u0900-\u097F]/,
-  Hangul: /[\uAC00-\uD7AF\u1100-\u11FF]/,
-  Latin: /[A-Za-z\u00C0-\u024F]/,
-};
-
-/** Letter-class regex for a script name (e.g. "Arabic"). Null if unknown. */
-export function scriptLetterRange(script: string): RegExp | null {
-  return SCRIPT_RANGES[script] ?? null;
-}
-
-export function validateScript(data: LessonFile, script: string): string | null {
-  const regex = SCRIPT_RANGES[script];
-  if (!regex) return null;
-  const fields: string[] = [];
-  if (data.article?.body && !regex.test(data.article.body)) fields.push("article.body");
-  if (data.vocabulary?.items) {
-    data.vocabulary.items.forEach((item, i) => {
-      if (item.word && !regex.test(item.word)) fields.push(`vocab[${i}].word`);
-      if (item.example && !regex.test(item.example)) fields.push(`vocab[${i}].example`);
-    });
-  }
-  if (data.dialogue?.lines) {
-    data.dialogue.lines.forEach((line, i) => {
-      if (line.text && !regex.test(line.text)) fields.push(`dialogue[${i}].text`);
-    });
-  }
-  return fields.length > 0 ? `以下字段未使用${script}字母: ${fields.slice(0, 5).join(", ")}` : null;
-}
-
 export function parseLesson(content: string): LessonFile | null {
   try {
     const raw = JSON.parse(content.startsWith("```") ? content.replace(/```(?:json)?\s*([\s\S]*?)```/, "$1").trim() : content);

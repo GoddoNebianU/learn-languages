@@ -16,6 +16,7 @@ export const syllabusSchema = z.object({
     scriptEnforcement: z.string(),
     teachingPrinciples: z.string(),
   }),
+  notes: z.string().optional(),
   chapters: z.array(z.object({
     id: z.string(),
     title: z.string(),

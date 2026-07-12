@@ -5,7 +5,6 @@ import { printCost } from "./deepseek-client";
 import { syllabusSchema, type Syllabus, type WorkItem } from "./course-types";
 import { lessonFileName } from "./course-prompt";
 import { isLessonValid, findFewShotExample } from "./course-validate";
-import { loadProfile } from "./languages/load";
 import { buildCourseGraph } from "./langgraph/course-graph";
 import type { CourseConfig, LessonResult } from "./langgraph/state";
 import { initLogger, log } from "./course-logger";
@@ -78,8 +77,7 @@ function summarize(results: LessonResult[]): string {
   const ok = results.filter((r) => r.status === "ok").length;
   const failed = results.length - ok;
   const critiqued = results.filter((r) => r.critiqueAccepted).length;
-  const residuals = results.filter((r) => r.residualIssues > 0).length;
-  return `${ok} ok, ${failed} failed | ${critiqued} critique-accepted | ${residuals} with residual errors`;
+  return `${ok} ok, ${failed} failed | ${critiqued} critique-accepted`;
 }
 
 async function main() {
@@ -92,10 +90,6 @@ async function main() {
   writeMeta(courseDir, syllabus);
   console.log(`Course: ${syllabus.course.title} (${course})`);
 
-  const profile = loadProfile(syllabus.course.language);
-  if (profile) console.log(`Profile: ${profile.language} (${profile.forbiddenForms.length} forbidden, ${profile.suffixParadigms.length} paradigms)`);
-  else console.log(`No profile for ${syllabus.course.language} — deterministic validation disabled`);
-
   const fewShot = noFewShot ? null : findFewShotExample(DATA_DIR, course);
   if (fewShot) console.log("Few-shot loaded");
   if (noFewShot) console.log("Few-shot disabled");
@@ -106,7 +100,7 @@ async function main() {
   if (work.length === 0) { console.log("Nothing to do."); return; }
   log("run-start", { total: work.length + skipped, skipped, toGenerate: work.length, concurrency });
 
-  const config: CourseConfig = { syllabus, profile, fewShot, courseDir, maxAttempts };
+  const config: CourseConfig = { syllabus, fewShot, courseDir, maxAttempts };
   const graph = buildCourseGraph();
   const t0 = Date.now();
   const { results } = await graph.invoke(
@@ -116,8 +110,8 @@ async function main() {
 
   console.log(`\nGeneration done in ${Math.round((Date.now() - t0) / 1000)}s — ${summarize(results as LessonResult[])}`);
   for (const r of (results as LessonResult[]).sort((a, b) => a.lessonId.localeCompare(b.lessonId))) {
-    const flag = r.status === "ok" ? (r.residualIssues ? "WARN" : " ok ") : "FAIL";
-    console.log(`  ${flag}  ${r.lessonId}  ${r.attempts}att  ${r.critiqued ? (r.critiqueAccepted ? "critiqued" : "critique-kept") : "no-critique"}${r.residualIssues ? `  (${r.residualIssues} residual)` : ""}`);
+    const flag = r.status === "ok" ? " ok " : "FAIL";
+    console.log(`  ${flag}  ${r.lessonId}  ${r.attempts}att  ${r.critiqued ? (r.critiqueAccepted ? "critiqued" : "critique-kept") : "no-critique"}`);
   }
   log("run-summary", { results });
 

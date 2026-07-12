@@ -1,0 +1,42 @@
+{
+  "compiled": "2026-07-12",
+  "window": "2025-07 to 2026-07",
+  "excluded": ["OpenAI (GPT-5.5) — account cannot use", "Anthropic (Claude Opus 4.7/4.8, Sonnet 4.6) — account cannot use"],
+  "sources": [
+    "OpenRouter live rankings (openrouter.ai/rankings) — weekly token volume",
+    "OpenRouter State of AI 2025 (Nov 2024–Nov 2025 author token totals)",
+    "CodeSOTA OpenRouter leaderboard (2026-06)",
+    "dataandluck.com OpenRouter top-10 (2026-06-26)",
+    "groundy.com / tokenmix.ai / benchlm.ai (Chinese model landscape 2026 Q2)"
+  ],
+  "currency_note": "Token volume = developer-chosen traffic through OpenRouter (provider-neutral). Usage/popularity signal, NOT quality. Chinese models dominate volume partly due to low price.",
+  "ranking_basis": "approx weekly token volume on OpenRouter, late June 2026 (ranks 17–20 added for coverage, not strict volume)",
+  "models": [
+    { "rank": 1, "model": "DeepSeek V4 Flash", "vendor": "DeepSeek", "origin": "CN", "weekly_tokens": "4.9T", "released": "2025 (V4)", "open_weights": true, "note": "#1 by volume globally; project's current generation model" },
+    { "rank": 2, "model": "MiMo-V2.5", "vendor": "Xiaomi", "origin": "CN", "weekly_tokens": "4.4T", "released": "2026", "open_weights": true, "note": "+16% wow" },
+    { "rank": 3, "model": "MiniMax M3", "vendor": "MiniMax", "origin": "CN", "weekly_tokens": "3.8T", "released": "2026", "open_weights": false },
+    { "rank": 4, "model": "Hy3 preview", "vendor": "Tencent", "origin": "CN", "weekly_tokens": "3.3T", "released": "2026", "open_weights": false, "note": "Hunyuan line" },
+    { "rank": 5, "model": "Step 3.7 Flash", "vendor": "StepFun", "origin": "CN", "weekly_tokens": "2.9T", "released": "2026", "open_weights": false, "note": "cheapest math/STEM tier" },
+    { "rank": 6, "model": "DeepSeek V4 Pro", "vendor": "DeepSeek", "origin": "CN", "weekly_tokens": "2.1T", "released": "2025 (V4)", "open_weights": true, "note": "project's current critique model" },
+    { "rank": 7, "model": "GLM 5.2", "vendor": "Zhipu (Z.ai)", "origin": "CN", "weekly_tokens": "1.8T", "released": "2026-06-13", "open_weights": true, "note": "+209% wow; 753B MoE; strong Chinese/agentic" },
+    { "rank": 8, "model": "NVIDIA Nemotron 3 Super", "vendor": "NVIDIA", "origin": "US", "weekly_tokens": "1.5T", "released": "2026-03", "open_weights": true, "note": "has free variant on OpenRouter" },
+    { "rank": 9, "model": "MiMo-V2.5-Pro", "vendor": "Xiaomi", "origin": "CN", "weekly_tokens": "1.3T", "released": "2026", "open_weights": true },
+    { "rank": 10, "model": "Gemini 3 Flash Preview", "vendor": "Google", "origin": "US", "weekly_tokens": "670B", "released": "2026", "open_weights": false },
+    { "rank": 11, "model": "Gemini 3.5 Flash", "vendor": "Google", "origin": "US", "weekly_tokens": "599B", "released": "2026", "open_weights": false },
+    { "rank": 12, "model": "MiniMax M2.7", "vendor": "MiniMax", "origin": "CN", "weekly_tokens": "571B", "released": "2026", "open_weights": false },
+    { "rank": 13, "model": "Gemini 3.1 Flash Lite", "vendor": "Google", "origin": "US", "weekly_tokens": "435B", "released": "2026", "open_weights": false },
+    { "rank": 14, "model": "DeepSeek V3.2", "vendor": "DeepSeek", "origin": "CN", "weekly_tokens": "323B", "released": "2025", "open_weights": true, "note": "cheapest cache-hit ($0.07/M)" },
+    { "rank": 15, "model": "Kimi K2.6", "vendor": "Moonshot", "origin": "CN", "weekly_tokens": "top-tier", "released": "2026-04-20", "open_weights": true, "note": "1T MoE; 1st open-weight to beat GPT-5.4 on SWE-Bench Pro" },
+    { "rank": 16, "model": "Qwen3.5-Flash / Qwen3.7-Max", "vendor": "Alibaba", "origin": "CN", "weekly_tokens": "#1 HF downloads globally", "released": "2026-02 / 2026-05-19", "open_weights": true, "note": "strongest multilingual incl. CN minority languages; top Uyghur candidate by reputation" },
+    { "rank": 17, "model": "DeepSeek R1 / R2", "vendor": "DeepSeek", "origin": "CN", "weekly_tokens": "added for coverage", "released": "2025 / 2026", "open_weights": true, "note": "reasoning specialist" },
+    { "rank": 18, "model": "Kimi K2.7 Code", "vendor": "Moonshot", "origin": "CN", "weekly_tokens": "added for coverage", "released": "2026-06", "open_weights": true, "note": "agentic coding; token-efficient" },
+    { "rank": 19, "model": "Qwen3-Coder", "vendor": "Alibaba", "origin": "CN", "weekly_tokens": "added for coverage", "released": "2025-06", "open_weights": true, "note": "was free on OpenRouter at query time" },
+    { "rank": 20, "model": "Gemini 3.1 Pro", "vendor": "Google", "origin": "US", "weekly_tokens": "added for coverage", "released": "2026", "open_weights": false, "note": "Google frontier reference (usable)" }
+  ],
+  "for_uyghur_use_case": {
+    "rationale": "Uyghur = Chinese minority language (Arabic script). Chinese-vendor models most likely to have Uyghur training data.",
+    "priority_candidates_CN": ["DeepSeek V4 Flash/Pro", "GLM 5.2", "Qwen3.5/3.7", "Kimi K2.6", "MiMo-V2.5", "MiniMax M3", "Step 3.7 Flash", "Hy3"],
+    "foreign_reference_usable": ["Gemini 3.x", "NVIDIA Nemotron 3"],
+    "availability_note": "Few are free-tier on OpenRouter (free at query time: Nemotron, gpt-oss, gemma-4, qwen3-coder, llama-3.3). Flagship Chinese models are PAID on OpenRouter. Bake-off needs OpenRouter credits or direct vendor keys (DeepSeek direct key already in project)."
+  }
+}
