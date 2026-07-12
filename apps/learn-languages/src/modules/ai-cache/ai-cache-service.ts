@@ -1,7 +1,6 @@
-import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
-import { Prisma } from "../../../generated/prisma/client";
 import type { ZodType } from "zod";
+import { repoFindAiCache, repoUpsertAiCache } from "@/modules/ai-cache/ai-cache-repository";
 
 const log = createLogger("ai-cache");
 
@@ -22,16 +21,13 @@ export async function getCached<T>(
 ): Promise<T | null> {
   try {
     const key = makeCacheKey(operation, params);
-    const entry = await prisma.aiCache.findUnique({
-      where: { cacheKey: key },
-      select: { output: true },
-    });
-    if (entry) {
+    const entry = await repoFindAiCache(key);
+    if (entry !== null) {
       log.debug("Cache hit", { operation, key });
       if (schema) {
-        return schema.parse(entry.output);
+        return schema.parse(entry);
       }
-      return entry.output as T;
+      return entry as T;
     }
     return null;
   } catch (e) {
@@ -47,18 +43,7 @@ export async function setCached<T>(
 ): Promise<void> {
   try {
     const key = makeCacheKey(operation, params);
-    await prisma.aiCache.upsert({
-      where: { cacheKey: key },
-      create: {
-        operation,
-        cacheKey: key,
-        input: structuredClone(params) as Prisma.InputJsonValue,
-        output: structuredClone(output) as Prisma.InputJsonValue,
-      },
-      update: {
-        output: structuredClone(output) as Prisma.InputJsonValue,
-      },
-    });
+    await repoUpsertAiCache(operation, key, params, output);
   } catch (e) {
     log.warn("Cache write failed, continuing", { operation, error: String(e) });
   }

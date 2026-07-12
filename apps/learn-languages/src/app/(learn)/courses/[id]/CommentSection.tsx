@@ -41,6 +41,7 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
     }).catch(() => setLoading(false));
   };
 
+   
   useEffect(() => { load(); }, [courseId, chapterItemId, load]);
 
   const handleSubmit = async () => {

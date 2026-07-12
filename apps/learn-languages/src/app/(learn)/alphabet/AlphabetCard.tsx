@@ -68,6 +68,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
+     
   }, [goToPrevious, goToNext, goToRandom, onBack]);
 
   // 触摸滑动支持

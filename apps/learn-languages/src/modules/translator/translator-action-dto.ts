@@ -17,8 +17,6 @@ const schemaActionInputTranslateText = z.object({
   sourceLanguage: z.string().min(LENGTH_MIN_LANGUAGE).max(LENGTH_MAX_LANGUAGE).optional(),
 });
 
-export type ActionInputTranslateText = z.infer<typeof schemaActionInputTranslateText>;
-
 export const validateActionInputTranslateText = generateValidator(schemaActionInputTranslateText);
 
 export type ActionOutputTranslateText = {

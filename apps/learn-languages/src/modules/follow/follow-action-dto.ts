@@ -20,11 +20,6 @@ const schemaActionInputGetFollowStatus = z.object({
   targetUserId: z.string().min(1),
 });
 
-export type ActionInputToggleFollow = z.infer<typeof schemaActionInputToggleFollow>;
-export type ActionInputGetFollowers = z.infer<typeof schemaActionInputGetFollowers>;
-export type ActionInputGetFollowing = z.infer<typeof schemaActionInputGetFollowing>;
-export type ActionInputGetFollowStatus = z.infer<typeof schemaActionInputGetFollowStatus>;
-
 export {
   schemaActionInputGetFollowers,
   schemaActionInputGetFollowing,

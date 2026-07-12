@@ -133,6 +133,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+     
   }, [showAnswer, isCardMode, studyMode, handleShowAnswer, handleNextCard, handlePrevCard]);
 
   useEffect(() => {
@@ -141,7 +142,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
       ? currentCard.meanings.map((m) => (m.partOfSpeech ? `${m.partOfSpeech}: ${m.definition}` : m.definition)).join("; ")
       : currentCard.word;
     if (text) playTTS(text);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [currentIndex, isDictation]);
 
   if (isLoading) {

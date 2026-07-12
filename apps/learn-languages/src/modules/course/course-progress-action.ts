@@ -1,10 +1,15 @@
 "use server";
 
-import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { getChapters, getChapterItems } from "./course-data";
+import {
+  repoUpsertLessonProgress,
+  repoFindLessonProgress,
+  repoFindUserStreak,
+  repoUpdateUserStreak,
+} from "./course-progress-repository";
 
 const log = createLogger("course-progress-action");
 
@@ -12,11 +17,7 @@ export async function actionMarkLessonViewed(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  await prisma.lessonProgress.upsert({
-    where: { userId_chapterItemId: { userId, chapterItemId: itemId } },
-    create: { userId, chapterItemId: itemId, status: "in_progress", lastViewedAt: new Date() },
-    update: { lastViewedAt: new Date(), status: "in_progress" },
-  });
+  await repoUpsertLessonProgress(userId, itemId, "in_progress", new Date(), null);
 
   await updateStreak(userId);
   return { success: true, message: "OK" };
@@ -26,11 +27,7 @@ export async function actionMarkLessonCompleted(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  await prisma.lessonProgress.upsert({
-    where: { userId_chapterItemId: { userId, chapterItemId: itemId } },
-    create: { userId, chapterItemId: itemId, status: "completed", lastViewedAt: new Date(), completedAt: new Date() },
-    update: { status: "completed", completedAt: new Date(), lastViewedAt: new Date() },
-  });
+  await repoUpsertLessonProgress(userId, itemId, "completed", new Date(), new Date());
 
   await updateStreak(userId);
   return { success: true, message: "OK" };
@@ -43,10 +40,10 @@ export async function actionGetCourseProgress(courseId: string) {
   const chapters = getChapters(courseId);
   const allItems = chapters.flatMap((ch) => getChapterItems(courseId, ch.id));
 
-  const progress = await prisma.lessonProgress.findMany({
-    where: { userId, chapterItemId: { in: allItems.map((i) => i.id) } },
-    select: { chapterItemId: true, status: true, completedAt: true, lastViewedAt: true },
-  });
+  const progress = await repoFindLessonProgress(
+    userId,
+    allItems.map((i) => i.id),
+  );
 
   const progressMap = new Map(progress.map((p) => [p.chapterItemId, p]));
   return {
@@ -69,10 +66,7 @@ export async function actionGetStreak() {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { currentStreak: true, longestStreak: true, lastActiveDate: true },
-  });
+  const user = await repoFindUserStreak(userId);
 
   if (!user) return { success: false, message: "User not found" };
 
@@ -95,10 +89,7 @@ export async function actionGetStreak() {
 }
 
 async function updateStreak(userId: string) {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { currentStreak: true, longestStreak: true, lastActiveDate: true },
-  });
+  const user = await repoFindUserStreak(userId);
   if (!user) return;
 
   const now = new Date();
@@ -116,13 +107,6 @@ async function updateStreak(userId: string) {
     if (diffDays === 1) newStreak = user.currentStreak + 1;
   }
 
-  await prisma.user.update({
-    where: { id: userId },
-    data: {
-      currentStreak: newStreak,
-      longestStreak: Math.max(newStreak, user.longestStreak),
-      lastActiveDate: now,
-    },
-  });
+  await repoUpdateUserStreak(userId, newStreak, Math.max(newStreak, user.longestStreak), now);
   log.info("Streak updated", { userId, streak: newStreak });
 }

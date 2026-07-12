@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/db";
 import { getServices, getRateLimitConfig } from "@/lib/capability";
+import { repoCountAiActionsSince } from "@/modules/rate-limit/rate-limit-repository";
 
 const AI_ACTIONS = [
   "translator.translate",
@@ -17,13 +17,7 @@ export async function checkRateLimit(userId: string): Promise<{ allowed: boolean
   const services = await getServices();
   const { dailyLimit } = getRateLimitConfig(services);
 
-  const used = await prisma.activityLog.count({
-    where: {
-      userId,
-      createdAt: { gte: startOfDay },
-      action: { in: [...AI_ACTIONS] },
-    },
-  });
+  const used = await repoCountAiActionsSince(userId, startOfDay, [...AI_ACTIONS]);
 
   return { allowed: used < dailyLimit, used, limit: dailyLimit };
 }

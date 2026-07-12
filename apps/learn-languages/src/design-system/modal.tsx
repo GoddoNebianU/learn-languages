@@ -114,12 +114,14 @@ export function Modal({
       previouslyFocusedRef.current.focus();
       previouslyFocusedRef.current = null;
     }
+     
   }, [open, getFocusableElements]);
 
   useEffect(() => {
     if (!open) return;
     document.addEventListener("keydown", handleTrapFocus);
     return () => document.removeEventListener("keydown", handleTrapFocus);
+     
   }, [open, handleTrapFocus]);
 
   useEffect(() => {

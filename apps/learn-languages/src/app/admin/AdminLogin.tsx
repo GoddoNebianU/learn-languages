@@ -9,7 +9,7 @@ import { Field } from "@/design-system/field";
 import { IconButton } from "@/design-system/icon-button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
-import { actionAdminLogin } from "./admin-action";
+import { actionAdminLogin } from "@/modules/admin/admin-action";
 
 interface AdminLoginProps {}
 

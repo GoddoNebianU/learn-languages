@@ -8,8 +8,6 @@ const schemaActionInputReadText = z.object({
   sourceLanguage: z.string().min(1).max(50).optional(),
 });
 
-export type ActionInputReadText = z.infer<typeof schemaActionInputReadText>;
-
 export const validateActionInputReadText = generateValidator(schemaActionInputReadText);
 
 export type ActionOutputReadText = {

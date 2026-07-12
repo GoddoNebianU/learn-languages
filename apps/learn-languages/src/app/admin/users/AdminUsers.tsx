@@ -26,7 +26,7 @@ import {
   actionDeleteUser,
   actionSetUserEmailVerified,
   actionUpdateUser,
-} from "../admin-action";
+} from "@/modules/admin/admin-action";
 import type { AdminUserRow } from "@/modules/admin/admin-repository";
 import { UserForm, type UserFormValues } from "./UserForm";
 

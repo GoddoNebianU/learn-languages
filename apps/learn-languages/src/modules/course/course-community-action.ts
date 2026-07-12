@@ -1,20 +1,20 @@
 "use server";
 
-import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { validateActionInputAddComment, validateActionInputSubmitRating } from "./course-action-dto";
+import {
+  repoGetCourseComments,
+  repoCreateComment,
+  repoFindCommentOwner,
+  repoDeleteComment,
+  repoGetCourseRatings,
+  repoUpsertRating,
+} from "./course-community-repository";
 
 // @public
 export async function actionGetCourseComments(courseId: string, chapterItemId?: string) {
-  const comments = await prisma.courseComment.findMany({
-    where: { courseId, chapterItemId: chapterItemId ?? null },
-    include: {
-      user: { select: { username: true, displayUsername: true, image: true } },
-    },
-    orderBy: { createdAt: "desc" },
-    take: 50,
-  });
+  const comments = await repoGetCourseComments(courseId, chapterItemId ?? null);
   return { success: true, message: "OK", data: comments };
 }
 
@@ -24,14 +24,12 @@ export async function actionAddComment(input: { courseId: string; content: strin
 
   return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputAddComment(input);
-    const comment = await prisma.courseComment.create({
-      data: {
-        userId,
-        courseId: validatedInput.courseId,
-        chapterItemId: validatedInput.chapterItemId ?? null,
-        content: validatedInput.content.trim(),
-      },
-    });
+    const comment = await repoCreateComment(
+      userId,
+      validatedInput.courseId,
+      validatedInput.chapterItemId ?? null,
+      validatedInput.content.trim(),
+    );
     return { success: true, message: "OK", data: comment };
   }, "Failed to add comment", "Failed to add comment");
 }
@@ -40,25 +38,18 @@ export async function actionDeleteComment(commentId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const comment = await prisma.courseComment.findUnique({ where: { id: commentId }, select: { userId: true } });
+  const comment = await repoFindCommentOwner(commentId);
   if (!comment || comment.userId !== userId) {
     return { success: false, message: "Forbidden" };
   }
 
-  await prisma.courseComment.delete({ where: { id: commentId } });
+  await repoDeleteComment(commentId);
   return { success: true, message: "OK" };
 }
 
 // @public
 export async function actionGetCourseRating(courseId: string) {
-  const ratings = await prisma.courseRating.findMany({
-    where: { courseId },
-    include: {
-      user: { select: { username: true, displayUsername: true } },
-    },
-    orderBy: { createdAt: "desc" },
-    take: 100,
-  });
+  const ratings = await repoGetCourseRatings(courseId);
 
   const avg = ratings.length > 0 ? ratings.reduce((acc, r) => acc + r.rating, 0) / ratings.length : 0;
   return {
@@ -78,11 +69,12 @@ export async function actionSubmitRating(input: { courseId: string; rating: numb
 
   return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputSubmitRating(input);
-    await prisma.courseRating.upsert({
-      where: { userId_courseId: { userId, courseId: validatedInput.courseId } },
-      create: { userId, courseId: validatedInput.courseId, rating: validatedInput.rating, review: validatedInput.review?.trim() || null },
-      update: { rating: validatedInput.rating, review: validatedInput.review?.trim() || null },
-    });
+    await repoUpsertRating(
+      userId,
+      validatedInput.courseId,
+      validatedInput.rating,
+      validatedInput.review?.trim() || null,
+    );
     return { success: true, message: "OK" };
   }, "Failed to submit rating", "Failed to submit rating");
 }

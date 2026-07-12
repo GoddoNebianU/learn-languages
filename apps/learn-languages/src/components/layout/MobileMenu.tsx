@@ -114,6 +114,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
       document.removeEventListener("keydown", handleKeyDown);
       unlockBodyScroll();
     };
+     
   }, [isOpen, closeMenu]);
 
   return (

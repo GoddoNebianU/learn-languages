@@ -17,33 +17,31 @@ const itemIdSchema = z.string().min(1).max(100);
 // Community — input schemas
 // ============================================
 
-export const schemaActionInputAddComment = z.object({
+const schemaActionInputAddComment = z.object({
   courseId: courseIdSchema,
   content: z.string().min(1).max(2000),
   chapterItemId: itemIdSchema.optional(),
 });
-export type ActionInputAddComment = z.infer<typeof schemaActionInputAddComment>;
 export const validateActionInputAddComment = generateValidator(schemaActionInputAddComment);
 
-export const schemaActionInputSubmitRating = z.object({
+const schemaActionInputSubmitRating = z.object({
   courseId: courseIdSchema,
   rating: z.number().int().min(1).max(5),
   review: z.string().max(1000).optional(),
 });
-export type ActionInputSubmitRating = z.infer<typeof schemaActionInputSubmitRating>;
 export const validateActionInputSubmitRating = generateValidator(schemaActionInputSubmitRating);
 
 // ============================================
 // Enrollment — input schemas
 // ============================================
 
-export const schemaActionInputEnrollCourse = z.object({
+const schemaActionInputEnrollCourse = z.object({
   courseId: courseIdSchema,
 });
 export type ActionInputEnrollCourse = z.infer<typeof schemaActionInputEnrollCourse>;
 export const validateActionInputEnrollCourse = generateValidator(schemaActionInputEnrollCourse);
 
-export const schemaActionInputUnenrollCourse = z.object({
+const schemaActionInputUnenrollCourse = z.object({
   courseId: courseIdSchema,
 });
 export type ActionInputUnenrollCourse = z.infer<typeof schemaActionInputUnenrollCourse>;

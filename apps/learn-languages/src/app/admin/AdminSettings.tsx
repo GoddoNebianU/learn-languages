@@ -23,7 +23,7 @@ import { Field } from "@/design-system/field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCapabilityStore } from "@/lib/capability/capability-store";
 import { useTranslations } from "next-intl";
-import { actionAdminLogout, actionUpdateAdminSettings } from "./admin-action";
+import { actionAdminLogout, actionUpdateAdminSettings } from "@/modules/admin/admin-action";
 
 interface AdminSettingsProps {
   initialSettings: {
