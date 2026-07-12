@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Loader2, BookOpen, ExternalLink } from "lucide-react";
+import { X, Loader2, BookOpen, ExternalLink, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { useTranslations } from "next-intl";
@@ -13,44 +13,49 @@ interface DictionaryModalProps {
   word: string;
   queryLang: string;
   defLang: string;
+  context?: string;
   onClose: () => void;
 }
 
-export function DictionaryModal({ word, queryLang, defLang, onClose }: DictionaryModalProps) {
+type DictResult = {
+  standardForm: string;
+  entries: Array<{
+    ipa?: string;
+    definition: string;
+    partOfSpeech?: string;
+    example: string;
+    exampleTranslation?: string;
+  }>;
+  inflectionNote?: string;
+};
+
+export function DictionaryModal({ word, queryLang, defLang, context, onClose }: DictionaryModalProps) {
   const t = useTranslations("courses.lesson");
   const tc = useTranslations("common");
   const pathname = usePathname();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<{
-    standardForm: string;
-    entries: Array<{ ipa?: string; definition: string; partOfSpeech?: string; example: string }>;
-    inflectionNote?: string;
-  } | null>(null);
+  const [result, setResult] = useState<DictResult | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    /* eslint-disable react-hooks/set-state-in-effect */
+  const doLookup = (forceRefresh: boolean) => {
     setLoading(true);
     setError(null);
-    /* eslint-enable react-hooks/set-state-in-effect */
-    actionLookUpDictionary({ text: word, queryLang, definitionLang: defLang })
+    actionLookUpDictionary({ text: word, queryLang, definitionLang: defLang, context, forceRefresh })
       .then((res) => {
-        if (cancelled) return;
         if (res.success && res.data) {
           setResult(res.data);
         } else {
           setError(res.message || t("lookupFailed"));
         }
       })
-      .catch(() => {
-        if (!cancelled) setError(t("somethingWrong"));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => { cancelled = true; };
-  }, [word, queryLang, defLang, t]);
+      .catch(() => setError(t("somethingWrong")))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    doLookup(false);
+  }, [word, queryLang, defLang]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 p-4 pt-[15vh]" onClick={onClose}>
@@ -64,6 +69,16 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
             <span className="text-lg font-bold text-gray-900">{word}</span>
           </div>
           <div className="flex items-center gap-1">
+            {result && !loading && (
+              <IconButton
+                onClick={() => doLookup(true)}
+                disabled={loading}
+                aria-label={t("relookup")}
+                title={t("relookup")}
+              >
+                <RefreshCw size={16} />
+              </IconButton>
+            )}
             <a
               href={`/dictionary?${new URLSearchParams({ q: word, ql: queryLang, dl: defLang }).toString()}`}
               target="_blank"
@@ -125,7 +140,12 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
                   )}
                   <p className="text-sm font-medium text-gray-900">{entry.definition}</p>
                   {entry.example && (
-                    <p className="mt-1 text-sm italic text-gray-500">&ldquo;{entry.example}&rdquo;</p>
+                    <div className="mt-1">
+                      <p className="text-sm italic text-gray-500">&ldquo;{entry.example}&rdquo;</p>
+                      {entry.exampleTranslation && (
+                        <p className="text-sm text-gray-400">&ldquo;{entry.exampleTranslation}&rdquo;</p>
+                      )}
+                    </div>
                   )}
                 </div>
               ))}

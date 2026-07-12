@@ -18,5 +18,6 @@ export interface EntriesGenerationResult {
     definition: string;
     partOfSpeech?: string;
     example: string;
+    exampleTranslation?: string;
   }>;
 }

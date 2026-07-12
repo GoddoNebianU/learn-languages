@@ -137,7 +137,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
       const meanings = searchResult.entries.map((e) => ({
         partOfSpeech: e.partOfSpeech || null,
         definition: e.definition,
-        examples: e.example ? [{ example: e.example }] : [],
+        examples: e.example ? [{ example: e.example, translation: e.exampleTranslation ?? null }] : [],
       }));
 
       const cardResult = await actionCreateCard({

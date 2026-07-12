@@ -44,26 +44,30 @@ export async function actionLookUpDictionary(
           text: validated.text,
           queryLang: validated.queryLang,
           definitionLang: validated.definitionLang,
-          options: validated.deckId
-            ? {
-                shouldContinue: async (standardForm: string) => {
-                  const card = await serviceGetCardByWord({
-                    deckId: validated.deckId!,
-                    word: standardForm,
-                  });
-                  if (card) {
-                    const cachedEntries = card.meanings.map((m) => ({
-                      ipa: card.ipa ?? undefined,
-                      definition: m.definition,
-                      partOfSpeech: m.partOfSpeech ?? undefined,
-                      example: m.examples[0]?.example ?? "",
-                    }));
-                    return { continue: false, cachedEntries };
-                  }
-                  return { continue: true };
-                },
-              }
-            : undefined,
+          options: {
+            context: validated.context,
+            ...(validated.deckId
+              ? {
+                  shouldContinue: async (standardForm: string) => {
+                    const card = await serviceGetCardByWord({
+                      deckId: validated.deckId!,
+                      word: standardForm,
+                    });
+                    if (card) {
+                      const cachedEntries = card.meanings.map((m) => ({
+                        ipa: card.ipa ?? undefined,
+                        definition: m.definition,
+                        partOfSpeech: m.partOfSpeech ?? undefined,
+                        example: m.examples[0]?.example ?? "",
+                        exampleTranslation: m.examples[0]?.translation ?? undefined,
+                      }));
+                      return { continue: false, cachedEntries };
+                    }
+                    return { continue: true };
+                  },
+                }
+              : {}),
+          },
         }
       ),
     );

@@ -73,6 +73,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         definition: m.definition,
         partOfSpeech: m.partOfSpeech ?? undefined,
         example: m.examples[0]?.example ?? "",
+        exampleTranslation: m.examples[0]?.translation ?? undefined,
       })),
     };
     return { card, cachedResult };
@@ -91,7 +92,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
     const meanings = data.entries.map((e) => ({
       partOfSpeech: e.partOfSpeech || null,
       definition: e.definition,
-      examples: e.example ? [{ example: e.example }] : [],
+      examples: e.example ? [{ example: e.example, translation: e.exampleTranslation ?? null }] : [],
     }));
     return { cardType, ipa, meanings };
   }

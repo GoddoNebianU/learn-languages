@@ -1,6 +1,7 @@
 export type TSharedEntry = {
   definition: string;
   example: string;
+  exampleTranslation?: string;
   partOfSpeech?: string;
   ipa?: string;
 };

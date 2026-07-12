@@ -579,7 +579,8 @@
         "fillBlank": "Plenigu la spacon: {example}",
         "arrangeWords": "Ordigi la ĝustan frazordu:",
         "translateToTarget": "Traduku al la cela lingvo:"
-      }
+      },
+      "relookup": "Reeusi"
     },
     "ratings": "Taksadoj",
     "discussion": "Diskuto",

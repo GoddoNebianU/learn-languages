@@ -46,18 +46,18 @@ function stripMarkdown(md: string): string {
   return md.replace(/[#*`>\-_~\[\]]/g, "").replace(/\|/g, " ").replace(/\n{2,}/g, ". ").trim();
 }
 
-function ClickableWords({ children, onClick }: { children: React.ReactNode; onClick: (word: string) => void }) {
+function ClickableWords({ children, onClick }: { children: React.ReactNode; onClick: (word: string, context?: string) => void }) {
   if (typeof children === "string") {
     return (
       <>
         {children.split(/(\s+)/).map((part, i) => {
           if (!part.trim()) return <span key={i}>{part}</span>;
-          const clean = part.replace(/[^\p{L}\p{N}'’]/gu, "");
+          const clean = part.replace(/[^\p{L}\p{N}'']/gu, "");
           if (!clean) return <span key={i}>{part}</span>;
           return (
             <span
               key={i}
-              onClick={() => onClick(clean)}
+              onClick={() => onClick(clean, children)}
               className="cursor-pointer rounded px-0.5 transition-colors hover:bg-primary-100 hover:text-primary-600"
             >
               {part}
@@ -91,6 +91,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
   const ql = (courseLanguage || "").toLowerCase();
   const [dl, setDl] = useState("chinese");
   const [dictWord, setDictWord] = useState<string | null>(null);
+  const [dictContext, setDictContext] = useState<string | undefined>(undefined);
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -130,9 +131,13 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
     if (res.success) setCompleted(true);
     setMarkingDone(false);
   };
+  const handleDictClick = (word: string, context?: string) => {
+    setDictWord(word);
+    setDictContext(context);
+  };
   const markdownComponents = {
-    p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={setDictWord}>{children}</ClickableWords></p>,
-    li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords onClick={setDictWord}>{children}</ClickableWords></li>,
+    p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={handleDictClick}>{children}</ClickableWords></p>,
+    li: ({ children }: { children?: React.ReactNode }) => <li><ClickableWords onClick={handleDictClick}>{children}</ClickableWords></li>,
   };
 
   return (
@@ -326,7 +331,8 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
         word={dictWord}
         queryLang={ql}
         defLang={dl}
-        onClose={() => setDictWord(null)}
+        context={dictContext}
+        onClose={() => { setDictWord(null); setDictContext(undefined); }}
       />
     )}
     </div>

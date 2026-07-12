@@ -579,7 +579,8 @@
         "fillBlank": "بوش ئورۇننى تولدۇرۇڭ: {example}",
         "arrangeWords": "توغرا جۈملە تەرتىپىنى تىزىڭ:",
         "translateToTarget": "نىشان تىلغا تەرجىمە قىلىڭ:"
-      }
+      },
+      "relookup": "قايتا ئىزدەش"
     },
     "ratings": "باھالاش",
     "discussion": "مۇنازىرە",

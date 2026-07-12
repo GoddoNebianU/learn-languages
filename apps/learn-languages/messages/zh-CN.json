@@ -579,7 +579,8 @@
         "fillBlank": "填空：{example}",
         "arrangeWords": "排列正确的句子顺序：",
         "translateToTarget": "翻译成目标语言："
-      }
+      },
+      "relookup": "重新查询"
     },
     "ratings": "课程评价",
     "discussion": "课程讨论",

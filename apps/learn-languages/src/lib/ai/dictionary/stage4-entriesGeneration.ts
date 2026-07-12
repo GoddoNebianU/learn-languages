@@ -11,12 +11,18 @@ export async function generateEntries(
   standardForm: string,
   queryLang: string,
   definitionLang: string,
-  inputType: "word" | "phrase"
+  inputType: "word" | "phrase",
+  context?: string
 ): Promise<EntriesGenerationResult> {
   const isWord = inputType === "word";
 
+  const contextHint = context
+    ? `\n\n【上下文】该词出现在以下文本中，请确保释义和例句与该上下文相关：\n${escapeXml(context)}`
+    : "";
+
   const prompt = `
 你是专业词典编纂专家。为词条"${escapeXml(standardForm)}"（${queryLang}）生成${definitionLang}释义。
+${contextHint}
 
 【核心要求】
 只收录该词条最常见的核心义项，遵循以下原则：
@@ -32,11 +38,12 @@ ${
 }
 
 【JSON格式】
-{"entries":[{"ipa":"国际音标"${isWord ? `,"partOfSpeech":"词性"` : ""},"definition":"详细释义","example":"自然例句"}]}
+{"entries":[{"ipa":"国际音标"${isWord ? `,"partOfSpeech":"词性"` : ""},"definition":"详细释义","example":"${queryLang}自然例句","exampleTranslation":"${definitionLang}例句翻译"}]}
 
 【质量标准】
 - 释义：准确、简洁，突出最核心的含义
-- 例句：自然、地道、展示最常见的实际用法
+- 例句：自然、地道、展示最常见的实际用法，使用${queryLang}
+- 例句翻译：将例句翻译为${definitionLang}，准确传达原句含义
 - IPA：使用标准国际音标（单词/短语必填）
 - 宁缺毋滥：宁可少一条，也不要生成冗余或牵强的释义
 

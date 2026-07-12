@@ -579,7 +579,8 @@
         "fillBlank": "Fill in the blank: {example}",
         "arrangeWords": "Arrange the correct sentence order:",
         "translateToTarget": "Translate to the target language:"
-      }
+      },
+      "relookup": "Re-lookup"
     },
     "ratings": "Ratings",
     "discussion": "Discussion",

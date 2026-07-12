@@ -9,6 +9,7 @@ export interface ServiceDictionaryLookupParams {
   queryLang: string;
   definitionLang: string;
   options?: {
+    context?: string;
     shouldContinue?: (standardForm: string) => Promise<ShouldContinueResult>;
   };
 }

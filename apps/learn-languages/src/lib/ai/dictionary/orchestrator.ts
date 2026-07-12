@@ -11,6 +11,7 @@ export type CachedEntry = {
   definition: string;
   partOfSpeech?: string;
   example: string;
+  exampleTranslation?: string;
 };
 
 export type ShouldContinueResult =
@@ -22,6 +23,7 @@ export async function executeDictionaryLookup(
   queryLang: string,
   definitionLang: string,
   options?: {
+    context?: string;
     shouldContinue?: (standardForm: string) => Promise<ShouldContinueResult>;
   }
 ): Promise<ServiceOutputLookUp> {
@@ -56,7 +58,8 @@ export async function executeDictionaryLookup(
       preprocessed.standardForm,
       queryLang,
       definitionLang,
-      preprocessed.inputType
+      preprocessed.inputType,
+      options?.context
     );
 
     log.debug("[Stage 2] Entries complete", { entriesResult });

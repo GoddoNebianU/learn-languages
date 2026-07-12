@@ -106,7 +106,7 @@ export const useDictionaryStore = create<DictionaryStore>()(
             text: query,
             queryLang: getNativeName(queryLang),
             definitionLang: getNativeName(definitionLang),
-            forceRelook: true,
+            forceRefresh: true,
           });
 
           if (result.success && result.data) {

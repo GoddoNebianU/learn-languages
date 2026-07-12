@@ -5,6 +5,7 @@ export type ServiceOutputLookUp = {
     definition: string;
     partOfSpeech?: string;
     example: string;
+    exampleTranslation?: string;
   }>;
   alreadyExists?: boolean;
   inflectionNote?: string;
