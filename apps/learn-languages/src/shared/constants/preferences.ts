@@ -12,7 +12,7 @@ const SRT_AUTOPAUSE_KEY = "srt-autopause-default";
  * TTS 音色性别。
  * - 课程对话行 / 文章可标记 `gender: "male" | "female"`，男性朗读用 male，女性用 female。
  * - 未标记（词汇、语法、整段对话、词典、翻译等）一律取 DEFAULT_TTS_VOICE (female)。
- * - 无论男女都保持 young。
+ * - 无论男女都保持 young adult。
  */
 export type TtsVoice = "male" | "female";
 export const DEFAULT_TTS_VOICE: TtsVoice = "female";

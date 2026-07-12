@@ -17,7 +17,7 @@ const log = createLogger("tts");
  * - 轮询: GET /tasks/:id 直到 status=10
  * - 取音频: output.audio 是裸字符串 URL (WAV 24kHz), 二次 GET 下载
  * - 语言: OmniVoice 从 text 自动推导 (支持 600+ 语言)
- * - 音色: voice_design 模式, 按 voice 决定性别, 一律 young
+ * - 音色: voice_design 模式, 按 voice 决定性别, 一律 young adult
  *
  * 对外只导出 synthesizeTts server action, 不暴露 HTTP 接口。
  */
@@ -136,7 +136,7 @@ async function fetchPrimaryTtsAudio(
         headers: authHeaders(config.apiKey),
         body: JSON.stringify({
           app: OMNIVOICE_APP,
-          input: { text, mode: "voice_design", instruct: `${voice}, young` },
+          input: { text, mode: "voice_design", instruct: `${voice}, young adult` },
         }),
         signal: controller.signal,
       });
