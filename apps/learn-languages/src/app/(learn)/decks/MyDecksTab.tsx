@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Layers, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -42,10 +42,7 @@ interface MyDecksTabProps {
 export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
   const dt = useTranslations("decks");
 
-  const loader = useCallback(
-    () => actionGetDecksByUserId({ userId: currentUserId }),
-    [currentUserId],
-  );
+  const loader = () => actionGetDecksByUserId({ userId: currentUserId });
 
   const {
     data: myDecks,

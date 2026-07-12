@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useTransition, useCallback } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { Copy, Check, Trash2, Plus, AlertTriangle, BookOpen, KeyRound } from "lucide-react";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
@@ -32,7 +32,7 @@ export function ApiKeysSection() {
   const [revokingId, setRevokingId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const loadKeys = useCallback(async () => {
+  const loadKeys = async () => {
     const result = await actionListApiKeys();
     if (result.success && result.data) {
       setKeys(result.data.map((k) => ({
@@ -44,7 +44,7 @@ export function ApiKeysSection() {
       })));
     }
     setLoading(false);
-  }, []);
+  };
 
   useEffect(() => {
     let ignore = false;

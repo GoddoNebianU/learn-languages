@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Letter, SupportedAlphabets } from "@/lib/interfaces";
 import { Button } from "@/design-system/button";
@@ -31,25 +31,25 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
 
   const currentLetter = alphabet[currentIndex];
 
-  const goToNext = useCallback(() => {
+  const goToNext = () => {
     if (isRandomMode) {
       setCurrentIndex(Math.floor(Math.random() * alphabet.length));
     } else {
       setCurrentIndex((prev) => (prev === alphabet.length - 1 ? 0 : prev + 1));
     }
-  }, [alphabet.length, isRandomMode]);
+  };
 
-  const goToPrevious = useCallback(() => {
+  const goToPrevious = () => {
     if (isRandomMode) {
       setCurrentIndex(Math.floor(Math.random() * alphabet.length));
     } else {
       setCurrentIndex((prev) => (prev === 0 ? alphabet.length - 1 : prev - 1));
     }
-  }, [alphabet.length, isRandomMode]);
+  };
 
-  const goToRandom = useCallback(() => {
+  const goToRandom = () => {
     setCurrentIndex(Math.floor(Math.random() * alphabet.length));
-  }, [alphabet.length]);
+  };
 
   // 键盘快捷键支持
   useEffect(() => {

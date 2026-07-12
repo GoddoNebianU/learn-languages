@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import type { CardExample, CardMeaning } from "@/modules/card/card-action-dto";
 
 export type ExampleWithId = CardExample & { id: string };
@@ -30,32 +30,33 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
     initialMeanings ?? [createMeaning()],
   );
 
-  const addMeaning = useCallback(() => {
+  const addMeaning = () => {
     setMeanings((prev) => [...prev, createMeaning()]);
-  }, []);
+  };
 
-  const removeMeaning = useCallback((index: number) => {
+  const removeMeaning = (index: number) => {
     setMeanings((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : prev));
-  }, []);
+  };
 
-  const updateMeaning = useCallback(
-    (index: number, field: "partOfSpeech" | "definition", value: string) => {
-      setMeanings((prev) =>
-        prev.map((m, i) => (i === index ? { ...m, [field]: value || null } : m)),
-      );
-    },
-    [],
-  );
+  const updateMeaning = (
+    index: number,
+    field: "partOfSpeech" | "definition",
+    value: string,
+  ) => {
+    setMeanings((prev) =>
+      prev.map((m, i) => (i === index ? { ...m, [field]: value || null } : m)),
+    );
+  };
 
-  const addExample = useCallback((meaningIndex: number) => {
+  const addExample = (meaningIndex: number) => {
     setMeanings((prev) =>
       prev.map((m, i) =>
         i === meaningIndex ? { ...m, examples: [...m.examples, createExample()] } : m,
       ),
     );
-  }, []);
+  };
 
-  const removeExample = useCallback((meaningIndex: number, exampleIndex: number) => {
+  const removeExample = (meaningIndex: number, exampleIndex: number) => {
     setMeanings((prev) =>
       prev.map((m, i) =>
         i === meaningIndex
@@ -63,30 +64,27 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
           : m,
       ),
     );
-  }, []);
+  };
 
-  const updateExample = useCallback(
-    (
-      meaningIndex: number,
-      exampleIndex: number,
-      field: "example" | "translation",
-      value: string,
-    ) => {
-      setMeanings((prev) =>
-        prev.map((m, i) =>
-          i === meaningIndex
-            ? {
-                ...m,
-                examples: m.examples.map((e, ei) =>
-                  ei === exampleIndex ? { ...e, [field]: value || null } : e,
-                ),
-              }
-            : m,
-        ),
-      );
-    },
-    [],
-  );
+  const updateExample = (
+    meaningIndex: number,
+    exampleIndex: number,
+    field: "example" | "translation",
+    value: string,
+  ) => {
+    setMeanings((prev) =>
+      prev.map((m, i) =>
+        i === meaningIndex
+          ? {
+              ...m,
+              examples: m.examples.map((e, ei) =>
+                ei === exampleIndex ? { ...e, [field]: value || null } : e,
+              ),
+            }
+          : m,
+      ),
+    );
+  };
 
   return {
     meanings,

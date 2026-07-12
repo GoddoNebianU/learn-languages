@@ -2,12 +2,8 @@
 
 import { prisma } from "@/lib/db";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { createLogger } from "@/lib/logger";
-import { ValidateError } from "@/lib/errors";
-import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { validateActionInputAddComment, validateActionInputSubmitRating } from "./course-action-dto";
-
-const log = createLogger("course-community-action");
 
 // @public
 export async function actionGetCourseComments(courseId: string, chapterItemId?: string) {
@@ -26,7 +22,7 @@ export async function actionAddComment(input: { courseId: string; content: strin
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputAddComment(input);
     const comment = await prisma.courseComment.create({
       data: {
@@ -37,11 +33,7 @@ export async function actionAddComment(input: { courseId: string; content: strin
       },
     });
     return { success: true, message: "OK", data: comment };
-  } catch (e) {
-    if (e instanceof ValidateError) return { success: false, message: e.message };
-    log.error("Failed to add comment", { error: e });
-    return { success: false, message: "Failed to add comment" };
-  }
+  }, "Failed to add comment", "Failed to add comment");
 }
 
 export async function actionDeleteComment(commentId: string) {
@@ -84,7 +76,7 @@ export async function actionSubmitRating(input: { courseId: string; rating: numb
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputSubmitRating(input);
     await prisma.courseRating.upsert({
       where: { userId_courseId: { userId, courseId: validatedInput.courseId } },
@@ -92,9 +84,5 @@ export async function actionSubmitRating(input: { courseId: string; rating: numb
       update: { rating: validatedInput.rating, review: validatedInput.review?.trim() || null },
     });
     return { success: true, message: "OK" };
-  } catch (e) {
-    if (e instanceof ValidateError) return { success: false, message: e.message };
-    log.error("Failed to submit rating", { error: e });
-    return { success: false, message: "Failed to submit rating" };
-  }
+  }, "Failed to submit rating", "Failed to submit rating");
 }

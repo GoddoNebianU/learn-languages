@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu, X } from "lucide-react";
@@ -39,19 +39,16 @@ export function MobileMenu({ items }: MobileMenuProps) {
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const triggerWrapperRef = useRef<HTMLDivElement>(null);
 
-  const resolveHref = useCallback(
-    (href: string) => {
-      if (href.startsWith("/login") && !href.includes("?redirect=")) {
-        return `/login?redirect=${encodeURIComponent(pathname)}`;
-      }
-      return href;
-    },
-    [pathname],
-  );
+  const resolveHref = (href: string) => {
+    if (href.startsWith("/login") && !href.includes("?redirect=")) {
+      return `/login?redirect=${encodeURIComponent(pathname)}`;
+    }
+    return href;
+  };
 
-  const closeMenu = useCallback(() => {
+  const closeMenu = () => {
     setIsOpen(false);
-  }, []);
+  };
 
   useEffect(() => {
     if (!isOpen) {

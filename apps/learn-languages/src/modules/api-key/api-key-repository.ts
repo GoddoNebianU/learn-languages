@@ -19,6 +19,7 @@ export async function repoListApiKeysByUserId(userId: string): Promise<RepoOutpu
   return prisma.apiKey.findMany({
     where: { userId, revokedAt: null },
     orderBy: { createdAt: "desc" },
+    take: 100,
   });
 }
 

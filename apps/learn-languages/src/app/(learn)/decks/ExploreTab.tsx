@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { ArrowUpDown, Layers, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { IconButton } from "@/design-system/icon-button";
@@ -26,7 +26,7 @@ interface ExploreTabProps {
 export function ExploreTab({ tab, currentUserId }: ExploreTabProps) {
   const dt = useTranslations("decks");
 
-  const loader = useCallback(async () => {
+  const loader = async () => {
     const result = await actionGetPublicDecks();
     if (!result.success || !result.data) {
       return { success: false, message: result.message };
@@ -45,7 +45,7 @@ export function ExploreTab({ tab, currentUserId }: ExploreTabProps) {
       }
     }
     return { success: true, data: { decks, favoritesMap } };
-  }, [currentUserId]);
+  };
 
   const {
     data,

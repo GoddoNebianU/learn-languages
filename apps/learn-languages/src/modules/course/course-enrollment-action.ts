@@ -1,9 +1,7 @@
 "use server";
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { ValidateError } from "@/lib/errors";
-import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
-import { createLogger } from "@/lib/logger";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -24,12 +22,10 @@ import {
 } from "./course-enrollment-repository";
 import { getCourse } from "./course-data";
 
-const log = createLogger("course-enrollment-action");
-
 export async function actionEnrollCourse(
   input: ActionInputEnrollCourse
 ): Promise<ActionOutputEnrollCourse> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -50,17 +46,13 @@ export async function actionEnrollCourse(
     });
 
     return { success: true, message: "Enrolled successfully" };
-  } catch (e) {
-    if (e instanceof ValidateError) return { success: false, message: e.message };
-    log.error("Failed to enroll", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to enroll");
 }
 
 export async function actionUnenrollCourse(
   input: ActionInputUnenrollCourse
 ): Promise<ActionOutputUnenrollCourse> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -77,15 +69,11 @@ export async function actionUnenrollCourse(
     });
 
     return { success: true, message: "Unenrolled successfully" };
-  } catch (e) {
-    if (e instanceof ValidateError) return { success: false, message: e.message };
-    log.error("Failed to unenroll", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to unenroll");
 }
 
 export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolledCourses> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -103,24 +91,18 @@ export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolle
       }));
 
     return { success: true, message: "OK", data: courses };
-  } catch (e) {
-    log.error("Failed to get enrolled courses", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get enrolled courses");
 }
 
 export async function actionCheckEnrollment(
   courseId: string
 ): Promise<ActionOutputCheckEnrollment> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return { success: true, message: "Not logged in", data: { enrolled: false } };
     }
     const enrolled = await repoCheckEnrollment(userId, courseId);
     return { success: true, message: "OK", data: { enrolled } };
-  } catch (e) {
-    log.error("Failed to check enrollment", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to check enrollment");
 }

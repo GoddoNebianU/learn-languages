@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Star, MessageSquare, Send, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -34,12 +34,12 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
   const [submitting, setSubmitting] = useState(false);
   const t = useTranslations("courses.comment");
 
-  const load = useCallback(() => {
+  const load = () => {
     actionGetCourseComments(courseId, chapterItemId).then((res) => {
       if (res.success && res.data) setComments(res.data as CommentData[]);
       setLoading(false);
     }).catch(() => setLoading(false));
-  }, [courseId, chapterItemId]);
+  };
 
   useEffect(() => { load(); }, [courseId, chapterItemId, load]);
 

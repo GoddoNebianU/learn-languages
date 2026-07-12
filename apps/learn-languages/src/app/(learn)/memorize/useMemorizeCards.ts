@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { useBatchedCards } from "@/hooks/useBatchedCards";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 
@@ -29,14 +29,14 @@ export function useMemorizeCards(deckId?: number, initialCards?: ActionOutputCar
   const error = initialCards ? null : batchedError;
   const progress = total > 0 ? Math.round((loaded / total) * 100) : 0;
 
-  const shuffleCards = useCallback((cardArray: ActionOutputCard[]): ActionOutputCard[] => {
+  const shuffleCards = (cardArray: ActionOutputCard[]): ActionOutputCard[] => {
     const shuffled = [...cardArray];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled;
-  }, []);
+  };
 
   useEffect(() => {
     if (initialCards) return;
@@ -58,58 +58,52 @@ export function useMemorizeCards(deckId?: number, initialCards?: ActionOutputCar
   const groupStart = groupSize > 0 ? currentGroup * groupSize : 0;
   const groupEnd = groupSize > 0 ? Math.min(groupStart + groupSize, cards.length) : cards.length;
 
-  const findNextIndex = useCallback(
-    (from: number, direction: 1 | -1): number => {
-      const start = groupSize > 0 ? groupStart : 0;
-      const end = groupSize > 0 ? groupEnd : cards.length;
-      const range = end - start;
+  const findNextIndex = (from: number, direction: 1 | -1): number => {
+    const start = groupSize > 0 ? groupStart : 0;
+    const end = groupSize > 0 ? groupEnd : cards.length;
+    const range = end - start;
 
-      if (studyMode.startsWith("random")) {
-        if (range <= 1) return from;
-        let next;
-        do {
-          next = start + Math.floor(Math.random() * range);
-        } while (next === from);
-        return next;
-      }
+    if (studyMode.startsWith("random")) {
+      if (range <= 1) return from;
+      let next;
+      do {
+        next = start + Math.floor(Math.random() * range);
+      } while (next === from);
+      return next;
+    }
 
-      const relIdx = from - start;
-      return start + (((relIdx + direction) % range) + range) % range;
-    },
-    [studyMode, cards.length, groupSize, groupStart, groupEnd]
-  );
+    const relIdx = from - start;
+    return start + (((relIdx + direction) % range) + range) % range;
+  };
 
-  const setGroupSize = useCallback((size: number) => {
+  const setGroupSize = (size: number) => {
     setGroupSizeState(size);
     setCurrentGroup(0);
     setCurrentIndex(0);
     setShowAnswer(false);
-  }, []);
+  };
 
-  const goToGroup = useCallback(
-    (group: number) => {
-      if (group < 0 || group >= totalGroups) return;
-      setCurrentGroup(group);
-      setCurrentIndex(group * groupSize);
-      setShowAnswer(false);
-    },
-    [totalGroups, groupSize]
-  );
+  const goToGroup = (group: number) => {
+    if (group < 0 || group >= totalGroups) return;
+    setCurrentGroup(group);
+    setCurrentIndex(group * groupSize);
+    setShowAnswer(false);
+  };
 
-  const nextGroup = useCallback(() => goToGroup(currentGroup + 1), [currentGroup, goToGroup]);
-  const prevGroup = useCallback(() => goToGroup(currentGroup - 1), [currentGroup, goToGroup]);
+  const nextGroup = () => goToGroup(currentGroup + 1);
+  const prevGroup = () => goToGroup(currentGroup - 1);
 
-  const nextCard = useCallback(() => {
+  const nextCard = () => {
     setCurrentIndex(findNextIndex(currentIndex, 1));
     setShowAnswer(false);
-  }, [currentIndex, findNextIndex]);
+  };
 
-  const prevCard = useCallback(() => {
+  const prevCard = () => {
     setCurrentIndex(findNextIndex(currentIndex, -1));
     setShowAnswer(false);
-  }, [currentIndex, findNextIndex]);
+  };
 
-  const currentCard = useMemo(() => cards[currentIndex] ?? null, [cards, currentIndex]);
+  const currentCard = cards[currentIndex] ?? null;
 
   return {
     cards,

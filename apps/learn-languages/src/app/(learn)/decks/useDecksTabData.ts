@@ -11,8 +11,9 @@ type TabLoaderResult<T> = { success: boolean; data?: T; message?: string };
  *
  * Loading is gated on `tab === expectedTab` so a tab component can stay
  * mounted (preserving its cached data across tab switches) and only fetch
- * when it becomes active. Callers MUST memoize `loader` (e.g. with
- * useCallback) so its identity is stable between renders.
+ * when it becomes active. React Compiler auto-memoizes `loader`, keeping
+ * its identity stable across renders as long as its closure deps don't
+ * change, so callers can pass a plain function.
  */
 export function useDecksTabData<T>(
   tab: string,

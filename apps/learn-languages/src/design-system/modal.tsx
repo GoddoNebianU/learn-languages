@@ -2,7 +2,6 @@
 
 import React, {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useId,
@@ -57,18 +56,18 @@ export function Modal({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
 
-  const registerTitle = useCallback(() => {
+  const registerTitle = () => {
     setHasTitle(true);
-  }, []);
+  };
 
-  const getFocusableElements = useCallback(() => {
+  const getFocusableElements = () => {
     if (!dialogRef.current) return [];
     return Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter(
       (el) => !el.hasAttribute("disabled") && el.tabIndex >= 0
     );
-  }, []);
+  };
 
-  const handleTrapFocus = useCallback((e: KeyboardEvent) => {
+  const handleTrapFocus = (e: KeyboardEvent) => {
     if (e.key !== "Tab") return;
 
     const focusable = getFocusableElements();
@@ -91,7 +90,7 @@ export function Modal({
         first.focus();
       }
     }
-  }, [getFocusableElements]);
+  };
 
   useEffect(() => {
     if (open) {

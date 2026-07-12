@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import {
@@ -71,24 +71,24 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
   const { speak, replay, reset, isLoading: isAudioLoading } = useAudioPlayer();
   const loadedTextRef = useRef<string>("");
 
-  const clearAudio = useCallback(() => {
+  const clearAudio = () => {
     loadedTextRef.current = "";
     reset();
-  }, [reset]);
+  };
 
-  const handleShowAnswer = useCallback(() => {
+  const handleShowAnswer = () => {
     setShowAnswer(true);
-  }, [setShowAnswer]);
+  };
 
-  const handleNextCard = useCallback(() => {
+  const handleNextCard = () => {
     nextCard();
     clearAudio();
-  }, [nextCard, clearAudio]);
+  };
 
-  const handlePrevCard = useCallback(() => {
+  const handlePrevCard = () => {
     prevCard();
     clearAudio();
-  }, [prevCard, clearAudio]);
+  };
 
   const playTTS = async (text: string, regenerate = false) => {
     if (isAudioLoading) return;

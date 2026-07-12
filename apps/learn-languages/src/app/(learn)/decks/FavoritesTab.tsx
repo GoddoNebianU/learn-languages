@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Skeleton } from "@/design-system/skeleton";
@@ -18,7 +17,7 @@ interface FavoritesTabProps {
 export function FavoritesTab({ tab }: FavoritesTabProps) {
   const dt = useTranslations("decks");
 
-  const loader = useCallback(() => actionGetUserFavoriteDecks(), []);
+  const loader = () => actionGetUserFavoriteDecks();
 
   const {
     data: favorites,

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, useCallback } from "react";
+import { useRef, useEffect, useState } from "react";
 import { synthesizeTts } from "@/lib/ai/tts";
 import { getTtsSpeed } from "@/shared/constants/preferences";
 import type { TtsVoice } from "@/shared/constants/preferences";
@@ -71,7 +71,7 @@ export function useAudioPlayer() {
     };
   }, []);
 
-  const loadFromBlob = useCallback(async (blob: Blob): Promise<void> => {
+  const loadFromBlob = async (blob: Blob): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -100,9 +100,9 @@ export function useAudioPlayer() {
         audio.addEventListener("error", onErr, { once: true });
       });
     }
-  }, []);
+  };
 
-  const speak = useCallback(async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE, forceRefresh = true): Promise<void> => {
+  const speak = async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE, forceRefresh = true): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -127,9 +127,9 @@ export function useAudioPlayer() {
       setError(e);
       throw e;
     }
-  }, [loadFromBlob]);
+  };
 
-  const playUrl = useCallback(async (url: string): Promise<void> => {
+  const playUrl = async (url: string): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -150,39 +150,36 @@ export function useAudioPlayer() {
       setError(e);
       throw e;
     }
-  }, [loadFromBlob]);
+  };
 
-  const replay = useCallback(async (): Promise<void> => {
+  const replay = async (): Promise<void> => {
     const audio = audioRef.current;
     if (!audio || !blobUrlRef.current) return;
     audio.currentTime = 0;
     await audio.play().catch(() => {});
-  }, []);
+  };
 
-  const playOrReplay = useCallback(
-    async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE): Promise<void> => {
-      if (blobUrlRef.current && lastSpokenTextRef.current === text && lastSpokenVoiceRef.current === voice) {
-        await replay();
-      } else {
-        await speak(text, voice, false);
-      }
-    },
-    [replay, speak]
-  );
+  const playOrReplay = async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE): Promise<void> => {
+    if (blobUrlRef.current && lastSpokenTextRef.current === text && lastSpokenVoiceRef.current === voice) {
+      await replay();
+    } else {
+      await speak(text, voice, false);
+    }
+  };
 
-  const pause = useCallback(() => {
+  const pause = () => {
     audioRef.current?.pause();
-  }, []);
+  };
 
-  const stop = useCallback(() => {
+  const stop = () => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.pause();
     audio.currentTime = 0;
     setCurrentTime(0);
-  }, []);
+  };
 
-  const reset = useCallback(() => {
+  const reset = () => {
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -198,26 +195,26 @@ export function useAudioPlayer() {
     setCurrentTime(0);
     setDuration(0);
     setError(null);
-  }, []);
+  };
 
-  const seek = useCallback((time: number) => {
+  const seek = (time: number) => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.currentTime = Math.max(0, Math.min(audio.duration || 0, time));
-  }, []);
+  };
 
-  const setVolume = useCallback((volume: number) => {
+  const setVolume = (volume: number) => {
     if (audioRef.current) {
       audioRef.current.volume = Math.max(0, Math.min(1, volume));
     }
-  }, []);
+  };
 
-  const setSpeed = useCallback((speed: number) => {
+  const setSpeed = (speed: number) => {
     speedRef.current = speed;
     if (audioRef.current) {
       audioRef.current.playbackRate = speed;
     }
-  }, []);
+  };
 
   return {
     isPlaying,

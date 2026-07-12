@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import { useSrtPlayerStore, getAutoPauseTimeout, setAutoPauseTimeout, clearAutoPauseTimeout, markAutoPaused } from "../stores/srtPlayerStore";
 
 export function useSubtitleSync() {
@@ -15,7 +15,7 @@ export function useSubtitleSync() {
   const setCurrentSubtitle = useSrtPlayerStore((state) => state.setCurrentSubtitle);
   const pause = useSrtPlayerStore((state) => state.pause);
 
-  const scheduleAutoPause = useCallback(() => {
+  const scheduleAutoPause = () => {
     if (!autoPause || !isPlaying) {
       clearAutoPauseTimeout();
       return;
@@ -44,7 +44,7 @@ export function useSubtitleSync() {
       markAutoPaused();
       pause();
     }, realTimeUntilPause * 1000));
-  }, [autoPause, isPlaying, subtitleData, playbackRate, pause]);
+  };
 
   useEffect(() => {
     if (!subtitleData || subtitleData.length === 0) {

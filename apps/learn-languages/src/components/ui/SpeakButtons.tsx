@@ -3,7 +3,6 @@
 import { Volume2, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { useTranslations } from "next-intl";
-import { useCallback } from "react";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 
@@ -35,18 +34,15 @@ export function SpeakButtons({
 }: SpeakButtonsProps) {
   const t = useTranslations("common");
 
-  const safeCall = useCallback(
-    (fn: (text: string, voice: TtsVoice) => Promise<void>) => {
-      if (!isLoggedIn) {
-        onError?.(new Error("Unauthorized"));
-        return;
-      }
-      fn(text, voice).catch((err) => {
-        if (onError) onError(err);
-      });
-    },
-    [text, voice, onError, isLoggedIn],
-  );
+  const safeCall = (fn: (text: string, voice: TtsVoice) => Promise<void>) => {
+    if (!isLoggedIn) {
+      onError?.(new Error("Unauthorized"));
+      return;
+    }
+    fn(text, voice).catch((err) => {
+      if (onError) onError(err);
+    });
+  };
 
   return (
     <span className={`inline-flex items-center gap-0.5 ${className}`}>

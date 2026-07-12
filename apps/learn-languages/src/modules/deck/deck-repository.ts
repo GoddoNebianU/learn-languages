@@ -118,6 +118,7 @@ export async function repoGetDecksByUserId(
       },
     },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    take: 500,
   });
 
   return decks.map((deck) => ({
@@ -367,6 +368,7 @@ export async function repoGetUserFavoriteDecks(
       },
     },
     orderBy: { createdAt: "desc" },
+    take: 500,
   });
 
   log.debug("Fetched user favorite decks", { userId: input.userId, count: favorites.length });

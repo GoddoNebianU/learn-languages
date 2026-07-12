@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -74,9 +74,9 @@ export default function GrammarLanguagePage() {
   const [activeId, setActiveId] = useState<string>("");
   const [tocOpen, setTocOpen] = useState(true);
 
-  const handleBack = useCallback(() => {
+  const handleBack = () => {
     router.push("/grammar");
-  }, [router]);
+  };
 
   useEffect(() => {
     if (!isAvailable) return;
@@ -136,13 +136,13 @@ export default function GrammarLanguagePage() {
     return () => observer.disconnect();
   }, [loadedSections]);
 
-  const scrollToSection = useCallback((id: string) => {
+  const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
       window.scrollBy(0, -80);
     }
-  }, []);
+  };
 
   // Unavailable or unknown language
   if (!isAvailable) {

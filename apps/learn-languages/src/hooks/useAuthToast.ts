@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -18,52 +17,46 @@ export function useAuthToast() {
 
   const loginUrl = `/login?redirect=${encodeURIComponent(pathname)}`;
 
-  const showLoginToast = useCallback(() => {
+  const showLoginToast = () => {
     toast.error(t("pleaseLogin"), {
       action: {
         label: t("login"),
         onClick: () => router.push(loginUrl),
       },
     });
-  }, [t, router, loginUrl]);
+  };
 
   /**
    * Handle a server action result's message.
    * If it's an auth error, shows the login toast and returns true.
    * Otherwise shows a generic error toast and returns false.
    */
-  const handleResultMessage = useCallback(
-    (message: string | undefined, fallback: string): boolean => {
-      if (isUnauthorizedMessage(message)) {
-        showLoginToast();
-        return true;
-      }
-      toast.error(message || fallback);
-      return false;
-    },
-    [showLoginToast],
-  );
+  const handleResultMessage = (message: string | undefined, fallback: string): boolean => {
+    if (isUnauthorizedMessage(message)) {
+      showLoginToast();
+      return true;
+    }
+    toast.error(message || fallback);
+    return false;
+  };
 
   /**
    * Handle a caught error. Shows login toast for auth errors,
    * fallback message for everything else.
    */
-  const handleError = useCallback(
-    (error: unknown, fallback: string): void => {
-      const message =
-        error instanceof Error
-          ? error.message
-          : typeof error === "object" && error !== null && "message" in error
-            ? String((error as Record<string, unknown>).message)
-            : null;
-      if (message && isUnauthorizedMessage(message)) {
-        showLoginToast();
-        return;
-      }
-      toast.error(fallback);
-    },
-    [showLoginToast],
-  );
+  const handleError = (error: unknown, fallback: string): void => {
+    const message =
+      error instanceof Error
+        ? error.message
+        : typeof error === "object" && error !== null && "message" in error
+          ? String((error as Record<string, unknown>).message)
+          : null;
+    if (message && isUnauthorizedMessage(message)) {
+      showLoginToast();
+      return;
+    }
+    toast.error(fallback);
+  };
 
   return { showLoginToast, handleResultMessage, handleError, loginUrl };
 }

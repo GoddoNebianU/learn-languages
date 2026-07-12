@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Globe, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -153,10 +153,9 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
     setLoading(false);
   };
 
-  const displayed = useMemo<CardCourse[]>(() => {
-    if (tab === "explore") return publicCourses.map(toCardCourse);
-    return enrolledCourses.map(toCardCourse);
-  }, [tab, publicCourses, enrolledCourses]);
+  const displayed: CardCourse[] = tab === "explore"
+    ? publicCourses.map(toCardCourse)
+    : enrolledCourses.map(toCardCourse);
 
   return (
     <VStack gap={4} align="stretch">

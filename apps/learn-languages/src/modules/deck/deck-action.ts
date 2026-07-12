@@ -1,9 +1,7 @@
 "use server";
 
-import { createLogger } from "@/lib/logger";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { ValidateError } from "@/lib/errors";
-import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { mapVisibility, mapVisibilityToService } from "./deck-helpers";
@@ -49,8 +47,6 @@ import {
   serviceReorderDecks,
 } from "./deck-service";
 
-const log = createLogger("deck-action");
-
 async function checkDeckOwnership(deckId: number): Promise<boolean> {
   const userId = await getCurrentUserId();
   if (!userId) return false;
@@ -60,7 +56,7 @@ async function checkDeckOwnership(deckId: number): Promise<boolean> {
 export async function actionCreateDeck(
   input: ActionInputCreateDeck
 ): Promise<ActionOutputCreateDeck> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -84,19 +80,13 @@ export async function actionCreateDeck(
     }
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to create deck", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to create deck");
 }
 
 export async function actionUpdateDeck(
   input: ActionInputUpdateDeck
 ): Promise<ActionOutputUpdateDeck> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputUpdateDeck(input);
 
     const isOwner = await checkDeckOwnership(validatedInput.deckId);
@@ -121,19 +111,13 @@ export async function actionUpdateDeck(
     }
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to update deck", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to update deck");
 }
 
 export async function actionDeleteDeck(
   input: ActionInputDeleteDeck
 ): Promise<ActionOutputDeleteDeck> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputDeleteDeck(input);
 
     const isOwner = await checkDeckOwnership(validatedInput.deckId);
@@ -153,19 +137,13 @@ export async function actionDeleteDeck(
     }
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to delete deck", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to delete deck");
 }
 
 export async function actionGetDeckById(
   input: ActionInputGetDeckById
 ): Promise<ActionOutputGetDeckById> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputGetDeckById(input);
     const result = await serviceGetDeckById({ deckId: validatedInput.deckId });
 
@@ -188,16 +166,13 @@ export async function actionGetDeckById(
         visibility: mapVisibility(result.data.visibility),
       },
     };
-  } catch (e) {
-    log.error("Failed to get deck", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get deck");
 }
 
 export async function actionGetDecksByUserId(
   input: ActionInputGetDecksByUserId
 ): Promise<ActionOutputGetDecksByUserId> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputGetDecksByUserId(input);
     const { userId } = validatedInput;
 
@@ -222,34 +197,22 @@ export async function actionGetDecksByUserId(
         visibility: mapVisibility(deck.visibility),
       })),
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get decks", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get decks");
 }
 
 export async function actionGetMyDecks(): Promise<ActionOutputGetDecksByUserId> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) return UNAUTHORIZED_RESULT;
     return actionGetDecksByUserId({ userId });
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get my decks", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get my decks");
 }
 
 // @public
 export async function actionGetPublicDecks(
   input: ActionInputGetPublicDecks = {}
 ): Promise<ActionOutputGetPublicDecks> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputGetPublicDecks(input);
     const result = await serviceGetPublicDecks(validatedInput);
 
@@ -265,20 +228,14 @@ export async function actionGetPublicDecks(
         visibility: mapVisibility(deck.visibility),
       })),
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get public decks", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get public decks");
 }
 
 // @public
 export async function actionGetPublicDeckById(
   input: ActionInputGetPublicDeckById
 ): Promise<ActionOutputGetPublicDeckById> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputGetPublicDeckById(input);
     const result = await serviceGetPublicDeckById(validatedInput);
 
@@ -294,20 +251,14 @@ export async function actionGetPublicDeckById(
         visibility: mapVisibility(result.data.visibility),
       },
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get public deck", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get public deck");
 }
 
 // @public
 export async function actionSearchPublicDecks(
   input: ActionInputSearchPublicDecks
 ): Promise<ActionOutputSearchPublicDecks> {
-  try {
+  return withActionErrorHandling(async () => {
     const validatedInput = validateActionInputSearchPublicDecks(input);
     const result = await serviceSearchPublicDecks(validatedInput);
 
@@ -323,19 +274,13 @@ export async function actionSearchPublicDecks(
         visibility: mapVisibility(deck.visibility),
       })),
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to search public decks", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to search public decks");
 }
 
 export async function actionReorderDecks(
   input: unknown
 ): Promise<{ success: boolean; message: string }> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -359,11 +304,5 @@ export async function actionReorderDecks(
       });
     }
     return reorderResult;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to reorder decks", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to reorder decks" };
-  }
+  }, "Failed to reorder decks", "Failed to reorder decks");
 }

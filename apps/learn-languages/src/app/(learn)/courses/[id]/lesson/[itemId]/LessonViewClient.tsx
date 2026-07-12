@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import React from "react";
 import { GraduationCap, Check } from "lucide-react";
 import Link from "next/link";
@@ -85,7 +85,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
   const { handleError } = useAuthToast();
   const onTtsError = (err: unknown) => handleError(err, t("generatingAudio"));
   const isLoggedIn = !!currentUserId;
-  const content = useMemo(() => parseLesson(lesson.content), [lesson.content]);
+  const content = parseLesson(lesson.content);
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
   const ql = (courseLanguage || "").toLowerCase();
@@ -105,20 +105,17 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
     setSpeed(rate);
   };
 
-  const generatedQuestions = useMemo(
-    () => generateExercises(
-      content.vocabulary?.items ?? [],
-      content.dialogue?.lines ?? [],
-      content.exercises?.questions ?? [],
-      {
-        whatDoesItMean: (word: string) => te("whatDoesItMean", { word }),
-        fillBlank: (example: string) => te("fillBlank", { example }),
-        arrangeWords: te("arrangeWords"),
-        translateToTarget: te("translateToTarget"),
-      },
-      lesson.id,
-    ),
-    [content, te, lesson.id],
+  const generatedQuestions = generateExercises(
+    content.vocabulary?.items ?? [],
+    content.dialogue?.lines ?? [],
+    content.exercises?.questions ?? [],
+    {
+      whatDoesItMean: (word: string) => te("whatDoesItMean", { word }),
+      fillBlank: (example: string) => te("fillBlank", { example }),
+      arrangeWords: te("arrangeWords"),
+      translateToTarget: te("translateToTarget"),
+    },
+    lesson.id,
   );
 
   useEffect(() => {

@@ -3,9 +3,7 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { repoGetCardHash } from "./card-repository";
 import { repoIsDeckPublic } from "@/modules/deck/deck-repository";
-import { createLogger } from "@/lib/logger";
-import { ValidateError } from "@/lib/errors";
-import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -14,17 +12,13 @@ import {
   serviceDeleteCard,
   serviceGetCardById,
   serviceGetCardsByDeckId,
-  serviceGetRandomCard,
-  serviceGetCardStats,
   serviceCheckDeckOwnership,
-  serviceCheckCardExistsByWord,
   serviceGetCardByWord,
   serviceReorderCards,
 } from "./card-service";
 import type {
   ActionOutputCard,
   ActionOutputGetCardByWord,
-  ActionOutputGetCardCount,
 } from "./card-action-dto";
 import type { RepoOutputCard } from "./card-repository-dto";
 import {
@@ -32,13 +26,10 @@ import {
   validateActionInputUpdateCard,
   validateActionInputDeleteCard,
   validateActionInputGetCardsByDeckId,
-  validateActionInputGetRandomCard,
   validateActionInputCheckCardExistsByWord,
   validateActionInputGetCardCount,
   validateActionInputReorderCards,
 } from "./card-action-dto";
-
-const log = createLogger("card-action");
 
 function mapCardToOutput(card: RepoOutputCard): ActionOutputCard {
   return {
@@ -71,11 +62,9 @@ async function checkDeckAccess(deckId: number): Promise<boolean> {
 }
 
 export async function actionCreateCard(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
     const validated = validateActionInputCreateCard(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
@@ -91,17 +80,11 @@ export async function actionCreateCard(input: unknown) {
       });
     }
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to create card", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to create card" };
-  }
+  }, "Failed to create card");
 }
 
 export async function actionUpdateCard(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const validated = validateActionInputUpdateCard(input);
     const card = await serviceGetCardById(validated.cardId);
     if (!card) {
@@ -121,17 +104,11 @@ export async function actionUpdateCard(input: unknown) {
       });
     }
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to update card", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to update card" };
-  }
+  }, "Failed to update card");
 }
 
 export async function actionDeleteCard(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const validated = validateActionInputDeleteCard(input);
     const card = await serviceGetCardById(validated.cardId);
     if (!card) {
@@ -151,18 +128,12 @@ export async function actionDeleteCard(input: unknown) {
       });
     }
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to delete card", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to delete card" };
-  }
+  }, "Failed to delete card");
 }
 
 // @public
 export async function actionGetCardsByDeckId(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const validated = validateActionInputGetCardsByDeckId(input);
     const hasAccess = await checkDeckAccess(validated.deckId);
     if (!hasAccess) {
@@ -174,21 +145,13 @@ export async function actionGetCardsByDeckId(input: unknown) {
       message: "Cards fetched successfully",
       data: cards.map(mapCardToOutput),
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get cards", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to get cards" };
-  }
+  }, "Failed to get cards");
 }
 
 export async function actionGetCardByWord(input: unknown): Promise<ActionOutputGetCardByWord> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
     const validated = validateActionInputCheckCardExistsByWord(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
@@ -206,13 +169,7 @@ export async function actionGetCardByWord(input: unknown): Promise<ActionOutputG
       message: "Card found",
       data: mapCardToOutput(card),
     };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get card by word", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to get card by word" };
-  }
+  }, "Failed to get card by word");
 }
 
 // @public
@@ -221,7 +178,7 @@ export async function actionGetCardHash(input: unknown): Promise<{
   message: string;
   data?: { total: number; lastModified: string };
 }> {
-  try {
+  return withActionErrorHandling(async () => {
     const validated = validateActionInputGetCardCount(input);
     const hasAccess = await checkDeckAccess(validated.deckId);
     if (!hasAccess) {
@@ -229,23 +186,15 @@ export async function actionGetCardHash(input: unknown): Promise<{
     }
     const hash = await repoGetCardHash(validated.deckId, validated.includeHidden ?? false);
     return { success: true, message: "Hash fetched", data: hash };
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to get card hash", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to get card hash" };
-  }
+  }, "Failed to get card hash");
 }
 
 export async function actionReorderCards(
   input: unknown
 ): Promise<{ success: boolean; message: string }> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    if (!userId) return UNAUTHORIZED_RESULT;
     const validated = validateActionInputReorderCards(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
@@ -262,11 +211,5 @@ export async function actionReorderCards(
       });
     }
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to reorder cards", { error: e instanceof Error ? e.message : String(e) });
-    return { success: false, message: "Failed to reorder cards" };
-  }
+  }, "Failed to reorder cards");
 }

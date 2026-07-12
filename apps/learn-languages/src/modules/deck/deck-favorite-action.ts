@@ -1,9 +1,7 @@
 "use server";
 
-import { createLogger } from "@/lib/logger";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { ValidateError } from "@/lib/errors";
-import { UNAUTHORIZED_RESULT, UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { mapVisibility } from "./deck-helpers";
@@ -26,12 +24,10 @@ import {
   serviceGetUserFavoriteDecks,
 } from "./deck-service";
 
-const log = createLogger("deck-action");
-
 export async function actionToggleDeckFavorite(
   input: ActionInputToggleDeckFavorite
 ): Promise<ActionOutputToggleDeckFavorite> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -53,19 +49,13 @@ export async function actionToggleDeckFavorite(
     }
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to toggle deck favorite", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to toggle deck favorite");
 }
 
 export async function actionCheckDeckFavorite(
   input: ActionInputCheckDeckFavorite
 ): Promise<ActionOutputCheckDeckFavorite> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return {
@@ -82,19 +72,13 @@ export async function actionCheckDeckFavorite(
     });
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to check deck favorite", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to check deck favorite");
 }
 
 export async function actionCheckDeckFavorites(
   input: ActionInputCheckDeckFavorites
 ): Promise<ActionOutputCheckDeckFavorites> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return {
@@ -111,17 +95,11 @@ export async function actionCheckDeckFavorites(
     });
 
     return result;
-  } catch (e) {
-    if (e instanceof ValidateError) {
-      return { success: false, message: e.message };
-    }
-    log.error("Failed to check deck favorites batch", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to check deck favorites batch");
 }
 
 export async function actionGetUserFavoriteDecks(): Promise<ActionOutputGetUserFavoriteDecks> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -141,8 +119,5 @@ export async function actionGetUserFavoriteDecks(): Promise<ActionOutputGetUserF
         visibility: mapVisibility(deck.visibility),
       })),
     };
-  } catch (e) {
-    log.error("Failed to get user favorite decks", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get user favorite decks");
 }
