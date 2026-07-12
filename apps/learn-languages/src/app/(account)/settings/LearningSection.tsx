@@ -22,7 +22,7 @@ import {
 
 export function LearningSection() {
   const t = useTranslations("settings");
-  const [dictLang, setDictLang] = useState("chinese");
+  const [dictLang, setDictLang] = useState("english");
   const [ttsSpeed, setTtsSpeedState] = useState(1);
   const [srtAutoPause, setSrtAutoPauseState] = useState(true);
 

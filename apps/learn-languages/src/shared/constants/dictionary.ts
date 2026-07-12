@@ -21,8 +21,8 @@ export const DICT_LANGUAGES = [
 const STORAGE_KEY = "dict-def-lang";
 
 export function getDictDefLang(): string {
-  if (typeof window === "undefined") return "chinese";
-  return localStorage.getItem(STORAGE_KEY) || "chinese";
+  if (typeof window === "undefined") return "english";
+  return localStorage.getItem(STORAGE_KEY) || "english";
 }
 
 export function setDictDefLang(lang: string) {

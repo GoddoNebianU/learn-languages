@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Loader2, BookOpen } from "lucide-react";
+import { X, Loader2, BookOpen, ExternalLink } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { useTranslations } from "next-intl";
@@ -63,9 +63,21 @@ export function DictionaryModal({ word, queryLang, defLang, onClose }: Dictionar
             <BookOpen size={16} className="text-primary-500" />
             <span className="text-lg font-bold text-gray-900">{word}</span>
           </div>
-          <IconButton onClick={onClose} aria-label="Close">
-            <X size={18} />
-          </IconButton>
+          <div className="flex items-center gap-1">
+            <a
+              href={`/dictionary?${new URLSearchParams({ q: word, ql: queryLang, dl: defLang }).toString()}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary-600"
+              aria-label={t("openInDictionary")}
+              title={t("openInDictionary")}
+            >
+              <ExternalLink size={16} />
+            </a>
+            <IconButton onClick={onClose} aria-label="Close">
+              <X size={18} />
+            </IconButton>
+          </div>
         </div>
 
         <div className="px-5 py-4">
