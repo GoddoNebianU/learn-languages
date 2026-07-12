@@ -52,6 +52,12 @@ export const lessonContentSchema = z.object({
       questions: z.array(exerciseQuestionSchema),
     })
     .optional(),
+  illustration: z
+    .object({
+      dialogue: z.object({ path: z.string(), alt: z.string() }).optional(),
+      article: z.object({ path: z.string(), alt: z.string() }).optional(),
+    })
+    .optional(),
 });
 
 export type VocabularyItem = z.infer<typeof vocabularyItemSchema>;

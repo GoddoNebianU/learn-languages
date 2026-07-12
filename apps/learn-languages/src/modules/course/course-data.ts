@@ -75,6 +75,7 @@ export type OfficialChapterItem = OfficialChapterItemSummary & {
 // ============================================
 
 const DATA_DIR = join(process.cwd(), "src", "data", "courses");
+const PUBLIC_DIR = join(process.cwd(), "public");
 
 type ParsedCourseMeta = z.infer<typeof courseMetaSchema>;
 type ParsedLessonFile = z.infer<typeof lessonFileSchema>;
@@ -195,6 +196,26 @@ export function getChapterItems(
   });
 }
 
+const ILLUSTRATION_TARGETS = ["dialogue", "article"] as const;
+
+function computeIllustration(
+  courseId: string,
+  lessonId: string,
+  lessonTitle: string,
+): LessonContent["illustration"] {
+  const result: NonNullable<LessonContent["illustration"]> = {};
+  for (const target of ILLUSTRATION_TARGETS) {
+    const relPath = `courses/${courseId}/illustrations/${lessonId}-${target}.png`;
+    if (existsSync(join(PUBLIC_DIR, relPath))) {
+      result[target] = {
+        path: `/${relPath}`,
+        alt: `Illustration for ${target}: ${lessonTitle}`,
+      };
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
 /** Returns full chapter item detail including lesson content. */
 export function getChapterItem(
   courseId: string,
@@ -225,6 +246,7 @@ export function getChapterItem(
         vocabulary: file.vocabulary,
         grammar: file.grammar,
         exercises: file.exercises,
+        illustration: computeIllustration(meta.id, lesson.id, file.title),
       },
     };
   }
