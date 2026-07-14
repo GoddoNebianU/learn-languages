@@ -17,7 +17,6 @@ import { HStack, VStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
 import { Plus, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { getNativeName } from "@/shared/constants/languages";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
@@ -144,7 +143,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
         deckId,
         word: searchResult.standardForm,
         ipa,
-        queryLang: getNativeName(queryLang),
+        queryLang,
         cardType,
         meanings,
       });

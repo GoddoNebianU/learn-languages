@@ -6,9 +6,6 @@ import { TSharedItem } from "@/shared/types/dictionary-type";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { toast } from "sonner";
 import { handleResultMessage } from "@/lib/auth-toast";
-import { getNativeName } from "@/shared/constants/languages";
-
-export { getNativeName };
 
 let toastMessages = {
   searchFailed: "Search failed",
@@ -73,8 +70,8 @@ export const useDictionaryStore = create<DictionaryStore>()(
         try {
           const result = await actionLookUpDictionary({
             text: query,
-            queryLang: getNativeName(queryLang),
-            definitionLang: getNativeName(definitionLang),
+            queryLang,
+            definitionLang,
             forceRelook: false,
           });
 
@@ -104,8 +101,8 @@ export const useDictionaryStore = create<DictionaryStore>()(
         try {
           const result = await actionLookUpDictionary({
             text: query,
-            queryLang: getNativeName(queryLang),
-            definitionLang: getNativeName(definitionLang),
+            queryLang,
+            definitionLang,
             forceRefresh: true,
           });
 

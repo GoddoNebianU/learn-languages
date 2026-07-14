@@ -6,16 +6,3 @@ export const POPULAR_LANGUAGES = [
   { code: "italian", name: "意大利语", nativeName: "Italiano" },
   { code: "uyghur", name: "维吾尔语", nativeName: "ئۇيغۇرچە" },
 ] as const;
-
-const POPULAR_LANGUAGES_MAP: Record<string, string> = {
-  english: "English",
-  chinese: "中文",
-  japanese: "日本語",
-  korean: "한국어",
-  italian: "Italiano",
-  uyghur: "ئۇيغۇرچە",
-};
-
-export function getNativeName(code: string): string {
-  return POPULAR_LANGUAGES_MAP[code] || code;
-}

@@ -21,7 +21,6 @@ import { Modal } from "@/design-system/modal";
 import { Spinner } from "@/design-system/spinner";
 import { RefreshCw, Trash2, ClipboardPaste, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
-import { getNativeName } from "@/shared/constants/languages";
 interface ReadingModeProps {
   queryLang: string;
   definitionLang: string;
@@ -160,8 +159,8 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
 
       const lookupResult = await actionLookUpDictionary({
         text: newValue.trim(),
-        queryLang: getNativeName(queryLang),
-        definitionLang: getNativeName(definitionLang),
+        queryLang,
+        definitionLang,
         deckId: selectedDeckId!,
       });
 
@@ -191,7 +190,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         deckId: selectedDeckId!,
         word: lookupData.standardForm,
         ipa,
-        queryLang: getNativeName(queryLang),
+        queryLang,
         cardType,
         meanings,
       });
@@ -222,8 +221,8 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
     try {
       const result = await actionLookUpDictionary({
         text: readingSearchResult.standardForm,
-        queryLang: getNativeName(queryLang),
-        definitionLang: getNativeName(definitionLang),
+        queryLang,
+        definitionLang,
         forceRefresh: true,
       });
 
