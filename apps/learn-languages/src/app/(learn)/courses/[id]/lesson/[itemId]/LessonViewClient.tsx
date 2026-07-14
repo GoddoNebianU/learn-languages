@@ -11,6 +11,7 @@ import { VStack, HStack } from "@/design-system/stack";
 import { Spinner } from "@/design-system/spinner";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
+import { ClickableWords } from "@/components/ui/ClickableWords";
 import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
@@ -44,38 +45,6 @@ function parseLesson(content: LessonContent | null): LessonContent {
 
 function stripMarkdown(md: string): string {
   return md.replace(/[#*`>\-_~\[\]]/g, "").replace(/\|/g, " ").replace(/\n{2,}/g, ". ").trim();
-}
-
-function ClickableWords({ children, onClick }: { children: React.ReactNode; onClick: (word: string, context?: string) => void }) {
-  if (typeof children === "string") {
-    return (
-      <>
-        {children.split(/(\s+)/).map((part, i) => {
-          if (!part.trim()) return <span key={i}>{part}</span>;
-          const clean = part.replace(/[^\p{L}\p{N}'']/gu, "");
-          if (!clean) return <span key={i}>{part}</span>;
-          return (
-            <span
-              key={i}
-              onClick={() => onClick(clean, children)}
-              className="cursor-pointer rounded px-0.5 transition-colors hover:bg-primary-100 hover:text-primary-600"
-            >
-              {part}
-            </span>
-          );
-        })}
-      </>
-    );
-  }
-  if (Array.isArray(children)) {
-    return <>{React.Children.map(children, (c, i) => <ClickableWords key={i} onClick={onClick}>{c}</ClickableWords>)}</>;
-  }
-  if (React.isValidElement(children)) {
-    const el = children as React.ReactElement<{ children?: React.ReactNode }>;
-    if (el.props.children === undefined) return children;
-    return React.cloneElement(el, {}, <ClickableWords onClick={onClick}>{el.props.children}</ClickableWords>);
-  }
-  return <>{children}</>;
 }
 
 export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage, currentUserId }: LessonViewClientProps) {
@@ -197,7 +166,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                     <Text size="xs" weight="semibold" className="text-gray-700">{line.speaker}</Text>
                     <SpeakButtons text={line.text} voice={line.gender} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={onTtsError} />
                   </HStack>
-                  <Text as="p" dir={dir}>{line.text}</Text>
+                  <Text as="p" dir={dir}><ClickableWords onClick={handleDictClick}>{line.text}</ClickableWords></Text>
                   {line.translation && <Text as="p" size="xs" className="italic text-gray-400">{line.translation}</Text>}
                 </VStack>
               </HStack>
