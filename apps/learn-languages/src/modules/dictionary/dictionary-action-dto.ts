@@ -5,7 +5,6 @@ const schemaActionLookUpDictionary = z.object({
   text: z.string().min(1),
   queryLang: z.string().min(1),
   definitionLang: z.string().min(1),
-  deckId: z.number().int().positive().optional(),
   context: z.string().max(500).optional(),
   forceRefresh: z.boolean().optional().default(false),
 });
@@ -24,7 +23,6 @@ export type ActionOutputLookUpDictionary = {
       example: string;
       exampleTranslation?: string;
     }>;
-    alreadyExists?: boolean;
     inflectionNote?: string;
   };
 };

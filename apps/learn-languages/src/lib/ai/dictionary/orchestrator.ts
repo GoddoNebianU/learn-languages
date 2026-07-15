@@ -1,3 +1,4 @@
+import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
 import { ServiceOutputLookUp } from "@/modules/dictionary/dictionary-service-dto";
 import { preprocessInput } from "./stage1-preprocess";
 import { generateEntries } from "./stage4-entriesGeneration";
@@ -6,25 +7,13 @@ import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-orchestrator");
 
-export type CachedEntry = {
-  ipa?: string;
-  definition: string;
-  partOfSpeech?: string;
-  example: string;
-  exampleTranslation?: string;
-};
-
-export type ShouldContinueResult =
-  | { continue: true }
-  | { continue: false; cachedEntries: CachedEntry[] };
-
 export async function executeDictionaryLookup(
   text: string,
   queryLang: string,
   definitionLang: string,
   options?: {
     context?: string;
-    shouldContinue?: (standardForm: string) => Promise<ShouldContinueResult>;
+    forceRefresh?: boolean;
   }
 ): Promise<ServiceOutputLookUp> {
   try {
@@ -38,24 +27,30 @@ export async function executeDictionaryLookup(
 
     log.debug("[Stage 1] Preprocess complete", { preprocessed });
 
-    if (options?.shouldContinue) {
-      const check = await options.shouldContinue(preprocessed.standardForm);
-      if (!check.continue) {
-        log.info("[Early exit] Card found in deck, using cached entries", {
-          standardForm: preprocessed.standardForm,
-          cachedCount: check.cachedEntries.length,
-        });
+    const { standardForm } = preprocessed;
+
+    // Dual-key cache: reuse entries if the lemma was seen before under any inflection.
+    const lemmaParams = {
+      text: normalizeText(standardForm),
+      queryLang,
+      definitionLang,
+    };
+
+    if (!options?.forceRefresh) {
+      const lemmaCached = await getCached<ServiceOutputLookUp>("dictionary", lemmaParams);
+      if (lemmaCached?.entries?.length) {
+        log.info("[Cache] Lemma cache hit, skipping entry generation", { standardForm });
         return {
-          standardForm: preprocessed.standardForm,
-          entries: check.cachedEntries,
-          alreadyExists: true,
+          standardForm,
+          entries: lemmaCached.entries,
+          inflectionNote: preprocessed.inflectionNote,
         };
       }
     }
 
     log.debug("[Stage 2] Generating entries");
     const entriesResult = await generateEntries(
-      preprocessed.standardForm,
+      standardForm,
       queryLang,
       definitionLang,
       preprocessed.inputType,
@@ -65,10 +60,16 @@ export async function executeDictionaryLookup(
     log.debug("[Stage 2] Entries complete", { entriesResult });
 
     const finalResult: ServiceOutputLookUp = {
-      standardForm: preprocessed.standardForm,
+      standardForm,
       entries: entriesResult.entries,
       inflectionNote: preprocessed.inflectionNote,
     };
+
+    // Write lemma cache alias (without inflectionNote — lemma-specific).
+    await setCached("dictionary", lemmaParams, {
+      standardForm,
+      entries: entriesResult.entries,
+    });
 
     log.info("Dictionary lookup completed successfully");
     return finalResult;

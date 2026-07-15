@@ -161,7 +161,6 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         text: newValue.trim(),
         queryLang,
         definitionLang,
-        deckId: selectedDeckId!,
       });
 
       if (!lookupResult.success || !lookupResult.data) {
@@ -172,16 +171,6 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
 
       const lookupData = lookupResult.data;
       setReadingSearchResult(lookupData);
-
-      if (lookupData.alreadyExists) {
-        const existingByForm = await lookupExistingCard(selectedDeckId!, lookupData.standardForm);
-        if (existingByForm) {
-          setCurrentCardId(existingByForm.card.id);
-        }
-        toast.info(t("wordAlreadyExists", { word: lookupData.standardForm }));
-        setProcessingState("done");
-        return;
-      }
 
       setProcessingState("saving");
       const { cardType, ipa, meanings } = buildCardPayload(lookupData);

@@ -33,9 +33,10 @@ export async function callAI<T>(
   forceRefresh: boolean,
   executor: () => Promise<T>,
   schema?: ZodType<T>,
+  userId?: string,
 ): Promise<T> {
-  const userId = await getCurrentUserId();
-  if (!userId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
+  const resolvedUserId = userId ?? (await getCurrentUserId());
+  if (!resolvedUserId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
 
   const params: Record<string, string> = {};
   for (const [k, v] of Object.entries(rawParams)) {
@@ -50,7 +51,7 @@ export async function callAI<T>(
     }
   }
 
-  const rl = await checkRateLimit(userId);
+  const rl = await checkRateLimit(resolvedUserId);
   if (!rl.allowed) throw new AIGatewayError(rateLimitMessage(rl.used, rl.limit), "RATE_LIMITED");
 
   const result = await executor();
@@ -59,7 +60,7 @@ export async function callAI<T>(
 
   const activityAction = ACTIVITY_MAP[operation] ?? `ai.${operation}`;
   await logActivity({
-    userId,
+    userId: resolvedUserId,
     action: activityAction,
     entityType: operation,
     metadata: params,

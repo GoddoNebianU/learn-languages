@@ -7,6 +7,5 @@ export type ServiceOutputLookUp = {
     example: string;
     exampleTranslation?: string;
   }>;
-  alreadyExists?: boolean;
   inflectionNote?: string;
 };
