@@ -163,6 +163,15 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
     }
   };
 
+  const handleDictClick = (word: string) => {
+    const params = new URLSearchParams({
+      q: word,
+      ql: queryLang,
+      dl: definitionLang,
+    });
+    router.push(`/dictionary?${params.toString()}`);
+  };
+
   return (
     <>
       <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
@@ -247,7 +256,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             <div className="space-y-6">
               {searchResult.entries.map((entry, index) => (
                 <div key={index} className="border-t border-gray-200 pt-4">
-                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
+                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} onClickWord={handleDictClick} />
                 </div>
               ))}
             </div>

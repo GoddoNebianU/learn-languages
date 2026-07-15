@@ -30,7 +30,7 @@ type DictResult = {
 };
 
 export function DictionaryModal({ word, queryLang, defLang, context, onClose }: DictionaryModalProps) {
-  const t = useTranslations("courses.lesson");
+  const t = useTranslations("dictionary");
   const tc = useTranslations("common");
   const pathname = usePathname();
   const [loading, setLoading] = useState(true);
@@ -48,7 +48,7 @@ export function DictionaryModal({ word, queryLang, defLang, context, onClose }: 
           setError(res.message || t("lookupFailed"));
         }
       })
-      .catch(() => setError(t("somethingWrong")))
+      .catch(() => setError(t("unexpectedError")))
       .finally(() => setLoading(false));
   };
 

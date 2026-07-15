@@ -368,7 +368,9 @@
     "deleteCard": "Delete",
     "deleteCardConfirm": "Are you sure you want to delete this card?",
     "deleteCardSuccess": "Card deleted",
-    "deleteCardFailed": "Failed to delete card"
+    "deleteCardFailed": "Failed to delete card",
+    "standardForm": "Standard form:",
+    "openInDictionary": "Open in dictionary"
   },
   "exploreDetail": {
     "title": "Deck Details",
@@ -567,11 +569,6 @@
       "answerLabel": "Answer: {answer}",
       "retry": "Retry",
       "typeAnswer": "Type your answer...",
-      "lookingUp": "Looking up…",
-      "standardForm": "Standard form:",
-      "lookupFailed": "Lookup failed",
-      "somethingWrong": "Something went wrong",
-      "openInDictionary": "Open in dictionary",
       "completed": "Completed",
       "markComplete": "Mark as Complete",
       "exerciseQuestions": {
@@ -579,8 +576,7 @@
         "fillBlank": "Fill in the blank: {example}",
         "arrangeWords": "Arrange the correct sentence order:",
         "translateToTarget": "Translate to the target language:"
-      },
-      "relookup": "Re-lookup"
+      }
     },
     "ratings": "Ratings",
     "discussion": "Discussion",

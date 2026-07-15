@@ -368,7 +368,9 @@
     "deleteCard": "Forigi",
     "deleteCardConfirm": "Ĉu vi certe volas forigi ĉi tiun karton?",
     "deleteCardSuccess": "Karto forigita",
-    "deleteCardFailed": "Malsukcesis forigi karton"
+    "deleteCardFailed": "Malsukcesis forigi karton",
+    "standardForm": "Standard form:",
+    "openInDictionary": "Malfermi en vortaro"
   },
   "exploreDetail": {
     "title": "Kartaraj Detaloj",
@@ -567,11 +569,6 @@
       "answerLabel": "Answer: {answer}",
       "retry": "Retry",
       "typeAnswer": "Type your answer...",
-      "lookingUp": "Looking up…",
-      "standardForm": "Standard form:",
-      "lookupFailed": "Lookup failed",
-      "somethingWrong": "Something went wrong",
-      "openInDictionary": "Malfermi en vortaro",
       "completed": "Completed",
       "markComplete": "Mark as Complete",
       "exerciseQuestions": {
@@ -579,8 +576,7 @@
         "fillBlank": "Plenigu la spacon: {example}",
         "arrangeWords": "Ordigi la ĝustan frazordu:",
         "translateToTarget": "Traduku al la cela lingvo:"
-      },
-      "relookup": "Reeusi"
+      }
     },
     "ratings": "Taksadoj",
     "discussion": "Diskuto",

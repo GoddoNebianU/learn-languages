@@ -1,8 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import localFont from "next/font/local";
 import { VStack } from "@/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
+import { ClickableWords } from "@/components/ui/ClickableWords";
+import { DictionaryModal } from "@/components/ui/DictionaryModal";
+import { getDictDefLang } from "@/shared/constants/dictionary";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 
 const myFont = localFont({
@@ -34,6 +38,7 @@ function getBackContent(
   isAudioLoading: boolean,
   isLoggedIn: boolean | undefined,
   onPlayText: (text: string, regenerate?: boolean) => void,
+  onClickWord: (word: string, context?: string) => void,
 ): React.ReactNode {
   if (isReversed) {
     return (
@@ -63,7 +68,7 @@ function getBackContent(
                 className="flex items-start gap-1 border-l-2 border-primary-400/40 pl-2 text-sm italic text-gray-500"
               >
                 <span className="flex-1">
-                  {e.example}
+                  <ClickableWords onClick={onClickWord}>{e.example}</ClickableWords>
                   {e.translation && (
                     <span className="mt-0.5 block not-italic text-gray-400">
                       {e.translation}
@@ -114,8 +119,22 @@ function MemorizeCard({
   const reveal = showAnswer || isCardMode;
   const handlePlay = async (text: string) => onPlayText(text);
   const handleRegenerate = async (text: string) => onPlayText(text, true);
+  const [dl, setDl] = useState("chinese");
+  const [dictWord, setDictWord] = useState<string | null>(null);
+  const [dictContext, setDictContext] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDl(getDictDefLang());
+  }, []);
+
+  const handleDictClick = (word: string, context?: string) => {
+    setDictWord(word);
+    setDictContext(context);
+  };
 
   return (
+    <>
     <div
       className={`mb-6 flex min-h-[30dvh] h-auto flex-col rounded-xl border border-gray-200 bg-white shadow-sm ${myFont.className}`}
     >
@@ -146,7 +165,7 @@ function MemorizeCard({
                   <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
                     {displayFront}
                   </div>
-                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText)}
+                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText, handleDictClick)}
                 </VStack>
               </>
             )}
@@ -178,7 +197,7 @@ function MemorizeCard({
                   justify="center"
                   className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-8"
                 >
-                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText)}
+                  {getBackContent(card, isReversed, isAudioLoading, isLoggedIn, onPlayText, handleDictClick)}
                   {isReversed && (
                     <SpeakButtons
                       text={backText}
@@ -196,6 +215,19 @@ function MemorizeCard({
         )}
       </div>
     </div>
+    {dictWord && (
+      <DictionaryModal
+        word={dictWord}
+        queryLang={card.queryLang}
+        defLang={dl}
+        context={dictContext}
+        onClose={() => {
+          setDictWord(null);
+          setDictContext(undefined);
+        }}
+      />
+    )}
+    </>
   );
 }
 

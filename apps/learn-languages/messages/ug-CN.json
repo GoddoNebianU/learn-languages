@@ -399,7 +399,9 @@
     "deleteCard": "ئۆچۈرۈش",
     "deleteCardConfirm": "بۇ كارتىنى ئۆچۈرۈشكە ئىشىنەمسىز؟",
     "deleteCardSuccess": "كارتا ئۆچۈرۈلدى",
-    "deleteCardFailed": "كارتا ئۆچۈرۈش مەغلۇب بولدى"
+    "deleteCardFailed": "كارتا ئۆچۈرۈش مەغلۇب بولدى",
+    "standardForm": "Standard form:",
+    "openInDictionary": "لۇغەتتە ئېچىش"
   },
   "exploreDetail": {
     "title": "قىسقۇچ تەپسىلاتلىرى",
@@ -567,11 +569,6 @@
       "answerLabel": "Answer: {answer}",
       "retry": "Retry",
       "typeAnswer": "Type your answer...",
-      "lookingUp": "Looking up…",
-      "standardForm": "Standard form:",
-      "lookupFailed": "Lookup failed",
-      "somethingWrong": "Something went wrong",
-      "openInDictionary": "لۇغەتتە ئېچىش",
       "completed": "已完成",
       "markComplete": "标记完成",
       "exerciseQuestions": {
@@ -579,8 +576,7 @@
         "fillBlank": "بوش ئورۇننى تولدۇرۇڭ: {example}",
         "arrangeWords": "توغرا جۈملە تەرتىپىنى تىزىڭ:",
         "translateToTarget": "نىشان تىلغا تەرجىمە قىلىڭ:"
-      },
-      "relookup": "قايتا ئىزدەش"
+      }
     },
     "ratings": "باھالاش",
     "discussion": "مۇنازىرە",

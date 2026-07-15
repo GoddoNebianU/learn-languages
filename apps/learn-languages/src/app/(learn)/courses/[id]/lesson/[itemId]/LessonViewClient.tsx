@@ -16,7 +16,7 @@ import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { DictionaryModal } from "./DictionaryModal";
+import { DictionaryModal } from "@/components/ui/DictionaryModal";
 import { ExerciseSection } from "./ExerciseSection";
 import { CommentSection } from "../../CommentSection";
 import { useTranslations } from "next-intl";

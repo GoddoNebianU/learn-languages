@@ -368,7 +368,9 @@
     "deleteCard": "删除卡片",
     "deleteCardConfirm": "确定要删除这张卡片吗？",
     "deleteCardSuccess": "卡片已删除",
-    "deleteCardFailed": "删除卡片失败"
+    "deleteCardFailed": "删除卡片失败",
+    "standardForm": "标准形式：",
+    "openInDictionary": "在词典中打开"
   },
   "exploreDetail": {
     "title": "牌组详情",
@@ -567,11 +569,6 @@
       "answerLabel": "答案：{answer}",
       "retry": "重试",
       "typeAnswer": "输入你的答案...",
-      "lookingUp": "正在查找…",
-      "standardForm": "标准形式：",
-      "lookupFailed": "查找失败",
-      "somethingWrong": "出了点问题",
-      "openInDictionary": "在词典中打开",
       "completed": "已完成",
       "markComplete": "标记完成",
       "exerciseQuestions": {
@@ -579,8 +576,7 @@
         "fillBlank": "填空：{example}",
         "arrangeWords": "排列正确的句子顺序：",
         "translateToTarget": "翻译成目标语言："
-      },
-      "relookup": "重新查询"
+      }
     },
     "ratings": "课程评价",
     "discussion": "课程讨论",

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { DictionaryEntry } from "./DictionaryEntry";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
@@ -30,6 +31,7 @@ interface ReadingModeProps {
 type ProcessingState = "idle" | "looking-up" | "saving" | "done" | "error";
 export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: ReadingModeProps) {
   const t = useTranslations("dictionary");
+  const router = useRouter();
   const { speak, playOrReplay, isLoading } = useAudioPlayer();
   const { handleResultMessage, handleError } = useAuthToast();
   const [selectedDeckId, setSelectedDeckId] = useState<number | null>(
@@ -263,6 +265,15 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
     setShowDeleteConfirm(false);
   };
 
+  const handleDictClick = (word: string) => {
+    const params = new URLSearchParams({
+      q: word,
+      ql: queryLang,
+      dl: definitionLang,
+    });
+    router.push(`/dictionary?${params.toString()}`);
+  };
+
   const statusDisplay = getStatusDisplay(processingState);
 
   return (
@@ -343,7 +354,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
           <div className="space-y-6">
             {readingSearchResult.entries.map((entry, index) => (
               <div key={index} className="border-t border-gray-200 pt-4">
-                <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
+                <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} onClickWord={handleDictClick} />
               </div>
             ))}
           </div>
