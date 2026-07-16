@@ -20,6 +20,8 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
+const SEED_DECK_PREFIX = "[SEED] ";
+
 type CardType = "WORD" | "PHRASE" | "SENTENCE";
 
 type SeedCard = {
@@ -94,7 +96,7 @@ async function main() {
   console.log(`Found user: ${user.id} (${user.username})`);
 
   const existingDecks = await prisma.deck.findMany({
-    where: { userId: user.id, name: { in: ["英语核心词汇", "常用英语短语", "英语日常句子", "商务英语"] } },
+    where: { userId: user.id, name: { startsWith: SEED_DECK_PREFIX } },
     select: { id: true, name: true },
   });
   if (existingDecks.length > 0) {
@@ -103,10 +105,10 @@ async function main() {
   }
 
   const decks = [
-    { name: "英语核心词汇", desc: "100个常用英语单词，含IPA音标", cards: vocabularyCards },
-    { name: "常用英语短语", desc: "100个高频英语短语", cards: phraseCards },
-    { name: "英语日常句子", desc: "100个日常英语句子", cards: sentenceCards },
-    { name: "商务英语", desc: "100个商务英语词汇、短语和句子", cards: businessCards },
+    { name: SEED_DECK_PREFIX + "英语核心词汇", desc: "100个常用英语单词，含IPA音标", cards: vocabularyCards },
+    { name: SEED_DECK_PREFIX + "常用英语短语", desc: "100个高频英语短语", cards: phraseCards },
+    { name: SEED_DECK_PREFIX + "英语日常句子", desc: "100个日常英语句子", cards: sentenceCards },
+    { name: SEED_DECK_PREFIX + "商务英语", desc: "100个商务英语词汇、短语和句子", cards: businessCards },
   ];
 
   for (const deckData of decks) {
@@ -127,6 +129,7 @@ async function main() {
         queryLang: c.queryLang,
         cardType: c.cardType,
         sortOrder: i,
+        hidden: i % 10 === 0,
       })),
     });
 
