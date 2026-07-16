@@ -1,7 +1,6 @@
 import type { LessonFile } from "../course-types";
-import type { VocabularyItem } from "../../../src/modules/course/course-content-schemas";
 import { tokenize } from "./extract";
-import type { EnrichedCandidate } from "./types";
+import type { AnchoredCandidate, VocabularyCandidate } from "./types";
 
 interface ExampleSpan {
   text: string;
@@ -29,28 +28,31 @@ function collectSpans(lesson: Pick<LessonFile, "article" | "dialogue">): Example
   return spans;
 }
 
-function findExample(candidate: EnrichedCandidate, spans: ExampleSpan[]): ExampleSpan | null {
+function findExample(surfaces: string[], spans: ExampleSpan[]): ExampleSpan | null {
   for (const span of spans) {
-    if (candidate.surfaces.some((s) => span.words.has(s))) return span;
+    if (surfaces.some((s) => span.words.has(s))) return span;
   }
   return null;
 }
 
-export function attachExamples(
-  candidates: EnrichedCandidate[],
+/**
+ * Anchor each candidate to a real sentence from the lesson's own article or
+ * dialogue. Dialogue lines come first so their authoritative translation is
+ * kept; article sentences (no per-sentence translation) are translated later
+ * during enrich. Runs before enrich so the example can be fed back as context.
+ */
+export function pickExamples(
+  candidates: VocabularyCandidate[],
   lesson: Pick<LessonFile, "article" | "dialogue">,
-): VocabularyItem[] {
+): AnchoredCandidate[] {
   const spans = collectSpans(lesson);
   return candidates.map((candidate) => {
-    const example = findExample(candidate, spans);
+    const example = findExample(candidate.surfaces, spans);
+    if (!example) return { ...candidate };
     return {
-      word: candidate.lemma,
-      pronunciation: candidate.pronunciation,
-      translation: candidate.translation,
-      partOfSpeech: candidate.pos,
-      ...(example
-        ? { example: example.text, ...(example.translation ? { exampleTranslation: example.translation } : {}) }
-        : {}),
+      ...candidate,
+      exampleText: example.text,
+      ...(example.translation ? { exampleTranslation: example.translation } : {}),
     };
   });
 }

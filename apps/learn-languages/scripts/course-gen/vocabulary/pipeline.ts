@@ -1,11 +1,11 @@
 import type { LessonFile } from "../course-types";
 import type { VocabularyItem } from "../../../src/modules/course/course-content-schemas";
-import type { LemmatizedToken } from "./types";
+import type { EnrichedCandidate, LemmatizedToken } from "./types";
 import { extractSurfaceTokens } from "./extract";
 import { lemmatizeTokens } from "./lemmatize";
 import { buildVocabulary } from "./build";
-import { enrichCandidates } from "./enrich";
-import { attachExamples } from "./examples";
+import { enrichCards } from "./enrich";
+import { pickExamples } from "./examples";
 
 export interface VocabularyPipelineDeps {
   language: string;
@@ -23,10 +23,9 @@ export async function lemmatizeLesson(lesson: LessonFile, deps: VocabularyPipeli
 }
 
 /**
- * Phase 2 — subtract lemmas already taught by earlier lessons (pure), enrich
- * only the new lemmas into full cards (LLM), attach example sentences from the
- * lesson's own text (pure). Depends on the cumulative prior-lesson lemma set,
- * so this stage MUST run sequentially in teaching order.
+ * Phase 2 — must run sequentially in teaching order: subtract lemmas already
+ * taught by earlier lessons, anchor each new lemma to a real lesson sentence,
+ * then enrich with that sentence as disambiguating context.
  */
 export async function assembleVocabulary(
   lesson: LessonFile,
@@ -35,8 +34,9 @@ export async function assembleVocabulary(
   deps: VocabularyPipelineDeps,
 ): Promise<VocabularyItem[]> {
   const candidates = buildVocabulary(lemmatized, priorLemmas);
-  const enriched = await enrichCandidates(candidates, deps.language, deps.learnerLanguage);
-  return attachExamples(enriched, lesson);
+  const anchored = pickExamples(candidates, lesson);
+  const enriched = await enrichCards(anchored, deps.language, deps.learnerLanguage);
+  return enriched.map(toVocabularyItem);
 }
 
 /** Run both phases for a single lesson. */
@@ -47,4 +47,16 @@ export async function generateLessonVocabulary(
 ): Promise<VocabularyItem[]> {
   const lemmatized = await lemmatizeLesson(lesson, deps);
   return assembleVocabulary(lesson, lemmatized, priorLemmas, deps);
+}
+
+function toVocabularyItem(e: EnrichedCandidate): VocabularyItem {
+  return {
+    word: e.lemma,
+    pronunciation: e.pronunciation,
+    translation: e.translation,
+    partOfSpeech: e.pos,
+    ...(e.exampleText
+      ? { example: e.exampleText, ...(e.exampleTranslation ? { exampleTranslation: e.exampleTranslation } : {}) }
+      : {}),
+  };
 }

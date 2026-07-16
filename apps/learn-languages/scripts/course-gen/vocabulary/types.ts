@@ -10,7 +10,12 @@ export interface VocabularyCandidate {
   surfaces: string[];
 }
 
-export interface EnrichedCandidate extends VocabularyCandidate {
+export interface AnchoredCandidate extends VocabularyCandidate {
+  exampleText?: string;
+  exampleTranslation?: string;
+}
+
+export interface EnrichedCandidate extends AnchoredCandidate {
   translation: string;
   pronunciation: string;
 }

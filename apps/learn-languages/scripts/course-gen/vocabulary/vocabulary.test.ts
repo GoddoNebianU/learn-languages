@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { LessonFile } from "../course-types";
 import { extractSurfaceTokens, tokenize } from "./extract";
 import { buildVocabulary } from "./build";
-import { attachExamples } from "./examples";
+import { pickExamples } from "./examples";
 import { LemmaStore, lemmasOfVocabulary } from "./lemma-store";
-import type { LemmatizedToken } from "./types";
+import type { LemmatizedToken, VocabularyCandidate } from "./types";
 
 const lesson = (overrides: Partial<LessonFile> = {}): LessonFile => ({
   title: "t",
@@ -70,34 +70,32 @@ describe("buildVocabulary", () => {
   });
 });
 
-describe("attachExamples", () => {
-  it("prefers a dialogue line with paired translation over article", () => {
-    const candidates = [
-      { lemma: "كۆر", pos: "动词", translation: "看见", pronunciation: "/kør/", surfaces: ["كۆردۈم", "كۆردۈڭ"] },
+describe("pickExamples", () => {
+  it("anchors a dialogue line with its paired translation over article", () => {
+    const candidates: VocabularyCandidate[] = [
+      { lemma: "كۆر", pos: "动词", surfaces: ["كۆردۈم", "كۆردۈڭ"] },
     ];
-    const items = attachExamples(candidates, lesson());
-    // "كۆردۈڭ" only appears in dialogue line 1; "كۆردۈم" in article + dialogue line 2.
-    // Dialogue lines come first, so the example comes from dialogue with its translation.
-    expect(items[0].example).toContain("كۆردۈڭ");
-    expect(items[0].exampleTranslation).toBe("你看到了什么？");
+    const anchored = pickExamples(candidates, lesson());
+    expect(anchored[0].exampleText).toContain("كۆردۈڭ");
+    expect(anchored[0].exampleTranslation).toBe("你看到了什么？");
   });
 
   it("matches whole words only, not substrings", () => {
     // "بار" must NOT match inside "بازارغا" (different whole word)
-    const candidates = [
-      { lemma: "بار", pos: "动词", translation: "有/在", pronunciation: "/bɑr/", surfaces: ["بار"] },
+    const candidates: VocabularyCandidate[] = [
+      { lemma: "بار", pos: "动词", surfaces: ["بار"] },
     ];
-    const items = attachExamples(candidates, lesson());
-    expect(items[0].example).toBeUndefined();
+    const anchored = pickExamples(candidates, lesson());
+    expect(anchored[0].exampleText).toBeUndefined();
   });
 
-  it("omits example when no span contains any surface form", () => {
-    const candidates = [
-      { lemma: "يوق", pos: "动词", translation: "没有", pronunciation: "/juq/", surfaces: ["يوق"] },
+  it("leaves exampleText undefined when no span contains any surface form", () => {
+    const candidates: VocabularyCandidate[] = [
+      { lemma: "يوق", pos: "动词", surfaces: ["يوق"] },
     ];
-    const items = attachExamples(candidates, lesson());
-    expect(items[0].example).toBeUndefined();
-    expect(items[0].exampleTranslation).toBeUndefined();
+    const anchored = pickExamples(candidates, lesson());
+    expect(anchored[0].exampleText).toBeUndefined();
+    expect(anchored[0].exampleTranslation).toBeUndefined();
   });
 });
 

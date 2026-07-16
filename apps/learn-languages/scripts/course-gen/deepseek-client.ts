@@ -3,7 +3,7 @@ import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/ch
 import type { CompletionUsage } from "openai/resources/completions";
 
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
-const DEFAULT_MODEL = "deepseek-v4-flash";
+const DEFAULT_MODEL = "deepseek-v4-pro";
 
 if (!DEEPSEEK_API_KEY) {
   throw new Error("DEEPSEEK_API_KEY env var is required");
@@ -19,12 +19,12 @@ const client = new OpenAI({
 /**
  * Concurrency valve: caps the number of DeepSeek requests in flight at once.
  *
- * DeepSeek's rate limits (500/min pro, 2500/min flash) are sustained-throughput
- * limits, NOT concurrent-in-flight limits — empirically the endpoint drops
- * queued connections above ~20–25 simultaneous in-flight requests. This
- * semaphore decouples the graph's structural parallelism (all lessons may run
- * at once) from the API's real concurrency ceiling, so callers can fan out
- * freely while the client self-throttles to a safe in-flight count.
+ * DeepSeek's rate limit (500/min for pro) is a sustained-throughput limit, NOT
+ * a concurrent-in-flight limit — empirically the endpoint drops queued
+ * connections above ~20–25 simultaneous in-flight requests. This semaphore
+ * decouples the graph's structural parallelism (all lessons may run at once)
+ * from the API's real concurrency ceiling, so callers can fan out freely
+ * while the client self-throttles to a safe in-flight count.
  */
 const MAX_INFLIGHT = parseInt(process.env.DEEPSEEK_MAX_INFLIGHT ?? "15", 10);
 let inflight = 0;

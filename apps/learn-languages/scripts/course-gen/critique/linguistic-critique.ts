@@ -11,7 +11,7 @@ C. 权威性：后缀范式、术语、用词必须符合${"目标语言"}的标
 /**
  * Linguistic-accuracy critique + revise. Pure self-review — relies solely on
  * the model's own knowledge of the target language. Runs on deepseek-v4-pro with thinking for the strongest available
- * reasoning. Flow: pro+thinking critiques → flash revises → revised JSON.
+ * reasoning. Flow: pro+thinking critiques → pro revises → revised JSON.
  */
 export async function linguisticCritiqueAndRevise(
   lessonJson: string,
