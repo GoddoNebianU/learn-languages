@@ -71,100 +71,114 @@
   "vocabulary": {
     "items": [
       {
-        "word": "سەپەر",
-        "pronunciation": "sæpær",
-        "translation": "旅行",
-        "partOfSpeech": "名词",
-        "example": "بۇ سەپەر ماڭا ناھايىتى ياخشى تەسىر قالدۇردى.",
-        "exampleTranslation": "这次旅行给我留下了非常好的印象。"
+        "word": "ھەم",
+        "pronunciation": "hæm",
+        "translation": "和",
+        "partOfSpeech": "连词",
+        "example": "يولدا ناھايىتى گۈزەل مەنزىرىلەرنى كۆردۇق، ھەم رەسىم تارتتۇق"
       },
       {
-        "word": "تاغ",
-        "pronunciation": "tɑʁ",
-        "translation": "山",
-        "partOfSpeech": "名词",
-        "example": "تاغ بېشىدا ھاۋا سوغۇق بولىدۇ.",
-        "exampleTranslation": "山顶上天气很冷。"
+        "word": "تارت",
+        "pronunciation": "tɑrt",
+        "translation": "拉",
+        "partOfSpeech": "动词",
+        "example": "يولدا ناھايىتى گۈزەل مەنزىرىلەرنى كۆردۇق، ھەم رەسىم تارتتۇق"
       },
       {
-        "word": "ئاپتوموبىل",
-        "pronunciation": "ɑptomobil",
-        "translation": "汽车",
-        "partOfSpeech": "名词",
-        "example": "بىز ئاپتوموبىل بىلەن تاغقا باردۇق.",
-        "exampleTranslation": "我们开车去了山里。"
+        "word": "يېقىنلاش",
+        "pronunciation": "jeqinlɑʃ",
+        "translation": "接近",
+        "partOfSpeech": "动词",
+        "example": "تاغقا يېقىنلاشقاندا، ھاۋا سوغۇپ كەتتى، شۇڭا بىز ئىسسىق كىيىملەرنى كىيدۇق"
       },
       {
-        "word": "پويىز",
-        "pronunciation": "pojiz",
-        "translation": "火车",
-        "partOfSpeech": "名词",
-        "example": "پويىز بىلەن بارغىلى بولمايدۇ.",
-        "exampleTranslation": "不能坐火车去。"
+        "word": "سوغۇ",
+        "pronunciation": "soʁu",
+        "translation": "冷",
+        "partOfSpeech": "动词",
+        "example": "تاغقا يېقىنلاشقاندا، ھاۋا سوغۇپ كەتتى، شۇڭا بىز ئىسسىق كىيىملەرنى كىيدۇق"
       },
       {
-        "word": "چايخانا",
-        "pronunciation": "tʃɑjχɑnɑ",
-        "translation": "茶馆",
+        "word": "باش",
+        "pronunciation": "bɑʃ",
+        "translation": "头",
         "partOfSpeech": "名词",
-        "example": "چايخانىدا ئىسسىق چاي ئىچتۇق.",
-        "exampleTranslation": "在茶馆喝了热茶。"
+        "example": "بىز تاغ بېشىدىكى چايخانىدا دەم ئالدۇق، ئىسسىق چاي ئىچتۇق. ئاندىن بازارنى ئايلاندۇق، يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق.",
+        "exampleTranslation": "我们在山顶的茶馆休息，喝了热茶。然后逛了集市，买了当地特产。"
       },
       {
-        "word": "بازار",
-        "pronunciation": "bɑzɑr",
-        "translation": "集市",
-        "partOfSpeech": "名词",
-        "example": "بازاردا يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق.",
-        "exampleTranslation": "在集市买了当地特产。"
+        "word": "پاراڭلاش",
+        "pronunciation": "pɑrɑŋlɑʃ",
+        "translation": "聊天",
+        "partOfSpeech": "动词",
+        "example": "تاغ بېشىدا بىر چايخانىدا دەم ئالدۇق، ئۇ يەردە ئىسسىق چاي ئىچىپ، تاغ ھەققىدە پاراڭلاشتۇق"
       },
       {
-        "word": "مېھمانخانا",
-        "pronunciation": "mehmɑnχɑnɑ",
-        "translation": "旅馆",
-        "partOfSpeech": "名词",
-        "example": "مېھمانخانا ناھايىتى پاكىز ئىدى.",
-        "exampleTranslation": "旅馆非常干净。"
-      },
-      {
-        "word": "گۈزەل",
-        "pronunciation": "ɡyzæl",
-        "translation": "美丽的",
+        "word": "يېقىن",
+        "pronunciation": "jeqin",
+        "translation": "近",
         "partOfSpeech": "形容词",
-        "example": "تاغنىڭ گۈزەل مەنزىرىلىرىنى كۆردۇق.",
-        "exampleTranslation": "看到了山的美丽风景。"
+        "example": "كېيىن بىز يېقىن ئەتراپتىكى بازارنى ئايلاندۇق، ئۇ يەردە يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق"
       },
       {
-        "word": "سوغۇق",
-        "pronunciation": "soʁuq",
-        "translation": "冷的",
-        "partOfSpeech": "形容词",
-        "example": "ھاۋا سوغۇپ كەتتى.",
-        "exampleTranslation": "天气变冷了。"
+        "word": "ئەتراپ",
+        "pronunciation": "ætrɑp",
+        "translation": "周围",
+        "partOfSpeech": "名词",
+        "example": "كېيىن بىز يېقىن ئەتراپتىكى بازارنى ئايلاندۇق، ئۇ يەردە يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق"
       },
       {
-        "word": "ئىسسىق",
-        "pronunciation": "issiq",
-        "translation": "热的",
-        "partOfSpeech": "形容词",
-        "example": "ئىسسىق چاي ئىچتۇق.",
-        "exampleTranslation": "喝了热茶。"
+        "word": "ئايلانماق",
+        "pronunciation": "ɑjlɑnmɑq",
+        "translation": "旋转",
+        "partOfSpeech": "动词",
+        "example": "بىز تاغ بېشىدىكى چايخانىدا دەم ئالدۇق، ئىسسىق چاي ئىچتۇق. ئاندىن بازارنى ئايلاندۇق، يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق.",
+        "exampleTranslation": "我们在山顶的茶馆休息，喝了热茶。然后逛了集市，买了当地特产。"
       },
       {
-        "word": "پىلان تۈزمەك",
-        "pronunciation": "pilɑn tyzmæk",
-        "translation": "制定计划",
-        "partOfSpeech": "动词短语",
-        "example": "كېلەر كۈنى ئۈچۈن پىلان تۈزدۇق.",
-        "exampleTranslation": "为第二天制定了计划。"
+        "word": "مەھسۇلات",
+        "pronunciation": "mæhsulɑt",
+        "translation": "产品",
+        "partOfSpeech": "名词",
+        "example": "بىز تاغ بېشىدىكى چايخانىدا دەم ئالدۇق، ئىسسىق چاي ئىچتۇق. ئاندىن بازارنى ئايلاندۇق، يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق.",
+        "exampleTranslation": "我们在山顶的茶馆休息，喝了热茶。然后逛了集市，买了当地特产。"
       },
       {
-        "word": "ئۇنتۇماق",
-        "pronunciation": "untumɑq",
+        "word": "سېتىۋالماق",
+        "pronunciation": "setiwɑlmɑq",
+        "translation": "购买",
+        "partOfSpeech": "动词",
+        "example": "بىز تاغ بېشىدىكى چايخانىدا دەم ئالدۇق، ئىسسىق چاي ئىچتۇق. ئاندىن بازارنى ئايلاندۇق، يەرلىك مەھسۇلاتلارنى سېتىۋالدۇق.",
+        "exampleTranslation": "我们在山顶的茶馆休息，喝了热茶。然后逛了集市，买了当地特产。"
+      },
+      {
+        "word": "قايتماق",
+        "pronunciation": "qɑjtmɑq",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "كەچتە مېھمانخانىغا قايتىپ كەلدۇق، ھەم كېلەر كۈنى ئۈچۈن پىلان تۈزدۇق"
+      },
+      {
+        "word": "تەسىر",
+        "pronunciation": "tɛsir",
+        "translation": "影响",
+        "partOfSpeech": "名词",
+        "example": "بۇ سەپەر ماڭا ناھايىتى ياخشى تەسىر قالدۇردى، مەن تاغنىڭ گۈزەللىكىنى ھەرگىز ئۇنتۇمايمەن"
+      },
+      {
+        "word": "ئۇنتۇ",
+        "pronunciation": "untu",
         "translation": "忘记",
         "partOfSpeech": "动词",
-        "example": "مەن تاغنىڭ گۈزەللىكىنى ھەرگىز ئۇنتۇمايمەن.",
-        "exampleTranslation": "我永远不会忘记山的美丽。"
+        "example": "بۇ سەپەر ماڭا ناھايىتى ياخشى تەسىر قالدۇردى، مەن تاغنىڭ گۈزەللىكىنى ھەرگىز ئۇنتۇمايمەن"
+      },
+      {
+        "word": "باشلى",
+        "pronunciation": "bɑʃli",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "مەن كېلەر يىلى ئائىلەم بىلەن بىرلىكتە تاغقا بارماقچى. سەن بىزگە يول باشلىيالامسەن؟",
+        "exampleTranslation": "我明年想和家人一起去山里。你能给我们带路吗？"
       }
     ]
   },

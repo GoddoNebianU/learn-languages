@@ -59,100 +59,128 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئەتىگەن",
-        "pronunciation": "etigen",
-        "translation": "早上",
-        "partOfSpeech": "名词",
-        "example": "مەن ئەتىگەن ناشتا قىلىمەن.",
-        "exampleTranslation": "我早上吃早餐。"
+        "word": "يېمەك",
+        "pronunciation": "/jemæk/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "چۈشتە ئائىلەم بىلەن بىرلىكتە تاماق يەيمەن"
       },
       {
-        "word": "چۈشتە",
-        "pronunciation": "chüshte",
-        "translation": "中午",
-        "partOfSpeech": "名词",
-        "example": "چۈشتە تاماق يەيمەن.",
-        "exampleTranslation": "中午我吃饭。"
+        "word": "ئۇخلىماق",
+        "pronunciation": "/uχlimɑq/",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "كەچ سائەت ئوندا ئۇخلايمەن"
       },
       {
-        "word": "ئاخشام",
-        "pronunciation": "axsham",
-        "translation": "晚上",
+        "word": "چارشەنبە",
+        "pronunciation": "/tʃɑrʃænbæ/",
+        "translation": "星期三",
         "partOfSpeech": "名词",
-        "example": "ئاخشام كىنو كۆرىمەن.",
-        "exampleTranslation": "晚上我看电影。"
-      },
-      {
-        "word": "سەھەر",
-        "pronunciation": "seher",
-        "translation": "凌晨",
-        "partOfSpeech": "名词",
-        "example": "سەھەردە تۇرىمەن.",
-        "exampleTranslation": "我凌晨起床。"
-      },
-      {
-        "word": "كەچ",
-        "pronunciation": "kech",
-        "translation": "傍晚",
-        "partOfSpeech": "名词",
-        "example": "كەچتە ئىپتار قىلىمىز.",
-        "exampleTranslation": "傍晚我们开斋。"
-      },
-      {
-        "word": "بۈگۈن",
-        "pronunciation": "bügün",
-        "translation": "今天",
-        "partOfSpeech": "名词",
-        "example": "بۈگۈن دۈشەنبە.",
-        "exampleTranslation": "今天星期一。"
+        "example": "بۈگۈن چارشەنبە. سەن چارشەنبە كۈنى نېمە قىلىسەن؟",
+        "exampleTranslation": "今天星期三。你星期三做什么？"
       },
       {
         "word": "ئەتە",
-        "pronunciation": "ete",
+        "pronunciation": "/ætæ/",
         "translation": "明天",
         "partOfSpeech": "名词",
-        "example": "ئەتە بازارغا بارىمەن.",
-        "exampleTranslation": "明天我去巴扎。"
+        "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
+        "exampleTranslation": "星期三我去上英语课。明天星期四，你什么时候去巴扎？"
+      },
+      {
+        "word": "پەيشەنبە",
+        "pronunciation": "/pæjʃænbæ/",
+        "translation": "星期四",
+        "partOfSpeech": "名词",
+        "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
+        "exampleTranslation": "星期三我去上英语课。明天星期四，你什么时候去巴扎？"
+      },
+      {
+        "word": "كۆرۈشمەك",
+        "pronunciation": "/køryʃmæk/",
+        "translation": "见面",
+        "partOfSpeech": "动词",
+        "example": "بۈگۈن چارشەنبە، مەن ئەتە پەيشەنبە كۈنى دوستۇم بىلەن كۆرۈشىمەن"
       },
       {
         "word": "تۈنۈگۈن",
-        "pronunciation": "tünügün",
+        "pronunciation": "/tynygyn/",
         "translation": "昨天",
         "partOfSpeech": "名词",
-        "example": "تۈنۈگۈن ئۆيدە ئىدىم.",
-        "exampleTranslation": "昨天我在家。"
+        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم"
+      },
+      {
+        "word": "سەيشەنبە",
+        "pronunciation": "/sæjʃænbæ/",
+        "translation": "星期二",
+        "partOfSpeech": "名词",
+        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم"
       },
       {
         "word": "ھەپتە",
-        "pronunciation": "hepte",
+        "pronunciation": "/hæptæ/",
         "translation": "星期",
         "partOfSpeech": "名词",
-        "example": "بىر ھەپتە يەتتە كۈن.",
-        "exampleTranslation": "一星期七天。"
+        "example": "ھەر ھەپتە پەيشەنبە كۈنى بازارغا بارىمەن"
       },
       {
-        "word": "ئاي",
-        "pronunciation": "ay",
-        "translation": "月",
+        "word": "رامىزان",
+        "pronunciation": "/rɑmizɑn/",
+        "translation": "斋月",
         "partOfSpeech": "名词",
-        "example": "بۇ ئاي رامىزان.",
-        "exampleTranslation": "这个月是斋月。"
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
       },
       {
-        "word": "قاچان",
-        "pronunciation": "qachan",
-        "translation": "什么时候",
-        "partOfSpeech": "疑问词",
-        "example": "سەن قاچان كېلىسەن؟",
-        "exampleTranslation": "你什么时候来？"
-      },
-      {
-        "word": "سائەت",
-        "pronunciation": "saet",
-        "translation": "小时；钟点",
+        "word": "روزا",
+        "pronunciation": "/rozɑ/",
+        "translation": "斋戒",
         "partOfSpeech": "名词",
-        "example": "سائەت ئوندا ئۇخلايمەن.",
-        "exampleTranslation": "我十点睡觉。"
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
+      },
+      {
+        "word": "تۇت",
+        "pronunciation": "/tut/",
+        "translation": "抓",
+        "partOfSpeech": "动词",
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
+      },
+      {
+        "word": "سەھەر",
+        "pronunciation": "sæhær",
+        "translation": "黎明",
+        "partOfSpeech": "名词",
+        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز"
+      },
+      {
+        "word": "سەھەرلىك",
+        "pronunciation": "sæhærlik",
+        "translation": "早餐",
+        "partOfSpeech": "名词",
+        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز"
+      },
+      {
+        "word": "ئىپتار",
+        "pronunciation": "ʔiptɑr",
+        "translation": "开斋饭",
+        "partOfSpeech": "名词",
+        "example": "كەچتە ئىپتار قىلىمىز"
+      },
+      {
+        "word": "تىل",
+        "pronunciation": "til",
+        "translation": "语言",
+        "partOfSpeech": "名词",
+        "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
+        "exampleTranslation": "星期三我去上英语课。明天星期四，你什么时候去巴扎？"
+      },
+      {
+        "word": "ماقۇل",
+        "pronunciation": "mɑqul",
+        "translation": "好的",
+        "partOfSpeech": "形容词",
+        "example": "ماقۇل، ئەتە چۈشتە كۆرۈشەيلى!",
+        "exampleTranslation": "好的，明天中午见！"
       }
     ]
   },

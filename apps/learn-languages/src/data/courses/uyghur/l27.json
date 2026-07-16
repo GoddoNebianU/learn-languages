@@ -71,100 +71,169 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يامغۇر",
-        "pronunciation": "yamghur",
-        "translation": "雨",
-        "partOfSpeech": "名词",
-        "example": "يامغۇر ياغدى.",
-        "exampleTranslation": "下雨了。"
-      },
-      {
-        "word": "قار",
-        "pronunciation": "qar",
-        "translation": "雪",
-        "partOfSpeech": "名词",
-        "example": "قار ياغدى.",
-        "exampleTranslation": "下雪了。"
-      },
-      {
-        "word": "ئىسسىق",
-        "pronunciation": "issiq",
-        "translation": "热",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ھاۋا ئىسسىق.",
-        "exampleTranslation": "今天天气热。"
-      },
-      {
-        "word": "سوغۇق",
-        "pronunciation": "soghuq",
-        "translation": "冷",
-        "partOfSpeech": "形容词",
-        "example": "قىشتا ھاۋا سوغۇق.",
-        "exampleTranslation": "冬天天气冷。"
+        "word": "ئىدى",
+        "pronunciation": "/idi/",
+        "translation": "是（过去时）",
+        "partOfSpeech": "助词",
+        "example": "ئەتىگەندە ئاسماندا بىر تال بۇلۇت يوق ئىدى"
       },
       {
         "word": "شامال",
-        "pronunciation": "shamal",
+        "pronunciation": "/ʃɑmɑl/",
         "translation": "风",
         "partOfSpeech": "名词",
-        "example": "شامال چىقتى.",
-        "exampleTranslation": "起风了。"
+        "example": "ئاڭلىدىم. بۈگۈن ھاۋا ئوچۇق، ئەمما كەچتە شامال چىقىشى مۇمكىن.",
+        "exampleTranslation": "听了。今天天气晴朗，但是晚上可能起风。"
       },
       {
-        "word": "بۇلۇت",
-        "pronunciation": "bulut",
-        "translation": "云",
+        "word": "كۆپەي",
+        "pronunciation": "/køpæj/",
+        "translation": "增加",
+        "partOfSpeech": "动词",
+        "example": "لېكىن ھازىر شامال چىقىپ، بۇلۇتلار كۆپەيدى"
+      },
+      {
+        "word": "ئەگەر",
+        "pronunciation": "/æɡær/",
+        "translation": "如果",
+        "partOfSpeech": "连词",
+        "example": "ئەگەر شامال چىقسا، بىز باغچىغا بارالامدۇق؟",
+        "exampleTranslation": "如果起风，我们还能去公园吗？"
+      },
+      {
+        "word": "يامغۇر",
+        "pronunciation": "/jɑmʁur/",
+        "translation": "雨",
         "partOfSpeech": "名词",
-        "example": "ئاسماندا بۇلۇت بار.",
-        "exampleTranslation": "天空中有云。"
+        "example": "ئەگەر شامال بەك كۈچلۈك بولسا، بارالمايمىز. ئەگەر يامغۇر ياغسىمۇ بارمايمىز.",
+        "exampleTranslation": "如果风太大，我们就去不了。如果下雨我们也不去。"
       },
       {
-        "word": "ئوچۇق",
-        "pronunciation": "ochuq",
-        "translation": "晴朗",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ھاۋا ئوچۇق.",
-        "exampleTranslation": "今天天气晴朗。"
+        "word": "قار",
+        "pronunciation": "/qɑr/",
+        "translation": "雪",
+        "partOfSpeech": "名词",
+        "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
+        "exampleTranslation": "如果下雪呢？今年好像雪很多。"
       },
       {
-        "word": "قارا",
-        "pronunciation": "qara",
-        "translation": "黑",
+        "word": "قېلىن",
+        "pronunciation": "/qelin/",
+        "translation": "厚的",
         "partOfSpeech": "形容词",
-        "example": "قارا بۇلۇت كەلدى.",
-        "exampleTranslation": "乌云来了。"
+        "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
+        "exampleTranslation": "但是如果天气冷，我就穿厚大衣。"
       },
       {
-        "word": "يورۇق",
-        "pronunciation": "yoruq",
-        "translation": "明亮",
-        "partOfSpeech": "形容词",
-        "example": "ئۆي ئىچى يورۇق.",
-        "exampleTranslation": "室内明亮。"
+        "word": "باغچا",
+        "pronunciation": "/bɑʁtʃɑ/",
+        "translation": "花园",
+        "partOfSpeech": "名词",
+        "example": "ئەگەر شامال چىقسا، بىز باغچىغا بارالامدۇق؟",
+        "exampleTranslation": "如果起风，我们还能去公园吗？"
       },
       {
-        "word": "نەم",
-        "pronunciation": "nem",
-        "translation": "潮湿",
+        "word": "كۈچ",
+        "pronunciation": "/kytʃ/",
+        "translation": "力量",
         "partOfSpeech": "形容词",
-        "example": "يامغۇردىن كېيىن ھاۋا نەم.",
-        "exampleTranslation": "雨后空气潮湿。"
+        "example": "ئەگەر شامال بەك كۈچلۈك بولسا، بارالمايمىز. ئەگەر يامغۇر ياغسىمۇ بارمايمىز.",
+        "exampleTranslation": "如果风太大，我们就去不了。如果下雨我们也不去。"
+      },
+      {
+        "word": "كەلگۈ",
+        "pronunciation": "/kælɡy/",
+        "translation": "未来",
+        "partOfSpeech": "名词",
+        "example": "كەلگۈسى پىلانلار ھاۋارايىغا باغلىق"
       },
       {
         "word": "ھاۋارايى",
-        "pronunciation": "hawarayi",
+        "pronunciation": "/hɑwɑrɑji/",
         "translation": "天气",
         "partOfSpeech": "名词",
-        "example": "ھاۋارايى دوكلاتىنى ئاڭلىدىڭمۇ؟",
-        "exampleTranslation": "你听天气预报了吗？"
+        "example": "ئەتىگەنلىك ھاۋارايى دوكلاتىنى ئاڭلىدىڭمۇ؟",
+        "exampleTranslation": "你听早间天气预报了吗？"
       },
       {
-        "word": "باغلىق",
-        "pronunciation": "baghliq",
-        "translation": "取决于",
+        "word": "دوكلات",
+        "pronunciation": "/doklɑt/",
+        "translation": "报告",
+        "partOfSpeech": "名词",
+        "example": "ئەتىگەنلىك ھاۋارايى دوكلاتىنى ئاڭلىدىڭمۇ؟",
+        "exampleTranslation": "你听早间天气预报了吗？"
+      },
+      {
+        "word": "مۇمكىن",
+        "pronunciation": "mumkin",
+        "translation": "可能",
         "partOfSpeech": "形容词",
-        "example": "پىلان ھاۋارايىغا باغلىق.",
-        "exampleTranslation": "计划取决于天气。"
+        "example": "ئاڭلىدىم. بۈگۈن ھاۋا ئوچۇق، ئەمما كەچتە شامال چىقىشى مۇمكىن.",
+        "exampleTranslation": "听了。今天天气晴朗，但是晚上可能起风。"
+      },
+      {
+        "word": "يىل",
+        "pronunciation": "jil",
+        "translation": "年",
+        "partOfSpeech": "名词",
+        "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
+        "exampleTranslation": "如果下雪呢？今年好像雪很多。"
+      },
+      {
+        "word": "ياغماق",
+        "pronunciation": "jɑʁmɑq",
+        "translation": "下雨",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
+        "exampleTranslation": "如果下雪呢？今年好像雪很多。"
+      },
+      {
+        "word": "ئوخشىماق",
+        "pronunciation": "oχʃimɑq",
+        "translation": "相似",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
+        "exampleTranslation": "如果下雪呢？今年好像雪很多。"
+      },
+      {
+        "word": "ئوينىماق",
+        "pronunciation": "ojnimɑq",
+        "translation": "玩",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر قار ياغسا، بىز قار توپ ئوينايمىز. بالىلار بەك خۇشال بولىدۇ.",
+        "exampleTranslation": "如果下雪，我们就玩雪球。孩子们会非常高兴。"
+      },
+      {
+        "word": "بىراق",
+        "pronunciation": "birɑq",
+        "translation": "但是",
+        "partOfSpeech": "连词",
+        "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
+        "exampleTranslation": "但是如果天气冷，我就穿厚大衣。"
+      },
+      {
+        "word": "پەلتو",
+        "pronunciation": "pɛlto",
+        "translation": "大衣",
+        "partOfSpeech": "名词",
+        "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
+        "exampleTranslation": "但是如果天气冷，我就穿厚大衣。"
+      },
+      {
+        "word": "قولقاپ",
+        "pronunciation": "qolqɑp",
+        "translation": "手套",
+        "partOfSpeech": "名词",
+        "example": "مەن يەنە قولقاپ ۋە شەپكە كىيىمەن. سوغۇقتا ئىسسىق چاي ئىچىش ياخشى.",
+        "exampleTranslation": "我还要戴手套和帽子。冷的时候喝热茶好。"
+      },
+      {
+        "word": "شەپكە",
+        "pronunciation": "ʃɛpkɛ",
+        "translation": "帽子",
+        "partOfSpeech": "名词",
+        "example": "مەن يەنە قولقاپ ۋە شەپكە كىيىمەن. سوغۇقتا ئىسسىق چاي ئىچىش ياخشى.",
+        "exampleTranslation": "我还要戴手套和帽子。冷的时候喝热茶好。"
       }
     ]
   },

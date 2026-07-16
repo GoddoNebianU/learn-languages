@@ -71,100 +71,111 @@
   "vocabulary": {
     "items": [
       {
-        "word": "چوڭ",
-        "pronunciation": "/tʃoŋ/",
-        "translation": "大",
-        "partOfSpeech": "形容词",
-        "example": "بۇ چوڭ قارپۇز.",
-        "exampleTranslation": "这是一个大西瓜。"
-      },
-      {
-        "word": "كىچىك",
-        "pronunciation": "/kitʃik/",
-        "translation": "小",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ كىچىك ئالما.",
-        "exampleTranslation": "那是一个小苹果。"
-      },
-      {
-        "word": "ئۇزۇن",
-        "pronunciation": "/uzun/",
-        "translation": "长",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ئۇزۇن تال.",
-        "exampleTranslation": "这是一根长树枝。"
-      },
-      {
-        "word": "قىسقا",
-        "pronunciation": "/qisqa/",
-        "translation": "短",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ قىسقا تال.",
-        "exampleTranslation": "那是一根短树枝。"
+        "word": "قارپۇز",
+        "pronunciation": "qɑrˈpuz",
+        "translation": "西瓜",
+        "partOfSpeech": "名词",
+        "example": "بازاردا نۇرغۇن مېۋىلەر بار ئىدى. بىر چوڭ قارپۇز كۆردۈم.",
+        "exampleTranslation": "巴扎里有很多水果。我看到一个大西瓜。"
       },
       {
         "word": "ئېغىر",
-        "pronunciation": "/eʁir/",
+        "pronunciation": "eˈʁir",
         "translation": "重",
         "partOfSpeech": "形容词",
-        "example": "بۇ ئېغىر قارپۇز.",
-        "exampleTranslation": "这是一个重西瓜。"
+        "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
+        "exampleTranslation": "它非常大而且重。但是价格便宜。"
+      },
+      {
+        "word": "يەنە",
+        "pronunciation": "jæˈnæ",
+        "translation": "又",
+        "partOfSpeech": "副词",
+        "example": "يەنە بىر كىچىك ئالما كۆردۈم"
+      },
+      {
+        "word": "تاتلىق",
+        "pronunciation": "tɑtˈliq",
+        "translation": "甜",
+        "partOfSpeech": "形容词",
+        "example": "ھەئە، بىر كىچىك قىزىل ئالما كۆردۈم. ئۇ تاتلىق ئىدى.",
+        "exampleTranslation": "是的，我看到一个小红苹果。它很甜。"
+      },
+      {
+        "word": "ئۇزۇن",
+        "pronunciation": "uˈzun",
+        "translation": "长",
+        "partOfSpeech": "形容词",
+        "example": "بىر ئۇزۇن تال بار ئىدى"
+      },
+      {
+        "word": "تال",
+        "pronunciation": "tɑl",
+        "translation": "柳树",
+        "partOfSpeech": "名词",
+        "example": "بىر ئۇزۇن تال بار ئىدى"
       },
       {
         "word": "يېنىك",
-        "pronunciation": "/jenik/",
+        "pronunciation": "jeˈnik",
         "translation": "轻",
         "partOfSpeech": "形容词",
-        "example": "ئۇ يېنىك ئالما.",
-        "exampleTranslation": "那是一个轻苹果。"
+        "example": "ياق، ئۇ ئېغىر ئەمەس، يېنىك ئىدى.",
+        "exampleTranslation": "不，它不重，很轻。"
       },
       {
-        "word": "يۇقىرى",
-        "pronunciation": "/juqiri/",
-        "translation": "高",
+        "word": "قىسقا",
+        "pronunciation": "qɯsˈqɑ",
+        "translation": "短",
         "partOfSpeech": "形容词",
-        "example": "بۇ يۇقىرى بىنا.",
-        "exampleTranslation": "这是一座高楼。"
+        "example": "يەنە بىر قىسقا تال بار ئىدى"
       },
       {
-        "word": "تۆۋەن",
-        "pronunciation": "/tøwen/",
-        "translation": "低",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ تۆۋەن ئۆي.",
-        "exampleTranslation": "那是一个低房子。"
-      },
-      {
-        "word": "كەڭ",
-        "pronunciation": "/keŋ/",
-        "translation": "宽",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كەڭ يول.",
-        "exampleTranslation": "这是一条宽路。"
-      },
-      {
-        "word": "تار",
-        "pronunciation": "/tar/",
-        "translation": "窄",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ تار يول.",
-        "exampleTranslation": "那是一条窄路。"
-      },
-      {
-        "word": "ئەمەس",
-        "pronunciation": "/ɛmɛs/",
-        "translation": "不是",
-        "partOfSpeech": "否定词",
-        "example": "بۇ چوڭ ئەمەس.",
-        "exampleTranslation": "这不是大的。"
-      },
-      {
-        "word": "بازار",
-        "pronunciation": "/bazar/",
-        "translation": "巴扎，市场",
+        "word": "باھا",
+        "pronunciation": "bɑˈhɑ",
+        "translation": "价格",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن بازارغا باردىم.",
-        "exampleTranslation": "今天我去了巴扎。"
+        "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
+        "exampleTranslation": "它非常大而且重。但是价格便宜。"
+      },
+      {
+        "word": "ئەرزان",
+        "pronunciation": "ærˈzɑn",
+        "translation": "便宜",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
+        "exampleTranslation": "它非常大而且重。但是价格便宜。"
+      },
+      {
+        "word": "يې",
+        "pronunciation": "je",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "مەن چوڭ قارپۇزنى سېتىۋالدىم. ئۆيگە قايتىپ يېدۇق.",
+        "exampleTranslation": "我买了一个大西瓜。回家吃了。"
+      },
+      {
+        "word": "تەم",
+        "pronunciation": "tæm",
+        "translation": "味道",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ناھايىتى تەملىك ئىدى"
+      },
+      {
+        "word": "مېۋە",
+        "pronunciation": "mevæ",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "بازاردا نۇرغۇن مېۋىلەر بار ئىدى. بىر چوڭ قارپۇز كۆردۈم.",
+        "exampleTranslation": "巴扎里有很多水果。我看到一个大西瓜。"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "qɑjsi",
+        "translation": "哪个",
+        "partOfSpeech": "代词",
+        "example": "سەن قايسى مېۋىنى سېتىۋالدىڭ؟",
+        "exampleTranslation": "你买了哪个水果？"
       }
     ]
   },

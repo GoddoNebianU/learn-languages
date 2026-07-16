@@ -71,100 +71,41 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئەسسالامۇئەلەيكۇم",
-        "pronunciation": "æsːɑlɑmu ælæjkum",
-        "translation": "你好（穆斯林问候语）",
-        "partOfSpeech": "感叹词",
-        "example": "ئەسسالامۇئەلەيكۇم، ئايشە!",
-        "exampleTranslation": "你好，阿依夏！"
+        "word": "قىز",
+        "pronunciation": "/qɯz/",
+        "translation": "女孩",
+        "partOfSpeech": "名词",
+        "example": "ئايشە ياخشى قىز"
       },
       {
-        "word": "ياخشىمۇسىز",
-        "pronunciation": "jɑxʃimusiz",
-        "translation": "您好吗？",
-        "partOfSpeech": "短语",
-        "example": "ياخشىمۇسىز، ئەلى؟",
-        "exampleTranslation": "您好吗，阿里？"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "jɑxʃi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "مەن ياخشى.",
-        "exampleTranslation": "我好。"
-      },
-      {
-        "word": "رەھمەت",
-        "pronunciation": "ræhmæt",
-        "translation": "谢谢",
-        "partOfSpeech": "感叹词",
-        "example": "رەھمەت، ئايشە!",
-        "exampleTranslation": "谢谢，阿依夏！"
-      },
-      {
-        "word": "خوش",
-        "pronunciation": "xoʃ",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، ئەلى!",
-        "exampleTranslation": "再见，阿里！"
-      },
-      {
-        "word": "كۆرۈشكەندە",
-        "pronunciation": "køryʃkændæ",
-        "translation": "再会",
-        "partOfSpeech": "感叹词",
-        "example": "كۆرۈشكەندە، ئايشە!",
-        "exampleTranslation": "再会，阿依夏！"
-      },
-      {
-        "word": "ھەئە",
-        "pronunciation": "hæʔæ",
-        "translation": "是",
+        "word": "ئاندىن",
+        "pronunciation": "/ɑndin/",
+        "translation": "然后",
         "partOfSpeech": "副词",
-        "example": "ھەئە، مەن ئوقۇغۇچى.",
-        "exampleTranslation": "是的，我是学生。"
-      },
-      {
-        "word": "ياق",
-        "pronunciation": "jɑq",
-        "translation": "不",
-        "partOfSpeech": "副词",
-        "example": "ياق، مەن ئوقۇتقۇچى ئەمەس.",
-        "exampleTranslation": "不，我不是老师。"
-      },
-      {
-        "word": "مەن",
-        "pronunciation": "mæn",
-        "translation": "我",
-        "partOfSpeech": "代词",
-        "example": "مەن ئەلى.",
-        "exampleTranslation": "我是阿里。"
+        "example": "ئاندىن ئايشە ياخشىمۇسىز دېدى، مەن سەن ياخشىمۇ"
       },
       {
         "word": "سەن",
-        "pronunciation": "sæn",
+        "pronunciation": "/sæn/",
         "translation": "你",
         "partOfSpeech": "代词",
-        "example": "سەن ئوقۇغۇچىمۇ؟",
-        "exampleTranslation": "你是学生吗？"
+        "example": "ياخشى، رەھمەت. سەن ياخشىمۇ؟",
+        "exampleTranslation": "好，谢谢。你好吗？"
       },
       {
-        "word": "ئوقۇغۇچى",
-        "pronunciation": "oquʁutʃi",
-        "translation": "学生",
-        "partOfSpeech": "名词",
-        "example": "مەن ئوقۇغۇچى.",
-        "exampleTranslation": "我是学生。"
+        "word": "ياق",
+        "pronunciation": "/jɑq/",
+        "translation": "不",
+        "partOfSpeech": "感叹词",
+        "example": "ياق، مەن ياخشى ئوقۇتقۇچى ئەمەس.",
+        "exampleTranslation": "不，我不是好老师。"
       },
       {
-        "word": "ئوقۇتقۇچى",
-        "pronunciation": "oqutqutʃi",
-        "translation": "老师",
+        "word": "ئاخىر",
+        "pronunciation": "/ɑχir/",
+        "translation": "最后",
         "partOfSpeech": "名词",
-        "example": "ئۇ ئوقۇتقۇچى.",
-        "exampleTranslation": "他是老师。"
+        "example": "ئاخىرىدا بىز خوش دېدۇق"
       }
     ]
   },

@@ -59,100 +59,124 @@
   "vocabulary": {
     "items": [
       {
+        "word": "قوشۇل",
+        "pronunciation": "qoʃul",
+        "translation": "加入",
+        "partOfSpeech": "动词",
+        "example": "ياق، مەن دېڭىزنى بەك ياخشى كۆرىمەن. سەن ماڭا قوشۇل، پلاژغا بارايلى!",
+        "exampleTranslation": "不，我非常喜欢大海。你加入我吧，去沙滩吧！"
+      },
+      {
+        "word": "پىيادە",
+        "pronunciation": "pijɑdɛ",
+        "translation": "步兵",
+        "partOfSpeech": "副词",
+        "example": "ئەگەر ھاۋا ياخشى بولسا، بىز پىيادە مېڭىپ تاغقا چىقىمىز"
+      },
+      {
+        "word": "ماڭ",
+        "pronunciation": "mɑŋ",
+        "translation": "走",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر ھاۋا ياخشى بولسا، بىز پىيادە مېڭىپ تاغقا چىقىمىز"
+      },
+      {
         "word": "مېھمانخانا",
         "pronunciation": "mehmɑnχɑnɑ",
-        "translation": "旅馆",
+        "translation": "宾馆",
         "partOfSpeech": "名词",
-        "example": "بىز مېھمانخانىدا قالىمىز.",
-        "exampleTranslation": "我们住在旅馆。"
+        "example": "ئەگەر يامغۇر ياغسا، مېھمانخانىدا دەم ئېلىمىز"
+      },
+      {
+        "word": "ئەل",
+        "pronunciation": "ɛl",
+        "translation": "人民",
+        "partOfSpeech": "名词",
+        "example": "ئەگەر يامغۇر ياغسا، مېھمانخانىدا دەم ئېلىمىز"
+      },
+      {
+        "word": "بوي",
+        "pronunciation": "boj",
+        "translation": "身体",
+        "partOfSpeech": "名词",
+        "example": "مەن دېڭىز بويىدىكى پلاژغا بارماقچى. ئەگەر ھاۋا ئوچۇق بولسا، سۇ ئۈزىمەن.",
+        "exampleTranslation": "我打算去海边的沙滩。如果天气晴朗，我就游泳。"
+      },
+      {
+        "word": "خالىماق",
+        "pronunciation": "χɑlimɑq",
+        "translation": "想要",
+        "partOfSpeech": "动词",
+        "example": "ئەلى بولسا تاغ گۈللىرىنى كۆرۈشنى خالايدۇ"
+      },
+      {
+        "word": "قالماق",
+        "pronunciation": "qɑlmɑq",
+        "translation": "留下",
+        "partOfSpeech": "动词",
+        "example": "بىز ئۈچ كۈن قالىمىز"
+      },
+      {
+        "word": "كەلگۈسى",
+        "pronunciation": "kɛlɡysi",
+        "translation": "未来",
+        "partOfSpeech": "名词",
+        "example": "بەك ياخشى پىلان! كەلگۈسى ئايدا يولغا چىقايلى!",
+        "exampleTranslation": "好计划！下个月出发吧！"
+      },
+      {
+        "word": "سەپەر",
+        "pronunciation": "sɛpɛr",
+        "translation": "旅行",
+        "partOfSpeech": "名词",
+        "example": "ئەگەر سەن ماڭا قوشۇلساڭ، مەن تاغ سەپىرىگە بارىمەن. ئەگەر مەن ساڭا قوشۇلسام، سەن پلاژغا بارىسەن. قانداق قىلايلى؟",
+        "exampleTranslation": "如果你加入我，我就去山里旅行。如果我加入你，你就去沙滩。我们怎么办？"
+      },
+      {
+        "word": "خۇشاللىق",
+        "pronunciation": "χuʃɑlliq",
+        "translation": "快乐",
+        "partOfSpeech": "名词",
+        "example": "بۇ سەپەر بىزگە خۇشاللىق ئېلىپ كېلىدۇ"
+      },
+      {
+        "word": "ئالماق",
+        "pronunciation": "ɑlmɑq",
+        "translation": "拿",
+        "partOfSpeech": "动词",
+        "example": "بۇ سەپەر بىزگە خۇشاللىق ئېلىپ كېلىدۇ"
+      },
+      {
+        "word": "دېڭىز",
+        "pronunciation": "deŋiz",
+        "translation": "海",
+        "partOfSpeech": "名词",
+        "example": "مەن دېڭىز بويىدىكى پلاژغا بارماقچى. ئەگەر ھاۋا ئوچۇق بولسا، سۇ ئۈزىمەن.",
+        "exampleTranslation": "我打算去海边的沙滩。如果天气晴朗，我就游泳。"
       },
       {
         "word": "پلاژ",
         "pronunciation": "plɑʒ",
-        "translation": "沙滩",
+        "translation": "海滩",
         "partOfSpeech": "名词",
-        "example": "پلاژدا كىشىلەر سۇ ئۈزىدۇ.",
-        "exampleTranslation": "人们在沙滩游泳。"
+        "example": "مەن دېڭىز بويىدىكى پلاژغا بارماقچى. ئەگەر ھاۋا ئوچۇق بولسا، سۇ ئۈزىمەن.",
+        "exampleTranslation": "我打算去海边的沙滩。如果天气晴朗，我就游泳。"
       },
       {
-        "word": "تاغ",
-        "pronunciation": "tɑʁ",
-        "translation": "山",
-        "partOfSpeech": "名词",
-        "example": "تاغقا چىقىش قىيىن، لېكىن قىزىقارلىق.",
-        "exampleTranslation": "登山很难，但有趣。"
+        "word": "ئۈز",
+        "pronunciation": "yz",
+        "translation": "游泳",
+        "partOfSpeech": "动词",
+        "example": "مەن دېڭىز بويىدىكى پلاژغا بارماقچى. ئەگەر ھاۋا ئوچۇق بولسا، سۇ ئۈزىمەن.",
+        "exampleTranslation": "我打算去海边的沙滩。如果天气晴朗，我就游泳。"
       },
       {
-        "word": "دەريا",
-        "pronunciation": "dærjɑ",
-        "translation": "河",
-        "partOfSpeech": "名词",
-        "example": "دەريا بويىدا سەيلە قىلايلى.",
-        "exampleTranslation": "我们在河边散步吧。"
-      },
-      {
-        "word": "سەپەر",
-        "pronunciation": "sæpær",
-        "translation": "旅行",
-        "partOfSpeech": "名词",
-        "example": "بۇ سەپەر ئۇنتۇلغۇسىز بولدى.",
-        "exampleTranslation": "这次旅行令人难忘。"
-      },
-      {
-        "word": "پىلان",
-        "pronunciation": "pilɑn",
-        "translation": "计划",
-        "partOfSpeech": "名词",
-        "example": "پىلان تۈزۈش مۇھىم.",
-        "exampleTranslation": "制定计划很重要。"
-      },
-      {
-        "word": "كۈن",
-        "pronunciation": "kyn",
-        "translation": "天，日",
-        "partOfSpeech": "名词",
-        "example": "بىر كۈن ئىچىدە قايتىپ كېلىمىز.",
-        "exampleTranslation": "我们一天之内回来。"
-      },
-      {
-        "word": "ئاي",
-        "pronunciation": "ɑj",
-        "translation": "月",
-        "partOfSpeech": "名词",
-        "example": "كەلگۈسى ئايدا تويىمىز بار.",
-        "exampleTranslation": "下个月我们有婚礼。"
-      },
-      {
-        "word": "يىل",
-        "pronunciation": "jil",
-        "translation": "年",
-        "partOfSpeech": "名词",
-        "example": "بۇ يىل ئوقۇش پۈتتۈردىم.",
-        "exampleTranslation": "今年我毕业了。"
-      },
-      {
-        "word": "شەھەر",
-        "pronunciation": "ʃæhær",
-        "translation": "城市",
-        "partOfSpeech": "名词",
-        "example": "شەھەردە مېھمانخانىلار كۆپ.",
-        "exampleTranslation": "城市里旅馆很多。"
-      },
-      {
-        "word": "دەم ئېلىش",
-        "pronunciation": "dæm eliʃ",
-        "translation": "度假",
-        "partOfSpeech": "名词短语",
-        "example": "دەم ئېلىش پىلانىڭىز قانداق؟",
-        "exampleTranslation": "你的度假计划怎么样？"
-      },
-      {
-        "word": "بارماقچى",
-        "pronunciation": "bɑrmɑqtʃi",
-        "translation": "打算去",
-        "partOfSpeech": "动词将来时",
-        "example": "مەن بازارغا بارماقچى.",
-        "exampleTranslation": "我打算去市场。"
+        "word": "ساپ",
+        "pronunciation": "sɑp",
+        "translation": "纯净的",
+        "partOfSpeech": "形容词",
+        "example": "بىز بىرلىكتە تاغقا بارايلى! ئۇ يەردە ھاۋا ساپ، مەنزىرە گۈزەل.",
+        "exampleTranslation": "我们一起去山里吧！那里空气清新，风景优美。"
       }
     ]
   },

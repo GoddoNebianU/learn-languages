@@ -59,84 +59,77 @@
   "vocabulary": {
     "items": [
       {
-        "word": "سەۋەب",
-        "pronunciation": "säwäb",
-        "translation": "原因",
-        "partOfSpeech": "名词",
-        "example": "بۇنىڭ سەۋەبى نېمە؟",
-        "exampleTranslation": "这是什么原因？"
-      },
-      {
-        "word": "نەتىجە",
-        "pronunciation": "nätijä",
-        "translation": "结果",
-        "partOfSpeech": "名词",
-        "example": "نەتىجىدە، ئۇ مۇۋەپپەقىيەت قازاندى.",
-        "exampleTranslation": "结果，他取得了成功。"
-      },
-      {
-        "word": "چۈنكى",
-        "pronunciation": "chünki",
-        "translation": "因为",
-        "partOfSpeech": "连词",
-        "example": "مەن كەلمىدىم، چۈنكى يامغۇر ياغدى.",
-        "exampleTranslation": "我没来，因为下雨了。"
-      },
-      {
-        "word": "شۇڭا",
-        "pronunciation": "shunga",
-        "translation": "所以",
-        "partOfSpeech": "连词",
-        "example": "ئۇ ئاغرىدى، شۇڭا دوختۇرغا باردى.",
-        "exampleTranslation": "他病了，所以去看医生了。"
-      },
-      {
-        "word": "چونکا",
-        "pronunciation": "chonka",
-        "translation": "因为（口语）",
-        "partOfSpeech": "连词",
-        "example": "ئۇ كەلمىدى، چونکا ئۇنىڭ ئىشى بار ئىدى.",
-        "exampleTranslation": "他没来，因为他有事。"
-      },
-      {
-        "word": "ئەمما",
-        "pronunciation": "ämma",
-        "translation": "但是",
-        "partOfSpeech": "连词",
-        "example": "ئۇ كەلدى، ئەمما كېچىكىپ كەلدى.",
-        "exampleTranslation": "他来了，但是迟到了。"
-      },
-      {
-        "word": "بىراق",
-        "pronunciation": "biraq",
-        "translation": "不过",
-        "partOfSpeech": "连词",
-        "example": "مەن بارىمەن، بىراق ۋاقتىدا بارالمايمەن.",
-        "exampleTranslation": "我去，不过不能按时到。"
-      },
-      {
-        "word": "لېکىن",
-        "pronunciation": "lékin",
-        "translation": "可是",
-        "partOfSpeech": "连词",
-        "example": "ئۇ تىرىشتى، لېکىن مۇۋەپپەقىيەت قازىنالمىدى.",
-        "exampleTranslation": "他努力了，可是没有成功。"
+        "word": "بۇز",
+        "pronunciation": "buz",
+        "translation": "冰",
+        "partOfSpeech": "动词",
+        "example": "لېكىن يولدا ماشىنا بۇزۇلۇپ قالدى"
       },
       {
         "word": "پەقەت",
-        "pronunciation": "päqät",
-        "translation": "只有",
+        "pronunciation": "pæqæt",
+        "translation": "仅仅",
         "partOfSpeech": "副词",
-        "example": "پەقەت ئۇلار كەلدى.",
-        "exampleTranslation": "只有他们来了。"
+        "example": "پەقەت پىيادە مېڭىشقا مەجبۇر بولدۇم"
       },
       {
-        "word": "يەنى",
-        "pronunciation": "yäni",
-        "translation": "也就是说",
-        "partOfSpeech": "连词",
-        "example": "ئۇ ئوقۇغۇچى، يەنى ئۇنىڭ ۋاقتى ئاز.",
-        "exampleTranslation": "他是学生，也就是说他的时间少。"
+        "word": "نەتىجە",
+        "pronunciation": "nætid͡ʒæ",
+        "translation": "结果",
+        "partOfSpeech": "名词",
+        "example": "نەتىجىدە، ئىشخانىغا كېچىكىپ باردىم"
+      },
+      {
+        "word": "سەۋەب",
+        "pronunciation": "sæwæb",
+        "translation": "原因",
+        "partOfSpeech": "名词",
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+      },
+      {
+        "word": "موتور",
+        "pronunciation": "motor",
+        "translation": "发动机",
+        "partOfSpeech": "名词",
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+      },
+      {
+        "word": "مەسىلە",
+        "pronunciation": "mæsilæ",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+      },
+      {
+        "word": "رېمونت",
+        "pronunciation": "remont",
+        "translation": "修理",
+        "partOfSpeech": "名词",
+        "example": "شۇڭا ئەتە ماشىنىمنى رېمونت قىلدۇرىمەن"
+      },
+      {
+        "word": "ئاغرى",
+        "pronunciation": "ɑʁri",
+        "translation": "疼痛",
+        "partOfSpeech": "动词",
+        "example": "چۈنكى مەن بەك ئاغرىپ قالدىم.",
+        "exampleTranslation": "因为我病得很重。"
+      },
+      {
+        "word": "ئىمتىھان",
+        "pronunciation": "imtihɑn",
+        "translation": "考试",
+        "partOfSpeech": "名词",
+        "example": "شۇنداق، لېكىن ئەتە ئىمتىھان بار. شۇڭا مەن تەييارلىق قىلىشىم كېرەك.",
+        "exampleTranslation": "是的，可是明天有考试。所以我必须准备。"
+      },
+      {
+        "word": "تەييارلىق",
+        "pronunciation": "tæjjɑrliq",
+        "translation": "准备",
+        "partOfSpeech": "名词",
+        "example": "شۇنداق، لېكىن ئەتە ئىمتىھان بار. شۇڭا مەن تەييارلىق قىلىشىم كېرەك.",
+        "exampleTranslation": "是的，可是明天有考试。所以我必须准备。"
       }
     ]
   },

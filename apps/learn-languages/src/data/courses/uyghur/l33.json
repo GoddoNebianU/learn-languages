@@ -67,92 +67,70 @@
         "exampleTranslation": "我乘汽车去。"
       },
       {
-        "word": "پويىز",
-        "pronunciation": "/pojiz/",
-        "translation": "火车",
-        "partOfSpeech": "名词",
-        "example": "پويىز بېكىتى قەيەردە؟",
-        "exampleTranslation": "火车站在哪里？"
-      },
-      {
-        "word": "ئايروپىلان",
-        "pronunciation": "/ɑjropilɑn/",
-        "translation": "飞机",
-        "partOfSpeech": "名词",
-        "example": "ئايروپىلان ئاسماندا ئۇچتى.",
-        "exampleTranslation": "飞机在天空中飞了。"
-      },
-      {
-        "word": "ۋېلىسپىت",
-        "pronunciation": "/welispit/",
-        "translation": "自行车",
-        "partOfSpeech": "名词",
-        "example": "بىز ۋېلىسپىت بىلەن ئايلاندۇق.",
-        "exampleTranslation": "我们骑自行车转了转。"
-      },
-      {
         "word": "ماشىنا",
         "pronunciation": "/mɑʃinɑ/",
-        "translation": "汽车（泛指）",
+        "translation": "机器",
         "partOfSpeech": "名词",
-        "example": "يولدا نۇرغۇن ماشىنا بار.",
-        "exampleTranslation": "路上有很多汽车。"
+        "example": "يولدا نۇرغۇن ماشىنا ۋە تاكسىلارنى كۆردۇق"
       },
       {
         "word": "تاكسى",
         "pronunciation": "/tɑksi/",
         "translation": "出租车",
         "partOfSpeech": "名词",
-        "example": "تاكسى بىلەن بارايلى.",
-        "exampleTranslation": "我们乘出租车去吧。"
+        "example": "بىز بىللە بارايلى، مەن تاكسى بىلەن بارىمەن.",
+        "exampleTranslation": "我们一起去吧，我乘出租车去。"
       },
       {
-        "word": "ئوتتۇرا",
-        "pronunciation": "/otturɑ/",
-        "translation": "中间",
-        "partOfSpeech": "形容词",
-        "example": "بېكەت ئوتتۇرا يولدا.",
-        "exampleTranslation": "车站在中间的路上。"
+        "word": "ئايروپىلان",
+        "pronunciation": "/ɑjropilɑn/",
+        "translation": "飞机",
+        "partOfSpeech": "名词",
+        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى"
+      },
+      {
+        "word": "كەت",
+        "pronunciation": "/kɛt/",
+        "translation": "走",
+        "partOfSpeech": "动词",
+        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى"
+      },
+      {
+        "word": "ۋېلىسپىت",
+        "pronunciation": "/welispit/",
+        "translation": "自行车",
+        "partOfSpeech": "名词",
+        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق"
+      },
+      {
+        "word": "ئايلان",
+        "pronunciation": "/ɑjlɑn/",
+        "translation": "旋转",
+        "partOfSpeech": "动词",
+        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق"
       },
       {
         "word": "قاتناش",
         "pronunciation": "/qɑtnɑʃ/",
         "translation": "交通",
         "partOfSpeech": "名词",
-        "example": "قاتناش بەك كۆپ.",
-        "exampleTranslation": "交通非常拥挤。"
-      },
-      {
-        "word": "يول",
-        "pronunciation": "/jol/",
-        "translation": "路",
-        "partOfSpeech": "名词",
-        "example": "يول يىراق.",
-        "exampleTranslation": "路远。"
+        "example": "قاتناش بەك كۆپ ئىدى، لېكىن بىز بېكەتتە پويىزنى كۈتتۇق"
       },
       {
         "word": "بېكەت",
         "pronunciation": "/bekɛt/",
         "translation": "车站",
         "partOfSpeech": "名词",
-        "example": "بىز بېكەتتە پويىزنى كۈتتۇق.",
-        "exampleTranslation": "我们在车站等了火车。"
+        "example": "پويىز بېكىتى قەيەردە؟",
+        "exampleTranslation": "火车站在哪里？"
       },
       {
-        "word": "بىلەن",
-        "pronunciation": "/bilɛn/",
-        "translation": "和，用，乘（后置词）",
-        "partOfSpeech": "后置词",
-        "example": "مەن دوستۇم بىلەن باردىم.",
-        "exampleTranslation": "我和朋友一起去了。"
-      },
-      {
-        "word": "ئۈچۈن",
-        "pronunciation": "/ytʃyn/",
-        "translation": "为了，因为（后置词）",
-        "partOfSpeech": "后置词",
-        "example": "بۇ سەپەر بىز ئۈچۈن قىزىقارلىق.",
-        "exampleTranslation": "这次旅行对我们来说很有趣。"
+        "word": "پويىز",
+        "pronunciation": "/pojiz/",
+        "translation": "火车",
+        "partOfSpeech": "名词",
+        "example": "مەن پويىز بىلەن بارىمەن، پويىز ئەرزان.",
+        "exampleTranslation": "我乘火车去，火车便宜。"
       }
     ]
   },

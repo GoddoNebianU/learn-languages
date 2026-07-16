@@ -71,84 +71,27 @@
   "vocabulary": {
     "items": [
       {
-        "word": "لېكىن",
-        "pronunciation": "lékin",
-        "translation": "但是",
-        "partOfSpeech": "conjunction",
-        "example": "مەن كىتاب ئوقۇدۇم، لېكىن چۈشەنمىدىم.",
-        "exampleTranslation": "我读了书，但是没懂。"
-      },
-      {
-        "word": "پەقەت",
-        "pronunciation": "peqet",
-        "translation": "仅仅，只",
-        "partOfSpeech": "adverb",
-        "example": "پەقەت ئۇ كەلدى.",
-        "exampleTranslation": "只有他来了。"
-      },
-      {
-        "word": "ئەمما",
-        "pronunciation": "emma",
-        "translation": "然而，但是",
-        "partOfSpeech": "conjunction",
-        "example": "ئۇ ئوقۇغۇچى، ئەمما ئۇ ئوقۇمايدۇ.",
-        "exampleTranslation": "他是学生，然而他不学习。"
-      },
-      {
-        "word": "بىراق",
-        "pronunciation": "biraq",
-        "translation": "但是",
-        "partOfSpeech": "conjunction",
-        "example": "ھاۋا سوغۇق، بىراق مەن سىرتقا چىقتىم.",
-        "exampleTranslation": "天气冷，但是我出门了。"
-      },
-      {
         "word": "گەرچە",
-        "pronunciation": "gerche",
+        "pronunciation": "ɡɛrtʃɛ",
         "translation": "虽然",
-        "partOfSpeech": "conjunction",
-        "example": "گەرچە ئۇ كىچىك بولسىمۇ، ئۇ بەك ئەقىللىق.",
-        "exampleTranslation": "虽然她小，但她很聪明。"
+        "partOfSpeech": "连词",
+        "example": "ھەئە، گەرچە يامغۇر ياغقان بولسىمۇ، مەن مەكتەپكە كەلدىم.",
+        "exampleTranslation": "是的，尽管下雨了，我还是来学校了。"
       },
       {
-        "word": "بولسىمۇ",
-        "pronunciation": "bolsimu",
-        "translation": "即使是，尽管是",
-        "partOfSpeech": "particle",
-        "example": "يامغۇر بولسىمۇ، مەن بارىمەن.",
-        "exampleTranslation": "即使下雨，我也去。"
+        "word": "سەرپ",
+        "pronunciation": "sɛrp",
+        "translation": "消费",
+        "partOfSpeech": "名词",
+        "example": "گەرچە كۆپ ۋاقىت سەرپ قىلغان بولساقمۇ، ئاخىرىدا ياخشى مېۋە تاپتۇق"
       },
       {
-        "word": "قارشى",
-        "pronunciation": "qarshi",
-        "translation": "反对，相反",
-        "partOfSpeech": "adjective",
-        "example": "ئۇنىڭ قارشى پىكرى بار.",
-        "exampleTranslation": "他有相反的意见。"
-      },
-      {
-        "word": "قوبۇل",
-        "pronunciation": "qobul",
-        "translation": "接受",
-        "partOfSpeech": "verb",
-        "example": "مەن ئۇنىڭ تەكلىپىنى قوبۇل قىلدىم.",
-        "exampleTranslation": "我接受了他的建议。"
-      },
-      {
-        "word": "رەت",
-        "pronunciation": "ret",
-        "translation": "拒绝",
-        "partOfSpeech": "verb",
-        "example": "ئۇ مېنىڭ ياردىمىمنى رەت قىلدى.",
-        "exampleTranslation": "他拒绝了我的帮助。"
-      },
-      {
-        "word": "ئوخشاش",
-        "pronunciation": "oxshash",
-        "translation": "相同，相似",
-        "partOfSpeech": "adjective",
-        "example": "بۇ ئىككى كىتاب ئوخشاش.",
-        "exampleTranslation": "这两本书相同。"
+        "word": "چارچى",
+        "pronunciation": "tʃɑrtʃi",
+        "translation": "小贩",
+        "partOfSpeech": "动词",
+        "example": "سەن بەك چارچىغان بولۇشۇڭ مۇمكىن. ئەمما بۈگۈن دەرس بەك مۇھىم.",
+        "exampleTranslation": "你可能很累了。但是今天的课很重要。"
       }
     ]
   },

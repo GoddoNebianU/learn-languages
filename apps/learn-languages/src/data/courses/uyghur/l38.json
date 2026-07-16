@@ -61,98 +61,79 @@
       {
         "word": "قائىدە",
         "pronunciation": "qɑʔidæ",
-        "translation": "规定",
+        "translation": "规则",
         "partOfSpeech": "名词",
-        "example": "بۇ قائىدىنى ھەممە ئادەم بىلىشى كېرەك.",
-        "exampleTranslation": "每个人都应该知道这个规定。"
+        "example": "ياق، يانفون ئىشلىتىش رۇخسەت قىلىنمايدۇ. بۇ قائىدىگە خىلاپ.",
+        "exampleTranslation": "不，不允许使用手机。这违反规定。"
+      },
+      {
+        "word": "يانفون",
+        "pronunciation": "jɑnfon",
+        "translation": "手机",
+        "partOfSpeech": "名词",
+        "example": "چۈشەندىم. ئۇنداقتا، دەرس ئۈستىدە يانفون ئىشلەتسەم بولامدۇ؟",
+        "exampleTranslation": "我明白了。那么，上课时我可以用手机吗？"
       },
       {
         "word": "رۇخسەت",
         "pronunciation": "ruχsæt",
         "translation": "许可",
         "partOfSpeech": "名词",
-        "example": "بۇ يەردە سۈرەت تارتىشقا رۇخسەت بارمۇ؟",
-        "exampleTranslation": "这里允许拍照吗？"
+        "example": "ياق، يانفون ئىشلىتىش رۇخسەت قىلىنمايدۇ. بۇ قائىدىگە خىلاپ.",
+        "exampleTranslation": "不，不允许使用手机。这违反规定。"
       },
       {
-        "word": "مەنئى",
-        "pronunciation": "mænʔi",
-        "translation": "禁止",
+        "word": "ساغلام",
+        "pronunciation": "sɑʁlɑm",
+        "translation": "健康",
+        "partOfSpeech": "形容词",
+        "example": "مەن چۈشەندۈمكى، بۇ مەنئى قىلىنغان ئىشلار ساغلاملىق ئۈچۈن ئىكەن"
+      },
+      {
+        "word": "دورا",
+        "pronunciation": "dorɑ",
+        "translation": "药",
         "partOfSpeech": "名词",
-        "example": "تاماكا چېكىش مەنئى قىلىنغان.",
-        "exampleTranslation": "吸烟被禁止了。"
+        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى"
       },
       {
-        "word": "بولمايدۇ",
-        "pronunciation": "bolmɑjdu",
-        "translation": "不行，不可以",
-        "partOfSpeech": "动词否定式",
-        "example": "بۇ يەردە ئويناشقا بولمايدۇ.",
-        "exampleTranslation": "这里不可以玩耍。"
+        "word": "قېتىم",
+        "pronunciation": "qetim",
+        "translation": "次",
+        "partOfSpeech": "量词",
+        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى"
       },
       {
-        "word": "يارايدۇ",
-        "pronunciation": "jɑrɑjdu",
-        "translation": "可以，行",
+        "word": "يارا",
+        "pronunciation": "jɑrɑ",
+        "translation": "伤口",
         "partOfSpeech": "动词",
-        "example": "بۈگۈن كەلگىنىڭىز يارايدۇ.",
-        "exampleTranslation": "您今天来是可以的。"
+        "example": "يارايدۇ، سۇ ئىچسىڭىز بولىدۇ. ئەمما يېمەكلىك يېيىش مەنئى قىلىنغان.",
+        "exampleTranslation": "可以，您可以喝水。但是吃东西是禁止的。"
       },
       {
-        "word": "كېرەك",
-        "pronunciation": "keræk",
-        "translation": "必须，需要",
-        "partOfSpeech": "情态词",
-        "example": "سىز ئەتە كېلىشىڭىز كېرەك.",
-        "exampleTranslation": "您明天必须来。"
+        "word": "مۇئەللىم",
+        "pronunciation": "muʔællim",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ئەسسالامۇئەلەيكۇم، مۇئەللىم. مەن سىزگە بىر سوئال سورىسام بولامدۇ؟",
+        "exampleTranslation": "您好，老师。我可以问您一个问题吗？"
       },
       {
-        "word": "چوقۇم",
-        "pronunciation": "tʃoqum",
-        "translation": "一定，务必",
-        "partOfSpeech": "副词",
-        "example": "مەن چوقۇم بۇ ئىشنى قىلىمەن.",
-        "exampleTranslation": "我一定做这件事。"
-      },
-      {
-        "word": "مەجبۇر",
-        "pronunciation": "mædʒbur",
-        "translation": "被迫，不得不",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ مەجبۇر بولدى، شۇڭا كەتتى.",
-        "exampleTranslation": "他被迫了，所以走了。"
-      },
-      {
-        "word": "ئەمەس",
-        "pronunciation": "æmæs",
-        "translation": "不是",
-        "partOfSpeech": "否定词",
-        "example": "بۇ مەن ئەمەس.",
-        "exampleTranslation": "这不是我。"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "jɑχʃi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
+        "word": "دەرسخانا",
+        "pronunciation": "dærsχɑnɑ",
+        "translation": "教室",
+        "partOfSpeech": "名词",
+        "example": "مەن دەرسخانىدا سۇ ئىچسەم بولامدۇ؟",
+        "exampleTranslation": "我可以在教室里喝水吗？"
       },
       {
         "word": "خىلاپ",
         "pronunciation": "χilɑp",
         "translation": "违反",
         "partOfSpeech": "形容词",
-        "example": "بۇ قائىدىگە خىلاپ.",
-        "exampleTranslation": "这违反规定。"
-      },
-      {
-        "word": "تەييار",
-        "pronunciation": "tæjjɑr",
-        "translation": "准备好",
-        "partOfSpeech": "形容词",
-        "example": "مەن سىزگە ياردەم قىلىشقا تەييار.",
-        "exampleTranslation": "我准备好帮助您。"
+        "example": "ياق، يانفون ئىشلىتىش رۇخسەت قىلىنمايدۇ. بۇ قائىدىگە خىلاپ.",
+        "exampleTranslation": "不，不允许使用手机。这违反规定。"
       }
     ]
   },

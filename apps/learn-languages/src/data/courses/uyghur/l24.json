@@ -72,91 +72,58 @@
     "items": [
       {
         "word": "ھەپتەئاخىرى",
-        "pronunciation": "hepteaxiri",
+        "pronunciation": "hæptɛʔɑχiri",
         "translation": "周末",
         "partOfSpeech": "名词",
-        "example": "بۇ ھەپتەئاخىرى ناھايىتى ياخشى ئۆتتى.",
-        "exampleTranslation": "这个周末过得很好。"
+        "example": "سالام، ئەخمەت! ھەپتەئاخىرى قانداق ئۆتتى؟",
+        "exampleTranslation": "你好，艾合买提！周末过得怎么样？"
       },
       {
-        "word": "كىنو",
-        "pronunciation": "kino",
-        "translation": "电影",
-        "partOfSpeech": "名词",
-        "example": "تۈنۈگۈن كىنو كۆردۈم.",
-        "exampleTranslation": "昨天我看电影了。"
-      },
-      {
-        "word": "سەير قىلىش",
-        "pronunciation": "seyr qilish",
-        "translation": "散步",
-        "partOfSpeech": "动词短语",
-        "example": "بۈگۈن ئەتىگەندە سەير قىلدىم.",
-        "exampleTranslation": "今天早上我散步了。"
-      },
-      {
-        "word": "ئوقۇش",
-        "pronunciation": "oqush",
-        "translation": "读，学习",
+        "word": "ئۆتكۈز",
+        "pronunciation": "øtkyz",
+        "translation": "举行",
         "partOfSpeech": "动词",
-        "example": "كەچە كىتاب ئوقۇدۇم.",
-        "exampleTranslation": "昨晚我读书了。"
-      },
-      {
-        "word": "يازماق",
-        "pronunciation": "yazmaq",
-        "translation": "写",
-        "partOfSpeech": "动词",
-        "example": "ئۆيدە بىر ئاز يازدىم.",
-        "exampleTranslation": "在家写了一点。"
-      },
-      {
-        "word": "ئۇخلىماق",
-        "pronunciation": "uxlimaq",
-        "translation": "睡觉",
-        "partOfSpeech": "动词",
-        "example": "كەچە ئۇخلىمىدىم.",
-        "exampleTranslation": "昨晚我没睡。"
+        "example": "مەن بۇ ھەپتەئاخىرى ناھايىتى ياخشى ئۆتكۈزدۈم"
       },
       {
         "word": "كەچە",
-        "pronunciation": "keche",
+        "pronunciation": "kɛtʃɛ",
         "translation": "昨晚",
-        "partOfSpeech": "时间副词",
-        "example": "كەچە كەچتە ئۇخلىمىدىم.",
-        "exampleTranslation": "昨晚夜里我没睡。"
-      },
-      {
-        "word": "تۈنۈگۈن",
-        "pronunciation": "tünügün",
-        "translation": "昨天",
-        "partOfSpeech": "时间副词",
-        "example": "تۈنۈگۈن دوستۇم بىلەن كىنو كۆردۈم.",
-        "exampleTranslation": "昨天我和朋友看了电影。"
-      },
-      {
-        "word": "بۈگۈن",
-        "pronunciation": "bügün",
-        "translation": "今天",
-        "partOfSpeech": "时间副词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
-      },
-      {
-        "word": "ئەتە",
-        "pronunciation": "ete",
-        "translation": "明天",
-        "partOfSpeech": "时间副词",
-        "example": "ئەتە بازارغا بارىمەن.",
-        "exampleTranslation": "明天我去巴扎。"
-      },
-      {
-        "word": "يەر",
-        "pronunciation": "yer",
-        "translation": "地方",
         "partOfSpeech": "名词",
-        "example": "ئەتە بىر يەرگە بارامسەن؟",
-        "exampleTranslation": "明天你去什么地方吗？"
+        "example": "مەن كەچە ئۆيدە ئوقۇدۇم ۋە بىر ئاز يازدىم. كەچتە ئۇخلىمىدىم.",
+        "exampleTranslation": "我昨晚在家读书并写了一些东西。晚上没睡。"
+      },
+      {
+        "word": "ئۇخلى",
+        "pronunciation": "uχli",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "مەن كەچە ئۆيدە ئوقۇدۇم ۋە بىر ئاز يازدىم. كەچتە ئۇخلىمىدىم.",
+        "exampleTranslation": "我昨晚在家读书并写了一些东西。晚上没睡。"
+      },
+      {
+        "word": "سەير",
+        "pronunciation": "sɛjr",
+        "translation": "散步",
+        "partOfSpeech": "名词",
+        "example": "چۈنكى بىر قىزىقارلىق كىتاب ئوقۇدۇم. بۈگۈن ئەتىگەندە سەير قىلدىڭمۇ؟",
+        "exampleTranslation": "因为看了一本有趣的书。今天早上你散步了吗？"
+      },
+      {
+        "word": "سالام",
+        "pronunciation": "sɑlɑm",
+        "translation": "你好",
+        "partOfSpeech": "名词",
+        "example": "سالام، ئەخمەت! ھەپتەئاخىرى قانداق ئۆتتى؟",
+        "exampleTranslation": "你好，艾合买提！周末过得怎么样？"
+      },
+      {
+        "word": "كومېدىيە",
+        "pronunciation": "komɛdijɛ",
+        "translation": "喜剧",
+        "partOfSpeech": "名词",
+        "example": "بىر قىزىقارلىق كومېدىيە كىنو كۆردۈم. سەن نېمە قىلدىڭ؟",
+        "exampleTranslation": "看了一部有趣的喜剧电影。你做了什么？"
       }
     ]
   },

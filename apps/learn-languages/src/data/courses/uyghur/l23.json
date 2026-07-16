@@ -71,100 +71,128 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بىلمەك",
-        "pronunciation": "bilmæk",
-        "translation": "知道",
+        "word": "تۇرماق",
+        "pronunciation": "turˈmɑq",
+        "translation": "站，立",
         "partOfSpeech": "动词",
-        "example": "مەن ئۇنى بىلمەيمەن.",
-        "exampleTranslation": "我不知道那个。"
+        "example": "بۈگۈن ئەتىگەن مەن تۇردۇم، لېكىن ھاۋا بەك سوغۇق ئىدى"
       },
       {
-        "word": "كۆرمەك",
-        "pronunciation": "kørmæk",
-        "translation": "看见",
-        "partOfSpeech": "动词",
-        "example": "مەن بۈگۈن كىنو كۆردۈم.",
-        "exampleTranslation": "我今天看了电影。"
+        "word": "سوغۇق",
+        "pronunciation": "soˈʁuq",
+        "translation": "冷的",
+        "partOfSpeech": "形容词",
+        "example": "نېمە ئۈچۈن؟ ھاۋا سوغۇقمۇ؟",
+        "exampleTranslation": "为什么？天气冷吗？"
       },
       {
-        "word": "ئاڭلىماق",
-        "pronunciation": "ɑŋlimɑq",
-        "translation": "听",
+        "word": "ئىماق",
+        "pronunciation": "iˈmɑq",
+        "translation": "暗示，示意",
         "partOfSpeech": "动词",
-        "example": "مەن ئۇنىڭ گېپىنى ئاڭلىدىم.",
-        "exampleTranslation": "我听了他的话。"
+        "example": "ھەئە، ھاۋا بەك سوغۇق ئىدى. مەن بازارغا بارمىدىم.",
+        "exampleTranslation": "是的，天气很冷。我没去市场。"
       },
       {
-        "word": "تۇتماق",
-        "pronunciation": "tutmɑq",
-        "translation": "抓，握住",
+        "word": "چىقماق",
+        "pronunciation": "tʃiqˈmɑq",
+        "translation": "出去，出来",
         "partOfSpeech": "动词",
-        "example": "ئۇ قولۇمنى تۇتتى.",
-        "exampleTranslation": "他握住了我的手。"
+        "example": "ۋەئەلەيكۇمئەسسالام، ئايشەم. بۈگۈن مەن ئۆيدە بولدۇم، سىرتقا چىقمىدىم.",
+        "exampleTranslation": "你好，阿依夏木。今天我在家，没出门。"
+      },
+      {
+        "word": "تېلېفون",
+        "pronunciation": "teleˈfon",
+        "translation": "电话",
+        "partOfSpeech": "名词",
+        "example": "ئاندىن دوستۇم ماڭا تېلېفون قىلدى"
+      },
+      {
+        "word": "كىنو",
+        "pronunciation": "kiˈno",
+        "translation": "电影",
+        "partOfSpeech": "名词",
+        "example": "ئۇنداقتا، سەن يېڭى كىنونى كۆردۈڭمۇ؟ مەن ئاڭلىدىم، ئۇ ناھايىتى قىزىقارلىق ئىكەن.",
+        "exampleTranslation": "那么，你看新电影了吗？我听说它非常有趣。"
+      },
+      {
+        "word": "قال",
+        "pronunciation": "qɑl",
+        "translation": "留下，剩下",
+        "partOfSpeech": "动词",
+        "example": "ياق، كۆرمىدىم. مەن ئۇ كىنونى بىلمەي قالدىم. سەن كۆردۈڭمۇ؟",
+        "exampleTranslation": "没有，没看。我不知道那部电影。你看了吗？"
+      },
+      {
+        "word": "ئېيت",
+        "pronunciation": "ejt",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "مەنمۇ كۆرمىدىم، لېكىن دوستۇم ماڭا ئېيتتى. ئۇ كىنونىڭ نامىنى ئېنىق بىلمەيدۇ.",
+        "exampleTranslation": "我也没看，但是我的朋友告诉我了。他记不清电影的名字。"
+      },
+      {
+        "word": "نام",
+        "pronunciation": "nɑm",
+        "translation": "名字，名称",
+        "partOfSpeech": "名词",
+        "example": "مەنمۇ كۆرمىدىم، لېكىن دوستۇم ماڭا ئېيتتى. ئۇ كىنونىڭ نامىنى ئېنىق بىلمەيدۇ.",
+        "exampleTranslation": "我也没看，但是我的朋友告诉我了。他记不清电影的名字。"
       },
       {
         "word": "ئېنىق",
-        "pronunciation": "eniq",
+        "pronunciation": "eˈniq",
         "translation": "清楚的，明确的",
         "partOfSpeech": "形容词",
-        "example": "بۇ سوئال ئېنىق ئەمەس.",
-        "exampleTranslation": "这个问题不清楚。"
+        "example": "مەنمۇ كۆرمىدىم، لېكىن دوستۇم ماڭا ئېيتتى. ئۇ كىنونىڭ نامىنى ئېنىق بىلمەيدۇ.",
+        "exampleTranslation": "我也没看，但是我的朋友告诉我了。他记不清电影的名字。"
       },
       {
-        "word": "مەلۇم",
-        "pronunciation": "mælum",
-        "translation": "已知的，一定的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ماڭا مەلۇم ئەمەس.",
-        "exampleTranslation": "这对我来说是未知的。"
+        "word": "ئەس",
+        "pronunciation": "æs",
+        "translation": "记忆，回忆",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇنىڭدىن كىنونىڭ نامىنى سورىدىم، ئەمما ئۇ ئېنىق ئېسىگە ئالالمىدى"
       },
       {
-        "word": "چۈشەنمەك",
-        "pronunciation": "tʃyʃænmæk",
-        "translation": "理解",
+        "word": "ۋەدە",
+        "pronunciation": "wæˈdæ",
+        "translation": "诺言，承诺",
+        "partOfSpeech": "名词",
+        "example": "شۇنداقتىمۇ، بىز يەنە كۆرۈشۈشكە ۋەدە قىلدۇق"
+      },
+      {
+        "word": "ئۇنداق",
+        "pronunciation": "undɑq",
+        "translation": "那样",
+        "partOfSpeech": "代词",
+        "example": "ئۇنداقتا، سەن يېڭى كىنونى كۆردۈڭمۇ؟ مەن ئاڭلىدىم، ئۇ ناھايىتى قىزىقارلىق ئىكەن.",
+        "exampleTranslation": "那么，你看新电影了吗？我听说它非常有趣。"
+      },
+      {
+        "word": "ئاڭلى",
+        "pronunciation": "ɑŋlɑ",
+        "translation": "听",
         "partOfSpeech": "动词",
-        "example": "مەن بۇ گەپنى چۈشەنمىدىم.",
-        "exampleTranslation": "我没理解这句话。"
+        "example": "ئۇنداقتا، سەن يېڭى كىنونى كۆردۈڭمۇ؟ مەن ئاڭلىدىم، ئۇ ناھايىتى قىزىقارلىق ئىكەن.",
+        "exampleTranslation": "那么，你看新电影了吗？我听说它非常有趣。"
       },
       {
-        "word": "بىلمەي قالدىم",
-        "pronunciation": "bilmæj qɑldim",
-        "translation": "我不知道（突然意识到）",
-        "partOfSpeech": "短语",
-        "example": "ئۇنىڭ نامىنى بىلمەي قالدىم.",
-        "exampleTranslation": "我不知道他的名字。"
+        "word": "ھە",
+        "pronunciation": "hæ",
+        "translation": "是",
+        "partOfSpeech": "感叹词",
+        "example": "ھە، مەن ئۇ كىنونى كۆرمەكچى ئەمەس، چۈنكى مەن ئۇنى چۈشەنمىدىم.",
+        "exampleTranslation": "嗯，我不想看那部电影，因为我不理解它。"
       },
       {
-        "word": "كۆرمىدىم",
-        "pronunciation": "kørmidim",
-        "translation": "我没看见",
-        "partOfSpeech": "动词过去时否定",
-        "example": "مەن ئۇنى كۆرمىدىم.",
-        "exampleTranslation": "我没看见他。"
-      },
-      {
-        "word": "ئاڭلىمىدىم",
-        "pronunciation": "ɑŋlimidim",
-        "translation": "我没听见",
-        "partOfSpeech": "动词过去时否定",
-        "example": "مەن ئۇنىڭ ئاۋازىنى ئاڭلىمىدىم.",
-        "exampleTranslation": "我没听见他的声音。"
-      },
-      {
-        "word": "چۈشەنمىدىم",
-        "pronunciation": "tʃyʃænmidim",
-        "translation": "我没理解",
-        "partOfSpeech": "动词过去时否定",
-        "example": "مەن بۇ دەرسنى چۈشەنمىدىم.",
-        "exampleTranslation": "我没理解这节课。"
-      },
-      {
-        "word": "تۇتمىدىم",
-        "pronunciation": "tutmidim",
-        "translation": "我没抓住",
-        "partOfSpeech": "动词过去时否定",
-        "example": "مەن توپنى تۇتمىدىم.",
-        "exampleTranslation": "我没抓住球。"
+        "word": "كۈت",
+        "pronunciation": "kyt",
+        "translation": "等待",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ، بىز ئەتە كۆرۈشەيلى. مەن سېنى سائەت ئوندا كۈتىمەن.",
+        "exampleTranslation": "可以，我们明天见吧。我十点钟等你。"
       }
     ]
   },

@@ -53,84 +53,42 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئوقۇماقچى",
-        "pronunciation": "oqumaqchi",
-        "translation": "打算读/学习",
-        "partOfSpeech": "verb (intentional)",
-        "example": "مەن ئەتە كىتاب ئوقۇماقچى.",
-        "exampleTranslation": "我明天打算读书。"
+        "word": "ئۇنىۋېرسىتېت",
+        "pronunciation": "/ʔunɪwersɪtet/",
+        "translation": "大学",
+        "partOfSpeech": "名词",
+        "example": "مەن ئەتە ئۇنىۋېرسىتېتكە بارماقچى. سەنچۇ؟",
+        "exampleTranslation": "我明天打算去大学。你呢？"
       },
       {
-        "word": "خىزمەت قىلماقچى",
-        "pronunciation": "khizmet qilmaqchi",
-        "translation": "打算工作",
-        "partOfSpeech": "verb phrase (intentional)",
-        "example": "ئۇ بۈگۈن خىزمەت قىلماقچى.",
-        "exampleTranslation": "他今天打算工作。"
+        "word": "كۇتۇپخانا",
+        "pronunciation": "/kutupχɑnɑ/",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "مەن چۈشتىن كېيىن كۇتۇپخانىدا ساۋاق قىلماقچى. سەن كەلمەكچىمۇ؟",
+        "exampleTranslation": "我下午打算在图书馆学习。你打算来吗？"
       },
       {
-        "word": "ساۋاق قىلماقچى",
-        "pronunciation": "sawaq qilmaqchi",
-        "translation": "打算学习",
-        "partOfSpeech": "verb phrase (intentional)",
-        "example": "بىز كۇتۇپخانىدا ساۋاق قىلماقچى.",
-        "exampleTranslation": "我们打算在图书馆学习。"
+        "word": "ساۋاق",
+        "pronunciation": "/sɑwɑq/",
+        "translation": "教训",
+        "partOfSpeech": "名词",
+        "example": "مەن چۈشتىن كېيىن كۇتۇپخانىدا ساۋاق قىلماقچى. سەن كەلمەكچىمۇ؟",
+        "exampleTranslation": "我下午打算在图书馆学习。你打算来吗？"
       },
       {
-        "word": "سۆزلەشمەكچى",
-        "pronunciation": "sözleshmekchi",
-        "translation": "打算交谈",
-        "partOfSpeech": "verb (intentional)",
-        "example": "ئۇلار ئەتە سۆزلەشمەكچى.",
-        "exampleTranslation": "他们打算明天交谈。"
+        "word": "ياتاق",
+        "pronunciation": "/jɑtɑq/",
+        "translation": "宿舍",
+        "partOfSpeech": "名词",
+        "example": "كەچتە ئەخمەت ئۆيگە قايتماقچى، مەن بولسام ياتاققا قايتماقچى"
       },
       {
-        "word": "كۆرمەكچى",
-        "pronunciation": "körmekchi",
-        "translation": "打算看/见面",
-        "partOfSpeech": "verb (intentional)",
-        "example": "مەن دوستۇمنى كۆرمەكچى.",
-        "exampleTranslation": "我打算见我的朋友。"
-      },
-      {
-        "word": "ئۇچرىماقچى",
-        "pronunciation": "uchrimaqchi",
-        "translation": "打算遇见",
-        "partOfSpeech": "verb (intentional)",
-        "example": "سەن كىمنى ئۇچرىماقچى؟",
-        "exampleTranslation": "你打算遇见谁？"
-      },
-      {
-        "word": "چىقماقچى",
-        "pronunciation": "chiqmaqchi",
-        "translation": "打算出去",
-        "partOfSpeech": "verb (intentional)",
-        "example": "ئۇ سىرتقا چىقماقچى.",
-        "exampleTranslation": "他打算出去。"
-      },
-      {
-        "word": "كەلمەكچى",
-        "pronunciation": "kelmekchi",
-        "translation": "打算来",
-        "partOfSpeech": "verb (intentional)",
-        "example": "ئۇلار بىزگە كەلمەكچى.",
-        "exampleTranslation": "他们打算来我们这里。"
-      },
-      {
-        "word": "بارماقچى",
-        "pronunciation": "barmaqchi",
-        "translation": "打算去",
-        "partOfSpeech": "verb (intentional)",
-        "example": "مەن بازارغا بارماقچى.",
-        "exampleTranslation": "我打算去市场。"
-      },
-      {
-        "word": "ئالماقچى",
-        "pronunciation": "almaqchi",
-        "translation": "打算买/拿",
-        "partOfSpeech": "verb (intentional)",
-        "example": "ئۇ يېڭى تېلېفون ئالماقچى.",
-        "exampleTranslation": "他打算买新手机。"
+        "word": "پىلان",
+        "pronunciation": "/pɪlɑn/",
+        "translation": "计划",
+        "partOfSpeech": "名词",
+        "example": "بۇ پىلان ناھايىتى ياخشى، شۇڭا مەن خۇشال"
       }
     ]
   },

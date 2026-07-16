@@ -65,100 +65,255 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئاشخانا",
-        "pronunciation": "ɑʃχɑnɑ",
-        "translation": "厨房",
-        "partOfSpeech": "名词",
-        "example": "بىز ئاشخانىدا تاماق ئېتىمىز.",
-        "exampleTranslation": "我们在厨房做饭。"
-      },
-      {
-        "word": "قوللىشىش",
-        "pronunciation": "qolliʃiʃ",
-        "translation": "支持，帮助",
-        "partOfSpeech": "名词",
-        "example": "سىزنىڭ قوللىشىشىڭىزغا رەھمەت.",
-        "exampleTranslation": "谢谢您的支持。"
-      },
-      {
-        "word": "بىرلىكتە",
-        "pronunciation": "birliktɛ",
-        "translation": "一起",
-        "partOfSpeech": "副词",
-        "example": "بىز بىرلىكتە ئىشلەيلى.",
-        "exampleTranslation": "我们一起干吧。"
-      },
-      {
-        "word": "بىز",
-        "pronunciation": "biz",
-        "translation": "我们",
-        "partOfSpeech": "代词",
-        "example": "بىز ئوقۇغۇچى.",
-        "exampleTranslation": "我们是学生。"
-      },
-      {
-        "word": "سىز",
-        "pronunciation": "siz",
-        "translation": "您",
-        "partOfSpeech": "代词",
-        "example": "سىز نەگە بارىسىز؟",
-        "exampleTranslation": "您去哪里？"
+        "word": "ئېت",
+        "pronunciation": "et",
+        "translation": "狗",
+        "partOfSpeech": "动词",
+        "example": "ئەسسالامۇئەلەيكۇم، ئەخمەت! بۈگۈن بىز بىرلىكتە تاماق ئېتەيلى، ماقۇلمۇ؟",
+        "exampleTranslation": "你好，艾合买提！今天我们一起做饭吧，好吗？"
       },
       {
         "word": "سىلەر",
-        "pronunciation": "silɛr",
+        "pronunciation": "silær",
         "translation": "你们",
         "partOfSpeech": "代词",
-        "example": "سىلەر چاي دەملەڭلەر.",
-        "exampleTranslation": "你们沏茶。"
+        "example": "مەن سىلەرگە ئۇيغۇرچە پولۇ قىلىشنى ئۆگىتەي"
       },
       {
-        "word": "ئۇلار",
-        "pronunciation": "ulɑr",
-        "translation": "他们",
-        "partOfSpeech": "代词",
-        "example": "ئۇلار كەلدى.",
-        "exampleTranslation": "他们来了。"
+        "word": "پولۇ",
+        "pronunciation": "polu",
+        "translation": "抓饭",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇيغۇرچە پولۇ قىلاي، سىز ماڭا ياردەم قىلىڭ.",
+        "exampleTranslation": "我做维吾尔抓饭，您帮我。"
       },
       {
-        "word": "كەل",
-        "pronunciation": "kɛl",
-        "translation": "来",
+        "word": "ئۆگەت",
+        "pronunciation": "øɡæt",
+        "translation": "教",
         "partOfSpeech": "动词",
-        "example": "كەل، بىز بىرلىكتە ئوقۇيلى.",
-        "exampleTranslation": "来，我们一起读。"
+        "example": "مەن سىلەرگە ئۇيغۇرچە پولۇ قىلىشنى ئۆگىتەي"
       },
       {
-        "word": "قىل",
-        "pronunciation": "qil",
-        "translation": "做",
-        "partOfSpeech": "动词",
-        "example": "تاماق قىلايلى.",
-        "exampleTranslation": "我们做饭吧。"
+        "word": "گۆش",
+        "pronunciation": "ɡøʃ",
+        "translation": "肉",
+        "partOfSpeech": "名词",
+        "example": "بولىدۇ، مەن گۆش توغراي، سىز سەۋزىلەرنى تەييارلاڭ.",
+        "exampleTranslation": "好的，我切肉，您准备胡萝卜。"
       },
       {
-        "word": "ئوقۇ",
-        "pronunciation": "oqu",
-        "translation": "读",
-        "partOfSpeech": "动词",
-        "example": "كىتاب ئوقۇيلى.",
-        "exampleTranslation": "我们读书吧。"
+        "word": "سەۋزە",
+        "pronunciation": "sæwzæ",
+        "translation": "胡萝卜",
+        "partOfSpeech": "名词",
+        "example": "بولىدۇ، مەن گۆش توغراي، سىز سەۋزىلەرنى تەييارلاڭ.",
+        "exampleTranslation": "好的，我切肉，您准备胡萝卜。"
       },
       {
-        "word": "تەييارلا",
-        "pronunciation": "tɛjjɑrlɑ",
-        "translation": "准备",
+        "word": "توغرىماق",
+        "pronunciation": "toʁrimɑq",
+        "translation": "切",
         "partOfSpeech": "动词",
-        "example": "داستىخان تەييارلايلى.",
-        "exampleTranslation": "我们准备餐布吧。"
+        "example": "ئاۋۋال گۆش ۋە سەۋزىلەرنى توغرايمىز"
+      },
+      {
+        "word": "قازان",
+        "pronunciation": "qɑzɑn",
+        "translation": "锅",
+        "partOfSpeech": "名词",
+        "example": "قازانغا ياغ قۇيۇپ بولدى، ھازىر گۆشنى سالايلى.",
+        "exampleTranslation": "锅里放好油了，现在放肉吧。"
+      },
+      {
+        "word": "ياغ",
+        "pronunciation": "jɑʁ",
+        "translation": "油",
+        "partOfSpeech": "名词",
+        "example": "قازانغا ياغ قۇيۇپ بولدى، ھازىر گۆشنى سالايلى.",
+        "exampleTranslation": "锅里放好油了，现在放肉吧。"
+      },
+      {
+        "word": "قۇيماق",
+        "pronunciation": "qujmɑq",
+        "translation": "倒",
+        "partOfSpeech": "动词",
+        "example": "قازانغا ياغ قۇيۇپ بولدى، ھازىر گۆشنى سالايلى.",
+        "exampleTranslation": "锅里放好油了，现在放肉吧。"
+      },
+      {
+        "word": "قورۇماق",
+        "pronunciation": "qorumɑq",
+        "translation": "炒",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن قازانغا ياغ قۇيۇپ، گۆشنى قورۇيمىز"
+      },
+      {
+        "word": "قوش",
+        "pronunciation": "qoʃ",
+        "translation": "双",
+        "partOfSpeech": "动词",
+        "example": "سەۋزىلەرنى قوشۇڭ، ئارىلاشتۇرۇپ قورۇيلى.",
+        "exampleTranslation": "加胡萝卜，一起翻炒。"
+      },
+      {
+        "word": "گۈرۈچ",
+        "pronunciation": "ɡyrytʃ",
+        "translation": "大米",
+        "partOfSpeech": "名词",
+        "example": "ئۇنداقتا، سىز گۆشنى قورۇڭ، مەن گۈرۈچنى يۇيۇپ بېرەي.",
+        "exampleTranslation": "那么，您炒肉，我来洗米。"
+      },
+      {
+        "word": "تېز",
+        "pronunciation": "tez",
+        "translation": "快",
+        "partOfSpeech": "形容词",
+        "example": "ھەممەيلەن بىرلىكتە ئىشلەيلى، تاماق تېزرەك پىشىدۇ"
+      },
+      {
+        "word": "پىش",
+        "pronunciation": "pɪʃ",
+        "translation": "熟",
+        "partOfSpeech": "动词",
+        "example": "پولۇ پىشىپ قالدى، ھەممەيلەن كەلسۇن، بىرلىكتە يەيلى!",
+        "exampleTranslation": "抓饭熟了，大家快来，我们一起吃！"
       },
       {
         "word": "دەملە",
-        "pronunciation": "dɛmlɛ",
-        "translation": "沏（茶）",
+        "pronunciation": "dæmlæ",
+        "translation": "焖",
         "partOfSpeech": "动词",
-        "example": "چاي دەملەڭلەر.",
-        "exampleTranslation": "你们沏茶。"
+        "example": "سىلەر چاي دەملەڭلەر، بىز داستىخان تەييارلايلى"
+      },
+      {
+        "word": "داستىخان",
+        "pronunciation": "dɑstɯχɑn",
+        "translation": "桌布",
+        "partOfSpeech": "名词",
+        "example": "سىلەر چاي دەملەڭلەر، بىز داستىخان تەييارلايلى"
+      },
+      {
+        "word": "تەييارلىماق",
+        "pronunciation": "tæjjɑrlɯmɑq",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "سىلەر چاي دەملەڭلەر، بىز داستىخان تەييارلايلى"
+      },
+      {
+        "word": "كەلمەك",
+        "pronunciation": "kælmæk",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "ئۇلار كەلگەندە، ھەممىمىز بىرلىكتە ئولتۇرۇپ يەيلى"
+      },
+      {
+        "word": "ئولتۇرماق",
+        "pronunciation": "olturmɑq",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ئۇلار كەلگەندە، ھەممىمىز بىرلىكتە ئولتۇرۇپ يەيلى"
+      },
+      {
+        "word": "تەملىك",
+        "pronunciation": "tæmlik",
+        "translation": "美味的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ پولۇ ناھايىتى تەملىك بولىدۇ، سىلەر چوقۇم ياقتۇرىسىلەر"
+      },
+      {
+        "word": "ياقتۇرماق",
+        "pronunciation": "jɑqturmɑq",
+        "translation": "喜欢",
+        "partOfSpeech": "动词",
+        "example": "بۇ پولۇ ناھايىتى تەملىك بولىدۇ، سىلەر چوقۇم ياقتۇرىسىلەر"
+      },
+      {
+        "word": "باشلا",
+        "pronunciation": "bɑʃlɑ",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "كېلىڭلەر، ھازىر باشلايلى"
+      },
+      {
+        "word": "ئىدېيە",
+        "pronunciation": "idejæ",
+        "translation": "主意",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام، ئايگۈل! ياخشى ئىدېيە، نېمە ئېتىمىز؟",
+        "exampleTranslation": "你好，阿依古丽！好主意，我们做什么？"
+      },
+      {
+        "word": "ئات",
+        "pronunciation": "/ɑt/",
+        "translation": "马",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام، ئايگۈل! ياخشى ئىدېيە، نېمە ئېتىمىز؟",
+        "exampleTranslation": "你好，阿依古丽！好主意，我们做什么？"
+      },
+      {
+        "word": "تەييار",
+        "pronunciation": "/tɛjˈjɑr/",
+        "translation": "准备好的",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ، مەن گۆش توغراي، سىز سەۋزىلەرنى تەييارلاڭ.",
+        "exampleTranslation": "好的，我切肉，您准备胡萝卜。"
+      },
+      {
+        "word": "قور",
+        "pronunciation": "/qor/",
+        "translation": "院子",
+        "partOfSpeech": "动词",
+        "example": "ئۇنداقتا، سىز گۆشنى قورۇڭ، مەن گۈرۈچنى يۇيۇپ بېرەي.",
+        "exampleTranslation": "那么，您炒肉，我来洗米。"
+      },
+      {
+        "word": "سال",
+        "pronunciation": "/sɑl/",
+        "translation": "放",
+        "partOfSpeech": "动词",
+        "example": "قازانغا ياغ قۇيۇپ بولدى، ھازىر گۆشنى سالايلى.",
+        "exampleTranslation": "锅里放好油了，现在放肉吧。"
+      },
+      {
+        "word": "ئارىلاش",
+        "pronunciation": "/ɑriˈlɑʃ/",
+        "translation": "混合的",
+        "partOfSpeech": "动词",
+        "example": "سەۋزىلەرنى قوشۇڭ، ئارىلاشتۇرۇپ قورۇيلى.",
+        "exampleTranslation": "加胡萝卜，一起翻炒。"
+      },
+      {
+        "word": "قورۇ",
+        "pronunciation": "/qoˈru/",
+        "translation": "炒",
+        "partOfSpeech": "动词",
+        "example": "سەۋزىلەرنى قوشۇڭ، ئارىلاشتۇرۇپ قورۇيلى.",
+        "exampleTranslation": "加胡萝卜，一起翻炒。"
+      },
+      {
+        "word": "قۇي",
+        "pronunciation": "/quj/",
+        "translation": "倒",
+        "partOfSpeech": "动词",
+        "example": "گۈرۈچنى سېلىپ، سۇ قۇيايلى، ئاندىن دەم ئېلىشقا قويىمىز.",
+        "exampleTranslation": "放米，加水，然后让它焖。"
+      },
+      {
+        "word": "دەم",
+        "pronunciation": "/dæm/",
+        "translation": "呼吸",
+        "partOfSpeech": "名词",
+        "example": "گۈرۈچنى سېلىپ، سۇ قۇيايلى، ئاندىن دەم ئېلىشقا قويىمىز.",
+        "exampleTranslation": "放米，加水，然后让它焖。"
+      },
+      {
+        "word": "قوي",
+        "pronunciation": "/qoj/",
+        "translation": "羊",
+        "partOfSpeech": "动词",
+        "example": "گۈرۈچنى سېلىپ، سۇ قۇيايلى، ئاندىن دەم ئېلىشقا قويىمىز.",
+        "exampleTranslation": "放米，加水，然后让它焖。"
       }
     ]
   },

@@ -59,84 +59,96 @@
   "vocabulary": {
     "items": [
       {
-        "word": "چايخانا",
-        "pronunciation": "tʃɑjχɑnɑ",
-        "translation": "茶馆",
+        "word": "ئىزدە",
+        "pronunciation": "/izdæ/",
+        "translation": "寻找",
+        "partOfSpeech": "动词",
+        "example": "بىز چايخانا ئىزدەۋاتاتتۇق"
+      },
+      {
+        "word": "بوۋاي",
+        "pronunciation": "/bowɑj/",
+        "translation": "爷爷",
         "partOfSpeech": "名词",
-        "example": "بىز چايخانىدا چاي ئىچتۇق.",
-        "exampleTranslation": "我们在茶馆喝了茶。"
+        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى"
       },
       {
-        "word": "بازار",
-        "pronunciation": "bɑzɑr",
-        "translation": "巴扎，市场",
+        "word": "ئورۇن",
+        "pronunciation": "/orun/",
+        "translation": "位置",
         "partOfSpeech": "名词",
-        "example": "بازاردا كۆپلىگەن مېۋىلەر بار.",
-        "exampleTranslation": "巴扎里有很多水果。"
+        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى"
       },
       {
-        "word": "ئۆي",
-        "pronunciation": "øj",
-        "translation": "家，房子",
+        "word": "مەسچىت",
+        "pronunciation": "/mɛstʃit/",
+        "translation": "清真寺",
         "partOfSpeech": "名词",
-        "example": "مەن ئۆيگە قايتتىم.",
-        "exampleTranslation": "我回家了。"
+        "example": "ۋەئەلەيكۇمئەسسالام! چايخانا بازارنىڭ ئوتتۇرىسىدا، چوڭ مەسچىتنىڭ يېنىدا.",
+        "exampleTranslation": "你好！茶馆在巴扎的中间，大清真寺的旁边。"
       },
       {
-        "word": "مەكتەپ",
-        "pronunciation": "mæktɛp",
-        "translation": "学校",
+        "word": "نان",
+        "pronunciation": "/nɑn/",
+        "translation": "馕",
         "partOfSpeech": "名词",
-        "example": "مەكتەپتە ئوقۇغۇچىلار كۆپ.",
-        "exampleTranslation": "学校里学生很多。"
+        "example": "چايخانىدا ئىسسىق چاي، نان ۋە سامسا بار. ئۇ يەر ناھايىتى گۈزەل.",
+        "exampleTranslation": "茶馆里有热茶、馕和烤包子。那里非常漂亮。"
       },
       {
-        "word": "كۈتۈپخانا",
-        "pronunciation": "kytʏpχɑnɑ",
-        "translation": "图书馆",
+        "word": "گۈزەل",
+        "pronunciation": "/ɡyzæl/",
+        "translation": "美丽",
+        "partOfSpeech": "形容词",
+        "example": "چايخانىدا ئىسسىق چاي، نان ۋە سامسا بار. ئۇ يەر ناھايىتى گۈزەل.",
+        "exampleTranslation": "茶馆里有热茶、馕和烤包子。那里非常漂亮。"
+      },
+      {
+        "word": "ئۈچۈن",
+        "pronunciation": "/ytʃyn/",
+        "translation": "为了",
+        "partOfSpeech": "后置词",
+        "example": "بۇ كۈن بىز ئۈچۈن ناھايىتى ياخشى بولدى"
+      },
+      {
+        "word": "يول",
+        "pronunciation": "/jol/",
+        "translation": "路",
         "partOfSpeech": "名词",
-        "example": "كۈتۈپخانىدا كىتابلار بار.",
-        "exampleTranslation": "图书馆里有书。"
+        "example": "بۇ يولدا تۈز يۈرۈڭ، ئاندىن سولغا بۇرۇلۇڭ. چايخانىنى كۆرىسىز.",
+        "exampleTranslation": "沿着这条路直走，然后左转。您就会看到茶馆。"
       },
       {
-        "word": "ئۈستى",
-        "pronunciation": "ʏsti",
-        "translation": "上面",
+        "word": "تۈز",
+        "pronunciation": "/tyz/",
+        "translation": "直",
+        "partOfSpeech": "形容词",
+        "example": "بۇ يولدا تۈز يۈرۈڭ، ئاندىن سولغا بۇرۇلۇڭ. چايخانىنى كۆرىسىز.",
+        "exampleTranslation": "沿着这条路直走，然后左转。您就会看到茶馆。"
+      },
+      {
+        "word": "بۇرۇل",
+        "pronunciation": "/burul/",
+        "translation": "转弯",
+        "partOfSpeech": "动词",
+        "example": "بۇ يولدا تۈز يۈرۈڭ، ئاندىن سولغا بۇرۇلۇڭ. چايخانىنى كۆرىسىز.",
+        "exampleTranslation": "沿着这条路直走，然后左转。您就会看到茶馆。"
+      },
+      {
+        "word": "چۈشەن",
+        "pronunciation": "/tʃyʃæn/",
+        "translation": "理解",
+        "partOfSpeech": "动词",
+        "example": "چۈشەندىم، رەھمەت! چايخانىنىڭ ئىچىدە نېمە بار؟",
+        "exampleTranslation": "明白了，谢谢！茶馆里面有什么？"
+      },
+      {
+        "word": "سامسا",
+        "pronunciation": "/sɑmsɑ/",
+        "translation": "烤包子",
         "partOfSpeech": "名词",
-        "example": "كىتاب ئۈستەلنىڭ ئۈستىدە.",
-        "exampleTranslation": "书在桌子上面。"
-      },
-      {
-        "word": "ئاستى",
-        "pronunciation": "ɑsti",
-        "translation": "下面",
-        "partOfSpeech": "名词",
-        "example": "مۈشۈك ئورۇندۇقنىڭ ئاستىدا.",
-        "exampleTranslation": "猫在椅子下面。"
-      },
-      {
-        "word": "ئىچى",
-        "pronunciation": "itʃi",
-        "translation": "里面",
-        "partOfSpeech": "名词",
-        "example": "چايخانىنىڭ ئىچى ئىسسىق.",
-        "exampleTranslation": "茶馆里面暖和。"
-      },
-      {
-        "word": "قەيەردە",
-        "pronunciation": "qæjɛrdɛ",
-        "translation": "在哪里",
-        "partOfSpeech": "疑问词",
-        "example": "چايخانا قەيەردە؟",
-        "exampleTranslation": "茶馆在哪里？"
-      },
-      {
-        "word": "نەگە",
-        "pronunciation": "nægɛ",
-        "translation": "去哪里",
-        "partOfSpeech": "疑问词",
-        "example": "سىز نەگە بارىسىز؟",
-        "exampleTranslation": "您去哪里？"
+        "example": "چايخانىدا ئىسسىق چاي، نان ۋە سامسا بار. ئۇ يەر ناھايىتى گۈزەل.",
+        "exampleTranslation": "茶馆里有热茶、馕和烤包子。那里非常漂亮。"
       }
     ]
   },

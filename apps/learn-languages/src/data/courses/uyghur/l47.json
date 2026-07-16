@@ -65,100 +65,216 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئادەت",
-        "pronunciation": "ɑdɛt",
-        "translation": "习俗，习惯",
+        "word": "لى",
+        "pronunciation": "li",
+        "translation": "的",
+        "partOfSpeech": "助词",
+        "example": "لى مىڭ، سىلەرنىڭ جۇڭگو تاماق ئادەتلىرىڭلار قانداقراق؟",
+        "exampleTranslation": "李明，你们中国的饮食习俗是怎样的？"
+      },
+      {
+        "word": "مىڭ",
+        "pronunciation": "miŋ",
+        "translation": "千",
+        "partOfSpeech": "数词",
+        "example": "لى مىڭ، سىلەرنىڭ جۇڭگو تاماق ئادەتلىرىڭلار قانداقراق؟",
+        "exampleTranslation": "李明，你们中国的饮食习俗是怎样的？"
+      },
+      {
+        "word": "بېرى",
+        "pronunciation": "beri",
+        "translation": "给",
+        "partOfSpeech": "后置词",
+        "example": "بىز كۆپ يىللاردىن بېرى دوست"
+      },
+      {
+        "word": "توي",
+        "pronunciation": "toj",
+        "translation": "婚礼",
         "partOfSpeech": "名词",
-        "example": "ھەر مىللەتنىڭ ئۆزىگە خاس ئادەتلىرى بار.",
-        "exampleTranslation": "每个民族都有自己独特的习俗。"
+        "example": "بىر كۈنى ئۇ ماڭا: «سىلەرنىڭ توي مۇراسىمىڭلار قانداق بولىدۇ"
+      },
+      {
+        "word": "مۇراسىم",
+        "pronunciation": "murɑsim",
+        "translation": "仪式",
+        "partOfSpeech": "名词",
+        "example": "بىر كۈنى ئۇ ماڭا: «سىلەرنىڭ توي مۇراسىمىڭلار قانداق بولىدۇ"
+      },
+      {
+        "word": "مېھمان",
+        "pronunciation": "mehmɑn",
+        "translation": "客人",
+        "partOfSpeech": "名词",
+        "example": "ئۇيغۇر تويلىرىدا ناھايىتى كۆپ مېھمان كېلىدۇ، چوڭ دەسكۈرلەر بىلەن تاماق بېرىلىدۇ"
       },
       {
         "word": "دەسكۈر",
         "pronunciation": "dɛskyr",
-        "translation": "宴席，酒席",
+        "translation": "桌子",
         "partOfSpeech": "名词",
-        "example": "توي دەسكۈرى ناھايىتى چوڭ بولدى.",
-        "exampleTranslation": "婚礼宴席非常盛大。"
+        "example": "ئۇيغۇر تويلىرىدا ناھايىتى كۆپ مېھمان كېلىدۇ، چوڭ دەسكۈرلەر بىلەن تاماق بېرىلىدۇ"
       },
       {
-        "word": "تەقدىر",
-        "pronunciation": "tɛqdir",
-        "translation": "命运",
-        "partOfSpeech": "名词",
-        "example": "تەقدىرگە ئىشىنىش كۆپ مەدەنىيەتلەردە بار.",
-        "exampleTranslation": "对命运的信仰存在于许多文化中。"
+        "word": "ئالاھىدە",
+        "pronunciation": "ɑlɑhidɛ",
+        "translation": "特别的",
+        "partOfSpeech": "形容词",
+        "example": "توي كىيىملىرىمىز ئالاھىدە بولىدۇ، كېلىن ۋە كۈيئوغۇل ئەنئەنىۋى كىيىملەرنى كىيىدۇ"
       },
       {
-        "word": "مەدەنىيەت",
-        "pronunciation": "mɛdɛnijɛt",
-        "translation": "文化",
+        "word": "كېلىن",
+        "pronunciation": "kelin",
+        "translation": "新娘",
         "partOfSpeech": "名词",
-        "example": "مەدەنىيەت پەرقلىرىنى چۈشىنىش كېرەك.",
-        "exampleTranslation": "需要理解文化差异。"
+        "example": "توي كىيىملىرىمىز ئالاھىدە بولىدۇ، كېلىن ۋە كۈيئوغۇل ئەنئەنىۋى كىيىملەرنى كىيىدۇ"
       },
       {
-        "word": "ئائىلە",
-        "pronunciation": "ɑilɛ",
-        "translation": "家庭",
+        "word": "كۈيئوغۇل",
+        "pronunciation": "kyjoʁul",
+        "translation": "新郎",
         "partOfSpeech": "名词",
-        "example": "ئائىلە مۇناسىۋىتى ئىنتايىن مۇھىم.",
-        "exampleTranslation": "家庭关系非常重要。"
+        "example": "توي كىيىملىرىمىز ئالاھىدە بولىدۇ، كېلىن ۋە كۈيئوغۇل ئەنئەنىۋى كىيىملەرنى كىيىدۇ"
       },
       {
-        "word": "تاماق",
-        "pronunciation": "tɑmɑq",
-        "translation": "饭，餐",
-        "partOfSpeech": "名词",
-        "example": "بۈگۈن تاماقتا چوكا ئىشلەتتۇق.",
-        "exampleTranslation": "今天吃饭我们用了筷子。"
-      },
-      {
-        "word": "كىيىم",
-        "pronunciation": "kijim",
-        "translation": "衣服",
-        "partOfSpeech": "名词",
-        "example": "ئۇيغۇر كىيىملىرى ناھايىتى چىرايلىق.",
-        "exampleTranslation": "维吾尔服装非常漂亮。"
+        "word": "ئەنئەنە",
+        "pronunciation": "ɛnʔɛnɛ",
+        "translation": "传统",
+        "partOfSpeech": "形容词",
+        "example": "بىزدە ئائىلە ئىنتايىن مۇھىم، چوڭلارغا ھۆرمەت قىلىش ئەنئەنىۋى ئادەت.",
+        "exampleTranslation": "我们这里家庭非常重要，尊敬长辈是传统习俗。"
       },
       {
         "word": "ئىسلام",
         "pronunciation": "islɑm",
         "translation": "伊斯兰",
         "partOfSpeech": "名词",
-        "example": "ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار.",
-        "exampleTranslation": "伊斯兰教中有对命运的信仰。"
+        "example": "ھەئە، ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار. ھەممە ئىش ئاللاھنىڭ ئىرادىسى دەپ قارايمىز.",
+        "exampleTranslation": "是的，伊斯兰教中有对命运的信仰。我们认为一切事情都是真主的意欲。"
       },
       {
-        "word": "ئۇيغۇر",
-        "pronunciation": "ujɣur",
-        "translation": "维吾尔",
+        "word": "دىن",
+        "pronunciation": "din",
+        "translation": "宗教",
         "partOfSpeech": "名词",
-        "example": "ئۇيغۇر تويلىرىدا ئاق رەڭ ئاساسلىق.",
-        "exampleTranslation": "维吾尔婚礼以白色为主。"
+        "example": "ھەئە، ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار. ھەممە ئىش ئاللاھنىڭ ئىرادىسى دەپ قارايمىز.",
+        "exampleTranslation": "是的，伊斯兰教中有对命运的信仰。我们认为一切事情都是真主的意欲。"
       },
       {
-        "word": "جۇڭگو",
-        "pronunciation": "dʒuŋgo",
-        "translation": "中国",
+        "word": "نەزىر",
+        "pronunciation": "næzir",
+        "translation": "誓言",
         "partOfSpeech": "名词",
-        "example": "جۇڭگو مەدەنىيىتى ناھايىتى كەڭ.",
-        "exampleTranslation": "中国文化非常博大。"
+        "example": "ئىسلام دىنى بويىچە، توي مۇراسىمىدا نەزىر ئوقۇلىدۇ"
       },
       {
-        "word": "پەرق",
-        "pronunciation": "pɛrq",
-        "translation": "差异，区别",
-        "partOfSpeech": "名词",
-        "example": "مەدەنىيەت پەرقلىرىنى ھۆرمەت قىلىش لازىم.",
-        "exampleTranslation": "必须尊重文化差异。"
+        "word": "ئاڭلىماق",
+        "pronunciation": "ɑŋlimɑq",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "لى مىڭ بۇلارنى ئاڭلاپ ھەيران قالدى"
       },
       {
-        "word": "ھۆرمەت",
-        "pronunciation": "hørmɛt",
-        "translation": "尊重",
+        "word": "ھەيران",
+        "pronunciation": "hæjrɑn",
+        "translation": "惊讶",
+        "partOfSpeech": "形容词",
+        "example": "لى مىڭ بۇلارنى ئاڭلاپ ھەيران قالدى"
+      },
+      {
+        "word": "خاس",
+        "pronunciation": "χɑs",
+        "translation": "特有的",
+        "partOfSpeech": "形容词",
+        "example": "ھەر ئىككى مەدەنىيەتنىڭ ئۆزىگە خاس گۈزەل تەرەپلىرى بار"
+      },
+      {
+        "word": "چوكا",
+        "pronunciation": "tʃokɑ",
+        "translation": "筷子",
         "partOfSpeech": "名词",
-        "example": "چوڭلارغا ھۆرمەت قىلىش ئەنئەنىۋى ئادەت.",
-        "exampleTranslation": "尊敬长辈是传统习俗。"
+        "example": "بىزدە تاماقتا چوكا ئىشلىتىمىز، سىلەرچۇ؟",
+        "exampleTranslation": "我们吃饭用筷子，你们呢？"
+      },
+      {
+        "word": "قول",
+        "pronunciation": "qol",
+        "translation": "手",
+        "partOfSpeech": "名词",
+        "example": "بىز ئۇيغۇرلار ئادەتتە قول بىلەن يەيمىز، ئەمما ھازىر چوكامۇ ئىشلىتىمىز.",
+        "exampleTranslation": "我们维吾尔人通常用手吃，但现在也用筷子。"
+      },
+      {
+        "word": "سورىماق",
+        "pronunciation": "sorimɑq",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "قىزىق ئىكەن. يەنە بىر نەرسە سوراي، سىلەردە ئائىلە مۇناسىۋىتى قانداق؟",
+        "exampleTranslation": "真有趣。再问一件事，你们那里的家庭关系是怎样的？"
+      },
+      {
+        "word": "مۇناسىۋەت",
+        "pronunciation": "munɑsiwæt",
+        "translation": "关系",
+        "partOfSpeech": "名词",
+        "example": "قىزىق ئىكەن. يەنە بىر نەرسە سوراي، سىلەردە ئائىلە مۇناسىۋىتى قانداق؟",
+        "exampleTranslation": "真有趣。再问一件事，你们那里的家庭关系是怎样的？"
+      },
+      {
+        "word": "تەقدىر",
+        "pronunciation": "tæqdir",
+        "translation": "命运",
+        "partOfSpeech": "名词",
+        "example": "بىزدىمۇ شۇنداق، لېكىن سىلەردە تەقدىرگە ئىشىنىش كۈچلۈكمۇ؟",
+        "exampleTranslation": "我们也是，但你们对命运的信仰强烈吗？"
+      },
+      {
+        "word": "كۈچلۈك",
+        "pronunciation": "kytʃlyk",
+        "translation": "强大的",
+        "partOfSpeech": "形容词",
+        "example": "بىزدىمۇ شۇنداق، لېكىن سىلەردە تەقدىرگە ئىشىنىش كۈچلۈكمۇ؟",
+        "exampleTranslation": "我们也是，但你们对命运的信仰强烈吗？"
+      },
+      {
+        "word": "ئاللاھ",
+        "pronunciation": "ɑllɑh",
+        "translation": "安拉",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار. ھەممە ئىش ئاللاھنىڭ ئىرادىسى دەپ قارايمىز.",
+        "exampleTranslation": "是的，伊斯兰教中有对命运的信仰。我们认为一切事情都是真主的意欲。"
+      },
+      {
+        "word": "ئىرادە",
+        "pronunciation": "/irɑdɛ/",
+        "translation": "意志",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار. ھەممە ئىش ئاللاھنىڭ ئىرادىسى دەپ قارايمىز.",
+        "exampleTranslation": "是的，伊斯兰教中有对命运的信仰。我们认为一切事情都是真主的意欲。"
+      },
+      {
+        "word": "قارىماق",
+        "pronunciation": "/qɑrimɑq/",
+        "translation": "看",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، ئىسلام دىنىدا تەقدىرگە ئىشىنىش بار. ھەممە ئىش ئاللاھنىڭ ئىرادىسى دەپ قارايمىز.",
+        "exampleTranslation": "是的，伊斯兰教中有对命运的信仰。我们认为一切事情都是真主的意欲。"
+      },
+      {
+        "word": "يەنىلا",
+        "pronunciation": "/jɛnilɑ/",
+        "translation": "仍然",
+        "partOfSpeech": "副词",
+        "example": "مەدەنىيەت پەرقلىرى بولسىمۇ، بىز يەنىلا ياخشى دوست بولالايمىز، شۇنداقمۇ؟",
+        "exampleTranslation": "即使有文化差异，我们仍然可以做好朋友，对吗？"
+      },
+      {
+        "word": "ئۆزئارا",
+        "pronunciation": "/øzʔɑrɑ/",
+        "translation": "互相",
+        "partOfSpeech": "副词",
+        "example": "ئەلۋەتتە، گەرچە پەرقلىق بولساقمۇ، ئۆزئارا چۈشىنىش ۋە ھۆرمەت قىلىش ئەڭ مۇھىم.",
+        "exampleTranslation": "当然，尽管我们有差异，但相互理解和尊重最重要。"
       }
     ]
   },

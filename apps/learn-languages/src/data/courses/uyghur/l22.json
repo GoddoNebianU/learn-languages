@@ -71,100 +71,60 @@
   "vocabulary": {
     "items": [
       {
+        "word": "مەركەز",
+        "pronunciation": "mærkæz",
+        "translation": "中心",
+        "partOfSpeech": "名词",
+        "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
+        "exampleTranslation": "我去了市中心。先去了博物馆。"
+      },
+      {
+        "word": "ئاۋۋال",
+        "pronunciation": "ɑwwɑl",
+        "translation": "首先",
+        "partOfSpeech": "副词",
+        "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
+        "exampleTranslation": "我去了市中心。先去了博物馆。"
+      },
+      {
         "word": "مۇزېي",
         "pronunciation": "muzej",
         "translation": "博物馆",
         "partOfSpeech": "名词",
-        "example": "بىز مۇزېيغا باردۇق.",
-        "exampleTranslation": "我们去了博物馆。"
+        "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
+        "exampleTranslation": "我去了市中心。先去了博物馆。"
       },
       {
-        "word": "مەنزىرە كۆرۈش سۇپىسى",
-        "pronunciation": "menzire körüsh supisi",
-        "translation": "观景台",
-        "partOfSpeech": "名词",
-        "example": "مەنزىرە كۆرۈش سۇپىسىدىن شەھەرنى كۆردۇق.",
-        "exampleTranslation": "我们从观景台看到了城市。"
-      },
-      {
-        "word": "چايخانا",
-        "pronunciation": "chayxana",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "چايخانىدا چاي ئىچتۇق.",
-        "exampleTranslation": "我们在茶馆喝了茶。"
-      },
-      {
-        "word": "بازار",
-        "pronunciation": "bazar",
-        "translation": "巴扎，市场",
-        "partOfSpeech": "名词",
-        "example": "بازاردا مېۋە ساتتىم.",
-        "exampleTranslation": "我在巴扎卖了水果。"
-      },
-      {
-        "word": "مەكتەپ",
-        "pronunciation": "mektep",
-        "translation": "学校",
-        "partOfSpeech": "名词",
-        "example": "مەكتەپكە باردىڭىزمۇ؟",
-        "exampleTranslation": "你去学校了吗？"
-      },
-      {
-        "word": "كۈتۈپخانا",
-        "pronunciation": "kütüpxana",
-        "translation": "图书馆",
-        "partOfSpeech": "名词",
-        "example": "كۈتۈپخانىدا كىتاب ئوقۇدۇم.",
-        "exampleTranslation": "我在图书馆读了书。"
-      },
-      {
-        "word": "دوختۇر",
-        "pronunciation": "doxtur",
-        "translation": "医生",
-        "partOfSpeech": "名词",
-        "example": "دوختۇرغا كۆرۈندۈم.",
-        "exampleTranslation": "我去看了医生。"
-      },
-      {
-        "word": "ئۆي",
-        "pronunciation": "öy",
-        "translation": "家",
-        "partOfSpeech": "名词",
-        "example": "ئۆيگە قايتتىم.",
-        "exampleTranslation": "我回家了。"
-      },
-      {
-        "word": "دۇكان",
-        "pronunciation": "dukan",
-        "translation": "商店",
-        "partOfSpeech": "名词",
-        "example": "دۇكاندا نان ئالدىم.",
-        "exampleTranslation": "我在商店买了馕。"
-      },
-      {
-        "word": "ئىستانسا",
-        "pronunciation": "istansa",
-        "translation": "车站",
-        "partOfSpeech": "名词",
-        "example": "ئىستانسىغا باردىڭىزمۇ؟",
-        "exampleTranslation": "你去车站了吗？"
-      },
-      {
-        "word": "قەدىمكى",
-        "pronunciation": "qedimki",
-        "translation": "古代的",
+        "word": "قەدىم",
+        "pronunciation": "qædim",
+        "translation": "古代",
         "partOfSpeech": "形容词",
-        "example": "قەدىمكى بۇيۇملارنى كۆردۇق.",
-        "exampleTranslation": "我们看到了古代的物品。"
+        "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
+        "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"
       },
       {
-        "word": "گۈزەل",
-        "pronunciation": "güzel",
-        "translation": "美丽的",
-        "partOfSpeech": "形容词",
-        "example": "گۈزەل مەنزىرىلەرنى كۆردۇم.",
-        "exampleTranslation": "我看到了美丽的风景。"
+        "word": "بۇيۇم",
+        "pronunciation": "bujum",
+        "translation": "物品",
+        "partOfSpeech": "名词",
+        "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
+        "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"
+      },
+      {
+        "word": "مەنزىرە",
+        "pronunciation": "mænziræ",
+        "translation": "风景",
+        "partOfSpeech": "名词",
+        "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
+        "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"
+      },
+      {
+        "word": "سۇپا",
+        "pronunciation": "supɑ",
+        "translation": "台子",
+        "partOfSpeech": "名词",
+        "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
+        "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"
       }
     ]
   },

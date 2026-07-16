@@ -59,84 +59,27 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئېسىل",
-        "pronunciation": "esil",
-        "translation": "精美的，优质的，香的（茶）",
+        "word": "تېتى",
+        "pronunciation": "teti",
+        "translation": "味道",
+        "partOfSpeech": "动词",
+        "example": "قىزىل ئالما ئەڭ تاتلىق. مەن ئۇنى تېتىپ كۆردۈم.",
+        "exampleTranslation": "红苹果最甜。我尝过了。"
+      },
+      {
+        "word": "ئۆرۈك",
+        "pronunciation": "ørʏk",
+        "translation": "杏子",
+        "partOfSpeech": "名词",
+        "example": "مەن ئالما ۋە ئۆرۈك ئالدىم. ئالمىلار ناھايىتى تاتلىق ئىدى.",
+        "exampleTranslation": "我买了苹果和杏子。苹果非常甜。"
+      },
+      {
+        "word": "راست",
+        "pronunciation": "rɑst",
+        "translation": "真的",
         "partOfSpeech": "形容词",
-        "example": "بۇ چايخانىنىڭ چېيى ئەڭ ئېسىل.",
-        "exampleTranslation": "这个茶馆的茶最香。"
-      },
-      {
-        "word": "پىششىق",
-        "pronunciation": "pishshiq",
-        "translation": "熟的，熟练的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ئۆرۈكلەر پىششىق ۋە تاتلىق.",
-        "exampleTranslation": "这些杏子熟且甜。"
-      },
-      {
-        "word": "چىرايلىق",
-        "pronunciation": "chirayliq",
-        "translation": "漂亮的",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ ئەڭ چىرايلىق قىز.",
-        "exampleTranslation": "她是最漂亮的女孩。"
-      },
-      {
-        "word": "ئېگىز",
-        "pronunciation": "egiz",
-        "translation": "高的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ بىنا شەھەردىكى ئەڭ ئېگىز بىنا.",
-        "exampleTranslation": "这座楼是城里最高的楼。"
-      },
-      {
-        "word": "تېز",
-        "pronunciation": "tez",
-        "translation": "快的",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ ئەڭ تېز يۈگۈردى.",
-        "exampleTranslation": "他跑得最快。"
-      },
-      {
-        "word": "ئېنىق",
-        "pronunciation": "eniq",
-        "translation": "清楚的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ سوئالغا ئەڭ ئېنىق جاۋاب بەردى.",
-        "exampleTranslation": "他对这个问题给出了最清楚的回答。"
-      },
-      {
-        "word": "قايسى",
-        "pronunciation": "qaysi",
-        "translation": "哪个，哪些",
-        "partOfSpeech": "疑问代词",
-        "example": "قايسى كىتاب ئەڭ ياخشى؟",
-        "exampleTranslation": "哪本书最好？"
-      },
-      {
-        "word": "نە",
-        "pronunciation": "ne",
-        "translation": "哪（用于选择）",
-        "partOfSpeech": "疑问代词",
-        "example": "سىز نە خىل مېۋىنى ياخشى كۆرىسىز؟",
-        "exampleTranslation": "您喜欢哪种水果？"
-      },
-      {
-        "word": "قانداق",
-        "pronunciation": "qandaq",
-        "translation": "怎么样",
-        "partOfSpeech": "疑问代词",
-        "example": "بۈگۈن ھاۋا قانداق؟",
-        "exampleTranslation": "今天天气怎么样？"
-      },
-      {
-        "word": "نېمە",
-        "pronunciation": "neme",
-        "translation": "什么",
-        "partOfSpeech": "疑问代词",
-        "example": "بۇ نېمە؟",
-        "exampleTranslation": "这是什么？"
+        "example": "مەن ئۇنى يېدىم، راستتىنلا ئەڭ ياخشى ئىدى"
       }
     ]
   },

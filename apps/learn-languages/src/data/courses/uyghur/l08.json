@@ -72,99 +72,63 @@
     "items": [
       {
         "word": "سۈرەت",
-        "pronunciation": "sürät",
-        "translation": "照片",
+        "pronunciation": "syrɛt",
+        "translation": "图片",
         "partOfSpeech": "名词",
-        "example": "بۇ سۈرەتتە كىملەر بار؟",
-        "exampleTranslation": "这张照片里都有谁？"
-      },
-      {
-        "word": "كىشى",
-        "pronunciation": "kishi",
-        "translation": "人",
-        "partOfSpeech": "名词",
-        "example": "بۇ يەردە ئۈچ كىشى بار.",
-        "exampleTranslation": "这里有三个人。"
-      },
-      {
-        "word": "دادا",
-        "pronunciation": "dada",
-        "translation": "爸爸",
-        "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ دادام.",
-        "exampleTranslation": "这是我的爸爸。"
-      },
-      {
-        "word": "ئانا",
-        "pronunciation": "ana",
-        "translation": "妈妈",
-        "partOfSpeech": "名词",
-        "example": "ئانام ئۆيدە.",
-        "exampleTranslation": "我妈妈在家。"
-      },
-      {
-        "word": "ئاكا",
-        "pronunciation": "aka",
-        "translation": "哥哥",
-        "partOfSpeech": "名词",
-        "example": "ئاكام ئوقۇغۇچى.",
-        "exampleTranslation": "我哥哥是学生。"
-      },
-      {
-        "word": "ئاچا",
-        "pronunciation": "acha",
-        "translation": "姐姐",
-        "partOfSpeech": "名词",
-        "example": "ئاچام دوختۇر.",
-        "exampleTranslation": "我姐姐是医生。"
-      },
-      {
-        "word": "ئۇكا",
-        "pronunciation": "uka",
-        "translation": "弟弟",
-        "partOfSpeech": "名词",
-        "example": "ئۇكام كىچىك.",
-        "exampleTranslation": "我弟弟小。"
-      },
-      {
-        "word": "بۇ",
-        "pronunciation": "bu",
-        "translation": "这",
-        "partOfSpeech": "指示代词",
-        "example": "بۇ كىتاب.",
-        "exampleTranslation": "这是书。"
-      },
-      {
-        "word": "شۇ",
-        "pronunciation": "shu",
-        "translation": "那（指已提及的）",
-        "partOfSpeech": "指示代词",
-        "example": "شۇ كىشى مېنىڭ دوستۇم.",
-        "exampleTranslation": "那个人是我的朋友。"
-      },
-      {
-        "word": "ئۇ",
-        "pronunciation": "u",
-        "translation": "那（远指）",
-        "partOfSpeech": "指示代词",
-        "example": "ئۇ ئۆي چوڭ.",
-        "exampleTranslation": "那房子大。"
-      },
-      {
-        "word": "يېنىدا",
-        "pronunciation": "yénida",
-        "translation": "在...旁边",
-        "partOfSpeech": "后置词",
-        "example": "ئۇ مېنىڭ يېنىمدا.",
-        "exampleTranslation": "他在我旁边。"
+        "example": "ئەھمەد، بۇ سۈرەتتە كىملەر بار؟",
+        "exampleTranslation": "艾合买提，这张照片里都有谁？"
       },
       {
         "word": "ئوڭ",
-        "pronunciation": "ong",
+        "pronunciation": "oŋ",
         "translation": "右",
         "partOfSpeech": "形容词",
-        "example": "ئوڭ تەرەپتە كىم بار؟",
-        "exampleTranslation": "右边有谁？"
+        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ"
+      },
+      {
+        "word": "تەرەپ",
+        "pronunciation": "tæræp",
+        "translation": "方面",
+        "partOfSpeech": "名词",
+        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ"
+      },
+      {
+        "word": "سول",
+        "pronunciation": "sol",
+        "translation": "左",
+        "partOfSpeech": "形容词",
+        "example": "بۇ مېنىڭ ئانام، ئۇ سول تەرەپتە"
+      },
+      {
+        "word": "ئەڭ",
+        "pronunciation": "æŋ",
+        "translation": "最",
+        "partOfSpeech": "副词",
+        "example": "ھەئە، ئۇ مېنىڭ ئۇكام. ئۇ ئەڭ كىچىك.",
+        "exampleTranslation": "是的，他是我的弟弟。他最小。"
+      },
+      {
+        "word": "كۆرسەت",
+        "pronunciation": "kørsæt",
+        "translation": "显示",
+        "partOfSpeech": "动词",
+        "example": "بۇ سۈرەت بىزنىڭ ئائىلىمىزنى كۆرسىتىدۇ"
+      },
+      {
+        "word": "ئەھمەد",
+        "pronunciation": "æhmæd",
+        "translation": "艾哈迈德",
+        "partOfSpeech": "名词",
+        "example": "ئەھمەد، بۇ سۈرەتتە كىملەر بار؟",
+        "exampleTranslation": "艾合买提，这张照片里都有谁？"
+      },
+      {
+        "word": "نەچچە",
+        "pronunciation": "nætʃtʃæ",
+        "translation": "几个",
+        "partOfSpeech": "数词",
+        "example": "سىزنىڭ ئائىلىڭىز نەچچە كىشى؟",
+        "exampleTranslation": "你家有几口人？"
       }
     ]
   },

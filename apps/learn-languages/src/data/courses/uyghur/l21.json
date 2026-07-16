@@ -71,100 +71,56 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئوقۇدۇم",
-        "pronunciation": "oqudum",
-        "translation": "我读了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن كىتاب ئوقۇدۇم.",
-        "exampleTranslation": "我读了书。"
+        "word": "قىزىقارلىق",
+        "pronunciation": "/qiziqɑrliq/",
+        "translation": "有趣的",
+        "partOfSpeech": "形容词",
+        "example": "بىر قىزىقارلىق كىتاب سېتىۋالدىم"
       },
       {
-        "word": "يازدىم",
-        "pronunciation": "yazdim",
-        "translation": "我写了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن خەت يازدىم.",
-        "exampleTranslation": "我写了信。"
+        "word": "مۇزىكا",
+        "pronunciation": "/muzikɑ/",
+        "translation": "音乐",
+        "partOfSpeech": "名词",
+        "example": "كەچتە تېلېۋىزور كۆردۈم ۋە مۇزىكا ئاڭلىدىم"
       },
       {
-        "word": "كۆردۈم",
-        "pronunciation": "kördüm",
-        "translation": "我看到了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن دوستۇمنى كۆردۈم.",
-        "exampleTranslation": "我看到了我的朋友。"
+        "word": "ئاڭلا",
+        "pronunciation": "/ɑŋlɑ/",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئاڭلىدىم، سەن كۆڭلەك سېتىۋالدىڭ. مەن چاي ئىچتىم ۋە دوستلار بىلەن سۆزلەشتىم.",
+        "exampleTranslation": "我听说你买了衬衫。我喝了茶并和朋友们聊了天。"
       },
       {
-        "word": "ئاڭلىدىم",
-        "pronunciation": "anglidim",
-        "translation": "我听了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن مۇزىكا ئاڭلىدىم.",
-        "exampleTranslation": "我听了音乐。"
+        "word": "ۋەزىپە",
+        "pronunciation": "/wɛzipɛ/",
+        "translation": "任务",
+        "partOfSpeech": "名词",
+        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم"
       },
       {
-        "word": "يەدىم",
-        "pronunciation": "yedim",
-        "translation": "我吃了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن تاماق يەدىم.",
-        "exampleTranslation": "我吃了饭。"
+        "word": "ئويلىماق",
+        "pronunciation": "/ojlimɑq/",
+        "translation": "想",
+        "partOfSpeech": "动词",
+        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم"
       },
       {
-        "word": "ئىچتىم",
-        "pronunciation": "içtim",
-        "translation": "我喝了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن چاي ئىچتىم.",
-        "exampleTranslation": "我喝了茶。"
+        "word": "ئوقۇماق",
+        "pronunciation": "/oqumɑq/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "قانداق كىتاب ئوقۇدۇڭ؟",
+        "exampleTranslation": "你读了什么书？"
       },
       {
-        "word": "كەلدىم",
-        "pronunciation": "keldim",
-        "translation": "我来了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن ئۆيگە كەلدىم.",
-        "exampleTranslation": "我回家了。"
-      },
-      {
-        "word": "باردىم",
-        "pronunciation": "bardim",
-        "translation": "我去了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن بازارغا باردىم.",
-        "exampleTranslation": "我去了市场。"
-      },
-      {
-        "word": "ئىشلىدىم",
-        "pronunciation": "işlidim",
-        "translation": "我做了/工作了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن مەكتەپتە ئىشلىدىم.",
-        "exampleTranslation": "我在学校工作了。"
-      },
-      {
-        "word": "ئويلىدىم",
-        "pronunciation": "oylidim",
-        "translation": "我想了/思考了",
-        "partOfSpeech": "动词（过去时第一人称单数）",
-        "example": "مەن بۇ مەسىلىنى ئويلىدىم.",
-        "exampleTranslation": "我想了这个问题。"
-      },
-      {
-        "word": "تۈنۈگۈن",
-        "pronunciation": "tünügün",
-        "translation": "昨天",
-        "partOfSpeech": "副词",
-        "example": "تۈنۈگۈن مەن بازارغا باردىم.",
-        "exampleTranslation": "昨天我去了市场。"
-      },
-      {
-        "word": "بۈگۈن",
-        "pronunciation": "bügün",
-        "translation": "今天",
-        "partOfSpeech": "副词",
-        "example": "بۈگۈن مەن مەكتەپتە ئىشلىدىم.",
-        "exampleTranslation": "今天我在学校工作了。"
+        "word": "تارىخ",
+        "pronunciation": "/tɑrix/",
+        "translation": "历史",
+        "partOfSpeech": "名词",
+        "example": "ئۇيغۇر تارىخى ھەققىدە بىر كىتاب ئوقۇدۇم.",
+        "exampleTranslation": "我读了一本关于维吾尔历史的书。"
       }
     ]
   },

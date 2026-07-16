@@ -71,100 +71,60 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بىر",
-        "pronunciation": "bir",
-        "translation": "一",
-        "partOfSpeech": "数词",
-        "example": "مېنىڭ بىر ئاكام بار.",
-        "exampleTranslation": "我有一个哥哥。"
+        "word": "ئاتا-ئانا",
+        "pronunciation": "/ɑtɑ-ɑnɑ/",
+        "translation": "父母",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار. ئاتا-ئانام، مەن ۋە ئۈچ قېرىندىشىم.",
+        "exampleTranslation": "我家有六口人。父母、我和三个兄弟姐妹。"
       },
       {
-        "word": "ئىككى",
-        "pronunciation": "ikki",
-        "translation": "二",
-        "partOfSpeech": "数词",
-        "example": "ئۇنىڭ ئىككى قېرىندىشى بار.",
-        "exampleTranslation": "他有两个兄弟姐妹。"
-      },
-      {
-        "word": "ئۈچ",
-        "pronunciation": "üch",
-        "translation": "三",
-        "partOfSpeech": "数词",
-        "example": "بىز ئۈچ كىشى.",
-        "exampleTranslation": "我们三个人。"
-      },
-      {
-        "word": "تۆت",
-        "pronunciation": "töt",
-        "translation": "四",
-        "partOfSpeech": "数词",
-        "example": "ئۇنىڭ تۆت كىتابى بار.",
-        "exampleTranslation": "他有四本书。"
-      },
-      {
-        "word": "بەش",
-        "pronunciation": "besh",
-        "translation": "五",
-        "partOfSpeech": "数词",
-        "example": "مېنىڭ بەش دوستۇم بار.",
-        "exampleTranslation": "我有五个朋友。"
-      },
-      {
-        "word": "ئالتە",
-        "pronunciation": "alte",
-        "translation": "六",
-        "partOfSpeech": "数词",
-        "example": "ئائىلەمدە ئالتە كىشى بار.",
-        "exampleTranslation": "我家有六口人。"
-      },
-      {
-        "word": "يەتتە",
-        "pronunciation": "yette",
-        "translation": "七",
-        "partOfSpeech": "数词",
-        "example": "بىر ھەپتىدە يەتتە كۈن بار.",
-        "exampleTranslation": "一周有七天。"
-      },
-      {
-        "word": "سەككىز",
-        "pronunciation": "sekkiz",
-        "translation": "八",
-        "partOfSpeech": "数词",
-        "example": "ئۇ سەككىز ياشتا.",
-        "exampleTranslation": "他八岁。"
-      },
-      {
-        "word": "توققۇز",
-        "pronunciation": "toqquz",
-        "translation": "九",
-        "partOfSpeech": "数词",
-        "example": "سىنىپتا توققۇز ئوقۇغۇچى بار.",
-        "exampleTranslation": "班里有九个学生。"
-      },
-      {
-        "word": "ئون",
-        "pronunciation": "on",
-        "translation": "十",
-        "partOfSpeech": "数词",
-        "example": "مەن ئون ياشتا.",
-        "exampleTranslation": "我十岁。"
+        "word": "قېرىنداش",
+        "pronunciation": "/qerindɑʃ/",
+        "translation": "兄弟姐妹",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار. ئاتا-ئانام، مەن ۋە ئۈچ قېرىندىشىم.",
+        "exampleTranslation": "我家有六口人。父母、我和三个兄弟姐妹。"
       },
       {
         "word": "قانچە",
-        "pronunciation": "qanche",
-        "translation": "多少（用于可数或不可数）",
-        "partOfSpeech": "疑问代词",
-        "example": "سىزنىڭ قانچە قېرىندىشىڭىز بار؟",
-        "exampleTranslation": "你有几个兄弟姐妹？"
+        "pronunciation": "/qɑntʃɛ/",
+        "translation": "多少",
+        "partOfSpeech": "代词",
+        "example": "مەنمۇ ياخشى. مەريەم، سىزنىڭ ئائىلىڭىزدە قانچە كىشى بار؟",
+        "exampleTranslation": "我也很好。玛丽亚姆，你家有几口人？"
       },
       {
-        "word": "نەچچە",
-        "pronunciation": "nechche",
-        "translation": "几个（用于可数）",
-        "partOfSpeech": "疑问代词",
-        "example": "بۇ يەردە نەچچە كىتاب بار؟",
-        "exampleTranslation": "这里有几本书？"
+        "word": "مەريەم",
+        "pronunciation": "/mɛrjɛm/",
+        "translation": "玛丽亚",
+        "partOfSpeech": "名词",
+        "example": "ئەسسالامۇئەلەيكۇم، مەريەم! ياخشىمۇسىز؟",
+        "exampleTranslation": "你好，玛丽亚姆！你好吗？"
+      },
+      {
+        "word": "ئىنى",
+        "pronunciation": "/ini/",
+        "translation": "弟弟",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، بىر ئاكام، بىر ئاچام ۋە بىر ئىنىم بار.",
+        "exampleTranslation": "是的，有一个哥哥、一个姐姐和一个弟弟。"
+      },
+      {
+        "word": "ئون",
+        "pronunciation": "/on/",
+        "translation": "十",
+        "partOfSpeech": "数词",
+        "example": "ئىنىمنىڭ ئىسمى ئەنۋەر. ئۇ ئون ياشتا.",
+        "exampleTranslation": "我弟弟叫安瓦尔。他十岁。"
+      },
+      {
+        "word": "ئارزۇ",
+        "pronunciation": "/ɑrzu/",
+        "translation": "愿望",
+        "partOfSpeech": "名词",
+        "example": "مەن ئائىلەڭىزنى كۆرۈشنى ئارزۇ قىلىمەن. خوش، مەريەم!",
+        "exampleTranslation": "我希望能见到你的家人。再见，玛丽亚姆！"
       }
     ]
   },

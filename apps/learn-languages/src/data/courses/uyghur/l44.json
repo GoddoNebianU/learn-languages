@@ -60,99 +60,202 @@
     "items": [
       {
         "word": "قارار",
-        "pronunciation": "qɑrɑr",
+        "pronunciation": "/qɑˈrɑr/",
         "translation": "决定",
         "partOfSpeech": "名词",
-        "example": "ئۇ بىر مۇھىم قارار چىقاردى.",
-        "exampleTranslation": "他做了一个重要的决定。"
+        "example": "ئەلى، سەن نېمە ئۈچۈن چەتئەلگە ئوقۇشقا بارماي، ئۆز يۇرتۇڭدا قېلىشنى قارار قىلدىڭ؟",
+        "exampleTranslation": "艾力，你为什么决定不去国外留学，而是留在你的家乡？"
       },
       {
-        "word": "تاللاش",
-        "pronunciation": "tɑllɑʃ",
-        "translation": "选择",
+        "word": "چىقار",
+        "pronunciation": "/tʃiˈqɑr/",
+        "translation": "输出",
+        "partOfSpeech": "动词",
+        "example": "ئەلى بۈگۈن بىر مۇھىم قارار چىقىرىشى كېرەك ئىدى"
+      },
+      {
+        "word": "خىل",
+        "pronunciation": "/χil/",
+        "translation": "种类",
+        "partOfSpeech": "量词",
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
+      },
+      {
+        "word": "ئارا",
+        "pronunciation": "/ɑˈrɑ/",
+        "translation": "之间",
         "partOfSpeech": "名词",
-        "example": "ئىككى تاللاش ئارىسىدا قالدىم.",
-        "exampleTranslation": "我在两个选择之间犹豫。"
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
       },
       {
-        "word": "تەكلىپ",
-        "pronunciation": "tɛklip",
-        "translation": "邀请；提议",
+        "word": "بىرىنچى",
+        "pronunciation": "/biˈrintʃi/",
+        "translation": "第一",
+        "partOfSpeech": "数词",
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
+      },
+      {
+        "word": "چەتئەل",
+        "pronunciation": "/tʃætˈʔæl/",
+        "translation": "外国",
         "partOfSpeech": "名词",
-        "example": "ئۇنىڭ تەكلىپىنى قوبۇل قىلدىم.",
-        "exampleTranslation": "我接受了他的邀请。"
+        "example": "ئەلى، سەن نېمە ئۈچۈن چەتئەلگە ئوقۇشقا بارماي، ئۆز يۇرتۇڭدا قېلىشنى قارار قىلدىڭ؟",
+        "exampleTranslation": "艾力，你为什么决定不去国外留学，而是留在你的家乡？"
       },
       {
-        "word": "ئەڭ",
-        "pronunciation": "ɛŋ",
-        "translation": "最",
-        "partOfSpeech": "副词",
-        "example": "بۇ ئەڭ ياخشى تاللاش.",
-        "exampleTranslation": "这是最好的选择。"
+        "word": "بېرىش",
+        "pronunciation": "/beˈriʃ/",
+        "translation": "给",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
       },
       {
-        "word": "ياخشى",
-        "pronunciation": "jɑχʃi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
+        "word": "ئىككىنچى",
+        "pronunciation": "/ikˈkintʃi/",
+        "translation": "第二",
+        "partOfSpeech": "数词",
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
       },
       {
-        "word": "ناچار",
-        "pronunciation": "nɑtʃɑr",
-        "translation": "坏；差",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ناچار خەۋەر.",
-        "exampleTranslation": "这是个坏消息。"
+        "word": "يۇرت",
+        "pronunciation": "/jurt/",
+        "translation": "家乡",
+        "partOfSpeech": "名词",
+        "example": "ئەلى، سەن نېمە ئۈچۈن چەتئەلگە ئوقۇشقا بارماي، ئۆز يۇرتۇڭدا قېلىشنى قارار قىلدىڭ؟",
+        "exampleTranslation": "艾力，你为什么决定不去国外留学，而是留在你的家乡？"
       },
       {
-        "word": "ئەگەر",
-        "pronunciation": "ægær",
-        "translation": "如果",
-        "partOfSpeech": "连词",
-        "example": "ئەگەر ۋاقىت بولسا، كېلىمەن.",
-        "exampleTranslation": "如果有时间，我会来。"
+        "word": "قىلىش",
+        "pronunciation": "/qiˈliʃ/",
+        "translation": "做",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئىككى خىل تاللاش ئارىسىدا قالدى: بىرىنچىسى، چەتئەلگە ئوقۇشقا بېرىش؛ ئىككىنچىسى، ئۆز يۇرتىدا خىزمەت قىلىش"
       },
       {
-        "word": "چۈنكى",
-        "pronunciation": "tʃynki",
-        "translation": "因为",
-        "partOfSpeech": "连词",
-        "example": "مەن كەلمىدىم، چۈنكى ئىشىم بار ئىدى.",
-        "exampleTranslation": "我没来，因为我有事。"
+        "word": "قايغۇ",
+        "pronunciation": "/qɑjˈʁu/",
+        "translation": "悲伤",
+        "partOfSpeech": "名词",
+        "example": "لېكىن ئائىلىسىدىن يىراق قېلىش ئۇنى بەك قايغۇغا سالاتتى"
       },
       {
-        "word": "شۇڭا",
-        "pronunciation": "ʃuŋɑ",
-        "translation": "所以",
-        "partOfSpeech": "连词",
-        "example": "ھاۋا سوغۇق، شۇڭا پالتو كىيىمەن.",
-        "exampleTranslation": "天气冷，所以我穿大衣。"
+        "word": "سالماق",
+        "pronunciation": "/sɑlˈmɑq/",
+        "translation": "重量",
+        "partOfSpeech": "动词",
+        "example": "لېكىن ئائىلىسىدىن يىراق قېلىش ئۇنى بەك قايغۇغا سالاتتى"
       },
       {
-        "word": "لېكىن",
-        "pronunciation": "lekin",
-        "translation": "但是",
-        "partOfSpeech": "连词",
-        "example": "مەن بارىمەن، لېكىن ئۇ بارمايدۇ.",
-        "exampleTranslation": "我去，但是他不去。"
+        "word": "شىركەت",
+        "pronunciation": "ʃirkɛt",
+        "translation": "公司",
+        "partOfSpeech": "名词",
+        "example": "شۇڭا سەن يەرلىك شىركەتتە ئىشلەشنى تاللىدىڭمۇ؟",
+        "exampleTranslation": "所以你选择了在当地公司工作吗？"
       },
       {
         "word": "ئىلتىماس",
         "pronunciation": "iltimɑs",
-        "translation": "申请；请求",
+        "translation": "请求",
         "partOfSpeech": "名词",
-        "example": "ئىلتىماسىڭىز قوبۇل قىلىندى.",
-        "exampleTranslation": "您的申请被接受了。"
+        "example": "شۇنداق. مەن بۈگۈن ئىلتىماس يوللىدىم. ئەگەر قوبۇل قىلىنسا، مەن بەك خۇشال بولىمەن.",
+        "exampleTranslation": "是的。我今天递交了申请。如果被录取，我会非常高兴。"
+      },
+      {
+        "word": "پۇرسەت",
+        "pronunciation": "pursɛt",
+        "translation": "机会",
+        "partOfSpeech": "名词",
+        "example": "لېكىن چەتئەلدە ئوقۇش ساڭا ياخشى پۇرسەت بولاتتى. ئەگەر بارساڭ، كەلگۈسىڭ ياخشى بولاتتى.",
+        "exampleTranslation": "但是出国留学对你来说是个好机会。如果你去了，你的未来会更好。"
       },
       {
         "word": "رازى",
         "pronunciation": "rɑzi",
         "translation": "满意",
         "partOfSpeech": "形容词",
-        "example": "مەن بۇ ئىشتىن رازى.",
-        "exampleTranslation": "我对这件事满意。"
+        "example": "رەھمەت، ئايگۈل. مەن بۇ قارارىمدىن رازى. چۈنكى مەن ئۆز يۇرتۇمدا بەختلىك بولالايمەن.",
+        "exampleTranslation": "谢谢，阿依古丽。我对这个决定很满意。因为我在自己的家乡可以幸福。"
+      },
+      {
+        "word": "قېلىش",
+        "pronunciation": "qeliʃ",
+        "translation": "留下",
+        "partOfSpeech": "名词",
+        "example": "ئەلى، سەن نېمە ئۈچۈن چەتئەلگە ئوقۇشقا بارماي، ئۆز يۇرتۇڭدا قېلىشنى قارار قىلدىڭ؟",
+        "exampleTranslation": "艾力，你为什么决定不去国外留学，而是留在你的家乡？"
+      },
+      {
+        "word": "ئايرىل",
+        "pronunciation": "ɑjril",
+        "translation": "分离",
+        "partOfSpeech": "动词",
+        "example": "ھە، بۇ راست. گەرچە چەتئەلدە ئوقۇش ياخشى بولسىمۇ، ئەمما مەن ئائىلەمدىن ئايرىلىشنى خالىمايمەن.",
+        "exampleTranslation": "是的，这是真的。尽管出国留学很好，但是我不想离开我的家人。"
+      },
+      {
+        "word": "تاللى",
+        "pronunciation": "tɑlli",
+        "translation": "选择",
+        "partOfSpeech": "动词",
+        "example": "شۇڭا سەن يەرلىك شىركەتتە ئىشلەشنى تاللىدىڭمۇ؟",
+        "exampleTranslation": "所以你选择了在当地公司工作吗？"
+      },
+      {
+        "word": "يوللى",
+        "pronunciation": "jolli",
+        "translation": "道路",
+        "partOfSpeech": "动词",
+        "example": "شۇنداق. مەن بۈگۈن ئىلتىماس يوللىدىم. ئەگەر قوبۇل قىلىنسا، مەن بەك خۇشال بولىمەن.",
+        "exampleTranslation": "是的。我今天递交了申请。如果被录取，我会非常高兴。"
+      },
+      {
+        "word": "قوبۇل",
+        "pronunciation": "qobul",
+        "translation": "接受",
+        "partOfSpeech": "名词",
+        "example": "شۇنداق. مەن بۈگۈن ئىلتىماس يوللىدىم. ئەگەر قوبۇل قىلىنسا، مەن بەك خۇشال بولىمەن.",
+        "exampleTranslation": "是的。我今天递交了申请。如果被录取，我会非常高兴。"
+      },
+      {
+        "word": "ھۆرمەت",
+        "pronunciation": "hørmɛt",
+        "translation": "尊敬",
+        "partOfSpeech": "名词",
+        "example": "مەن سېنىڭ قارارىڭنى ھۆرمەت قىلىمەن. ئائىلە ھەقىقەتەن مۇھىم. مەن ساڭا ئامەت تىلەيمەن!",
+        "exampleTranslation": "我尊重你的决定。家人确实很重要。我祝你幸运！"
+      },
+      {
+        "word": "ھەقىقەت",
+        "pronunciation": "hɛqiqɛt",
+        "translation": "真理",
+        "partOfSpeech": "副词",
+        "example": "مەن سېنىڭ قارارىڭنى ھۆرمەت قىلىمەن. ئائىلە ھەقىقەتەن مۇھىم. مەن ساڭا ئامەت تىلەيمەن!",
+        "exampleTranslation": "我尊重你的决定。家人确实很重要。我祝你幸运！"
+      },
+      {
+        "word": "ئامەت",
+        "pronunciation": "ɑmɛt",
+        "translation": "运气",
+        "partOfSpeech": "名词",
+        "example": "مەن سېنىڭ قارارىڭنى ھۆرمەت قىلىمەن. ئائىلە ھەقىقەتەن مۇھىم. مەن ساڭا ئامەت تىلەيمەن!",
+        "exampleTranslation": "我尊重你的决定。家人确实很重要。我祝你幸运！"
+      },
+      {
+        "word": "تىلە",
+        "pronunciation": "/tilɛ/",
+        "translation": "愿望",
+        "partOfSpeech": "动词",
+        "example": "مەن سېنىڭ قارارىڭنى ھۆرمەت قىلىمەن. ئائىلە ھەقىقەتەن مۇھىم. مەن ساڭا ئامەت تىلەيمەن!",
+        "exampleTranslation": "我尊重你的决定。家人确实很重要。我祝你幸运！"
+      },
+      {
+        "word": "بەخت",
+        "pronunciation": "/bæxt/",
+        "translation": "幸福",
+        "partOfSpeech": "形容词",
+        "example": "رەھمەت، ئايگۈل. مەن بۇ قارارىمدىن رازى. چۈنكى مەن ئۆز يۇرتۇمدا بەختلىك بولالايمەن.",
+        "exampleTranslation": "谢谢，阿依古丽。我对这个决定很满意。因为我在自己的家乡可以幸福。"
       }
     ]
   },

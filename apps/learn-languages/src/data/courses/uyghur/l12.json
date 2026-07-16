@@ -59,100 +59,103 @@
   "vocabulary": {
     "items": [
       {
-        "word": "قىزىل",
-        "pronunciation": "qizil",
-        "translation": "红色的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ قىزىل كۆڭلەك ناھايىتى چىرايلىق.",
-        "exampleTranslation": "这件红衬衫非常漂亮。"
+        "word": "كىيىم",
+        "pronunciation": "/kijim/",
+        "translation": "衣服",
+        "partOfSpeech": "名词",
+        "example": "سىزنىڭ تەمىڭىز ناھايىتى ياخشى! بۇ كىيىملەر سىزگە بەك ماس كېلىدۇ.",
+        "exampleTranslation": "您的品味非常好！这些衣服很适合您。"
       },
       {
-        "word": "كۆك",
-        "pronunciation": "kök",
-        "translation": "蓝色的",
-        "partOfSpeech": "形容词",
-        "example": "كۆك ئىشتان كىيىم بىلەن ياخشى كىرىشىدۇ.",
-        "exampleTranslation": "蓝裤子和衣服搭配得好。"
+        "word": "كىي",
+        "pronunciation": "/kij/",
+        "translation": "穿",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇنى كىيىپ، دوستۇمغا كۆرسەتتىم"
       },
       {
-        "word": "يېشىل",
-        "pronunciation": "yëshil",
-        "translation": "绿色的",
-        "partOfSpeech": "形容词",
-        "example": "يېشىل ئاياغ بىلەن قىزىل كۆڭلەك ناچار ئەمەس.",
-        "exampleTranslation": "绿鞋子和红衬衫不差。"
+        "word": "كىرىش",
+        "pronunciation": "/kiriʃ/",
+        "translation": "进入",
+        "partOfSpeech": "动词",
+        "example": "دوستۇم: «بۇ كىيىم ناھايىتى ياخشى كىرىشكەن، لېكىن بۇ ئۇزۇن ئىشتان بىلەن ياخشى ئەمەس» دېدى"
       },
       {
-        "word": "چوڭ",
-        "pronunciation": "chong",
-        "translation": "大的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ چوڭ سومكا ئەمەس.",
-        "exampleTranslation": "这不是大包。"
+        "word": "ئىشتان",
+        "pronunciation": "/iʃtɑn/",
+        "translation": "裤子",
+        "partOfSpeech": "名词",
+        "example": "بۇ كۆڭلەك بىلەن ئۇزۇن قارا ئىشتان ياخشى كىرىشەمدۇ؟",
+        "exampleTranslation": "这件衬衫和黑色长裤子搭配好吗？"
       },
       {
-        "word": "كىچىك",
-        "pronunciation": "kichik",
-        "translation": "小的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىچىك ئاياغ ناھايىتى ياخشى.",
-        "exampleTranslation": "这双小鞋子非常好。"
+        "word": "دە",
+        "pronunciation": "/dæ/",
+        "translation": "说",
+        "partOfSpeech": "助词",
+        "example": "» دەپ سورىدىم"
       },
       {
-        "word": "ئۇزۇن",
-        "pronunciation": "uzun",
-        "translation": "长的",
-        "partOfSpeech": "形容词",
-        "example": "ئۇزۇن ئىشتان بىلەن بۇ كۆڭلەك ياخشى ئەمەس.",
-        "exampleTranslation": "长裤子和这件衬衫不好。"
+        "word": "سورى",
+        "pronunciation": "/sori/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "» دەپ سورىدىم"
       },
       {
-        "word": "قىسقا",
-        "pronunciation": "qisqa",
-        "translation": "短的",
-        "partOfSpeech": "形容词",
-        "example": "قىسقا ئىشتان يازدا ياخشى.",
-        "exampleTranslation": "短裤子在夏天好。"
+        "word": "شۇڭا",
+        "pronunciation": "/ʃuŋɑ/",
+        "translation": "所以",
+        "partOfSpeech": "连词",
+        "example": "شۇڭا مەن قىسقا كۆك ئىشتان كىيدىم"
       },
       {
-        "word": "ياخشى",
-        "pronunciation": "yaxshi",
-        "translation": "好的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىيىم ناھايىتى ياخشى.",
-        "exampleTranslation": "这件衣服非常好。"
-      },
-      {
-        "word": "ناچار",
-        "pronunciation": "nachar",
-        "translation": "差的，不好的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ رەڭ ناچار ئەمەس.",
-        "exampleTranslation": "这个颜色不差。"
-      },
-      {
-        "word": "بۇ",
-        "pronunciation": "bu",
-        "translation": "这",
-        "partOfSpeech": "指示代词",
-        "example": "بۇ نېمە؟",
-        "exampleTranslation": "这是什么？"
-      },
-      {
-        "word": "كىرىشكەن",
-        "pronunciation": "kirishken",
-        "translation": "搭配得好的，好看的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىيىم سىزگە بەك كىرىشكەن.",
-        "exampleTranslation": "这件衣服您穿很好看。"
+        "word": "كۆرۈن",
+        "pronunciation": "/køryn/",
+        "translation": "出现",
+        "partOfSpeech": "动词",
+        "example": "بۈگۈن سىز ناھايىتى چىرايلىق كۆرۈنىسىز! بۇ قىزىل كۆڭلەك يېڭىمۇ؟",
+        "exampleTranslation": "今天您看起来非常漂亮！这件红衬衫是新的吗？"
       },
       {
         "word": "سومكا",
-        "pronunciation": "somka",
+        "pronunciation": "/somkɑ/",
         "translation": "包",
         "partOfSpeech": "名词",
-        "example": "بۇ سومكا قىزىل.",
-        "exampleTranslation": "这个包是红色的。"
+        "example": "بۇ چوڭ سومكا بىلەن كىچىك ئاياغ قانداق؟",
+        "exampleTranslation": "这个大包和小鞋子怎么样？"
+      },
+      {
+        "word": "ئاياغ",
+        "pronunciation": "/ɑjɑʁ/",
+        "translation": "脚",
+        "partOfSpeech": "名词",
+        "example": "بۇ چوڭ سومكا بىلەن كىچىك ئاياغ قانداق؟",
+        "exampleTranslation": "这个大包和小鞋子怎么样？"
+      },
+      {
+        "word": "تېخى",
+        "pronunciation": "/teχi/",
+        "translation": "还",
+        "partOfSpeech": "副词",
+        "example": "چوڭ سومكا بىلەن كىچىك ئاياغ ناچار ئەمەس، لېكىن يېشىل ئاياغ بىلەن تېخىمۇ ياخشى.",
+        "exampleTranslation": "大包和小鞋子不差，但是和绿色鞋子更好。"
+      },
+      {
+        "word": "ماس",
+        "pronunciation": "/mɑs/",
+        "translation": "合适",
+        "partOfSpeech": "形容词",
+        "example": "سىزنىڭ تەمىڭىز ناھايىتى ياخشى! بۇ كىيىملەر سىزگە بەك ماس كېلىدۇ.",
+        "exampleTranslation": "您的品味非常好！这些衣服很适合您。"
+      },
+      {
+        "word": "كەل",
+        "pronunciation": "kæl",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "سىزنىڭ تەمىڭىز ناھايىتى ياخشى! بۇ كىيىملەر سىزگە بەك ماس كېلىدۇ.",
+        "exampleTranslation": "您的品味非常好！这些衣服很适合您。"
       }
     ]
   },

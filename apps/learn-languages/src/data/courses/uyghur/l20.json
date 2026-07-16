@@ -71,100 +71,66 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يۇيۇنماق",
-        "pronunciation": "yuyunmaq",
-        "translation": "洗漱",
+        "word": "يۇي",
+        "pronunciation": "/juj/",
+        "translation": "洗",
         "partOfSpeech": "动词",
-        "example": "مەن ھەر كۈنى ئەتىگەن يۇيۇنىمەن.",
-        "exampleTranslation": "我每天早上洗漱。"
+        "example": "يۇيۇنۇپ، تاماق يەيمەن. ئاندىن ئىشخانىغا بارىمەن.",
+        "exampleTranslation": "洗漱、吃饭。然后去办公室。"
       },
       {
-        "word": "تاماق يېمەك",
-        "pronunciation": "tamaq yemek",
-        "translation": "吃饭",
-        "partOfSpeech": "动词短语",
-        "example": "بىز چۈشتە تاماق يەيمىز.",
-        "exampleTranslation": "我们中午吃饭。"
-      },
-      {
-        "word": "ئىشلىمەك",
-        "pronunciation": "ishlimek",
-        "translation": "工作",
-        "partOfSpeech": "动词",
-        "example": "ئۇ ئىشخانىدا كۆپ ئىشلەيدۇ.",
-        "exampleTranslation": "他在办公室工作很多。"
-      },
-      {
-        "word": "ئوقۇماق",
-        "pronunciation": "oqumaq",
-        "translation": "读，学习",
-        "partOfSpeech": "动词",
-        "example": "مەن كەچتە كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "我晚上读书。"
-      },
-      {
-        "word": "ئۇخلىماق",
-        "pronunciation": "uxlimaq",
-        "translation": "睡觉",
-        "partOfSpeech": "动词",
-        "example": "بالا سائەت توققۇزدا ئۇخلايدۇ.",
-        "exampleTranslation": "孩子九点睡觉。"
-      },
-      {
-        "word": "ئويلىماق",
-        "pronunciation": "oylimaq",
-        "translation": "想，思考",
-        "partOfSpeech": "动词",
-        "example": "مەن بۇ مەسىلىنى ئويلايمەن.",
-        "exampleTranslation": "我想这个问题。"
-      },
-      {
-        "word": "ئەتىگەن",
-        "pronunciation": "etigen",
-        "translation": "早上",
+        "word": "ئارام",
+        "pronunciation": "/ɑrɑm/",
+        "translation": "休息",
         "partOfSpeech": "名词",
-        "example": "ئەتىگەن ھاۋا ياخشى.",
-        "exampleTranslation": "早上天气好。"
-      },
-      {
-        "word": "چۈش",
-        "pronunciation": "chüsh",
-        "translation": "中午",
-        "partOfSpeech": "名词",
-        "example": "چۈشتە مەن ئارام ئالىمەن.",
-        "exampleTranslation": "中午我休息。"
+        "example": "چۈشتە تاماق يەيمەن ۋە ئازراق ئارام ئالىمەن"
       },
       {
         "word": "ئاخشام",
-        "pronunciation": "axsham",
-        "translation": "傍晚",
-        "partOfSpeech": "名词",
-        "example": "ئاخشام سائەت بەشتە ئىشتىن چىقىمەن.",
-        "exampleTranslation": "傍晚五点我下班。"
-      },
-      {
-        "word": "كەچ",
-        "pronunciation": "kech",
+        "pronunciation": "/ɑχʃɑm/",
         "translation": "晚上",
         "partOfSpeech": "名词",
-        "example": "كەچتە تېلېۋىزور كۆرىمەن.",
-        "exampleTranslation": "晚上我看电视。"
+        "example": "ئاخشام سائەت بەشتە ئىشتىن چىقىمەن"
       },
       {
-        "word": "تەنتەربىيە قىلماق",
-        "pronunciation": "tenterbiye qilmaq",
-        "translation": "锻炼身体",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇ ھەر كۈنى ئەتىگەن تەنتەربىيە قىلىدۇ.",
-        "exampleTranslation": "他每天早上锻炼身体。"
+        "word": "ئىش",
+        "pronunciation": "/iʃ/",
+        "translation": "事情",
+        "partOfSpeech": "名词",
+        "example": "كەچتە نېمە ئىش قىلىسەن؟",
+        "exampleTranslation": "晚上你做什么？"
       },
       {
-        "word": "ئارام ئالماق",
-        "pronunciation": "aram almaq",
-        "translation": "休息",
-        "partOfSpeech": "动词短语",
-        "example": "چۈشتە ئارام ئالىمەن.",
-        "exampleTranslation": "中午我休息。"
+        "word": "چۈنكى",
+        "pronunciation": "/t͡ʃynki/",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "مەن سائەت ئالتىدە تۇرىمەن، چۈنكى مەن ئەتىگەن تەنتەربىيە قىلىمەن.",
+        "exampleTranslation": "我六点起床，因为我早上锻炼身体。"
+      },
+      {
+        "word": "تەنتەربىيە",
+        "pronunciation": "/tɛntɛrbijɛ/",
+        "translation": "体育",
+        "partOfSpeech": "名词",
+        "example": "مەن سائەت ئالتىدە تۇرىمەن، چۈنكى مەن ئەتىگەن تەنتەربىيە قىلىمەن.",
+        "exampleTranslation": "我六点起床，因为我早上锻炼身体。"
+      },
+      {
+        "word": "سەل",
+        "pronunciation": "/sɛl/",
+        "translation": "稍微",
+        "partOfSpeech": "副词",
+        "example": "چۈشتە تاماق يەپ، سەل ئۇخلايمەن.",
+        "exampleTranslation": "中午吃饭，然后睡一会儿。"
+      },
+      {
+        "word": "سۆزلەشمەك",
+        "pronunciation": "/søzlɛʃmɛk/",
+        "translation": "交谈",
+        "partOfSpeech": "动词",
+        "example": "كەچتە ئۆيدە كىتاب ئوقۇيمەن ياكى ئائىلەم بىلەن سۆزلىشىمەن.",
+        "exampleTranslation": "晚上在家看书或与家人聊天。"
       }
     ]
   },

@@ -72,99 +72,145 @@
     "items": [
       {
         "word": "تاغ",
-        "pronunciation": "tagh",
+        "pronunciation": "tɑʁ",
         "translation": "山",
         "partOfSpeech": "名词",
-        "example": "مەن تاغقا چىقتىم.",
-        "exampleTranslation": "我上山了。"
+        "example": "مەن تاغقا باردىم. تاغدا نۇرغۇن گۈللەرنى كۆردۈم.",
+        "exampleTranslation": "我上山了。在山上我看到了许多花。"
       },
       {
-        "word": "دەريا",
-        "pronunciation": "derya",
-        "translation": "河",
-        "partOfSpeech": "名词",
-        "example": "دەريانىڭ سۈيى تازا.",
-        "exampleTranslation": "河水清澈。"
+        "word": "چىق",
+        "pronunciation": "tʃiq",
+        "translation": "出去",
+        "partOfSpeech": "动词",
+        "example": "بۈگۈن مەن تاغقا چىقتىم"
       },
       {
         "word": "دەرەخ",
-        "pronunciation": "derex",
+        "pronunciation": "dæræχ",
         "translation": "树",
         "partOfSpeech": "名词",
-        "example": "دەرەخلەرنى كۆردۈم.",
-        "exampleTranslation": "我看到了树。"
+        "example": "دەرەخلەرنى كۆردۈڭمۇ؟",
+        "exampleTranslation": "你看到树了吗？"
       },
       {
-        "word": "گۈل",
-        "pronunciation": "gül",
-        "translation": "花",
+        "word": "ئاست",
+        "pronunciation": "ɑst",
+        "translation": "下面",
         "partOfSpeech": "名词",
-        "example": "گۈللەر قىزىل.",
-        "exampleTranslation": "花是红色的。"
+        "example": "دەرەخلەرنىڭ ئاستىدا قىزىل گۈللەر بار ئىدى"
       },
       {
-        "word": "قۇش",
-        "pronunciation": "qush",
-        "translation": "鸟",
+        "word": "ئاسمان",
+        "pronunciation": "ɑsmɑn",
+        "translation": "天空",
         "partOfSpeech": "名词",
-        "example": "بىر قۇش دەرەخكە قوندى.",
-        "exampleTranslation": "一只鸟落到了树上。"
+        "example": "ھەئە، ئاي ۋە يۇلتۇزلارنى كۆردۈم. كۆك ئاسماندا يۇلتۇزلار جىمىرلايدۇ.",
+        "exampleTranslation": "是的，我看到了月亮和星星。蓝色的天空中星星在闪烁。"
       },
       {
         "word": "بۇلۇت",
         "pronunciation": "bulut",
         "translation": "云",
         "partOfSpeech": "名词",
-        "example": "ئاسماندا ئاق بۇلۇتلار بار.",
-        "exampleTranslation": "天空中有白云。"
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
       },
       {
-        "word": "يۇلتۇز",
-        "pronunciation": "yultuz",
-        "translation": "星星",
+        "word": "ئۇچ",
+        "pronunciation": "utʃ",
+        "translation": "飞",
+        "partOfSpeech": "动词",
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
+      },
+      {
+        "word": "يۈر",
+        "pronunciation": "jyr",
+        "translation": "走",
+        "partOfSpeech": "动词",
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
+      },
+      {
+        "word": "قۇش",
+        "pronunciation": "quʃ",
+        "translation": "鸟",
         "partOfSpeech": "名词",
-        "example": "يۇلتۇزلار جىمىرلايدۇ.",
-        "exampleTranslation": "星星在闪烁。"
+        "example": "ھەئە، نۇرغۇن دەرەخلەرنى كۆردۈم. بىر قۇش دەرەخكە قوندى.",
+        "exampleTranslation": "是的，我看到了许多树。一只鸟落到了树上。"
+      },
+      {
+        "word": "قون",
+        "pronunciation": "qon",
+        "translation": "栖息",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، نۇرغۇن دەرەخلەرنى كۆردۈم. بىر قۇش دەرەخكە قوندى.",
+        "exampleTranslation": "是的，我看到了许多树。一只鸟落到了树上。"
+      },
+      {
+        "word": "يىراق",
+        "pronunciation": "jirɑq",
+        "translation": "远",
+        "partOfSpeech": "形容词",
+        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ"
+      },
+      {
+        "word": "دەريا",
+        "pronunciation": "dærjɑ",
+        "translation": "河",
+        "partOfSpeech": "名词",
+        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ"
+      },
+      {
+        "word": "سۇ",
+        "pronunciation": "/su/",
+        "translation": "水",
+        "partOfSpeech": "名词",
+        "example": "دەريانىڭ سۈيى ناھايىتى تازا"
+      },
+      {
+        "word": "تازا",
+        "pronunciation": "/tɑzɑ/",
+        "translation": "清洁",
+        "partOfSpeech": "形容词",
+        "example": "دەريانىڭ سۈيى ناھايىتى تازا"
       },
       {
         "word": "ئاي",
-        "pronunciation": "ay",
+        "pronunciation": "/ɑj/",
         "translation": "月亮",
         "partOfSpeech": "名词",
-        "example": "ئاي يورۇق.",
-        "exampleTranslation": "月亮很亮。"
+        "example": "كەچتە ئاي ۋە يۇلتۇزلارنى كۆردۈڭمۇ؟",
+        "exampleTranslation": "晚上你看到月亮和星星了吗？"
+      },
+      {
+        "word": "يۇلتۇز",
+        "pronunciation": "/jultuz/",
+        "translation": "星星",
+        "partOfSpeech": "名词",
+        "example": "كەچتە ئاي ۋە يۇلتۇزلارنى كۆردۈڭمۇ؟",
+        "exampleTranslation": "晚上你看到月亮和星星了吗？"
       },
       {
         "word": "شەھەر",
-        "pronunciation": "sheher",
+        "pronunciation": "/ʃæhær/",
         "translation": "城市",
         "partOfSpeech": "名词",
-        "example": "شەھەر يىراقتا.",
-        "exampleTranslation": "城市在远处。"
+        "example": "شەھەر يىراقتا كۆرۈندى"
       },
       {
-        "word": "كۆك",
-        "pronunciation": "kök",
-        "translation": "蓝色的；天空",
-        "partOfSpeech": "形容词/名词",
-        "example": "كۆك ئاسمان.",
-        "exampleTranslation": "蓝色的天空。"
-      },
-      {
-        "word": "كۆرمەك",
-        "pronunciation": "körmek",
-        "translation": "看见",
+        "word": "جىمىرلا",
+        "pronunciation": "/d͡ʒimirla/",
+        "translation": "闪烁",
         "partOfSpeech": "动词",
-        "example": "مەن قۇشنى كۆردۈم.",
-        "exampleTranslation": "我看见了鸟。"
+        "example": "ھەئە، ئاي ۋە يۇلتۇزلارنى كۆردۈم. كۆك ئاسماندا يۇلتۇزلار جىمىرلايدۇ.",
+        "exampleTranslation": "是的，我看到了月亮和星星。蓝色的天空中星星在闪烁。"
       },
       {
-        "word": "چىقماق",
-        "pronunciation": "chiqmaq",
-        "translation": "上（山）；出去",
+        "word": "ياقتۇر",
+        "pronunciation": "/jɑqtur/",
+        "translation": "喜欢",
         "partOfSpeech": "动词",
-        "example": "تاغقا چىقتىم.",
-        "exampleTranslation": "我上山了。"
+        "example": "گۈللەر قىزىل ۋە سېرىق رەڭدە. مەن ئۇلارنى بەك ياقتۇردۇم.",
+        "exampleTranslation": "花是红色和黄色的。我非常喜欢它们。"
       }
     ]
   },

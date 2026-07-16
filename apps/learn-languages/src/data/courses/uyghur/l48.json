@@ -59,100 +59,139 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئارزۇ",
-        "pronunciation": "ɑrzu",
-        "translation": "梦想",
+        "word": "تۈگەت",
+        "pronunciation": "tyɡæt",
+        "translation": "结束",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇشنى تۈگەتكەندىن كېيىن، چوڭ دوختۇرخانىدا خىزمەت قىلماقچىمەن"
+      },
+      {
+        "word": "چەت",
+        "pronunciation": "tʃæt",
+        "translation": "边缘",
+        "partOfSpeech": "形容词",
+        "example": "ھازىر ئۇنىۋېرسىتېتتا پېداگوگىكا ئوقۇۋاتىمەن. ئەگەر پۇرسەت بولسا، چەت ئەلدە ئوقۇشنى داۋاملاشتۇرماقچىمەن.",
+        "exampleTranslation": "我现在在大学学习教育学。如果有机会，我打算去国外继续深造。"
+      },
+      {
+        "word": "بىلىم",
+        "pronunciation": "bilim",
+        "translation": "知识",
         "partOfSpeech": "名词",
-        "example": "مېنىڭ ئارزۇم دوختۇر بولۇش.",
-        "exampleTranslation": "我的梦想是当医生。"
+        "example": "ئەگەر پۇرسەت بولسا، چەت ئەلگە بېرىپ تېخىمۇ كۆپ بىلىم ئۆگىنىمەن"
+      },
+      {
+        "word": "داۋالا",
+        "pronunciation": "dɑwɑlɑ",
+        "translation": "治疗",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن ئۆز يۇرتۇمغا قايتىپ كېلىپ، كېسەللەرنى داۋالايمەن"
       },
       {
         "word": "نىشان",
         "pronunciation": "niʃɑn",
         "translation": "目标",
         "partOfSpeech": "名词",
-        "example": "ئۇ نىشانىغا يەتتى.",
-        "exampleTranslation": "他达到了目标。"
+        "example": "بۇ ناھايىتى ياخشى نىشان. ئوقۇتقۇچى بولۇش ئۈچۈن قانداق تەييارلىق قىلىۋاتىسەن؟",
+        "exampleTranslation": "这是个很好的目标。为了当老师，你在做什么准备？"
       },
       {
-        "word": "پىلان",
-        "pronunciation": "pilɑn",
+        "word": "يەت",
+        "pronunciation": "jæt",
+        "translation": "到达",
+        "partOfSpeech": "动词",
+        "example": "بىز ئىككىمىز ئارزۇلىرىمىزغا يېتىش ئۈچۈن بىرلىكتە تىرىشايلى!",
+        "exampleTranslation": "我们俩一起为实现梦想而努力吧！"
+      },
+      {
+        "word": "قوللىماق",
+        "pronunciation": "qollimɑq",
+        "translation": "支持",
+        "partOfSpeech": "动词",
+        "example": "دوستلىرىم بىلەن بىرلىكتە ئىشلەپ، بىر-بىرىمىزنى قوللاپ تۇرىمىز"
+      },
+      {
+        "word": "بەختلىك",
+        "pronunciation": "bæxtlik",
+        "translation": "幸福",
+        "partOfSpeech": "形容词",
+        "example": "كەلگۈسىدە ئائىلەم بىلەن بەختلىك تۇرمۇش كەچۈرۈشنى ئۈمىد قىلىمەن"
+      },
+      {
+        "word": "تۇرمۇش",
+        "pronunciation": "turmuʃ",
+        "translation": "生活",
+        "partOfSpeech": "名词",
+        "example": "كەلگۈسىدە ئائىلەم بىلەن بەختلىك تۇرمۇش كەچۈرۈشنى ئۈمىد قىلىمەن"
+      },
+      {
+        "word": "كەچۈرمەك",
+        "pronunciation": "kætʃyrmæk",
+        "translation": "经历",
+        "partOfSpeech": "动词",
+        "example": "كەلگۈسىدە ئائىلەم بىلەن بەختلىك تۇرمۇش كەچۈرۈشنى ئۈمىد قىلىمەن"
+      },
+      {
+        "word": "دۇنيا",
+        "pronunciation": "dunjɑ",
+        "translation": "世界",
+        "partOfSpeech": "名词",
+        "example": "سەپەر قىلىپ، دۇنيانى كۆرۈشنىمۇ پىلانلاۋاتىمەن"
+      },
+      {
+        "word": "پىلانلىماق",
+        "pronunciation": "pilɑnlimɑq",
         "translation": "计划",
-        "partOfSpeech": "名词",
-        "example": "بىز سەپەر پىلانى تۈزدۇق.",
-        "exampleTranslation": "我们制定了旅行计划。"
+        "partOfSpeech": "动词",
+        "example": "سەپەر قىلىپ، دۇنيانى كۆرۈشنىمۇ پىلانلاۋاتىمەن"
       },
       {
-        "word": "كەلگۈسى",
-        "pronunciation": "kælɡysi",
-        "translation": "未来",
+        "word": "ئىنژېنېر",
+        "pronunciation": "inʒeˈner",
+        "translation": "工程师",
         "partOfSpeech": "名词",
-        "example": "كەلگۈسىدە نېمە قىلماقچىسەن؟",
-        "exampleTranslation": "你将来打算做什么？"
+        "example": "مەن ئىنژېنېر بولۇشنى ئارزۇ قىلىمەن. سەنچۇ؟",
+        "exampleTranslation": "我梦想成为一名工程师。你呢？"
       },
       {
-        "word": "ئوقۇش",
-        "pronunciation": "oquʃ",
-        "translation": "学习",
+        "word": "سەنچۇ",
+        "pronunciation": "sɛnˈtʃu",
+        "translation": "桑树",
         "partOfSpeech": "名词",
-        "example": "ئوقۇش مېنىڭ ھاياتىمدا مۇھىم.",
-        "exampleTranslation": "学习在我生活中很重要。"
+        "example": "مەن ئىنژېنېر بولۇشنى ئارزۇ قىلىمەن. سەنچۇ؟",
+        "exampleTranslation": "我梦想成为一名工程师。你呢？"
       },
       {
-        "word": "خىزمەت",
-        "pronunciation": "χizmæt",
-        "translation": "工作",
-        "partOfSpeech": "名词",
-        "example": "ئۇ يېڭى خىزمەت تاپتى.",
-        "exampleTranslation": "他找到了新工作。"
+        "word": "خالا",
+        "pronunciation": "χɑˈlɑ",
+        "translation": "姨妈",
+        "partOfSpeech": "动词",
+        "example": "مەن ئوقۇتقۇچى بولۇشنى خالايمەن. چۈنكى بالىلارنى ئۆگىتىش ماڭا خۇشاللىق بېرىدۇ.",
+        "exampleTranslation": "我想当老师。因为教孩子们让我快乐。"
       },
       {
-        "word": "سەپەر",
-        "pronunciation": "sæpær",
-        "translation": "旅行",
+        "word": "پېداگوگىكا",
+        "pronunciation": "pedɑɡoˈɡikɑ",
+        "translation": "教育学",
         "partOfSpeech": "名词",
-        "example": "سەپەر قىلىش كىشىنىڭ بىلىمىنى ئاشۇرىدۇ.",
-        "exampleTranslation": "旅行增长人的知识。"
+        "example": "ھازىر ئۇنىۋېرسىتېتتا پېداگوگىكا ئوقۇۋاتىمەن. ئەگەر پۇرسەت بولسا، چەت ئەلدە ئوقۇشنى داۋاملاشتۇرماقچىمەن.",
+        "exampleTranslation": "我现在在大学学习教育学。如果有机会，我打算去国外继续深造。"
       },
       {
-        "word": "دەم ئېلىش",
-        "pronunciation": "dæm eliʃ",
-        "translation": "休息",
-        "partOfSpeech": "名词",
-        "example": "دەم ئېلىش كۈنلىرى مەن كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "休息日我读书。"
+        "word": "ئەمەلىي",
+        "pronunciation": "ɛmɛˈlij",
+        "translation": "实际的",
+        "partOfSpeech": "形容词",
+        "example": "مەن تېخىمۇ كۆپ ئەمەلىي تەجرىبە ئېلىش ئۈچۈن، يازدا پىراكتىكا قىلىمەن.",
+        "exampleTranslation": "为了获得更多实践经验，我暑假会去实习。"
       },
       {
-        "word": "ئائىلە",
-        "pronunciation": "ɑilæ",
-        "translation": "家庭",
+        "word": "پىراكتىكا",
+        "pronunciation": "pirɑkˈtikɑ",
+        "translation": "实践",
         "partOfSpeech": "名词",
-        "example": "ئائىلەمدىن يىراقتا ئوقۇيمەن.",
-        "exampleTranslation": "我在离家很远的地方学习。"
-      },
-      {
-        "word": "دوست",
-        "pronunciation": "dost",
-        "translation": "朋友",
-        "partOfSpeech": "名词",
-        "example": "دوستلىرىم بىلەن بىرلىكتە ئىشلەيمەن.",
-        "exampleTranslation": "我和朋友们一起工作。"
-      },
-      {
-        "word": "مۇۋەپپەقىيەت",
-        "pronunciation": "muwæppæqijæt",
-        "translation": "成功",
-        "partOfSpeech": "名词",
-        "example": "تىرىشچانلىق مۇۋەپپەقىيەتكە ئېلىپ بارىدۇ.",
-        "exampleTranslation": "勤奋带来成功。"
-      },
-      {
-        "word": "تەييارلىق",
-        "pronunciation": "tæjjɑrliq",
-        "translation": "准备",
-        "partOfSpeech": "名词",
-        "example": "ئىمتىھانغا تەييارلىق قىلىۋاتىمەن.",
-        "exampleTranslation": "我正在为考试做准备。"
+        "example": "مەن تېخىمۇ كۆپ ئەمەلىي تەجرىبە ئېلىش ئۈچۈن، يازدا پىراكتىكا قىلىمەن.",
+        "exampleTranslation": "为了获得更多实践经验，我暑假会去实习。"
       }
     ]
   },

@@ -71,100 +71,57 @@
   "vocabulary": {
     "items": [
       {
-        "word": "دوست",
-        "pronunciation": "dost",
-        "translation": "朋友",
+        "word": "ئىنستىتۇت",
+        "pronunciation": "/institut/",
+        "translation": "学院",
         "partOfSpeech": "名词",
-        "example": "ئۇ مېنىڭ يېڭى دوستۇم.",
-        "exampleTranslation": "他/她是我的新朋友。"
+        "example": "ئۇنىڭ ئىسمى ئەخمەت، ئۇ بىر ئىنستىتۇتتا ئوقۇيدۇ"
       },
       {
         "word": "ھەمسۆھبەت",
-        "pronunciation": "hemsöhbet",
-        "translation": "交谈者，聊伴",
+        "pronunciation": "/hæmsøhbæt/",
+        "translation": "对话者",
         "partOfSpeech": "名词",
-        "example": "بىز ياخشى ھەمسۆھبەت بولدۇق.",
-        "exampleTranslation": "我们成了很好的聊伴。"
+        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق"
       },
       {
-        "word": "تونۇش",
-        "pronunciation": "tonush",
-        "translation": "认识，熟人",
-        "partOfSpeech": "名词/动词",
-        "example": "بىز بۈگۈن تونۇشتۇق.",
-        "exampleTranslation": "我们今天认识了。"
-      },
-      {
-        "word": "كۆرۈش",
-        "pronunciation": "körüsh",
-        "translation": "见面，看见",
-        "partOfSpeech": "动词",
-        "example": "بىز ئەتە كۆرۈشىمىز.",
-        "exampleTranslation": "我们明天见面。"
-      },
-      {
-        "word": "سۆزلەش",
-        "pronunciation": "sözlesh",
-        "translation": "交谈，说话",
-        "partOfSpeech": "动词",
-        "example": "ئۇ بىلەن سۆزلەشكەن ناھايىتى قىزىقارلىق.",
-        "exampleTranslation": "和他/她聊天很有趣。"
-      },
-      {
-        "word": "ئەسسالامۇئەلەيكۇم",
-        "pronunciation": "essalamu eleykum",
-        "translation": "你好（穆斯林问候语）",
-        "partOfSpeech": "感叹词",
-        "example": "ئەسسالامۇئەلەيكۇم، ياخشىمۇسىز؟",
-        "exampleTranslation": "你好，您好吗？"
-      },
-      {
-        "word": "رەھمەت",
-        "pronunciation": "rehmet",
-        "translation": "谢谢",
-        "partOfSpeech": "感叹词/名词",
-        "example": "ياردىمىڭىزغا رەھمەت.",
-        "exampleTranslation": "谢谢您的帮助。"
-      },
-      {
-        "word": "خوش",
-        "pronunciation": "xosh",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، كېلەر قېتىم كۆرۈشەيلى.",
-        "exampleTranslation": "再见，下次见。"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "yaxshi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ياخشى پىكىر.",
-        "exampleTranslation": "这是个好主意。"
-      },
-      {
-        "word": "كەل",
-        "pronunciation": "kel",
-        "translation": "来",
-        "partOfSpeech": "动词（命令式）",
-        "example": "بۇ يەرگە كەل.",
-        "exampleTranslation": "到这儿来。"
-      },
-      {
-        "word": "ئىجتىمائىي",
-        "pronunciation": "ijtimaiy",
-        "translation": "社会的，社交的",
-        "partOfSpeech": "形容词",
-        "example": "ئىجتىمائىي مۇناسىۋەت ناھايىتى مۇھىم.",
-        "exampleTranslation": "社交关系非常重要。"
-      },
-      {
-        "word": "مۇناسىۋەت",
-        "pronunciation": "munasiwet",
-        "translation": "关系",
+        "word": "تېما",
+        "pronunciation": "/temɑ/",
+        "translation": "主题",
         "partOfSpeech": "名词",
-        "example": "ئۇلارنىڭ مۇناسىۋىتى ياخشى.",
-        "exampleTranslation": "他们的关系很好。"
+        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق"
+      },
+      {
+        "word": "خۇش",
+        "pronunciation": "/χuʃ/",
+        "translation": "高兴的",
+        "partOfSpeech": "形容词",
+        "example": "خۇش كەپسىز! سىز بۇ يەردە نېمە قىلىسىز؟",
+        "exampleTranslation": "欢迎！你在这儿做什么呢？"
+      },
+      {
+        "word": "كەپ",
+        "pronunciation": "/kæp/",
+        "translation": "话",
+        "partOfSpeech": "名词",
+        "example": "خۇش كەپسىز! سىز بۇ يەردە نېمە قىلىسىز؟",
+        "exampleTranslation": "欢迎！你在这儿做什么呢？"
+      },
+      {
+        "word": "شۇ",
+        "pronunciation": "/ʃu/",
+        "translation": "那个",
+        "partOfSpeech": "代词",
+        "example": "بۇ ياخشى پىكىر. مەن بىر ياخشى چايخانا بىلىمەن، بىز شۇ يەرگە بارايلى.",
+        "exampleTranslation": "好主意。我知道一家不错的茶馆，我们去那儿吧。"
+      },
+      {
+        "word": "ئەرزى",
+        "pronunciation": "/ærzi/",
+        "translation": "值得",
+        "partOfSpeech": "动词",
+        "example": "ئەرزىمەيدۇ. كېلەر ھەپتە يەنە كۆرۈشەيلى، خوش!",
+        "exampleTranslation": "不客气。下周再见，拜拜！"
       }
     ]
   },

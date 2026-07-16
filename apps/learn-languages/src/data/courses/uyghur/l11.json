@@ -71,100 +71,103 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ياخشى",
-        "pronunciation": "yaxshi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىتاب ياخشى.",
-        "exampleTranslation": "这本书好。"
+        "word": "دۇكان",
+        "pronunciation": "/dukɑn/",
+        "translation": "商店",
+        "partOfSpeech": "名词",
+        "example": "بىر دۇكاندا چىرايلىق كۆڭلەكلەرنى كۆردۈم"
       },
       {
         "word": "ئېسىل",
-        "pronunciation": "ésil",
-        "translation": "精美，极好",
+        "pronunciation": "/esil/",
+        "translation": "珍贵的",
         "partOfSpeech": "形容词",
-        "example": "ئۇنىڭ كۆڭلىكى ئېسىل.",
-        "exampleTranslation": "她的衬衫很精美。"
+        "example": "كۆك رەڭلىك كۆڭلەك ئېسىلمۇ؟",
+        "exampleTranslation": "蓝色衬衫精美吗？"
+      },
+      {
+        "word": "رەڭلىك",
+        "pronunciation": "/ræŋlik/",
+        "translation": "彩色的",
+        "partOfSpeech": "形容词",
+        "example": "كۆك رەڭلىك كۆڭلەك ئېسىلمۇ؟",
+        "exampleTranslation": "蓝色衬衫精美吗？"
+      },
+      {
+        "word": "بەزى",
+        "pronunciation": "/bæzi/",
+        "translation": "有些",
+        "partOfSpeech": "代词",
+        "example": "لېكىن بەزى كۆڭلەكلەر ناچار ئىدى"
       },
       {
         "word": "ناچار",
-        "pronunciation": "nachar",
-        "translation": "不好，差",
+        "pronunciation": "/nɑtʃɑr/",
+        "translation": "坏的",
         "partOfSpeech": "形容词",
-        "example": "بۇ قەلەم ناچار.",
-        "exampleTranslation": "这支笔不好。"
+        "example": "ھەئە، ئۇ ئېسىل. لېكىن باشقا بىر كۆڭلەك ناچار ئىدى.",
+        "exampleTranslation": "是的，它很精美。但是另外一件衬衫不好看。"
       },
       {
-        "word": "كۆركەم",
-        "pronunciation": "körkem",
-        "translation": "好看，美观",
-        "partOfSpeech": "形容词",
-        "example": "بۇ رەسىم كۆركەم.",
-        "exampleTranslation": "这幅画好看。"
+        "word": "ساتقۇچى",
+        "pronunciation": "/sɑtqutʃi/",
+        "translation": "售货员",
+        "partOfSpeech": "名词",
+        "example": "ساتقۇچى ماڭا: «بۇ كۆڭلەك قانداق"
       },
       {
-        "word": "چىرايلىق",
-        "pronunciation": "chirayliq",
-        "translation": "漂亮",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ قىز چىرايلىق.",
-        "exampleTranslation": "那个女孩漂亮。"
+        "word": "سورا",
+        "pronunciation": "/sorɑ/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "» دەپ سورىدى"
       },
       {
         "word": "يامان",
-        "pronunciation": "yaman",
-        "translation": "坏，不好",
+        "pronunciation": "/jɑmɑn/",
+        "translation": "坏的",
         "partOfSpeech": "形容词",
-        "example": "بۇ ھاۋا يامان.",
-        "exampleTranslation": "这天气不好。"
+        "example": "مەن: «بۇ كۆڭلەك ياخشى، ئەمما ئۇ كۆڭلەك يامان» دېدىم"
       },
       {
-        "word": "جىمجىت",
-        "pronunciation": "jimjit",
-        "translation": "安静",
+        "word": "باشقا",
+        "pronunciation": "/bɑʃqɑ/",
+        "translation": "其他的",
         "partOfSpeech": "形容词",
-        "example": "بۇ ئۆي جىمجىت.",
-        "exampleTranslation": "这个房间安静。"
+        "example": "ھەئە، ئۇ ئېسىل. لېكىن باشقا بىر كۆڭلەك ناچار ئىدى.",
+        "exampleTranslation": "是的，它很精美。但是另外一件衬衫不好看。"
       },
       {
-        "word": "قايغۇلۇق",
-        "pronunciation": "qayghuluq",
-        "translation": "悲伤",
+        "word": "چوقۇم",
+        "pronunciation": "/tʃoqum/",
+        "translation": "一定",
+        "partOfSpeech": "副词",
+        "example": "مەن سىزنىڭ يېڭى كۆڭلىكىڭىزنى كۆرگۈم بار. ئۇ چوقۇم كۆركەم.",
+        "exampleTranslation": "我想看您的新衬衫。它一定很好看。"
+      },
+      {
+        "word": "كۆركەم",
+        "pronunciation": "/kørkæm/",
+        "translation": "美丽的",
         "partOfSpeech": "形容词",
-        "example": "ئۇ بالا قايغۇلۇق.",
-        "exampleTranslation": "那个孩子悲伤。"
+        "example": "مەن سىزنىڭ يېڭى كۆڭلىكىڭىزنى كۆرگۈم بار. ئۇ چوقۇم كۆركەم.",
+        "exampleTranslation": "我想看您的新衬衫。它一定很好看。"
       },
       {
-        "word": "خۇشال",
-        "pronunciation": "xushal",
-        "translation": "高兴",
-        "partOfSpeech": "形容词",
-        "example": "مەن بۈگۈن خۇشال.",
-        "exampleTranslation": "我今天高兴。"
+        "word": "ئەلۋەتتە",
+        "pronunciation": "/ælwættæ/",
+        "translation": "当然",
+        "partOfSpeech": "副词",
+        "example": "ئەلۋەتتە، بۇ يەردە. قاراڭ، بۇ مېنىڭ يېڭى كۆڭلىكىم.",
+        "exampleTranslation": "当然，在这里。看，这是我的新衬衫。"
       },
       {
-        "word": "بەختلىك",
-        "pronunciation": "bextlik",
-        "translation": "幸福",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ ئائىلە بەختلىك.",
-        "exampleTranslation": "那个家庭幸福。"
-      },
-      {
-        "word": "قانداق",
-        "pronunciation": "qandaq",
-        "translation": "怎么样",
-        "partOfSpeech": "疑问词",
-        "example": "بۇ كۆڭلەك قانداق؟",
-        "exampleTranslation": "这件衬衫怎么样？"
-      },
-      {
-        "word": "سېتىۋالماق",
-        "pronunciation": "sétiwalmaq",
-        "translation": "买",
-        "partOfSpeech": "动词",
-        "example": "مەن بىر كۆڭلەك سېتىۋالدىم.",
-        "exampleTranslation": "我买了一件衬衫。"
+        "word": "يەر",
+        "pronunciation": "jær",
+        "translation": "地，土地",
+        "partOfSpeech": "名词",
+        "example": "ئەلۋەتتە، بۇ يەردە. قاراڭ، بۇ مېنىڭ يېڭى كۆڭلىكىم.",
+        "exampleTranslation": "当然，在这里。看，这是我的新衬衫。"
       }
     ]
   },

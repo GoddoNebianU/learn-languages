@@ -72,99 +72,42 @@
     "items": [
       {
         "word": "تەكلىپ",
-        "pronunciation": "tɛklip",
-        "translation": "邀请",
+        "pronunciation": "tɛklɪp",
+        "translation": "建议",
         "partOfSpeech": "名词",
-        "example": "مەن سىزنى تەكلىپ قىلماقچى.",
-        "exampleTranslation": "我想邀请您。"
+        "example": "مەن سىزنى ئۆيگە چايغا تەكلىپ قىلماقچى. كېلەلەمسىز؟",
+        "exampleTranslation": "我想邀请您来家里喝茶。您能来吗？"
       },
       {
-        "word": "مېھمان",
-        "pronunciation": "mehman",
-        "translation": "客人",
+        "word": "تۆر",
+        "pronunciation": "tør",
+        "translation": "网",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن بىزگە مېھمان كەلدى.",
-        "exampleTranslation": "今天有客人来我们家。"
+        "example": "سائەت يەتتىدە كەلسىڭىز بولىدۇ. ئۆيگە كىرىپ، تۆرگە ئۆتۈڭ.",
+        "exampleTranslation": "七点来就可以。请进屋，请上座。"
       },
       {
-        "word": "كەل",
-        "pronunciation": "kæl",
-        "translation": "来",
-        "partOfSpeech": "动词",
-        "example": "سىز بۈگۈن كېلەلەمسىز؟",
-        "exampleTranslation": "您今天能来吗？"
-      },
-      {
-        "word": "قىل",
-        "pronunciation": "qil",
-        "translation": "做",
-        "partOfSpeech": "动词",
-        "example": "مەن چاي قىلىمەن.",
-        "exampleTranslation": "我泡茶。"
-      },
-      {
-        "word": "ئوقۇ",
-        "pronunciation": "oqu",
-        "translation": "读",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۇيغۇرچە ئوقۇيالايمەن.",
-        "exampleTranslation": "我能读维吾尔语。"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "jaxʃi",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۇ چاي ناھايىتى ياخشى.",
-        "exampleTranslation": "这茶非常好。"
-      },
-      {
-        "word": "رەھمەت",
-        "pronunciation": "ræhmæt",
-        "translation": "谢谢",
+        "word": "ئىنشائاللاھ",
+        "pronunciation": "inʃɑʔɑllɑh",
+        "translation": "如果真主愿意",
         "partOfSpeech": "感叹词",
-        "example": "رەھمەت، مەن چوقۇم بارىمەن.",
-        "exampleTranslation": "谢谢，我一定来。"
+        "example": "مەن: «مەن ھەر كۈنى مەشىق قىلىمەن، ئىنشائاللاھ تېزرەك ئۆگىنىۋالىمەن» دېدىم"
       },
       {
-        "word": "ئەسسالامۇئەلەيكۇم",
-        "pronunciation": "æssalamuælæjkum",
-        "translation": "你好（问候语）",
-        "partOfSpeech": "感叹词",
-        "example": "ئەسسالامۇئەلەيكۇم، ئەخمەت!",
-        "exampleTranslation": "你好，艾合买提！"
+        "word": "قايناق",
+        "pronunciation": "qɑjnɑq",
+        "translation": "沸腾",
+        "partOfSpeech": "名词",
+        "example": "مەن چاينى قايناق سۇ بىلەن دەملەيمەن. يەنە بىر چىنە ئىچەمسىز؟",
+        "exampleTranslation": "我用开水泡茶。再来一碗吗？"
       },
       {
-        "word": "خوش",
-        "pronunciation": "xoʃ",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، كۆرۈشكەندە!",
-        "exampleTranslation": "再见！"
-      },
-      {
-        "word": "كۆرۈشكەندە",
-        "pronunciation": "køryʃkændæ",
-        "translation": "再见（告别用语）",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، كۆرۈشكەندە!",
-        "exampleTranslation": "再见！"
-      },
-      {
-        "word": "چوقۇم",
-        "pronunciation": "tʃoqum",
-        "translation": "一定、必须",
-        "partOfSpeech": "副词",
-        "example": "سىز چوقۇم كېلىشىڭىز كېرەك.",
-        "exampleTranslation": "您一定要来。"
-      },
-      {
-        "word": "دەملە",
-        "pronunciation": "dæmlæ",
-        "translation": "泡（茶）",
-        "partOfSpeech": "动词",
-        "example": "مەن چاينى دەملەيمەن.",
-        "exampleTranslation": "我泡茶。"
+        "word": "چىنە",
+        "pronunciation": "tʃinɛ",
+        "translation": "碗",
+        "partOfSpeech": "名词",
+        "example": "مەن چاينى قايناق سۇ بىلەن دەملەيمەن. يەنە بىر چىنە ئىچەمسىز؟",
+        "exampleTranslation": "我用开水泡茶。再来一碗吗？"
       }
     ]
   },

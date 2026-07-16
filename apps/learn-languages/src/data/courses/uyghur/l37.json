@@ -59,84 +59,109 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئوقۇماق",
-        "pronunciation": "oqumaq",
-        "translation": "读，念",
-        "partOfSpeech": "动词",
-        "example": "مەن كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "我读书。"
-      },
-      {
-        "word": "يازماق",
-        "pronunciation": "yazmaq",
-        "translation": "写",
-        "partOfSpeech": "动词",
-        "example": "ئۇ خەت يازىدۇ.",
-        "exampleTranslation": "他写信。"
-      },
-      {
-        "word": "سۆزلەش",
-        "pronunciation": "sözlesh",
-        "translation": "说，讲",
-        "partOfSpeech": "动名词",
-        "example": "ئۇ ئۇيغۇرچە سۆزلەيدۇ.",
-        "exampleTranslation": "他说维吾尔语。"
-      },
-      {
-        "word": "ئۇچۇش",
-        "pronunciation": "uchush",
-        "translation": "飞",
-        "partOfSpeech": "动名词",
-        "example": "قۇش ئۇچىدۇ.",
-        "exampleTranslation": "鸟飞。"
-      },
-      {
-        "word": "يۈزۈش",
-        "pronunciation": "yüzüsh",
-        "translation": "游泳",
-        "partOfSpeech": "动名词",
-        "example": "مەن يۈزەلەيمەن.",
-        "exampleTranslation": "我会游泳。"
-      },
-      {
-        "word": "پىشۇرۇش",
-        "pronunciation": "pishurush",
-        "translation": "烹饪，做饭",
-        "partOfSpeech": "动名词",
-        "example": "ئۇ تاماق پىشۇرالايدۇ.",
-        "exampleTranslation": "她会做饭。"
-      },
-      {
-        "word": "سېلىش",
-        "pronunciation": "sélish",
-        "translation": "放，放入",
-        "partOfSpeech": "动名词",
-        "example": "كىتابنى ئۈستەلگە سېلىڭ.",
-        "exampleTranslation": "把书放在桌子上。"
-      },
-      {
-        "word": "توتۇش",
-        "pronunciation": "totush",
-        "translation": "抓，握住",
-        "partOfSpeech": "动名词",
-        "example": "ئۇ توپنى توتتى.",
-        "exampleTranslation": "他抓住了球。"
-      },
-      {
-        "word": "ئالتۇن",
-        "pronunciation": "altun",
-        "translation": "金，黄金",
+        "word": "ئەھمەت",
+        "pronunciation": "/ɛhmɛt/",
+        "translation": "艾合买提（人名）",
         "partOfSpeech": "名词",
-        "example": "بۇ ئالتۇن ئۈزۈك.",
-        "exampleTranslation": "这是金戒指。"
+        "example": "ئەھمەت، سەن كۇمپيۇتېرنى ئىشلىتەلەمسەن؟",
+        "exampleTranslation": "艾合买提，你会用计算机吗？"
       },
       {
         "word": "كۇمپيۇتېر",
-        "pronunciation": "kumpyutér",
+        "pronunciation": "/kumpjutɛr/",
         "translation": "计算机",
         "partOfSpeech": "名词",
-        "example": "مەن كۇمپيۇتېر ئىشلىتىمەن.",
-        "exampleTranslation": "我用计算机。"
+        "example": "ئەھمەت، سەن كۇمپيۇتېرنى ئىشلىتەلەمسەن؟",
+        "exampleTranslation": "艾合买提，你会用计算机吗？"
+      },
+      {
+        "word": "ئىشلەت",
+        "pronunciation": "/iʃlɛt/",
+        "translation": "使用",
+        "partOfSpeech": "动词",
+        "example": "ئەھمەت، سەن كۇمپيۇتېرنى ئىشلىتەلەمسەن؟",
+        "exampleTranslation": "艾合买提，你会用计算机吗？"
+      },
+      {
+        "word": "پروگرامما",
+        "pronunciation": "/proɡramma/",
+        "translation": "程序",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، مەن ئىشلىتەلەيمەن. لېكىن يېڭى پروگراممىلارنى چۈشەنەلمەيمەن.",
+        "exampleTranslation": "是的，我会用。但是我不懂新程序。"
+      },
+      {
+        "word": "سوئال",
+        "pronunciation": "/soʔal/",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ"
+      },
+      {
+        "word": "قورق",
+        "pronunciation": "/qorq/",
+        "translation": "害怕",
+        "partOfSpeech": "动词",
+        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ"
+      },
+      {
+        "word": "مەشىق",
+        "pronunciation": "/mɛʃiq/",
+        "translation": "练习",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۆگىتەلەيمەن، ئەمما سەن ھەر كۈنى مەشىق قىلىشىڭ كېرەك.",
+        "exampleTranslation": "我可以教，但是你必须每天练习。"
+      },
+      {
+        "word": "توغرىسىدا",
+        "pronunciation": "/toʁrisida/",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "ئۇنىڭ دوستى ئايشەم ئۇنىڭغا كۇمپيۇتېر توغرىسىدا كىتاب بەردى"
+      },
+      {
+        "word": "پروگراممىر",
+        "pronunciation": "/proɡrammir/",
+        "translation": "程序员",
+        "partOfSpeech": "名词",
+        "example": "مەن چوقۇم مەشىق قىلىمەن. كەلگۈسىدە ياخشى پروگراممىر بولۇشنى ئارزۇ قىلىمەن.",
+        "exampleTranslation": "我一定练习。我希望将来成为一名优秀的程序员。"
+      },
+      {
+        "word": "ئۆز",
+        "pronunciation": "/øz/",
+        "translation": "自己",
+        "partOfSpeech": "代词",
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+      },
+      {
+        "word": "تىرىشچانلىق",
+        "pronunciation": "/tiriʃtʃanliq/",
+        "translation": "勤奋",
+        "partOfSpeech": "名词",
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+      },
+      {
+        "word": "مۇۋەپپەقىيەت",
+        "pronunciation": "/muwɛppɛqijɛt/",
+        "translation": "成功",
+        "partOfSpeech": "名词",
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+      },
+      {
+        "word": "ئىشەن",
+        "pronunciation": "/iʃæn/",
+        "translation": "相信",
+        "partOfSpeech": "动词",
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+      },
+      {
+        "word": "ئاساس",
+        "pronunciation": "/ɑsɑs/",
+        "translation": "基础",
+        "partOfSpeech": "名词",
+        "example": "كىتابتا كۇمپيۇتېر ئاساسلىرى ۋە پروگرامما تۈزۈش ھەققىدە يېزىلغان.",
+        "exampleTranslation": "书里写了计算机基础和编程。"
       }
     ]
   },

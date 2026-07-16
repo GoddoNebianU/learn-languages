@@ -71,100 +71,134 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئېگىز",
-        "pronunciation": "/eɡiz/",
-        "translation": "高",
+        "word": "سۈزۈك",
+        "pronunciation": "syzʏk",
+        "translation": "清澈的",
         "partOfSpeech": "形容词",
-        "example": "بۇ بىنا ناھايىتى ئېگىز.",
-        "exampleTranslation": "这栋楼非常高。"
+        "example": "ئاسمان سۈزۈك، قۇياش پارلاپ تۇرىدۇ"
+      },
+      {
+        "word": "قۇياش",
+        "pronunciation": "qujɑʃ",
+        "translation": "太阳",
+        "partOfSpeech": "名词",
+        "example": "ئاسمان سۈزۈك، قۇياش پارلاپ تۇرىدۇ"
+      },
+      {
+        "word": "پارلىماق",
+        "pronunciation": "pɑrlimɑq",
+        "translation": "爆炸",
+        "partOfSpeech": "动词",
+        "example": "ئاسمان سۈزۈك، قۇياش پارلاپ تۇرىدۇ"
+      },
+      {
+        "word": "ئېگىز",
+        "pronunciation": "eɡiz",
+        "translation": "高的",
+        "partOfSpeech": "形容词",
+        "example": "ياخشى ئىدىيە. قارا، ئۇ دەرەخ بۇ دەرەختىن ئېگىز، ئاستىدا ئولتۇرساق بولىدۇ.",
+        "exampleTranslation": "好主意。看，那棵树比这棵树高，我们可以在下面坐。"
+      },
+      {
+        "word": "ئاۋۇ",
+        "pronunciation": "ɑwu",
+        "translation": "那个",
+        "partOfSpeech": "代词",
+        "example": "بۇ ئورۇندۇق ئاۋۇ ئورۇندۇقتىن كىچىكرەك، ئەمما راھەت.",
+        "exampleTranslation": "这个凳子比那个凳子小一些，但是舒服。"
+      },
+      {
+        "word": "جاۋاب",
+        "pronunciation": "dʒɑwɑb",
+        "translation": "回答",
+        "partOfSpeech": "名词",
+        "example": "مەن: «ھەئە، ئۇ دەرەخ بۇ دەرەختىن ئېگىزرەك، ئەمما ئاۋۇ دەرەخ ھەممىدىن ئېگىز» دەپ جاۋاب بەردىم"
+      },
+      {
+        "word": "گۈللۈك",
+        "pronunciation": "ɡyllyk",
+        "translation": "有花的",
+        "partOfSpeech": "名词",
+        "example": "ئاندىن بىز باغچىنىڭ ئوتتۇرىسىدىكى گۈللۈككە باردۇق"
+      },
+      {
+        "word": "ۋاقىت",
+        "pronunciation": "wɑqit",
+        "translation": "时间",
+        "partOfSpeech": "名词",
+        "example": "بىز باغچىدا ئۇزۇن ۋاقىت ئولتۇردۇق ۋە ھاۋادىن ھۇزۇرلاندۇق"
+      },
+      {
+        "word": "ھۇزۇرلان",
+        "pronunciation": "huzurlɑn",
+        "translation": "享受",
+        "partOfSpeech": "动词",
+        "example": "شۇنداق، بىز بۇ يەردە دەم ئېلىپ، ھاۋادىن ھۇزۇرلىنايلى.",
+        "exampleTranslation": "是的，我们在这里休息，享受天气吧。"
       },
       {
         "word": "تېمپېراتۇرا",
-        "pronunciation": "/temperɑturɑ/",
+        "pronunciation": "temperɑturɑ",
         "translation": "温度",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن تېمپېراتۇرا 30 گىرادۇس.",
-        "exampleTranslation": "今天温度30度。"
+        "example": "ھەئە، ئايشەم، بۈگۈن تېمپېراتۇرا تۈنۈگۈندىن يۇقىرىراق.",
+        "exampleTranslation": "是的，阿依夏木，今天温度比昨天高一些。"
       },
       {
-        "word": "چوڭ",
-        "pronunciation": "/tʃoŋ/",
-        "translation": "大",
+        "word": "يۇقىرى",
+        "pronunciation": "juqiri",
+        "translation": "高的",
         "partOfSpeech": "形容词",
-        "example": "بۇ ئۆي ناھايىتى چوڭ.",
-        "exampleTranslation": "这个房子非常大。"
+        "example": "ھەئە، ئايشەم، بۈگۈن تېمپېراتۇرا تۈنۈگۈندىن يۇقىرىراق.",
+        "exampleTranslation": "是的，阿依夏木，今天温度比昨天高一些。"
       },
       {
-        "word": "كىچىك",
-        "pronunciation": "/kitʃik/",
-        "translation": "小",
-        "partOfSpeech": "形容词",
-        "example": "مېنىڭ ئىتىم كىچىك.",
-        "exampleTranslation": "我的狗很小。"
+        "word": "ئويلى",
+        "pronunciation": "ojli",
+        "translation": "思考",
+        "partOfSpeech": "动词",
+        "example": "مەن بۇ يازنىڭ ھاۋاسى ئۆتكەن يازدىن ئىسسىقراق دەپ ئويلايمەن.",
+        "exampleTranslation": "我觉得这个夏天的天气比去年夏天热一些。"
       },
       {
-        "word": "ئۇزۇن",
-        "pronunciation": "/uzun/",
-        "translation": "长",
-        "partOfSpeech": "形容词",
-        "example": "بۇ يول ئۇزۇن.",
-        "exampleTranslation": "这条路很长。"
-      },
-      {
-        "word": "قىسقا",
-        "pronunciation": "/qisqɑ/",
-        "translation": "短",
-        "partOfSpeech": "形容词",
-        "example": "بۇ قەلەم قىسقا.",
-        "exampleTranslation": "这支铅笔很短。"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "/jɑxʃi/",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
-      },
-      {
-        "word": "ناچار",
-        "pronunciation": "/nɑtʃɑr/",
-        "translation": "差，坏",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىتاب ناچار.",
-        "exampleTranslation": "这本书很差。"
-      },
-      {
-        "word": "ئېسىل",
-        "pronunciation": "/esil/",
-        "translation": "精美，优质",
-        "partOfSpeech": "形容词",
-        "example": "بۇ گىلەم ئېسىل.",
-        "exampleTranslation": "这块地毯很精美。"
-      },
-      {
-        "word": "پىششىق",
-        "pronunciation": "/piʃʃiq/",
-        "translation": "熟练，结实",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ پىششىق ئىشچى.",
-        "exampleTranslation": "他是一个熟练的工人。"
-      },
-      {
-        "word": "سېلىشتۇرما",
-        "pronunciation": "/seliʃturmɑ/",
-        "translation": "比较级",
+        "word": "قىش",
+        "pronunciation": "qɯʃ",
+        "translation": "冬天",
         "partOfSpeech": "名词",
-        "example": "بۇ سۆزنىڭ سېلىشتۇرمىسى بار.",
-        "exampleTranslation": "这个词有比较级。"
+        "example": "توغرا، لېكىن مېنىڭچە بۇ يىل قىش ئۆتكەن قىشتىن سوغۇقراق بولىدۇ.",
+        "exampleTranslation": "对，但是我觉得今年冬天会比去年冬天冷一些。"
       },
       {
-        "word": "ئەڭ",
-        "pronunciation": "/ɛŋ/",
-        "translation": "最",
-        "partOfSpeech": "副词",
-        "example": "ئۇ ئەڭ چوڭ ئۆي.",
-        "exampleTranslation": "那是最大的房子。"
+        "word": "سايە",
+        "pronunciation": "sɑjɛ",
+        "translation": "影子",
+        "partOfSpeech": "名词",
+        "example": "بىز باغچىغا بارايلى، ئۇ يەردە دەرەخلەر كۆپ، سايە بولۇشى مۇمكىن.",
+        "exampleTranslation": "我们去公园吧，那里树多，可能有阴凉。"
+      },
+      {
+        "word": "ئىدىيە",
+        "pronunciation": "idijɛ",
+        "translation": "思想",
+        "partOfSpeech": "名词",
+        "example": "ياخشى ئىدىيە. قارا، ئۇ دەرەخ بۇ دەرەختىن ئېگىز، ئاستىدا ئولتۇرساق بولىدۇ.",
+        "exampleTranslation": "好主意。看，那棵树比这棵树高，我们可以在下面坐。"
+      },
+      {
+        "word": "ئىچىملىك",
+        "pronunciation": "itʃimlik",
+        "translation": "饮料",
+        "partOfSpeech": "名词",
+        "example": "بىز بۇ يەردە ئولتۇرۇپ، سوغۇق ئىچىملىك ئىچەيلى.",
+        "exampleTranslation": "我们坐在这里喝冷饮吧。"
+      },
+      {
+        "word": "راھەت",
+        "pronunciation": "rɑhɛt",
+        "translation": "舒适",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئورۇندۇق ئاۋۇ ئورۇندۇقتىن كىچىكرەك، ئەمما راھەت.",
+        "exampleTranslation": "这个凳子比那个凳子小一些，但是舒服。"
       }
     ]
   },

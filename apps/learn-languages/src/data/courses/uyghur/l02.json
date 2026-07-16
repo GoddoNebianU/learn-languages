@@ -71,100 +71,339 @@
   "vocabulary": {
     "items": [
       {
+        "word": "ئەلى",
+        "pronunciation": "æli",
+        "translation": "阿里（人名）",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز! مەن ئەلى. ئىسمىڭىز نېمە؟",
+        "exampleTranslation": "您好！我是艾力。您叫什么名字？"
+      },
+      {
         "word": "ئوقۇغۇچى",
-        "pronunciation": "oqughuchi",
+        "pronunciation": "oquʁutʃi",
         "translation": "学生",
         "partOfSpeech": "名词",
-        "example": "مەن ئوقۇغۇچى.",
-        "exampleTranslation": "我是学生。"
+        "example": "مەن ئوقۇغۇچى. بۇ مېنىڭ دوستۇم مۇرات. ئۇ دوختۇر.",
+        "exampleTranslation": "我是学生。这是我的朋友穆拉特。他是医生。"
+      },
+      {
+        "word": "ئايشە",
+        "pronunciation": "ɑjʃæ",
+        "translation": "阿依莎（人名）",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! مەن ئايشە. خۇشاللىق بىلەن تونۇشتۇم.",
+        "exampleTranslation": "您好！我是阿依莎。很高兴认识您。"
       },
       {
         "word": "ئوقۇتقۇچى",
-        "pronunciation": "oqutquchi",
-        "translation": "老师",
+        "pronunciation": "oqutqutʃi",
+        "translation": "教师",
         "partOfSpeech": "名词",
-        "example": "ئۇ ئوقۇتقۇچى.",
-        "exampleTranslation": "她是老师。"
-      },
-      {
-        "word": "دوختۇر",
-        "pronunciation": "dokhtur",
-        "translation": "医生",
-        "partOfSpeech": "名词",
-        "example": "مۇرات دوختۇر.",
-        "exampleTranslation": "穆拉特是医生。"
-      },
-      {
-        "word": "خىزمەتچى",
-        "pronunciation": "khizmetchi",
-        "translation": "职员",
-        "partOfSpeech": "名词",
-        "example": "ئۇ خىزمەتچى.",
-        "exampleTranslation": "他是职员。"
-      },
-      {
-        "word": "ئىشچى",
-        "pronunciation": "ishchi",
-        "translation": "工人",
-        "partOfSpeech": "名词",
-        "example": "ئۇ ئىشچى.",
-        "exampleTranslation": "他是工人。"
-      },
-      {
-        "word": "ساتقۇچى",
-        "pronunciation": "satquchi",
-        "translation": "售货员",
-        "partOfSpeech": "名词",
-        "example": "ئۇ ساتقۇچى.",
-        "exampleTranslation": "她是售货员。"
-      },
-      {
-        "word": "ئۆي بىكى",
-        "pronunciation": "öy biki",
-        "translation": "家庭主妇",
-        "partOfSpeech": "名词",
-        "example": "ئۇ ئۆي بىكى.",
-        "exampleTranslation": "她是家庭主妇。"
-      },
-      {
-        "word": "پروگراممىچى",
-        "pronunciation": "programmichi",
-        "translation": "程序员",
-        "partOfSpeech": "名词",
-        "example": "ئۇ پروگراممىچى.",
-        "exampleTranslation": "他是程序员。"
-      },
-      {
-        "word": "ستودېنت",
-        "pronunciation": "studént",
-        "translation": "大学生",
-        "partOfSpeech": "名词",
-        "example": "ئۇ ستودېنت.",
-        "exampleTranslation": "他是大学生。"
-      },
-      {
-        "word": "كەسپىي",
-        "pronunciation": "kespiy",
-        "translation": "职业的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كەسپىي مەسىلە.",
-        "exampleTranslation": "这是职业问题。"
-      },
-      {
-        "word": "دوست",
-        "pronunciation": "dost",
-        "translation": "朋友",
-        "partOfSpeech": "名词",
-        "example": "ئۇ مېنىڭ دوستۇم.",
-        "exampleTranslation": "他是我的朋友。"
+        "example": "مەنمۇ خۇشال. سىز ئوقۇتقۇچىمى؟",
+        "exampleTranslation": "我也很高兴。您是老师吗？"
       },
       {
         "word": "مەكتەپ",
-        "pronunciation": "mektep",
+        "pronunciation": "mæktæp",
         "translation": "学校",
         "partOfSpeech": "名词",
-        "example": "بىز مەكتەپتە ئوقۇيمىز.",
-        "exampleTranslation": "我们在学校学习。"
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "ئوقۇ",
+        "pronunciation": "oqu",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "بىز بىر مەكتەپتە ئوقۇيمىز"
+      },
+      {
+        "word": "ئىنتايىن",
+        "pronunciation": "intɑjin",
+        "translation": "非常",
+        "partOfSpeech": "副词",
+        "example": "ئايشە ئىنتايىن ئەقىللىق ۋە مېھرىبان"
+      },
+      {
+        "word": "ئەقىللىق",
+        "pronunciation": "æqilliq",
+        "translation": "聪明的",
+        "partOfSpeech": "形容词",
+        "example": "ئايشە ئىنتايىن ئەقىللىق ۋە مېھرىبان"
+      },
+      {
+        "word": "ۋە",
+        "pronunciation": "wæ",
+        "translation": "和",
+        "partOfSpeech": "连词",
+        "example": "ئايشە ئىنتايىن ئەقىللىق ۋە مېھرىبان"
+      },
+      {
+        "word": "مېھرىبان",
+        "pronunciation": "mehribɑn",
+        "translation": "慈爱的",
+        "partOfSpeech": "形容词",
+        "example": "ئايشە ئىنتايىن ئەقىللىق ۋە مېھرىبان"
+      },
+      {
+        "word": "دائىم",
+        "pronunciation": "dɑʔim",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "ئۇ دائىم ماڭا ياردەم قىلىدۇ"
+      },
+      {
+        "word": "ياردەم",
+        "pronunciation": "jɑrdæm",
+        "translation": "帮助",
+        "partOfSpeech": "名词",
+        "example": "ئۇ دائىم ماڭا ياردەم قىلىدۇ"
+      },
+      {
+        "word": "قىل",
+        "pronunciation": "qɯl",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "ئۇ دائىم ماڭا ياردەم قىلىدۇ"
+      },
+      {
+        "word": "ئۆگەن",
+        "pronunciation": "øɡæn",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇنىڭدىن ئۆگىنىمەن"
+      },
+      {
+        "word": "ھەر",
+        "pronunciation": "hær",
+        "translation": "每",
+        "partOfSpeech": "代词",
+        "example": "بىز ھەر كۈنى بىللە چاي ئىچىمىز ۋە سۆزلىشىمىز"
+      },
+      {
+        "word": "بىللە",
+        "pronunciation": "billæ",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "بىز ھەر كۈنى بىللە چاي ئىچىمىز ۋە سۆزلىشىمىز"
+      },
+      {
+        "word": "سۆزلە",
+        "pronunciation": "søzlæ",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "بىز ھەر كۈنى بىللە چاي ئىچىمىز ۋە سۆزلىشىمىز"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "jeŋi",
+        "translation": "新",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن بىز يېڭى بىر دوست بىلەن تونۇشتۇق"
+      },
+      {
+        "word": "تونۇ",
+        "pronunciation": "tonu",
+        "translation": "认识",
+        "partOfSpeech": "动词",
+        "example": "بۈگۈن بىز يېڭى بىر دوست بىلەن تونۇشتۇق"
+      },
+      {
+        "word": "ئىسىم",
+        "pronunciation": "isim",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز! مەن ئەلى. ئىسمىڭىز نېمە؟",
+        "exampleTranslation": "您好！我是艾力。您叫什么名字？"
+      },
+      {
+        "word": "مۇرات",
+        "pronunciation": "murɑt",
+        "translation": "穆拉提（人名）",
+        "partOfSpeech": "名词",
+        "example": "مەن ئوقۇغۇچى. بۇ مېنىڭ دوستۇم مۇرات. ئۇ دوختۇر.",
+        "exampleTranslation": "我是学生。这是我的朋友穆拉特。他是医生。"
+      },
+      {
+        "word": "دوختۇر",
+        "pronunciation": "doχtur",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "مەن ئوقۇغۇچى. بۇ مېنىڭ دوستۇم مۇرات. ئۇ دوختۇر.",
+        "exampleTranslation": "我是学生。这是我的朋友穆拉特。他是医生。"
+      },
+      {
+        "word": "ناھايىتى",
+        "pronunciation": "nɑhɑjiti",
+        "translation": "非常",
+        "partOfSpeech": "副词",
+        "example": "ئۇ ناھايىتى ياخشى كىشى"
+      },
+      {
+        "word": "كىشى",
+        "pronunciation": "kiʃi",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "توغرا، كەسىپ پەرقى يوق. ھەممە كىشى دوست بولالايدۇ.",
+        "exampleTranslation": "对，职业没有区别。所有人都可以成为朋友。"
+      },
+      {
+        "word": "كەسىپ",
+        "pronunciation": "/kɛˈsɪp/",
+        "translation": "职业",
+        "partOfSpeech": "名词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "ھەققىدە",
+        "pronunciation": "/hæqˈqɪdæ/",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "بىز ئۇنىڭ بىلەن كەسىپ ھەققىدە سۆزلەشتۇق"
+      },
+      {
+        "word": "سۆزلەش",
+        "pronunciation": "/søzˈlæʃ/",
+        "translation": "说话",
+        "partOfSpeech": "动词",
+        "example": "بىز ئۇنىڭ بىلەن كەسىپ ھەققىدە سۆزلەشتۇق"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "/neˈmæ/",
+        "translation": "什么",
+        "partOfSpeech": "代词",
+        "example": "ياخشىمۇسىز! مەن ئەلى. ئىسمىڭىز نېمە؟",
+        "exampleTranslation": "您好！我是艾力。您叫什么名字？"
+      },
+      {
+        "word": "خۇشال",
+        "pronunciation": "/χuˈʃɑl/",
+        "translation": "高兴",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! مەن ئايشە. خۇشاللىق بىلەن تونۇشتۇم.",
+        "exampleTranslation": "您好！我是阿依莎。很高兴认识您。"
+      },
+      {
+        "word": "تونۇش",
+        "pronunciation": "/toˈnuʃ/",
+        "translation": "认识",
+        "partOfSpeech": "动词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! مەن ئايشە. خۇشاللىق بىلەن تونۇشتۇم.",
+        "exampleTranslation": "您好！我是阿依莎。很高兴认识您。"
+      },
+      {
+        "word": "خانىم",
+        "pronunciation": "/χɑˈnɪm/",
+        "translation": "女士",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، ئايشە خانىم. مەن مۇرات. مەن دوختۇر.",
+        "exampleTranslation": "您好，阿依莎女士。我是穆拉特。我是医生。"
+      },
+      {
+        "word": "ئەپەندى",
+        "pronunciation": "/æpænˈdi/",
+        "translation": "先生",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، مۇرات ئەپەندى. سىز قەيەردە ئىشلەيسىز؟",
+        "exampleTranslation": "您好，穆拉特先生。您在哪里工作？"
+      },
+      {
+        "word": "قەيەر",
+        "pronunciation": "/qæˈjær/",
+        "translation": "哪里",
+        "partOfSpeech": "代词",
+        "example": "ياخشىمۇسىز، مۇرات ئەپەندى. سىز قەيەردە ئىشلەيسىز؟",
+        "exampleTranslation": "您好，穆拉特先生。您在哪里工作？"
+      },
+      {
+        "word": "ئىشلىمەك",
+        "pronunciation": "/iʃliˈmæk/",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "ياخشىمۇسىز، مۇرات ئەپەندى. سىز قەيەردە ئىشلەيسىز؟",
+        "exampleTranslation": "您好，穆拉特先生。您在哪里工作？"
+      },
+      {
+        "word": "دوختۇرخانا",
+        "pronunciation": "/doχturχɑˈnɑ/",
+        "translation": "医院",
+        "partOfSpeech": "名词",
+        "example": "مەن دوختۇرخانىدا ئىشلەيمەن. سىزچۇ؟",
+        "exampleTranslation": "我在医院工作。您呢？"
+      },
+      {
+        "word": "ھەممە",
+        "pronunciation": "/hæmˈmæ/",
+        "translation": "所有",
+        "partOfSpeech": "代词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "ئوخشاش",
+        "pronunciation": "oχʃɑʃ",
+        "translation": "相同",
+        "partOfSpeech": "形容词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "ئەمەس",
+        "pronunciation": "æmæs",
+        "translation": "不是",
+        "partOfSpeech": "助词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "ئەمما",
+        "pronunciation": "æmmɑ",
+        "translation": "但是",
+        "partOfSpeech": "连词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "بولماق",
+        "pronunciation": "bolmɑq",
+        "translation": "成为",
+        "partOfSpeech": "动词",
+        "example": "مەن مەكتەپتە ئىشلەيمەن. بىز ھەممىمىز ئوخشاش كەسىپتە ئەمەسمىز، ئەمما دوست بولالايمىز.",
+        "exampleTranslation": "我在学校工作。我们都不是同一个职业，但我们可以成为朋友。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "toʁrɑ",
+        "translation": "正确",
+        "partOfSpeech": "形容词",
+        "example": "توغرا، كەسىپ پەرقى يوق. ھەممە كىشى دوست بولالايدۇ.",
+        "exampleTranslation": "对，职业没有区别。所有人都可以成为朋友。"
+      },
+      {
+        "word": "پەرق",
+        "pronunciation": "pærq",
+        "translation": "区别",
+        "partOfSpeech": "名词",
+        "example": "توغرا، كەسىپ پەرقى يوق. ھەممە كىشى دوست بولالايدۇ.",
+        "exampleTranslation": "对，职业没有区别。所有人都可以成为朋友。"
+      },
+      {
+        "word": "يوق",
+        "pronunciation": "joq",
+        "translation": "没有",
+        "partOfSpeech": "形容词",
+        "example": "توغرا، كەسىپ پەرقى يوق. ھەممە كىشى دوست بولالايدۇ.",
+        "exampleTranslation": "对，职业没有区别。所有人都可以成为朋友。"
+      },
+      {
+        "word": "بول",
+        "pronunciation": "bol",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "توغرا، كەسىپ پەرقى يوق. ھەممە كىشى دوست بولالايدۇ.",
+        "exampleTranslation": "对，职业没有区别。所有人都可以成为朋友。"
       }
     ]
   },
