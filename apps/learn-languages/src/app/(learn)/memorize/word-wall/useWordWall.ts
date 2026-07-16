@@ -10,9 +10,9 @@ import {
   type WallLayout,
 } from "./word-wall-layout";
 
-/** 卡片物理尺寸常量（px）。所有卡片统一，保证 maxFit 可证。 */
-export const WALL_CARD_W = 152;
-export const WALL_CARD_H = 152;
+/** 卡片物理尺寸常量（px）。所有卡片统一，保证 maxFit 可证；需容纳完整释义/例句。 */
+export const WALL_CARD_W = 300;
+export const WALL_CARD_H = 220;
 
 export interface WordWallState {
   /** 当前容器几何（决定 maxFit）。 */
@@ -33,9 +33,12 @@ export interface WordWallState {
   tooSmall: boolean;
   /** 切批时是否重新打乱位置；关闭则各批共用同一套固定槽位。 */
   shuffleBatch: boolean;
+  /** 布局版本：变化时卡片应重置翻转/拖拽等内部状态（用作 React key）。 */
+  placementVersion: string;
   setContainerSize: (w: number, h: number) => void;
   setCardCount: (n: number) => void;
   setShuffleBatch: (v: boolean) => void;
+  dragCard: (id: number, pos: CardPlacement) => void;
   nextBatch: () => void;
   prevBatch: () => void;
   reshuffle: () => void;
@@ -73,10 +76,35 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
 
   const placementSeed = shuffleBatch ? hashSeed(safeBatch, shuffleNonce) : hashSeed(shuffleNonce);
 
-  const placements = useMemo(
+  const basePlacements = useMemo(
     () => generatePlacements(layout, effectiveCount, WALL_CARD_W, WALL_CARD_H, placementSeed),
     [layout, effectiveCount, placementSeed],
   );
+
+  // 手动拖拽产生的位置覆盖。当布局输入变化（resize/改数量/换批/重排）时，用「渲染期调整状态」
+  // 模式清空，避免 setState-in-effect；未拖拽的卡片随新布局自动重排。
+  const baseKey = `${layout.W}x${layout.H}|${effectiveCount}|${placementSeed}`;
+  const [lastBaseKey, setLastBaseKey] = useState(baseKey);
+  const [overrides, setOverrides] = useState<Record<number, CardPlacement>>({});
+  if (lastBaseKey !== baseKey) {
+    setLastBaseKey(baseKey);
+    setOverrides({});
+  }
+
+  const placements = useMemo(
+    () =>
+      basePlacements.map((p, i) => {
+        const c = batchCards[i];
+        return c && overrides[c.id] ? overrides[c.id] : p;
+      }),
+    [basePlacements, batchCards, overrides],
+  );
+
+  const dragCard = useCallback((id: number, pos: CardPlacement) => {
+    setOverrides((prev) => ({ ...prev, [id]: pos }));
+  }, []);
+
+  const placementVersion = `${effectiveCount}-${safeBatch}-${shuffleNonce}`;
 
   const setContainerSize = useCallback((w: number, h: number) => {
     setSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
@@ -104,9 +132,11 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
     countMax,
     tooSmall: layout.maxFit <= 0,
     shuffleBatch,
+    placementVersion,
     setContainerSize,
     setCardCount,
     setShuffleBatch,
+    dragCard,
     nextBatch,
     prevBatch,
     reshuffle,
