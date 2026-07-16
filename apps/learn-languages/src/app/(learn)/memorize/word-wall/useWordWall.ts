@@ -1,0 +1,114 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
+import type { ActionOutputCard } from "@/modules/card/card-action-dto";
+import {
+  computeLayout,
+  generatePlacements,
+  hashSeed,
+  type CardPlacement,
+  type WallLayout,
+} from "./word-wall-layout";
+
+/** 卡片物理尺寸常量（px）。所有卡片统一，保证 maxFit 可证。 */
+export const WALL_CARD_W = 152;
+export const WALL_CARD_H = 152;
+
+export interface WordWallState {
+  /** 当前容器几何（决定 maxFit）。 */
+  layout: WallLayout;
+  /** seekbar 当前值（每批卡片数，受 maxFit 与卡片总量夹取）。 */
+  cardCount: number;
+  /** 当前批次索引。 */
+  batch: number;
+  /** 当前批次内的卡片。 */
+  batchCards: ActionOutputCard[];
+  /** 与 batchCards 对齐的随机坐标。 */
+  placements: CardPlacement[];
+  /** 总批次数。 */
+  totalBatches: number;
+  /** seekbar 上限 = min(maxFit, 卡片总数)。 */
+  countMax: number;
+  /** 容器是否小到放不下任何卡片。 */
+  tooSmall: boolean;
+  /** 切批时是否重新打乱位置；关闭则各批共用同一套固定槽位。 */
+  shuffleBatch: boolean;
+  setContainerSize: (w: number, h: number) => void;
+  setCardCount: (n: number) => void;
+  setShuffleBatch: (v: boolean) => void;
+  nextBatch: () => void;
+  prevBatch: () => void;
+  reshuffle: () => void;
+}
+
+/**
+ * 词墙状态管理：批次切片 + 随机无重叠布局 + 容器响应。
+ *
+ * 几何纯函数见 {@link "./word-wall-layout"}；本 hook 仅负责把几何结果与卡片数据、
+ * 用户操作（切批/改数量/重排）粘合，保持 React 渲染层（WordWall）单薄。
+ */
+export function useWordWall(cards: ActionOutputCard[], containerW: number, containerH: number): WordWallState {
+  const [size, setSize] = useState({ w: containerW, h: containerH });
+  const [cardCount, setCardCountState] = useState(1);
+  const [batch, setBatch] = useState(0);
+  const [shuffleNonce, setShuffleNonce] = useState(0);
+  const [shuffleBatch, setShuffleBatch] = useState(true);
+
+  const layout = useMemo(
+    () => computeLayout(size.w, size.h, WALL_CARD_W, WALL_CARD_H),
+    [size.w, size.h],
+  );
+
+  const countMax = Math.max(1, Math.min(layout.maxFit, cards.length));
+
+  const effectiveCount = Math.min(cardCount, countMax);
+  const totalBatches = Math.max(1, Math.ceil(cards.length / effectiveCount));
+  const safeBatch = Math.min(batch, totalBatches - 1);
+
+  const batchCards = useMemo(() => {
+    const start = safeBatch * effectiveCount;
+    return cards.slice(start, start + effectiveCount);
+  }, [cards, safeBatch, effectiveCount]);
+
+  const placementSeed = shuffleBatch ? hashSeed(safeBatch, shuffleNonce) : hashSeed(shuffleNonce);
+
+  const placements = useMemo(
+    () => generatePlacements(layout, effectiveCount, WALL_CARD_W, WALL_CARD_H, placementSeed),
+    [layout, effectiveCount, placementSeed],
+  );
+
+  const setContainerSize = useCallback((w: number, h: number) => {
+    setSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+  }, []);
+
+  const setCardCount = useCallback(
+    (n: number) => {
+      const clamped = Math.max(1, Math.min(n, countMax));
+      setCardCountState(clamped);
+      setBatch(0);
+    },
+    [countMax],
+  );
+
+  const nextBatch = useCallback(() => setBatch((b) => Math.min(b + 1, totalBatches - 1)), [totalBatches]);
+  const prevBatch = useCallback(() => setBatch((b) => Math.max(b - 1, 0)), []);
+  const reshuffle = useCallback(() => setShuffleNonce((n) => n + 1), []);
+
+  return {
+    layout,
+    cardCount: effectiveCount,
+    batch: safeBatch,
+    batchCards,
+    placements,
+    totalBatches,
+    countMax,
+    tooSmall: layout.maxFit <= 0,
+    shuffleBatch,
+    setContainerSize,
+    setCardCount,
+    setShuffleBatch,
+    nextBatch,
+    prevBatch,
+    reshuffle,
+  };
+}

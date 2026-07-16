@@ -175,7 +175,16 @@
       "randomInfinite": "随机",
       "cardMode": "记忆卡模式",
       "group": "分组",
-      "groupProgress": "第 {current}/{total} 组"
+      "groupProgress": "第 {current}/{total} 组",
+      "singleMode": "单卡",
+      "wallMode": "词墙",
+      "wallCardCount": "每批卡片数",
+      "wallPrevBatch": "上一批",
+      "wallNextBatch": "下一批",
+      "wallReshuffle": "重新排列",
+      "wallShuffleBatch": "每批打乱位置",
+      "wallTooSmall": "区域太小，无法放置任何卡片。请放大窗口或缩小缩放。",
+      "wallEmpty": "没有可显示的卡片。"
     }
   },
   "navbar": {

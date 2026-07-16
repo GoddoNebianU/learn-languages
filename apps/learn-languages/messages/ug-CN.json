@@ -206,7 +206,16 @@
       "cardMode": "كارتا مودېلى",
       "group": "گۇرۇپپا",
       "groupProgress": "گۇرۇپپا {current}/{total}",
-      "loadingProgress": "كارتلار يۈكلىنىۋاتىدۇ... {loaded} / {total}"
+      "loadingProgress": "كارتلار يۈكلىنىۋاتىدۇ... {loaded} / {total}",
+      "singleMode": "يەككە",
+      "wallMode": "سۆز تېمى",
+      "wallCardCount": "ھەر بىر گۇرۇپپا كارتا سانى",
+      "wallPrevBatch": "ئالدىنقى",
+      "wallNextBatch": "كېيىنكى",
+      "wallReshuffle": "قايتا تىز",
+      "wallShuffleBatch": "ھەر گۇرۇپپىدا ئارىلاشتۇرۇش",
+      "wallTooSmall": "رايون بەك كىچىك، ھېچقانداق كارتا سىغمايدۇ. كۆزنەكنى چوڭايتىڭ ياكى كىچىكلىتىڭ.",
+      "wallEmpty": "كۆرسىتىشكە كارتا يوق."
     }
   },
   "navbar": {

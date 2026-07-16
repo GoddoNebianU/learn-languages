@@ -1,0 +1,162 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight, RefreshCw, Shuffle } from "lucide-react";
+import { Button } from "@/design-system/button";
+import { HStack, VStack } from "@/design-system/stack";
+import { Range } from "@/design-system/range";
+import type { ActionOutputCard } from "@/modules/card/card-action-dto";
+import { useWordWall, WALL_CARD_W, WALL_CARD_H } from "./useWordWall";
+import { WordWallCard } from "./WordWallCard";
+
+interface WordWallProps {
+  cards: ActionOutputCard[];
+  isReversed: boolean;
+  isAudioLoading: boolean;
+  isLoggedIn?: boolean;
+  onPlayText: (text: string, regenerate?: boolean) => void;
+}
+
+/** 词墙固定高度，与单卡视图视觉协调。 */
+const WALL_HEIGHT = "min(58dvh, 560px)";
+
+/**
+ * 词墙视图：测量容器 → 计算几何 → 随机无重叠放置卡片。
+ *
+ * 渲染层只负责「量尺寸 + 把坐标贴到 absolute 卡片上 + 工具栏」，
+ * 几何与状态全部委托给 {@link useWordWall} / {@link word-wall-layout}。
+ */
+export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlayText }: WordWallProps) {
+  const t = useTranslations("memorize.review");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const wall = useWordWall(cards, 0, 0);
+
+  useLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      wall.setContainerSize(rect.width, rect.height);
+    };
+    measure();
+
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [wall.setContainerSize]);
+
+  const atFirst = wall.batch <= 0;
+  const atLast = wall.batch >= wall.totalBatches - 1;
+
+  return (
+    <VStack gap={3} align="stretch">
+      {/* 卡片墙主体（relative + absolute 定位） */}
+      <div
+        ref={containerRef}
+        className="relative w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
+        style={{ height: WALL_HEIGHT }}
+      >
+        {wall.tooSmall ? (
+          <div className="flex h-full items-center justify-center px-6 text-center text-sm text-gray-500">
+            {t("wallTooSmall")}
+          </div>
+        ) : wall.batchCards.length === 0 ? (
+          <div className="flex h-full items-center justify-center text-sm text-gray-400">
+            {t("wallEmpty")}
+          </div>
+        ) : (
+          wall.batchCards.map((card, i) => {
+            const pos = wall.placements[i];
+            if (!pos) return null;
+            return (
+              <div
+                key={card.id}
+                className="absolute"
+                style={{
+                  left: pos.x,
+                  top: pos.y,
+                  width: WALL_CARD_W,
+                  height: WALL_CARD_H,
+                }}
+              >
+                <WordWallCard
+                  card={card}
+                  isReversed={isReversed}
+                  isAudioLoading={isAudioLoading}
+                  isLoggedIn={isLoggedIn}
+                  onPlayText={onPlayText}
+                />
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* seekbar：卡片数量（上限 = 必然重叠阈值 − 1） */}
+      <VStack gap={1} align="stretch">
+        <HStack justify="between" className="text-xs text-gray-500">
+          <span>{t("wallCardCount")}</span>
+          <span>
+            {wall.cardCount} / {wall.countMax}
+          </span>
+        </HStack>
+        <Range
+          value={wall.cardCount}
+          min={1}
+          max={wall.countMax}
+          onChange={wall.setCardCount}
+          disabled={wall.tooSmall || cards.length <= 1}
+        />
+      </VStack>
+
+      {/* 批次导航 */}
+      <HStack justify="center" gap={3}>
+        <Button
+          variant="light"
+          size="sm"
+          onClick={wall.prevBatch}
+          disabled={atFirst}
+          leftIcon={<ChevronLeft className="h-4 w-4" />}
+        >
+          {t("wallPrevBatch")}
+        </Button>
+        <span className="min-w-[64px] text-center text-sm text-gray-500">
+          {t("groupProgress", { current: wall.batch + 1, total: wall.totalBatches })}
+        </span>
+        <Button
+          variant="light"
+          size="sm"
+          onClick={wall.nextBatch}
+          disabled={atLast}
+          rightIcon={<ChevronRight className="h-4 w-4" />}
+        >
+          {t("wallNextBatch")}
+        </Button>
+      </HStack>
+
+      {/* 布局控制：切批是否打乱 + 立即重排 */}
+      <HStack justify="center" gap={2}>
+        <Button
+          variant="light"
+          size="sm"
+          onClick={() => wall.setShuffleBatch(!wall.shuffleBatch)}
+          selected={wall.shuffleBatch}
+          leftIcon={<Shuffle className="h-4 w-4" />}
+        >
+          {t("wallShuffleBatch")}
+        </Button>
+        <Button
+          variant="light"
+          size="sm"
+          onClick={wall.reshuffle}
+          disabled={wall.tooSmall || wall.batchCards.length === 0}
+          leftIcon={<RefreshCw className="h-4 w-4" />}
+        >
+          {t("wallReshuffle")}
+        </Button>
+      </HStack>
+    </VStack>
+  );
+}

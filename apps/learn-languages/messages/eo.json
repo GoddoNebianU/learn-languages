@@ -175,7 +175,16 @@
       "cardMode": "Karta reĝimo",
       "group": "Grupo",
       "groupProgress": "Grupo {current}/{total}",
-      "loadingProgress": "Ŝargado de kartoj... {loaded} / {total}"
+      "loadingProgress": "Ŝargado de kartoj... {loaded} / {total}",
+      "singleMode": "Unuopa",
+      "wallMode": "Vortmuro",
+      "wallCardCount": "Kartoj por ĉiu grupo",
+      "wallPrevBatch": "Antaŭa",
+      "wallNextBatch": "Sekva",
+      "wallReshuffle": "Remiksi",
+      "wallShuffleBatch": "Miksi po grupo",
+      "wallTooSmall": "La areo estas tro malgranda por iu ajn karto. Pligrandigu la fenestron aŭ malpligrandigu zomon.",
+      "wallEmpty": "Neniu karto por montri."
     }
   },
   "navbar": {

@@ -175,7 +175,16 @@
       "randomInfinite": "Random",
       "cardMode": "Card Mode",
       "group": "Group",
-      "groupProgress": "Group {current}/{total}"
+      "groupProgress": "Group {current}/{total}",
+      "singleMode": "Single",
+      "wallMode": "Word Wall",
+      "wallCardCount": "Cards per batch",
+      "wallPrevBatch": "Prev",
+      "wallNextBatch": "Next",
+      "wallReshuffle": "Shuffle",
+      "wallShuffleBatch": "Shuffle per batch",
+      "wallTooSmall": "The area is too small to fit any card. Enlarge the window or reduce zoom.",
+      "wallEmpty": "No cards to display."
     }
   },
   "navbar": {
