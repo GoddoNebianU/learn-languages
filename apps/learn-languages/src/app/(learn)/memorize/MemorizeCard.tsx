@@ -8,29 +8,11 @@ import { ClickableWords } from "@/components/ui/ClickableWords";
 import { DictionaryModal } from "@/components/ui/DictionaryModal";
 import { getDictDefLang } from "@/shared/constants/dictionary";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
+import { getFrontText, getBackText } from "./card-text";
 
 const myFont = localFont({
   src: "../../../../public/fonts/NotoNaskhArabic-VariableFont_wght.ttf",
 });
-
-function getFrontText(card: ActionOutputCard, isReversed: boolean): string {
-  if (isReversed) {
-    return card.meanings
-      .map((m) => (m.partOfSpeech ? `${m.partOfSpeech}: ${m.definition}` : m.definition))
-      .join("; ");
-  }
-  return card.word;
-}
-
-function getBackText(card: ActionOutputCard, isReversed: boolean): string {
-  if (isReversed) {
-    return card.word;
-  }
-  return card.meanings
-    .flatMap((m) => m.examples.map((e) => e.example))
-    .filter(Boolean)
-    .join(" ");
-}
 
 function getBackContent(
   card: ActionOutputCard,
