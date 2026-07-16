@@ -54,6 +54,7 @@ function MemorizeCard({
                   playOrReplay={async (t) => onPlayText(t)}
                   regenerate={async (t) => onPlayText(t, true)}
                   isLoading={isAudioLoading}
+                  isLoggedIn={isLoggedIn}
                   size={20}
                 />
               </VStack>

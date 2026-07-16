@@ -5,6 +5,8 @@ import { IconButton } from "@/design-system/icon-button";
 import { useTranslations } from "next-intl";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
+import { useAuthToast } from "@/hooks/useAuthToast";
+import { isAuthError } from "@/lib/auth-error";
 
 interface SpeakButtonsProps {
   text: string;
@@ -15,7 +17,12 @@ interface SpeakButtonsProps {
   className?: string;
   /** TTS 音色性别，课程对话行/文章按朗读者性别传入；默认 female。 */
   voice?: TtsVoice;
-  /** Called when play/regenerate fails. Use isAuthError() to distinguish auth failures. */
+  /**
+   * Called when play/regenerate fails with a NON-auth error.
+   * Auth failures (not logged in / session expired) are handled centrally
+   * inside SpeakButtons via the login toast, so callers never need to wire up
+   * auth UX — and this callback is never invoked for auth errors.
+   */
   onError?: (error: unknown) => void;
   /** When false, shows auth error immediately instead of attempting TTS. Default true. */
   isLoggedIn?: boolean;
@@ -33,14 +40,20 @@ export function SpeakButtons({
   isLoggedIn = true,
 }: SpeakButtonsProps) {
   const t = useTranslations("common");
+  const { handleError } = useAuthToast();
 
   const safeCall = (fn: (text: string, voice: TtsVoice) => Promise<void>) => {
     if (!isLoggedIn) {
-      onError?.(new Error("Unauthorized"));
+      handleError(new Error("Unauthorized"), t("pleaseLogin"));
       return;
     }
     fn(text, voice).catch((err) => {
-      if (onError) onError(err);
+      // isLoggedIn can be stale (session expired since render): re-check here.
+      if (isAuthError(err)) {
+        handleError(err, t("pleaseLogin"));
+        return;
+      }
+      onError?.(err);
     });
   };
 
