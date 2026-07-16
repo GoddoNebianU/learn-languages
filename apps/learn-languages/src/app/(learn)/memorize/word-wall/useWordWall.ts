@@ -49,7 +49,7 @@ export interface WordWallState {
  */
 export function useWordWall(cards: ActionOutputCard[], containerW: number, containerH: number): WordWallState {
   const [size, setSize] = useState({ w: containerW, h: containerH });
-  const [cardCount, setCardCountState] = useState(1);
+  const [userCardCount, setUserCardCount] = useState<number | null>(null);
   const [batch, setBatch] = useState(0);
   const [shuffleNonce, setShuffleNonce] = useState(0);
   const [shuffleBatch, setShuffleBatch] = useState(true);
@@ -61,7 +61,8 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
 
   const countMax = Math.max(1, Math.min(layout.maxFit, cards.length));
 
-  const effectiveCount = Math.min(cardCount, countMax);
+  const defaultCount = Math.max(1, Math.floor(countMax / 2));
+  const effectiveCount = Math.min(userCardCount ?? defaultCount, countMax);
   const totalBatches = Math.max(1, Math.ceil(cards.length / effectiveCount));
   const safeBatch = Math.min(batch, totalBatches - 1);
 
@@ -83,8 +84,7 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
 
   const setCardCount = useCallback(
     (n: number) => {
-      const clamped = Math.max(1, Math.min(n, countMax));
-      setCardCountState(clamped);
+      setUserCardCount(Math.max(1, Math.min(n, countMax)));
       setBatch(0);
     },
     [countMax],
