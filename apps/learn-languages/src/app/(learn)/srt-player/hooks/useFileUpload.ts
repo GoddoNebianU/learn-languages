@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { errorMessage } from "@/lib/errors";
 
 export function useFileUpload() {
   const t = useTranslations("common");
@@ -19,8 +20,7 @@ export function useFileUpload() {
       const url = URL.createObjectURL(file);
       onSuccess(url);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : t("uploadFailed");
-      onError?.(new Error(errorMessage));
+      onError?.(new Error(errorMessage(error, t("uploadFailed"))));
     }
   };
 

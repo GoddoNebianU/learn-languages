@@ -2,7 +2,9 @@ import { getAnswer } from "@/lib/ai/llm";
 import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { stripIpaBrackets } from "@/utils/string";
-import { EntriesGenerationResult } from "./types";
+import { entriesGenerationResultSchema } from "./types";
+import type { EntriesGenerationResult } from "./types";
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-entries");
@@ -57,7 +59,7 @@ ${
         { role: "user", content: prompt },
       ],
       { jsonMode: true }
-    ).then(parseAIGeneratedJSON<EntriesGenerationResult>);
+    ).then((s) => parseAIGeneratedJSON<EntriesGenerationResult>(s, entriesGenerationResultSchema));
 
     if (!result.entries?.length) {
       throw new Error("词条生成失败：结果为空");
@@ -82,7 +84,7 @@ ${
     return result;
   } catch (error) {
     log.error("Entries generation failed", {
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage(error),
     });
     throw error;
   }

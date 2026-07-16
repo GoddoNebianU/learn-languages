@@ -100,7 +100,7 @@ export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalP
     })
       .then((cardResult) => {
         if (!cardResult.success) {
-          toast.error(cardResult.message || "Failed to create card");
+          toast.error(cardResult.message || t("createCardFailed"));
           return;
         }
         onAdded();

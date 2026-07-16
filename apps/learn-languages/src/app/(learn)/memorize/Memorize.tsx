@@ -51,8 +51,8 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
       try {
         await replay();
         return;
-      } catch {
-        // replay 失败则走完整合成
+      } catch (e) {
+        console.debug("TTS replay failed, falling back to full synthesis", e);
       }
     }
 

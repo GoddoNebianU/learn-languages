@@ -1,5 +1,7 @@
 "use server";
 
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
+import { errorMessage } from "@/lib/errors";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -108,14 +110,14 @@ export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> 
   try {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session?.user?.id) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     // Sign out first while session still exists in DB
     try {
       await auth.api.signOut({ headers: await headers() });
-    } catch {
-      // SignOut failure shouldn't block account deletion
+    } catch (e) {
+      log.debug("SignOut failed during account deletion, continuing", { error: errorMessage(e) });
     }
 
     const result = await serviceDeleteAccount({ userId: session.user.id });
@@ -144,7 +146,7 @@ export async function actionUpdateOwnProfile(
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const validated = validateActionInputUpdateOwnProfile(dto);
@@ -174,7 +176,7 @@ export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurr
   try {
     const userId = await getCurrentUserId();
     if (!userId) {
-      return { success: false, message: "Unauthorized" };
+      return UNAUTHORIZED_RESULT;
     }
 
     const profile = await serviceGetUserProfileById({ id: userId });

@@ -42,6 +42,7 @@ export async function repoGetEnrolledCourseIds(userId: string): Promise<string[]
     where: { userId },
     orderBy: { createdAt: "desc" },
     select: { courseId: true },
+    take: 200,
   });
   return enrollments.map((e) => e.courseId);
 }

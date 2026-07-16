@@ -8,6 +8,7 @@ import {
 import { createLogger } from "@/lib/logger";
 import { callAI, AIGatewayError } from "@/lib/ai/gateway";
 import { withActionErrorHandling } from "@/lib/action-result";
+import { errorMessage } from "@/lib/errors";
 
 const log = createLogger("translator-action");
 
@@ -37,7 +38,7 @@ export const genIPA = async (text: string, forceRefresh = false): Promise<string
   try {
     return await callAI("ipa", { text }, forceRefresh, () => serviceGenIPA({ text }));
   } catch (e) {
-    log.error("genIPA failed", { error: e instanceof Error ? e.message : String(e) });
+    log.error("genIPA failed", { error: errorMessage(e) });
     return "";
   }
 };
@@ -46,7 +47,7 @@ export const genLanguage = async (text: string, forceRefresh = false): Promise<s
   try {
     return await callAI("language", { text }, forceRefresh, () => serviceGenLanguage({ text }));
   } catch (e) {
-    log.error("genLanguage failed", { error: e instanceof Error ? e.message : String(e) });
+    log.error("genLanguage failed", { error: errorMessage(e) });
     return "";
   }
 };

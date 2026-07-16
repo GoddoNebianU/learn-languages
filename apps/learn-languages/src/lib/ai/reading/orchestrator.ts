@@ -4,7 +4,9 @@
 import { getAnswer } from "@/lib/ai/llm";
 import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
+import { stage1ResponseSchema, stage2SentenceResultSchema } from "./types";
 import type {
   ReadingResult,
   SentencePair,
@@ -34,7 +36,7 @@ async function translateAndSplit(
         },
       ],
       { jsonMode: true }
-    ).then(parseAIGeneratedJSON<Stage1Response>);
+    ).then((s) => parseAIGeneratedJSON<Stage1Response>(s, stage1ResponseSchema));
 
     if (!Array.isArray(result.sentencePairs) || result.sentencePairs.length === 0) {
       throw new Error("sentencePairs 为空或格式错误");
@@ -49,7 +51,7 @@ async function translateAndSplit(
     return result.sentencePairs;
   } catch (error) {
     log.error("翻译并拆分句子失败", {
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage(error),
     });
     throw new Error("翻译并拆分句子失败");
   }
@@ -148,7 +150,7 @@ async function tokenizeAndAlignOne(
       },
     ],
     { jsonMode: true }
-  ).then(parseAIGeneratedJSON<{ sourceTokens: string[]; targetTokens: string[]; alignments: Array<{ sourceIndices: number[]; targetIndices: number[] }> }>);
+  ).then((s) => parseAIGeneratedJSON(s, stage2SentenceResultSchema));
 
   if (!Array.isArray(result.sourceTokens) || result.sourceTokens.length === 0) {
     throw new Error("sourceTokens 为空或格式错误");
@@ -265,7 +267,7 @@ export async function executeReadingTranslation(
     return result;
   } catch (error) {
     log.error("阅读翻译流程失败", {
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage(error),
     });
     throw error;
   }

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardItem } from "./CardItem";
 import { useTranslations } from "next-intl";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@/design-system/button";
 import { IconButton } from "@/design-system/icon-button";
 import { LinkButton } from "@/design-system/link-button";
@@ -88,6 +89,8 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
   const [deckInfo, setDeckInfo] = useState<ActionOutputDeck | null>(null);
   const router = useRouter();
   const t = useTranslations("deck_id");
+  const tCommon = useTranslations("common");
+  const { handleError } = useAuthToast();
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -173,7 +176,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         toast.error(result.message);
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unknown error");
+      handleError(error, tCommon("unknownError"));
     }
   };
 
@@ -187,7 +190,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         toast.error(result.message);
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unknown error");
+      handleError(error, tCommon("unknownError"));
     }
     setShowDeleteDeckConfirm(false);
   };

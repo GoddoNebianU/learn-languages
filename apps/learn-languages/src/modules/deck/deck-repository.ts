@@ -290,6 +290,7 @@ export async function repoCheckDeckFavorites(
     prisma.deckFavorite.findMany({
       where: { userId: input.userId, deckId: { in: input.deckIds } },
       select: { deckId: true },
+      take: 500,
     }),
     prisma.deckFavorite.groupBy({
       by: ["deckId"],

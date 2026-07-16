@@ -138,7 +138,7 @@ export async function repoGetCardsByDeckId(
       },
     },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
-    ...(limit !== undefined ? { take: limit } : {}),
+    take: limit ?? 200,
     skip: offset,
   });
   log.debug("Fetched cards by deck", { deckId, count: cards.length });

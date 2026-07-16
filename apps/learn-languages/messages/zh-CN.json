@@ -42,6 +42,7 @@
     "wordRequired": "请输入单词",
     "definitionRequired": "请输入至少一个释义",
     "cardAdded": "卡片已添加",
+    "createCardFailed": "创建卡片失败",
     "cardType": "卡片类型",
     "wordCard": "单词卡",
     "phraseCard": "短语卡",

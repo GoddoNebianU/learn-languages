@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { errorMessage } from "@/lib/errors";
 import { Prisma } from "../../../generated/prisma/client";
 import { createLogger } from "@/lib/logger";
 
@@ -32,7 +33,7 @@ export async function repoCreateActivity(input: RepoInputCreateActivity): Promis
   } catch (e) {
     // Swallow repository errors: the audit log must never break the host operation.
     log.error("Failed to persist activity record", {
-      error: e instanceof Error ? e.message : String(e),
+      error: errorMessage(e),
       action: input.action,
     });
   }

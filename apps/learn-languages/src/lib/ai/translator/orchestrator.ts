@@ -2,7 +2,9 @@ import { getAnswer } from "@/lib/ai/llm";
 import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { stripIpaBrackets } from "@/utils/string";
-import { LanguageDetectionResult, TranslationLLMResponse } from "./types";
+import { languageDetectionResultSchema } from "./types";
+import type { LanguageDetectionResult, TranslationLLMResponse } from "./types";
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("translator-orchestrator");
@@ -40,7 +42,7 @@ async function detectLanguage(text: string): Promise<LanguageDetectionResult> {
         },
       ],
       { jsonMode: true }
-    ).then(parseAIGeneratedJSON<LanguageDetectionResult>);
+    ).then((s) => parseAIGeneratedJSON<LanguageDetectionResult>(s, languageDetectionResultSchema));
 
     if (typeof result.sourceLanguage !== "string" || !result.sourceLanguage) {
       throw new Error("Invalid source language detected");
@@ -204,7 +206,6 @@ export async function executeTranslation(
     return finalResult;
   } catch (error) {
     log.error("Translation failed", { error });
-    const errorMessage = error instanceof Error ? error.message : "未知错误";
-    throw new Error(errorMessage, { cause: error });
+    throw new Error(errorMessage(error, "未知错误"), { cause: error });
   }
 }

@@ -5,6 +5,7 @@ import { IconButton } from "@/design-system/icon-button";
 import { Modal } from "@/design-system/modal";
 import { Badge } from "@/design-system/badge";
 import { useTranslations } from "next-intl";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import type { ActionOutputCard, CardType } from "@/modules/card/card-action-dto";
 import { toast } from "sonner";
 import { actionDeleteCard, actionUpdateCard } from "@/modules/card/card-action";
@@ -32,6 +33,8 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const t = useTranslations("deck_id");
+  const tCommon = useTranslations("common");
+  const { handleError } = useAuthToast();
 
   const frontText = card.word;
   const backText = card.meanings
@@ -48,7 +51,7 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
         toast.error(result.message);
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unknown error");
+      handleError(error, tCommon("unknownError"));
     }
     setShowDeleteConfirm(false);
   };
@@ -63,7 +66,7 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
         toast.error(result.message);
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unknown error");
+      handleError(error, tCommon("unknownError"));
     }
   };
 

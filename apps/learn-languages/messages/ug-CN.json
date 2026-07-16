@@ -72,6 +72,7 @@
     "wordRequired": "سۆز كىرگۈزۈڭ",
     "definitionRequired": "ئېنىقلىما كىرگۈزۈڭ",
     "cardAdded": "كارتا قوشۇلدى",
+    "createCardFailed": "كارتا قۇرۇش مەغلۇب بولدى",
     "cardType": "كارتا تىپى",
     "wordCard": "سۆز كارتىسى",
     "phraseCard": "جۈملە كارتىسى",

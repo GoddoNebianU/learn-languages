@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import {
   computeCardSize,
@@ -48,8 +48,14 @@ export interface WordWallState {
  *
  * 几何纯函数见 {@link "./word-wall-layout"}；本 hook 仅负责把几何结果与卡片数据、
  * 用户操作（切批/改数量/重排）粘合，保持 React 渲染层（WordWall）单薄。
+ *
+ * 注：memoization 由 React Compiler 自动处理，无需手动 useMemo/useCallback。
  */
-export function useWordWall(cards: ActionOutputCard[], containerW: number, containerH: number): WordWallState {
+export function useWordWall(
+  cards: ActionOutputCard[],
+  containerW: number,
+  containerH: number,
+): WordWallState {
   const [size, setSize] = useState({ w: containerW, h: containerH });
   const [userCardCount, setUserCardCount] = useState<number | null>(null);
   const [batch, setBatch] = useState(0);
@@ -58,10 +64,7 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
 
   const { w: cardW, h: cardH } = computeCardSize(size.w);
 
-  const layout = useMemo(
-    () => computeLayout(size.w, size.h, cardW, cardH),
-    [size.w, size.h, cardW, cardH],
-  );
+  const layout = computeLayout(size.w, size.h, cardW, cardH);
 
   const countMax = Math.max(1, Math.min(layout.maxFit, cards.length));
 
@@ -70,17 +73,12 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
   const totalBatches = Math.max(1, Math.ceil(cards.length / effectiveCount));
   const safeBatch = Math.min(batch, totalBatches - 1);
 
-  const batchCards = useMemo(() => {
-    const start = safeBatch * effectiveCount;
-    return cards.slice(start, start + effectiveCount);
-  }, [cards, safeBatch, effectiveCount]);
+  const start = safeBatch * effectiveCount;
+  const batchCards = cards.slice(start, start + effectiveCount);
 
   const placementSeed = shuffleBatch ? hashSeed(safeBatch, shuffleNonce) : hashSeed(shuffleNonce);
 
-  const basePlacements = useMemo(
-    () => generatePlacements(layout, effectiveCount, cardW, cardH, placementSeed),
-    [layout, effectiveCount, placementSeed, cardW, cardH],
-  );
+  const basePlacements = generatePlacements(layout, effectiveCount, cardW, cardH, placementSeed);
 
   // 拖拽覆盖按「槽位索引」记录而非 card.id：固定模式下各批共用同一套槽位，
   // 切批时 baseKey 不变（seed 不含 batch）→ 覆盖保留，下一批继承被拖动的槽位；
@@ -93,32 +91,26 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
     setOverrides({});
   }
 
-  const placements = useMemo(
-    () => basePlacements.map((p, i) => overrides[i] ?? p),
-    [basePlacements, overrides],
-  );
+  const placements = basePlacements.map((p, i) => overrides[i] ?? p);
 
-  const dragSlot = useCallback((slotIndex: number, pos: CardPlacement) => {
+  const dragSlot = (slotIndex: number, pos: CardPlacement) => {
     setOverrides((prev) => ({ ...prev, [slotIndex]: pos }));
-  }, []);
+  };
 
   const placementVersion = `${effectiveCount}-${safeBatch}-${shuffleNonce}`;
 
-  const setContainerSize = useCallback((w: number, h: number) => {
+  const setContainerSize = (w: number, h: number) => {
     setSize((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
-  }, []);
+  };
 
-  const setCardCount = useCallback(
-    (n: number) => {
-      setUserCardCount(Math.max(1, Math.min(n, countMax)));
-      setBatch(0);
-    },
-    [countMax],
-  );
+  const setCardCount = (n: number) => {
+    setUserCardCount(Math.max(1, Math.min(n, countMax)));
+    setBatch(0);
+  };
 
-  const nextBatch = useCallback(() => setBatch((b) => Math.min(b + 1, totalBatches - 1)), [totalBatches]);
-  const prevBatch = useCallback(() => setBatch((b) => Math.max(b - 1, 0)), []);
-  const reshuffle = useCallback(() => setShuffleNonce((n) => n + 1), []);
+  const nextBatch = () => setBatch((b) => Math.min(b + 1, totalBatches - 1));
+  const prevBatch = () => setBatch((b) => Math.max(b - 1, 0));
+  const reshuffle = () => setShuffleNonce((n) => n + 1);
 
   return {
     layout,

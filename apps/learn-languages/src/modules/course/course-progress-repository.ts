@@ -18,6 +18,7 @@ export async function repoFindLessonProgress(userId: string, itemIds: string[]) 
   return prisma.lessonProgress.findMany({
     where: { userId, chapterItemId: { in: itemIds } },
     select: { chapterItemId: true, status: true, completedAt: true, lastViewedAt: true },
+    take: 500,
   });
 }
 

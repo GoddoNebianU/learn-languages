@@ -39,6 +39,7 @@
     "wordRequired": "Word is required",
     "definitionRequired": "At least one definition is required",
     "cardAdded": "Card added successfully",
+    "createCardFailed": "Failed to create card",
     "cardType": "Card Type",
     "wordCard": "Word",
     "phraseCard": "Phrase",

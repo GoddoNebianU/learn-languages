@@ -1,6 +1,7 @@
 "use server";
 
 import z from "zod";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { generateApiKey } from "./api-key-service";
 import {
@@ -13,7 +14,7 @@ const createSchema = z.object({ name: z.string().min(1).max(100) });
 
 export async function actionCreateApiKey(input: unknown) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false as const, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   const parsed = createSchema.safeParse(input);
   if (!parsed.success) return { success: false as const, message: "Name is required (max 100 chars)" };
@@ -35,7 +36,7 @@ export async function actionCreateApiKey(input: unknown) {
 
 export async function actionListApiKeys() {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false as const, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
 
   const keys = await repoListApiKeysByUserId(userId);
   return { success: true as const, message: "OK", data: keys };
@@ -43,7 +44,7 @@ export async function actionListApiKeys() {
 
 export async function actionRevokeApiKey(id: string) {
   const userId = await getCurrentUserId();
-  if (!userId) return { success: false as const, message: "Unauthorized" };
+  if (!userId) return UNAUTHORIZED_RESULT;
   if (!id) return { success: false as const, message: "Key ID required" };
 
   await repoRevokeApiKey(id, userId);

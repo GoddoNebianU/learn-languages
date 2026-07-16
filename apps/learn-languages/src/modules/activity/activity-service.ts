@@ -3,22 +3,11 @@
 
 import { headers } from "next/headers";
 import { createLogger } from "@/lib/logger";
+import { errorMessage } from "@/lib/errors";
+import type { LogActivityParams } from "./activity-service-dto";
 import { repoCreateActivity } from "./activity-repository";
 
 const log = createLogger("activity-service");
-
-// @public
-export interface LogActivityParams {
-  userId: string | null;
-  action: string;
-  entityType?: string;
-  entityId?: string | number;
-  metadata?: Record<string, unknown>;
-  /** Override the request-derived IP (e.g. better-auth already captures it on sessions). */
-  ip?: string | null;
-  /** Override the request-derived user-agent. */
-  userAgent?: string | null;
-}
 
 /**
  * Resolve the client IP from common proxy headers. Returns the leftmost
@@ -48,7 +37,7 @@ export async function logActivity(params: LogActivityParams): Promise<void> {
     headerIp = resolveIp(h.get("x-forwarded-for"), h.get("x-real-ip"));
     headerUserAgent = h.get("user-agent");
   } catch {
-    // No request context available (e.g. some DB-hook paths) — proceed without IP/UA.
+    log.debug("No request context available for activity logging");
   }
 
   const ip = params.ip !== undefined ? params.ip : headerIp;
@@ -66,7 +55,7 @@ export async function logActivity(params: LogActivityParams): Promise<void> {
     });
   } catch (e) {
     log.error("Failed to log activity", {
-      error: e instanceof Error ? e.message : String(e),
+      error: errorMessage(e),
       action: params.action,
     });
   }

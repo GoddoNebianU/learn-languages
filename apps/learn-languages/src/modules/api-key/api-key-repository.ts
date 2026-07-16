@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import type { RepoInputCreateApiKey, RepoOutputApiKey } from "./api-key-repository-dto";
 
@@ -45,7 +46,7 @@ export async function repoTouchApiKey(id: string): Promise<void> {
     })
     .catch((error) => {
       log.warn("Failed to touch API key", {
-        error: error instanceof Error ? error.message : String(error),
+        error: errorMessage(error),
       });
     });
 }

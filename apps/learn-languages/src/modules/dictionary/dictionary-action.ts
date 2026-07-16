@@ -1,7 +1,7 @@
 "use server";
 
 import { createLogger } from "@/lib/logger";
-import { LookUpError } from "@/lib/errors";
+import { LookUpError, errorMessage } from "@/lib/errors";
 import {
   ActionOutputLookUpDictionary,
   validateActionInputLookUpDictionary,
@@ -48,7 +48,7 @@ export async function actionLookUpDictionary(
   } catch (e) {
     if (e instanceof LookUpError) return { success: false, message: e.message };
     if (e instanceof AIGatewayError) return { success: false, message: e.message };
-    log.error("Dictionary lookup failed", { error: e instanceof Error ? e.message : String(e) });
+    log.error("Dictionary lookup failed", { error: errorMessage(e) });
     return { success: false, message: "Lookup failed" };
   }
 }

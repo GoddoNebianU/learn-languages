@@ -38,6 +38,7 @@
     "wordRequired": "Vorto estas bezonata",
     "definitionRequired": "Almenaŭ unu difino estas bezonata",
     "cardAdded": "Karto sukcese aldonita",
+    "createCardFailed": "Malsukcesis krei karton",
     "cardType": "Karttipo",
     "wordCard": "Vorto",
     "phraseCard": "Frazo",

@@ -16,6 +16,7 @@ import {
   schemaActionInputToggleFollow,
 } from "./follow-action-dto";
 import { createLogger } from "@/lib/logger";
+import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { errorMessage } from "@/lib/errors";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -26,7 +27,7 @@ const log = createLogger("follow-action");
 export async function actionToggleFollow(input: unknown) {
   const userId = await getCurrentUserId();
   if (!userId) {
-    return { success: false, message: "Unauthorized" };
+    return UNAUTHORIZED_RESULT;
   }
 
   try {

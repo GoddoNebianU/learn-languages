@@ -1,6 +1,7 @@
 "use client";
 
 import { z } from "zod";
+import { errorMessage } from "@/lib/errors";
 
 interface LocalStorageOperator<T> {
   get: () => T | null;
@@ -37,7 +38,7 @@ export function getLocalStorageOperator<T extends z.ZodType>(
     } catch (error) {
       console.error(
         `[localStorage] Error reading key "${key}":`,
-        error instanceof Error ? error.message : String(error)
+        errorMessage(error)
       );
       return null;
     }
@@ -53,7 +54,7 @@ export function getLocalStorageOperator<T extends z.ZodType>(
     } catch (error) {
       console.error(
         `[localStorage] Error writing key "${key}":`,
-        error instanceof Error ? error.message : String(error)
+        errorMessage(error)
       );
     }
   };

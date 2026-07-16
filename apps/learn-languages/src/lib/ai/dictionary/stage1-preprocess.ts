@@ -1,7 +1,9 @@
 import { getAnswer } from "@/lib/ai/llm";
 import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
-import { PreprocessResult } from "./types";
+import { preprocessResultSchema } from "./types";
+import type { PreprocessResult } from "./types";
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-preprocess");
@@ -189,7 +191,7 @@ export async function preprocessInput(text: string, queryLang: string): Promise<
     return result;
   } catch (error) {
     log.error("Preprocess failed", {
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage(error),
     });
     throw error;
   }
@@ -210,7 +212,7 @@ async function callPreprocessLLM(text: string, queryLang: string, retryHint?: st
       },
     ],
     { jsonMode: true }
-  ).then(parseAIGeneratedJSON<PreprocessResult>);
+  ).then((s) => parseAIGeneratedJSON<PreprocessResult>(s, preprocessResultSchema));
 
   return validatePreprocessResult(result);
 }

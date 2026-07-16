@@ -1,8 +1,9 @@
 import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
-import { ServiceOutputLookUp } from "@/modules/dictionary/dictionary-service-dto";
+import { serviceOutputLookUpSchema } from "@/modules/dictionary/dictionary-service-dto";
+import type { ServiceOutputLookUp } from "@/modules/dictionary/dictionary-service-dto";
 import { preprocessInput } from "./stage1-preprocess";
 import { generateEntries } from "./stage4-entriesGeneration";
-import { LookUpError } from "@/lib/errors";
+import { LookUpError, errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("dictionary-orchestrator");
@@ -37,7 +38,7 @@ export async function executeDictionaryLookup(
     };
 
     if (!options?.forceRefresh) {
-      const lemmaCached = await getCached<ServiceOutputLookUp>("dictionary", lemmaParams);
+      const lemmaCached = await getCached<ServiceOutputLookUp>("dictionary", lemmaParams, serviceOutputLookUpSchema);
       if (lemmaCached?.entries?.length) {
         log.info("[Cache] Lemma cache hit, skipping entry generation", { standardForm });
         return {
@@ -75,9 +76,8 @@ export async function executeDictionaryLookup(
     return finalResult;
   } catch (error) {
     log.error("Dictionary lookup failed", {
-      error: error instanceof Error ? error.message : String(error),
+      error: errorMessage(error),
     });
-    const errorMessage = error instanceof Error ? error.message : "未知错误";
-    throw new LookUpError(errorMessage);
+    throw new LookUpError(errorMessage(error, "未知错误"));
   }
 }

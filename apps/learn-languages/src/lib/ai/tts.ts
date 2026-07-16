@@ -1,5 +1,6 @@
 "use server";
 
+import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import { getServices, getTtsConfig } from "@/lib/capability";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
@@ -141,7 +142,7 @@ async function fetchPrimaryTtsAudio(
         signal: controller.signal,
       });
     } catch (error) {
-      log.warn("OmniVoice submit error", { error: error instanceof Error ? error.message : String(error) });
+      log.warn("OmniVoice submit error", { error: errorMessage(error) });
       return { ok: false };
     }
     if (!submitResp.ok) {
@@ -178,7 +179,7 @@ async function fetchPrimaryTtsAudio(
     try {
       audioResp = await fetch(audioUri, { signal: controller.signal });
     } catch (error) {
-      log.warn("OmniVoice audio download error", { error: error instanceof Error ? error.message : String(error) });
+      log.warn("OmniVoice audio download error", { error: errorMessage(error) });
       return { ok: false };
     }
     if (!audioResp.ok) {
@@ -189,7 +190,7 @@ async function fetchPrimaryTtsAudio(
     const contentType = audioResp.headers.get("content-type") ?? "audio/wav";
     return { ok: true, buffer, contentType };
   } catch (error) {
-    log.warn("Primary TTS error", { error: error instanceof Error ? error.message : String(error) });
+    log.warn("Primary TTS error", { error: errorMessage(error) });
     return { ok: false };
   } finally {
     clearTimeout(timeoutId);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { errorMessage } from "@/lib/errors";
 import { actionGetCardsByDeckId, actionGetCardHash } from "@/modules/card/card-action";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { useCardCache } from "@/lib/browser/card-cache";
@@ -92,7 +93,7 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
         if (!ignore) setIsLoading(false);
       } catch (e) {
         if (!ignore) {
-          setError(e instanceof Error ? e.message : "Failed to load cards");
+          setError(errorMessage(e, "Failed to load cards"));
           setIsLoading(false);
         }
       }
