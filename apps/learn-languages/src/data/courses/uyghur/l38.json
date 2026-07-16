@@ -61,7 +61,7 @@
       {
         "word": "قائىدە",
         "pronunciation": "qɑʔidæ",
-        "translation": "规则",
+        "translation": "规定",
         "partOfSpeech": "名词",
         "example": "ياق، يانفون ئىشلىتىش رۇخسەت قىلىنمايدۇ. بۇ قائىدىگە خىلاپ.",
         "exampleTranslation": "不，不允许使用手机。这违反规定。"
@@ -77,7 +77,7 @@
       {
         "word": "رۇخسەت",
         "pronunciation": "ruχsæt",
-        "translation": "许可",
+        "translation": "允许",
         "partOfSpeech": "名词",
         "example": "ياق، يانفون ئىشلىتىش رۇخسەت قىلىنمايدۇ. بۇ قائىدىگە خىلاپ.",
         "exampleTranslation": "不，不允许使用手机。这违反规定。"
@@ -87,26 +87,37 @@
         "pronunciation": "sɑʁlɑm",
         "translation": "健康",
         "partOfSpeech": "形容词",
-        "example": "مەن چۈشەندۈمكى، بۇ مەنئى قىلىنغان ئىشلار ساغلاملىق ئۈچۈن ئىكەن"
+        "example": "مەن چۈشەندۈمكى، بۇ مەنئى قىلىنغان ئىشلار ساغلاملىق ئۈچۈن ئىكەن",
+        "exampleTranslation": "我解释说，这些被禁止的事情是为了健康。"
+      },
+      {
+        "word": "ئان",
+        "pronunciation": "ɑn",
+        "translation": "然后",
+        "partOfSpeech": "代词",
+        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى",
+        "exampleTranslation": "然后医生给我开了药，并说：“这药您需要每天服用三次。”"
       },
       {
         "word": "دورا",
         "pronunciation": "dorɑ",
         "translation": "药",
         "partOfSpeech": "名词",
-        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى"
+        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى",
+        "exampleTranslation": "然后医生给我开了药，并说：“这药您需要每天服用三次。”"
       },
       {
         "word": "قېتىم",
         "pronunciation": "qetim",
         "translation": "次",
         "partOfSpeech": "量词",
-        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى"
+        "example": "ئاندىن دوختۇر ماڭا دورا يېزىپ بەردى ۋە: «بۇ دورىنى كۈنىگە ئۈچ قېتىم ئىچىشىڭىز كېرەك» دېدى",
+        "exampleTranslation": "然后医生给我开了药，并说：“这药您需要每天服用三次。”"
       },
       {
         "word": "يارا",
         "pronunciation": "jɑrɑ",
-        "translation": "伤口",
+        "translation": "可以",
         "partOfSpeech": "动词",
         "example": "يارايدۇ، سۇ ئىچسىڭىز بولىدۇ. ئەمما يېمەكلىك يېيىش مەنئى قىلىنغان.",
         "exampleTranslation": "可以，您可以喝水。但是吃东西是禁止的。"

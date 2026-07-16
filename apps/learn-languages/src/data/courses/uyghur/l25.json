@@ -54,7 +54,7 @@
     "items": [
       {
         "word": "ئۇنىۋېرسىتېت",
-        "pronunciation": "/ʔunɪwersɪtet/",
+        "pronunciation": "/uniwɛrsɨtet/",
         "translation": "大学",
         "partOfSpeech": "名词",
         "example": "مەن ئەتە ئۇنىۋېرسىتېتكە بارماقچى. سەنچۇ؟",
@@ -62,7 +62,7 @@
       },
       {
         "word": "كۇتۇپخانا",
-        "pronunciation": "/kutupχɑnɑ/",
+        "pronunciation": "/kutupχana/",
         "translation": "图书馆",
         "partOfSpeech": "名词",
         "example": "مەن چۈشتىن كېيىن كۇتۇپخانىدا ساۋاق قىلماقچى. سەن كەلمەكچىمۇ؟",
@@ -70,25 +70,27 @@
       },
       {
         "word": "ساۋاق",
-        "pronunciation": "/sɑwɑq/",
-        "translation": "教训",
+        "pronunciation": "/sawaq/",
+        "translation": "学习",
         "partOfSpeech": "名词",
         "example": "مەن چۈشتىن كېيىن كۇتۇپخانىدا ساۋاق قىلماقچى. سەن كەلمەكچىمۇ؟",
         "exampleTranslation": "我下午打算在图书馆学习。你打算来吗？"
       },
       {
         "word": "ياتاق",
-        "pronunciation": "/jɑtɑq/",
+        "pronunciation": "/jataq/",
         "translation": "宿舍",
         "partOfSpeech": "名词",
-        "example": "كەچتە ئەخمەت ئۆيگە قايتماقچى، مەن بولسام ياتاققا قايتماقچى"
+        "example": "كەچتە ئەخمەت ئۆيگە قايتماقچى، مەن بولسام ياتاققا قايتماقچى",
+        "exampleTranslation": "晚上艾合买提想回家，而我则想回宿舍。"
       },
       {
         "word": "پىلان",
-        "pronunciation": "/pɪlɑn/",
+        "pronunciation": "/pɨlan/",
         "translation": "计划",
         "partOfSpeech": "名词",
-        "example": "بۇ پىلان ناھايىتى ياخشى، شۇڭا مەن خۇشال"
+        "example": "بۇ پىلان ناھايىتى ياخشى، شۇڭا مەن خۇشال",
+        "exampleTranslation": "这个计划非常好，所以我很高兴。"
       }
     ]
   },

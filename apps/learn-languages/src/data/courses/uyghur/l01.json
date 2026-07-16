@@ -66,7 +66,7 @@
     "items": [
       {
         "word": "بۈگۈن",
-        "pronunciation": "byɡyn",
+        "pronunciation": "/byɡyn/",
         "translation": "今天",
         "partOfSpeech": "副词",
         "example": "بۈگۈن ھاۋا بەك ياخشى، شۇنداقمۇ؟",
@@ -74,7 +74,7 @@
       },
       {
         "word": "مەن",
-        "pronunciation": "mæn",
+        "pronunciation": "/mæn/",
         "translation": "我",
         "partOfSpeech": "代词",
         "example": "مەنمۇ ياخشى، رەھمەت.",
@@ -82,7 +82,7 @@
       },
       {
         "word": "بازار",
-        "pronunciation": "bɑzɑr",
+        "pronunciation": "/bɑzɑr/",
         "translation": "市场",
         "partOfSpeech": "名词",
         "example": "مەن ھازىر بازارغا بارىمەن. سىزچۇ؟",
@@ -90,73 +90,80 @@
       },
       {
         "word": "بار",
-        "pronunciation": "bɑr",
-        "translation": "有",
+        "pronunciation": "/bɑr/",
+        "translation": "去",
         "partOfSpeech": "动词",
         "example": "مەن ھازىر بازارغا بارىمەن. سىزچۇ؟",
         "exampleTranslation": "我现在去巴扎。您呢？"
       },
       {
         "word": "بىر",
-        "pronunciation": "bir",
-        "translation": "一",
+        "pronunciation": "/bir/",
+        "translation": "一个",
         "partOfSpeech": "数词",
-        "example": "بازاردا بىر دوستۇمنى كۆردۈم"
+        "example": "بازاردا بىر دوستۇمنى كۆردۈم",
+        "exampleTranslation": "我在市场见到了一个朋友。"
       },
       {
         "word": "دوست",
-        "pronunciation": "dost",
+        "pronunciation": "/dost/",
         "translation": "朋友",
         "partOfSpeech": "名词",
-        "example": "بازاردا بىر دوستۇمنى كۆردۈم"
+        "example": "بازاردا بىر دوستۇمنى كۆردۈم",
+        "exampleTranslation": "我在市场见到了一个朋友。"
       },
       {
         "word": "كۆر",
-        "pronunciation": "kør",
-        "translation": "看",
+        "pronunciation": "/kør/",
+        "translation": "看见",
         "partOfSpeech": "动词",
-        "example": "بازاردا بىر دوستۇمنى كۆردۈم"
+        "example": "بازاردا بىر دوستۇمنى كۆردۈم",
+        "exampleTranslation": "我在市场见到了一个朋友。"
       },
       {
         "word": "ئۇ",
-        "pronunciation": "u",
-        "translation": "他",
+        "pronunciation": "/u/",
+        "translation": "他/她/它",
         "partOfSpeech": "代词",
-        "example": "ئۇنىڭ بىلەن سالاملاشتىم"
+        "example": "ئۇنىڭ بىلەن سالاملاشتىم",
+        "exampleTranslation": "我跟他/她打了招呼。"
       },
       {
         "word": "بىلەن",
-        "pronunciation": "bilæn",
+        "pronunciation": "/bilæn/",
         "translation": "和",
         "partOfSpeech": "后置词",
-        "example": "ئۇنىڭ بىلەن سالاملاشتىم"
+        "example": "ئۇنىڭ بىلەن سالاملاشتىم",
+        "exampleTranslation": "我跟他/她打了招呼。"
       },
       {
         "word": "سالاملاش",
-        "pronunciation": "sɑlɑmlɑʃ",
-        "translation": "问候",
+        "pronunciation": "/sɑlɑmlɑʃ/",
+        "translation": "打招呼",
         "partOfSpeech": "动词",
-        "example": "ئۇنىڭ بىلەن سالاملاشتىم"
+        "example": "ئۇنىڭ بىلەن سالاملاشتىم",
+        "exampleTranslation": "我跟他/她打了招呼。"
       },
       {
         "word": "ئەسسالامۇئەلەيكۇم",
-        "pronunciation": "æssɑlɑmuælæjkum",
-        "translation": "你好",
+        "pronunciation": "/æssɑlɑmuælæjkum/",
+        "translation": "你好（穆斯林问候语）",
         "partOfSpeech": "感叹词",
         "example": "ئەسسالامۇئەلەيكۇم!",
         "exampleTranslation": "愿主赐你平安！"
       },
       {
         "word": "دې",
-        "pronunciation": "de",
+        "pronunciation": "/de/",
         "translation": "说",
         "partOfSpeech": "动词",
-        "example": "» دېدىم"
+        "example": "» دېدىم",
+        "exampleTranslation": "我说。"
       },
       {
         "word": "ۋەئەلەيكۇم",
         "pronunciation": "wæʔælæjkum",
-        "translation": "也祝你平安",
+        "translation": "也祝你平安（回应问候）",
         "partOfSpeech": "感叹词",
         "example": "ۋەئەلەيكۇم ئەسسالام! ياخشىمۇسىز؟",
         "exampleTranslation": "愿主也赐你平安！您好吗？"
@@ -164,7 +171,7 @@
       {
         "word": "ئەسسالام",
         "pronunciation": "æssɑlɑm",
-        "translation": "平安",
+        "translation": "平安（问候语）",
         "partOfSpeech": "感叹词",
         "example": "ۋەئەلەيكۇم ئەسسالام! ياخشىمۇسىز؟",
         "exampleTranslation": "愿主也赐你平安！您好吗？"
@@ -194,46 +201,44 @@
         "exampleTranslation": "好，谢谢。您好吗？"
       },
       {
-        "word": "ئان",
-        "pronunciation": "ɑn",
-        "translation": "时刻",
-        "partOfSpeech": "代词",
-        "example": "ئاندىن بىز بىر چايخانىغا باردۇق"
-      },
-      {
         "word": "بىز",
         "pronunciation": "biz",
         "translation": "我们",
         "partOfSpeech": "代词",
-        "example": "ئاندىن بىز بىر چايخانىغا باردۇق"
+        "example": "ئاندىن بىز بىر چايخانىغا باردۇق",
+        "exampleTranslation": "然后我们去了一家茶馆。"
       },
       {
         "word": "چايخانا",
         "pronunciation": "tʃɑjχɑnɑ",
         "translation": "茶馆",
         "partOfSpeech": "名词",
-        "example": "ئاندىن بىز بىر چايخانىغا باردۇق"
+        "example": "ئاندىن بىز بىر چايخانىغا باردۇق",
+        "exampleTranslation": "然后我们去了一家茶馆。"
       },
       {
         "word": "ئىككى",
         "pronunciation": "ikki",
         "translation": "二",
         "partOfSpeech": "数词",
-        "example": "چايخانىدا ئىككى چاي ئىچتۇق"
+        "example": "چايخانىدا ئىككى چاي ئىچتۇق",
+        "exampleTranslation": "在茶馆我们喝了两杯茶。"
       },
       {
         "word": "چاي",
         "pronunciation": "tʃɑj",
         "translation": "茶",
         "partOfSpeech": "名词",
-        "example": "چايخانىدا ئىككى چاي ئىچتۇق"
+        "example": "چايخانىدا ئىككى چاي ئىچتۇق",
+        "exampleTranslation": "在茶馆我们喝了两杯茶。"
       },
       {
         "word": "ئىچ",
         "pronunciation": "itʃ",
         "translation": "喝",
         "partOfSpeech": "动词",
-        "example": "چايخانىدا ئىككى چاي ئىچتۇق"
+        "example": "چايخانىدا ئىككى چاي ئىچتۇق",
+        "exampleTranslation": "在茶馆我们喝了两杯茶。"
       },
       {
         "word": "كۆرۈش",
@@ -248,32 +253,36 @@
         "pronunciation": "χoʃlɑʃ",
         "translation": "告别",
         "partOfSpeech": "动词",
-        "example": "كۆرۈشكەندە خوشلاشتۇق"
+        "example": "كۆرۈشكەندە خوشلاشتۇق",
+        "exampleTranslation": "见面时我们告别了。"
       },
       {
         "word": "بۇ",
-        "pronunciation": "bu",
+        "pronunciation": "/bu/",
         "translation": "这",
         "partOfSpeech": "代词",
-        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى"
+        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى",
+        "exampleTranslation": "这是我今天的一天。"
       },
       {
         "word": "كۈن",
-        "pronunciation": "kyn",
+        "pronunciation": "/kyn/",
         "translation": "天",
         "partOfSpeech": "名词",
-        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى"
+        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى",
+        "exampleTranslation": "这是我今天的一天。"
       },
       {
         "word": "ئى",
-        "pronunciation": "i",
-        "translation": "啊",
+        "pronunciation": "/i/",
+        "translation": "是",
         "partOfSpeech": "助词",
-        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى"
+        "example": "بۇ بۈگۈنكى كۈنۈم ئىدى",
+        "exampleTranslation": "这是我今天的一天。"
       },
       {
         "word": "ھاۋا",
-        "pronunciation": "hɑwɑ",
+        "pronunciation": "/hɑwɑ/",
         "translation": "天气",
         "partOfSpeech": "名词",
         "example": "بۈگۈن ھاۋا بەك ياخشى، شۇنداقمۇ؟",
@@ -281,7 +290,7 @@
       },
       {
         "word": "بەك",
-        "pronunciation": "bæk",
+        "pronunciation": "/bæk/",
         "translation": "很",
         "partOfSpeech": "副词",
         "example": "بۈگۈن ھاۋا بەك ياخشى، شۇنداقمۇ؟",
@@ -289,23 +298,23 @@
       },
       {
         "word": "شۇنداق",
-        "pronunciation": "ʃundɑq",
-        "translation": "是的",
+        "pronunciation": "/ʃundɑq/",
+        "translation": "那样",
         "partOfSpeech": "代词",
         "example": "بۈگۈن ھاۋا بەك ياخشى، شۇنداقمۇ؟",
         "exampleTranslation": "今天天气很好，是吧？"
       },
       {
         "word": "ھەئە",
-        "pronunciation": "hæʔæ",
-        "translation": "是",
+        "pronunciation": "/hæʔæ/",
+        "translation": "是的",
         "partOfSpeech": "感叹词",
         "example": "ھەئە، ھاۋا بەك ئىسسىق.",
         "exampleTranslation": "是的，天气很热。"
       },
       {
         "word": "ئىسسىق",
-        "pronunciation": "issiq",
+        "pronunciation": "/issiq/",
         "translation": "热",
         "partOfSpeech": "形容词",
         "example": "ھەئە، ھاۋا بەك ئىسسىق.",
@@ -313,7 +322,7 @@
       },
       {
         "word": "ھازىر",
-        "pronunciation": "hɑzir",
+        "pronunciation": "/hɑzir/",
         "translation": "现在",
         "partOfSpeech": "副词",
         "example": "مەن ھازىر بازارغا بارىمەن. سىزچۇ؟",
@@ -321,7 +330,7 @@
       },
       {
         "word": "ئۆي",
-        "pronunciation": "øj",
+        "pronunciation": "/øj/",
         "translation": "家",
         "partOfSpeech": "名词",
         "example": "مەن ئۆيگە قايتىمەن. كۆرۈشكەندە خوش!",
@@ -329,15 +338,15 @@
       },
       {
         "word": "قايت",
-        "pronunciation": "qɑjt",
-        "translation": "返回",
+        "pronunciation": "/qɑjt/",
+        "translation": "回",
         "partOfSpeech": "动词",
         "example": "مەن ئۆيگە قايتىمەن. كۆرۈشكەندە خوش!",
         "exampleTranslation": "我回家。再见！"
       },
       {
         "word": "خوش",
-        "pronunciation": "χoʃ",
+        "pronunciation": "/χoʃ/",
         "translation": "再见",
         "partOfSpeech": "感叹词",
         "example": "مەن ئۆيگە قايتىمەن. كۆرۈشكەندە خوش!",

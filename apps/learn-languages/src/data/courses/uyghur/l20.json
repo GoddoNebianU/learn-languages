@@ -71,9 +71,9 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يۇي",
-        "pronunciation": "/juj/",
-        "translation": "洗",
+        "word": "يۇيۇن",
+        "pronunciation": "/jujun/",
+        "translation": "洗澡",
         "partOfSpeech": "动词",
         "example": "يۇيۇنۇپ، تاماق يەيمەن. ئاندىن ئىشخانىغا بارىمەن.",
         "exampleTranslation": "洗漱、吃饭。然后去办公室。"
@@ -83,14 +83,16 @@
         "pronunciation": "/ɑrɑm/",
         "translation": "休息",
         "partOfSpeech": "名词",
-        "example": "چۈشتە تاماق يەيمەن ۋە ئازراق ئارام ئالىمەن"
+        "example": "چۈشتە تاماق يەيمەن ۋە ئازراق ئارام ئالىمەن",
+        "exampleTranslation": "中午我吃饭并稍作休息。"
       },
       {
         "word": "ئاخشام",
         "pronunciation": "/ɑχʃɑm/",
-        "translation": "晚上",
+        "translation": "傍晚",
         "partOfSpeech": "名词",
-        "example": "ئاخشام سائەت بەشتە ئىشتىن چىقىمەن"
+        "example": "ئاخشام سائەت بەشتە ئىشتىن چىقىمەن",
+        "exampleTranslation": "傍晚五点我下班。"
       },
       {
         "word": "ئىش",
@@ -102,7 +104,7 @@
       },
       {
         "word": "چۈنكى",
-        "pronunciation": "/t͡ʃynki/",
+        "pronunciation": "/tʃynki/",
         "translation": "因为",
         "partOfSpeech": "连词",
         "example": "مەن سائەت ئالتىدە تۇرىمەن، چۈنكى مەن ئەتىگەن تەنتەربىيە قىلىمەن.",
@@ -111,8 +113,16 @@
       {
         "word": "تەنتەربىيە",
         "pronunciation": "/tɛntɛrbijɛ/",
-        "translation": "体育",
+        "translation": "锻炼",
         "partOfSpeech": "名词",
+        "example": "مەن سائەت ئالتىدە تۇرىمەن، چۈنكى مەن ئەتىگەن تەنتەربىيە قىلىمەن.",
+        "exampleTranslation": "我六点起床，因为我早上锻炼身体。"
+      },
+      {
+        "word": "قىلماق",
+        "pronunciation": "/qɯlmɑq/",
+        "translation": "做",
+        "partOfSpeech": "动词",
         "example": "مەن سائەت ئالتىدە تۇرىمەن، چۈنكى مەن ئەتىگەن تەنتەربىيە قىلىمەن.",
         "exampleTranslation": "我六点起床，因为我早上锻炼身体。"
       },

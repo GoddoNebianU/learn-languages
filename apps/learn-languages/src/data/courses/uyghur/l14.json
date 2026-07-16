@@ -72,43 +72,47 @@
     "items": [
       {
         "word": "ئەتىگەن",
-        "pronunciation": "ɛtɪɡɛn",
-        "translation": "早晨",
+        "pronunciation": "/ɛtɪˈɡɛn/",
+        "translation": "早上",
         "partOfSpeech": "名词",
         "example": "مەن ئەتىگەن دوختۇرغا بارىمەن. دوختۇرخانىدا ئىشلەيمەن.",
         "exampleTranslation": "我早上去看医生。我在医院工作。"
       },
       {
         "word": "نەرسە-كېرەك",
-        "pronunciation": "nærsæ keræk",
-        "translation": "必需品",
+        "pronunciation": "/nærsæ-keræk/",
+        "translation": "东西、物品",
         "partOfSpeech": "名词",
-        "example": "بازاردا نەرسە-كېرەكلەرنى سېتىۋالىمىز"
+        "example": "بازاردا نەرسە-كېرەكلەرنى سېتىۋالىمىز",
+        "exampleTranslation": "我们在市场上买东西。"
       },
       {
         "word": "چۈش",
-        "pronunciation": "tʃyʃ",
+        "pronunciation": "/tʃyʃ/",
         "translation": "中午",
         "partOfSpeech": "名词",
-        "example": "چۈشتىن كېيىن دوختۇرغا بارىمەن"
+        "example": "چۈشتىن كېيىن دوختۇرغا بارىمەن",
+        "exampleTranslation": "中午之后我去看医生。"
       },
       {
         "word": "كېيىن",
-        "pronunciation": "kejin",
-        "translation": "以后",
+        "pronunciation": "/keˈjɪn/",
+        "translation": "之后",
         "partOfSpeech": "副词",
-        "example": "چۈشتىن كېيىن دوختۇرغا بارىمەن"
+        "example": "چۈشتىن كېيىن دوختۇرغا بارىمەن",
+        "exampleTranslation": "中午之后我去看医生。"
       },
       {
         "word": "تەكشۈر",
-        "pronunciation": "tɛkʃyr",
+        "pronunciation": "/tɛkʃyr/",
         "translation": "检查",
         "partOfSpeech": "动词",
-        "example": "دوختۇر مېنى تەكشۈرىدۇ"
+        "example": "دوختۇر مېنى تەكشۈرىدۇ",
+        "exampleTranslation": "医生检查我。"
       },
       {
         "word": "كەچ",
-        "pronunciation": "kætʃ",
+        "pronunciation": "/kɛtʃ/",
         "translation": "晚上",
         "partOfSpeech": "名词",
         "example": "شۇنداقمۇ؟ مەن كەچتە ئۆيگە قايتىمەن. خوش، ئايگۈل!",
@@ -116,7 +120,7 @@
       },
       {
         "word": "كۈتۈپخانا",
-        "pronunciation": "kytʏpχɑnɑ",
+        "pronunciation": "/kytʏpχɑnɑ/",
         "translation": "图书馆",
         "partOfSpeech": "名词",
         "example": "مەن كىتاب سېتىۋالىمەن. ئاندىن كۈتۈپخانىغا بارىمەن.",
@@ -124,15 +128,15 @@
       },
       {
         "word": "نە",
-        "pronunciation": "næ",
-        "translation": "什么",
+        "pronunciation": "/næ/",
+        "translation": "哪里",
         "partOfSpeech": "代词",
         "example": "ياخشىمۇسىز، ئايگۈل! نەگە بارىسىز؟",
         "exampleTranslation": "你好，阿依古丽！你去哪里？"
       },
       {
         "word": "دەرس",
-        "pronunciation": "dærs",
+        "pronunciation": "/dærs/",
         "translation": "课",
         "partOfSpeech": "名词",
         "example": "مەن مەكتەپكە بارىمەن. بۈگۈن دەرسىم بار.",
@@ -140,15 +144,15 @@
       },
       {
         "word": "ئۆت",
-        "pronunciation": "øt",
-        "translation": "胆",
+        "pronunciation": "/øt/",
+        "translation": "经过",
         "partOfSpeech": "动词",
         "example": "مەكتەپ بازارنىڭ يېنىدا. بازارغا بارغاندا، ئۇ يەردىن ئۆتىسىز.",
         "exampleTranslation": "学校在市场旁边。去市场的时候，您会经过那里。"
       },
       {
         "word": "ئىشلە",
-        "pronunciation": "iʃlæ",
+        "pronunciation": "/iʃlæ/",
         "translation": "工作",
         "partOfSpeech": "动词",
         "example": "مەن ئەتىگەن دوختۇرغا بارىمەن. دوختۇرخانىدا ئىشلەيمەن.",

@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "كۆكتات",
-        "pronunciation": "køkˈtɑt",
+        "pronunciation": "/køkˈtɑt/",
         "translation": "蔬菜",
         "partOfSpeech": "名词",
         "example": "قايسى كۆكتات ئەڭ ئەرزان ئىدى؟",
@@ -80,7 +80,7 @@
       },
       {
         "word": "پەمىدۇر",
-        "pronunciation": "pæmiˈdur",
+        "pronunciation": "/pæmɪˈdur/",
         "translation": "西红柿",
         "partOfSpeech": "名词",
         "example": "مەن ئۈزۈم، پەمىدۇر، نان ۋە گۆش ئالدىم.",
@@ -88,7 +88,7 @@
       },
       {
         "word": "كىلو",
-        "pronunciation": "kiˈlo",
+        "pronunciation": "/kiˈlo/",
         "translation": "公斤",
         "partOfSpeech": "名词",
         "example": "پەمىدۇر ئەڭ ئەرزان ئىدى. مەن بىر كىلو ئالدىم.",
@@ -96,14 +96,15 @@
       },
       {
         "word": "سات",
-        "pronunciation": "sɑt",
+        "pronunciation": "/sɑt/",
         "translation": "卖",
         "partOfSpeech": "动词",
-        "example": "ئاندىن نان ساتىدىغان دۇكانغا باردىم"
+        "example": "ئاندىن نان ساتىدىغان دۇكانغا باردىم",
+        "exampleTranslation": "然后我去了卖馕的店。"
       },
       {
         "word": "يۇمشاق",
-        "pronunciation": "jumˈʃɑq",
+        "pronunciation": "/jumˈʃɑq/",
         "translation": "软",
         "partOfSpeech": "形容词",
         "example": "ھەئە، بۇ دۇكاندىكى نانلار باشقا دۇكاندىكى نانلاردىن چوڭراق ۋە يۇمشاقراق.",
@@ -111,14 +112,15 @@
       },
       {
         "word": "دانە",
-        "pronunciation": "dɑˈnæ",
+        "pronunciation": "/dɑˈnæ/",
         "translation": "个",
         "partOfSpeech": "名词",
-        "example": "مەن ئىككى دانە نان ئالدىم"
+        "example": "مەن ئىككى دانە نان ئالدىم",
+        "exampleTranslation": "我买了两个馕。"
       },
       {
         "word": "ھېلىقى",
-        "pronunciation": "heliˈqi",
+        "pronunciation": "/heliˈqi/",
         "translation": "那个",
         "partOfSpeech": "代词",
         "example": "گۆش ھېلىقى گۆشتىن ئەرزانرەك بولدى، شۇڭا مەن ئالدىم. رەھمەت!",
@@ -126,35 +128,39 @@
       },
       {
         "word": "سۈپەت",
-        "pronunciation": "syˈpæt",
+        "pronunciation": "/sʏˈpæt/",
         "translation": "质量",
         "partOfSpeech": "名词",
-        "example": "گۆش ساتقۇچى ماڭا: «بۇ گۆش ھېلىقى گۆشتىن ئەرزانرەك، ئەمما سۈپىتى ياخشى» دېدى"
+        "example": "گۆش ساتقۇچى ماڭا: «بۇ گۆش ھېلىقى گۆشتىن ئەرزانرەك، ئەمما سۈپىتى ياخشى» دېدى",
+        "exampleTranslation": "卖肉的人对我说：“这肉比那个肉便宜，但质量好。”"
       },
       {
         "word": "يېرىم",
-        "pronunciation": "jeˈrim",
+        "pronunciation": "/jeˈrim/",
         "translation": "半",
         "partOfSpeech": "数词",
-        "example": "مەن ئۇنىڭدىن يېرىم كىلو گۆش ئالدىم"
+        "example": "مەن ئۇنىڭدىن يېرىم كىلو گۆش ئالدىم",
+        "exampleTranslation": "我从他那里买了半公斤肉。"
       },
       {
         "word": "سودا",
-        "pronunciation": "soˈdɑ",
-        "translation": "生意",
+        "pronunciation": "/soˈdɑ/",
+        "translation": "买卖",
         "partOfSpeech": "名词",
-        "example": "بازاردا سودا قىلىش بەك قىزىقارلىق ئىدى"
+        "example": "بازاردا سودا قىلىش بەك قىزىقارلىق ئىدى",
+        "exampleTranslation": "在市场上做买卖很有趣。"
       },
       {
         "word": "قىزىق",
-        "pronunciation": "qɯˈzɯq",
+        "pronunciation": "/qɯˈzɯq/",
         "translation": "有趣",
         "partOfSpeech": "形容词",
-        "example": "بازاردا سودا قىلىش بەك قىزىقارلىق ئىدى"
+        "example": "بازاردا سودا قىلىش بەك قىزىقارلىق ئىدى",
+        "exampleTranslation": "在市场上做买卖很有趣。"
       },
       {
         "word": "پۇل",
-        "pronunciation": "pul",
+        "pronunciation": "/pul/",
         "translation": "钱",
         "partOfSpeech": "名词",
         "example": "گۆش قانچە پۇل بولدى؟",

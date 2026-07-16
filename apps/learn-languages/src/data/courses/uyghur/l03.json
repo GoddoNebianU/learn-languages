@@ -60,7 +60,7 @@
     "items": [
       {
         "word": "جۇڭگو",
-        "pronunciation": "d͡ʒuŋɡo",
+        "pronunciation": "/dʒuŋɡo/",
         "translation": "中国",
         "partOfSpeech": "名词",
         "example": "مەن ئەلى. مەن جۇڭگولۇق. سىزچۇ؟",
@@ -68,7 +68,7 @@
       },
       {
         "word": "ئۇيغۇر",
-        "pronunciation": "ujɣur",
+        "pronunciation": "/ujɣur/",
         "translation": "维吾尔",
         "partOfSpeech": "名词",
         "example": "مەن سېئۇلدا تۇرىمەن. مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئىنگلىزچە بىلەمسىز؟",
@@ -76,7 +76,7 @@
       },
       {
         "word": "خەنزۇ",
-        "pronunciation": "χænzu",
+        "pronunciation": "/χænzu/",
         "translation": "汉族",
         "partOfSpeech": "名词",
         "example": "مەن ئىنگلىزچە ئازراق بىلىمەن. لېكىن مەن ئىنگلىز ئەمەس. مەن ئۇيغۇرچە ۋە خەنزۇچە سۆزلەيمەن.",
@@ -84,23 +84,23 @@
       },
       {
         "word": "سۆز",
-        "pronunciation": "søz",
-        "translation": "词",
+        "pronunciation": "/søz/",
+        "translation": "说",
         "partOfSpeech": "动词",
         "example": "مەن ئىنگلىزچە ئازراق بىلىمەن. لېكىن مەن ئىنگلىز ئەمەس. مەن ئۇيغۇرچە ۋە خەنزۇچە سۆزلەيمەن.",
         "exampleTranslation": "我会一点英语。但我不是英国人。我说维吾尔语和汉语。"
       },
       {
         "word": "ئىنگلىز",
-        "pronunciation": "iŋliz",
-        "translation": "英语",
+        "pronunciation": "/iŋliz/",
+        "translation": "英国",
         "partOfSpeech": "名词",
         "example": "مەن سېئۇلدا تۇرىمەن. مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئىنگلىزچە بىلەمسىز؟",
         "exampleTranslation": "我住在首尔。我在学习维吾尔语。您会英语吗？"
       },
       {
         "word": "ئاز",
-        "pronunciation": "ɑz",
+        "pronunciation": "/ɑz/",
         "translation": "少",
         "partOfSpeech": "形容词",
         "example": "مەن ئىنگلىزچە ئازراق بىلىمەن. لېكىن مەن ئىنگلىز ئەمەس. مەن ئۇيغۇرچە ۋە خەنزۇچە سۆزلەيمەن.",
@@ -108,15 +108,15 @@
       },
       {
         "word": "بىل",
-        "pronunciation": "bil",
-        "translation": "和",
+        "pronunciation": "/bil/",
+        "translation": "知道",
         "partOfSpeech": "动词",
         "example": "مەن سېئۇلدا تۇرىمەن. مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئىنگلىزچە بىلەمسىز؟",
         "exampleTranslation": "我住在首尔。我在学习维吾尔语。您会英语吗？"
       },
       {
         "word": "ئۈرۈمچى",
-        "pronunciation": "yrymt͡ʃi",
+        "pronunciation": "/yrymtʃi/",
         "translation": "乌鲁木齐",
         "partOfSpeech": "名词",
         "example": "ھەئە، مەن ئوقۇغۇچى. مەن ئۈرۈمچىدە تۇرىمەن. سىز قەيەردە تۇرىسىز؟",
@@ -124,22 +124,23 @@
       },
       {
         "word": "تۇر",
-        "pronunciation": "tur",
-        "translation": "站",
+        "pronunciation": "/tur/",
+        "translation": "住",
         "partOfSpeech": "动词",
         "example": "ھەئە، مەن ئوقۇغۇچى. مەن ئۈرۈمچىدە تۇرىمەن. سىز قەيەردە تۇرىسىز؟",
         "exampleTranslation": "是的，我是学生。我住在乌鲁木齐。您住在哪里？"
       },
       {
         "word": "ياپونىيە",
-        "pronunciation": "japonijæ",
+        "pronunciation": "/japonijæ/",
         "translation": "日本",
         "partOfSpeech": "名词",
-        "example": "ئۇ ياپونىيەلىك ئەمەس، ئۇ كورىيەلىك"
+        "example": "ئۇ ياپونىيەلىك ئەمەس، ئۇ كورىيەلىك",
+        "exampleTranslation": "他不是日本人，他是韩国人。"
       },
       {
         "word": "كورىيە",
-        "pronunciation": "korijæ",
+        "pronunciation": "/korijæ/",
         "translation": "韩国",
         "partOfSpeech": "名词",
         "example": "مەن كورىيەلىك. مەن ئوقۇغۇچى. سىز ئوقۇغۇچىمۇ؟",
@@ -147,15 +148,15 @@
       },
       {
         "word": "بىرلىك",
-        "pronunciation": "birlik",
-        "translation": "统一",
+        "pronunciation": "/birlik/",
+        "translation": "一起",
         "partOfSpeech": "名词",
         "example": "بىز بىرلىكتە ئۇيغۇرچە سۆزلەيلى. مەن ئۇيغۇرچە ياخشى كۆرىمەن.",
         "exampleTranslation": "我们一起说维吾尔语吧。我喜欢维吾尔语。"
       },
       {
         "word": "كىم",
-        "pronunciation": "kim",
+        "pronunciation": "/kim/",
         "translation": "谁",
         "partOfSpeech": "代词",
         "example": "ياخشىمۇسىز! مەن ئايشە. سىز كىم؟",
@@ -163,7 +164,7 @@
       },
       {
         "word": "سېئۇل",
-        "pronunciation": "seul",
+        "pronunciation": "/seul/",
         "translation": "首尔",
         "partOfSpeech": "名词",
         "example": "مەن سېئۇلدا تۇرىمەن. مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئىنگلىزچە بىلەمسىز؟",
@@ -171,7 +172,7 @@
       },
       {
         "word": "لېكىن",
-        "pronunciation": "lekin",
+        "pronunciation": "/lekin/",
         "translation": "但是",
         "partOfSpeech": "连词",
         "example": "مەن ئىنگلىزچە ئازراق بىلىمەن. لېكىن مەن ئىنگلىز ئەمەس. مەن ئۇيغۇرچە ۋە خەنزۇچە سۆزلەيمەن.",

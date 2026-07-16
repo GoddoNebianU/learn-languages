@@ -72,38 +72,39 @@
     "items": [
       {
         "word": "تەكلىپ",
-        "pronunciation": "tɛklɪp",
-        "translation": "建议",
+        "pronunciation": "/tɛklɪp/",
+        "translation": "邀请",
         "partOfSpeech": "名词",
         "example": "مەن سىزنى ئۆيگە چايغا تەكلىپ قىلماقچى. كېلەلەمسىز؟",
         "exampleTranslation": "我想邀请您来家里喝茶。您能来吗？"
       },
       {
         "word": "تۆر",
-        "pronunciation": "tør",
-        "translation": "网",
+        "pronunciation": "/tør/",
+        "translation": "上座",
         "partOfSpeech": "名词",
         "example": "سائەت يەتتىدە كەلسىڭىز بولىدۇ. ئۆيگە كىرىپ، تۆرگە ئۆتۈڭ.",
         "exampleTranslation": "七点来就可以。请进屋，请上座。"
       },
       {
         "word": "ئىنشائاللاھ",
-        "pronunciation": "inʃɑʔɑllɑh",
-        "translation": "如果真主愿意",
+        "pronunciation": "/inʃɑːʔɑlːɑːh/",
+        "translation": "但愿，如果真主意欲",
         "partOfSpeech": "感叹词",
-        "example": "مەن: «مەن ھەر كۈنى مەشىق قىلىمەن، ئىنشائاللاھ تېزرەك ئۆگىنىۋالىمەن» دېدىم"
+        "example": "مەن: «مەن ھەر كۈنى مەشىق قىلىمەن، ئىنشائاللاھ تېزرەك ئۆگىنىۋالىمەن» دېدىم",
+        "exampleTranslation": "我说：“我每天练习，但愿我能快点学会。”"
       },
       {
-        "word": "قايناق",
-        "pronunciation": "qɑjnɑq",
-        "translation": "沸腾",
-        "partOfSpeech": "名词",
+        "word": "قاينا",
+        "pronunciation": "/qɑjnɑ/",
+        "translation": "沸腾，烧开",
+        "partOfSpeech": "动词",
         "example": "مەن چاينى قايناق سۇ بىلەن دەملەيمەن. يەنە بىر چىنە ئىچەمسىز؟",
         "exampleTranslation": "我用开水泡茶。再来一碗吗？"
       },
       {
         "word": "چىنە",
-        "pronunciation": "tʃinɛ",
+        "pronunciation": "/tʃinæ/",
         "translation": "碗",
         "partOfSpeech": "名词",
         "example": "مەن چاينى قايناق سۇ بىلەن دەملەيمەن. يەنە بىر چىنە ئىچەمسىز؟",

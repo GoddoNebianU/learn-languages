@@ -69,7 +69,7 @@
       {
         "word": "كۇمپيۇتېر",
         "pronunciation": "/kumpjutɛr/",
-        "translation": "计算机",
+        "translation": "电脑",
         "partOfSpeech": "名词",
         "example": "ئەھمەت، سەن كۇمپيۇتېرنى ئىشلىتەلەمسەن؟",
         "exampleTranslation": "艾合买提，你会用计算机吗？"
@@ -84,7 +84,7 @@
       },
       {
         "word": "پروگرامما",
-        "pronunciation": "/proɡramma/",
+        "pronunciation": "/proɡrɑmmɑ/",
         "translation": "程序",
         "partOfSpeech": "名词",
         "example": "ھەئە، مەن ئىشلىتەلەيمەن. لېكىن يېڭى پروگراممىلارنى چۈشەنەلمەيمەن.",
@@ -92,17 +92,19 @@
       },
       {
         "word": "سوئال",
-        "pronunciation": "/soʔal/",
+        "pronunciation": "/soʔɑl/",
         "translation": "问题",
         "partOfSpeech": "名词",
-        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ"
+        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ",
+        "exampleTranslation": "艾合买提不怕提问。"
       },
       {
         "word": "قورق",
         "pronunciation": "/qorq/",
         "translation": "害怕",
         "partOfSpeech": "动词",
-        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ"
+        "example": "ئەھمەت سوئال سوراشتىن قورقمايدۇ",
+        "exampleTranslation": "艾合买提不怕提问。"
       },
       {
         "word": "مەشىق",
@@ -113,15 +115,8 @@
         "exampleTranslation": "我可以教，但是你必须每天练习。"
       },
       {
-        "word": "توغرىسىدا",
-        "pronunciation": "/toʁrisida/",
-        "translation": "关于",
-        "partOfSpeech": "后置词",
-        "example": "ئۇنىڭ دوستى ئايشەم ئۇنىڭغا كۇمپيۇتېر توغرىسىدا كىتاب بەردى"
-      },
-      {
         "word": "پروگراممىر",
-        "pronunciation": "/proɡrammir/",
+        "pronunciation": "/proɡrɑmmir/",
         "translation": "程序员",
         "partOfSpeech": "名词",
         "example": "مەن چوقۇم مەشىق قىلىمەن. كەلگۈسىدە ياخشى پروگراممىر بولۇشنى ئارزۇ قىلىمەن.",
@@ -132,28 +127,32 @@
         "pronunciation": "/øz/",
         "translation": "自己",
         "partOfSpeech": "代词",
-        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ",
+        "exampleTranslation": "艾合买提相信通过自己的努力会取得成功。"
       },
       {
-        "word": "تىرىشچانلىق",
-        "pronunciation": "/tiriʃtʃanliq/",
-        "translation": "勤奋",
-        "partOfSpeech": "名词",
-        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+        "word": "تىرىشچان",
+        "pronunciation": "/tiriʃtʃɑn/",
+        "translation": "努力的",
+        "partOfSpeech": "形容词",
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ",
+        "exampleTranslation": "艾合买提相信通过自己的努力会取得成功。"
       },
       {
         "word": "مۇۋەپپەقىيەت",
         "pronunciation": "/muwɛppɛqijɛt/",
         "translation": "成功",
         "partOfSpeech": "名词",
-        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ",
+        "exampleTranslation": "艾合买提相信通过自己的努力会取得成功。"
       },
       {
         "word": "ئىشەن",
-        "pronunciation": "/iʃæn/",
+        "pronunciation": "/iʃɛn/",
         "translation": "相信",
         "partOfSpeech": "动词",
-        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ"
+        "example": "ئەھمەت ئۆزىنىڭ تىرىشچانلىقى بىلەن مۇۋەپپەقىيەت قازىنىدىغانلىقىغا ئىشىنىدۇ",
+        "exampleTranslation": "艾合买提相信通过自己的努力会取得成功。"
       },
       {
         "word": "ئاساس",

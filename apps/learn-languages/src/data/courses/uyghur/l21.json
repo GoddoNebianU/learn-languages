@@ -75,17 +75,19 @@
         "pronunciation": "/qiziqɑrliq/",
         "translation": "有趣的",
         "partOfSpeech": "形容词",
-        "example": "بىر قىزىقارلىق كىتاب سېتىۋالدىم"
+        "example": "بىر قىزىقارلىق كىتاب سېتىۋالدىم",
+        "exampleTranslation": "我买了一本有趣的书。"
       },
       {
         "word": "مۇزىكا",
         "pronunciation": "/muzikɑ/",
         "translation": "音乐",
         "partOfSpeech": "名词",
-        "example": "كەچتە تېلېۋىزور كۆردۈم ۋە مۇزىكا ئاڭلىدىم"
+        "example": "كەچتە تېلېۋىزور كۆردۈم ۋە مۇزىكا ئاڭلىدىم",
+        "exampleTranslation": "晚上我看了电视，听了音乐。"
       },
       {
-        "word": "ئاڭلا",
+        "word": "ئاڭلى",
         "pronunciation": "/ɑŋlɑ/",
         "translation": "听",
         "partOfSpeech": "动词",
@@ -94,17 +96,19 @@
       },
       {
         "word": "ۋەزىپە",
-        "pronunciation": "/wɛzipɛ/",
-        "translation": "任务",
+        "pronunciation": "/wæzipæ/",
+        "translation": "作业",
         "partOfSpeech": "名词",
-        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم"
+        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم",
+        "exampleTranslation": "最后我想起了家庭作业。"
       },
       {
         "word": "ئويلىماق",
         "pronunciation": "/ojlimɑq/",
         "translation": "想",
         "partOfSpeech": "动词",
-        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم"
+        "example": "ئاخىرىدا ئۆي ۋەزىپىسىنى ئويلىدىم",
+        "exampleTranslation": "最后我想起了家庭作业。"
       },
       {
         "word": "ئوقۇماق",
@@ -121,6 +125,14 @@
         "partOfSpeech": "名词",
         "example": "ئۇيغۇر تارىخى ھەققىدە بىر كىتاب ئوقۇدۇم.",
         "exampleTranslation": "我读了一本关于维吾尔历史的书。"
+      },
+      {
+        "word": "چىراي",
+        "pronunciation": "/tʃirɑj/",
+        "translation": "漂亮的",
+        "partOfSpeech": "形容词",
+        "example": "بازاردا چىرايلىق كىيىملەرنى كۆردۈم. ئاندىن بىر كۆڭلەك سېتىۋالدىم.",
+        "exampleTranslation": "在市场看到了漂亮的衣服。然后买了一件衬衫。"
       }
     ]
   },

@@ -81,17 +81,34 @@
       {
         "word": "سەرپ",
         "pronunciation": "sɛrp",
-        "translation": "消费",
+        "translation": "花费",
         "partOfSpeech": "名词",
-        "example": "گەرچە كۆپ ۋاقىت سەرپ قىلغان بولساقمۇ، ئاخىرىدا ياخشى مېۋە تاپتۇق"
+        "example": "گەرچە كۆپ ۋاقىت سەرپ قىلغان بولساقمۇ، ئاخىرىدا ياخشى مېۋە تاپتۇق",
+        "exampleTranslation": "虽然我们花费了很多时间，但最终找到了好果子。"
       },
       {
         "word": "چارچى",
         "pronunciation": "tʃɑrtʃi",
-        "translation": "小贩",
+        "translation": "累",
         "partOfSpeech": "动词",
         "example": "سەن بەك چارچىغان بولۇشۇڭ مۇمكىن. ئەمما بۈگۈن دەرس بەك مۇھىم.",
         "exampleTranslation": "你可能很累了。但是今天的课很重要。"
+      },
+      {
+        "word": "ئاڭلا",
+        "pronunciation": "ɑŋlɑ",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "شۇنداق، گەرچە چارچىغان بولساممۇ، مەن دەرسنى ياخشى ئاڭلايمەن.",
+        "exampleTranslation": "是的，尽管我累了，我还是会好好听课。"
+      },
+      {
+        "word": "خالى",
+        "pronunciation": "χɑli",
+        "translation": "想",
+        "partOfSpeech": "动词",
+        "example": "مەن تاماق يېيىشنى خالايمەن، بىراق پۇلۇم ئاز.",
+        "exampleTranslation": "我想吃饭，但是我的钱很少。"
       }
     ]
   },

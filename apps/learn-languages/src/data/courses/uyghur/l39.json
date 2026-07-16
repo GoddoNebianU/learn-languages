@@ -77,7 +77,8 @@
         "pronunciation": "/tɑmɑmˈlɑ/",
         "translation": "完成",
         "partOfSpeech": "动词",
-        "example": "ئىشخانىدا مۇھىم ۋەزىپىلەرنى تاماملاش زۆرۈر"
+        "example": "ئىشخانىدا مۇھىم ۋەزىپىلەرنى تاماملاش زۆرۈر",
+        "exampleTranslation": "在办公室完成重要任务是必要的。"
       },
       {
         "word": "زۆرۈر",
@@ -89,24 +90,27 @@
       },
       {
         "word": "خىزمەتداش",
-        "pronunciation": "/χizˈmætdɑʃ/",
+        "pronunciation": "/χizmætˈdɑʃ/",
         "translation": "同事",
         "partOfSpeech": "名词",
-        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم"
+        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم",
+        "exampleTranslation": "午饭后，需要和同事们一起参加共同会议。"
       },
       {
         "word": "ئورتاق",
         "pronunciation": "/orˈtɑq/",
         "translation": "共同的",
         "partOfSpeech": "形容词",
-        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم"
+        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم",
+        "exampleTranslation": "午饭后，需要和同事们一起参加共同会议。"
       },
       {
         "word": "يىغىن",
         "pronunciation": "/jiˈʁin/",
         "translation": "会议",
         "partOfSpeech": "名词",
-        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم"
+        "example": "چۈشلۈك تاماقتىن كېيىن، خىزمەتداشلار بىلەن ئورتاق يىغىنغا قاتنىشىش لازىم",
+        "exampleTranslation": "午饭后，需要和同事们一起参加共同会议。"
       },
       {
         "word": "لازىم",
@@ -118,17 +122,27 @@
       },
       {
         "word": "مەجبۇر",
-        "pronunciation": "/mædʒˈbur/",
-        "translation": "被迫的",
+        "pronunciation": "/mæd͡ʒˈbur/",
+        "translation": "被迫的，不得不",
         "partOfSpeech": "形容词",
-        "example": "كەچتە ئۆيگە قايتقاندىن كېيىن، ئۆي ئىشلىرىنى قىلىشقا مەجبۇر"
+        "example": "كەچتە ئۆيگە قايتقاندىن كېيىن، ئۆي ئىشلىرىنى قىلىشقا مەجبۇر",
+        "exampleTranslation": "晚上回家后，不得不做家务。"
       },
       {
         "word": "يېتەر",
         "pronunciation": "/jeˈtær/",
         "translation": "足够的",
         "partOfSpeech": "形容词",
-        "example": "ئەمما بەزىدە دوستلار بىلەن كۆرۈشۈشكە بولمايدۇ، چۈنكى ۋاقىت يېتەرلىك ئەمەس"
+        "example": "ئەمما بەزىدە دوستلار بىلەن كۆرۈشۈشكە بولمايدۇ، چۈنكى ۋاقىت يېتەرلىك ئەمەس",
+        "exampleTranslation": "但是有时候不能和朋友们见面，因为时间不够。"
+      },
+      {
+        "word": "شۇ",
+        "pronunciation": "/ʃu/",
+        "translation": "因此",
+        "partOfSpeech": "连词",
+        "example": "شۇڭا ھەر كۈنى پىلان بويىچە ئىش قىلىش چوقۇم كېرەك",
+        "exampleTranslation": "因此，每天按计划做事是必须的。"
       },
       {
         "word": "كېسەل",
@@ -148,39 +162,39 @@
       },
       {
         "word": "كۆرۈنۈش",
-        "pronunciation": "/køryˈnyʃ/",
-        "translation": "外观",
+        "pronunciation": "/kørynyʃ/",
+        "translation": "看病",
         "partOfSpeech": "名词",
         "example": "ئۇنداقتا، مەن سەن بىلەن بارايلى. مەن ئەتە دوختۇرغا كۆرۈنۈشۈم لازىم.",
         "exampleTranslation": "那么，我和你一起去吧。我明天必须看医生。"
       },
       {
         "word": "كېچىك",
-        "pronunciation": "/keˈtʃik/",
-        "translation": "小的",
+        "pronunciation": "/ketʃik/",
+        "translation": "迟到",
         "partOfSpeech": "动词",
         "example": "بولىدۇ، مەن چوقۇم ۋاقتىدا كېلىمەن. كېچىكىش بولمايدۇ.",
         "exampleTranslation": "行，我一定准时来。不能迟到。"
       },
       {
         "word": "ماسكا",
-        "pronunciation": "/mɑsˈkɑ/",
-        "translation": "面具",
+        "pronunciation": "/maska/",
+        "translation": "口罩",
         "partOfSpeech": "名词",
         "example": "ئەتە بىز بىرلىكتە بارىمىز. ئەمما سەن ماسكا تاقاشنى ئۇنۇتما، چوقۇم تاقاش كېرەك.",
         "exampleTranslation": "明天我们一起去。但是你别忘了戴口罩，必须戴。"
       },
       {
         "word": "تاقاش",
-        "pronunciation": "/tɑˈqɑʃ/",
-        "translation": "连接",
+        "pronunciation": "/taqaʃ/",
+        "translation": "戴",
         "partOfSpeech": "名词",
         "example": "ئەتە بىز بىرلىكتە بارىمىز. ئەمما سەن ماسكا تاقاشنى ئۇنۇتما، چوقۇم تاقاش كېرەك.",
         "exampleTranslation": "明天我们一起去。但是你别忘了戴口罩，必须戴。"
       },
       {
         "word": "ئۇنۇت",
-        "pronunciation": "/uˈnut/",
+        "pronunciation": "/unut/",
         "translation": "忘记",
         "partOfSpeech": "动词",
         "example": "ئەتە بىز بىرلىكتە بارىمىز. ئەمما سەن ماسكا تاقاشنى ئۇنۇتما، چوقۇم تاقاش كېرەك.",
@@ -188,8 +202,8 @@
       },
       {
         "word": "تاقا",
-        "pronunciation": "/tɑˈqɑ/",
-        "translation": "马蹄铁",
+        "pronunciation": "/taqa/",
+        "translation": "戴",
         "partOfSpeech": "动词",
         "example": "ئەلۋەتتە، مەن چوقۇم تاقايمەن. ساغلاملىق مۇھىم.",
         "exampleTranslation": "当然，我一定戴。健康很重要。"

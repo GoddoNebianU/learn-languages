@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "ئۈزۈم",
-        "pronunciation": "/ʔyzym/",
+        "pronunciation": "/ʔyˈzym/",
         "translation": "葡萄",
         "partOfSpeech": "名词",
         "example": "ئالما ۋە ئۈزۈم سېتىۋالدىم. ئالما بىر كىلوگىرامى بەش يۈەن، ئۈزۈم ئون يۈەن.",
@@ -80,7 +80,7 @@
       },
       {
         "word": "كىلوگىرام",
-        "pronunciation": "/kilogirɑm/",
+        "pronunciation": "/kiloˈɡiɾɑm/",
         "translation": "公斤",
         "partOfSpeech": "名词",
         "example": "ئالما ۋە ئۈزۈم سېتىۋالدىم. ئالما بىر كىلوگىرامى بەش يۈەن، ئۈزۈم ئون يۈەن.",
@@ -88,7 +88,7 @@
       },
       {
         "word": "يۈەن",
-        "pronunciation": "/jyæn/",
+        "pronunciation": "/jyˈæn/",
         "translation": "元",
         "partOfSpeech": "名词",
         "example": "ئالما ۋە ئۈزۈم سېتىۋالدىم. ئالما بىر كىلوگىرامى بەش يۈەن، ئۈزۈم ئون يۈەن.",
@@ -96,7 +96,7 @@
       },
       {
         "word": "قىممەت",
-        "pronunciation": "/qimmæt/",
+        "pronunciation": "/qɯmˈmæt/",
         "translation": "贵",
         "partOfSpeech": "形容词",
         "example": "ئۈزۈم ئالمىدىن قىممەترەك ئوخشايدۇ.",
@@ -104,15 +104,15 @@
       },
       {
         "word": "ئۇيغۇرچە-خەنزۇچە",
-        "pronunciation": "/ʔujʁurtʃæ χænzutʃæ/",
-        "translation": "维吾尔语-汉语",
+        "pronunciation": "/ʔujʁuɾˈtʃɛ χænzuˈtʃɛ/",
+        "translation": "维汉",
         "partOfSpeech": "形容词",
         "example": "ناھايىتى كۆپ. مەن بىر ئۇيغۇرچە-خەنزۇچە لۇغەت سېتىۋالدىم. ئۇ ئوتتۇز بەش يۈەن.",
         "exampleTranslation": "非常多。我买了一本维汉词典。它三十五元。"
       },
       {
         "word": "لۇغەت",
-        "pronunciation": "/luʁæt/",
+        "pronunciation": "/luˈʁæt/",
         "translation": "词典",
         "partOfSpeech": "名词",
         "example": "ناھايىتى كۆپ. مەن بىر ئۇيغۇرچە-خەنزۇچە لۇغەت سېتىۋالدىم. ئۇ ئوتتۇز بەش يۈەن.",
@@ -120,7 +120,7 @@
       },
       {
         "word": "ئوتتۇز",
-        "pronunciation": "/ʔottuz/",
+        "pronunciation": "/ʔotˈtuz/",
         "translation": "三十",
         "partOfSpeech": "数词",
         "example": "ناھايىتى كۆپ. مەن بىر ئۇيغۇرچە-خەنزۇچە لۇغەت سېتىۋالدىم. ئۇ ئوتتۇز بەش يۈەن.",
@@ -128,7 +128,7 @@
       },
       {
         "word": "رومان",
-        "pronunciation": "/romɑn/",
+        "pronunciation": "/ɾoˈmɑn/",
         "translation": "小说",
         "partOfSpeech": "名词",
         "example": "رومانچۇ؟",
@@ -136,19 +136,19 @@
       },
       {
         "word": "يىگىرمە",
-        "pronunciation": "/jigirmæ/",
+        "pronunciation": "/jiɡiɾˈmæ/",
         "translation": "二十",
         "partOfSpeech": "数词",
         "example": "بىر رومان يىگىرمە يۈەن، لۇغەتتىن ئەرزان.",
         "exampleTranslation": "一本小说二十元，比词典便宜。"
       },
       {
-        "word": "ئوخشا",
-        "pronunciation": "/ʔoχʃɑ/",
-        "translation": "相同",
-        "partOfSpeech": "动词",
-        "example": "ئۈزۈم ئالمىدىن قىممەترەك ئوخشايدۇ.",
-        "exampleTranslation": "葡萄好像比苹果贵一些。"
+        "word": "تەملىك",
+        "pronunciation": "/tæmˈlik/",
+        "translation": "甜",
+        "partOfSpeech": "形容词",
+        "example": "شۇنداق، لېكىن ئۈزۈم بەك تەملىك. ئاندىن كىتاب دۇكىنىغا باردىم.",
+        "exampleTranslation": "是的，但是葡萄很好吃。然后我去了书店。"
       }
     ]
   },

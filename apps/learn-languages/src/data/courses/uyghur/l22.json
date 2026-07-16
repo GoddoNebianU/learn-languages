@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "مەركەز",
-        "pronunciation": "mærkæz",
+        "pronunciation": "/mærkæz/",
         "translation": "中心",
         "partOfSpeech": "名词",
         "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
@@ -80,7 +80,7 @@
       },
       {
         "word": "ئاۋۋال",
-        "pronunciation": "ɑwwɑl",
+        "pronunciation": "/ɑwwɑl/",
         "translation": "首先",
         "partOfSpeech": "副词",
         "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
@@ -88,7 +88,7 @@
       },
       {
         "word": "مۇزېي",
-        "pronunciation": "muzej",
+        "pronunciation": "/muzej/",
         "translation": "博物馆",
         "partOfSpeech": "名词",
         "example": "مەن شەھەر مەركىزىگە باردىم. ئاۋۋال مۇزېيغا كىردىم.",
@@ -96,15 +96,15 @@
       },
       {
         "word": "قەدىم",
-        "pronunciation": "qædim",
-        "translation": "古代",
+        "pronunciation": "/qædim/",
+        "translation": "古老的",
         "partOfSpeech": "形容词",
         "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
         "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"
       },
       {
         "word": "بۇيۇم",
-        "pronunciation": "bujum",
+        "pronunciation": "/bujum/",
         "translation": "物品",
         "partOfSpeech": "名词",
         "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
@@ -112,7 +112,7 @@
       },
       {
         "word": "مەنزىرە",
-        "pronunciation": "mænziræ",
+        "pronunciation": "/mænziræ/",
         "translation": "风景",
         "partOfSpeech": "名词",
         "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
@@ -120,8 +120,8 @@
       },
       {
         "word": "سۇپا",
-        "pronunciation": "supɑ",
-        "translation": "台子",
+        "pronunciation": "/supɑ/",
+        "translation": "台",
         "partOfSpeech": "名词",
         "example": "مۇزېيدا قەدىمكى بۇيۇملارنى كۆردۈم. ئاندىن مەنزىرە كۆرۈش سۇپىسىغا چىقتىم.",
         "exampleTranslation": "在博物馆我看到了古代物品。然后我去了观景台。"

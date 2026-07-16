@@ -71,53 +71,64 @@
   "vocabulary": {
     "items": [
       {
+        "word": "تونۇش",
+        "pronunciation": "tonuʃ",
+        "translation": "认识",
+        "partOfSpeech": "动词",
+        "example": "مەن بۇ يەردە ئىشلەيمەن. سىز بىلەن تونۇشقانلىقىمدىن خۇشال.",
+        "exampleTranslation": "我在这儿工作。很高兴认识你。"
+      },
+      {
         "word": "ئىنستىتۇت",
-        "pronunciation": "/institut/",
+        "pronunciation": "institut",
         "translation": "学院",
         "partOfSpeech": "名词",
-        "example": "ئۇنىڭ ئىسمى ئەخمەت، ئۇ بىر ئىنستىتۇتتا ئوقۇيدۇ"
+        "example": "ئۇنىڭ ئىسمى ئەخمەت، ئۇ بىر ئىنستىتۇتتا ئوقۇيدۇ",
+        "exampleTranslation": "他的名字叫艾合买提，他在一所学院上学。"
       },
       {
         "word": "ھەمسۆھبەت",
-        "pronunciation": "/hæmsøhbæt/",
-        "translation": "对话者",
+        "pronunciation": "hæmsøhbæt",
+        "translation": "交谈",
         "partOfSpeech": "名词",
-        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق"
+        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق",
+        "exampleTranslation": "然后我们互相交谈，聊了很多话题。"
       },
       {
         "word": "تېما",
-        "pronunciation": "/temɑ/",
-        "translation": "主题",
+        "pronunciation": "temɑ",
+        "translation": "话题",
         "partOfSpeech": "名词",
-        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق"
+        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق",
+        "exampleTranslation": "然后我们互相交谈，聊了很多话题。"
+      },
+      {
+        "word": "توغرىسىدا",
+        "pronunciation": "toʁrisidɑ",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "ئاندىن بىز ئۆز ئارا ھەمسۆھبەت بولۇپ، نۇرغۇن تېمىلار توغرىسىدا سۆزلەشتۇق",
+        "exampleTranslation": "然后我们互相交谈，聊了很多话题。"
       },
       {
         "word": "خۇش",
-        "pronunciation": "/χuʃ/",
-        "translation": "高兴的",
+        "pronunciation": "χuʃ",
+        "translation": "愉快",
         "partOfSpeech": "形容词",
         "example": "خۇش كەپسىز! سىز بۇ يەردە نېمە قىلىسىز؟",
         "exampleTranslation": "欢迎！你在这儿做什么呢？"
       },
       {
         "word": "كەپ",
-        "pronunciation": "/kæp/",
-        "translation": "话",
+        "pronunciation": "kæp",
+        "translation": "心情",
         "partOfSpeech": "名词",
         "example": "خۇش كەپسىز! سىز بۇ يەردە نېمە قىلىسىز؟",
         "exampleTranslation": "欢迎！你在这儿做什么呢？"
       },
       {
-        "word": "شۇ",
-        "pronunciation": "/ʃu/",
-        "translation": "那个",
-        "partOfSpeech": "代词",
-        "example": "بۇ ياخشى پىكىر. مەن بىر ياخشى چايخانا بىلىمەن، بىز شۇ يەرگە بارايلى.",
-        "exampleTranslation": "好主意。我知道一家不错的茶馆，我们去那儿吧。"
-      },
-      {
         "word": "ئەرزى",
-        "pronunciation": "/ærzi/",
+        "pronunciation": "ærzi",
         "translation": "值得",
         "partOfSpeech": "动词",
         "example": "ئەرزىمەيدۇ. كېلەر ھەپتە يەنە كۆرۈشەيلى، خوش!",

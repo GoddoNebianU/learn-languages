@@ -81,9 +81,10 @@
       {
         "word": "چىق",
         "pronunciation": "tʃiq",
-        "translation": "出去",
+        "translation": "上，登",
         "partOfSpeech": "动词",
-        "example": "بۈگۈن مەن تاغقا چىقتىم"
+        "example": "بۈگۈن مەن تاغقا چىقتىم",
+        "exampleTranslation": "今天我上山了。"
       },
       {
         "word": "دەرەخ",
@@ -98,7 +99,8 @@
         "pronunciation": "ɑst",
         "translation": "下面",
         "partOfSpeech": "名词",
-        "example": "دەرەخلەرنىڭ ئاستىدا قىزىل گۈللەر بار ئىدى"
+        "example": "دەرەخلەرنىڭ ئاستىدا قىزىل گۈللەر بار ئىدى",
+        "exampleTranslation": "树下有红花。"
       },
       {
         "word": "ئاسمان",
@@ -113,21 +115,24 @@
         "pronunciation": "bulut",
         "translation": "云",
         "partOfSpeech": "名词",
-        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى",
+        "exampleTranslation": "天空中白云在飘动。"
       },
       {
         "word": "ئۇچ",
         "pronunciation": "utʃ",
-        "translation": "飞",
+        "translation": "飞，飘",
         "partOfSpeech": "动词",
-        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى",
+        "exampleTranslation": "天空中白云在飘动。"
       },
       {
         "word": "يۈر",
         "pronunciation": "jyr",
-        "translation": "走",
+        "translation": "走，移动",
         "partOfSpeech": "动词",
-        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى"
+        "example": "ئاسماندا ئاق بۇلۇتلار ئۇچۇپ يۈرەتتى",
+        "exampleTranslation": "天空中白云在飘动。"
       },
       {
         "word": "قۇش",
@@ -140,7 +145,7 @@
       {
         "word": "قون",
         "pronunciation": "qon",
-        "translation": "栖息",
+        "translation": "落，栖息",
         "partOfSpeech": "动词",
         "example": "ھەئە، نۇرغۇن دەرەخلەرنى كۆردۈم. بىر قۇش دەرەخكە قوندى.",
         "exampleTranslation": "是的，我看到了许多树。一只鸟落到了树上。"
@@ -150,28 +155,32 @@
         "pronunciation": "jirɑq",
         "translation": "远",
         "partOfSpeech": "形容词",
-        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ"
+        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ",
+        "exampleTranslation": "远处有一条大河在流淌。"
       },
       {
         "word": "دەريا",
         "pronunciation": "dærjɑ",
         "translation": "河",
         "partOfSpeech": "名词",
-        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ"
+        "example": "يىراقتا چوڭ بىر دەريا ئاقىدۇ",
+        "exampleTranslation": "远处有一条大河在流淌。"
       },
       {
         "word": "سۇ",
         "pronunciation": "/su/",
         "translation": "水",
         "partOfSpeech": "名词",
-        "example": "دەريانىڭ سۈيى ناھايىتى تازا"
+        "example": "دەريانىڭ سۈيى ناھايىتى تازا",
+        "exampleTranslation": "河水非常清澈。"
       },
       {
         "word": "تازا",
         "pronunciation": "/tɑzɑ/",
-        "translation": "清洁",
+        "translation": "清澈的",
         "partOfSpeech": "形容词",
-        "example": "دەريانىڭ سۈيى ناھايىتى تازا"
+        "example": "دەريانىڭ سۈيى ناھايىتى تازا",
+        "exampleTranslation": "河水非常清澈。"
       },
       {
         "word": "ئاي",
@@ -194,7 +203,8 @@
         "pronunciation": "/ʃæhær/",
         "translation": "城市",
         "partOfSpeech": "名词",
-        "example": "شەھەر يىراقتا كۆرۈندى"
+        "example": "شەھەر يىراقتا كۆرۈندى",
+        "exampleTranslation": "城市在远处显现了。"
       },
       {
         "word": "جىمىرلا",

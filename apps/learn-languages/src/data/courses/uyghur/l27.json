@@ -71,13 +71,6 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئىدى",
-        "pronunciation": "/idi/",
-        "translation": "是（过去时）",
-        "partOfSpeech": "助词",
-        "example": "ئەتىگەندە ئاسماندا بىر تال بۇلۇت يوق ئىدى"
-      },
-      {
         "word": "شامال",
         "pronunciation": "/ʃɑmɑl/",
         "translation": "风",
@@ -88,9 +81,10 @@
       {
         "word": "كۆپەي",
         "pronunciation": "/køpæj/",
-        "translation": "增加",
+        "translation": "增多",
         "partOfSpeech": "动词",
-        "example": "لېكىن ھازىر شامال چىقىپ، بۇلۇتلار كۆپەيدى"
+        "example": "لېكىن ھازىر شامال چىقىپ، بۇلۇتلار كۆپەيدى",
+        "exampleTranslation": "但是现在起风了，云增多了。"
       },
       {
         "word": "ئەگەر",
@@ -118,7 +112,7 @@
       },
       {
         "word": "قېلىن",
-        "pronunciation": "/qelin/",
+        "pronunciation": "/qeliŋ/",
         "translation": "厚的",
         "partOfSpeech": "形容词",
         "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
@@ -127,7 +121,7 @@
       {
         "word": "باغچا",
         "pronunciation": "/bɑʁtʃɑ/",
-        "translation": "花园",
+        "translation": "公园",
         "partOfSpeech": "名词",
         "example": "ئەگەر شامال چىقسا، بىز باغچىغا بارالامدۇق؟",
         "exampleTranslation": "如果起风，我们还能去公园吗？"
@@ -145,7 +139,8 @@
         "pronunciation": "/kælɡy/",
         "translation": "未来",
         "partOfSpeech": "名词",
-        "example": "كەلگۈسى پىلانلار ھاۋارايىغا باغلىق"
+        "example": "كەلگۈسى پىلانلار ھاۋارايىغا باغلىق",
+        "exampleTranslation": "未来的计划取决于天气。"
       },
       {
         "word": "ھاۋارايى",
@@ -165,7 +160,7 @@
       },
       {
         "word": "مۇمكىن",
-        "pronunciation": "mumkin",
+        "pronunciation": "/mumkin/",
         "translation": "可能",
         "partOfSpeech": "形容词",
         "example": "ئاڭلىدىم. بۈگۈن ھاۋا ئوچۇق، ئەمما كەچتە شامال چىقىشى مۇمكىن.",
@@ -173,31 +168,23 @@
       },
       {
         "word": "يىل",
-        "pronunciation": "jil",
+        "pronunciation": "/jil/",
         "translation": "年",
         "partOfSpeech": "名词",
         "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
         "exampleTranslation": "如果下雪呢？今年好像雪很多。"
       },
       {
-        "word": "ياغماق",
-        "pronunciation": "jɑʁmɑq",
-        "translation": "下雨",
+        "word": "ئوخشا",
+        "pronunciation": "/oχʃɑ/",
+        "translation": "好像",
         "partOfSpeech": "动词",
         "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
         "exampleTranslation": "如果下雪呢？今年好像雪很多。"
       },
       {
-        "word": "ئوخشىماق",
-        "pronunciation": "oχʃimɑq",
-        "translation": "相似",
-        "partOfSpeech": "动词",
-        "example": "ئەگەر قار ياغسىچۇ؟ بۇ يىل قار كۆپ ياغىدىغان ئوخشايدۇ.",
-        "exampleTranslation": "如果下雪呢？今年好像雪很多。"
-      },
-      {
-        "word": "ئوينىماق",
-        "pronunciation": "ojnimɑq",
+        "word": "ئوينا",
+        "pronunciation": "/ojnɑ/",
         "translation": "玩",
         "partOfSpeech": "动词",
         "example": "ئەگەر قار ياغسا، بىز قار توپ ئوينايمىز. بالىلار بەك خۇشال بولىدۇ.",
@@ -205,7 +192,7 @@
       },
       {
         "word": "بىراق",
-        "pronunciation": "birɑq",
+        "pronunciation": "/birɑq/",
         "translation": "但是",
         "partOfSpeech": "连词",
         "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
@@ -213,7 +200,7 @@
       },
       {
         "word": "پەلتو",
-        "pronunciation": "pɛlto",
+        "pronunciation": "/pælto/",
         "translation": "大衣",
         "partOfSpeech": "名词",
         "example": "بىراق ھاۋا سوغۇق بولسا، مەن قېلىن پەلتو كىيىمەن.",
@@ -221,7 +208,7 @@
       },
       {
         "word": "قولقاپ",
-        "pronunciation": "qolqɑp",
+        "pronunciation": "/qolqɑp/",
         "translation": "手套",
         "partOfSpeech": "名词",
         "example": "مەن يەنە قولقاپ ۋە شەپكە كىيىمەن. سوغۇقتا ئىسسىق چاي ئىچىش ياخشى.",
@@ -229,7 +216,7 @@
       },
       {
         "word": "شەپكە",
-        "pronunciation": "ʃɛpkɛ",
+        "pronunciation": "/ʃæpkæ/",
         "translation": "帽子",
         "partOfSpeech": "名词",
         "example": "مەن يەنە قولقاپ ۋە شەپكە كىيىمەن. سوغۇقتا ئىسسىق چاي ئىچىش ياخشى.",

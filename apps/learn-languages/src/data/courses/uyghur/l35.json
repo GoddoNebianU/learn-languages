@@ -72,59 +72,71 @@
     "items": [
       {
         "word": "تۇرۇبا",
-        "pronunciation": "turubɑ",
-        "translation": "管子",
+        "pronunciation": "/turubɑ/",
+        "translation": "地铁",
         "partOfSpeech": "名词",
         "example": "ئەسسالامۇئەلەيكۇم، بۇ تۇرۇبا يولى قەيەرگە بارىدۇ؟",
         "exampleTranslation": "你好，这条地铁线去哪里？"
       },
       {
         "word": "ئارقىلىق",
-        "pronunciation": "ɑrqiliq",
+        "pronunciation": "/ɑrqiliq/",
         "translation": "通过",
         "partOfSpeech": "后置词",
-        "example": "بۈگۈن مەن دوستۇم بىلەن تۇرۇبا يولى ئارقىلىق شەھەر مەركىزىگە باردىم"
+        "example": "بۈگۈن مەن دوستۇم بىلەن تۇرۇبا يولى ئارقىلىق شەھەر مەركىزىگە باردىم",
+        "exampleTranslation": "今天我和朋友通过地铁去了市中心。"
       },
       {
         "word": "ئىستانسا",
-        "pronunciation": "istɑnsɑ",
+        "pronunciation": "/istɑnsɑ/",
         "translation": "车站",
         "partOfSpeech": "名词",
-        "example": "بىز ئىستانسىدا بېكەتتە تۇرۇپ، قايسى لىنىيە بىلەن بېرىشنى سورىدۇق"
+        "example": "بىز ئىستانسىدا بېكەتتە تۇرۇپ، قايسى لىنىيە بىلەن بېرىشنى سورىدۇق",
+        "exampleTranslation": "我们在车站站台上站着，询问应该乘坐哪条线路。"
       },
       {
         "word": "لىنىيە",
-        "pronunciation": "linijæ",
+        "pronunciation": "/linijæ/",
         "translation": "线路",
         "partOfSpeech": "名词",
         "example": "ۋەئەلەيكۇم ئەسسالام، بۇ قىزىل لىنىيە، شەھەر مەركىزىگە بارىدۇ.",
         "exampleTranslation": "你好，这是红线，去市中心。"
       },
       {
-        "word": "خىزمەتچى",
-        "pronunciation": "χizmættʃi",
-        "translation": "职员",
+        "word": "بېرىش",
+        "pronunciation": "/beriʃ/",
+        "translation": "去",
         "partOfSpeech": "名词",
-        "example": "بىر خىزمەتچى بىزگە: «سىز ئاۋۋال قىزىل لىنىيە بىلەن بېرىپ، ئاندىن كۆك لىنىيەگە ئالماشتۇرۇڭ» دېدى"
+        "example": "بىز ئىستانسىدا بېكەتتە تۇرۇپ، قايسى لىنىيە بىلەن بېرىشنى سورىدۇق",
+        "exampleTranslation": "我们在车站站台上站着，询问应该乘坐哪条线路去。"
+      },
+      {
+        "word": "خىزمەتچى",
+        "pronunciation": "/χizmættʃi/",
+        "translation": "工作人员",
+        "partOfSpeech": "名词",
+        "example": "بىر خىزمەتچى بىزگە: «سىز ئاۋۋال قىزىل لىنىيە بىلەن بېرىپ، ئاندىن كۆك لىنىيەگە ئالماشتۇرۇڭ» دېدى",
+        "exampleTranslation": "一位工作人员对我们说：“您先乘坐红线，然后换乘蓝线。”"
       },
       {
         "word": "ئالماشتۇر",
-        "pronunciation": "ɑlmɑʃtur",
-        "translation": "更换",
+        "pronunciation": "/ɑlmɑʃtur/",
+        "translation": "换乘",
         "partOfSpeech": "动词",
         "example": "سىز بۇ لىنىيە بىلەن ئۈچ بېكەت بارىسىز، ئاندىن كۆك لىنىيەگە ئالماشتۇرۇڭ.",
         "exampleTranslation": "您乘坐这条线路坐三站，然后换乘蓝线。"
       },
       {
         "word": "بويىچە",
-        "pronunciation": "bojitʃæ",
+        "pronunciation": "/bojiʧæ/",
         "translation": "按照",
         "partOfSpeech": "后置词",
-        "example": "بىز ئۇنىڭ دېگىنى بويىچە قىلدۇق"
+        "example": "بىز ئۇنىڭ دېگىنى بويىچە قىلدۇق",
+        "exampleTranslation": "我们按照他说的做了。"
       },
       {
         "word": "پاكىز",
-        "pronunciation": "pɑkiz",
+        "pronunciation": "/pɑkiz/",
         "translation": "干净",
         "partOfSpeech": "形容词",
         "example": "رەھمەت سىزگە! بۇ تۇرۇبا يولى ناھايىتى پاكىز ئىكەن.",
@@ -132,35 +144,55 @@
       },
       {
         "word": "تىنچ",
-        "pronunciation": "tintʃ",
+        "pronunciation": "/tintʃ/",
         "translation": "安静",
         "partOfSpeech": "形容词",
-        "example": "تۇرۇبا ئىچى ناھايىتى پاكىز ۋە تىنچ ئىدى"
+        "example": "تۇرۇبا ئىچى ناھايىتى پاكىز ۋە تىنچ ئىدى",
+        "exampleTranslation": "地铁里非常干净和安静。"
       },
       {
-        "word": "سانىماق",
-        "pronunciation": "sɑnimɑq",
+        "word": "ئى-",
+        "pronunciation": "/i/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "تۇرۇبا ئىچى ناھايىتى پاكىز ۋە تىنچ ئىدى",
+        "exampleTranslation": "地铁里非常干净和安静。"
+      },
+      {
+        "word": "سانى-",
+        "pronunciation": "/sɑni/",
         "translation": "数",
         "partOfSpeech": "动词",
-        "example": "بىز بېكەتلەرنى ساناپ، ئۈچ بېكەتتىن كېيىن چۈشتۇق"
+        "example": "بىز بېكەتلەرنى ساناپ، ئۈچ بېكەتتىن كېيىن چۈشتۇق",
+        "exampleTranslation": "我们数着站，三站后下了车。"
       },
       {
-        "word": "چۈشمەك",
-        "pronunciation": "tʃyʃmæk",
-        "translation": "下降",
+        "word": "چۈش-",
+        "pronunciation": "/tʃyʃ-/",
+        "translation": "下车",
         "partOfSpeech": "动词",
-        "example": "بىز بېكەتلەرنى ساناپ، ئۈچ بېكەتتىن كېيىن چۈشتۇق"
+        "example": "بىز بېكەتلەرنى ساناپ، ئۈچ بېكەتتىن كېيىن چۈشتۇق",
+        "exampleTranslation": "我们数着站，过了三站后下了车。"
       },
       {
         "word": "ئاپتوبۇس",
-        "pronunciation": "ɑptobus",
+        "pronunciation": "/ɑptobus/",
         "translation": "公共汽车",
         "partOfSpeech": "名词",
-        "example": "شەھەر مەركىزىدە نۇرغۇن ماشىنا ۋە ئاپتوبۇسلار بار ئىدى، لېكىن بىز پىيادە مېڭىشنى ياخشى كۆردۇق"
+        "example": "شەھەر مەركىزىدە نۇرغۇن ماشىنا ۋە ئاپتوبۇسلار بار ئىدى، لېكىن بىز پىيادە مېڭىشنى ياخشى كۆردۇق",
+        "exampleTranslation": "市中心有很多汽车和公共汽车，但我们喜欢步行。"
+      },
+      {
+        "word": "مېڭىش",
+        "pronunciation": "/meŋiʃ/",
+        "translation": "行走",
+        "partOfSpeech": "名词",
+        "example": "شەھەر مەركىزىدە نۇرغۇن ماشىنا ۋە ئاپتوبۇسلار بار ئىدى، لېكىن بىز پىيادە مېڭىشنى ياخشى كۆردۇق",
+        "exampleTranslation": "市中心有很多汽车和公共汽车，但我们喜欢步行。"
       },
       {
         "word": "كېرەك",
-        "pronunciation": "/kerɛk/",
+        "pronunciation": "/keræk/",
         "translation": "需要",
         "partOfSpeech": "助词",
         "example": "مەن شەھەر مەركىزىگە بارماقچى، قانداق بېرىش كېرەك؟",
@@ -169,22 +201,22 @@
       {
         "word": "تاماكا",
         "pronunciation": "/tɑmɑkɑ/",
-        "translation": "烟草",
+        "translation": "香烟",
         "partOfSpeech": "名词",
         "example": "ئەلۋەتتە، تۇرۇبا ئىچىدە تاماكا چېكىش مەنئى قىلىنغان.",
         "exampleTranslation": "当然，地铁内禁止吸烟。"
       },
       {
         "word": "چەك",
-        "pronunciation": "/tʃɛk/",
-        "translation": "限制",
+        "pronunciation": "/tʃæk/",
+        "translation": "吸",
         "partOfSpeech": "动词",
         "example": "ئەلۋەتتە، تۇرۇبا ئىچىدە تاماكا چېكىش مەنئى قىلىنغان.",
         "exampleTranslation": "当然，地铁内禁止吸烟。"
       },
       {
         "word": "مەنئى",
-        "pronunciation": "/mɛnʔi/",
+        "pronunciation": "/mænʔi/",
         "translation": "禁止",
         "partOfSpeech": "名词",
         "example": "ئەلۋەتتە، تۇرۇبا ئىچىدە تاماكا چېكىش مەنئى قىلىنغان.",
@@ -192,7 +224,7 @@
       },
       {
         "word": "ئەمىسە",
-        "pronunciation": "/ɛmisɛ/",
+        "pronunciation": "/æmisæ/",
         "translation": "那么",
         "partOfSpeech": "连词",
         "example": "مەن چۈشىنىمەن، خوش ئەمىسە!",

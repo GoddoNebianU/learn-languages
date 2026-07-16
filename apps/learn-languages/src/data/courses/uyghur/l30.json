@@ -59,16 +59,24 @@
   "vocabulary": {
     "items": [
       {
+        "word": "ئىدى",
+        "pronunciation": "/idi/",
+        "translation": "是（过去时）",
+        "partOfSpeech": "助词",
+        "example": "مەن ئالما ۋە ئۆرۈك ئالدىم. ئالمىلار ناھايىتى تاتلىق ئىدى.",
+        "exampleTranslation": "我买了苹果和杏子。苹果非常甜。"
+      },
+      {
         "word": "تېتى",
-        "pronunciation": "teti",
-        "translation": "味道",
+        "pronunciation": "/teti/",
+        "translation": "尝",
         "partOfSpeech": "动词",
         "example": "قىزىل ئالما ئەڭ تاتلىق. مەن ئۇنى تېتىپ كۆردۈم.",
         "exampleTranslation": "红苹果最甜。我尝过了。"
       },
       {
         "word": "ئۆرۈك",
-        "pronunciation": "ørʏk",
+        "pronunciation": "/øryk/",
         "translation": "杏子",
         "partOfSpeech": "名词",
         "example": "مەن ئالما ۋە ئۆرۈك ئالدىم. ئالمىلار ناھايىتى تاتلىق ئىدى.",
@@ -76,10 +84,11 @@
       },
       {
         "word": "راست",
-        "pronunciation": "rɑst",
+        "pronunciation": "/rast/",
         "translation": "真的",
         "partOfSpeech": "形容词",
-        "example": "مەن ئۇنى يېدىم، راستتىنلا ئەڭ ياخشى ئىدى"
+        "example": "مەن ئۇنى يېدىم، راستتىنلا ئەڭ ياخشى ئىدى",
+        "exampleTranslation": "我吃了它，真的很好吃。"
       }
     ]
   },

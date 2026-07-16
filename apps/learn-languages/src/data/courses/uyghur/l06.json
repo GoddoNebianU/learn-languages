@@ -83,7 +83,8 @@
         "pronunciation": "/ʔɑlˈtæ/",
         "translation": "六",
         "partOfSpeech": "数词",
-        "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار"
+        "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار",
+        "exampleTranslation": "我家有六口人。"
       },
       {
         "word": "دادا",
@@ -106,14 +107,16 @@
         "pronunciation": "/ʔɑˈkɑ/",
         "translation": "哥哥",
         "partOfSpeech": "名词",
-        "example": "دادام، ئانام، ئاكام، ئاچام، ئۇكام ۋە مەن"
+        "example": "دادام، ئانام، ئاكام، ئاچام، ئۇكام ۋە مەن",
+        "exampleTranslation": "爸爸、妈妈、哥哥、姐姐、弟弟和我。"
       },
       {
         "word": "ئاچا",
         "pronunciation": "/ʔɑˈtʃɑ/",
         "translation": "姐姐",
         "partOfSpeech": "名词",
-        "example": "دادام، ئانام، ئاكام، ئاچام، ئۇكام ۋە مەن"
+        "example": "دادام، ئانام، ئاكام، ئاچام، ئۇكام ۋە مەن",
+        "exampleTranslation": "爸爸、妈妈、哥哥、姐姐、弟弟和我。"
       },
       {
         "word": "ئۇكا",
@@ -136,14 +139,16 @@
         "pronunciation": "/tøt/",
         "translation": "四",
         "partOfSpeech": "数词",
-        "example": "ئاكامنىڭ ئىسمى ئەلى، ئۇ تۆت ياش چوڭ"
+        "example": "ئاكامنىڭ ئىسمى ئەلى، ئۇ تۆت ياش چوڭ",
+        "exampleTranslation": "我哥哥的名字叫艾力，他大四岁。"
       },
       {
         "word": "ياش",
         "pronunciation": "/jɑʃ/",
-        "translation": "年龄",
+        "translation": "岁",
         "partOfSpeech": "名词",
-        "example": "ئاكامنىڭ ئىسمى ئەلى، ئۇ تۆت ياش چوڭ"
+        "example": "ئاكامنىڭ ئىسمى ئەلى، ئۇ تۆت ياش چوڭ",
+        "exampleTranslation": "我哥哥的名字叫艾力，他大四岁。"
       },
       {
         "word": "چوڭ",
@@ -158,35 +163,40 @@
         "pronunciation": "/pɑtiˈmæ/",
         "translation": "帕提麦（人名）",
         "partOfSpeech": "名词",
-        "example": "ئاچامنىڭ ئىسمى پاتىمە، ئۇ ئىككى ياش كىچىك"
+        "example": "ئاچامنىڭ ئىسمى پاتىمە، ئۇ ئىككى ياش كىچىك",
+        "exampleTranslation": "我姐姐的名字叫帕提麦，她小两岁。"
       },
       {
         "word": "كىچىك",
         "pronunciation": "/kitʃik/",
         "translation": "小",
         "partOfSpeech": "形容词",
-        "example": "ئاچامنىڭ ئىسمى پاتىمە، ئۇ ئىككى ياش كىچىك"
+        "example": "ئاچامنىڭ ئىسمى پاتىمە، ئۇ ئىككى ياش كىچىك",
+        "exampleTranslation": "我姐姐的名字叫帕提麦，她比我小两岁。"
       },
       {
         "word": "مەمەت",
         "pronunciation": "/mɛmɛt/",
-        "translation": "穆罕默德（人名）",
+        "translation": "麦麦提",
         "partOfSpeech": "名词",
-        "example": "ئۇكامنىڭ ئىسمى مەمەت، ئۇ بەش ياش"
+        "example": "ئۇكامنىڭ ئىسمى مەمەت، ئۇ بەش ياش",
+        "exampleTranslation": "我弟弟的名字叫麦麦提，他五岁。"
       },
       {
         "word": "بەش",
-        "pronunciation": "/bɛʃ/",
+        "pronunciation": "/bæʃ/",
         "translation": "五",
         "partOfSpeech": "数词",
-        "example": "ئۇكامنىڭ ئىسمى مەمەت، ئۇ بەش ياش"
+        "example": "ئۇكامنىڭ ئىسمى مەمەت، ئۇ بەش ياش",
+        "exampleTranslation": "我弟弟的名字叫麦麦提，他五岁。"
       },
       {
         "word": "ئۈچ",
         "pronunciation": "/ytʃ/",
         "translation": "三",
         "partOfSpeech": "数词",
-        "example": "مەن ئۇنىڭدىن ئۈچ ياش چوڭ"
+        "example": "مەن ئۇنىڭدىن ئۈچ ياش چوڭ",
+        "exampleTranslation": "我比他大三岁。"
       },
       {
         "word": "ئىناق",
@@ -198,39 +208,40 @@
       },
       {
         "word": "كۆرمەك",
-        "pronunciation": "/kørmɛk/",
-        "translation": "看见",
+        "pronunciation": "/kørmæk/",
+        "translation": "喜欢",
         "partOfSpeech": "动词",
-        "example": "مەن ئائىلەمنى بەك ياخشى كۆرىمەن"
+        "example": "مەن ئائىلەمنى بەك ياخشى كۆرىمەن",
+        "exampleTranslation": "我非常喜欢我的家庭。"
       },
       {
         "word": "ۋەئەلەيكۇمئەسسالام",
-        "pronunciation": "/wæʔælæjkumæssɑlɑm/",
-        "translation": "愿主也赐你平安（伊斯兰问候语）",
+        "pronunciation": "/wæʔælæjkumʔæssælɑm/",
+        "translation": "你好（回应问候）",
         "partOfSpeech": "感叹词",
         "example": "ۋەئەلەيكۇمئەسسالام، ئايگۈل. ھەئە، بۇ مېنىڭ ئائىلەمدىكىلەر.",
         "exampleTranslation": "你好，阿依古丽。是的，这是我的家人。"
       },
       {
         "word": "ئايگۈل",
-        "pronunciation": "/ɑjɡyl/",
-        "translation": "阿依古丽（人名）",
+        "pronunciation": "/ɑjgyl/",
+        "translation": "阿依古丽",
         "partOfSpeech": "名词",
         "example": "ۋەئەلەيكۇمئەسسالام، ئايگۈل. ھەئە، بۇ مېنىڭ ئائىلەمدىكىلەر.",
         "exampleTranslation": "你好，阿依古丽。是的，这是我的家人。"
       },
       {
         "word": "ئەخمەتجان",
-        "pronunciation": "/ɛxmɛtdʒɑn/",
-        "translation": "艾合买提江（人名）",
+        "pronunciation": "/æxmætdʒɑn/",
+        "translation": "艾合买提江",
         "partOfSpeech": "名词",
         "example": "بۇ مېنىڭ دادام. ئۇنىڭ ئىسمى ئەخمەتجان.",
         "exampleTranslation": "这是我的爸爸。他的名字是艾合买提江。"
       },
       {
         "word": "گۈلنار",
-        "pronunciation": "/ɡylnɑr/",
-        "translation": "古丽娜尔（人名）",
+        "pronunciation": "/gylnɑr/",
+        "translation": "古丽娜尔",
         "partOfSpeech": "名词",
         "example": "ھەئە، ئۇ مېنىڭ ئانام. ئۇنىڭ ئىسمى گۈلنار.",
         "exampleTranslation": "是的，那是我的妈妈。她的名字是古丽娜尔。"
@@ -245,8 +256,8 @@
       },
       {
         "word": "ئەنۋەر",
-        "pronunciation": "/ɛnwɛr/",
-        "translation": "安瓦尔（人名）",
+        "pronunciation": "/ænvær/",
+        "translation": "安瓦尔",
         "partOfSpeech": "名词",
         "example": "ھەئە، ئۇ مېنىڭ ئۇكام. ئۇنىڭ ئىسمى ئەنۋەر.",
         "exampleTranslation": "是的，他是我的弟弟。他的名字是安瓦尔。"
@@ -254,7 +265,7 @@
       {
         "word": "ئىكەن",
         "pronunciation": "ikæn",
-        "translation": "原来，竟然",
+        "translation": "原来，竟然（表示发现或确认的语气）",
         "partOfSpeech": "助词",
         "example": "سېنىڭ ئائىلەڭ ناھايىتى چوڭ ۋە ئىناق ئىكەن.",
         "exampleTranslation": "你的家庭很大而且很和睦啊。"

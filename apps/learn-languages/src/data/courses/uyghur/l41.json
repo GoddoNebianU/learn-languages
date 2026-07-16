@@ -60,64 +60,71 @@
     "items": [
       {
         "word": "بۇز",
-        "pronunciation": "buz",
-        "translation": "冰",
+        "pronunciation": "/buz/",
+        "translation": "坏，损坏",
         "partOfSpeech": "动词",
-        "example": "لېكىن يولدا ماشىنا بۇزۇلۇپ قالدى"
+        "example": "لېكىن يولدا ماشىنا بۇزۇلۇپ قالدى",
+        "exampleTranslation": "但是在路上车坏了。"
       },
       {
         "word": "پەقەت",
-        "pronunciation": "pæqæt",
-        "translation": "仅仅",
+        "pronunciation": "/pæqæt/",
+        "translation": "只，仅",
         "partOfSpeech": "副词",
-        "example": "پەقەت پىيادە مېڭىشقا مەجبۇر بولدۇم"
+        "example": "پەقەت پىيادە مېڭىشقا مەجبۇر بولدۇم",
+        "exampleTranslation": "我不得不步行。"
       },
       {
         "word": "نەتىجە",
-        "pronunciation": "nætid͡ʒæ",
+        "pronunciation": "/nætidʒæ/",
         "translation": "结果",
         "partOfSpeech": "名词",
-        "example": "نەتىجىدە، ئىشخانىغا كېچىكىپ باردىم"
+        "example": "نەتىجىدە، ئىشخانىغا كېچىكىپ باردىم",
+        "exampleTranslation": "结果，我上班迟到了。"
       },
       {
         "word": "سەۋەب",
-        "pronunciation": "sæwæb",
+        "pronunciation": "/sæwæb/",
         "translation": "原因",
         "partOfSpeech": "名词",
-        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى",
+        "exampleTranslation": "这是因为我的车发动机有问题。"
       },
       {
         "word": "موتور",
-        "pronunciation": "motor",
+        "pronunciation": "/motor/",
         "translation": "发动机",
         "partOfSpeech": "名词",
-        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى",
+        "exampleTranslation": "这是因为我的车发动机有问题。"
       },
       {
         "word": "مەسىلە",
-        "pronunciation": "mæsilæ",
+        "pronunciation": "/mæsilæ/",
         "translation": "问题",
         "partOfSpeech": "名词",
-        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى"
+        "example": "بۇنىڭ سەۋەبى، ماشىنىمنىڭ موتورىدا مەسىلە بار ئىدى",
+        "exampleTranslation": "这是因为我的车发动机有问题。"
       },
       {
         "word": "رېمونت",
-        "pronunciation": "remont",
+        "pronunciation": "/remont/",
         "translation": "修理",
         "partOfSpeech": "名词",
-        "example": "شۇڭا ئەتە ماشىنىمنى رېمونت قىلدۇرىمەن"
+        "example": "شۇڭا ئەتە ماشىنىمنى رېمونت قىلدۇرىمەن",
+        "exampleTranslation": "所以我明天要修车。"
       },
       {
         "word": "ئاغرى",
-        "pronunciation": "ɑʁri",
-        "translation": "疼痛",
+        "pronunciation": "/ɑʁri/",
+        "translation": "疼，生病",
         "partOfSpeech": "动词",
         "example": "چۈنكى مەن بەك ئاغرىپ قالدىم.",
         "exampleTranslation": "因为我病得很重。"
       },
       {
         "word": "ئىمتىھان",
-        "pronunciation": "imtihɑn",
+        "pronunciation": "/imtihɑn/",
         "translation": "考试",
         "partOfSpeech": "名词",
         "example": "شۇنداق، لېكىن ئەتە ئىمتىھان بار. شۇڭا مەن تەييارلىق قىلىشىم كېرەك.",
@@ -125,7 +132,7 @@
       },
       {
         "word": "تەييارلىق",
-        "pronunciation": "tæjjɑrliq",
+        "pronunciation": "/tæjjɑrliq/",
         "translation": "准备",
         "partOfSpeech": "名词",
         "example": "شۇنداق، لېكىن ئەتە ئىمتىھان بار. شۇڭا مەن تەييارلىق قىلىشىم كېرەك.",

@@ -75,12 +75,13 @@
         "pronunciation": "/dukɑn/",
         "translation": "商店",
         "partOfSpeech": "名词",
-        "example": "بىر دۇكاندا چىرايلىق كۆڭلەكلەرنى كۆردۈم"
+        "example": "بىر دۇكاندا چىرايلىق كۆڭلەكلەرنى كۆردۈم",
+        "exampleTranslation": "我在一家商店里看到了漂亮的衬衫。"
       },
       {
         "word": "ئېسىل",
         "pronunciation": "/esil/",
-        "translation": "珍贵的",
+        "translation": "精美的，优质的",
         "partOfSpeech": "形容词",
         "example": "كۆك رەڭلىك كۆڭلەك ئېسىلمۇ؟",
         "exampleTranslation": "蓝色衬衫精美吗？"
@@ -88,7 +89,7 @@
       {
         "word": "رەڭلىك",
         "pronunciation": "/ræŋlik/",
-        "translation": "彩色的",
+        "translation": "有颜色的",
         "partOfSpeech": "形容词",
         "example": "كۆك رەڭلىك كۆڭلەك ئېسىلمۇ؟",
         "exampleTranslation": "蓝色衬衫精美吗？"
@@ -98,12 +99,13 @@
         "pronunciation": "/bæzi/",
         "translation": "有些",
         "partOfSpeech": "代词",
-        "example": "لېكىن بەزى كۆڭلەكلەر ناچار ئىدى"
+        "example": "لېكىن بەزى كۆڭلەكلەر ناچار ئىدى",
+        "exampleTranslation": "但是有些衬衫很差。"
       },
       {
         "word": "ناچار",
         "pronunciation": "/nɑtʃɑr/",
-        "translation": "坏的",
+        "translation": "差的，不好的",
         "partOfSpeech": "形容词",
         "example": "ھەئە، ئۇ ئېسىل. لېكىن باشقا بىر كۆڭلەك ناچار ئىدى.",
         "exampleTranslation": "是的，它很精美。但是另外一件衬衫不好看。"
@@ -113,26 +115,29 @@
         "pronunciation": "/sɑtqutʃi/",
         "translation": "售货员",
         "partOfSpeech": "名词",
-        "example": "ساتقۇچى ماڭا: «بۇ كۆڭلەك قانداق"
+        "example": "ساتقۇچى ماڭا: «بۇ كۆڭلەك قانداق",
+        "exampleTranslation": "售货员问我：“这件衬衫怎么样？”"
       },
       {
         "word": "سورا",
         "pronunciation": "/sorɑ/",
         "translation": "问",
         "partOfSpeech": "动词",
-        "example": "» دەپ سورىدى"
+        "example": "» دەپ سورىدى",
+        "exampleTranslation": "他问道。"
       },
       {
         "word": "يامان",
         "pronunciation": "/jɑmɑn/",
-        "translation": "坏的",
+        "translation": "坏的，不好的",
         "partOfSpeech": "形容词",
-        "example": "مەن: «بۇ كۆڭلەك ياخشى، ئەمما ئۇ كۆڭلەك يامان» دېدىم"
+        "example": "مەن: «بۇ كۆڭلەك ياخشى، ئەمما ئۇ كۆڭلەك يامان» دېدىم",
+        "exampleTranslation": "我说：“这件衬衫好，但那件衬衫不好。”"
       },
       {
         "word": "باشقا",
         "pronunciation": "/bɑʃqɑ/",
-        "translation": "其他的",
+        "translation": "其他的，另外的",
         "partOfSpeech": "形容词",
         "example": "ھەئە، ئۇ ئېسىل. لېكىن باشقا بىر كۆڭلەك ناچار ئىدى.",
         "exampleTranslation": "是的，它很精美。但是另外一件衬衫不好看。"
@@ -140,7 +145,7 @@
       {
         "word": "چوقۇم",
         "pronunciation": "/tʃoqum/",
-        "translation": "一定",
+        "translation": "一定，肯定",
         "partOfSpeech": "副词",
         "example": "مەن سىزنىڭ يېڭى كۆڭلىكىڭىزنى كۆرگۈم بار. ئۇ چوقۇم كۆركەم.",
         "exampleTranslation": "我想看您的新衬衫。它一定很好看。"
@@ -148,7 +153,7 @@
       {
         "word": "كۆركەم",
         "pronunciation": "/kørkæm/",
-        "translation": "美丽的",
+        "translation": "漂亮的，美丽的",
         "partOfSpeech": "形容词",
         "example": "مەن سىزنىڭ يېڭى كۆڭلىكىڭىزنى كۆرگۈم بار. ئۇ چوقۇم كۆركەم.",
         "exampleTranslation": "我想看您的新衬衫。它一定很好看。"
@@ -164,7 +169,7 @@
       {
         "word": "يەر",
         "pronunciation": "jær",
-        "translation": "地，土地",
+        "translation": "地方",
         "partOfSpeech": "名词",
         "example": "ئەلۋەتتە، بۇ يەردە. قاراڭ، بۇ مېنىڭ يېڭى كۆڭلىكىم.",
         "exampleTranslation": "当然，在这里。看，这是我的新衬衫。"

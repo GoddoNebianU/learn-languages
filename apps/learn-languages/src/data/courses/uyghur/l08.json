@@ -72,36 +72,39 @@
     "items": [
       {
         "word": "سۈرەت",
-        "pronunciation": "syrɛt",
-        "translation": "图片",
+        "pronunciation": "/syræt/",
+        "translation": "照片",
         "partOfSpeech": "名词",
         "example": "ئەھمەد، بۇ سۈرەتتە كىملەر بار؟",
         "exampleTranslation": "艾合买提，这张照片里都有谁？"
       },
       {
         "word": "ئوڭ",
-        "pronunciation": "oŋ",
+        "pronunciation": "/oŋ/",
         "translation": "右",
         "partOfSpeech": "形容词",
-        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ"
+        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ",
+        "exampleTranslation": "这是我的爸爸，他站在右边。"
       },
       {
         "word": "تەرەپ",
-        "pronunciation": "tæræp",
-        "translation": "方面",
+        "pronunciation": "/tæræp/",
+        "translation": "边",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ"
+        "example": "بۇ مېنىڭ دادام، ئۇ ئوڭ تەرەپتە تۇرۇپتۇ",
+        "exampleTranslation": "这是我的爸爸，他站在右边。"
       },
       {
         "word": "سول",
-        "pronunciation": "sol",
+        "pronunciation": "/sol/",
         "translation": "左",
         "partOfSpeech": "形容词",
-        "example": "بۇ مېنىڭ ئانام، ئۇ سول تەرەپتە"
+        "example": "بۇ مېنىڭ ئانام، ئۇ سول تەرەپتە",
+        "exampleTranslation": "这是我的妈妈，她在左边。"
       },
       {
         "word": "ئەڭ",
-        "pronunciation": "æŋ",
+        "pronunciation": "/æŋ/",
         "translation": "最",
         "partOfSpeech": "副词",
         "example": "ھەئە، ئۇ مېنىڭ ئۇكام. ئۇ ئەڭ كىچىك.",
@@ -109,23 +112,24 @@
       },
       {
         "word": "كۆرسەت",
-        "pronunciation": "kørsæt",
-        "translation": "显示",
+        "pronunciation": "/kørsæt/",
+        "translation": "展示",
         "partOfSpeech": "动词",
-        "example": "بۇ سۈرەت بىزنىڭ ئائىلىمىزنى كۆرسىتىدۇ"
+        "example": "بۇ سۈرەت بىزنىڭ ئائىلىمىزنى كۆرسىتىدۇ",
+        "exampleTranslation": "这张照片展示了我们的家庭。"
       },
       {
         "word": "ئەھمەد",
-        "pronunciation": "æhmæd",
-        "translation": "艾哈迈德",
+        "pronunciation": "/æhmæd/",
+        "translation": "艾合买提",
         "partOfSpeech": "名词",
         "example": "ئەھمەد، بۇ سۈرەتتە كىملەر بار؟",
         "exampleTranslation": "艾合买提，这张照片里都有谁？"
       },
       {
         "word": "نەچچە",
-        "pronunciation": "nætʃtʃæ",
-        "translation": "几个",
+        "pronunciation": "/nætʃtʃæ/",
+        "translation": "几",
         "partOfSpeech": "数词",
         "example": "سىزنىڭ ئائىلىڭىز نەچچە كىشى؟",
         "exampleTranslation": "你家有几口人？"

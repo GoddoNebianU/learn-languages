@@ -75,14 +75,16 @@
         "pronunciation": "/qɯz/",
         "translation": "女孩",
         "partOfSpeech": "名词",
-        "example": "ئايشە ياخشى قىز"
+        "example": "ئايشە ياخشى قىز",
+        "exampleTranslation": "阿依莎是个好女孩。"
       },
       {
         "word": "ئاندىن",
-        "pronunciation": "/ɑndin/",
+        "pronunciation": "/ɑndɯn/",
         "translation": "然后",
         "partOfSpeech": "副词",
-        "example": "ئاندىن ئايشە ياخشىمۇسىز دېدى، مەن سەن ياخشىمۇ"
+        "example": "ئاندىن ئايشە ياخشىمۇسىز دېدى، مەن سەن ياخشىمۇ",
+        "exampleTranslation": "然后阿依莎说“你好吗？”，我说“你好吗？”"
       },
       {
         "word": "سەن",
@@ -102,10 +104,11 @@
       },
       {
         "word": "ئاخىر",
-        "pronunciation": "/ɑχir/",
+        "pronunciation": "/ɑχɯr/",
         "translation": "最后",
         "partOfSpeech": "名词",
-        "example": "ئاخىرىدا بىز خوش دېدۇق"
+        "example": "ئاخىرىدا بىز خوش دېدۇق",
+        "exampleTranslation": "最后我们说了再见。"
       }
     ]
   },

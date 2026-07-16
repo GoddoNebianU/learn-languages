@@ -72,60 +72,47 @@
     "items": [
       {
         "word": "پۈتتۈر",
-        "pronunciation": "pyttyr",
-        "translation": "完成",
+        "pronunciation": "pytˈtyr",
+        "translation": "毕业",
         "partOfSpeech": "动词",
-        "example": "مەن بۇ يىل ئۇنىۋېرسىتېتنى پۈتتۈردۈم"
+        "example": "مەن بۇ يىل ئۇنىۋېرسىتېتنى پۈتتۈردۈم",
+        "exampleTranslation": "我今年大学毕业了。"
       },
       {
         "word": "ئىشلەش",
-        "pronunciation": "iʃlæʃ",
+        "pronunciation": "iʃˈlæʃ",
         "translation": "工作",
         "partOfSpeech": "名词",
-        "example": "مەن بىر دوختۇرخانىدا ئىشلەشنى باشلىدىم"
+        "example": "مەن بىر دوختۇرخانىدا ئىشلەشنى باشلىدىم",
+        "exampleTranslation": "我开始在一家医院工作。"
       },
       {
         "word": "تەجرىبە",
-        "pronunciation": "tædʒribæ",
+        "pronunciation": "tædʒriˈbæ",
         "translation": "经验",
         "partOfSpeech": "名词",
         "example": "ھە، تەجرىبە توپلاش بەك مۇھىم. مەن ھەر يىلى يېڭى ئوقۇتۇش ئۇسۇللىرىنى ئۆگىنىمەن.",
         "exampleTranslation": "是啊，积累经验很重要。我每年学习新的教学方法。"
       },
       {
-        "word": "توپلى",
-        "pronunciation": "topli",
-        "translation": "收集",
+        "word": "توپلىماق",
+        "pronunciation": "topliˈmɑq",
+        "translation": "积累",
         "partOfSpeech": "动词",
-        "example": "بۇ يەردە تەجرىبە توپلايمەن"
-      },
-      {
-        "word": "ئوقۇت",
-        "pronunciation": "oqut",
-        "translation": "教",
-        "partOfSpeech": "名词",
-        "example": "مەن ئوقۇتقۇچى. مەكتەپتە ئىشلەيمەن.",
-        "exampleTranslation": "我是老师。我在学校工作。"
+        "example": "بۇ يەردە تەجرىبە توپلايمەن",
+        "exampleTranslation": "我在这里积累经验。"
       },
       {
         "word": "باشلانغۇچ",
-        "pronunciation": "bɑʃlɑnʁutʃ",
+        "pronunciation": "bɑʃlɑnˈʁutʃ",
         "translation": "初级",
         "partOfSpeech": "名词",
         "example": "مەن ئۈرۈمچىدىكى بىر باشلانغۇچ مەكتەپتە ئىشلەيمەن. ئوقۇغۇچىلىرىم بەك ئەقىللىق.",
         "exampleTranslation": "我在乌鲁木齐的一所小学工作。我的学生们很聪明。"
       },
       {
-        "word": "ئەقىل",
-        "pronunciation": "æqil",
-        "translation": "智慧",
-        "partOfSpeech": "形容词",
-        "example": "مەن ئۈرۈمچىدىكى بىر باشلانغۇچ مەكتەپتە ئىشلەيمەن. ئوقۇغۇچىلىرىم بەك ئەقىللىق.",
-        "exampleTranslation": "我在乌鲁木齐的一所小学工作。我的学生们很聪明。"
-      },
-      {
         "word": "قەشقەر",
-        "pronunciation": "qæʃqær",
+        "pronunciation": "qæʃˈqær",
         "translation": "喀什",
         "partOfSpeech": "名词",
         "example": "مەن ئوقۇغان مەكتەپ ئۈرۈمچىدە ئەمەس، قەشقەردە ئىدى. ئۇ يەردە ئوقۇشۇم ناچار بولمىدى.",
@@ -133,15 +120,15 @@
       },
       {
         "word": "توپلا",
-        "pronunciation": "toplɑ",
-        "translation": "收集",
+        "pronunciation": "topˈlɑ",
+        "translation": "积累",
         "partOfSpeech": "动词",
         "example": "ھە، تەجرىبە توپلاش بەك مۇھىم. مەن ھەر يىلى يېڭى ئوقۇتۇش ئۇسۇللىرىنى ئۆگىنىمەن.",
         "exampleTranslation": "是啊，积累经验很重要。我每年学习新的教学方法。"
       },
       {
         "word": "ئوقۇتۇش",
-        "pronunciation": "oqutuʃ",
+        "pronunciation": "oquˈtuʃ",
         "translation": "教学",
         "partOfSpeech": "名词",
         "example": "ھە، تەجرىبە توپلاش بەك مۇھىم. مەن ھەر يىلى يېڭى ئوقۇتۇش ئۇسۇللىرىنى ئۆگىنىمەن.",
@@ -149,7 +136,7 @@
       },
       {
         "word": "ئۇسۇل",
-        "pronunciation": "usul",
+        "pronunciation": "uˈsul",
         "translation": "方法",
         "partOfSpeech": "名词",
         "example": "ھە، تەجرىبە توپلاش بەك مۇھىم. مەن ھەر يىلى يېڭى ئوقۇتۇش ئۇسۇللىرىنى ئۆگىنىمەن.",

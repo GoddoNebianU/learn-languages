@@ -69,9 +69,10 @@
       {
         "word": "ماشىنا",
         "pronunciation": "/mɑʃinɑ/",
-        "translation": "机器",
+        "translation": "汽车",
         "partOfSpeech": "名词",
-        "example": "يولدا نۇرغۇن ماشىنا ۋە تاكسىلارنى كۆردۇق"
+        "example": "يولدا نۇرغۇن ماشىنا ۋە تاكسىلارنى كۆردۇق",
+        "exampleTranslation": "我们在路上看到了很多汽车和出租车。"
       },
       {
         "word": "تاكسى",
@@ -86,40 +87,45 @@
         "pronunciation": "/ɑjropilɑn/",
         "translation": "飞机",
         "partOfSpeech": "名词",
-        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى"
+        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى",
+        "exampleTranslation": "飞机在天上飞走了。"
       },
       {
         "word": "كەت",
         "pronunciation": "/kɛt/",
-        "translation": "走",
+        "translation": "去（表示动作离开）",
         "partOfSpeech": "动词",
-        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى"
+        "example": "ئايروپىلان ئاسماندا ئۇچۇپ كەتتى",
+        "exampleTranslation": "飞机在天上飞走了。"
       },
       {
         "word": "ۋېلىسپىت",
         "pronunciation": "/welispit/",
         "translation": "自行车",
         "partOfSpeech": "名词",
-        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق"
+        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق",
+        "exampleTranslation": "在市中心我们骑自行车转了转。"
       },
       {
         "word": "ئايلان",
         "pronunciation": "/ɑjlɑn/",
-        "translation": "旋转",
+        "translation": "转，绕",
         "partOfSpeech": "动词",
-        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق"
+        "example": "شەھەر مەركىزىدە بىز ۋېلىسپىت بىلەن ئايلاندۇق",
+        "exampleTranslation": "在市中心我们骑自行车转了转。"
       },
       {
         "word": "قاتناش",
         "pronunciation": "/qɑtnɑʃ/",
         "translation": "交通",
         "partOfSpeech": "名词",
-        "example": "قاتناش بەك كۆپ ئىدى، لېكىن بىز بېكەتتە پويىزنى كۈتتۇق"
+        "example": "قاتناش بەك كۆپ ئىدى، لېكىن بىز بېكەتتە پويىزنى كۈتتۇق",
+        "exampleTranslation": "交通非常拥挤，但我们在车站等火车。"
       },
       {
         "word": "بېكەت",
         "pronunciation": "/bekɛt/",
-        "translation": "车站",
+        "translation": "站，车站",
         "partOfSpeech": "名词",
         "example": "پويىز بېكىتى قەيەردە؟",
         "exampleTranslation": "火车站在哪里？"

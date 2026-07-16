@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "ھەپتەئاخىرى",
-        "pronunciation": "hæptɛʔɑχiri",
+        "pronunciation": "/hæptɛʔɑχiri/",
         "translation": "周末",
         "partOfSpeech": "名词",
         "example": "سالام، ئەخمەت! ھەپتەئاخىرى قانداق ئۆتتى؟",
@@ -80,14 +80,15 @@
       },
       {
         "word": "ئۆتكۈز",
-        "pronunciation": "øtkyz",
-        "translation": "举行",
+        "pronunciation": "/øtkyz/",
+        "translation": "度过",
         "partOfSpeech": "动词",
-        "example": "مەن بۇ ھەپتەئاخىرى ناھايىتى ياخشى ئۆتكۈزدۈم"
+        "example": "مەن بۇ ھەپتەئاخىرى ناھايىتى ياخشى ئۆتكۈزدۈم",
+        "exampleTranslation": "我这个周末过得非常好。"
       },
       {
         "word": "كەچە",
-        "pronunciation": "kɛtʃɛ",
+        "pronunciation": "/kɛtʃɛ/",
         "translation": "昨晚",
         "partOfSpeech": "名词",
         "example": "مەن كەچە ئۆيدە ئوقۇدۇم ۋە بىر ئاز يازدىم. كەچتە ئۇخلىمىدىم.",
@@ -95,7 +96,7 @@
       },
       {
         "word": "ئۇخلى",
-        "pronunciation": "uχli",
+        "pronunciation": "/uχli/",
         "translation": "睡觉",
         "partOfSpeech": "动词",
         "example": "مەن كەچە ئۆيدە ئوقۇدۇم ۋە بىر ئاز يازدىم. كەچتە ئۇخلىمىدىم.",
@@ -103,7 +104,7 @@
       },
       {
         "word": "سەير",
-        "pronunciation": "sɛjr",
+        "pronunciation": "/sɛjr/",
         "translation": "散步",
         "partOfSpeech": "名词",
         "example": "چۈنكى بىر قىزىقارلىق كىتاب ئوقۇدۇم. بۈگۈن ئەتىگەندە سەير قىلدىڭمۇ؟",
@@ -111,7 +112,7 @@
       },
       {
         "word": "سالام",
-        "pronunciation": "sɑlɑm",
+        "pronunciation": "/sɑlɑm/",
         "translation": "你好",
         "partOfSpeech": "名词",
         "example": "سالام، ئەخمەت! ھەپتەئاخىرى قانداق ئۆتتى؟",
@@ -119,7 +120,7 @@
       },
       {
         "word": "كومېدىيە",
-        "pronunciation": "komɛdijɛ",
+        "pronunciation": "/komɛdijɛ/",
         "translation": "喜剧",
         "partOfSpeech": "名词",
         "example": "بىر قىزىقارلىق كومېدىيە كىنو كۆردۈم. سەن نېمە قىلدىڭ؟",

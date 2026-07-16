@@ -66,23 +66,23 @@
     "items": [
       {
         "word": "سائەت",
-        "pronunciation": "sɑʔɛt",
-        "translation": "小时；钟表",
+        "pronunciation": "/sɑˈʔɛt/",
+        "translation": "钟点，时间",
         "partOfSpeech": "名词",
         "example": "مەن ھەر كۈنى ئەتىگەن ئۇخلىمايمەن، ئەتىگەن سائەت يەتتىدە ئويغىنىمەن.",
         "exampleTranslation": "我每天早上不睡懒觉，早上七点醒来。"
       },
       {
         "word": "سەككىز",
-        "pronunciation": "sɛkkɪz",
+        "pronunciation": "/sækˈkɪz/",
         "translation": "八",
         "partOfSpeech": "数词",
         "example": "سائەت سەككىزدە مەكتەپكە بارىمەن. سەنچۇ؟",
         "exampleTranslation": "八点去学校。你呢？"
       },
       {
-        "word": "ئويغانماق",
-        "pronunciation": "ojʁɑnmɑq",
+        "word": "ئويغان",
+        "pronunciation": "/ojˈʁɑn/",
         "translation": "醒",
         "partOfSpeech": "动词",
         "example": "مەن ھەر كۈنى ئەتىگەن ئۇخلىمايمەن، ئەتىگەن سائەت يەتتىدە ئويغىنىمەن.",
@@ -90,37 +90,31 @@
       },
       {
         "word": "يۈز-كۆز",
-        "pronunciation": "jyz-køz",
-        "translation": "脸面；面容",
+        "pronunciation": "/jyzˈkøz/",
+        "translation": "脸",
         "partOfSpeech": "名词",
-        "example": "ئاندىن يۈز-كۆزۈمنى يۇيۇپ، ناشتا قىلىمەن"
+        "example": "ئاندىن يۈز-كۆزۈمنى يۇيۇپ، ناشتا قىلىمەن",
+        "exampleTranslation": "然后我洗脸，吃早饭。"
       },
       {
-        "word": "يۇماق",
-        "pronunciation": "jumɑq",
+        "word": "يۇ",
+        "pronunciation": "/ju/",
         "translation": "洗",
         "partOfSpeech": "动词",
-        "example": "ئاندىن يۈز-كۆزۈمنى يۇيۇپ، ناشتا قىلىمەن"
+        "example": "ئاندىن يۈز-كۆزۈمنى يۇيۇپ، ناشتا قىلىمەن",
+        "exampleTranslation": "然后我洗脸，吃早饭。"
       },
       {
         "word": "ناشتا",
-        "pronunciation": "nɑʃtɑ",
-        "translation": "早餐",
+        "pronunciation": "/nɑʃˈtɑ/",
+        "translation": "早饭",
         "partOfSpeech": "名词",
-        "example": "ئاندىن ناشتا قىلىمەن. ناشتادا نان بىلەن سۈت ئىچىمەن.",
-        "exampleTranslation": "然后吃早餐。早餐时吃馕喝牛奶。"
-      },
-      {
-        "word": "قىلماق",
-        "pronunciation": "qɯlmɑq",
-        "translation": "做",
-        "partOfSpeech": "动词",
         "example": "ئاندىن ناشتا قىلىمەن. ناشتادا نان بىلەن سۈت ئىچىمەن.",
         "exampleTranslation": "然后吃早餐。早餐时吃馕喝牛奶。"
       },
       {
         "word": "توققۇز",
-        "pronunciation": "toqquz",
+        "pronunciation": "/toqˈquz/",
         "translation": "九",
         "partOfSpeech": "数词",
         "example": "مەن سائەت توققۇزدا ئىشخانىغا بارىمەن. ئىشخانىدا خەت يازىمەن.",
@@ -128,7 +122,7 @@
       },
       {
         "word": "ئىشخانا",
-        "pronunciation": "iʃχɑnɑ",
+        "pronunciation": "/iʃχɑˈnɑ/",
         "translation": "办公室",
         "partOfSpeech": "名词",
         "example": "مەن سائەت توققۇزدا ئىشخانىغا بارىمەن. ئىشخانىدا خەت يازىمەن.",
@@ -136,57 +130,63 @@
       },
       {
         "word": "خىزمەت",
-        "pronunciation": "χizmɛt",
+        "pronunciation": "/χizˈmɛt/",
         "translation": "工作",
         "partOfSpeech": "名词",
-        "example": "ئىشخانىدا خىزمەت قىلىمەن ۋە خەت يازىمەن"
+        "example": "ئىشخانىدا خىزمەت قىلىمەن ۋە خەت يازىمەن",
+        "exampleTranslation": "在办公室我工作并写字。"
       },
       {
         "word": "خەت",
-        "pronunciation": "χɛt",
-        "translation": "信；文字",
+        "pronunciation": "/χɛt/",
+        "translation": "字，信",
         "partOfSpeech": "名词",
         "example": "مەن سائەت توققۇزدا ئىشخانىغا بارىمەن. ئىشخانىدا خەت يازىمەن.",
         "exampleTranslation": "我九点去办公室。在办公室写信。"
       },
       {
         "word": "چۈشلۈك",
-        "pronunciation": "tʃyʃlyk",
-        "translation": "午餐",
+        "pronunciation": "/tʃyʃˈlyk/",
+        "translation": "午饭",
         "partOfSpeech": "名词",
-        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن"
+        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن",
+        "exampleTranslation": "午饭时我在食堂吃饭。"
       },
       {
         "word": "ئاشخانا",
-        "pronunciation": "ɑʃχɑnɑ",
+        "pronunciation": "/ɑʃχɑˈnɑ/",
         "translation": "食堂",
         "partOfSpeech": "名词",
-        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن"
+        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن",
+        "exampleTranslation": "午饭时我在食堂吃饭。"
       },
       {
         "word": "تاماق",
-        "pronunciation": "tɑmɑq",
+        "pronunciation": "/tɑmɑq/",
         "translation": "饭",
         "partOfSpeech": "名词",
-        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن"
+        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن",
+        "exampleTranslation": "中午在食堂吃饭。"
       },
       {
         "word": "يە",
-        "pronunciation": "jæ",
+        "pronunciation": "/jæ/",
         "translation": "吃",
         "partOfSpeech": "动词",
-        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن"
+        "example": "چۈشلۈكتە ئاشخانىدا تاماق يەيمەن",
+        "exampleTranslation": "中午在食堂吃饭。"
       },
       {
         "word": "كەچلىك",
-        "pronunciation": "kætʃlik",
+        "pronunciation": "/kætʃlik/",
         "translation": "晚上的",
-        "partOfSpeech": "名词",
-        "example": "كەچلىك تاماقتىن كېيىن كىتاب ئوقۇيمەن ياكى تېلېۋىزور كۆرىمەن"
+        "partOfSpeech": "形容词",
+        "example": "كەچلىك تاماقتىن كېيىن كىتاب ئوقۇيمەن ياكى تېلېۋىزور كۆرىمەن",
+        "exampleTranslation": "晚饭后我看书或者看电视。"
       },
       {
         "word": "ياكى",
-        "pronunciation": "jɑki",
+        "pronunciation": "/jɑki/",
         "translation": "或者",
         "partOfSpeech": "连词",
         "example": "كەچتە ئۆيدە كىتاب ئوقۇيمەن ياكى تېلېۋىزور كۆرىمەن. ئاندىن سائەت ئوندا ئۇخلايمەن.",
@@ -194,7 +194,7 @@
       },
       {
         "word": "تېلېۋىزور",
-        "pronunciation": "televizor",
+        "pronunciation": "/televizor/",
         "translation": "电视",
         "partOfSpeech": "名词",
         "example": "كەچتە ئۆيدە كىتاب ئوقۇيمەن ياكى تېلېۋىزور كۆرىمەن. ئاندىن سائەت ئوندا ئۇخلايمەن.",
@@ -202,7 +202,7 @@
       },
       {
         "word": "ئۇخلا",
-        "pronunciation": "uχlɑ",
+        "pronunciation": "/uχlɑ/",
         "translation": "睡觉",
         "partOfSpeech": "动词",
         "example": "كەچتە ئۆيدە كىتاب ئوقۇيمەن ياكى تېلېۋىزور كۆرىمەن. ئاندىن سائەت ئوندا ئۇخلايمەن.",
@@ -210,15 +210,15 @@
       },
       {
         "word": "ئۇخلىما",
-        "pronunciation": "uχlimɑ",
-        "translation": "别睡觉",
+        "pronunciation": "/uχlimɑ/",
+        "translation": "不睡觉",
         "partOfSpeech": "动词",
         "example": "مەن ھەر كۈنى ئەتىگەن ئۇخلىمايمەن، ئەتىگەن سائەت يەتتىدە ئويغىنىمەن.",
         "exampleTranslation": "我每天早上不睡懒觉，早上七点醒来。"
       },
       {
         "word": "يەتتە",
-        "pronunciation": "jættæ",
+        "pronunciation": "/jættæ/",
         "translation": "七",
         "partOfSpeech": "数词",
         "example": "مەن ھەر كۈنى ئەتىگەن ئۇخلىمايمەن، ئەتىگەن سائەت يەتتىدە ئويغىنىمەن.",
@@ -226,15 +226,15 @@
       },
       {
         "word": "سۈت",
-        "pronunciation": "syt",
-        "translation": "奶",
+        "pronunciation": "/syt/",
+        "translation": "牛奶",
         "partOfSpeech": "名词",
         "example": "ئاندىن ناشتا قىلىمەن. ناشتادا نان بىلەن سۈت ئىچىمەن.",
         "exampleTranslation": "然后吃早餐。早餐时吃馕喝牛奶。"
       },
       {
         "word": "قاچان",
-        "pronunciation": "qɑtʃɑn",
+        "pronunciation": "/qɑtʃɑn/",
         "translation": "什么时候",
         "partOfSpeech": "代词",
         "example": "مەكتەپكە قاچان بارىسەن؟",

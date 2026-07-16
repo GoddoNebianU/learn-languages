@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "قارپۇز",
-        "pronunciation": "qɑrˈpuz",
+        "pronunciation": "/qɑrˈpuz/",
         "translation": "西瓜",
         "partOfSpeech": "名词",
         "example": "بازاردا نۇرغۇن مېۋىلەر بار ئىدى. بىر چوڭ قارپۇز كۆردۈم.",
@@ -80,59 +80,63 @@
       },
       {
         "word": "ئېغىر",
-        "pronunciation": "eˈʁir",
-        "translation": "重",
+        "pronunciation": "/eˈʁir/",
+        "translation": "重的",
         "partOfSpeech": "形容词",
         "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
         "exampleTranslation": "它非常大而且重。但是价格便宜。"
       },
       {
         "word": "يەنە",
-        "pronunciation": "jæˈnæ",
-        "translation": "又",
+        "pronunciation": "/jæˈnæ/",
+        "translation": "又，再",
         "partOfSpeech": "副词",
-        "example": "يەنە بىر كىچىك ئالما كۆردۈم"
+        "example": "يەنە بىر كىچىك ئالما كۆردۈم",
+        "exampleTranslation": "我又看见一个小苹果。"
       },
       {
         "word": "تاتلىق",
-        "pronunciation": "tɑtˈliq",
-        "translation": "甜",
+        "pronunciation": "/tɑtˈliq/",
+        "translation": "甜的",
         "partOfSpeech": "形容词",
         "example": "ھەئە، بىر كىچىك قىزىل ئالما كۆردۈم. ئۇ تاتلىق ئىدى.",
         "exampleTranslation": "是的，我看到一个小红苹果。它很甜。"
       },
       {
         "word": "ئۇزۇن",
-        "pronunciation": "uˈzun",
-        "translation": "长",
+        "pronunciation": "/uˈzun/",
+        "translation": "长的",
         "partOfSpeech": "形容词",
-        "example": "بىر ئۇزۇن تال بار ئىدى"
+        "example": "بىر ئۇزۇن تال بار ئىدى",
+        "exampleTranslation": "有一根长的枝条。"
       },
       {
         "word": "تال",
-        "pronunciation": "tɑl",
-        "translation": "柳树",
+        "pronunciation": "/tɑl/",
+        "translation": "枝条",
         "partOfSpeech": "名词",
-        "example": "بىر ئۇزۇن تال بار ئىدى"
+        "example": "بىر ئۇزۇن تال بار ئىدى",
+        "exampleTranslation": "有一根长的枝条。"
       },
       {
         "word": "يېنىك",
-        "pronunciation": "jeˈnik",
-        "translation": "轻",
+        "pronunciation": "/jeˈnik/",
+        "translation": "轻的",
         "partOfSpeech": "形容词",
         "example": "ياق، ئۇ ئېغىر ئەمەس، يېنىك ئىدى.",
         "exampleTranslation": "不，它不重，很轻。"
       },
       {
         "word": "قىسقا",
-        "pronunciation": "qɯsˈqɑ",
-        "translation": "短",
+        "pronunciation": "/qɯsˈqɑ/",
+        "translation": "短的",
         "partOfSpeech": "形容词",
-        "example": "يەنە بىر قىسقا تال بار ئىدى"
+        "example": "يەنە بىر قىسقا تال بار ئىدى",
+        "exampleTranslation": "又有一根短的枝条。"
       },
       {
         "word": "باھا",
-        "pronunciation": "bɑˈhɑ",
+        "pronunciation": "/bɑˈhɑ/",
         "translation": "价格",
         "partOfSpeech": "名词",
         "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
@@ -140,15 +144,15 @@
       },
       {
         "word": "ئەرزان",
-        "pronunciation": "ærˈzɑn",
-        "translation": "便宜",
+        "pronunciation": "/ærˈzɑn/",
+        "translation": "便宜的",
         "partOfSpeech": "形容词",
         "example": "ئۇ ناھايىتى چوڭ ۋە ئېغىر ئىدى. لېكىن باھاسى ئەرزان ئىدى.",
         "exampleTranslation": "它非常大而且重。但是价格便宜。"
       },
       {
         "word": "يې",
-        "pronunciation": "je",
+        "pronunciation": "/je/",
         "translation": "吃",
         "partOfSpeech": "动词",
         "example": "مەن چوڭ قارپۇزنى سېتىۋالدىم. ئۆيگە قايتىپ يېدۇق.",
@@ -156,14 +160,15 @@
       },
       {
         "word": "تەم",
-        "pronunciation": "tæm",
+        "pronunciation": "/tæm/",
         "translation": "味道",
         "partOfSpeech": "形容词",
-        "example": "ئۇ ناھايىتى تەملىك ئىدى"
+        "example": "ئۇ ناھايىتى تەملىك ئىدى",
+        "exampleTranslation": "它非常美味。"
       },
       {
         "word": "مېۋە",
-        "pronunciation": "mevæ",
+        "pronunciation": "/mevæ/",
         "translation": "水果",
         "partOfSpeech": "名词",
         "example": "بازاردا نۇرغۇن مېۋىلەر بار ئىدى. بىر چوڭ قارپۇز كۆردۈم.",
@@ -171,7 +176,7 @@
       },
       {
         "word": "قايسى",
-        "pronunciation": "qɑjsi",
+        "pronunciation": "/qɑjsi/",
         "translation": "哪个",
         "partOfSpeech": "代词",
         "example": "سەن قايسى مېۋىنى سېتىۋالدىڭ؟",

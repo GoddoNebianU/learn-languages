@@ -60,93 +60,128 @@
     "items": [
       {
         "word": "ئۆگەنمەك",
-        "pronunciation": "øɡænmæk",
+        "pronunciation": "/øɡænˈmæk/",
         "translation": "学习",
         "partOfSpeech": "动词",
-        "example": "ئەگەر سىز ئۇيغۇرچە ياخشى ئۆگەنمەكچى بولسىڭىز، چوقۇم ھەر كۈنى مەشىق قىلىشىڭىز كېرەك"
+        "example": "ئەگەر سىز ئۇيغۇرچە ياخشى ئۆگەنمەكچى بولسىڭىز، چوقۇم ھەر كۈنى مەشىق قىلىشىڭىز كېرەك",
+        "exampleTranslation": "如果你想学好维吾尔语，你必须每天练习。"
       },
       {
         "word": "مەسىلەن",
-        "pronunciation": "mɛsɪlæn",
+        "pronunciation": "/mæsiˈlæn/",
         "translation": "例如",
         "partOfSpeech": "副词",
-        "example": "مەسىلەن، ئەگەر ۋاقتىڭىز بولسا، ئۇيغۇرچە كىتابلارنى ئوقۇڭ"
+        "example": "مەسىلەن، ئەگەر ۋاقتىڭىز بولسا، ئۇيغۇرچە كىتابلارنى ئوقۇڭ",
+        "exampleTranslation": "例如，如果你有时间，读维吾尔语书。"
       },
       {
         "word": "ناخشا",
-        "pronunciation": "nɑχʃɑ",
+        "pronunciation": "/nɑχˈʃɑ/",
         "translation": "歌曲",
         "partOfSpeech": "名词",
-        "example": "ئەگەر سىز ئۇيغۇرچە ناخشىلارنى ئاڭلىسىڭىز، تىل ئۆگىنىش تېخىمۇ ئاسان بولىدۇ"
+        "example": "ئەگەر سىز ئۇيغۇرچە ناخشىلارنى ئاڭلىسىڭىز، تىل ئۆگىنىش تېخىمۇ ئاسان بولىدۇ",
+        "exampleTranslation": "如果你听维吾尔语歌曲，语言学习会更容易。"
+      },
+      {
+        "word": "ئاڭلىماق",
+        "pronunciation": "/ɑŋliˈmɑq/",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر سىز ئۇيغۇرچە ناخشىلارنى ئاڭلىسىڭىز، تىل ئۆگىنىش تېخىمۇ ئاسان بولىدۇ",
+        "exampleTranslation": "如果你听维吾尔语歌曲，语言学习会更容易。"
+      },
+      {
+        "word": "تېخىمۇ",
+        "pronunciation": "/teχiˈmu/",
+        "translation": "更加",
+        "partOfSpeech": "副词",
+        "example": "ئەگەر سىز ئۇيغۇرچە ناخشىلارنى ئاڭلىسىڭىز، تىل ئۆگىنىش تېخىمۇ ئاسان بولىدۇ",
+        "exampleTranslation": "如果你听维吾尔语歌曲，语言学习会更容易。"
+      },
+      {
+        "word": "بىلمەك",
+        "pronunciation": "/bilˈmæk/",
+        "translation": "懂，会",
+        "partOfSpeech": "动词",
+        "example": "ئەگەر مەن ئۇيغۇرچە ياخشى بىلسەم، كەلگۈسىدە ئۇيغۇر رايونلىرىغا ساياھەت قىلىمەن",
+        "exampleTranslation": "如果我维吾尔语好，将来我会去维吾尔地区旅游。"
       },
       {
         "word": "رايون",
-        "pronunciation": "rɑjon",
+        "pronunciation": "/rɑˈjon/",
         "translation": "地区",
         "partOfSpeech": "名词",
-        "example": "ئەگەر مەن ئۇيغۇرچە ياخشى بىلسەم، كەلگۈسىدە ئۇيغۇر رايونلىرىغا ساياھەت قىلىمەن"
+        "example": "ئەگەر مەن ئۇيغۇرچە ياخشى بىلسەم، كەلگۈسىدە ئۇيغۇر رايونلىرىغا ساياھەت قىلىمەن",
+        "exampleTranslation": "如果我维吾尔语好，将来我会去维吾尔地区旅游。"
       },
       {
         "word": "ساياھەت",
-        "pronunciation": "sɑjɑhæt",
+        "pronunciation": "/sɑjɑˈhæt/",
         "translation": "旅游",
         "partOfSpeech": "名词",
-        "example": "ئەگەر مەن ئۇيغۇرچە ياخشى بىلسەم، كەلگۈسىدە ئۇيغۇر رايونلىرىغا ساياھەت قىلىمەن"
+        "example": "ئەگەر مەن ئۇيغۇرچە ياخشى بىلسەم، كەلگۈسىدە ئۇيغۇر رايونلىرىغا ساياھەت قىلىمەن",
+        "exampleTranslation": "如果我维吾尔语好，将来我会去维吾尔地区旅游。"
       },
       {
         "word": "يەرلىك",
-        "pronunciation": "jærlik",
+        "pronunciation": "/jærˈlik/",
         "translation": "当地的",
         "partOfSpeech": "形容词",
-        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن"
+        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن",
+        "exampleTranslation": "如果我去那里，我会吃当地美食并了解文化。"
       },
       {
         "word": "تائام",
-        "pronunciation": "tɑʔɑm",
-        "translation": "食物",
+        "pronunciation": "/tɑˈʔɑm/",
+        "translation": "食物，饭菜",
         "partOfSpeech": "名词",
-        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن"
+        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن",
+        "exampleTranslation": "如果我去那里，我会吃当地美食并了解文化。"
       },
       {
         "word": "مەدەنىيەت",
-        "pronunciation": "mɛdænijæt",
+        "pronunciation": "/mædæniˈjæt/",
         "translation": "文化",
         "partOfSpeech": "名词",
-        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن"
+        "example": "ئەگەر ئۇ يەرگە بارسام، يەرلىك تائاملارنى يەيمەن ۋە مەدەنىيەتنى چۈشىنىمەن",
+        "exampleTranslation": "如果我去那里，我会吃当地美食并了解文化。"
       },
       {
         "word": "بىر-بىرى",
-        "pronunciation": "bir-biri",
+        "pronunciation": "/bir biˈri/",
         "translation": "互相",
         "partOfSpeech": "代词",
-        "example": "ئەگەر سىز مەن بىلەن بىللە ئۆگەنسىڭىز، بىز بىر-بىرىمىزگە ياردەم قىلالايمىز"
+        "example": "ئەگەر سىز مەن بىلەن بىللە ئۆگەنسىڭىز، بىز بىر-بىرىمىزگە ياردەم قىلالايمىز",
+        "exampleTranslation": "如果你和我一起学习，我们可以互相帮助。"
       },
       {
         "word": "داۋاملىق",
-        "pronunciation": "dɑwɑmlɯq",
-        "translation": "持续地",
-        "partOfSpeech": "副词",
-        "example": "ئەگەر بىز داۋاملىق تىرىشساق، چوقۇم مۇۋەپپەقىيەت قازىنىمىز"
+        "pronunciation": "/dɑwɑmlɯq/",
+        "translation": "持续地，不断地",
+        "partOfSpeech": "形容词",
+        "example": "ئەگەر بىز داۋاملىق تىرىشساق، چوقۇم مۇۋەپپەقىيەت قازىنىمىز",
+        "exampleTranslation": "如果我们持续努力，一定会取得成功。"
       },
       {
         "word": "تىرىش",
-        "pronunciation": "tiriʃ",
+        "pronunciation": "/tiriʃ/",
         "translation": "努力",
         "partOfSpeech": "动词",
-        "example": "ئەگەر بىز داۋاملىق تىرىشساق، چوقۇم مۇۋەپپەقىيەت قازىنىمىز"
+        "example": "ئەگەر بىز داۋاملىق تىرىشساق، چوقۇم مۇۋەپپەقىيەت قازىنىمىز",
+        "exampleTranslation": "如果我们持续努力，一定会取得成功。"
       },
       {
         "word": "پىكنىك",
-        "pronunciation": "piknik",
+        "pronunciation": "/piknik/",
         "translation": "野餐",
         "partOfSpeech": "名词",
         "example": "ئەگەر بارساق، پىكنىك قىلىمىز ۋە توپ ئوينايمىز. ئەگەر سىز كىتاب ئوقۇشنى خالىسىڭىز، مەن بىر قىزىقارلىق كىتاب ئېلىپ كېلەي.",
         "exampleTranslation": "如果我们去，我们就野餐和踢球。如果你想看书，我带一本有趣的书来。"
       },
       {
-        "word": "ئوينا",
-        "pronunciation": "/ojnɑ/",
-        "translation": "玩",
+        "word": "ئوينىماق",
+        "pronunciation": "/ojnimɑq/",
+        "translation": "玩，踢（球）",
         "partOfSpeech": "动词",
         "example": "ئەگەر بارساق، پىكنىك قىلىمىز ۋە توپ ئوينايمىز. ئەگەر سىز كىتاب ئوقۇشنى خالىسىڭىز، مەن بىر قىزىقارلىق كىتاب ئېلىپ كېلەي.",
         "exampleTranslation": "如果我们去，我们就野餐和踢球。如果你想看书，我带一本有趣的书来。"
@@ -154,23 +189,23 @@
       {
         "word": "ئوقۇش",
         "pronunciation": "/oquʃ/",
-        "translation": "学习",
+        "translation": "读，阅读",
         "partOfSpeech": "名词",
         "example": "ئەگەر بارساق، پىكنىك قىلىمىز ۋە توپ ئوينايمىز. ئەگەر سىز كىتاب ئوقۇشنى خالىسىڭىز، مەن بىر قىزىقارلىق كىتاب ئېلىپ كېلەي.",
         "exampleTranslation": "如果我们去，我们就野餐和踢球。如果你想看书，我带一本有趣的书来。"
       },
       {
-        "word": "خالى",
-        "pronunciation": "/χɑli/",
-        "translation": "愿意",
+        "word": "كەلمەك",
+        "pronunciation": "/kælmæk/",
+        "translation": "来",
         "partOfSpeech": "动词",
         "example": "ئەگەر بارساق، پىكنىك قىلىمىز ۋە توپ ئوينايمىز. ئەگەر سىز كىتاب ئوقۇشنى خالىسىڭىز، مەن بىر قىزىقارلىق كىتاب ئېلىپ كېلەي.",
         "exampleTranslation": "如果我们去，我们就野餐和踢球。如果你想看书，我带一本有趣的书来。"
       },
       {
-        "word": "زېرىك",
-        "pronunciation": "/zerik/",
-        "translation": "无聊",
+        "word": "زېرىكمەك",
+        "pronunciation": "/zerikmæk/",
+        "translation": "感到无聊",
         "partOfSpeech": "动词",
         "example": "رەھمەت! ئەگەر مەن ئۆيدە قالسام، زېرىكىپ قالىمەن. شۇڭا ھاۋا ئوچۇق بولۇشىنى ئۈمىد قىلىمەن.",
         "exampleTranslation": "谢谢！如果我待在家里，我会感到无聊。所以我希望天气晴朗。"
@@ -185,7 +220,7 @@
       },
       {
         "word": "كىنوخانا",
-        "pronunciation": "/kinoχɑnɑ/",
+        "pronunciation": "/kinoxɑnɑ/",
         "translation": "电影院",
         "partOfSpeech": "名词",
         "example": "ئەگەر ھاۋا بۇزۇلۇپ قالسا، بىز كىنوخانىغا بارساق بولمامدۇ؟",
@@ -194,7 +229,7 @@
       {
         "word": "پىكىر",
         "pronunciation": "/pikir/",
-        "translation": "意见",
+        "translation": "主意，想法",
         "partOfSpeech": "名词",
         "example": "بۇ ياخشى پىكىر! ئەگەر كىنوخانىغا بارساق، قايسى فىلىمنى كۆرىمىز؟",
         "exampleTranslation": "这是个好主意！如果我们去电影院，我们看哪部电影？"

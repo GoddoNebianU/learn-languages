@@ -72,7 +72,7 @@
     "items": [
       {
         "word": "ئاتا-ئانا",
-        "pronunciation": "/ɑtɑ-ɑnɑ/",
+        "pronunciation": "ɑtɑ-ɑnɑ",
         "translation": "父母",
         "partOfSpeech": "名词",
         "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار. ئاتا-ئانام، مەن ۋە ئۈچ قېرىندىشىم.",
@@ -80,7 +80,7 @@
       },
       {
         "word": "قېرىنداش",
-        "pronunciation": "/qerindɑʃ/",
+        "pronunciation": "qeriŋdɑʃ",
         "translation": "兄弟姐妹",
         "partOfSpeech": "名词",
         "example": "مېنىڭ ئائىلەمدە ئالتە كىشى بار. ئاتا-ئانام، مەن ۋە ئۈچ قېرىندىشىم.",
@@ -88,7 +88,7 @@
       },
       {
         "word": "قانچە",
-        "pronunciation": "/qɑntʃɛ/",
+        "pronunciation": "qɑntʃæ",
         "translation": "多少",
         "partOfSpeech": "代词",
         "example": "مەنمۇ ياخشى. مەريەم، سىزنىڭ ئائىلىڭىزدە قانچە كىشى بار؟",
@@ -96,15 +96,15 @@
       },
       {
         "word": "مەريەم",
-        "pronunciation": "/mɛrjɛm/",
-        "translation": "玛丽亚",
+        "pronunciation": "mærjæm",
+        "translation": "玛丽亚姆",
         "partOfSpeech": "名词",
         "example": "ئەسسالامۇئەلەيكۇم، مەريەم! ياخشىمۇسىز؟",
         "exampleTranslation": "你好，玛丽亚姆！你好吗？"
       },
       {
         "word": "ئىنى",
-        "pronunciation": "/ini/",
+        "pronunciation": "ini",
         "translation": "弟弟",
         "partOfSpeech": "名词",
         "example": "ھەئە، بىر ئاكام، بىر ئاچام ۋە بىر ئىنىم بار.",
@@ -112,7 +112,7 @@
       },
       {
         "word": "ئون",
-        "pronunciation": "/on/",
+        "pronunciation": "on",
         "translation": "十",
         "partOfSpeech": "数词",
         "example": "ئىنىمنىڭ ئىسمى ئەنۋەر. ئۇ ئون ياشتا.",
@@ -120,7 +120,7 @@
       },
       {
         "word": "ئارزۇ",
-        "pronunciation": "/ɑrzu/",
+        "pronunciation": "ɑrzu",
         "translation": "愿望",
         "partOfSpeech": "名词",
         "example": "مەن ئائىلەڭىزنى كۆرۈشنى ئارزۇ قىلىمەن. خوش، مەريەم!",

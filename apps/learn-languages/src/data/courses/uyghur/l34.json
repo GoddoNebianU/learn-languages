@@ -72,75 +72,79 @@
     "items": [
       {
         "word": "كەچۈر",
-        "pronunciation": "kɛtʃyr",
-        "translation": "原谅",
+        "pronunciation": "/kɛtʃyr/",
+        "translation": "原谅，对不起",
         "partOfSpeech": "动词",
         "example": "كەچۈرۈڭ، مەن بۇ يولنى تېپىشقا ياردەم قىلالامسىز؟",
         "exampleTranslation": "对不起，您能帮我找到这条路吗？"
       },
       {
         "word": "سۆزلى",
-        "pronunciation": "søzli",
-        "translation": "说",
+        "pronunciation": "/søzlɛ/",
+        "translation": "说，讲",
         "partOfSpeech": "动词",
-        "example": "ئۇ تېز سۆزلىدى، شۇڭا مەن ئۇنىڭغا: «كەچۈرۈڭ، مەن چۈشەنمىدىم"
+        "example": "ئۇ تېز سۆزلىدى، شۇڭا مەن ئۇنىڭغا: «كەچۈرۈڭ، مەن چۈشەنمىدىم",
+        "exampleTranslation": "他说得很快，所以我对他说：“对不起，我没听懂。”"
       },
       {
         "word": "ئاستا",
-        "pronunciation": "ɑstɑ",
-        "translation": "慢",
+        "pronunciation": "/ɑstɑ/",
+        "translation": "慢慢地，缓慢地",
         "partOfSpeech": "形容词",
         "example": "بۇ ئىپادە روشەن ئەمەس. مەن سىزگە ئاستا چۈشەندۈرەي: ئاۋۋال تۈز مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ، ئاخىرىدا سولغا بۇرۇلۇڭ.",
         "exampleTranslation": "这个表达不清楚。我慢慢给您解释：先直走，然后向右转，最后向左转。"
       },
       {
         "word": "ئاسان",
-        "pronunciation": "ɑsɑn",
-        "translation": "容易",
+        "pronunciation": "/ɑsɑn/",
+        "translation": "容易的，简单的",
         "partOfSpeech": "形容词",
         "example": "رەھمەت! بۇ يول قىسقا ۋە ئاسانمۇ؟",
         "exampleTranslation": "谢谢！这条路又短又容易吗？"
       },
       {
         "word": "چېتىش",
-        "pronunciation": "tʃetiʃ",
-        "translation": "连接",
-        "partOfSpeech": "名词",
+        "pronunciation": "/tʃetiʃ/",
+        "translation": "复杂的，难懂的",
+        "partOfSpeech": "形容词",
         "example": "ھەئە، قىسقا ۋە ئاسان، چېتىشلىق ئەمەس. سىز تېز تاپالايسىز.",
         "exampleTranslation": "是的，又短又容易，不复杂。您很快就能找到。"
       },
       {
         "word": "داۋاملاش",
-        "pronunciation": "dɑwɑmlɑʃ",
+        "pronunciation": "/dɑwɑmlɑʃ/",
         "translation": "继续",
         "partOfSpeech": "动词",
-        "example": "مەن ئۇنىڭغا رەھمەت ئېيتىپ، يولۇمنى داۋاملاشتۇردۇم"
+        "example": "مەن ئۇنىڭغا رەھمەت ئېيتىپ، يولۇمنى داۋاملاشتۇردۇم",
+        "exampleTranslation": "我向他道谢后，继续赶路。"
       },
       {
         "word": "سۆھبەت",
-        "pronunciation": "søhbɛt",
-        "translation": "交谈",
+        "pronunciation": "/søhbɛt/",
+        "translation": "交谈，聊天",
         "partOfSpeech": "名词",
-        "example": "بىز بىرلىكتە قىزىق سۆھبەت قىلدۇق"
+        "example": "بىز بىرلىكتە قىزىق سۆھبەت قىلدۇق",
+        "exampleTranslation": "我们一起进行了有趣的交谈。"
       },
       {
         "word": "يورۇق",
-        "pronunciation": "joruq",
-        "translation": "明亮",
+        "pronunciation": "/joruq/",
+        "translation": "明亮的，愉快的",
         "partOfSpeech": "形容词",
-        "example": "بۈگۈنكى كۈن مەن ئۈچۈن ناھايىتى يورۇق ۋە قىزىق بولدى"
+        "example": "بۈگۈنكى كۈن مەن ئۈچۈن ناھايىتى يورۇق ۋە قىزىق بولدى",
+        "exampleTranslation": "今天对我来说是非常愉快和有趣的一天。"
       },
       {
         "word": "تاپ",
-        "pronunciation": "tɑp",
-        "translation": "找",
+        "pronunciation": "/tɑp/",
+        "translation": "找到",
         "partOfSpeech": "动词",
         "example": "كەچۈرۈڭ، مەن بۇ يولنى تېپىشقا ياردەم قىلالامسىز؟",
         "exampleTranslation": "对不起，您能帮我找到这条路吗？"
       },
       {
         "word": "ئادرېس",
-        "pronunciation": "ɑdres",
+        "pronunciation": "/ɑdres/",
         "translation": "地址",
         "partOfSpeech": "名词",
         "example": "مەن دوستۇم بىلەن كۆرۈشىمەن. ئۇ ماڭا بۇ ئادرېسنى بەردى، ئەمما مەن چۈشەنمىدىم.",
@@ -148,16 +152,16 @@
       },
       {
         "word": "چۈشەندۈر",
-        "pronunciation": "tʃyʃɛndyr",
-        "translation": "解释",
+        "pronunciation": "/tʃyʃɛndyr/",
+        "translation": "解释，说明",
         "partOfSpeech": "动词",
         "example": "ماڭا ئادرېسنى كۆرسىتىڭ. مەن سىزگە يولنى چۈشەندۈرۈپ بېرەي.",
         "exampleTranslation": "给我看看地址。我给您解释一下路。"
       },
       {
         "word": "ئىپادە",
-        "pronunciation": "ipɑdɛ",
-        "translation": "表达",
+        "pronunciation": "/ipɑdɛ/",
+        "translation": "表达，说法",
         "partOfSpeech": "名词",
         "example": "بۇ ئىپادە روشەن ئەمەس. مەن سىزگە ئاستا چۈشەندۈرەي: ئاۋۋال تۈز مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ، ئاخىرىدا سولغا بۇرۇلۇڭ.",
         "exampleTranslation": "这个表达不清楚。我慢慢给您解释：先直走，然后向右转，最后向左转。"
@@ -165,7 +169,7 @@
       {
         "word": "روشەن",
         "pronunciation": "/roˈʃɛn/",
-        "translation": "明显的，清楚的",
+        "translation": "清楚",
         "partOfSpeech": "形容词",
         "example": "بۇ ئىپادە روشەن ئەمەس. مەن سىزگە ئاستا چۈشەندۈرەي: ئاۋۋال تۈز مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ، ئاخىرىدا سولغا بۇرۇلۇڭ.",
         "exampleTranslation": "这个表达不清楚。我慢慢给您解释：先直走，然后向右转，最后向左转。"
@@ -173,7 +177,7 @@
       {
         "word": "ئامان",
         "pronunciation": "/ɑˈmɑn/",
-        "translation": "平安的，安全的",
+        "translation": "平安",
         "partOfSpeech": "形容词",
         "example": "خوش، ئامان بولۇڭ!",
         "exampleTranslation": "再见，祝您平安！"

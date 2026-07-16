@@ -67,18 +67,28 @@
         "exampleTranslation": "您的品味非常好！这些衣服很适合您。"
       },
       {
-        "word": "كىي",
-        "pronunciation": "/kij/",
+        "word": "كىي-",
+        "pronunciation": "/kij-/",
         "translation": "穿",
         "partOfSpeech": "动词",
-        "example": "مەن ئۇنى كىيىپ، دوستۇمغا كۆرسەتتىم"
+        "example": "مەن ئۇنى كىيىپ، دوستۇمغا كۆرسەتتىم",
+        "exampleTranslation": "我穿上它，给朋友看了。"
       },
       {
-        "word": "كىرىش",
-        "pronunciation": "/kiriʃ/",
-        "translation": "进入",
+        "word": "كۆرسەت-",
+        "pronunciation": "/kørsæt-/",
+        "translation": "展示",
         "partOfSpeech": "动词",
-        "example": "دوستۇم: «بۇ كىيىم ناھايىتى ياخشى كىرىشكەن، لېكىن بۇ ئۇزۇن ئىشتان بىلەن ياخشى ئەمەس» دېدى"
+        "example": "مەن ئۇنى كىيىپ، دوستۇمغا كۆرسەتتىم",
+        "exampleTranslation": "我穿上它，给朋友看了。"
+      },
+      {
+        "word": "كىرىش-",
+        "pronunciation": "/kiriʃ-/",
+        "translation": "搭配",
+        "partOfSpeech": "动词",
+        "example": "دوستۇم: «بۇ كىيىم ناھايىتى ياخشى كىرىشكەن، لېكىن بۇ ئۇزۇن ئىشتان بىلەن ياخشى ئەمەس» دېدى",
+        "exampleTranslation": "朋友说：“这件衣服搭配得很好，但是和这条长裤不搭。”"
       },
       {
         "word": "ئىشتان",
@@ -91,28 +101,31 @@
       {
         "word": "دە",
         "pronunciation": "/dæ/",
-        "translation": "说",
+        "translation": "说（用于引述）",
         "partOfSpeech": "助词",
-        "example": "» دەپ سورىدىم"
-      },
-      {
-        "word": "سورى",
-        "pronunciation": "/sori/",
-        "translation": "问",
-        "partOfSpeech": "动词",
-        "example": "» دەپ سورىدىم"
+        "example": "» دەپ سورىدىم",
+        "exampleTranslation": "我问道。"
       },
       {
         "word": "شۇڭا",
         "pronunciation": "/ʃuŋɑ/",
         "translation": "所以",
         "partOfSpeech": "连词",
-        "example": "شۇڭا مەن قىسقا كۆك ئىشتان كىيدىم"
+        "example": "شۇڭا مەن قىسقا كۆك ئىشتان كىيدىم",
+        "exampleTranslation": "所以我穿了蓝色短裤。"
+      },
+      {
+        "word": "كىي",
+        "pronunciation": "/kij/",
+        "translation": "穿",
+        "partOfSpeech": "动词",
+        "example": "شۇڭا مەن قىسقا كۆك ئىشتان كىيدىم",
+        "exampleTranslation": "所以我穿了蓝色短裤。"
       },
       {
         "word": "كۆرۈن",
-        "pronunciation": "/køryn/",
-        "translation": "出现",
+        "pronunciation": "/køryn-/",
+        "translation": "看起来",
         "partOfSpeech": "动词",
         "example": "بۈگۈن سىز ناھايىتى چىرايلىق كۆرۈنىسىز! بۇ قىزىل كۆڭلەك يېڭىمۇ؟",
         "exampleTranslation": "今天您看起来非常漂亮！这件红衬衫是新的吗？"
@@ -128,7 +141,7 @@
       {
         "word": "ئاياغ",
         "pronunciation": "/ɑjɑʁ/",
-        "translation": "脚",
+        "translation": "鞋子",
         "partOfSpeech": "名词",
         "example": "بۇ چوڭ سومكا بىلەن كىچىك ئاياغ قانداق؟",
         "exampleTranslation": "这个大包和小鞋子怎么样？"
@@ -136,14 +149,14 @@
       {
         "word": "تېخى",
         "pronunciation": "/teχi/",
-        "translation": "还",
+        "translation": "更",
         "partOfSpeech": "副词",
         "example": "چوڭ سومكا بىلەن كىچىك ئاياغ ناچار ئەمەس، لېكىن يېشىل ئاياغ بىلەن تېخىمۇ ياخشى.",
         "exampleTranslation": "大包和小鞋子不差，但是和绿色鞋子更好。"
       },
       {
         "word": "ماس",
-        "pronunciation": "/mɑs/",
+        "pronunciation": "mɑs",
         "translation": "合适",
         "partOfSpeech": "形容词",
         "example": "سىزنىڭ تەمىڭىز ناھايىتى ياخشى! بۇ كىيىملەر سىزگە بەك ماس كېلىدۇ.",
@@ -152,7 +165,7 @@
       {
         "word": "كەل",
         "pronunciation": "kæl",
-        "translation": "来",
+        "translation": "适合",
         "partOfSpeech": "动词",
         "example": "سىزنىڭ تەمىڭىز ناھايىتى ياخشى! بۇ كىيىملەر سىزگە بەك ماس كېلىدۇ.",
         "exampleTranslation": "您的品味非常好！这些衣服很适合您。"

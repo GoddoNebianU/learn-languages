@@ -63,21 +63,24 @@
         "pronunciation": "/izdæ/",
         "translation": "寻找",
         "partOfSpeech": "动词",
-        "example": "بىز چايخانا ئىزدەۋاتاتتۇق"
+        "example": "بىز چايخانا ئىزدەۋاتاتتۇق",
+        "exampleTranslation": "我们正在找茶馆。"
       },
       {
         "word": "بوۋاي",
         "pronunciation": "/bowɑj/",
-        "translation": "爷爷",
+        "translation": "老爷爷",
         "partOfSpeech": "名词",
-        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى"
+        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى",
+        "exampleTranslation": "一位老爷爷给我们指了茶馆的位置。"
       },
       {
         "word": "ئورۇن",
         "pronunciation": "/orun/",
         "translation": "位置",
         "partOfSpeech": "名词",
-        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى"
+        "example": "بىر بوۋاي بىزگە چايخانىنىڭ ئورنىنى كۆرسەتتى",
+        "exampleTranslation": "一位老爷爷给我们指了茶馆的位置。"
       },
       {
         "word": "مەسچىت",
@@ -98,7 +101,7 @@
       {
         "word": "گۈزەل",
         "pronunciation": "/ɡyzæl/",
-        "translation": "美丽",
+        "translation": "漂亮的",
         "partOfSpeech": "形容词",
         "example": "چايخانىدا ئىسسىق چاي، نان ۋە سامسا بار. ئۇ يەر ناھايىتى گۈزەل.",
         "exampleTranslation": "茶馆里有热茶、馕和烤包子。那里非常漂亮。"
@@ -108,7 +111,8 @@
         "pronunciation": "/ytʃyn/",
         "translation": "为了",
         "partOfSpeech": "后置词",
-        "example": "بۇ كۈن بىز ئۈچۈن ناھايىتى ياخشى بولدى"
+        "example": "بۇ كۈن بىز ئۈچۈن ناھايىتى ياخشى بولدى",
+        "exampleTranslation": "这一天对我们来说非常好。"
       },
       {
         "word": "يول",
@@ -121,7 +125,7 @@
       {
         "word": "تۈز",
         "pronunciation": "/tyz/",
-        "translation": "直",
+        "translation": "直的",
         "partOfSpeech": "形容词",
         "example": "بۇ يولدا تۈز يۈرۈڭ، ئاندىن سولغا بۇرۇلۇڭ. چايخانىنى كۆرىسىز.",
         "exampleTranslation": "沿着这条路直走，然后左转。您就会看到茶馆。"
@@ -129,7 +133,7 @@
       {
         "word": "بۇرۇل",
         "pronunciation": "/burul/",
-        "translation": "转弯",
+        "translation": "拐弯",
         "partOfSpeech": "动词",
         "example": "بۇ يولدا تۈز يۈرۈڭ، ئاندىن سولغا بۇرۇلۇڭ. چايخانىنى كۆرىسىز.",
         "exampleTranslation": "沿着这条路直走，然后左转。您就会看到茶馆。"

@@ -59,16 +59,9 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يۇ",
-        "pronunciation": "/ju/",
-        "translation": "洗",
-        "partOfSpeech": "动词",
-        "example": "ئاندىن يۈز-كۆزۈمنى يۇيۇپ، ناشتا قىلىمەن"
-      },
-      {
         "word": "ئادەت",
         "pronunciation": "/ɑdɛt/",
-        "translation": "习惯",
+        "translation": "习惯；通常",
         "partOfSpeech": "名词",
         "example": "ئادەتتە نان ۋە چاي ئىچىمەن. بەزىدە تۇخۇم يەيمەن.",
         "exampleTranslation": "通常我吃馕喝茶。有时候吃鸡蛋。"
@@ -78,7 +71,8 @@
         "pronunciation": "/bɑldur/",
         "translation": "早",
         "partOfSpeech": "副词",
-        "example": "مەن ئادەتتە ناھايىتى بالدۇر ئىشخانىغا بارىمەن"
+        "example": "مەن ئادەتتە ناھايىتى بالدۇر ئىشخانىغا بارىمەن",
+        "exampleTranslation": "我通常很早去办公室。"
       },
       {
         "word": "ھەرگىز",
@@ -101,28 +95,32 @@
         "pronunciation": "/hæmiʃæ/",
         "translation": "总是",
         "partOfSpeech": "副词",
-        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن"
+        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن",
+        "exampleTranslation": "我总是在睡觉前刷牙。"
       },
       {
         "word": "ئىلگىرى",
         "pronunciation": "/ilɡiri/",
-        "translation": "以前",
+        "translation": "之前",
         "partOfSpeech": "副词",
-        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن"
+        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن",
+        "exampleTranslation": "我总是在睡觉前刷牙。"
       },
       {
         "word": "چىش",
         "pronunciation": "/tʃiʃ/",
         "translation": "牙齿",
         "partOfSpeech": "名词",
-        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن"
+        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن",
+        "exampleTranslation": "我总是在睡觉前刷牙。"
       },
       {
         "word": "چوتكىلا",
         "pronunciation": "/tʃotkilɑ/",
         "translation": "刷",
         "partOfSpeech": "动词",
-        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن"
+        "example": "ھەمىشە ئۇخلاشتىن ئىلگىرى چىشىمنى چوتكىلايمەن",
+        "exampleTranslation": "我总是在睡觉前刷牙。"
       },
       {
         "word": "ئىچمەك",
@@ -134,8 +132,8 @@
       },
       {
         "word": "تۇخۇم",
-        "pronunciation": "/tuxum/",
-        "translation": "蛋",
+        "pronunciation": "/tuχum/",
+        "translation": "鸡蛋",
         "partOfSpeech": "名词",
         "example": "ئادەتتە نان ۋە چاي ئىچىمەن. بەزىدە تۇخۇم يەيمەن.",
         "exampleTranslation": "通常我吃馕喝茶。有时候吃鸡蛋。"
@@ -143,15 +141,15 @@
       {
         "word": "بارماق",
         "pronunciation": "/bɑrmɑq/",
-        "translation": "手指",
+        "translation": "去",
         "partOfSpeech": "动词",
         "example": "سەن ھەر كۈنى ئىشخانىغا بارامسەن؟",
         "exampleTranslation": "你每天去办公室吗？"
       },
       {
         "word": "يەكشەنبە",
-        "pronunciation": "/jɛkʃɛnbɛ/",
-        "translation": "星期日",
+        "pronunciation": "/jækʃænbæ/",
+        "translation": "星期天",
         "partOfSpeech": "名词",
         "example": "ھەئە، ھەر كۈنى بارىمەن. لېكىن يەكشەنبە كۈنى بارمايمەن.",
         "exampleTranslation": "是的，每天都去。但是星期天不去。"

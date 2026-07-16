@@ -72,22 +72,23 @@
     "items": [
       {
         "word": "ئايشەم",
-        "pronunciation": "ɑjʃɛm",
-        "translation": "阿依谢姆（女性名字）",
+        "pronunciation": "/ɑjʃæm/",
+        "translation": "阿依谢姆（女性人名）",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن ئايشەمنىڭ ئۆيىگە باردىم"
+        "example": "بۈگۈن ئايشەمنىڭ ئۆيىگە باردىم",
+        "exampleTranslation": "今天我去阿依谢姆家了。"
       },
       {
         "word": "ئۆتەك",
-        "pronunciation": "øtɛk",
-        "translation": "靴子",
+        "pronunciation": "/øtæk/",
+        "translation": "客厅",
         "partOfSpeech": "名词",
         "example": "ھەئە، بۇ مېنىڭ ئۆيۈم. كىرىڭ، ئۆتەكتە ئولتۇرۇڭ.",
         "exampleTranslation": "是的，这是我家。请进，在房间里坐。"
       },
       {
         "word": "كارۋات",
-        "pronunciation": "kɑrwɑt",
+        "pronunciation": "/kɑrwɑt/",
         "translation": "床",
         "partOfSpeech": "名词",
         "example": "رەھمەت. ئۆتەك ناھايىتى چىرايلىق. كارۋات قەيەردە؟",
@@ -95,7 +96,7 @@
       },
       {
         "word": "ئۈستەل",
-        "pronunciation": "ystɛl",
+        "pronunciation": "/ystæl/",
         "translation": "桌子",
         "partOfSpeech": "名词",
         "example": "ئۈستەل قەيەردە؟",
@@ -103,14 +104,15 @@
       },
       {
         "word": "ياستۇق",
-        "pronunciation": "jɑstuq",
+        "pronunciation": "/jɑstuq/",
         "translation": "枕头",
         "partOfSpeech": "名词",
-        "example": "كارۋات ئۈستىدە ئىككى ياستۇق بار"
+        "example": "كارۋات ئۈستىدە ئىككى ياستۇق بار",
+        "exampleTranslation": "床上有两个枕头。"
       },
       {
         "word": "پاپكا",
-        "pronunciation": "pɑpkɑ",
+        "pronunciation": "/pɑpkɑ/",
         "translation": "文件夹",
         "partOfSpeech": "名词",
         "example": "پاپكا قەيەردە؟",
@@ -118,22 +120,31 @@
       },
       {
         "word": "ئارقا",
-        "pronunciation": "ɑrqɑ",
+        "pronunciation": "/ɑrqɑ/",
         "translation": "后面",
         "partOfSpeech": "名词",
         "example": "ئىشىك ئارقىسىدا نېمە بار؟",
         "exampleTranslation": "门后面有什么？"
       },
       {
+        "word": "ئولتۇر",
+        "pronunciation": "/oltur/",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، بۇ مېنىڭ ئۆيۈم. كىرىڭ، ئۆتەكتە ئولتۇرۇڭ.",
+        "exampleTranslation": "是的，这是我家。请进，在房间里坐。"
+      },
+      {
         "word": "بەر",
-        "pronunciation": "bɛr",
+        "pronunciation": "/bær/",
         "translation": "给",
         "partOfSpeech": "动词",
-        "example": "ئايشەم ماڭا چاي بەردى"
+        "example": "ئايشەم ماڭا چاي بەردى",
+        "exampleTranslation": "阿依谢姆给我倒了茶。"
       },
       {
         "word": "ئوتتۇرا",
-        "pronunciation": "otturɑ",
+        "pronunciation": "/otturɑ/",
         "translation": "中间",
         "partOfSpeech": "名词",
         "example": "كارۋات ئۆتەكنىڭ ئوتتۇرىسىدا.",

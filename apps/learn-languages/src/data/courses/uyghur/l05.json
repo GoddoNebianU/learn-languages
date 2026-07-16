@@ -74,22 +74,25 @@
         "word": "كۈندۈز",
         "pronunciation": "/kyndyz/",
         "translation": "白天",
-        "partOfSpeech": "名词",
-        "example": "بۈگۈن كۈندۈز"
+        "partOfSpeech": "副词",
+        "example": "بۈگۈن كۈندۈز",
+        "exampleTranslation": "今天白天"
       },
       {
         "word": "ئۆستەل",
         "pronunciation": "/østɛl/",
         "translation": "桌子",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ ئۆستەلىم"
+        "example": "بۇ مېنىڭ ئۆستەلىم",
+        "exampleTranslation": "这是我的桌子"
       },
       {
         "word": "ئۈست",
         "pronunciation": "/yst/",
         "translation": "上面",
         "partOfSpeech": "名词",
-        "example": "ئۆستەل ئۈستىدە كىتابلار ۋە قەلەملەر بار"
+        "example": "ئۆستەل ئۈستىدە كىتابلار ۋە قەلەملەر بار",
+        "exampleTranslation": "桌子上有书和笔"
       },
       {
         "word": "كىتاب",
@@ -109,39 +112,43 @@
       },
       {
         "word": "ئۇيغۇرچە",
-        "pronunciation": "/ujɣurtʃæ/",
-        "translation": "维吾尔语",
-        "partOfSpeech": "名词",
+        "pronunciation": "/ujɣurtʃɛ/",
+        "translation": "维吾尔语的",
+        "partOfSpeech": "形容词",
         "example": "بۇ كىتابلار ئۇيغۇرچە مۇ؟",
         "exampleTranslation": "这些书是维吾尔语的吗？"
       },
       {
         "word": "قىزىل",
         "pronunciation": "/qɯzɯl/",
-        "translation": "红色",
+        "translation": "红色的",
         "partOfSpeech": "形容词",
-        "example": "ئۇ قەلەملەر قىزىل ۋە كۆك"
+        "example": "ئۇ قەلەملەر قىزىل ۋە كۆك",
+        "exampleTranslation": "那些笔是红色和蓝色的"
       },
       {
         "word": "كۆك",
         "pronunciation": "/køk/",
-        "translation": "蓝色",
+        "translation": "蓝色的",
         "partOfSpeech": "形容词",
-        "example": "ئۇ قەلەملەر قىزىل ۋە كۆك"
+        "example": "ئۇ قەلەملەر قىزىل ۋە كۆك",
+        "exampleTranslation": "那些笔是红色和蓝色的"
       },
       {
         "word": "دېرىزە",
-        "pronunciation": "/derizæ/",
+        "pronunciation": "/derizɛ/",
         "translation": "窗户",
         "partOfSpeech": "名词",
-        "example": "دېرىزە يېنىدا گۈللەر بار"
+        "example": "دېرىزە يېنىدا گۈللەر بار",
+        "exampleTranslation": "窗户旁边有花"
       },
       {
         "word": "يان",
         "pronunciation": "/jɑn/",
         "translation": "旁边",
         "partOfSpeech": "名词",
-        "example": "دېرىزە يېنىدا گۈللەر بار"
+        "example": "دېرىزە يېنىدا گۈللەر بار",
+        "exampleTranslation": "窗户旁边有花"
       },
       {
         "word": "گۈل",
@@ -154,42 +161,47 @@
       {
         "word": "چىرايلىق",
         "pronunciation": "/tʃirɑjliq/",
-        "translation": "漂亮",
+        "translation": "漂亮的",
         "partOfSpeech": "形容词",
-        "example": "ئۇ گۈللەر ناھايىتى چىرايلىق"
+        "example": "ئۇ گۈللەر ناھايىتى چىرايلىق",
+        "exampleTranslation": "那些花非常漂亮"
       },
       {
         "word": "ئىشىك",
         "pronunciation": "/iʃik/",
         "translation": "门",
         "partOfSpeech": "名词",
-        "example": "ئىشىك ئوچۇق"
+        "example": "ئىشىك ئوچۇق",
+        "exampleTranslation": "门开着。"
       },
       {
         "word": "ئوچۇق",
         "pronunciation": "/otʃuq/",
         "translation": "开着的",
         "partOfSpeech": "形容词",
-        "example": "ئىشىك ئوچۇق"
+        "example": "ئىشىك ئوچۇق",
+        "exampleTranslation": "门开着。"
       },
       {
         "word": "سىرت",
         "pronunciation": "/sirt/",
         "translation": "外面",
         "partOfSpeech": "名词",
-        "example": "سىرتتە بىر پارتى ۋە ئىككى رەسىم بار"
+        "example": "سىرتتە بىر پارتى ۋە ئىككى رەسىم بار",
+        "exampleTranslation": "外面有一张课桌和两幅画。"
       },
       {
-        "word": "پارت",
-        "pronunciation": "/part/",
-        "translation": "爆炸",
+        "word": "پارتى",
+        "pronunciation": "/parti/",
+        "translation": "课桌",
         "partOfSpeech": "名词",
-        "example": "سىرتتە بىر پارتى ۋە ئىككى رەسىم بار"
+        "example": "سىرتتە بىر پارتى ۋە ئىككى رەسىم بار",
+        "exampleTranslation": "外面有一张课桌和两幅画。"
       },
       {
         "word": "رەسىم",
         "pronunciation": "/rɛsim/",
-        "translation": "图片",
+        "translation": "画",
         "partOfSpeech": "名词",
         "example": "ئۇلار رەسىملەر.",
         "exampleTranslation": "那些是画。"
@@ -199,26 +211,29 @@
         "pronunciation": "/qɛʁɛz/",
         "translation": "纸",
         "partOfSpeech": "名词",
-        "example": "مەن قەغەزگە بىر نەرسە يازىمەن"
+        "example": "مەن قەغەزگە بىر نەرسە يازىمەن",
+        "exampleTranslation": "我在纸上写点东西。"
       },
       {
         "word": "نەرسە",
         "pronunciation": "/nɛrsɛ/",
         "translation": "东西",
         "partOfSpeech": "名词",
-        "example": "مەن قەغەزگە بىر نەرسە يازىمەن"
+        "example": "مەن قەغەزگە بىر نەرسە يازىمەن",
+        "exampleTranslation": "我在纸上写点东西。"
       },
       {
         "word": "ياز",
-        "pronunciation": "/jaz/",
-        "translation": "夏天",
+        "pronunciation": "/jɑz/",
+        "translation": "写",
         "partOfSpeech": "动词",
-        "example": "مەن قەغەزگە بىر نەرسە يازىمەن"
+        "example": "مەن قەغەزگە بىر نەرسە يازىمەن",
+        "exampleTranslation": "我在纸上写点东西。"
       },
       {
         "word": "مۇ",
         "pronunciation": "/mu/",
-        "translation": "也",
+        "translation": "吗",
         "partOfSpeech": "助词",
         "example": "بۇ كىتابلار ئۇيغۇرچە مۇ؟",
         "exampleTranslation": "这些书是维吾尔语的吗？"

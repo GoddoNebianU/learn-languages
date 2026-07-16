@@ -59,22 +59,32 @@
   "vocabulary": {
     "items": [
       {
+        "word": "تۇرماق",
+        "pronunciation": "/turˈmɑq/",
+        "translation": "起床",
+        "partOfSpeech": "动词",
+        "example": "ۋەئەلەيكۇمئەسسالام، ئايگۈل! مەن ھەر كۈنى ئەتىگەن سائەت يەتتىدە تۇرىمەن.",
+        "exampleTranslation": "你好，阿依古丽！我每天早上七点起床。"
+      },
+      {
         "word": "يېمەك",
-        "pronunciation": "/jemæk/",
+        "pronunciation": "/jeˈmæk/",
         "translation": "吃",
         "partOfSpeech": "动词",
-        "example": "چۈشتە ئائىلەم بىلەن بىرلىكتە تاماق يەيمەن"
+        "example": "چۈشتە ئائىلەم بىلەن بىرلىكتە تاماق يەيمەن",
+        "exampleTranslation": "中午我和家人一起吃饭。"
       },
       {
         "word": "ئۇخلىماق",
-        "pronunciation": "/uχlimɑq/",
+        "pronunciation": "/uχliˈmɑq/",
         "translation": "睡觉",
         "partOfSpeech": "动词",
-        "example": "كەچ سائەت ئوندا ئۇخلايمەن"
+        "example": "كەچ سائەت ئوندا ئۇخلايمەن",
+        "exampleTranslation": "晚上十点我睡觉。"
       },
       {
         "word": "چارشەنبە",
-        "pronunciation": "/tʃɑrʃænbæ/",
+        "pronunciation": "/tʃɑrʃænˈbæ/",
         "translation": "星期三",
         "partOfSpeech": "名词",
         "example": "بۈگۈن چارشەنبە. سەن چارشەنبە كۈنى نېمە قىلىسەن؟",
@@ -82,15 +92,15 @@
       },
       {
         "word": "ئەتە",
-        "pronunciation": "/ætæ/",
+        "pronunciation": "/æˈtæ/",
         "translation": "明天",
-        "partOfSpeech": "名词",
+        "partOfSpeech": "副词",
         "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
         "exampleTranslation": "星期三我去上英语课。明天星期四，你什么时候去巴扎？"
       },
       {
         "word": "پەيشەنبە",
-        "pronunciation": "/pæjʃænbæ/",
+        "pronunciation": "/pæjʃænˈbæ/",
         "translation": "星期四",
         "partOfSpeech": "名词",
         "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
@@ -98,77 +108,87 @@
       },
       {
         "word": "كۆرۈشمەك",
-        "pronunciation": "/køryʃmæk/",
+        "pronunciation": "/køryʃˈmæk/",
         "translation": "见面",
         "partOfSpeech": "动词",
-        "example": "بۈگۈن چارشەنبە، مەن ئەتە پەيشەنبە كۈنى دوستۇم بىلەن كۆرۈشىمەن"
+        "example": "بۈگۈن چارشەنبە، مەن ئەتە پەيشەنبە كۈنى دوستۇم بىلەن كۆرۈشىمەن",
+        "exampleTranslation": "今天是星期三，我明天星期四和朋友见面。"
       },
       {
         "word": "تۈنۈگۈن",
-        "pronunciation": "/tynygyn/",
+        "pronunciation": "/tynyˈgyn/",
         "translation": "昨天",
-        "partOfSpeech": "名词",
-        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم"
+        "partOfSpeech": "副词",
+        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم",
+        "exampleTranslation": "昨天是星期二，我在家休息了。"
       },
       {
         "word": "سەيشەنبە",
-        "pronunciation": "/sæjʃænbæ/",
+        "pronunciation": "/sæjʃænˈbæ/",
         "translation": "星期二",
         "partOfSpeech": "名词",
-        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم"
+        "example": "تۈنۈگۈن سەيشەنبە ئىدى، مەن ئۆيدە دەم ئالدىم",
+        "exampleTranslation": "昨天是星期二，我在家休息了。"
       },
       {
         "word": "ھەپتە",
-        "pronunciation": "/hæptæ/",
+        "pronunciation": "/hæpˈtæ/",
         "translation": "星期",
         "partOfSpeech": "名词",
-        "example": "ھەر ھەپتە پەيشەنبە كۈنى بازارغا بارىمەن"
+        "example": "ھەر ھەپتە پەيشەنبە كۈنى بازارغا بارىمەن",
+        "exampleTranslation": "每个星期四我去市场。"
       },
       {
         "word": "رامىزان",
-        "pronunciation": "/rɑmizɑn/",
+        "pronunciation": "/rɑmiˈzɑn/",
         "translation": "斋月",
         "partOfSpeech": "名词",
-        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز",
+        "exampleTranslation": "这个月斋月到了，我们封斋。"
       },
       {
         "word": "روزا",
-        "pronunciation": "/rozɑ/",
+        "pronunciation": "/roˈzɑ/",
         "translation": "斋戒",
         "partOfSpeech": "名词",
-        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز",
+        "exampleTranslation": "这个月斋月到了，我们封斋。"
       },
       {
         "word": "تۇت",
         "pronunciation": "/tut/",
-        "translation": "抓",
+        "translation": "封斋",
         "partOfSpeech": "动词",
-        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز"
+        "example": "بۇ ئايدا رامىزان ئېيى كېلىدۇ، بىز روزا تۇتىمىز",
+        "exampleTranslation": "这个月斋月到了，我们封斋。"
       },
       {
         "word": "سەھەر",
-        "pronunciation": "sæhær",
+        "pronunciation": "/sæhær/",
         "translation": "黎明",
         "partOfSpeech": "名词",
-        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز"
+        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز",
+        "exampleTranslation": "我们在黎明起床吃封斋饭。"
       },
       {
         "word": "سەھەرلىك",
-        "pronunciation": "sæhærlik",
-        "translation": "早餐",
+        "pronunciation": "/sæhærlik/",
+        "translation": "封斋饭",
         "partOfSpeech": "名词",
-        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز"
+        "example": "سەھەردە تۇرۇپ سەھەرلىك تاماق يەيمىز",
+        "exampleTranslation": "我们在黎明起床吃封斋饭。"
       },
       {
         "word": "ئىپتار",
-        "pronunciation": "ʔiptɑr",
-        "translation": "开斋饭",
+        "pronunciation": "/iptɑr/",
+        "translation": "开斋",
         "partOfSpeech": "名词",
-        "example": "كەچتە ئىپتار قىلىمىز"
+        "example": "كەچتە ئىپتار قىلىمىز",
+        "exampleTranslation": "晚上我们开斋。"
       },
       {
         "word": "تىل",
-        "pronunciation": "til",
+        "pronunciation": "/til/",
         "translation": "语言",
         "partOfSpeech": "名词",
         "example": "چارشەنبە كۈنى مەن ئىنگلىز تىلى دەرسىگە بارىمەن. ئەتە پەيشەنبە، سەن قاچان بازارغا بارىسەن؟",
@@ -176,7 +196,7 @@
       },
       {
         "word": "ماقۇل",
-        "pronunciation": "mɑqul",
+        "pronunciation": "/mɑqul/",
         "translation": "好的",
         "partOfSpeech": "形容词",
         "example": "ماقۇل، ئەتە چۈشتە كۆرۈشەيلى!",

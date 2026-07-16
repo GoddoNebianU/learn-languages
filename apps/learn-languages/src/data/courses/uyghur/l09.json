@@ -72,14 +72,15 @@
     "items": [
       {
         "word": "نۇرغۇن",
-        "pronunciation": "nurʁun",
-        "translation": "很多",
+        "pronunciation": "/nurʁun/",
+        "translation": "许多",
         "partOfSpeech": "形容词",
-        "example": "بازاردا نۇرغۇن نەرسىلەر بار ئىدى"
+        "example": "بازاردا نۇرغۇن نەرسىلەر بار ئىدى",
+        "exampleTranslation": "市场里有许多东西。"
       },
       {
         "word": "ئالما",
-        "pronunciation": "ɑlmɑ",
+        "pronunciation": "/ɑlmɑ/",
         "translation": "苹果",
         "partOfSpeech": "名词",
         "example": "بۇ بىر قىزىل ئالما.",
@@ -87,14 +88,15 @@
       },
       {
         "word": "سېتىۋال",
-        "pronunciation": "setiwɑl",
+        "pronunciation": "/setiwɑl/",
         "translation": "买",
         "partOfSpeech": "动词",
-        "example": "ئەخمەت بىر قىزىل ئالما سېتىۋالدى"
+        "example": "ئەخمەت بىر قىزىل ئالما سېتىۋالدى",
+        "exampleTranslation": "艾合买提买了一个红苹果。"
       },
       {
         "word": "دەپتەر",
-        "pronunciation": "dɛptɛr",
+        "pronunciation": "/dɛptɛr/",
         "translation": "本子",
         "partOfSpeech": "名词",
         "example": "ئۇ كۆك دەپتەر.",
@@ -102,22 +104,23 @@
       },
       {
         "word": "ئال",
-        "pronunciation": "ɑl",
-        "translation": "拿",
+        "pronunciation": "/ɑl/",
+        "translation": "买",
         "partOfSpeech": "动词",
-        "example": "مەن بىر كۆك دەپتەر ئالدىم"
+        "example": "مەن بىر كۆك دەپتەر ئالدىم",
+        "exampleTranslation": "我买了一个蓝本子。"
       },
       {
         "word": "يېشىل",
-        "pronunciation": "jeʃil",
-        "translation": "绿色",
+        "pronunciation": "/jeʃil/",
+        "translation": "绿色的",
         "partOfSpeech": "形容词",
         "example": "ھەئە، سېرىق گۈللەر كۆپ. يېشىل گۈللەر ئەمەس.",
         "exampleTranslation": "是的，黄花很多。不是绿花。"
       },
       {
         "word": "باغ",
-        "pronunciation": "bɑʁ",
+        "pronunciation": "/bɑʁ/",
         "translation": "花园",
         "partOfSpeech": "名词",
         "example": "باغدىكى گۈللەر سېرىقمۇ؟",
@@ -125,22 +128,23 @@
       },
       {
         "word": "كىر",
-        "pronunciation": "kir",
-        "translation": "脏衣服",
+        "pronunciation": "/kir/",
+        "translation": "进入",
         "partOfSpeech": "动词",
-        "example": "ئاندىن بىز بىر يېشىل باغقا كىردۇق"
+        "example": "ئاندىن بىز بىر يېشىل باغقا كىردۇق",
+        "exampleTranslation": "然后我们进入了一个绿色的花园。"
       },
       {
         "word": "سېرىق",
-        "pronunciation": "seriq",
-        "translation": "黄色",
+        "pronunciation": "/seriq/",
+        "translation": "黄色的",
         "partOfSpeech": "形容词",
         "example": "باغدىكى گۈللەر سېرىقمۇ؟",
         "exampleTranslation": "花园里的花是黄色的吗？"
       },
       {
         "word": "كۆپ",
-        "pronunciation": "køp",
+        "pronunciation": "/køp/",
         "translation": "多",
         "partOfSpeech": "形容词",
         "example": "ھەئە، سېرىق گۈللەر كۆپ. يېشىل گۈللەر ئەمەس.",
@@ -148,15 +152,15 @@
       },
       {
         "word": "قارا",
-        "pronunciation": "qɑrɑ",
-        "translation": "黑色",
+        "pronunciation": "/qɑrɑ/",
+        "translation": "黑色的",
         "partOfSpeech": "形容词",
         "example": "ئۇ ئادەمنىڭ كۆزئەينىكى قارا، شۇنداقمۇ؟",
         "exampleTranslation": "那个人的眼镜是黑的，对吗？"
       },
       {
         "word": "كۆزئەينەك",
-        "pronunciation": "køzɛjnɛk",
+        "pronunciation": "/køzʔɛjnɛk/",
         "translation": "眼镜",
         "partOfSpeech": "名词",
         "example": "ئۇ ئادەمنىڭ كۆزئەينىكى قارا، شۇنداقمۇ؟",
@@ -164,14 +168,15 @@
       },
       {
         "word": "تاقى",
-        "pronunciation": "tɑqɯ",
-        "translation": "单数",
+        "pronunciation": "/tɑˈqɯ/",
+        "translation": "戴（眼镜）",
         "partOfSpeech": "动词",
-        "example": "ئەخمەت قارا كۆزئەينەك تاقىغان بىر ئادەمنى كۆردى"
+        "example": "ئەخمەت قارا كۆزئەينەك تاقىغان بىر ئادەمنى كۆردى",
+        "exampleTranslation": "艾合买提看见一个戴着黑色眼镜的人。"
       },
       {
         "word": "ئادەم",
-        "pronunciation": "ɑdɛm",
+        "pronunciation": "/ɑˈdɛm/",
         "translation": "人",
         "partOfSpeech": "名词",
         "example": "ئۇ ئادەمنىڭ كۆزئەينىكى قارا، شۇنداقمۇ؟",
@@ -179,15 +184,15 @@
       },
       {
         "word": "ئاق",
-        "pronunciation": "ɑq",
-        "translation": "白",
+        "pronunciation": "/ɑq/",
+        "translation": "白色的",
         "partOfSpeech": "形容词",
         "example": "شۇنداق، ئۇنىڭ كۆزئەينىكى قارا، كۆڭلىكى ئاق.",
         "exampleTranslation": "对，他的眼镜是黑的，衬衫是白的。"
       },
       {
         "word": "كۆڭلەك",
-        "pronunciation": "køŋlɛk",
+        "pronunciation": "/køŋˈlɛk/",
         "translation": "衬衫",
         "partOfSpeech": "名词",
         "example": "شۇنداق، ئۇنىڭ كۆزئەينىكى قارا، كۆڭلىكى ئاق.",
@@ -195,28 +200,31 @@
       },
       {
         "word": "قوڭۇر",
-        "pronunciation": "qoŋur",
-        "translation": "棕色",
+        "pronunciation": "/qoˈŋur/",
+        "translation": "棕色的",
         "partOfSpeech": "形容词",
-        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق"
+        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق",
+        "exampleTranslation": "我们坐在棕色的椅子上。"
       },
       {
         "word": "ئورۇندۇق",
-        "pronunciation": "orunduq",
+        "pronunciation": "/oˈrunduq/",
         "translation": "椅子",
         "partOfSpeech": "名词",
-        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق"
+        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق",
+        "exampleTranslation": "我们坐在棕色的椅子上。"
       },
       {
-        "word": "ئولتۇر",
-        "pronunciation": "oltur",
+        "word": "ئولتۇرماق",
+        "pronunciation": "/olˈturˈmɑq/",
         "translation": "坐",
         "partOfSpeech": "动词",
-        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق"
+        "example": "بىز قوڭۇر ئورۇندۇقتا ئولتۇردۇق",
+        "exampleTranslation": "我们坐在棕色的椅子上。"
       },
       {
         "word": "رەڭ",
-        "pronunciation": "rɛŋ",
+        "pronunciation": "/rɛŋ/",
         "translation": "颜色",
         "partOfSpeech": "名词",
         "example": "ئۇ قانداق رەڭ؟",
@@ -224,23 +232,31 @@
       },
       {
         "word": "توپ",
-        "pronunciation": "top",
+        "pronunciation": "/top/",
         "translation": "球",
         "partOfSpeech": "名词",
         "example": "مەن گۈل رەڭ توپنى ياخشى كۆرىمەن.",
         "exampleTranslation": "我喜欢粉色球。"
       },
       {
+        "word": "كۆرسەتمەك",
+        "pronunciation": "/kørˈsɛtˈmɛk/",
+        "translation": "给……看",
+        "partOfSpeech": "动词",
+        "example": "ئەخمەت ماڭا گۈل رەڭ توپ كۆرسەتتى",
+        "exampleTranslation": "艾合买提给我看了粉色的球。"
+      },
+      {
         "word": "كۈل",
-        "pronunciation": "kyl",
-        "translation": "灰",
+        "pronunciation": "/kyl/",
+        "translation": "灰色的",
         "partOfSpeech": "名词",
         "example": "مەن كۈل رەڭ مۈشۈكنى ياخشى كۆرىمەن.",
         "exampleTranslation": "我喜欢灰猫。"
       },
       {
         "word": "مۈشۈك",
-        "pronunciation": "myʃyk",
+        "pronunciation": "/myˈʃyk/",
         "translation": "猫",
         "partOfSpeech": "名词",
         "example": "مەن كۈل رەڭ مۈشۈكنى ياخشى كۆرىمەن.",
@@ -249,7 +265,7 @@
       {
         "word": "قانداق",
         "pronunciation": "qɑndɑq",
-        "translation": "怎样",
+        "translation": "什么",
         "partOfSpeech": "代词",
         "example": "ئۇ قانداق رەڭ؟",
         "exampleTranslation": "那是什么颜色？"
