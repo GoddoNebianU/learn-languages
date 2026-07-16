@@ -48,6 +48,7 @@ export interface RepoInputGetCardsByDeckId {
 export interface RepoInputGetRandomCard {
   deckId: number;
   excludeIds?: number[];
+  includeHidden?: boolean;
 }
 
 export interface RepoInputCheckCardOwnership {

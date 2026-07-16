@@ -148,8 +148,9 @@ export async function repoGetCardsByDeckId(
 export async function repoGetRandomCard(
   input: RepoInputGetRandomCard
 ): Promise<RepoOutputCard | null> {
-  const { deckId, excludeIds = [] } = input;
-  const whereClause = excludeIds.length > 0 ? { deckId, id: { notIn: excludeIds } } : { deckId };
+  const { deckId, excludeIds = [], includeHidden = false } = input;
+  const baseWhere = includeHidden ? { deckId } : { deckId, hidden: false };
+  const whereClause = excludeIds.length > 0 ? { ...baseWhere, id: { notIn: excludeIds } } : baseWhere;
   const count = await prisma.card.count({ where: whereClause });
   if (count === 0) {
     return null;

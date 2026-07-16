@@ -54,6 +54,7 @@ export const validateActionInputGetCardsByDeckId = generateValidator(
 const schemaActionInputGetRandomCard = z.object({
   deckId: positiveId,
   excludeIds: z.array(positiveId).optional(),
+  includeHidden: z.boolean().optional(),
 });
 export const validateActionInputGetRandomCard = generateValidator(schemaActionInputGetRandomCard);
 
