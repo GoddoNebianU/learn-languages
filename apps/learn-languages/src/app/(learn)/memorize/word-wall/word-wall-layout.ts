@@ -65,6 +65,23 @@ export function computeLayout(W: number, H: number, cardW: number, cardH: number
   return { W, H, maxCols, maxRows, maxFit: maxCols * maxRows };
 }
 
+export interface CardSize {
+  w: number;
+  h: number;
+}
+
+const CARD_SIZE_TIERS: { minWidth: number; size: CardSize }[] = [
+  { minWidth: 1100, size: { w: 300, h: 220 } },
+  { minWidth: 800, size: { w: 250, h: 195 } },
+  { minWidth: 560, size: { w: 215, h: 180 } },
+  { minWidth: 400, size: { w: 175, h: 160 } },
+  { minWidth: 0, size: { w: 140, h: 145 } },
+];
+
+export function computeCardSize(W: number): CardSize {
+  return CARD_SIZE_TIERS.find((tier) => W >= tier.minWidth)!.size;
+}
+
 interface GridPlan {
   cols: number;
   rows: number;
