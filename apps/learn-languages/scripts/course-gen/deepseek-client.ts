@@ -121,8 +121,16 @@ export async function callDeepSeek(messages: ChatMessage[], options: CallOptions
   };
 
   const completion = await withConcurrency(() => client.chat.completions.create(params));
-  const content = completion.choices?.[0]?.message?.content;
-  if (!content) throw new Error("Empty API response");
+  const choice = completion.choices?.[0];
+  const content = choice?.message?.content;
+  if (!content) {
+    const reasoning = (choice?.message as { reasoning_content?: string } | undefined)?.reasoning_content;
+    const finish = choice?.finish_reason ?? "unknown";
+    const hint = reasoning
+      ? ` — model spent the completion budget on reasoning_content (finish=${finish}); set thinking:false or raise max_tokens`
+      : ` (finish=${finish})`;
+    throw new Error(`Empty API response${hint}`);
+  }
   const usage = extractUsage(completion.usage);
   trackUsage(usage, isPro);
   return { content: content.trim(), usage };
