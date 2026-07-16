@@ -37,7 +37,7 @@ export interface WordWallState {
   setContainerSize: (w: number, h: number) => void;
   setCardCount: (n: number) => void;
   setShuffleBatch: (v: boolean) => void;
-  dragCard: (id: number, pos: CardPlacement) => void;
+  dragSlot: (slotIndex: number, pos: CardPlacement) => void;
   nextBatch: () => void;
   prevBatch: () => void;
   reshuffle: () => void;
@@ -82,8 +82,9 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
     [layout, effectiveCount, placementSeed, cardW, cardH],
   );
 
-  // 手动拖拽产生的位置覆盖。当布局输入变化（resize/改数量/换批/重排）时，用「渲染期调整状态」
-  // 模式清空，避免 setState-in-effect；未拖拽的卡片随新布局自动重排。
+  // 拖拽覆盖按「槽位索引」记录而非 card.id：固定模式下各批共用同一套槽位，
+  // 切批时 baseKey 不变（seed 不含 batch）→ 覆盖保留，下一批继承被拖动的槽位；
+  // 打乱模式下 baseKey 含 batch → 切批即清空。布局/数量/重排变化也清空。
   const baseKey = `${layout.W}x${layout.H}|${effectiveCount}|${placementSeed}`;
   const [lastBaseKey, setLastBaseKey] = useState(baseKey);
   const [overrides, setOverrides] = useState<Record<number, CardPlacement>>({});
@@ -93,16 +94,12 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
   }
 
   const placements = useMemo(
-    () =>
-      basePlacements.map((p, i) => {
-        const c = batchCards[i];
-        return c && overrides[c.id] ? overrides[c.id] : p;
-      }),
-    [basePlacements, batchCards, overrides],
+    () => basePlacements.map((p, i) => overrides[i] ?? p),
+    [basePlacements, overrides],
   );
 
-  const dragCard = useCallback((id: number, pos: CardPlacement) => {
-    setOverrides((prev) => ({ ...prev, [id]: pos }));
+  const dragSlot = useCallback((slotIndex: number, pos: CardPlacement) => {
+    setOverrides((prev) => ({ ...prev, [slotIndex]: pos }));
   }, []);
 
   const placementVersion = `${effectiveCount}-${safeBatch}-${shuffleNonce}`;
@@ -139,7 +136,7 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
     setContainerSize,
     setCardCount,
     setShuffleBatch,
-    dragCard,
+    dragSlot,
     nextBatch,
     prevBatch,
     reshuffle,

@@ -82,7 +82,7 @@ export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlay
                     isAudioLoading={isAudioLoading}
                     isLoggedIn={isLoggedIn}
                     onPlayText={onPlayText}
-                    onDrag={wall.dragCard}
+                    onDrag={(pos) => wall.dragSlot(i, pos)}
                   />
                 );
               })

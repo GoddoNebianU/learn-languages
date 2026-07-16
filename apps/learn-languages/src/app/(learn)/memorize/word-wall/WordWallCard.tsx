@@ -20,7 +20,7 @@ interface WordWallCardProps {
   isAudioLoading: boolean;
   isLoggedIn?: boolean;
   onPlayText: (text: string, regenerate?: boolean) => void;
-  onDrag: (id: number, pos: CardPlacement) => void;
+  onDrag: (pos: CardPlacement) => void;
 }
 
 const DRAG_THRESHOLD = 3;
@@ -82,7 +82,7 @@ export function WordWallCard({
     const b = parentBounds();
     const maxX = Math.max(0, b.width - cardW);
     const maxY = Math.max(0, b.height - cardH);
-    onDrag(card.id, {
+    onDrag({
       x: Math.max(0, Math.min(s.origX + dx, maxX)),
       y: Math.max(0, Math.min(s.origY + dy, maxY)),
     });
