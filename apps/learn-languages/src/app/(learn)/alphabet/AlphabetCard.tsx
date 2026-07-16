@@ -8,6 +8,7 @@ import { IconButton } from "@/design-system/icon-button";
 import { IMAGES } from "@/config/images";
 import { ChevronLeft, ChevronRight, LayoutGrid, Square } from "lucide-react";
 import { Card } from "@/design-system/card";
+import { formatIpaDisplay } from "@/utils/string";
 
 interface AlphabetCardProps {
   alphabet: Letter[];
@@ -185,9 +186,9 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
                 <div className="text-3xl font-bold text-gray-800 md:text-4xl">{letter.letter}</div>
                 {showIPA && (
                   <>
-                    <div className="mt-1 text-sm text-gray-500">{letter.letter_sound_ipa}</div>
+                    <div className="mt-1 text-sm text-gray-500">{formatIpaDisplay(letter.letter_sound_ipa)}</div>
                     {letter.letter_name_ipa && (
-                      <div className="text-xs text-gray-400">{letter.letter_name_ipa}</div>
+                      <div className="text-xs text-gray-400">{formatIpaDisplay(letter.letter_name_ipa)}</div>
                     )}
                   </>
                 )}
@@ -213,7 +214,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
           {/* IPA 音标显示 */}
           {showIPA && (
             <div className="mb-2 text-2xl text-gray-600 md:text-3xl">
-              {currentLetter.letter_sound_ipa}
+              {formatIpaDisplay(currentLetter.letter_sound_ipa)}
             </div>
           )}
 

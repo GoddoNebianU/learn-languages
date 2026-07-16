@@ -24,6 +24,7 @@ import { Plus } from "lucide-react";
 import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { formatIpaDisplay } from "@/utils/string";
 
 export function TranslatorClient() {
   const t = useTranslations("translator");
@@ -190,7 +191,7 @@ export function TranslatorClient() {
               }}
             />
             <div className="ipa h-auto w-full overflow-auto text-gray-600">
-              {translationResult?.sourceIpa ? `[${translationResult.sourceIpa}]` : ""}
+              {translationResult?.sourceIpa ? formatIpaDisplay(translationResult.sourceIpa) : ""}
             </div>
             <div className="flex h-auto w-full items-center justify-end">
               <IconButton
@@ -261,7 +262,7 @@ export function TranslatorClient() {
               {translationResult?.translatedText || ""}
             </div>
             <div className="ipa h-auto w-full overflow-y-auto text-gray-600">
-              {translationResult?.targetIpa ? `[${translationResult.targetIpa}]` : ""}
+              {translationResult?.targetIpa ? formatIpaDisplay(translationResult.targetIpa) : ""}
             </div>
             <div className="flex h-auto w-full items-center justify-end">
               <IconButton

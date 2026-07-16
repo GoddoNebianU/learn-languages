@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { X, Loader2, BookOpen, ExternalLink, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
+import { formatIpaDisplay } from "@/utils/string";
 import { useTranslations } from "next-intl";
 import { isUnauthorizedMessage } from "@/lib/auth-error";
 import { usePathname } from "next/navigation";
@@ -131,7 +132,7 @@ export function DictionaryModal({ word, queryLang, defLang, context, onClose }: 
               {result.entries.map((entry, i) => (
                 <div key={i} className="rounded-lg bg-gray-50 p-3">
                   {entry.ipa && (
-                    <p className="mb-1 font-mono text-sm text-gray-500">/{entry.ipa}/</p>
+                    <p className="mb-1 font-mono text-sm text-gray-500">{formatIpaDisplay(entry.ipa)}</p>
                   )}
                   {entry.partOfSpeech && (
                     <span className="mb-1 inline-block rounded bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700">

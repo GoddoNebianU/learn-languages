@@ -2,6 +2,7 @@ import { TSharedEntry } from "@/shared/types/dictionary-type";
 import { useTranslations } from "next-intl";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
+import { formatIpaDisplay } from "@/utils/string";
 
 interface DictionaryEntryProps {
   entry: TSharedEntry;
@@ -19,7 +20,7 @@ export function DictionaryEntry({ entry, speak, playOrReplay, isLoading, onError
   return (
     <div>
       <div className="mb-3 flex items-center gap-3">
-        {entry.ipa && <span className="text-lg text-gray-600">[{entry.ipa}]</span>}
+        {entry.ipa && <span className="text-lg text-gray-600">{formatIpaDisplay(entry.ipa)}</span>}
         {entry.partOfSpeech && (
           <span className="rounded-full bg-[#35786f] px-3 py-1 text-sm text-white">
             {entry.partOfSpeech}

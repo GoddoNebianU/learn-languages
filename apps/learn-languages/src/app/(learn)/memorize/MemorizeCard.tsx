@@ -4,6 +4,7 @@ import { VStack } from "@/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { getFrontText } from "./card-text";
+import { formatIpaDisplay } from "@/utils/string";
 import {
   CardFrontFace,
   CardBackFace,
@@ -47,7 +48,7 @@ function MemorizeCard({
             <>
               <VStack align="center" justify="center" gap={4} className="min-h-[12dvh] p-8">
                 {card.ipa && (
-                  <div className="text-center font-mono text-2xl text-gray-700">[{card.ipa}]</div>
+                  <div className="text-center font-mono text-2xl text-gray-700">{formatIpaDisplay(card.ipa)}</div>
                 )}
                 <SpeakButtons
                   text={displayFront}

@@ -8,6 +8,7 @@ import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
 import { DictionaryModal } from "@/components/ui/DictionaryModal";
 import { getDictDefLang } from "@/shared/constants/dictionary";
+import { formatIpaDisplay } from "@/utils/string";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { getFrontText, getBackText } from "./card-text";
 
@@ -46,7 +47,7 @@ export function CardFrontFace({
     <VStack align="center" justify="center" gap={2}>
       <div className="whitespace-pre-line text-center text-xl text-gray-900 md:text-2xl">{text}</div>
       {!isReversed && card.ipa && (
-        <div className="text-center font-mono text-lg text-gray-500">[{card.ipa}]</div>
+        <div className="text-center font-mono text-lg text-gray-500">{formatIpaDisplay(card.ipa)}</div>
       )}
       <NoBubble>
         <SpeakButtons
@@ -76,7 +77,7 @@ export function CardBackFace({
       <VStack align="center" gap={1}>
         <span className="text-center text-xl text-gray-900 md:text-2xl">{card.word}</span>
         {card.ipa && (
-          <span className="text-center font-mono text-lg text-gray-500">[{card.ipa}]</span>
+          <span className="text-center font-mono text-lg text-gray-500">{formatIpaDisplay(card.ipa)}</span>
         )}
       </VStack>
     );

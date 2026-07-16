@@ -18,6 +18,7 @@ import { getLocalStorageOperator } from "@/lib/browser/localStorageOperators";
 import { genIPA, genLanguage } from "@/modules/translator/translator-action";
 import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
+import { formatIpaDisplay } from "@/utils/string";
 const TTS_LANGUAGES = [
   { value: "Auto", label: "auto", key: "languages.auto" },
   { value: "Chinese", label: "chinese", key: "languages.chinese" },
@@ -204,7 +205,7 @@ export function TextSpeakerClient() {
         {/* IPA 显示区域 */}
         {(ipa.length !== 0 && (
             <div className="h-18 overflow-auto border-b border-gray-200 px-4 text-gray-600">
-              [{ipa}]
+              {formatIpaDisplay(ipa)}
             </div>
         )) || <div className="h-18"></div>}
 
