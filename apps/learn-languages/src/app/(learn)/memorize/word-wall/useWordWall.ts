@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import {
+  computeCardSize,
   computeLayout,
   generatePlacements,
   hashSeed,
@@ -10,13 +11,11 @@ import {
   type WallLayout,
 } from "./word-wall-layout";
 
-/** 卡片物理尺寸常量（px）。所有卡片统一，保证 maxFit 可证；需容纳完整释义/例句。 */
-export const WALL_CARD_W = 300;
-export const WALL_CARD_H = 220;
-
 export interface WordWallState {
   /** 当前容器几何（决定 maxFit）。 */
   layout: WallLayout;
+  cardW: number;
+  cardH: number;
   /** seekbar 当前值（每批卡片数，受 maxFit 与卡片总量夹取）。 */
   cardCount: number;
   /** 当前批次索引。 */
@@ -57,9 +56,11 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
   const [shuffleNonce, setShuffleNonce] = useState(0);
   const [shuffleBatch, setShuffleBatch] = useState(true);
 
+  const { w: cardW, h: cardH } = computeCardSize(size.w);
+
   const layout = useMemo(
-    () => computeLayout(size.w, size.h, WALL_CARD_W, WALL_CARD_H),
-    [size.w, size.h],
+    () => computeLayout(size.w, size.h, cardW, cardH),
+    [size.w, size.h, cardW, cardH],
   );
 
   const countMax = Math.max(1, Math.min(layout.maxFit, cards.length));
@@ -77,8 +78,8 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
   const placementSeed = shuffleBatch ? hashSeed(safeBatch, shuffleNonce) : hashSeed(shuffleNonce);
 
   const basePlacements = useMemo(
-    () => generatePlacements(layout, effectiveCount, WALL_CARD_W, WALL_CARD_H, placementSeed),
-    [layout, effectiveCount, placementSeed],
+    () => generatePlacements(layout, effectiveCount, cardW, cardH, placementSeed),
+    [layout, effectiveCount, placementSeed, cardW, cardH],
   );
 
   // 手动拖拽产生的位置覆盖。当布局输入变化（resize/改数量/换批/重排）时，用「渲染期调整状态」
@@ -124,6 +125,8 @@ export function useWordWall(cards: ActionOutputCard[], containerW: number, conta
 
   return {
     layout,
+    cardW,
+    cardH,
     cardCount: effectiveCount,
     batch: safeBatch,
     batchCards,

@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
-import { WALL_CARD_W, WALL_CARD_H } from "./useWordWall";
 import type { CardPlacement } from "./word-wall-layout";
 import {
   CardFrontFace,
@@ -15,6 +14,8 @@ import {
 interface WordWallCardProps {
   card: ActionOutputCard;
   pos: CardPlacement;
+  cardW: number;
+  cardH: number;
   isReversed: boolean;
   isAudioLoading: boolean;
   isLoggedIn?: boolean;
@@ -36,6 +37,8 @@ interface DragState {
 export function WordWallCard({
   card,
   pos,
+  cardW,
+  cardH,
   isReversed,
   isAudioLoading,
   isLoggedIn,
@@ -77,8 +80,8 @@ export function WordWallCard({
     const dy = e.clientY - s.startY;
     if (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD) s.moved = true;
     const b = parentBounds();
-    const maxX = Math.max(0, b.width - WALL_CARD_W);
-    const maxY = Math.max(0, b.height - WALL_CARD_H);
+    const maxX = Math.max(0, b.width - cardW);
+    const maxY = Math.max(0, b.height - cardH);
     onDrag(card.id, {
       x: Math.max(0, Math.min(s.origX + dx, maxX)),
       y: Math.max(0, Math.min(s.origY + dy, maxY)),
@@ -108,7 +111,7 @@ export function WordWallCard({
       <div
         ref={rootRef}
         className={`absolute ${memorizeFont.className}`}
-        style={{ left: pos.x, top: pos.y, width: WALL_CARD_W, height: WALL_CARD_H }}
+        style={{ left: pos.x, top: pos.y, width: cardW, height: cardH }}
       >
         <div
           className={`touch-none select-none [perspective:1000px] ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}

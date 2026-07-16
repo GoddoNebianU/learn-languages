@@ -76,6 +76,8 @@ export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlay
                     key={`${card.id}-${wall.placementVersion}`}
                     card={card}
                     pos={pos}
+                    cardW={wall.cardW}
+                    cardH={wall.cardH}
                     isReversed={isReversed}
                     isAudioLoading={isAudioLoading}
                     isLoggedIn={isLoggedIn}
