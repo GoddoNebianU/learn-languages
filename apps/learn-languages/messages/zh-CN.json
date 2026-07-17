@@ -97,9 +97,9 @@
       "name": "记忆",
       "description": "语言A到语言B，语言B到语言A，支持听写"
     },
-    "reading": {
-      "name": "阅读",
-      "description": "逐句阅读，逐词翻译对齐"
+    "library": {
+      "name": "图书馆",
+      "description": "阅读文章并收听朗读"
     },
     "dictionary": {
       "name": "词典",
@@ -195,8 +195,13 @@
     "settings": "设置"
   },
   "settings": {
-    "title": "设置",
-    "subtitle": "管理外观、学习和账户相关偏好设置。",
+    "nav": {
+      "groupAccount": "账户",
+      "groupPreferences": "偏好设置",
+      "groupDeveloper": "开发者",
+      "signIn": "登录"
+    },
+    "requireAuth": "请登录以管理这些设置。",
     "sectionAppearance": "外观",
     "sectionAppearanceDesc": "自定义应用的外观样式。",
     "sectionLearning": "学习",
@@ -229,8 +234,8 @@
     "dictionaryLanguageDesc": "在课程中点击单词时词典释义的默认语言。",
     "apiKeys": {
       "title": "API 密钥",
+      "subtitle": "管理 REST API 访问令牌。密钥仅在创建时显示一次。",
       "apiDocs": "API 文档",
-      "description": "管理 REST API 访问密钥（<code>/api/v1/</code>）。密钥仅在创建时显示一次。",
       "saveKeyWarning": "请立即保存此密钥 — 您将无法再次查看。",
       "copied": "已复制",
       "copy": "复制",
@@ -314,23 +319,15 @@
     "translationFailed": "翻译失败，请重试",
     "audioFailed": "音频播放失败"
   },
-  "reading": {
-    "title": "阅读",
-    "description": "粘贴文本，逐句翻译并显示词级对齐",
-    "inputPlaceholder": "在此粘贴文本...",
-    "targetLanguage": "目标语言",
-    "targetLanguageHint": "翻译目标语言",
-    "translate": "翻译",
-    "emptyText": "请输入文本",
-    "translationFailed": "翻译失败",
-    "processingParagraphs": "正在处理 {count} 个段落...",
-    "customLanguage": "或输入语言...",
-    "flip": "翻转",
-    "emptyTargetLanguage": "请选择或输入目标语言",
-    "retry": "重试",
-    "retrying": "重试中...",
-    "paragraphError": "第 {index} 段翻译失败",
-    "cancel": "取消"
+  "library": {
+    "title": "图书馆",
+    "description": "阅读文章并收听朗读",
+    "backToList": "返回图书馆",
+    "readFull": "朗读全文",
+    "generatingAudio": "正在生成音频…",
+    "empty": "暂无文章",
+    "allLanguages": "全部语言",
+    "paragraphs": "{count} 段"
   },
   "dictionary": {
     "title": "词典",

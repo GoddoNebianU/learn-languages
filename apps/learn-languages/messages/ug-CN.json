@@ -128,9 +128,9 @@
       "name": "يادلاش",
       "description": "تىل A دىن تىل B گە، تىل B دىن تىل A غا، دىكتات قىلىشنى قوللايدۇ"
     },
-    "reading": {
-      "name": "ئوقۇش",
-      "description": "جۈملىمۇ-جۈملە ئوقۇش، سۆزمۇ-سۆز تەرجىمە ۋە ماسلاشتۇرۇش"
+    "library": {
+      "name": "كۇتۇپخانا",
+      "description": "ماقالىلەرنى ئوقۇڭ ۋە ئاڭلاڭ"
     },
     "dictionary": {
       "name": "لۇغەت",
@@ -226,8 +226,13 @@
     "settings": "تەڭشەكلەر"
   },
   "settings": {
-    "title": "تەڭشەكلەر",
-    "subtitle": "كۆرۈنۈش، ئۆگىنىش ۋە ھېسابات تەڭشەكلىرىنى باشقۇرۇڭ.",
+    "nav": {
+      "groupAccount": "ھېسابات",
+      "groupPreferences": "تەڭشەكلەر",
+      "groupDeveloper": "ئاچقۇچى",
+      "signIn": "تىزىملىتىش"
+    },
+    "requireAuth": "بۇ تەڭشەكلەرنى باشقۇرۇش ئۈچۈن تىزىملىتىڭ.",
     "sectionAppearance": "كۆرۈنۈش",
     "sectionAppearanceDesc": "ئەپنىڭ كۆرۈنۈش ئۇسلۇبىنى تەڭشەڭ.",
     "sectionLearning": "ئۆگىنىش",
@@ -260,8 +265,8 @@
     "dictionaryLanguageDesc": "Default language for dictionary definitions when clicking words in courses.",
     "apiKeys": {
       "title": "API Keys",
+      "subtitle": "REST API زىيارەت ئاچقۇچلىرىنى باشقۇرۇڭ. ئاچقۇچ پەقەت قۇرۇلغاندا بىر قېتىم كۆرسىتىلىدۇ.",
       "apiDocs": "API Docs",
-      "description": "Manage API keys for REST API access (<code>/api/v1/</code>). Keys are shown only once at creation.",
       "saveKeyWarning": "Save this key now — you won't see it again.",
       "copied": "Copied",
       "copy": "Copy",
@@ -345,23 +350,15 @@
     "translationFailed": "تەرجىمە مەغلۇپ بولدى، قايتا سىناڭ",
     "audioFailed": "ئاۋاز قويۇش مەغلۇپ بولدى"
   },
-  "reading": {
-    "title": "ئوقۇش",
-    "description": "تېكىست چاپلاپ جۈملىمۇ-جۈملە تەرجىمە ۋە سۆز ماسلاشتۇرۇشقا ئېرىشىڭ",
-    "inputPlaceholder": "تېكىستنى بۇ يەرگە چاپلاڭ...",
-    "targetLanguage": "نىشان تىلى",
-    "targetLanguageHint": "تەرجىمە قىلىدىغان تىل",
-    "translate": "تەرجىمە قىلىش",
-    "emptyText": "تېكىست كىرگۈزۈڭ",
-    "translationFailed": "تەرجىمە مەغلۇپ بولدى",
-    "processingParagraphs": "{count} ئابزاسنى بىر تەرەپ قىلىۋاتىدۇ...",
-    "customLanguage": "ياكى تىل كىرگۈزۈڭ...",
-    "flip": "ئۆرۈش",
-    "emptyTargetLanguage": "نىشان تىلنى تاللاڭ ياكى كىرگۈزۈڭ",
-    "retry": "قايتا سىنا",
-    "retrying": "قايتا سىناش...",
-    "paragraphError": "{index}-ئابزاس تەرجىمىسى مەغلۇپ بولدى",
-    "cancel": "بىكار قىلىش"
+  "library": {
+    "title": "كۇتۇپخانا",
+    "description": "ماقالىلەرنى ئوقۇڭ ۋە ئاڭلاڭ",
+    "backToList": "كۇتۇپخانىغا قايتىش",
+    "readFull": "پۈتۈن ماقالىنى ئوقۇش",
+    "generatingAudio": "ئاۋاز ھاسىل قىلىۋاتىدۇ...",
+    "empty": "ماقالە يوق",
+    "allLanguages": "بارلىق تىللار",
+    "paragraphs": "{count} ئابزاس"
   },
   "dictionary": {
     "title": "لۇغەت",

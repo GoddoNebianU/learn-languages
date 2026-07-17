@@ -4,8 +4,7 @@ import { useTranslations } from "next-intl";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/utils/cn";
 import { Button } from "@/design-system/button";
-import { Palette } from "lucide-react";
-import { SettingsSection } from "./SettingsSection";
+import { Card } from "@/design-system/card";
 
 export function AppearanceSection() {
   const t = useTranslations("settings");
@@ -29,13 +28,9 @@ export function AppearanceSection() {
   };
 
   return (
-    <SettingsSection
-      icon={<Palette size={18} />}
-      title={t("sectionAppearance")}
-      description={t("sectionAppearanceDesc")}
-    >
-      <h3 className="mb-3 text-sm font-medium text-gray-700">{t("themeColor")}</h3>
-      <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
+    <Card variant="flat" padding="md">
+      <h2 className="mb-3 text-sm font-semibold text-gray-700">{t("themeColor")}</h2>
+      <div className="grid grid-cols-4 gap-3 sm:grid-cols-6">
         {availableThemes.map((theme) => (
           <Button
             key={theme.id}
@@ -59,6 +54,6 @@ export function AppearanceSection() {
           </Button>
         ))}
       </div>
-    </SettingsSection>
+    </Card>
   );
 }

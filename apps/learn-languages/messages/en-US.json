@@ -97,9 +97,9 @@
       "name": "Memorize",
       "description": "Language A to Language B, Language B to Language A, supports dictation"
     },
-    "reading": {
-      "name": "Reading",
-      "description": "Sentence-by-sentence reading with word-by-word translation and alignment"
+    "library": {
+      "name": "Library",
+      "description": "Read articles with audio narration"
     },
     "dictionary": {
       "name": "Dictionary",
@@ -195,8 +195,13 @@
     "settings": "Settings"
   },
   "settings": {
-    "title": "Settings",
-    "subtitle": "Manage your preferences for appearance, learning, and account.",
+    "nav": {
+      "groupAccount": "Account",
+      "groupPreferences": "Preferences",
+      "groupDeveloper": "Developer",
+      "signIn": "Sign in"
+    },
+    "requireAuth": "Please sign in to manage these settings.",
     "sectionAppearance": "Appearance",
     "sectionAppearanceDesc": "Customize how the app looks.",
     "sectionLearning": "Learning",
@@ -229,8 +234,8 @@
     "dictionaryLanguageDesc": "Default language for dictionary definitions when clicking words in courses.",
     "apiKeys": {
       "title": "API Keys",
+      "subtitle": "Manage tokens for REST API access. Keys are shown only once at creation.",
       "apiDocs": "API Docs",
-      "description": "Manage API keys for REST API access (<code>/api/v1/</code>). Keys are shown only once at creation.",
       "saveKeyWarning": "Save this key now — you won't see it again.",
       "copied": "Copied",
       "copy": "Copy",
@@ -314,23 +319,15 @@
     "translationFailed": "Translation failed, please try again",
     "audioFailed": "Audio playback failed"
   },
-  "reading": {
-    "title": "Reading",
-    "description": "Paste text and get sentence-by-sentence translation with word alignment",
-    "inputPlaceholder": "Paste your text here...",
-    "targetLanguage": "Target Language",
-    "targetLanguageHint": "Language to translate into",
-    "translate": "Translate",
-    "emptyText": "Please enter some text",
-    "translationFailed": "Translation failed",
-    "processingParagraphs": "Processing {count, plural, one{# paragraph} other{# paragraphs}}...",
-    "customLanguage": "Or type a language...",
-    "flip": "Flip",
-    "emptyTargetLanguage": "Please select or enter a target language",
-    "retry": "Retry",
-    "retrying": "Retrying...",
-    "paragraphError": "Failed to translate paragraph {index}",
-    "cancel": "Cancel"
+  "library": {
+    "title": "Library",
+    "description": "Read articles with audio narration",
+    "backToList": "Back to Library",
+    "readFull": "Read full article",
+    "generatingAudio": "Generating audio...",
+    "empty": "No articles yet",
+    "allLanguages": "All languages",
+    "paragraphs": "{count} paragraphs"
   },
   "dictionary": {
     "title": "Dictionary",

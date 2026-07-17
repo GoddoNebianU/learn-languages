@@ -97,9 +97,9 @@
       "name": "Memori",
       "description": "Lingvo A al Lingvo B, Lingvo B al Lingvo A, subtenas diktadon"
     },
-    "reading": {
-      "name": "Lectado",
-      "description": "Frazo post frazo legado kun vorto post vorto traduko kaj kongruigo"
+    "library": {
+      "name": "Biblioteko",
+      "description": "Legu artikolojn kaj aŭskultu"
     },
     "dictionary": {
       "name": "Vortaro",
@@ -195,8 +195,13 @@
     "settings": "Agordoj"
   },
   "settings": {
-    "title": "Agordoj",
-    "subtitle": "Administru viajn agordojn pri aspekto, lernado kaj konto.",
+    "nav": {
+      "groupAccount": "Konto",
+      "groupPreferences": "Preferoj",
+      "groupDeveloper": "Programisto",
+      "signIn": "Saluti"
+    },
+    "requireAuth": "Bonvolu saluti por administri ĉi tiujn agordojn.",
     "sectionAppearance": "Aspekto",
     "sectionAppearanceDesc": "Agordu la aspekton de la apo.",
     "sectionLearning": "Lernado",
@@ -229,8 +234,8 @@
     "dictionaryLanguageDesc": "Default language for dictionary definitions when clicking words in courses.",
     "apiKeys": {
       "title": "API Keys",
+      "subtitle": "Administru ĵetonojn por REST API-aliro. Ŝlosiloj montriĝas nur unufoje ĉe kreado.",
       "apiDocs": "API Docs",
-      "description": "Manage API keys for REST API access (<code>/api/v1/</code>). Keys are shown only once at creation.",
       "saveKeyWarning": "Save this key now — you won't see it again.",
       "copied": "Copied",
       "copy": "Copy",
@@ -314,23 +319,15 @@
     "translationFailed": "Tradukado malsukcesis, bonvolu reprovi",
     "audioFailed": "Aŭdludado malsukcesis"
   },
-  "reading": {
-    "title": "Lectado",
-    "description": "Algluu tekston kaj ricevu frazo-post-frazan tradukon kun vorta kongruigo",
-    "inputPlaceholder": "Algluu vian tekston ĉi tie...",
-    "targetLanguage": "Cela Lingvo",
-    "targetLanguageHint": "Cellingvo por traduko",
-    "translate": "Traduki",
-    "emptyText": "Bonvolu enigi tekston",
-    "translationFailed": "Tradukado malsukcesis",
-    "processingParagraphs": "Traktado de {count} alineoj...",
-    "customLanguage": "Aŭ tajpu lingvon...",
-    "flip": "Renversi",
-    "emptyTargetLanguage": "Bonvolu elekti aŭ enigi cellingvon",
-    "retry": "Reprovi",
-    "retrying": "Reprovante...",
-    "paragraphError": "Traduko de alineo {index} malsukcesis",
-    "cancel": "Nuligi"
+  "library": {
+    "title": "Biblioteko",
+    "description": "Legu artikolojn kaj aŭskultu",
+    "backToList": "Reen al Biblioteko",
+    "readFull": "Legi plenan artikolon",
+    "generatingAudio": "Generante aŭdion...",
+    "empty": "Ankoraŭ neniuj artikoloj",
+    "allLanguages": "Ĉiuj lingvoj",
+    "paragraphs": "{count} alineoj"
   },
   "dictionary": {
     "title": "Vortaro",
