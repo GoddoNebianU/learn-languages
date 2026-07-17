@@ -48,12 +48,14 @@ export function clearIp(key: string): void {
 }
 
 export function getRequestIp(): Promise<string | null> {
-  return import("next/headers").then(async ({ headers }) => {
-    try {
-      const h = await headers();
-      return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
-    } catch {
-      return null;
-    }
-  });
+  return import("next/headers")
+    .then(async ({ headers }) => {
+      try {
+        const h = await headers();
+        return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
+      } catch {
+        return null;
+      }
+    })
+    .catch(() => null);
 }

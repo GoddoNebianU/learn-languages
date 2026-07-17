@@ -5,7 +5,7 @@
  * type definitions scattered across action DTO files.
  */
 
-import { ValidateError, errorMessage } from "@/lib/errors";
+import { ExpectedError, errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger("action-error-handling");
@@ -36,8 +36,10 @@ export const UNKNOWN_ERROR_RESULT = {
 } as const;
 
 /**
- * Wraps an action body in standard error handling: ValidateError surfaces its
- * message, all other errors are logged and return a failure result.
+ * Wraps an action body in standard error handling: any ExpectedError
+ * (ValidateError / LookUpError / AIGatewayError / auth) surfaces its message,
+ * all other errors are logged and return a failure result with the fallback
+ * message so internal details don't leak.
  *
  *   export async function actionCreateCard(input: unknown) {
  *     const userId = await getCurrentUserId();
@@ -56,7 +58,7 @@ export async function withActionErrorHandling<T>(
   try {
     return await fn();
   } catch (e) {
-    if (e instanceof ValidateError) {
+    if (e instanceof ExpectedError) {
       return { success: false, message: e.message } as T;
     }
     log.error(logLabel, { error: errorMessage(e) });

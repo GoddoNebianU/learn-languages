@@ -1,22 +1,18 @@
 "use server";
 
-import { createLogger } from "@/lib/logger";
-import { LookUpError, errorMessage } from "@/lib/errors";
 import {
   ActionOutputLookUpDictionary,
   validateActionInputLookUpDictionary,
 } from "./dictionary-action-dto";
 import { serviceDictionaryLookup } from "./dictionary-service";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { callAI, AIGatewayError } from "@/lib/ai/gateway";
-import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
-
-const log = createLogger("dictionary-action");
+import { callAI } from "@/lib/ai/gateway";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 
 export async function actionLookUpDictionary(
   input: unknown
 ): Promise<ActionOutputLookUpDictionary> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) return UNAUTHORIZED_RESULT;
 
@@ -44,10 +40,5 @@ export async function actionLookUpDictionary(
     );
 
     return { success: true, message: "Lookup successful", data: result };
-  } catch (e) {
-    if (e instanceof LookUpError) return { success: false, message: e.message };
-    if (e instanceof AIGatewayError) return { success: false, message: e.message };
-    log.error("Dictionary lookup failed", { error: errorMessage(e) });
-    return { success: false, message: "Lookup failed" };
-  }
+  }, "Dictionary lookup failed", "Lookup failed");
 }

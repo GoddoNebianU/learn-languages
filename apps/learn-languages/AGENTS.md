@@ -50,7 +50,7 @@
 ## 反模式（禁止）
 
 - `as any` / `@ts-ignore` / `@ts-expect-error`：绕过类型系统
-- `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`）：必须用显式导入路径
+- `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`, `auth/`）：必须用显式导入路径
 - `"use server"` 文件只能 export async function；禁止 `export type` / `export *`（Turbopack 运行时报 ReferenceError，`import type` 进来用是安全的）
 - `console.log` 在服务端代码：用 Winston `createLogger("module")` 替代
 - 原生 `confirm()` / `prompt()` / `alert()`：用设计系统组件替代
@@ -60,7 +60,7 @@
 - 渲染阶段调用 `setState` / 读写 `localStorage` / `window` / `document`：浏览器 API 只能在 `useEffect` 或事件处理函数中使用。SSR 安全的初始值用 `useState(default) + useEffect(update)` 模式
 - `.then()` 无 `.catch()`：用 `async/await` + try/catch，或链式 `.catch(() => {})`。拒绝未处理的 Promise rejection
 - 内联 `{ success: false, message: "Unauthorized" }`：用 `UNAUTHORIZED_RESULT` 常量或 `requireUserId()` 守卫函数
-- 手写 `try/catch` 处理 `ValidateError` + 通用错误：用 `withActionErrorHandling(async () => { ... }, "log label")` HOF
+- 手写 `try/catch` 处理 `ExpectedError` + 通用错误：用 `withActionErrorHandling(async () => { ... }, "log label")` HOF。`ExpectedError`（`@/lib/errors`）是"消息可安全透传给客户端"的基类，`ValidateError` / `LookUpError` / `AIGatewayError` 都继承它；HOF 自动透传其 message，其他异常日志化并返回兜底 message（防止内部细节泄露）
 
 ## 修改原则
 

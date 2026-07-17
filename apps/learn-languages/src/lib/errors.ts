@@ -1,4 +1,21 @@
-export class ValidateError extends Error {
+/**
+ * Base class for "expected" errors — failures that are part of normal domain
+ * flow (bad input, lookup miss, rate limit, auth) and whose `message` is safe
+ * to surface to the client.
+ *
+ * `withActionErrorHandling` recognizes any subclass: it returns the error's
+ * message directly instead of logging+masking. Unexpected errors (bugs, infra
+ * failures) should NOT extend this — they get logged and replaced with a
+ * generic message so internal details don't leak.
+ */
+export class ExpectedError extends Error {
+  constructor(message: string, options?: { cause?: Error }) {
+    super(message, options);
+    this.name = "ExpectedError";
+  }
+}
+
+export class ValidateError extends ExpectedError {
   statusCode = 400;
   constructor(message: string, options?: { cause?: Error }) {
     super(message, options);
@@ -6,7 +23,7 @@ export class ValidateError extends Error {
   }
 }
 
-export class LookUpError extends Error {
+export class LookUpError extends ExpectedError {
   statusCode = 500;
   constructor(message: string, options?: { cause?: Error }) {
     super(message, options);

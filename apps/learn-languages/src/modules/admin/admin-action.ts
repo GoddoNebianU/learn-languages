@@ -6,6 +6,7 @@ import z from "zod";
 import { createLogger } from "@/lib/logger";
 import { llmSchema, ttsSchema, smtpSchema } from "@/lib/services-schema";
 import { requireAdmin } from "@/lib/action-guards";
+import { withActionErrorHandling } from "@/lib/action-result";
 import { AUTH } from "@/config/app";
 import {
   createAdminSession,
@@ -87,7 +88,7 @@ export async function actionAdminLogin(formData: FormData) {
     };
   }
 
-  try {
+  return withActionErrorHandling(async () => {
     const adminPassword = getAdminPassword();
 
     if (safeCompare(password, adminPassword)) {
@@ -112,10 +113,7 @@ export async function actionAdminLogin(formData: FormData) {
     });
     recordFailedAttempt(ip);
     return { success: false as const, message: "Invalid password" };
-  } catch (error) {
-    log.error("Admin login failed", { error: String(error) });
-    return { success: false as const, message: "Login failed" };
-  }
+  }, "Admin login failed", "Login failed");
 }
 
 // @public

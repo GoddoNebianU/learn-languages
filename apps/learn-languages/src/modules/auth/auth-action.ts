@@ -1,6 +1,6 @@
 "use server";
 
-import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { errorMessage } from "@/lib/errors";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
@@ -15,7 +15,6 @@ import {
   ActionOutputUserProfile,
   ActionOutputUserProfileStats,
   ActionOutputUpdateOwnProfile,
-  validateActionInputGetUserProfileByUsername,
   validateActionInputGetUserProfileStats,
   validateActionInputUpdateOwnProfile,
 } from "./auth-action-dto";
@@ -47,6 +46,7 @@ export async function signOutAction() {
 
     redirect("/login");
   } catch (e) {
+    // redirect() throws NEXT_REDIRECT which must be re-thrown, not swallowed.
     if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) {
       throw e;
     }
@@ -59,7 +59,7 @@ export async function signOutAction() {
 export async function actionGetUserProfileByUsername(
   dto: ActionInputGetUserProfileByUsername
 ): Promise<ActionOutputUserProfile> {
-  try {
+  return withActionErrorHandling(async () => {
     const userProfile = await serviceGetUserProfileByUsername(dto);
 
     if (!userProfile) {
@@ -74,20 +74,14 @@ export async function actionGetUserProfileByUsername(
       message: "User profile retrieved successfully",
       data: userProfile,
     };
-  } catch (e) {
-    log.error("Get user profile failed", { error: e });
-    return {
-      success: false,
-      message: "Failed to retrieve user profile",
-    };
-  }
+  }, "Failed to retrieve user profile", "Failed to retrieve user profile");
 }
 
 // @public
 export async function actionGetUserProfileStats(
   dto: ActionInputGetUserProfileStats
 ): Promise<ActionOutputUserProfileStats> {
-  try {
+  return withActionErrorHandling(async () => {
     const validated = validateActionInputGetUserProfileStats(dto);
     const stats = await serviceGetUserProfileStats(validated);
 
@@ -96,24 +90,19 @@ export async function actionGetUserProfileStats(
       message: "User profile stats retrieved successfully",
       data: stats,
     };
-  } catch (e) {
-    log.error("Get user profile stats failed", { error: e });
-    return {
-      success: false,
-      message: "Failed to retrieve user profile stats",
-    };
-  }
+  }, "Failed to retrieve user profile stats", "Failed to retrieve user profile stats");
 }
 
 // @public
 export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> {
-  try {
+  return withActionErrorHandling(async () => {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session?.user?.id) {
       return UNAUTHORIZED_RESULT;
     }
 
-    // Sign out first while session still exists in DB
+    // Sign out first while session still exists in DB. Soft-fail: even if
+    // signOut throws, we still want to delete the account.
     try {
       await auth.api.signOut({ headers: await headers() });
     } catch (e) {
@@ -134,16 +123,13 @@ export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> 
     });
 
     return { success: true, message: "Account deleted successfully" };
-  } catch (e) {
-    log.error("Delete account failed", { error: e });
-    return { success: false, message: "Failed to delete account" };
-  }
+  }, "Failed to delete account", "Failed to delete account");
 }
 
 export async function actionUpdateOwnProfile(
   dto: ActionInputUpdateOwnProfile
 ): Promise<ActionOutputUpdateOwnProfile> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -166,14 +152,11 @@ export async function actionUpdateOwnProfile(
     });
 
     return { success: true, message: "Profile updated successfully" };
-  } catch (e) {
-    log.error("Update own profile failed", { error: e });
-    return { success: false, message: "Failed to update profile" };
-  }
+  }, "Failed to update profile", "Failed to update profile");
 }
 
 export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurrentUserProfile> {
-  try {
+  return withActionErrorHandling(async () => {
     const userId = await getCurrentUserId();
     if (!userId) {
       return UNAUTHORIZED_RESULT;
@@ -193,8 +176,5 @@ export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurr
         image: profile.image,
       },
     };
-  } catch (e) {
-    log.error("Get current user profile failed", { error: e });
-    return { success: false, message: "Failed to retrieve profile" };
-  }
+  }, "Failed to retrieve profile", "Failed to retrieve profile");
 }

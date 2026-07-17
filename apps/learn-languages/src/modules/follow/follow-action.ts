@@ -15,22 +15,16 @@ import {
   schemaActionInputGetFollowStatus,
   schemaActionInputToggleFollow,
 } from "./follow-action-dto";
-import { createLogger } from "@/lib/logger";
-import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
-import { errorMessage } from "@/lib/errors";
+import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 
-const log = createLogger("follow-action");
-
 // @public
 export async function actionToggleFollow(input: unknown) {
-  const userId = await getCurrentUserId();
-  if (!userId) {
-    return UNAUTHORIZED_RESULT;
-  }
+  return withActionErrorHandling(async () => {
+    const userId = await getCurrentUserId();
+    if (!userId) return UNAUTHORIZED_RESULT;
 
-  try {
     const dto = validate(input, schemaActionInputToggleFollow);
     const result = await serviceToggleFollow({
       currentUserId: userId,
@@ -43,34 +37,26 @@ export async function actionToggleFollow(input: unknown) {
       entityId: dto.targetUserId,
     });
     return { success: true, message: "Follow toggled successfully", data: result };
-  } catch (error) {
-    const message = errorMessage(error, "Failed to toggle follow");
-    log.error("Failed to toggle follow", { error });
-    return { success: false, message };
-  }
+  }, "Failed to toggle follow");
 }
 
 // @public
 export async function actionGetFollowStatus(input: unknown) {
-  const userId = await getCurrentUserId();
+  return withActionErrorHandling(async () => {
+    const userId = await getCurrentUserId();
 
-  try {
     const dto = validate(input, schemaActionInputGetFollowStatus);
     const result = await serviceGetFollowStatus({
       currentUserId: userId,
       targetUserId: dto.targetUserId,
     });
     return { success: true, message: "Follow status retrieved successfully", data: result };
-  } catch (error) {
-    const message = errorMessage(error, "Failed to get follow status");
-    log.error("Failed to get follow status", { error });
-    return { success: false, message };
-  }
+  }, "Failed to get follow status");
 }
 
 // @public
 export async function actionGetFollowers(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const dto = validate(input, schemaActionInputGetFollowers);
     const result = await serviceGetFollowers({
       userId: dto.userId,
@@ -78,16 +64,12 @@ export async function actionGetFollowers(input: unknown) {
       limit: dto.limit,
     });
     return { success: true, message: "Followers retrieved successfully", data: result };
-  } catch (error) {
-    const message = errorMessage(error, "Failed to get followers");
-    log.error("Failed to get followers", { error });
-    return { success: false, message };
-  }
+  }, "Failed to get followers");
 }
 
 // @public
 export async function actionGetFollowing(input: unknown) {
-  try {
+  return withActionErrorHandling(async () => {
     const dto = validate(input, schemaActionInputGetFollowing);
     const result = await serviceGetFollowing({
       userId: dto.userId,
@@ -95,9 +77,5 @@ export async function actionGetFollowing(input: unknown) {
       limit: dto.limit,
     });
     return { success: true, message: "Following retrieved successfully", data: result };
-  } catch (error) {
-    const message = errorMessage(error, "Failed to get following");
-    log.error("Failed to get following", { error });
-    return { success: false, message };
-  }
+  }, "Failed to get following");
 }

@@ -193,7 +193,7 @@ export function TextSpeakerClient() {
       <Card
         variant="bordered"
         padding="none"
-        style={{ fontFamily: "Times New Roman, serif" }}
+        className="font-serif"
       >
         {/* 文本输入框 */}
         <Textarea

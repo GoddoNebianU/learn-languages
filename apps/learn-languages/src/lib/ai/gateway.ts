@@ -6,7 +6,7 @@ import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
-import { errorMessage } from "@/lib/errors";
+import { ExpectedError, errorMessage } from "@/lib/errors";
 import type { ZodType } from "zod";
 
 const log = createLogger("ai-gateway");
@@ -19,12 +19,13 @@ const ACTIVITY_MAP: Record<string, string> = {
   language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
 };
 
-export class AIGatewayError extends Error {
+export class AIGatewayError extends ExpectedError {
   constructor(
     message: string,
     public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED",
   ) {
     super(message);
+    this.name = "AIGatewayError";
   }
 }
 

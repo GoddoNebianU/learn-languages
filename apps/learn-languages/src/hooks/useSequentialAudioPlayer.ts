@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import type { TtsVoice } from "@/shared/constants/preferences";
 
@@ -39,14 +39,14 @@ export function useSequentialAudioPlayer() {
   const advanceRef = useRef<() => void>(() => {});
   const [currentIndex, setCurrentIndex] = useState(-1);
 
-  const deactivate = useCallback(() => {
+  const deactivate = () => {
     activeRef.current = false;
     queueRef.current = [];
     indexRef.current = 0;
     setCurrentIndex(-1);
-  }, []);
+  };
 
-  const advance = useCallback(async () => {
+  const advance = async () => {
     const next = indexRef.current + 1;
     if (next >= queueRef.current.length) {
       deactivate();
@@ -60,7 +60,7 @@ export function useSequentialAudioPlayer() {
     } catch {
       deactivate();
     }
-  }, [player, deactivate]);
+  };
 
   // Sync latest advance into a ref so the mount-once `ended` listener never
   // goes stale. The write must live in an effect — react-hooks/refs disallows
@@ -82,43 +82,34 @@ export function useSequentialAudioPlayer() {
     // which is registered before this one (hooks run in call order).
   }, []);
 
-  const playAll = useCallback(
-    async (items: SequentialItem[]) => {
-      if (items.length === 0) return;
-      player.stop();
-      queueRef.current = items;
-      indexRef.current = 0;
-      activeRef.current = true;
-      setCurrentIndex(0);
-      try {
-        await player.speak(items[0].text, items[0].voice, false);
-      } catch {
-        deactivate();
-      }
-    },
-    [player, deactivate],
-  );
-
-  const playSingle = useCallback(
-    async (text: string, voice: TtsVoice) => {
+  const playAll = async (items: SequentialItem[]) => {
+    if (items.length === 0) return;
+    player.stop();
+    queueRef.current = items;
+    indexRef.current = 0;
+    activeRef.current = true;
+    setCurrentIndex(0);
+    try {
+      await player.speak(items[0].text, items[0].voice, false);
+    } catch {
       deactivate();
-      await player.playOrReplay(text, voice);
-    },
-    [player, deactivate],
-  );
+    }
+  };
 
-  const regenerate = useCallback(
-    async (text: string, voice: TtsVoice) => {
-      deactivate();
-      await player.speak(text, voice, true);
-    },
-    [player, deactivate],
-  );
+  const playSingle = async (text: string, voice: TtsVoice) => {
+    deactivate();
+    await player.playOrReplay(text, voice);
+  };
 
-  const stopAll = useCallback(() => {
+  const regenerate = async (text: string, voice: TtsVoice) => {
+    deactivate();
+    await player.speak(text, voice, true);
+  };
+
+  const stopAll = () => {
     deactivate();
     player.stop();
-  }, [player, deactivate]);
+  };
 
   return {
     isPlaying: player.isPlaying,

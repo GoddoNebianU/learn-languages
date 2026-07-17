@@ -1,7 +1,6 @@
 "use server";
 
-import { createLogger } from "@/lib/logger";
-import { UNKNOWN_ERROR_RESULT } from "@/lib/action-result";
+import { UNKNOWN_ERROR_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import {
   getAllCourses,
   searchCourses,
@@ -11,11 +10,9 @@ import type {
   ActionOutputSearchPublicCourses,
 } from "./course-action-dto";
 
-const log = createLogger("course-read-action");
-
 // @public
 export async function actionGetPublicCourses(): Promise<ActionOutputGetPublicCourses> {
-  try {
+  return withActionErrorHandling(async () => {
     const courses = getAllCourses();
     return {
       success: true,
@@ -29,17 +26,14 @@ export async function actionGetPublicCourses(): Promise<ActionOutputGetPublicCou
         chapterCount: c.chapterCount,
       })),
     };
-  } catch (e) {
-    log.error("Failed to get public courses", { error: e });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to get public courses", UNKNOWN_ERROR_RESULT.message);
 }
 
 // @public
 export async function actionSearchPublicCourses(
   query: string
 ): Promise<ActionOutputSearchPublicCourses> {
-  try {
+  return withActionErrorHandling(async () => {
     const courses = searchCourses(query);
     return {
       success: true,
@@ -53,8 +47,5 @@ export async function actionSearchPublicCourses(
         chapterCount: c.chapterCount,
       })),
     };
-  } catch (e) {
-    log.error("Failed to search public courses", { error: e, query });
-    return UNKNOWN_ERROR_RESULT;
-  }
+  }, "Failed to search public courses", UNKNOWN_ERROR_RESULT.message);
 }

@@ -56,14 +56,18 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   );
 
   const [isSaving, setIsSaving] = useState(false);
-  const [selectedDeckId, setSelectedDeckId] = useState<number | undefined>(
-    () => {
-      if (typeof window === "undefined") return undefined;
-      const saved = localStorage.getItem("dictionary-deck-id");
-      const parsed = saved ? Number(saved) : undefined;
-      return Number.isNaN(parsed) ? undefined : parsed;
+  const [selectedDeckId, setSelectedDeckId] = useState<number | undefined>(undefined);
+
+  // Mount-only hydration — localStorage access cannot live in useState's lazy
+  // initializer (project rule: browser API only inside effects/handlers).
+  useEffect(() => {
+    const saved = localStorage.getItem("dictionary-deck-id");
+    const parsed = saved ? Number(saved) : undefined;
+    if (parsed !== undefined && !Number.isNaN(parsed)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelectedDeckId(parsed);
     }
-  );
+  }, []);
 
   useEffect(() => {
     if (decks.length === 0) return;
