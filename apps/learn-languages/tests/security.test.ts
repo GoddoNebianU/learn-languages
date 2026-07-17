@@ -87,7 +87,6 @@ describe("security invariants", () => {
         const importsAI = [
           "@/lib/ai/dictionary/",
           "@/lib/ai/translator/",
-          "@/lib/ai/reading/",
           "@/lib/ai/tts",
           "@/lib/ai/llm",
         ].some((p) => src.includes(p));
@@ -101,15 +100,10 @@ describe("security invariants", () => {
     });
   });
 
-  describe("rate limiting counts all 6 AI operations", () => {
-    it("rate-limit-service AI_ACTIONS includes reading", () => {
-      const src = readSrc("src/modules/rate-limit/rate-limit-service.ts");
-      expect(src).toContain("reading.translate");
-    });
-
-    it("gateway ACTIVITY_MAP has 6 entries", () => {
+  describe("rate limiting counts all 5 AI operations", () => {
+    it("gateway ACTIVITY_MAP has 5 entries", () => {
       const src = readSrc("src/lib/ai/gateway.ts");
-      const ops = ["translate", "dictionary", "tts", "ipa", "language", "reading"];
+      const ops = ["translate", "dictionary", "tts", "ipa", "language"];
       for (const op of ops) {
         expect(src, `gateway missing operation: ${op}`).toContain(`${op}:`);
       }

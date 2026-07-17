@@ -1,4 +1,4 @@
-import { callDeepSeek } from "../deepseek-client";
+import { callDeepSeek } from "../../shared/llm-client";
 
 const UNIVERSAL_CHECKS = `## 普适核对（适用于任何语言对，必须逐条满足）
 A. 一致性：正文不得自相矛盾。

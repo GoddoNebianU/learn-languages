@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { callDeepSeek, printCost } from "./deepseek-client";
+import { callDeepSeek, printCost } from "../shared/llm-client";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");

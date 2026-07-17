@@ -1,5 +1,5 @@
 import { StateGraph, START, END, type LangGraphRunnableConfig } from "@langchain/langgraph";
-import { callDeepSeek } from "../deepseek-client";
+import { callDeepSeek } from "../../shared/llm-client";
 import { buildLessonPrompt } from "../course-prompt";
 import { parseLesson } from "../course-validate";
 import { linguisticCritiqueAndRevise } from "../critique/linguistic-critique";

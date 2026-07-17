@@ -1,3 +1,21 @@
+/**
+ * DeepSeek LLM client (OpenAI-compatible).
+ *
+ * Generic across generation pipelines — knows nothing about courses, library
+ * articles, or any specific domain. Shared by scripts/course-gen and
+ * scripts/library-gen.
+ *
+ * Features:
+ *   - Concurrency valve (DEEPSEEK_MAX_INFLIGHT) decouples structural fan-out
+ *     from DeepSeek's real ~20-25 concurrent in-flight ceiling.
+ *   - Thinking-mode support (pro+thinking burns budget on reasoning_content;
+ *     callers opt in explicitly).
+ *   - Cost tracking in CNY (separate hit/miss cache pricing for pro vs base).
+ *   - critiqueAndRevise: generic 2-call pattern (critique with pro+thinking,
+ *     then revise with jsonMode).
+ *
+ * Env: DEEPSEEK_API_KEY (required, throws at module load if absent).
+ */
 import OpenAI from "openai";
 import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
 import type { CompletionUsage } from "openai/resources/completions";
@@ -22,9 +40,8 @@ const client = new OpenAI({
  * DeepSeek's rate limit (500/min for pro) is a sustained-throughput limit, NOT
  * a concurrent-in-flight limit — empirically the endpoint drops queued
  * connections above ~20–25 simultaneous in-flight requests. This semaphore
- * decouples the graph's structural parallelism (all lessons may run at once)
- * from the API's real concurrency ceiling, so callers can fan out freely
- * while the client self-throttles to a safe in-flight count.
+ * decouples a script's structural parallelism from the API's real concurrency
+ * ceiling, so callers can fan out freely while the client self-throttles.
  */
 const MAX_INFLIGHT = parseInt(process.env.DEEPSEEK_MAX_INFLIGHT ?? "15", 10);
 let inflight = 0;
@@ -162,7 +179,7 @@ export async function critiqueAndRevise(content: string, critiquePrompt: string)
       { role: "system", content: "你是一位语言教材编写专家。根据审查意见改进内容，只返回 JSON。" },
       {
         role: "user",
-        content: `根据以下审查意见改进课程内容。保留原有 JSON 格式和所有字段，只返回改进后的 JSON，不要其他文字。\n\n审查意见：\n${critique}\n\n原始内容：\n${content}`,
+        content: `根据以下审查意见改进内容。保留原有 JSON 格式和所有字段，只返回改进后的 JSON，不要其他文字。\n\n审查意见：\n${critique}\n\n原始内容：\n${content}`,
       },
     ],
     { jsonMode: true, temperature: 0.3 },

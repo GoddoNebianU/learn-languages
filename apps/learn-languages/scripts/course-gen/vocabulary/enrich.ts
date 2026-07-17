@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { callDeepSeek, stripMarkdownJson } from "../deepseek-client";
-import { chunk } from "../shared/chunk";
+import { callDeepSeek, stripMarkdownJson } from "../../shared/llm-client";
+import { chunk } from "../../shared/chunk";
 import type { AnchoredCandidate, EnrichedCandidate } from "./types";
 
 const BATCH_SIZE = 12;

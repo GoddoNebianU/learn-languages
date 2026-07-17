@@ -24,7 +24,7 @@
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { printCost } from "./deepseek-client";
+import { printCost } from "../shared/llm-client";
 import { listLessonsOrdered, readLesson, updateLessonSection, type LessonRef } from "./shared/lesson-io";
 import { lemmatizeLesson, assembleVocabulary, type VocabularyPipelineDeps } from "./vocabulary/pipeline";
 import { LemmaStore, lemmasOfVocabulary } from "./vocabulary/lemma-store";

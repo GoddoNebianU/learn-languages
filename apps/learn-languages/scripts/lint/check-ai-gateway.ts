@@ -6,7 +6,6 @@ const GATEWAY_IMPORT = "callAI";
 const AI_IMPORT_PATTERNS = [
   "@/lib/ai/dictionary/",
   "@/lib/ai/translator/",
-  "@/lib/ai/reading/",
   "@/lib/ai/tts",
   "@/lib/ai/llm",
   "@/lib/ai/gateway",

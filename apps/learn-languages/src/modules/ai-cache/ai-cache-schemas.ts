@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { sharedTranslationResultSchema } from "@/shared/types/translator-type";
-import { readingResultSchema } from "@/shared/types/reading-type";
 import { ttsOutputSchema } from "@/lib/ai/tts-types";
 import { serviceOutputLookUpSchema } from "@/modules/dictionary/dictionary-service-dto";
 
@@ -9,7 +8,7 @@ import { serviceOutputLookUpSchema } from "@/modules/dictionary/dictionary-servi
  * Tightening callAI/getCached to this union means a typo'd or
  * unregistered operation is a compile error, not a silent cache miss.
  */
-export type AiOperation = "translate" | "dictionary" | "ipa" | "language" | "tts" | "reading";
+export type AiOperation = "translate" | "dictionary" | "ipa" | "language" | "tts";
 
 /**
  * One Zod schema per operation. `satisfies Record<AiOperation, z.ZodType>`
@@ -23,7 +22,6 @@ const OPERATION_SCHEMAS = {
   ipa: z.string(),
   language: z.string(),
   tts: ttsOutputSchema,
-  reading: readingResultSchema,
 } satisfies Record<AiOperation, z.ZodType>;
 
 /**

@@ -1,13 +1,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { printCost } from "./deepseek-client";
+import { printCost } from "../shared/llm-client";
 import { syllabusSchema, type Syllabus, type WorkItem } from "./course-types";
 import { lessonFileName } from "./course-prompt";
 import { isLessonValid, findFewShotExample } from "./course-validate";
 import { buildCourseGraph } from "./langgraph/course-graph";
 import type { CourseConfig, LessonResult } from "./langgraph/state";
-import { initLogger, log } from "./course-logger";
+import { initLogger, log } from "../shared/run-logger";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");
@@ -83,7 +83,7 @@ function summarize(results: LessonResult[]): string {
 async function main() {
   const { course, maxAttempts, concurrency, noFewShot } = parseArgs();
   const courseDir = join(DATA_DIR, course);
-  initLogger(course);
+  initLogger("course-gen", course);
 
   const syllabus = loadSyllabus(course);
   mkdirSync(courseDir, { recursive: true });
@@ -116,7 +116,7 @@ async function main() {
   log("run-summary", { results });
 
   printCost("Total");
-  const { getLogPath } = await import("./course-logger");
+  const { getLogPath } = await import("../shared/run-logger");
   console.log(`\nLog: ${getLogPath() ?? "n/a"}`);
 }
 

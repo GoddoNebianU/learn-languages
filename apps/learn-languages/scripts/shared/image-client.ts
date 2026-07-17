@@ -2,10 +2,10 @@
  * OpenRouter Image Generation API client.
  *
  * SRP: communicates with the OpenRouter `/api/v1/images` endpoint only.
- * Handles retries, timeouts, and cost tracking. Knows nothing about courses
- * or lessons — callers supply the prompt string.
+ * Handles retries, timeouts, and cost tracking. Generic across generation
+ * pipelines — callers supply the prompt string.
  *
- * Env: OPENROUTER_API_KEY (required)
+ * Env: OPENROUTER_API_KEY (required, throws at module load if absent).
  */
 import { Agent, fetch } from "undici";
 
@@ -108,7 +108,7 @@ export async function generateImage(
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-          "X-OpenRouter-Title": "learn-languages-course-gen",
+          "X-OpenRouter-Title": "learn-languages-gen",
         },
         body: JSON.stringify(body),
         signal: controller.signal,

@@ -85,9 +85,9 @@ export default async function HomePage() {
           color="#cc9988"
         ></LinkArea>
         <LinkArea
-          href="/reading"
-          name={t("reading.name")}
-          description={t("reading.description")}
+          href="/library"
+          name={t("library.name")}
+          description={t("library.description")}
           color="#8a7aaa"
         ></LinkArea>
         <LinkArea

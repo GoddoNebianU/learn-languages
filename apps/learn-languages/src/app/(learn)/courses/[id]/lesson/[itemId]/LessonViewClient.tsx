@@ -16,7 +16,7 @@ import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { DictionaryModal } from "@/components/ui/DictionaryModal";
+import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import { ExerciseSection } from "./ExerciseSection";
 import { CommentSection } from "../../CommentSection";
 import { useTranslations } from "next-intl";
@@ -25,7 +25,6 @@ import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent } from "@/modules/course/course-content-schemas";
 import { lessonContentSchema } from "@/modules/course/course-content-schemas";
-import { getDictDefLang } from "@/shared/constants/dictionary";
 
 const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto", "kurdish", "sindhi"];
 
@@ -58,17 +57,10 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
   const ql = (courseLanguage || "").toLowerCase();
-  const [dl, setDl] = useState("chinese");
-  const [dictWord, setDictWord] = useState<string | null>(null);
-  const [dictContext, setDictContext] = useState<string | undefined>(undefined);
+  const { onWordClick: handleDictClick, dictionaryModal } = useDictionaryLookup(ql);
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only available post-mount
-    setDl(getDictDefLang());
-  }, []);
 
   const handleSpeedChange = (rate: number) => {
     setPlaybackRate(rate);
@@ -99,10 +91,6 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
     const res = await actionMarkLessonCompleted(lesson.id);
     if (res.success) setCompleted(true);
     setMarkingDone(false);
-  };
-  const handleDictClick = (word: string, context?: string) => {
-    setDictWord(word);
-    setDictContext(context);
   };
   const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => <p><ClickableWords onClick={handleDictClick}>{children}</ClickableWords></p>,
@@ -295,15 +283,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
       </div>
     </VStack>
 
-    {dictWord && (
-      <DictionaryModal
-        word={dictWord}
-        queryLang={ql}
-        defLang={dl}
-        context={dictContext}
-        onClose={() => { setDictWord(null); setDictContext(undefined); }}
-      />
-    )}
+    {dictionaryModal}
     </div>
   );
 }

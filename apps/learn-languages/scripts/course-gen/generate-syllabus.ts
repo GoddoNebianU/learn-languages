@@ -11,7 +11,7 @@ import { z } from "zod";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "./deepseek-client";
+import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "../shared/llm-client";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");

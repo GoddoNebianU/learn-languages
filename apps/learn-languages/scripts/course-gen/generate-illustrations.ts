@@ -21,8 +21,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { callDeepSeek, printCost } from "./deepseek-client";
-import { generateImage, printImageCost } from "./image-client";
+import { callDeepSeek, printCost } from "../shared/llm-client";
+import { generateImage, printImageCost } from "../shared/image-client";
 import {
   buildScenePrompt,
   buildImagePrompt,
