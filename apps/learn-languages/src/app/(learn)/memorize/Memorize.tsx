@@ -158,6 +158,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
         <WordWall
           cards={cards}
           isReversed={controller.isReversed}
+          onToggleReverse={() => controller.setIsReversed(!controller.isReversed)}
           isAudioLoading={isAudioLoading}
           isLoggedIn={!!currentUserId}
           onPlayText={playTTS}

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, RefreshCw, Shuffle } from "lucide-react";
+import { ChevronLeft, ChevronRight, RefreshCw, Shuffle, RotateCcw } from "lucide-react";
 import { Button } from "@/design-system/button";
 import { HStack, VStack } from "@/design-system/stack";
 import { Range } from "@/design-system/range";
@@ -13,6 +13,7 @@ import { WordWallCard } from "./WordWallCard";
 interface WordWallProps {
   cards: ActionOutputCard[];
   isReversed: boolean;
+  onToggleReverse: () => void;
   isAudioLoading: boolean;
   isLoggedIn?: boolean;
   onPlayText: (text: string, regenerate?: boolean) => void;
@@ -26,7 +27,14 @@ const WALL_HEIGHT = "min(78dvh, 760px)";
  * 渲染层只负责「量尺寸 + 把坐标贴到 absolute 卡片上 + 工具栏」，
  * 几何与状态全部委托给 {@link useWordWall} / {@link word-wall-layout}。
  */
-export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlayText }: WordWallProps) {
+export function WordWall({
+  cards,
+  isReversed,
+  onToggleReverse,
+  isAudioLoading,
+  isLoggedIn,
+  onPlayText,
+}: WordWallProps) {
   const t = useTranslations("memorize.review");
   const containerRef = useRef<HTMLDivElement>(null);
   const wall = useWordWall(cards, 0, 0);
@@ -73,7 +81,7 @@ export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlay
                 if (!pos) return null;
                 return (
                   <WordWallCard
-                    key={`${card.id}-${wall.placementVersion}`}
+                    key={`${card.id}-${wall.placementVersion}-${isReversed}`}
                     card={card}
                     pos={pos}
                     cardW={wall.cardW}
@@ -133,6 +141,15 @@ export function WordWall({ cards, isReversed, isAudioLoading, isLoggedIn, onPlay
 
           {/* 布局控制：切批是否打乱 + 立即重排 */}
           <HStack justify="center" gap={2}>
+            <Button
+              variant="light"
+              size="sm"
+              onClick={onToggleReverse}
+              selected={isReversed}
+              leftIcon={<RotateCcw className="h-4 w-4" />}
+            >
+              {t("reverse")}
+            </Button>
             <Button
               variant="light"
               size="sm"

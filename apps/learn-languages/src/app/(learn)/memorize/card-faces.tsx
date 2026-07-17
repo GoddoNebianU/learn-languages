@@ -25,10 +25,10 @@ export interface CardFaceProps {
   onClickWord?: (word: string, context?: string) => void;
 }
 
-/** 包裹朗读/查词等交互控件：标记 data-no-drag，词墙拖动时跳过；click 冒泡也无副作用。 */
+/** 包裹朗读/查词等交互控件：阻止 click 冒泡到卡片祖先，避免误触发。 */
 export function NoBubble({ children }: { children: ReactNode }) {
   return (
-    <span data-no-drag onClick={(e) => e.stopPropagation()}>
+    <span onClick={(e) => e.stopPropagation()}>
       {children}
     </span>
   );
@@ -86,20 +86,28 @@ export function CardBackFace({
   return (
     <VStack align="stretch" gap={2} className="w-full max-w-lg">
       {card.meanings.map((m, idx) => (
-        <div key={idx} className="flex gap-3 text-left">
+        <div key={idx} className="flex flex-col gap-1 text-left">
           {m.partOfSpeech && (
-            <span className="min-w-[60px] shrink-0 text-sm font-medium text-primary-600">
-              {m.partOfSpeech}
-            </span>
+            <span className="text-sm font-medium text-primary-600">{m.partOfSpeech}</span>
           )}
           <div className="flex flex-col gap-1">
             <span className="text-gray-800">{m.definition}</span>
             {m.examples.map((e, exIdx) => (
-              <span
+              <div
                 key={exIdx}
-                className="flex items-start gap-1 border-l-2 border-primary-400/40 pl-2 text-sm italic text-gray-500"
+                className="flex flex-col gap-1 border-l-2 border-primary-400/40 pl-2"
               >
-                <span className="flex-1">
+                <NoBubble>
+                  <SpeakButtons
+                    text={e.example}
+                    playOrReplay={async (t) => onPlayText(t)}
+                    regenerate={async (t) => onPlayText(t, true)}
+                    isLoading={isAudioLoading}
+                    isLoggedIn={isLoggedIn}
+                    size={14}
+                  />
+                </NoBubble>
+                <span className="text-sm italic text-gray-500">
                   <NoBubble>
                     <ClickableWords onClick={(w, c) => onClickWord?.(w, c)}>
                       {e.example}
@@ -109,18 +117,7 @@ export function CardBackFace({
                     <span className="mt-0.5 block not-italic text-gray-400">{e.translation}</span>
                   )}
                 </span>
-                <NoBubble>
-                  <SpeakButtons
-                    text={e.example}
-                    playOrReplay={async (t) => onPlayText(t)}
-                    regenerate={async (t) => onPlayText(t, true)}
-                    isLoading={isAudioLoading}
-                    isLoggedIn={isLoggedIn}
-                    size={14}
-                    className="shrink-0"
-                  />
-                </NoBubble>
-              </span>
+              </div>
             ))}
           </div>
         </div>

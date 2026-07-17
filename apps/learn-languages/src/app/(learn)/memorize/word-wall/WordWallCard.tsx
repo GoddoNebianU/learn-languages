@@ -6,7 +6,6 @@ import type { CardPlacement } from "./word-wall-layout";
 import {
   CardFrontFace,
   CardBackFace,
-  CardReversedSpeak,
   memorizeFont,
   useDictionaryLookup,
 } from "../card-faces";
@@ -31,7 +30,6 @@ interface DragState {
   origX: number;
   origY: number;
   moved: boolean;
-  onControl: boolean;
 }
 
 export function WordWallCard({
@@ -47,7 +45,8 @@ export function WordWallCard({
 }: WordWallCardProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<DragState | null>(null);
-  const [flipped, setFlipped] = useState(false);
+  // isReversed 只设初始翻转面，不传给 faces —— 否则 content-swap + 翻转 = 双重反转
+  const [flipped, setFlipped] = useState(isReversed);
   const [grabbing, setGrabbing] = useState(false);
   const { onClickWord, modal } = useDictionaryLookup(card.queryLang);
 
@@ -58,24 +57,20 @@ export function WordWallCard({
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
-    const onControl = !!(e.target as HTMLElement).closest("[data-no-drag]");
     drag.current = {
       startX: e.clientX,
       startY: e.clientY,
       origX: pos.x,
       origY: pos.y,
       moved: false,
-      onControl,
     };
-    if (!onControl) {
-      setGrabbing(true);
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    }
+    setGrabbing(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     const s = drag.current;
-    if (!s || s.onControl) return;
+    if (!s) return;
     const dx = e.clientX - s.startX;
     const dy = e.clientY - s.startY;
     if (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD) s.moved = true;
@@ -92,11 +87,9 @@ export function WordWallCard({
     const s = drag.current;
     drag.current = null;
     if (!s) return;
-    if (!s.onControl) {
-      setGrabbing(false);
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-      if (!s.moved) setFlipped((f) => !f);
-    }
+    setGrabbing(false);
+    (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+    if (!s.moved) setFlipped((f) => !f);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -114,46 +107,41 @@ export function WordWallCard({
         style={{ left: pos.x, top: pos.y, width: cardW, height: cardH }}
       >
         <div
-          className={`touch-none select-none [perspective:1000px] ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
+          className="flex h-full w-full select-none flex-col [perspective:1000px]"
           style={{ height: "100%", width: "100%" }}
           role="button"
           tabIndex={0}
           onKeyDown={handleKeyDown}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
         >
           <div
-            className="relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d]"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            className={`flex h-7 w-full shrink-0 touch-none items-center rounded-t-xl border border-b-0 border-gray-200 bg-gray-100/60 ${grabbing ? "cursor-grabbing" : "cursor-grab"} hover:bg-gray-200/60`}
+          />
+          <div
+            className="relative min-h-0 w-full flex-1 transition-transform duration-500 [transform-style:preserve-3d]"
             style={{ transform: flipped ? "rotateY(180deg)" : "none" }}
           >
-            <div className="absolute inset-0 flex items-center justify-center rounded-xl border border-gray-200 bg-white p-4 shadow-sm [backface-visibility:hidden]">
+            <div className="absolute inset-0 flex items-center justify-center rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm [backface-visibility:hidden]">
               <CardFrontFace
                 card={card}
-                isReversed={isReversed}
+                isReversed={false}
                 isAudioLoading={isAudioLoading}
                 isLoggedIn={isLoggedIn}
                 onPlayText={onPlayText}
               />
             </div>
-            <div className="absolute inset-0 flex flex-col items-center gap-2 overflow-y-auto rounded-xl border border-primary-300 bg-gray-50 p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="absolute inset-0 flex flex-col items-center gap-2 overflow-y-auto rounded-b-xl border border-t-0 border-primary-300 bg-gray-50 p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <CardBackFace
                 card={card}
-                isReversed={isReversed}
+                isReversed={false}
                 isAudioLoading={isAudioLoading}
                 isLoggedIn={isLoggedIn}
                 onPlayText={onPlayText}
                 onClickWord={onClickWord}
               />
-              {isReversed && (
-                <CardReversedSpeak
-                  card={card}
-                  isAudioLoading={isAudioLoading}
-                  isLoggedIn={isLoggedIn}
-                  onPlayText={onPlayText}
-                />
-              )}
             </div>
           </div>
         </div>
