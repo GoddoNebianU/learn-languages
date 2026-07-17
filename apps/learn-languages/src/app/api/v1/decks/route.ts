@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseBody } from "@/lib/api-route-helpers";
+import { requireAuth, parseBody, withApiRoute } from "@/lib/api-route-helpers";
 import { visibilitySchema } from "@/lib/validation";
 import { serviceGetDecksByUserId, serviceCreateDeck, serviceGetDeckById } from "@/modules/deck/deck-service";
 
@@ -10,7 +10,7 @@ const deckCreateSchema = z.object({
   visibility: visibilitySchema.optional(),
 });
 
-export async function GET(request: NextRequest) {
+export const GET = withApiRoute(async (request: NextRequest) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -18,9 +18,9 @@ export async function GET(request: NextRequest) {
   if (!result.success || !result.data) return NextResponse.json({ error: result.message }, { status: 500 });
 
   return NextResponse.json({ decks: result.data });
-}
+}, "GET /api/v1/decks");
 
-export async function POST(request: NextRequest) {
+export const POST = withApiRoute(async (request: NextRequest) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -37,4 +37,4 @@ export async function POST(request: NextRequest) {
 
   const full = await serviceGetDeckById({ deckId: created.deckId });
   return NextResponse.json({ deck: full.data }, { status: 201 });
-}
+}, "POST /api/v1/decks");

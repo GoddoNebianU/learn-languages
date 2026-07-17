@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseIdParam, parseBody, forbidden, notFound } from "@/lib/api-route-helpers";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound, withApiRoute } from "@/lib/api-route-helpers";
 import { serviceCheckOwnership, serviceGetDeckById } from "@/modules/deck/deck-service";
 import {
   serviceGetCardsByDeckId,
@@ -33,10 +33,10 @@ function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; de
   }));
 }
 
-export async function GET(
+export const GET = withApiRoute<{ id: string }>(async (
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+  { params },
+) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -64,12 +64,12 @@ export async function GET(
       meanings: serializeCardMeanings(c.meanings ?? []),
     })),
   });
-}
+}, "GET /api/v1/decks/[id]/cards");
 
-export async function POST(
+export const POST = withApiRoute<{ id: string }>(async (
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+  { params },
+) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -102,4 +102,4 @@ export async function POST(
       meanings: serializeCardMeanings(card.meanings ?? []),
     },
   }, { status: 201 });
-}
+}, "POST /api/v1/decks/[id]/cards");

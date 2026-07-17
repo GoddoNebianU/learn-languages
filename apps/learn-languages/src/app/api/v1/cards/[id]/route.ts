@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseIdParam, parseBody, forbidden, notFound, actionError } from "@/lib/api-route-helpers";
+import { requireAuth, parseIdParam, parseBody, forbidden, notFound, actionError, withApiRoute } from "@/lib/api-route-helpers";
 import { serviceCheckOwnership } from "@/modules/deck/deck-service";
 import {
   serviceGetCardById,
@@ -39,10 +39,10 @@ async function getCardDeckId(cardId: number): Promise<number | null> {
   return card?.deckId ?? null;
 }
 
-export async function PUT(
+export const PUT = withApiRoute<{ id: string }>(async (
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+  { params },
+) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -78,12 +78,12 @@ export async function PUT(
       meanings: serializeCardMeanings(card.meanings ?? []),
     },
   });
-}
+}, "PUT /api/v1/cards/[id]");
 
-export async function DELETE(
+export const DELETE = withApiRoute<{ id: string }>(async (
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+  { params },
+) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -101,4 +101,4 @@ export async function DELETE(
   if (err) return err;
 
   return new NextResponse(null, { status: 204 });
-}
+}, "DELETE /api/v1/cards/[id]");

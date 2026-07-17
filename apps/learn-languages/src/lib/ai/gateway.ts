@@ -6,6 +6,7 @@ import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
+import { errorMessage } from "@/lib/errors";
 import type { ZodType } from "zod";
 
 const log = createLogger("ai-gateway");
@@ -52,9 +53,18 @@ export async function callAI<T>(
   }
 
   const rl = await checkRateLimit(resolvedUserId);
-  if (!rl.allowed) throw new AIGatewayError(rateLimitMessage(rl.used, rl.limit), "RATE_LIMITED");
+  if (!rl.allowed) {
+    log.warn("Rate limited", { userId: resolvedUserId, operation, used: rl.used, limit: rl.limit });
+    throw new AIGatewayError(rateLimitMessage(rl.used, rl.limit), "RATE_LIMITED");
+  }
 
-  const result = await executor();
+  let result: T;
+  try {
+    result = await executor();
+  } catch (e) {
+    log.error("AI executor failed", { operation, error: errorMessage(e) });
+    throw e;
+  }
 
   await setCached(operation, params, result);
 
@@ -64,7 +74,9 @@ export async function callAI<T>(
     action: activityAction,
     entityType: operation,
     metadata: params,
-  }).catch(() => {});
+  }).catch((e) => {
+    log.warn("Failed to log AI activity", { operation, error: errorMessage(e) });
+  });
 
   return result;
 }
