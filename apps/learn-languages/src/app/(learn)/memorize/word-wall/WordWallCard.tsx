@@ -99,6 +99,17 @@ export function WordWallCard({
     }
   };
 
+  // 两处 header 共享 drag.current 安全：backface-visibility:hidden 使同一时刻仅一个 face 可交互。
+  const headerHandlers = {
+    onPointerDown: handlePointerDown,
+    onPointerMove: handlePointerMove,
+    onPointerUp: handlePointerUp,
+    onPointerCancel: handlePointerUp,
+  };
+  const headerBase = `flex h-7 w-full shrink-0 touch-none items-center rounded-t-xl border border-b-0 bg-gray-100/60 ${
+    grabbing ? "cursor-grabbing" : "cursor-grab"
+  } hover:bg-gray-200/60`;
+
   return (
     <>
       <div
@@ -107,41 +118,40 @@ export function WordWallCard({
         style={{ left: pos.x, top: pos.y, width: cardW, height: cardH }}
       >
         <div
-          className="flex h-full w-full select-none flex-col [perspective:1000px]"
+          className="flex h-full w-full flex-col [perspective:1000px]"
           style={{ height: "100%", width: "100%" }}
           role="button"
           tabIndex={0}
           onKeyDown={handleKeyDown}
         >
           <div
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            className={`flex h-7 w-full shrink-0 touch-none items-center rounded-t-xl border border-b-0 border-gray-200 bg-gray-100/60 ${grabbing ? "cursor-grabbing" : "cursor-grab"} hover:bg-gray-200/60`}
-          />
-          <div
             className="relative min-h-0 w-full flex-1 transition-transform duration-500 [transform-style:preserve-3d]"
             style={{ transform: flipped ? "rotateY(180deg)" : "none" }}
           >
-            <div className="absolute inset-0 flex items-center justify-center rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm [backface-visibility:hidden]">
-              <CardFrontFace
-                card={card}
-                isReversed={false}
-                isAudioLoading={isAudioLoading}
-                isLoggedIn={isLoggedIn}
-                onPlayText={onPlayText}
-              />
+            <div className="absolute inset-0 flex flex-col [backface-visibility:hidden]">
+              <div {...headerHandlers} className={`${headerBase} border-gray-200`} />
+              <div className="flex min-h-0 flex-1 items-center justify-center rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm">
+                <CardFrontFace
+                  card={card}
+                  isReversed={false}
+                  isAudioLoading={isAudioLoading}
+                  isLoggedIn={isLoggedIn}
+                  onPlayText={onPlayText}
+                />
+              </div>
             </div>
-            <div className="absolute inset-0 flex flex-col items-center gap-2 overflow-y-auto rounded-b-xl border border-t-0 border-primary-300 bg-gray-50 p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-              <CardBackFace
-                card={card}
-                isReversed={false}
-                isAudioLoading={isAudioLoading}
-                isLoggedIn={isLoggedIn}
-                onPlayText={onPlayText}
-                onClickWord={onClickWord}
-              />
+            <div className="absolute inset-0 flex flex-col [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <div {...headerHandlers} className={`${headerBase} border-primary-300`} />
+              <div className="flex min-h-0 flex-1 flex-col items-center gap-2 overflow-y-auto rounded-b-xl border border-t-0 border-primary-300 bg-gray-50 p-4">
+                <CardBackFace
+                  card={card}
+                  isReversed={false}
+                  isAudioLoading={isAudioLoading}
+                  isLoggedIn={isLoggedIn}
+                  onPlayText={onPlayText}
+                  onClickWord={onClickWord}
+                />
+              </div>
             </div>
           </div>
         </div>
