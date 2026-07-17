@@ -79,6 +79,7 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
 - 禁止使用目标语言（${opts.lang}）的文字编写标题、描述或任何大纲字段。
 - 禁止双语混排（例如 "${opts.lang} + ${opts.learner}" 拼接的标题是禁止的）。
 - 标题中可以提及目标语言的名称（用学习者母语书写，如中文"日语"、英文"Japanese"），但不得使用目标语言自身的文字。
+- 标题中不要标注学习者母语或受众群体（如"（中文母语者）"是多余的，learnerLanguage 字段已记录此信息）。
 - 章节和课时的编号格式遵循学习者母语的命名习惯（如中文用"第一章/第1课"，英文用"Chapter 1/Lesson 1"）。
 
 ## 第一步：语言分析
