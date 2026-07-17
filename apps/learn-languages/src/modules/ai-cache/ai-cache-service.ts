@@ -1,6 +1,8 @@
 import { createLogger } from "@/lib/logger";
 import type { ZodType } from "zod";
 import { repoFindAiCache, repoUpsertAiCache } from "@/modules/ai-cache/ai-cache-repository";
+import { getOperationSchema } from "@/modules/ai-cache/ai-cache-schemas";
+import { AI_CACHE } from "@/config/app";
 
 const log = createLogger("ai-cache");
 
@@ -22,14 +24,21 @@ export async function getCached<T>(
   try {
     const key = makeCacheKey(operation, params);
     const entry = await repoFindAiCache(key);
-    if (entry !== null) {
-      log.debug("Cache hit", { operation, key });
-      if (schema) {
-        return schema.parse(entry);
-      }
-      return entry as T;
+    if (entry === null) return null;
+
+    const ageMs = Date.now() - entry.updatedAt.getTime();
+    if (ageMs > AI_CACHE.TTL_MS) {
+      log.debug("Cache entry expired, treating as miss", { operation, ageMs });
+      return null;
     }
-    return null;
+
+    log.debug("Cache hit", { operation, key });
+
+    const effectiveSchema = schema ?? (getOperationSchema(operation) as ZodType<T> | undefined);
+    if (effectiveSchema) {
+      return effectiveSchema.parse(entry.output);
+    }
+    return entry.output as T;
   } catch (e) {
     log.warn("Cache read failed, treating as miss", { operation, error: String(e) });
     return null;
@@ -45,6 +54,9 @@ export async function setCached<T>(
     const key = makeCacheKey(operation, params);
     await repoUpsertAiCache(operation, key, params, output);
   } catch (e) {
-    log.warn("Cache write failed, continuing", { operation, error: String(e) });
+    log.warn("Cache write failed; next identical request will re-run executor and consume rate-limit quota", {
+      operation,
+      error: String(e),
+    });
   }
 }

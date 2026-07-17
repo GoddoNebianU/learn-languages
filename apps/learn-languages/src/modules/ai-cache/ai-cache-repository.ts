@@ -1,12 +1,14 @@
 import { prisma } from "@/lib/db";
 import { Prisma } from "../../../generated/prisma/client";
 
-export async function repoFindAiCache(cacheKey: string): Promise<unknown | null> {
+export async function repoFindAiCache(
+  cacheKey: string,
+): Promise<{ output: unknown; updatedAt: Date } | null> {
   const entry = await prisma.aiCache.findUnique({
     where: { cacheKey },
-    select: { output: true },
+    select: { output: true, updatedAt: true },
   });
-  return entry?.output ?? null;
+  return entry ? { output: entry.output, updatedAt: entry.updatedAt } : null;
 }
 
 export async function repoUpsertAiCache(
@@ -20,11 +22,11 @@ export async function repoUpsertAiCache(
     create: {
       operation,
       cacheKey,
-      input: structuredClone(params) as Prisma.InputJsonValue,
-      output: structuredClone(output) as Prisma.InputJsonValue,
+      input: params as Prisma.InputJsonValue,
+      output: output as Prisma.InputJsonValue,
     },
     update: {
-      output: structuredClone(output) as Prisma.InputJsonValue,
+      output: output as Prisma.InputJsonValue,
     },
   });
 }

@@ -40,7 +40,6 @@ export async function actionLookUpDictionary(
             forceRefresh: validated.forceRefresh,
           },
         }),
-      undefined,
       userId,
     );
 

@@ -40,7 +40,7 @@
 - schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库
 - AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
-- 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 和 `getCached<T>()` 支持可选 `schema` 参数，传入时自动校验
+- 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
 - `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`
 - Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传
 - 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统
@@ -90,9 +90,13 @@ const result = await callAI("translate", { sourceText, sourceLanguage, targetLan
 
 缓存是强制的：translate/dictionary/ipa/language/tts/reading 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
 
-缓存容错：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存。
+缓存校验：每个 operation 的输出 schema 集中登记在 `OPERATION_SCHEMAS`（`src/modules/ai-cache/ai-cache-schemas.ts`）。`getCached` 读取时自动按注册表校验，脏数据/旧 schema 数据不会流到前端。新增 operation 必须在此登记，`satisfies Record<AiOperation, ZodType>` 在编译期强制完整性——漏登记是编译错误而非静默缓存失效。`callAI` 的第一个参数类型为 `AiOperation` 联合，未注册的 operation 无法通过编译。
 
-TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young adult）；课程对话行 / 文章的 `gender` 字段为必选项（`"male"` / `"female"`），标记朗读者性别传入。`useAudioPlayer` hook 管理缓存分层。ApiKey 服务端消费，永不暴露前端。
+缓存 TTL：AiCache 结果有效期 `AI_CACHE.TTL_MS`（`src/config/app.ts`，默认 90 天）。`getCached` 读取时检查 `updatedAt`，过期当 miss（不返回过期数据）。过期行的物理清理由 `scripts/cleanup-ai-cache.ts` 负责（幂等，建议 cron 定期执行）。
+
+缓存容错：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存读取（但仍写入覆盖）。
+
+TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young adult）；课程对话行 / 文章的 `gender` 字段为必选项（`"male"` / `"female"`），标记朗读者性别传入。客户端 `useAudioPlayer` hook 仅持有当前一条音频 blob（同会话内复用，切换文本/刷新页面后依赖服务端 AiCache 重新走 base64 → blob）。ApiKey 服务端消费，永不暴露前端。
 
 ## 认证
 
@@ -147,7 +151,7 @@ DATABASE_URL=prod_db_url pnpm prisma db push
 - 用 `prisma db push`，不用 migration
 - Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`
 - `SystemConfig` 是单行表（id=1），存 4 个功能开关 + services JSON
-- `AiCache` 用 `cacheKey @unique` upsert，`@@index([operation])`
+- `AiCache` 用 `cacheKey @unique` upsert，`@@index([operation])`；结果有效期见 `AI_CACHE.TTL_MS`，过期清理见 `scripts/cleanup-ai-cache.ts`
 
 ## 技术栈
 

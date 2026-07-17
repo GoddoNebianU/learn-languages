@@ -45,3 +45,13 @@ export const CAPABILITY = {
   /** In-memory cache TTL for system_config (milliseconds) */
   CACHE_TTL_MS: 60_000,
 } as const;
+
+// ─── AI Result Cache ────────────────────────────────────
+export const AI_CACHE = {
+  /**
+   * TTL for cached AI results (translate / dictionary / ipa / language /
+   * tts / reading). Entries older than this are treated as a miss on read
+   * and periodically purged by scripts/cleanup-ai-cache.ts.
+   */
+  TTL_MS: 90 * 24 * 60 * 60 * 1000, // 90 days
+} as const;

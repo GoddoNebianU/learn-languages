@@ -1,5 +1,6 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
+import type { AiOperation } from "@/modules/ai-cache/ai-cache-schemas";
 import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limit-service";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -28,12 +29,12 @@ export class AIGatewayError extends Error {
 }
 
 export async function callAI<T>(
-  operation: string,
+  operation: AiOperation,
   rawParams: Record<string, string>,
   forceRefresh: boolean,
   executor: () => Promise<T>,
-  schema?: ZodType<T>,
   userId?: string,
+  schema?: ZodType<T>,
 ): Promise<T> {
   const resolvedUserId = userId ?? (await getCurrentUserId());
   if (!resolvedUserId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);

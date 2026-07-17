@@ -8,6 +8,7 @@ import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
+import type { TtsOutput } from "@/lib/ai/tts-types";
 
 const log = createLogger("tts");
 
@@ -210,10 +211,7 @@ export async function synthesizeTts(
   text: string,
   voice: TtsVoice = DEFAULT_TTS_VOICE,
   forceRefresh = false,
-): Promise<{
-  audio: string;
-  contentType: string;
-} | null> {
+): Promise<TtsOutput | null> {
   try {
     const { callAI } = await import("@/lib/ai/gateway");
     return await callAI("tts", { text, voice }, forceRefresh, async () => {
