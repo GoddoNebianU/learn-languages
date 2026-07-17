@@ -34,7 +34,6 @@ export default async function CourseDetailPage({
     items: getChapterItems(id, chapter.id).map((item) => ({
       ...item,
       content: null,
-      deckId: null,
     })),
   }));
 

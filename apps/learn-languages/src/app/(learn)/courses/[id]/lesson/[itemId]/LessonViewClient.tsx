@@ -199,7 +199,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
           <HStack justify="between" align="center">
             <Heading level="h2" className="border-b border-gray-200 pb-2">{t("vocabulary")}</Heading>
             <Link
-              href={`/memorize?course=${courseId}&chapter=${lesson.chapterId}`}
+              href={`/memorize?course=${courseId}&lesson=${lesson.id}`}
               className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
             >
               <GraduationCap size={16} />

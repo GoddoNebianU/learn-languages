@@ -117,8 +117,7 @@ const userId = auth;
 
 - SpeakButtons（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
 - 能力系统：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
-- 牌组 source 过滤：`source="course"` 的课程牌组在 `/decks` 页所有标签中必须被过滤掉
-- Course-Chapter-ChapterItem 三级结构：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。词汇 Deck 通过 `Deck.sourceCourseId` + `Deck.sourceChapterItemId` 关联课程课时
+- Course-Chapter-ChapterItem 三级结构：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。课程词汇运行时由 `getChapterItem`/`getChapterVocabulary` 直读 JSON，不持久化到 DB
 - 课程插图：每课 JSON 可有 `illustration: { path, alt }` 字段（可选）。插图 PNG 存放在 `public/courses/{slug}/illustrations/{lesson-id}.png`（512×512），由 `scripts/course-gen/generate-illustrations.ts` 生成。风格一致性由 `illustration-prompt.ts` 中的 `ILLUSTRATION_STYLE` 常量统一控制。生成流程：DeepSeek 合成英文场景描述 → OpenRouter FLUX 生图。已有插图的课程自动跳过（幂等），`--force` 可强制重生成
 - 管理后台：独立 JWT 认证（`/admin`），配置热改后必须调 `invalidateCapabilityCache()`
 

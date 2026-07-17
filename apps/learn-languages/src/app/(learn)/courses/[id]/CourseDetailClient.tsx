@@ -176,7 +176,7 @@ export function CourseDetailClient({
                       <ChevronRight size={16} className="shrink-0 text-gray-300" />
                     </Link>
                     <Link
-                      href={`/memorize?course=${course.id}&chapter=${chapter.id}`}
+                      href={`/memorize?course=${course.id}&lesson=${singleItem.id}`}
                       className="flex shrink-0 items-center gap-1.5 border-l border-gray-100 px-4 py-4 text-sm font-medium text-primary-600 transition-colors hover:bg-primary-50"
                     >
                       <Layers size={16} />

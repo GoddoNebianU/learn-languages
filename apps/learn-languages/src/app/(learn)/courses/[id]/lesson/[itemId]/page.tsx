@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { prisma } from "@/lib/db";
 import { getCourse, getChapterItem } from "@/modules/course/course-data";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { LessonViewClient } from "./LessonViewClient";
@@ -31,11 +30,6 @@ export default async function LessonPage({
   const item = getChapterItem(id, itemId);
   if (!item) redirect(`/courses/${id}`);
 
-  const deck = await prisma.deck.findFirst({
-    where: { sourceCourseId: id, sourceChapterItemId: itemId },
-    select: { id: true },
-  });
-
   const t = await getTranslations("courses");
   const userId = await getCurrentUserId();
 
@@ -51,11 +45,7 @@ export default async function LessonPage({
         </Link>
       </div>
       <LessonViewClient
-        lesson={{
-          ...item,
-          content: item.content,
-          deckId: deck?.id ?? null,
-        }}
+        lesson={item}
         courseTitle={course.title}
         courseId={id}
         courseLanguage={course.language}

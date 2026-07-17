@@ -126,9 +126,6 @@ model Deck {
   desc       String         @default("") @db.Text
   userId     String
   visibility Visibility     @default(PRIVATE)
-  source     String?
-  sourceCourseId     String?
-  sourceChapterItemId String?
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
   sortOrder  Int            @default(0)
@@ -138,8 +135,6 @@ model Deck {
 
   @@index([userId])
   @@index([visibility])
-  @@index([source])
-  @@index([sourceCourseId, sourceChapterItemId])
   @@map("decks")
 }
 

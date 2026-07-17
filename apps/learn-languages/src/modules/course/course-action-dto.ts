@@ -78,7 +78,6 @@ export type ActionOutputChapterItem = {
   title: string;
   sortOrder: number;
   content: LessonContent | null;
-  deckId: number | null;
 };
 
 export type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "./course-content-schemas";

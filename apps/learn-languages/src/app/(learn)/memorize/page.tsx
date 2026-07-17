@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { actionGetDeckById } from "@/modules/deck/deck-action";
-import { getCourse, getChapters, getChapterVocabulary } from "@/modules/course/course-data";
+import { getCourse, getChapters, getChapterItem, getChapterVocabulary } from "@/modules/course/course-data";
 import type { VocabularyItem } from "@/modules/course/course-content-schemas";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { Memorize } from "./Memorize";
 
-type MemorizeSearchParams = { deck_id?: string; course?: string; chapter?: string };
+type MemorizeSearchParams = { deck_id?: string; course?: string; chapter?: string; lesson?: string };
 
 function mapVocabToCards(items: VocabularyItem[], queryLang: string): ActionOutputCard[] {
   const now = new Date();
@@ -38,7 +38,14 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<MemorizeSearchParams>;
 }): Promise<Metadata> {
-  const { deck_id, course, chapter } = await searchParams;
+  const { deck_id, course, chapter, lesson } = await searchParams;
+
+  if (course && lesson) {
+    const courseInfo = getCourse(course);
+    const item = courseInfo ? getChapterItem(course, lesson) : null;
+    const title = courseInfo && item ? `${courseInfo.title} — ${item.title}` : "Study Mode";
+    return { title: `${title} | Learn Languages`, description: "Study lesson vocabulary." };
+  }
 
   if (course && chapter) {
     const courseInfo = getCourse(course);
@@ -60,7 +67,23 @@ export default async function MemorizePage({
   searchParams: Promise<MemorizeSearchParams>;
 }) {
   const userId = await getCurrentUserId();
-  const { deck_id, course, chapter } = await searchParams;
+  const { deck_id, course, chapter, lesson } = await searchParams;
+
+  if (course && lesson) {
+    const courseInfo = getCourse(course);
+    if (!courseInfo) redirect("/courses");
+
+    const item = getChapterItem(course, lesson);
+    if (!item) redirect(`/courses/${course}`);
+
+    const vocab = item.content.vocabulary?.items ?? [];
+    if (vocab.length === 0) redirect(`/courses/${course}/lesson/${lesson}`);
+
+    const cards = mapVocabToCards(vocab, courseInfo.language || "en");
+    const deckName = `${courseInfo.title} — ${item.title}`;
+
+    return <Memorize deckName={deckName} initialCards={cards} currentUserId={userId} />;
+  }
 
   if (course && chapter) {
     const courseInfo = getCourse(course);

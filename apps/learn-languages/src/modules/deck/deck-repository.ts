@@ -30,7 +30,6 @@ type DeckWithPublicIncludes = {
   desc: string;
   userId: string;
   visibility: Visibility;
-  source: string | null;
   createdAt: Date;
   updatedAt: Date;
   _count?: { cards?: number; favorites?: number };
@@ -44,7 +43,6 @@ function mapDeckToPublicOutput(deck: DeckWithPublicIncludes): RepoOutputPublicDe
     desc: deck.desc,
     userId: deck.userId,
     visibility: deck.visibility,
-    source: deck.source,
     createdAt: deck.createdAt,
     updatedAt: deck.updatedAt,
     cardCount: deck._count?.cards ?? 0,
@@ -99,7 +97,6 @@ export async function repoGetDeckById(input: RepoInputGetDeckById): Promise<Repo
     desc: deck.desc,
     userId: deck.userId,
     visibility: deck.visibility,
-    source: deck.source,
     createdAt: deck.createdAt,
     updatedAt: deck.updatedAt,
     cardCount: deck._count?.cards ?? 0,
@@ -111,7 +108,7 @@ export async function repoGetDecksByUserId(
 ): Promise<RepoOutputDeck[]> {
   log.debug("Getting decks by userId", { userId: input.userId });
   const decks = await prisma.deck.findMany({
-    where: { userId: input.userId, OR: [{ source: { not: "course" } }, { source: null }] },
+    where: { userId: input.userId },
     include: {
       _count: {
         select: { cards: true },
@@ -127,7 +124,6 @@ export async function repoGetDecksByUserId(
     desc: deck.desc,
     userId: deck.userId,
     visibility: deck.visibility,
-    source: deck.source,
     createdAt: deck.createdAt,
     updatedAt: deck.updatedAt,
     cardCount: deck._count?.cards ?? 0,
@@ -140,7 +136,7 @@ export async function repoGetPublicDecks(
   const { limit = 50, offset = 0, orderBy = "createdAt" } = input;
 
   const decks = await prisma.deck.findMany({
-    where: { visibility: Visibility.PUBLIC, OR: [{ source: { not: "course" } }, { source: null }] },
+    where: { visibility: Visibility.PUBLIC },
     include: {
       _count: {
         select: { cards: true, favorites: true },
@@ -328,10 +324,7 @@ export async function repoSearchPublicDecks(
   const decks = await prisma.deck.findMany({
     where: {
       visibility: Visibility.PUBLIC,
-      AND: [
-        { OR: [{ source: { not: "course" } }, { source: null }] },
-        { OR: [{ name: { contains: query, mode: "insensitive" } }, { desc: { contains: query, mode: "insensitive" } }] },
-      ],
+      OR: [{ name: { contains: query, mode: "insensitive" } }, { desc: { contains: query, mode: "insensitive" } }],
     },
     include: {
       _count: {
@@ -355,7 +348,7 @@ export async function repoGetUserFavoriteDecks(
 ): Promise<RepoOutputUserFavoriteDeck[]> {
   log.debug("Getting user favorite decks", { userId: input.userId });
   const favorites = await prisma.deckFavorite.findMany({
-    where: { userId: input.userId, deck: { OR: [{ source: { not: "course" } }, { source: null }] } },
+    where: { userId: input.userId },
     include: {
       deck: {
         include: {
