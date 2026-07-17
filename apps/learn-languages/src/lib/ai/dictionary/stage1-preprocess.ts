@@ -91,12 +91,13 @@ ${retrySection}
 
 第三步：词形还原
 将上一步的结果还原为词典原形（lemma）。只要该词存在任何词形变化，就必须还原为原形——一律适用，不要因语言而跳过。
-- 复数→单数：cats→cat
-- 过去式→原形：ran→run、走った→走る
-- 派生→原形：shamefully→shame
-- 比较级→原级：bigger→big
-- 活用形→辞典形：먹었어→먹다
+- 复数 cats 的原形是 cat
+- 过去式 ran 的原形是 run，走った 的原形是 走る
+- 派生词 shamefully 的原形是 shame
+- 比较级 bigger 的原形是 big
+- 活用形 먹었어 的辞典形是 먹다
 - 短语不还原，保留完整形式
+（本步只说明「如何还原为原形」，不使用箭头符号。inflectionNote 的箭头方向以末尾「注意」一节的规则为准，不要把本步的措辞带进 inflectionNote。）
 
 第四步：验证
 确认 standardForm 是查询语言中的词，不是输入语言的词。
@@ -108,19 +109,22 @@ ${retrySection}
   "standardForm": "词典原形（必须是查询语言）",
   "confidence": "high" | "medium" | "low",
   "reason": "错误原因，成功时为空字符串",
-  "inflectionNote": "当输入不是原形时填写：先一句话说明是什么形式，再用 → 从原形串联到用户输入的完整变形过程（详见下方示例）。输入即原形（含仅做语言间翻译）时留空字符串"
+  "inflectionNote": "当输入不是原形时填写：先一句话点明原形及其变形类型，再用 → 从原形串联到用户输入（原形在前、用户输入在后，详见下方示例）。输入即原形（含仅做语言间翻译）时留空字符串"
 }
 
 注意：
 - isValid=false 时，在 reason 中说明原因
 - 成功时 reason 为空字符串 ""
-- inflectionNote 规则：只要用户输入存在词形变化（一律适用，不要因语言而省略），就必须给出变形箭头链——先一句话说明是什么形式，再用 → 从原形串联到用户输入；多步变形要列出全部中间形式，多个箭头连接，每步可在括号内标注发生了什么变化。
+- inflectionNote 规则：只要用户输入存在词形变化（一律适用，不要因语言而省略），就必须给出变形箭头链。
+  【箭头方向（硬性要求）】链的第一个词永远是原形（即 standardForm），最后一个词永远是用户输入；箭头方向恒为「原形 → … → 用户输入」。绝不能反过来写成「用户输入 → 原形」。
+  【格式】先用一句话点明原形及其变形类型，再用 → 从原形串联到用户输入；多步变形要列出全部中间形式，每步可在括号内标注发生了什么变化。
   示例（inflectionNote 的值）：
   · 输入 "cats"：应输出 "cat 的复数形式：cat → cats"
   · 输入 "ran"：应输出 "run 的过去式：run → ran"
   · 输入 "shamefully"：应输出 "由原形 shame 经派生：shame → shameful（加 -ful，形容词）→ shamefully（加 -ly，副词）"
   · 输入 "走った"：应输出 "走る 的过去形：走る → 走った"
   · 多步变形同理：原形 → 中间形式1（变化）→ 中间形式2（变化）→ … → 用户输入
+  【禁止】不要输出 "cats → cat"、"ran → run" 这类「用户输入 → 原形」的反向链——那是还原方向，不是变形链。
 - 只返回 JSON，不要其他文字
 `.trim();
 }
@@ -154,6 +158,62 @@ function validatePreprocessResult(result: PreprocessResult): PreprocessResult {
   };
 }
 
+/**
+ * Guarantee the inflection-note arrow chain runs base form → … → user input.
+ * The LLM sometimes emits the reversed "restoration" direction; when the
+ * reversal is unambiguous (chain starts with the input and ends with the
+ * standardForm) the chain is flipped. Per-step parenthetical notes travel with
+ * their term, and notes whose direction can't be determined are left untouched.
+ */
+function normalizeInflectionNoteDirection(
+  result: PreprocessResult,
+  input: string,
+): PreprocessResult {
+  const note = result.inflectionNote;
+  if (!note || !note.includes("→")) return result;
+
+  const nBase = result.standardForm.trim().toLowerCase();
+  const nInput = input.trim().toLowerCase();
+  if (nBase === nInput) return result;
+
+  const parts = note.split("→");
+  if (parts.length < 2) return result;
+
+  const extractWord = (raw: string): string => {
+    let s = raw.trim();
+    const colon = Math.max(s.lastIndexOf("："), s.lastIndexOf(":"));
+    if (colon !== -1) s = s.slice(colon + 1);
+    const paren = s.search(/[（(]/);
+    if (paren !== -1) s = s.slice(0, paren);
+    const tokens = s.trim().split(/\s+/).filter(Boolean);
+    return (tokens[tokens.length - 1] ?? "").toLowerCase();
+  };
+
+  const firstWord = extractWord(parts[0]);
+  const lastWord = extractWord(parts[parts.length - 1]);
+
+  const alreadyCorrect = firstWord === nBase && lastWord === nInput;
+  const reversed = firstWord === nInput && lastWord === nBase && firstWord !== lastWord;
+  if (alreadyCorrect || !reversed) return result;
+
+  // Keep the descriptive lead-in (up to the last colon) and reverse only the chain.
+  const firstRaw = parts[0];
+  const colon = Math.max(firstRaw.lastIndexOf("："), firstRaw.lastIndexOf(":"));
+  const leadIn = colon !== -1 ? firstRaw.slice(0, colon + 1) : "";
+  const firstTerm = colon !== -1 ? firstRaw.slice(colon + 1) : firstRaw;
+
+  const terms = [
+    firstTerm.trim(),
+    ...parts.slice(1, -1).map((p) => p.trim()),
+    parts[parts.length - 1].trim(),
+  ];
+  const reversedChain = terms.reverse().join(" → ");
+  const fixedNote = leadIn ? `${leadIn}${reversedChain}` : reversedChain;
+
+  log.info("Corrected reversed inflection-note chain direction", { from: note, to: fixedNote });
+  return { ...result, inflectionNote: fixedNote };
+}
+
 export async function preprocessInput(text: string, queryLang: string): Promise<PreprocessResult> {
   try {
     const result = await callPreprocessLLM(text, queryLang);
@@ -161,6 +221,8 @@ export async function preprocessInput(text: string, queryLang: string): Promise<
     if (!result.isValid) {
       return result;
     }
+
+    let finalResult = result;
 
     if (
       result.standardForm.trim().toLowerCase() === text.trim().toLowerCase() &&
@@ -180,15 +242,15 @@ export async function preprocessInput(text: string, queryLang: string): Promise<
 
       if (retried.isValid && retried.standardForm.trim().toLowerCase() !== text.trim().toLowerCase()) {
         log.info("Retry succeeded", { standardForm: retried.standardForm });
-        return retried;
+        finalResult = retried;
+      } else {
+        log.warn("Retry also returned untranslated input, using original result", {
+          standardForm: retried.standardForm,
+        });
       }
-
-      log.warn("Retry also returned untranslated input, using original result", {
-        standardForm: retried.standardForm,
-      });
     }
 
-    return result;
+    return normalizeInflectionNoteDirection(finalResult, text);
   } catch (error) {
     log.error("Preprocess failed", {
       error: errorMessage(error),
