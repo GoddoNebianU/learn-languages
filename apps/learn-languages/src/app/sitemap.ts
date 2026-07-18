@@ -1,6 +1,20 @@
 import type { MetadataRoute } from "next";
+import { getUyghurManifest } from "@/lib/grammar/grammar-data";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://lang.lernu.cc";
+
+/**
+ * Per-chapter routes under /grammar/uyghur/[chapter] — generated from
+ * the manifest so new chapters automatically appear in the sitemap.
+ */
+const GRAMMAR_CHAPTER_ROUTES = (() => {
+  const manifest = getUyghurManifest();
+  return [...manifest.outlines, ...manifest.tables].map((entry) => ({
+    path: `/grammar/uyghur/${entry.id}`,
+    priority: 0.6,
+    changeFrequency: "monthly" as const,
+  }));
+})();
 
 const STATIC_ROUTES = [
   { path: "", priority: 1.0, changeFrequency: "weekly" as const },
@@ -12,6 +26,7 @@ const STATIC_ROUTES = [
   { path: "/decks", priority: 0.9, changeFrequency: "daily" as const },
   { path: "/grammar", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/grammar/uyghur", priority: 0.8, changeFrequency: "monthly" as const },
+  ...GRAMMAR_CHAPTER_ROUTES,
   { path: "/library", priority: 0.8, changeFrequency: "weekly" as const },
   { path: "/courses", priority: 0.9, changeFrequency: "daily" as const },
   { path: "/explore", priority: 0.8, changeFrequency: "daily" as const },
