@@ -11,6 +11,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { getCapabilities } from "@/lib/capability";
 import { CapabilityHydrator } from "@/components/capability-hydrator";
 import { PostHogProvider } from "./posthog-provider";
+import { ugFont } from "./fonts";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -57,7 +58,7 @@ export default async function RootLayout({
   const capabilities = await getCapabilities();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={ugFont.variable} suppressHydrationWarning>
       <body className={`antialiased`}>
         <StrictMode>
           <PostHogProvider>

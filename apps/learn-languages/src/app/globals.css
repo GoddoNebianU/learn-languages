@@ -180,6 +180,16 @@
 
   /* 层级 */
   --z-index-modal: 50;
+
+  /**
+   * 老维文（阿拉伯字母）字体栈
+   *
+   * 优先使用 Uyghur-locale 系统/用户安装的字体（UKIJ / Alkatip），
+   * 回落到通过 next/font/local 预加载的 Noto Naskh Arabic，再回落
+   * 到其他常见 Arabic 字体。生成 `font-ug` utility。
+   */
+  --font-ug: var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma",
+             "Alkatip Tor", "Scheherazade New", "Amiri", serif;
 }
 
 /**
@@ -355,4 +365,73 @@ samp {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--foreground-secondary);
+}
+
+/**
+ * 老维文（Arabic script）显示
+ *
+ * 内联 Uyghur 片段由 `EnrichedText` 包裹成 `<span dir="rtl" class="font-ug">`。
+ * 此处统一字号与行高，与 uyghur-grammar-chart 原样式一致：稍大于
+ * 中文正文（1.18em）+ 行高 1.7，避免阿拉伯字母在密集中文行内拥挤。
+ */
+.font-ug {
+  font-size: 1.18em;
+  line-height: 1.7;
+}
+
+/**
+ * 打印 — A4 单页完整语法书
+ *
+ * 镜像 uyghur-grammar-chart 原 @media print 块：隐藏 SPA chrome（导航、
+ * 按钮），收紧字号，避免表格行跨页断裂，重复 thead，保留 RTL。
+ *
+ * 仅在打印对话框生效；屏幕显示无影响。
+ */
+@page {
+  size: A4;
+  margin: 14mm 13mm 14mm 13mm;
+}
+
+@media print {
+  /* 全局收紧 */
+  body {
+    font-size: 11.5pt;
+  }
+
+  /* 隐藏 SPA chrome */
+  nav,
+  [data-no-print],
+  button {
+    display: none !important;
+  }
+
+  /* 标题紧凑、避免标题后断页 */
+  h1 { font-size: 17pt; }
+  h2 { font-size: 15.5pt; page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  h4 { page-break-after: avoid; }
+
+  /* 表格：行不跨页、thead 重复、保留 RTL */
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  th {
+    background: #eaeaea !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 老维文 RTL 在打印中保留 */
+  [dir="rtl"] {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  /* 移除滚动锚点偏移 — 打印从顶部开始 */
+  .scroll-mt-20 { scroll-margin-top: 0 !important; }
+
+  /* 链接不要打印出 URL（避免在每个 TOC 条目后跟 #id） */
+  a[href]:after {
+    content: "";
+  }
 }
