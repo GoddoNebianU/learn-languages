@@ -6,7 +6,7 @@
 import { Container } from "@/design-system/container";
 import { cn } from "@/utils/cn";
 
-type PageLayoutVariant = "centered-card" | "full-width" | "fullscreen";
+type PageLayoutVariant = "centered-card" | "lesson" | "full-width" | "fullscreen";
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -37,6 +37,22 @@ export function PageLayout({
         )}
       >
         <div className="w-full max-w-2xl">
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === "lesson") {
+    return (
+      <div
+        className={cn(
+          "flex min-h-[var(--page-min-h)] justify-center overflow-x-hidden bg-white px-4 py-6",
+          alignClasses[align],
+          className
+        )}
+      >
+        <div className="w-full max-w-4xl">
           {children}
         </div>
       </div>

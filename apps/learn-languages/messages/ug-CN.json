@@ -578,6 +578,9 @@
       "typeAnswer": "Type your answer...",
       "completed": "已完成",
       "markComplete": "标记完成",
+      "sections": "دەرس بۆلەكلىرى",
+      "prevSection": "ئالدىنقى بۆلەك",
+      "nextSection": "كېيىنكى بۆلەك",
       "exerciseQuestions": {
         "whatDoesItMean": "\"{word}\" نىڭ مەنىسى نېمە؟",
         "fillBlank": "بوش ئورۇننى تولدۇرۇڭ: {example}",

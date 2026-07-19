@@ -578,6 +578,9 @@
       "typeAnswer": "Type your answer...",
       "completed": "Completed",
       "markComplete": "Mark as Complete",
+      "sections": "Lesson sections",
+      "prevSection": "Previous",
+      "nextSection": "Next",
       "exerciseQuestions": {
         "whatDoesItMean": "What does \"{word}\" mean?",
         "fillBlank": "Fill in the blank: {example}",

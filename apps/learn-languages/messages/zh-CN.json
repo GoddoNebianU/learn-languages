@@ -578,6 +578,9 @@
       "typeAnswer": "输入你的答案...",
       "completed": "已完成",
       "markComplete": "标记完成",
+      "sections": "课程小节",
+      "prevSection": "上一节",
+      "nextSection": "下一节",
       "exerciseQuestions": {
         "whatDoesItMean": "\"{word}\" 是什么意思？",
         "fillBlank": "填空：{example}",
