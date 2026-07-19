@@ -12,6 +12,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "../shared/llm-client";
+import { loadProfile, buildProfileGuidance, type LanguageProfile } from "./language-profiles";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "..", "src", "data", "courses");
@@ -56,15 +57,31 @@ function parseArgs() {
   const learner = get("learner", "Chinese");
   const chapters = parseInt(get("chapters", "12"), 10);
   const level = get("level", "beginner to intermediate");
+  const noProfile = args.includes("--no-profile");
 
   if (!lang) {
-    console.error("Usage: npx tsx scripts/seed/generate-syllabus.ts --lang <language> [--learner Chinese] [--chapters 12] [--level 'beginner to intermediate']");
+    console.error("Usage: npx tsx scripts/seed/generate-syllabus.ts --lang <language> [--learner Chinese] [--chapters 12] [--level 'beginner to intermediate'] [--no-profile]");
     process.exit(1);
   }
-  return { lang, learner, chapters, level };
+  return { lang, learner, chapters, level, noProfile };
 }
 
-function buildPrompt(opts: { lang: string; learner: string; chapters: number; level: string }): string {
+function buildPrompt(opts: { lang: string; learner: string; chapters: number; level: string }, profile: LanguageProfile | null): string {
+  const profileGuidance = profile ? buildProfileGuidance(profile) : null;
+  const analysisInstructions = profile
+    ? `## 第一步：语言分析（来自权威教学档案，必须直接采用）
+本语言存在结构化教学档案（research-derived profile），其语言分析（script、scriptEnforcement、teachingPrinciples）是权威参考。你必须把档案提供的内容**原样**填入 syllabus.languageAnalysis 的对应字段，不得自行发挥或简化。
+
+档案内容如下：
+${profileGuidance}
+
+如果档案提供了 coreVocabulary、coreDialogueScenes、a1GrammarProgression，请把它们作为词汇域、对话场景、语法点递进的核心来源。`
+    : `## 第一步：语言分析
+请先分析${opts.lang}的语言特性，在 JSON 的 languageAnalysis 字段中返回：
+- script: 该语言使用的文字系统名称（如 "Arabic"、"Latin"、"Cyrillic"、"Devanagari"）
+- scriptEnforcement: 给课文生成AI的明确指令，要求使用什么文字、给出该文字的示例字符、明确禁止其他文字
+- teachingPrinciples: 基于该语言形态特点的教学顺序建议（如黏着语应先名词形态后动词时态、元音和谐贯穿等）`;
+
   return `你是一位语言课程设计专家，精通外语教学法。请为以下语言学习课程设计完整的教学大纲。
 
 ## 课程信息
@@ -82,11 +99,7 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
 - 标题中不要标注学习者母语或受众群体（如"（中文母语者）"是多余的，learnerLanguage 字段已记录此信息）。
 - 章节和课时的编号格式遵循学习者母语的命名习惯（如中文用"第一章/第1课"，英文用"Chapter 1/Lesson 1"）。
 
-## 第一步：语言分析
-请先分析${opts.lang}的语言特性，在 JSON 的 languageAnalysis 字段中返回：
-- script: 该语言使用的文字系统名称（如 "Arabic"、"Latin"、"Cyrillic"、"Devanagari"）
-- scriptEnforcement: 给课文生成AI的明确指令，要求使用什么文字、给出该文字的示例字符、明确禁止其他文字
-- teachingPrinciples: 基于该语言形态特点的教学顺序建议（如黏着语应先名词形态后动词时态、元音和谐贯穿等）
+${analysisInstructions}
 
 ## 第二步：设计原则
 1. 语法全覆盖：根据${opts.lang}的语法特点设计从基础到高级的完整递进路线。
@@ -140,6 +153,15 @@ function buildPrompt(opts: { lang: string; learner: string; chapters: number; le
 async function main() {
   const opts = parseArgs();
   console.log(`Generating syllabus: ${opts.lang} → ${opts.learner}, ${opts.chapters} chapters, ${opts.level}`);
+
+  const profile = opts.noProfile ? null : loadProfile(opts.lang);
+  if (profile) {
+    console.log(`Loaded research-derived profile: ${profile.script.name} (${profile.script.letterCount} letters, source: ${profile.source ?? profile.slug})`);
+  } else if (!opts.noProfile) {
+    console.log("No profile found — falling back to LLM free-form language analysis");
+  } else {
+    console.log("Profile disabled via --no-profile");
+  }
   console.log("Calling DeepSeek (thinking mode ON)...");
 
   let syllabus: Syllabus | null = null;
@@ -148,7 +170,7 @@ async function main() {
     const { content } = await callDeepSeek(
       [
         { role: "system", content: "你是一位语言课程设计专家，只返回 JSON 格式的教学大纲。" },
-        { role: "user", content: buildPrompt(opts) },
+        { role: "user", content: buildPrompt(opts, profile) },
       ],
       { jsonMode: true, thinking: true, temperature: 0.5 },
     );

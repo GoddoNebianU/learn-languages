@@ -1,0 +1,29 @@
+{
+  "id": "uyghur2",
+  "course": {
+    "title": "维吾尔语零基础入门（A1）",
+    "description": "基于教学研究档案编写的 16 周零基础维吾尔语课程，针对中文母语者。严格遵循阿拉伯字母多感官教学、元音和谐贯穿、SOV 词序持续纠正、领属双层标记等核心教学原则。目标：达到 CEFR A1 水平。",
+    "language": "Uyghur",
+    "learnerLanguage": "Chinese"
+  },
+  "languageAnalysis": {
+    "script": "Uyghur Ereb Yëziqi (UEY, 阿拉伯字母变体, 32 字母, RTL)",
+    "scriptEnforcement": "课文所有维吾尔语文字必须使用 Uyghur Ereb Yëziqi (UEY) 阿拉伯字母（如 ئا ب پ ت ج چ خ د ر ز ژ س ش غ ف ق ك گ ڭ ل م ن ھ ئو ئۇ ئۆ ئۈ ۋ ئې ئى ي），32 个字母。严禁使用拉丁 ULY 转写、西里尔字母或汉语拼音。词首元音必须带 hamza 载体（ئا ئە ئو ئۇ ئۆ ئۈ ئې ئى），词中/词尾元音用单字母形（ا ە و ۇ ۆ ې ى）。所有文字必须从右往左书写连写。",
+    "teachingPrinciples": "Uyghur 是黏着语 + SOV + 元音和谐。教学铁律：(1) 第一阶段 3-5 周必须专门突破 32 个阿拉伯字母 + 元音和谐，按形状分组教（不按字母表顺序），多感官教学（看-听-模仿-重复-产出）。(2) 元音和谐贯穿全程，每个新后缀必须同时给前后两套例词，板书用双色（前蓝后红）。(3) 黏着语形态丰富，第一阶段只教 1 个时态（现在-将来）、4 个核心格（主/向/位/从）、1 套领属后缀，按\"高频+任务必需\"原则，不要试图覆盖全部 10 格。(4) 词序 SOV 是中文母语者最顽固的负迁移点，全程持续纠正。(5) 领属后缀必须双层标记（mëning ismim 不能少一层）。(6) 难点辅音 q/gh/x 必须由真人或音频纠音。(7) 课文对话必须贴近维吾尔族真实文化场景（茶馆、巴扎、家庭、清真饮食、问候礼仪：右手按胸+微笑）。(8) 词汇优先教 200 高频词（代词、问候、最高频动词、数字、家庭、食物、方位）。(9) 任务型教学（TBLT）+ 可理解输入（CI）：每课必须有 outcome（产出/选择/决定），不要只做句型替换。"
+  },
+  "notes": "本课程是研究档案驱动的第二代课程（uyghur2），与原 uyghur 并存。结构遵循 docs/course-design/uyghur/08-零基础16周课程路径示例.md，12 章 × 4 课 = 48 课时（A1 全覆盖）：阶段一（ch01-04）字母突破、阶段二（ch05-08）基础交际、阶段三（ch09-12）场景应用与综合产出。每章遵循 intro/expand/synthesis/review 四课模板。所有章节文件按 chapterFiles 拆分以遵守 400 行文件上限。",
+  "chapterFiles": [
+    "chapters/ch01.json",
+    "chapters/ch02.json",
+    "chapters/ch03.json",
+    "chapters/ch04.json",
+    "chapters/ch05.json",
+    "chapters/ch06.json",
+    "chapters/ch07.json",
+    "chapters/ch08.json",
+    "chapters/ch09.json",
+    "chapters/ch10.json",
+    "chapters/ch11.json",
+    "chapters/ch12.json"
+  ]
+}

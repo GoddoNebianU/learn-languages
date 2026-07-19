@@ -35,7 +35,24 @@ export function loadSyllabus(courseSlug: string): Syllabus {
     console.error(`syllabus.json not found: ${syllabusPath}`);
     process.exit(1);
   }
-  const syllabus = syllabusSchema.parse(JSON.parse(readFileSync(syllabusPath, "utf8")));
+  const raw = JSON.parse(readFileSync(syllabusPath, "utf8"));
+  // Split-mode: large syllabi keep chapters in per-chapter files (400-line cap).
+  if (Array.isArray(raw.chapterFiles) && !Array.isArray(raw.chapters)) {
+    const courseDir = join(DATA_DIR, courseSlug);
+    raw.chapters = raw.chapterFiles.map((rel: unknown) => {
+      if (typeof rel !== "string") {
+        throw new Error(`chapterFiles entries must be strings, got: ${typeof rel}`);
+      }
+      const chPath = join(courseDir, rel);
+      if (!existsSync(chPath)) {
+        console.error(`chapter file referenced by chapterFiles not found: ${chPath}`);
+        process.exit(1);
+      }
+      return JSON.parse(readFileSync(chPath, "utf8"));
+    });
+    delete raw.chapterFiles;
+  }
+  const syllabus = syllabusSchema.parse(raw);
   let counter = 0;
   for (const ch of syllabus.chapters) {
     for (const l of ch.lessons) {

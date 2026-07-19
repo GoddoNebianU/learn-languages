@@ -1,6 +1,6 @@
 import { StateGraph, START, END, type LangGraphRunnableConfig } from "@langchain/langgraph";
 import { callDeepSeek } from "../../shared/llm-client";
-import { buildLessonPrompt } from "../course-prompt";
+import { buildLessonPromptParts } from "../course-prompt";
 import { parseLesson } from "../course-validate";
 import { linguisticCritiqueAndRevise } from "../critique/linguistic-critique";
 import type { LessonFile } from "../course-types";
@@ -12,16 +12,15 @@ function cfg(config: LangGraphRunnableConfig): CourseConfig {
 
 async function generateNode(state: LessonGraphState, config: LangGraphRunnableConfig): Promise<Partial<LessonGraphState>> {
   const { syllabus, fewShot } = cfg(config);
-  const enforcement = syllabus.languageAnalysis.scriptEnforcement;
-  const prompt = buildLessonPrompt(syllabus, state.chapterIdx, state.lessonIdx, fewShot, state.feedback);
+  const parts = buildLessonPromptParts(syllabus, state.chapterIdx, state.lessonIdx, fewShot, state.feedback);
 
   let draft: LessonFile | null = null;
   let feedback: string | undefined;
   try {
     const { content } = await callDeepSeek(
       [
-        { role: "system", content: `你是一位语言教材编写专家，只返回 JSON。${enforcement}` },
-        { role: "user", content: prompt },
+        { role: "system", content: parts.system },
+        { role: "user", content: parts.user },
       ],
       { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.4 },
     );

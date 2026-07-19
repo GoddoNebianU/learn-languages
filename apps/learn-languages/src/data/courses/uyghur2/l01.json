@@ -1,0 +1,181 @@
+{
+  "article": {
+    "body": "بۈگۈن بىر يېڭى كۈن. ئەلى مەكتەپكە بارىدۇ. ئۇ بىر ئوقۇغۇچى. مەكتەپتە ئەلى بىر دوستىنى كۆرىدۇ. دوستىنىڭ ئىسمى مەريەم. ئەلى: «ياخشىمۇسىز، مەريەم!» دەيدۇ. مەريەم: «ياخشىمۇسىز، ئەلى!» دەيدۇ. ئەلى: «بۇ نېمە؟» دەپ سورايدۇ. مەريەم: «بۇ نان» دەيدۇ. ئەلى: «رەھمەت!» دەيدۇ. مەريەم: «خەير خوش!» دەيدۇ.",
+    "translation": "今天是一个新的一天。艾力去学校。他是一个学生。在学校艾力见到一个朋友。朋友的名字是玛丽亚姆。艾力说：“你好，玛丽亚姆！”玛丽亚姆说：“你好，艾力！”艾力问：“这是什么？”玛丽亚姆说：“这是馕。”艾力说：“谢谢！”玛丽亚姆说：“再见！”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەلى",
+        "text": "ياخشىمۇسىز!",
+        "translation": "你好！",
+        "gender": "male"
+      },
+      {
+        "speaker": "مەريەم",
+        "text": "ياخشىمۇسىز!",
+        "translation": "你好！",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئەلى. بۇ نېمە؟",
+        "translation": "我是艾力。这是什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "مەريەم",
+        "text": "بۇ نان.",
+        "translation": "这是馕。",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت!",
+        "translation": "谢谢！",
+        "gender": "male"
+      },
+      {
+        "speaker": "مەريەم",
+        "text": "خەير خوش!",
+        "translation": "再见！",
+        "gender": "female"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "خەير خوش!",
+        "translation": "再见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ياخشىمۇسىز",
+        "pronunciation": "/jɑxʃimusiz/",
+        "translation": "你好（正式）",
+        "partOfSpeech": "感叹词",
+        "example": "ياخشىمۇسىز، ئەلى!",
+        "exampleTranslation": "你好，艾力！"
+      },
+      {
+        "word": "رەھمەت",
+        "pronunciation": "/ræhmæt/",
+        "translation": "谢谢",
+        "partOfSpeech": "感叹词",
+        "example": "رەھمەت، مەريەم!",
+        "exampleTranslation": "谢谢，玛丽亚姆！"
+      },
+      {
+        "word": "بۇ",
+        "pronunciation": "/bu/",
+        "translation": "这",
+        "partOfSpeech": "代词",
+        "example": "بۇ نان.",
+        "exampleTranslation": "这是馕。"
+      },
+      {
+        "word": "نېمە",
+        "pronunciation": "/nemæ/",
+        "translation": "什么",
+        "partOfSpeech": "代词",
+        "example": "بۇ نېمە؟",
+        "exampleTranslation": "这是什么？"
+      },
+      {
+        "word": "ئات",
+        "pronunciation": "/ɑt/",
+        "translation": "马",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئات.",
+        "exampleTranslation": "这是马。"
+      },
+      {
+        "word": "بالا",
+        "pronunciation": "/bɑlɑ/",
+        "translation": "孩子",
+        "partOfSpeech": "名词",
+        "example": "بۇ بالا.",
+        "exampleTranslation": "这是孩子。"
+      },
+      {
+        "word": "نان",
+        "pronunciation": "/nɑn/",
+        "translation": "馕",
+        "partOfSpeech": "名词",
+        "example": "بۇ نان.",
+        "exampleTranslation": "这是馕。"
+      },
+      {
+        "word": "مەن",
+        "pronunciation": "/mæn/",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "مەن ئەلى.",
+        "exampleTranslation": "我是艾力。"
+      },
+      {
+        "word": "خەير خوش",
+        "pronunciation": "/xæjr xoʃ/",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "خەير خوش، ئەلى!",
+        "exampleTranslation": "再见，艾力！"
+      },
+      {
+        "word": "ئوقۇغۇچى",
+        "pronunciation": "/oquʁutʃi/",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "ئەلى ئوقۇغۇچى.",
+        "exampleTranslation": "艾力是学生。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 维吾尔语阿拉伯字母系统概述\n\n维吾尔语使用基于阿拉伯字母的书写系统，称为 **Uyghur Ereb Yëziqi (UEY)**，共 32 个字母。与阿拉伯语不同，维吾尔语是 **alphabet**（每个字母代表一个音位），而非 abjad（仅辅音字母）。\n\n### 书写方向与连写规则\n- **从右向左** 书写和阅读。\n- 字母在词中必须 **连写**，每个字母有独立形、词首形、词中形、词尾形四种变体。\n- 本课先学习独立形和词尾形，词首和词中形将在后续课程中逐步引入。\n\n### 第一组辅音：ب ت پ ن م\n这五个字母共享基本形状 \"一牙\"（点数和位置区分）：\n\n| 字母 | 名称 | 音标 | 独立形 | 词尾形 | 说明 |\n|------|------|------|--------|--------|------|\n| ب | be | /b/ | ب | ـب | 一个点在下 |\n| ت | te | /t/ | ت | ـت | 两个点在上 |\n| پ | pe | /p/ | پ | ـپ | 三个点在下 |\n| ن | ne | /n/ | ن | ـن | 一个点在上 |\n| م | me | /m/ | م | ـم | 圆形，无点 |\n\n### 核心元音：ا ە ى\n元音在词中/词尾使用单字母形，词首需加 hamza 载体（本课暂不涉及）。\n\n| 字母 | 名称 | 音标 | 独立形 | 词尾形 | 说明 |\n|------|------|------|--------|--------|------|\n| ا | a | /ɑ/ | ا | ـا | 类似\"爸爸\"中的 a |\n| ە | e | /æ/ | ە | ـە | 类似英语 cat 中的 a |\n| ى | i | /i/ | ى | ـى | 类似\"机器\"中的 i |\n\n### 元音和谐初步\n维吾尔语遵循 **元音和谐** 规则：后缀的元音必须与词干最后一个音节的元音在舌位前后上一致。本课先感知，后续课程系统学习。\n\n### 基本句型\n- **判断句**：主语 + 名词/形容词谓语（无动词\"是\"）\n  - مەن ئوقۇغۇچى. （我是学生。）\n  - بۇ نان. （这是馕。）\n- **疑问句**：用疑问词 نېمە（什么）\n  - بۇ نېمە؟ （这是什么？）\n\n### 文化提示\n- 维吾尔族见面常用右手按胸，微笑低头，说 **ياخشىمۇسىز**（正式）或 **سالام**（非正式）。\n- **رەھمەت** 是通用感谢语。\n- **نان**（馕）是维吾尔族主食，日常饮食中不可或缺。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个字母代表 /b/ 音？",
+        "options": [
+          "ت",
+          "ب",
+          "پ",
+          "ن"
+        ],
+        "answer": 1,
+        "explanation": "ب (be) 带一个下点，发 /b/。ت 发 /t/，پ 发 /p/，ن 发 /n/。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "维吾尔语书写方向是？",
+        "options": [
+          "从左向右",
+          "从右向左",
+          "从上向下",
+          "从下向上"
+        ],
+        "answer": 1,
+        "explanation": "维吾尔语使用阿拉伯字母，从右向左书写。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "بۇ ____. (这是馕。)",
+        "answer": "نان",
+        "explanation": "نان 意为馕。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "____ ئەلى. (我是艾力。)",
+        "answer": "مەن",
+        "explanation": "مەن 意为我。"
+      }
+    ]
+  },
+  "title": "第1课：阿拉伯字母概述与第一组字母"
+}
