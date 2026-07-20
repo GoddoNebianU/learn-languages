@@ -71,100 +71,156 @@
   "vocabulary": {
     "items": [
       {
-        "word": "كېلىڭ",
-        "pronunciation": "/kelɪŋ/",
-        "translation": "请来（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «كېلىڭ، ئولتۇرۇڭ!» دېدى.",
-        "exampleTranslation": "老师说：“请进，请坐！”"
+        "word": "بۇيرۇق",
+        "pronunciation": "/bujruq/",
+        "translation": "命令",
+        "partOfSpeech": "名词",
+        "example": "خەيرلىك ئەتىگەن! بۈگۈن بىز بۇيرۇق سۆزلەرنى ئۆگىنىمىز. ئاۋۋال، ھەممىڭلار كېلىڭلار، ئولتۇرۇڭلار!",
+        "exampleTranslation": "早上好！今天我们学习命令句。首先，大家都进来，请坐！"
       },
       {
-        "word": "ئولتۇرۇڭ",
-        "pronunciation": "/olturʊŋ/",
-        "translation": "请坐（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "مېھمانلارغا: «ئولتۇرۇڭ، چاي ئىچىڭ!» دېدۇق.",
-        "exampleTranslation": "我们对客人说：“请坐，请喝茶！”"
+        "word": "دەرھال",
+        "pronunciation": "/dærhal/",
+        "translation": "立刻",
+        "partOfSpeech": "副词",
+        "example": "ئوقۇغۇچىلار دەرھال كېلىپ ئولتۇردى",
+        "exampleTranslation": "学生们立刻过来坐下了。"
       },
       {
-        "word": "سۆزلەڭ",
-        "pronunciation": "/søzlæŋ/",
-        "translation": "请说（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «ئۇيغۇرچە سۆزلەڭ!» دېدى.",
-        "exampleTranslation": "老师说：“请说维吾尔语！”"
+        "word": "ئاچ",
+        "pronunciation": "/ɑtʃ/",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "ياخشى، ئەمدى كىتابىڭلارنى ئېچىڭلار. 37-بەتنى ئوقۇڭلار. ئايگۈل، سىز ئوقۇڭ!",
+        "exampleTranslation": "好，现在请打开你们的书。读第37页。阿依古丽，您读！"
       },
       {
-        "word": "يەڭ",
-        "pronunciation": "/jæŋ/",
-        "translation": "请吃（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئانام: «پولۇ يەڭ، ئىسسىق!» دېدى.",
-        "exampleTranslation": "我妈妈说：“请吃抓饭，热的！”"
+        "word": "10-بەت",
+        "pronunciation": "/on bæt/",
+        "translation": "第10页",
+        "partOfSpeech": "名词",
+        "example": "ئاندىن ئوقۇتقۇچى: «كىتابىڭلارنى ئېچىڭلار، 10-بەتنى ئوقۇڭلار",
+        "exampleTranslation": "然后老师说：“打开你们的书，读第10页。”"
       },
       {
-        "word": "ئىچىڭ",
-        "pronunciation": "/ɪtʃɪŋ/",
-        "translation": "请喝（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "دوستۇم: «چاي ئىچىڭ، تاتلىق!» دېدى.",
-        "exampleTranslation": "我朋友说：“请喝茶，甜的！”"
+        "word": "باشلا",
+        "pronunciation": "/bɑʃlɑ/",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "ئەلۋەتتە. دىققەت قىلىڭلار! مەن ئوقۇيمەن، سىلەر تەكرارلاڭلار. تەييارمۇ؟ باشلايلى!",
+        "exampleTranslation": "当然。请注意！我读，你们重复。准备好了吗？我们开始吧！"
       },
       {
-        "word": "ئوقۇڭ",
-        "pronunciation": "/oquŋ/",
-        "translation": "请读（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «بۇ بەتنى ئوقۇڭ!» دېدى.",
-        "exampleTranslation": "老师说：“请读这一页！”"
+        "word": "ئاۋاز",
+        "pronunciation": "/ɑwɑz/",
+        "translation": "声音",
+        "partOfSpeech": "名词",
+        "example": "ئوقۇغۇچىلار ئاۋازىنى چىقىرىپ تەكرارلىدى",
+        "exampleTranslation": "学生们大声重复了。"
       },
       {
-        "word": "يېزىڭ",
-        "pronunciation": "/jezɪŋ/",
-        "translation": "请写（单数礼貌命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «دەپتەرگە يېزىڭ!» دېدى.",
-        "exampleTranslation": "老师说：“请写在本子上！”"
+        "word": "چىقار",
+        "pronunciation": "/tʃiqɑr/",
+        "translation": "发出",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇغۇچىلار ئاۋازىنى چىقىرىپ تەكرارلىدى",
+        "exampleTranslation": "学生们大声重复了。"
       },
       {
-        "word": "بارماڭ",
-        "pronunciation": "/barmɑŋ/",
-        "translation": "别去（单数礼貌禁止）",
-        "partOfSpeech": "动词否定命令式",
-        "example": "ئانام: «بۈگۈن بازارغا بارماڭ، يامغۇر ياغىدۇ!» دېدى.",
-        "exampleTranslation": "我妈妈说：“今天别去巴扎，要下雨！”"
+        "word": "ئالدىرا",
+        "pronunciation": "/ɑldirɑ/",
+        "translation": "着急",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، ياخشى ئىدىيە. ھەممىڭلار دەپتەرگە يېڭى سۆزلەرنى يېزىڭلار. ئەمما ئالدىراپ يازماڭلار، چىرايلىق يېزىڭلار!",
+        "exampleTranslation": "是的，好主意。大家都在本子上写新词。但是别着急写，要写得漂亮！"
       },
       {
-        "word": "كەلمەڭ",
-        "pronunciation": "/kælmæŋ/",
-        "translation": "别来（单数礼貌禁止）",
-        "partOfSpeech": "动词否定命令式",
-        "example": "ئوقۇتقۇچى: «دەرسكە كېچىكىپ كەلمەڭ!» دېدى.",
-        "exampleTranslation": "老师说：“上课别迟到！”"
+        "word": "ھال",
+        "pronunciation": "/hɑl/",
+        "translation": "状态",
+        "partOfSpeech": "名词",
+        "example": "ئوقۇغۇچىلار خۇشال ھالدا: «خەير خوش، ئوقۇتقۇچى",
+        "exampleTranslation": "学生们高兴地说：“再见，老师！”"
       },
       {
-        "word": "باشلايلى",
-        "pronunciation": "/bɑʃlɑjlɯ/",
-        "translation": "我们开始吧（劝诱式）",
-        "partOfSpeech": "动词劝诱式",
-        "example": "ئوقۇتقۇچى: «دەرسنى باشلايلى!» دېدى.",
-        "exampleTranslation": "老师说：“我们开始上课吧！”"
+        "word": "37-بەت",
+        "pronunciation": "/ottuz jættæ bæt/",
+        "translation": "第37页",
+        "partOfSpeech": "名词",
+        "example": "ياخشى، ئەمدى كىتابىڭلارنى ئېچىڭلار. 37-بەتنى ئوقۇڭلار. ئايگۈل، سىز ئوقۇڭ!",
+        "exampleTranslation": "好，现在请打开你们的书。读第37页。阿依古丽，您读！"
       },
       {
-        "word": "تەكرارلاڭلار",
-        "pronunciation": "/tækrɑrlɑŋlɑr/",
-        "translation": "请你们重复（复数命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «بۇ سۆزنى تەكرارلاڭلار!» دېدى.",
-        "exampleTranslation": "老师说：“请你们重复这个词！”"
+        "word": "دىققەت",
+        "pronunciation": "/diqqæt/",
+        "translation": "注意",
+        "partOfSpeech": "名词",
+        "example": "ئەلۋەتتە. دىققەت قىلىڭلار! مەن ئوقۇيمەن، سىلەر تەكرارلاڭلار. تەييارمۇ؟ باشلايلى!",
+        "exampleTranslation": "当然。请注意！我读，你们重复。准备好了吗？我们开始吧！"
       },
       {
-        "word": "ئېچىڭلار",
-        "pronunciation": "/etʃɪŋlɑr/",
-        "translation": "请你们打开（复数命令）",
-        "partOfSpeech": "动词命令式",
-        "example": "ئوقۇتقۇچى: «كىتابىڭلارنى ئېچىڭلار!» دېدى.",
-        "exampleTranslation": "老师说：“请打开你们的书！”"
+        "word": "تەكرارلا",
+        "pronunciation": "/tækrɑrlɑ/",
+        "translation": "重复",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇتقۇچى، مەن تەكرارلىدىم. ئەمدى يازايلىمۇ؟",
+        "exampleTranslation": "老师，我重复了。现在我们写吗？"
+      },
+      {
+        "word": "ئىدىيە",
+        "pronunciation": "/idijæ/",
+        "translation": "主意",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، ياخشى ئىدىيە. ھەممىڭلار دەپتەرگە يېڭى سۆزلەرنى يېزىڭلار. ئەمما ئالدىراپ يازماڭلار، چىرايلىق يېزىڭلار!",
+        "exampleTranslation": "是的，好主意。大家都在本子上写新词。但是别着急写，要写得漂亮！"
+      },
+      {
+        "word": "يازماق",
+        "pronunciation": "/jɑzmɑq/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، ياخشى ئىدىيە. ھەممىڭلار دەپتەرگە يېڭى سۆزلەرنى يېزىڭلار. ئەمما ئالدىراپ يازماڭلار، چىرايلىق يېزىڭلار!",
+        "exampleTranslation": "是的，好主意。大家都在本子上写新词。但是别着急写，要写得漂亮！"
+      },
+      {
+        "word": "تەكشۈرمەك",
+        "pronunciation": "/tækʃyrmæk/",
+        "translation": "检查",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇتقۇچى، مەن يېزىپ بولدۇم. تەكشۈرۈپ بېرەمسىز؟",
+        "exampleTranslation": "老师，我写完了。您能检查一下吗？"
+      },
+      {
+        "word": "ئوخشاش",
+        "pronunciation": "/oχʃɑʃ/",
+        "translation": "像……一样",
+        "partOfSpeech": "形容词",
+        "example": "بەك ياخشى يېزىپسىز، پاتىمە! ھەممىڭلار پاتىمىگە ئوخشاش تىرىشچان بولۇڭلار. ئەتە بۇ سۆزلەرنى ئەستە ساقلاڭلار، ئۇنتۇپ قالماڭلار!",
+        "exampleTranslation": "写得很好，帕提麦！大家都像帕提麦一样努力。明天请记住这些词，别忘了！"
+      },
+      {
+        "word": "تىرىشچان",
+        "pronunciation": "/tiriʃtʃɑn/",
+        "translation": "勤奋的",
+        "partOfSpeech": "形容词",
+        "example": "بەك ياخشى يېزىپسىز، پاتىمە! ھەممىڭلار پاتىمىگە ئوخشاش تىرىشچان بولۇڭلار. ئەتە بۇ سۆزلەرنى ئەستە ساقلاڭلار، ئۇنتۇپ قالماڭلار!",
+        "exampleTranslation": "写得很好，帕提麦！大家都像帕提麦一样努力。明天请记住这些词，别忘了！"
+      },
+      {
+        "word": "ساقلا",
+        "pronunciation": "/sɑqlɑ/",
+        "translation": "记住",
+        "partOfSpeech": "动词",
+        "example": "بەك ياخشى يېزىپسىز، پاتىمە! ھەممىڭلار پاتىمىگە ئوخشاش تىرىشچان بولۇڭلار. ئەتە بۇ سۆزلەرنى ئەستە ساقلاڭلار، ئۇنتۇپ قالماڭلار!",
+        "exampleTranslation": "写得很好，帕提麦！大家都像帕提麦一样努力。明天请记住这些词，别忘了！"
+      },
+      {
+        "word": "ئۇنت",
+        "pronunciation": "/unt/",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "بەك ياخشى يېزىپسىز، پاتىمە! ھەممىڭلار پاتىمىگە ئوخشاش تىرىشچان بولۇڭلار. ئەتە بۇ سۆزلەرنى ئەستە ساقلاڭلار، ئۇنتۇپ قالماڭلار!",
+        "exampleTranslation": "写得很好，帕提麦！大家都像帕提麦一样努力。明天请记住这些词，别忘了！"
       }
     ]
   },

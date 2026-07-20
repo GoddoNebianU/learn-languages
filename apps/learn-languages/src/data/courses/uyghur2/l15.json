@@ -65,100 +65,124 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ياق",
-        "pronunciation": "/jɑq/",
-        "translation": "不",
-        "partOfSpeech": "副词",
-        "example": "بۇ كىتابمۇ؟ ياق.",
-        "exampleTranslation": "这是书吗？不。"
+        "word": "سەۋەب",
+        "pronunciation": "/sæwæb/",
+        "translation": "原因",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ بۈگۈن سەۋەبسىز كېچىكتى",
+        "exampleTranslation": "他今天无故迟到了。"
       },
       {
-        "word": "ھەئە",
-        "pronunciation": "/hɛʔɛ/",
-        "translation": "是",
-        "partOfSpeech": "副词",
-        "example": "سىز ئوقۇغۇچىمۇ؟ ھەئە.",
-        "exampleTranslation": "您是学生吗？是。"
+        "word": "كېچىك",
+        "pronunciation": "/ketʃik/",
+        "translation": "迟到",
+        "partOfSpeech": "动词",
+        "example": "ئۇ بۈگۈن سەۋەبسىز كېچىكتى",
+        "exampleTranslation": "他今天无故迟到了。"
       },
       {
-        "word": "بەلكىم",
-        "pronunciation": "/bɛlkɪm/",
+        "word": "ئەمما",
+        "pronunciation": "/æmmɑ/",
+        "translation": "但是",
+        "partOfSpeech": "连词",
+        "example": "ئەمما ئۇ ئۆيگە قايتىپ ئۆگىنەلمەيدۇ",
+        "exampleTranslation": "但是他回家后无法学习。"
+      },
+      {
+        "word": "ئۈچۈن",
+        "pronunciation": "/ytʃyn/",
+        "translation": "为了",
+        "partOfSpeech": "后置词",
+        "example": "نېمە ئۈچۈن",
+        "exampleTranslation": "为什么"
+      },
+      {
+        "word": "چۈنكى",
+        "pronunciation": "/tʃynki/",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "چۈنكى ئۇنىڭ ئۆيىدە كىتاب يوق",
+        "exampleTranslation": "因为他家里没有书。"
+      },
+      {
+        "word": "كىتابخانا",
+        "pronunciation": "/kitɑbχɑnɑ/",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "ئەلى بۈگۈن كىتابخانىغا بارىدۇمۇ",
+        "exampleTranslation": "艾力今天去图书馆吗？"
+      },
+      {
+        "word": "بەلكى",
+        "pronunciation": "/bælki/",
         "translation": "也许",
         "partOfSpeech": "副词",
-        "example": "ئۇ بەلكىم كېلىدۇ.",
-        "exampleTranslation": "他也许会来。"
+        "example": "بەلكىم، ئۇ كىتابخانىغا بارىدۇ",
+        "exampleTranslation": "也许，他去图书馆。"
       },
       {
-        "word": "بىلمەيمەن",
-        "pronunciation": "/bɪlmæjmæn/",
-        "translation": "我不知道",
-        "partOfSpeech": "动词短语",
-        "example": "بۇ نېمە؟ بىلمەيمەن.",
-        "exampleTranslation": "这是什么？我不知道。"
-      },
-      {
-        "word": "چۈشەنمىدىم",
-        "pronunciation": "/tʃyʃænmɪdɪm/",
-        "translation": "我不明白",
-        "partOfSpeech": "动词",
-        "example": "سىزنى چۈشەنمىدىم.",
-        "exampleTranslation": "我不明白您。"
-      },
-      {
-        "word": "سۆزلەيمەن",
-        "pronunciation": "/søzlæjmæn/",
-        "translation": "我说",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۇيغۇرچە سۆزلەيمەن.",
-        "exampleTranslation": "我说维吾尔语。"
-      },
-      {
-        "word": "چۈشىنىمەن",
-        "pronunciation": "/tʃyʃynymæn/",
-        "translation": "我懂",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۇيغۇرچىنى چۈشىنىمەن.",
-        "exampleTranslation": "我懂维吾尔语。"
-      },
-      {
-        "word": "ئويلايمەن",
-        "pronunciation": "/ojlɑjmæn/",
-        "translation": "我想",
-        "partOfSpeech": "动词",
-        "example": "مەن بىر سوئال ئويلايمەن.",
-        "exampleTranslation": "我想一个问题。"
-      },
-      {
-        "word": "سوئال",
-        "pronunciation": "/soʔɑl/",
-        "translation": "问题",
+        "word": "بىرلىك",
+        "pronunciation": "/birlik/",
+        "translation": "一起",
         "partOfSpeech": "名词",
-        "example": "سىزنىڭ سوئالىڭىز بارمۇ؟",
-        "exampleTranslation": "您有问题吗？"
+        "example": "ئۇلار بىرلىكتە ئۇيغۇرچە ئۆگىنىشنى داۋاملاشتۇرىدۇ",
+        "exampleTranslation": "他们一起继续学习维吾尔语。"
       },
       {
-        "word": "تاپتىڭىز",
-        "pronunciation": "/tɑptɯŋɯz/",
-        "translation": "您找到了/猜对了",
+        "word": "داۋاملاشتۇر",
+        "pronunciation": "/dɑwɑmlɑʃtur/",
+        "translation": "继续",
         "partOfSpeech": "动词",
-        "example": "جاۋابنى تاپتىڭىزمۇ؟",
-        "exampleTranslation": "您找到答案了吗？"
+        "example": "ئۇلار بىرلىكتە ئۇيغۇرچە ئۆگىنىشنى داۋاملاشتۇرىدۇ",
+        "exampleTranslation": "他们一起继续学习维吾尔语。"
       },
       {
-        "word": "ئۇچالايدۇ",
-        "pronunciation": "/utʃɑlɑjdu/",
-        "translation": "会飞",
+        "word": "ھايۋان",
+        "pronunciation": "/hɑjwɑn/",
+        "translation": "动物",
+        "partOfSpeech": "名词",
+        "example": "مەن بىر ھايۋان ئويلايمەن. سىلەر سوئال سوراڭلار.",
+        "exampleTranslation": "我想一个动物。你们问问题。"
+      },
+      {
+        "word": "ئويلى",
+        "pronunciation": "/ojli/",
+        "translation": "想",
         "partOfSpeech": "动词",
-        "example": "قۇشلار ئۇچالايدۇ.",
-        "exampleTranslation": "鸟会飞。"
+        "example": "مەن بىر ھايۋان ئويلايمەن. سىلەر سوئال سوراڭلار.",
+        "exampleTranslation": "我想一个动物。你们问问题。"
       },
       {
-        "word": "ياشايدۇ",
-        "pronunciation": "/jɑʃɑjdu/",
+        "word": "ياشىماق",
+        "pronunciation": "/jɑʃimɑq/",
         "translation": "生活",
         "partOfSpeech": "动词",
-        "example": "بېلىقلار سۇدا ياشايدۇ.",
-        "exampleTranslation": "鱼在水里生活。"
+        "example": "ئۇ سۇدا ياشايدۇمۇ؟",
+        "exampleTranslation": "它生活在水里吗？"
+      },
+      {
+        "word": "ئۇچىماق",
+        "pronunciation": "/uʧimɑq/",
+        "translation": "飞",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ئۇچالايدۇمۇ؟",
+        "exampleTranslation": "它会飞吗？"
+      },
+      {
+        "word": "قۇش",
+        "pronunciation": "/quʃ/",
+        "translation": "鸟",
+        "partOfSpeech": "名词",
+        "example": "ئۇ قۇشمۇ؟",
+        "exampleTranslation": "它是鸟吗？"
+      },
+      {
+        "word": "تاپماق",
+        "pronunciation": "/tɑpmɑq/",
+        "translation": "找到",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، قۇش! سىز تاپتىڭىز!",
+        "exampleTranslation": "是的，鸟！你猜对了！"
       }
     ]
   },

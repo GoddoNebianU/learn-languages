@@ -71,100 +71,132 @@
   "vocabulary": {
     "items": [
       {
-        "word": "پولۇ",
-        "pronunciation": "/polu/",
-        "translation": "抓饭",
+        "word": "رېستۇران",
+        "pronunciation": "/resturɑn/",
+        "translation": "餐厅",
         "partOfSpeech": "名词",
-        "example": "مەن بىر كىشىلىك پولۇ بۇيرۇتتۇم.",
-        "exampleTranslation": "我点了一份抓饭。"
+        "example": "بۈگۈن مەن دوستۇم بىلەن بىر ئۇيغۇر رېستۇرانىغا باردىم",
+        "exampleTranslation": "今天我和朋友去了一家维吾尔餐厅。"
       },
       {
-        "word": "لەغمەن",
-        "pronunciation": "/lɛɣmɛn/",
-        "translation": "拌面",
-        "partOfSpeech": "名词",
-        "example": "لەغمەن ئاچچىق بولسۇنمۇ؟",
-        "exampleTranslation": "拌面要辣吗？"
-      },
-      {
-        "word": "كاۋاپ",
-        "pronunciation": "/kɑwɑp/",
-        "translation": "烤肉",
-        "partOfSpeech": "名词",
-        "example": "دوستۇم بىر كاۋاپ بۇيرۇتتى.",
-        "exampleTranslation": "朋友点了一份烤肉。"
-      },
-      {
-        "word": "نان",
-        "pronunciation": "/nɑn/",
-        "translation": "馕",
-        "partOfSpeech": "名词",
-        "example": "بىز نان يەيمىز.",
-        "exampleTranslation": "我们吃馕。"
-      },
-      {
-        "word": "چاي",
-        "pronunciation": "/tʃɑj/",
-        "translation": "茶",
-        "partOfSpeech": "名词",
-        "example": "بىر چاي بۇيرۇتاي.",
-        "exampleTranslation": "我点一杯茶。"
-      },
-      {
-        "word": "سۇ",
-        "pronunciation": "/su/",
-        "translation": "水",
-        "partOfSpeech": "名词",
-        "example": "سۇ ئىچەمسىز؟",
-        "exampleTranslation": "您喝水吗？"
+        "word": "پاكىز",
+        "pronunciation": "/pɑkiz/",
+        "translation": "干净",
+        "partOfSpeech": "形容词",
+        "example": "رېستۇران ئىچى ناھايىتى چىرايلىق ۋە پاكىز ئىدى",
+        "exampleTranslation": "餐厅里面非常漂亮和干净。"
       },
       {
         "word": "مۇلازىم",
         "pronunciation": "/mulɑzim/",
         "translation": "服务员",
         "partOfSpeech": "名词",
-        "example": "مۇلازىم بىزنى قارشى ئالدى.",
-        "exampleTranslation": "服务员迎接了我们。"
+        "example": "مۇلازىم بىزنى ئىللىق قارشى ئالدى",
+        "exampleTranslation": "服务员热情地迎接了我们。"
       },
       {
-        "word": "تاماق بۇيرۇت-",
-        "pronunciation": "/tɑmɑq bujrut-/",
-        "translation": "点菜",
-        "partOfSpeech": "动词",
-        "example": "مەن تاماق بۇيرۇتتۇم.",
-        "exampleTranslation": "我点了菜。"
+        "word": "قارشى",
+        "pronunciation": "/qɑrʃi/",
+        "translation": "迎接",
+        "partOfSpeech": "后置词",
+        "example": "مۇلازىم بىزنى ئىللىق قارشى ئالدى",
+        "exampleTranslation": "服务员热情地迎接了我们。"
       },
       {
-        "word": "ھېساب قىل-",
-        "pronunciation": "/hesɑb qil-/",
-        "translation": "结账",
-        "partOfSpeech": "动词",
-        "example": "ھېساب قىلىڭ!",
-        "exampleTranslation": "结账！"
+        "word": "تىزىملىك",
+        "pronunciation": "/tizimlik/",
+        "translation": "菜单",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت. تاماق تىزىملىكىنى كۆرەلەمدىم؟",
+        "exampleTranslation": "谢谢。我能看看菜单吗？"
       },
       {
-        "word": "ئاچچىق",
-        "pronunciation": "/ɑtʃtʃiq/",
-        "translation": "辣",
-        "partOfSpeech": "形容词",
-        "example": "ئازراق ئاچچىق بولسۇن.",
-        "exampleTranslation": "微辣。"
+        "word": "كىشىلىك",
+        "pronunciation": "/kiʃilik/",
+        "translation": "一人份",
+        "partOfSpeech": "名词",
+        "example": "مەن بىر كىشىلىك لەغمەن ۋە بىر چاي بۇيرۇتاي.",
+        "exampleTranslation": "我点一份拌面和一杯茶。"
       },
       {
-        "word": "تەملىك",
-        "pronunciation": "/tæmlik/",
-        "translation": "好吃的",
-        "partOfSpeech": "形容词",
-        "example": "تاماق ناھايىتى تەملىك.",
-        "exampleTranslation": "饭菜非常好吃。"
+        "word": "كاۋاپ",
+        "pronunciation": "/kɑwɑp/",
+        "translation": "烤肉",
+        "partOfSpeech": "名词",
+        "example": "دوستۇم بىر كىشىلىك پولۇ ۋە بىر كاۋاپ بۇيرۇتتى",
+        "exampleTranslation": "朋友点了一份抓饭和一份烤肉。"
       },
       {
         "word": "ئازراق",
         "pronunciation": "/ɑzrɑq/",
-        "translation": "一点儿，稍微",
-        "partOfSpeech": "副词",
-        "example": "ئازراق ئاچچىق.",
-        "exampleTranslation": "微辣。"
+        "translation": "稍微",
+        "partOfSpeech": "形容词",
+        "example": "ھەئە، ئازراق ئاچچىق بولسۇن.",
+        "exampleTranslation": "是的，微辣。"
+      },
+      {
+        "word": "بولماق",
+        "pronunciation": "/bolmɑq/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، ئازراق ئاچچىق بولسۇن.",
+        "exampleTranslation": "是的，微辣。"
+      },
+      {
+        "word": "دېمەك",
+        "pronunciation": "/demɛk/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "مەن: «ئازراق ئاچچىق بولسۇن» دېدىم",
+        "exampleTranslation": "我说：“稍微辣一点。”"
+      },
+      {
+        "word": "تەملىك",
+        "pronunciation": "/tæmlik/",
+        "translation": "美味",
+        "partOfSpeech": "形容词",
+        "example": "تاماق ناھايىتى تەملىك بولدى. ھېساب قىلىڭ!",
+        "exampleTranslation": "饭菜很好吃。结账吧！"
+      },
+      {
+        "word": "ھېساب",
+        "pronunciation": "/hesɑb/",
+        "translation": "账单",
+        "partOfSpeech": "名词",
+        "example": "تاماق ناھايىتى تەملىك بولدى. ھېساب قىلىڭ!",
+        "exampleTranslation": "饭菜很好吃。结账吧！"
+      },
+      {
+        "word": "خۇش",
+        "pronunciation": "/xuʃ/",
+        "translation": "欢迎",
+        "partOfSpeech": "形容词",
+        "example": "خۇش كەلدىڭىز! مەرھەمەت، بۇ يەرگە ئولتۇرۇڭ.",
+        "exampleTranslation": "欢迎光临！请坐这边。"
+      },
+      {
+        "word": "مانا",
+        "pronunciation": "/mɑnɑ/",
+        "translation": "这就是",
+        "partOfSpeech": "感叹词",
+        "example": "ئەلۋەتتە، مانا تىزىملىك. نېمە بۇيرۇتۇشىڭىزنى بىلەمسىز؟",
+        "exampleTranslation": "当然，这是菜单。您知道要点什么吗？"
+      },
+      {
+        "word": "بۇيرۇت",
+        "pronunciation": "/bujrut/",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "ئەلۋەتتە، مانا تىزىملىك. نېمە بۇيرۇتۇشىڭىزنى بىلەمسىز؟",
+        "exampleTranslation": "当然，这是菜单。您知道要点什么吗？"
+      },
+      {
+        "word": "باشقا",
+        "pronunciation": "/bɑʃqɑ/",
+        "translation": "其他的",
+        "partOfSpeech": "形容词",
+        "example": "باشقا نېمە كېرەك؟",
+        "exampleTranslation": "还需要别的吗？"
       }
     ]
   },

@@ -71,100 +71,36 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئۆي",
-        "pronunciation": "/øj/",
-        "translation": "家",
-        "partOfSpeech": "名词",
-        "example": "مەن ئۆيدە.",
-        "exampleTranslation": "我在家。"
-      },
-      {
-        "word": "مەكتەپ",
-        "pronunciation": "/mɛktɛp/",
-        "translation": "学校",
-        "partOfSpeech": "名词",
-        "example": "مەكتەپتە نۇرغۇن ئوقۇغۇچىلار بار.",
-        "exampleTranslation": "学校里有很多学生。"
-      },
-      {
-        "word": "بازار",
-        "pronunciation": "/bɑzɑr/",
-        "translation": "市场，巴扎",
-        "partOfSpeech": "名词",
-        "example": "بازاردا ئادەم كۆپ.",
-        "exampleTranslation": "市场里人很多。"
-      },
-      {
-        "word": "چايخانا",
-        "pronunciation": "/tʃɑjxɑnɑ/",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "مەن چايخانىدا چاي ئىچىمەن.",
-        "exampleTranslation": "我在茶馆喝茶。"
-      },
-      {
         "word": "كۇتۇپخانا",
-        "pronunciation": "/kutupxɑnɑ/",
+        "pronunciation": "/kutupχɑnɑ/",
         "translation": "图书馆",
         "partOfSpeech": "名词",
-        "example": "كۇتۇپخانىدا كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "我在图书馆读书。"
+        "example": "مەن ئادەتتە كۇتۇپخانىدا ئوقۇيمەن. كۇتۇپخانىدا ناھايىتى جىمجىت.",
+        "exampleTranslation": "我平时在图书馆学习。图书馆里很安静。"
       },
       {
-        "word": "دوختۇرخانا",
-        "pronunciation": "/doxturxɑnɑ/",
-        "translation": "医院",
-        "partOfSpeech": "名词",
-        "example": "ئۇ دوختۇرخانىدا ئىشلەيدۇ.",
-        "exampleTranslation": "他在医院工作。"
+        "word": "ئىشلە",
+        "pronunciation": "/iʃlæ/",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "دوستۇم ئەخمەت دوختۇرخانىدا ئىشلەيدۇ",
+        "exampleTranslation": "我的朋友艾合买提在医院工作。"
       },
       {
-        "word": "قەيەردە",
-        "pronunciation": "/qɛjɛrdɛ/",
-        "translation": "在哪里",
-        "partOfSpeech": "疑问副词",
-        "example": "سىز ھازىر قەيەردە؟",
-        "exampleTranslation": "您现在在哪里？"
-      },
-      {
-        "word": "ھازىر",
-        "pronunciation": "/hɑzir/",
-        "translation": "现在",
-        "partOfSpeech": "副词",
-        "example": "مەن ھازىر ئۆيدە.",
-        "exampleTranslation": "我现在在家。"
-      },
-      {
-        "word": "ئادەتتە",
-        "pronunciation": "/ɑdɛttɛ/",
-        "translation": "通常，平时",
-        "partOfSpeech": "副词",
-        "example": "مەن ئادەتتە مەكتەپتە ئوقۇيمەن.",
-        "exampleTranslation": "我平时在学校学习。"
-      },
-      {
-        "word": "بەزىدە",
-        "pronunciation": "/bɛzidɛ/",
-        "translation": "有时",
-        "partOfSpeech": "副词",
-        "example": "مەن بەزىدە چايخانىدا ئوقۇيمەن.",
-        "exampleTranslation": "我有时在茶馆学习。"
+        "word": "كۆپ",
+        "pronunciation": "/køp/",
+        "translation": "多",
+        "partOfSpeech": "形容词",
+        "example": "بازاردا ئادەم كۆپ، مەن بازارغا بارىمەن",
+        "exampleTranslation": "巴扎上人很多，我去巴扎。"
       },
       {
         "word": "جىمجىت",
         "pronunciation": "/dʒimdʒit/",
-        "translation": "安静的",
+        "translation": "安静",
         "partOfSpeech": "形容词",
-        "example": "كۇتۇپخانا ناھايىتى جىمجىت.",
-        "exampleTranslation": "图书馆很安静。"
-      },
-      {
-        "word": "مېۋە",
-        "pronunciation": "/mɛvɛ/",
-        "translation": "水果",
-        "partOfSpeech": "名词",
-        "example": "بازاردا نۇرغۇن مېۋىلەر بار.",
-        "exampleTranslation": "市场里有很多水果。"
+        "example": "مەن ئادەتتە كۇتۇپخانىدا ئوقۇيمەن. كۇتۇپخانىدا ناھايىتى جىمجىت.",
+        "exampleTranslation": "我平时在图书馆学习。图书馆里很安静。"
       }
     ]
   },

@@ -71,100 +71,204 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئۆي",
-        "pronunciation": "/øj/",
-        "translation": "房子，家",
-        "partOfSpeech": "名词",
-        "example": "بۇ ئۆي چوڭ.",
-        "exampleTranslation": "这个房子大。"
-      },
-      {
         "word": "ئالما",
-        "pronunciation": "/ɑlmɑ/",
+        "pronunciation": "/ɑlˈmɑ/",
         "translation": "苹果",
         "partOfSpeech": "名词",
-        "example": "مەن ئالمىنى يەيمەن.",
+        "example": "بۇ ئالما.",
+        "exampleTranslation": "这是苹果。"
+      },
+      {
+        "word": "ئۈزۈم",
+        "pronunciation": "/yˈzym/",
+        "translation": "葡萄",
+        "partOfSpeech": "名词",
+        "example": "ئۇنداقتا، بۇ ئۈزۈمنىڭ بىرىنچى تاۋۇشىچۇ؟",
+        "exampleTranslation": "那么，这个葡萄的第一个音呢？"
+      },
+      {
+        "word": "يې",
+        "pronunciation": "/je/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "مەن ئالمىنى يەيمەن",
         "exampleTranslation": "我吃苹果。"
+      },
+      {
+        "word": "تاتلىق",
+        "pronunciation": "/tɑtˈlɯq/",
+        "translation": "甜的",
+        "partOfSpeech": "形容词",
+        "example": "ئۈزۈم تاتلىق",
+        "exampleTranslation": "葡萄是甜的。"
       },
       {
         "word": "ئات",
         "pronunciation": "/ɑt/",
         "translation": "马",
         "partOfSpeech": "名词",
-        "example": "ئات ئوت يەيدۇ.",
+        "example": "ئات ئوت يەيدۇ",
         "exampleTranslation": "马吃草。"
       },
       {
         "word": "ئوت",
         "pronunciation": "/ot/",
-        "translation": "火；草",
+        "translation": "草",
         "partOfSpeech": "名词",
-        "example": "ئوت ئىسسىق.",
-        "exampleTranslation": "火是热的。"
-      },
-      {
-        "word": "ئۇ",
-        "pronunciation": "/u/",
-        "translation": "他/她/它；那个",
-        "partOfSpeech": "代词",
-        "example": "ئۇ ئىش ئېسىل.",
-        "exampleTranslation": "那个工作很优秀。"
-      },
-      {
-        "word": "بۇ",
-        "pronunciation": "/bu/",
-        "translation": "这个",
-        "partOfSpeech": "代词",
-        "example": "بۇ ئالما تاتلىق.",
-        "exampleTranslation": "这个苹果甜。"
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
       },
       {
         "word": "ئىش",
         "pronunciation": "/iʃ/",
-        "translation": "工作",
+        "translation": "事情",
         "partOfSpeech": "名词",
-        "example": "مەن ئىشنى قىلىمەن.",
-        "exampleTranslation": "我做工作。"
+        "example": "بۇ ئىش ئېسىل",
+        "exampleTranslation": "这件事很好。"
       },
       {
         "word": "ئېسىل",
-        "pronunciation": "/esil/",
-        "translation": "优秀的，精美的",
+        "pronunciation": "/eˈsil/",
+        "translation": "好的",
         "partOfSpeech": "形容词",
-        "example": "بۇ ئىش ئېسىل.",
-        "exampleTranslation": "这个工作很优秀。"
+        "example": "بۇ ئىش ئېسىل",
+        "exampleTranslation": "这件事很好。"
       },
       {
-        "word": "ئۈزۈم",
-        "pronunciation": "/yzym/",
-        "translation": "葡萄",
-        "partOfSpeech": "名词",
-        "example": "ئۈزۈم تاتلىق.",
-        "exampleTranslation": "葡萄很甜。"
+        "word": "قىل",
+        "pronunciation": "/qɯl/",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "مەن ئىشنى قىلىمەن",
+        "exampleTranslation": "我做事情。"
       },
       {
         "word": "چوڭ",
         "pronunciation": "/tʃoŋ/",
         "translation": "大的",
         "partOfSpeech": "形容词",
-        "example": "بۇ ئۆي چوڭ.",
+        "example": "بۇ ئۆي چوڭ",
         "exampleTranslation": "这个房子大。"
       },
       {
         "word": "كىچىك",
-        "pronunciation": "/kitʃik/",
+        "pronunciation": "/kiˈtʃik/",
         "translation": "小的",
         "partOfSpeech": "形容词",
-        "example": "ئۇ ئۆي كىچىك.",
+        "example": "ئۇ ئۆي كىچىك",
         "exampleTranslation": "那个房子小。"
       },
       {
-        "word": "تاتلىق",
-        "pronunciation": "/tɑtliq/",
-        "translation": "甜的",
+        "word": "تاۋۇش",
+        "pronunciation": "/tɑˈwuʃ/",
+        "translation": "音",
+        "partOfSpeech": "名词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى قايسى؟",
+        "exampleTranslation": "苹果的第一个音是什么？"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "/qɑjsi/",
+        "translation": "哪个",
+        "partOfSpeech": "代词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى قايسى؟",
+        "exampleTranslation": "苹果的第一个音是什么？"
+      },
+      {
+        "word": "ئا",
+        "pronunciation": "/ɑ/",
+        "translation": "啊",
+        "partOfSpeech": "感叹词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى «ئا».",
+        "exampleTranslation": "苹果的第一个音是「ئا」。"
+      },
+      {
+        "word": "گۇرۇپپا",
+        "pronunciation": "/ɡuruppɑ/",
+        "translation": "组",
+        "partOfSpeech": "名词",
+        "example": "«ئا» قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "「ئا」属于哪个组？"
+      },
+      {
+        "word": "تەۋە",
+        "pronunciation": "/tɛwɛ/",
+        "translation": "属于",
+        "partOfSpeech": "后置词",
+        "example": "«ئا» قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "「ئا」属于哪个组？"
+      },
+      {
+        "word": "كەينى",
+        "pronunciation": "/kɛjni/",
+        "translation": "后",
+        "partOfSpeech": "名词",
+        "example": "«ئا» كەينى سوزۇق تاۋۇش.",
+        "exampleTranslation": "「ئا」是后元音。"
+      },
+      {
+        "word": "سوزۇق",
+        "pronunciation": "/sozuq/",
+        "translation": "元音",
         "partOfSpeech": "形容词",
-        "example": "ئۈزۈم تاتلىق.",
-        "exampleTranslation": "葡萄很甜。"
+        "example": "«ئا» كەينى سوزۇق تاۋۇش.",
+        "exampleTranslation": "「ئا」是后元音。"
+      },
+      {
+        "word": "ئۇنداق",
+        "pronunciation": "/undɑq/",
+        "translation": "那样",
+        "partOfSpeech": "代词",
+        "example": "ئۇنداقتا، بۇ ئۈزۈمنىڭ بىرىنچى تاۋۇشىچۇ؟",
+        "exampleTranslation": "那么，这个葡萄的第一个音呢？"
+      },
+      {
+        "word": "ئۈ",
+        "pronunciation": "/y/",
+        "translation": "ü",
+        "partOfSpeech": "名词",
+        "example": "ئۈزۈمنىڭ بىرىنچى تاۋۇشى «ئۈ»، ئۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "葡萄的第一个音是「ئۈ」，它是前元音。"
+      },
+      {
+        "word": "ئال",
+        "pronunciation": "/ɑl/",
+        "translation": "前",
+        "partOfSpeech": "名词",
+        "example": "ئۈزۈمنىڭ بىرىنچى تاۋۇشى «ئۈ»، ئۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "葡萄的第一个音是「ئۈ」，它是前元音。"
+      },
+      {
+        "word": "ئۆ",
+        "pronunciation": "/ø/",
+        "translation": "ö",
+        "partOfSpeech": "名词",
+        "example": "بىز بۈگۈن ئۆيدە ئوقۇيمىز. «ئۆي»نىڭ بىرىنچى تاۋۇشى «ئۆ»، ئۇمۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "我们今天在家学习。「家」的第一个音是「ئۆ」，它也是前元音。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "/toʁrɑ/",
+        "translation": "正确",
+        "partOfSpeech": "形容词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      },
+      {
+        "word": "سوئال",
+        "pronunciation": "/soʔɑl/",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      },
+      {
+        "word": "سورىماق",
+        "pronunciation": "/sorimɑq/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
       }
     ]
   },

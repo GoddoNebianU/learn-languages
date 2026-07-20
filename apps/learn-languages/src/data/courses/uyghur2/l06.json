@@ -71,84 +71,52 @@
   "vocabulary": {
     "items": [
       {
-        "word": "مەن",
-        "pronunciation": "/mæn/",
-        "translation": "我",
-        "partOfSpeech": "代词",
-        "example": "مەن ئوقۇغۇچى.",
-        "exampleTranslation": "我是学生。"
-      },
-      {
-        "word": "سىز",
-        "pronunciation": "/sɪz/",
-        "translation": "您",
-        "partOfSpeech": "代词",
-        "example": "سىز ئوقۇتقۇچى.",
-        "exampleTranslation": "您是老师。"
-      },
-      {
-        "word": "ئۇ",
-        "pronunciation": "/ʊ/",
-        "translation": "他/她/它",
-        "partOfSpeech": "代词",
-        "example": "ئۇ دوستۇم.",
-        "exampleTranslation": "他/她是我的朋友。"
-      },
-      {
-        "word": "بىز",
-        "pronunciation": "/bɪz/",
-        "translation": "我们",
-        "partOfSpeech": "代词",
-        "example": "بىز مەكتەپتە.",
-        "exampleTranslation": "我们在学校。"
-      },
-      {
-        "word": "بۇ",
-        "pronunciation": "/bʊ/",
-        "translation": "这",
-        "partOfSpeech": "指示代词",
-        "example": "بۇ كىتاب.",
-        "exampleTranslation": "这是书。"
-      },
-      {
-        "word": "نېمە",
-        "pronunciation": "/nemæ/",
-        "translation": "什么",
-        "partOfSpeech": "疑问代词",
-        "example": "بۇ نېمە؟",
-        "exampleTranslation": "这是什么？"
-      },
-      {
-        "word": "كىم",
-        "pronunciation": "/kɪm/",
-        "translation": "谁",
-        "partOfSpeech": "疑问代词",
-        "example": "ئۇ كىم؟",
-        "exampleTranslation": "他/她是谁？"
-      },
-      {
-        "word": "قەيەردە",
-        "pronunciation": "/qæjærdæ/",
-        "translation": "在哪里",
-        "partOfSpeech": "疑问副词",
-        "example": "مەكتەپ قەيەردە؟",
-        "exampleTranslation": "学校在哪里？"
-      },
-      {
-        "word": "دوست",
-        "pronunciation": "/dost/",
-        "translation": "朋友",
+        "word": "دەرسلىك",
+        "pronunciation": "/dærslik/",
+        "translation": "课本",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ دوستۇم.",
-        "exampleTranslation": "这是我的朋友。"
+        "example": "بۇ مېنىڭ دەرسلىكىم",
+        "exampleTranslation": "这是我的课本。"
       },
       {
-        "word": "مەكتەپ",
-        "pronunciation": "/mæktæp/",
-        "translation": "学校",
+        "word": "كۆرسەت",
+        "pronunciation": "/kørˈsæt/",
+        "translation": "指",
+        "partOfSpeech": "动词",
+        "example": "ئۇ بىر كىتابنى كۆرسىتىپ: «بۇ نېمە",
+        "exampleTranslation": "他指着一本书说：“这是什么？”"
+      },
+      {
+        "word": "قەلەم",
+        "pronunciation": "/qæˈlæm/",
+        "translation": "笔",
         "partOfSpeech": "名词",
-        "example": "مەن مەكتەپتە.",
-        "exampleTranslation": "我在学校。"
+        "example": "ئۇ قەلەم.",
+        "exampleTranslation": "那是笔。"
+      },
+      {
+        "word": "ئاكا",
+        "pronunciation": "/ɑˈkɑ/",
+        "translation": "哥哥",
+        "partOfSpeech": "名词",
+        "example": "مەن: «بۇ مېنىڭ ئاكام» دەيمەن",
+        "exampleTranslation": "我说：“这是我的哥哥。”"
+      },
+      {
+        "word": "مۇئەللىم",
+        "pronunciation": "/muʔælˈlim/",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، ئەخمەت مۇئەللىم. مەن ئوقۇغۇچى، ئىسمىم ئەلى.",
+        "exampleTranslation": "您好，艾合买提老师。我是学生，我叫阿里。"
+      },
+      {
+        "word": "پاتىمە",
+        "pronunciation": "/pɑtiˈmæ/",
+        "translation": "帕提麦",
+        "partOfSpeech": "名词",
+        "example": "بۇ مېنىڭ دوستۇم. ئۇنىڭ ئىسمى پاتىمە.",
+        "exampleTranslation": "这是我的朋友。她叫帕提玛。"
       }
     ]
   },

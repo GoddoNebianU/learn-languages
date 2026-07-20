@@ -53,52 +53,148 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ياخشىمۇسىز",
-        "pronunciation": "/jɑxʃimusiz/",
-        "translation": "你好（正式）",
-        "partOfSpeech": "感叹词",
-        "example": "ياخشىمۇسىز، ئەلى!",
-        "exampleTranslation": "你好，艾力！"
+        "word": "بۈگۈن",
+        "pronunciation": "byɡyn",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "بۈگۈن بىر يېڭى كۈن",
+        "exampleTranslation": "今天是新的一天。"
       },
       {
-        "word": "رەھمەت",
-        "pronunciation": "/ræhmæt/",
-        "translation": "谢谢",
-        "partOfSpeech": "感叹词",
-        "example": "رەھمەت، مەريەم!",
-        "exampleTranslation": "谢谢，玛丽亚姆！"
+        "word": "بىر",
+        "pronunciation": "bir",
+        "translation": "一",
+        "partOfSpeech": "数词",
+        "example": "بۈگۈن بىر يېڭى كۈن",
+        "exampleTranslation": "今天是新的一天。"
+      },
+      {
+        "word": "يېڭى",
+        "pronunciation": "jeŋi",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن بىر يېڭى كۈن",
+        "exampleTranslation": "今天是新的一天。"
+      },
+      {
+        "word": "كۈن",
+        "pronunciation": "kyn",
+        "translation": "天",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن بىر يېڭى كۈن",
+        "exampleTranslation": "今天是新的一天。"
+      },
+      {
+        "word": "ئەلى",
+        "pronunciation": "ɛli",
+        "translation": "阿里",
+        "partOfSpeech": "名词",
+        "example": "مەن ئەلى. بۇ نېمە؟",
+        "exampleTranslation": "我是艾力。这是什么？"
+      },
+      {
+        "word": "مەكتەپ",
+        "pronunciation": "mɛktɛp",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "ئەلى مەكتەپكە بارىدۇ",
+        "exampleTranslation": "阿里去学校。"
+      },
+      {
+        "word": "بار",
+        "pronunciation": "bɑr",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "ئەلى مەكتەپكە بارىدۇ",
+        "exampleTranslation": "阿里去学校。"
+      },
+      {
+        "word": "ئۇ",
+        "pronunciation": "u",
+        "translation": "他",
+        "partOfSpeech": "代词",
+        "example": "ئۇ بىر ئوقۇغۇچى",
+        "exampleTranslation": "他是一个学生。"
+      },
+      {
+        "word": "ئوقۇغۇچى",
+        "pronunciation": "oquʁutʃi",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "ئۇ بىر ئوقۇغۇچى",
+        "exampleTranslation": "他是一个学生。"
+      },
+      {
+        "word": "دوست",
+        "pronunciation": "dost",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "مەكتەپتە ئەلى بىر دوستىنى كۆرىدۇ",
+        "exampleTranslation": "在学校里阿里看见一个朋友。"
+      },
+      {
+        "word": "كۆر",
+        "pronunciation": "kør",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "مەكتەپتە ئەلى بىر دوستىنى كۆرىدۇ",
+        "exampleTranslation": "在学校里阿里看见一个朋友。"
+      },
+      {
+        "word": "ئىسىم",
+        "pronunciation": "isim",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "دوستىنىڭ ئىسمى مەريەم",
+        "exampleTranslation": "朋友的名字是玛丽亚姆。"
+      },
+      {
+        "word": "مەريەم",
+        "pronunciation": "/mærjæm/",
+        "translation": "麦尔彦（女子名）",
+        "partOfSpeech": "名词",
+        "example": "دوستىنىڭ ئىسمى مەريەم",
+        "exampleTranslation": "朋友的名字是麦尔彦。"
+      },
+      {
+        "word": "ياخشى",
+        "pronunciation": "/jɑxʃi/",
+        "translation": "好",
+        "partOfSpeech": "形容词",
+        "example": "ياخشىمۇسىز!",
+        "exampleTranslation": "你好！"
+      },
+      {
+        "word": "دې",
+        "pronunciation": "/de/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "» دەيدۇ",
+        "exampleTranslation": "他说。"
       },
       {
         "word": "بۇ",
         "pronunciation": "/bu/",
         "translation": "这",
         "partOfSpeech": "代词",
-        "example": "بۇ نان.",
-        "exampleTranslation": "这是馕。"
+        "example": "مەن ئەلى. بۇ نېمە؟",
+        "exampleTranslation": "我是艾力。这是什么？"
       },
       {
         "word": "نېمە",
         "pronunciation": "/nemæ/",
         "translation": "什么",
         "partOfSpeech": "代词",
-        "example": "بۇ نېمە؟",
-        "exampleTranslation": "这是什么？"
+        "example": "مەن ئەلى. بۇ نېمە؟",
+        "exampleTranslation": "我是艾力。这是什么？"
       },
       {
-        "word": "ئات",
-        "pronunciation": "/ɑt/",
-        "translation": "马",
-        "partOfSpeech": "名词",
-        "example": "بۇ ئات.",
-        "exampleTranslation": "这是马。"
-      },
-      {
-        "word": "بالا",
-        "pronunciation": "/bɑlɑ/",
-        "translation": "孩子",
-        "partOfSpeech": "名词",
-        "example": "بۇ بالا.",
-        "exampleTranslation": "这是孩子。"
+        "word": "سورا",
+        "pronunciation": "/sorɑ/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "» دەپ سورايدۇ",
+        "exampleTranslation": "他问道。"
       },
       {
         "word": "نان",
@@ -109,28 +205,36 @@
         "exampleTranslation": "这是馕。"
       },
       {
+        "word": "رەھمەت",
+        "pronunciation": "/ræhmæt/",
+        "translation": "谢谢",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت!",
+        "exampleTranslation": "谢谢！"
+      },
+      {
+        "word": "خەير",
+        "pronunciation": "/xæjr/",
+        "translation": "再见",
+        "partOfSpeech": "名词",
+        "example": "خەير خوش!",
+        "exampleTranslation": "再见！"
+      },
+      {
+        "word": "خوش",
+        "pronunciation": "/xoʃ/",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "خەير خوش!",
+        "exampleTranslation": "再见！"
+      },
+      {
         "word": "مەن",
         "pronunciation": "/mæn/",
         "translation": "我",
         "partOfSpeech": "代词",
-        "example": "مەن ئەلى.",
-        "exampleTranslation": "我是艾力。"
-      },
-      {
-        "word": "خەير خوش",
-        "pronunciation": "/xæjr xoʃ/",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خەير خوش، ئەلى!",
-        "exampleTranslation": "再见，艾力！"
-      },
-      {
-        "word": "ئوقۇغۇچى",
-        "pronunciation": "/oquʁutʃi/",
-        "translation": "学生",
-        "partOfSpeech": "名词",
-        "example": "ئەلى ئوقۇغۇچى.",
-        "exampleTranslation": "艾力是学生。"
+        "example": "مەن ئەلى. بۇ نېمە؟",
+        "exampleTranslation": "我是艾力。这是什么？"
       }
     ]
   },

@@ -59,100 +59,36 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بۈگۈن",
-        "pronunciation": "bügün",
-        "translation": "今天",
-        "partOfSpeech": "名词/时间副词",
-        "example": "بۈگۈن مەن مەكتەپكە بارىمەن.",
-        "exampleTranslation": "今天我去学校。"
+        "word": "چىق",
+        "pronunciation": "/t͡ʃiq/",
+        "translation": "离开",
+        "partOfSpeech": "动词",
+        "example": "بۈگۈن مەن ئەتىگەن سائەت 8 دە ئۆيدىن چىقىمەن",
+        "exampleTranslation": "今天早上8点我离开家。"
       },
       {
-        "word": "ئەتە",
-        "pronunciation": "ete",
-        "translation": "明天",
-        "partOfSpeech": "名词/时间副词",
-        "example": "ئەتە مەن بازارغا بارىمەن.",
-        "exampleTranslation": "明天我去巴扎。"
+        "word": "ئاشخانا",
+        "pronunciation": "/ɑʃχɑnɑ/",
+        "translation": "食堂",
+        "partOfSpeech": "名词",
+        "example": "چۈشتە ئاشخانىدا تاماق يەيمەن",
+        "exampleTranslation": "中午我在食堂吃饭。"
       },
       {
-        "word": "ھەر كۈنى",
-        "pronunciation": "her küni",
-        "translation": "每天",
-        "partOfSpeech": "副词短语",
-        "example": "ھەر كۈنى ئۇيغۇرچە ئۆگىنىمەن.",
-        "exampleTranslation": "每天我学维吾尔语。"
+        "word": "ئادەت",
+        "pronunciation": "/ɑdɛt/",
+        "translation": "习惯",
+        "partOfSpeech": "名词",
+        "example": "سىز ئادەتتە كەچتە نېمە قىلىسىز؟",
+        "exampleTranslation": "您通常晚上做什么？"
       },
       {
-        "word": "بەزىدە",
-        "pronunciation": "bezide",
+        "word": "بەزى",
+        "pronunciation": "/bɛzi/",
         "translation": "有时",
-        "partOfSpeech": "副词",
-        "example": "بەزىدە چايخانىدا چاي ئىچىمەن.",
-        "exampleTranslation": "有时我在茶馆喝茶。"
-      },
-      {
-        "word": "ئادەتتە",
-        "pronunciation": "adette",
-        "translation": "通常",
-        "partOfSpeech": "副词",
-        "example": "ئادەتتە كەچتە كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "通常晚上我看书。"
-      },
-      {
-        "word": "ھازىر",
-        "pronunciation": "hazir",
-        "translation": "现在",
-        "partOfSpeech": "副词",
-        "example": "ھازىر مەن ئۆيدە.",
-        "exampleTranslation": "现在我在家。"
-      },
-      {
-        "word": "ئەتىگەن",
-        "pronunciation": "etigen",
-        "translation": "早上",
-        "partOfSpeech": "名词/时间副词",
-        "example": "ئەتىگەن سائەت 8 دە ئۆيدىن چىقىمەن.",
-        "exampleTranslation": "早上8点我从家出门。"
-      },
-      {
-        "word": "كەچ",
-        "pronunciation": "kech",
-        "translation": "晚上",
-        "partOfSpeech": "名词/时间副词",
-        "example": "كەچتە ئۆيگە قايتىمەن.",
-        "exampleTranslation": "晚上我回家。"
-      },
-      {
-        "word": "چىق-",
-        "pronunciation": "chiq-",
-        "translation": "出去",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆيدىن چىقىمەن.",
-        "exampleTranslation": "我从家出去。"
-      },
-      {
-        "word": "قايت-",
-        "pronunciation": "qayt-",
-        "translation": "返回",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆيگە قايتىمەن.",
-        "exampleTranslation": "我回家。"
-      },
-      {
-        "word": "سېتىۋال-",
-        "pronunciation": "sëtiwal-",
-        "translation": "买",
-        "partOfSpeech": "动词",
-        "example": "بازاردا مېۋە سېتىۋالىمەن.",
-        "exampleTranslation": "在巴扎我买水果。"
-      },
-      {
-        "word": "مەشىق قىل-",
-        "pronunciation": "meshiq qil-",
-        "translation": "练习",
-        "partOfSpeech": "动词短语",
-        "example": "ھەر كۈنى ئۇيغۇرچە مەشىق قىلىمەن.",
-        "exampleTranslation": "每天我练习维吾尔语。"
+        "partOfSpeech": "代词",
+        "example": "ھەئە، ھەر كۈنى مەشىق قىلىمەن. بەزىدە دوستلىرىم بىلەن چايخانىدا چاي ئىچىمىز.",
+        "exampleTranslation": "是的，每天练习。有时和朋友们在茶馆喝茶。"
       }
     ]
   },

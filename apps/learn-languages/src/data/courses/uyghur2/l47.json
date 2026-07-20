@@ -60,83 +60,115 @@
     "items": [
       {
         "word": "مەشرەپ",
-        "pronunciation": "mäshräp",
-        "translation": "聚会",
+        "pronunciation": "/mæʃræp/",
+        "translation": "聚会，宴会",
         "partOfSpeech": "名词",
-        "example": "بىز مەشرەپتە ناخشا ئېيتتۇق.",
-        "exampleTranslation": "我们在聚会上唱了歌。"
+        "example": "سىز ئۆتكەن ھەپتە ئەخمەتنىڭ توي مەشرىپىگە باردىڭىزمۇ؟",
+        "exampleTranslation": "您上周参加艾合买提的婚礼聚会了吗？"
       },
       {
-        "word": "ناخشا",
-        "pronunciation": "naxsha",
-        "translation": "歌曲",
+        "word": "زال",
+        "pronunciation": "/zɑl/",
+        "translation": "大厅，礼堂",
         "partOfSpeech": "名词",
-        "example": "ئۇ بىر گۈزەل ناخشا ئېيتتى.",
-        "exampleTranslation": "她唱了一首优美的歌。"
+        "example": "توي مەشرىپى چوڭ بىر زالدا ئۆتكۈزۈلدى",
+        "exampleTranslation": "婚礼宴会是在一个大礼堂里举行的。"
       },
       {
-        "word": "ئۇسسۇل",
-        "pronunciation": "ussul",
-        "translation": "舞蹈",
-        "partOfSpeech": "名词",
-        "example": "ئۇسسۇل ئويناش مەن ئۈچۈن قىزىقارلىق.",
-        "exampleTranslation": "跳舞对我来说很有趣。"
+        "word": "ئۆتكۈز",
+        "pronunciation": "/øtkʏz/",
+        "translation": "举行，举办",
+        "partOfSpeech": "动词",
+        "example": "توي مەشرىپى چوڭ بىر زالدا ئۆتكۈزۈلدى",
+        "exampleTranslation": "婚礼宴会是在一个大礼堂里举行的。"
       },
       {
-        "word": "نەۋرۇز",
-        "pronunciation": "näwruz",
-        "translation": "诺鲁孜节",
-        "partOfSpeech": "名词",
-        "example": "نەۋرۇز بايرىمىدا بىز پولۇ يەيمىز.",
-        "exampleTranslation": "在诺鲁孜节我们吃抓饭。"
+        "word": "بېزە",
+        "pronunciation": "/bezæ/",
+        "translation": "装饰，布置",
+        "partOfSpeech": "动词",
+        "example": "زال ناھايىتى چىرايلىق بېزەلگەنىدى",
+        "exampleTranslation": "礼堂被装饰得非常漂亮。"
       },
       {
-        "word": "روزا ھېيت",
-        "pronunciation": "roza hëyt",
-        "translation": "肉孜节",
+        "word": "ناخشا-ئۇسسۇل",
+        "pronunciation": "/nɑχʃɑ-ussul/",
+        "translation": "歌舞",
         "partOfSpeech": "名词",
-        "example": "روزا ھېيتتا مۇسۇلمانلار ناماز ئوقۇيدۇ.",
-        "exampleTranslation": "在肉孜节穆斯林做礼拜。"
-      },
-      {
-        "word": "قۇربان ھېيت",
-        "pronunciation": "qurban hëyt",
-        "translation": "古尔邦节",
-        "partOfSpeech": "名词",
-        "example": "قۇربان ھېيتتا قوي سويۇلىدۇ.",
-        "exampleTranslation": "在古尔邦节宰羊。"
-      },
-      {
-        "word": "سامسا",
-        "pronunciation": "samsa",
-        "translation": "烤包子",
-        "partOfSpeech": "名词",
-        "example": "بازاردىن ئىككى سامسا ئالدىم.",
-        "exampleTranslation": "我从巴扎买了两个烤包子。"
+        "example": "مەنمۇ باردىم. مەن ناخشا-ئۇسسۇل ئويناشنى بەك ياقتۇردۇم.",
+        "exampleTranslation": "我也去了。我非常喜欢唱歌跳舞。"
       },
       {
         "word": "مەززىلىك",
-        "pronunciation": "mäzzilik",
-        "translation": "美味的",
+        "pronunciation": "/mæzzilik/",
+        "translation": "美味的，可口的",
         "partOfSpeech": "形容词",
-        "example": "بۇ پولۇ ناھايىتى مەززىلىك.",
-        "exampleTranslation": "这个抓饭非常美味。"
+        "example": "مەن سامسا بىلەن لەغمەننى ياقتۇردۇم. ئۇلار ناھايىتى مەززىلىك ئىدى.",
+        "exampleTranslation": "我喜欢烤包子和拌面。它们非常美味。"
       },
       {
-        "word": "ئۇنتۇلغۇسىز",
-        "pronunciation": "untulghusiz",
-        "translation": "难忘的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ئۇنتۇلغۇسىز بىر ساياھەت بولدى.",
-        "exampleTranslation": "这是一次难忘的旅行。"
+        "word": "ياقتۇر",
+        "pronunciation": "/jɑqtur/",
+        "translation": "喜欢，喜爱",
+        "partOfSpeech": "动词",
+        "example": "مەنمۇ باردىم. مەن ناخشا-ئۇسسۇل ئويناشنى بەك ياقتۇردۇم.",
+        "exampleTranslation": "我也去了。我非常喜欢唱歌跳舞。"
+      },
+      {
+        "word": "ئىنتايىن",
+        "pronunciation": "/intɑjin/",
+        "translation": "非常，极其",
+        "partOfSpeech": "副词",
+        "example": "توي ئىنتايىن قىزىقارلىق بولدى",
+        "exampleTranslation": "婚礼非常有趣。"
+      },
+      {
+        "word": "مەدەنىيەت",
+        "pronunciation": "/mædænijæt/",
+        "translation": "文化",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇيغۇرلارنىڭ توي مەدەنىيىتىنى چوڭقۇر چۈشەندىم. بۇ مەن ئۈچۈن ئۇنتۇلغۇسىز بىر كۈن بولدى.",
+        "exampleTranslation": "我深刻理解了维吾尔人的婚礼文化。这对我来说是难忘的一天。"
       },
       {
         "word": "چوڭقۇر",
-        "pronunciation": "chongqur",
-        "translation": "深刻的",
+        "pronunciation": "/tʃoŋqur/",
+        "translation": "深刻地，深入地",
         "partOfSpeech": "形容词",
-        "example": "مەن ئۇنىڭ سۆزلىرىنى چوڭقۇر چۈشەندىم.",
-        "exampleTranslation": "我深刻理解了他的话。"
+        "example": "مەن ئۇيغۇرلارنىڭ توي مەدەنىيىتىنى چوڭقۇر چۈشەندىم. بۇ مەن ئۈچۈن ئۇنتۇلغۇسىز بىر كۈن بولدى.",
+        "exampleTranslation": "我深刻理解了维吾尔人的婚礼文化。这对我来说是难忘的一天。"
+      },
+      {
+        "word": "ئۇنتۇل",
+        "pronunciation": "/untul/",
+        "translation": "被忘记，难忘",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇيغۇرلارنىڭ توي مەدەنىيىتىنى چوڭقۇر چۈشەندىم. بۇ مەن ئۈچۈن ئۇنتۇلغۇسىز بىر كۈن بولدى.",
+        "exampleTranslation": "我深刻理解了维吾尔人的婚礼文化。这对我来说是难忘的一天。"
+      },
+      {
+        "word": "سامسا",
+        "pronunciation": "/sɑmsɑ/",
+        "translation": "烤包子",
+        "partOfSpeech": "名词",
+        "example": "مەن سامسا بىلەن لەغمەننى ياقتۇردۇم. ئۇلار ناھايىتى مەززىلىك ئىدى.",
+        "exampleTranslation": "我喜欢烤包子和拌面。它们非常美味。"
+      },
+      {
+        "word": "مەشرىپ",
+        "pronunciation": "/mæʃrip/",
+        "translation": "宴会",
+        "partOfSpeech": "名词",
+        "example": "توي مەشرىپىدە يەنە نېمە قىلدىڭىز؟",
+        "exampleTranslation": "在婚礼聚会上您还做了什么？"
+      },
+      {
+        "word": "تۇنۇش",
+        "pronunciation": "/tunuʃ/",
+        "translation": "认识",
+        "partOfSpeech": "动词",
+        "example": "بىز كۆپ سۆزلەشتۇق، يېڭى دوستلار تۇنۇشتۇق.",
+        "exampleTranslation": "我们聊了很多，认识了新朋友。"
       }
     ]
   },

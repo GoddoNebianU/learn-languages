@@ -71,100 +71,108 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تونۇشتۇر-",
-        "pronunciation": "tonushtur-",
+        "word": "تونۇشتۇر",
+        "pronunciation": "/tonuʃtur/",
         "translation": "介绍",
         "partOfSpeech": "动词",
-        "example": "مەن سىزگە دوستۇمنى تونۇشتۇرىمەن.",
-        "exampleTranslation": "我给您介绍我的朋友。"
+        "example": "بۈگۈن مەن سىلەرگە ئائىلەمدىكى بىر ئادەمنى تونۇشتۇرىمەن",
+        "exampleTranslation": "今天我要给你们介绍我家里的一个人。"
       },
       {
-        "word": "بۇ مېنىڭ دوستۇم",
-        "pronunciation": "bu mëning dostum",
-        "translation": "这是我的朋友",
-        "partOfSpeech": "短语",
-        "example": "بۇ مېنىڭ دوستۇم ئەخمەت.",
-        "exampleTranslation": "这是我的朋友艾合买提。"
-      },
-      {
-        "word": "ئوقۇتقۇچى",
-        "pronunciation": "oqutquchi",
-        "translation": "老师",
+        "word": "بىمار",
+        "pronunciation": "/bimar/",
+        "translation": "病人",
         "partOfSpeech": "名词",
-        "example": "ئۇ ئوقۇتقۇچى، مەكتەپتە ئىشلەيدۇ.",
-        "exampleTranslation": "他是老师，在学校工作。"
+        "example": "ئۇ بىمارلار بىلەن ناھايىتى ياخشى مۇئامىلە قىلىدۇ",
+        "exampleTranslation": "他对病人态度非常好。"
       },
       {
-        "word": "دوختۇر",
-        "pronunciation": "doxtur",
-        "translation": "医生",
+        "word": "مۇئامىلە",
+        "pronunciation": "/muʔamile/",
+        "translation": "态度",
         "partOfSpeech": "名词",
-        "example": "ئاكام دوختۇر، دوختۇرخانىدا ئىشلەيدۇ.",
-        "exampleTranslation": "我哥哥是医生，在医院工作。"
+        "example": "ئۇ بىمارلار بىلەن ناھايىتى ياخشى مۇئامىلە قىلىدۇ",
+        "exampleTranslation": "他对病人态度非常好。"
       },
       {
-        "word": "پەخىرلەنمەك",
-        "pronunciation": "pexirlenmek",
-        "translation": "骄傲、自豪",
+        "word": "بالا",
+        "pronunciation": "/bala/",
+        "translation": "孩子",
+        "partOfSpeech": "名词",
+        "example": "ئۇنىڭ ئائىلىسى قانداق؟ ئۇنىڭ بالىلىرى بارمۇ؟",
+        "exampleTranslation": "他的家庭怎么样？他有孩子吗？"
+      },
+      {
+        "word": "ئەدەبىي",
+        "pronunciation": "/ɛdɛbij/",
+        "translation": "文学的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ يەنە ئەدەبىي كىتابلارنى ئوقۇشنى ياخشى كۆرىدۇ",
+        "exampleTranslation": "他还喜欢读文学书籍。"
+      },
+      {
+        "word": "ئوقۇش",
+        "pronunciation": "/oquʃ/",
+        "translation": "读",
+        "partOfSpeech": "名词",
+        "example": "ئۇ كىتاب ئوقۇشنى ۋە مۇزىكا ئاڭلاشنى ياخشى كۆرىدۇ. ئۇ يەنە پۇتبول ئويناشنى ياخشى كۆرىدۇ.",
+        "exampleTranslation": "他喜欢读书和听音乐。他还喜欢踢足球。"
+      },
+      {
+        "word": "پەخىرلەن",
+        "pronunciation": "/pɛxirlɛn/",
+        "translation": "自豪",
         "partOfSpeech": "动词",
-        "example": "مەن ئاكام بىلەن پەخىرلەنىمەن.",
-        "exampleTranslation": "我为哥哥感到骄傲。"
+        "example": "مەن ئاكام بىلەن پەخىرلەنىمەن",
+        "exampleTranslation": "我为我的哥哥感到自豪。"
       },
       {
-        "word": "تىرىشىپ ئىشلىمەك",
-        "pronunciation": "tiriship ishlimek",
-        "translation": "努力工作",
-        "partOfSpeech": "短语",
-        "example": "ئۇ بالىلىرى ئۈچۈن تىرىشىپ ئىشلەيدۇ.",
-        "exampleTranslation": "他为了孩子们努力工作。"
+        "word": "ئەرشىد",
+        "pronunciation": "/ɛrʃidin/",
+        "translation": "艾尔西丁（人名）",
+        "partOfSpeech": "名词",
+        "example": "بۇ مېنىڭ دوستۇم ئەرشىدىن. ئۇ ئۈرۈمچىلىك. ئۇ يىگىرمە سەككىز ياشتا.",
+        "exampleTranslation": "这是我的朋友艾尔西丁。他是乌鲁木齐人。他二十八岁。"
       },
       {
-        "word": "مۇئامىلە قىلماق",
-        "pronunciation": "muamile qilmaq",
-        "translation": "对待、相处",
-        "partOfSpeech": "短语",
-        "example": "ئۇ بىمارلار بىلەن ياخشى مۇئامىلە قىلىدۇ.",
-        "exampleTranslation": "他对病人很好。"
+        "word": "ئوقۇت",
+        "pronunciation": "/oqut/",
+        "translation": "教",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوقۇتقۇچى. ئۇ مەكتەپتە ئۇيغۇر تىلى ئۆگىتىدۇ.",
+        "exampleTranslation": "他是老师。他在学校教维吾尔语。"
       },
       {
-        "word": "ئەدەبىي كىتاب",
-        "pronunciation": "edebiy kitab",
-        "translation": "文学书籍",
-        "partOfSpeech": "名词短语",
-        "example": "مەن ئەدەبىي كىتابلارنى ئوقۇشنى ياخشى كۆرىمەن.",
-        "exampleTranslation": "我喜欢读文学书籍。"
+        "word": "تېخى",
+        "pronunciation": "/teχi/",
+        "translation": "还",
+        "partOfSpeech": "副词",
+        "example": "ئۇ تېخى توي قىلمىغان. ئۇ ئاتا-ئانىسى بىلەن بىللە تۇرىدۇ. ئۇنىڭ بىر ئۇكىسى بار.",
+        "exampleTranslation": "他还没结婚。他和父母一起住。他有一个弟弟。"
       },
       {
-        "word": "توي قىلماق",
-        "pronunciation": "toy qilmaq",
-        "translation": "结婚",
-        "partOfSpeech": "短语",
-        "example": "ئۇ تېخى توي قىلمىغان.",
-        "exampleTranslation": "他还没结婚。"
+        "word": "مۇزىكا",
+        "pronunciation": "/muzika/",
+        "translation": "音乐",
+        "partOfSpeech": "名词",
+        "example": "ئۇ كىتاب ئوقۇشنى ۋە مۇزىكا ئاڭلاشنى ياخشى كۆرىدۇ. ئۇ يەنە پۇتبول ئويناشنى ياخشى كۆرىدۇ.",
+        "exampleTranslation": "他喜欢读书和听音乐。他还喜欢踢足球。"
       },
       {
-        "word": "بىللە تۇرماق",
-        "pronunciation": "bille turmaq",
-        "translation": "一起住",
-        "partOfSpeech": "短语",
-        "example": "ئۇ ئاتا-ئانىسى بىلەن بىللە تۇرىدۇ.",
-        "exampleTranslation": "他和父母一起住。"
+        "word": "ئاڭلا",
+        "pronunciation": "/aŋla/",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئۇ كىتاب ئوقۇشنى ۋە مۇزىكا ئاڭلاشنى ياخشى كۆرىدۇ. ئۇ يەنە پۇتبول ئويناشنى ياخشى كۆرىدۇ.",
+        "exampleTranslation": "他喜欢读书和听音乐。他还喜欢踢足球。"
       },
       {
-        "word": "پۇتبول ئوينىماق",
-        "pronunciation": "putbol oynimaq",
-        "translation": "踢足球",
-        "partOfSpeech": "短语",
-        "example": "ئۇ ھەر ھەپتە پۇتبول ئوينايدۇ.",
-        "exampleTranslation": "他每周踢足球。"
-      },
-      {
-        "word": "مۇزىكا ئاڭلىماق",
-        "pronunciation": "muzika anglimaq",
-        "translation": "听音乐",
-        "partOfSpeech": "短语",
-        "example": "مەن كەچتە مۇزىكا ئاڭلاشنى ياخشى كۆرىمەن.",
-        "exampleTranslation": "我喜欢晚上听音乐。"
+        "word": "پۇتبول",
+        "pronunciation": "/putbol/",
+        "translation": "足球",
+        "partOfSpeech": "名词",
+        "example": "ئۇ كىتاب ئوقۇشنى ۋە مۇزىكا ئاڭلاشنى ياخشى كۆرىدۇ. ئۇ يەنە پۇتبول ئويناشنى ياخشى كۆرىدۇ.",
+        "exampleTranslation": "他喜欢读书和听音乐。他还喜欢踢足球。"
       }
     ]
   },

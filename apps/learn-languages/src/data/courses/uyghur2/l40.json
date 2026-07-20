@@ -77,100 +77,76 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تەكلىپ قىلماقچىمەن",
-        "pronunciation": "/tɛklɪp qɪlmɑqtʃɪmɛn/",
-        "translation": "我打算邀请",
-        "partOfSpeech": "动词短语",
-        "example": "مەن دوستۇمنى تەكلىپ قىلماقچىمەن.",
-        "exampleTranslation": "我打算邀请我的朋友。"
-      },
-      {
-        "word": "مېھمان بولۇپ كېلىڭ",
-        "pronunciation": "/mehmɑn bɔlup kɛlɪŋ/",
-        "translation": "请来做客",
-        "partOfSpeech": "动词短语（命令式）",
-        "example": "بۈگۈن ئۆيگە مېھمان بولۇپ كېلىڭ.",
-        "exampleTranslation": "今天请来我家做客。"
-      },
-      {
-        "word": "ماقۇل",
-        "pronunciation": "/mɑqul/",
-        "translation": "好的，同意",
-        "partOfSpeech": "感叹词",
-        "example": "ئۇ ماڭا ماقۇل دېدى.",
-        "exampleTranslation": "他对我说好的。"
-      },
-      {
-        "word": "كۈتۈۋالدىم",
-        "pronunciation": "/kʏtywɑldɯm/",
-        "translation": "我迎接了",
-        "partOfSpeech": "动词（过去时）",
-        "example": "مەن مېھماننى ئىشىك ئالدىدا كۈتۈۋالدىم.",
-        "exampleTranslation": "我在门口迎接了客人。"
-      },
-      {
-        "word": "كۆكسىگە قويۇپ",
-        "pronunciation": "/køksɪɡɛ qɔjup/",
-        "translation": "放在胸前（问候礼仪）",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇ قولىنى كۆكسىگە قويۇپ سالام بەردى.",
-        "exampleTranslation": "他把手放在胸前问候了。"
-      },
-      {
-        "word": "تۆرگە ئۆتۈڭ",
-        "pronunciation": "/tørɡɛ øtʏŋ/",
-        "translation": "请上座",
-        "partOfSpeech": "动词短语（命令式）",
-        "example": "مېھماننى تۆرگە ئۆتۈڭ دەپ تەكلىپ قىلدىم.",
-        "exampleTranslation": "我请客人上座。"
-      },
-      {
-        "word": "چاي قۇيۇپ بەردىم",
-        "pronunciation": "/tʃɑj qujup bɛrdɪm/",
-        "translation": "我倒了茶",
-        "partOfSpeech": "动词短语（过去时）",
-        "example": "مەن مېھمانغا چاي قۇيۇپ بەردىم.",
-        "exampleTranslation": "我给客人倒了茶。"
-      },
-      {
-        "word": "پاراڭلاشتۇق",
-        "pronunciation": "/pɑrɑŋlɑʃtuq/",
-        "translation": "我们聊天了",
-        "partOfSpeech": "动词（过去时）",
-        "example": "بىز بىللە چاي ئىچىپ پاراڭلاشتۇق.",
-        "exampleTranslation": "我们一起喝茶聊天了。"
-      },
-      {
-        "word": "ئاۋارە قىلدىم",
-        "pronunciation": "/ɑwɑrɛ qɯldɯm/",
-        "translation": "麻烦您了（客套话）",
-        "partOfSpeech": "固定表达",
-        "example": "مېھمان كەتكەندە ئاۋارە قىلدىم دېدى.",
-        "exampleTranslation": "客人离开时说麻烦您了。"
-      },
-      {
-        "word": "ئەرزىمەيدۇ",
-        "pronunciation": "/ɛrzɪmɛjdu/",
-        "translation": "不敢当，不客气",
-        "partOfSpeech": "固定表达",
-        "example": "ئۇ ماڭا رەھمەت دېدى، مەن ئەرزىمەيدۇ دېدىم.",
-        "exampleTranslation": "他谢我，我说不敢当。"
-      },
-      {
-        "word": "دوستلۇق",
-        "pronunciation": "/dɔstluq/",
-        "translation": "友谊",
+        "word": "تەكلىپ",
+        "pronunciation": "/tɛklɪp/",
+        "translation": "邀请",
         "partOfSpeech": "名词",
-        "example": "بىزنىڭ دوستلۇقىمىز بەك ياخشى.",
-        "exampleTranslation": "我们的友谊很好。"
+        "example": "بۈگۈن مەن دوستۇم ئەخمەتنى ئۆيگە تەكلىپ قىلماقچىمەن",
+        "exampleTranslation": "今天我想邀请我的朋友艾合买提到家里来。"
       },
       {
-        "word": "خەير خوش",
-        "pronunciation": "/xɛjr xɔʃ/",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "ئۇ كەتكەندە خەير خوش دېدى.",
-        "exampleTranslation": "他离开时说了再见。"
+        "word": "قول",
+        "pronunciation": "/qol/",
+        "translation": "手",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوڭ قولىنى كۆكسىگە قويۇپ، «ئەسسالامۇ ئەلەيكۇم» دەپ سالام بەردى",
+        "exampleTranslation": "他把右手放在胸前，说“色俩目”致意。"
+      },
+      {
+        "word": "كۆكس",
+        "pronunciation": "/køks/",
+        "translation": "胸",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ئوڭ قولىنى كۆكسىگە قويۇپ، «ئەسسالامۇ ئەلەيكۇم» دەپ سالام بەردى",
+        "exampleTranslation": "他把右手放在胸前，说“色俩目”致意。"
+      },
+      {
+        "word": "تۆر",
+        "pronunciation": "/tør/",
+        "translation": "上座",
+        "partOfSpeech": "名词",
+        "example": "خۇش كەلدىڭىز، ئەخمەت! تۆرگە ئۆتۈڭ، ئولتۇرۇڭ.",
+        "exampleTranslation": "欢迎您，艾合买提！请上座，请坐。"
+      },
+      {
+        "word": "قۇيماق",
+        "pronunciation": "/qujmɑq/",
+        "translation": "倒（茶）",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن ئۇنىڭغا چاي قۇيۇپ بەردىم",
+        "exampleTranslation": "然后我给他倒了茶。"
+      },
+      {
+        "word": "پاراڭلاشماق",
+        "pronunciation": "/pɑrɑŋlɑʃmɑq/",
+        "translation": "聊天",
+        "partOfSpeech": "动词",
+        "example": "بىز بىللە چاي ئىچىپ، پاراڭلاشتۇق",
+        "exampleTranslation": "我们一起喝茶，聊了天。"
+      },
+      {
+        "word": "كەتمەك",
+        "pronunciation": "/kɛtmɛk/",
+        "translation": "离开",
+        "partOfSpeech": "动词",
+        "example": "ئەخمەت كەتكەندە، ئۇ ماڭا «ئاۋارە قىلدىم، كۆپ رەھمەت» دېدى",
+        "exampleTranslation": "艾合买提离开时，他对我说：“打扰了，非常感谢。”"
+      },
+      {
+        "word": "ئاۋارە",
+        "pronunciation": "/ɑwɑrɛ/",
+        "translation": "麻烦",
+        "partOfSpeech": "形容词",
+        "example": "چاي بەك تەملىك ئىكەن. ئاۋارە قىلدىم، كۆپ رەھمەت.",
+        "exampleTranslation": "茶真好喝。麻烦您了，非常感谢。"
+      },
+      {
+        "word": "ئەرزى",
+        "pronunciation": "/ɛrzi/",
+        "translation": "值得",
+        "partOfSpeech": "动词",
+        "example": "ئەرزىمەيدۇ. يەنە كېلىڭ!",
+        "exampleTranslation": "不敢当。请再来！"
       }
     ]
   },

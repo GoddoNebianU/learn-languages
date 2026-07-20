@@ -71,100 +71,244 @@
   "vocabulary": {
     "items": [
       {
+        "word": "ئوچۇق",
+        "pronunciation": "/otʃuq/",
+        "translation": "晴朗的",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن كۈن ئوچۇق ۋە ئىللىق",
+        "exampleTranslation": "今天天气晴朗且温暖。"
+      },
+      {
+        "word": "ئىللىق",
+        "pronunciation": "/illiq/",
+        "translation": "温暖的",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن كۈن ئوچۇق ۋە ئىللىق",
+        "exampleTranslation": "今天天气晴朗且温暖。"
+      },
+      {
         "word": "ئۈرۈمچىلىك",
-        "pronunciation": "/ü.rüm.chi.lik/",
+        "pronunciation": "/yrymtʃilik/",
         "translation": "乌鲁木齐人",
         "partOfSpeech": "名词",
-        "example": "مەن ئۈرۈمچىلىك.",
-        "exampleTranslation": "我是乌鲁木齐人。"
+        "example": "ياخشىمۇسىز! مېنىڭ ئىسمىم ئەخمەت. مەن ئۈرۈمچىلىك.",
+        "exampleTranslation": "您好！我的名字是艾合买提。我是乌鲁木齐人。"
       },
       {
-        "word": "قەشقەرلىك",
-        "pronunciation": "/qesh.qer.lik/",
-        "translation": "喀什人",
+        "word": "شىنجاڭ",
+        "pronunciation": "/ʃindʒaŋ/",
+        "translation": "新疆",
         "partOfSpeech": "名词",
-        "example": "ئۇ قەشقەرلىك.",
-        "exampleTranslation": "他/她是喀什人。"
+        "example": "بىز ھەممىمىز شىنجاڭلىق، شىنجاڭ بىزنىڭ يۇرت.",
+        "exampleTranslation": "我们都是新疆人，新疆是我们的家乡。"
       },
       {
-        "word": "خوتەنلىك",
-        "pronunciation": "/xo.ten.lik/",
-        "translation": "和田人",
+        "word": "مەركەز",
+        "pronunciation": "/mærkæz/",
+        "translation": "中心",
         "partOfSpeech": "名词",
-        "example": "گۈلنار خوتەنلىك.",
-        "exampleTranslation": "古丽娜尔是和田人。"
+        "example": "مەن ئۈرۈمچىلىك، ئۈرۈمچى شىنجاڭنىڭ مەركىزى",
+        "exampleTranslation": "我是乌鲁木齐人，乌鲁木齐是新疆的中心。"
       },
       {
-        "word": "تۇرپانلىق",
-        "pronunciation": "/tur.pan.liq/",
-        "translation": "吐鲁番人",
-        "partOfSpeech": "名词",
-        "example": "تۇرسۇن تۇرپانلىق.",
-        "exampleTranslation": "吐尔逊是吐鲁番人。"
+        "word": "ھازىر",
+        "pronunciation": "/hazir/",
+        "translation": "现在",
+        "partOfSpeech": "副词",
+        "example": "مەن ھازىر تىل مەكتىپىدە ئۇيغۇر تىلى ئۆگىنىمەن",
+        "exampleTranslation": "我现在在语言学校学习维吾尔语。"
       },
       {
-        "word": "بېيجىڭلىك",
-        "pronunciation": "/bey.jing.lik/",
-        "translation": "北京人",
+        "word": "تىل",
+        "pronunciation": "/til/",
+        "translation": "语言",
         "partOfSpeech": "名词",
-        "example": "ئۇ بېيجىڭلىك.",
-        "exampleTranslation": "他/她是北京人。"
+        "example": "مەن ھازىر تىل مەكتىپىدە ئۇيغۇر تىلى ئۆگىنىمەن",
+        "exampleTranslation": "我现在在语言学校学习维吾尔语。"
       },
       {
-        "word": "شاڭخەيلىك",
-        "pronunciation": "/shang.xey.lik/",
-        "translation": "上海人",
+        "word": "ئۇيغۇر",
+        "pronunciation": "/ujɣur/",
+        "translation": "维吾尔",
         "partOfSpeech": "名词",
-        "example": "بۇ شاڭخەيلىك.",
-        "exampleTranslation": "这是上海人。"
+        "example": "مەن ھازىر تىل مەكتىپىدە ئۇيغۇر تىلى ئۆگىنىمەن",
+        "exampleTranslation": "我现在在语言学校学习维吾尔语。"
       },
       {
-        "word": "ئىستانبۇللۇق",
-        "pronunciation": "/is.tan.bul.luq/",
-        "translation": "伊斯坦布尔人",
+        "word": "ئۆگەن",
+        "pronunciation": "/øɡæn/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "مەن ھازىر تىل مەكتىپىدە ئۇيغۇر تىلى ئۆگىنىمەن",
+        "exampleTranslation": "我现在在语言学校学习维吾尔语。"
+      },
+      {
+        "word": "سىنىپ",
+        "pronunciation": "/sinip/",
+        "translation": "班级",
         "partOfSpeech": "名词",
-        "example": "ئۇ ئىستانبۇللۇق.",
-        "exampleTranslation": "他/她是伊斯坦布尔人。"
+        "example": "سىنىپىمىزدا ھەر خىل جايدىن كەلگەن ئوقۇغۇچىلار بار",
+        "exampleTranslation": "我们班有来自各个地方的学生。"
+      },
+      {
+        "word": "ھەر",
+        "pronunciation": "/hær/",
+        "translation": "每",
+        "partOfSpeech": "代词",
+        "example": "سىنىپىمىزدا ھەر خىل جايدىن كەلگەن ئوقۇغۇچىلار بار",
+        "exampleTranslation": "我们班有来自各个地方的学生。"
+      },
+      {
+        "word": "خىل",
+        "pronunciation": "/χil/",
+        "translation": "种",
+        "partOfSpeech": "形容词",
+        "example": "سىنىپىمىزدا ھەر خىل جايدىن كەلگەن ئوقۇغۇچىلار بار",
+        "exampleTranslation": "我们班有来自各个地方的学生。"
+      },
+      {
+        "word": "جاي",
+        "pronunciation": "dʒɑj",
+        "translation": "地方",
+        "partOfSpeech": "名词",
+        "example": "ئەلى، سىز قەشقەرلىك، قەشقەر قانداقراق جاي؟",
+        "exampleTranslation": "艾力，您是喀什人，喀什是个什么样的地方？"
       },
       {
         "word": "يۇرت",
-        "pronunciation": "/yurt/",
+        "pronunciation": "jurt",
         "translation": "家乡",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ يۇرتۇم.",
-        "exampleTranslation": "这是我的家乡。"
+        "example": "بىز ھەممىمىز شىنجاڭلىق، شىنجاڭ بىزنىڭ يۇرت.",
+        "exampleTranslation": "我们都是新疆人，新疆是我们的家乡。"
       },
       {
-        "word": "چىرايلىق",
-        "pronunciation": "/chi.ray.liq/",
-        "translation": "美丽的",
-        "partOfSpeech": "形容词",
-        "example": "قەشقەر چىرايلىق.",
-        "exampleTranslation": "喀什美丽。"
+        "word": "گۈلنار",
+        "pronunciation": "ɡylnɑr",
+        "translation": "古丽娜尔（人名）",
+        "partOfSpeech": "名词",
+        "example": "مەن گۈلنار، خوتەنلىك. سىز قەيەرلىك؟",
+        "exampleTranslation": "我是古丽娜尔，和田人。您是哪里人？"
       },
       {
-        "word": "ئىسسىق",
-        "pronunciation": "/is.siq/",
-        "translation": "热的",
-        "partOfSpeech": "形容词",
-        "example": "تۇرپان ئىسسىق.",
-        "exampleTranslation": "吐鲁番热。"
+        "word": "خوتەن",
+        "pronunciation": "χotɛn",
+        "translation": "和田",
+        "partOfSpeech": "名词",
+        "example": "مەن گۈلنار، خوتەنلىك. سىز قەيەرلىك؟",
+        "exampleTranslation": "我是古丽娜尔，和田人。您是哪里人？"
       },
       {
-        "word": "قەدىمىي",
-        "pronunciation": "/qe.di.miy/",
+        "word": "تۇرسۇن",
+        "pronunciation": "tursun",
+        "translation": "吐尔逊（人名）",
+        "partOfSpeech": "名词",
+        "example": "مەن تۇرسۇن، تۇرپانلىق. تۇرپان بەك ئىسسىق.",
+        "exampleTranslation": "我是吐尔逊，吐鲁番人。吐鲁番很热。"
+      },
+      {
+        "word": "تۇرپان",
+        "pronunciation": "turpɑn",
+        "translation": "吐鲁番",
+        "partOfSpeech": "名词",
+        "example": "مەن تۇرسۇن، تۇرپانلىق. تۇرپان بەك ئىسسىق.",
+        "exampleTranslation": "我是吐尔逊，吐鲁番人。吐鲁番很热。"
+      },
+      {
+        "word": "ھەممە",
+        "pronunciation": "hæmmæ",
+        "translation": "所有，全部",
+        "partOfSpeech": "代词",
+        "example": "بىز ھەممىمىز شىنجاڭلىق، شىنجاڭ بىزنىڭ يۇرت.",
+        "exampleTranslation": "我们都是新疆人，新疆是我们的家乡。"
+      },
+      {
+        "word": "بىر-بىرى",
+        "pronunciation": "bir-biri",
+        "translation": "互相",
+        "partOfSpeech": "代词",
+        "example": "توغرا، بىز بىر-بىرىمىزنى قوللايمىز.",
+        "exampleTranslation": "对，我们互相支持。"
+      },
+      {
+        "word": "ياردەم",
+        "pronunciation": "jɑrdæm",
+        "translation": "帮助",
+        "partOfSpeech": "名词",
+        "example": "بىز ھەممىمىز دوست، بىر-بىرىمىزگە ياردەم قىلىمىز",
+        "exampleTranslation": "我们都是朋友，我们互相帮助。"
+      },
+      {
+        "word": "ئۆز",
+        "pronunciation": "øz",
+        "translation": "自己",
+        "partOfSpeech": "代词",
+        "example": "بۈگۈن بىز ئۆز يۇرتلىرىمىزنى تونۇشتۇرىمىز",
+        "exampleTranslation": "今天我们介绍自己的家乡。"
+      },
+      {
+        "word": "قانداق",
+        "pronunciation": "qɑndɑq",
+        "translation": "怎么样",
+        "partOfSpeech": "代词",
+        "example": "ئەلى، سىز قەشقەرلىك، قەشقەر قانداقراق جاي؟",
+        "exampleTranslation": "艾力，您是喀什人，喀什是个什么样的地方？"
+      },
+      {
+        "word": "چىراي",
+        "pronunciation": "tʃirɑj",
+        "translation": "美丽，漂亮",
+        "partOfSpeech": "名词",
+        "example": "قەشقەر بەك چىرايلىق ۋە قەدىمىي شەھەر.",
+        "exampleTranslation": "喀什是非常美丽和古老的城市。"
+      },
+      {
+        "word": "قەدىم",
+        "pronunciation": "/qɛdim/",
         "translation": "古老的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ قەدىمىي شەھەر.",
-        "exampleTranslation": "这是古老的城市。"
+        "partOfSpeech": "名词",
+        "example": "قەشقەر بەك چىرايلىق ۋە قەدىمىي شەھەر.",
+        "exampleTranslation": "喀什是非常美丽和古老的城市。"
       },
       {
-        "word": "تونۇلغان",
-        "pronunciation": "/to.nul.ghan/",
-        "translation": "著名的",
-        "partOfSpeech": "形容词",
-        "example": "خوتەن تونۇلغان.",
-        "exampleTranslation": "和田著名。"
+        "word": "يىپەك",
+        "pronunciation": "/jipæk/",
+        "translation": "丝绸",
+        "partOfSpeech": "名词",
+        "example": "خوتەن يىپەك ۋە قاشتېشى بىلەن تونۇلغان.",
+        "exampleTranslation": "和田以丝绸和玉石闻名。"
+      },
+      {
+        "word": "قاشتاش",
+        "pronunciation": "/qɑʃtɑʃ/",
+        "translation": "玉石",
+        "partOfSpeech": "名词",
+        "example": "خوتەن يىپەك ۋە قاشتېشى بىلەن تونۇلغان.",
+        "exampleTranslation": "和田以丝绸和玉石闻名。"
+      },
+      {
+        "word": "تونۇ",
+        "pronunciation": "/tonu/",
+        "translation": "被认识，闻名",
+        "partOfSpeech": "动词",
+        "example": "خوتەن يىپەك ۋە قاشتېشى بىلەن تونۇلغان.",
+        "exampleTranslation": "和田以丝绸和玉石闻名。"
+      },
+      {
+        "word": "قوغۇن",
+        "pronunciation": "/qoʁun/",
+        "translation": "甜瓜",
+        "partOfSpeech": "名词",
+        "example": "تۇرپاندا ئۈزۈم ۋە قوغۇن ناھايىتى تەملىك.",
+        "exampleTranslation": "吐鲁番的葡萄和哈密瓜非常美味。"
+      },
+      {
+        "word": "قوللىماق",
+        "pronunciation": "/qollimɑq/",
+        "translation": "支持",
+        "partOfSpeech": "动词",
+        "example": "توغرا، بىز بىر-بىرىمىزنى قوللايمىز.",
+        "exampleTranslation": "对，我们互相支持。"
       }
     ]
   },

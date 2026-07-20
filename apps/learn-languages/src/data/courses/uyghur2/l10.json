@@ -71,100 +71,116 @@
   "vocabulary": {
     "items": [
       {
+        "word": "ئائىلە",
+        "pronunciation": "/ʔɑːiˈlæ/",
+        "translation": "家庭",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، مەن ئەلى. بۇ مېنىڭ ئائىلەم.",
+        "exampleTranslation": "您好，我是艾力。这是我的家庭。"
+      },
+      {
         "word": "ئاتا",
-        "pronunciation": "ata",
+        "pronunciation": "/ʔɑˈtɑ/",
         "translation": "父亲",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ ئاتام.",
-        "exampleTranslation": "这是我的父亲。"
+        "example": "ياخشىمۇسىز، ئەلى. مەن گۈلنار. بۇ سىزنىڭ ئاتىڭىزمۇ؟",
+        "exampleTranslation": "您好，艾力。我是古丽娜尔。这是您的父亲吗？"
       },
       {
         "word": "ئانا",
-        "pronunciation": "ana",
+        "pronunciation": "/ʔɑˈnɑ/",
         "translation": "母亲",
         "partOfSpeech": "名词",
-        "example": "ئانامنىڭ ئىسمى گۈلنار.",
-        "exampleTranslation": "我母亲的名字是古丽娜尔。"
-      },
-      {
-        "word": "ئاكا",
-        "pronunciation": "aka",
-        "translation": "哥哥",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ ئاكام بار.",
-        "exampleTranslation": "我有哥哥。"
+        "example": "مېنىڭ ئاتام بار، ئانام بار",
+        "exampleTranslation": "我有父亲，有母亲。"
       },
       {
         "word": "ئاچا",
-        "pronunciation": "acha",
+        "pronunciation": "/ʔɑˈtʃɑ/",
         "translation": "姐姐",
         "partOfSpeech": "名词",
         "example": "سىزنىڭ ئاچىڭىز بارمۇ؟",
         "exampleTranslation": "您有姐姐吗？"
       },
       {
+        "word": "يوق",
+        "pronunciation": "/joq/",
+        "translation": "没有",
+        "partOfSpeech": "形容词",
+        "example": "ياق، مېنىڭ ئاچام يوق. لېكىن ئۇكام بار.",
+        "exampleTranslation": "不，我没有姐姐。但是我有弟弟。"
+      },
+      {
         "word": "ئۇكا",
-        "pronunciation": "uka",
+        "pronunciation": "/ʔuˈkɑ/",
         "translation": "弟弟",
         "partOfSpeech": "名词",
-        "example": "ئۇكامنىڭ ئىسمى ئەلى.",
-        "exampleTranslation": "我弟弟的名字是艾力。"
+        "example": "ياق، مېنىڭ ئاچام يوق. لېكىن ئۇكام بار.",
+        "exampleTranslation": "不，我没有姐姐。但是我有弟弟。"
       },
       {
         "word": "سىڭىل",
-        "pronunciation": "singil",
+        "pronunciation": "/siˈŋil/",
         "translation": "妹妹",
         "partOfSpeech": "名词",
-        "example": "مېنىڭ سىڭىلىم يوق.",
+        "example": "سىڭىلىم يوق",
         "exampleTranslation": "我没有妹妹。"
       },
       {
         "word": "بوۋا",
-        "pronunciation": "bowa",
+        "pronunciation": "/boˈwɑ/",
         "translation": "爷爷",
         "partOfSpeech": "名词",
-        "example": "بوۋامنىڭ ئىسمى ئىسمائىل.",
-        "exampleTranslation": "我爷爷的名字是伊斯玛依。"
+        "example": "مېنىڭ بوۋام بار، ئۇنىڭ ئىسمى ئىسمائىل",
+        "exampleTranslation": "我有爷爷，他的名字叫伊斯玛依。"
+      },
+      {
+        "word": "ئىسمائىل",
+        "pronunciation": "/ʔismɑˈʔil/",
+        "translation": "伊斯玛依（人名）",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ بوۋام بار، ئۇنىڭ ئىسمى ئىسمائىل",
+        "exampleTranslation": "我有爷爷，他的名字叫伊斯玛依。"
       },
       {
         "word": "موماي",
-        "pronunciation": "momay",
+        "pronunciation": "/moˈmɑj/",
         "translation": "奶奶",
         "partOfSpeech": "名词",
-        "example": "مومايم بەك ياخشى.",
-        "exampleTranslation": "我奶奶非常好。"
+        "example": "مومايم بار، ئۇنىڭ ئىسمى زەينەپ",
+        "exampleTranslation": "我有奶奶，她的名字叫再娜甫。"
       },
       {
-        "word": "ئائىلە",
-        "pronunciation": "aile",
-        "translation": "家庭",
+        "word": "زەينەپ",
+        "pronunciation": "/zæjˈnæp/",
+        "translation": "再娜甫（人名）",
         "partOfSpeech": "名词",
-        "example": "بىزنىڭ ئائىلە چوڭ.",
-        "exampleTranslation": "我们的家庭大。"
+        "example": "مومايم بار، ئۇنىڭ ئىسمى زەينەپ",
+        "exampleTranslation": "我有奶奶，她的名字叫再娜甫。"
       },
       {
-        "word": "چوڭ",
-        "pronunciation": "chong",
-        "translation": "大",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ئۆي چوڭ.",
-        "exampleTranslation": "这房子大。"
-      },
-      {
-        "word": "كىچىك",
-        "pronunciation": "kichik",
-        "translation": "小",
-        "partOfSpeech": "形容词",
-        "example": "ئۇكام كىچىك.",
-        "exampleTranslation": "我弟弟小。"
+        "word": "ئەمەس",
+        "pronunciation": "/ʔæˈmæs/",
+        "translation": "不是",
+        "partOfSpeech": "助词",
+        "example": "بىزنىڭ ئائىلە چوڭ ئەمەس، لېكىن بەك ئىناق",
+        "exampleTranslation": "我们的家庭不大，但是很和睦。"
       },
       {
         "word": "ئىناق",
-        "pronunciation": "inaq",
+        "pronunciation": "/inɑq/",
         "translation": "和睦的",
         "partOfSpeech": "形容词",
-        "example": "ئائىلىمىز ئىناق.",
-        "exampleTranslation": "我们的家庭和睦。"
+        "example": "سىزنىڭ ئائىلىڭىز بەك ئىناق!",
+        "exampleTranslation": "您的家庭非常和睦！"
+      },
+      {
+        "word": "ياق",
+        "pronunciation": "/jɑq/",
+        "translation": "不，没有",
+        "partOfSpeech": "形容词",
+        "example": "ياق، مېنىڭ ئاچام يوق. لېكىن ئۇكام بار.",
+        "exampleTranslation": "不，我没有姐姐。但是我有弟弟。"
       }
     ]
   },

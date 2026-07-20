@@ -59,100 +59,196 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يانۋار",
-        "pronunciation": "/yanwar/",
-        "translation": "一月",
+        "word": "2024-يىل",
+        "pronunciation": "jiɡirmɛ tøtintʃi jil",
+        "translation": "2024年",
         "partOfSpeech": "名词",
-        "example": "يانۋاردا قار ياغدى.",
-        "exampleTranslation": "一月下雪了。"
+        "example": "بۈگۈن 2024-يىلى 3-ئاينىڭ 15-كۈنى",
+        "exampleTranslation": "今天是2024年3月15日。"
       },
       {
-        "word": "فېۋرال",
-        "pronunciation": "/féwral/",
-        "translation": "二月",
-        "partOfSpeech": "名词",
-        "example": "فېۋرال ئەڭ قىسقا ئاي.",
-        "exampleTranslation": "二月是最短的月份。"
-      },
-      {
-        "word": "مارت",
-        "pronunciation": "/mart/",
+        "word": "3-ئاي",
+        "pronunciation": "ytʃintʃi ɑj",
         "translation": "三月",
         "partOfSpeech": "名词",
-        "example": "مارتتا باھار كەلدى.",
-        "exampleTranslation": "三月春天来了。"
+        "example": "توغرا. مەن ئىيۇلدا تۇغۇلغان. بۈگۈن 3-ئاينىڭ 15-كۈنى، سىزنىڭ تۇغۇلغان كۈنىڭىزگە يەنە كۆپ ۋاقىت بار.",
+        "exampleTranslation": "对。我是七月出生的。今天是3月15日，离您的生日还有很长时间。"
       },
       {
-        "word": "ئاپرىل",
-        "pronunciation": "/april/",
-        "translation": "四月",
+        "word": "15-كۈن",
+        "pronunciation": "on bɛʃintʃi kyn",
+        "translation": "十五日",
         "partOfSpeech": "名词",
-        "example": "ئاپرىلدا گۈللەر ئېچىلدى.",
-        "exampleTranslation": "四月花开了。"
+        "example": "توغرا. مەن ئىيۇلدا تۇغۇلغان. بۈگۈن 3-ئاينىڭ 15-كۈنى، سىزنىڭ تۇغۇلغان كۈنىڭىزگە يەنە كۆپ ۋاقىت بار.",
+        "exampleTranslation": "对。我是七月出生的。今天是3月15日，离您的生日还有很长时间。"
       },
       {
-        "word": "ماي",
-        "pronunciation": "/may/",
+        "word": "تۇغۇل",
+        "pronunciation": "tuʁul",
+        "translation": "出生",
+        "partOfSpeech": "动词",
+        "example": "ئەسسالامۇ ئەلەيكۇم، ئايگۈل. تۇغۇلغان كۈنىڭىز قاچان؟",
+        "exampleTranslation": "你好，阿依古丽。您的生日是什么时候？"
+      },
+      {
+        "word": "قاچان",
+        "pronunciation": "qɑtʃɑn",
+        "translation": "什么时候",
+        "partOfSpeech": "代词",
+        "example": "ئەسسالامۇ ئەلەيكۇم، ئايگۈل. تۇغۇلغان كۈنىڭىز قاچان؟",
+        "exampleTranslation": "你好，阿依古丽。您的生日是什么时候？"
+      },
+      {
+        "word": "1995-يىل",
+        "pronunciation": "miŋ toqquz jyz toqsɑn bɛʃintʃi jil",
+        "translation": "1995年",
+        "partOfSpeech": "名词",
+        "example": "مەن: «مېنىڭ تۇغۇلغان كۈنۈم 1995-يىلى 5-ئاينىڭ 20-كۈنى» دېدىم",
+        "exampleTranslation": "我说：“我的生日是1995年5月20日。”"
+      },
+      {
+        "word": "5-ئاي",
+        "pronunciation": "bɛʃintʃi ɑj",
         "translation": "五月",
         "partOfSpeech": "名词",
-        "example": "مايدا ھاۋا ئىللىدى.",
-        "exampleTranslation": "五月天气变暖了。"
+        "example": "مەن: «مېنىڭ تۇغۇلغان كۈنۈم 1995-يىلى 5-ئاينىڭ 20-كۈنى» دېدىم",
+        "exampleTranslation": "我说：“我的生日是1995年5月20日。”"
       },
       {
-        "word": "ئىيۇن",
-        "pronunciation": "/iyun/",
-        "translation": "六月",
+        "word": "20-كۈن",
+        "pronunciation": "jigirmɛ kyn",
+        "translation": "二十日",
         "partOfSpeech": "名词",
-        "example": "ئىيۇندا مەكتەپ تەتىل بولدى.",
-        "exampleTranslation": "六月学校放假了。"
+        "example": "مەن: «مېنىڭ تۇغۇلغان كۈنۈم 1995-يىلى 5-ئاينىڭ 20-كۈنى» دېدىم",
+        "exampleTranslation": "我说：“我的生日是1995年5月20日。”"
+      },
+      {
+        "word": "ئەس",
+        "pronunciation": "ɛs",
+        "translation": "记忆",
+        "partOfSpeech": "名词",
+        "example": "دوختۇر: «تۇغۇلغان كۈنىڭىزنى ئېسىڭىزدە چىڭ تۇتۇڭ» دېدى",
+        "exampleTranslation": "医生说：“请牢牢记住您的生日。”"
+      },
+      {
+        "word": "چىڭ",
+        "pronunciation": "tʃiŋ",
+        "translation": "牢固地",
+        "partOfSpeech": "形容词",
+        "example": "دوختۇر: «تۇغۇلغان كۈنىڭىزنى ئېسىڭىزدە چىڭ تۇتۇڭ» دېدى",
+        "exampleTranslation": "医生说：“请牢牢记住您的生日。”"
+      },
+      {
+        "word": "تۇت",
+        "pronunciation": "tut",
+        "translation": "记住",
+        "partOfSpeech": "动词",
+        "example": "دوختۇر: «تۇغۇلغان كۈنىڭىزنى ئېسىڭىزدە چىڭ تۇتۇڭ» دېدى",
+        "exampleTranslation": "医生说：“请牢牢记住您的生日。”"
+      },
+      {
+        "word": "1998-يىل",
+        "pronunciation": "miŋ toqquz jyz toqsɑn sɛkkizintʃi jil",
+        "translation": "1998年",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام. مېنىڭ تۇغۇلغان كۈنۈم 1998-يىلى 7-ئاينىڭ 10-كۈنى.",
+        "exampleTranslation": "你好。我的生日是1998年7月10日。"
+      },
+      {
+        "word": "7-ئاي",
+        "pronunciation": "/jɛttɛ ɑj/",
+        "translation": "七月",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام. مېنىڭ تۇغۇلغان كۈنۈم 1998-يىلى 7-ئاينىڭ 10-كۈنى.",
+        "exampleTranslation": "你好。我的生日是1998年7月10日。"
+      },
+      {
+        "word": "10-كۈن",
+        "pronunciation": "/on kyn/",
+        "translation": "十日",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام. مېنىڭ تۇغۇلغان كۈنۈم 1998-يىلى 7-ئاينىڭ 10-كۈنى.",
+        "exampleTranslation": "你好。我的生日是1998年7月10日。"
+      },
+      {
+        "word": "1996-يىل",
+        "pronunciation": "/bir miŋ toqquz jyz toqsan altɛ jil/",
+        "translation": "1996年",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ تۇغۇلغان كۈنۈم 1996-يىلى 12-ئاينىڭ 5-كۈنى. سىز قايسى يىلى مەكتەپكە باردىڭىز؟",
+        "exampleTranslation": "我的生日是1996年12月5日。您哪一年上的学？"
+      },
+      {
+        "word": "12-ئاي",
+        "pronunciation": "/on ikki ɑj/",
+        "translation": "十二月",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ تۇغۇلغان كۈنۈم 1996-يىلى 12-ئاينىڭ 5-كۈنى. سىز قايسى يىلى مەكتەپكە باردىڭىز؟",
+        "exampleTranslation": "我的生日是1996年12月5日。您哪一年上的学？"
+      },
+      {
+        "word": "5-كۈن",
+        "pronunciation": "/bɛʃ kyn/",
+        "translation": "五日",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ تۇغۇلغان كۈنۈم 1996-يىلى 12-ئاينىڭ 5-كۈنى. سىز قايسى يىلى مەكتەپكە باردىڭىز؟",
+        "exampleTranslation": "我的生日是1996年12月5日。您哪一年上的学？"
       },
       {
         "word": "يىل",
-        "pronunciation": "/yil/",
+        "pronunciation": "/jil/",
         "translation": "年",
         "partOfSpeech": "名词",
-        "example": "بۇ يىل 2024-يىلى.",
-        "exampleTranslation": "今年是2024年。"
+        "example": "مېنىڭ تۇغۇلغان كۈنۈم 1996-يىلى 12-ئاينىڭ 5-كۈنى. سىز قايسى يىلى مەكتەپكە باردىڭىز؟",
+        "exampleTranslation": "我的生日是1996年12月5日。您哪一年上的学？"
+      },
+      {
+        "word": "2004-يىل",
+        "pronunciation": "/ikki miŋ tørt jil/",
+        "translation": "2004年",
+        "partOfSpeech": "名词",
+        "example": "مەن 2004-يىلى مەكتەپكە باردىم. سىزچۇ؟",
+        "exampleTranslation": "我2004年上的学。您呢？"
+      },
+      {
+        "word": "2002-يىل",
+        "pronunciation": "/ikki miŋ ikki jil/",
+        "translation": "2002年",
+        "partOfSpeech": "名词",
+        "example": "مەن 2002-يىلى مەكتەپكە باردىم. ئۇنداقتا، سىز مەندىن ئىككى يىل كېيىن بارغان ئىكەنسىز.",
+        "exampleTranslation": "我2002年上的学。那么，您比我晚两年上的学。"
       },
       {
         "word": "ئاي",
-        "pronunciation": "/ay/",
+        "pronunciation": "/ɑj/",
         "translation": "月",
         "partOfSpeech": "名词",
-        "example": "بىر يىلدا 12 ئاي بار.",
-        "exampleTranslation": "一年有12个月。"
+        "example": "ھەئە، شۇنداق. سىز قايسى ئايدا تۇغۇلغان؟",
+        "exampleTranslation": "是的，没错。您是几月出生的？"
       },
       {
-        "word": "كۈن",
-        "pronunciation": "/kün/",
-        "translation": "日，天",
+        "word": "دېكابىر",
+        "pronunciation": "/dekɑbir/",
+        "translation": "十二月",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن قايسى كۈن؟",
-        "exampleTranslation": "今天几号？"
+        "example": "مەن دېكابىردا تۇغۇلغان. سىز ئىيۇلدا تۇغۇلغان ئىكەنسىز.",
+        "exampleTranslation": "我是十二月出生的。您是七月出生的。"
       },
       {
-        "word": "تۇغۇلغان كۈن",
-        "pronunciation": "/tughulghan kün/",
-        "translation": "生日",
-        "partOfSpeech": "名词短语",
-        "example": "تۇغۇلغان كۈنىڭىز قاچان؟",
-        "exampleTranslation": "您的生日是什么时候？"
+        "word": "ئىيۇل",
+        "pronunciation": "/ijul/",
+        "translation": "七月",
+        "partOfSpeech": "名词",
+        "example": "مەن دېكابىردا تۇغۇلغان. سىز ئىيۇلدا تۇغۇلغان ئىكەنسىز.",
+        "exampleTranslation": "我是十二月出生的。您是七月出生的。"
       },
       {
-        "word": "ئېسىڭىزدە تۇتۇڭ",
-        "pronunciation": "/ésingizde tutung/",
-        "translation": "请记住",
-        "partOfSpeech": "动词短语（命令式）",
-        "example": "بۇنى ئېسىڭىزدە چىڭ تۇتۇڭ.",
-        "exampleTranslation": "请牢记这个。"
-      },
-      {
-        "word": "قايتىپ كەلدىم",
-        "pronunciation": "/qaytip keldim/",
-        "translation": "我回来了",
-        "partOfSpeech": "动词短语（过去时）",
-        "example": "مەن ئۆيگە قايتىپ كەلدىم.",
-        "exampleTranslation": "我回家了。"
+        "word": "ۋاقىت",
+        "pronunciation": "/wɑqit/",
+        "translation": "时间",
+        "partOfSpeech": "名词",
+        "example": "توغرا. مەن ئىيۇلدا تۇغۇلغان. بۈگۈن 3-ئاينىڭ 15-كۈنى، سىزنىڭ تۇغۇلغان كۈنىڭىزگە يەنە كۆپ ۋاقىت بار.",
+        "exampleTranslation": "对。我是七月出生的。今天是3月15日，离您的生日还有很长时间。"
       }
     ]
   },

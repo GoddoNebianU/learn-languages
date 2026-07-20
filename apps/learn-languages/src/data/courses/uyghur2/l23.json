@@ -59,100 +59,108 @@
   "vocabulary": {
     "items": [
       {
-        "word": "قانچە",
-        "pronunciation": "/qɑnʧɛ/",
-        "translation": "多少",
-        "partOfSpeech": "疑问代词",
-        "example": "بۇ قانچە پۇل؟",
-        "exampleTranslation": "这个多少钱？"
-      },
-      {
-        "word": "پۇل",
-        "pronunciation": "/pul/",
-        "translation": "钱",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ پۇلۇم بار.",
-        "exampleTranslation": "我有钱。"
-      },
-      {
-        "word": "يۈەن",
-        "pronunciation": "/jyɛn/",
-        "translation": "元（人民币）",
-        "partOfSpeech": "量词",
-        "example": "بىر يۈەن",
-        "exampleTranslation": "一元"
-      },
-      {
-        "word": "قىممەت",
-        "pronunciation": "/qimmɛt/",
-        "translation": "贵",
+        "word": "رەڭگارەڭ",
+        "pronunciation": "/ræŋɡɑˈræŋ/",
+        "translation": "五颜六色的",
         "partOfSpeech": "形容词",
-        "example": "بۇ بەك قىممەت.",
-        "exampleTranslation": "这太贵了。"
+        "example": "دۇكاندا رەڭگارەڭ مېۋىلەر، كىيىملەر ۋە ئويۇنچۇقلار بار",
+        "exampleTranslation": "商店里有五颜六色的水果、衣服和玩具。"
       },
       {
-        "word": "ئەرزان",
-        "pronunciation": "/ɛrzɑn/",
-        "translation": "便宜",
-        "partOfSpeech": "形容词",
-        "example": "بۇ نان ئەرزان.",
-        "exampleTranslation": "这个馕便宜。"
-      },
-      {
-        "word": "بولـ",
-        "pronunciation": "/bol-/",
-        "translation": "是，成为，可以",
-        "partOfSpeech": "动词",
-        "example": "بۇ بولىدۇ.",
-        "exampleTranslation": "这可以。"
-      },
-      {
-        "word": "ماقۇل",
-        "pronunciation": "/mɑqul/",
-        "translation": "同意，行",
-        "partOfSpeech": "感叹词",
-        "example": "ماقۇل، مەن ئالىمەن.",
-        "exampleTranslation": "行，我买。"
-      },
-      {
-        "word": "ئالـ",
-        "pronunciation": "/ɑl-/",
-        "translation": "买",
-        "partOfSpeech": "动词",
-        "example": "مەن كىتاب ئالىمەن.",
-        "exampleTranslation": "我买书。"
-      },
-      {
-        "word": "ساتقۇچى",
-        "pronunciation": "/sɑtqutʃi/",
-        "translation": "售货员",
+        "word": "كىيىم",
+        "pronunciation": "/kiˈjim/",
+        "translation": "衣服",
         "partOfSpeech": "名词",
-        "example": "ساتقۇچى ياخشى ئادەم.",
-        "exampleTranslation": "售货员是好人。"
+        "example": "دۇكاندا رەڭگارەڭ مېۋىلەر، كىيىملەر ۋە ئويۇنچۇقلار بار",
+        "exampleTranslation": "商店里有五颜六色的水果、衣服和玩具。"
+      },
+      {
+        "word": "ئويۇنچۇق",
+        "pronunciation": "/ojunˈtʃuq/",
+        "translation": "玩具",
+        "partOfSpeech": "名词",
+        "example": "دۇكاندا رەڭگارەڭ مېۋىلەر، كىيىملەر ۋە ئويۇنچۇقلار بار",
+        "exampleTranslation": "商店里有五颜六色的水果、衣服和玩具。"
       },
       {
         "word": "كۆڭلەك",
-        "pronunciation": "/køŋlɛk/",
+        "pronunciation": "/køŋˈlæk/",
         "translation": "衬衫",
         "partOfSpeech": "名词",
-        "example": "بۇ كۆڭلەك چىرايلىق.",
-        "exampleTranslation": "这件衬衫漂亮。"
+        "example": "بۇ قىزىل كۆڭلەك قانچە پۇل؟",
+        "exampleTranslation": "这件红衬衫多少钱？"
       },
       {
         "word": "باھا",
-        "pronunciation": "/bɑhɑ/",
+        "pronunciation": "/bɑˈhɑ/",
         "translation": "价格",
         "partOfSpeech": "名词",
-        "example": "بۇنىڭ باھاسى قانچە؟",
-        "exampleTranslation": "这个的价格是多少？"
+        "example": "كۆڭلەك بەك چىرايلىق، لېكىن باھاسىنى بىلمەيمەن",
+        "exampleTranslation": "衬衫很漂亮，但我不知道它的价格。"
       },
       {
-        "word": "بەك",
-        "pronunciation": "/bɛk/",
-        "translation": "很，太",
-        "partOfSpeech": "副词",
-        "example": "بەك ياخشى!",
-        "exampleTranslation": "很好！"
+        "word": "سورى",
+        "pronunciation": "/soˈri/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "» دەپ سورىدىم",
+        "exampleTranslation": "我问了。"
+      },
+      {
+        "word": "قىممەت",
+        "pronunciation": "/qimˈmæt/",
+        "translation": "贵",
+        "partOfSpeech": "形容词",
+        "example": "ئاھ، بەك قىممەت! ئەرزانراق بولامدۇ؟",
+        "exampleTranslation": "啊，太贵了！能便宜点吗？"
+      },
+      {
+        "word": "ئەرزان",
+        "pronunciation": "/ærˈzɑn/",
+        "translation": "便宜",
+        "partOfSpeech": "形容词",
+        "example": "ئاھ، بەك قىممەت! ئەرزانراق بولامدۇ؟",
+        "exampleTranslation": "啊，太贵了！能便宜点吗？"
+      },
+      {
+        "word": "ماقۇل",
+        "pronunciation": "/mɑˈqul/",
+        "translation": "好的",
+        "partOfSpeech": "形容词",
+        "example": "ماقۇل، قىرىق يۈەن. مەن بۇ كۆڭلەكنى ئالىمەن.",
+        "exampleTranslation": "行，四十元。我买这件衬衫。"
+      },
+      {
+        "word": "قىرىق",
+        "pronunciation": "/qiˈriq/",
+        "translation": "四十",
+        "partOfSpeech": "数词",
+        "example": "ئوتتۇز بەش يۈەن بەك ئاز، قىرىق يۈەن بولسۇن.",
+        "exampleTranslation": "三十五元太少了，四十元吧。"
+      },
+      {
+        "word": "ئاھ",
+        "pronunciation": "/ɑh/",
+        "translation": "啊",
+        "partOfSpeech": "感叹词",
+        "example": "ئاھ، بەك قىممەت! ئەرزانراق بولامدۇ؟",
+        "exampleTranslation": "啊，太贵了！能便宜点吗？"
+      },
+      {
+        "word": "ئاز",
+        "pronunciation": "/ɑz/",
+        "translation": "少",
+        "partOfSpeech": "形容词",
+        "example": "ئوتتۇز بەش يۈەن بەك ئاز، قىرىق يۈەن بولسۇن.",
+        "exampleTranslation": "三十五元太少了，四十元吧。"
+      },
+      {
+        "word": "ياراش",
+        "pronunciation": "jɑrɑʃ",
+        "translation": "适合，相称",
+        "partOfSpeech": "动词",
+        "example": "رەھمەت! كۆڭلەك سىزگە يارىشىدۇ.",
+        "exampleTranslation": "谢谢！衬衫很适合您。"
       }
     ]
   },

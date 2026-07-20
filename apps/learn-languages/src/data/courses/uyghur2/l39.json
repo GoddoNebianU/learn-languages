@@ -59,84 +59,60 @@
   "vocabulary": {
     "items": [
       {
-        "word": "قېشىمدا",
-        "pronunciation": "qeshimda",
-        "translation": "在我身边；有空（引申）",
-        "partOfSpeech": "副词",
-        "example": "قېشىمدا ۋاقتىم بار.",
-        "exampleTranslation": "我有空。"
-      },
-      {
-        "word": "ۋاقتىڭىز بارمۇ",
-        "pronunciation": "waqtingiz barmu",
-        "translation": "您有时间吗？",
-        "partOfSpeech": "短语",
-        "example": "ئەتە ۋاقتىڭىز بارمۇ؟",
-        "exampleTranslation": "明天您有时间吗？"
-      },
-      {
-        "word": "بىللە",
-        "pronunciation": "bille",
-        "translation": "一起",
-        "partOfSpeech": "副词",
-        "example": "بىللە چاي ئىچەيلى.",
-        "exampleTranslation": "一起喝茶吧。"
-      },
-      {
-        "word": "ماقۇل",
-        "pronunciation": "maqul",
-        "translation": "好的；同意",
-        "partOfSpeech": "感叹词",
-        "example": "ماقۇل، كۆرۈشەيلى.",
-        "exampleTranslation": "好的，我们见吧。"
-      },
-      {
-        "word": "كەچۈرۈڭ",
-        "pronunciation": "kechürüng",
-        "translation": "对不起；请原谅",
-        "partOfSpeech": "感叹词",
-        "example": "كەچۈرۈڭ، مەن بارالمايمەن.",
-        "exampleTranslation": "对不起，我去不了。"
-      },
-      {
-        "word": "باشقا كۈنى",
-        "pronunciation": "bashqa küni",
-        "translation": "其他天；改天",
-        "partOfSpeech": "短语",
-        "example": "باشقا كۈنى كۆرۈشەيلى.",
-        "exampleTranslation": "改天见吧。"
-      },
-      {
-        "word": "كۆرۈشەيلى",
-        "pronunciation": "körüsheyli",
-        "translation": "我们见吧（劝诱式）",
-        "partOfSpeech": "动词",
-        "example": "سائەت ئىككىدە كۆرۈشەيلى.",
-        "exampleTranslation": "两点见吧。"
-      },
-      {
-        "word": "مۇۋاپىقمۇ",
-        "pronunciation": "muwapiqmu",
-        "translation": "合适吗？",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ۋاقىت مۇۋاپىقمۇ؟",
-        "exampleTranslation": "这个时间合适吗？"
-      },
-      {
-        "word": "بولىدۇ",
-        "pronunciation": "bolidu",
-        "translation": "可以；行",
-        "partOfSpeech": "动词",
-        "example": "سائەت بەشتە بولىدۇ.",
-        "exampleTranslation": "五点可以。"
-      },
-      {
-        "word": "ئىش",
-        "pronunciation": "ish",
-        "translation": "事情；工作",
+        "word": "ساۋاقداش",
+        "pronunciation": "sɑwɑqdɑʃ",
+        "translation": "同学",
         "partOfSpeech": "名词",
-        "example": "مېنىڭ ئىشىم بار.",
-        "exampleTranslation": "我有事。"
+        "example": "ئەلى مېنىڭ ساۋاقدىشىم",
+        "exampleTranslation": "艾力是我的同学。"
+      },
+      {
+        "word": "قاش",
+        "pronunciation": "qɑʃ",
+        "translation": "身边",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، ئەخمەت! قېشىڭىزدا ۋاقتىڭىز بارمۇ؟",
+        "exampleTranslation": "您好，艾合买提！您有空吗？"
+      },
+      {
+        "word": "خەير-خوش",
+        "pronunciation": "χɛjr-χoʃ",
+        "translation": "再见",
+        "partOfSpeech": "感叹词",
+        "example": "ماقۇل، پەيشەنبە كۈنى كۆرۈشىمىز. خەير-خوش!",
+        "exampleTranslation": "好的，周四见。再见！"
+      },
+      {
+        "word": "قارىماق",
+        "pronunciation": "qɑrimɑq",
+        "translation": "看；认为",
+        "partOfSpeech": "动词",
+        "example": "كېلەر ھەپتە بىللە چايخانىغا بارايلى، چاي ئىچەيلى. قانداق قارايسىز؟",
+        "exampleTranslation": "下周我们一起去茶馆，喝茶吧。您觉得怎么样？"
+      },
+      {
+        "word": "مۇۋاپىق",
+        "pronunciation": "muwɑpiq",
+        "translation": "合适",
+        "partOfSpeech": "形容词",
+        "example": "سائەت ئۈچ يېرىمدا چايخانىدا كۆرۈشەيلى. مۇۋاپىقمۇ؟",
+        "exampleTranslation": "三点半在茶馆见吧。合适吗？"
+      },
+      {
+        "word": "كەچۈرمەك",
+        "pronunciation": "kɛtʃyrmɛk",
+        "translation": "原谅；抱歉",
+        "partOfSpeech": "动词",
+        "example": "كەچۈرۈڭ، سائەت ئۈچتە مېنىڭ باشقا ئىشىم بار. سائەت تۆتتە بولامدۇ؟",
+        "exampleTranslation": "对不起，三点我有其他事。四点可以吗？"
+      },
+      {
+        "word": "پەيشەنبە",
+        "pronunciation": "pɛjʃɛnbɛ",
+        "translation": "星期四",
+        "partOfSpeech": "名词",
+        "example": "بولىدۇ، سائەت تۆتتە كۆرۈشەيلى. ئۇنداقتا، پەيشەنبە كۈنى سائەت تۆتتە چايخانىدا كۆرۈشىمىز.",
+        "exampleTranslation": "可以，四点见吧。那么，周四下午四点在茶馆见。"
       }
     ]
   },

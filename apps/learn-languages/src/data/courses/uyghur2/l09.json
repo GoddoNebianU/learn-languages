@@ -71,100 +71,188 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بىر",
-        "pronunciation": "/bir/",
-        "translation": "一",
-        "partOfSpeech": "数词",
-        "example": "بىر ئالما",
-        "exampleTranslation": "一个苹果"
+        "word": "سان",
+        "pronunciation": "/sɑn/",
+        "translation": "数字",
+        "partOfSpeech": "名词",
+        "example": "ياخشىمۇسىز، ئوقۇغۇچىلار! بۈگۈن بىز سانلارنى ئۆگىنىمىز. بۇ نېمە؟",
+        "exampleTranslation": "同学们好！今天我们学习数字。这是什么？"
       },
       {
         "word": "ئىككى",
         "pronunciation": "/ikki/",
         "translation": "二",
         "partOfSpeech": "数词",
-        "example": "ئىككى قەلەم",
-        "exampleTranslation": "两支笔"
+        "example": "ئىككى قەلەم.",
+        "exampleTranslation": "两支笔。"
       },
       {
         "word": "ئۈچ",
         "pronunciation": "/ytʃ/",
         "translation": "三",
         "partOfSpeech": "数词",
-        "example": "ئۈچ كىتاب",
-        "exampleTranslation": "三本书"
+        "example": "ئۈچ كىتاب.",
+        "exampleTranslation": "三本书。"
       },
       {
         "word": "تۆت",
         "pronunciation": "/tøt/",
         "translation": "四",
         "partOfSpeech": "数词",
-        "example": "تۆت ئادەم",
-        "exampleTranslation": "四个人"
+        "example": "بىز تۆت ئادەم.",
+        "exampleTranslation": "我们四个人。"
       },
       {
         "word": "بەش",
         "pronunciation": "/bæʃ/",
         "translation": "五",
         "partOfSpeech": "数词",
-        "example": "بەش ئالما",
-        "exampleTranslation": "五个苹果"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
       },
       {
         "word": "ئالتە",
         "pronunciation": "/ɑltæ/",
         "translation": "六",
         "partOfSpeech": "数词",
-        "example": "ئالتە ئوقۇتقۇچى",
-        "exampleTranslation": "六位老师"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
       },
       {
         "word": "يەتتە",
         "pronunciation": "/jættæ/",
         "translation": "七",
         "partOfSpeech": "数词",
-        "example": "يەتتە دەپتەر",
-        "exampleTranslation": "七个本子"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
       },
       {
         "word": "سەككىز",
         "pronunciation": "/sækkiz/",
         "translation": "八",
         "partOfSpeech": "数词",
-        "example": "سەككىز دوست",
-        "exampleTranslation": "八个朋友"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
       },
       {
         "word": "توققۇز",
         "pronunciation": "/toqquz/",
         "translation": "九",
         "partOfSpeech": "数词",
-        "example": "توققۇز دۇكان",
-        "exampleTranslation": "九家店铺"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
       },
       {
         "word": "ئون",
         "pronunciation": "/on/",
         "translation": "十",
         "partOfSpeech": "数词",
-        "example": "ئون سوم",
-        "exampleTranslation": "十块钱"
+        "example": "بىر، ئىككى، ئۈچ، تۆت، بەش، ئالتە، يەتتە، سەككىز، توققۇز، ئون",
+        "exampleTranslation": "一、二、三、四、五、六、七、八、九、十"
+      },
+      {
+        "word": "مۇھىم",
+        "pronunciation": "/muhim/",
+        "translation": "重要的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ سانلار ناھايىتى مۇھىم",
+        "exampleTranslation": "这些数字非常重要。"
+      },
+      {
+        "word": "ئادەم",
+        "pronunciation": "/ɑdæm/",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت. سىلەر قانچە ئادەم؟",
+        "exampleTranslation": "谢谢。你们几个人？"
+      },
+      {
+        "word": "دەپتەر",
+        "pronunciation": "/dæptær/",
+        "translation": "笔记本",
+        "partOfSpeech": "名词",
+        "example": "مەن يەتتە دەپتەر سېتىۋالدىم",
+        "exampleTranslation": "我买了七个笔记本。"
+      },
+      {
+        "word": "سېتىۋال",
+        "pronunciation": "/setiwɑl/",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "مەن يەتتە دەپتەر سېتىۋالدىم",
+        "exampleTranslation": "我买了七个笔记本。"
+      },
+      {
+        "word": "بازار",
+        "pronunciation": "/bɑzɑr/",
+        "translation": "市场",
+        "partOfSpeech": "名词",
+        "example": "بازاردا توققۇز دۇكان بار",
+        "exampleTranslation": "市场里有九家商店。"
+      },
+      {
+        "word": "دۇكان",
+        "pronunciation": "/dukɑn/",
+        "translation": "商店",
+        "partOfSpeech": "名词",
+        "example": "بازاردا توققۇز دۇكان بار",
+        "exampleTranslation": "市场里有九家商店。"
+      },
+      {
+        "word": "سوم",
+        "pronunciation": "/som/",
+        "translation": "元",
+        "partOfSpeech": "名词",
+        "example": "ئون سوم پۇل بەردىم",
+        "exampleTranslation": "我给了十元钱。"
+      },
+      {
+        "word": "پۇل",
+        "pronunciation": "/pul/",
+        "translation": "钱",
+        "partOfSpeech": "名词",
+        "example": "ئون سوم پۇل بەردىم",
+        "exampleTranslation": "我给了十元钱。"
       },
       {
         "word": "قانچە",
         "pronunciation": "/qɑntʃæ/",
         "translation": "多少",
-        "partOfSpeech": "疑问代词",
-        "example": "بۇ قانچە قەلەم؟",
-        "exampleTranslation": "这是几支笔？"
+        "partOfSpeech": "代词",
+        "example": "توغرا. بۇ قانچە قەلەم؟",
+        "exampleTranslation": "正确。这是几支笔？"
       },
       {
-        "word": "سوم",
-        "pronunciation": "/som/",
-        "translation": "元（货币单位）",
+        "word": "سىلەر",
+        "pronunciation": "/silær/",
+        "translation": "你们",
+        "partOfSpeech": "代词",
+        "example": "رەھمەت. سىلەر قانچە ئادەم؟",
+        "exampleTranslation": "谢谢。你们几个人？"
+      },
+      {
+        "word": "دەرس",
+        "pronunciation": "/dærs/",
+        "translation": "课",
         "partOfSpeech": "名词",
-        "example": "ئون سوم",
-        "exampleTranslation": "十元"
+        "example": "بەك ياخشى. بۈگۈنلۈك دەرس شۇ يەردە تۈگىدى. خەير خوش!",
+        "exampleTranslation": "很好。今天的课就到这里。再见！"
+      },
+      {
+        "word": "شۇ",
+        "pronunciation": "/ʃu/",
+        "translation": "那",
+        "partOfSpeech": "代词",
+        "example": "بەك ياخشى. بۈگۈنلۈك دەرس شۇ يەردە تۈگىدى. خەير خوش!",
+        "exampleTranslation": "很好。今天的课就到这里。再见！"
+      },
+      {
+        "word": "تۈگى",
+        "pronunciation": "/tyɡi/",
+        "translation": "结束",
+        "partOfSpeech": "动词",
+        "example": "بەك ياخشى. بۈگۈنلۈك دەرس شۇ يەردە تۈگىدى. خەير خوش!",
+        "exampleTranslation": "很好。今天的课就到这里。再见！"
       }
     ]
   },

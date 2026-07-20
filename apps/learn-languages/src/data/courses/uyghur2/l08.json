@@ -65,100 +65,92 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئىسمىڭىز نېمە؟",
-        "pronunciation": "/ismingiz neme?/",
-        "translation": "您叫什么名字？",
-        "partOfSpeech": "疑问句",
-        "example": "ئىسمىڭىز نېمە؟ مېنىڭ ئىسمىم ئەخمەت.",
-        "exampleTranslation": "您叫什么名字？我的名字是艾合买提。"
+        "word": "تۇنجى",
+        "pronunciation": "/tund͡ʒi/",
+        "translation": "第一",
+        "partOfSpeech": "数词",
+        "example": "بۈگۈن مەكتەپتىكى تۇنجى كۈن",
+        "exampleTranslation": "今天是在学校的第一天。"
       },
       {
-        "word": "مېنىڭ ئىسمىم",
-        "pronunciation": "/mening ismim/",
-        "translation": "我的名字是...",
-        "partOfSpeech": "短语",
-        "example": "مېنىڭ ئىسمىم ئايشەم.",
-        "exampleTranslation": "我的名字是阿依仙木。"
-      },
-      {
-        "word": "سىز نەلىك؟",
-        "pronunciation": "/siz nelik?/",
-        "translation": "您是哪里人？",
-        "partOfSpeech": "疑问句",
-        "example": "سىز نەلىك؟ مەن قەشقەرلىك.",
-        "exampleTranslation": "您是哪里人？我是喀什人。"
-      },
-      {
-        "word": "مەن ...لىك/لىق",
-        "pronunciation": "/men ...lik/liq/",
-        "translation": "我是...人",
-        "partOfSpeech": "句型",
-        "example": "مەن ئۈرۈمچىلىك.",
-        "exampleTranslation": "我是乌鲁木齐人。"
-      },
-      {
-        "word": "رەھمەت",
-        "pronunciation": "/rehmet/",
-        "translation": "谢谢",
-        "partOfSpeech": "感叹词",
-        "example": "رەھمەت! سىزگە كۆپ رەھمەت.",
-        "exampleTranslation": "谢谢！非常感谢您。"
-      },
-      {
-        "word": "خوش",
-        "pronunciation": "/xosh/",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، ئەتە كۆرۈشەيلى.",
-        "exampleTranslation": "再见，明天见。"
-      },
-      {
-        "word": "تونۇشقانلىقىمدىن خۇشال",
-        "pronunciation": "/tonushqanliqimdin xushal/",
-        "translation": "很高兴认识（您）",
-        "partOfSpeech": "短语",
-        "example": "سىز بىلەن تونۇشقانلىقىمدىن خۇشال.",
-        "exampleTranslation": "很高兴认识您。"
-      },
-      {
-        "word": "بىللە",
-        "pronunciation": "/bille/",
-        "translation": "一起",
-        "partOfSpeech": "副词",
-        "example": "بىز بىللە چايخانىغا باردۇق.",
-        "exampleTranslation": "我们一起去茶馆了。"
-      },
-      {
-        "word": "چايخانا",
-        "pronunciation": "/chayxana/",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "بۇ چايخانا ناھايىتى چوڭ.",
-        "exampleTranslation": "这个茶馆很大。"
-      },
-      {
-        "word": "پاراڭلاشماق",
-        "pronunciation": "/paranglashmaq/",
-        "translation": "聊天",
+        "word": "كۆرۈش",
+        "pronunciation": "/køryʃ/",
+        "translation": "见面",
         "partOfSpeech": "动词",
-        "example": "بىز چايخانىدا پاراڭلاشتۇق.",
-        "exampleTranslation": "我们在茶馆聊天了。"
+        "example": "مەن بىر يېڭى دوست بىلەن كۆرۈشتىم",
+        "exampleTranslation": "我和一个新朋友见面了。"
       },
       {
-        "word": "دوست",
-        "pronunciation": "/dost/",
-        "translation": "朋友",
-        "partOfSpeech": "名词",
-        "example": "ئۇ مېنىڭ ياخشى دوستۇم.",
-        "exampleTranslation": "他/她是我的好朋友。"
-      },
-      {
-        "word": "ئاق كۆڭۈل",
-        "pronunciation": "/aq köngül/",
+        "word": "ئاق",
+        "pronunciation": "/ɑq/",
         "translation": "善良的",
         "partOfSpeech": "形容词",
-        "example": "ئايشەم ناھايىتى ئاق كۆڭۈل.",
-        "exampleTranslation": "阿依仙木非常善良。"
+        "example": "ئۇ ناھايىتى ئاق كۆڭۈل",
+        "exampleTranslation": "他/她心地非常善良。"
+      },
+      {
+        "word": "كۆڭۈل",
+        "pronunciation": "/køŋyl/",
+        "translation": "心地",
+        "partOfSpeech": "名词",
+        "example": "ئۇ ناھايىتى ئاق كۆڭۈل",
+        "exampleTranslation": "他/她心地非常善良。"
+      },
+      {
+        "word": "نە",
+        "pronunciation": "/næ/",
+        "translation": "哪里",
+        "partOfSpeech": "代词",
+        "example": "بىز بىر-بىرىمىزگە ئىسمىمىزنى ۋە نەدىن كەلگەنلىكىمىزنى سورىدۇق",
+        "exampleTranslation": "我们互相问了名字和从哪里来的。"
+      },
+      {
+        "word": "نەلىك",
+        "pronunciation": "/nælik/",
+        "translation": "哪里人",
+        "partOfSpeech": "形容词",
+        "example": "مېنىڭ ئىسمىم ئايشەم. سىز نەلىك؟",
+        "exampleTranslation": "我的名字是阿依仙木。您是哪里人？"
+      },
+      {
+        "word": "دە",
+        "pronunciation": "/dæ/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "» دەپ سورىدىم",
+        "exampleTranslation": "我问道。"
+      },
+      {
+        "word": "پاراڭلاش",
+        "pronunciation": "/pɑrɑŋlɑʃ/",
+        "translation": "聊天",
+        "partOfSpeech": "动词",
+        "example": "بۇ يەردە چاي ئىچىپ، پاراڭلاشتۇق",
+        "exampleTranslation": "我们在这里喝茶聊天了。"
+      },
+      {
+        "word": "لېكىن",
+        "pronunciation": "/lekin/",
+        "translation": "但是",
+        "partOfSpeech": "连词",
+        "example": "ئىسمىڭىز نېمە؟ مەن ئەخمەت دېدىم، لېكىن سىزنىڭ ئىسمىڭىزنى ئاڭلىمىدىم.",
+        "exampleTranslation": "您叫什么名字？我说了我是艾合买提，但我没听清您的名字。"
+      },
+      {
+        "word": "ئاڭلىماق",
+        "pronunciation": "/ɑŋlimɑq/",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئىسمىڭىز نېمە؟ مەن ئەخمەت دېدىم، لېكىن سىزنىڭ ئىسمىڭىزنى ئاڭلىمىدىم.",
+        "exampleTranslation": "您叫什么名字？我说了我是艾合买提，但我没听清您的名字。"
+      },
+      {
+        "word": "ئەتە",
+        "pronunciation": "/ætæ/",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "مەنمۇ شۇنداق. رەھمەت! خوش، ئەتە كۆرۈشەيلى.",
+        "exampleTranslation": "我也是。谢谢！再见，明天见。"
       }
     ]
   },

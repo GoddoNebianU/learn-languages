@@ -71,100 +71,140 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئۆي",
-        "pronunciation": "/øj/",
-        "translation": "房子，家",
-        "partOfSpeech": "名词",
-        "example": "مەن ئۆيگە قايتتىم.",
-        "exampleTranslation": "我回家了。"
-      },
-      {
         "word": "ئوقۇتقۇچى",
         "pronunciation": "/oqutquˈtʃi/",
         "translation": "老师",
         "partOfSpeech": "名词",
-        "example": "ئوقۇتقۇچىم مەكتەپتە.",
-        "exampleTranslation": "我的老师在学校。"
+        "example": "چايخانىدا ئوقۇتقۇچىم ۋە ئۇنىڭ دوستلىرى بار ئىدى",
+        "exampleTranslation": "茶馆里有我的老师和她的朋友们。"
       },
       {
-        "word": "دوست",
-        "pronunciation": "/dost/",
-        "translation": "朋友",
+        "word": "ئى",
+        "pronunciation": "/i/",
+        "translation": "是（过去时助动词）",
+        "partOfSpeech": "助词",
+        "example": "چايخانىدا ئوقۇتقۇچىم ۋە ئۇنىڭ دوستلىرى بار ئىدى",
+        "exampleTranslation": "茶馆里有我的老师和她的朋友们。"
+      },
+      {
+        "word": "سۆزلەش",
+        "pronunciation": "/søzˈlɛʃ/",
+        "translation": "交谈",
+        "partOfSpeech": "动词",
+        "example": "ئۇلار چاي ئىچىپ، سۆزلەشتى",
+        "exampleTranslation": "他们喝茶并交谈。"
+      },
+      {
+        "word": "ئەلەيكۇم",
+        "pronunciation": "/ɛlɛjˈkum/",
+        "translation": "也与你同在（问候语回应）",
         "partOfSpeech": "名词",
-        "example": "ئۇ مېنىڭ دوستۇم.",
-        "exampleTranslation": "他/她是我的朋友。"
+        "example": "ئەسسالامۇ ئەلەيكۇم!",
+        "exampleTranslation": "你们好！"
       },
       {
-        "word": "ئىش",
-        "pronunciation": "/iʃ/",
-        "translation": "工作，事情",
+        "word": "كەل",
+        "pronunciation": "/kɛl/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "خەير خوش! يەنە كېلىڭ.",
+        "exampleTranslation": "再见！欢迎再来。"
+      },
+      {
+        "word": "ئولتۇر",
+        "pronunciation": "/olˈtur/",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! كىرىڭ، ئولتۇرۇڭ.",
+        "exampleTranslation": "你好！请进，请坐。"
+      },
+      {
+        "word": "تەم",
+        "pronunciation": "/tɛm/",
+        "translation": "味道",
+        "partOfSpeech": "形容词",
+        "example": "چاي بەك تەملىك، رەھمەت. مەن ئەمدى قايتىشىم كېرەك. خەير خوش!",
+        "exampleTranslation": "茶很香，谢谢。我现在得回去了。再见！"
+      },
+      {
+        "word": "كىر",
+        "pronunciation": "/kir/",
+        "translation": "进",
+        "partOfSpeech": "动词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! كىرىڭ، ئولتۇرۇڭ.",
+        "exampleTranslation": "你好！请进，请坐。"
+      },
+      {
+        "word": "يېقىملىق",
+        "pronunciation": "/jeqimˈliq/",
+        "translation": "舒适的",
+        "partOfSpeech": "形容词",
+        "example": "رەھمەت. بۇ يەر بەك ئىسسىق ۋە يېقىملىق.",
+        "exampleTranslation": "谢谢。这里非常温暖舒适。"
+      },
+      {
+        "word": "قارا",
+        "pronunciation": "/qɑˈrɑ/",
+        "translation": "黑色的",
+        "partOfSpeech": "形容词",
+        "example": "سىز نېمە چاي ئىچىسىز؟ قارا چاي ياكى دورا چاي؟",
+        "exampleTranslation": "您喝什么茶？红茶还是药茶？"
+      },
+      {
+        "word": "ياكى",
+        "pronunciation": "/jɑˈki/",
+        "translation": "或者",
+        "partOfSpeech": "连词",
+        "example": "سىز نېمە چاي ئىچىسىز؟ قارا چاي ياكى دورا چاي؟",
+        "exampleTranslation": "您喝什么茶？红茶还是药茶？"
+      },
+      {
+        "word": "دورا",
+        "pronunciation": "/doˈrɑ/",
+        "translation": "药",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن ئىشىم كۆپ.",
-        "exampleTranslation": "今天我工作很多。"
+        "example": "سىز نېمە چاي ئىچىسىز؟ قارا چاي ياكى دورا چاي؟",
+        "exampleTranslation": "您喝什么茶？红茶还是药茶？"
       },
       {
-        "word": "ئاچا",
-        "pronunciation": "/ɑˈtʃɑ/",
-        "translation": "姐姐",
-        "partOfSpeech": "名词",
-        "example": "ئاچام دوختۇر.",
-        "exampleTranslation": "我姐姐是医生。"
+        "word": "بەر",
+        "pronunciation": "bær",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "ماڭا قارا چاي بېرىڭ. ئىسمىڭىز نېمە؟",
+        "exampleTranslation": "请给我红茶。您叫什么名字？"
       },
       {
-        "word": "ئۇكا",
-        "pronunciation": "/uˈkɑ/",
-        "translation": "弟弟",
-        "partOfSpeech": "名词",
-        "example": "ئۇكام مەكتەپتە ئوقۇيدۇ.",
-        "exampleTranslation": "我弟弟在学校读书。"
+        "word": "تەييار",
+        "pronunciation": "tæjˈjɑr",
+        "translation": "准备好了",
+        "partOfSpeech": "形容词",
+        "example": "مەنمۇ خۇشال. چېيىڭىز تەييار، ئىچىڭ.",
+        "exampleTranslation": "我也很高兴。您的茶好了，请喝。"
       },
       {
-        "word": "ئالما",
-        "pronunciation": "/ɑlˈmɑ/",
-        "translation": "苹果",
-        "partOfSpeech": "名词",
-        "example": "بىر ئالما يېدىم.",
-        "exampleTranslation": "我吃了一个苹果。"
+        "word": "ئەمدى",
+        "pronunciation": "æmˈdi",
+        "translation": "现在",
+        "partOfSpeech": "副词",
+        "example": "چاي بەك تەملىك، رەھمەت. مەن ئەمدى قايتىشىم كېرەك. خەير خوش!",
+        "exampleTranslation": "茶很香，谢谢。我现在得回去了。再见！"
       },
       {
-        "word": "ئۈزۈم",
-        "pronunciation": "/yˈzym/",
-        "translation": "葡萄",
-        "partOfSpeech": "名词",
-        "example": "ئۈزۈم تەتلىك.",
-        "exampleTranslation": "葡萄很甜。"
+        "word": "كېرەك",
+        "pronunciation": "keˈræk",
+        "translation": "需要",
+        "partOfSpeech": "助词",
+        "example": "چاي بەك تەملىك، رەھمەت. مەن ئەمدى قايتىشىم كېرەك. خەير خوش!",
+        "exampleTranslation": "茶很香，谢谢。我现在得回去了。再见！"
       },
       {
-        "word": "چايخانا",
-        "pronunciation": "/tʃɑjχɑˈnɑ/",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "چايخانىدا چاي ئىچىمىز.",
-        "exampleTranslation": "我们在茶馆喝茶。"
-      },
-      {
-        "word": "ئەسسالامۇ ئەلەيكۇم",
-        "pronunciation": "/ɛsːɑlɑmu ɛlɛjkum/",
-        "translation": "你们好（问候语）",
-        "partOfSpeech": "感叹词",
-        "example": "ئەسسالامۇ ئەلەيكۇم! ياخشىمۇسىز؟",
-        "exampleTranslation": "你们好！您好吗？"
-      },
-      {
-        "word": "خەير خوش",
-        "pronunciation": "/χɛjr χoʃ/",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خەير خوش! ئەتە كۆرىشەيلى.",
-        "exampleTranslation": "再见！明天见。"
-      },
-      {
-        "word": "رەھمەت",
-        "pronunciation": "/rɛhˈmɛt/",
-        "translation": "谢谢",
-        "partOfSpeech": "感叹词",
-        "example": "رەھمەت، چاي بەك تەملىك.",
-        "exampleTranslation": "谢谢，茶很香。"
+        "word": "يەنە",
+        "pronunciation": "jæˈnæ",
+        "translation": "再",
+        "partOfSpeech": "副词",
+        "example": "خەير خوش! يەنە كېلىڭ.",
+        "exampleTranslation": "再见！欢迎再来。"
       }
     ]
   },

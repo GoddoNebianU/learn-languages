@@ -71,100 +71,116 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تەكشۈرمەك",
-        "pronunciation": "tekʃyrmek",
-        "translation": "检查，复习",
-        "partOfSpeech": "动词",
-        "example": "بىز ئۆگەنگەن تېمىلارنى تەكشۈرۈپ چىقىمىز.",
-        "exampleTranslation": "我们复习学过的主题。"
+        "word": "بارلىق",
+        "pronunciation": "/bɑrˈlɯq/",
+        "translation": "所有的",
+        "partOfSpeech": "形容词",
+        "example": "بۈگۈن بىز ئۆگەنگەن بارلىق تېمىلارنى تەكشۈرۈپ چىقىمىز",
+        "exampleTranslation": "今天我们复习所有学过的主题。"
       },
       {
-        "word": "باھالىماق",
-        "pronunciation": "bahalimaq",
-        "translation": "评估，评价",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆزۈمنى باھالايمەن.",
-        "exampleTranslation": "我评估自己。"
-      },
-      {
-        "word": "ئەھۋال",
-        "pronunciation": "ehwal",
-        "translation": "情况，状况",
+        "word": "تېما",
+        "pronunciation": "/teˈmɑ/",
+        "translation": "主题",
         "partOfSpeech": "名词",
-        "example": "قانداق ئەھۋالىڭىز؟",
-        "exampleTranslation": "您的情况怎么样？"
+        "example": "بۈگۈن بىز ئۆگەنگەن بارلىق تېمىلارنى تەكشۈرۈپ چىقىمىز",
+        "exampleTranslation": "今天我们复习所有学过的主题。"
       },
       {
-        "word": "دەرىجە",
-        "pronunciation": "deridʒe",
-        "translation": "水平，等级",
-        "partOfSpeech": "名词",
-        "example": "A1 دەرىجىسىنى تەكشۈرۈمىز.",
-        "exampleTranslation": "我们检查A1水平。"
-      },
-      {
-        "word": "ئۇچرىشىش",
-        "pronunciation": "utʃriʃiʃ",
-        "translation": "见面，相遇",
-        "partOfSpeech": "名词",
-        "example": "ئۇچرىشىش ۋاقتىنى بېكىتەيلى.",
-        "exampleTranslation": "我们约定见面时间吧。"
-      },
-      {
-        "word": "بېكىتمەك",
-        "pronunciation": "bekitmek",
-        "translation": "确定，约定",
+        "word": "سالاملاش",
+        "pronunciation": "/sɑlɑmˈlɑʃ/",
+        "translation": "问候",
         "partOfSpeech": "动词",
-        "example": "ۋاقىتنى بېكىتەلەيمەن.",
-        "exampleTranslation": "我可以约定时间。"
+        "example": "مەن ئەسسالامۇ ئەلەيكۇم دەپ سالاملىشالايمەن",
+        "exampleTranslation": "我可以用“Assalamu alaikum”来问候。"
+      },
+      {
+        "word": "ئۇچرا",
+        "pronunciation": "/utʃˈrɑ/",
+        "translation": "见面",
+        "partOfSpeech": "动词",
+        "example": "دوستلىرىم بىلەن ئۇچرىشىش ۋاقتىنى بېكىتەلەيمەن",
+        "exampleTranslation": "我可以和朋友们确定见面的时间。"
+      },
+      {
+        "word": "بېكىت",
+        "pronunciation": "/beˈkit/",
+        "translation": "确定",
+        "partOfSpeech": "动词",
+        "example": "دوستلىرىم بىلەن ئۇچرىشىش ۋاقتىنى بېكىتەلەيمەن",
+        "exampleTranslation": "我可以和朋友们确定见面的时间。"
+      },
+      {
+        "word": "توغرىسىدا",
+        "pronunciation": "/toʁriˈsidɑ/",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "ئائىلەم ۋە خىزمىتىم توغرىسىدا قىسقىچە سۆزلىيەلەيمەن",
+        "exampleTranslation": "我可以简短地谈谈我的家庭和工作。"
       },
       {
         "word": "قىسقىچە",
-        "pronunciation": "qisqitʃe",
-        "translation": "简短地，简单地",
+        "pronunciation": "/qɯsˈqɯtʃæ/",
+        "translation": "简短地",
         "partOfSpeech": "副词",
-        "example": "ئائىلەم توغرىسىدا قىسقىچە سۆزلەيمەن.",
-        "exampleTranslation": "我简单地谈谈我的家庭。"
+        "example": "ئائىلەم ۋە خىزمىتىم توغرىسىدا قىسقىچە سۆزلىيەلەيمەن",
+        "exampleTranslation": "我可以简短地谈谈我的家庭和工作。"
       },
       {
-        "word": "سۆزلىمەك",
-        "pronunciation": "søzlimek",
-        "translation": "说，谈论",
+        "word": "سۆزلى",
+        "pronunciation": "/søzˈlæ/",
+        "translation": "说",
         "partOfSpeech": "动词",
-        "example": "ئۇيغۇرچە سۆزلىيەلەيمەن.",
-        "exampleTranslation": "我可以说维吾尔语。"
+        "example": "ئائىلەم ۋە خىزمىتىم توغرىسىدا قىسقىچە سۆزلىيەلەيمەن",
+        "exampleTranslation": "我可以简短地谈谈我的家庭和工作。"
       },
       {
-        "word": "تېخى",
-        "pronunciation": "texi",
-        "translation": "还，仍然",
-        "partOfSpeech": "副词",
-        "example": "مەن تېخى ئوقۇۋاتىمەن.",
-        "exampleTranslation": "我还在上学。"
-      },
-      {
-        "word": "ئوقۇماق",
-        "pronunciation": "oqumaq",
-        "translation": "读，学习",
+        "word": "باھالا",
+        "pronunciation": "/bɑhɑˈlɑ/",
+        "translation": "评价",
         "partOfSpeech": "动词",
-        "example": "مەن مەكتەپتە ئوقۇيمەن.",
-        "exampleTranslation": "我在学校学习。"
+        "example": "بۇلارنىڭ ھەممىسىنى ئۆگەندىم، ئەمدى ئۆزۈمنى باھالايمەن",
+        "exampleTranslation": "这些我都学完了，现在我要评价自己。"
       },
       {
-        "word": "سېتىۋالماق",
-        "pronunciation": "setiwalmaq",
-        "translation": "购买",
-        "partOfSpeech": "动词",
-        "example": "بازاردىن ئالما سېتىۋالىمەن.",
-        "exampleTranslation": "我从巴扎买苹果。"
-      },
-      {
-        "word": "باھا",
-        "pronunciation": "baha",
-        "translation": "价格",
+        "word": "ئەھۋال",
+        "pronunciation": "/æhˈwɑl/",
+        "translation": "情况",
         "partOfSpeech": "名词",
-        "example": "بۇنىڭ باھاسى قانچە؟",
-        "exampleTranslation": "这个的价格是多少？"
+        "example": "ئەسسالامۇ ئەلەيكۇم! قانداق ئەھۋالىڭىز؟",
+        "exampleTranslation": "愿主赐您平安！您怎么样？"
+      },
+      {
+        "word": "A1",
+        "pronunciation": "/eɪ wʌn/",
+        "translation": "A1",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! ياخشى، رەھمەت. بۈگۈن بىز A1 دەرىجىسىنى تەكشۈرۈمىز، شۇنداقمۇ؟",
+        "exampleTranslation": "愿主也赐您平安！很好，谢谢。今天我们检查A1水平，是吗？"
+      },
+      {
+        "word": "دەرىجە",
+        "pronunciation": "/dæriˈdʒæ/",
+        "translation": "级别",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام! ياخشى، رەھمەت. بۈگۈن بىز A1 دەرىجىسىنى تەكشۈرۈمىز، شۇنداقمۇ؟",
+        "exampleTranslation": "愿主也赐您平安！很好，谢谢。今天我们检查A1水平，是吗？"
+      },
+      {
+        "word": "تە",
+        "pronunciation": "/tɛ/",
+        "translation": "在（表示时间）",
+        "partOfSpeech": "后置词",
+        "example": "بىز بىللە چاي ئىچەيلى، ماقۇلمۇ؟ سائەت 4 تە چايخانىدا ئۇچرىشايلى.",
+        "exampleTranslation": "我们一起喝茶吧，同意吗？4点在茶馆见面吧。"
+      },
+      {
+        "word": "ئۇچرىشماق",
+        "pronunciation": "/ut͡ʃriʃmɑq/",
+        "translation": "见面",
+        "partOfSpeech": "动词",
+        "example": "بىز بىللە چاي ئىچەيلى، ماقۇلمۇ؟ سائەت 4 تە چايخانىدا ئۇچرىشايلى.",
+        "exampleTranslation": "我们一起喝茶吧，同意吗？4点在茶馆见面吧。"
       }
     ]
   },

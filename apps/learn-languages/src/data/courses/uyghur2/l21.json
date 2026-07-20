@@ -71,100 +71,132 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بازار",
-        "pronunciation": "bazar",
-        "translation": "巴扎，市场",
-        "partOfSpeech": "名词",
-        "example": "مەن بازارغا بارىمەن.",
-        "exampleTranslation": "我去巴扎。"
-      },
-      {
-        "word": "دۇكان",
-        "pronunciation": "dukan",
-        "translation": "商店",
-        "partOfSpeech": "名词",
-        "example": "بۇ دۇكاندا نېمە بار؟",
-        "exampleTranslation": "这家店里有什么？"
-      },
-      {
-        "word": "مېۋە",
-        "pronunciation": "mëwe",
-        "translation": "水果",
-        "partOfSpeech": "名词",
-        "example": "مېۋىلەر ناھايىتى تاتلىق.",
-        "exampleTranslation": "水果很甜。"
-      },
-      {
-        "word": "ئالما",
-        "pronunciation": "alma",
-        "translation": "苹果",
-        "partOfSpeech": "名词",
-        "example": "مەن ئالما يەيمەن.",
-        "exampleTranslation": "我吃苹果。"
-      },
-      {
         "word": "ئانار",
-        "pronunciation": "anar",
+        "pronunciation": "/ʔɑnɑr/",
         "translation": "石榴",
         "partOfSpeech": "名词",
-        "example": "ئانار قىزىل رەڭلىك.",
-        "exampleTranslation": "石榴是红色的。"
+        "example": "يەنە نېمە ئالىسىز؟ ئانارمۇ بار، ئۈزۈممە بار.",
+        "exampleTranslation": "您还要买什么？有石榴，也有葡萄。"
       },
       {
-        "word": "ئۈزۈم",
-        "pronunciation": "üzüm",
-        "translation": "葡萄",
+        "word": "شاپتۇل",
+        "pronunciation": "/ʃɑptul/",
+        "translation": "桃子",
         "partOfSpeech": "名词",
-        "example": "ئۈزۈم كىچىك ۋە تاتلىق.",
-        "exampleTranslation": "葡萄小而甜。"
+        "example": "دۇكاندا ئالما، ئانار، ئۈزۈم ۋە شاپتۇل بار",
+        "exampleTranslation": "店里有苹果、石榴、葡萄和桃子。"
+      },
+      {
+        "word": "شۇڭا",
+        "pronunciation": "/ʃuŋɑ/",
+        "translation": "所以",
+        "partOfSpeech": "连词",
+        "example": "شۇڭا مەن ئالمىنى ئالدىم",
+        "exampleTranslation": "所以我买了苹果。"
+      },
+      {
+        "word": "ئالماق",
+        "pronunciation": "/ʔɑlmɑq/",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "ياخشىمۇسىز! نېمە ئالماقچىسىز؟",
+        "exampleTranslation": "您好！您想买什么？"
       },
       {
         "word": "ساتقۇچى",
-        "pronunciation": "satquchi",
+        "pronunciation": "/sɑtqutʃi/",
         "translation": "售货员",
         "partOfSpeech": "名词",
-        "example": "ساتقۇچى ماڭا ياردەم قىلدى.",
-        "exampleTranslation": "售货员帮助了我。"
-      },
-      {
-        "word": "ئالماقچى",
-        "pronunciation": "almaqchi",
-        "translation": "想买",
-        "partOfSpeech": "动词",
-        "example": "مەن كىتاب ئالماقچىمەن.",
-        "exampleTranslation": "我想买书。"
-      },
-      {
-        "word": "تاتلىق",
-        "pronunciation": "tatliq",
-        "translation": "甜的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ چاي تاتلىق.",
-        "exampleTranslation": "这茶是甜的。"
+        "example": "ساتقۇچى ماڭا: «بۇ ئالمىنى ئالامسىز",
+        "exampleTranslation": "售货员对我说：“您要买这个苹果吗？”"
       },
       {
         "word": "كىلو",
-        "pronunciation": "kilo",
+        "pronunciation": "/kilo/",
         "translation": "公斤",
-        "partOfSpeech": "量词",
-        "example": "بىر كىلو ئالما ئالدىم.",
-        "exampleTranslation": "我买了一公斤苹果。"
-      },
-      {
-        "word": "پۇل",
-        "pronunciation": "pul",
-        "translation": "钱",
         "partOfSpeech": "名词",
-        "example": "پۇلۇڭىز بارمۇ؟",
-        "exampleTranslation": "您有钱吗？"
+        "example": "بىر كىلوسى 15 يۈەن. ئۈزۈمنىڭ كىلوسى 20 يۈەن.",
+        "exampleTranslation": "一公斤15元。葡萄一公斤20元。"
       },
       {
-        "word": "سودا قىلماق",
-        "pronunciation": "soda qilmaq",
-        "translation": "购物，做买卖",
-        "partOfSpeech": "动词短语",
-        "example": "بازاردا سودا قىلىمەن.",
-        "exampleTranslation": "我在巴扎购物。"
+        "word": "سودا",
+        "pronunciation": "/sodɑ/",
+        "translation": "买卖",
+        "partOfSpeech": "名词",
+        "example": "بازاردا سودا قىلىش ناھايىتى قىزىقارلىق",
+        "exampleTranslation": "在市场上做买卖非常有趣。"
+      },
+      {
+        "word": "ئەلۋەتتە",
+        "pronunciation": "/ʔælvættæ/",
+        "translation": "当然",
+        "partOfSpeech": "副词",
+        "example": "ئەلۋەتتە. بۇ ئالما ناھايىتى تاتلىق. تېتىپ بېقىڭ.",
+        "exampleTranslation": "当然。这个苹果很甜。您尝尝。"
+      },
+      {
+        "word": "تېتىماق",
+        "pronunciation": "/tetimɑq/",
+        "translation": "尝",
+        "partOfSpeech": "动词",
+        "example": "ئەلۋەتتە. بۇ ئالما ناھايىتى تاتلىق. تېتىپ بېقىڭ.",
+        "exampleTranslation": "当然。这个苹果很甜。您尝尝。"
+      },
+      {
+        "word": "باقماق",
+        "pronunciation": "/bɑqmɑq/",
+        "translation": "看（尝试）",
+        "partOfSpeech": "动词",
+        "example": "ئەلۋەتتە. بۇ ئالما ناھايىتى تاتلىق. تېتىپ بېقىڭ.",
+        "exampleTranslation": "当然。这个苹果很甜。您尝尝。"
+      },
+      {
+        "word": "راست",
+        "pronunciation": "/rɑst/",
+        "translation": "真的",
+        "partOfSpeech": "形容词",
+        "example": "رەھمەت. ھە، راستتىنلا تاتلىق ئىكەن. مەن بۇ ئالمىنى ئالىمەن.",
+        "exampleTranslation": "谢谢。嗯，真的很甜。我买这个苹果。"
+      },
+      {
+        "word": "ئىكەن",
+        "pronunciation": "/ʔikæn/",
+        "translation": "原来（表示发现）",
+        "partOfSpeech": "助词",
+        "example": "رەھمەت. ھە، راستتىنلا تاتلىق ئىكەن. مەن بۇ ئالمىنى ئالىمەن.",
+        "exampleTranslation": "谢谢。嗯，真的很甜。我买这个苹果。"
+      },
+      {
+        "word": "سات",
+        "pronunciation": "/sɑt/",
+        "translation": "卖",
+        "partOfSpeech": "动词",
+        "example": "ئانارنى قانچىلىك ساتىسىز؟",
+        "exampleTranslation": "石榴怎么卖？"
+      },
+      {
+        "word": "يۈەن",
+        "pronunciation": "/jyɛn/",
+        "translation": "元",
+        "partOfSpeech": "名词",
+        "example": "بىر كىلوسى 15 يۈەن. ئۈزۈمنىڭ كىلوسى 20 يۈەن.",
+        "exampleTranslation": "一公斤15元。葡萄一公斤20元。"
+      },
+      {
+        "word": "جەمئىي",
+        "pronunciation": "/d͡ʒɛmʔij/",
+        "translation": "总共",
+        "partOfSpeech": "形容词",
+        "example": "ئالما 10 يۈەن، ئۈزۈم 20 يۈەن، جەمئىي 30 يۈەن.",
+        "exampleTranslation": "苹果10元，葡萄20元，总共30元。"
+      },
+      {
+        "word": "مەنە",
+        "pronunciation": "/mænæ/",
+        "translation": "给你",
+        "partOfSpeech": "代词",
+        "example": "مەنە 30 يۈەن. رەھمەت سىزگە!",
+        "exampleTranslation": "给您30元。谢谢您！"
       }
     ]
   },

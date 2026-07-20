@@ -65,100 +65,92 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ھەر كۈنى",
-        "pronunciation": "/hær kyni/",
-        "translation": "每天",
-        "partOfSpeech": "副词",
-        "example": "مەن ھەر كۈنى مەكتەپكە بارىمەن.",
-        "exampleTranslation": "我每天去学校。"
+        "word": "ئويغانماق",
+        "pronunciation": "/ojʁɑnˈmɑq/",
+        "translation": "醒来",
+        "partOfSpeech": "动词",
+        "example": "ئەسسالامۇ ئەلەيكۇم، ئەخمەت! سىز ھەر كۈنى ئەتىگەن سائەت نەچچىدە ئويغىنىسىز؟",
+        "exampleTranslation": "你好，艾合买提！您每天早上几点醒来？"
       },
       {
-        "word": "ھەر ھەپتە",
-        "pronunciation": "/hær hæptæ/",
-        "translation": "每周",
-        "partOfSpeech": "副词",
-        "example": "بىز ھەر ھەپتە بازارغا بارىمىز.",
-        "exampleTranslation": "我们每周去巴扎。"
+        "word": "يۇيۇنماق",
+        "pronunciation": "/jujunˈmɑq/",
+        "translation": "洗漱",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن يۇيۇنۇپ، ناشتا قىلىمەن",
+        "exampleTranslation": "然后洗漱，吃早餐。"
       },
       {
-        "word": "بەزىدە",
-        "pronunciation": "/bæzidæ/",
-        "translation": "有时",
-        "partOfSpeech": "副词",
-        "example": "ئۇ بەزىدە چايخانىغا بارىدۇ.",
-        "exampleTranslation": "他有时去茶馆。"
+        "word": "شەنبە",
+        "pronunciation": "/ʃænˈbæ/",
+        "translation": "星期六",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، مەن ھەر ھەپتە شەنبە كۈنى بازارغا بارىمەن. ئاندا-ساندا چايخانىغىمۇ بارىمەن.",
+        "exampleTranslation": "是的，我每周周六去巴扎。偶尔也去茶馆。"
+      },
+      {
+        "word": "ئارام",
+        "pronunciation": "/ɑˈrɑm/",
+        "translation": "休息",
+        "partOfSpeech": "名词",
+        "example": "شەنبە ۋە يەكشەنبە كۈنلىرى ئارام ئالىمەن",
+        "exampleTranslation": "星期六和星期天我休息。"
       },
       {
         "word": "ئاندا-ساندا",
-        "pronunciation": "/ɑndɑ sɑndɑ/",
+        "pronunciation": "/ɑnˈdɑ sɑnˈdɑ/",
         "translation": "偶尔",
         "partOfSpeech": "副词",
-        "example": "مەن ئاندا-ساندا كىنو كۆرىمەن.",
-        "exampleTranslation": "我偶尔看电影。"
+        "example": "ھەئە، مەن ھەر ھەپتە شەنبە كۈنى بازارغا بارىمەن. ئاندا-ساندا چايخانىغىمۇ بارىمەن.",
+        "exampleTranslation": "是的，我每周周六去巴扎。偶尔也去茶馆。"
       },
       {
-        "word": "ئادەتتە",
-        "pronunciation": "/ɑdættæ/",
-        "translation": "通常",
-        "partOfSpeech": "副词",
-        "example": "ئادەتتە ئەتىگەن چاي ئىچىمەن.",
-        "exampleTranslation": "我通常早上喝茶。"
+        "word": "مېۋە-چېۋە",
+        "pronunciation": "/meˈwæ tʃeˈwæ/",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "ئاندا-ساندا بازارغا بېرىپ، مېۋە-چېۋە سېتىۋالىمەن",
+        "exampleTranslation": "偶尔去巴扎买水果。"
       },
       {
         "word": "ھەمىشە",
-        "pronunciation": "/hæmiʃæ/",
+        "pronunciation": "/hæˈmiʃæ/",
         "translation": "总是",
         "partOfSpeech": "副词",
-        "example": "ئۇ ھەمىشە كۈلۈپ تۇرىدۇ.",
-        "exampleTranslation": "他总是笑着。"
+        "example": "مەن ھەمىشە نان يەيمەن ۋە چاي ئىچىمەن. بەزىدە تۇخۇممۇ يەيمەن. سىز ھەر ھەپتە بازارغا بارامسىز؟",
+        "exampleTranslation": "我总是吃馕和喝茶。有时也吃鸡蛋。您每周去巴扎吗？"
       },
       {
-        "word": "ئەزەلدىن",
-        "pronunciation": "/æzældin/",
-        "translation": "从不",
-        "partOfSpeech": "副词",
-        "example": "مەن ئەزەلدىن ھاراق ئىچمەيمەن.",
-        "exampleTranslation": "我从不喝酒。"
+        "word": "ئەزەل",
+        "pronunciation": "/æˈzæl/",
+        "translation": "从来",
+        "partOfSpeech": "名词",
+        "example": "مەن بەزىدە دوستلىرىم بىلەن چايخانىغا بارىمەن. لېكىن ئەزەلدىن تاماكا چەكمەيمەن.",
+        "exampleTranslation": "我有时和朋友们去茶馆。但是我从不抽烟。"
       },
       {
-        "word": "ئويغان-",
-        "pronunciation": "/ojʁɑn-/",
-        "translation": "醒来",
+        "word": "تاماكا",
+        "pronunciation": "/tɑmɑˈkɑ/",
+        "translation": "烟",
+        "partOfSpeech": "名词",
+        "example": "مەن بەزىدە دوستلىرىم بىلەن چايخانىغا بارىمەن. لېكىن ئەزەلدىن تاماكا چەكمەيمەن.",
+        "exampleTranslation": "我有时和朋友们去茶馆。但是我从不抽烟。"
+      },
+      {
+        "word": "چەك",
+        "pronunciation": "/tʃæk/",
+        "translation": "抽（烟）",
         "partOfSpeech": "动词",
-        "example": "مەن ھەر كۈنى سائەت 7 دە ئويغىنىمەن.",
-        "exampleTranslation": "我每天7点醒来。"
+        "example": "مەن بەزىدە دوستلىرىم بىلەن چايخانىغا بارىمەن. لېكىن ئەزەلدىن تاماكا چەكمەيمەن.",
+        "exampleTranslation": "我有时和朋友们去茶馆。但是我从不抽烟。"
       },
       {
-        "word": "يۇيۇن-",
-        "pronunciation": "/jujun-/",
-        "translation": "洗漱",
-        "partOfSpeech": "动词",
-        "example": "ئەتىگەن يۇيۇنۇپ، ناشتا قىلىمەن.",
-        "exampleTranslation": "早上洗漱后，吃早餐。"
-      },
-      {
-        "word": "ناشتا قىل-",
-        "pronunciation": "/nɑʃtɑ qil-/",
-        "translation": "吃早餐",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئادەتتە سائەت 8 دە ناشتا قىلىمەن.",
-        "exampleTranslation": "我通常8点吃早餐。"
-      },
-      {
-        "word": "ئارام ئال-",
-        "pronunciation": "/ɑrɑm ɑl-/",
-        "translation": "休息",
-        "partOfSpeech": "动词短语",
-        "example": "شەنبە كۈنى ئارام ئالىمەن.",
-        "exampleTranslation": "周六我休息。"
-      },
-      {
-        "word": "تاماكا چەك-",
-        "pronunciation": "/tɑmɑkɑ tʃæk-/",
-        "translation": "抽烟",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇ ئەزەلدىن تاماكا چەكمەيدۇ.",
-        "exampleTranslation": "他从不抽烟。"
+        "word": "تۇخۇم",
+        "pronunciation": "/tuˈχum/",
+        "translation": "鸡蛋",
+        "partOfSpeech": "名词",
+        "example": "مەن ھەمىشە نان يەيمەن ۋە چاي ئىچىمەن. بەزىدە تۇخۇممۇ يەيمەن. سىز ھەر ھەپتە بازارغا بارامسىز؟",
+        "exampleTranslation": "我总是吃馕和喝茶。有时也吃鸡蛋。您每周去巴扎吗？"
       }
     ]
   },

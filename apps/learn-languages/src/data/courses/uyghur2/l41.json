@@ -71,84 +71,36 @@
   "vocabulary": {
     "items": [
       {
-        "word": "دوست",
-        "pronunciation": "/dost/",
-        "translation": "朋友",
+        "word": "قەنت",
+        "pronunciation": "/qænt/",
+        "translation": "糖",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ دوستۇم.",
-        "exampleTranslation": "这是我的朋友。"
+        "example": "ھەئە، بىز چايخانىغا بېرىپ، چاي ئىچتۇق. مەن چاينى قەنت بىلەن ئىچىمەن، ئەمما ئەلى قەنتسىز ئىچىدۇ.",
+        "exampleTranslation": "是的，我们去了茶馆，喝了茶。我喝茶加糖，但艾力不加糖。"
       },
       {
-        "word": "بىلەن",
-        "pronunciation": "/bilæn/",
-        "translation": "和、用、与",
-        "partOfSpeech": "后置词",
-        "example": "مەن دوستۇم بىلەن بازارغا باردىم.",
-        "exampleTranslation": "我和我的朋友去了巴扎。"
+        "word": "ئوڭۇشلۇق",
+        "pronunciation": "/oŋuʃluq/",
+        "translation": "顺利的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ئەتە پويىز بىلەن ئۈرۈمچىگە بارىدۇ. مەن ئۇنىڭغا يولى ئوڭۇشلۇق بولسۇن دېدىم.",
+        "exampleTranslation": "他明天坐火车去乌鲁木齐。我祝他一路顺风。"
       },
       {
-        "word": "بازار",
-        "pronunciation": "/bɑzɑr/",
-        "translation": "巴扎、市场",
-        "partOfSpeech": "名词",
-        "example": "بازاردا نۇرغۇن ئادەم بار.",
-        "exampleTranslation": "巴扎里有很多人。"
-      },
-      {
-        "word": "قەلەم",
-        "pronunciation": "/qælæm/",
-        "translation": "笔",
-        "partOfSpeech": "名词",
-        "example": "مەن قەلەم بىلەن خەت يازدىم.",
-        "exampleTranslation": "我用笔写了字。"
-      },
-      {
-        "word": "دەپتەر",
-        "pronunciation": "/dæptær/",
-        "translation": "本子",
-        "partOfSpeech": "名词",
-        "example": "بۇ دەپتەر ناھايىتى چىرايلىق.",
-        "exampleTranslation": "这个本子很漂亮。"
-      },
-      {
-        "word": "ئائىلە",
-        "pronunciation": "/ɑilæ/",
-        "translation": "家庭、家人",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ ئائىلەمدە بەش ئادەم بار.",
-        "exampleTranslation": "我家有五口人。"
-      },
-      {
-        "word": "پويىز",
-        "pronunciation": "/pojiz/",
-        "translation": "火车",
-        "partOfSpeech": "名词",
-        "example": "پويىز بىلەن ئۈرۈمچىگە بارىمەن.",
-        "exampleTranslation": "我坐火车去乌鲁木齐。"
+        "word": "خەير-خوشلاش",
+        "pronunciation": "/xɛjr-xoʃlɑʃ/",
+        "translation": "告别",
+        "partOfSpeech": "动词",
+        "example": "بىز خەير-خوشلىشىپ، ئۆيلىرىمىزگە قايتتۇق",
+        "exampleTranslation": "我们告别后，各自回家了。"
       },
       {
         "word": "ماشىنا",
         "pronunciation": "/mɑʃinɑ/",
         "translation": "汽车",
         "partOfSpeech": "名词",
-        "example": "بۇ ماشىنا بەك تېز.",
-        "exampleTranslation": "这辆车很快。"
-      },
-      {
-        "word": "قەنت",
-        "pronunciation": "/qænt/",
-        "translation": "糖",
-        "partOfSpeech": "名词",
-        "example": "چايغا قەنت سالامسىز؟",
-        "exampleTranslation": "茶里放糖吗？"
-      },
-      {
-        "word": "ئىشلەتمەك",
-        "pronunciation": "/iʃlætmæk/",
-        "translation": "使用",
-        "partOfSpeech": "动词",
-        "example": "مەن كومپيۇتېرنى ئىشلىتىمەن.",
-        "exampleTranslation": "我使用电脑。"
+        "example": "مەن ئەتە ماشىنا بىلەن تۇرپانغا بارىمەن. سىلەر بىلەن بىللە بارايلىمۇ؟",
+        "exampleTranslation": "我明天坐车去吐鲁番。我们一起去吧？"
       }
     ]
   },

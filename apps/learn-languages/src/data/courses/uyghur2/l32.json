@@ -71,100 +71,52 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئىشتىھا",
-        "pronunciation": "ishtiha",
-        "translation": "胃口",
-        "partOfSpeech": "名词",
-        "example": "ئىشتىھايىڭىز ياخشى بولسۇن!",
-        "exampleTranslation": "祝您胃口好！"
-      },
-      {
-        "word": "تويۇنۇپ قالدىم",
-        "pronunciation": "toyunup qaldim",
-        "translation": "我吃饱了",
-        "partOfSpeech": "短语",
-        "example": "تاماق بەك تەملىك، مەن تويۇنۇپ قالدىم.",
-        "exampleTranslation": "饭菜非常美味，我吃饱了。"
-      },
-      {
-        "word": "ھېساب",
-        "pronunciation": "hësab",
-        "translation": "账单",
-        "partOfSpeech": "名词",
-        "example": "ھېسابنى بېرىڭ.",
-        "exampleTranslation": "请结账。"
-      },
-      {
-        "word": "پۇل",
-        "pronunciation": "pul",
-        "translation": "钱",
-        "partOfSpeech": "名词",
-        "example": "بۇ قانچە پۇل؟",
-        "exampleTranslation": "这个多少钱？"
-      },
-      {
-        "word": "حەللال",
-        "pronunciation": "halal",
-        "translation": "清真",
-        "partOfSpeech": "形容词",
-        "example": "بۇ حەللال تاماقمۇ؟",
-        "exampleTranslation": "这是清真饭菜吗？"
-      },
-      {
-        "word": "چوشقا گۆشى",
-        "pronunciation": "choshqa göshi",
-        "translation": "猪肉（禁食）",
-        "partOfSpeech": "名词短语",
-        "example": "بىز چوشقا گۆشىنى يېمەيمىز.",
-        "exampleTranslation": "我们不吃猪肉。"
-      },
-      {
-        "word": "ھاراق",
-        "pronunciation": "haraq",
-        "translation": "酒（禁饮）",
-        "partOfSpeech": "名词",
-        "example": "ھاراق ئىچىش دۇرۇس ئەمەس.",
-        "exampleTranslation": "饮酒是不对的。"
-      },
-      {
-        "word": "كۆپ رەھمەت",
-        "pronunciation": "köp rehmet",
-        "translation": "多谢",
-        "partOfSpeech": "感叹词",
-        "example": "كۆپ رەھمەت، سىزگە رەھمەت!",
-        "exampleTranslation": "多谢，谢谢您！"
-      },
-      {
-        "word": "تاماق تىزىملىكى",
-        "pronunciation": "tamaq tizimliki",
-        "translation": "菜单",
-        "partOfSpeech": "名词短语",
-        "example": "تاماق تىزىملىكىنى كۆرۈڭ.",
-        "exampleTranslation": "请看菜单。"
-      },
-      {
-        "word": "مۇلازىم",
-        "pronunciation": "mulazim",
-        "translation": "服务员",
-        "partOfSpeech": "名词",
-        "example": "مۇلازىم، ھېسابنى بېرىڭ.",
-        "exampleTranslation": "服务员，请结账。"
-      },
-      {
-        "word": "بۇيرۇت-",
-        "pronunciation": "buyrut-",
-        "translation": "点（菜）",
+        "word": "توي",
+        "pronunciation": "/toj/",
+        "translation": "吃饱",
         "partOfSpeech": "动词",
-        "example": "مەن پولۇ بۇيرۇتتۇم.",
-        "exampleTranslation": "我点了抓饭。"
+        "example": "تاماق بەك تەملىك ئىدى. مەن تويۇنۇپ قالدىم. ھېسابنى بېرىڭ.",
+        "exampleTranslation": "饭菜非常美味。我吃饱了。请结账。"
       },
       {
-        "word": "تەملىك",
-        "pronunciation": "temlik",
-        "translation": "美味的",
+        "word": "قال",
+        "pronunciation": "/qɑl/",
+        "translation": "表示动作完成或状态变化",
+        "partOfSpeech": "动词",
+        "example": "تاماق بەك تەملىك ئىدى. مەن تويۇنۇپ قالدىم. ھېسابنى بېرىڭ.",
+        "exampleTranslation": "饭菜非常美味。我吃饱了。请结账。"
+      },
+      {
+        "word": "ئىشتىھا",
+        "pronunciation": "/iʃtihɑ/",
+        "translation": "食欲",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت، ھازىرچە شۇ. ئىشتىھايىڭىز ياخشى بولسۇن!",
+        "exampleTranslation": "谢谢，暂时这些。祝您胃口好！"
+      },
+      {
+        "word": "تۆلى",
+        "pronunciation": "/tølɛ/",
+        "translation": "支付",
+        "partOfSpeech": "动词",
+        "example": "ئاخىرىدا ھېسابنى تۆلەپ، مۇلازىمغا رەھمەت ئېيتىپ چىقىپ كەتتۇق",
+        "exampleTranslation": "最后我们付了账，向服务员道谢后离开了。"
+      },
+      {
+        "word": "خەيرلىك",
+        "pronunciation": "/χɛjirlik/",
+        "translation": "吉祥的",
         "partOfSpeech": "形容词",
-        "example": "بۇ لەغمەن بەك تەملىك.",
-        "exampleTranslation": "这个拌面非常美味。"
+        "example": "ياخشىمۇسىز! خەيرلىك كەچ!",
+        "exampleTranslation": "您好！晚上好！"
+      },
+      {
+        "word": "چۈشەن",
+        "pronunciation": "/tʃyʃɛn/",
+        "translation": "理解",
+        "partOfSpeech": "动词",
+        "example": "چۈشەندىم. سىزگە يەنە نېمە كېرەك؟",
+        "exampleTranslation": "明白了。您还需要什么？"
       }
     ]
   },

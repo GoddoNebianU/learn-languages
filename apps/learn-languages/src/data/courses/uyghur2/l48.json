@@ -71,100 +71,116 @@
   "vocabulary": {
     "items": [
       {
+        "word": "تاماقخانا",
+        "pronunciation": "/tɑmɑqχɑnɑ/",
+        "translation": "餐厅",
+        "partOfSpeech": "名词",
+        "example": "ياخشى، ئەمسە سىز بىر سېنارىيە تاللاڭ. بۇ يەردە بەش تېما بار: بازار، يول سوراش، تاماقخانا، دوختۇرخانا، چايخانا.",
+        "exampleTranslation": "好，那你抽一个情景。这里有五个主题：巴扎、问路、餐厅、医院、茶馆。"
+      },
+      {
+        "word": "ھەرپ",
+        "pronunciation": "/hærp/",
+        "translation": "字母",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇيغۇرچە ھەرپلەرنى ئوقۇيالايمەن ۋە يازالايمەن",
+        "exampleTranslation": "我能读和写维吾尔文字母。"
+      },
+      {
+        "word": "سۆزلىمەك",
+        "pronunciation": "/søzlimek/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "ئۇ ماڭا: «سىز ئۇيغۇرچە بەك ياخشى سۆزلەيدىكەنسىز» دېدى",
+        "exampleTranslation": "他对我说：“您维吾尔语说得很好。”"
+      },
+      {
+        "word": "نەۋرۇز",
+        "pronunciation": "/næwruz/",
+        "translation": "诺鲁孜节",
+        "partOfSpeech": "名词",
+        "example": "كېلەر ھەپتە مەن ئائىلەم بىلەن نەۋرۇز بايرىمىنى تەبرىكلەيمىز",
+        "exampleTranslation": "下周我和家人一起庆祝诺鲁孜节。"
+      },
+      {
+        "word": "بايرام",
+        "pronunciation": "/bɑjrɑm/",
+        "translation": "节日",
+        "partOfSpeech": "名词",
+        "example": "كېلەر ھەپتە مەن ئائىلەم بىلەن نەۋرۇز بايرىمىنى تەبرىكلەيمىز",
+        "exampleTranslation": "下周我和家人一起庆祝诺鲁孜节。"
+      },
+      {
+        "word": "تەبرىكلىمەك",
+        "pronunciation": "/tæbriklimek/",
+        "translation": "庆祝",
+        "partOfSpeech": "动词",
+        "example": "كېلەر ھەپتە مەن ئائىلەم بىلەن نەۋرۇز بايرىمىنى تەبرىكلەيمىز",
+        "exampleTranslation": "下周我和家人一起庆祝诺鲁孜节。"
+      },
+      {
+        "word": "داۋاملىق",
+        "pronunciation": "/dɑwɑmlɯq/",
+        "translation": "持续地",
+        "partOfSpeech": "形容词",
+        "example": "مەن ئۇيغۇرچە داۋاملىق ئۆگىنىشنى خالايمەن",
+        "exampleTranslation": "我想持续学习维吾尔语。"
+      },
+      {
+        "word": "خالى",
+        "pronunciation": "/χɑli/",
+        "translation": "想",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇيغۇرچە داۋاملىق ئۆگىنىشنى خالايمەن",
+        "exampleTranslation": "我想持续学习维吾尔语。"
+      },
+      {
         "word": "ئىمتىھان",
-        "pronunciation": "/imtihan/",
+        "pronunciation": "/imtihɑn/",
         "translation": "考试",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن ئىمتىھان بار.",
-        "exampleTranslation": "今天有考试。"
+        "example": "بۈگۈن ئاخىرقى ئىمتىھان. ھەممىڭلار تەييارمۇ؟",
+        "exampleTranslation": "今天是期末考试。大家都准备好了吗？"
       },
       {
-        "word": "تەييار",
-        "pronunciation": "/täyyar/",
-        "translation": "准备",
+        "word": "تولۇق",
+        "pronunciation": "/toluq/",
+        "translation": "完整地",
         "partOfSpeech": "形容词",
-        "example": "مەن تەييار.",
-        "exampleTranslation": "我准备好了。"
+        "example": "ھەئە، مەن تەييار. مەن بۈگۈن ئۆزۈمنى تولۇق تونۇشتۇرالايمەن.",
+        "exampleTranslation": "是的，我准备好了。我今天能完整地自我介绍。"
       },
       {
-        "word": "تاللا-",
-        "pronunciation": "/talla-/",
-        "translation": "选择",
-        "partOfSpeech": "动词",
-        "example": "بىر تېما تاللاڭ.",
-        "exampleTranslation": "请选一个主题。"
+        "word": "ئەمسە",
+        "pronunciation": "/æmsæ/",
+        "translation": "那么",
+        "partOfSpeech": "连词",
+        "example": "ياخشى، ئەمسە سىز بىر سېنارىيە تاللاڭ. بۇ يەردە بەش تېما بار: بازار، يول سوراش، تاماقخانا، دوختۇرخانا، چايخانا.",
+        "exampleTranslation": "好，那你抽一个情景。这里有五个主题：巴扎、问路、餐厅、医院、茶馆。"
       },
       {
         "word": "سېنارىيە",
-        "pronunciation": "/senariyä/",
-        "translation": "情景",
+        "pronunciation": "/senɑrijæ/",
+        "translation": "场景",
         "partOfSpeech": "名词",
-        "example": "بەش سېنارىيە بار.",
-        "exampleTranslation": "有五个情景。"
+        "example": "ياخشى، ئەمسە سىز بىر سېنارىيە تاللاڭ. بۇ يەردە بەش تېما بار: بازار، يول سوراش، تاماقخانا، دوختۇرخانا، چايخانا.",
+        "exampleTranslation": "好，那你抽一个情景。这里有五个主题：巴扎、问路、餐厅、医院、茶馆。"
       },
       {
-        "word": "تېما",
-        "pronunciation": "/tema/",
-        "translation": "主题",
+        "word": "سوراش",
+        "pronunciation": "/sorɑʃ/",
+        "translation": "问路",
         "partOfSpeech": "名词",
-        "example": "بازار تېمىسى.",
-        "exampleTranslation": "巴扎主题。"
+        "example": "ياخشى، ئەمسە سىز بىر سېنارىيە تاللاڭ. بۇ يەردە بەش تېما بار: بازار، يول سوراش، تاماقخانا، دوختۇرخانا، چايخانا.",
+        "exampleTranslation": "好，那你抽一个情景。这里有五个主题：巴扎、问路、餐厅、医院、茶馆。"
       },
       {
-        "word": "ساتقۇچى",
-        "pronunciation": "/satquchi/",
-        "translation": "售货员",
-        "partOfSpeech": "名词",
-        "example": "ساتقۇچى ياخشى.",
-        "exampleTranslation": "售货员很好。"
-      },
-      {
-        "word": "ئۈزۈم",
-        "pronunciation": "/üzüm/",
-        "translation": "葡萄",
-        "partOfSpeech": "名词",
-        "example": "بىر كىلو ئۈزۈم.",
-        "exampleTranslation": "一公斤葡萄。"
-      },
-      {
-        "word": "ھەممىسى",
-        "pronunciation": "/hämmisi/",
-        "translation": "全部，一共",
-        "partOfSpeech": "代词",
-        "example": "ھەممىسى ئون سەككىز يۈەن.",
-        "exampleTranslation": "一共十八元。"
-      },
-      {
-        "word": "ئەرزانراق",
-        "pronunciation": "/ärzanraq/",
-        "translation": "便宜点",
-        "partOfSpeech": "形容词比较级",
-        "example": "ئەرزانراق بولامدۇ؟",
-        "exampleTranslation": "能便宜点吗？"
-      },
-      {
-        "word": "بېرەي",
-        "pronunciation": "/beräy/",
-        "translation": "我给（劝诱式）",
+        "word": "تاللىماق",
+        "pronunciation": "/tɑllimɑq/",
+        "translation": "选择",
         "partOfSpeech": "动词",
-        "example": "ئون بەش يۈەنگە بېرەي.",
-        "exampleTranslation": "十五元给你。"
-      },
-      {
-        "word": "پۇل بەر-",
-        "pronunciation": "/pul bär-/",
-        "translation": "付钱",
-        "partOfSpeech": "动词短语",
-        "example": "مەن پۇل بېرەي.",
-        "exampleTranslation": "我付钱。"
-      },
-      {
-        "word": "خۇشال بول-",
-        "pronunciation": "/xushal bol-/",
-        "translation": "高兴",
-        "partOfSpeech": "动词短语",
-        "example": "مەن بەك خۇشال بولدۇم.",
-        "exampleTranslation": "我非常高兴。"
+        "example": "مەن بازار تېمىسىنى تاللايمەن. مەن ساتقۇچى بىلەن سۆزلىشىمەن.",
+        "exampleTranslation": "我选巴扎主题。我和售货员对话。"
       }
     ]
   },

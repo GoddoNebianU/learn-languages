@@ -59,100 +59,92 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئويغىنىپ قال-",
-        "pronunciation": "/ojʁɑnɯp qɑl-/",
+        "word": "ئويغان",
+        "pronunciation": "/ojʁɑn/",
         "translation": "醒来",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئەتىگەن سائەت يەتتە ئويغىنىپ قالدىم.",
-        "exampleTranslation": "我早上七点醒来了。"
-      },
-      {
-        "word": "يۇيۇن-",
-        "pronunciation": "/jujun-/",
-        "translation": "洗澡，洗漱",
         "partOfSpeech": "动词",
-        "example": "ئۇ ھازىر يۇيۇنۇۋاتىدۇ.",
-        "exampleTranslation": "他/她正在洗澡。"
+        "example": "مەن ھازىر چاي ئىچىۋاتىمەن. ئەتىگەن سائەت نەچچىدە ئويغىنىپ قالدىڭ؟",
+        "exampleTranslation": "我现在正在喝茶。你早上几点醒来的？"
       },
       {
-        "word": "ناشتا قىل-",
-        "pronunciation": "/nɑʃtɑ qɯl-/",
-        "translation": "吃早餐",
-        "partOfSpeech": "动词短语",
-        "example": "بىز ئەتىگەن سائەت سەككىزدە ناشتا قىلىمىز.",
-        "exampleTranslation": "我们早上八点吃早餐。"
+        "word": "يۇيۇن",
+        "pronunciation": "/jujun/",
+        "translation": "洗漱",
+        "partOfSpeech": "动词",
+        "example": "ئاندىن يۇيۇنۇپ، ناشتا قىلىمەن",
+        "exampleTranslation": "然后洗漱，吃早餐。"
       },
       {
-        "word": "ئىشلە-",
-        "pronunciation": "/iʃlæ-/",
+        "word": "ئىشلىمەك",
+        "pronunciation": "/iʃlimæk/",
         "translation": "工作",
         "partOfSpeech": "动词",
-        "example": "مەن ھەر كۈنى ئىشلەيمەن.",
-        "exampleTranslation": "我每天工作。"
+        "example": "ناشتا قىلغاندىن كېيىن، مەن ئىشلەيمەن",
+        "exampleTranslation": "吃完早餐后，我工作。"
       },
       {
-        "word": "چۈشلۈك يې-",
-        "pronunciation": "/tʃyʃlyk jæ-/",
-        "translation": "吃午饭",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇلار چۈشتە چۈشلۈك يەيدۇ.",
-        "exampleTranslation": "他们中午吃午饭。"
+        "word": "كەچلىك",
+        "pronunciation": "/kætʃlik/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词",
+        "example": "كەچتە سائەت ئون بىردە ئۇخلايمەن. سەن كەچلىك تاماقنى قاچان يەيسەن؟",
+        "exampleTranslation": "晚上十一点睡觉。你什么时候吃晚饭？"
       },
       {
-        "word": "كەچلىك تاماق يې-",
-        "pronunciation": "/kætʃlik tɑmɑq jæ-/",
-        "translation": "吃晚饭",
-        "partOfSpeech": "动词短语",
-        "example": "سىز كەچتە كەچلىك تاماق يەمسىز؟",
-        "exampleTranslation": "您晚上吃晚饭吗？"
+        "word": "تېلېۋىزور",
+        "pronunciation": "/televizor/",
+        "translation": "电视",
+        "partOfSpeech": "名词",
+        "example": "كەچلىك تاماقتىن كېيىن، ئازراق تېلېۋىزور كۆرىمەن",
+        "exampleTranslation": "晚餐后，我看一会儿电视。"
       },
       {
-        "word": "ئۇخلا-",
-        "pronunciation": "/uχlɑ-/",
+        "word": "كېچە",
+        "pronunciation": "/ketʃæ/",
+        "translation": "晚上",
+        "partOfSpeech": "名词",
+        "example": "كېچىسى سائەت ئون بىردە ئۇخلايمەن",
+        "exampleTranslation": "晚上十一点睡觉。"
+      },
+      {
+        "word": "ئۇخلا",
+        "pronunciation": "/uχlɑ/",
         "translation": "睡觉",
         "partOfSpeech": "动词",
-        "example": "بالىلار كېچىسى سائەت توققۇزدا ئۇخلايدۇ.",
-        "exampleTranslation": "孩子们夜里九点睡觉。"
+        "example": "كەچتە سائەت ئون بىردە ئۇخلايمەن. سەن كەچلىك تاماقنى قاچان يەيسەن؟",
+        "exampleTranslation": "晚上十一点睡觉。你什么时候吃晚饭？"
       },
       {
-        "word": "ئەتىگەن",
-        "pronunciation": "/ætigæn/",
-        "translation": "早上",
-        "partOfSpeech": "名词",
-        "example": "ئەتىگەن ھاۋا ياخشى.",
-        "exampleTranslation": "早上天气好。"
+        "word": "ھەي",
+        "pronunciation": "/hæj/",
+        "translation": "嘿",
+        "partOfSpeech": "感叹词",
+        "example": "ھەي، ئەخمەت! ھازىر نېمە قىلىۋاتىسەن؟",
+        "exampleTranslation": "嘿，艾合买提！你现在在做什么？"
       },
       {
-        "word": "چۈشتە",
-        "pronunciation": "/tʃyʃtæ/",
-        "translation": "中午",
-        "partOfSpeech": "副词",
-        "example": "چۈشتە مەن ئۆيدە بولىمەن.",
-        "exampleTranslation": "中午我在家。"
+        "word": "ئىچمەك",
+        "pronunciation": "/itʃmæk/",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "مەن ھازىر چاي ئىچىۋاتىمەن. ئەتىگەن سائەت نەچچىدە ئويغىنىپ قالدىڭ؟",
+        "exampleTranslation": "我现在正在喝茶。你早上几点醒来的？"
       },
       {
-        "word": "كەچتە",
-        "pronunciation": "/kætʃtæ/",
-        "translation": "晚上",
-        "partOfSpeech": "副词",
-        "example": "كەچتە بىز بازارغا بارىمىز.",
-        "exampleTranslation": "晚上我们去巴扎。"
+        "word": "قالماق",
+        "pronunciation": "/qɑlmɑq/",
+        "translation": "留下；处于（状态）",
+        "partOfSpeech": "动词",
+        "example": "مەن ھازىر چاي ئىچىۋاتىمەن. ئەتىگەن سائەت نەچچىدە ئويغىنىپ قالدىڭ؟",
+        "exampleTranslation": "我现在正在喝茶。你早上几点醒来的？"
       },
       {
-        "word": "كېچىسى",
-        "pronunciation": "/ketʃisi/",
-        "translation": "夜里",
-        "partOfSpeech": "副词",
-        "example": "كېچىسى ئاي ناھايىتى چىرايلىق.",
-        "exampleTranslation": "夜里月亮很美。"
-      },
-      {
-        "word": "ھازىر",
-        "pronunciation": "/hɑzir/",
-        "translation": "现在",
-        "partOfSpeech": "副词",
-        "example": "ھازىر سائەت نەچچە بولدى؟",
-        "exampleTranslation": "现在几点了？"
+        "word": "ئۇخلى",
+        "pronunciation": "/uχli/",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "كەچتە سائەت نەچچىدە ئۇخلايسەن؟",
+        "exampleTranslation": "晚上几点睡觉？"
       }
     ]
   },

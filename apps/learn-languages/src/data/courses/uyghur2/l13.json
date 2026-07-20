@@ -59,100 +59,188 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بار-",
-        "pronunciation": "bar-",
-        "translation": "去",
-        "partOfSpeech": "动词",
-        "example": "مەن مەكتەپكە بارىمەن.",
-        "exampleTranslation": "我去学校。"
+        "word": "ئەتىگەن",
+        "pronunciation": "/ɛtɪˈɡɛn/",
+        "translation": "早晨",
+        "partOfSpeech": "名词",
+        "example": "ھەر كۈنى ئەتىگەندە مەن تۇرىمەن",
+        "exampleTranslation": "我每天早晨起床。"
       },
       {
-        "word": "كەل-",
-        "pronunciation": "kel-",
-        "translation": "来",
+        "word": "تۇر",
+        "pronunciation": "/tur/",
+        "translation": "起床",
         "partOfSpeech": "动词",
-        "example": "سەن بۈگۈن كېلەمسەن؟",
-        "exampleTranslation": "你今天来吗？"
+        "example": "ھەر كۈنى ئەتىگەندە مەن تۇرىمەن",
+        "exampleTranslation": "我每天早晨起床。"
       },
       {
-        "word": "ئوقۇ-",
-        "pronunciation": "oqu-",
-        "translation": "学习，读",
-        "partOfSpeech": "动词",
-        "example": "بىز ئۇيغۇرچە ئوقۇيمىز.",
-        "exampleTranslation": "我们学习维吾尔语。"
+        "word": "سائەت",
+        "pronunciation": "/sɑˈɛt/",
+        "translation": "点钟",
+        "partOfSpeech": "名词",
+        "example": "سائەت سەككىزدە مەن مەكتەپكە بارىمەن",
+        "exampleTranslation": "我八点钟去学校。"
       },
       {
-        "word": "ياز-",
-        "pronunciation": "yaz-",
+        "word": "ياز",
+        "pronunciation": "/jɑz/",
         "translation": "写",
         "partOfSpeech": "动词",
-        "example": "مەن خەت يازىمەن.",
-        "exampleTranslation": "我写信。"
+        "example": "مەكتەپتە مەن ئۇيغۇرچە ئوقۇيمەن ۋە يازىمەن",
+        "exampleTranslation": "在学校我读和写维吾尔语。"
       },
       {
-        "word": "كۆر-",
-        "pronunciation": "kör-",
-        "translation": "看",
-        "partOfSpeech": "动词",
-        "example": "ئۇ كىتاب كۆرۈدۇ.",
-        "exampleTranslation": "他看书。"
+        "word": "دوس",
+        "pronunciation": "/dos/",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "دوسلىرىم بىلەن بىللە چۈشلۈك تاماق يەيمىز",
+        "exampleTranslation": "我和朋友们一起吃午饭。"
       },
       {
-        "word": "يې-",
-        "pronunciation": "yë-",
+        "word": "چۈشلۈك",
+        "pronunciation": "/tʃyʃˈlyk/",
+        "translation": "中午的",
+        "partOfSpeech": "形容词",
+        "example": "دوسلىرىم بىلەن بىللە چۈشلۈك تاماق يەيمىز",
+        "exampleTranslation": "我和朋友们一起吃午饭。"
+      },
+      {
+        "word": "تاماق",
+        "pronunciation": "/tɑˈmɑq/",
+        "translation": "饭",
+        "partOfSpeech": "名词",
+        "example": "دوسلىرىم بىلەن بىللە چۈشلۈك تاماق يەيمىز",
+        "exampleTranslation": "我和朋友们一起吃午饭。"
+      },
+      {
+        "word": "يېمەك",
+        "pronunciation": "/jeˈmæk/",
         "translation": "吃",
         "partOfSpeech": "动词",
-        "example": "مەن نان يەيمەن.",
-        "exampleTranslation": "我吃馕。"
+        "example": "دوسلىرىم بىلەن بىللە چۈشلۈك تاماق يەيمىز",
+        "exampleTranslation": "我和朋友们一起吃午饭。"
       },
       {
-        "word": "ئىچ-",
-        "pronunciation": "ich-",
-        "translation": "喝",
+        "word": "چۈش",
+        "pronunciation": "/tʃyʃ/",
+        "translation": "中午",
+        "partOfSpeech": "名词",
+        "example": "چۈشتىن كېيىن بىز دەرس ئوقۇيمىز",
+        "exampleTranslation": "中午之后我们上课。"
+      },
+      {
+        "word": "كېيىن",
+        "pronunciation": "/keˈjin/",
+        "translation": "之后",
+        "partOfSpeech": "后置词",
+        "example": "چۈشتىن كېيىن بىز دەرس ئوقۇيمىز",
+        "exampleTranslation": "中午之后我们上课。"
+      },
+      {
+        "word": "ئوقۇماق",
+        "pronunciation": "/oquˈmɑq/",
+        "translation": "读",
         "partOfSpeech": "动词",
-        "example": "سىز چاي ئىچىسىزمۇ؟",
-        "exampleTranslation": "您喝茶吗？"
+        "example": "چۈشتىن كېيىن بىز دەرس ئوقۇيمىز",
+        "exampleTranslation": "中午之后我们上课。"
       },
       {
-        "word": "ئوينا-",
-        "pronunciation": "oyna-",
-        "translation": "玩",
+        "word": "كەچ",
+        "pronunciation": "/kætʃ/",
+        "translation": "晚上",
+        "partOfSpeech": "名词",
+        "example": "كەچتە مەن ئۆيگە قايتىمەن",
+        "exampleTranslation": "晚上我回家。"
+      },
+      {
+        "word": "قايتماق",
+        "pronunciation": "/qɑjtˈmɑq/",
+        "translation": "返回",
         "partOfSpeech": "动词",
-        "example": "بالىلار ئوينايدۇ.",
-        "exampleTranslation": "孩子们玩。"
+        "example": "كەچتە مەن ئۆيگە قايتىمەن",
+        "exampleTranslation": "晚上我回家。"
       },
       {
-        "word": "ئۇخلا-",
-        "pronunciation": "uxla-",
+        "word": "كۆرمەك",
+        "pronunciation": "/kørˈmæk/",
+        "translation": "看",
+        "partOfSpeech": "动词",
+        "example": "ئۆيدە مەن كىتاب كۆرۈمەن ۋە ئۇخلايمەن",
+        "exampleTranslation": "在家里我看书并睡觉。"
+      },
+      {
+        "word": "ئۇخلىماق",
+        "pronunciation": "/uχliˈmɑq/",
         "translation": "睡觉",
         "partOfSpeech": "动词",
-        "example": "مەن كەچتە ئۇخلايمەن.",
-        "exampleTranslation": "我晚上睡觉。"
+        "example": "ئۆيدە مەن كىتاب كۆرۈمەن ۋە ئۇخلايمەن",
+        "exampleTranslation": "在家里我看书并睡觉。"
       },
       {
-        "word": "ئىشلە-",
-        "pronunciation": "ishle-",
-        "translation": "工作",
+        "word": "ئەھمەت",
+        "pronunciation": "/ɛhˈmɛt/",
+        "translation": "艾合买提（人名）",
+        "partOfSpeech": "名词",
+        "example": "سالام، ئەھمەت! كېلەر ھەپتە نېمە قىلىسەن؟",
+        "exampleTranslation": "你好，艾合买提！下周你要做什么？"
+      },
+      {
+        "word": "كەلمەك",
+        "pronunciation": "/kælˈmæk/",
+        "translation": "来",
         "partOfSpeech": "动词",
-        "example": "ئۇ دوختۇرخانىدا ئىشلەيدۇ.",
-        "exampleTranslation": "他在医院工作。"
+        "example": "سالام، ئەھمەت! كېلەر ھەپتە نېمە قىلىسەن؟",
+        "exampleTranslation": "你好，艾合买提！下周你要做什么？"
       },
       {
-        "word": "كېلەر ھەپتە",
-        "pronunciation": "këler hepte",
-        "translation": "下周",
-        "partOfSpeech": "名词短语",
-        "example": "كېلەر ھەپتە مەن بازارغا بارىمەن.",
-        "exampleTranslation": "下周我去巴扎。"
+        "word": "ھەپتە",
+        "pronunciation": "/hæpˈtæ/",
+        "translation": "星期",
+        "partOfSpeech": "名词",
+        "example": "سالام، ئەھمەت! كېلەر ھەپتە نېمە قىلىسەن؟",
+        "exampleTranslation": "你好，艾合买提！下周你要做什么？"
       },
       {
-        "word": "بۈگۈن",
-        "pronunciation": "bügün",
-        "translation": "今天",
-        "partOfSpeech": "副词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
+        "word": "قىلماق",
+        "pronunciation": "/qɯlˈmɑq/",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "سالام، ئەھمەت! كېلەر ھەپتە نېمە قىلىسەن؟",
+        "exampleTranslation": "你好，艾合买提！下周你要做什么？"
+      },
+      {
+        "word": "سەن",
+        "pronunciation": "/sæn/",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "مەن كېلەر ھەپتە بازارغا بارىمەن. سەن بازارغا بارامسەن؟",
+        "exampleTranslation": "我下周去巴扎。你去巴扎吗？"
+      },
+      {
+        "word": "ئاخىر",
+        "pronunciation": "/ɑˈχir/",
+        "translation": "末尾",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، مەن ھەپتە ئاخىرىدا بازارغا بارىمەن. بازاردا نېمە ئالىسەن؟",
+        "exampleTranslation": "是的，我周末去巴扎。你在巴扎买什么？"
+      },
+      {
+        "word": "مېۋە",
+        "pronunciation": "/meˈwæ/",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "مەن مېۋە ۋە كۆكتات ئالىمەن. ئاندىن چايخانىدا چاي ئىچىمىز.",
+        "exampleTranslation": "我买水果和蔬菜。然后我们在茶馆喝茶。"
+      },
+      {
+        "word": "كۆكتات",
+        "pronunciation": "/køkˈtɑt/",
+        "translation": "蔬菜",
+        "partOfSpeech": "名词",
+        "example": "مەن مېۋە ۋە كۆكتات ئالىمەن. ئاندىن چايخانىدا چاي ئىچىمىز.",
+        "exampleTranslation": "我买水果和蔬菜。然后我们在茶馆喝茶。"
       }
     ]
   },

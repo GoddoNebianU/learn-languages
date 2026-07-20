@@ -71,100 +71,228 @@
   "vocabulary": {
     "items": [
       {
+        "word": "ھاۋا",
+        "pronunciation": "hɑwɑ",
+        "translation": "天气",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن ھاۋا ناھايىتى ياخشى.",
+        "exampleTranslation": "今天天气非常好。"
+      },
+      {
+        "word": "چايخانا",
+        "pronunciation": "tʃɑjχɑnɑ",
+        "translation": "茶馆",
+        "partOfSpeech": "名词",
+        "example": "مەن چايخانىغا بارىمەن. سىزچۇ؟",
+        "exampleTranslation": "我去茶馆。您呢？"
+      },
+      {
         "word": "سۇ",
-        "pronunciation": "/su/",
+        "pronunciation": "su",
         "translation": "水",
         "partOfSpeech": "名词",
         "example": "مەن سۇ ئىچىمەن.",
         "exampleTranslation": "我喝水。"
       },
       {
+        "word": "ۋە",
+        "pronunciation": "wæ",
+        "translation": "和",
+        "partOfSpeech": "连词",
+        "example": "چايخانىدا سۇ ۋە چاي بار",
+        "exampleTranslation": "茶馆里有水和茶。"
+      },
+      {
         "word": "چاي",
-        "pronunciation": "/tʃɑj/",
+        "pronunciation": "tʃɑj",
         "translation": "茶",
         "partOfSpeech": "名词",
-        "example": "بىز چاي ئىچىمىز.",
-        "exampleTranslation": "我们喝茶。"
+        "example": "مەن چاي ئىچىمەن. سىزچۇ؟",
+        "exampleTranslation": "我喝茶。您呢？"
       },
       {
-        "word": "شەھەر",
-        "pronunciation": "/ʃæhær/",
-        "translation": "城市",
+        "word": "ئىچ",
+        "pronunciation": "itʃ",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "چايخانىدا نېمە ئىچىسىز؟",
+        "exampleTranslation": "在茶馆您喝什么？"
+      },
+      {
+        "word": "ئەخمەت",
+        "pronunciation": "æχmæt",
+        "translation": "艾合买提（人名）",
         "partOfSpeech": "名词",
-        "example": "بۇ شەھەر چىرايلىق.",
-        "exampleTranslation": "这个城市美丽。"
-      },
-      {
-        "word": "ھاۋا",
-        "pronunciation": "/hɑwɑ/",
-        "translation": "空气；天气",
-        "partOfSpeech": "名词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
-      },
-      {
-        "word": "سالام",
-        "pronunciation": "/sɑlɑm/",
-        "translation": "你好（非正式）",
-        "partOfSpeech": "感叹词",
         "example": "سالام، ئەخمەت!",
         "exampleTranslation": "你好，艾合买提！"
       },
       {
-        "word": "خوش",
-        "pronunciation": "/χoʃ/",
-        "translation": "再见",
-        "partOfSpeech": "感叹词",
-        "example": "خوش، ئەتە كۆرۈشەيلى!",
-        "exampleTranslation": "再见，明天见！"
+        "word": "سالام",
+        "pronunciation": "sɑlɑm",
+        "translation": "你好",
+        "partOfSpeech": "名词",
+        "example": "سالام، ئەخمەت!",
+        "exampleTranslation": "你好，艾合买提！"
       },
       {
-        "word": "ۋەئەلەيكۇم ئەسسالام",
-        "pronunciation": "/wæʔælæjkum æssɑlɑm/",
-        "translation": "你好（回应问候）",
-        "partOfSpeech": "短语",
+        "word": "ۋەئەلەيكۇم",
+        "pronunciation": "wæʔælæjkum",
+        "translation": "也（用于回敬问候）",
+        "partOfSpeech": "感叹词",
         "example": "ۋەئەلەيكۇم ئەسسالام، ئايشەم!",
         "exampleTranslation": "你好，阿依夏木！"
       },
       {
-        "word": "چايخانا",
-        "pronunciation": "/tʃɑjχɑnɑ/",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "چايخانىدا چاي ئىچىمىز.",
-        "exampleTranslation": "我们在茶馆喝茶。"
+        "word": "ئەسسالام",
+        "pronunciation": "æssɑlɑm",
+        "translation": "平安（问候语）",
+        "partOfSpeech": "感叹词",
+        "example": "ۋەئەلەيكۇم ئەسسالام، ئايشەم!",
+        "exampleTranslation": "你好，阿依夏木！"
       },
       {
-        "word": "بارماق",
-        "pronunciation": "/bɑrmɑq/",
-        "translation": "去",
-        "partOfSpeech": "动词",
-        "example": "مەن چايخانىغا بارىمەن.",
-        "exampleTranslation": "我去茶馆。"
+        "word": "ئاندىن",
+        "pronunciation": "ɑndin",
+        "translation": "然后",
+        "partOfSpeech": "副词",
+        "example": "ئاندىن بىز بىللە چاي ئىچىمىز",
+        "exampleTranslation": "然后我们一起喝茶。"
       },
       {
-        "word": "ئىچمەك",
-        "pronunciation": "/itʃmæk/",
-        "translation": "喝",
-        "partOfSpeech": "动词",
-        "example": "ئۇ چاي ئىچىدۇ.",
-        "exampleTranslation": "他喝茶。"
-      },
-      {
-        "word": "دوست",
-        "pronunciation": "/dost/",
-        "translation": "朋友",
-        "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ دوستۇم.",
-        "exampleTranslation": "这是我的朋友。"
+        "word": "بىز",
+        "pronunciation": "biz",
+        "translation": "我们",
+        "partOfSpeech": "代词",
+        "example": "ئاندىن بىز بىللە چاي ئىچىمىز",
+        "exampleTranslation": "然后我们一起喝茶。"
       },
       {
         "word": "بىللە",
-        "pronunciation": "/billæ/",
+        "pronunciation": "/bilˈlæ/",
         "translation": "一起",
         "partOfSpeech": "副词",
-        "example": "بىز بىللە چاي ئىچىمىز.",
-        "exampleTranslation": "我们一起喝茶。"
+        "example": "مەنمۇ چايخانىغا بارىمەن. بىللە بارايلى.",
+        "exampleTranslation": "我也去茶馆。我们一起去吧。"
+      },
+      {
+        "word": "شەھەر",
+        "pronunciation": "/ʃæˈhær/",
+        "translation": "城市",
+        "partOfSpeech": "名词",
+        "example": "بىز شەھەر ھەققىدە سۆزلىشىمىز",
+        "exampleTranslation": "我们谈论城市。"
+      },
+      {
+        "word": "ھەققىدە",
+        "pronunciation": "/hæqˈqidæ/",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "بىز شەھەر ھەققىدە سۆزلىشىمىز",
+        "exampleTranslation": "我们谈论城市。"
+      },
+      {
+        "word": "سۆزلە",
+        "pronunciation": "/søzˈlæ/",
+        "translation": "谈论",
+        "partOfSpeech": "动词",
+        "example": "بىز شەھەر ھەققىدە سۆزلىشىمىز",
+        "exampleTranslation": "我们谈论城市。"
+      },
+      {
+        "word": "ناھايىتى",
+        "pronunciation": "/nɑhɑˈjiti/",
+        "translation": "非常",
+        "partOfSpeech": "副词",
+        "example": "بۈگۈن ھاۋا ناھايىتى ياخشى.",
+        "exampleTranslation": "今天天气非常好。"
+      },
+      {
+        "word": "چىرايلىق",
+        "pronunciation": "/tʃirɑjˈliq/",
+        "translation": "美丽的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ شەھەر ناھايىتى چىرايلىق",
+        "exampleTranslation": "这个城市非常美丽。"
+      },
+      {
+        "word": "خوشلاش",
+        "pronunciation": "/χoʃˈlɑʃ/",
+        "translation": "告别",
+        "partOfSpeech": "动词",
+        "example": "بىز خوشلىشىمىز ۋە ئۆيگە قايتىمىز",
+        "exampleTranslation": "我们告别然后回家。"
+      },
+      {
+        "word": "ئۆي",
+        "pronunciation": "/øj/",
+        "translation": "家",
+        "partOfSpeech": "名词",
+        "example": "بىز خوشلىشىمىز ۋە ئۆيگە قايتىمىز",
+        "exampleTranslation": "我们告别然后回家。"
+      },
+      {
+        "word": "قايت",
+        "pronunciation": "/qɑjt/",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "بىز خوشلىشىمىز ۋە ئۆيگە قايتىمىز",
+        "exampleTranslation": "我们告别然后回家。"
+      },
+      {
+        "word": "ئايشە",
+        "pronunciation": "/ɑjˈʃæ/",
+        "translation": "阿依莎（人名）",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام، ئايشەم!",
+        "exampleTranslation": "你好，阿依夏木！"
+      },
+      {
+        "word": "شۇنداق",
+        "pronunciation": "/ʃunˈdɑq/",
+        "translation": "是的",
+        "partOfSpeech": "代词",
+        "example": "شۇنداق، ھاۋا ئىسسىق. سىز قەيەرگە بارىسىز؟",
+        "exampleTranslation": "是的，天气暖和。您要去哪里？"
+      },
+      {
+        "word": "ئىسسىق",
+        "pronunciation": "/isˈsiq/",
+        "translation": "热的",
+        "partOfSpeech": "形容词",
+        "example": "شۇنداق، ھاۋا ئىسسىق. سىز قەيەرگە بارىسىز؟",
+        "exampleTranslation": "是的，天气暖和。您要去哪里？"
+      },
+      {
+        "word": "سىز",
+        "pronunciation": "/sɪz/",
+        "translation": "您",
+        "partOfSpeech": "代词",
+        "example": "شۇنداق، ھاۋا ئىسسىق. سىز قەيەرگە بارىسىز؟",
+        "exampleTranslation": "是的，天气暖和。您要去哪里？"
+      },
+      {
+        "word": "قەيەر",
+        "pronunciation": "/qæjær/",
+        "translation": "哪里",
+        "partOfSpeech": "代词",
+        "example": "شۇنداق، ھاۋا ئىسسىق. سىز قەيەرگە بارىسىز؟",
+        "exampleTranslation": "是的，天气暖和。您要去哪里？"
+      },
+      {
+        "word": "بول",
+        "pronunciation": "/bol/",
+        "translation": "行，可以",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ، ماڭايلى.",
+        "exampleTranslation": "好的，走吧。"
+      },
+      {
+        "word": "ماڭ",
+        "pronunciation": "/mɑŋ/",
+        "translation": "走",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ، ماڭايلى.",
+        "exampleTranslation": "好的，走吧。"
       }
     ]
   },

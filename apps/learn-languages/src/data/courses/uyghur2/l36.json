@@ -71,100 +71,28 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئويغىنىپ قال-",
-        "pronunciation": "/ojʁinip qal-/",
-        "translation": "醒来（瞬间完成）",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئەتىگەن سائەت يەتتە ئويغىنىپ قالدىم.",
-        "exampleTranslation": "我早上七点醒来了。"
-      },
-      {
-        "word": "يۇيۇن-",
-        "pronunciation": "/jujun-/",
-        "translation": "洗澡，洗漱",
+        "word": "يۇي",
+        "pronunciation": "/juj/",
+        "translation": "洗",
         "partOfSpeech": "动词",
-        "example": "ئۇ ھازىر يۇيۇنۇۋاتىدۇ.",
-        "exampleTranslation": "他/她正在洗澡。"
+        "example": "ئاندىن يۇيۇنۇپ، ناشتا قىلدىم",
+        "exampleTranslation": "然后我洗了澡，吃了早餐。"
       },
       {
-        "word": "ناشتا قىل-",
-        "pronunciation": "/naʃta qil-/",
-        "translation": "吃早餐",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ھەر كۈنى ناشتا قىلىمەن.",
-        "exampleTranslation": "我每天吃早餐。"
-      },
-      {
-        "word": "ئىشلە-",
-        "pronunciation": "/iʃlæ-/",
-        "translation": "工作",
-        "partOfSpeech": "动词",
-        "example": "ئۇ بۈگۈن ئىشخانىدا ئىشلەۋاتىدۇ.",
-        "exampleTranslation": "他/她今天正在办公室工作。"
-      },
-      {
-        "word": "ئۆگەن-",
-        "pronunciation": "/øgæn-/",
-        "translation": "学习",
-        "partOfSpeech": "动词",
-        "example": "بىز ھازىر ئۇيغۇرچە ئۆگىنىۋاتىمىز.",
-        "exampleTranslation": "我们现在正在学习维吾尔语。"
-      },
-      {
-        "word": "تاماق يې-",
-        "pronunciation": "/tamaq je-/",
-        "translation": "吃饭",
-        "partOfSpeech": "动词短语",
-        "example": "مەن چۈشتە ئاشخانىدا تاماق يەيمەن.",
-        "exampleTranslation": "我中午在食堂吃饭。"
-      },
-      {
-        "word": "ئۇخلا-",
-        "pronunciation": "/uχla-/",
-        "translation": "睡觉",
-        "partOfSpeech": "动词",
-        "example": "بالىلار ھازىر ئۇخلاۋاتىدۇ.",
-        "exampleTranslation": "孩子们现在正在睡觉。"
-      },
-      {
-        "word": "دەم ئال-",
-        "pronunciation": "/dæm al-/",
-        "translation": "休息",
-        "partOfSpeech": "动词短语",
-        "example": "بۈگۈن مەن ئۆيدە دەم ئېلىۋاتىمەن.",
-        "exampleTranslation": "今天我正在家休息。"
-      },
-      {
-        "word": "قايت-",
-        "pronunciation": "/qajt-/",
-        "translation": "返回",
-        "partOfSpeech": "动词",
-        "example": "مەن كەچتە ئۆيگە قايتىمەن.",
-        "exampleTranslation": "我晚上回家。"
-      },
-      {
-        "word": "پاراڭلاش-",
-        "pronunciation": "/paraŋlaʃ-/",
-        "translation": "聊天",
-        "partOfSpeech": "动词",
-        "example": "بىز چايخانىدا پاراڭلاشتۇق.",
-        "exampleTranslation": "我们在茶馆聊天了。"
-      },
-      {
-        "word": "تەكرارلا-",
-        "pronunciation": "/tækrarla-/",
+        "word": "تەكرار",
+        "pronunciation": "/tɛkrar/",
         "translation": "复习",
         "partOfSpeech": "动词",
-        "example": "مەن ھەر كۈنى دەرس تەكرارلايمەن.",
-        "exampleTranslation": "我每天复习功课。"
+        "example": "رەھمەت، مەن كېلەلمەيمەن. مەن بۈگۈن كەچتە دەرس تەكرارلايمەن.",
+        "exampleTranslation": "谢谢，我来不了。我今晚要复习功课。"
       },
       {
-        "word": "كەچ قال-",
-        "pronunciation": "/kætʃ qal-/",
-        "translation": "迟到",
-        "partOfSpeech": "动词短语",
-        "example": "بۈگۈن مەن كەچ قالدىم.",
-        "exampleTranslation": "今天我迟到了。"
+        "word": "ئىشخانا",
+        "pronunciation": "/iʃχɑnɑ/",
+        "translation": "办公室",
+        "partOfSpeech": "名词",
+        "example": "مەن بۈگۈن ناشتا قىلمىدىم، چۈنكى كەچ قالدىم. ھازىر مەن ئىشخانىدا ئىشلەۋاتىمەن.",
+        "exampleTranslation": "我今天没吃早餐，因为迟到了。现在我正在办公室工作。"
       }
     ]
   },

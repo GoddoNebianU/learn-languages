@@ -59,92 +59,52 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تۇرماق",
-        "pronunciation": "/turˈmɑq/",
-        "translation": "起床，站立",
-        "partOfSpeech": "动词",
-        "example": "مەن ھەر كۈنى سائەت يەتتىدە تۇرىمەن.",
-        "exampleTranslation": "我每天七点起床。"
+        "word": "ئۇيغۇرچە",
+        "pronunciation": "/ujɣurˈtʃɛ/",
+        "translation": "维吾尔语",
+        "partOfSpeech": "形容词",
+        "example": "مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئۇيغۇرچە بىلەمسىز؟",
+        "exampleTranslation": "我学维吾尔语。您懂维吾尔语吗？"
       },
       {
-        "word": "چاي",
-        "pronunciation": "/tʃɑj/",
-        "translation": "茶",
+        "word": "خەت",
+        "pronunciation": "/χɛt/",
+        "translation": "字",
         "partOfSpeech": "名词",
-        "example": "مەن چاي ئىچىمەن.",
-        "exampleTranslation": "我喝茶。"
+        "example": "مەن ئۇيغۇرچە خەت يازىمەن",
+        "exampleTranslation": "我写维吾尔文字。"
       },
       {
-        "word": "نان",
-        "pronunciation": "/nɑn/",
-        "translation": "馕",
-        "partOfSpeech": "名词",
-        "example": "بىز نان يەيمىز.",
-        "exampleTranslation": "我们吃馕。"
-      },
-      {
-        "word": "ئۆگەنمەك",
-        "pronunciation": "/øɡænˈmæk/",
-        "translation": "学习",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۇيغۇرچە ئۆگىنىمەن.",
-        "exampleTranslation": "我学维吾尔语。"
-      },
-      {
-        "word": "ئوقۇماق",
-        "pronunciation": "/oquˈmɑq/",
-        "translation": "读，念",
-        "partOfSpeech": "动词",
-        "example": "ئۇ كىتاب ئوقۇيدۇ.",
-        "exampleTranslation": "他读书。"
-      },
-      {
-        "word": "يازماق",
-        "pronunciation": "/jɑzˈmɑq/",
-        "translation": "写",
-        "partOfSpeech": "动词",
-        "example": "بىز خەت يازىمىز.",
-        "exampleTranslation": "我们写信。"
-      },
-      {
-        "word": "سۆزلىمەك",
-        "pronunciation": "/søzlæˈmæk/",
-        "translation": "说，讲",
-        "partOfSpeech": "动词",
-        "example": "سىز ئۇيغۇرچە سۆزلەمسىز؟",
-        "exampleTranslation": "您说维吾尔语吗？"
-      },
-      {
-        "word": "ئۆگەتمەك",
-        "pronunciation": "/øɡætˈmæk/",
+        "word": "ئۆگەت",
+        "pronunciation": "/øˈɡɛt/",
         "translation": "教",
         "partOfSpeech": "动词",
-        "example": "ئۇ ماڭا ئۇيغۇرچە ئۆگىتىدۇ.",
-        "exampleTranslation": "他教我维吾尔语。"
+        "example": "ئۇ ئۇيغۇرچە ئۆگىتىدۇ. ئۇ ماڭا ياردەم قىلىدۇ.",
+        "exampleTranslation": "他教维吾尔语。他帮助我。"
       },
       {
-        "word": "ياردەم قىلماق",
-        "pronunciation": "/jɑrdæm qɯlˈmɑq/",
-        "translation": "帮助",
-        "partOfSpeech": "动词短语",
-        "example": "دوستۇم ماڭا ياردەم قىلىدۇ.",
-        "exampleTranslation": "我的朋友帮助我。"
-      },
-      {
-        "word": "بىللە",
-        "pronunciation": "/bilˈlæ/",
-        "translation": "一起",
-        "partOfSpeech": "副词",
-        "example": "بىز بىللە ئۇيغۇرچە مەشىق قىلىمىز.",
-        "exampleTranslation": "我们一起练习维吾尔语。"
-      },
-      {
-        "word": "مەشىق قىلماق",
-        "pronunciation": "/mæʃiq qɯlˈmɑq/",
+        "word": "مەشىق",
+        "pronunciation": "/mɛˈʃiq/",
         "translation": "练习",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ھەر كۈنى ئۇيغۇرچە مەشىق قىلىمەن.",
-        "exampleTranslation": "我每天练习维吾尔语。"
+        "partOfSpeech": "名词",
+        "example": "بىز بىللە ئۇيغۇرچە مەشىق قىلامدۇق؟",
+        "exampleTranslation": "我们一起练习维吾尔语吗？"
+      },
+      {
+        "word": "بىل",
+        "pronunciation": "/bil/",
+        "translation": "会",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇيغۇرچە ئۆگىنىمەن. سىز ئۇيغۇرچە بىلەمسىز؟",
+        "exampleTranslation": "我学维吾尔语。您懂维吾尔语吗？"
+      },
+      {
+        "word": "ئىدېيە",
+        "pronunciation": "/iˈdɛjɛ/",
+        "translation": "主意",
+        "partOfSpeech": "名词",
+        "example": "بۇ ياخشى ئىدېيە! بىز بىللە ئۇيغۇرچە سۆزلەيمىز.",
+        "exampleTranslation": "好主意！我们一起说维吾尔语。"
       }
     ]
   },

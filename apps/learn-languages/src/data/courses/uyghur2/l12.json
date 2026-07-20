@@ -71,100 +71,124 @@
   "vocabulary": {
     "items": [
       {
-        "word": "يىگىرمە",
-        "pronunciation": "/jigirmæ/",
-        "translation": "二十",
-        "partOfSpeech": "数词",
-        "example": "مېنىڭ ئاچام يىگىرمە بەش ياشتا.",
-        "exampleTranslation": "我的姐姐二十五岁。"
+        "word": "يىغىن",
+        "pronunciation": "/jiʁin/",
+        "translation": "聚会",
+        "partOfSpeech": "名词",
+        "example": "بۈگۈن ئائىلەمىزنىڭ چوڭ يىغىنى",
+        "exampleTranslation": "今天我们家的盛大聚会"
       },
       {
         "word": "ئوتتۇز",
         "pronunciation": "/ottuz/",
         "translation": "三十",
         "partOfSpeech": "数词",
-        "example": "ئاكام ئوتتۇز ياشتا.",
-        "exampleTranslation": "我的哥哥三十岁。"
+        "example": "چوڭ ئاكام ئوتتۇز ئىككى ياشتا، كىچىك ئاكام يىگىرمە سەككىز ياشتا.",
+        "exampleTranslation": "大哥三十二岁，二哥二十八岁。"
       },
       {
-        "word": "قىرىق",
-        "pronunciation": "/qiriq/",
-        "translation": "四十",
+        "word": "يىگىرمە",
+        "pronunciation": "/jigirmæ/",
+        "translation": "二十",
         "partOfSpeech": "数词",
-        "example": "ئاتام قىرىق بەش ياشتا.",
-        "exampleTranslation": "我的父亲四十五岁。"
+        "example": "چوڭ ئاكام ئوتتۇز ئىككى ياشتا، كىچىك ئاكام يىگىرمە سەككىز ياشتا.",
+        "exampleTranslation": "大哥三十二岁，二哥二十八岁。"
       },
       {
         "word": "ئەللىك",
         "pronunciation": "/ællik/",
         "translation": "五十",
         "partOfSpeech": "数词",
-        "example": "ئانام ئەللىك ئىككى ياشتا.",
-        "exampleTranslation": "我的母亲五十二岁。"
-      },
-      {
-        "word": "يۈز",
-        "pronunciation": "/jyz/",
-        "translation": "一百",
-        "partOfSpeech": "数词",
-        "example": "بۇ كىتاب يۈز بەت.",
-        "exampleTranslation": "这本书一百页。"
-      },
-      {
-        "word": "قانچە",
-        "pronunciation": "/qɑnʧæ/",
-        "translation": "多少（用于不可数或数量）",
-        "partOfSpeech": "疑问代词",
-        "example": "ئائىلەڭىزدە قانچە ئادەم بار؟",
-        "exampleTranslation": "你家有几口人？"
-      },
-      {
-        "word": "نەچچە",
-        "pronunciation": "/næʧʧæ/",
-        "translation": "几（用于可数）",
-        "partOfSpeech": "疑问代词",
-        "example": "سىڭلىڭىز نەچچە ياشتا؟",
-        "exampleTranslation": "你的妹妹几岁？"
-      },
-      {
-        "word": "چوڭ",
-        "pronunciation": "/ʧoŋ/",
-        "translation": "大的",
-        "partOfSpeech": "形容词",
-        "example": "چوڭ ئاكام ئوتتۇز ئىككى ياشتا.",
-        "exampleTranslation": "我的大哥三十二岁。"
-      },
-      {
-        "word": "كىچىك",
-        "pronunciation": "/kiʧik/",
-        "translation": "小的",
-        "partOfSpeech": "形容词",
-        "example": "كىچىك ئۇكام ئون ئالتە ياشتا.",
-        "exampleTranslation": "我的小弟弟十六岁。"
-      },
-      {
-        "word": "بوۋا",
-        "pronunciation": "/bowɑ/",
-        "translation": "爷爷，外公",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ بوۋام يەتمىش بەش ياشتا.",
-        "exampleTranslation": "我的爷爷七十五岁。"
+        "example": "مېنىڭ ئائىلەمدە ئون ئىككى ئادەم بار. مېنىڭ ئىككى ئاكام، بىر ئاچام، بىر ئۇكام ۋە بىر سىڭلىم بار. ئاتام ئەللىك بەش ياشتا، ئانام ئەللىك ئىككى ياشتا.",
+        "exampleTranslation": "我家有十二口人。我有两个哥哥、一个姐姐、一个弟弟和一个妹妹。父亲五十五岁，母亲五十二岁。"
       },
       {
         "word": "موما",
         "pronunciation": "/momɑ/",
-        "translation": "奶奶，外婆",
+        "translation": "奶奶",
         "partOfSpeech": "名词",
-        "example": "مومام يەتمىش ئۈچ ياشتا.",
-        "exampleTranslation": "我的奶奶七十三岁。"
+        "example": "ھەئە، مېنىڭ بىر بوۋام ۋە بىر مومام بار. ئۇلار يەتمىش بەش ۋە يەتمىش ئۈچ ياشتا.",
+        "exampleTranslation": "是的，我有一个爷爷和一个奶奶。他们七十五岁和七十三岁。"
       },
       {
-        "word": "ئىناق",
-        "pronunciation": "/inɑq/",
-        "translation": "和睦的",
-        "partOfSpeech": "形容词",
-        "example": "بىزنىڭ ئائىلىمىز ناھايىتى ئىناق.",
-        "exampleTranslation": "我们家非常和睦。"
+        "word": "يەتمىش",
+        "pronunciation": "/jætmiʃ/",
+        "translation": "七十",
+        "partOfSpeech": "数词",
+        "example": "ھەئە، مېنىڭ بىر بوۋام ۋە بىر مومام بار. ئۇلار يەتمىش بەش ۋە يەتمىش ئۈچ ياشتا.",
+        "exampleTranslation": "是的，我有一个爷爷和一个奶奶。他们七十五岁和七十三岁。"
+      },
+      {
+        "word": "يە",
+        "pronunciation": "/jæ/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "بىز ھەممىمىز بىر يەردە چاي ئىچىپ، نان يەپ، خۇشال سۆھبەت قىلىمىز",
+        "exampleTranslation": "我们大家一起喝茶、吃馕、愉快地聊天。"
+      },
+      {
+        "word": "سۆھبەت",
+        "pronunciation": "/søhbæt/",
+        "translation": "聊天",
+        "partOfSpeech": "名词",
+        "example": "بىز ھەممىمىز بىر يەردە چاي ئىچىپ، نان يەپ، خۇشال سۆھبەت قىلىمىز",
+        "exampleTranslation": "我们大家一起喝茶、吃馕、愉快地聊天。"
+      },
+      {
+        "word": "ئايگۈل",
+        "pronunciation": "/ɑjgyl/",
+        "translation": "阿依古丽（人名）",
+        "partOfSpeech": "名词",
+        "example": "ئەسسالامۇ ئەلەيكۇم، ئايگۈل! بۈگۈن ئائىلەڭىزدە قانچە ئادەم بار؟",
+        "exampleTranslation": "你好，阿依古丽！今天你家有几口人？"
+      },
+      {
+        "word": "ئاتا-ئانا",
+        "pronunciation": "/ɑtɑ-ɑnɑ/",
+        "translation": "父母",
+        "partOfSpeech": "名词",
+        "example": "ۋەئەلەيكۇم ئەسسالام، ئەلى! مېنىڭ ئائىلەمدە سەككىز ئادەم بار. ئاتا-ئانام، ئىككى ئاكام، بىر ئاچام، بىر ئۇكام ۋە مەن.",
+        "exampleTranslation": "你好，艾力！我家有八口人。父母、两个哥哥、一个姐姐、一个弟弟和我。"
+      },
+      {
+        "word": "نەچچە",
+        "pronunciation": "/nætʃtʃæ/",
+        "translation": "几",
+        "partOfSpeech": "代词",
+        "example": "ئاكاڭلار نەچچە ياشتا؟",
+        "exampleTranslation": "你的哥哥们几岁了？"
+      },
+      {
+        "word": "دوختۇر",
+        "pronunciation": "/doχtur/",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "ئاچام يىگىرمە بەش ياشتا. ئۇ دوختۇر.",
+        "exampleTranslation": "姐姐二十五岁。她是医生。"
+      },
+      {
+        "word": "بوۋا-مومى",
+        "pronunciation": "[bowɑ-momɪ]",
+        "translation": "爷爷奶奶（泛指祖父母）",
+        "partOfSpeech": "名词",
+        "example": "ئائىلەڭىز ناھايىتى چوڭ! بوۋا-مومىڭىز بارمۇ؟",
+        "exampleTranslation": "你家真大！有爷爷奶奶吗？"
+      },
+      {
+        "word": "خۇدا",
+        "pronunciation": "[χudɑ]",
+        "translation": "真主，上帝",
+        "partOfSpeech": "名词",
+        "example": "خۇدايىم ئۇزۇن ئۆمۈر بەرسۇن! بىزنىڭ ئائىلىمىز ناھايىتى ئىناق.",
+        "exampleTranslation": "愿真主赐他们长寿！我们家非常和睦。"
+      },
+      {
+        "word": "ئۆمۈر",
+        "pronunciation": "[ømʏr]",
+        "translation": "寿命，生命",
+        "partOfSpeech": "名词",
+        "example": "خۇدايىم ئۇزۇن ئۆمۈر بەرسۇن! بىزنىڭ ئائىلىمىز ناھايىتى ئىناق.",
+        "exampleTranslation": "愿真主赐他们长寿！我们家非常和睦。"
       }
     ]
   },

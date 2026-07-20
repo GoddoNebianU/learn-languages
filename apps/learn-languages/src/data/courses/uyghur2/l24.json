@@ -65,100 +65,36 @@
   "vocabulary": {
     "items": [
       {
-        "word": "كىلو",
-        "pronunciation": "kilo",
-        "translation": "公斤",
-        "partOfSpeech": "量词",
-        "example": "بىر كىلو ئالما",
-        "exampleTranslation": "一公斤苹果"
-      },
-      {
-        "word": "ئالما",
-        "pronunciation": "alma",
-        "translation": "苹果",
-        "partOfSpeech": "名词",
-        "example": "ئالما ناھايىتى تاتلىق.",
-        "exampleTranslation": "苹果很甜。"
-      },
-      {
-        "word": "ئۈزۈم",
-        "pronunciation": "üzüm",
-        "translation": "葡萄",
-        "partOfSpeech": "名词",
-        "example": "بىر كىلو ئۈزۈم قانچە پۇل؟",
-        "exampleTranslation": "一公斤葡萄多少钱？"
-      },
-      {
         "word": "مەرھەمەت",
-        "pronunciation": "merhemet",
-        "translation": "请进/请",
-        "partOfSpeech": "感叹词",
-        "example": "مەرھەمەت، ئىچكىرى كىرىڭ.",
-        "exampleTranslation": "请进，里面请。"
-      },
-      {
-        "word": "كۆپ رەھمەت",
-        "pronunciation": "köp rehmet",
-        "translation": "多谢",
-        "partOfSpeech": "短语",
-        "example": "ياردىمىڭىزغا كۆپ رەھمەت!",
-        "exampleTranslation": "多谢您的帮助！"
-      },
-      {
-        "word": "ئەرزىمەيدۇ",
-        "pronunciation": "erzimeydu",
-        "translation": "不客气",
-        "partOfSpeech": "短语",
-        "example": "— رەھمەت! — ئەرزىمەيدۇ.",
-        "exampleTranslation": "— 谢谢！ — 不客气。"
-      },
-      {
-        "word": "ساتقۇچى",
-        "pronunciation": "satquchi",
-        "translation": "卖家/售货员",
+        "pronunciation": "/mɛrhɛmɛt/",
+        "translation": "请",
         "partOfSpeech": "名词",
-        "example": "ساتقۇچى ماڭا ئالما بەردى.",
-        "exampleTranslation": "卖家给了我苹果。"
+        "example": "ياخشىمۇسىز! مەرھەمەت، نېمە ئالىسىز؟",
+        "exampleTranslation": "您好！请进，您要买什么？"
       },
       {
-        "word": "قىممەت",
-        "pronunciation": "qimmet",
-        "translation": "贵",
-        "partOfSpeech": "形容词",
-        "example": "بۇ بەك قىممەت!",
-        "exampleTranslation": "这太贵了！"
-      },
-      {
-        "word": "ئەرزان",
-        "pronunciation": "erzan",
-        "translation": "便宜",
-        "partOfSpeech": "形容词",
-        "example": "بۈگۈن ئالما ئەرزان.",
-        "exampleTranslation": "今天苹果便宜。"
-      },
-      {
-        "word": "پۇل تۆلىمەك",
-        "pronunciation": "pul tölemek",
-        "translation": "付钱",
-        "partOfSpeech": "动词短语",
-        "example": "مەن پۇل تۆلەيمەن.",
-        "exampleTranslation": "我付钱。"
-      },
-      {
-        "word": "جەمئىي",
-        "pronunciation": "jem'iy",
-        "translation": "总共/合计",
-        "partOfSpeech": "副词",
-        "example": "جەمئىي ئون بەش يۈەن.",
-        "exampleTranslation": "总共十五元。"
-      },
-      {
-        "word": "بېرىڭ",
-        "pronunciation": "bëring",
-        "translation": "请给（命令式）",
+        "word": "تۆلە",
+        "pronunciation": "/tølɛ/",
+        "translation": "支付",
         "partOfSpeech": "动词",
-        "example": "ماڭا بىر كىلو ئالما بېرىڭ.",
-        "exampleTranslation": "请给我一公斤苹果。"
+        "example": "رەھمەت، مەن پۇل تۆلەيمەن. كۆپ رەھمەت!",
+        "exampleTranslation": "谢谢，我付钱。多谢！"
+      },
+      {
+        "word": "ئەرزىمەك",
+        "pronunciation": "/ɛrzimɛk/",
+        "translation": "值得",
+        "partOfSpeech": "动词",
+        "example": "ئەرزىمەيدۇ. خەير خوش!",
+        "exampleTranslation": "不客气。再见！"
+      },
+      {
+        "word": "بەرمەك",
+        "pronunciation": "/bɛrmɛk/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "ئىككى كىلو ئالما ۋە بىر كىلو ئۈزۈم بېرىڭ.",
+        "exampleTranslation": "请给我两公斤苹果和一公斤葡萄。"
       }
     ]
   },

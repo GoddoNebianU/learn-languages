@@ -59,100 +59,60 @@
   "vocabulary": {
     "items": [
       {
-        "word": "سائەت",
-        "pronunciation": "/saʔɛt/",
-        "translation": "钟点；小时；钟表",
-        "partOfSpeech": "名词",
-        "example": "سائەت نەچچە بولدى؟",
-        "exampleTranslation": "几点了？"
-      },
-      {
-        "word": "نەچچە",
-        "pronunciation": "/nɛtʃtʃɛ/",
-        "translation": "几（用于可数事物）",
-        "partOfSpeech": "疑问代词",
-        "example": "سىزنىڭ نەچچە بالىڭىز بار؟",
-        "exampleTranslation": "您有几个孩子？"
-      },
-      {
-        "word": "بولدى",
-        "pronunciation": "/boldi/",
-        "translation": "到了；成了（bol- 的过去时）",
-        "partOfSpeech": "动词",
-        "example": "سائەت ئۈچ بولدى.",
-        "exampleTranslation": "三点了。"
-      },
-      {
-        "word": "مىنۇت",
-        "pronunciation": "/minut/",
-        "translation": "分钟",
-        "partOfSpeech": "名词",
-        "example": "بەش مىنۇت قالدى.",
-        "exampleTranslation": "还剩五分钟。"
-      },
-      {
         "word": "دۈشەنبە",
         "pronunciation": "/dyʃɛnbɛ/",
         "translation": "星期一",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن دۈشەنبە.",
-        "exampleTranslation": "今天星期一。"
+        "example": "بۈگۈن دۈشەنبە. ئەتە سەيشەنبە بولىدۇ.",
+        "exampleTranslation": "今天星期一。明天是星期二。"
+      },
+      {
+        "word": "باشلان",
+        "pronunciation": "/bɑʃlɑn/",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "دەرس سائەت ئوندا باشلاندى",
+        "exampleTranslation": "课在十点开始了。"
       },
       {
         "word": "سەيشەنبە",
         "pronunciation": "/sɛjʃɛnbɛ/",
         "translation": "星期二",
         "partOfSpeech": "名词",
-        "example": "ئەتە سەيشەنبە.",
-        "exampleTranslation": "明天星期二。"
+        "example": "بۈگۈن دۈشەنبە. ئەتە سەيشەنبە بولىدۇ.",
+        "exampleTranslation": "今天星期一。明天是星期二。"
+      },
+      {
+        "word": "يېرىم",
+        "pronunciation": "/jerim/",
+        "translation": "半",
+        "partOfSpeech": "数词",
+        "example": "بولىدۇ! سائەت ئون يېرىمدا بازار ئالدىدا كۆرۈشەيلى.",
+        "exampleTranslation": "好的！十点半在巴扎前面见。"
       },
       {
         "word": "جۈمە",
         "pronunciation": "/dʒymɛ/",
         "translation": "星期五",
         "partOfSpeech": "名词",
-        "example": "جۈمە كۈنى بازارغا بارىمەن.",
-        "exampleTranslation": "星期五我去巴扎。"
-      },
-      {
-        "word": "يەكشەنبە",
-        "pronunciation": "/jɛkʃɛnbɛ/",
-        "translation": "星期日",
-        "partOfSpeech": "名词",
-        "example": "يەكشەنبە كۈنى دەم ئالىمىز.",
-        "exampleTranslation": "星期日我们休息。"
-      },
-      {
-        "word": "يېرىم",
-        "pronunciation": "/jerim/",
-        "translation": "半；一半",
-        "partOfSpeech": "名词/形容词",
-        "example": "سائەت ئىككى يېرىم.",
-        "exampleTranslation": "两点半。"
+        "example": "مەن جۈمە كۈنى بازارغا بارىمەن. سىز جۈمە كۈنى بوشمۇسىز؟",
+        "exampleTranslation": "我星期五去巴扎。您星期五有空吗？"
       },
       {
         "word": "بوش",
         "pronunciation": "/boʃ/",
-        "translation": "空的；空闲的",
+        "translation": "空闲的",
         "partOfSpeech": "形容词",
-        "example": "بۈگۈن مەن بوش.",
-        "exampleTranslation": "今天我有空。"
+        "example": "مەن جۈمە كۈنى بازارغا بارىمەن. سىز جۈمە كۈنى بوشمۇسىز؟",
+        "exampleTranslation": "我星期五去巴扎。您星期五有空吗？"
       },
       {
-        "word": "كۆرۈشەيلى",
-        "pronunciation": "/køryʃɛjli/",
-        "translation": "我们见吧（第一人称复数祈愿式）",
-        "partOfSpeech": "动词",
-        "example": "ئەتە كۆرۈشەيلى.",
-        "exampleTranslation": "明天见吧。"
-      },
-      {
-        "word": "بارايلى",
-        "pronunciation": "/barajli/",
-        "translation": "我们去吧（第一人称复数祈愿式）",
-        "partOfSpeech": "动词",
-        "example": "بازارغا بارايلى.",
-        "exampleTranslation": "我们去巴扎吧。"
+        "word": "ئالدى",
+        "pronunciation": "/ɑldi/",
+        "translation": "前面",
+        "partOfSpeech": "名词",
+        "example": "بولىدۇ! سائەت ئون يېرىمدا بازار ئالدىدا كۆرۈشەيلى.",
+        "exampleTranslation": "好的！十点半在巴扎前面见。"
       }
     ]
   },

@@ -71,100 +71,188 @@
   "vocabulary": {
     "items": [
       {
-        "word": "دوختۇرخانا",
-        "pronunciation": "doxturxana",
-        "translation": "医院",
-        "partOfSpeech": "名词",
-        "example": "دوختۇرخانا بۇ يولنىڭ ئاخىرىدا.",
-        "exampleTranslation": "医院在这条路的尽头。"
-      },
-      {
-        "word": "قەيەردە",
-        "pronunciation": "qeyerde",
-        "translation": "在哪里",
-        "partOfSpeech": "疑问副词",
-        "example": "دوختۇرخانا قەيەردە؟",
-        "exampleTranslation": "医院在哪里？"
-      },
-      {
         "word": "ئۇدۇل",
-        "pronunciation": "udul",
+        "pronunciation": "/udul/",
         "translation": "直",
-        "partOfSpeech": "副词",
-        "example": "ئۇدۇل مېڭىڭ.",
-        "exampleTranslation": "直走。"
+        "partOfSpeech": "形容词",
+        "example": "دوختۇرخانا بۇ يولنىڭ ئاخىرىدا. ئۇدۇل مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ.",
+        "exampleTranslation": "医院在这条路的尽头。直走，然后右转。"
       },
       {
         "word": "سول",
-        "pronunciation": "sol",
+        "pronunciation": "/sol/",
         "translation": "左",
-        "partOfSpeech": "形容词/名词",
-        "example": "سولغا بۇرۇلۇڭ.",
-        "exampleTranslation": "左转。"
+        "partOfSpeech": "名词",
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
+      },
+      {
+        "word": "بۇرۇل",
+        "pronunciation": "/burul/",
+        "translation": "转",
+        "partOfSpeech": "动词",
+        "example": "دوختۇرخانا بۇ يولنىڭ ئاخىرىدا. ئۇدۇل مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ.",
+        "exampleTranslation": "医院在这条路的尽头。直走，然后右转。"
       },
       {
         "word": "ئوڭ",
-        "pronunciation": "ong",
+        "pronunciation": "/oŋ/",
         "translation": "右",
-        "partOfSpeech": "形容词/名词",
-        "example": "ئوڭ تەرەپتە چوڭ بىنا بار.",
-        "exampleTranslation": "右边有一栋大楼。"
+        "partOfSpeech": "名词",
+        "example": "دوختۇرخانا بۇ يولنىڭ ئاخىرىدا. ئۇدۇل مېڭىڭ، ئاندىن ئوڭغا بۇرۇلۇڭ.",
+        "exampleTranslation": "医院在这条路的尽头。直走，然后右转。"
+      },
+      {
+        "word": "تەرەپ",
+        "pronunciation": "/tæræp/",
+        "translation": "边",
+        "partOfSpeech": "名词",
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
+      },
+      {
+        "word": "بىنا",
+        "pronunciation": "/bina/",
+        "translation": "楼",
+        "partOfSpeech": "名词",
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
+      },
+      {
+        "word": "كىشى",
+        "pronunciation": "/kiʃi/",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "مەن دوختۇرخانىغا كىردىم. ئىچىدە نۇرغۇن كىشىلەر بار ئىدى.",
+        "exampleTranslation": "我进了医院。里面有很多人。"
+      },
+      {
+        "word": "ئاغرىق",
+        "pronunciation": "/aʁriq/",
+        "translation": "病痛",
+        "partOfSpeech": "名词",
+        "example": "دوختۇر ماڭا: «نېمە ئاغرىقىڭىز بار",
+        "exampleTranslation": "医生问我：“您哪里不舒服？”"
+      },
+      {
+        "word": "باش",
+        "pronunciation": "/baʃ/",
+        "translation": "头",
+        "partOfSpeech": "名词",
+        "example": "رەھمەت! مەن دوختۇرخانىغا تېزرەك بارىمەن، چۈنكى بېشىم ئاغرىيدۇ.",
+        "exampleTranslation": "谢谢！我快点去医院，因为我头疼。"
+      },
+      {
+        "word": "ئاغرى",
+        "pronunciation": "/aʁri/",
+        "translation": "疼",
+        "partOfSpeech": "动词",
+        "example": "رەھمەت! مەن دوختۇرخانىغا تېزرەك بارىمەن، چۈنكى بېشىم ئاغرىيدۇ.",
+        "exampleTranslation": "谢谢！我快点去医院，因为我头疼。"
+      },
+      {
+        "word": "ئېيت",
+        "pronunciation": "/ejt/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "مەن رەھمەت ئېيتىپ چىقىپ كەتتىم",
+        "exampleTranslation": "我道谢后出来了。"
+      },
+      {
+        "word": "كەت",
+        "pronunciation": "/kæt/",
+        "translation": "离开",
+        "partOfSpeech": "动词",
+        "example": "مەن رەھمەت ئېيتىپ چىقىپ كەتتىم",
+        "exampleTranslation": "我道谢后出来了。"
+      },
+      {
+        "word": "كەچۈر",
+        "pronunciation": "/kɛt͡ʃyr/",
+        "translation": "原谅，对不起",
+        "partOfSpeech": "动词",
+        "example": "كەچۈرۈڭ، دوختۇرخانا قەيەردە؟",
+        "exampleTranslation": "打扰一下，医院在哪里？"
+      },
+      {
+        "word": "ماڭماق",
+        "pronunciation": "/mɑŋmɑq/",
+        "translation": "走",
+        "partOfSpeech": "动词",
+        "example": "ئوڭغا بۇرۇلۇپ، يەنە قانداق مېڭىمەن؟",
+        "exampleTranslation": "右转后，再怎么走？"
       },
       {
         "word": "بۇرۇلماق",
-        "pronunciation": "burulmaq",
-        "translation": "转",
+        "pronunciation": "/burulmɑq/",
+        "translation": "拐弯，转弯",
         "partOfSpeech": "动词",
-        "example": "ئوڭغا بۇرۇلۇڭ.",
-        "exampleTranslation": "右转。"
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
       },
       {
-        "word": "ئالدى",
-        "pronunciation": "aldi",
-        "translation": "前",
+        "word": "سەل",
+        "pronunciation": "/sæl/",
+        "translation": "稍微，一点儿",
+        "partOfSpeech": "副词",
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
+      },
+      {
+        "word": "ئالد",
+        "pronunciation": "/ɑld/",
+        "translation": "前面",
         "partOfSpeech": "名词",
-        "example": "دوختۇرخانىنىڭ ئالدىدا قىزىل كىرېست بار.",
-        "exampleTranslation": "医院前面有红十字。"
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
       },
       {
-        "word": "كەينى",
-        "pronunciation": "keyni",
-        "translation": "后",
+        "word": "قىزىل",
+        "pronunciation": "/qɯzɯl/",
+        "translation": "红色的",
+        "partOfSpeech": "形容词",
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
+      },
+      {
+        "word": "كىرېست",
+        "pronunciation": "/kirest/",
+        "translation": "十字",
         "partOfSpeech": "名词",
-        "example": "مەكتەپنىڭ كەينىدە باغ بار.",
-        "exampleTranslation": "学校后面有花园。"
+        "example": "ئوڭغا بۇرۇلغاندىن كېيىن، سەل مېڭىپ سول تەرەپتە كۆرىسىز. دوختۇرخانا چوڭ بىنا، ئالدىدا قىزىل كىرېست بار.",
+        "exampleTranslation": "右转后，走一点在左边会看到。医院是大楼，前面有红十字。"
       },
       {
-        "word": "ئىچى",
-        "pronunciation": "ichi",
-        "translation": "内",
-        "partOfSpeech": "名词",
-        "example": "ئۆينىڭ ئىچىدە ئۈچ ئادەم بار.",
-        "exampleTranslation": "房子里有三个人。"
+        "word": "تېز",
+        "pronunciation": "/tez/",
+        "translation": "快，迅速",
+        "partOfSpeech": "形容词",
+        "example": "رەھمەت! مەن دوختۇرخانىغا تېزرەك بارىمەن، چۈنكى بېشىم ئاغرىيدۇ.",
+        "exampleTranslation": "谢谢！我快点去医院，因为我头疼。"
       },
       {
-        "word": "سىرت",
-        "pronunciation": "sirt",
-        "translation": "外",
-        "partOfSpeech": "名词",
-        "example": "سىرتتا ھاۋا سوغۇق.",
-        "exampleTranslation": "外面天气冷。"
+        "word": "ساق",
+        "pronunciation": "/sɑq/",
+        "translation": "健康，平安",
+        "partOfSpeech": "形容词",
+        "example": "ساق بولۇڭ! دوختۇرغا ياخشى كۆرۈنۈڭ.",
+        "exampleTranslation": "保重！好好看医生。"
       },
       {
-        "word": "قانداق",
-        "pronunciation": "qandaq",
-        "translation": "如何",
-        "partOfSpeech": "疑问副词",
-        "example": "دوختۇرخانىغا قانداق بارىمەن؟",
-        "exampleTranslation": "我怎么去医院？"
+        "word": "كۆرۈن",
+        "pronunciation": "/køryn/",
+        "translation": "看（医生），就诊",
+        "partOfSpeech": "动词",
+        "example": "ساق بولۇڭ! دوختۇرغا ياخشى كۆرۈنۈڭ.",
+        "exampleTranslation": "保重！好好看医生。"
       },
       {
-        "word": "ئاخىرى",
-        "pronunciation": "axiri",
-        "translation": "尽头",
-        "partOfSpeech": "名词",
-        "example": "بۇ يولنىڭ ئاخىرىدا بازار بار.",
-        "exampleTranslation": "这条路的尽头有巴扎。"
+        "word": "تەكشۈر",
+        "pronunciation": "/tɛkʃyr/",
+        "translation": "检查",
+        "partOfSpeech": "动词",
+        "example": "دوختۇر ماڭا: «بېشىڭىزنى تەكشۈرۈڭ» دېدى. مەن تەكشۈرتتىم، ئاندىن دورا ئالدىم.",
+        "exampleTranslation": "医生对我说：“检查一下您的头。”我检查了，然后拿了药。"
       }
     ]
   },

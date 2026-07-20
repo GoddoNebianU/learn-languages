@@ -71,100 +71,116 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تۇردۇم",
-        "pronunciation": "turdum",
-        "translation": "我起床了/站起来了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن ئەتىگەندە سائەت يەتتىدە تۇردۇم.",
-        "exampleTranslation": "我早上七点起床了。"
+        "word": "تۈنۈگۈن",
+        "pronunciation": "/tynyɡyn/",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "سالام، ئەخمەت! تۈنۈگۈن نېمە ئىش قىلدىڭ؟",
+        "exampleTranslation": "你好，艾合买提！昨天你做了什么？"
       },
       {
-        "word": "قىلدىم",
-        "pronunciation": "qildim",
-        "translation": "我做了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن تۈنۈگۈن ناشتا قىلدىم.",
-        "exampleTranslation": "我昨天做了早餐。"
+        "word": "ئورۇن",
+        "pronunciation": "/orun/",
+        "translation": "位置；座位",
+        "partOfSpeech": "名词",
+        "example": "تۈنۈگۈن مەن ئەتىگەندە سائەت يەتتىدە ئورنۇمدىن تۇردۇم",
+        "exampleTranslation": "昨天我早上七点从床上起来了。"
       },
       {
-        "word": "باردىم",
-        "pronunciation": "bardim",
-        "translation": "我去了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن مەكتەپكە باردىم.",
-        "exampleTranslation": "我去了学校。"
+        "word": "ناشتا",
+        "pronunciation": "/nɑʃtɑ/",
+        "translation": "早餐",
+        "partOfSpeech": "名词",
+        "example": "ئاندىن ناشتا قىلدىم",
+        "exampleTranslation": "然后我吃了早餐。"
       },
       {
-        "word": "ئوقۇدۇم",
-        "pronunciation": "oqudum",
-        "translation": "我读了/我学了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن ئۇيغۇرچە كىتاب ئوقۇدۇم.",
-        "exampleTranslation": "我读了维吾尔语书。"
+        "word": "چىنە",
+        "pronunciation": "/tʃinæ/",
+        "translation": "碗",
+        "partOfSpeech": "名词",
+        "example": "ئۇ يەردە بىر چىنە چاي ئىچتىم",
+        "exampleTranslation": "在那里我喝了一碗茶。"
       },
       {
-        "word": "ئىچتىم",
-        "pronunciation": "ichtim",
-        "translation": "我喝了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن بىر چىنە چاي ئىچتىم.",
-        "exampleTranslation": "我喝了一碗茶。"
+        "word": "جۈپ",
+        "pronunciation": "/dʒyp/",
+        "translation": "双",
+        "partOfSpeech": "形容词",
+        "example": "بىر جۈپ ئاياغ ۋە بىر قىسىم كىتابلارنى سېتىۋالدىم.",
+        "exampleTranslation": "买了一双鞋和一些书。"
       },
       {
-        "word": "يېدىم",
-        "pronunciation": "yëdim",
-        "translation": "我吃了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن تاماق يېدىم.",
-        "exampleTranslation": "我吃了饭。"
+        "word": "ئاياغ",
+        "pronunciation": "/ɑjɑʁ/",
+        "translation": "鞋子",
+        "partOfSpeech": "名词",
+        "example": "بىر جۈپ ئاياغ ۋە بىر قىسىم كىتابلارنى سېتىۋالدىم.",
+        "exampleTranslation": "买了一双鞋和一些书。"
       },
       {
-        "word": "كۆردۈم",
-        "pronunciation": "kördüm",
-        "translation": "我看了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن كىنو كۆردۈم.",
-        "exampleTranslation": "我看了电影。"
+        "word": "قىسىم",
+        "pronunciation": "/qɯsɯm/",
+        "translation": "部分；一些",
+        "partOfSpeech": "名词",
+        "example": "بىر جۈپ ئاياغ ۋە بىر قىسىم كىتابلارنى سېتىۋالدىم.",
+        "exampleTranslation": "买了一双鞋和一些书。"
       },
       {
-        "word": "سېتىۋالدىم",
-        "pronunciation": "sëtiwaldim",
-        "translation": "我买了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن بازاردا ئالما سېتىۋالدىم.",
-        "exampleTranslation": "我在巴扎买了苹果。"
+        "word": "دەم",
+        "pronunciation": "/dæm/",
+        "translation": "休息",
+        "partOfSpeech": "名词",
+        "example": "مەن تۈنۈگۈن ئۆيدە دەم ئالدىم. كەچتە كىنو كۆردۈم.",
+        "exampleTranslation": "我昨天在家休息了。晚上看了电影。"
       },
       {
-        "word": "دەم ئالدىم",
-        "pronunciation": "dem aldim",
-        "translation": "我休息了",
-        "partOfSpeech": "动词短语（简单过去时1sg）",
-        "example": "مەن ئۆيدە دەم ئالدىم.",
-        "exampleTranslation": "我在家休息了。"
+        "word": "كىنو",
+        "pronunciation": "/kino/",
+        "translation": "电影",
+        "partOfSpeech": "名词",
+        "example": "مەن تۈنۈگۈن ئۆيدە دەم ئالدىم. كەچتە كىنو كۆردۈم.",
+        "exampleTranslation": "我昨天在家休息了。晚上看了电影。"
       },
       {
-        "word": "قايتتىم",
-        "pronunciation": "qayttim",
-        "translation": "我回去了/返回了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن ئۆيگە قايتتىم.",
-        "exampleTranslation": "我回家了。"
+        "word": "كومېدىيە",
+        "pronunciation": "/komɛdijæ/",
+        "translation": "喜剧",
+        "partOfSpeech": "名词",
+        "example": "بىر قىزىقارلىق كومېدىيە كىنو كۆردۈم. بەك كۈلدۈم.",
+        "exampleTranslation": "看了一部有趣的喜剧电影。笑得很厉害。"
       },
       {
-        "word": "يادلىدىم",
-        "pronunciation": "yadlidim",
-        "translation": "我背了/记住了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن يېڭى سۆزلەرنى يادلىدىم.",
-        "exampleTranslation": "我背了新单词。"
+        "word": "كۈل",
+        "pronunciation": "/kyl/",
+        "translation": "笑",
+        "partOfSpeech": "动词",
+        "example": "بىر قىزىقارلىق كومېدىيە كىنو كۆردۈم. بەك كۈلدۈم.",
+        "exampleTranslation": "看了一部有趣的喜剧电影。笑得很厉害。"
       },
       {
-        "word": "كۈلدۈم",
-        "pronunciation": "küldüm",
-        "translation": "我笑了",
-        "partOfSpeech": "动词（简单过去时1sg）",
-        "example": "مەن بەك كۈلدۈم.",
-        "exampleTranslation": "我笑得很厉害。"
+        "word": "ئەجەبا",
+        "pronunciation": "/ædʒæbɑ/",
+        "translation": "难道",
+        "partOfSpeech": "感叹词",
+        "example": "ئەجەبا، سىز ھەر كۈنى ئۇيغۇرچە ئۆگىنىسىزمۇ؟",
+        "exampleTranslation": "哇，您每天学维吾尔语吗？"
+      },
+      {
+        "word": "سۆز",
+        "pronunciation": "/søz/",
+        "translation": "单词",
+        "partOfSpeech": "名词",
+        "example": "ھەئە، مەن ھەر كۈنى ئازراق ئۆگىنىمەن. تۈنۈگۈن بەك كۆپ سۆز يادلىدىم.",
+        "exampleTranslation": "是的，我每天学一点。昨天背了很多单词。"
+      },
+      {
+        "word": "يادلىماق",
+        "pronunciation": "/jɑdlɑmɑq/",
+        "translation": "背诵",
+        "partOfSpeech": "动词",
+        "example": "ھەئە، مەن ھەر كۈنى ئازراق ئۆگىنىمەن. تۈنۈگۈن بەك كۆپ سۆز يادلىدىم.",
+        "exampleTranslation": "是的，我每天学一点。昨天背了很多单词。"
       }
     ]
   },

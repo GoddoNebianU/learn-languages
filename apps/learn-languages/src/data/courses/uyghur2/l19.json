@@ -59,100 +59,84 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئۈرۈمچىدىن",
-        "pronunciation": "/yrymtʃidin/",
-        "translation": "从乌鲁木齐",
-        "partOfSpeech": "名词（从格）",
-        "example": "مەن ئۈرۈمچىدىن كەلدىم.",
-        "exampleTranslation": "我从乌鲁木齐来。"
-      },
-      {
-        "word": "قەشقەردىن",
-        "pronunciation": "/qæʃqærdin/",
-        "translation": "从喀什",
-        "partOfSpeech": "名词（从格）",
-        "example": "ئۇ قەشقەردىن كەلدى.",
-        "exampleTranslation": "他从喀什来。"
-      },
-      {
-        "word": "بېيجىڭدىن",
-        "pronunciation": "/bejdʒiŋdin/",
-        "translation": "从北京",
-        "partOfSpeech": "名词（从格）",
-        "example": "بىز بېيجىڭدىن ئايروپىلان بىلەن كەلدۇق.",
-        "exampleTranslation": "我们从北京坐飞机来的。"
-      },
-      {
-        "word": "مەكتەپتىن",
-        "pronunciation": "/mæktæptin/",
-        "translation": "从学校",
-        "partOfSpeech": "名词（从格）",
-        "example": "ئالىم مەكتەپتىن چىقتى.",
-        "exampleTranslation": "阿里木从学校出来了。"
-      },
-      {
-        "word": "ئۆيدىن",
-        "pronunciation": "/øjdin/",
-        "translation": "从家",
-        "partOfSpeech": "名词（从格）",
-        "example": "گۈلنار ئۆيدىن ئەتىگەندە چىقتى.",
-        "exampleTranslation": "古丽娜尔早上从家出来了。"
-      },
-      {
-        "word": "بازاردىن",
-        "pronunciation": "/bɑzɑrdin/",
-        "translation": "从市场",
-        "partOfSpeech": "名词（从格）",
-        "example": "بىز بازاردىن كۆپ نەرسىلەر سېتىۋالدۇق.",
-        "exampleTranslation": "我们从市场买了很多东西。"
-      },
-      {
-        "word": "قەيەردىن",
-        "pronunciation": "/qæjærdin/",
-        "translation": "从哪里",
-        "partOfSpeech": "疑问词（从格）",
-        "example": "سىز قەيەردىن كەلدىڭىز؟",
-        "exampleTranslation": "您从哪里来？"
-      },
-      {
-        "word": "پويىز",
-        "pronunciation": "/pojiz/",
-        "translation": "火车",
+        "word": "ئالىم",
+        "pronunciation": "/ɑˈlim/",
+        "translation": "学者",
         "partOfSpeech": "名词",
-        "example": "پويىز بىلەن كەلدىم.",
-        "exampleTranslation": "我坐火车来的。"
+        "example": "ئالىم ئۈرۈمچىدىن كەلدى",
+        "exampleTranslation": "学者从乌鲁木齐来了。"
       },
       {
-        "word": "ئايروپىلان",
-        "pronunciation": "/ɑjropilɑn/",
-        "translation": "飞机",
-        "partOfSpeech": "名词",
-        "example": "ئايروپىلان بىلەن كەلدىڭىزمۇ؟",
-        "exampleTranslation": "您坐飞机来的吗？"
+        "word": "ئۇچرىش",
+        "pronunciation": "/ut͡ʃˈriʃ/",
+        "translation": "遇见",
+        "partOfSpeech": "动词",
+        "example": "ئۇ مەكتەپتىن چىقىپ، بىز بىلەن بازاردا ئۇچرىشىدۇ",
+        "exampleTranslation": "他从学校出来，与我们在巴扎上遇见。"
       },
       {
         "word": "ئاپتوبۇس",
-        "pronunciation": "/ɑptobus/",
+        "pronunciation": "/ɑptoˈbus/",
         "translation": "公共汽车",
         "partOfSpeech": "名词",
-        "example": "ئاپتوبۇس بىلەن كەلدىم.",
-        "exampleTranslation": "我坐公交车来的。"
+        "example": "ياق، مەن ئاپتوبۇس بىلەن كەلدىم. ئەخمەت، سىزچۇ؟",
+        "exampleTranslation": "不，我坐公交车来的。艾合买提，您呢？"
       },
       {
-        "word": "چىق-",
-        "pronunciation": "/tʃiq-/",
-        "translation": "出去，离开",
-        "partOfSpeech": "动词",
-        "example": "ئۇ ئۆيدىن چىقتى.",
-        "exampleTranslation": "他从家出去了。"
+        "word": "بېيجىڭ",
+        "pronunciation": "/bejˈd͡ʒiŋ/",
+        "translation": "北京",
+        "partOfSpeech": "名词",
+        "example": "مەن بېيجىڭدىن كەلدىم. بېيجىڭدىن ئايروپىلان بىلەن كەلدىم.",
+        "exampleTranslation": "我从北京来。我从北京坐飞机来的。"
       },
       {
-        "word": "كۆرۈش-",
-        "pronunciation": "/køryʃ-/",
-        "translation": "见面，会见",
+        "word": "ئايروپىلان",
+        "pronunciation": "/ɑjroˈpilɑn/",
+        "translation": "飞机",
+        "partOfSpeech": "名词",
+        "example": "پويىز بىلەن كەلدىم. سىز قەشقەردىن ئايروپىلان بىلەن كەلدىڭىزمۇ؟",
+        "exampleTranslation": "我坐火车来的。您从喀什坐飞机来的吗？"
+      },
+      {
+        "word": "قىزىقارلىق",
+        "pronunciation": "/qɯzɯqɑrˈlɯq/",
+        "translation": "有趣的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ناھايىتى قىزىقارلىق",
+        "exampleTranslation": "这非常有趣。"
+      },
+      {
+        "word": "پويىز",
+        "pronunciation": "/poˈjɯz/",
+        "translation": "火车",
+        "partOfSpeech": "名词",
+        "example": "پويىز بىلەن كەلدىم. سىز قەشقەردىن ئايروپىلان بىلەن كەلدىڭىزمۇ؟",
+        "exampleTranslation": "我坐火车来的。您从喀什坐飞机来的吗？"
+      },
+      {
+        "word": "نەرسە",
+        "pronunciation": "/nærˈsæ/",
+        "translation": "东西",
+        "partOfSpeech": "名词",
+        "example": "بىز ھەممىمىز ھازىر بۇ يەردە. بىز بىر-بىرىمىزدىن كۆپ نەرسىلەرنى ئۆگىنەلەيمىز.",
+        "exampleTranslation": "我们现在都在这里。我们可以互相学习很多东西。"
+      },
+      {
+        "word": "ئۆگەنمەك",
+        "pronunciation": "/øɡænˈmæk/",
+        "translation": "学习",
         "partOfSpeech": "动词",
-        "example": "بىز دوستلار بىلەن كۆرۈشىمىز.",
-        "exampleTranslation": "我们和朋友们见面。"
+        "example": "بىز ھەممىمىز ھازىر بۇ يەردە. بىز بىر-بىرىمىزدىن كۆپ نەرسىلەرنى ئۆگىنەلەيمىز.",
+        "exampleTranslation": "我们现在都在这里。我们可以互相学习很多东西。"
+      },
+      {
+        "word": "يېمەكلىك",
+        "pronunciation": "/jemækˈlik/",
+        "translation": "食物",
+        "partOfSpeech": "名词",
+        "example": "مەن سىلەردىن قەشقەر ۋە ئۈرۈمچىنىڭ يېمەكلىكلىرى ھەققىدە سورايمەن.",
+        "exampleTranslation": "我问你们关于喀什和乌鲁木齐的美食。"
       }
     ]
   },

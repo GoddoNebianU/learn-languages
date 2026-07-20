@@ -71,100 +71,92 @@
   "vocabulary": {
     "items": [
       {
-        "word": "تۈنۈگۈن",
-        "pronunciation": "tünügün",
-        "translation": "昨天",
-        "partOfSpeech": "时间副词",
-        "example": "تۈنۈگۈن مەن بازارغا باردىم.",
-        "exampleTranslation": "昨天我去了巴扎。"
-      },
-      {
-        "word": "ئالدىنقى ھەپتە",
-        "pronunciation": "aldinqi hepte",
-        "translation": "上周",
-        "partOfSpeech": "时间短语",
-        "example": "ئالدىنقى ھەپتە مەن ئۈرۈمچىگە باردىم.",
-        "exampleTranslation": "上周我去了乌鲁木齐。"
-      },
-      {
-        "word": "تۈنۈگۈن ئاخشام",
-        "pronunciation": "tünügün axsham",
-        "translation": "昨晚",
-        "partOfSpeech": "时间短语",
-        "example": "تۈنۈگۈن ئاخشام مەن كىنو كۆردۈم.",
-        "exampleTranslation": "昨晚我看了电影。"
-      },
-      {
-        "word": "كەچمىش",
-        "pronunciation": "kechmish",
-        "translation": "经历",
+        "word": "يەكشەنبە",
+        "pronunciation": "/jɛkʃɛnbɛ/",
+        "translation": "星期日",
         "partOfSpeech": "名词",
-        "example": "بۇ مېنىڭ كەچمىشىم.",
-        "exampleTranslation": "这是我的经历。"
+        "example": "ئادىل، تۈنۈگۈن يەكشەنبە نېمە ئىش قىلدىڭ؟",
+        "exampleTranslation": "阿迪力，昨天星期天你做了什么？"
       },
       {
-        "word": "سەير قىل-",
-        "pronunciation": "seyr qil-",
-        "translation": "散步，旅游",
-        "partOfSpeech": "动词短语",
-        "example": "بىز باغچىدا سەير قىلدۇق.",
-        "exampleTranslation": "我们在公园散了步。"
+        "word": "ئاۋۋال",
+        "pronunciation": "/ɑwwɑl/",
+        "translation": "首先",
+        "partOfSpeech": "副词",
+        "example": "ئاۋۋال بازارغا باردىم",
+        "exampleTranslation": "我首先去了市场。"
       },
       {
-        "word": "ئوينى-",
-        "pronunciation": "oyni-",
-        "translation": "玩，踢（球）",
-        "partOfSpeech": "动词",
-        "example": "بالىلار توپ ئوينىدى.",
-        "exampleTranslation": "孩子们踢了球。"
-      },
-      {
-        "word": "چىق-",
-        "pronunciation": "chiq-",
-        "translation": "出，上（山）",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆيدىن چىقتىم.",
-        "exampleTranslation": "我从家出来了。"
-      },
-      {
-        "word": "قايت-",
-        "pronunciation": "qayt-",
-        "translation": "回",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆيگە قايتتىم.",
-        "exampleTranslation": "我回了家。"
-      },
-      {
-        "word": "كۆرۈش-",
-        "pronunciation": "körüsh-",
-        "translation": "见面",
-        "partOfSpeech": "动词",
-        "example": "بىز چايخانىدا كۆرۈشتۇق.",
-        "exampleTranslation": "我们在茶馆见了面。"
-      },
-      {
-        "word": "پاراڭلاش-",
-        "pronunciation": "paranglash-",
-        "translation": "聊天",
-        "partOfSpeech": "动词",
-        "example": "بىز بىللە پاراڭلاشتۇق.",
-        "exampleTranslation": "我们一起聊了天。"
-      },
-      {
-        "word": "قىزىقارلىق",
-        "pronunciation": "qiziqarliq",
-        "translation": "有趣的",
+        "word": "ئالدىنقى",
+        "pronunciation": "/ɑldinqi/",
+        "translation": "上个",
         "partOfSpeech": "形容词",
-        "example": "بۇ كىتاب ناھايىتى قىزىقارلىق.",
-        "exampleTranslation": "这本书非常有趣。"
+        "example": "ئالدىنقى ھەپتە ناھايىتى قىزىقارلىق ئۆتتى. مەن ئۈرۈمچىگە باردىم.",
+        "exampleTranslation": "上周过得非常有趣。我去了乌鲁木齐。"
       },
       {
-        "word": "ھاۋا",
-        "pronunciation": "hawa",
-        "translation": "天气",
+        "word": "ئۆت",
+        "pronunciation": "/øt/",
+        "translation": "过",
+        "partOfSpeech": "动词",
+        "example": "ئالدىنقى ھەپتە ناھايىتى قىزىقارلىق ئۆتتى. مەن ئۈرۈمچىگە باردىم.",
+        "exampleTranslation": "上周过得非常有趣。我去了乌鲁木齐。"
+      },
+      {
+        "word": "ئادىل",
+        "pronunciation": "/ɑdil/",
+        "translation": "阿迪力",
         "partOfSpeech": "名词",
-        "example": "بۈگۈن ھاۋا ياخشى.",
-        "exampleTranslation": "今天天气好。"
+        "example": "ئادىل، تۈنۈگۈن يەكشەنبە نېمە ئىش قىلدىڭ؟",
+        "exampleTranslation": "阿迪力，昨天星期天你做了什么？"
+      },
+      {
+        "word": "باغچا",
+        "pronunciation": "/bɑʁtʃɑ/",
+        "translation": "公园",
+        "partOfSpeech": "名词",
+        "example": "تۈنۈگۈن مەن ئەتىگەندە ئۆيدە بولدۇم. چۈشتىن كېيىن دوستلىرىم بىلەن باغچىغا باردىم.",
+        "exampleTranslation": "昨天我上午在家。下午和朋友们去了公园。"
+      },
+      {
+        "word": "سەير",
+        "pronunciation": "/sɛjr/",
+        "translation": "散步",
+        "partOfSpeech": "名词",
+        "example": "بىز باغچىدا سەير قىلدۇق ۋە توپ ئوينىدۇق. ھاۋا ناھايىتى ياخشى ئىدى.",
+        "exampleTranslation": "我们在公园散了步并踢了球。天气非常好。"
+      },
+      {
+        "word": "توپ",
+        "pronunciation": "/top/",
+        "translation": "足球",
+        "partOfSpeech": "名词",
+        "example": "بىز باغچىدا سەير قىلدۇق ۋە توپ ئوينىدۇق. ھاۋا ناھايىتى ياخشى ئىدى.",
+        "exampleTranslation": "我们在公园散了步并踢了球。天气非常好。"
+      },
+      {
+        "word": "ئوينا",
+        "pronunciation": "/ojnɑ/",
+        "translation": "玩",
+        "partOfSpeech": "动词",
+        "example": "بىز باغچىدا سەير قىلدۇق ۋە توپ ئوينىدۇق. ھاۋا ناھايىتى ياخشى ئىدى.",
+        "exampleTranslation": "我们在公园散了步并踢了球。天气非常好。"
+      },
+      {
+        "word": "ئاخشام",
+        "pronunciation": "/ɑχʃɑm/",
+        "translation": "晚上",
+        "partOfSpeech": "名词",
+        "example": "مەن تۈنۈگۈن ئاخشام كىنو كۆردۈم. سەن كىنو كۆردۈڭمۇ؟",
+        "exampleTranslation": "我昨晚看了电影。你看电影了吗？"
+      },
+      {
+        "word": "تاغ",
+        "pronunciation": "/tɑʁ/",
+        "translation": "山",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۈرۈمچىدە تاغقا چىقتىم ۋە دوستلىرىمنى كۆردۈم.",
+        "exampleTranslation": "我在乌鲁木齐爬了山并见了我的朋友们。"
       }
     ]
   },

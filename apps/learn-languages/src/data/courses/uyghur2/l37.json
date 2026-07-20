@@ -47,100 +47,12 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بارماقچىمەن",
-        "pronunciation": "/bɑrmɑqtʃimæn/",
-        "translation": "我打算去",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئەتە بازارغا بارماقچىمەن.",
-        "exampleTranslation": "我打算明天去巴扎。"
-      },
-      {
-        "word": "كەلمەكچىمەن",
-        "pronunciation": "/kælmæktʃimæn/",
-        "translation": "我打算来",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئەتە سىزنىڭ ئۆيىڭىزگە كەلمەكچىمەن.",
-        "exampleTranslation": "我打算明天来您家。"
-      },
-      {
-        "word": "ئوقۇماقچىمەن",
-        "pronunciation": "/oqumɑqtʃimæn/",
-        "translation": "我打算学",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئۇيغۇرچە ئوقۇماقچىمەن.",
-        "exampleTranslation": "我打算学维语。"
-      },
-      {
-        "word": "ئالماقچىمەن",
-        "pronunciation": "/ɑlmɑqtʃimæn/",
-        "translation": "我打算买",
-        "partOfSpeech": "动词短语",
-        "example": "مەن يېڭى كىتاب ئالماقچىمەن.",
-        "exampleTranslation": "我打算买新书。"
-      },
-      {
-        "word": "يېمەكچىمىز",
-        "pronunciation": "/jemæktʃimiz/",
-        "translation": "我们打算吃",
-        "partOfSpeech": "动词短语",
-        "example": "بىز چۈشتە بىللە تاماق يېمەكچىمىز.",
-        "exampleTranslation": "我们打算中午一起吃饭。"
-      },
-      {
-        "word": "ئىچمەكچىمەن",
-        "pronunciation": "/itʃmæktʃimæn/",
-        "translation": "我打算喝",
-        "partOfSpeech": "动词短语",
-        "example": "مەن چاي ئىچمەكچىمەن.",
-        "exampleTranslation": "我打算喝茶。"
-      },
-      {
-        "word": "دەم ئېلىش كۈنى",
-        "pronunciation": "/dæm eliʃ kyni/",
-        "translation": "休息日",
-        "partOfSpeech": "名词短语",
-        "example": "ئەتە دەم ئېلىش كۈنى.",
-        "exampleTranslation": "明天是休息日。"
-      },
-      {
-        "word": "بازار",
-        "pronunciation": "/bɑzɑr/",
-        "translation": "巴扎、市场",
-        "partOfSpeech": "名词",
-        "example": "بازاردا ئادەم كۆپ.",
-        "exampleTranslation": "巴扎里人很多。"
-      },
-      {
-        "word": "چايخانا",
-        "pronunciation": "/tʃɑjxɑnɑ/",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "چايخانىدا چاي ئىچىمىز.",
-        "exampleTranslation": "我们在茶馆喝茶。"
-      },
-      {
-        "word": "كىتاب",
-        "pronunciation": "/kitɑb/",
-        "translation": "书",
-        "partOfSpeech": "名词",
-        "example": "بۇ كىتاب ياخشى.",
-        "exampleTranslation": "这本书好。"
-      },
-      {
-        "word": "كىيىم",
-        "pronunciation": "/kijim/",
-        "translation": "衣服",
-        "partOfSpeech": "名词",
-        "example": "يېڭى كىيىم ئالماقچىمەن.",
-        "exampleTranslation": "我打算买新衣服。"
-      },
-      {
-        "word": "خۇشال",
-        "pronunciation": "/χuʃɑl/",
-        "translation": "高兴",
-        "partOfSpeech": "形容词",
-        "example": "مەن بەك خۇشال.",
-        "exampleTranslation": "我很高兴。"
+        "word": "كۆرۈشمەك",
+        "pronunciation": "køryʃmæk",
+        "translation": "见面",
+        "partOfSpeech": "动词",
+        "example": "رەھمەت، مەن چاي ئىچمەكچىمەن. ئەتە چۈشتە چايخانىدا كۆرۈشەيلى.",
+        "exampleTranslation": "谢谢，我打算喝茶。明天中午在茶馆见吧。"
       }
     ]
   },

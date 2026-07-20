@@ -65,100 +65,76 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئۆگىنىۋاتىمەن",
-        "pronunciation": "öginiwatimen",
-        "translation": "我正在学",
-        "partOfSpeech": "动词短语",
-        "example": "مەن ئۇيغۇرچە ئۆگىنىۋاتىمەن.",
-        "exampleTranslation": "我正在学维吾尔语。"
-      },
-      {
-        "word": "ئېتىۋاتىمەن",
-        "pronunciation": "ëtiwatimen",
-        "translation": "我正在做（饭）",
-        "partOfSpeech": "动词短语",
-        "example": "مەن تاماق ئېتىۋاتىمەن.",
-        "exampleTranslation": "我正在做饭。"
-      },
-      {
-        "word": "سېتىۋېلىۋاتىدۇ",
-        "pronunciation": "sëtiwëliwatidu",
-        "translation": "他/她正在买",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇ بازاردا كىيىم سېتىۋېلىۋاتىدۇ.",
-        "exampleTranslation": "他/她正在巴扎上买衣服。"
-      },
-      {
-        "word": "ئوقۇۋاتىدۇ",
-        "pronunciation": "oquwatidu",
-        "translation": "他/她正在读/学",
-        "partOfSpeech": "动词短语",
-        "example": "ئۇكام مەكتەپتە دەرس ئوقۇۋاتىدۇ.",
-        "exampleTranslation": "我弟弟正在学校上课。"
-      },
-      {
-        "word": "قۇيۇۋاتىدۇ",
-        "pronunciation": "quyuwatidu",
-        "translation": "他/她正在浇/倒",
-        "partOfSpeech": "动词短语",
-        "example": "ئانام گۈللەرگە سۇ قۇيۇۋاتىدۇ.",
-        "exampleTranslation": "我妈妈正在给花浇水。"
-      },
-      {
-        "word": "ئىچىۋاتىدۇ",
-        "pronunciation": "ichiwatidu",
-        "translation": "他/她正在喝",
-        "partOfSpeech": "动词短语",
-        "example": "دادام چاي ئىچىۋاتىدۇ.",
-        "exampleTranslation": "我爸爸正在喝茶。"
-      },
-      {
-        "word": "سورايمەن",
-        "pronunciation": "soraymen",
-        "translation": "我问",
+        "word": "ئەت",
+        "pronunciation": "ɛt",
+        "translation": "做（饭）",
         "partOfSpeech": "动词",
-        "example": "مەن ئۇلاردىن نېمە قىلىۋاتقانلىقىنى سورايمەن.",
-        "exampleTranslation": "我问他们正在做什么。"
+        "example": "ئاكام ئۆز ئۆيىدە تاماق ئېتىۋاتىدۇ",
+        "exampleTranslation": "我哥哥在自己家里正在做饭。"
+      },
+      {
+        "word": "ھويلا",
+        "pronunciation": "hojlɑ",
+        "translation": "院子",
+        "partOfSpeech": "名词",
+        "example": "ئانام ھويلىدا گۈللەرگە سۇ قۇيۇۋاتىدۇ",
+        "exampleTranslation": "我妈妈在院子里正在给花浇水。"
+      },
+      {
+        "word": "قۇي",
+        "pronunciation": "quj",
+        "translation": "浇（水）",
+        "partOfSpeech": "动词",
+        "example": "ئانام ھويلىدا گۈللەرگە سۇ قۇيۇۋاتىدۇ",
+        "exampleTranslation": "我妈妈在院子里正在给花浇水。"
+      },
+      {
+        "word": "تېلېفون",
+        "pronunciation": "telefon",
+        "translation": "电话",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇلارغا تېلېفون قىلىپ، نېمە قىلىۋاتقانلىقىنى سورايمەن",
+        "exampleTranslation": "我给他们打电话，问他们在做什么。"
       },
       {
         "word": "مەشغۇل",
-        "pronunciation": "meshghul",
+        "pronunciation": "mæʃʁul",
         "translation": "忙碌",
         "partOfSpeech": "形容词",
-        "example": "ھەممىمىز ئۆز ئىشىمىز بىلەن مەشغۇل.",
-        "exampleTranslation": "我们都在忙自己的事。"
+        "example": "ھەممىمىز ئۆز ئىشىمىز بىلەن مەشغۇل، لېكىن بىز بىر ئائىلە، كەچتە بىر يەرگە جەم بولىمىز",
+        "exampleTranslation": "我们各自忙着自己的事，但我们是一家人，晚上聚在一起。"
       },
       {
-        "word": "جەم بولىمىز",
-        "pronunciation": "jem bolimiz",
-        "translation": "我们聚在一起",
-        "partOfSpeech": "动词短语",
-        "example": "كەچتە بىر يەرگە جەم بولىمىز.",
-        "exampleTranslation": "晚上我们会聚在一起。"
+        "word": "جەم",
+        "pronunciation": "dʒæm",
+        "translation": "聚集",
+        "partOfSpeech": "形容词",
+        "example": "ھەممىمىز ئۆز ئىشىمىز بىلەن مەشغۇل، لېكىن بىز بىر ئائىلە، كەچتە بىر يەرگە جەم بولىمىز",
+        "exampleTranslation": "我们各自忙着自己的事，但我们是一家人，晚上聚在一起。"
       },
       {
-        "word": "كۈتۈۋاتىمىز",
-        "pronunciation": "kütüwatimiz",
-        "translation": "我们正在等",
-        "partOfSpeech": "动词短语",
-        "example": "بىز سېنى كۈتۈۋاتىمىز.",
-        "exampleTranslation": "我们正在等你。"
+        "word": "مېھمان",
+        "pronunciation": "mehmɑn",
+        "translation": "客人",
+        "partOfSpeech": "名词",
+        "example": "مەن كەچتە سىلەرگە مېھمان بولۇپ باراي، بولامدۇ؟",
+        "exampleTranslation": "我晚上去你们家做客，可以吗？"
       },
       {
-        "word": "قايتىدۇ",
-        "pronunciation": "qaytidu",
-        "translation": "他/她返回",
+        "word": "كەپ",
+        "pronunciation": "kæp",
+        "translation": "来（第二人称祈使式）",
         "partOfSpeech": "动词",
-        "example": "ئۇ سائەت بەشتە ئۆيگە قايتىدۇ.",
-        "exampleTranslation": "他/她五点回家。"
+        "example": "ئەلۋەتتە، خۇش كەپسەن! بىز سېنى كۈتۈۋاتىمىز.",
+        "exampleTranslation": "当然，欢迎！我们等着你。"
       },
       {
-        "word": "مېھمان بولۇپ باراي",
-        "pronunciation": "mëhman bolup baray",
-        "translation": "我去做客",
-        "partOfSpeech": "动词短语",
-        "example": "مەن سىلەرگە مېھمان بولۇپ باراي.",
-        "exampleTranslation": "我去你们家做客。"
+        "word": "كۈت",
+        "pronunciation": "kyt",
+        "translation": "等待",
+        "partOfSpeech": "动词",
+        "example": "ئەلۋەتتە، خۇش كەپسەن! بىز سېنى كۈتۈۋاتىمىز.",
+        "exampleTranslation": "当然，欢迎！我们等着你。"
       }
     ]
   },

@@ -59,100 +59,140 @@
   "vocabulary": {
     "items": [
       {
-        "word": "قىزىل",
-        "pronunciation": "/qizil/",
-        "translation": "红色的",
+        "word": "رەڭ",
+        "pronunciation": "ræŋ",
+        "translation": "颜色",
         "partOfSpeech": "形容词",
-        "example": "بۇ قىزىل ئالما بەك تاتلىق.",
-        "exampleTranslation": "这个红苹果很甜。"
-      },
-      {
-        "word": "كۆك",
-        "pronunciation": "/køk/",
-        "translation": "蓝色的",
-        "partOfSpeech": "形容词",
-        "example": "كۆك ئاسمان ناھايىتى گۈزەل.",
-        "exampleTranslation": "蓝天非常美丽。"
-      },
-      {
-        "word": "يېشىل",
-        "pronunciation": "/jeʃil/",
-        "translation": "绿色的",
-        "partOfSpeech": "形容词",
-        "example": "يېشىل ئۈزۈملەر بەك تەملىك.",
-        "exampleTranslation": "绿葡萄很有味道。"
+        "example": "بولىدۇ، ئۇنداقتا گۆشلۈك پولۇ بۇيرۇيلى. ئۇنىڭ رەڭگى سېرىق، تەمى تۇزلۇق.",
+        "exampleTranslation": "好的，那我们点肉抓饭吧。它的颜色是黄的，味道是咸的。"
       },
       {
         "word": "سېرىق",
-        "pronunciation": "/seriq/",
+        "pronunciation": "seriq",
         "translation": "黄色的",
         "partOfSpeech": "形容词",
-        "example": "سېرىق ئامۇت سېتىۋالدىم.",
-        "exampleTranslation": "我买了黄梨。"
+        "example": "بولىدۇ، ئۇنداقتا گۆشلۈك پولۇ بۇيرۇيلى. ئۇنىڭ رەڭگى سېرىق، تەمى تۇزلۇق.",
+        "exampleTranslation": "好的，那我们点肉抓饭吧。它的颜色是黄的，味道是咸的。"
       },
       {
-        "word": "قارا",
-        "pronunciation": "/qara/",
-        "translation": "黑色的",
-        "partOfSpeech": "形容词",
-        "example": "قارا چاي ئىچەمسىز؟",
-        "exampleTranslation": "您喝黑茶吗？"
+        "word": "ئامۇت",
+        "pronunciation": "ɑmut",
+        "translation": "梨",
+        "partOfSpeech": "名词",
+        "example": "قىزىل ئالما، سېرىق ئامۇت، يېشىل ئۈزۈملەرنى كۆردۈم",
+        "exampleTranslation": "我看到了红苹果、黄梨、绿葡萄。"
       },
       {
-        "word": "ئاق",
-        "pronunciation": "/aq/",
-        "translation": "白色的",
+        "word": "يېشىل",
+        "pronunciation": "jeʃil",
+        "translation": "绿色的",
         "partOfSpeech": "形容词",
-        "example": "ئاق كۆڭلەك كىيىمەن.",
-        "exampleTranslation": "我穿白衬衫。"
-      },
-      {
-        "word": "تاتلىق",
-        "pronunciation": "/tatliq/",
-        "translation": "甜的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ تاتلىق چاي بەك ياخشى.",
-        "exampleTranslation": "这个甜茶很好。"
-      },
-      {
-        "word": "ئاچچىق",
-        "pronunciation": "/aʧʧiq/",
-        "translation": "辣的",
-        "partOfSpeech": "形容词",
-        "example": "ئاچچىق لەغمەن يېدىم.",
-        "exampleTranslation": "我吃了辣拌面。"
-      },
-      {
-        "word": "تۇزلۇق",
-        "pronunciation": "/tuzluq/",
-        "translation": "咸的",
-        "partOfSpeech": "形容词",
-        "example": "تۇزلۇق پولۇ بۇيرۇدۇم.",
-        "exampleTranslation": "我点了咸抓饭。"
-      },
-      {
-        "word": "چۈچۈمەل",
-        "pronunciation": "/ʧyʧymɛl/",
-        "translation": "酸的",
-        "partOfSpeech": "形容词",
-        "example": "چۈچۈمەل ئۈزۈم يەمسىز؟",
-        "exampleTranslation": "您吃酸葡萄吗？"
+        "example": "قىزىل ئالما، سېرىق ئامۇت، يېشىل ئۈزۈملەرنى كۆردۈم",
+        "exampleTranslation": "我看到了红苹果、黄梨、绿葡萄。"
       },
       {
         "word": "ئاچچىق-چۈچۈمەل",
-        "pronunciation": "/aʧʧiq-ʧyʧymɛl/",
+        "pronunciation": "ɑtʃtʃiq-tʃytʃymæl",
         "translation": "酸辣的",
         "partOfSpeech": "形容词",
-        "example": "ئاچچىق-چۈچۈمەل تاماقلارنى ياخشى كۆرىمەن.",
-        "exampleTranslation": "我喜欢酸辣的食物。"
+        "example": "تاماق يېيەيلىمۇ؟ مەن بۈگۈن ئاچچىق-چۈچۈمەل تاماقلارنى يېگىم بار.",
+        "exampleTranslation": "我们去吃饭吧？我今天想吃酸辣的食物。"
       },
       {
-        "word": "رەڭ",
-        "pronunciation": "/rɛŋ/",
-        "translation": "颜色",
+        "word": "لەغمەن",
+        "pronunciation": "læʁmæn",
+        "translation": "拉面",
         "partOfSpeech": "名词",
-        "example": "بۇ قىزىل رەڭ بەك چىرايلىق.",
-        "exampleTranslation": "这个红色很漂亮。"
+        "example": "يېنىمدىكى دوستۇم ئاچچىق-چۈچۈمەل لەغمەن يېدى",
+        "exampleTranslation": "我旁边的朋友吃了酸辣拉面。"
+      },
+      {
+        "word": "تۇزلۇق",
+        "pronunciation": "tuzluq",
+        "translation": "咸的",
+        "partOfSpeech": "形容词",
+        "example": "مەن ئاچچىق تاماقلارنى ياخشى كۆرمەيمەن. تۇزلۇقراق تاماق يېيەيلى.",
+        "exampleTranslation": "我不喜欢辣的食物。我们吃咸一点的食物吧。"
+      },
+      {
+        "word": "گۆشلۈك",
+        "pronunciation": "ɡøʃlyk",
+        "translation": "带肉的",
+        "partOfSpeech": "形容词",
+        "example": "بولىدۇ، ئۇنداقتا گۆشلۈك پولۇ بۇيرۇيلى. ئۇنىڭ رەڭگى سېرىق، تەمى تۇزلۇق.",
+        "exampleTranslation": "好的，那我们点肉抓饭吧。它的颜色是黄的，味道是咸的。"
+      },
+      {
+        "word": "بۇيرۇ",
+        "pronunciation": "bujru",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "بولىدۇ، ئۇنداقتا گۆشلۈك پولۇ بۇيرۇيلى. ئۇنىڭ رەڭگى سېرىق، تەمى تۇزلۇق.",
+        "exampleTranslation": "好的，那我们点肉抓饭吧。它的颜色是黄的，味道是咸的。"
+      },
+      {
+        "word": "ۋاي",
+        "pronunciation": "wɑj",
+        "translation": "哇",
+        "partOfSpeech": "感叹词",
+        "example": "ۋاي، بۇ قىزىل كۆڭلەك بەك چىرايلىق!",
+        "exampleTranslation": "哇，这件红衬衫真漂亮！"
+      },
+      {
+        "word": "كۆك",
+        "pronunciation": "køk",
+        "translation": "蓝色的",
+        "partOfSpeech": "形容词",
+        "example": "راست، لېكىن مەن كۆك كۆڭلەكنى ياخشى كۆرىمەن.",
+        "exampleTranslation": "是的，但是我更喜欢蓝衬衫。"
+      },
+      {
+        "word": "چاپان",
+        "pronunciation": "tʃɑpɑn",
+        "translation": "袷袢（维吾尔族传统外衣）",
+        "partOfSpeech": "名词",
+        "example": "سىز قارا چاپان كىيىپسىز، بۇ سىزگە بەك يارىشىدۇ.",
+        "exampleTranslation": "您穿了一件黑外套，这很适合您。"
+      },
+      {
+        "word": "كىيمەك",
+        "pronunciation": "/kijmæk/",
+        "translation": "穿",
+        "partOfSpeech": "动词",
+        "example": "سىز قارا چاپان كىيىپسىز، بۇ سىزگە بەك يارىشىدۇ.",
+        "exampleTranslation": "您穿了一件黑外套，这很适合您。"
+      },
+      {
+        "word": "يارىماق",
+        "pronunciation": "/jɑrɯmɑq/",
+        "translation": "适合",
+        "partOfSpeech": "动词",
+        "example": "سىز قارا چاپان كىيىپسىز، بۇ سىزگە بەك يارىشىدۇ.",
+        "exampleTranslation": "您穿了一件黑外套，这很适合您。"
+      },
+      {
+        "word": "گۈزەل",
+        "pronunciation": "/ɡyzæl/",
+        "translation": "美丽",
+        "partOfSpeech": "形容词",
+        "example": "رەھمەت. سىزنىڭ ئاق كۆڭلىكىڭىز ناھايىتى گۈزەل.",
+        "exampleTranslation": "谢谢。您的白衬衫非常漂亮。"
+      },
+      {
+        "word": "ئاچچىق",
+        "pronunciation": "/ɑtʃtʃɯq/",
+        "translation": "辣",
+        "partOfSpeech": "形容词",
+        "example": "مەن ئاچچىق تاماقلارنى ياخشى كۆرمەيمەن. تۇزلۇقراق تاماق يېيەيلى.",
+        "exampleTranslation": "我不喜欢辣的食物。我们吃咸一点的食物吧。"
+      },
+      {
+        "word": "تۇز",
+        "pronunciation": "/tuz/",
+        "translation": "盐",
+        "partOfSpeech": "名词",
+        "example": "بولىدۇ، ئۇنداقتا گۆشلۈك پولۇ بۇيرۇيلى. ئۇنىڭ رەڭگى سېرىق، تەمى تۇزلۇق.",
+        "exampleTranslation": "好的，那我们点肉抓饭吧。它的颜色是黄的，味道是咸的。"
       }
     ]
   },

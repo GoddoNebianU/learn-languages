@@ -59,84 +59,60 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ياخشى",
-        "pronunciation": "/jɑχʃi/",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ياخشى كىتاب.",
-        "exampleTranslation": "这是好书。"
-      },
-      {
-        "word": "چوڭ",
-        "pronunciation": "/tʃoŋ/",
-        "translation": "大",
-        "partOfSpeech": "形容词",
-        "example": "چوڭ ئۆي",
-        "exampleTranslation": "大房子"
-      },
-      {
-        "word": "كىچىك",
-        "pronunciation": "/kitʃik/",
-        "translation": "小",
-        "partOfSpeech": "形容词",
-        "example": "كىچىك ئالما",
-        "exampleTranslation": "小苹果"
-      },
-      {
-        "word": "چىرايلىق",
-        "pronunciation": "/tʃirɑjliq/",
-        "translation": "漂亮",
-        "partOfSpeech": "形容词",
-        "example": "چىرايلىق گۈل",
-        "exampleTranslation": "漂亮的花"
-      },
-      {
-        "word": "ئۇزۇن",
-        "pronunciation": "/uzun/",
-        "translation": "长",
-        "partOfSpeech": "形容词",
-        "example": "ئۇزۇن يول",
-        "exampleTranslation": "长路"
-      },
-      {
-        "word": "قىسقا",
-        "pronunciation": "/qisqɑ/",
-        "translation": "短",
-        "partOfSpeech": "形容词",
-        "example": "قىسقا قەلەم",
-        "exampleTranslation": "短铅笔"
-      },
-      {
         "word": "ئېگىز",
         "pronunciation": "/eɡiz/",
         "translation": "高",
         "partOfSpeech": "形容词",
-        "example": "ئېگىز بىنا",
-        "exampleTranslation": "高楼"
+        "example": "تاختا ئېگىزمۇ؟",
+        "exampleTranslation": "黑板高吗？"
       },
       {
-        "word": "پاكار",
-        "pronunciation": "/pɑkɑr/",
-        "translation": "矮",
-        "partOfSpeech": "形容词",
-        "example": "پاكار ئادەم",
-        "exampleTranslation": "矮人"
+        "word": "تاختا",
+        "pronunciation": "/taχta/",
+        "translation": "黑板",
+        "partOfSpeech": "名词",
+        "example": "تاختا ئېگىزمۇ؟",
+        "exampleTranslation": "黑板高吗？"
       },
       {
-        "word": "يېڭى",
-        "pronunciation": "/jeŋi/",
-        "translation": "新",
+        "word": "ئورۇندۇق",
+        "pronunciation": "/orunduq/",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "بەك ئېگىز. ئەمما ئورۇندۇقلار پەس.",
+        "exampleTranslation": "很高。但是椅子矮。"
+      },
+      {
+        "word": "قىسقا",
+        "pronunciation": "/qisqa/",
+        "translation": "短",
         "partOfSpeech": "形容词",
-        "example": "يېڭى مەكتەپ",
-        "exampleTranslation": "新学校"
+        "example": "بار. ئۇزۇن ساپسەر گۈل ۋە قىسقا قىزىل گۈل.",
+        "exampleTranslation": "有。长的黄花和短的红花。"
       },
       {
         "word": "كونا",
-        "pronunciation": "/konɑ/",
+        "pronunciation": "/kona/",
         "translation": "旧",
         "partOfSpeech": "形容词",
-        "example": "كونا كىتاب",
-        "exampleTranslation": "旧书"
+        "example": "ياق، بۇ كونا كىتاب. ئۇ يېڭى كىتاب.",
+        "exampleTranslation": "不，这是旧书。那是新书。"
+      },
+      {
+        "word": "پەس",
+        "pronunciation": "/pæs/",
+        "translation": "矮",
+        "partOfSpeech": "形容词",
+        "example": "بەك ئېگىز. ئەمما ئورۇندۇقلار پەس.",
+        "exampleTranslation": "很高。但是椅子矮。"
+      },
+      {
+        "word": "ساپسەر",
+        "pronunciation": "/sapsær/",
+        "translation": "黄",
+        "partOfSpeech": "形容词",
+        "example": "بار. ئۇزۇن ساپسەر گۈل ۋە قىسقا قىزىل گۈل.",
+        "exampleTranslation": "有。长的黄花和短的红花。"
       }
     ]
   },

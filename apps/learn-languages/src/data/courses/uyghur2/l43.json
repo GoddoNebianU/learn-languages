@@ -59,84 +59,12 @@
   "vocabulary": {
     "items": [
       {
-        "word": "قانچە ياشتا",
-        "pronunciation": "/qantʃæ jɑʃtɑ/",
-        "translation": "多大岁数",
-        "partOfSpeech": "疑问短语",
-        "example": "سىز قانچە ياشتا؟",
-        "exampleTranslation": "您多大岁数？"
-      },
-      {
-        "word": "يىگىرمە بەش ياشتا",
-        "pronunciation": "/jiɡirmæ bæʃ jɑʃtɑ/",
-        "translation": "25岁",
-        "partOfSpeech": "短语",
-        "example": "مەن يىگىرمە بەش ياشتا.",
-        "exampleTranslation": "我25岁。"
-      },
-      {
-        "word": "نېمە ئىشلەيسىز",
-        "pronunciation": "/nemæ iʃlæjsiz/",
-        "translation": "您做什么工作？",
-        "partOfSpeech": "疑问短语",
-        "example": "سىز نېمە ئىشلەيسىز؟",
-        "exampleTranslation": "您做什么工作？"
-      },
-      {
-        "word": "ئوقۇتقۇچى",
-        "pronunciation": "/oqutqutʃi/",
-        "translation": "老师",
-        "partOfSpeech": "名词",
-        "example": "مەن ئوقۇتقۇچى.",
-        "exampleTranslation": "我是老师。"
-      },
-      {
-        "word": "دوختۇر",
-        "pronunciation": "/doχtur/",
-        "translation": "医生",
-        "partOfSpeech": "名词",
-        "example": "ئۇ دوختۇر.",
-        "exampleTranslation": "他/她是医生。"
-      },
-      {
-        "word": "ئىشچى",
-        "pronunciation": "/iʃtʃi/",
-        "translation": "工人",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ ئاكام ئىشچى.",
-        "exampleTranslation": "我哥哥是工人。"
-      },
-      {
-        "word": "ساتقۇچى",
-        "pronunciation": "/sɑtqutʃi/",
-        "translation": "售货员",
-        "partOfSpeech": "名词",
-        "example": "بۇ ساتقۇچى ياخشى.",
-        "exampleTranslation": "这个售货员很好。"
-      },
-      {
-        "word": "دېھقان",
-        "pronunciation": "/dehqɑn/",
-        "translation": "农民",
-        "partOfSpeech": "名词",
-        "example": "مېنىڭ دادام دېھقان.",
-        "exampleTranslation": "我爸爸是农民。"
-      },
-      {
-        "word": "ئوقۇغۇچى",
-        "pronunciation": "/oquʁutʃi/",
-        "translation": "学生",
-        "partOfSpeech": "名词",
-        "example": "بۇ ئوقۇغۇچى تىرىشچان.",
-        "exampleTranslation": "这个学生很努力。"
-      },
-      {
-        "word": "كەسپ",
-        "pronunciation": "/kæsp/",
+        "word": "كەسىپ",
+        "pronunciation": "/kɛˈsɪp/",
         "translation": "职业",
         "partOfSpeech": "名词",
-        "example": "سىزنىڭ كەسپىڭىز نېمە؟",
-        "exampleTranslation": "您的职业是什么？"
+        "example": "چايخانىدا ئۇلار ئۆزلىرىنىڭ كەسپى ھەققىدە پاراڭلاشتى",
+        "exampleTranslation": "在茶馆里，他们谈论了自己的职业。"
       }
     ]
   },

@@ -71,100 +71,52 @@
   "vocabulary": {
     "items": [
       {
-        "word": "بازار",
-        "pronunciation": "bazar",
-        "translation": "巴扎，市场",
-        "partOfSpeech": "名词",
-        "example": "بۈگۈن بازارغا بارىمەن.",
-        "exampleTranslation": "今天我去巴扎。"
+        "word": "نۇرغۇن",
+        "pronunciation": "nurʁun",
+        "translation": "很多",
+        "partOfSpeech": "形容词",
+        "example": "بازاردا نۇرغۇن ئادەملەر بار",
+        "exampleTranslation": "市场上有很多人。"
       },
       {
-        "word": "ئۆي",
-        "pronunciation": "öy",
-        "translation": "家",
+        "word": "پولۇ",
+        "pronunciation": "polu",
+        "translation": "抓饭",
         "partOfSpeech": "名词",
-        "example": "مەن ئۆيگە قايتىمەن.",
-        "exampleTranslation": "我回家。"
+        "example": "مەن ئاشخانىغا كىرىپ پولۇ يەيمەن",
+        "exampleTranslation": "我进食堂吃抓饭。"
       },
       {
-        "word": "مەكتەپ",
-        "pronunciation": "mektep",
-        "translation": "学校",
+        "word": "گۆش",
+        "pronunciation": "ɡøʃ",
+        "translation": "肉",
         "partOfSpeech": "名词",
-        "example": "ئەتە مەكتەپكە بارىمەن.",
-        "exampleTranslation": "明天我去学校。"
+        "example": "مەن بازاردا گۆش ۋە كۆكتات سېتىۋالىمەن. سىزچۇ؟",
+        "exampleTranslation": "我在巴扎买肉和蔬菜。您呢？"
       },
       {
         "word": "دوختۇرخانا",
-        "pronunciation": "doxturxana",
+        "pronunciation": "doχturχana",
         "translation": "医院",
         "partOfSpeech": "名词",
-        "example": "ئۇ دوختۇرخانىغا كەتتى.",
-        "exampleTranslation": "他去医院了。"
-      },
-      {
-        "word": "چايخانا",
-        "pronunciation": "chayxana",
-        "translation": "茶馆",
-        "partOfSpeech": "名词",
-        "example": "چايخانىغا بېرىپ چاي ئىچەيلى.",
-        "exampleTranslation": "我们去茶馆喝茶吧。"
-      },
-      {
-        "word": "ئاشخانا",
-        "pronunciation": "ashxana",
-        "translation": "餐厅，食堂",
-        "partOfSpeech": "名词",
-        "example": "ئاشخانىغا كىرىپ تاماق يەيلى.",
-        "exampleTranslation": "我们进餐厅吃饭吧。"
+        "example": "مەن دوختۇرخانىغا بارىمەن. ئانامنى كۆرىمەن.",
+        "exampleTranslation": "我去医院。看望我的母亲。"
       },
       {
         "word": "بارماق",
-        "pronunciation": "barmaq",
+        "pronunciation": "bɑrmɑq",
         "translation": "去",
         "partOfSpeech": "动词",
-        "example": "سىز قەيەرگە بارىسىز؟",
-        "exampleTranslation": "您去哪里？"
+        "example": "رەھمەت، ياخشىراق. كەچتە چايخانىغا بارامسىز؟",
+        "exampleTranslation": "谢谢，好一些了。傍晚您去茶馆吗？"
       },
       {
-        "word": "قەيەر",
-        "pronunciation": "qeyer",
-        "translation": "哪里",
-        "partOfSpeech": "疑问代词",
-        "example": "بۈگۈن قەيەرگە بارىسىز؟",
-        "exampleTranslation": "今天您去哪里？"
-      },
-      {
-        "word": "كۆرۈشمەك",
-        "pronunciation": "körüshmek",
-        "translation": "见面",
-        "partOfSpeech": "动词",
-        "example": "بىز چايخانىدا كۆرۈشىمىز.",
-        "exampleTranslation": "我们在茶馆见面。"
-      },
-      {
-        "word": "پاراڭلىشماق",
-        "pronunciation": "paranglishmaq",
-        "translation": "聊天",
-        "partOfSpeech": "动词",
-        "example": "دوستلىرىم بىلەن پاراڭلىشىمەن.",
-        "exampleTranslation": "我和朋友们聊天。"
-      },
-      {
-        "word": "سېتىۋالماق",
-        "pronunciation": "sëtiwalmaq",
-        "translation": "购买",
-        "partOfSpeech": "动词",
-        "example": "بازاردا نېمە سېتىۋالىسىز؟",
-        "exampleTranslation": "您在巴扎买什么？"
-      },
-      {
-        "word": "قايتماق",
-        "pronunciation": "qaytmaq",
-        "translation": "返回",
-        "partOfSpeech": "动词",
-        "example": "مەن ئۆيگە قايتىمەن.",
-        "exampleTranslation": "我回家。"
+        "word": "مۇمكىن",
+        "pronunciation": "mumkin",
+        "translation": "可能",
+        "partOfSpeech": "形容词",
+        "example": "ھەئە، مەن چايخانىغا بارىمەن. سىزنى كۆرۈشۈم مۇمكىن.",
+        "exampleTranslation": "是的，我去茶馆。可能见到您。"
       }
     ]
   },

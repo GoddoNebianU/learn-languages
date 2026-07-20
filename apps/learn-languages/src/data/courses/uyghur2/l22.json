@@ -59,100 +59,84 @@
   "vocabulary": {
     "items": [
       {
-        "word": "ئوقۇغۇچىلار",
-        "pronunciation": "oqughuchilar",
-        "translation": "学生们",
-        "partOfSpeech": "名词（复数）",
-        "example": "سىنىپتا ئوقۇغۇچىلار بار.",
-        "exampleTranslation": "教室里有学生们。"
+        "word": "ئۈستەل",
+        "pronunciation": "/ystæl/",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "مەن دەپتەرلەرنى ئۈستەل ئۈستىگە قويدۇم. سىز قەيەردە ئولتۇرىسىز؟",
+        "exampleTranslation": "我把本子放在桌子上了。您坐哪里？"
       },
       {
-        "word": "كىتابلار",
-        "pronunciation": "kitablar",
-        "translation": "书们",
-        "partOfSpeech": "名词（复数）",
-        "example": "بۇ كىتابلار ناھايىتى يېڭى.",
-        "exampleTranslation": "这些书很新。"
+        "word": "ئۈست",
+        "pronunciation": "/yst/",
+        "translation": "上面",
+        "partOfSpeech": "后置词",
+        "example": "مەن دەپتەرلەرنى ئۈستەل ئۈستىگە قويدۇم. سىز قەيەردە ئولتۇرىسىز؟",
+        "exampleTranslation": "我把本子放在桌子上了。您坐哪里？"
       },
       {
-        "word": "دەپتەرلەر",
-        "pronunciation": "depterler",
-        "translation": "本子们",
-        "partOfSpeech": "名词（复数）",
-        "example": "دەپتەرلەر ئۈستەل ئۈستىدە.",
-        "exampleTranslation": "本子们在桌子上。"
+        "word": "تام",
+        "pronunciation": "/tɑm/",
+        "translation": "墙",
+        "partOfSpeech": "名词",
+        "example": "تامدا رەسىملەر بار",
+        "exampleTranslation": "墙上有画儿。"
       },
       {
-        "word": "رەسىملەر",
-        "pronunciation": "resimler",
-        "translation": "图片们",
-        "partOfSpeech": "名词（复数）",
-        "example": "تامدا رەسىملەر بار.",
-        "exampleTranslation": "墙上有图片们。"
+        "word": "رەسىم",
+        "pronunciation": "/ræsim/",
+        "translation": "画儿",
+        "partOfSpeech": "名词",
+        "example": "تامدا رەسىملەر بار",
+        "exampleTranslation": "墙上有画儿。"
       },
       {
-        "word": "دوستلار",
-        "pronunciation": "dostlar",
-        "translation": "朋友们",
-        "partOfSpeech": "名词（复数）",
-        "example": "مېنىڭ دوستلارىم مەكتەپتە.",
-        "exampleTranslation": "我的朋友们在学校。"
+        "word": "ئىشىك",
+        "pronunciation": "/iʃik/",
+        "translation": "门",
+        "partOfSpeech": "名词",
+        "example": "سىنىپتا ئىككى ئىشىك، ئۈچ دېرىزە بار",
+        "exampleTranslation": "教室里有两扇门、三扇窗户。"
       },
       {
-        "word": "ئىشىكلەر",
-        "pronunciation": "ishikler",
-        "translation": "门们",
-        "partOfSpeech": "名词（复数）",
-        "example": "ئىشىكلەر ئوچۇق.",
-        "exampleTranslation": "门开着。"
+        "word": "دېرىزە",
+        "pronunciation": "/derizæ/",
+        "translation": "窗户",
+        "partOfSpeech": "名词",
+        "example": "مەن دېرىزە يېنىدا ئولتۇرىمەن. يېنىمدا ئىككى دوستۇم بار.",
+        "exampleTranslation": "我坐在窗户旁边。我旁边有两个朋友。"
       },
       {
-        "word": "دېرىزىلەر",
-        "pronunciation": "dëriziler",
-        "translation": "窗户们",
-        "partOfSpeech": "名词（复数）",
-        "example": "دېرىزىلەر ئوچۇق.",
-        "exampleTranslation": "窗户们开着。"
+        "word": "جاۋاب",
+        "pronunciation": "/dʒɑwɑb/",
+        "translation": "回答",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۇلارغا جاۋاب بېرىمەن",
+        "exampleTranslation": "我给他们回答。"
       },
       {
-        "word": "سوئاللار",
-        "pronunciation": "soallar",
-        "translation": "问题们",
-        "partOfSpeech": "名词（复数）",
-        "example": "ئوقۇغۇچىلار سوئاللارنى سورايدۇ.",
-        "exampleTranslation": "学生们问问题们。"
+        "word": "يورۇق",
+        "pronunciation": "/jorʊq/",
+        "translation": "明亮",
+        "partOfSpeech": "形容词",
+        "example": "سىنىپ ئىچى ناھايىتى ئىسسىق ۋە يورۇق",
+        "exampleTranslation": "教室里很暖和、明亮。"
       },
       {
-        "word": "جاۋابلار",
-        "pronunciation": "jawablar",
-        "translation": "答案们",
-        "partOfSpeech": "名词（复数）",
-        "example": "مەن جاۋابلارنى بىلىمەن.",
-        "exampleTranslation": "我知道答案们。"
+        "word": "قوي",
+        "pronunciation": "/qoj/",
+        "translation": "放",
+        "partOfSpeech": "动词",
+        "example": "مەن دەپتەرلەرنى ئۈستەل ئۈستىگە قويدۇم. سىز قەيەردە ئولتۇرىسىز؟",
+        "exampleTranslation": "我把本子放在桌子上了。您坐哪里？"
       },
       {
-        "word": "ئوقۇتقۇچىلار",
-        "pronunciation": "oqutquchilar",
-        "translation": "老师们",
-        "partOfSpeech": "名词（复数）",
-        "example": "ئوقۇتقۇچىلار مەكتەپتە ئىشلەيدۇ.",
-        "exampleTranslation": "老师们在学校工作。"
-      },
-      {
-        "word": "بالىلار",
-        "pronunciation": "balilar",
-        "translation": "孩子们",
-        "partOfSpeech": "名词（复数）",
-        "example": "بالىلار باغچىدا ئوينايدۇ.",
-        "exampleTranslation": "孩子们在公园里玩。"
-      },
-      {
-        "word": "ئاتلار",
-        "pronunciation": "atlar",
-        "translation": "马们",
-        "partOfSpeech": "名词（复数）",
-        "example": "ئاتلار ئوتلايدۇ.",
-        "exampleTranslation": "马们吃草。"
+        "word": "يان",
+        "pronunciation": "/jɑn/",
+        "translation": "旁边",
+        "partOfSpeech": "名词",
+        "example": "مەن دېرىزە يېنىدا ئولتۇرىمەن. يېنىمدا ئىككى دوستۇم بار.",
+        "exampleTranslation": "我坐在窗户旁边。我旁边有两个朋友。"
       }
     ]
   },

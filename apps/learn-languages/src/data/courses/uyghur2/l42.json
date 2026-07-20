@@ -60,91 +60,51 @@
     "items": [
       {
         "word": "سوۋغات",
-        "pronunciation": "söwghat",
+        "pronunciation": "/sowʁɑt/",
         "translation": "礼物",
         "partOfSpeech": "名词",
-        "example": "بۇ سوۋغات سىز ئۈچۈن.",
-        "exampleTranslation": "这个礼物是给您的。"
+        "example": "ئەخمەت، بۈگۈن سىز ئۈچۈن بىر سوۋغات ئالدىم.",
+        "exampleTranslation": "艾合买提，今天我为您买了一份礼物。"
       },
       {
-        "word": "تۇغۇلغان كۈن",
-        "pronunciation": "tughulghan kün",
-        "translation": "生日",
-        "partOfSpeech": "名词短语",
-        "example": "تۇغۇلغان كۈنىڭىزگە مۇبارەك!",
-        "exampleTranslation": "祝您生日快乐！"
-      },
-      {
-        "word": "تاللىماق",
-        "pronunciation": "tallimaq",
+        "word": "تاللى",
+        "pronunciation": "/tɑlli/",
         "translation": "挑选",
         "partOfSpeech": "动词",
-        "example": "مەن كىتاب تاللىدىم.",
-        "exampleTranslation": "我挑选了书。"
+        "example": "بىلىمەن. شۇڭا بۇ كىتابنى تاللىدىم. ئائىلىڭىز ئۈچۈنمۇ بىر قۇتى چاي ئالدىم.",
+        "exampleTranslation": "我知道。所以我挑选了这本书。也为您的家人买了一盒茶叶。"
       },
       {
-        "word": "كىتاب دۇكىنى",
-        "pronunciation": "kitab dukini",
-        "translation": "书店",
+        "word": "خىزمەت",
+        "pronunciation": "/χizmæt/",
+        "translation": "工作",
         "partOfSpeech": "名词",
-        "example": "كىتاب دۇكىنىدا نۇرغۇن كىتاب بار.",
-        "exampleTranslation": "书店里有很多书。"
+        "example": "كىتاب دۇكىنىدا خىزمەتچى ماڭا: «بۇ كىتاب سىز ئۈچۈنمۇ",
+        "exampleTranslation": "在书店里，工作人员对我说：“这本书也是为您……”"
       },
       {
-        "word": "خىزمەتچى",
-        "pronunciation": "xizmetchi",
-        "translation": "店员、服务员",
+        "word": "قۇت",
+        "pronunciation": "/qut/",
+        "translation": "盒",
         "partOfSpeech": "名词",
-        "example": "خىزمەتچى ماڭا ياردەم قىلدى.",
-        "exampleTranslation": "店员帮助了我。"
-      },
-      {
-        "word": "تىرىشچان",
-        "pronunciation": "tirishchan",
-        "translation": "勤奋的",
-        "partOfSpeech": "形容词",
-        "example": "ئۇ ئوقۇشتا تىرىشچان.",
-        "exampleTranslation": "他在学习上勤奋。"
-      },
-      {
-        "word": "قۇتى",
-        "pronunciation": "quti",
-        "translation": "盒、罐",
-        "partOfSpeech": "名词",
-        "example": "بىر قۇتى چاي ئالدىم.",
-        "exampleTranslation": "我买了一盒茶叶。"
-      },
-      {
-        "word": "چاي",
-        "pronunciation": "chay",
-        "translation": "茶",
-        "partOfSpeech": "名词",
-        "example": "بىز چاي ئىچىمىز.",
-        "exampleTranslation": "我们喝茶。"
+        "example": "بىلىمەن. شۇڭا بۇ كىتابنى تاللىدىم. ئائىلىڭىز ئۈچۈنمۇ بىر قۇتى چاي ئالدىم.",
+        "exampleTranslation": "我知道。所以我挑选了这本书。也为您的家人买了一盒茶叶。"
       },
       {
         "word": "دوستلۇق",
-        "pronunciation": "dostluq",
+        "pronunciation": "/dostluq/",
         "translation": "友谊",
         "partOfSpeech": "名词",
-        "example": "دوستلۇق ئۈچۈن بىر سوۋغات.",
-        "exampleTranslation": "为了友谊的一份礼物。"
+        "example": "دوستلۇق ئۈچۈن بۇ كىچىك سوۋغاتلار. ھەممىمىز ئۈچۈن چاي ئىچەيلى.",
+        "exampleTranslation": "为了友谊，这些小礼物。我们一起喝茶吧。"
       },
       {
-        "word": "كىچىك",
-        "pronunciation": "kichik",
-        "translation": "小的",
-        "partOfSpeech": "形容词",
-        "example": "بۇ كىچىك كىتاب.",
-        "exampleTranslation": "这是一本小书。"
-      },
-      {
-        "word": "ھەممىمىز",
-        "pronunciation": "hemmimiz",
-        "translation": "我们大家",
-        "partOfSpeech": "代词",
-        "example": "ھەممىمىز ئۈچۈن چاي.",
-        "exampleTranslation": "给我们大家的茶。"
+        "word": "تىرىش",
+        "pronunciation": "/tiriʃ/",
+        "translation": "努力",
+        "partOfSpeech": "动词",
+        "example": "كۆپ رەھمەت! مەن ئوقۇش ئۈچۈن ناھايىتى تىرىشىمەن.",
+        "exampleTranslation": "多谢！我为了学习非常努力。"
       }
     ]
   },

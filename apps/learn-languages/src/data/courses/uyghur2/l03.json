@@ -65,100 +65,124 @@
   "vocabulary": {
     "items": [
       {
-        "word": "جاي",
-        "pronunciation": "/dʒɑj/",
-        "translation": "地方",
-        "partOfSpeech": "名词",
-        "example": "بۇ جاي ناھايىتى چىرايلىق.",
-        "exampleTranslation": "这个地方很漂亮。"
-      },
-      {
-        "word": "چاي",
-        "pronunciation": "/tʃɑj/",
-        "translation": "茶",
-        "partOfSpeech": "名词",
-        "example": "مەن چاي ئىچىمەن.",
-        "exampleTranslation": "我喝茶。"
-      },
-      {
-        "word": "دەريا",
-        "pronunciation": "/dærjɑ/",
-        "translation": "河",
-        "partOfSpeech": "名词",
-        "example": "دەريا ئۇزۇن.",
-        "exampleTranslation": "河很长。"
-      },
-      {
-        "word": "گۈل",
-        "pronunciation": "/ɡyl/",
-        "translation": "花",
-        "partOfSpeech": "名词",
-        "example": "گۈل چىرايلىق.",
-        "exampleTranslation": "花很漂亮。"
-      },
-      {
         "word": "كىتاب",
         "pronunciation": "/kitɑb/",
         "translation": "书",
         "partOfSpeech": "名词",
-        "example": "بۇ كىتاب ياخشى.",
-        "exampleTranslation": "这本书好。"
+        "example": "مەن بىر كىتاب ئوقۇيمەن",
+        "exampleTranslation": "我读一本书。"
       },
       {
-        "word": "لەغمەن",
-        "pronunciation": "/læʁmæn/",
-        "translation": "拌面",
-        "partOfSpeech": "名词",
-        "example": "لەغمەن تەملىك.",
-        "exampleTranslation": "拌面好吃。"
-      },
-      {
-        "word": "ياخشى",
-        "pronunciation": "/jɑxʃi/",
-        "translation": "好",
-        "partOfSpeech": "形容词",
-        "example": "بۇ ياخشى.",
-        "exampleTranslation": "这个好。"
+        "word": "ئوقۇ",
+        "pronunciation": "/oqu/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۈرۈمچىدىن. بۇ يەر مەكتەپ. سىز بۇ يەردە ئوقۇيسىز؟",
+        "exampleTranslation": "我从乌鲁木齐来。这里是学校。您在这里学习吗？"
       },
       {
         "word": "يول",
         "pronunciation": "/jol/",
         "translation": "路",
         "partOfSpeech": "名词",
-        "example": "يول ئۇزۇن.",
+        "example": "ئاندىن مەن يولدا ماڭىمەن",
+        "exampleTranslation": "然后我在路上走。"
+      },
+      {
+        "word": "ئۇزۇن",
+        "pronunciation": "/uzun/",
+        "translation": "长",
+        "partOfSpeech": "形容词",
+        "example": "يول ئۇزۇن",
         "exampleTranslation": "路很长。"
       },
       {
-        "word": "ئوقۇماق",
-        "pronunciation": "/oquˈmɑq/",
-        "translation": "读，学习",
-        "partOfSpeech": "动词",
-        "example": "مەن كىتاب ئوقۇيمەن.",
-        "exampleTranslation": "我读书。"
-      },
-      {
-        "word": "ئىچمەك",
-        "pronunciation": "/itʃˈmæk/",
-        "translation": "喝",
-        "partOfSpeech": "动词",
-        "example": "مەن چاي ئىچىمەن.",
-        "exampleTranslation": "我喝茶。"
-      },
-      {
-        "word": "ماڭماق",
-        "pronunciation": "/mɑŋˈmɑq/",
-        "translation": "走",
-        "partOfSpeech": "动词",
-        "example": "مەن يولدا ماڭىمەن.",
-        "exampleTranslation": "我在路上走。"
-      },
-      {
-        "word": "كۆرمەك",
-        "pronunciation": "/kørˈmæk/",
-        "translation": "看见",
-        "partOfSpeech": "动词",
-        "example": "مەن گۈل كۆرىمەن.",
+        "word": "گۈل",
+        "pronunciation": "/ɡyl/",
+        "translation": "花",
+        "partOfSpeech": "名词",
+        "example": "مەن گۈل كۆرىمەن",
         "exampleTranslation": "我看见花。"
+      },
+      {
+        "word": "بەك",
+        "pronunciation": "/bæk/",
+        "translation": "很",
+        "partOfSpeech": "副词",
+        "example": "مەن بەك خۇشال",
+        "exampleTranslation": "我很高兴。"
+      },
+      {
+        "word": "خۇشال",
+        "pronunciation": "/χuʃɑl/",
+        "translation": "高兴",
+        "partOfSpeech": "形容词",
+        "example": "ياخشىمۇسىز! مەن ئايشەم. سىز بىلەن تونۇشقانلىقىمدىن خۇشال.",
+        "exampleTranslation": "你好！我是阿依夏木。很高兴认识您。"
+      },
+      {
+        "word": "كىم",
+        "pronunciation": "/kim/",
+        "translation": "谁",
+        "partOfSpeech": "代词",
+        "example": "ياخشىمۇسىز! مەن ئەلى. سىز كىم؟",
+        "exampleTranslation": "你好！我是阿里。您是谁？"
+      },
+      {
+        "word": "بىلەن",
+        "pronunciation": "/bilæn/",
+        "translation": "和",
+        "partOfSpeech": "后置词",
+        "example": "ياخشىمۇسىز! مەن ئايشەم. سىز بىلەن تونۇشقانلىقىمدىن خۇشال.",
+        "exampleTranslation": "你好！我是阿依夏木。很高兴认识您。"
+      },
+      {
+        "word": "تونۇش",
+        "pronunciation": "/tonuʃ/",
+        "translation": "认识",
+        "partOfSpeech": "动词",
+        "example": "ياخشىمۇسىز! مەن ئايشەم. سىز بىلەن تونۇشقانلىقىمدىن خۇشال.",
+        "exampleTranslation": "你好！我是阿依夏木。很高兴认识您。"
+      },
+      {
+        "word": "قەشقەر",
+        "pronunciation": "/qæʃqær/",
+        "translation": "喀什",
+        "partOfSpeech": "名词",
+        "example": "مەن قەشقەردىن. سىزچۇ؟",
+        "exampleTranslation": "我从喀什来。您呢？"
+      },
+      {
+        "word": "ئۈرۈمچى",
+        "pronunciation": "/yrymtʃi/",
+        "translation": "乌鲁木齐",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۈرۈمچىدىن. بۇ يەر مەكتەپ. سىز بۇ يەردە ئوقۇيسىز؟",
+        "exampleTranslation": "我从乌鲁木齐来。这里是学校。您在这里学习吗？"
+      },
+      {
+        "word": "يەر",
+        "pronunciation": "/jær/",
+        "translation": "地方",
+        "partOfSpeech": "名词",
+        "example": "مەن ئۈرۈمچىدىن. بۇ يەر مەكتەپ. سىز بۇ يەردە ئوقۇيسىز؟",
+        "exampleTranslation": "我从乌鲁木齐来。这里是学校。您在这里学习吗？"
+      },
+      {
+        "word": "ھەئە",
+        "pronunciation": "/hæʔæ/",
+        "translation": "是的",
+        "partOfSpeech": "感叹词",
+        "example": "ھەئە، مەن بۇ يەردە ئوقۇيمەن. سىزچۇ؟",
+        "exampleTranslation": "是的，我在这里学习。您呢？"
+      },
+      {
+        "word": "ھە",
+        "pronunciation": "/hæ/",
+        "translation": "嗯",
+        "partOfSpeech": "感叹词",
+        "example": "ھە، بىز بىللە ئوقۇيمىز. خەير خوش!",
+        "exampleTranslation": "是的，我们一起学习。再见！"
       }
     ]
   },
