@@ -81,6 +81,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
       case "vocabulary": return !!content.vocabulary && content.vocabulary.items.length > 0;
       case "grammar": return !!content.grammar && content.grammar.body.trim().length > 0;
       case "exercises": return generatedQuestions.length > 0;
+      case "review": return true;
       default: return false;
     }
   });
@@ -150,83 +151,76 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
           </HStack>
         </HStack>
 
-        {sections.length > 0 ? (
-          <>
-            <LessonDotsNav
-              sections={sections}
-              active={activeTab}
-              visited={visited}
-              onChange={goToTab}
-            />
+        <LessonDotsNav
+          sections={sections}
+          active={activeTab}
+          visited={visited}
+          onChange={goToTab}
+        />
 
-            <SectionShell id={activeTab}>
-              <VStack gap={6} align="stretch">
-                {activeTab === "dialogue" && content.dialogue && (
-                  <DialogueSection
-                    lines={content.dialogue.lines}
-                    illustration={content.illustration?.dialogue}
-                    dir={dir}
-                    onWordClick={handleDictClick}
-                    tts={tts}
-                  />
-                )}
-                {activeTab === "article" && content.article && (
-                  <ArticleSection
-                    body={content.article.body}
-                    translation={content.article.translation}
-                    gender={content.article.gender}
-                    illustration={content.illustration?.article}
-                    dir={dir}
-                    onWordClick={handleDictClick}
-                    tts={tts}
-                  />
-                )}
-                {activeTab === "vocabulary" && content.vocabulary && (
-                  <VocabularySection
-                    items={content.vocabulary.items}
-                    courseId={courseId}
-                    lessonId={lesson.id}
-                    dir={dir}
-                    tts={tts}
-                  />
-                )}
-                {activeTab === "grammar" && content.grammar && (
-                  <GrammarSection body={content.grammar.body} tts={tts} />
-                )}
-                {activeTab === "exercises" && generatedQuestions.length > 0 && (
-                  <ExerciseSection questions={generatedQuestions} />
-                )}
-              </VStack>
-            </SectionShell>
-
-            <LessonActionBar
-              isFirst={currentIndex <= 0}
-              isLast={currentIndex >= sections.length - 1}
-              completed={completed}
-              markingDone={markingDone}
-              onPrev={goPrev}
-              onNext={goNext}
-              onComplete={handleMarkComplete}
-            />
-          </>
-        ) : (
-          <div className="flex justify-center pt-4">
-            {completed ? (
-              <Badge variant="success" className="gap-1 px-4 py-2 text-sm">
-                <Check size={16} /> {t("completed")}
-              </Badge>
-            ) : (
-              <Button variant="primary" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
-                <Check size={16} />
-                {t("markComplete")}
-              </Button>
+        <SectionShell id={activeTab}>
+          <VStack gap={6} align="stretch">
+            {activeTab === "dialogue" && content.dialogue && (
+              <DialogueSection
+                lines={content.dialogue.lines}
+                illustration={content.illustration?.dialogue}
+                dir={dir}
+                onWordClick={handleDictClick}
+                tts={tts}
+              />
             )}
-          </div>
-        )}
+            {activeTab === "article" && content.article && (
+              <ArticleSection
+                body={content.article.body}
+                translation={content.article.translation}
+                gender={content.article.gender}
+                illustration={content.illustration?.article}
+                dir={dir}
+                onWordClick={handleDictClick}
+                tts={tts}
+              />
+            )}
+            {activeTab === "vocabulary" && content.vocabulary && (
+              <VocabularySection
+                items={content.vocabulary.items}
+                courseId={courseId}
+                lessonId={lesson.id}
+                dir={dir}
+                tts={tts}
+              />
+            )}
+            {activeTab === "grammar" && content.grammar && (
+              <GrammarSection body={content.grammar.body} tts={tts} />
+            )}
+            {activeTab === "exercises" && generatedQuestions.length > 0 && (
+              <ExerciseSection questions={generatedQuestions} />
+            )}
+            {activeTab === "review" && (
+              <VStack gap={6} align="stretch">
+                <div className="flex justify-center pt-2">
+                  {completed ? (
+                    <Badge variant="success" className="gap-1 px-4 py-2 text-sm">
+                      <Check size={16} /> {t("completed")}
+                    </Badge>
+                  ) : (
+                    <Button variant="primary" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
+                      <Check size={16} />
+                      {t("markComplete")}
+                    </Button>
+                  )}
+                </div>
+                <CommentSection courseId={courseId} chapterItemId={lesson.id} currentUserId={currentUserId} />
+              </VStack>
+            )}
+          </VStack>
+        </SectionShell>
 
-        <div className="mt-4 border-t border-gray-200 pt-6">
-          <CommentSection courseId={courseId} chapterItemId={lesson.id} currentUserId={currentUserId} />
-        </div>
+        <LessonActionBar
+          isFirst={currentIndex <= 0}
+          isLast={currentIndex >= sections.length - 1}
+          onPrev={goPrev}
+          onNext={goNext}
+        />
       </VStack>
 
       {dictionaryModal}

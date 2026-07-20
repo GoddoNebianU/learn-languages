@@ -1,8 +1,14 @@
 import type { TtsVoice } from "@/shared/constants/preferences";
 
-export type TabId = "dialogue" | "article" | "vocabulary" | "grammar" | "exercises";
+export type TabId = "dialogue" | "article" | "vocabulary" | "grammar" | "exercises" | "review";
 
-export type LessonLabelKey = "dialogue" | "article" | "vocabulary" | "grammar" | "exercises";
+export type LessonLabelKey =
+  | "dialogue"
+  | "article"
+  | "vocabulary"
+  | "grammar"
+  | "exercises"
+  | "review";
 
 export interface SectionMeta {
   id: TabId;
@@ -27,4 +33,5 @@ export const SECTION_ORDER: SectionMeta[] = [
   { id: "vocabulary", labelKey: "vocabulary" },
   { id: "grammar", labelKey: "grammar" },
   { id: "exercises", labelKey: "exercises" },
+  { id: "review", labelKey: "review" },
 ];
