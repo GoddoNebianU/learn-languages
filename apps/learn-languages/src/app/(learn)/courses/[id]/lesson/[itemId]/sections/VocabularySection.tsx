@@ -5,6 +5,7 @@ import { GraduationCap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { VStack } from "@/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
+import { formatIpaDisplay } from "@/utils/string";
 import type { VocabularyItem } from "@/modules/course/course-content-schemas";
 import type { TextDir, TtsControls } from "../types";
 
@@ -46,7 +47,7 @@ export function VocabularySection({ items, courseId, lessonId, dir, tts }: Vocab
             {items.map((item, i) => (
               <tr key={i} className="border-b border-gray-100">
                 <td className="px-3 py-2 font-medium text-gray-900" dir={dir}>{item.word}</td>
-                <td className="px-3 py-2 text-gray-500">{item.pronunciation || "—"}</td>
+                <td className="px-3 py-2 text-gray-500">{formatIpaDisplay(item.pronunciation) || "—"}</td>
                 <td className="px-3 py-2 text-gray-700">{item.translation}</td>
                 <td className="px-3 py-2 text-gray-500" dir={dir}>
                   {item.example || "—"}
