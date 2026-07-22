@@ -10,7 +10,7 @@ import { Heading } from "@/design-system/heading";
 import { Text } from "@/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
+import { useLessonWordExplorer } from "./useLessonWordExplorer";
 import { LessonDotsNav } from "./LessonDotsNav";
 import { LessonActionBar } from "./LessonActionBar";
 import { SectionShell } from "./SectionShell";
@@ -55,7 +55,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
   const isRTL = RTL_LANGUAGES.includes((courseLanguage || "").toLowerCase());
   const dir = isRTL ? "rtl" : "ltr";
   const ql = (courseLanguage || "").toLowerCase();
-  const { onWordClick: handleDictClick, dictionaryModal } = useDictionaryLookup(ql);
+  const { onWordClick: handleDictClick, explorerModal } = useLessonWordExplorer(ql);
 
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
@@ -223,7 +223,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
         />
       </VStack>
 
-      {dictionaryModal}
+      {explorerModal}
     </div>
   );
 }

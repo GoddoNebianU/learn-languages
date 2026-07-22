@@ -17,7 +17,7 @@ export interface SectionMeta {
 
 export type TextDir = "rtl" | "ltr";
 
-export type WordClickHandler = (word: string) => void;
+export type WordClickHandler = (word: string, context?: string) => void;
 
 export interface TtsControls {
   speak: (text: string, voice?: TtsVoice, forceRefresh?: boolean) => Promise<void>;

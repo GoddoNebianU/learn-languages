@@ -80,7 +80,7 @@
 
 ## AI 网关：`callAI()`
 
-所有 6 个 AI 操作（translate / dictionary / ipa / language / tts / reading）通过 `callAI()` 统一入口：
+所有 AI 操作（translate / dictionary / ipa / language / tts / explain）通过 `callAI()` 统一入口：
 
 ```typescript
 const result = await callAI("translate", { sourceText, sourceLanguage, targetLanguage }, forceRefresh, () => serviceTranslateText(validated));
@@ -88,7 +88,7 @@ const result = await callAI("translate", { sourceText, sourceLanguage, targetLan
 
 `callAI` 自动处理：认证 → 缓存命中返回 → 限流 → 执行 → 写缓存 → 日志。加新 AI 功能只需调一次。
 
-缓存是强制的：translate/dictionary/ipa/language/tts/reading 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
+缓存是强制的：translate/dictionary/ipa/language/tts/explain 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存。
 
 缓存校验：每个 operation 的输出 schema 集中登记在 `OPERATION_SCHEMAS`（`src/modules/ai-cache/ai-cache-schemas.ts`）。`getCached` 读取时自动按注册表校验，脏数据/旧 schema 数据不会流到前端。新增 operation 必须在此登记，`satisfies Record<AiOperation, ZodType>` 在编译期强制完整性——漏登记是编译错误而非静默缓存失效。`callAI` 的第一个参数类型为 `AiOperation` 联合，未注册的 operation 无法通过编译。
 
@@ -116,6 +116,7 @@ const userId = auth;
 ## 关键业务规则
 
 - SpeakButtons（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
+- 文本讲解（text explainer）：课程页对话/文章中点词时弹出双面板浮窗（`LessonExplorerOverlay`），左侧 `DictionaryPanel` 查词、右侧 `TextExplainerPanel` 讲解该词所在句子（对话行）或段落（文章段）。讲解走 `callAI("explain", ...)` 网关（`src/modules/explain/`，输出含翻译/句型句式/逐词变形/补充讲解）。讲解的文本单元 = 对话行 `line.text`（对话）或 markdown `<p>` 段落（文章），由 `ClickableWords` 的 `context` 参数自动携带。目前仅课程页启用（`useLessonWordExplorer`），其他页面（图书馆/背诵）仍用 `useDictionaryLookup` 单词典浮窗；后续扩展到其他页面时复用 `TextExplainerPanel`。`DictionaryPanel` 从 `DictionaryModal` 抽取，两者共享同一面板组件
 - 能力系统：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用
 - Course-Chapter-ChapterItem 三级结构：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。DB 中不再有 Course/Chapter/ChapterItem 表，用户数据（报名/进度/评论/评分）通过字符串 slug 引用课程。课程词汇运行时由 `getChapterItem`/`getChapterVocabulary` 直读 JSON，不持久化到 DB
 - 课程插图：每课 JSON 可有 `illustration: { path, alt }` 字段（可选）。插图 PNG 存放在 `public/courses/{slug}/illustrations/{lesson-id}.png`（512×512），由 `scripts/course-gen/generate-illustrations.ts` 生成。风格一致性由 `illustration-prompt.ts` 中的 `ILLUSTRATION_STYLE` 常量统一控制。生成流程：DeepSeek 合成英文场景描述 → OpenRouter FLUX 生图。已有插图的课程自动跳过（幂等），`--force` 可强制重生成

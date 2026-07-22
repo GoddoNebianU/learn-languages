@@ -740,5 +740,15 @@
   "favorites": {
     "folderInfo": "{userName} • {totalPairs} 个文本对",
     "unknownUser": "未知用户"
+  },
+  "explainer": {
+    "title": "句子讲解",
+    "loading": "生成讲解中…",
+    "failed": "讲解生成失败",
+    "regenerate": "重新生成",
+    "translation": "整句翻译",
+    "patterns": "句型句式",
+    "words": "逐词分析",
+    "notes": "补充讲解"
   }
 }

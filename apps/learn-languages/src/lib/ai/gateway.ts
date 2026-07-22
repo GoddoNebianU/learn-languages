@@ -17,6 +17,7 @@ const ACTIVITY_MAP: Record<string, string> = {
   tts: ACTIVITY_ACTIONS.TTS.SYNTHESIZE,
   ipa: ACTIVITY_ACTIONS.TRANSLATOR.GEN_IPA,
   language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
+  explain: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
 };
 
 export class AIGatewayError extends ExpectedError {

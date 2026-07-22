@@ -37,6 +37,9 @@ export const ACTIVITY_ACTIONS = {
   DICTIONARY: {
     LOOKUP: "dictionary.lookup",
   },
+  EXPLAIN: {
+    TEXT: "explain.text",
+  },
   TRANSLATOR: {
     TRANSLATE: "translator.translate",
     GEN_IPA: "translator.gen_ipa",
