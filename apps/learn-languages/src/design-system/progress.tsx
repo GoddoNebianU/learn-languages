@@ -71,7 +71,7 @@ export function Progress({
   variant = "default",
   showLabel = true,
   label,
-  indeterminate = true,
+  indeterminate = false,
   className,
   "aria-label": ariaLabel,
   ...props

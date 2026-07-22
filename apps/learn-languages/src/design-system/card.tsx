@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn";
 import { focusRing, transition } from "./_shared";
 
 const cardVariants = cva(
-  cn("rounded-lg bg-white", transition),
+  cn("rounded-lg bg-card", transition),
   {
     variants: {
       variant: {

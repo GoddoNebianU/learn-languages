@@ -290,7 +290,7 @@ export function TextSpeakerClient() {
             <span className="text-sm text-gray-600">{t("language")}</span>
             {TTS_LANGUAGES.slice(0, 6).map((lang) => (
               <Button
-                variant="light"
+                variant="secondary"
                 key={lang.value}
                 selected={!customLanguage && selectedLanguage === lang.value}
                 onClick={() => {
@@ -319,14 +319,14 @@ export function TextSpeakerClient() {
           {/* 功能开关按钮 */}
           <div className="flex w-full flex-row flex-wrap items-center justify-center gap-2">
             <Button
-              variant="light"
+              variant="secondary"
               selected={ipaEnabled}
               onClick={() => setIPAEnabled(!ipaEnabled)}
             >
               {t("generateIPA")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               onClick={() => {
                 setShowSaveList(!showSaveList);
               }}

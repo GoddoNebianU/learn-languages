@@ -43,7 +43,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
       >
         <span
           className={cn(
-            "inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform",
+            "inline-block h-4 w-4 transform rounded-full bg-card shadow transition-transform",
             checked ? "translate-x-6" : "translate-x-1"
           )}
         />

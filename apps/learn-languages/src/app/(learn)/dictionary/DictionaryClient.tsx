@@ -85,14 +85,14 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
       <div className="mb-6 flex justify-center">
         <HStack align="center" gap={2}>
           <Button
-            variant={isReadingMode ? "light" : "primary"}
+            variant={isReadingMode ? "secondary" : "default"}
             onClick={() => handleModeToggle("normal")}
             size="sm"
           >
             {t("normalMode")}
           </Button>
           <Button
-            variant={isReadingMode ? "primary" : "light"}
+            variant={isReadingMode ? "default" : "secondary"}
             onClick={() => handleModeToggle("reading")}
             size="sm"
           >

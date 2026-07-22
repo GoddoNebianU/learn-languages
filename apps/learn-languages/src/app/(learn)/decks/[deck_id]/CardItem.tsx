@@ -133,10 +133,10 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
         <div className="p-4">
           <p className="mb-4 text-gray-700">{t("deleteConfirm")}</p>
           <div className="flex justify-end gap-2">
-            <Button variant="light" size="sm" onClick={() => setShowDeleteConfirm(false)}>
+            <Button variant="secondary" size="sm" onClick={() => setShowDeleteConfirm(false)}>
               {t("cancel")}
             </Button>
-            <Button variant="light" size="sm" onClick={handleDelete}>
+            <Button variant="secondary" size="sm" onClick={handleDelete}>
               {t("delete")}
             </Button>
           </div>

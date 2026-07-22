@@ -3,7 +3,6 @@
 import { useState } from "react";
 import z from "zod";
 import { TextSpeakerArraySchema, TextSpeakerItemSchema } from "@/lib/interfaces";
-import { LinkButton } from "@/design-system/link-button";
 import { IconButton } from "@/design-system/icon-button";
 import { Modal } from "@/design-system/modal";
 import { Button } from "@/design-system/button";
@@ -84,12 +83,12 @@ export function SaveList({ show = false, handleUse }: SaveListProps) {
         <div className="mx-4 my-4 rounded-lg border border-gray-200 p-2 md:mx-32">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm text-gray-600">{t("saved")}</p>
-            <LinkButton
+            <Button variant="link"
               onClick={handleDeleteAll}
               className="text-xs text-gray-500 hover:text-gray-800"
             >
               {t("clearAll")}
-            </LinkButton>
+            </Button>
           </div>
           <ul className="divide-y divide-gray-100">
             {data.map((item, i) => (
@@ -103,10 +102,10 @@ export function SaveList({ show = false, handleUse }: SaveListProps) {
             <h2 className="mb-4 text-xl font-bold text-red-600">{t("deleteAll")}</h2>
             <p className="text-gray-700">{t("confirmDeleteAll")}</p>
             <div className="mt-6 flex justify-end gap-3">
-              <Button variant="light" onClick={() => setShowDeleteAllModal(false)}>
+              <Button variant="secondary" onClick={() => setShowDeleteAllModal(false)}>
                 {t("cancel")}
               </Button>
-              <Button variant="light" onClick={confirmDeleteAll}>
+              <Button variant="secondary" onClick={confirmDeleteAll}>
                 {t("deleteAll")}
               </Button>
             </div>

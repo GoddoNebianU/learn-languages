@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
-import { LinkButton } from "@/design-system/link-button";
 import { Modal } from "@/design-system/modal";
 import { authClient } from "@/lib/auth/auth-client";
 import { actionDeleteAccount } from "@/modules/auth/auth-action";
@@ -47,12 +46,12 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
 
   return (
     <>
-      <LinkButton
+      <Button variant="link"
         onClick={() => setShowModal(true)}
         className="text-xs text-gray-400 hover:text-red-500"
       >
         {t("deleteAccount.button")}
-      </LinkButton>
+      </Button>
 
       <Modal open={showModal} onClose={() => setShowModal(false)}>
         <div className="p-6">
@@ -84,11 +83,11 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
           </div>
 
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="light" onClick={() => setShowModal(false)}>
+            <Button variant="secondary" onClick={() => setShowModal(false)}>
               {t("deleteAccount.cancel")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               onClick={handleDelete}
               loading={loading}
               disabled={confirmUsername !== username}

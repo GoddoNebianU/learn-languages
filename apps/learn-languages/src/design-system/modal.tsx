@@ -197,7 +197,7 @@ export function Modal({
           ref={dialogRef}
           tabIndex={-1}
           className={cn(
-            "relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl",
+            "relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-lg bg-card shadow-2xl",
             "transition-all duration-200 ease-out",
             isVisible ? "scale-100 opacity-100" : "scale-95 opacity-0",
             sizeClasses[size],
@@ -238,7 +238,7 @@ Modal.Title = function ModalTitle({ children, className, ...props }: ModalTitleP
   return (
     <h2
       id={ctx?.titleId}
-      className={cn("text-xl font-semibold text-gray-900", className)}
+      className={cn("text-xl font-semibold text-foreground", className)}
       {...props}
     >
       {children}

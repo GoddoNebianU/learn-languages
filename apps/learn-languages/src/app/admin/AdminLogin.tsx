@@ -72,7 +72,7 @@ export function AdminLogin(_props: AdminLoginProps) {
           </div>
         </Field>
 
-        <Button variant="primary" type="submit" className="w-full" disabled={isPending}>
+        <Button variant="default" type="submit" className="w-full" disabled={isPending}>
           {isPending ? t("pleaseWait") : t("login")}
         </Button>
       </form>

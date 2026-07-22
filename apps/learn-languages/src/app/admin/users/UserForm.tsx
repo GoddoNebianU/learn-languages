@@ -134,13 +134,13 @@ export function UserForm({
   );
 
   const submitButton = (
-    <Button variant="primary" onClick={handleSubmit} disabled={!canSubmit} loading={isPending}>
+    <Button variant="default" onClick={handleSubmit} disabled={!canSubmit} loading={isPending}>
       {submitLabel}
     </Button>
   );
 
   const cancelButton = onCancel ? (
-    <Button variant="light" onClick={onCancel}>
+    <Button variant="secondary" onClick={onCancel}>
       {t("cancel")}
     </Button>
   ) : null;

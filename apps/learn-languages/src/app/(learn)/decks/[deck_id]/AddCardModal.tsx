@@ -152,7 +152,7 @@ export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalP
             {QUERY_LANGUAGES.map((lang) => (
               <Button
                 key={lang.value}
-                variant="light"
+                variant="secondary"
                 selected={!customQueryLang && queryLang === lang.value}
                 onClick={() => {
                   setQueryLang(lang.value);
@@ -212,10 +212,10 @@ export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalP
       </Modal.Body>
 
       <Modal.Footer>
-        <Button variant="light" onClick={handleClose}>
+        <Button variant="secondary" onClick={handleClose}>
           {t("cancel")}
         </Button>
-        <Button variant="primary" onClick={handleAdd} loading={isSubmitting}>
+        <Button variant="default" onClick={handleAdd} loading={isSubmitting}>
           {isSubmitting ? t("adding") : t("add")}
         </Button>
       </Modal.Footer>

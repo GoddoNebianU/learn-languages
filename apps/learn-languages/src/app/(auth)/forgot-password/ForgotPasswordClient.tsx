@@ -60,7 +60,7 @@ export function ForgotPasswordClient() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </VStack>
-          <Button variant="primary" onClick={handleResetRequest} loading={loading} fullWidth>
+          <Button variant="default" onClick={handleResetRequest} loading={loading} fullWidth>
             {t("sendResetEmail")}
           </Button>
           <Link href="/login" className="text-center text-primary-500 hover:underline">

@@ -126,7 +126,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
           {/* 显示选项切换按钮组 */}
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="light"
+              variant="secondary"
               selected={viewMode === "table"}
               onClick={() => setViewMode(viewMode === "table" ? "flashcard" : "table")}
               className="rounded-full px-3 py-1 text-sm"
@@ -135,7 +135,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
               <LayoutGrid size={14} />
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               selected={showLetter}
               onClick={() => setShowLetter(!showLetter)}
               className="rounded-full px-3 py-1 text-sm transition-colors"
@@ -145,7 +145,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
             </Button>
             {/* IPA 音标显示切换 */}
             <Button
-              variant="light"
+              variant="secondary"
               selected={showIPA}
               onClick={() => setShowIPA(!showIPA)}
               className="rounded-full px-3 py-1 text-sm transition-colors"
@@ -156,7 +156,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
             {/* 罗马音显示切换（仅日语显示） */}
             {hasRomanization && (
               <Button
-                variant="light"
+                variant="secondary"
                 selected={showRoman}
                 onClick={() => setShowRoman(!showRoman)}
                 className="rounded-full px-3 py-1 text-sm transition-colors"
@@ -167,7 +167,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
             )}
             {/* 随机模式切换 */}
             <Button
-              variant="light"
+              variant="secondary"
               selected={isRandomMode}
               onClick={() => setIsRandomMode(!isRandomMode)}
               className="rounded-full px-3 py-1 text-sm transition-colors"
@@ -240,7 +240,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
           <div className="flex items-center gap-2">
             {isRandomMode && (
               <Button
-                variant="primary"
+                variant="default"
                 onClick={goToRandom}
                 className="rounded-full px-4 py-2 text-sm"
               >

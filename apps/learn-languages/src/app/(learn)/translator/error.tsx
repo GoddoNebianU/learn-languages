@@ -22,7 +22,7 @@ export default function Error({
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center">
         <h2 className="text-2xl font-bold text-gray-900">{t("title")}</h2>
         <p className="text-gray-600">{t("unexpectedRequest")}</p>
-        <Button variant="primary" onClick={reset}>
+        <Button variant="default" onClick={reset}>
           {t("tryAgain")}
         </Button>
       </div>

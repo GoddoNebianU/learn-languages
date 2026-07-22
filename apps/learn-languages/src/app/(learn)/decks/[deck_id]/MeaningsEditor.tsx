@@ -1,7 +1,7 @@
 "use client";
 
+import { Button } from "@/design-system/button";
 import { IconButton } from "@/design-system/icon-button";
-import { LinkButton } from "@/design-system/link-button";
 import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
 import { VStack, HStack } from "@/design-system/stack";
@@ -49,9 +49,9 @@ export function MeaningsEditor({
     <>
       <HStack justify="between" className="mb-2">
         <label className="block text-sm font-medium text-gray-800">{t("meanings")} *</label>
-        <LinkButton onClick={addMeaning} className="text-sm text-blue-600 hover:text-blue-700">
+        <Button variant="link" onClick={addMeaning} className="text-sm text-blue-600 hover:text-blue-700">
           {t("addMeaning")}
-        </LinkButton>
+        </Button>
       </HStack>
 
       <VStack gap={4}>
@@ -118,12 +118,12 @@ export function MeaningsEditor({
                     />
                   </div>
                 ))}
-                <LinkButton
+                <Button variant="link"
                   onClick={() => addExample(index)}
                   className="text-xs text-blue-600 hover:text-blue-700"
                 >
                   {t("addExample")}
-                </LinkButton>
+                </Button>
               </div>
             )}
           </div>

@@ -9,7 +9,7 @@ export default async function NotFound() {
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center">
         <h2 className="text-2xl font-bold text-gray-900">{t("notFoundTitle")}</h2>
         <p className="text-gray-600">{t("notFoundDesc")}</p>
-        <Button variant="primary" href="/">
+        <Button variant="default" href="/">
           {t("goHome")}
         </Button>
       </div>

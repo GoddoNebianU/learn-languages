@@ -180,7 +180,7 @@ export function SingleCardView({
       <HStack justify="center" gap={2} className="mb-4 flex-wrap">
         {studyModeOptions.map((option) => (
           <Button
-            variant="light"
+            variant="secondary"
             key={option.value}
             onClick={() => setStudyMode(option.value)}
             selected={studyMode === option.value}
@@ -191,7 +191,7 @@ export function SingleCardView({
           </Button>
         ))}
         <Button
-          variant="light"
+          variant="secondary"
           onClick={() => {
             setIsReversed(!isReversed);
             setShowAnswer(false);
@@ -203,7 +203,7 @@ export function SingleCardView({
           {t("reverse")}
         </Button>
         <Button
-          variant="light"
+          variant="secondary"
           onClick={() => {
             setIsDictation(!isDictation);
           }}
@@ -214,7 +214,7 @@ export function SingleCardView({
           {t("dictation")}
         </Button>
         <Button
-          variant="light"
+          variant="secondary"
           onClick={() => {
             setIsCardMode(!isCardMode);
             setShowAnswer(false);
@@ -226,7 +226,7 @@ export function SingleCardView({
           {t("cardMode")}
         </Button>
         <Button
-          variant="light"
+          variant="secondary"
           onClick={() => setGroupSize(groupSize > 0 ? 0 : 10)}
           selected={groupSize > 0}
           leftIcon={<LayoutGrid className="h-4 w-4" />}
@@ -238,7 +238,7 @@ export function SingleCardView({
           ([10, 20, 50] as const).map((size) => (
             <Button
               key={size}
-              variant="light"
+              variant="secondary"
               onClick={() => setGroupSize(size)}
               selected={groupSize === size}
               size="sm"
@@ -261,14 +261,14 @@ export function SingleCardView({
 
       <HStack justify="center">
         {!showAnswer && !isCardMode ? (
-          <Button variant="light" onClick={handleShowAnswer} className="rounded-full px-8 text-lg">
+          <Button variant="secondary" onClick={handleShowAnswer} className="rounded-full px-8 text-lg">
             {t("showAnswer")}
             <span className="ml-2 text-xs opacity-60">Space</span>
           </Button>
         ) : (
           <HStack gap={4}>
             {!studyMode.startsWith("random") && (
-              <Button variant="light" onClick={handlePrevCard}>
+              <Button variant="secondary" onClick={handlePrevCard}>
                 <ChevronLeft className="h-5 w-5" />
               </Button>
             )}
@@ -276,7 +276,7 @@ export function SingleCardView({
               {t("nextCard")}
               <span className="ml-2 text-xs opacity-60">Space</span>
             </span>
-            <Button variant="light" onClick={handleNextCard}>
+            <Button variant="secondary" onClick={handleNextCard}>
               <ChevronRight className="h-5 w-5" />
             </Button>
           </HStack>

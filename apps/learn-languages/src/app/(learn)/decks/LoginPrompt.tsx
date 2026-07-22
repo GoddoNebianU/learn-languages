@@ -17,7 +17,7 @@ export function LoginPrompt({ tab }: { tab: string }) {
     <div className="py-12 text-center">
       <p className="mb-4 text-gray-500">{t("loginRequired", { tab: tabLabel })}</p>
       <Link href={`/login?redirect=${encodeURIComponent(pathname)}`}>
-        <Button variant="primary">{t("login")}</Button>
+        <Button variant="default">{t("login")}</Button>
       </Link>
     </div>
   );

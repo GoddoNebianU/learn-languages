@@ -77,7 +77,7 @@ export function SecuritySection() {
       </Field>
       <div className="flex justify-end">
         <Button
-          variant="primary"
+          variant="default"
           onClick={handleChangePassword}
           loading={isPending}
           disabled={!canSubmit}

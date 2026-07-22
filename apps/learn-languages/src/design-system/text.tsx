@@ -21,7 +21,7 @@ const textVariants = cva("", {
     tone: {
       default: "text-gray-800",
       secondary: "text-gray-600",
-      muted: "text-gray-500",
+      muted: "text-muted-foreground",
     },
     align: {
       left: "text-left",

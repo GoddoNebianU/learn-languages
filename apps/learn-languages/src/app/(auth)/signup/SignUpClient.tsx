@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
-import { LinkButton } from "@/design-system/link-button";
 import { VStack } from "@/design-system/stack";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
@@ -113,7 +112,7 @@ export function SignUpClient() {
             <Link href="/login" className="text-primary-500 hover:underline">
               {t("backToLogin")}
             </Link>
-            <Button variant="light" onClick={handleResendVerification} loading={resendLoading}>
+            <Button variant="secondary" onClick={handleResendVerification} loading={resendLoading}>
               {t("resendVerification")}
             </Button>
           </VStack>
@@ -155,7 +154,7 @@ export function SignUpClient() {
             />
           </VStack>
 
-          <Button variant="primary" onClick={handleSignUp} loading={loading} fullWidth>
+          <Button variant="default" onClick={handleSignUp} loading={loading} fullWidth>
             {t("confirm")}
           </Button>
 

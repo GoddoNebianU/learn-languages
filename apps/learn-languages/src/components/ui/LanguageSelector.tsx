@@ -27,7 +27,7 @@ export function LanguageSelector({
       <div className="flex flex-wrap items-center gap-2">
         {POPULAR_LANGUAGES.map((lang) => (
           <Button
-            variant="light"
+            variant="secondary"
             key={lang.code}
             type="button"
             onClick={() => onChange(lang.nativeName)}

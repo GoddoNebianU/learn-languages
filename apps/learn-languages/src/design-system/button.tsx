@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Slot } from "@radix-ui/react-slot";
 import { Loader2 } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/utils/cn";
 import { focusRing, disabledStyles, transition } from "./_shared";
 
-const buttonVariants = cva(
+export const buttonVariants = cva(
   cn(
     "inline-flex items-center justify-center gap-2 rounded-md font-semibold shadow leading-none",
     transition,
@@ -18,16 +19,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary-500 text-white hover:bg-primary-600 shadow-md",
-        light: "bg-gray-100 text-gray-900 hover:bg-gray-200 shadow-sm",
-        danger: "bg-error-500 text-white hover:bg-error-600 shadow-md",
+        default: "bg-primary text-primary-foreground hover:bg-primary-600 shadow-md",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-gray-200 shadow-sm",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-error-600 shadow-md",
+        outline: "border-2 border-border bg-background hover:border-primary-500 hover:text-primary-600 shadow-none",
         ghost: "bg-transparent text-gray-700 hover:bg-gray-100 shadow-none",
-        outline: "border-2 border-gray-300 text-gray-700 hover:border-primary-500 hover:text-primary-600 shadow-none",
+        link: "bg-transparent text-primary-500 hover:text-primary-600 hover:underline shadow-none font-medium",
       },
       size: {
+        default: "h-10 px-4 text-base",
         sm: "h-8 px-2.5 text-sm",
-        md: "h-10 px-4 text-base",
         lg: "h-12 px-6 text-lg",
+        icon: "h-10 w-10 p-0",
       },
       fullWidth: {
         true: "w-full",
@@ -43,8 +46,8 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "light",
-      size: "md",
+      variant: "default",
+      size: "default",
       fullWidth: false,
       pill: false,
       selected: false,
@@ -65,16 +68,24 @@ export interface ButtonProps
   iconSrc?: string;
   iconAlt?: string;
   loading?: boolean;
+  asChild?: boolean;
   className?: string;
 }
 
+const ICON_SIZE_MAP: Record<NonNullable<ButtonSize>, number> = {
+  default: 16,
+  sm: 14,
+  lg: 20,
+  icon: 18,
+};
+
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-    variant = "light",
-    size = "md",
-    fullWidth = false,
-    pill = false,
-    selected = false,
+    variant,
+    size,
+    fullWidth,
+    pill,
+    selected,
     href,
     openInNewTab = false,
     iconSrc,
@@ -86,12 +97,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     loading = false,
     disabled,
     type = "button",
+    asChild = false,
     ...props
   },
   ref
 ) {
   const computedClass = cn(buttonVariants({ variant, size, fullWidth, pill, selected }), className);
-  const iconSize = { sm: 14, md: 16, lg: 20 }[size ?? "md"];
+  const resolvedSize = size ?? "default";
+  const iconSize = ICON_SIZE_MAP[resolvedSize];
 
   const renderSvgIcon = (icon: React.ReactNode, position: "left" | "right") => {
     if (!icon) return null;
@@ -132,6 +145,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       >
         {content}
       </Link>
+    );
+  }
+
+  if (asChild) {
+    return (
+      <Slot ref={ref} className={computedClass} {...(props as React.HTMLAttributes<HTMLElement>)}>
+        {children}
+      </Slot>
     );
   }
 

@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@/design-system/button";
 import { IconButton } from "@/design-system/icon-button";
-import { LinkButton } from "@/design-system/link-button";
 import { CardList } from "@/components/ui/CardList";
 import { VStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
@@ -198,10 +197,10 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
   return (
     <>
       <div className="mb-6">
-        <LinkButton onClick={router.back} className="mb-4 flex items-center gap-2">
+        <Button variant="link" onClick={router.back} className="mb-4 flex items-center gap-2">
           <ArrowLeft size={16} />
           <span className="text-sm">{t("back")}</span>
-        </LinkButton>
+        </Button>
 
         <div className="flex items-center justify-between">
           <div>
@@ -213,7 +212,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
 
           <div className="flex items-center gap-2">
             <Button
-              variant="primary"
+              variant="default"
               onClick={() => {
                 router.push(`/memorize?deck_id=${deckId}`);
               }}
@@ -294,10 +293,10 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         <div className="p-4">
           <p className="mb-4 text-gray-700">{t("deleteDeckConfirm")}</p>
           <div className="flex justify-end gap-2">
-            <Button variant="light" size="sm" onClick={() => setShowDeleteDeckConfirm(false)}>
+            <Button variant="secondary" size="sm" onClick={() => setShowDeleteDeckConfirm(false)}>
               {t("cancel")}
             </Button>
-            <Button variant="light" size="sm" onClick={handleDeleteDeck}>
+            <Button variant="secondary" size="sm" onClick={handleDeleteDeck}>
               {t("delete")}
             </Button>
           </div>

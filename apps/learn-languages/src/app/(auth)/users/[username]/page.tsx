@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
-import { LinkButton } from "@/design-system/link-button";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
 import { actionGetUserProfileByUsername, actionGetUserProfileStats } from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
@@ -107,7 +106,7 @@ export default async function UserPage({ params }: UserPageProps) {
           <div className="flex items-center gap-3">
             {isOwnProfile && (
               <>
-                <LinkButton href="/logout">{t("logout")}</LinkButton>
+                <Button variant="link" href="/logout">{t("logout")}</Button>
                 <DeleteAccountButton username={username} />
               </>
             )}
@@ -248,7 +247,7 @@ export default async function UserPage({ params }: UserPageProps) {
                     </TD>
                     <TD className="whitespace-nowrap text-right">
                       <Link href={`/decks/${deck.id}`}>
-                        <LinkButton>{t("decks.view")}</LinkButton>
+                        <Button variant="link">{t("decks.view")}</Button>
                       </Link>
                     </TD>
                   </TR>

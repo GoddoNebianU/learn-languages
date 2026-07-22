@@ -80,7 +80,7 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
           placeholder={t("placeholder")}
           containerClassName="flex-1"
         />
-        <Button variant="primary" size="sm" loading={submitting} onClick={handleSubmit}>
+        <Button variant="default" size="sm" loading={submitting} onClick={handleSubmit}>
           <Send size={14} />
         </Button>
       </HStack>

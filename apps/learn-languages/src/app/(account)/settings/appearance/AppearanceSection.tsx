@@ -34,7 +34,7 @@ export function AppearanceSection() {
         {availableThemes.map((theme) => (
           <Button
             key={theme.id}
-            variant="light"
+            variant="secondary"
             onClick={() => setTheme(theme.id)}
             className={cn(
               "group relative flex h-auto flex-col items-center gap-2 rounded-lg p-2 transition-all",

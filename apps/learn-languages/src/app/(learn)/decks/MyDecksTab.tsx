@@ -104,7 +104,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
   return (
     <>
       <div className="mb-4 flex gap-2">
-        <Button variant="light" onClick={() => setShowCreateModal(true)}>
+        <Button variant="secondary" onClick={() => setShowCreateModal(true)}>
           <Plus size={18} />
           {dt("newDeck")}
         </Button>
@@ -144,7 +144,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="light" onClick={() => setShowCreateModal(false)}>{dt("cancel")}</Button>
+            <Button variant="secondary" onClick={() => setShowCreateModal(false)}>{dt("cancel")}</Button>
             <Button onClick={handleCreateDeckConfirm}>{dt("create")}</Button>
           </div>
         </div>

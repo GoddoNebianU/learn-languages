@@ -203,7 +203,7 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                       <Check size={16} /> {t("completed")}
                     </Badge>
                   ) : (
-                    <Button variant="primary" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
+                    <Button variant="default" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
                       <Check size={16} />
                       {t("markComplete")}
                     </Button>

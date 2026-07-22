@@ -130,14 +130,14 @@ export default function SrtPlayerPage() {
         <div className="flex items-center gap-3 rounded border-2 border-gray-200 px-3 py-2">
           <Video size={16} />
           <span className="text-sm">{srtT("videoFile")}</span>
-          <Button variant="light" size="sm" onClick={handleVideoUpload}>
+          <Button variant="secondary" size="sm" onClick={handleVideoUpload}>
             {srtT("upload")}
           </Button>
         </div>
         <div className="flex items-center gap-3 rounded border-2 border-gray-200 px-3 py-2">
           <FileText size={16} />
           <span className="text-sm">{srtT("subtitleFile")}</span>
-          <Button variant="light" size="sm" onClick={handleSubtitleUpload}>
+          <Button variant="secondary" size="sm" onClick={handleSubtitleUpload}>
             {srtT("upload")}
           </Button>
         </div>
@@ -145,27 +145,27 @@ export default function SrtPlayerPage() {
 
       {canPlay && (
         <HStack justify="center" gap={2} className="mt-4">
-          <Button variant="light" size="sm" onClick={togglePlayPause}>
+          <Button variant="secondary" size="sm" onClick={togglePlayPause}>
             {isPlaying ? <Pause size={16} /> : <Play size={16} />}
             {isPlaying ? srtT("pause") : srtT("play")}
           </Button>
-          <Button variant="light" size="sm" onClick={previousSubtitle}>
+          <Button variant="secondary" size="sm" onClick={previousSubtitle}>
             <ChevronLeft size={16} />
             {srtT("previous")}
           </Button>
-          <Button variant="light" size="sm" onClick={nextSubtitle}>
+          <Button variant="secondary" size="sm" onClick={nextSubtitle}>
             {srtT("next")}
             <ChevronRight size={16} />
           </Button>
-          <Button variant="light" size="sm" onClick={restartSubtitle}>
+          <Button variant="secondary" size="sm" onClick={restartSubtitle}>
             <RotateCcw size={16} />
             {srtT("restart")}
           </Button>
-          <Button variant="light" size="sm" onClick={handlePlaybackRateChange}>
+          <Button variant="secondary" size="sm" onClick={handlePlaybackRateChange}>
             {playbackRate}x
           </Button>
           <Button
-            variant={autoPause ? "primary" : "light"}
+            variant={autoPause ? "default" : "secondary"}
             size="sm"
             onClick={toggleAutoPause}
           >

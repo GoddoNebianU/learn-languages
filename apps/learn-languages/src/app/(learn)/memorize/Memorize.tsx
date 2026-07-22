@@ -85,7 +85,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
         <div className="mb-4 max-w-md rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-600">
           {error}
         </div>
-        <Button variant="light" onClick={() => router.push("/decks")}>
+        <Button variant="secondary" onClick={() => router.push("/decks")}>
           {t("backToDecks")}
         </Button>
       </VStack>
@@ -100,7 +100,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
         </div>
         <h2 className="mb-2 text-2xl font-bold text-gray-800">{t("allDone")}</h2>
         <p className="mb-6 text-gray-600">{t("allDoneDesc")}</p>
-        <Button variant="light" onClick={() => router.push("/decks")}>
+        <Button variant="secondary" onClick={() => router.push("/decks")}>
           {t("backToDecks")}
         </Button>
       </VStack>
@@ -122,7 +122,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
           )}
           <HStack gap={1}>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={() => setViewMode("single")}
               selected={viewMode === "single"}
@@ -131,7 +131,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
               {t("singleMode")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={() => {
                 setViewMode("wall");

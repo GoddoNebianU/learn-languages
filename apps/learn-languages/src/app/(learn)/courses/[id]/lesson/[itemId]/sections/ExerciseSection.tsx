@@ -64,7 +64,7 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
               )}
               <HStack gap={2} align="center">
                 {!wasSubmitted ? (
-                  <Button variant="primary" size="sm" disabled={answers[idx] === undefined || answers[idx] === ""}
+                  <Button variant="default" size="sm" disabled={answers[idx] === undefined || answers[idx] === ""}
                     onClick={() => setSubmitted((p) => ({ ...p, [idx]: true }))}>
                     {t("check")}
                   </Button>
@@ -79,7 +79,7 @@ export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }
                         <XCircle size={16} /><Text size="sm" weight="medium">{t("answerLabel", { answer: String(q.answer) })}</Text>
                       </HStack>
                     )}
-                    <Button variant="light" size="sm"
+                    <Button variant="secondary" size="sm"
                       onClick={() => { setSubmitted((p) => ({ ...p, [idx]: false })); setAnswers((p) => { const n = { ...p }; delete n[idx]; return n; })}}>
                       {t("retry")}
                     </Button>

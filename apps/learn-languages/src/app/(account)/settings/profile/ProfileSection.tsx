@@ -75,7 +75,7 @@ export function ProfileSection({
       </Field>
       <div className="flex justify-end">
         <Button
-          variant="primary"
+          variant="default"
           onClick={handleSave}
           loading={isPending}
           disabled={isPending}

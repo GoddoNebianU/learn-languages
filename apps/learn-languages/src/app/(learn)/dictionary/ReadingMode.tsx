@@ -327,10 +327,10 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         <div className="p-4">
           <p className="mb-4 text-gray-700">{t("deleteCardConfirm")}</p>
           <div className="flex justify-end gap-2">
-            <Button variant="light" size="sm" onClick={() => setShowDeleteConfirm(false)}>
+            <Button variant="secondary" size="sm" onClick={() => setShowDeleteConfirm(false)}>
               {t("cancel")}
             </Button>
-            <Button variant="light" size="sm" onClick={handleDeleteCard}>
+            <Button variant="secondary" size="sm" onClick={handleDeleteCard}>
               {t("deleteCard")}
             </Button>
           </div>

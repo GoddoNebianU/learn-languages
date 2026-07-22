@@ -166,7 +166,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
           containerClassName="flex-1"
         />
         <Button
-          variant="light"
+          variant="secondary"
           type="submit"
           className="rounded-full px-6 whitespace-nowrap"
           loading={isSearching}
@@ -214,7 +214,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
                     </Select>
                   )}
                   <Button
-                    variant="light"
+                    variant="secondary"
                     onClick={handleSave}
                     className="w-10 shrink-0"
                     title={t("saveToFolder")}
@@ -228,7 +228,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             />
 
             <div className="mt-4 border-t border-gray-200 pt-4">
-              <Button variant="light" onClick={relookup} className="text-sm" loading={isSearching}>
+              <Button variant="secondary" onClick={relookup} className="text-sm" loading={isSearching}>
                 <RefreshCw className="h-4 w-4" />
                 {t("relookup")}
               </Button>

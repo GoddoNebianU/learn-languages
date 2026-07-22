@@ -27,7 +27,7 @@ import { cn } from "@/utils/cn";
  */
 const skeletonVariants = cva(
   // 基础样式
-  "shrink-0 animate-pulse rounded",
+  "shrink-0 rounded",
   {
     variants: {
       variant: {

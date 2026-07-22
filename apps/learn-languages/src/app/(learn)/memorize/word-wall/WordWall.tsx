@@ -117,7 +117,7 @@ export function WordWall({
           {/* 批次导航 */}
           <HStack justify="center" gap={3}>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={wall.prevBatch}
               disabled={atFirst}
@@ -129,7 +129,7 @@ export function WordWall({
               {t("groupProgress", { current: wall.batch + 1, total: wall.totalBatches })}
             </span>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={wall.nextBatch}
               disabled={atLast}
@@ -142,7 +142,7 @@ export function WordWall({
           {/* 布局控制：切批是否打乱 + 立即重排 */}
           <HStack justify="center" gap={2}>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={onToggleReverse}
               selected={isReversed}
@@ -151,7 +151,7 @@ export function WordWall({
               {t("reverse")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={() => wall.setShuffleBatch(!wall.shuffleBatch)}
               selected={wall.shuffleBatch}
@@ -160,7 +160,7 @@ export function WordWall({
               {t("wallShuffleBatch")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               size="sm"
               onClick={wall.reshuffle}
               disabled={wall.tooSmall || wall.batchCards.length === 0}

@@ -4,7 +4,7 @@ import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/utils/cn";
 
-const headingVariants = cva("text-gray-900", {
+const headingVariants = cva("text-foreground", {
   variants: {
     level: {
       h1: "text-2xl font-bold",

@@ -127,12 +127,12 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
       <div className="max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
           <Link href="/admin">
-            <Button variant="light">
+            <Button variant="secondary">
               <ArrowLeft size={16} />
               {t("backToSettings")}
             </Button>
           </Link>
-          <Button variant="primary" onClick={() => setShowCreate(!showCreate)}>
+          <Button variant="default" onClick={() => setShowCreate(!showCreate)}>
             <UserPlus size={16} />
             {t("createUser")}
           </Button>
@@ -206,7 +206,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                       {confirmingId === user.id ? (
                         <span className="flex items-center gap-2">
                           <Button
-                            variant="danger"
+                            variant="destructive"
                             size="sm"
                             onClick={() => handleDelete(user.id)}
                             loading={isDeleting}

@@ -51,7 +51,7 @@ export function Field({ label, errorText, helperText, required, children, classN
         <p id={errorId} className="mt-1 text-sm text-error-500">{errorText}</p>
       )}
       {!errorText && helperText && (
-        <p id={helpId} className="mt-1 text-sm text-gray-500">{helperText}</p>
+        <p id={helpId} className="mt-1 text-sm text-muted-foreground">{helperText}</p>
       )}
     </div>
   );

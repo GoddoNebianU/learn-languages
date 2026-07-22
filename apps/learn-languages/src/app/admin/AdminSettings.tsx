@@ -218,10 +218,10 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
         </SectionCard>
 
         <div className="flex items-center gap-4">
-          <Button variant="primary" onClick={handleSave} loading={isSaving}>
+          <Button variant="default" onClick={handleSave} loading={isSaving}>
             {isSaving ? t("saving") : t("saveAllSettings")}
           </Button>
-          <Button variant="light" onClick={handleLogout} loading={isLoggingOut}>
+          <Button variant="secondary" onClick={handleLogout} loading={isLoggingOut}>
             {t("logout")}
           </Button>
         </div>

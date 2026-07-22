@@ -109,11 +109,11 @@ export function ApiKeysSection() {
               <code className="flex-1 truncate rounded bg-white px-3 py-2 text-sm text-gray-900">
                 {createdKey}
               </code>
-              <Button variant="light" onClick={copyKey} size="sm">
+              <Button variant="secondary" onClick={copyKey} size="sm">
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 {copied ? t("copied") : t("copy")}
               </Button>
-              <Button variant="light" onClick={() => setCreatedKey(null)} size="sm">
+              <Button variant="secondary" onClick={() => setCreatedKey(null)} size="sm">
                 {t("dismiss")}
               </Button>
             </div>
@@ -133,23 +133,23 @@ export function ApiKeysSection() {
                 onKeyDown={(e) => e.key === "Enter" && handleCreate()}
               />
             </Field>
-            <Button variant="primary" onClick={handleCreate} loading={isPending} size="md">
+            <Button variant="default" onClick={handleCreate} loading={isPending} size="default">
               {t("create")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               onClick={() => {
                 setShowCreate(false);
                 setNewKeyName("");
               }}
-              size="md"
+              size="default"
             >
               {t("cancel")}
             </Button>
           </div>
         ) : (
           <Button
-            variant="light"
+            variant="secondary"
             onClick={() => setShowCreate(true)}
             leftIcon={<Plus size={16} />}
           >
@@ -184,7 +184,7 @@ export function ApiKeysSection() {
                   </div>
                 </div>
                 <Button
-                  variant="light"
+                  variant="secondary"
                   onClick={() => handleRevoke(key.id)}
                   loading={revokingId === key.id}
                   size="sm"

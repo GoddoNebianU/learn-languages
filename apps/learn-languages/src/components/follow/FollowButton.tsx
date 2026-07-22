@@ -35,14 +35,14 @@ export function FollowButton({
 
   if (isFollowing) {
     return (
-      <Button variant="light" onClick={handleToggleFollow} disabled={isPending}>
+      <Button variant="secondary" onClick={handleToggleFollow} disabled={isPending}>
         {isPending ? "..." : t("following")}
       </Button>
     );
   }
 
   return (
-    <Button variant="primary" onClick={handleToggleFollow} disabled={isPending}>
+    <Button variant="default" onClick={handleToggleFollow} disabled={isPending}>
       {isPending ? "..." : t("follow")}
     </Button>
   );

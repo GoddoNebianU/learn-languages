@@ -196,7 +196,7 @@ const handleDeleteConfirm = async () => {
           </div>
 
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="light" onClick={() => setShowRenameModal(false)}>
+            <Button variant="secondary" onClick={() => setShowRenameModal(false)}>
               {t("cancel")}
             </Button>
             <Button onClick={handleRenameConfirm}>
@@ -228,7 +228,7 @@ const handleDeleteConfirm = async () => {
           </div>
 
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="light" onClick={() => setShowDeleteModal(false)}>
+            <Button variant="secondary" onClick={() => setShowDeleteModal(false)}>
               {t("cancel")}
             </Button>
             <Button onClick={handleDeleteConfirm}>

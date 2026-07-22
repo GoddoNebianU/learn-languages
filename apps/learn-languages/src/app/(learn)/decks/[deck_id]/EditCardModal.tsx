@@ -156,10 +156,10 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
       </Modal.Body>
 
       <Modal.Footer>
-        <Button variant="light" onClick={onClose}>
+        <Button variant="secondary" onClick={onClose}>
           {t("cancel")}
         </Button>
-        <Button variant="primary" onClick={handleUpdate} loading={isSubmitting}>
+        <Button variant="default" onClick={handleUpdate} loading={isSubmitting}>
           {isSubmitting ? t("updating") : t("update")}
         </Button>
       </Modal.Footer>

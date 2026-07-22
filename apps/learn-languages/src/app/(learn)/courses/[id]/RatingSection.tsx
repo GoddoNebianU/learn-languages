@@ -94,7 +94,7 @@ export function RatingSection({ courseId }: RatingSectionProps) {
                 placeholder={t("reviewPlaceholder")}
                 rows={3}
               />
-              <Button variant="primary" size="sm" loading={submitting} onClick={handleSubmit}>
+              <Button variant="default" size="sm" loading={submitting} onClick={handleSubmit}>
                 {t("submit")}
               </Button>
             </>

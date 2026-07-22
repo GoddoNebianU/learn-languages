@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
-import { LinkButton } from "@/design-system/link-button";
 import { VStack } from "@/design-system/stack";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
@@ -134,13 +133,13 @@ export function LoginClient() {
               <p className="mb-2 text-yellow-800">
                 {t("emailNotVerifiedHint")}
               </p>
-              <LinkButton onClick={handleResendVerification} className="text-sm">
+              <Button variant="link" onClick={handleResendVerification} className="text-sm">
                 {t("resendVerification")}
-              </LinkButton>
+              </Button>
             </div>
           )}
 
-          <Button variant="primary" onClick={handleLogin} loading={loading} fullWidth>
+          <Button variant="default" onClick={handleLogin} loading={loading} fullWidth>
             {t("confirm")}
           </Button>
 

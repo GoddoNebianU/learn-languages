@@ -108,7 +108,7 @@ export function ResetPasswordClient() {
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
           </VStack>
-          <Button variant="primary" onClick={handleResetPassword} loading={loading} fullWidth>
+          <Button variant="default" onClick={handleResetPassword} loading={loading} fullWidth>
             {t("resetPassword")}
           </Button>
           <Link href="/login" className="text-center text-primary-500 hover:underline">

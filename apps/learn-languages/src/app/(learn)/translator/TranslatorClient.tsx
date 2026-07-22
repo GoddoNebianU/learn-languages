@@ -213,7 +213,7 @@ export function TranslatorClient() {
           </div>
           <div className="flex w-full items-center gap-1 overflow-hidden">
             <Button
-              variant="light"
+              variant="secondary"
               selected={!customSourceLanguage && sourceLanguage === "Auto"}
               onClick={() => {
                 setSourceLanguage("Auto");
@@ -224,7 +224,7 @@ export function TranslatorClient() {
               {t("auto")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               selected={!customSourceLanguage && sourceLanguage === "Chinese"}
               onClick={() => {
                 setSourceLanguage("Chinese");
@@ -235,7 +235,7 @@ export function TranslatorClient() {
               {t("chinese")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               selected={!customSourceLanguage && sourceLanguage === "English"}
               onClick={() => {
                 setSourceLanguage("English");
@@ -286,7 +286,7 @@ export function TranslatorClient() {
           </div>
           <div className="flex w-full items-center gap-1 overflow-hidden">
             <Button
-              variant="light"
+              variant="secondary"
               selected={!customTargetLanguage && targetLanguage === "Chinese"}
               onClick={() => {
                 setTargetLanguage("Chinese");
@@ -297,7 +297,7 @@ export function TranslatorClient() {
               {t("chinese")}
             </Button>
             <Button
-              variant="light"
+              variant="secondary"
               selected={!customTargetLanguage && targetLanguage === "English"}
               onClick={() => {
                 setTargetLanguage("English");
@@ -321,7 +321,7 @@ export function TranslatorClient() {
 
       <div className="mt-4 flex items-center justify-center gap-4">
         <Button
-          variant="primary"
+          variant="default"
           onClick={translate}
           disabled={processing}
           size="lg"
@@ -362,10 +362,10 @@ export function TranslatorClient() {
             <div className="text-gray-700">{translationResult?.translatedText}</div>
           </div>
           <div className="flex justify-end gap-2">
-            <Button variant="light" onClick={() => setShowSaveModal(false)}>
+            <Button variant="secondary" onClick={() => setShowSaveModal(false)}>
               {t("cancel")}
             </Button>
-            <Button variant="primary" onClick={handleSaveCard} loading={isSaving}>
+            <Button variant="default" onClick={handleSaveCard} loading={isSaving}>
               {t("save")}
             </Button>
           </div>

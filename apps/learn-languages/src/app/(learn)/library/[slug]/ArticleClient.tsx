@@ -110,7 +110,7 @@ export function ArticleClient({ article, isLoggedIn }: ArticleClientProps) {
         )}
 
         <Button
-          variant="primary"
+          variant="default"
           onClick={handleToggleFullText}
           loading={isLoading && !fullTextActive}
           className="gap-2"
