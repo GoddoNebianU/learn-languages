@@ -1,5 +1,6 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
+import type { InflectionNoteData } from "@/shared/types/dictionary-type";
 
 const schemaActionLookUpDictionary = z.object({
   text: z.string().min(1),
@@ -23,6 +24,6 @@ export type ActionOutputLookUpDictionary = {
       example: string;
       exampleTranslation?: string;
     }>;
-    inflectionNote?: string;
+    inflectionNote?: InflectionNoteData;
   };
 };

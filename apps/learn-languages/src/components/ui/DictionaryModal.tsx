@@ -4,11 +4,14 @@ import { useEffect, useState } from "react";
 import { X, Loader2, BookOpen, ExternalLink, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
+import { InflectionNote } from "@/components/ui/InflectionNote";
+import { buildDictionaryUrl } from "@/utils/dictionary";
 import { formatIpaDisplay } from "@/utils/string";
 import { useTranslations } from "next-intl";
 import { isUnauthorizedMessage } from "@/lib/auth-error";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import type { InflectionNoteData } from "@/shared/types/dictionary-type";
 
 interface DictionaryModalProps {
   word: string;
@@ -27,7 +30,7 @@ type DictResult = {
     example: string;
     exampleTranslation?: string;
   }>;
-  inflectionNote?: string;
+  inflectionNote?: InflectionNoteData;
 };
 
 export function DictionaryModal({ word, queryLang, defLang, context, onClose }: DictionaryModalProps) {
@@ -81,7 +84,7 @@ export function DictionaryModal({ word, queryLang, defLang, context, onClose }: 
               </IconButton>
             )}
             <a
-              href={`/dictionary?${new URLSearchParams({ q: word, ql: queryLang, dl: defLang }).toString()}`}
+              href={buildDictionaryUrl(word, queryLang, defLang)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary-600"
@@ -126,7 +129,7 @@ export function DictionaryModal({ word, queryLang, defLang, context, onClose }: 
               )}
               {result.inflectionNote && (
                 <p className="text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
-                  {result.inflectionNote}
+                  <InflectionNote note={result.inflectionNote} />
                 </p>
               )}
               {result.entries.map((entry, i) => (

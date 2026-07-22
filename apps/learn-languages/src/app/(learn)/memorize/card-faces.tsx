@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { VStack } from "@/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
-import { DictionaryModal } from "@/components/ui/DictionaryModal";
-import { getDictDefLang } from "@/shared/constants/dictionary";
 import { formatIpaDisplay } from "@/utils/string";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { getFrontText, getBackText } from "./card-text";
@@ -145,37 +142,4 @@ export function CardReversedSpeak({
       />
     </NoBubble>
   );
-}
-
-/** 点击单词查词典的统一逻辑：返回触发函数 + 模态框元素。 */
-export function useDictionaryLookup(queryLang: string) {
-  const [dl, setDl] = useState("chinese");
-  const [dictWord, setDictWord] = useState<string | null>(null);
-  const [dictContext, setDictContext] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDl(getDictDefLang());
-  }, []);
-
-  const onClickWord = (word: string, context?: string) => {
-    setDictWord(word);
-    setDictContext(context);
-  };
-
-  const modal =
-    dictWord ? (
-      <DictionaryModal
-        word={dictWord}
-        queryLang={queryLang}
-        defLang={dl}
-        context={dictContext}
-        onClose={() => {
-          setDictWord(null);
-          setDictContext(undefined);
-        }}
-      />
-    ) : null;
-
-  return { onClickWord, modal };
 }

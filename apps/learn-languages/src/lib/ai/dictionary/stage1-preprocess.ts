@@ -3,6 +3,7 @@ import { escapeXml } from "@/lib/ai/utils";
 import { parseAIGeneratedJSON } from "@/utils/json";
 import { preprocessResultSchema } from "./types";
 import type { PreprocessResult } from "./types";
+import type { InflectionNoteData } from "@/shared/types/dictionary-type";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 
@@ -97,7 +98,7 @@ ${retrySection}
 - 比较级 bigger 的原形是 big
 - 活用形 먹었어 的辞典形是 먹다
 - 短语不还原，保留完整形式
-（本步只说明「如何还原为原形」，不使用箭头符号。inflectionNote 的箭头方向以末尾「注意」一节的规则为准，不要把本步的措辞带进 inflectionNote。）
+（本步只说明「如何还原为原形」。inflectionNote 的 chain 方向以末尾「注意」一节的规则为准，不要把本步的措辞带进 inflectionNote。）
 
 第四步：验证
 确认 standardForm 是查询语言中的词，不是输入语言的词。
@@ -109,22 +110,30 @@ ${retrySection}
   "standardForm": "词典原形（必须是查询语言）",
   "confidence": "high" | "medium" | "low",
   "reason": "错误原因，成功时为空字符串",
-  "inflectionNote": "当输入不是原形时填写：先一句话点明原形及其变形类型，再用 → 从原形串联到用户输入（原形在前、用户输入在后，详见下方示例）。输入即原形（含仅做语言间翻译）时留空字符串"
+  "inflectionNote": {
+    "leadIn": "一句话点明原形及其变形类型（不含结尾冒号）",
+    "chain": [
+      { "term": "原形" },
+      { "term": "中间形式", "note": "该步发生了什么变化（可选）" },
+      { "term": "用户输入" }
+    ]
+  }
 }
+（输入即原形、含仅做语言间翻译时，inflectionNote 为 null）
 
 注意：
 - isValid=false 时，在 reason 中说明原因
 - 成功时 reason 为空字符串 ""
-- inflectionNote 规则：只要用户输入存在词形变化（一律适用，不要因语言而省略），就必须给出变形箭头链。
-  【箭头方向（硬性要求）】链的第一个词永远是原形（即 standardForm），最后一个词永远是用户输入；箭头方向恒为「原形 → … → 用户输入」。绝不能反过来写成「用户输入 → 原形」。
-  【格式】先用一句话点明原形及其变形类型，再用 → 从原形串联到用户输入；多步变形要列出全部中间形式，每步可在括号内标注发生了什么变化。
+- inflectionNote 规则：只要用户输入存在词形变化（一律适用，不要因语言而省略），就必须给出结构化的变形链。
+  【chain 方向（硬性要求）】chain 数组的第一个元素永远是原形（即 standardForm），最后一个元素永远是用户输入。绝不能反过来。
+  【leadIn】一句话点明原形及其变形类型，不要以冒号结尾。
+  【chain】每步一个对象：term 为该步的词形，note（可选）标注该步发生了什么变化。多步变形要列出全部中间形式。
   示例（inflectionNote 的值）：
-  · 输入 "cats"：应输出 "cat 的复数形式：cat → cats"
-  · 输入 "ran"：应输出 "run 的过去式：run → ran"
-  · 输入 "shamefully"：应输出 "由原形 shame 经派生：shame → shameful（加 -ful，形容词）→ shamefully（加 -ly，副词）"
-  · 输入 "走った"：应输出 "走る 的过去形：走る → 走った"
-  · 多步变形同理：原形 → 中间形式1（变化）→ 中间形式2（变化）→ … → 用户输入
-  【禁止】不要输出 "cats → cat"、"ran → run" 这类「用户输入 → 原形」的反向链——那是还原方向，不是变形链。
+  · 输入 "cats"：{ "leadIn": "cat 的复数形式", "chain": [{ "term": "cat" }, { "term": "cats" }] }
+  · 输入 "ran"：{ "leadIn": "run 的过去式", "chain": [{ "term": "run" }, { "term": "ran" }] }
+  · 输入 "shamefully"：{ "leadIn": "由原形 shame 经派生", "chain": [{ "term": "shame" }, { "term": "shameful", "note": "加 -ful，形容词" }, { "term": "shamefully", "note": "加 -ly，副词" }] }
+  · 输入 "走った"：{ "leadIn": "走る 的过去形", "chain": [{ "term": "走る" }, { "term": "走った" }] }
+  【禁止】不要把 chain 写成「用户输入 → 原形」的反向——那是还原方向，不是变形链。
 - 只返回 JSON，不要其他文字
 `.trim();
 }
@@ -154,64 +163,54 @@ function validatePreprocessResult(result: PreprocessResult): PreprocessResult {
     standardForm: result.standardForm,
     confidence,
     reason: typeof result.reason === "string" ? result.reason : "",
-    inflectionNote: typeof result.inflectionNote === "string" && result.inflectionNote.trim() ? result.inflectionNote.trim() : undefined,
+    inflectionNote: normalizeInflectionNote(result.inflectionNote),
   };
 }
 
+function normalizeInflectionNote(
+  raw: PreprocessResult["inflectionNote"],
+): InflectionNoteData | undefined {
+  if (!raw) return undefined;
+  const leadIn = raw.leadIn.trim();
+  const chain = raw.chain
+    .map((item) => ({
+      term: item.term.trim(),
+      note: item.note?.trim() || undefined,
+    }))
+    .filter((item) => item.term.length > 0);
+  if (!leadIn || chain.length === 0) return undefined;
+  return { leadIn, chain };
+}
+
 /**
- * Guarantee the inflection-note arrow chain runs base form → … → user input.
+ * Guarantee the inflection-note chain runs base form → … → user input.
  * The LLM sometimes emits the reversed "restoration" direction; when the
  * reversal is unambiguous (chain starts with the input and ends with the
- * standardForm) the chain is flipped. Per-step parenthetical notes travel with
- * their term, and notes whose direction can't be determined are left untouched.
+ * standardForm) the chain array is simply reversed.
  */
 function normalizeInflectionNoteDirection(
   result: PreprocessResult,
   input: string,
 ): PreprocessResult {
   const note = result.inflectionNote;
-  if (!note || !note.includes("→")) return result;
+  if (!note || note.chain.length < 2) return result;
 
   const nBase = result.standardForm.trim().toLowerCase();
   const nInput = input.trim().toLowerCase();
   if (nBase === nInput) return result;
 
-  const parts = note.split("→");
-  if (parts.length < 2) return result;
+  const firstTerm = note.chain[0].term.trim().toLowerCase();
+  const lastTerm = note.chain[note.chain.length - 1].term.trim().toLowerCase();
 
-  const extractWord = (raw: string): string => {
-    let s = raw.trim();
-    const colon = Math.max(s.lastIndexOf("："), s.lastIndexOf(":"));
-    if (colon !== -1) s = s.slice(colon + 1);
-    const paren = s.search(/[（(]/);
-    if (paren !== -1) s = s.slice(0, paren);
-    const tokens = s.trim().split(/\s+/).filter(Boolean);
-    return (tokens[tokens.length - 1] ?? "").toLowerCase();
-  };
+  const reversed = firstTerm === nInput && lastTerm === nBase && firstTerm !== lastTerm;
+  if (!reversed) return result;
 
-  const firstWord = extractWord(parts[0]);
-  const lastWord = extractWord(parts[parts.length - 1]);
-
-  const alreadyCorrect = firstWord === nBase && lastWord === nInput;
-  const reversed = firstWord === nInput && lastWord === nBase && firstWord !== lastWord;
-  if (alreadyCorrect || !reversed) return result;
-
-  // Keep the descriptive lead-in (up to the last colon) and reverse only the chain.
-  const firstRaw = parts[0];
-  const colon = Math.max(firstRaw.lastIndexOf("："), firstRaw.lastIndexOf(":"));
-  const leadIn = colon !== -1 ? firstRaw.slice(0, colon + 1) : "";
-  const firstTerm = colon !== -1 ? firstRaw.slice(colon + 1) : firstRaw;
-
-  const terms = [
-    firstTerm.trim(),
-    ...parts.slice(1, -1).map((p) => p.trim()),
-    parts[parts.length - 1].trim(),
-  ];
-  const reversedChain = terms.reverse().join(" → ");
-  const fixedNote = leadIn ? `${leadIn}${reversedChain}` : reversedChain;
-
-  log.info("Corrected reversed inflection-note chain direction", { from: note, to: fixedNote });
-  return { ...result, inflectionNote: fixedNote };
+  const fixedChain = [...note.chain].reverse();
+  log.info("Corrected reversed inflection-note chain direction", {
+    from: note.chain.map((c) => c.term),
+    to: fixedChain.map((c) => c.term),
+  });
+  return { ...result, inflectionNote: { ...note, chain: fixedChain } };
 }
 
 export async function preprocessInput(text: string, queryLang: string): Promise<PreprocessResult> {

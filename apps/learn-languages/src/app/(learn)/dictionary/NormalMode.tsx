@@ -5,10 +5,9 @@ import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore } from "./stores/dictionaryStore";
 import { useShallow } from "zustand/react/shallow";
-import { DictionaryEntry } from "./DictionaryEntry";
+import { DictionaryResult } from "./DictionaryResult";
 import { actionCreateCard } from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
-import type { CardType } from "@/modules/card/card-action-dto";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
@@ -17,9 +16,7 @@ import { HStack, VStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
 import { Plus, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
-import { SpeakButtons } from "@/components/ui/SpeakButtons";
-import { useAudioPlayer } from "@/hooks/useAudioPlayer";
-import { useAuthToast } from "@/hooks/useAuthToast";
+import { buildCardPayloadFromLookup, buildDictionaryUrl } from "@/utils/dictionary";
 
 interface NormalModeProps {
   queryLang: string;
@@ -32,8 +29,6 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   const t = useTranslations("dictionary");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { speak, playOrReplay, isLoading } = useAudioPlayer();
-  const { handleError } = useAuthToast();
 
   const {
     query,
@@ -127,21 +122,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
     setIsSaving(true);
 
     try {
-      const hasIpa = searchResult.entries.some((e) => e.ipa);
-      const hasSpaces = searchResult.standardForm.includes(" ");
-      let cardType: CardType = "WORD";
-      if (!hasIpa) {
-        cardType = "SENTENCE";
-      } else if (hasSpaces) {
-        cardType = "PHRASE";
-      }
-
-      const ipa = searchResult.entries.find((e) => e.ipa)?.ipa || null;
-      const meanings = searchResult.entries.map((e) => ({
-        partOfSpeech: e.partOfSpeech || null,
-        definition: e.definition,
-        examples: e.example ? [{ example: e.example, translation: e.exampleTranslation ?? null }] : [],
-      }));
+      const { cardType, ipa, meanings } = buildCardPayloadFromLookup(searchResult);
 
       const cardResult = await actionCreateCard({
         deckId,
@@ -168,12 +149,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   };
 
   const handleDictClick = (word: string) => {
-    const params = new URLSearchParams({
-      q: word,
-      ql: queryLang,
-      dl: definitionLang,
-    });
-    router.push(`/dictionary?${params.toString()}`);
+    router.push(buildDictionaryUrl(word, queryLang, definitionLang));
   };
 
   return (
@@ -212,58 +188,44 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
           </div>
         ) : searchResult ? (
           <Card padding="md">
-            <div className="mb-6 flex items-start justify-between">
-              <div className="flex-1">
-                <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
-                  {searchResult.standardForm}
-                  <SpeakButtons text={searchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
-                </h2>
-                {searchResult.inflectionNote && (
-                  <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
-                    {searchResult.inflectionNote}
-                  </p>
-                )}
-              </div>
-              <HStack align="center" gap={2} className="ml-4">
-                {isLoggedIn && decks.length > 0 && (
-                  <Select
-                    id="deck-select"
-                    variant="bordered"
-                    size="sm"
-                    value={selectedDeckId}
-                    onChange={(e) => {
-                      const id = Number(e.target.value);
-                      setSelectedDeckId(id);
-                      localStorage.setItem("dictionary-deck-id", String(id));
-                    }}
+            <DictionaryResult
+              result={searchResult}
+              isLoggedIn={isLoggedIn}
+              onClickWord={handleDictClick}
+              actions={
+                <HStack align="center" gap={2} className="ml-4">
+                  {isLoggedIn && decks.length > 0 && (
+                    <Select
+                      id="deck-select"
+                      variant="bordered"
+                      size="sm"
+                      value={selectedDeckId}
+                      onChange={(e) => {
+                        const id = Number(e.target.value);
+                        setSelectedDeckId(id);
+                        localStorage.setItem("dictionary-deck-id", String(id));
+                      }}
+                    >
+                      {decks.map((deck) => (
+                        <option key={deck.id} value={deck.id}>
+                          {deck.name}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                  <Button
+                    variant="light"
+                    onClick={handleSave}
+                    className="w-10 shrink-0"
+                    title={t("saveToFolder")}
+                    loading={isSaving}
+                    disabled={isSaving}
                   >
-                    {decks.map((deck) => (
-                      <option key={deck.id} value={deck.id}>
-                        {deck.name}
-                      </option>
-                    ))}
-                  </Select>
-                )}
-                <Button
-                  variant="light"
-                  onClick={handleSave}
-                  className="w-10 shrink-0"
-                  title={t("saveToFolder")}
-                  loading={isSaving}
-                  disabled={isSaving}
-                >
-                  <Plus />
-                </Button>
-              </HStack>
-            </div>
-
-            <div className="space-y-6">
-              {searchResult.entries.map((entry, index) => (
-                <div key={index} className="border-t border-gray-200 pt-4">
-                  <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} onClickWord={handleDictClick} />
-                </div>
-              ))}
-            </div>
+                    <Plus />
+                  </Button>
+                </HStack>
+              }
+            />
 
             <div className="mt-4 border-t border-gray-200 pt-4">
               <Button variant="light" onClick={relookup} className="text-sm" loading={isSearching}>

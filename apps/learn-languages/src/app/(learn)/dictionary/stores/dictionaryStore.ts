@@ -72,7 +72,6 @@ export const useDictionaryStore = create<DictionaryStore>()(
             text: query,
             queryLang,
             definitionLang,
-            forceRelook: false,
           });
 
           if (result.success && result.data) {

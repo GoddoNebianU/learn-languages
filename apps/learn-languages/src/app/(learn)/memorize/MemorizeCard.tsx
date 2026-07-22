@@ -3,6 +3,7 @@
 import { VStack } from "@/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
+import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import { getFrontText } from "./card-text";
 import { formatIpaDisplay } from "@/utils/string";
 import {
@@ -10,7 +11,6 @@ import {
   CardBackFace,
   CardReversedSpeak,
   memorizeFont,
-  useDictionaryLookup,
 } from "./card-faces";
 
 interface MemorizeCardProps {
@@ -36,7 +36,7 @@ function MemorizeCard({
 }: MemorizeCardProps) {
   const displayFront = getFrontText(card, isReversed);
   const reveal = showAnswer || isCardMode;
-  const { onClickWord, modal } = useDictionaryLookup(card.queryLang);
+  const { onWordClick, dictionaryModal } = useDictionaryLookup(card.queryLang);
 
   return (
     <>
@@ -78,7 +78,7 @@ function MemorizeCard({
                       isAudioLoading={isAudioLoading}
                       isLoggedIn={isLoggedIn}
                       onPlayText={onPlayText}
-                      onClickWord={onClickWord}
+                      onClickWord={onWordClick}
                     />
                   </VStack>
                 </>
@@ -111,7 +111,7 @@ function MemorizeCard({
                       isAudioLoading={isAudioLoading}
                       isLoggedIn={isLoggedIn}
                       onPlayText={onPlayText}
-                      onClickWord={onClickWord}
+                      onClickWord={onWordClick}
                     />
                     {isReversed && (
                       <CardReversedSpeak
@@ -128,7 +128,7 @@ function MemorizeCard({
           )}
         </div>
       </div>
-      {modal}
+      {dictionaryModal}
     </>
   );
 }

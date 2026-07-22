@@ -2,14 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { DictionaryEntry } from "./DictionaryEntry";
-import { SpeakButtons } from "@/components/ui/SpeakButtons";
-import { useAudioPlayer } from "@/hooks/useAudioPlayer";
+import { DictionaryResult } from "./DictionaryResult";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { actionGetCardByWord, actionCreateCard, actionUpdateCard, actionDeleteCard } from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
-import type { CardType } from "@/modules/card/card-action-dto";
 import type { TSharedItem } from "@/shared/types/dictionary-type";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
@@ -22,6 +19,7 @@ import { Modal } from "@/design-system/modal";
 import { Spinner } from "@/design-system/spinner";
 import { RefreshCw, Trash2, ClipboardPaste, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import { buildCardPayloadFromLookup, buildDictionaryUrl } from "@/utils/dictionary";
 interface ReadingModeProps {
   queryLang: string;
   definitionLang: string;
@@ -32,8 +30,7 @@ type ProcessingState = "idle" | "looking-up" | "saving" | "done" | "error";
 export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: ReadingModeProps) {
   const t = useTranslations("dictionary");
   const router = useRouter();
-  const { speak, playOrReplay, isLoading } = useAudioPlayer();
-  const { handleResultMessage, handleError } = useAuthToast();
+  const { handleResultMessage } = useAuthToast();
   const [selectedDeckId, setSelectedDeckId] = useState<number | null>(
     decks.length > 0 ? decks[0].id : null
   );
@@ -78,24 +75,6 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       })),
     };
     return { card, cachedResult };
-  }
-
-  function buildCardPayload(data: TSharedItem) {
-    const hasIpa = data.entries.some((e) => e.ipa);
-    const hasSpaces = data.standardForm.includes(" ");
-    let cardType: CardType = "WORD";
-    if (!hasIpa) {
-      cardType = "SENTENCE";
-    } else if (hasSpaces) {
-      cardType = "PHRASE";
-    }
-    const ipa = data.entries.find((e) => e.ipa)?.ipa || null;
-    const meanings = data.entries.map((e) => ({
-      partOfSpeech: e.partOfSpeech || null,
-      definition: e.definition,
-      examples: e.example ? [{ example: e.example, translation: e.exampleTranslation ?? null }] : [],
-    }));
-    return { cardType, ipa, meanings };
   }
 
   function getStatusDisplay(state: ProcessingState): { icon: React.ReactNode; text: string } {
@@ -175,7 +154,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       setReadingSearchResult(lookupData);
 
       setProcessingState("saving");
-      const { cardType, ipa, meanings } = buildCardPayload(lookupData);
+      const { cardType, ipa, meanings } = buildCardPayloadFromLookup(lookupData);
 
       const cardResult = await actionCreateCard({
         deckId: selectedDeckId!,
@@ -223,7 +202,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       }
 
       const newResult = result.data;
-      const { ipa, meanings } = buildCardPayload(newResult);
+      const { ipa, meanings } = buildCardPayloadFromLookup(newResult);
 
       const updateResult = await actionUpdateCard({
         cardId: currentCardId,
@@ -266,12 +245,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
   };
 
   const handleDictClick = (word: string) => {
-    const params = new URLSearchParams({
-      q: word,
-      ql: queryLang,
-      dl: definitionLang,
-    });
-    router.push(`/dictionary?${params.toString()}`);
+    router.push(buildDictionaryUrl(word, queryLang, definitionLang));
   };
 
   const statusDisplay = getStatusDisplay(processingState);
@@ -318,46 +292,32 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
 
       {readingSearchResult ? (
         <Card padding="md" className="min-h-[calc(100vh-14rem)]">
-          <div className="mb-6 flex items-start justify-between">
-            <div className="flex-1">
-              <h2 className="mb-2 flex items-center gap-2 text-3xl font-bold text-gray-800">
-                {readingSearchResult.standardForm}
-                <SpeakButtons text={readingSearchResult.standardForm} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} />
-              </h2>
-              {readingSearchResult.inflectionNote && (
-                <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
-                  {readingSearchResult.inflectionNote}
-                </p>
-              )}
-            </div>
-            {currentCardId && (
-              <HStack align="center" gap={2} className="ml-4">
-                <IconButton
-                  onClick={handleRequery}
-                  disabled={isRequerying}
-                  title={t("relookup")}
-                  className="rounded-full text-gray-400 hover:bg-blue-50 hover:text-blue-500"
-                >
-                  <RefreshCw className={isRequerying ? "animate-spin" : ""} size={18} />
-                </IconButton>
-                <IconButton
-                  onClick={() => setShowDeleteConfirm(true)}
-                  title={t("deleteCard")}
-                  className="rounded-full text-gray-400 hover:bg-red-50 hover:text-red-500"
-                >
-                  <Trash2 size={18} />
-                </IconButton>
-              </HStack>
-            )}
-          </div>
-
-          <div className="space-y-6">
-            {readingSearchResult.entries.map((entry, index) => (
-              <div key={index} className="border-t border-gray-200 pt-4">
-                <DictionaryEntry entry={entry} speak={speak} playOrReplay={playOrReplay} isLoading={isLoading} isLoggedIn={isLoggedIn} onError={(err) => handleError(err, t("unexpectedError"))} onClickWord={handleDictClick} />
-              </div>
-            ))}
-          </div>
+          <DictionaryResult
+            result={readingSearchResult}
+            isLoggedIn={isLoggedIn}
+            onClickWord={handleDictClick}
+            actions={
+              currentCardId ? (
+                <HStack align="center" gap={2} className="ml-4">
+                  <IconButton
+                    onClick={handleRequery}
+                    disabled={isRequerying}
+                    title={t("relookup")}
+                    className="rounded-full text-gray-400 hover:bg-blue-50 hover:text-blue-500"
+                  >
+                    <RefreshCw className={isRequerying ? "animate-spin" : ""} size={18} />
+                  </IconButton>
+                  <IconButton
+                    onClick={() => setShowDeleteConfirm(true)}
+                    title={t("deleteCard")}
+                    className="rounded-full text-gray-400 hover:bg-red-50 hover:text-red-500"
+                  >
+                    <Trash2 size={18} />
+                  </IconButton>
+                </HStack>
+              ) : undefined
+            }
+          />
         </Card>
       ) : (
         <div className="min-h-[calc(100vh-14rem)]" />

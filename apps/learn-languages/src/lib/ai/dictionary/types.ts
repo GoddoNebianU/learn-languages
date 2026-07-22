@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { InflectionChainItem, InflectionNoteData } from "@/shared/types/dictionary-type";
 
 export interface DictionaryContext {
   queryLang: string;
@@ -11,8 +12,24 @@ export interface PreprocessResult {
   standardForm: string;
   confidence: "high" | "medium" | "low";
   reason: string;
-  inflectionNote?: string;
+  inflectionNote?: InflectionNoteData;
 }
+
+/**
+ * Zod schemas for the structured inflection note.
+ *
+ * Exported so `dictionary-service-dto.ts` can reuse them for the cache-schema
+ * registry without duplicating the shape.
+ */
+export const inflectionChainItemSchema: z.ZodType<InflectionChainItem> = z.object({
+  term: z.string(),
+  note: z.string().optional(),
+});
+
+export const inflectionNoteSchema: z.ZodType<InflectionNoteData> = z.object({
+  leadIn: z.string(),
+  chain: z.array(inflectionChainItemSchema).min(1),
+});
 
 /**
  * Schema for validating LLM preprocess output.
@@ -36,7 +53,10 @@ export const preprocessResultSchema: z.ZodType<PreprocessResult> = z.object({
     return "low";
   }),
   reason: z.string(),
-  inflectionNote: z.string().optional(),
+  inflectionNote: inflectionNoteSchema
+    .nullable()
+    .optional()
+    .transform((v) => v ?? undefined),
 });
 
 export interface EntriesGenerationResult {

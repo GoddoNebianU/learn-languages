@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { InflectionNoteData } from "@/shared/types/dictionary-type";
+import { inflectionNoteSchema } from "@/lib/ai/dictionary/types";
 
 export type ServiceOutputLookUp = {
   standardForm: string;
@@ -9,7 +11,7 @@ export type ServiceOutputLookUp = {
     example: string;
     exampleTranslation?: string;
   }>;
-  inflectionNote?: string;
+  inflectionNote?: InflectionNoteData;
 };
 
 /** Schema for validating cached dictionary lookup results read from AiCache. */
@@ -24,5 +26,8 @@ export const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> = z.objec
       exampleTranslation: z.string().optional(),
     }),
   ),
-  inflectionNote: z.string().optional(),
+  inflectionNote: inflectionNoteSchema
+    .nullable()
+    .optional()
+    .transform((v) => v ?? undefined),
 });

@@ -3,11 +3,11 @@
 import { useRef, useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import type { CardPlacement } from "./word-wall-layout";
+import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import {
   CardFrontFace,
   CardBackFace,
   memorizeFont,
-  useDictionaryLookup,
 } from "../card-faces";
 
 interface WordWallCardProps {
@@ -48,7 +48,7 @@ export function WordWallCard({
   // isReversed 只设初始翻转面，不传给 faces —— 否则 content-swap + 翻转 = 双重反转
   const [flipped, setFlipped] = useState(isReversed);
   const [grabbing, setGrabbing] = useState(false);
-  const { onClickWord, modal } = useDictionaryLookup(card.queryLang);
+  const { onWordClick, dictionaryModal } = useDictionaryLookup(card.queryLang);
 
   const parentBounds = () => {
     const rect = rootRef.current?.parentElement?.getBoundingClientRect();
@@ -149,14 +149,14 @@ export function WordWallCard({
                   isAudioLoading={isAudioLoading}
                   isLoggedIn={isLoggedIn}
                   onPlayText={onPlayText}
-                  onClickWord={onClickWord}
+                  onClickWord={onWordClick}
                 />
               </div>
             </div>
           </div>
         </div>
       </div>
-      {modal}
+      {dictionaryModal}
     </>
   );
 }
