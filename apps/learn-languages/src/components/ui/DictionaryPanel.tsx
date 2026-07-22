@@ -74,8 +74,8 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
   }, [word, queryLang, defLang]);
 
   return (
-    <div className="flex max-h-full w-full flex-col overflow-hidden rounded-xl bg-white shadow-xl">
-      <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
+    <div className="flex h-full w-full flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+      <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-3">
         <div className="flex items-center gap-2">
           <BookOpen size={16} className="text-primary-500" />
           <span className="text-lg font-bold text-gray-900">{word}</span>

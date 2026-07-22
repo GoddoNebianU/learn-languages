@@ -33,7 +33,7 @@ export function LessonExplorerOverlay({ word, sentenceText, queryLang, defLang, 
       onClick={onClose}
     >
       <div
-        className="flex w-full max-w-md flex-col lg:h-[80vh]"
+        className="flex w-full max-w-md flex-col lg:h-[60vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <DictionaryPanel
@@ -45,7 +45,7 @@ export function LessonExplorerOverlay({ word, sentenceText, queryLang, defLang, 
         />
       </div>
       <div
-        className="flex w-full max-w-md flex-col lg:h-[80vh]"
+        className="flex w-full max-w-md flex-col lg:h-[60vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <TextExplainerPanel
