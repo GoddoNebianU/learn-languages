@@ -744,11 +744,6 @@
   "explainer": {
     "title": "Fraza Klarigo",
     "loading": "Generado de klarigo…",
-    "failed": "Klarigo malsukcesis",
-    "regenerate": "Regeneri",
-    "translation": "Traduko",
-    "patterns": "Fraza Strukturo",
-    "words": "Vorta Analizo",
-    "notes": "Notoj"
+    "regenerate": "Regeneri"
   }
 }

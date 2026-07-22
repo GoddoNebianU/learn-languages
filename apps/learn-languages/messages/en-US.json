@@ -744,11 +744,6 @@
   "explainer": {
     "title": "Sentence Explanation",
     "loading": "Generating explanation…",
-    "failed": "Explanation failed",
-    "regenerate": "Regenerate",
-    "translation": "Translation",
-    "patterns": "Sentence Patterns",
-    "words": "Word Analysis",
-    "notes": "Notes"
+    "regenerate": "Regenerate"
   }
 }

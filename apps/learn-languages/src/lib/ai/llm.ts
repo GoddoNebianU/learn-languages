@@ -4,9 +4,15 @@ import { getServices, getLlmConfig } from "@/lib/capability";
 const log = createLogger("llm");
 
 const LLM_TIMEOUT_MS = 30_000;
+const LLM_STREAM_TIMEOUT_MS = 120_000;
 const LLM_RETRY_BASE_DELAY_MS = 1_000;
 const LLM_DEFAULT_MAX_RETRIES = 2;
 const LLM_TEMPERATURE = 0.2;
+
+export type ChatMessage =
+  | { role: "system"; content: string }
+  | { role: "user"; content: string }
+  | { role: "assistant"; content: string };
 
 async function fetchWithRetry(
   url: string,
@@ -37,11 +43,7 @@ async function fetchWithRetry(
   throw new Error("Max retries exceeded");
 }
 
-async function getAnswer(prompt: string | Array<
-  | { role: "system"; content: string }
-  | { role: "user"; content: string }
-  | { role: "assistant"; content: string }
->, options?: { jsonMode?: boolean }): Promise<string> {
+async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: boolean }): Promise<string> {
   const services = await getServices();
   const { apiKey, apiUrl, modelName } = getLlmConfig(services);
 
@@ -49,11 +51,7 @@ async function getAnswer(prompt: string | Array<
     throw new Error("LLM API key is not configured. Set it in SystemConfig services.");
   }
 
-  const messages: Array<
-    | { role: "system"; content: string }
-    | { role: "user"; content: string }
-    | { role: "assistant"; content: string }
-  > = typeof prompt === "string" ? [{ role: "user", content: prompt }] : prompt;
+  const messages: ChatMessage[] = typeof prompt === "string" ? [{ role: "user", content: prompt }] : prompt;
 
   const body: Record<string, unknown> = {
     model: modelName,
@@ -92,4 +90,77 @@ async function getAnswer(prompt: string | Array<
     return content.trim();
   }
 
-export { getAnswer };
+/** Streaming variant of `getAnswer` — yields incremental content deltas from the DeepSeek SSE response (`data: [DONE]` terminates). No retry: a mid-stream retry would need to re-send the entire request. */
+async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string> {
+  const services = await getServices();
+  const { apiKey, apiUrl, modelName } = getLlmConfig(services);
+
+  if (!apiKey) {
+    throw new Error("LLM API key is not configured. Set it in SystemConfig services.");
+  }
+
+  const body: Record<string, unknown> = {
+    model: modelName,
+    messages,
+    temperature: LLM_TEMPERATURE,
+    thinking: { type: "disabled" },
+    stream: true,
+  };
+
+  const response = await fetch(apiUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(LLM_STREAM_TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    throw new Error(`AI API streaming request failed: ${response.status}`);
+  }
+  if (!response.body) {
+    throw new Error("AI API returned no stream body");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+
+      let newlineIdx: number;
+      while ((newlineIdx = buffer.indexOf("\n\n")) !== -1) {
+        const rawEvent = buffer.slice(0, newlineIdx);
+        buffer = buffer.slice(newlineIdx + 2);
+
+        for (const line of rawEvent.split("\n")) {
+          if (!line.startsWith("data:")) continue;
+          const data = line.slice(5).trim();
+          if (data === "[DONE]") return;
+          if (!data) continue;
+
+          try {
+            const parsed = JSON.parse(data) as {
+              choices?: Array<{ delta?: { content?: string | null } }>;
+            };
+            const content = parsed.choices?.[0]?.delta?.content;
+            if (content) yield content;
+          } catch {
+            // skip malformed/keep-alive chunks
+          }
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export { getAnswer, getAnswerStream };
