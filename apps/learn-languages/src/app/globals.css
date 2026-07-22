@@ -26,14 +26,6 @@
   --text-2xl--line-height: calc(1.375 / 1.25);
   --text-3xl: 1.5rem;
   --text-3xl--line-height: calc(1.5 / 1.5);
-
-  --radius-xs: 0.0625rem;
-  --radius-sm: 0.125rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.5rem;
-  --radius-2xl: 0.625rem;
-  --radius-3xl: 0.75rem;
 }
 
 /**
@@ -166,6 +158,27 @@
   --color-primary-900: var(--primary-900);
   --color-primary-950: var(--primary-950);
 
+  /* shadcn 语义色 token — @theme 的 --color-* 映射生成 bg-card/text-muted-foreground/border-border 等工具类 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   /* 中性色 */
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
@@ -241,6 +254,9 @@
   --radius-3xl: 1rem;
   --radius-full: 9999px;
 
+  /* 阴影 - shadow-* 生成 shadow utility（shadow-primary 等） */
+  --shadow-primary: 0 4px 14px 0 rgba(133, 148, 168, 0.39);
+
   /* 层级 */
   --z-index-modal: 50;
 
@@ -285,20 +301,27 @@
   --background-secondary: #f3f4f6;
   --background-tertiary: #e5e7eb;
 
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #8594a8;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #eef1f5;
+  --accent-foreground: #414850;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --input: #e5e7eb;
+  --ring: #8594a8;
+
   /* 边框 */
   --border: #d1d5db;
   --border-secondary: #e5e7eb;
   --border-focus: #8594a8;
-
-  /* 圆角 - 更小的圆角 */
-  --radius-xs: 0.125rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.625rem;
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 1rem;
-  --radius-full: 9999px;
 
   /* 阴影 */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -306,7 +329,6 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  --shadow-primary: 0 4px 14px 0 rgba(133, 148, 168, 0.39);
 
   /* 间距 */
   --spacing-xs: 0.25rem;

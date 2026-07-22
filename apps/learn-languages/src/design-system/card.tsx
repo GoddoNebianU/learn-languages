@@ -25,7 +25,7 @@ const cardVariants = cva(
       },
       clickable: {
         true: cn(
-          "cursor-pointer hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0",
+          "cursor-pointer hover:shadow-primary hover:-translate-y-0.5 active:translate-y-0",
           focusRing
         ),
         false: "",
