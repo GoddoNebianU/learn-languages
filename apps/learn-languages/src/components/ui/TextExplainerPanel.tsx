@@ -53,6 +53,10 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-4">
+        <blockquote className="mb-4 border-l-4 border-primary-200 bg-gray-50 px-4 py-2">
+          <p className="text-sm text-gray-600" dir="auto">{text}</p>
+        </blockquote>
+
         {loading && !markdown && (
           <div className="flex items-center gap-2 py-4 text-sm text-gray-500">
             <Loader2 size={16} className="animate-spin" />
