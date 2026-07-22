@@ -1,9 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Languages } from "lucide-react";
-import { cn } from "@/utils/cn";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/design-system/dropdown-menu";
 
 const languages = [
   { code: "en-US", label: "English" },
@@ -14,37 +19,7 @@ const languages = [
 
 export function LanguageSettings() {
   const t = useTranslations("common");
-  const [isOpen, setIsOpen] = useState(false);
   const [pendingLocale, setPendingLocale] = useState<string | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const previousActiveElement = useRef<Element | null>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      previousActiveElement.current = document.activeElement;
-      const firstItem = menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]');
-      firstItem?.focus();
-    } else if (previousActiveElement.current instanceof HTMLElement) {
-      previousActiveElement.current.focus();
-      previousActiveElement.current = null;
-    }
-  }, [isOpen]);
 
   useEffect(() => {
     if (pendingLocale) {
@@ -53,79 +28,24 @@ export function LanguageSettings() {
     }
   }, [pendingLocale]);
 
-  const setLocale = (locale: string) => {
-    setPendingLocale(locale);
-  };
-
-  const handleMenuKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    const items = menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
-    if (!items) return;
-
-    const currentIndex = Array.from(items).indexOf(e.currentTarget);
-
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      const nextIndex = currentIndex < items.length - 1 ? currentIndex + 1 : 0;
-      items[nextIndex]?.focus();
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      const prevIndex = currentIndex > 0 ? currentIndex - 1 : items.length - 1;
-      items[prevIndex]?.focus();
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      setIsOpen(false);
-    } else if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      e.currentTarget.click();
-    }
-  };
-
   return (
-    <div className="relative" ref={menuRef}>
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && isOpen) {
-            e.preventDefault();
-            setIsOpen(false);
-          }
-        }}
-        className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
-        aria-label={t("switchLanguage")}
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-      >
-        <Languages size={20} />
-      </button>
-
-      <div
-        className={cn(
-          "absolute top-full right-0 z-50 mt-2 w-40 origin-top-right overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-black/5 transition-all duration-200",
-          isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
-        )}
-        role="menu"
-      >
-        <div className="py-1">
-          {languages.map((lang) => (
-            <button
-              key={lang.code}
-              type="button"
-              onClick={() => setLocale(lang.code)}
-              onKeyDown={handleMenuKeyDown}
-              tabIndex={isOpen ? 0 : -1}
-              className="inline-flex w-full items-center justify-start px-4 py-2.5 text-left text-gray-700 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
-              role="menuitem"
-            >
-              {lang.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {isOpen && (
-        <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} aria-hidden="true" />
-      )}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={t("switchLanguage")}
+        >
+          <Languages size={20} />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-40">
+        {languages.map((lang) => (
+          <DropdownMenuItem key={lang.code} onClick={() => setPendingLocale(lang.code)}>
+            {lang.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

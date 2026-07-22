@@ -41,6 +41,7 @@ const progressVariants = cva(
       },
       variant: {
         default: "[&>*]:bg-primary-500",
+        info: "[&>*]:bg-info-500",
         success: "[&>*]:bg-success-500",
         warning: "[&>*]:bg-warning-500",
         error: "[&>*]:bg-error-500",

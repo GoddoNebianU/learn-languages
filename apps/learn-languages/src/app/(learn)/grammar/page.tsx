@@ -14,6 +14,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/design-system/badge";
+import { Card } from "@/design-system/card";
 import { GRAMMAR_LANGUAGES } from "./grammar-languages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,12 +34,14 @@ export default async function GrammarIndexPage() {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {GRAMMAR_LANGUAGES.map((lang) => {
           const content = (
-            <div
+            <Card
+              variant="bordered"
+              padding="md"
               className={
-                "flex h-full flex-col items-center justify-center rounded-lg border-2 bg-white p-6 text-center transition-all " +
+                "flex h-full flex-col items-center justify-center text-center transition-all " +
                 (lang.available
-                  ? "border-gray-200 hover:border-primary-300 hover:shadow-md"
-                  : "border-gray-200 opacity-70")
+                  ? "hover:border-primary-300 hover:shadow-md"
+                  : "opacity-70")
               }
             >
               <span
@@ -56,7 +59,7 @@ export default async function GrammarIndexPage() {
                   {t("comingSoon")}
                 </Badge>
               )}
-            </div>
+            </Card>
           );
 
           return lang.available ? (

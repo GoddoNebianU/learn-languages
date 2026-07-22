@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { VStack } from "@/design-system/stack";
+import { AuthFormShell } from "@/components/ui/AuthFormShell";
 import { actionRequestPasswordReset } from "@/modules/auth/forgot-password-action";
 
 export function ForgotPasswordClient() {
@@ -35,38 +36,32 @@ export function ForgotPasswordClient() {
 
   if (sent) {
     return (
-      <div className="max-w-sm">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-2xl font-bold">{t("checkYourEmail")}</h1>
-            <p className="text-center text-gray-600">{t("resetPasswordEmailSentHint")}</p>
-            <Link href="/login" className="text-primary-500 hover:underline">
-              {t("backToLogin")}
-            </Link>
-          </VStack>
-        </div>
+      <AuthFormShell title={t("checkYourEmail")}>
+        <p className="text-center text-gray-600">{t("resetPasswordEmailSentHint")}</p>
+        <Link href="/login" className="text-primary-500 hover:underline">
+          {t("backToLogin")}
+        </Link>
+      </AuthFormShell>
     );
   }
 
   return (
-    <div className="max-w-sm">
-        <VStack gap={4} align="center" justify="center">
-          <h1 className="w-full text-center text-3xl font-bold">{t("forgotPassword")}</h1>
-          <p className="text-center text-sm text-gray-600">{t("forgotPasswordHint")}</p>
-          <VStack gap={0} align="center" justify="center" className="w-full">
-            <Input
-              type="email"
-              placeholder={t("emailPlaceholder")}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </VStack>
-          <Button variant="default" onClick={handleResetRequest} loading={loading} fullWidth>
-            {t("sendResetEmail")}
-          </Button>
-          <Link href="/login" className="text-center text-primary-500 hover:underline">
-            {t("backToLogin")}
-          </Link>
-        </VStack>
-      </div>
+    <AuthFormShell title={t("forgotPassword")}>
+      <p className="text-center text-sm text-gray-600">{t("forgotPasswordHint")}</p>
+      <VStack gap={0} align="center" justify="center" className="w-full">
+        <Input
+          type="email"
+          placeholder={t("emailPlaceholder")}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </VStack>
+      <Button variant="default" onClick={handleResetRequest} loading={loading} fullWidth>
+        {t("sendResetEmail")}
+      </Button>
+      <Link href="/login" className="text-center text-primary-500 hover:underline">
+        {t("backToLogin")}
+      </Link>
+    </AuthFormShell>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { Loader2, GraduationCap, RefreshCw, X } from "lucide-react";
+import { GraduationCap, RefreshCw } from "lucide-react";
 import { IconButton } from "@/design-system/icon-button";
+import { Spinner } from "@/design-system/spinner";
+import { FloatingPanel } from "@/components/ui/FloatingPanel";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { useExplainStream } from "@/hooks/useExplainStream";
 import { useTranslations } from "next-intl";
@@ -28,49 +30,39 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
   }, [text, queryLang, defLang]);
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-xl bg-white shadow-xl">
-      <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-3">
-        <div className="flex items-center gap-2">
+    <FloatingPanel
+      header={
+        <>
           <GraduationCap size={16} className="text-primary-500" />
-          <span className="text-sm font-bold text-gray-900">{t("title")}</span>
-          {loading && <Loader2 size={12} className="animate-spin text-gray-400" />}
-        </div>
-        <div className="flex items-center gap-1">
-          {markdown && !loading && (
-            <IconButton
-              onClick={() => start({ text, queryLang, definitionLang: defLang }, true)}
-              disabled={loading}
-              aria-label={t("regenerate")}
-              title={t("regenerate")}
-            >
-              <RefreshCw size={16} />
-            </IconButton>
-          )}
-          <IconButton onClick={onClose} aria-label="Close">
-            <X size={18} />
+          <span className="text-sm font-bold text-foreground">{t("title")}</span>
+          {loading && <Spinner size={12} />}
+        </>
+      }
+      actions={
+        markdown && !loading ? (
+          <IconButton onClick={() => start({ text, queryLang, definitionLang: defLang }, true)} disabled={loading} aria-label={t("regenerate")} title={t("regenerate")}>
+            <RefreshCw size={16} />
           </IconButton>
-        </div>
-      </div>
-
+        ) : undefined
+      }
+      onClose={onClose}
+    >
       <div className="shrink-0 border-b border-gray-100 bg-gray-50 px-5 py-3">
         <p className="text-sm text-gray-600" dir="auto">{text}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-4">
         {loading && !markdown && (
-          <div className="flex items-center gap-2 py-4 text-sm text-gray-500">
-            <Loader2 size={16} className="animate-spin" />
+          <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
+            <Spinner size={16} />
             {t("loading")}
           </div>
         )}
 
         {error && !loading && (
-          <div className="py-4 text-center text-sm text-gray-500">
+          <div className="py-4 text-center text-sm text-muted-foreground">
             {isUnauthorizedMessage(error) ? (
-              <Link
-                href={`/login?redirect=${encodeURIComponent(pathname)}`}
-                className="text-primary-500 underline hover:text-primary-600"
-              >
+              <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className="text-primary-500 underline hover:text-primary-600">
                 {tc("pleaseLogin")}
               </Link>
             ) : (
@@ -79,10 +71,8 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
           </div>
         )}
 
-        {markdown && (
-          <MarkdownRenderer className="prose-sm text-gray-700">{markdown}</MarkdownRenderer>
-        )}
+        {markdown && <MarkdownRenderer className="prose-sm text-gray-700">{markdown}</MarkdownRenderer>}
       </div>
-    </div>
+    </FloatingPanel>
   );
 }

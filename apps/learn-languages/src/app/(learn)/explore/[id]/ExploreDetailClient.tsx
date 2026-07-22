@@ -1,6 +1,7 @@
 "use client";
 
 import { Layers, Heart, ExternalLink, ArrowLeft } from "lucide-react";
+import { Card } from "@/design-system/card";
 import { IconButton } from "@/design-system/icon-button";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -70,7 +71,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
         <h1 className="text-lg font-semibold text-gray-900 sm:text-xl">{t("title")}</h1>
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+      <Card variant="bordered" padding="md">
         <div className="mb-6 flex items-start justify-between">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary-50 text-primary-500 sm:h-16 sm:w-16">
@@ -125,7 +126,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
           <ExternalLink size={18} />
           {t("viewContent")}
         </Link>
-      </div>
+      </Card>
     </>
   );
 }

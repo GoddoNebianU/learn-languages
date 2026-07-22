@@ -1,6 +1,7 @@
 "use client";
 
 import { VStack } from "@/design-system/stack";
+import { Card } from "@/design-system/card";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
@@ -40,8 +41,9 @@ function MemorizeCard({
 
   return (
     <>
-      <div
-        className={`mb-6 flex min-h-[30dvh] h-auto flex-col rounded-xl border border-gray-200 bg-white shadow-sm ${memorizeFont.className}`}
+      <Card
+        variant="bordered"
+        className={`mb-6 flex min-h-[30dvh] h-auto flex-col ${memorizeFont.className}`}
       >
         <div className="flex-1 overflow-visible">
           {isDictation ? (
@@ -127,7 +129,7 @@ function MemorizeCard({
             </>
           )}
         </div>
-      </div>
+      </Card>
       {dictionaryModal}
     </>
   );

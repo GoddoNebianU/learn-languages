@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Letter, SupportedAlphabets } from "@/lib/interfaces";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Card } from "@/design-system/card";
 import { AlphabetCard } from "./AlphabetCard";
 
 const alphabetOptions: { value: SupportedAlphabets; label: string; color: string }[] = [
@@ -61,10 +62,13 @@ export default function Alphabet() {
 
         <div className="grid grid-cols-2 gap-4">
           {alphabetOptions.map((option) => (
-            <button
+            <Card
               key={option.value}
+              variant="flat"
+              padding="sm"
+              clickable
               onClick={() => setChosenAlphabet(option.value)}
-              className="group cursor-pointer rounded-lg border border-gray-200 bg-white p-4 text-center transition-all hover:border-primary-300 hover:shadow-md sm:border-2 sm:p-6"
+              className="text-center"
             >
               <span
                 className="mb-2 block text-3xl font-bold sm:text-4xl"
@@ -73,7 +77,7 @@ export default function Alphabet() {
                 {option.label}
               </span>
               <span className="text-sm text-gray-600 sm:text-base">{t(option.value)}</span>
-            </button>
+            </Card>
           ))}
         </div>
       </>

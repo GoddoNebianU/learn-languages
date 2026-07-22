@@ -4,6 +4,7 @@
  * 使用 Design System 重写的卡片列表组件
  */
 import { VStack } from "@/design-system/stack";
+import { Card } from "@/design-system/card";
 import { cn } from "@/utils/cn";
 
 interface CardListProps {
@@ -13,10 +14,10 @@ interface CardListProps {
 
 export function CardList({ children, className }: CardListProps) {
   return (
-    <div className={cn("max-h-none overflow-visible rounded-lg border-2 border-gray-200", className)}>
+    <Card variant="bordered" padding="none" className={cn("max-h-none overflow-visible", className)}>
       <VStack gap={0} align="stretch">
         {children}
       </VStack>
-    </div>
+    </Card>
   );
 }

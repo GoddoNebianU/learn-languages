@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { VStack } from "@/design-system/stack";
+import { AuthFormShell } from "@/components/ui/AuthFormShell";
 
 export function ResetPasswordClient() {
   const t = useTranslations("auth");
@@ -62,59 +63,48 @@ export function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="max-w-sm">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-2xl font-bold">
-              {t("resetPasswordSuccessTitle")}
-            </h1>
-            <p className="text-center text-gray-600">{t("resetPasswordSuccessHint")}</p>
-            <Link href="/login" className="text-primary-500 hover:underline">
-              {t("backToLogin")}
-            </Link>
-          </VStack>
-        </div>
+      <AuthFormShell title={t("resetPasswordSuccessTitle")}>
+        <p className="text-center text-gray-600">{t("resetPasswordSuccessHint")}</p>
+        <Link href="/login" className="text-primary-500 hover:underline">
+          {t("backToLogin")}
+        </Link>
+      </AuthFormShell>
     );
   }
 
   if (!token) {
     return (
-      <div className="max-w-sm">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-2xl font-bold">{t("invalidToken")}</h1>
-            <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
-            <Link href="/forgot-password" className="text-primary-500 hover:underline">
-              {t("requestNewToken")}
-            </Link>
-          </VStack>
-        </div>
+      <AuthFormShell title={t("invalidToken")}>
+        <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
+        <Link href="/forgot-password" className="text-primary-500 hover:underline">
+          {t("requestNewToken")}
+        </Link>
+      </AuthFormShell>
     );
   }
 
   return (
-    <div className="max-w-sm">
-        <VStack gap={4} align="center" justify="center">
-          <h1 className="w-full text-center text-3xl font-bold">{t("resetPassword")}</h1>
-          <VStack gap={0} align="center" justify="center" className="w-full">
-            <Input
-              type="password"
-              placeholder={t("newPassword")}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <Input
-              type="password"
-              placeholder={t("confirmPassword")}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-          </VStack>
-          <Button variant="default" onClick={handleResetPassword} loading={loading} fullWidth>
-            {t("resetPassword")}
-          </Button>
-          <Link href="/login" className="text-center text-primary-500 hover:underline">
-            {t("backToLogin")}
-          </Link>
-        </VStack>
-      </div>
+    <AuthFormShell title={t("resetPassword")}>
+      <VStack gap={0} align="center" justify="center" className="w-full">
+        <Input
+          type="password"
+          placeholder={t("newPassword")}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <Input
+          type="password"
+          placeholder={t("confirmPassword")}
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+        />
+      </VStack>
+      <Button variant="default" onClick={handleResetPassword} loading={loading} fullWidth>
+        {t("resetPassword")}
+      </Button>
+      <Link href="/login" className="text-center text-primary-500 hover:underline">
+        {t("backToLogin")}
+      </Link>
+    </AuthFormShell>
   );
 }

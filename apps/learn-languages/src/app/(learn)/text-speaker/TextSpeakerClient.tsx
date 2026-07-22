@@ -339,9 +339,9 @@ export function TextSpeakerClient() {
       </Card>
       {/* 保存列表 */}
       {showSaveList && (
-        <div className="mt-4 overflow-hidden rounded-lg border border-gray-200">
+        <Card variant="flat" padding="sm" className="mt-4 overflow-hidden">
           <SaveList show={showSaveList} handleUse={handleUseItem}></SaveList>
-        </div>
+        </Card>
       )}
     </>
   );

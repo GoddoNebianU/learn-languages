@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import type { CardPlacement } from "./word-wall-layout";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
+import { Card } from "@/design-system/card";
 import {
   CardFrontFace,
   CardBackFace,
@@ -130,7 +131,11 @@ export function WordWallCard({
           >
             <div className="absolute inset-0 flex flex-col [backface-visibility:hidden]">
               <div {...headerHandlers} className={`${headerBase} border-gray-200`} />
-              <div className="flex min-h-0 flex-1 items-center justify-center rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm">
+              <Card
+                variant="flat"
+                padding="sm"
+                className="flex min-h-0 flex-1 items-center justify-center rounded-b-xl border-t-0"
+              >
                 <CardFrontFace
                   card={card}
                   isReversed={false}
@@ -138,7 +143,7 @@ export function WordWallCard({
                   isLoggedIn={isLoggedIn}
                   onPlayText={onPlayText}
                 />
-              </div>
+              </Card>
             </div>
             <div className="absolute inset-0 flex flex-col [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <div {...headerHandlers} className={`${headerBase} border-primary-300`} />

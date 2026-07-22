@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { VStack } from "@/design-system/stack";
+import { AuthFormShell } from "@/components/ui/AuthFormShell";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export function LoginClient() {
@@ -102,54 +103,50 @@ export function LoginClient() {
   };
 
   return (
-    <div className="max-w-sm">
-        <VStack gap={4} align="center" justify="center">
-          <h1 className="w-full text-center text-3xl font-bold">{t("title")}</h1>
+    <AuthFormShell title={t("title")}>
+      <VStack gap={0} align="center" justify="center" className="w-full">
+        <Input
+          placeholder={t("usernameOrEmailPlaceholder")}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-          <VStack gap={0} align="center" justify="center" className="w-full">
-            <Input
-              placeholder={t("usernameOrEmailPlaceholder")}
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
+        <Input
+          type="password"
+          placeholder={t("passwordPlaceholder")}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </VStack>
 
-            <Input
-              type="password"
-              placeholder={t("passwordPlaceholder")}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </VStack>
+      <Link
+        href="/forgot-password"
+        className="self-end text-sm text-gray-500 hover:text-primary-500"
+      >
+        {t("forgotPassword")}
+      </Link>
 
-          <Link
-            href="/forgot-password"
-            className="self-end text-sm text-gray-500 hover:text-primary-500"
-          >
-            {t("forgotPassword")}
-          </Link>
-
-          {showResendOption && (
-            <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm">
-              <p className="mb-2 text-yellow-800">
-                {t("emailNotVerifiedHint")}
-              </p>
-              <Button variant="link" onClick={handleResendVerification} className="text-sm">
-                {t("resendVerification")}
-              </Button>
-            </div>
-          )}
-
-          <Button variant="default" onClick={handleLogin} loading={loading} fullWidth>
-            {t("confirm")}
+      {showResendOption && (
+        <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm">
+          <p className="mb-2 text-yellow-800">
+            {t("emailNotVerifiedHint")}
+          </p>
+          <Button variant="link" onClick={handleResendVerification} className="text-sm">
+            {t("resendVerification")}
           </Button>
+        </div>
+      )}
 
-          <Link
-            href={"/signup" + (redirectTo ? `?redirect=${redirectTo}` : "")}
-            className="text-center text-primary-500 hover:underline"
-          >
-            {t("noAccountLink")}
-          </Link>
-        </VStack>
-      </div>
+      <Button variant="default" onClick={handleLogin} loading={loading} fullWidth>
+        {t("confirm")}
+      </Button>
+
+      <Link
+        href={"/signup" + (redirectTo ? `?redirect=${redirectTo}` : "")}
+        className="text-center text-primary-500 hover:underline"
+      >
+        {t("noAccountLink")}
+      </Link>
+    </AuthFormShell>
   );
 }

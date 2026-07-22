@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
 import { VStack } from "@/design-system/stack";
+import { AuthFormShell } from "@/components/ui/AuthFormShell";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export function SignUpClient() {
@@ -103,68 +104,61 @@ export function SignUpClient() {
 
   if (verificationSent) {
     return (
-      <div className="max-w-sm">
-          <VStack gap={4} align="center" justify="center">
-            <h1 className="w-full text-center text-2xl font-bold">{t("verifyYourEmail")}</h1>
-            <p className="text-center text-gray-600">
-              {t("verificationEmailSentHint", { email })}
-            </p>
-            <Link href="/login" className="text-primary-500 hover:underline">
-              {t("backToLogin")}
-            </Link>
-            <Button variant="secondary" onClick={handleResendVerification} loading={resendLoading}>
-              {t("resendVerification")}
-            </Button>
-          </VStack>
-        </div>
+      <AuthFormShell title={t("verifyYourEmail")}>
+        <p className="text-center text-gray-600">
+          {t("verificationEmailSentHint", { email })}
+        </p>
+        <Link href="/login" className="text-primary-500 hover:underline">
+          {t("backToLogin")}
+        </Link>
+        <Button variant="secondary" onClick={handleResendVerification} loading={resendLoading}>
+          {t("resendVerification")}
+        </Button>
+      </AuthFormShell>
     );
   }
 
   return (
-    <div className="max-w-sm">
-        <VStack gap={4} align="center" justify="center">
-          <h1 className="w-full text-center text-3xl font-bold">{t("signUpTitle")}</h1>
+    <AuthFormShell title={t("signUpTitle")}>
+      <VStack gap={0} align="center" justify="center" className="w-full">
+        <Input
+          placeholder={t("usernamePlaceholder")}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-          <VStack gap={0} align="center" justify="center" className="w-full">
-            <Input
-              placeholder={t("usernamePlaceholder")}
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
+        <Input
+          type="email"
+          placeholder={t("emailPlaceholder")}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-            <Input
-              type="email"
-              placeholder={t("emailPlaceholder")}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+        <Input
+          type="password"
+          placeholder={t("passwordPlaceholder")}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-            <Input
-              type="password"
-              placeholder={t("passwordPlaceholder")}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+        <Input
+          type="password"
+          placeholder={t("confirmPasswordPlaceholder")}
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+        />
+      </VStack>
 
-            <Input
-              type="password"
-              placeholder={t("confirmPasswordPlaceholder")}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-          </VStack>
+      <Button variant="default" onClick={handleSignUp} loading={loading} fullWidth>
+        {t("confirm")}
+      </Button>
 
-          <Button variant="default" onClick={handleSignUp} loading={loading} fullWidth>
-            {t("confirm")}
-          </Button>
-
-          <Link
-            href={"/login" + (redirectTo ? `?redirect=${redirectTo}` : "")}
-            className="text-center text-primary-500 hover:underline"
-          >
-            {t("hasAccountLink")}
-          </Link>
-        </VStack>
-      </div>
+      <Link
+        href={"/login" + (redirectTo ? `?redirect=${redirectTo}` : "")}
+        className="text-center text-primary-500 hover:underline"
+      >
+        {t("hasAccountLink")}
+      </Link>
+    </AuthFormShell>
   );
 }
