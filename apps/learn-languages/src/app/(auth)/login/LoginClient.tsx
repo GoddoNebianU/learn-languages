@@ -5,6 +5,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
@@ -14,6 +15,7 @@ import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export function LoginClient() {
   const t = useTranslations("auth");
+  const { handleError } = useAuthToast();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -78,7 +80,7 @@ export function LoginClient() {
             setShowResendOption(true);
             toast.error(t("emailNotVerified"));
           } else {
-            toast.error(error.message ?? t("loginFailed"));
+            handleError(error, t("loginFailed"));
           }
           return;
         }
@@ -91,7 +93,7 @@ export function LoginClient() {
           if (error.status === 403) {
             toast.error(t("emailNotVerified"));
           } else {
-            toast.error(error.message ?? t("loginFailed"));
+            handleError(error, t("loginFailed"));
           }
           return;
         }

@@ -166,7 +166,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       });
 
       if (!cardResult.success) {
-        toast.error(cardResult.message || t("saveFailed"));
+        handleResultMessage(cardResult.message, t("saveFailed"));
         setProcessingState("error");
         return;
       }
@@ -197,7 +197,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       });
 
       if (!result.success || !result.data) {
-        toast.error(result.message || t("relookupFailed"));
+        handleResultMessage(result.message, t("relookupFailed"));
         return;
       }
 
@@ -212,7 +212,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       });
 
       if (!updateResult.success) {
-        toast.error(updateResult.message || t("relookupFailed"));
+        handleResultMessage(updateResult.message, t("relookupFailed"));
         return;
       }
 
@@ -236,7 +236,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         setProcessingState("idle");
         setLastResult(null);
       } else {
-        toast.error(result.message || t("deleteCardFailed"));
+        handleResultMessage(result.message, t("deleteCardFailed"));
       }
     } catch {
       toast.error(t("deleteCardFailed"));

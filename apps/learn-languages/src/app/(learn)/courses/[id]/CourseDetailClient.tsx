@@ -13,6 +13,7 @@ import {
   ListChecks,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Badge } from "@/design-system/badge";
 import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
@@ -46,6 +47,7 @@ export function CourseDetailClient({
 }: CourseDetailClientProps) {
   const t = useTranslations("courses.detail");
   const tc = useTranslations("courses");
+  const { handleResultMessage } = useAuthToast();
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
   const [togglingEnroll, setTogglingEnroll] = useState(false);
@@ -85,7 +87,7 @@ export function CourseDetailClient({
       setEnrolled(!enrolled);
       toast.success(enrolled ? t("unenrolled") : t("enrolled"));
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   };
 

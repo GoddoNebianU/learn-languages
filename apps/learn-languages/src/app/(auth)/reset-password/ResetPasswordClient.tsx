@@ -5,6 +5,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
@@ -13,6 +14,7 @@ import { AuthFormShell } from "@/components/ui/AuthFormShell";
 
 export function ResetPasswordClient() {
   const t = useTranslations("auth");
+  const { handleError } = useAuthToast();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -50,7 +52,7 @@ export function ResetPasswordClient() {
     });
 
     if (error) {
-      toast.error(error.message ?? t("resetPasswordFailed"));
+      handleError(error, t("resetPasswordFailed"));
     } else {
       setSuccess(true);
       toast.success(t("resetPasswordSuccess"));

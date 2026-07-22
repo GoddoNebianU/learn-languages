@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Field } from "@/design-system/field";
@@ -12,6 +13,7 @@ import { LENGTH_MIN_PASSWORD } from "@/shared/constants/constant";
 
 export function SecuritySection() {
   const t = useTranslations("user_profile.edit");
+  const { handleError } = useAuthToast();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -33,7 +35,7 @@ export function SecuritySection() {
         revokeOtherSessions: false,
       });
       if (error) {
-        toast.error(error.message || t("passwordChangeFailed"));
+        handleError(error, t("passwordChangeFailed"));
       } else {
         toast.success(t("passwordChanged"));
         setCurrentPassword("");

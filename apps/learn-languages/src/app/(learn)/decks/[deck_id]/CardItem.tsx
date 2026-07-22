@@ -34,7 +34,7 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
   const [showEditModal, setShowEditModal] = useState(false);
   const t = useTranslations("deck_id");
   const tCommon = useTranslations("common");
-  const { handleError } = useAuthToast();
+  const { handleError, handleResultMessage } = useAuthToast();
 
   const frontText = card.word;
   const backText = card.meanings
@@ -48,7 +48,7 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
         toast.success(t("cardDeleted"));
         onDel();
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     } catch (error) {
       handleError(error, tCommon("unknownError"));
@@ -63,7 +63,7 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
         toast.success(card.hidden ? t("cardShown") : t("cardHidden"));
         onUpdated();
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     } catch (error) {
       handleError(error, tCommon("unknownError"));

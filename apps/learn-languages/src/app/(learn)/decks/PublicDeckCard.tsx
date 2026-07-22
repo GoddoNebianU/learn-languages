@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { actionToggleDeckFavorite } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";
+import { useAuthToast } from "@/hooks/useAuthToast";
 
 export type FavoriteState = { isFavorited: boolean; favoriteCount: number };
 
@@ -26,6 +27,7 @@ export function PublicDeckCard({
 }: PublicDeckCardProps) {
   const router = useRouter();
   const et = useTranslations("explore");
+  const { handleResultMessage } = useAuthToast();
   const isFavorited = favoriteState?.isFavorited ?? false;
   const favoriteCount = favoriteState?.favoriteCount ?? deck.favoriteCount;
 
@@ -35,7 +37,7 @@ export function PublicDeckCard({
     const result = await actionToggleDeckFavorite({ deckId: deck.id });
     if (result.success && result.data) {
       onUpdateFavorite(deck.id, result.data.isFavorited, result.data.favoriteCount);
-    } else { toast.error(result.message); }
+    } else { handleResultMessage(result.message); }
   };
 
   return (

@@ -5,6 +5,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
@@ -14,6 +15,7 @@ import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 export function SignUpClient() {
   const t = useTranslations("auth");
+  const { handleError } = useAuthToast();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -72,7 +74,7 @@ export function SignUpClient() {
         password: password,
       });
       if (error) {
-        toast.error(error.message ?? t("signUpFailed"));
+        handleError(error, t("signUpFailed"));
         return;
       }
       setVerificationSent(true);

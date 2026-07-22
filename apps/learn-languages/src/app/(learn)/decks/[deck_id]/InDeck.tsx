@@ -89,7 +89,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
   const router = useRouter();
   const t = useTranslations("deck_id");
   const tCommon = useTranslations("common");
-  const { handleError } = useAuthToast();
+  const { handleError, handleResultMessage } = useAuthToast();
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -151,7 +151,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
       cardIds: newCards.map((c) => c.id),
     });
     if (!result.success) {
-      toast.error(result.message);
+      handleResultMessage(result.message);
       refreshCards(); // Revert on failure
     }
   };
@@ -161,7 +161,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
     if (result.success && result.data) {
       setCards(result.data);
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   };
 
@@ -172,7 +172,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         toast.success(t("cardDeleted"));
         await refreshCards();
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     } catch (error) {
       handleError(error, tCommon("unknownError"));
@@ -186,7 +186,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         toast.success(result.message);
         router.push("/decks");
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     } catch (error) {
       handleError(error, tCommon("unknownError"));

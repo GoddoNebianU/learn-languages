@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import Link from "next/link";
 import { actionToggleDeckFavorite, actionCheckDeckFavorite } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";
@@ -21,6 +22,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
   const router = useRouter();
   const t = useTranslations("exploreDetail");
   const locale = useLocale();
+  const { handleResultMessage } = useAuthToast();
   const [isFavorited, setIsFavorited] = useState(false);
   const [favoriteCount, setFavoriteCount] = useState(deck.favoriteCount);
 
@@ -50,7 +52,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
       setFavoriteCount(result.data.favoriteCount);
       toast.success(result.data.isFavorited ? t("favorited") : t("unfavorited"));
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   };
 

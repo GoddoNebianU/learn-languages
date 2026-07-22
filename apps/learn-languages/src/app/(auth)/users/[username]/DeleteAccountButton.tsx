@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Modal } from "@/design-system/modal";
@@ -17,6 +18,7 @@ interface DeleteAccountButtonProps {
 export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
   const t = useTranslations("user_profile");
   const router = useRouter();
+  const { handleResultMessage } = useAuthToast();
   const [showModal, setShowModal] = useState(false);
   const [confirmUsername, setConfirmUsername] = useState("");
   const [loading, setLoading] = useState(false);
@@ -34,7 +36,7 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
         await authClient.signOut();
         router.push("/");
       } else {
-        toast.error(result.message || t("deleteAccount.failed"));
+        handleResultMessage(result.message, t("deleteAccount.failed"));
       }
     } catch {
       toast.error(t("deleteAccount.failed"));

@@ -8,9 +8,9 @@ import { Input } from "@/design-system/input";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { actionDeleteDeck, actionUpdateDeck } from "@/modules/deck/deck-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
@@ -64,6 +64,7 @@ interface DeckCardProps {
 const DeckCard = ({ deck, onUpdateDeck, onDeleteDeck }: DeckCardProps) => {
   const router = useRouter();
   const t = useTranslations("decks");
+  const { handleResultMessage } = useAuthToast();
   const [showRenameModal, setShowRenameModal] = useState(false);
   const [renameValue, setRenameValue] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -79,7 +80,7 @@ const DeckCard = ({ deck, onUpdateDeck, onDeleteDeck }: DeckCardProps) => {
     if (result.success) {
       onUpdateDeck(deck.id, { visibility: newVisibility });
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   };
 
@@ -97,7 +98,7 @@ const handleRenameConfirm = async () => {
     if (result.success) {
       onUpdateDeck(deck.id, { name: renameValue.trim() });
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   }
   setShowRenameModal(false);
@@ -115,7 +116,7 @@ const handleDeleteConfirm = async () => {
     if (result.success) {
       onDeleteDeck(deck.id);
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   }
   setShowDeleteModal(false);

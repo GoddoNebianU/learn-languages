@@ -32,7 +32,7 @@ interface AddCardModalProps {
 export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalProps) {
   const t = useTranslations("deck_id");
   const tCommon = useTranslations("common");
-  const { handleError } = useAuthToast();
+  const { handleError, handleResultMessage } = useAuthToast();
 
   const [cardType, setCardType] = useState<CardType>("WORD");
   const [word, setWord] = useState("");
@@ -100,7 +100,7 @@ export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalP
     })
       .then((cardResult) => {
         if (!cardResult.success) {
-          toast.error(cardResult.message || t("createCardFailed"));
+          handleResultMessage(cardResult.message, t("createCardFailed"));
           return;
         }
         onAdded();

@@ -31,7 +31,7 @@ export function useAuthToast() {
    * If it's an auth error, shows the login toast and returns true.
    * Otherwise shows a generic error toast and returns false.
    */
-  const handleResultMessage = (message: string | undefined, fallback: string): boolean => {
+  const handleResultMessage = (message: string | undefined, fallback?: string): boolean => {
     if (isUnauthorizedMessage(message)) {
       showLoginToast();
       return true;

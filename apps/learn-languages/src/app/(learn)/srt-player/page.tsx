@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/design-system/button";
 import { HStack } from "@/design-system/stack";
@@ -20,6 +21,7 @@ export default function SrtPlayerPage() {
   const t = useTranslations("home");
   const srtT = useTranslations("srt_player");
   const tc = useTranslations("common");
+  const { handleError } = useAuthToast();
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const { uploadVideo, uploadSubtitle } = useFileUpload();
@@ -67,7 +69,7 @@ export default function SrtPlayerPage() {
           toast.success(srtT("subtitleLoadSuccess"));
         })
         .catch((error) => {
-          toast.error(srtT("subtitleLoadFailed") + ": " + error.message);
+          handleError(error, srtT("subtitleLoadFailed"));
         });
     }
   }, [srtT, subtitleUrl, setSubtitleData]);
@@ -78,7 +80,7 @@ export default function SrtPlayerPage() {
         setVideoUrl(url);
       },
       (error) => {
-        toast.error(srtT("videoUploadFailed") + ": " + error.message);
+        handleError(error, srtT("videoUploadFailed"));
       }
     );
   };
@@ -89,7 +91,7 @@ export default function SrtPlayerPage() {
         setSubtitleUrl(url);
       },
       (error) => {
-        toast.error(srtT("subtitleUploadFailed") + ": " + error.message);
+        handleError(error, srtT("subtitleUploadFailed"));
       }
     );
   };

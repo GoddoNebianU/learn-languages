@@ -12,6 +12,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
@@ -39,6 +40,7 @@ interface AdminUsersProps {
 export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
   const t = useTranslations("admin.users");
   const router = useRouter();
+  const { handleResultMessage } = useAuthToast();
   const [users, setUsers] = useState(initialUsers);
   const [search, setSearch] = useState(initialSearch);
   const [showCreate, setShowCreate] = useState(false);
@@ -61,7 +63,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
       setShowCreate(false);
       toast.success(result.message);
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   }
 
@@ -85,7 +87,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
       setEditingUser(null);
       toast.success(result.message);
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
   }
 
@@ -97,7 +99,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
         setConfirmingId(null);
         toast.success(result.message);
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     });
   }
@@ -112,7 +114,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
         );
         toast.success(result.message);
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
       setTogglingId(null);
     });

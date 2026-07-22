@@ -4,9 +4,9 @@ import { Layers, Heart, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { actionToggleDeckFavorite } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputUserFavoriteDeck } from "@/modules/deck/deck-action-dto";
+import { useAuthToast } from "@/hooks/useAuthToast";
 
 interface FavoriteCardProps {
   favorite: ActionOutputUserFavoriteDeck;
@@ -16,6 +16,7 @@ interface FavoriteCardProps {
 export function FavoriteCard({ favorite, onRemoveFavorite }: FavoriteCardProps) {
   const router = useRouter();
   const ft = useTranslations("favorites");
+  const { handleResultMessage } = useAuthToast();
   const [isRemoving, setIsRemoving] = useState(false);
 
   const handleRemove = async (e: React.MouseEvent) => {
@@ -24,7 +25,7 @@ export function FavoriteCard({ favorite, onRemoveFavorite }: FavoriteCardProps) 
     setIsRemoving(true);
     const result = await actionToggleDeckFavorite({ deckId: favorite.id });
     if (result.success) onRemoveFavorite(favorite.id);
-    else toast.error(result.message);
+    else handleResultMessage(result.message);
     setIsRemoving(false);
   };
 

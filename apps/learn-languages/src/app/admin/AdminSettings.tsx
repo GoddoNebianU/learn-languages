@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
@@ -96,6 +97,7 @@ function ToggleField({ label, description, checked, onChange }: { label: string;
 export function AdminSettings({ initialSettings }: AdminSettingsProps) {
   const t = useTranslations("admin.settings");
   const router = useRouter();
+  const { handleResultMessage } = useAuthToast();
   const [isSaving, startSaveTransition] = useTransition();
   const [isLoggingOut, startLogoutTransition] = useTransition();
 
@@ -134,7 +136,7 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
         router.refresh();
         toast.success(result.message);
       } else {
-        toast.error(result.message);
+        handleResultMessage(result.message);
       }
     });
   }

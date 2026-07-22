@@ -17,6 +17,7 @@ import { Skeleton } from "@/design-system/skeleton";
 import { Plus, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { buildCardPayloadFromLookup, buildDictionaryUrl } from "@/utils/dictionary";
+import { useAuthToast } from "@/hooks/useAuthToast";
 
 interface NormalModeProps {
   queryLang: string;
@@ -29,6 +30,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   const t = useTranslations("dictionary");
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { handleResultMessage } = useAuthToast();
 
   const {
     query,
@@ -134,7 +136,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
       });
 
       if (!cardResult.success) {
-        toast.error(cardResult.message || t("saveFailed"));
+        handleResultMessage(cardResult.message, t("saveFailed"));
         setIsSaving(false);
         return;
       }

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { Card } from "@/design-system/card";
 import { Input } from "@/design-system/input";
 import { Textarea } from "@/design-system/textarea";
@@ -24,6 +25,7 @@ export function ProfileSection({
 }: ProfileSectionProps) {
   const t = useTranslations("user_profile.edit");
   const router = useRouter();
+  const { handleResultMessage } = useAuthToast();
 
   const [displayUsername, setDisplayUsername] = useState(initialDisplayUsername ?? "");
   const [bio, setBio] = useState(initialBio ?? "");
@@ -41,7 +43,7 @@ export function ProfileSection({
         toast.success(t("profileSaved"));
         router.refresh();
       } else {
-        toast.error(result.message || t("profileSaveFailed"));
+        handleResultMessage(result.message, t("profileSaveFailed"));
       }
     });
   }

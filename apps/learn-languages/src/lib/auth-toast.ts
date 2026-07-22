@@ -27,7 +27,7 @@ export function showLoginRequiredToast(): void {
  */
 export function handleResultMessage(
   message: string | undefined,
-  fallback: string,
+  fallback?: string,
 ): void {
   if (isUnauthorizedMessage(message)) {
     showLoginRequiredToast();

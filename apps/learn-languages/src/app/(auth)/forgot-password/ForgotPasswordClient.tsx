@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
 import { Button } from "@/design-system/button";
@@ -12,6 +13,7 @@ import { actionRequestPasswordReset } from "@/modules/auth/forgot-password-actio
 
 export function ForgotPasswordClient() {
   const t = useTranslations("auth");
+  const { handleResultMessage } = useAuthToast();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -26,7 +28,7 @@ export function ForgotPasswordClient() {
     const result = await actionRequestPasswordReset({ email });
 
     if (!result.success) {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     } else {
       setSent(true);
       toast.success(result.message);

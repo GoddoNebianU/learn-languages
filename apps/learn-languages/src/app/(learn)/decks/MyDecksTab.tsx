@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Layers, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { Button } from "@/design-system/button";
 import { Input } from "@/design-system/input";
 import { Modal } from "@/design-system/modal";
@@ -34,6 +33,7 @@ import {
 } from "@dnd-kit/sortable";
 import { SortableDeckCard } from "./DeckCard";
 import { useDecksTabData } from "./useDecksTabData";
+import { useAuthToast } from "@/hooks/useAuthToast";
 
 interface MyDecksTabProps {
   tab: string;
@@ -42,6 +42,7 @@ interface MyDecksTabProps {
 
 export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
   const dt = useTranslations("decks");
+  const { handleResultMessage } = useAuthToast();
 
   const loader = () => actionGetDecksByUserId({ userId: currentUserId });
 
@@ -73,7 +74,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
     setMyDecks(newOrder);
     const result = await actionReorderDecks({ deckIds: newOrder.map((d) => d.id) });
     if (!result.success) {
-      toast.error(result.message);
+      handleResultMessage(result.message);
       reload();
     }
   };
@@ -96,7 +97,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
         setMyDecks((prev) => (prev ? [...prev, newDeck] : [newDeck]));
       }
     } else {
-      toast.error(result.message);
+      handleResultMessage(result.message);
     }
     setShowCreateModal(false);
     setNewDeckName("");

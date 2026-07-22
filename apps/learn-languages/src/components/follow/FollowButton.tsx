@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/design-system/button";
 import { actionToggleFollow } from "@/modules/follow/follow-action";
-import { toast } from "sonner";
+import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
 
 interface FollowButtonProps {
@@ -20,6 +20,7 @@ export function FollowButton({
   const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
   const [isPending, startTransition] = useTransition();
   const t = useTranslations("follow");
+  const { handleResultMessage } = useAuthToast();
 
   const handleToggleFollow = () => {
     startTransition(async () => {
@@ -28,7 +29,7 @@ export function FollowButton({
         setIsFollowing(result.data.isFollowing);
         onFollowChange?.(result.data.isFollowing, result.data.followersCount);
       } else {
-        toast.error(result.message || t("followFailed"));
+        handleResultMessage(result.message, t("followFailed"));
       }
     });
   };
