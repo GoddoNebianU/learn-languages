@@ -1,5 +1,6 @@
 "use client";
 
+import { Spinner } from "@/design-system/spinner";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -138,7 +139,7 @@ export function DictionaryClient({ initialDecks }: DictionaryClientProps) {
     <Suspense
       fallback={
         <div className="flex min-h-[50vh] items-center justify-center">
-          <p>Loading...</p>
+          <Spinner />
         </div>
       }
     >

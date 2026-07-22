@@ -62,7 +62,7 @@ export function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="w-96 max-w-full">
+      <div className="max-w-sm">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-2xl font-bold">
               {t("resetPasswordSuccessTitle")}
@@ -78,7 +78,7 @@ export function ResetPasswordClient() {
 
   if (!token) {
     return (
-      <div className="w-96 max-w-full">
+      <div className="max-w-sm">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-2xl font-bold">{t("invalidToken")}</h1>
             <p className="text-center text-gray-600">{t("invalidTokenHint")}</p>
@@ -91,7 +91,7 @@ export function ResetPasswordClient() {
   }
 
   return (
-    <div className="w-96 max-w-full">
+    <div className="max-w-sm">
         <VStack gap={4} align="center" justify="center">
           <h1 className="w-full text-center text-3xl font-bold">{t("resetPassword")}</h1>
           <VStack gap={0} align="center" justify="center" className="w-full">

@@ -35,7 +35,7 @@ export function ForgotPasswordClient() {
 
   if (sent) {
     return (
-      <div className="w-96 max-w-full">
+      <div className="max-w-sm">
           <VStack gap={4} align="center" justify="center">
             <h1 className="w-full text-center text-2xl font-bold">{t("checkYourEmail")}</h1>
             <p className="text-center text-gray-600">{t("resetPasswordEmailSentHint")}</p>
@@ -48,7 +48,7 @@ export function ForgotPasswordClient() {
   }
 
   return (
-    <div className="w-96 max-w-full">
+    <div className="max-w-sm">
         <VStack gap={4} align="center" justify="center">
           <h1 className="w-full text-center text-3xl font-bold">{t("forgotPassword")}</h1>
           <p className="text-center text-sm text-gray-600">{t("forgotPasswordHint")}</p>
