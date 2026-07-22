@@ -19,6 +19,7 @@ import { Field } from "@/design-system/field";
 import { IconButton } from "@/design-system/icon-button";
 import { Modal } from "@/design-system/modal";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
+import { EmptyState } from "@/design-system/empty-state";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
 import {
@@ -163,7 +164,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
 
         <Card variant="bordered" padding="md">
           {users.length === 0 ? (
-            <p className="py-8 text-center text-gray-500">{t("noUsers")}</p>
+            <EmptyState title={t("noUsers")} />
           ) : (
             <Table>
               <THead>

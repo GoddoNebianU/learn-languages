@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/design-system/button";
 import { Card } from "@/design-system/card";
 import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
+import { EmptyState } from "@/design-system/empty-state";
 import { actionGetUserProfileByUsername, actionGetUserProfileStats } from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";
@@ -222,7 +223,7 @@ export default async function UserPage({ params }: UserPageProps) {
       <Card variant="bordered" padding="md">
         <h2 className="mb-4 text-xl font-semibold text-gray-800">{t("decks.title")}</h2>
         {decks.length === 0 ? (
-          <p className="py-8 text-center text-gray-500">{t("decks.noDecks")}</p>
+          <EmptyState title={t("decks.noDecks")} />
         ) : (
           <div className="overflow-x-auto">
             <Table>

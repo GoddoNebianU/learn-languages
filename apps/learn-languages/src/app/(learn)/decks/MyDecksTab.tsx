@@ -9,6 +9,7 @@ import { Input } from "@/design-system/input";
 import { Modal } from "@/design-system/modal";
 import { Skeleton } from "@/design-system/skeleton";
 import { VStack } from "@/design-system/stack";
+import { EmptyState } from "@/design-system/empty-state";
 import { CardList } from "@/components/ui/CardList";
 import {
   actionCreateDeck,
@@ -116,12 +117,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
             <p className="text-sm text-gray-500">{dt("loading")}</p>
           </VStack>
         ) : !myDecks || myDecks.length === 0 ? (
-          <div className="py-8 text-center text-gray-400">
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-              <Layers size={24} className="text-gray-400" />
-            </div>
-            <p className="text-sm">{dt("noDecksYet")}</p>
-          </div>
+          <EmptyState icon={<Layers size={24} className="text-gray-400" />} title={dt("noDecksYet")} />
         ) : (
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={myDecks.map((d) => d.id)} strategy={verticalListSortingStrategy}>

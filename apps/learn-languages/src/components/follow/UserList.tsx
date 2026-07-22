@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/design-system/card";
+import { EmptyState } from "@/design-system/empty-state";
 
 interface UserItem {
   id: string;
@@ -17,7 +18,7 @@ interface UserListProps {
 
 export function UserList({ users, emptyMessage }: UserListProps) {
   if (users.length === 0) {
-    return <div className="py-8 text-center text-gray-500">{emptyMessage}</div>;
+    return <EmptyState title={emptyMessage} />;
   }
 
   return (

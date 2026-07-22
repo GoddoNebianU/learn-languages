@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { Badge } from "@/design-system/badge";
 import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
+import { EmptyState } from "@/design-system/empty-state";
 import { Spinner } from "@/design-system/spinner";
 import { Progress } from "@/design-system/progress";
 import { RatingSection } from "./RatingSection";
@@ -127,7 +128,7 @@ export function CourseDetailClient({
 
       {chapters.length === 0 ? (
         <Card variant="bordered" padding="lg">
-          <p className="text-center text-sm text-gray-400">{t("noContent")}</p>
+          <EmptyState title={t("noContent")} />
         </Card>
       ) : (
         <VStack gap={3} align="stretch">

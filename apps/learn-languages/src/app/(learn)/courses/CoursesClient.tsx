@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { BookOpen, Globe, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/design-system/input";
+import { Button } from "@/design-system/button";
 import { Badge } from "@/design-system/badge";
 import { Card } from "@/design-system/card";
 import { VStack, HStack } from "@/design-system/stack";
 import { Skeleton } from "@/design-system/skeleton";
 import { IconButton } from "@/design-system/icon-button";
+import { EmptyState } from "@/design-system/empty-state";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
   actionGetPublicCourses,
@@ -78,37 +80,11 @@ function CourseCard({ course }: { course: CardCourse }) {
   );
 }
 
-function TabButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-        active ? "bg-primary-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
 function CourseGrid({ courses }: { courses: CardCourse[] }) {
   const t = useTranslations("courses");
   if (courses.length === 0) {
     return (
-      <div className="py-8 text-center text-gray-400">
-        <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-          <BookOpen size={24} className="text-gray-400" />
-        </div>
-        <p className="text-sm">{t("noCoursesFound")}</p>
-      </div>
+      <EmptyState icon={<BookOpen size={24} className="text-gray-400" />} title={t("noCoursesFound")} />
     );
   }
   return (
@@ -162,13 +138,13 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <HStack gap={2} align="center">
-        <TabButton active={tab === "explore"} onClick={() => handleTabChange("explore")}>
+        <Button variant={tab === "explore" ? "default" : "secondary"} size="sm" onClick={() => handleTabChange("explore")}>
           {t("tabExplore")}
-        </TabButton>
+        </Button>
         {isLoggedIn && (
-          <TabButton active={tab === "enrolled"} onClick={() => handleTabChange("enrolled")}>
+          <Button variant={tab === "enrolled" ? "default" : "secondary"} size="sm" onClick={() => handleTabChange("enrolled")}>
             {t("tabEnrolled")}
-          </TabButton>
+          </Button>
         )}
       </HStack>
 

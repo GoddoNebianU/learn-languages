@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Skeleton } from "@/design-system/skeleton";
 import { VStack } from "@/design-system/stack";
+import { EmptyState } from "@/design-system/empty-state";
 import { CardList } from "@/components/ui/CardList";
 import { actionGetUserFavoriteDecks } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputUserFavoriteDeck } from "@/modules/deck/deck-action-dto";
@@ -38,12 +39,7 @@ export function FavoritesTab({ tab }: FavoritesTabProps) {
           <p className="text-sm text-gray-500">{dt("loading")}</p>
         </VStack>
       ) : !favorites || favorites.length === 0 ? (
-        <div className="py-8 text-center text-gray-400">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-            <Heart size={24} className="text-gray-400" />
-          </div>
-          <p className="text-sm">{dt("noFavorites")}</p>
-        </div>
+        <EmptyState icon={<Heart size={24} className="text-gray-400" />} title={dt("noFavorites")} />
       ) : (
         favorites.map((fav) => (
           <FavoriteCard key={fav.id} favorite={fav} onRemoveFavorite={handleRemoveFavorite} />
