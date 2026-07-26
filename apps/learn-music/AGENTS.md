@@ -37,39 +37,39 @@ src/
 
 ## WHERE TO LOOK
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Change audio playback/sound | `src/lib/audio.ts` | `playRandomKey` — harmonics + ADSR envelope |
-| Change piano key range | `src/lib/config.ts` | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE` in audio.ts |
-| Change canvas drawing | `src/lib/canvas.ts` | `mCanvasDraw` (mic), `aCanvasDraw` (audio file) |
-| Add new page | `src/pages/*.tsx` + add `<Route>` in `main.tsx` | All static imports, no lazy loading |
-| Change global state | `src/globalStore.ts` | Zustand — currently only `dbThreshold` |
-| Change piano visualization | `src/components/Piano.tsx` | Responsive flex layout, aligns with canvas |
-| Change accuracy display | `src/components/AccuracyForm.tsx` | 7-column grid with progress bars |
-| Change recorder fingering display | `src/components/RecorderFingering.tsx` | CSS sprite cropping from `public/recorder/zhifa.png` |
-| Change recorder note/key data | `src/lib/recorderData.ts` | Note indexes, solfege mappings, sprite constants |
-| Add/modify translations | `src/i18n/locales/{en,zh}.json` | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*` |
-| Change language detection | `src/i18n/index.ts` | Order: localStorage key `language` → navigator |
-| Change language switcher | `src/components/LanguageSwitcher.tsx` | EN/中文 buttons in every page header |
+| Task                              | Location                                        | Notes                                                                               |
+| --------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Change audio playback/sound       | `src/lib/audio.ts`                              | `playRandomKey` — harmonics + ADSR envelope                                         |
+| Change piano key range            | `src/lib/config.ts`                             | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE` in audio.ts                      |
+| Change canvas drawing             | `src/lib/canvas.ts`                             | `mCanvasDraw` (mic), `aCanvasDraw` (audio file)                                     |
+| Add new page                      | `src/pages/*.tsx` + add `<Route>` in `main.tsx` | All static imports, no lazy loading                                                 |
+| Change global state               | `src/globalStore.ts`                            | Zustand — currently only `dbThreshold`                                              |
+| Change piano visualization        | `src/components/Piano.tsx`                      | Responsive flex layout, aligns with canvas                                          |
+| Change accuracy display           | `src/components/AccuracyForm.tsx`               | 7-column grid with progress bars                                                    |
+| Change recorder fingering display | `src/components/RecorderFingering.tsx`          | CSS sprite cropping from `public/recorder/zhifa.png`                                |
+| Change recorder note/key data     | `src/lib/recorderData.ts`                       | Note indexes, solfege mappings, sprite constants                                    |
+| Add/modify translations           | `src/i18n/locales/{en,zh}.json`                 | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*` |
+| Change language detection         | `src/i18n/index.ts`                             | Order: localStorage key `language` → navigator                                      |
+| Change language switcher          | `src/components/LanguageSwitcher.tsx`           | EN/中文 buttons in every page header                                                |
 
 ## CODE MAP
 
-| Symbol | Type | Location | Refs | Role |
-|--------|------|----------|------|------|
-| `playRandomKey` | const | `src/lib/audio.ts:121` | 1 (self+internal) | Audio synthesis with harmonics + ADSR |
-| `PRACTICE_RANGE` | const | `src/lib/audio.ts:64` | 5 (internal) | IIFE generating note names C5–C6 |
-| `mCanvasDraw` | fn | `src/lib/canvas.ts:34` | 2 | Mic pitch → falling blocks canvas render |
-| `aCanvasDraw` | fn | `src/lib/canvas.ts:128` | 2 | Audio file → falling blocks canvas render |
-| `getKeyByFreq` | fn | `src/lib/piano.ts:164` | 2 | Binary search key lookup by frequency |
-| `PIANO_KEYS` | const | `src/lib/piano.ts:106` | 1 | 88-key array (A0–C8) |
-| `PianoKey` | iface | `src/lib/piano.ts:93` | — | Key shape: index, frequency, names, accidental |
-| `useMicPitch` | fn | `src/lib/useMicPitch.ts:11` | 2 | Hook: mic → real-time pitch via pitchy |
-| `useAudioFilePitch` | fn | `src/lib/useAudioFilePitch.ts:5` | 2 | Hook: audio URL → offline pitch extraction |
-| `getNoteIndexForKey` | fn | `src/lib/recorderData.ts:114` | 2 | Recorder key → note index |
-| `getSolfegeForKey` | fn | `src/lib/recorderData.ts:125` | 2 | Recorder key → solfege name |
-| `getFrequencyForNoteIndex` | fn | `src/lib/recorderData.ts:92` | 2 | Note index → frequency (A4-based MIDI) |
-| `cn()` | fn | `src/lib/cn.ts` | 5 | clsx + tailwind-merge (project-wide) |
-| `useGlobalStore` | const | `src/globalStore.ts:8` | 3 | Zustand store (dbThreshold + setter) |
+| Symbol                     | Type  | Location                         | Refs              | Role                                           |
+| -------------------------- | ----- | -------------------------------- | ----------------- | ---------------------------------------------- |
+| `playRandomKey`            | const | `src/lib/audio.ts:121`           | 1 (self+internal) | Audio synthesis with harmonics + ADSR          |
+| `PRACTICE_RANGE`           | const | `src/lib/audio.ts:64`            | 5 (internal)      | IIFE generating note names C5–C6               |
+| `mCanvasDraw`              | fn    | `src/lib/canvas.ts:34`           | 2                 | Mic pitch → falling blocks canvas render       |
+| `aCanvasDraw`              | fn    | `src/lib/canvas.ts:128`          | 2                 | Audio file → falling blocks canvas render      |
+| `getKeyByFreq`             | fn    | `src/lib/piano.ts:164`           | 2                 | Binary search key lookup by frequency          |
+| `PIANO_KEYS`               | const | `src/lib/piano.ts:106`           | 1                 | 88-key array (A0–C8)                           |
+| `PianoKey`                 | iface | `src/lib/piano.ts:93`            | —                 | Key shape: index, frequency, names, accidental |
+| `useMicPitch`              | fn    | `src/lib/useMicPitch.ts:11`      | 2                 | Hook: mic → real-time pitch via pitchy         |
+| `useAudioFilePitch`        | fn    | `src/lib/useAudioFilePitch.ts:5` | 2                 | Hook: audio URL → offline pitch extraction     |
+| `getNoteIndexForKey`       | fn    | `src/lib/recorderData.ts:114`    | 2                 | Recorder key → note index                      |
+| `getSolfegeForKey`         | fn    | `src/lib/recorderData.ts:125`    | 2                 | Recorder key → solfege name                    |
+| `getFrequencyForNoteIndex` | fn    | `src/lib/recorderData.ts:92`     | 2                 | Note index → frequency (A4-based MIDI)         |
+| `cn()`                     | fn    | `src/lib/cn.ts`                  | 5                 | clsx + tailwind-merge (project-wide)           |
+| `useGlobalStore`           | const | `src/globalStore.ts:8`           | 3                 | Zustand store (dbThreshold + setter)           |
 
 ## CONVENTIONS
 

@@ -7,9 +7,9 @@ import {
   NUMBER_HEIGHT,
   SPRITE_WIDTH,
   SPRITE_HEIGHT,
-} from '../lib/recorderData';
+} from "../lib/recorderData";
 
-const SPRITE_URL = '/recorder/zhifa.png';
+const SPRITE_URL = "/recorder/zhifa.png";
 
 interface RecorderFingeringProps {
   noteIndexes: number[];

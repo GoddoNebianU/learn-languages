@@ -103,7 +103,7 @@ export default function PitchEchoPage() {
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
         >
           <ArrowLeft className="h-4 w-4" />
           {tCommon("back")}
@@ -118,7 +118,7 @@ export default function PitchEchoPage() {
         <div className="mt-6 flex flex-col items-center gap-4">
           {!running && (
             <button
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-gray-800 px-6 h-10 text-sm font-semibold text-white hover:bg-gray-900 transition-colors"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-gray-800 px-6 text-sm font-semibold text-white transition-colors hover:bg-gray-900"
               onClick={() => {
                 mInit();
                 if (ENABLE_AUDIO) aInit();
@@ -145,20 +145,12 @@ export default function PitchEchoPage() {
             />
           </div>
 
-          <Piano
-            whiteKeysPressed={mWhiteKeysPressed}
-            blackKeysPressed={mBlackKeysPressed}
-          />
+          <Piano whiteKeysPressed={mWhiteKeysPressed} blackKeysPressed={mBlackKeysPressed} />
           <div className="relative w-full">
-            {ENABLE_AUDIO && (
-              <MyCanvas canvasRef={aCanvasRef} transparent={false} />
-            )}
+            {ENABLE_AUDIO && <MyCanvas canvasRef={aCanvasRef} transparent={false} />}
 
             <MyCanvas canvasRef={mCanvasRef} transparent={true} />
-            <div
-              style={{ marginTop: START_Y_M + "px" }}
-              className="h-1 w-full bg-black/50"
-            ></div>
+            <div style={{ marginTop: START_Y_M + "px" }} className="h-1 w-full bg-black/50"></div>
           </div>
         </div>
       </main>

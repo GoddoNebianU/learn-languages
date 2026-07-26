@@ -29,12 +29,12 @@ export function LanguageSwitcher() {
     <div className="flex items-center gap-1 text-sm">
       {LANGUAGES.map(({ code }, index) => (
         <span key={code} className="flex items-center">
-          {index > 0 && <span className="text-gray-300 mx-1">/</span>}
+          {index > 0 && <span className="mx-1 text-gray-300">/</span>}
           <button
             className={cn(
               locale === code
-                ? "text-gray-800 font-medium"
-                : "text-gray-400 hover:text-gray-600 transition-colors"
+                ? "font-medium text-gray-800"
+                : "text-gray-400 transition-colors hover:text-gray-600"
             )}
             onClick={() => switchTo(code)}
           >

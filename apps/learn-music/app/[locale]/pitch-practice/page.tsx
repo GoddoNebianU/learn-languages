@@ -18,9 +18,7 @@ export default function PitchPracticePage() {
   const t = useTranslations("pitchPractice");
   const tCommon = useTranslations("common");
   const ctxRef = useRef<null | AudioContext>(null);
-  const [accuracy, setAccuracy] = useState(
-    Array.from({ length: 7 }).fill(-1) as number[]
-  );
+  const [accuracy, setAccuracy] = useState(Array.from({ length: 7 }).fill(-1) as number[]);
   const [lastPitch, setLastPitch] = useState("");
   const [lastKey, setLastKey] = useState<null | PianoKey>(null);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -78,14 +76,10 @@ export default function PitchPracticePage() {
     const index = CDEFGAB.indexOf(lastKey.noteName);
 
     if (accuracy[index] === -1) {
-      setAccuracy((acc) =>
-        acc.map((ac, i) => (i === index ? (bingo ? 100 : 0) : ac))
-      );
+      setAccuracy((acc) => acc.map((ac, i) => (i === index ? (bingo ? 100 : 0) : ac)));
     } else {
       setAccuracy((acc) =>
-        acc.map((ac, i) =>
-          i === index ? emaStep(ac, bingo ? 100 : 0, 0.07) : ac
-        )
+        acc.map((ac, i) => (i === index ? emaStep(ac, bingo ? 100 : 0, 0.07) : ac))
       );
     }
 
@@ -99,7 +93,7 @@ export default function PitchPracticePage() {
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
         >
           <ArrowLeft className="h-4 w-4" />
           {tCommon("back")}
@@ -112,26 +106,22 @@ export default function PitchPracticePage() {
         <p className="text-sm text-gray-500">{t("desc")}</p>
 
         <div className="mt-6 flex flex-col items-center gap-5">
-          <div className="flex w-full items-center justify-center gap-3 text-sm h-8">
+          <div className="flex h-8 w-full items-center justify-center gap-3 text-sm">
             {hasNote && !playing ? (
               <>
                 <span className="text-gray-500">{t("current")}</span>
                 <button
                   className={cn(
                     "rounded-md bg-gray-100 px-4 py-1 font-semibold text-gray-900",
-                    "hover:bg-gray-200 transition-colors duration-250"
+                    "transition-colors duration-250 hover:bg-gray-200"
                   )}
                   onClick={() => setShowAnswer((b) => !b)}
                 >
-                  {showAnswer && lastKey !== null
-                    ? lastKey.scientificName
-                    : t("clickToReveal")}
+                  {showAnswer && lastKey !== null ? lastKey.scientificName : t("clickToReveal")}
                 </button>
               </>
             ) : (
-              <span className="text-gray-400">
-                {playing ? t("listening") : t("clickToStart")}
-              </span>
+              <span className="text-gray-400">{playing ? t("listening") : t("clickToStart")}</span>
             )}
           </div>
 
@@ -188,7 +178,7 @@ export default function PitchPracticePage() {
                 "inline-flex flex-1 items-center justify-center gap-2 rounded-md font-semibold",
                 "h-10 px-4 text-base",
                 "border border-gray-300 text-gray-700",
-                "hover:bg-gray-50 transition-colors duration-250",
+                "transition-colors duration-250 hover:bg-gray-50",
                 (!hasNote || playing) && "pointer-events-none opacity-40"
               )}
               onClick={() => answerAndNext(false)}

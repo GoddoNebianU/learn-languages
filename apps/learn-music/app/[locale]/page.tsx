@@ -17,7 +17,7 @@ export default async function HomePage({ params }: Props) {
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <Link
           href="/"
-          className="text-sm font-semibold text-gray-800 hover:text-gray-600 transition-colors"
+          className="text-sm font-semibold text-gray-800 transition-colors hover:text-gray-600"
         >
           Learn Music
         </Link>
@@ -34,46 +34,34 @@ export default async function HomePage({ params }: Props) {
               href="/pitch-echo"
               className={cn(
                 "rounded-md border border-gray-200 p-6",
-                "hover:bg-gray-50 transition-colors",
+                "transition-colors hover:bg-gray-50",
                 "flex flex-col gap-1"
               )}
             >
-              <span className="text-lg font-bold text-gray-800">
-                {t("pitchEcho")}
-              </span>
-              <span className="text-sm text-gray-500">
-                {t("pitchEchoDesc")}
-              </span>
+              <span className="text-lg font-bold text-gray-800">{t("pitchEcho")}</span>
+              <span className="text-sm text-gray-500">{t("pitchEchoDesc")}</span>
             </Link>
             <Link
               href="/pitch-practice"
               className={cn(
                 "rounded-md border border-gray-200 p-6",
-                "hover:bg-gray-50 transition-colors",
+                "transition-colors hover:bg-gray-50",
                 "flex flex-col gap-1"
               )}
             >
-              <span className="text-lg font-bold text-gray-800">
-                {t("pitchPractice")}
-              </span>
-              <span className="text-sm text-gray-500">
-                {t("pitchPracticeDesc")}
-              </span>
+              <span className="text-lg font-bold text-gray-800">{t("pitchPractice")}</span>
+              <span className="text-sm text-gray-500">{t("pitchPracticeDesc")}</span>
             </Link>
             <Link
               href="/recorder"
               className={cn(
                 "rounded-md border border-gray-200 p-6",
-                "hover:bg-gray-50 transition-colors",
+                "transition-colors hover:bg-gray-50",
                 "flex flex-col gap-1"
               )}
             >
-              <span className="text-lg font-bold text-gray-800">
-                {t("recorder")}
-              </span>
-              <span className="text-sm text-gray-500">
-                {t("recorderDesc")}
-              </span>
+              <span className="text-lg font-bold text-gray-800">{t("recorder")}</span>
+              <span className="text-sm text-gray-500">{t("recorderDesc")}</span>
             </Link>
           </div>
         </div>

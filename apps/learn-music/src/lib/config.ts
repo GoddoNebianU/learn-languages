@@ -7,8 +7,8 @@ export const MIN_FREQ = getFreqOfKey(MIN_KEY_INDEX - 1);
 export const MAX_FREQ = getFreqOfKey(MAX_KEY_INDEX + 1);
 
 export const KEY_COUNT = MAX_KEY_INDEX - MIN_KEY_INDEX + 1;
-export const WHITE_KEY_COUNT = KEY_COUNT / 12 * 7;
-export const BLACK_KEY_COUNT = KEY_COUNT / 12 * 5;
+export const WHITE_KEY_COUNT = (KEY_COUNT / 12) * 7;
+export const BLACK_KEY_COUNT = (KEY_COUNT / 12) * 5;
 
 export const WHITE_KEY_WIDTH = 24;
 export const BLACK_KEY_WIDTH = 18;
@@ -26,13 +26,10 @@ export const MIN_VOLUME_DECIBELS_M = -10;
 
 export const PITCH_SMOOTHING_ATTENUATION_COEFFICIENT = 0.02;
 export const PITCH_SMOOTHING_WINDOW = (() => {
-    const alpha = PITCH_SMOOTHING_ATTENUATION_COEFFICIENT;
-    const t = 1 - alpha;
-    const m = 0.05;
-    return -Math.round(
-        Math.log((m * t - t + 1) / (m * t))
-        / Math.log(t)
-    );
+  const alpha = PITCH_SMOOTHING_ATTENUATION_COEFFICIENT;
+  const t = 1 - alpha;
+  const m = 0.05;
+  return -Math.round(Math.log((m * t - t + 1) / (m * t)) / Math.log(t));
 })();
 
 export const BLOCK_WHITE_WIDTH_M = 5;

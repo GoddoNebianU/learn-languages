@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { PitchDetector } from "pitchy";
-import { AUDIO_FILE_FPS, MIN_VOLUME_DECIBELS_A, PITCH_SMOOTHING_ATTENUATION_COEFFICIENT, PITCH_SMOOTHING_WINDOW } from "./config";
+import {
+  AUDIO_FILE_FPS,
+  MIN_VOLUME_DECIBELS_A,
+  PITCH_SMOOTHING_ATTENUATION_COEFFICIENT,
+  PITCH_SMOOTHING_WINDOW,
+} from "./config";
 
 export function useAudioFilePitch(url: string) {
   const [pitchList, setPitchList] = useState<number[]>([]);
@@ -29,15 +34,9 @@ export function useAudioFilePitch(url: string) {
       const pitches: number[] = [];
 
       // 按时间均匀采样
-      for (
-        let pos = 0;
-        pos + detector.inputLength < channelData.length;
-        pos += hop
-      ) {
+      for (let pos = 0; pos + detector.inputLength < channelData.length; pos += hop) {
         const start = Math.floor(pos);
-        input.set(
-          channelData.subarray(start, start + detector.inputLength)
-        );
+        input.set(channelData.subarray(start, start + detector.inputLength));
 
         const [pitch] = detector.findPitch(input, sampleRate);
         pitches.push(pitch || 0);

@@ -101,7 +101,7 @@ export default function RecorderPage() {
     <div className="min-h-screen">
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <div className="flex items-center gap-2">
-          <Link href="/" className="text-gray-600 hover:text-gray-800 transition-colors">
+          <Link href="/" className="text-gray-600 transition-colors hover:text-gray-800">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <h1 className="text-sm font-semibold text-gray-800">{t("title")}</h1>
@@ -135,16 +135,14 @@ export default function RecorderPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-sm font-medium text-gray-600">
-              {t("solfege")}
-            </h2>
+            <h2 className="mb-2 text-sm font-medium text-gray-600">{t("solfege")}</h2>
 
             <div className="mb-3 flex flex-wrap gap-1">
               {availableSolfege.lower.map((s) => (
                 <button
                   key={s}
                   onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
+                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
                 >
                   {s}
                 </button>
@@ -153,7 +151,7 @@ export default function RecorderPage() {
                 <button
                   key={s}
                   onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-sm text-gray-700 hover:bg-gray-200 transition-colors"
+                  className="rounded bg-gray-100 px-2.5 py-1 text-sm text-gray-700 transition-colors hover:bg-gray-200"
                 >
                   {s}
                 </button>
@@ -162,7 +160,7 @@ export default function RecorderPage() {
                 <button
                   key={s}
                   onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
+                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
                 >
                   {s}
                 </button>
@@ -184,7 +182,7 @@ export default function RecorderPage() {
                   "rounded p-2 transition-colors",
                   solfegeSeq.length > 0
                     ? "text-gray-600 hover:bg-gray-100"
-                    : "text-gray-300 cursor-not-allowed"
+                    : "cursor-not-allowed text-gray-300"
                 )}
                 title={t("backspace")}
               >
@@ -197,7 +195,7 @@ export default function RecorderPage() {
                   "rounded p-2 transition-colors",
                   solfegeSeq.length > 0
                     ? "text-gray-600 hover:bg-gray-100"
-                    : "text-gray-300 cursor-not-allowed"
+                    : "cursor-not-allowed text-gray-300"
                 )}
                 title={t("clear")}
               >
@@ -209,19 +207,19 @@ export default function RecorderPage() {
               <span className="text-xs text-gray-500">{t("presets")}:</span>
               <button
                 onClick={() => loadPreset(MAJOR_SCALE)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
+                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
               >
                 {t("majorScale")}
               </button>
               <button
                 onClick={() => loadPreset(NATURAL_MINOR)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
+                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
               >
                 {t("minorScale")}
               </button>
               <button
                 onClick={() => loadPreset(PENTATONIC)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
+                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
               >
                 {t("pentatonic")}
               </button>
@@ -238,7 +236,7 @@ export default function RecorderPage() {
                   ? "bg-gray-800 text-white hover:bg-gray-700"
                   : noteIndexes.length > 0
                     ? "bg-gray-800 text-white hover:bg-gray-700"
-                    : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "cursor-not-allowed bg-gray-200 text-gray-400"
               )}
             >
               {playing ? (
@@ -259,9 +257,7 @@ export default function RecorderPage() {
             {noteIndexes.length > 0 ? (
               <RecorderFingering noteIndexes={noteIndexes} keyIndex={keyIndex} />
             ) : (
-              <div className="py-8 text-center text-sm text-gray-400">
-                {t("noNotes")}
-              </div>
+              <div className="py-8 text-center text-sm text-gray-400">{t("noNotes")}</div>
             )}
           </section>
         </div>

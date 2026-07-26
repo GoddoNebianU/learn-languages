@@ -6,18 +6,18 @@ All non-UI logic: audio synthesis, pitch detection, piano key mapping, canvas dr
 
 ## FILES
 
-| File | Purpose |
-|------|---------|
-| `audio.ts` | `playRandomKey` (multi-harmonic synthesis + ADSR), `findNearestKey`, `nearestFrameIndex` |
-| `piano.ts` | `PIANO_KEYS` array (88 keys A0–C8), `PianoKey` interface, `getKeyByFreq` (binary search), `getFreqOfKey` |
-| `canvas.ts` | `mCanvasDraw` (mic falling blocks), `aCanvasDraw` (audio file falling blocks), key index helpers |
-| `config.ts` | All magic numbers — key range (C2–B6), canvas dims (1440×380), block sizes, FPS, thresholds |
-| `recorderData.ts` | Recorder fingering: `FN_INDEXES` (27 notes), `KEY_NAMES` (12 keys), `KEY_SOLFEGE` (12×27 mapping), sprite layout constants, `getNoteIndexForKey`, `getSolfegeForKey`, `getFrequencyForNoteIndex` |
-| `useMicPitch.ts` | Hook — mic input → real-time pitch via `pitchy` library (RAF loop, dB threshold gating) |
-| `useAudioFilePitch.ts` | Hook — audio file URL → offline pitch extraction via `pitchy` |
-| `math.ts` | `emaStep` — exponential moving average (accuracy smoothing, α=0.07) |
-| `utils.ts` | `delay` — promise-based setTimeout |
-| `cn.ts` | `cn()` — clsx + tailwind-merge (used project-wide for conditional classes) |
+| File                   | Purpose                                                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `audio.ts`             | `playRandomKey` (multi-harmonic synthesis + ADSR), `findNearestKey`, `nearestFrameIndex`                                                                                                         |
+| `piano.ts`             | `PIANO_KEYS` array (88 keys A0–C8), `PianoKey` interface, `getKeyByFreq` (binary search), `getFreqOfKey`                                                                                         |
+| `canvas.ts`            | `mCanvasDraw` (mic falling blocks), `aCanvasDraw` (audio file falling blocks), key index helpers                                                                                                 |
+| `config.ts`            | All magic numbers — key range (C2–B6), canvas dims (1440×380), block sizes, FPS, thresholds                                                                                                      |
+| `recorderData.ts`      | Recorder fingering: `FN_INDEXES` (27 notes), `KEY_NAMES` (12 keys), `KEY_SOLFEGE` (12×27 mapping), sprite layout constants, `getNoteIndexForKey`, `getSolfegeForKey`, `getFrequencyForNoteIndex` |
+| `useMicPitch.ts`       | Hook — mic input → real-time pitch via `pitchy` library (RAF loop, dB threshold gating)                                                                                                          |
+| `useAudioFilePitch.ts` | Hook — audio file URL → offline pitch extraction via `pitchy`                                                                                                                                    |
+| `math.ts`              | `emaStep` — exponential moving average (accuracy smoothing, α=0.07)                                                                                                                              |
+| `utils.ts`             | `delay` — promise-based setTimeout                                                                                                                                                               |
+| `cn.ts`                | `cn()` — clsx + tailwind-merge (used project-wide for conditional classes)                                                                                                                       |
 
 ## DEPENDENCY GRAPH
 

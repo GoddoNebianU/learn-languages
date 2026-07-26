@@ -7,12 +7,15 @@ Music learning tools. Ear training + real-time pitch detection.
 ## What it does
 
 ### Pitch Practice (`/pitch-practice`)
+
 Play random notes to train pitch recognition. Plays all notes in the C5–C6 range, then quizzes using a "root-root-target" pattern. Multi-harmonic synthesized tone (triangle + sine overtones + ADSR envelope), tracks EMA accuracy per note name (C–B).
 
 ### Pitch Echo (`/pitch-echo`)
+
 Real-time pitch detection via microphone, with piano key visualization + falling note blocks. Uses [pitchy](https://github.com/ianprime0509/pitchy) for pitch detection.
 
 ### Recorder Fingering (`/recorder`)
+
 Recorder fingering chart lookup. Select a key and tap solfege notes to build a sequence. Supports playback of the note sequence, preset scales (major, natural minor, pentatonic), and CSS sprite-based fingering diagrams.
 
 ## Stack
