@@ -14,6 +14,7 @@
  * ========================================================================== */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { Star } from 'lucide-react';
 import { getFormulaView, FORMULA_VIEWS } from '../data/formula-registry';
 import type { SymbolDef } from '../data/types';
 import { getRegistry } from '../lib/markupSymbols';
@@ -153,15 +154,12 @@ export function FormulaPage({ routeName }: FormulaPageProps) {
           onClick={favMode ? exitFavMode : enterFavMode}
           title={favMode ? '退出收藏视图' : '查看收藏的公式'}
         >
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-            <path
-              d="M12 2.5l2.9 6.05 6.6.78-4.85 4.55 1.25 6.52L12 17.9l-5.9 2.5 1.25-6.52L2.5 9.33l6.6-.78L12 2.5z"
-              fill={favMode ? 'currentColor' : 'none'}
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <Star
+            size={14}
+            strokeWidth={1.6}
+            fill={favMode ? 'currentColor' : 'none'}
+            aria-hidden="true"
+          />
           <span>收藏</span>
           {favCount > 0 && <em className="fields-fav-toggle__count">{favCount}</em>}
         </button>

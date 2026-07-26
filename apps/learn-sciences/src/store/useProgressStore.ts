@@ -103,7 +103,7 @@ interface ProgressState {
   countExamplesDone: () => number;
 }
 
-export const useProgressStore = create<ProgressState>((set, get) => ({
+export const useProgressStore = create<ProgressState>()((set, get) => ({
   map: {},
   exampleMap: {},
 

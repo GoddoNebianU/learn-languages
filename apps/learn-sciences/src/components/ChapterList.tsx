@@ -5,6 +5,7 @@
  * 迁移自 legacy/js/sidebar.js 的 renderList。
  * ========================================================================== */
 import { Link } from 'react-router-dom';
+import { Star } from 'lucide-react';
 import type { Chapter, TopicRef } from '../data/types';
 import { TOPIC_TYPES } from '../data/syllabus';
 import { useProgressStore } from '../store/useProgressStore';
@@ -94,15 +95,12 @@ export function ChapterList({
                 toggleFavorite(favKey);
               }}
             >
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-                <path
-                  d="M12 2.5l2.9 6.05 6.6.78-4.85 4.55 1.25 6.52L12 17.9l-5.9 2.5 1.25-6.52L2.5 9.33l6.6-.78L12 2.5z"
-                  fill={fav ? 'currentColor' : 'none'}
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Star
+                size={13}
+                strokeWidth={1.8}
+                fill={fav ? 'currentColor' : 'none'}
+                aria-hidden="true"
+              />
             </button>
           </Link>
         );

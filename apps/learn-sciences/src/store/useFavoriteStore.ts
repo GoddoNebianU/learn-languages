@@ -72,7 +72,7 @@ interface FavoriteState {
   count: number;
 }
 
-export const useFavoriteStore = create<FavoriteState>((set, get) => ({
+export const useFavoriteStore = create<FavoriteState>()((set, get) => ({
   items: {},
   count: 0,
 

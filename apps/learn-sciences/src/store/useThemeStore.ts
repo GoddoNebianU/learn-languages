@@ -43,7 +43,7 @@ interface ThemeState {
   setTheme: (t: Theme) => void;
 }
 
-export const useThemeStore = create<ThemeState>((set, get) => ({
+export const useThemeStore = create<ThemeState>()((set, get) => ({
   theme: 'light',
   remembered: false,
 

@@ -5,6 +5,7 @@
  * 右上角星标按钮：收藏 toggle（viewId + formulaId）。
  * ========================================================================== */
 import { useMemo } from 'react';
+import { Star } from 'lucide-react';
 import type { Formula, SymbolDict } from '../data/types';
 import { markupSymbols } from '../lib/markupSymbols';
 import { renderDisplay } from '../lib/katex';
@@ -45,16 +46,12 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
           toggleFavorite(key);
         }}
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path
-            className="formula__fav-path"
-            d="M12 2.5l2.9 6.05 6.6.78-4.85 4.55 1.25 6.52L12 17.9l-5.9 2.5 1.25-6.52L2.5 9.33l6.6-.78L12 2.5z"
-            fill={isFavorite ? 'currentColor' : 'none'}
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Star
+          size={16}
+          strokeWidth={1.6}
+          fill={isFavorite ? 'currentColor' : 'none'}
+          aria-hidden="true"
+        />
       </button>
       <h4 className="formula__title">
         <span className="formula__title-text">{formula.title}</span>

@@ -17,7 +17,7 @@ interface SyllabusState {
   toggleSidebar: () => void;
 }
 
-export const useSyllabusStore = create<SyllabusState>((set) => ({
+export const useSyllabusStore = create<SyllabusState>()((set) => ({
   activeSubjectId: 'shudian',
   sidebarOpen: false,
   setActiveSubject: (id) => set({ activeSubjectId: id }),

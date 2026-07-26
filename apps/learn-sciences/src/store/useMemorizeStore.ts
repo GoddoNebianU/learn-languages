@@ -43,7 +43,7 @@ interface MemorizeState {
   clearAll: () => void;
 }
 
-export const useMemorizeStore = create<MemorizeState>((set, get) => ({
+export const useMemorizeStore = create<MemorizeState>()((set, get) => ({
   known: {},
   count: 0,
 
