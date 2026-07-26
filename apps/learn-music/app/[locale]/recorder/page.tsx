@@ -3,7 +3,7 @@
 import { ArrowLeft, Delete, Trash2, Play, Square } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RecorderFingering } from "@/components/RecorderFingering";
@@ -29,42 +29,38 @@ export default function RecorderPage() {
   const playingRef = useRef(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
-  const noteIndexes = useMemo(
-    () =>
-      solfegeSeq
-        .map((s) => getNoteIndexForKey(keyIndex, s))
-        .filter((n): n is number => n !== null),
-    [keyIndex, solfegeSeq]
-  );
+  const noteIndexes = solfegeSeq
+    .map((s) => getNoteIndexForKey(keyIndex, s))
+    .filter((n): n is number => n !== null);
 
-  const availableSolfege = useMemo(() => getSolfegeForKey(keyIndex), [keyIndex]);
+  const availableSolfege = getSolfegeForKey(keyIndex);
 
-  const addNote = useCallback((s: string) => {
+  const addNote = (s: string) => {
     setSolfegeSeq((prev) => [...prev, s]);
-  }, []);
+  };
 
-  const removeLast = useCallback(() => {
+  const removeLast = () => {
     setSolfegeSeq((prev) => prev.slice(0, -1));
-  }, []);
+  };
 
-  const clearAll = useCallback(() => {
+  const clearAll = () => {
     setSolfegeSeq([]);
-  }, []);
+  };
 
-  const loadPreset = useCallback((notes: string[]) => {
+  const loadPreset = (notes: string[]) => {
     setSolfegeSeq(notes);
-  }, []);
+  };
 
-  const stopPlaying = useCallback(() => {
+  const stopPlaying = () => {
     playingRef.current = false;
     setPlaying(false);
     if (audioCtxRef.current) {
       audioCtxRef.current.close();
       audioCtxRef.current = null;
     }
-  }, []);
+  };
 
-  const playNotes = useCallback(async () => {
+  const playNotes = async () => {
     if (noteIndexes.length === 0 || playingRef.current) return;
 
     playingRef.current = true;
@@ -99,7 +95,7 @@ export default function RecorderPage() {
     }
 
     stopPlaying();
-  }, [noteIndexes, stopPlaying]);
+  };
 
   return (
     <div className="min-h-screen">

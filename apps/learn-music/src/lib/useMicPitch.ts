@@ -67,7 +67,6 @@ export function useMicPitch() {
                 const [pitch] = detector.findPitch(input, audioContext.sampleRate);
 
                 if (pitch < MIN_FREQ || pitch > MAX_FREQ) {
-                    console.log(pitch);
                     animationFrameRef.current = requestAnimationFrame(updatePitch);
                     return;
                 };
@@ -79,7 +78,7 @@ export function useMicPitch() {
                 return;
             };
             updatePitch();
-        });
+        }).catch(() => {});
     };
 
     const mCleanup = useCallback(() => {
