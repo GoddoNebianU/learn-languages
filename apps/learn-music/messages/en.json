@@ -46,7 +46,6 @@
   },
   "recorder": {
     "title": "Recorder Fingering",
-    "desc": "Recorder fingering chart lookup",
     "key": "Key",
     "solfege": "Solfege",
     "presets": "Presets",
