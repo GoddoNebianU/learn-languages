@@ -9,6 +9,7 @@ src/generated/
 
 # Dependencies
 node_modules/
+pnpm-lock.yaml
 
 # Prisma generated client
 generated/prisma/
