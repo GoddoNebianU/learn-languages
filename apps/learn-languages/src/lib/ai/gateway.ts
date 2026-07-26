@@ -7,6 +7,7 @@ import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
 import { ExpectedError, errorMessage } from "@/lib/errors";
+import { startAITrace, runInAITrace } from "@/lib/observability/ai-tracing";
 import type { ZodType } from "zod";
 
 const log = createLogger("ai-gateway");
@@ -62,7 +63,11 @@ export async function callAI<T>(
 
   let result: T;
   try {
-    result = await executor();
+    // Wrap executor in an AI trace context so nested getAnswer()/TTS calls
+    // pick up the traceId via AsyncLocalStorage — avoids threading traceId
+    // through every call site's signature.
+    const traceId = startAITrace(operation, resolvedUserId);
+    result = await runInAITrace(traceId, operation, resolvedUserId, executor);
   } catch (e) {
     log.error("AI executor failed", { operation, error: errorMessage(e) });
     throw e;

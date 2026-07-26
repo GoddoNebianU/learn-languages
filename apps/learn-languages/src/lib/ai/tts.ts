@@ -6,6 +6,7 @@ import { getServices, getTtsConfig } from "@/lib/capability";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
+import { captureAIGeneration } from "@/lib/observability/ai-tracing";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 import type { TtsOutput } from "@/lib/ai/tts-types";
@@ -127,6 +128,11 @@ async function fetchPrimaryTtsAudio(
   const config = await getTtsProviderConfig();
   if (!hasPrimary(config)) return { ok: false };
 
+  const TTS_PROVIDER = "inference-sh";
+  const TTS_MODEL = OMNIVOICE_APP;
+  const startedAt = performance.now();
+  const inputSummary = { text, voice, mode: "voice_design" };
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -144,10 +150,29 @@ async function fetchPrimaryTtsAudio(
       });
     } catch (error) {
       log.warn("OmniVoice submit error", { error: errorMessage(error) });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: RUN_URL,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        error,
+      });
       return { ok: false };
     }
     if (!submitResp.ok) {
       log.warn("OmniVoice submit failed", { status: submitResp.status });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: RUN_URL,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        httpStatus: submitResp.status,
+        error: `OmniVoice submit HTTP ${submitResp.status}`,
+      });
       return { ok: false };
     }
     const task = (await submitResp.json()) as Record<string, unknown>;
@@ -159,20 +184,58 @@ async function fetchPrimaryTtsAudio(
         log.warn("OmniVoice completed but no audio url", {
           output: JSON.stringify(task.output)?.slice(0, 500),
         });
+        await captureAIGeneration({
+          provider: TTS_PROVIDER,
+          model: TTS_MODEL,
+          baseURL: RUN_URL,
+          input: inputSummary,
+          output: null,
+          latencySec: (performance.now() - startedAt) / 1000,
+          error: "OmniVoice completed but no audio url",
+        });
         return { ok: false };
       }
       audioUri = uri;
     } else if (task.status === STATUS_FAILED || task.status === STATUS_CANCELLED) {
       log.warn("OmniVoice task failed/cancelled", { status: task.status, error: task.error });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: RUN_URL,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        error: `OmniVoice task ${task.status}: ${task.error ?? "no error detail"}`,
+      });
       return { ok: false };
     } else {
       const taskId = task.id as string | undefined;
       if (!taskId) {
         log.warn("OmniVoice submit response missing task id");
+        await captureAIGeneration({
+          provider: TTS_PROVIDER,
+          model: TTS_MODEL,
+          baseURL: RUN_URL,
+          input: inputSummary,
+          output: null,
+          latencySec: (performance.now() - startedAt) / 1000,
+          error: "OmniVoice submit response missing task id",
+        });
         return { ok: false };
       }
       const polled = await pollTaskUntilDone(taskId, config.apiKey, controller.signal);
-      if (!polled.ok) return { ok: false };
+      if (!polled.ok) {
+        await captureAIGeneration({
+          provider: TTS_PROVIDER,
+          model: TTS_MODEL,
+          baseURL: RUN_URL,
+          input: inputSummary,
+          output: null,
+          latencySec: (performance.now() - startedAt) / 1000,
+          error: "OmniVoice polling timed out or failed",
+        });
+        return { ok: false };
+      }
       audioUri = polled.audioUri;
     }
 
@@ -181,17 +244,57 @@ async function fetchPrimaryTtsAudio(
       audioResp = await fetch(audioUri, { signal: controller.signal });
     } catch (error) {
       log.warn("OmniVoice audio download error", { error: errorMessage(error) });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: audioUri,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        error,
+      });
       return { ok: false };
     }
     if (!audioResp.ok) {
       log.warn("OmniVoice audio download failed", { status: audioResp.status });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: audioUri,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        httpStatus: audioResp.status,
+        error: `Audio download HTTP ${audioResp.status}`,
+      });
       return { ok: false };
     }
     const buffer = await audioResp.arrayBuffer();
     const contentType = audioResp.headers.get("content-type") ?? "audio/wav";
+
+    await captureAIGeneration({
+      provider: TTS_PROVIDER,
+      model: TTS_MODEL,
+      baseURL: RUN_URL,
+      input: inputSummary,
+      output: { ok: true, audioBytes: buffer.byteLength, contentType },
+      latencySec: (performance.now() - startedAt) / 1000,
+      httpStatus: 200,
+      // TTS is not token-priced — intentionally omit usage fields; PostHog still tracks latency/success/volume.
+    });
+
     return { ok: true, buffer, contentType };
   } catch (error) {
     log.warn("Primary TTS error", { error: errorMessage(error) });
+    await captureAIGeneration({
+      provider: TTS_PROVIDER,
+      model: TTS_MODEL,
+      baseURL: RUN_URL,
+      input: inputSummary,
+      output: null,
+      latencySec: (performance.now() - startedAt) / 1000,
+      error,
+    });
     return { ok: false };
   } finally {
     clearTimeout(timeoutId);

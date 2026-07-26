@@ -1,5 +1,6 @@
 import { createLogger } from "@/lib/logger";
 import { getServices, getLlmConfig } from "@/lib/capability";
+import { captureAIGeneration } from "@/lib/observability/ai-tracing";
 
 const log = createLogger("llm");
 
@@ -13,6 +14,14 @@ export type ChatMessage =
   | { role: "system"; content: string }
   | { role: "user"; content: string }
   | { role: "assistant"; content: string };
+
+/** Map the configured LLM endpoint to a PostHog provider ID for cost auto-calc. */
+function deriveProvider(apiUrl: string): string {
+  if (apiUrl.includes("deepseek.com")) return "deepseek";
+  if (apiUrl.includes("openrouter.ai")) return "openrouter";
+  if (apiUrl.includes("anthropic.com")) return "anthropic";
+  return "openai-compatible";
+}
 
 async function fetchWithRetry(
   url: string,
@@ -64,7 +73,9 @@ async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: 
     body.response_format = { type: "json_object" };
   }
 
-  const response = await fetchWithRetry(
+  const startedAt = performance.now();
+  try {
+    const response = await fetchWithRetry(
       apiUrl,
       {
         method: "POST",
@@ -80,15 +91,47 @@ async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: 
       throw new Error(`AI API request failed: ${response.status}`);
     }
 
-    const data = (await response.json()) as { choices?: Array<{ message?: { content?: string } }> };
+    const data = (await response.json()) as {
+      id?: string;
+      choices?: Array<{ message?: { content?: string }; finish_reason?: string }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
     const content = data.choices?.[0]?.message?.content;
 
     if (!content) {
       throw new Error("AI API returned empty response");
     }
 
+    await captureAIGeneration({
+      provider: deriveProvider(apiUrl),
+      model: modelName,
+      baseURL: apiUrl,
+      input: messages,
+      output: [{ role: "assistant", content }],
+      latencySec: (performance.now() - startedAt) / 1000,
+      httpStatus: response.status,
+      inputTokens: data.usage?.prompt_tokens,
+      outputTokens: data.usage?.completion_tokens,
+      stopReason: data.choices?.[0]?.finish_reason,
+      completionId: data.id,
+      modelParameters: { temperature: LLM_TEMPERATURE, jsonMode: options?.jsonMode ?? false },
+    });
+
     return content.trim();
+  } catch (e) {
+    await captureAIGeneration({
+      provider: deriveProvider(apiUrl),
+      model: modelName,
+      baseURL: apiUrl,
+      input: messages,
+      output: null,
+      latencySec: (performance.now() - startedAt) / 1000,
+      error: e,
+      modelParameters: { temperature: LLM_TEMPERATURE, jsonMode: options?.jsonMode ?? false },
+    });
+    throw e;
   }
+}
 
 /** Streaming variant of `getAnswer` — yields incremental content deltas from the DeepSeek SSE response (`data: [DONE]` terminates). No retry: a mid-stream retry would need to re-send the entire request. */
 async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string> {
@@ -105,61 +148,113 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
     temperature: LLM_TEMPERATURE,
     thinking: { type: "disabled" },
     stream: true,
+    // Required so DeepSeek emits a final chunk with token usage for cost tracking.
+    stream_options: { include_usage: true },
   };
 
-  const response = await fetch(apiUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(LLM_STREAM_TIMEOUT_MS),
-  });
-
-  if (!response.ok) {
-    throw new Error(`AI API streaming request failed: ${response.status}`);
-  }
-  if (!response.body) {
-    throw new Error("AI API returned no stream body");
-  }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
+  const startedAt = performance.now();
+  let firstTokenAt: number | null = null;
+  let fullOutput = "";
+  let usage: { prompt_tokens?: number; completion_tokens?: number } | null = null;
+  let completionId: string | undefined;
+  let lastFinishReason: string | undefined;
 
   try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
+    const response = await fetch(apiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(LLM_STREAM_TIMEOUT_MS),
+    });
 
-      buffer += decoder.decode(value, { stream: true });
+    if (!response.ok) {
+      throw new Error(`AI API streaming request failed: ${response.status}`);
+    }
+    if (!response.body) {
+      throw new Error("AI API returned no stream body");
+    }
 
-      let newlineIdx: number;
-      while ((newlineIdx = buffer.indexOf("\n\n")) !== -1) {
-        const rawEvent = buffer.slice(0, newlineIdx);
-        buffer = buffer.slice(newlineIdx + 2);
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
 
-        for (const line of rawEvent.split("\n")) {
-          if (!line.startsWith("data:")) continue;
-          const data = line.slice(5).trim();
-          if (data === "[DONE]") return;
-          if (!data) continue;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
 
-          try {
-            const parsed = JSON.parse(data) as {
-              choices?: Array<{ delta?: { content?: string | null } }>;
-            };
-            const content = parsed.choices?.[0]?.delta?.content;
-            if (content) yield content;
-          } catch {
-            // skip malformed/keep-alive chunks
+        buffer += decoder.decode(value, { stream: true });
+
+        let newlineIdx: number;
+        while ((newlineIdx = buffer.indexOf("\n\n")) !== -1) {
+          const rawEvent = buffer.slice(0, newlineIdx);
+          buffer = buffer.slice(newlineIdx + 2);
+
+          for (const line of rawEvent.split("\n")) {
+            if (!line.startsWith("data:")) continue;
+            const data = line.slice(5).trim();
+            if (data === "[DONE]") continue;
+            if (!data) continue;
+
+            try {
+              const parsed = JSON.parse(data) as {
+                id?: string;
+                choices?: Array<{ delta?: { content?: string | null }; finish_reason?: string }>;
+                usage?: { prompt_tokens?: number; completion_tokens?: number };
+              };
+              if (parsed.id) completionId = parsed.id;
+              if (parsed.usage) usage = parsed.usage;
+              const content = parsed.choices?.[0]?.delta?.content;
+              if (content) {
+                if (firstTokenAt === null) firstTokenAt = performance.now();
+                fullOutput += content;
+                yield content;
+              }
+              if (parsed.choices?.[0]?.finish_reason) {
+                lastFinishReason = parsed.choices[0].finish_reason;
+              }
+            } catch {
+              // skip malformed/keep-alive chunks
+            }
           }
         }
       }
+    } finally {
+      reader.releaseLock();
     }
-  } finally {
-    reader.releaseLock();
+
+    await captureAIGeneration({
+      provider: deriveProvider(apiUrl),
+      model: modelName,
+      baseURL: apiUrl,
+      input: messages,
+      output: [{ role: "assistant", content: fullOutput }],
+      latencySec: (performance.now() - startedAt) / 1000,
+      timeToFirstTokenSec: firstTokenAt !== null ? (firstTokenAt - startedAt) / 1000 : undefined,
+      streamed: true,
+      inputTokens: usage?.prompt_tokens,
+      outputTokens: usage?.completion_tokens,
+      stopReason: lastFinishReason,
+      completionId,
+      modelParameters: { temperature: LLM_TEMPERATURE },
+    });
+  } catch (e) {
+    await captureAIGeneration({
+      provider: deriveProvider(apiUrl),
+      model: modelName,
+      baseURL: apiUrl,
+      input: messages,
+      output: fullOutput ? [{ role: "assistant", content: fullOutput }] : null,
+      latencySec: (performance.now() - startedAt) / 1000,
+      timeToFirstTokenSec: firstTokenAt !== null ? (firstTokenAt - startedAt) / 1000 : undefined,
+      streamed: true,
+      error: e,
+      modelParameters: { temperature: LLM_TEMPERATURE },
+    });
+    throw e;
   }
 }
 

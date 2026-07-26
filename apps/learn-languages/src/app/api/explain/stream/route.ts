@@ -9,6 +9,7 @@ import { streamExplainText } from "@/lib/ai/explain/orchestrator";
 import { serviceOutputExplainSchema } from "@/modules/explain/explain-service-dto";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
+import { startAITrace, runInAITrace } from "@/lib/observability/ai-tracing";
 
 const log = createLogger("explain-stream");
 
@@ -73,33 +74,38 @@ export async function POST(request: NextRequest): Promise<Response> {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let full = "";
-      try {
-        for await (const delta of streamExplainText(text, queryLang, definitionLang)) {
-          full += delta;
-          controller.enqueue(sse({ delta }));
-        }
+      // This route bypasses callAI() — start an explicit AI trace so the
+      // getAnswerStream() call inside streamExplainText() can attach to it.
+      const traceId = startAITrace("explain", userId);
+      await runInAITrace(traceId, "explain", userId, async () => {
+        try {
+          for await (const delta of streamExplainText(text, queryLang, definitionLang)) {
+            full += delta;
+            controller.enqueue(sse({ delta }));
+          }
 
-        if (!full.trim()) {
-          controller.enqueue(sse({ error: "讲解内容为空" }));
+          if (!full.trim()) {
+            controller.enqueue(sse({ error: "讲解内容为空" }));
+            controller.close();
+            return;
+          }
+
+          await setCached("explain", params, full);
+          await logActivity({
+            userId,
+            action: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
+            entityType: "explain",
+            metadata: params,
+          }).catch((e) => log.warn("Failed to log activity", { error: errorMessage(e) }));
+
+          controller.enqueue(sse({ done: true }));
           controller.close();
-          return;
+        } catch (e) {
+          log.error("Stream failed", { error: errorMessage(e) });
+          controller.enqueue(sse({ error: errorMessage(e, "讲解生成失败") }));
+          controller.close();
         }
-
-        await setCached("explain", params, full);
-        await logActivity({
-          userId,
-          action: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
-          entityType: "explain",
-          metadata: params,
-        }).catch((e) => log.warn("Failed to log activity", { error: errorMessage(e) }));
-
-        controller.enqueue(sse({ done: true }));
-        controller.close();
-      } catch (e) {
-        log.error("Stream failed", { error: errorMessage(e) });
-        controller.enqueue(sse({ error: errorMessage(e, "讲解生成失败") }));
-        controller.close();
-      }
+      });
     },
   });
 
