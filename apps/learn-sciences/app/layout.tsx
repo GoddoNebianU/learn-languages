@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { AppShell } from "./_app-shell";
+import { listAllChapterMarkdown } from "@/data/chapters";
+import { flattenChapters } from "@/data/syllabus";
+import type { ChapterSearchEntry } from "@/components/SearchBox";
 
 /**
  * 反 FUIT（Flash of Un-Inited Theme）脚本。
@@ -31,15 +35,37 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+/**
+ * 构建期一次性加载全部章节正文 → 组装成搜索索引原料（subject/chapter/md）。
+ *
+ * 在 server 端 layout 顶层执行（next build 时跑一次），结果通过 props 传给
+ * AppShell（client），再传给 Header → SearchBox。这样：
+ *   - chapters.ts 仍只在 server 端被 import（fs 读取）
+ *   - client 端的 SearchBox 不需要直接 import chapters.ts
+ *   - 数据随 RSC payload / 静态 HTML 一起序列化进 client bundle（离线可用）
+ */
+function buildChaptersIndex(): ChapterSearchEntry[] {
+  const all = listAllChapterMarkdown();
+  const byFile = new Map(all.map((e) => [e.file, e.md]));
+  return flattenChapters().map(({ subject, chapter }) => ({
+    subject,
+    chapter,
+    md: byFile.get(chapter.file) ?? '',
+  }));
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const chaptersIndex = buildChaptersIndex();
   return (
     <html lang="zh-CN" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: ANTI_FUIT_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppShell chaptersIndex={chaptersIndex}>{children}</AppShell>
+      </body>
     </html>
   );
 }

@@ -1,43 +1,57 @@
+"use client";
 /* ==========================================================================
- * ExamplesPage.tsx — 电磁场例题（期末考点全覆盖）
+ * ExamplesClient.tsx — 电磁场例题（期末考点全覆盖）的 client 部分
  *
  * 数据来自 content/fields/examples.json（Example[]），按分类分组展示。
  * 每题：题干（行内数学）+ 可折叠分步解答 + 最终答案 + 关联公式跳转。
  * 题干默认显示，解答默认折叠（先自己想，再展开核对）。
- * ==========================================================================
- */
+ *
+ * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
+ * ========================================================================== */
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FIELDS_CATEGORIES, FIELDS_EXAMPLES, FIELDS_FORMULAS } from '../data/content';
-import type { Example, Formula } from '../data/types';
+import type { Example, Formula, FormulaCategory } from '../data/types';
 import { renderDisplay } from '../lib/katex';
 import { renderRichText } from '../lib/text';
 import { PageHeader } from '../components/PageHeader';
 import { useProgressStore } from '../store/useProgressStore';
 
-/** 公式 id → 所属分类 id（用于关联公式的跳转目标） */
-const FORMULA_MAP: Record<string, Formula> = Object.fromEntries(
-  FIELDS_FORMULAS.map((f: Formula) => [f.id, f]),
-);
+interface ExamplesClientProps {
+  categories: FormulaCategory[];
+  examples: Example[];
+  formulas: Formula[];
+}
 
-export function ExamplesPage() {
+/** 公式 id → 所属分类 id（用于关联公式的跳转目标） */
+function buildFormulaMap(formulas: Formula[]): Record<string, Formula> {
+  return Object.fromEntries(formulas.map((f) => [f.id, f]));
+}
+
+export function ExamplesClient({
+  categories,
+  examples,
+  formulas,
+}: ExamplesClientProps) {
   const [catFilter, setCatFilter] = useState<string>('');
   const doneCount = useProgressStore((s) => s.countExamplesDone());
+  const formulaMap = useMemo(() => buildFormulaMap(formulas), [formulas]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-subject', 'fields');
     document.title = '电磁场例题 · 电子技术基础考纲';
   }, []);
 
-  const total = FIELDS_EXAMPLES.length;
+  const total = examples.length;
 
   const groups = useMemo(() => {
-    const items = catFilter === '' ? FIELDS_EXAMPLES : FIELDS_EXAMPLES.filter((e) => e.cat === catFilter);
-    return FIELDS_CATEGORIES.map((c) => ({
-      cat: c,
-      items: items.filter((e) => e.cat === c.id),
-    })).filter((g) => g.items.length > 0);
-  }, [catFilter]);
+    const items = catFilter === '' ? examples : examples.filter((e) => e.cat === catFilter);
+    return categories
+      .map((c) => ({
+        cat: c,
+        items: items.filter((e) => e.cat === c.id),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [catFilter, categories, examples]);
 
   return (
     <div className="examples-root">
@@ -56,7 +70,7 @@ export function ExamplesPage() {
         >
           全部
         </button>
-        {FIELDS_CATEGORIES.map((c) => (
+        {categories.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -81,7 +95,12 @@ export function ExamplesPage() {
               <em>{g.items.length} 题</em>
             </h3>
             {g.items.map((ex) => (
-              <ExampleCard key={ex.id} ex={ex} />
+              <ExampleCard
+                key={ex.id}
+                ex={ex}
+                categories={categories}
+                formulaMap={formulaMap}
+              />
             ))}
           </section>
         ))
@@ -94,13 +113,19 @@ export function ExamplesPage() {
   );
 }
 
+interface ExampleCardProps {
+  ex: Example;
+  categories: FormulaCategory[];
+  formulaMap: Record<string, Formula>;
+}
+
 /** 单题卡片 */
-function ExampleCard({ ex }: { ex: Example }) {
+function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
   const [open, setOpen] = useState(false);
   const [popupFormula, setPopupFormula] = useState<Formula | null>(null);
   const done = useProgressStore((s) => s.isExampleDone(ex.id));
   const setExampleDone = useProgressStore((s) => s.setExampleDone);
-  const catName = FIELDS_CATEGORIES.find((c) => c.id === ex.cat)?.name ?? '';
+  const catName = categories.find((c) => c.id === ex.cat)?.name ?? '';
 
   useEffect(() => {
     if (!popupFormula) return;
@@ -177,7 +202,7 @@ function ExampleCard({ ex }: { ex: Example }) {
             <div className="example__related">
               <span className="example__related-label">相关公式：</span>
               {ex.related.map((fid) => {
-                const f = FORMULA_MAP[fid];
+                const f = formulaMap[fid];
                 return f ? (
                   <button
                     key={fid}

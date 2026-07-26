@@ -1,20 +1,34 @@
+"use client";
 /* ==========================================================================
  * Header.tsx — 顶栏
- * 入口按钮与高亮、是否隐藏汉堡/搜索，均由 app-pages 注册表驱动。
- * 全宽页（公式手册 / 背记 / 例题）隐藏汉堡与搜索，避免误触发大纲抽屉遮罩
- * 盖住全宽主区。统计与主题切换始终显示。
+ * 入口按钮与高亮、是否隐藏汉堡/搜索，由当前路径首段决定。
+ * 全宽页（公式手册 / 背记 / 例题 / 统计 / 主页）隐藏汉堡与搜索，避免误触发大纲
+ * 抽屉遮罩盖住全宽主区。统计与主题切换始终显示。
+ *
+ * 迁移自 react-router-dom：useLocation → next/navigation usePathname，
+ * Link → next/link。原 FULL_WIDTH_SEGMENTS 来自 app-pages 注册表，现文件系统
+ * 路由下不再有该注册表——这里改为「只有 /:subjectId/:chapterId 大纲路径才
+ * 显示侧栏抽屉触发器」的等价判断（SUBJECT_IDS 来自 syllabus）。
  * ========================================================================== */
-import { Link, useLocation } from 'react-router-dom';
-import { FULL_WIDTH_SEGMENTS } from '../data/app-pages';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useSyllabusStore } from '../store/useSyllabusStore';
-import { SearchBox } from './SearchBox';
+import { SYLLABUS } from '../data/syllabus';
+import { SearchBox, type ChapterSearchEntry } from './SearchBox';
 import { ThemeToggle } from './ThemeToggle';
 
-export function Header() {
-  const { pathname } = useLocation();
+const SUBJECT_IDS = new Set(SYLLABUS.map((s) => s.id));
+
+interface HeaderProps {
+  /** 全部章节正文索引，供 SearchBox 搜索（构建期内联，由 AppShell 从 layout 注入） */
+  chaptersIndex: ChapterSearchEntry[];
+}
+
+export function Header({ chaptersIndex }: HeaderProps) {
+  const pathname = usePathname() ?? '/';
   const openSidebar = useSyllabusStore((s) => s.openSidebar);
   const seg = pathname.replace(/^\/+/, '').split('/')[0];
-  const hideChrome = FULL_WIDTH_SEGMENTS.has(seg);
+  const hideChrome = !SUBJECT_IDS.has(seg);
 
   return (
     <header className="header">
@@ -29,7 +43,7 @@ export function Header() {
         </button>
       )}
 
-      <Link to="/" className="header__brand">
+      <Link href="/" className="header__brand">
         <div className="header__logo">电</div>
         <div className="header__title">
           电子技术基础
@@ -38,9 +52,9 @@ export function Header() {
       </Link>
 
       <div className="header__tools">
-        {!hideChrome && <SearchBox />}
+        {!hideChrome && <SearchBox chaptersIndex={chaptersIndex} />}
 
-        <Link to="/stats" className="icon-btn" title="复习统计" aria-label="查看复习统计">
+        <Link href="/stats" className="icon-btn" title="复习统计" aria-label="查看复习统计">
           ▥
         </Link>
 

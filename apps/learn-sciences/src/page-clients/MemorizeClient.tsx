@@ -1,5 +1,6 @@
+"use client";
 /* ==========================================================================
- * MemorizePage.tsx — 公式背记（闪卡）页
+ * MemorizeClient.tsx — 公式背记（闪卡）页的 client 部分
  *
  * 交互参考 memorize-math-formulas：题面（公式名）→ 揭晓答案（公式），
  * 上一张/下一张/答案 + 键盘（←/→/Space/n/l）+ 已看计数 + 公式组切换。
@@ -7,11 +8,12 @@
  * 适配本项目数据：题面 = formula.title，答案 = formula.latex（KaTeX）。
  * 额外：默认只练「必背」（memorize !== false）、分类筛选、打乱、
  * 「会了」持久化进度（useMemorizeStore）。
- * ==========================================================================
- */
+ *
+ * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
+ * ========================================================================== */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FORMULA_VIEWS, getFormulaView } from '../data/formula-registry';
-import type { Formula, SymbolDef } from '../data/types';
+import type { Formula, SymbolDef, SymbolDict } from '../data/types';
+import type { FormulaView } from '../data/formula-registry';
 import { renderDisplay } from '../lib/katex';
 import { getRegistry, markupSymbols } from '../lib/markupSymbols';
 import { PageHeader } from '../components/PageHeader';
@@ -41,9 +43,13 @@ function seededShuffle<T>(arr: readonly T[], seed: number): T[] {
   return out;
 }
 
-export function MemorizePage() {
+interface MemorizeClientProps {
+  formulaViews: FormulaView[];
+}
+
+export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
   // —— 选择器状态 ——
-  const [viewId, setViewId] = useState<string>(FORMULA_VIEWS[0].id);
+  const [viewId, setViewId] = useState<string>(formulaViews[0]?.id ?? '');
   const [catFilter, setCatFilter] = useState<string>(''); // '' = 全部分类
   const [mustMemorizeOnly, setMustMemorizeOnly] = useState(true);
   const [shuffleSeed, setShuffleSeed] = useState(0); // 0 = 顺序；>0 = 打乱
@@ -53,9 +59,9 @@ export function MemorizePage() {
   const [revealed, setRevealed] = useState(false);
   const [seenCount, setSeenCount] = useState(0); // 本次会话已看（揭晓过）计数
 
-  const view = getFormulaViewById(viewId);
+  const view = formulaViews.find((v) => v.id === viewId) ?? formulaViews[0];
   const { categories, formulas, symbols } = view.data;
-  const registry = useMemo(() => getRegistry(symbols), [symbols]);
+  const registry = useMemo(() => getRegistry(symbols as SymbolDict), [symbols]);
 
   // 按当前选择过滤（科目在 viewId 切换时随 view 变）
   const baseDeck = useMemo<Formula[]>(
@@ -152,7 +158,10 @@ export function MemorizePage() {
   }, [revealed, total, current, view.id]);
 
   const answerHtml = useMemo(
-    () => (current ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols)) : ''),
+    () =>
+      current
+        ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols as SymbolDict))
+        : '',
     [current, symbols],
   );
 
@@ -169,7 +178,7 @@ export function MemorizePage() {
       if (!m) return;
       const token = registry.resolve(m[1]);
       if (!token) return;
-      const def = symbols[token];
+      const def = (symbols as SymbolDict)[token];
       if (def) setPopover({ token, def, anchor: sym });
     },
     [registry, symbols],
@@ -190,7 +199,7 @@ export function MemorizePage() {
             onChange={(e) => onSelectView(e.target.value)}
             aria-label="选择科目"
           >
-            {FORMULA_VIEWS.map((v) => (
+            {formulaViews.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.title}
               </option>
@@ -367,9 +376,4 @@ export function MemorizePage() {
       />
     </div>
   );
-}
-
-/** 按 id 取公式视图（MemorizePage 仅用于类型收窄，视图必定存在） */
-function getFormulaViewById(id: string): (typeof FORMULA_VIEWS)[number] {
-  return getFormulaView(id) ?? FORMULA_VIEWS[0];
 }

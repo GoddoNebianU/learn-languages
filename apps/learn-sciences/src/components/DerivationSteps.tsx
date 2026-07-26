@@ -1,3 +1,4 @@
+"use client";
 import { useMemo, useState } from 'react';
 import type { DerivationStep, SymbolDict } from '../data/types';
 import { markupSymbols } from '../lib/markupSymbols';

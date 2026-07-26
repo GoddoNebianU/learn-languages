@@ -1,12 +1,15 @@
+"use client";
 /* ==========================================================================
  * PageHeader.tsx — 共享页头（返回链接 + 标题 + 右侧控件槽）
  *
  * 三种全宽页（公式手册 / 背记 / 例题）复用同一套页头结构与样式。
  * sticky 模式用于公式手册全幅粘性工具条（替换原 .fields-toolbar）；
  * 默认模式用于居中单列页（背记 / 例题）。
+ *
+ * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 interface PageHeaderProps {
   title: string;
@@ -31,7 +34,7 @@ export function PageHeader({
   return (
     <div className={`page-header${sticky ? ' page-header--sticky' : ''}`}>
       <div className="page-header__left">
-        <Link className="page-header__back" to={backTo} title="返回考纲">
+        <Link className="page-header__back" href={backTo} title="返回考纲">
           {backLabel}
         </Link>
         <div className="page-header__title">

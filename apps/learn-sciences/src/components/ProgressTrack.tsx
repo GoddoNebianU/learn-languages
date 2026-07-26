@@ -1,3 +1,4 @@
+"use client";
 /* ==========================================================================
  * ProgressTrack.tsx — 侧边栏复习进度条
  * 迁移自 legacy/js/sidebar.js 的 renderProgress。

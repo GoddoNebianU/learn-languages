@@ -1,8 +1,12 @@
+"use client";
 /* ==========================================================================
  * FormulaNav.tsx — 公式分类导航（左侧）
  * 列出分类（名称 + 简介 + 计数），点击平滑滚动到对应区块；
  * 滚动联动高亮当前分类（IntersectionObserver scrollspy）。
  * 迁移自 legacy/js/formula-core.js 的 renderNav + setupScrollSpy。
+ *
+ * href 用真实锚点 #cat-... （原 HashRouter URL #/cat-... 在文件系统路由下无效）；
+ * 点击仍 preventDefault 走 onNavigate 平滑滚动，href 仅作语义/可访问性 fallback。
  * ========================================================================== */
 import { useEffect } from 'react';
 import type { Formula, FormulaCategory } from '../data/types';
@@ -63,7 +67,7 @@ export function FormulaNav({
         <a
           key={c.id}
           className={`fields-nav__item ${c.id === activeCat ? 'is-active' : ''}`}
-          href={`#/cat-${c.id}`}
+          href={`#cat-${c.id}`}
           data-cat={c.id}
           onClick={(e) => {
             e.preventDefault();

@@ -1,12 +1,16 @@
+"use client";
 /* ==========================================================================
  * Sidebar.tsx — 侧边栏（科目 Tab + 进度条 + 章节列表 + 收藏章节快捷列表 +
  *                移动端抽屉）
  * 迁移自 legacy/js/sidebar.js。
  * activeSubjectId 来自 store（由路由同步设置）；点击 Tab 切换科目并跳首章。
  * 统计入口在 Header（全局可见，含公式页），此处不重复。
+ *
+ * react-router-dom → next：Link → next/link，useNavigate → useRouter。
  * ========================================================================== */
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { SYLLABUS, getSubject, getChapter } from '../data/syllabus';
 import { useSyllabusStore } from '../store/useSyllabusStore';
 import { useFavoriteStore } from '../store/useFavoriteStore';
@@ -14,7 +18,7 @@ import { ChapterList } from './ChapterList';
 import { ProgressTrack } from './ProgressTrack';
 
 export function Sidebar() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const activeSubjectId = useSyllabusStore((s) => s.activeSubjectId);
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const sidebarOpen = useSyllabusStore((s) => s.sidebarOpen);
@@ -36,7 +40,7 @@ export function Sidebar() {
     setActiveSubject(id);
     const subj = getSubject(id);
     if (subj && subj.chapters.length) {
-      navigate(`/${id}/${subj.chapters[0].id}`);
+      router.push(`/${id}/${subj.chapters[0].id}`);
     }
   };
 
@@ -91,7 +95,7 @@ export function Sidebar() {
                 return (
                   <li key={`${subjectId}/${chapterId}`}>
                     <Link
-                      to={`/${subjectId}/${chapterId}`}
+                      href={`/${subjectId}/${chapterId}`}
                       className="sidebar__fav-item"
                       data-subject={subjectId}
                       onClick={closeSidebar}

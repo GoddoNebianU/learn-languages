@@ -1,15 +1,29 @@
+"use client";
 /* ==========================================================================
  * SearchBox.tsx — 全文搜索
- * 首次搜索惰性 fetch 全部 md 建索引；输入防抖；结果按科目分组；
- * 命中片段高亮；点击跳转。迁移自 legacy/js/search.js。
- * 单条结果渲染见 SearchResultItem.tsx。
+ * 输入防抖；结果按科目分组；命中片段高亮；点击跳转。
+ * 迁移自 legacy/js/search.js。单条结果渲染见 SearchResultItem.tsx。
+ *
+ * react-router-dom → next：useNavigate → useRouter（push）。
+ *
+ * 数据来源变化（与 chapters.ts 一致）：
+ *   原本首次搜索时调用 getChapterMarkdown(chapter.file) 取章节 md，但
+ *   chapters.ts 现在是 server-only（fs 读取），client 不能直接 import。
+ *   改为：AppShell 在构建期把全部章节 md 通过 layout 注入本组件 props
+ *   （chaptersIndex: ChapterSearchEntry[]）。索引仍按需 stripMarkdown 构建。
  * ========================================================================== */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { SYLLABUS, flattenChapters } from '../data/syllabus';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { SYLLABUS } from '../data/syllabus';
 import type { Chapter, Subject } from '../data/types';
-import { getChapterMarkdown } from '../data/chapters';
 import { SearchResultItem, escapeHtml } from './SearchResultItem';
+
+/** 单章节的搜索原料（subject/chapter 元数据 + 原始 md 正文） */
+export interface ChapterSearchEntry {
+  subject: Subject;
+  chapter: Chapter;
+  md: string;
+}
 
 interface IndexEntry {
   subject: Subject;
@@ -22,8 +36,6 @@ interface Hit extends IndexEntry {
   snippet: string;
 }
 
-let indexCache: IndexEntry[] | null = null;
-
 function stripMarkdown(md: string): string {
   return md
     .replace(/```[\s\S]*?```/g, ' ')
@@ -33,17 +45,6 @@ function stripMarkdown(md: string): string {
     .replace(/^[#>\-*|+\s]+/gm, '')
     .replace(/[*_~]/g, '')
     .replace(/\n{2,}/g, '\n');
-}
-
-async function buildIndex(): Promise<IndexEntry[]> {
-  if (indexCache) return indexCache;
-  const items = flattenChapters();
-  indexCache = items.map(({ subject, chapter }) => ({
-    subject,
-    chapter,
-    plain: stripMarkdown(getChapterMarkdown(chapter.file) ?? ''),
-  }));
-  return indexCache;
 }
 
 function snippet(plain: string, query: string, len = 60): string {
@@ -58,7 +59,11 @@ function snippet(plain: string, query: string, len = 60): string {
   return s;
 }
 
-export function SearchBox() {
+interface SearchBoxProps {
+  chaptersIndex: ChapterSearchEntry[];
+}
+
+export function SearchBox({ chaptersIndex }: SearchBoxProps) {
   const [value, setValue] = useState('');
   const [building, setBuilding] = useState(false);
   const [hits, setHits] = useState<Hit[] | null>(null);
@@ -66,30 +71,44 @@ export function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<number | null>(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
-  const runSearch = useCallback(async (rawQuery: string) => {
-    const query = rawQuery.trim();
-    if (!query) {
-      setHits(null);
-      setOpen(false);
-      return;
-    }
-    setBuilding(true);
-    setOpen(true);
-    const idx = await buildIndex();
-    setBuilding(false);
-    const q = query.toLowerCase();
-    const found: Hit[] = [];
-    for (const entry of idx) {
-      const inTitle = entry.chapter.title.toLowerCase().includes(q);
-      const at = entry.plain.toLowerCase().indexOf(q);
-      if (inTitle || at >= 0) {
-        found.push({ ...entry, inTitle, snippet: snippet(entry.plain, query) });
+  // chaptersIndex 为 prop，每次都拿到同一份；stripMarkdown 是纯函数，
+  // 用 useMemo 缓存避免每次搜索都重建索引。
+  const index = useMemo<IndexEntry[]>(
+    () =>
+      chaptersIndex.map(({ subject, chapter, md }) => ({
+        subject,
+        chapter,
+        plain: stripMarkdown(md),
+      })),
+    [chaptersIndex],
+  );
+
+  const runSearch = useCallback(
+    (rawQuery: string) => {
+      const query = rawQuery.trim();
+      if (!query) {
+        setHits(null);
+        setOpen(false);
+        return;
       }
-    }
-    setHits(found);
-  }, []);
+      setBuilding(true);
+      setOpen(true);
+      const q = query.toLowerCase();
+      const found: Hit[] = [];
+      for (const entry of index) {
+        const inTitle = entry.chapter.title.toLowerCase().includes(q);
+        const at = entry.plain.toLowerCase().indexOf(q);
+        if (inTitle || at >= 0) {
+          found.push({ ...entry, inTitle, snippet: snippet(entry.plain, query) });
+        }
+      }
+      setBuilding(false);
+      setHits(found);
+    },
+    [index],
+  );
 
   const onChange = (v: string) => {
     setValue(v);
@@ -128,7 +147,7 @@ export function SearchBox() {
   }, []);
 
   const go = (subjectId: string, chapterId: string) => {
-    navigate(`/${subjectId}/${chapterId}`);
+    router.push(`/${subjectId}/${chapterId}`);
     setOpen(false);
     setValue('');
     setHits(null);
@@ -168,9 +187,7 @@ export function SearchBox() {
       )}
       {open && (
         <div className="search__results is-open" role="listbox">
-          {building && (
-            <div className="search__empty">正在建立索引…</div>
-          )}
+          {building && <div className="search__empty">正在建立索引…</div>}
           {!building && hits && hits.length === 0 && (
             <div className="search__empty">
               未找到包含「{escapeHtml(value.trim())}」的章节
@@ -193,7 +210,7 @@ export function SearchBox() {
                       title={h.chapter.title}
                       snippet={h.snippet}
                       query={value.trim()}
-                      href={`#/${h.subject.id}/${h.chapter.id}`}
+                      href={`/${h.subject.id}/${h.chapter.id}`}
                       onSelect={() => go(h.subject.id, h.chapter.id)}
                     />
                   ))}

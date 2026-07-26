@@ -1,6 +1,7 @@
+"use client";
 /* ==========================================================================
- * FormulaPage.tsx — 公式手册页（数据驱动）
- * 路由 /:routeName[/:catId]，routeName ∈ {fields, modian-formulas}。
+ * FormulaClient.tsx — 公式手册页（数据驱动）的 client 部分
+ * 路由 /<routeName>[/<catId>]，routeName ∈ {fields, modian-formulas}。
  * 职责：
  *   - 取公式视图配置（分类/公式/符号字典）
  *   - 设 <html data-subject>（主题色：fields 紫灰 / modian 暖灰）
@@ -11,12 +12,16 @@
  *   - ★收藏 模式：跨所有公式视图展示已收藏公式，按视图分组
  * 列表/分组/空态渲染见 components/FormulaSections.tsx。
  * 迁移自 legacy/js/formula-view.js + formula-core.js 的 mountFormulaPage。
+ *
+ * react-router-dom → next：useParams → next/navigation useParams。
+ * 数据（view + allViews）由 server 端 page.tsx 通过 props 传入（content.ts
+ * 现为 server-only，client 不能直接 import）。
  * ========================================================================== */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'next/navigation';
 import { Star } from 'lucide-react';
-import { getFormulaView, FORMULA_VIEWS } from '../data/formula-registry';
 import type { SymbolDef } from '../data/types';
+import type { FormulaView } from '../data/formula-registry';
 import { getRegistry } from '../lib/markupSymbols';
 import { FormulaNav } from '../components/FormulaNav';
 import { PageHeader } from '../components/PageHeader';
@@ -27,13 +32,16 @@ import {
 } from '../components/FormulaSections';
 import { useFavoriteStore } from '../store/useFavoriteStore';
 
-interface FormulaPageProps {
-  routeName: string;
+interface FormulaClientProps {
+  /** 当前路由对应的公式视图数据（server 端按 routeName 解析后传入） */
+  view: FormulaView;
+  /** 全部公式视图（收藏模式下跨视图展示用） */
+  allViews: FormulaView[];
 }
 
-export function FormulaPage({ routeName }: FormulaPageProps) {
-  const { catId } = useParams();
-  const view = getFormulaView(routeName);
+export function FormulaClient({ view, allViews }: FormulaClientProps) {
+  const params = useParams<{ catId?: string }>();
+  const catId = params?.catId;
 
   const [activeCat, setActiveCat] = useState<string>(catId ?? '');
   const [filter, setFilter] = useState('');
@@ -46,21 +54,13 @@ export function FormulaPage({ routeName }: FormulaPageProps) {
 
   const mainRef = useRef<HTMLDivElement>(null);
 
-  const { categories, formulas, symbols } = view?.data ?? {
-    categories: [],
-    formulas: [],
-    symbols: {},
-  };
-  const registry = useMemo(
-    () => (view ? getRegistry(symbols) : null),
-    [view, symbols],
-  );
+  const { categories, formulas, symbols } = view.data;
+  const registry = useMemo(() => getRegistry(symbols), [symbols]);
 
   const favList = useFavoriteStore((s) => s.formulaList());
   const favCount = useFavoriteStore((s) => s.count);
 
   useEffect(() => {
-    if (!view) return;
     document.documentElement.setAttribute('data-subject', view.subject);
     document.title = `${view.title} · 公式手册 · 电子技术基础考纲`;
   }, [view]);
@@ -102,15 +102,6 @@ export function FormulaPage({ routeName }: FormulaPageProps) {
     [registry, symbols],
   );
 
-  if (!view) {
-    return (
-      <div className="state state--error">
-        <span className="state__icon">✕</span>
-        <div className="state__title">未知公式页</div>
-      </div>
-    );
-  }
-
   const q = filter.trim().toLowerCase();
   const trimmedFilter = filter.trim();
 
@@ -127,25 +118,25 @@ export function FormulaPage({ routeName }: FormulaPageProps) {
   // 收藏模式下：跨视图收集已收藏公式，按视图分组
   const favGroups = useMemo(() => {
     if (!favMode) return [];
-    return FORMULA_VIEWS.map((v) => {
-      const ids = new Set(
-        favList
-          .filter((f) => f.viewId === v.id)
-          .map((f) => f.formulaId),
-      );
-      const fs = v.data.formulas.filter((f) => ids.has(f.id));
-      return { view: v, formulas: fs };
-    }).filter((g) => g.formulas.length > 0);
-  }, [favMode, favList]);
+    return allViews
+      .map((v) => {
+        const ids = new Set(
+          favList
+            .filter((f) => f.viewId === v.id)
+            .map((f) => f.formulaId),
+        );
+        const fs = v.data.formulas.filter((f) => ids.has(f.id));
+        return { view: v, formulas: fs };
+      })
+      .filter((g) => g.formulas.length > 0);
+  }, [favMode, favList, allViews]);
 
   return (
     <div className="fields-root">
       <PageHeader
         sticky
         title={favMode ? '★ 收藏公式' : view.title}
-        subtitle={
-          favMode ? `跨科目 · 共 ${favList.length} 式` : view.subtitle
-        }
+        subtitle={favMode ? `跨科目 · 共 ${favList.length} 式` : view.subtitle}
       >
         <button
           type="button"

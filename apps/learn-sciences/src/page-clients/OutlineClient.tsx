@@ -1,23 +1,30 @@
+"use client";
 /* ==========================================================================
- * OutlinePage.tsx — 大纲页
- * 路由 /:subjectId/:chapterId。职责：
+ * OutlineClient.tsx — 大纲页的 client 部分
+ * 路由 /<subjectId>/<chapterId>。职责：
  *   - 校验路由（无效则回退默认）
  *   - 同步 store.activeSubjectId + <html data-subject>（主题色）
  *   - 渲染章节工具条（标题/星标/徽标/标记已复习）+ MarkdownView + 面包屑
  * 迁移自 legacy/js/content.js + main.js 的 outline 分支。
+ *
+ * react-router-dom → next：useParams/useNavigate → useParams/useRouter。
+ * 章节 md 由 server 端 page.tsx 通过 props 传入（chapters.ts 现为 server-only）。
  * ========================================================================== */
 import { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import {
-  DEFAULT_ROUTE,
-  TOPIC_TYPES,
-  getChapter,
-} from '../data/syllabus';
-import type { TopicRef } from '../data/types';
+import { useParams, useRouter } from 'next/navigation';
+import type { Chapter, Subject, TopicRef } from '../data/types';
+import { DEFAULT_ROUTE, TOPIC_TYPES } from '../data/syllabus';
 import { useSyllabusStore } from '../store/useSyllabusStore';
 import { useProgressStore } from '../store/useProgressStore';
 import { MarkdownView } from '../components/MarkdownView';
 import { Breadcrumb } from '../components/Breadcrumb';
+
+interface OutlineClientProps {
+  subject: Subject;
+  chapter: Chapter;
+  /** 章节正文 md（server 端 chapters.ts 读取后传入；缺失则 MarkdownView 显示错误态） */
+  md: string;
+}
 
 function Stars({ n }: { n: number }) {
   return (
@@ -43,41 +50,28 @@ function Badges({ topics }: { topics: TopicRef[] }) {
   );
 }
 
-export function OutlinePage() {
-  const { subjectId = '', chapterId = '' } = useParams();
-  const navigate = useNavigate();
+export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
+  const params = useParams<{ subjectId?: string; chapterId?: string }>();
+  const subjectId = params?.subjectId ?? '';
+  const chapterId = params?.chapterId ?? '';
+  const router = useRouter();
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
 
-  const pair = getChapter(subjectId, chapterId);
-
-  // 路由校验：无效回退默认
+  // 路由校验：无效回退默认（防御性，generateStaticParams 已保证只生成有效组合）
   useEffect(() => {
-    if (!pair) {
-      navigate(`/${DEFAULT_ROUTE.subjectId}/${DEFAULT_ROUTE.chapterId}`, {
-        replace: true,
-      });
+    if (!subjectId || !chapterId) {
+      router.push(`/${DEFAULT_ROUTE.subjectId}/${DEFAULT_ROUTE.chapterId}`);
     }
-  }, [pair, navigate]);
+  }, [subjectId, chapterId, router]);
 
   // 同步科目主题色 + 侧边栏激活科目；移动端选章后关抽屉
   useEffect(() => {
-    if (!pair) return;
-    setActiveSubject(pair.subject.id);
-    document.documentElement.setAttribute('data-subject', pair.subject.id);
+    setActiveSubject(subject.id);
+    document.documentElement.setAttribute('data-subject', subject.id);
     closeSidebar();
-  }, [pair, setActiveSubject, closeSidebar]);
+  }, [subject, setActiveSubject, closeSidebar]);
 
-  if (!pair) {
-    return (
-      <div className="state state--loading">
-        <span className="state__icon">◉</span>
-        <div className="state__title">正在跳转…</div>
-      </div>
-    );
-  }
-
-  const { subject, chapter } = pair;
   const fullTitle = `第${Number(chapter.id)}章 ${chapter.title}`;
 
   return (
@@ -86,7 +80,7 @@ export function OutlinePage() {
       <DocTitle title={`${chapter.title} · ${subject.name} · 电子技术基础考纲`} />
       <article className="content">
         <ContentBar subject={subject} chapter={chapter} />
-        <MarkdownView subject={subject} chapter={chapter} />
+        <MarkdownView subject={subject} chapter={chapter} md={md} />
       </article>
     </>
   );
@@ -98,7 +92,13 @@ function ContentBar({
   chapter,
 }: {
   subject: { id: string };
-  chapter: { id: string; title: string; importance: number; importanceReason?: string; topics: TopicRef[] };
+  chapter: {
+    id: string;
+    title: string;
+    importance: number;
+    importanceReason?: string;
+    topics: TopicRef[];
+  };
 }) {
   const map = useProgressStore((s) => s.map);
   const setReviewed = useProgressStore((s) => s.setReviewed);

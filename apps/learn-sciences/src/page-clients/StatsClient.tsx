@@ -1,12 +1,24 @@
+"use client";
+/* ==========================================================================
+ * StatsClient.tsx — 复习统计页的 client 部分
+ *
+ * 数据（SYLLABUS/FORMULA_VIEWS/FIELDS_EXAMPLES）由 server 端 page.tsx 通过
+ * props 传入（content.ts / formula-registry.ts 现为 server-only）。
+ * ========================================================================== */
 import { useEffect } from 'react';
+import type { Chapter, Example, Subject } from '../data/types';
+import type { FormulaView } from '../data/formula-registry';
 import { PageHeader } from '../components/PageHeader';
 import { StatsDonut } from '../components/StatsDonut';
 import { StatsBar } from '../components/StatsBar';
-import { useProgressStore } from '../store/useProgressStore';
+import { useProgressStore, type SubjectStat, type RecentReview } from '../store/useProgressStore';
 import { useFavoriteStore } from '../store/useFavoriteStore';
-import { SYLLABUS, getChapter } from '../data/syllabus';
-import { FIELDS_EXAMPLES } from '../data/content';
-import { FORMULA_VIEWS } from '../data/formula-registry';
+
+interface StatsClientProps {
+  syllabus: Subject[];
+  formulaViews: FormulaView[];
+  examples: Example[];
+}
 
 function formatTime(ts: number): string {
   const diff = Date.now() - ts;
@@ -16,7 +28,19 @@ function formatTime(ts: number): string {
   return `${Math.floor(diff / 86400000)} 天前`;
 }
 
-export function StatsPage() {
+/** 通过 subjectId+chapterId 在大纲里查章节；server 端预传入，省得 client 再算 */
+function findChapter(
+  syllabus: Subject[],
+  subjectId: string,
+  chapterId: string,
+): { subject: Subject; chapter: Chapter } | null {
+  const subject = syllabus.find((s) => s.id === subjectId);
+  if (!subject) return null;
+  const chapter = subject.chapters.find((c) => c.id === chapterId);
+  return chapter ? { subject, chapter } : null;
+}
+
+export function StatsClient({ syllabus, formulaViews, examples }: StatsClientProps) {
   const totalReviewed = useProgressStore((s) => Object.keys(s.map).length);
   const perSubject = useProgressStore((s) => s.perSubject());
   const recent = useProgressStore((s) => s.recent(12));
@@ -24,9 +48,9 @@ export function StatsPage() {
   const favChapters = useFavoriteStore((s) => s.chapterList());
   const favFormulas = useFavoriteStore((s) => s.formulaList());
 
-  const totalChapters = SYLLABUS.reduce((n, s) => n + s.chapters.length, 0);
-  const totalFormulas = FORMULA_VIEWS.reduce((n, v) => n + v.data.formulas.length, 0);
-  const totalExamples = FIELDS_EXAMPLES.length;
+  const totalChapters = syllabus.reduce((n, s) => n + s.chapters.length, 0);
+  const totalFormulas = formulaViews.reduce((n, v) => n + v.data.formulas.length, 0);
+  const totalExamples = examples.length;
 
   useEffect(() => {
     document.title = '复习统计 · 电子技术基础考纲';
@@ -43,7 +67,7 @@ export function StatsPage() {
         <section className="stats__section">
           <h3 className="stats__section-title">各科目完成率</h3>
           <div className="stats__bars">
-            {perSubject.map((s) => (
+            {perSubject.map((s: SubjectStat) => (
               <StatsBar key={s.subjectId} stat={s} />
             ))}
           </div>
@@ -79,11 +103,11 @@ export function StatsPage() {
             </div>
           ) : (
             <ul className="stats__recent">
-              {recent.map((r, i) => {
-                const pair = getChapter(r.subjectId, r.chapterId);
+              {recent.map((r: RecentReview, i) => {
+                const pair = findChapter(syllabus, r.subjectId, r.chapterId);
                 if (!pair) return null;
                 const subjShort =
-                  SYLLABUS.find((s) => s.id === r.subjectId)?.short ?? r.subjectId;
+                  syllabus.find((s) => s.id === r.subjectId)?.short ?? r.subjectId;
                 return (
                   <li
                     key={`${r.subjectId}-${r.chapterId}-${r.at}-${i}`}

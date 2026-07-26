@@ -1,10 +1,13 @@
+"use client";
 /* ==========================================================================
  * ChapterList.tsx — 侧边栏章节列表
  * 渲染某科目的章节项（章号 + 标题 + 星标 + 题型徽标 + 已复习勾 +
  * 右侧小收藏星标 toggle）。
  * 迁移自 legacy/js/sidebar.js 的 renderList。
+ *
+ * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Star } from 'lucide-react';
 import type { Chapter, TopicRef } from '../data/types';
 import { TOPIC_TYPES } from '../data/syllabus';
@@ -65,7 +68,7 @@ export function ChapterList({
         return (
           <Link
             key={c.id}
-            to={`/${subjectId}/${c.id}`}
+            href={`/${subjectId}/${c.id}`}
             className="chapter"
             data-subject={subjectId}
             data-chapter={c.id}

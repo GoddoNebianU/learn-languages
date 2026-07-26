@@ -1,3 +1,4 @@
+"use client";
 /* ==========================================================================
  * FormulaCard.tsx — 单条公式卡片
  * markupSymbols(latex, symbols, dict) → KaTeX display 渲染。

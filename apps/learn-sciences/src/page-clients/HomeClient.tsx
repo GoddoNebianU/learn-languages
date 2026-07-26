@@ -1,13 +1,16 @@
+"use client";
 /* ==========================================================================
- * HomePage.tsx — 主页（功能入口枢纽）
+ * HomeClient.tsx — 主页（功能入口枢纽）的 client 部分
  *
  * 所有页面入口以卡片形式展示在主页，Header 只保留 logo（回主页）+
  * 主题切换。取代原来把 7 个入口塞在顶栏的拥挤设计。
+ *
+ * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { SYLLABUS } from '../data/syllabus';
-import { FORMULA_VIEWS } from '../data/formula-registry';
+import Link from 'next/link';
+import type { Subject } from '../data/types';
+import type { FormulaView } from '../data/formula-registry';
 
 const SUBJECT_ICONS: Record<string, string> = {
   shudian: '🔢',
@@ -21,7 +24,12 @@ const TOOLS = [
   { to: '/stats', icon: '📊', title: '复习统计', desc: '进度概览 · 最近复习记录' },
 ];
 
-export function HomePage() {
+interface HomeClientProps {
+  syllabus: Subject[];
+  formulaViews: FormulaView[];
+}
+
+export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
   useEffect(() => {
     document.title = '电子技术基础 · 考纲手册';
     document.documentElement.removeAttribute('data-subject');
@@ -37,8 +45,8 @@ export function HomePage() {
       <section className="home__section">
         <h2 className="home__section-title">章节大纲</h2>
         <div className="home__grid">
-          {SYLLABUS.map((s) => (
-            <Link key={s.id} to={`/${s.id}/01`} className="home-card" data-subject={s.id}>
+          {syllabus.map((s) => (
+            <Link key={s.id} href={`/${s.id}/01`} className="home-card" data-subject={s.id}>
               <span className="home-card__icon">{SUBJECT_ICONS[s.id] ?? '📖'}</span>
               <div className="home-card__body">
                 <span className="home-card__title">{s.name}</span>
@@ -52,8 +60,8 @@ export function HomePage() {
       <section className="home__section">
         <h2 className="home__section-title">公式手册</h2>
         <div className="home__grid">
-          {FORMULA_VIEWS.map((v) => (
-            <Link key={v.id} to={`/${v.routeName}`} className="home-card">
+          {formulaViews.map((v) => (
+            <Link key={v.id} href={`/${v.routeName}`} className="home-card">
               <span className="home-card__icon">📐</span>
               <div className="home-card__body">
                 <span className="home-card__title">{v.title}</span>
@@ -68,7 +76,7 @@ export function HomePage() {
         <h2 className="home__section-title">复习工具</h2>
         <div className="home__grid">
           {TOOLS.map((t) => (
-            <Link key={t.to} to={t.to} className="home-card">
+            <Link key={t.to} href={t.to} className="home-card">
               <span className="home-card__icon">{t.icon}</span>
               <div className="home-card__body">
                 <span className="home-card__title">{t.title}</span>

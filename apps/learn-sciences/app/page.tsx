@@ -1,13 +1,13 @@
+import { SYLLABUS } from "@/data/syllabus";
+import { FORMULA_VIEWS } from "@/data/formula-registry";
+import { HomeClient } from "@/page-clients/HomeClient";
+
 /**
- * 占位首页。
+ * 主页（功能入口枢纽）。
  *
- * unify-architecture plan 阶段 3 第一步（脚手架）只让 Next.js build 能过。
- * 路由 / 页面 / 组件迁移是 Todo 6。
+ * Server Component：构建期一次性取 SYLLABUS + FORMULA_VIEWS，序列化进 RSC
+ * payload 传给 HomeClient（client）。原 HashRouter 的 HomePage 迁移至此。
  */
-export default function Page() {
-  return (
-    <main>
-      <p>sciences migrating to Next.js</p>
-    </main>
-  );
+export default function HomePage() {
+  return <HomeClient syllabus={SYLLABUS} formulaViews={FORMULA_VIEWS} />;
 }
