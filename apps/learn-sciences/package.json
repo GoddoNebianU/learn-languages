@@ -5,15 +5,16 @@
   "type": "module",
   "description": "电子技术基础（数电 + 模电）考试大纲 · 离线备考工具",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "katex": "^0.16.11",
     "lucide-react": "^1.27.0",
     "marked": "^12.0.2",
+    "next": "^16.2.12",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^6.26.2",
@@ -22,14 +23,12 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/katex": "^0.16.7",
+    "@types/node": "^26.1.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^4.3.1",
+    "babel-plugin-react-compiler": "^1.0.0",
     "postcss": "^8.4.45",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5.5.4",
-    "vite": "^5.4.3",
-    "vite-plugin-pwa": "^0.20.5",
-    "workbox-window": "^7.4.1"
+    "typescript": "^5.5.4"
   }
 }

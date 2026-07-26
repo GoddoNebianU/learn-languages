@@ -8,12 +8,12 @@
  * 注：内容数据（公式/符号/例题）仍在 content/*.json，与本表（路由配置）分离。
  * ========================================================================== */
 import type { ReactElement } from 'react';
-import { FormulaPage } from '../pages/FormulaPage';
-import { MemorizePage } from '../pages/MemorizePage';
-import { ExamplesPage } from '../pages/ExamplesPage';
-import { OutlinePage } from '../pages/OutlinePage';
-import { HomePage } from '../pages/HomePage';
-import { StatsPage } from '../pages/StatsPage';
+import { FormulaPage } from '../legacy-pages/FormulaPage';
+import { MemorizePage } from '../legacy-pages/MemorizePage';
+import { ExamplesPage } from '../legacy-pages/ExamplesPage';
+import { OutlinePage } from '../legacy-pages/OutlinePage';
+import { HomePage } from '../legacy-pages/HomePage';
+import { StatsPage } from '../legacy-pages/StatsPage';
 import { FORMULA_VIEWS } from './formula-registry';
 
 export type PageLayout = 'full' | 'sidebar';
