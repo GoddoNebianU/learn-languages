@@ -2,9 +2,9 @@
 
 import { ReactNode, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
 
 export interface UserFormValues {
   name: string;

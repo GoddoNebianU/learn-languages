@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useTransition } from "react";
 import { Copy, Check, Trash2, Plus, AlertTriangle, BookOpen } from "lucide-react";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
-import { Spinner } from "@/design-system/spinner";
-import { Card } from "@/design-system/card";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
+import { Spinner } from "@goddonebianu/design-system/spinner";
+import { Card } from "@goddonebianu/design-system/card";
 import { formatDate } from "@/lib/format-date";
-import { Alert } from "@/design-system/alert";
+import { Alert } from "@goddonebianu/design-system/alert";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { actionCreateApiKey, actionListApiKeys, actionRevokeApiKey } from "@/modules/api-key/api-key-action";

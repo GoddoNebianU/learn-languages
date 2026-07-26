@@ -1,6 +1,6 @@
 "use client";
 
-import { VStack, HStack } from "@/design-system/stack";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import type { TtsControls } from "../types";

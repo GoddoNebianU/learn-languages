@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
 import { POPULAR_LANGUAGES } from "@/shared/constants/languages";
 
 interface LanguageSelectorProps {

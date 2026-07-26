@@ -1,8 +1,8 @@
 "use client";
 
 import { Layers, Heart, ExternalLink, ArrowLeft } from "lucide-react";
-import { Card } from "@/design-system/card";
-import { IconButton } from "@/design-system/icon-button";
+import { Card } from "@goddonebianu/design-system/card";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";

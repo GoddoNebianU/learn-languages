@@ -12,9 +12,9 @@ import {
   BookOpen,
   LayoutGrid,
 } from "lucide-react";
-import { Button } from "@/design-system/button";
-import { HStack, VStack } from "@/design-system/stack";
-import { Range } from "@/design-system/range";
+import { Button } from "@goddonebianu/design-system/button";
+import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Range } from "@goddonebianu/design-system/range";
 import type { StudyMode } from "./useMemorizeCards";
 import type { useMemorizeCards } from "./useMemorizeCards";
 import { MemorizeCard } from "./MemorizeCard";

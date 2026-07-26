@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Modal } from "@/design-system/modal";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Modal } from "@goddonebianu/design-system/modal";
 import { authClient } from "@/lib/auth/auth-client";
 import { actionDeleteAccount } from "@/modules/auth/auth-action";
 

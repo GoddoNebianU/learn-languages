@@ -14,12 +14,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Badge } from "@/design-system/badge";
-import { Card } from "@/design-system/card";
-import { VStack, HStack } from "@/design-system/stack";
-import { EmptyState } from "@/design-system/empty-state";
-import { Spinner } from "@/design-system/spinner";
-import { Progress } from "@/design-system/progress";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Card } from "@goddonebianu/design-system/card";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
+import { Spinner } from "@goddonebianu/design-system/spinner";
+import { Progress } from "@goddonebianu/design-system/progress";
 import { RatingSection } from "./RatingSection";
 import { CommentSection } from "./CommentSection";
 import { useTranslations } from "next-intl";

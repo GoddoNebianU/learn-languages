@@ -3,9 +3,9 @@
 import { useState } from "react";
 import z from "zod";
 import { TextSpeakerArraySchema, TextSpeakerItemSchema } from "@/lib/interfaces";
-import { IconButton } from "@/design-system/icon-button";
-import { Modal } from "@/design-system/modal";
-import { Button } from "@/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { Button } from "@goddonebianu/design-system/button";
 import { IMAGES } from "@/config/images";
 import { useTranslations } from "next-intl";
 import { getLocalStorageOperator } from "@/lib/browser/localStorageOperators";

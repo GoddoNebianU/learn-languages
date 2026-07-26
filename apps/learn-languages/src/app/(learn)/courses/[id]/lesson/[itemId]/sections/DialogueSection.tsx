@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { VStack, HStack } from "@/design-system/stack";
-import { Text } from "@/design-system/text";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Text } from "@goddonebianu/design-system/text";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
 import type { DialogueLine } from "@/modules/course/course-content-schemas";

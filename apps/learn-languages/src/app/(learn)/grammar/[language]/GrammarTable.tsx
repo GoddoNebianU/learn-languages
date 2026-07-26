@@ -1,7 +1,7 @@
 /**
  * GrammarTable — RTL-aware table renderer for grammar paradigm tables.
  *
- * Why not reuse `@/design-system/table`: that component is plain HTML
+ * Why not reuse `@goddonebianu/design-system/table`: that component is plain HTML
  * passthrough with hardcoded `text-left` and no per-cell/per-column
  * `dir` hook. Grammar tables need cell-level RTL switching based on
  * (a) the optional `rtl: boolean[]` column override from the schema,

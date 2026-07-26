@@ -2,8 +2,8 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/design-system/button";
-import { HStack } from "@/design-system/stack";
+import { Button } from "@goddonebianu/design-system/button";
+import { HStack } from "@goddonebianu/design-system/stack";
 
 interface LessonActionBarProps {
   isFirst: boolean;

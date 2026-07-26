@@ -1,7 +1,7 @@
 "use client";
 
-import { VStack } from "@/design-system/stack";
-import { Card } from "@/design-system/card";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@goddonebianu/design-system/card";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";

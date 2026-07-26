@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Select } from "@/design-system/select";
-import { Switch } from "@/design-system/switch";
-import { Field } from "@/design-system/field";
-import { Card } from "@/design-system/card";
+import { Select } from "@goddonebianu/design-system/select";
+import { Switch } from "@goddonebianu/design-system/switch";
+import { Field } from "@goddonebianu/design-system/field";
+import { Card } from "@goddonebianu/design-system/card";
 import {
   DICT_LANGUAGES,
   getDictDefLang,

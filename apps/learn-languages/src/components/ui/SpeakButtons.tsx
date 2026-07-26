@@ -1,7 +1,7 @@
 "use client";
 
 import { Volume2, RefreshCw } from "lucide-react";
-import { IconButton } from "@/design-system/icon-button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { useTranslations } from "next-intl";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";

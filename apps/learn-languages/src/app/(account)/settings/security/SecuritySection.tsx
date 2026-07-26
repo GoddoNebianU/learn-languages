@@ -4,10 +4,10 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Card } from "@/design-system/card";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
-import { Button } from "@/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
+import { Button } from "@goddonebianu/design-system/button";
 import { authClient } from "@/lib/auth/auth-client";
 import { LENGTH_MIN_PASSWORD } from "@/shared/constants/constant";
 

@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     ],
   },
   reactCompiler: true,
+  transpilePackages: ["@goddonebianu/design-system"],
   allowedDevOrigins: ['127.0.0.1'],
 };
 

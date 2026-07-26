@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 import { actionGetUsage } from "@/modules/rate-limit/rate-limit-action";
 
 export function UsageSection() {

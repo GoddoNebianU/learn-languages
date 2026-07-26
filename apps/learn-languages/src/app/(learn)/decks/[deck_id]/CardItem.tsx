@@ -1,9 +1,9 @@
 import { Trash2, Pencil, GripVertical, EyeOff, Eye } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
-import { Modal } from "@/design-system/modal";
-import { Badge } from "@/design-system/badge";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { Badge } from "@goddonebianu/design-system/badge";
 import { useTranslations } from "next-intl";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import type { ActionOutputCard, CardType } from "@/modules/card/card-action-dto";

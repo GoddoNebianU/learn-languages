@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import { GraduationCap, RefreshCw } from "lucide-react";
-import { IconButton } from "@/design-system/icon-button";
-import { Spinner } from "@/design-system/spinner";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Spinner } from "@goddonebianu/design-system/spinner";
 import { FloatingPanel } from "@/components/ui/FloatingPanel";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { useExplainStream } from "@/hooks/useExplainStream";

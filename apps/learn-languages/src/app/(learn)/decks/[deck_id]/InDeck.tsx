@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import { CardItem } from "./CardItem";
 import { useTranslations } from "next-intl";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { CardList } from "@/components/ui/CardList";
-import { VStack } from "@/design-system/stack";
-import { Skeleton } from "@/design-system/skeleton";
-import { Modal } from "@/design-system/modal";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { Modal } from "@goddonebianu/design-system/modal";
 import {
   DndContext,
   closestCenter,

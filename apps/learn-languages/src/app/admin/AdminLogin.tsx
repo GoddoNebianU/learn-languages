@@ -3,10 +3,10 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
-import { IconButton } from "@/design-system/icon-button";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
 import { actionAdminLogin } from "@/modules/admin/admin-action";

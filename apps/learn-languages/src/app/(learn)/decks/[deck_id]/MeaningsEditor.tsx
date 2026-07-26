@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
-import { Input } from "@/design-system/input";
-import { Textarea } from "@/design-system/textarea";
-import { VStack, HStack } from "@/design-system/stack";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Textarea } from "@goddonebianu/design-system/textarea";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { CardType } from "@/modules/card/card-action-dto";

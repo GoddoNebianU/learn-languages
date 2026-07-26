@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { VStack } from "@/design-system/stack";
+import { VStack } from "@goddonebianu/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
 import { formatIpaDisplay } from "@/utils/string";

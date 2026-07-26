@@ -6,7 +6,7 @@ import { getLocale } from "next-intl/server";
 import { Navbar } from "@/components/layout/Navbar";
 import { Toaster } from "sonner";
 import { StrictMode } from "react";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getCapabilities } from "@/lib/capability";

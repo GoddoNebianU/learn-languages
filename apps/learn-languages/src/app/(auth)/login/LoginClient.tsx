@@ -7,9 +7,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";
-import { Input } from "@/design-system/input";
-import { Button } from "@/design-system/button";
-import { VStack } from "@/design-system/stack";
+import { Input } from "@goddonebianu/design-system/input";
+import { Button } from "@goddonebianu/design-system/button";
+import { VStack } from "@goddonebianu/design-system/stack";
 import { AuthFormShell } from "@/components/ui/AuthFormShell";
 import { getSafeRedirectPath } from "@/lib/safe-redirect";
 

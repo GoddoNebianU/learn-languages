@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Layers, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Modal } from "@/design-system/modal";
-import { Skeleton } from "@/design-system/skeleton";
-import { VStack } from "@/design-system/stack";
-import { EmptyState } from "@/design-system/empty-state";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { CardList } from "@/components/ui/CardList";
 import {
   actionCreateDeck,

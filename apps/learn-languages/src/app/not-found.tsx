@@ -1,5 +1,5 @@
-import { Button } from "@/design-system/button";
-import { Container } from "@/design-system/container";
+import { Button } from "@goddonebianu/design-system/button";
+import { Container } from "@goddonebianu/design-system/container";
 import { getTranslations } from "next-intl/server";
 
 export default async function NotFound() {

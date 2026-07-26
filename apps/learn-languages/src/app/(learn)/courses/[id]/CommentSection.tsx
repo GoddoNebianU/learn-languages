@@ -5,12 +5,12 @@ import { Star, MessageSquare, Send, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { formatDate } from "@/lib/format-date";
-import { VStack, HStack } from "@/design-system/stack";
-import { Card } from "@/design-system/card";
-import { Badge } from "@/design-system/badge";
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { IconButton } from "@/design-system/icon-button";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@goddonebianu/design-system/card";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { actionGetCourseComments, actionAddComment, actionDeleteComment } from "@/modules/course/course-community-action";
 
 interface CommentData {

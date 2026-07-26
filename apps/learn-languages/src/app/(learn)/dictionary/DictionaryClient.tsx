@@ -1,15 +1,15 @@
 "use client";
 
-import { Spinner } from "@/design-system/spinner";
+import { Spinner } from "@goddonebianu/design-system/spinner";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore, setDictionaryToastMessages } from "./stores/dictionaryStore";
 import { useShallow } from "zustand/react/shallow";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { HStack } from "@/design-system/stack";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { HStack } from "@goddonebianu/design-system/stack";
 import { LanguageSelector } from "./LanguageSelector";
 import { ReadingMode } from "./ReadingMode";
 import { NormalMode } from "./NormalMode";

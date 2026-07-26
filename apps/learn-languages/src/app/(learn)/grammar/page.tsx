@@ -13,8 +13,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Badge } from "@/design-system/badge";
-import { Card } from "@/design-system/card";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Card } from "@goddonebianu/design-system/card";
 import { GRAMMAR_LANGUAGES } from "./grammar-languages";
 
 export async function generateMetadata(): Promise<Metadata> {

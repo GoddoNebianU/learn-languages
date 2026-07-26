@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 
 interface SignInPromptProps {
   requireAuth: string;

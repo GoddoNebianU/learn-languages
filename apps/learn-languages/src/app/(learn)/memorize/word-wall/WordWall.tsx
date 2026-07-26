@@ -3,9 +3,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, RefreshCw, Shuffle, RotateCcw } from "lucide-react";
-import { Button } from "@/design-system/button";
-import { HStack, VStack } from "@/design-system/stack";
-import { Range } from "@/design-system/range";
+import { Button } from "@goddonebianu/design-system/button";
+import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Range } from "@goddonebianu/design-system/range";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { useWordWall } from "./useWordWall";
 import { WordWallCard } from "./WordWallCard";

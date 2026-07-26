@@ -2,9 +2,9 @@
 
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Skeleton } from "@/design-system/skeleton";
-import { VStack } from "@/design-system/stack";
-import { EmptyState } from "@/design-system/empty-state";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { CardList } from "@/components/ui/CardList";
 import { actionGetUserFavoriteDecks } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputUserFavoriteDeck } from "@/modules/deck/deck-action-dto";

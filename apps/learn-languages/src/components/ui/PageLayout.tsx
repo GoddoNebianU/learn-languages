@@ -3,8 +3,8 @@
  *
  * 使用 Design System 重写的页面布局组件
  */
-import { Container } from "@/design-system/container";
-import { cn } from "@/utils/cn";
+import { Container } from "@goddonebianu/design-system/container";
+import { cn } from "@goddonebianu/design-system/cn";
 
 type PageLayoutVariant = "centered-card" | "lesson" | "full-width" | "fullscreen";
 

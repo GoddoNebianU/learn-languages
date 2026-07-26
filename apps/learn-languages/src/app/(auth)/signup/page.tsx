@@ -1,4 +1,4 @@
-import { Spinner } from "@/design-system/spinner";
+import { Spinner } from "@goddonebianu/design-system/spinner";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasCapability } from "@/lib/capability";

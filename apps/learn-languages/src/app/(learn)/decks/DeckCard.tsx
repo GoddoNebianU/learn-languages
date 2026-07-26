@@ -1,10 +1,10 @@
 "use client";
 
 import { ChevronRight, GripVertical, Globe, Layers, Lock, Pencil, Trash2 } from "lucide-react";
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
-import { Modal } from "@/design-system/modal";
-import { Input } from "@/design-system/input";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { Input } from "@goddonebianu/design-system/input";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";

@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/design-system/button";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
-import { Select } from "@/design-system/select";
-import { Modal } from "@/design-system/modal";
-import { HStack } from "@/design-system/stack";
+import { Button } from "@goddonebianu/design-system/button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
+import { Select } from "@goddonebianu/design-system/select";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { HStack } from "@goddonebianu/design-system/stack";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { actionCreateCard } from "@/modules/card/card-action";

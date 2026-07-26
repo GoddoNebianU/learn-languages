@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { UserList } from "@/components/follow/UserList";
 import { actionGetUserProfileByUsername } from "@/modules/auth/auth-action";
 import { actionGetFollowing } from "@/modules/follow/follow-action";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 
 interface FollowingPageProps {
   params: Promise<{ username: string }>;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Button } from "@/design-system/button";
+import { Button } from "@goddonebianu/design-system/button";
 import { actionToggleFollow } from "@/modules/follow/follow-action";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { useTranslations } from "next-intl";

@@ -4,11 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Calendar, ImageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/design-system/badge";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { VStack, HStack } from "@/design-system/stack";
-import { EmptyState } from "@/design-system/empty-state";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { PageHeader } from "@/components/ui/PageHeader";
 import type { ArticleSummary } from "@/modules/library/article-schema";
 

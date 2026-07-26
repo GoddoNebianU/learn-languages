@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { VStack } from "@/design-system/stack";
+import { VStack } from "@goddonebianu/design-system/stack";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { formatIpaDisplay } from "@/utils/string";
 import type { VocabularyItem } from "@/modules/course/course-content-schemas";

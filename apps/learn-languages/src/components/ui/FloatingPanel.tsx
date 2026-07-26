@@ -2,8 +2,8 @@
 
 import React from "react";
 import { X } from "lucide-react";
-import { IconButton } from "@/design-system/icon-button";
-import { cn } from "@/utils/cn";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { cn } from "@goddonebianu/design-system/cn";
 
 export interface FloatingPanelProps {
   header: React.ReactNode;

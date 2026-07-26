@@ -3,9 +3,9 @@
  *
  * 使用 Design System 重写的卡片列表组件
  */
-import { VStack } from "@/design-system/stack";
-import { Card } from "@/design-system/card";
-import { cn } from "@/utils/cn";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@goddonebianu/design-system/card";
+import { cn } from "@goddonebianu/design-system/cn";
 
 interface CardListProps {
   children: React.ReactNode;

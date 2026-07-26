@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { BookOpen, ExternalLink, RefreshCw } from "lucide-react";
-import { IconButton } from "@/design-system/icon-button";
-import { Spinner } from "@/design-system/spinner";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Spinner } from "@goddonebianu/design-system/spinner";
 import { FloatingPanel } from "@/components/ui/FloatingPanel";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { InflectionNote } from "@/components/ui/InflectionNote";

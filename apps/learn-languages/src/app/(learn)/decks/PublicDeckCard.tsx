@@ -1,8 +1,8 @@
 "use client";
 
 import { Layers, Heart } from "lucide-react";
-import { Card } from "@/design-system/card";
-import { IconButton } from "@/design-system/icon-button";
+import { Card } from "@goddonebianu/design-system/card";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";

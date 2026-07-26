@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/design-system/button";
+import { Button } from "@goddonebianu/design-system/button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { authClient } from "@/lib/auth/auth-client";
 import { LoginPrompt } from "./LoginPrompt";

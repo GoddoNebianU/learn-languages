@@ -5,10 +5,10 @@ import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { formatDate } from "@/lib/format-date";
-import { VStack, HStack } from "@/design-system/stack";
-import { Card } from "@/design-system/card";
-import { Button } from "@/design-system/button";
-import { Textarea } from "@/design-system/textarea";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@goddonebianu/design-system/card";
+import { Button } from "@goddonebianu/design-system/button";
+import { Textarea } from "@goddonebianu/design-system/textarea";
 import { actionGetCourseRating, actionSubmitRating } from "@/modules/course/course-community-action";
 
 interface RatingData {

@@ -3,8 +3,8 @@
  *
  * 使用 Design System 重写的页面标题组件
  */
-import { VStack } from "@/design-system/stack";
-import { cn } from "@/utils/cn";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { cn } from "@goddonebianu/design-system/cn";
 
 interface PageHeaderProps {
   title: string;

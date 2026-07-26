@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { ArrowUpDown, Layers, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { IconButton } from "@/design-system/icon-button";
-import { Input } from "@/design-system/input";
-import { Skeleton } from "@/design-system/skeleton";
-import { HStack } from "@/design-system/stack";
-import { EmptyState } from "@/design-system/empty-state";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { HStack } from "@goddonebianu/design-system/stack";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { actionGetPublicDecks, actionSearchPublicDecks } from "@/modules/deck/deck-action";
 import { actionCheckDeckFavorites } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";

@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useTheme } from "@/components/theme-provider";
-import { cn } from "@/utils/cn";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
+import { useTheme } from "@goddonebianu/design-system/theme-provider";
+import { cn } from "@goddonebianu/design-system/cn";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
 
 export function AppearanceSection() {
   const t = useTranslations("settings");

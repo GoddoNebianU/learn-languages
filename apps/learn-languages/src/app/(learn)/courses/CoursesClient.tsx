@@ -4,14 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Globe, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Input } from "@/design-system/input";
-import { Button } from "@/design-system/button";
-import { Badge } from "@/design-system/badge";
-import { Card } from "@/design-system/card";
-import { VStack, HStack } from "@/design-system/stack";
-import { Skeleton } from "@/design-system/skeleton";
-import { IconButton } from "@/design-system/icon-button";
-import { EmptyState } from "@/design-system/empty-state";
+import { Input } from "@goddonebianu/design-system/input";
+import { Button } from "@goddonebianu/design-system/button";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Card } from "@goddonebianu/design-system/card";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
   actionGetPublicCourses,

@@ -1,5 +1,5 @@
-import { Skeleton } from "@/design-system/skeleton";
-import { VStack } from "@/design-system/stack";
+import { Skeleton } from "@goddonebianu/design-system/skeleton";
+import { VStack } from "@goddonebianu/design-system/stack";
 
 export default function Loading() {
   return (

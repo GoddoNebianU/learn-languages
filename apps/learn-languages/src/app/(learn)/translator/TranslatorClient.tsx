@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
-import { Input } from "@/design-system/input";
-import { Textarea } from "@/design-system/textarea";
-import { Select } from "@/design-system/select";
-import { Modal } from "@/design-system/modal";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Select } from "@goddonebianu/design-system/select";
+import { Modal } from "@goddonebianu/design-system/modal";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";

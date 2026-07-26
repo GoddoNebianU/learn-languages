@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/design-system/badge";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { Input } from "@/design-system/input";
-import { Alert } from "@/design-system/alert";
-import { Text } from "@/design-system/text";
-import { VStack, HStack } from "@/design-system/stack";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Input } from "@goddonebianu/design-system/input";
+import { Alert } from "@goddonebianu/design-system/alert";
+import { Text } from "@goddonebianu/design-system/text";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import type { ExerciseQuestion } from "@/modules/course/course-content-schemas";
 
 export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {

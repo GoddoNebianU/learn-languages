@@ -13,14 +13,14 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { Input } from "@/design-system/input";
-import { Field } from "@/design-system/field";
-import { IconButton } from "@/design-system/icon-button";
-import { Modal } from "@/design-system/modal";
-import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
-import { EmptyState } from "@/design-system/empty-state";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Input } from "@goddonebianu/design-system/input";
+import { Field } from "@goddonebianu/design-system/field";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Modal } from "@goddonebianu/design-system/modal";
+import { Table, THead, TBody, TR, TH, TD } from "@goddonebianu/design-system/table";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useTranslations } from "next-intl";
 import {

@@ -5,11 +5,11 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
-import { Card } from "@/design-system/card";
-import { Input } from "@/design-system/input";
-import { Textarea } from "@/design-system/textarea";
-import { Field } from "@/design-system/field";
-import { Button } from "@/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Input } from "@goddonebianu/design-system/input";
+import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Field } from "@goddonebianu/design-system/field";
+import { Button } from "@goddonebianu/design-system/button";
 import { actionUpdateOwnProfile } from "@/modules/auth/auth-action";
 
 interface ProfileSectionProps {

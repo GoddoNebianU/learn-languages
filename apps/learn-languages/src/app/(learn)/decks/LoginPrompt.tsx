@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button } from "@/design-system/button";
+import { Button } from "@goddonebianu/design-system/button";
 import { useTranslations } from "next-intl";
 
 export function LoginPrompt({ tab }: { tab: string }) {

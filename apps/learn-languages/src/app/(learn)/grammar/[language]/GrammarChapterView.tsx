@@ -15,9 +15,9 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Card } from "@/design-system/card";
-import { VStack } from "@/design-system/stack";
-import { IconButton } from "@/design-system/icon-button";
+import { Card } from "@goddonebianu/design-system/card";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import {
   ChevronLeft,
   ChevronRight,

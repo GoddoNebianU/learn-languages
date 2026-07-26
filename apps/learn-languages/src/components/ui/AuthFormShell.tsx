@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { VStack } from "@/design-system/stack";
+import { VStack } from "@goddonebianu/design-system/stack";
 
 export interface AuthFormShellProps {
   title: string;

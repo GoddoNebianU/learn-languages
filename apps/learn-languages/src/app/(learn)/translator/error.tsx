@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/design-system/button";
-import { Container } from "@/design-system/container";
+import { Button } from "@goddonebianu/design-system/button";
+import { Container } from "@goddonebianu/design-system/container";
 import { useTranslations } from "next-intl";
 
 export default function Error({

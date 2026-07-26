@@ -3,8 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { VStack, HStack } from "@/design-system/stack";
-import { Text } from "@/design-system/text";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Text } from "@goddonebianu/design-system/text";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";

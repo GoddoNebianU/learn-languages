@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { IconButton } from "@/design-system/icon-button";
-import { Input } from "@/design-system/input";
-import { Textarea } from "@/design-system/textarea";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Textarea } from "@goddonebianu/design-system/textarea";
 import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";

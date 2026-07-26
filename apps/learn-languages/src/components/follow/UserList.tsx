@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@/design-system/card";
-import { EmptyState } from "@/design-system/empty-state";
+import { Card } from "@goddonebianu/design-system/card";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 
 interface UserItem {
   id: string;

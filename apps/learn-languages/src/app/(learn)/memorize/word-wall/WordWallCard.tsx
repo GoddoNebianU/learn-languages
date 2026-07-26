@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import type { CardPlacement } from "./word-wall-layout";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 import {
   CardFrontFace,
   CardBackFace,

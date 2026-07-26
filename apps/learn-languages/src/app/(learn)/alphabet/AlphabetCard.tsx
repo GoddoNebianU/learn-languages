@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Letter, SupportedAlphabets } from "@/lib/interfaces";
-import { Button } from "@/design-system/button";
-import { IconButton } from "@/design-system/icon-button";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { IMAGES } from "@/config/images";
 import { ChevronLeft, ChevronRight, LayoutGrid, Square } from "lucide-react";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 import { formatIpaDisplay } from "@/utils/string";
 
 interface AlphabetCardProps {

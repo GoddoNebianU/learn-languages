@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from "@/design-system/dropdown-menu";
+} from "@goddonebianu/design-system/dropdown-menu";
 
 const languages = [
   { code: "en-US", label: "English" },

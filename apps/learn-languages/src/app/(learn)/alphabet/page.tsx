@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Letter, SupportedAlphabets } from "@/lib/interfaces";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/design-system/card";
+import { Card } from "@goddonebianu/design-system/card";
 import { AlphabetCard } from "./AlphabetCard";
 
 const alphabetOptions: { value: SupportedAlphabets; label: string; color: string }[] = [

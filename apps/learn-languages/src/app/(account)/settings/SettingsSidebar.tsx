@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { cn } from "@/utils/cn";
+import { cn } from "@goddonebianu/design-system/cn";
 
 interface SidebarProfile {
   displayUsername: string | null;

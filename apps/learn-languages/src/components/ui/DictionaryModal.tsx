@@ -1,6 +1,6 @@
 "use client";
 
-import { Modal } from "@/design-system/modal";
+import { Modal } from "@goddonebianu/design-system/modal";
 import { DictionaryPanel } from "@/components/ui/DictionaryPanel";
 
 interface DictionaryModalProps {

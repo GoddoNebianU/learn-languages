@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/design-system/button";
-import { Card } from "@/design-system/card";
-import { Table, THead, TBody, TR, TH, TD } from "@/design-system/table";
-import { EmptyState } from "@/design-system/empty-state";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Table, THead, TBody, TR, TH, TD } from "@goddonebianu/design-system/table";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { actionGetUserProfileByUsername, actionGetUserProfileStats } from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";

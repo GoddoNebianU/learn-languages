@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/design-system/badge";
-import { Button } from "@/design-system/button";
-import { VStack, HStack } from "@/design-system/stack";
-import { Heading } from "@/design-system/heading";
-import { Text } from "@/design-system/text";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Button } from "@goddonebianu/design-system/button";
+import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Heading } from "@goddonebianu/design-system/heading";
+import { Text } from "@goddonebianu/design-system/text";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { useLessonWordExplorer } from "./useLessonWordExplorer";

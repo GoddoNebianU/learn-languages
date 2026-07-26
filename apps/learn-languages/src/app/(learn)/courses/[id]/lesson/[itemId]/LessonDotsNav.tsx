@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { VStack } from "@/design-system/stack";
-import { Text } from "@/design-system/text";
-import { cn } from "@/utils/cn";
+import { VStack } from "@goddonebianu/design-system/stack";
+import { Text } from "@goddonebianu/design-system/text";
+import { cn } from "@goddonebianu/design-system/cn";
 import type { TabId, SectionMeta } from "./types";
 
 interface LessonDotsNavProps {
