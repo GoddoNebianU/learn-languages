@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "@goddonebianu/design-system";
+@import "@goddonebianu/design-system/tokens.css";
 
 body {
   background-color: white;
