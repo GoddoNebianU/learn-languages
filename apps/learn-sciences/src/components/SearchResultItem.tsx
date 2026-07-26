@@ -2,7 +2,6 @@
  * SearchResultItem.tsx — 搜索结果单条项
  * 从 SearchBox 抽出：标题/片段高亮 + 点击跳转。
  * ========================================================================== */
-import { memo } from 'react';
 
 function regEscape(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -35,8 +34,8 @@ interface SearchResultItemProps {
   onSelect: () => void;
 }
 
-/** 搜索结果单条（标题 + 片段高亮），用 memo 避免列表重渲染 */
-export const SearchResultItem = memo(function SearchResultItem({
+/** 搜索结果单条（标题 + 片段高亮） */
+export function SearchResultItem({
   title,
   snippet,
   query,
@@ -68,4 +67,4 @@ export const SearchResultItem = memo(function SearchResultItem({
       )}
     </a>
   );
-});
+}

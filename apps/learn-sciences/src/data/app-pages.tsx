@@ -20,7 +20,7 @@ export type PageLayout = 'full' | 'sidebar';
 
 export interface RouteDef {
   path: string;
-  element: ReactElement;
+  element: ReactElement<any>;
 }
 
 export interface HeaderEntry {
