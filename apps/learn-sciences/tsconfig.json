@@ -5,7 +5,11 @@
     "lib": [
       "ES2020",
       "DOM",
-      "DOM.Iterable"
+      "DOM.Iterable",
+      "webworker"
+    ],
+    "types": [
+      "@serwist/next/typings"
     ],
     "module": "ESNext",
     "skipLibCheck": true,
@@ -48,6 +52,7 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "out/sw.js"
   ]
 }

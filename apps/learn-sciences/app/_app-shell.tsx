@@ -18,6 +18,7 @@ import type { ReactNode } from 'react';
 import { Header } from '@/components/Header';
 import { Sidebar } from '@/components/Sidebar';
 import type { ChapterSearchEntry } from '@/components/SearchBox';
+import { ServiceWorkerRegister } from '@/page-clients/ServiceWorkerRegister';
 import { SYLLABUS } from '@/data/syllabus';
 import { useThemeStore } from '@/store/useThemeStore';
 import { useProgressStore } from '@/store/useProgressStore';
@@ -46,6 +47,7 @@ export function AppShell({ children, chaptersIndex }: AppShellProps) {
 
   return (
     <div className={`app ${showSidebar ? '' : 'app--full'}`}>
+      <ServiceWorkerRegister />
       <Header chaptersIndex={chaptersIndex} />
       {showSidebar && <Sidebar />}
       <main className="main">{children}</main>
