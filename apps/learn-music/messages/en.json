@@ -17,7 +17,7 @@
     "title": "Pitch Echo",
     "desc": "Real-time mic pitch detection",
     "landscapeHint": "Rotate your device to landscape for a better experience",
-    "dbThreshold": "dB threshold: {{value}}dB"
+    "dbThreshold": "dB threshold: {value}dB"
   },
   "pitchPractice": {
     "title": "Build Your Ear",

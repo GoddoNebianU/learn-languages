@@ -1,21 +1,26 @@
-import { Play, Check, X, ArrowLeft, Volume2 } from 'lucide-react';
-import { cn } from '../lib/cn';
-import { useEffect, useRef, useState } from 'react';
-import { emaStep } from '../lib/math';
-import { playRandomKey } from '../lib/audio';
-import { delay } from '../lib/utils';
-import AccuracyForm from '../components/AccuracyForm';
-import type { PianoKey } from '../lib/piano';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
+"use client";
+
+import { Play, Check, X, ArrowLeft, Volume2 } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { useEffect, useRef, useState } from "react";
+import { emaStep } from "@/lib/math";
+import { playRandomKey } from "@/lib/audio";
+import { delay } from "@/lib/utils";
+import AccuracyForm from "@/components/AccuracyForm";
+import type { PianoKey } from "@/lib/piano";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 const CDEFGAB = "CDEFGAB";
 
 export default function PitchPracticePage() {
-  const { t } = useTranslation();
+  const t = useTranslations("pitchPractice");
+  const tCommon = useTranslations("common");
   const ctxRef = useRef<null | AudioContext>(null);
-  const [accuracy, setAccuracy] = useState(Array.from({ length: 7 }).fill(-1) as number[]);
+  const [accuracy, setAccuracy] = useState(
+    Array.from({ length: 7 }).fill(-1) as number[]
+  );
   const [lastPitch, setLastPitch] = useState("");
   const [lastKey, setLastKey] = useState<null | PianoKey>(null);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -39,15 +44,19 @@ export default function PitchPracticePage() {
     setShowAnswer(false);
 
     await playRandomKey(ctxRef.current, (key) => {
-      setLastPitch(key.scientificName + " " + {
-        "C": t('pitchPractice.noteNames.C'),
-        "D": t('pitchPractice.noteNames.D'),
-        "E": t('pitchPractice.noteNames.E'),
-        "F": t('pitchPractice.noteNames.F'),
-        "G": t('pitchPractice.noteNames.G'),
-        "A": t('pitchPractice.noteNames.A'),
-        "B": t('pitchPractice.noteNames.B')
-      }[key.noteName]);
+      setLastPitch(
+        key.scientificName +
+          " " +
+          {
+            C: t("noteNames.C"),
+            D: t("noteNames.D"),
+            E: t("noteNames.E"),
+            F: t("noteNames.F"),
+            G: t("noteNames.G"),
+            A: t("noteNames.A"),
+            B: t("noteNames.B"),
+          }[key.noteName]
+      );
       setLastKey(key);
     });
 
@@ -69,9 +78,15 @@ export default function PitchPracticePage() {
     const index = CDEFGAB.indexOf(lastKey.noteName);
 
     if (accuracy[index] === -1) {
-      setAccuracy(acc => acc.map((ac, i) => i === index ? bingo ? 100 : 0 : ac));
+      setAccuracy((acc) =>
+        acc.map((ac, i) => (i === index ? (bingo ? 100 : 0) : ac))
+      );
     } else {
-      setAccuracy(acc => acc.map((ac, i) => i === index ? emaStep(ac, bingo ? 100 : 0, 0.07) : ac));
+      setAccuracy((acc) =>
+        acc.map((ac, i) =>
+          i === index ? emaStep(ac, bingo ? 100 : 0, 0.07) : ac
+        )
+      );
     }
 
     startRound();
@@ -83,35 +98,40 @@ export default function PitchPracticePage() {
     <div className="min-h-screen">
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <Link
-          to="/"
+          href="/"
           className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t('common.back')}
+          {tCommon("back")}
         </Link>
         <LanguageSwitcher />
       </header>
 
       <main className="mx-auto max-w-2xl px-4 py-6">
-        <h1 className="text-2xl font-bold text-gray-800">{t('pitchPractice.title')}</h1>
-        <p className="text-sm text-gray-500">{t('pitchPractice.desc')}</p>
+        <h1 className="text-2xl font-bold text-gray-800">{t("title")}</h1>
+        <p className="text-sm text-gray-500">{t("desc")}</p>
 
         <div className="mt-6 flex flex-col items-center gap-5">
           <div className="flex w-full items-center justify-center gap-3 text-sm h-8">
             {hasNote && !playing ? (
               <>
-                <span className="text-gray-500">{t('pitchPractice.current')}</span>
+                <span className="text-gray-500">{t("current")}</span>
                 <button
                   className={cn(
                     "rounded-md bg-gray-100 px-4 py-1 font-semibold text-gray-900",
                     "hover:bg-gray-200 transition-colors duration-250"
                   )}
-                  onClick={() => setShowAnswer(b => !b)}>
-                  {(showAnswer && lastKey !== null) ? lastKey.scientificName : t('pitchPractice.clickToReveal')}
+                  onClick={() => setShowAnswer((b) => !b)}
+                >
+                  {showAnswer && lastKey !== null
+                    ? lastKey.scientificName
+                    : t("clickToReveal")}
                 </button>
               </>
             ) : (
-              <span className="text-gray-400">{playing ? t('pitchPractice.listening') : t('pitchPractice.clickToStart')}</span>
+              <span className="text-gray-400">
+                {playing ? t("listening") : t("clickToStart")}
+              </span>
             )}
           </div>
 
@@ -132,17 +152,17 @@ export default function PitchPracticePage() {
             {playing ? (
               <>
                 <Volume2 className="h-5 w-5 animate-pulse" />
-                <span>{t('pitchPractice.playing')}</span>
+                <span>{t("playing")}</span>
               </>
             ) : hasNote ? (
               <>
                 <Play className="h-5 w-5" />
-                <span>{t('pitchPractice.nextQuestion')}</span>
+                <span>{t("nextQuestion")}</span>
               </>
             ) : (
               <>
                 <Play className="h-5 w-5" />
-                <span>{t('common.start')}</span>
+                <span>{tCommon("start")}</span>
               </>
             )}
           </button>
@@ -160,7 +180,7 @@ export default function PitchPracticePage() {
               onClick={() => answerAndNext(true)}
             >
               <Check className="h-4 w-4" />
-              <span>{t('pitchPractice.gotIt')}</span>
+              <span>{t("gotIt")}</span>
             </button>
             <button
               disabled={!hasNote || playing}
@@ -174,7 +194,7 @@ export default function PitchPracticePage() {
               onClick={() => answerAndNext(false)}
             >
               <X className="h-4 w-4" />
-              <span>{t('pitchPractice.missedIt')}</span>
+              <span>{t("missedIt")}</span>
             </button>
           </div>
         </div>

@@ -1,26 +1,28 @@
-import { ArrowLeft, Delete, Trash2, Play, Square } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { useState, useMemo, useCallback, useRef } from 'react';
-import { cn } from '../lib/cn';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
-import { RecorderFingering } from '../components/RecorderFingering';
+"use client";
+
+import { ArrowLeft, Delete, Trash2, Play, Square } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useState, useMemo, useCallback, useRef } from "react";
+import { cn } from "@/lib/cn";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { RecorderFingering } from "@/components/RecorderFingering";
 import {
   KEY_NAMES,
   getNoteIndexForKey,
   getSolfegeForKey,
   getFrequencyForNoteIndex,
-} from '../lib/recorderData';
+} from "@/lib/recorderData";
 
-const MAJOR_SCALE = ['1', '2', '3', '4', '5', '6', '7'];
-const NATURAL_MINOR = ['1', '2', 's2', '4', '5', 's5', 's6'];
-const PENTATONIC = ['1', '2', '3', '5', '6'];
+const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
+const NATURAL_MINOR = ["1", "2", "s2", "4", "5", "s5", "s6"];
+const PENTATONIC = ["1", "2", "3", "5", "6"];
 
 const NOTE_DURATION_MS = 450;
 const NOTE_GAP_MS = 80;
 
 export default function RecorderPage() {
-  const { t } = useTranslation();
+  const t = useTranslations("recorder");
   const [keyIndex, setKeyIndex] = useState(0);
   const [solfegeSeq, setSolfegeSeq] = useState<string[]>([]);
   const [playing, setPlaying] = useState(false);
@@ -32,13 +34,10 @@ export default function RecorderPage() {
       solfegeSeq
         .map((s) => getNoteIndexForKey(keyIndex, s))
         .filter((n): n is number => n !== null),
-    [keyIndex, solfegeSeq],
+    [keyIndex, solfegeSeq]
   );
 
-  const availableSolfege = useMemo(
-    () => getSolfegeForKey(keyIndex),
-    [keyIndex],
-  );
+  const availableSolfege = useMemo(() => getSolfegeForKey(keyIndex), [keyIndex]);
 
   const addNote = useCallback((s: string) => {
     setSolfegeSeq((prev) => [...prev, s]);
@@ -83,7 +82,7 @@ export default function RecorderPage() {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
-      osc.type = 'triangle';
+      osc.type = "triangle";
       osc.frequency.value = freq;
 
       const now = ctx.currentTime;
@@ -106,29 +105,31 @@ export default function RecorderPage() {
     <div className="min-h-screen">
       <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
         <div className="flex items-center gap-2">
-          <Link to="/" className="text-gray-600 hover:text-gray-800 transition-colors">
+          <Link href="/" className="text-gray-600 hover:text-gray-800 transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <h1 className="text-sm font-semibold text-gray-800">{t('recorder.title')}</h1>
+          <h1 className="text-sm font-semibold text-gray-800">{t("title")}</h1>
         </div>
         <LanguageSwitcher />
       </header>
 
       <main className="mx-auto max-w-2xl px-4 py-6">
         <div className="flex flex-col gap-6">
-          {/* Key selector */}
           <section>
-            <h2 className="mb-2 text-sm font-medium text-gray-600">{t('recorder.key')}</h2>
+            <h2 className="mb-2 text-sm font-medium text-gray-600">{t("key")}</h2>
             <div className="flex flex-wrap gap-1.5">
               {KEY_NAMES.map((name, idx) => (
                 <button
                   key={name}
-                  onClick={() => { setKeyIndex(idx); setSolfegeSeq([]); }}
+                  onClick={() => {
+                    setKeyIndex(idx);
+                    setSolfegeSeq([]);
+                  }}
                   className={cn(
                     "rounded px-3 py-1.5 text-sm transition-colors",
                     keyIndex === idx
                       ? "bg-gray-800 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200",
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   )}
                 >
                   {name}
@@ -137,9 +138,10 @@ export default function RecorderPage() {
             </div>
           </section>
 
-          {/* Solfege input */}
           <section>
-            <h2 className="mb-2 text-sm font-medium text-gray-600">{t('recorder.solfege')}</h2>
+            <h2 className="mb-2 text-sm font-medium text-gray-600">
+              {t("solfege")}
+            </h2>
 
             <div className="mb-3 flex flex-wrap gap-1">
               {availableSolfege.lower.map((s) => (
@@ -171,11 +173,12 @@ export default function RecorderPage() {
               ))}
             </div>
 
-            {/* Current sequence display */}
             <div className="mb-3 flex items-center gap-2">
               <div className="min-h-[2rem] flex-1 rounded border border-gray-200 px-3 py-1.5 text-sm text-gray-700">
-                {solfegeSeq.length > 0 ? solfegeSeq.join(' ') : (
-                  <span className="text-gray-400">{t('recorder.noNotes')}</span>
+                {solfegeSeq.length > 0 ? (
+                  solfegeSeq.join(" ")
+                ) : (
+                  <span className="text-gray-400">{t("noNotes")}</span>
                 )}
               </div>
               <button
@@ -185,9 +188,9 @@ export default function RecorderPage() {
                   "rounded p-2 transition-colors",
                   solfegeSeq.length > 0
                     ? "text-gray-600 hover:bg-gray-100"
-                    : "text-gray-300 cursor-not-allowed",
+                    : "text-gray-300 cursor-not-allowed"
                 )}
-                title={t('recorder.backspace')}
+                title={t("backspace")}
               >
                 <Delete className="h-4 w-4" />
               </button>
@@ -198,39 +201,37 @@ export default function RecorderPage() {
                   "rounded p-2 transition-colors",
                   solfegeSeq.length > 0
                     ? "text-gray-600 hover:bg-gray-100"
-                    : "text-gray-300 cursor-not-allowed",
+                    : "text-gray-300 cursor-not-allowed"
                 )}
-                title={t('recorder.clear')}
+                title={t("clear")}
               >
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Presets */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500">{t('recorder.presets')}:</span>
+              <span className="text-xs text-gray-500">{t("presets")}:</span>
               <button
                 onClick={() => loadPreset(MAJOR_SCALE)}
                 className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
               >
-                {t('recorder.majorScale')}
+                {t("majorScale")}
               </button>
               <button
                 onClick={() => loadPreset(NATURAL_MINOR)}
                 className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
               >
-                {t('recorder.minorScale')}
+                {t("minorScale")}
               </button>
               <button
                 onClick={() => loadPreset(PENTATONIC)}
                 className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-200 transition-colors"
               >
-                {t('recorder.pentatonic')}
+                {t("pentatonic")}
               </button>
             </div>
           </section>
 
-          {/* Play / Stop */}
           <section>
             <button
               onClick={playing ? stopPlaying : playNotes}
@@ -241,30 +242,29 @@ export default function RecorderPage() {
                   ? "bg-gray-800 text-white hover:bg-gray-700"
                   : noteIndexes.length > 0
                     ? "bg-gray-800 text-white hover:bg-gray-700"
-                    : "bg-gray-200 text-gray-400 cursor-not-allowed",
+                    : "bg-gray-200 text-gray-400 cursor-not-allowed"
               )}
             >
               {playing ? (
                 <>
                   <Square className="h-4 w-4" />
-                  {t('recorder.stop')}
+                  {t("stop")}
                 </>
               ) : (
                 <>
                   <Play className="h-4 w-4" />
-                  {t('recorder.play')}
+                  {t("play")}
                 </>
               )}
             </button>
           </section>
 
-          {/* Fingering chart */}
           <section>
             {noteIndexes.length > 0 ? (
               <RecorderFingering noteIndexes={noteIndexes} keyIndex={keyIndex} />
             ) : (
               <div className="py-8 text-center text-sm text-gray-400">
-                {t('recorder.noNotes')}
+                {t("noNotes")}
               </div>
             )}
           </section>

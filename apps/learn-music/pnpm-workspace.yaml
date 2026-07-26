@@ -1,2 +1,4 @@
 allowBuilds:
-  esbuild: true
+  '@parcel/watcher': true
+  '@swc/core': true
+  sharp: true

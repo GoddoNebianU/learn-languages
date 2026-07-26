@@ -17,7 +17,7 @@
     "title": "Pitch Echo",
     "desc": "麦克风音高检测",
     "landscapeHint": "建议横屏使用以获得更好体验",
-    "dbThreshold": "分贝阈值：{{value}}dB"
+    "dbThreshold": "分贝阈值：{value}dB"
   },
   "pitchPractice": {
     "title": "建立音感",
