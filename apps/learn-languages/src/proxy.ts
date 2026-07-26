@@ -4,23 +4,12 @@ const SUPPORTED_LOCALES = ["en-US", "zh-CN", "ug-CN", "eo"];
 const DEFAULT_LOCALE = "en-US";
 
 function detectLocale(acceptLanguage: string): string {
+  // 故意忽略 q 值优先级：覆盖"英文系统 + 中文母语"用户（en-US 排第一但实际想要中文）的常见场景
   if (!acceptLanguage) return DEFAULT_LOCALE;
-
-  const requested = acceptLanguage
+  const hasChinese = acceptLanguage
     .split(",")
-    .map((part) => {
-      const [lang, q] = part.trim().split(";q=");
-      return { lang: lang.trim(), q: q ? Number.parseFloat(q) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  for (const { lang } of requested) {
-    if (SUPPORTED_LOCALES.includes(lang)) return lang;
-    const primary = lang.split("-")[0];
-    const match = SUPPORTED_LOCALES.find((l) => l.split("-")[0] === primary);
-    if (match) return match;
-  }
-  return DEFAULT_LOCALE;
+    .some((part) => part.trim().toLowerCase().startsWith("zh"));
+  return hasChinese ? "zh-CN" : DEFAULT_LOCALE;
 }
 
 export function proxy(request: NextRequest) {

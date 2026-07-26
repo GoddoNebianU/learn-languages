@@ -29,7 +29,7 @@ export function useDictionaryLookup(queryLang: string): {
 } {
   const [word, setWord] = useState<string | null>(null);
   const [context, setContext] = useState<string | undefined>(undefined);
-  const [defLang, setDefLang] = useState("chinese");
+  const [defLang, setDefLang] = useState("english");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only available post-mount
