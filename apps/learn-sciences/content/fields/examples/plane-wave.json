@@ -70,10 +70,7 @@
       }
     ],
     "answer": "\\boxed{\\delta\\approx 6.61\\ \\mu\\mathrm{m},\\quad \\alpha\\approx 1.51\\times10^{5}\\ \\mathrm{Np/m},\\quad \\text{波幅在 }\\delta\\text{ 处衰减为 }e^{-1}\\approx 36.8\\%}",
-    "related": [
-      "pw-skin",
-      "pw-good-conductor"
-    ]
+    "related": ["pw-skin", "pw-good-conductor"]
   },
   {
     "id": "ex-pw-3",
@@ -104,12 +101,7 @@
       }
     ],
     "answer": "\\boxed{\\Gamma=-\\tfrac{1}{3},\\quad \\tau=\\tfrac{2}{3},\\quad \\mathrm{VSWR}=2,\\quad T=\\tfrac{8}{9}\\approx 0.889}",
-    "related": [
-      "pw-reflect",
-      "pw-transmit",
-      "pw-vswr",
-      "pw-impedance"
-    ]
+    "related": ["pw-reflect", "pw-transmit", "pw-vswr", "pw-impedance"]
   },
   {
     "id": "ex-pw-4",
@@ -144,8 +136,6 @@
       }
     ],
     "answer": "\\boxed{(a)\\ \\text{线极化（沿 }y=x\\text{，倾角 }45^{\\circ}\\text{）；}\\quad (b)\\ \\text{左旋圆极化，轨迹 }E_x^{2}+E_y^{2}=E_0^{2}}",
-    "related": [
-      "pw-polarization"
-    ]
+    "related": ["pw-polarization"]
   }
 ]

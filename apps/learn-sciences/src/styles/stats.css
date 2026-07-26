@@ -17,7 +17,8 @@
 }
 .stats-drawer {
   position: fixed;
-  top: 0; right: 0;
+  top: 0;
+  right: 0;
   height: 100vh;
   height: 100dvh;
   width: min(420px, 92vw);
@@ -29,9 +30,17 @@
   flex-direction: column;
   transform: translateX(100%);
   visibility: hidden;
-  transition: transform var(--transition), visibility 0s 0.3s;
+  transition:
+    transform var(--transition),
+    visibility 0s 0.3s;
 }
-.stats-drawer.is-open { transform: translateX(0); visibility: visible; transition: transform var(--transition), visibility 0s; }
+.stats-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition:
+    transform var(--transition),
+    visibility 0s;
+}
 .stats-drawer__head {
   display: flex;
   align-items: center;
@@ -46,10 +55,12 @@
   color: var(--text);
 }
 .stats-drawer__close {
-  width: 28px; height: 28px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
   display: inline-flex;
-  align-items: center; justify-content: center;
+  align-items: center;
+  justify-content: center;
   color: var(--text-faint);
   font-size: var(--fs-sm);
   transition: all var(--transition-fast);
@@ -67,7 +78,11 @@
   gap: var(--space-6);
 }
 
-.stats__section { display: flex; flex-direction: column; gap: var(--space-3); }
+.stats__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
 .stats__section-title {
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -100,8 +115,16 @@
 }
 
 /* 科目条形图 */
-.stats__bars { display: flex; flex-direction: column; gap: var(--space-4); }
-.stats__bar-row { display: flex; flex-direction: column; gap: var(--space-2); }
+.stats__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.stats__bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
 .stats__bar-head {
   display: flex;
   align-items: baseline;
@@ -133,10 +156,18 @@
   height: 100%;
   border-radius: var(--radius-pill);
 }
-.stats__bar-fill[data-subject='shudian'] { background: #475569; }
-.stats__bar-fill[data-subject='modian'] { background: #78716c; }
-:root[data-theme='dark'] .stats__bar-fill[data-subject='shudian'] { background: #94a3b8; }
-:root[data-theme='dark'] .stats__bar-fill[data-subject='modian'] { background: #a8a29e; }
+.stats__bar-fill[data-subject="shudian"] {
+  background: #475569;
+}
+.stats__bar-fill[data-subject="modian"] {
+  background: #78716c;
+}
+:root[data-theme="dark"] .stats__bar-fill[data-subject="shudian"] {
+  background: #94a3b8;
+}
+:root[data-theme="dark"] .stats__bar-fill[data-subject="modian"] {
+  background: #a8a29e;
+}
 
 /* 卡片网格 */
 .stats__cards {
@@ -188,9 +219,12 @@
   font-size: var(--fs-sm);
   transition: background var(--transition-fast);
 }
-.stats__recent-item:hover { background: var(--surface-2); }
+.stats__recent-item:hover {
+  background: var(--surface-2);
+}
 .stats__recent-dot {
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--success);
   flex-shrink: 0;

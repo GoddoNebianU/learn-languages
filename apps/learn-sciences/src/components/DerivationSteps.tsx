@@ -1,8 +1,8 @@
 "use client";
-import { useMemo, useState } from 'react';
-import type { DerivationStep, SymbolDict } from '../data/types';
-import { markupSymbols } from '../lib/markupSymbols';
-import { renderInline } from '../lib/katex';
+import { useMemo, useState } from "react";
+import type { DerivationStep, SymbolDict } from "../data/types";
+import { markupSymbols } from "../lib/markupSymbols";
+import { renderInline } from "../lib/katex";
 
 interface DerivationStepsProps {
   steps: DerivationStep[];
@@ -12,16 +12,16 @@ interface DerivationStepsProps {
 function escapeHtml(s: string): string {
   return s.replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string),
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string
   );
 }
 
 function renderTextWithMath(text: string, allTokens: string[], dict: SymbolDict): string {
-  if (!text) return '';
+  if (!text) return "";
   return text
     .split(/(\$[^$]+\$)/g)
     .map((part) => {
-      if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+      if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
         const tex = part.slice(1, -1);
         try {
           return renderInline(markupSymbols(tex, allTokens, dict));
@@ -31,7 +31,7 @@ function renderTextWithMath(text: string, allTokens: string[], dict: SymbolDict)
       }
       return escapeHtml(part);
     })
-    .join('');
+    .join("");
 }
 
 export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
@@ -44,11 +44,11 @@ export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
       steps.map((s) => ({
         textHtml: renderTextWithMath(s.text, allTokens, symbols),
         mathHtml:
-          s.latex != null && s.latex !== ''
+          s.latex != null && s.latex !== ""
             ? renderInline(markupSymbols(s.latex, allTokens, symbols))
-            : '',
+            : "",
       })),
-    [steps, allTokens, symbols],
+    [steps, allTokens, symbols]
   );
 
   return (
@@ -62,7 +62,7 @@ export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
           setOpen((v) => !v);
         }}
       >
-        <span className="derivation__toggle-icon">{open ? '▾' : '▸'}</span>
+        <span className="derivation__toggle-icon">{open ? "▾" : "▸"}</span>
         推导
         <span className="derivation__toggle-count">{steps.length} 步</span>
       </button>

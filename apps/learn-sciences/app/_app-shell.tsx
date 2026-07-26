@@ -12,18 +12,18 @@
  *   - children：当前路由对应的 page.tsx 渲染结果
  *   - chaptersIndex：构建期一次性读取的全部章节 md，供 Header → SearchBox 搜索
  * ========================================================================== */
-import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
-import { Header } from '@/components/Header';
-import { Sidebar } from '@/components/Sidebar';
-import type { ChapterSearchEntry } from '@/components/SearchBox';
-import { ServiceWorkerRegister } from '@/page-clients/ServiceWorkerRegister';
-import { SYLLABUS } from '@/data/syllabus';
-import { useThemeStore } from '@/store/useThemeStore';
-import { useProgressStore } from '@/store/useProgressStore';
-import { useFavoriteStore } from '@/store/useFavoriteStore';
-import { useMemorizeStore } from '@/store/useMemorizeStore';
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/Sidebar";
+import type { ChapterSearchEntry } from "@/components/SearchBox";
+import { ServiceWorkerRegister } from "@/page-clients/ServiceWorkerRegister";
+import { SYLLABUS } from "@/data/syllabus";
+import { useThemeStore } from "@/store/useThemeStore";
+import { useProgressStore } from "@/store/useProgressStore";
+import { useFavoriteStore } from "@/store/useFavoriteStore";
+import { useMemorizeStore } from "@/store/useMemorizeStore";
 
 const SUBJECT_IDS = new Set(SYLLABUS.map((s) => s.id));
 
@@ -33,8 +33,8 @@ interface AppShellProps {
 }
 
 export function AppShell({ children, chaptersIndex }: AppShellProps) {
-  const pathname = usePathname() ?? '/';
-  const seg = pathname.replace(/^\/+/, '').split('/')[0];
+  const pathname = usePathname() ?? "/";
+  const seg = pathname.replace(/^\/+/, "").split("/")[0];
   const showSidebar = SUBJECT_IDS.has(seg);
 
   // 一次性初始化所有 store（client 端从 localStorage 读取）
@@ -46,7 +46,7 @@ export function AppShell({ children, chaptersIndex }: AppShellProps) {
   }, []);
 
   return (
-    <div className={`app ${showSidebar ? '' : 'app--full'}`}>
+    <div className={`app ${showSidebar ? "" : "app--full"}`}>
       <ServiceWorkerRegister />
       <Header chaptersIndex={chaptersIndex} />
       {showSidebar && <Sidebar />}

@@ -9,9 +9,9 @@
  * Sidebar 渲染「收藏章节」快捷列表；公式页顶部「★ 收藏」筛选；FormulaCard
  * 右上角星标 toggle；ChapterList 章节项角标 toggle。
  * ========================================================================== */
-import { create } from 'zustand';
+import { create } from "zustand";
 
-const STORAGE_KEY = 'ezt-favorites-v2';
+const STORAGE_KEY = "ezt-favorites-v2";
 
 type FavoriteSet = Record<string, number>;
 
@@ -41,17 +41,13 @@ export function formulaFavKey(viewId: string, formulaId: string): string {
 }
 
 /** 解析章节收藏 key → { subjectId, chapterId }；非章节 key 返回 null */
-export function parseChapterKey(
-  key: string,
-): { subjectId: string; chapterId: string } | null {
+export function parseChapterKey(key: string): { subjectId: string; chapterId: string } | null {
   const m = /^chapter:([^/]+)\/(.+)$/.exec(key);
   return m ? { subjectId: m[1], chapterId: m[2] } : null;
 }
 
 /** 解析公式收藏 key → { viewId, formulaId }；非公式 key 返回 null */
-export function parseFormulaKey(
-  key: string,
-): { viewId: string; formulaId: string } | null {
+export function parseFormulaKey(key: string): { viewId: string; formulaId: string } | null {
   const m = /^formula:([^/]+)\/(.+)$/.exec(key);
   return m ? { viewId: m[1], formulaId: m[2] } : null;
 }
@@ -106,15 +102,13 @@ export const useFavoriteStore = create<FavoriteState>()((set, get) => ({
     Object.entries(get().items)
       .map(([key, at]) => ({ ...parseChapterKey(key), at }))
       .filter((c): c is { subjectId: string; chapterId: string; at: number } =>
-        Boolean(c.subjectId),
+        Boolean(c.subjectId)
       )
       .sort((a, b) => b.at - a.at),
 
   formulaList: () =>
     Object.entries(get().items)
       .map(([key, at]) => ({ ...parseFormulaKey(key), at }))
-      .filter((f): f is { viewId: string; formulaId: string; at: number } =>
-        Boolean(f.viewId),
-      )
+      .filter((f): f is { viewId: string; formulaId: string; at: number } => Boolean(f.viewId))
       .sort((a, b) => b.at - a.at),
 }));

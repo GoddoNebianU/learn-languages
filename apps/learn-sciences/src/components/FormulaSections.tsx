@@ -2,32 +2,32 @@
  * FormulaSections.tsx — 公式手册页的列表/分组渲染
  * 从 FormulaPage 抽出：分类节渲染、收藏分组渲染、空态、筛选高亮。
  * ========================================================================== */
-import type { Formula, FormulaCategory, SymbolDict } from '../data/types';
-import type { FormulaView } from '../data/formula-registry';
-import { FormulaCard } from './FormulaCard';
+import type { Formula, FormulaCategory, SymbolDict } from "../data/types";
+import type { FormulaView } from "../data/formula-registry";
+import { FormulaCard } from "./FormulaCard";
 
 function regEscape(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function escapeHtml(s: string): string {
   return String(s).replace(
     /[&<>]/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c] as string,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string
   );
 }
 
 function highlightHtml(text: string, query: string): string {
   const escaped = escapeHtml(text);
   if (!query) return escaped;
-  const re = new RegExp(`(${regEscape(query)})`, 'gi');
-  return escaped.replace(re, '<mark>$1</mark>');
+  const re = new RegExp(`(${regEscape(query)})`, "gi");
+  return escaped.replace(re, "<mark>$1</mark>");
 }
 
 /** 公式是否匹配查询（标题 / 说明 / 符号 name+desc） */
 function matchFormula(f: Formula, symbols: SymbolDict, q: string): boolean {
   if (!q) return true;
-  const hay = (f.title + ' ' + (f.note ?? '')).toLowerCase();
+  const hay = (f.title + " " + (f.note ?? "")).toLowerCase();
   if (hay.includes(q)) return true;
   for (const tok of f.symbols) {
     const def = symbols[tok];
@@ -76,12 +76,7 @@ export function FormulaSection({
         <p className="fields-section__brief">{category.brief}</p>
       </header>
       {formulas.map((f) => (
-        <FormulaCard
-          key={f.id}
-          formula={f}
-          symbols={symbols}
-          viewId={viewId}
-        />
+        <FormulaCard key={f.id} formula={f} symbols={symbols} viewId={viewId} />
       ))}
     </section>
   );
@@ -122,14 +117,12 @@ export function FormulaSectionList({
             viewId={viewId}
             filterText={filterText}
           />
-        ) : null,
+        ) : null
       )}
       {query && !any && (
         <div className="state">
           <div className="state__title">没有匹配的公式</div>
-          <div className="state__desc">
-            试试其他关键词（标题、说明或符号名），或清空筛选。
-          </div>
+          <div className="state__desc">试试其他关键词（标题、说明或符号名），或清空筛选。</div>
         </div>
       )}
     </>
@@ -145,11 +138,7 @@ export function FavoriteFormulaSection({
   formulas: Formula[];
 }) {
   return (
-    <section
-      key={view.id}
-      className="fields-section"
-      data-cat={view.id}
-    >
+    <section key={view.id} className="fields-section" data-cat={view.id}>
       <header className="fields-section__head">
         <h3 className="fields-section__title">{view.title}</h3>
         <p className="fields-section__brief">{view.subtitle}</p>
@@ -176,9 +165,7 @@ export function FavoriteSectionList({
     return (
       <div className="state">
         <div className="state__title">还没有收藏的公式</div>
-        <div className="state__desc">
-          在公式卡片右上角点 ☆ 即可收藏，便于跨科目速查。
-        </div>
+        <div className="state__desc">在公式卡片右上角点 ☆ 即可收藏，便于跨科目速查。</div>
       </div>
     );
   }

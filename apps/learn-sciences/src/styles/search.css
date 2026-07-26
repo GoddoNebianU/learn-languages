@@ -15,7 +15,9 @@
   font-size: var(--fs-sm);
   transition: all var(--transition-fast);
 }
-.search__input::placeholder { color: var(--text-faint); }
+.search__input::placeholder {
+  color: var(--text-faint);
+}
 .search__input:focus {
   outline: none;
   background: var(--surface);
@@ -36,19 +38,27 @@
   right: var(--space-2);
   top: 50%;
   transform: translateY(-50%);
-  width: 24px; height: 24px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-sm);
   display: none;
-  align-items: center; justify-content: center;
+  align-items: center;
+  justify-content: center;
   color: var(--text-faint);
   font-size: var(--fs-sm);
 }
-.search__clear:hover { background: var(--surface-hover); color: var(--text); }
-.search.is-active .search__clear { display: flex; }
+.search__clear:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.search.is-active .search__clear {
+  display: flex;
+}
 .search__results {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: 0; right: 0;
+  left: 0;
+  right: 0;
   z-index: var(--z-search);
   max-height: 60vh;
   overflow-y: auto;
@@ -59,7 +69,9 @@
   display: none;
   padding: var(--space-2);
 }
-.search__results.is-open { display: block; }
+.search__results.is-open {
+  display: block;
+}
 .search__group-label {
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -76,7 +88,9 @@
   transition: background var(--transition-fast);
   text-decoration: none;
 }
-.search__item:hover { background: var(--surface-hover); }
+.search__item:hover {
+  background: var(--surface-hover);
+}
 .search__item-title {
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -107,7 +121,11 @@
 }
 
 /* 进度条 */
-.progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
 .progress__head {
   display: flex;
   align-items: baseline;
@@ -126,7 +144,10 @@
   font-weight: 700;
   color: var(--text);
 }
-.progress__count em { font-style: normal; color: var(--accent); }
+.progress__count em {
+  font-style: normal;
+  color: var(--accent);
+}
 .progress__bar {
   height: 6px;
   background: var(--surface-2);
@@ -164,7 +185,9 @@
   color: var(--accent);
   margin-right: var(--space-2);
 }
-.content__bar-spacer { flex: 1; }
+.content__bar-spacer {
+  flex: 1;
+}
 .toggle-review {
   display: inline-flex;
   align-items: center;
@@ -178,21 +201,31 @@
   border: 1px solid var(--border);
   transition: all var(--transition-fast);
 }
-.toggle-review:hover { border-color: var(--success); color: var(--success); }
-.toggle-review[data-reviewed='true'] {
+.toggle-review:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+.toggle-review[data-reviewed="true"] {
   color: #fff;
   background: var(--success);
   border-color: transparent;
 }
 .toggle-review__box {
-  width: 16px; height: 16px;
+  width: 16px;
+  height: 16px;
   border-radius: 4px;
   border: 2px solid currentColor;
-  display: grid; place-items: center;
-  font-size: 10px; font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
 }
-.toggle-review[data-reviewed='true'] .toggle-review__box::after { content: '✓'; }
-.toggle-review:not([data-reviewed='true']) .toggle-review__box::after { content: ''; }
+.toggle-review[data-reviewed="true"] .toggle-review__box::after {
+  content: "✓";
+}
+.toggle-review:not([data-reviewed="true"]) .toggle-review__box::after {
+  content: "";
+}
 
 /* 状态：加载 / 错误 */
 .state {
@@ -206,14 +239,27 @@
   color: var(--accent);
   display: inline-block;
 }
-.state--loading .state__icon { animation: spin 0.9s linear infinite; }
+.state--loading .state__icon {
+  animation: spin 0.9s linear infinite;
+}
 .state__title {
   font-size: var(--fs-md);
   font-weight: 700;
   color: var(--text);
   margin-bottom: var(--space-2);
 }
-.state__desc { font-size: var(--fs-sm); line-height: var(--lh-loose); }
-.state--error .state__icon { color: var(--danger); }
-.state--error .state__title { color: var(--danger); }
-@keyframes spin { to { transform: rotate(360deg); } }
+.state__desc {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-loose);
+}
+.state--error .state__icon {
+  color: var(--danger);
+}
+.state--error .state__title {
+  color: var(--danger);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

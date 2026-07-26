@@ -6,7 +6,9 @@
 :root {
   /* 字体族 */
   --font-sans: system-ui, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-  --font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", monospace;
+  --font-mono:
+    "SF Mono", "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono",
+    monospace;
 
   /* 间距（4px 基准网格） */
   --space-1: 0.25rem;
@@ -56,7 +58,7 @@
 
 /* 亮色主题（默认）—— 暖白浅灰底 + 深灰文字 */
 :root,
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   --bg: #fafaf9;
   --bg-grid: #ededeb;
   --surface: #ffffff;
@@ -78,7 +80,7 @@
 }
 
 /* 暗色主题 —— 纯中性深灰（无蓝紫调） + 浅灰文字 */
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --bg: #1c1c1e;
   --bg-grid: #262628;
   --surface: #242426;
@@ -100,17 +102,17 @@
 }
 
 /* 科目主题色 —— 数电（低饱和灰蓝 / slate） */
-:root[data-subject='shudian'] {
+:root[data-subject="shudian"] {
   --accent: #475569;
   --accent-2: #64748b;
   --accent-strong: #334155;
-  --accent-soft: rgba(71, 85, 105, 0.10);
+  --accent-soft: rgba(71, 85, 105, 0.1);
   --accent-line: #334155;
   --accent-glow: var(--glow);
   --accent-contrast: #ffffff;
   --accent-text: #475569;
 }
-:root[data-theme='dark'][data-subject='shudian'] {
+:root[data-theme="dark"][data-subject="shudian"] {
   --accent: #94a3b8;
   --accent-2: #94a3b8;
   --accent-strong: #cbd5e1;
@@ -120,17 +122,17 @@
 }
 
 /* 科目主题色 —— 模电（低饱和暖灰 / stone） */
-:root[data-subject='modian'] {
+:root[data-subject="modian"] {
   --accent: #78716c;
   --accent-2: #8a827b;
   --accent-strong: #57534e;
-  --accent-soft: rgba(120, 113, 108, 0.10);
+  --accent-soft: rgba(120, 113, 108, 0.1);
   --accent-line: #57534e;
   --accent-glow: var(--glow);
   --accent-contrast: #ffffff;
   --accent-text: #78716c;
 }
-:root[data-theme='dark'][data-subject='modian'] {
+:root[data-theme="dark"][data-subject="modian"] {
   --accent: #a8a29e;
   --accent-2: #a8a29e;
   --accent-strong: #d6d3d1;
@@ -140,17 +142,17 @@
 }
 
 /* 科目主题色 —— 电磁场（低饱和紫灰） */
-:root[data-subject='fields'] {
+:root[data-subject="fields"] {
   --accent: #6b6f8a;
   --accent-2: #7e83a0;
   --accent-strong: #4a4e6a;
-  --accent-soft: rgba(107, 111, 138, 0.10);
+  --accent-soft: rgba(107, 111, 138, 0.1);
   --accent-line: #4a4e6a;
   --accent-glow: var(--glow);
   --accent-contrast: #ffffff;
   --accent-text: #6b6f8a;
 }
-:root[data-theme='dark'][data-subject='fields'] {
+:root[data-theme="dark"][data-subject="fields"] {
   --accent: #9298b3;
   --accent-2: #9298b3;
   --accent-strong: #cbd0e5;

@@ -31,7 +31,5 @@ export default async function OutlinePage({
   const pair = getChapter(subjectId, chapterId);
   if (!pair) notFound();
   const md = getChapterMarkdown(pair.chapter.file) ?? "";
-  return (
-    <OutlineClient subject={pair.subject} chapter={pair.chapter} md={md} />
-  );
+  return <OutlineClient subject={pair.subject} chapter={pair.chapter} md={md} />;
 }

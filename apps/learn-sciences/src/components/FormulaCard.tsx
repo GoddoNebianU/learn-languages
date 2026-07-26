@@ -5,16 +5,13 @@
  * 符号点击由父级做事件委托（监听 .sym），本组件只负责渲染。
  * 右上角星标按钮：收藏 toggle（viewId + formulaId）。
  * ========================================================================== */
-import { useMemo } from 'react';
-import { Star } from 'lucide-react';
-import type { Formula, SymbolDict } from '../data/types';
-import { markupSymbols } from '../lib/markupSymbols';
-import { renderDisplay } from '../lib/katex';
-import { DerivationSteps } from './DerivationSteps';
-import {
-  useFavoriteStore,
-  formulaFavKey,
-} from '../store/useFavoriteStore';
+import { useMemo } from "react";
+import { Star } from "lucide-react";
+import type { Formula, SymbolDict } from "../data/types";
+import { markupSymbols } from "../lib/markupSymbols";
+import { renderDisplay } from "../lib/katex";
+import { DerivationSteps } from "./DerivationSteps";
+import { useFavoriteStore, formulaFavKey } from "../store/useFavoriteStore";
 
 interface FormulaCardProps {
   formula: Formula;
@@ -39,9 +36,9 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
         type="button"
         className="formula__fav"
         data-fav={isFavorite}
-        aria-label={isFavorite ? '取消收藏' : '收藏公式'}
+        aria-label={isFavorite ? "取消收藏" : "收藏公式"}
         aria-pressed={isFavorite}
-        title={isFavorite ? '取消收藏' : '收藏公式'}
+        title={isFavorite ? "取消收藏" : "收藏公式"}
         onClick={(e) => {
           e.stopPropagation();
           toggleFavorite(key);
@@ -50,7 +47,7 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
         <Star
           size={16}
           strokeWidth={1.6}
-          fill={isFavorite ? 'currentColor' : 'none'}
+          fill={isFavorite ? "currentColor" : "none"}
           aria-hidden="true"
         />
       </button>
@@ -65,10 +62,7 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
           </span>
         )}
       </h4>
-      <div
-        className="formula-math"
-        dangerouslySetInnerHTML={{ __html: mathHtml }}
-      />
+      <div className="formula-math" dangerouslySetInnerHTML={{ __html: mathHtml }} />
       {formula.note && <p className="formula__note">{formula.note}</p>}
       {formula.derivation && formula.derivation.length > 0 && (
         <DerivationSteps steps={formula.derivation} symbols={symbols} />

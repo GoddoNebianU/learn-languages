@@ -7,21 +7,21 @@
  *
  * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
-import { useEffect } from 'react';
-import Link from 'next/link';
-import type { Subject } from '../data/types';
-import type { FormulaView } from '../data/formula-registry';
+import { useEffect } from "react";
+import Link from "next/link";
+import type { Subject } from "../data/types";
+import type { FormulaView } from "../data/formula-registry";
 
 const SUBJECT_ICONS: Record<string, string> = {
-  shudian: '🔢',
-  modian: '📡',
-  dianci: '⚡',
+  shudian: "🔢",
+  modian: "📡",
+  dianci: "⚡",
 };
 
 const TOOLS = [
-  { to: '/memorize', icon: '🧠', title: '公式背诵', desc: '闪卡训练 · 选择题模式' },
-  { to: '/examples', icon: '📝', title: '电磁场例题', desc: '40 题 · 期末考点全覆盖' },
-  { to: '/stats', icon: '📊', title: '复习统计', desc: '进度概览 · 最近复习记录' },
+  { to: "/memorize", icon: "🧠", title: "公式背诵", desc: "闪卡训练 · 选择题模式" },
+  { to: "/examples", icon: "📝", title: "电磁场例题", desc: "40 题 · 期末考点全覆盖" },
+  { to: "/stats", icon: "📊", title: "复习统计", desc: "进度概览 · 最近复习记录" },
 ];
 
 interface HomeClientProps {
@@ -31,8 +31,8 @@ interface HomeClientProps {
 
 export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
   useEffect(() => {
-    document.title = '电子技术基础 · 考纲手册';
-    document.documentElement.removeAttribute('data-subject');
+    document.title = "电子技术基础 · 考纲手册";
+    document.documentElement.removeAttribute("data-subject");
   }, []);
 
   return (
@@ -47,7 +47,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
         <div className="home__grid">
           {syllabus.map((s) => (
             <Link key={s.id} href={`/${s.id}/01`} className="home-card" data-subject={s.id}>
-              <span className="home-card__icon">{SUBJECT_ICONS[s.id] ?? '📖'}</span>
+              <span className="home-card__icon">{SUBJECT_ICONS[s.id] ?? "📖"}</span>
               <div className="home-card__body">
                 <span className="home-card__title">{s.name}</span>
                 <span className="home-card__desc">{s.chapters.length} 章</span>

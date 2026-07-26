@@ -4,7 +4,7 @@
  *   - activeSubjectId：侧边栏当前展开的科目 tab（驱动 data-subject 主题色）
  *   - sidebarOpen：移动端抽屉开合
  * ========================================================================== */
-import { create } from 'zustand';
+import { create } from "zustand";
 
 interface SyllabusState {
   /** 当前科目 id（shudian | modian）；公式页可临时设为 fields/modian */
@@ -18,7 +18,7 @@ interface SyllabusState {
 }
 
 export const useSyllabusStore = create<SyllabusState>()((set) => ({
-  activeSubjectId: 'shudian',
+  activeSubjectId: "shudian",
   sidebarOpen: false,
   setActiveSubject: (id) => set({ activeSubjectId: id }),
   openSidebar: () => set({ sidebarOpen: true }),

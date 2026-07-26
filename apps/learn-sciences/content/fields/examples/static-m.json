@@ -32,10 +32,7 @@
       }
     ],
     "answer": "\\boxed{H=\\dfrac{Ir}{2\\pi a^{2}}\\,(r<a),\\ \\dfrac{I}{2\\pi r}\\,(a<r<b),\\ \\dfrac{I(c^{2}-r^{2})}{2\\pi r(c^{2}-b^{2})}\\,(b<r<c),\\ 0\\,(r>c);\\ \\text{代值得}\\ 796,\\ 531,\\ 144,\\ 0\\ \\mathrm{A/m}}",
-    "related": [
-      "sm-ampere-int",
-      "sm-b-const"
-    ]
+    "related": ["sm-ampere-int", "sm-b-const"]
   },
   {
     "id": "ex-sm-2",
@@ -66,10 +63,7 @@
       }
     ],
     "answer": "\\boxed{B(0)\\approx 31.4\\ \\mu\\mathrm{T},\\quad B(0.2\\,\\mathrm{m})\\approx 2.81\\ \\mu\\mathrm{T}\\ \\text{，均沿轴向}}",
-    "related": [
-      "sm-biot-savart",
-      "sm-b-const"
-    ]
+    "related": ["sm-biot-savart", "sm-b-const"]
   },
   {
     "id": "ex-sm-3",
@@ -100,11 +94,7 @@
       }
     ],
     "answer": "\\boxed{L'\\approx 322\\ \\mathrm{nH/m},\\quad W'\\approx 16.1\\ \\mu\\mathrm{J/m}\\ (I=10\\ \\mathrm{A})}",
-    "related": [
-      "sm-self-ind",
-      "sm-energy",
-      "sm-ampere-int"
-    ]
+    "related": ["sm-self-ind", "sm-energy", "sm-ampere-int"]
   },
   {
     "id": "ex-sm-4",
@@ -135,11 +125,7 @@
       }
     ],
     "answer": "\\boxed{M\\approx 5.03\\ \\mu\\mathrm{H}}",
-    "related": [
-      "sm-mutual-ind",
-      "sm-flux",
-      "sm-biot-savart"
-    ]
+    "related": ["sm-mutual-ind", "sm-flux", "sm-biot-savart"]
   },
   {
     "id": "ex-sm-5",
@@ -166,8 +152,6 @@
       }
     ],
     "answer": "\\boxed{r\\approx 3.38\\ \\mathrm{mm},\\quad T\\approx 0.358\\ \\mathrm{ns}}",
-    "related": [
-      "sm-lorentz"
-    ]
+    "related": ["sm-lorentz"]
   }
 ]

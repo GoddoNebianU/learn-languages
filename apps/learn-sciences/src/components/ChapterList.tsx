@@ -7,22 +7,19 @@
  *
  * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
-import Link from 'next/link';
-import { Star } from 'lucide-react';
-import type { Chapter, TopicRef } from '../data/types';
-import { TOPIC_TYPES } from '../data/syllabus';
-import { useProgressStore } from '../store/useProgressStore';
-import { useSyllabusStore } from '../store/useSyllabusStore';
-import {
-  useFavoriteStore,
-  chapterFavKey,
-} from '../store/useFavoriteStore';
+import Link from "next/link";
+import { Star } from "lucide-react";
+import type { Chapter, TopicRef } from "../data/types";
+import { TOPIC_TYPES } from "../data/syllabus";
+import { useProgressStore } from "../store/useProgressStore";
+import { useSyllabusStore } from "../store/useSyllabusStore";
+import { useFavoriteStore, chapterFavKey } from "../store/useFavoriteStore";
 
 function Stars({ n }: { n: number }) {
   return (
     <span className="chapter__stars">
-      {'★'.repeat(n)}
-      <span className="dim">{'★'.repeat(5 - n)}</span>
+      {"★".repeat(n)}
+      <span className="dim">{"★".repeat(5 - n)}</span>
     </span>
   );
 }
@@ -31,7 +28,7 @@ function Badges({ topics }: { topics: TopicRef[] }) {
   return (
     <>
       {topics.map((t, i) => {
-        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: 'fill' as const };
+        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: "fill" as const };
         return (
           <span key={i} className="badge" data-type={meta.type}>
             {meta.label} {t.range}
@@ -48,11 +45,7 @@ interface ChapterListProps {
   activeChapterId: string | null;
 }
 
-export function ChapterList({
-  subjectId,
-  chapters,
-  activeChapterId,
-}: ChapterListProps) {
+export function ChapterList({ subjectId, chapters, activeChapterId }: ChapterListProps) {
   const map = useProgressStore((s) => s.map);
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
   const toggleFavorite = useFavoriteStore((s) => s.toggleFavorite);
@@ -89,9 +82,9 @@ export function ChapterList({
               type="button"
               className="chapter__fav"
               data-fav={fav}
-              aria-label={fav ? '取消收藏章节' : '收藏章节'}
+              aria-label={fav ? "取消收藏章节" : "收藏章节"}
               aria-pressed={fav}
-              title={fav ? '取消收藏' : '收藏章节'}
+              title={fav ? "取消收藏" : "收藏章节"}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -101,7 +94,7 @@ export function ChapterList({
               <Star
                 size={13}
                 strokeWidth={1.8}
-                fill={fav ? 'currentColor' : 'none'}
+                fill={fav ? "currentColor" : "none"}
                 aria-hidden="true"
               />
             </button>

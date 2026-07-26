@@ -10,14 +10,14 @@
  * react-router-dom → next：useParams/useNavigate → useParams/useRouter。
  * 章节 md 由 server 端 page.tsx 通过 props 传入（chapters.ts 现为 server-only）。
  * ========================================================================== */
-import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import type { Chapter, Subject, TopicRef } from '../data/types';
-import { DEFAULT_ROUTE, TOPIC_TYPES } from '../data/syllabus';
-import { useSyllabusStore } from '../store/useSyllabusStore';
-import { useProgressStore } from '../store/useProgressStore';
-import { MarkdownView } from '../components/MarkdownView';
-import { Breadcrumb } from '../components/Breadcrumb';
+import { useEffect } from "react";
+import { useParams, useRouter } from "next/navigation";
+import type { Chapter, Subject, TopicRef } from "../data/types";
+import { DEFAULT_ROUTE, TOPIC_TYPES } from "../data/syllabus";
+import { useSyllabusStore } from "../store/useSyllabusStore";
+import { useProgressStore } from "../store/useProgressStore";
+import { MarkdownView } from "../components/MarkdownView";
+import { Breadcrumb } from "../components/Breadcrumb";
 
 interface OutlineClientProps {
   subject: Subject;
@@ -29,8 +29,8 @@ interface OutlineClientProps {
 function Stars({ n }: { n: number }) {
   return (
     <span className="chapter__stars">
-      {'★'.repeat(n)}
-      <span className="dim">{'★'.repeat(5 - n)}</span>
+      {"★".repeat(n)}
+      <span className="dim">{"★".repeat(5 - n)}</span>
     </span>
   );
 }
@@ -39,7 +39,7 @@ function Badges({ topics }: { topics: TopicRef[] }) {
   return (
     <>
       {topics.map((t, i) => {
-        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: 'fill' as const };
+        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: "fill" as const };
         return (
           <span key={i} className="badge" data-type={meta.type}>
             {meta.label} {t.range}
@@ -52,8 +52,8 @@ function Badges({ topics }: { topics: TopicRef[] }) {
 
 export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
   const params = useParams<{ subjectId?: string; chapterId?: string }>();
-  const subjectId = params?.subjectId ?? '';
-  const chapterId = params?.chapterId ?? '';
+  const subjectId = params?.subjectId ?? "";
+  const chapterId = params?.chapterId ?? "";
   const router = useRouter();
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
@@ -68,7 +68,7 @@ export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
   // 同步科目主题色 + 侧边栏激活科目；移动端选章后关抽屉
   useEffect(() => {
     setActiveSubject(subject.id);
-    document.documentElement.setAttribute('data-subject', subject.id);
+    document.documentElement.setAttribute("data-subject", subject.id);
     closeSidebar();
   }, [subject, setActiveSubject, closeSidebar]);
 
@@ -127,7 +127,7 @@ function ContentBar({
         onClick={() => setReviewed(subject.id, chapter.id, !reviewed)}
       >
         <span className="toggle-review__box" />
-        <span>{reviewed ? '已复习' : '标记已复习'}</span>
+        <span>{reviewed ? "已复习" : "标记已复习"}</span>
       </button>
     </div>
   );

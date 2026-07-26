@@ -3,7 +3,7 @@
  * trust:true / strict:false：支持 \htmlClass（符号标记用），关闭警告。
  * renderToString：公式卡片 display 渲染。
  * ========================================================================== */
-import katex from 'katex';
+import katex from "katex";
 
 /** 共享渲染选项（\htmlClass 需 trust，strict 关警告风暴） */
 export const KATEX_OPTS = {
@@ -41,11 +41,11 @@ export function escapeHtml(s: string): string {
     /[&<>"']/g,
     (c) =>
       ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      })[c] as string,
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c] as string
   );
 }

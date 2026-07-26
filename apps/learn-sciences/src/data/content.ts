@@ -15,15 +15,15 @@
  *   中被 import。client 组件请通过 props 接收已加载的数据，切勿直接 import
  *   本模块——webpack 会拒绝把 fs 打进 client bundle。
  * ========================================================================== */
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import type { Example, Formula, FormulaCategory, SymbolDict } from './types';
-import fieldsCats from '../../content/fields/categories.json';
-import fieldsSyms from '../../content/fields/symbols.json';
-import modianCats from '../../content/modian/categories.json';
-import modianSyms from '../../content/modian/symbols.json';
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Example, Formula, FormulaCategory, SymbolDict } from "./types";
+import fieldsCats from "../../content/fields/categories.json";
+import fieldsSyms from "../../content/fields/symbols.json";
+import modianCats from "../../content/modian/categories.json";
+import modianSyms from "../../content/modian/symbols.json";
 
-const CONTENT_ROOT = join(process.cwd(), 'content');
+const CONTENT_ROOT = join(process.cwd(), "content");
 
 /**
  * 构建时读取某子目录下所有 .json 文件，返回 { 文件名 → 解析后内容 }。
@@ -39,24 +39,24 @@ function readJsonDir(subdir: string): Record<string, unknown> {
     return out;
   }
   for (const name of names) {
-    if (!name.endsWith('.json')) continue;
+    if (!name.endsWith(".json")) continue;
     const full = join(dir, name);
-    const raw = readFileSync(full, 'utf8');
+    const raw = readFileSync(full, "utf8");
     out[name] = JSON.parse(raw);
   }
   return out;
 }
 
-const FIELDS_FORMULA_FILES = readJsonDir('fields/formulas') as Record<string, Formula[]>;
-const FIELDS_EXAMPLE_FILES = readJsonDir('fields/examples') as Record<string, Example[]>;
-const MODIAN_FORMULA_FILES = readJsonDir('modian/formulas') as Record<string, Formula[]>;
+const FIELDS_FORMULA_FILES = readJsonDir("fields/formulas") as Record<string, Formula[]>;
+const FIELDS_EXAMPLE_FILES = readJsonDir("fields/examples") as Record<string, Example[]>;
+const MODIAN_FORMULA_FILES = readJsonDir("modian/formulas") as Record<string, Formula[]>;
 
 /** 按 categories 顺序拼装某子目录下的条目（公式/例题通用）；缺失文件给出告警 */
 function assembleByCategory<T extends { cat: string }>(
   cats: FormulaCategory[],
   files: Record<string, T[]>,
   subdir: string,
-  label: string,
+  label: string
 ): T[] {
   const out: T[] = [];
   for (const c of cats) {
@@ -76,14 +76,14 @@ export const FIELDS_SYMBOLS = fieldsSyms as unknown as SymbolDict;
 export const FIELDS_FORMULAS = assembleByCategory(
   FIELDS_CATEGORIES,
   FIELDS_FORMULA_FILES,
-  'formulas',
-  'fields',
+  "formulas",
+  "fields"
 );
 export const FIELDS_EXAMPLES = assembleByCategory(
   FIELDS_CATEGORIES,
   FIELDS_EXAMPLE_FILES,
-  'examples',
-  'fields',
+  "examples",
+  "fields"
 );
 
 /* ---------------- 模电 ---------------- */
@@ -92,6 +92,6 @@ export const MODIAN_SYMBOLS = modianSyms as unknown as SymbolDict;
 export const MODIAN_FORMULAS = assembleByCategory(
   MODIAN_CATEGORIES,
   MODIAN_FORMULA_FILES,
-  'formulas',
-  'modian',
+  "formulas",
+  "modian"
 );

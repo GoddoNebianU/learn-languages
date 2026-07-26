@@ -17,20 +17,17 @@
  * 数据（view + allViews）由 server 端 page.tsx 通过 props 传入（content.ts
  * 现为 server-only，client 不能直接 import）。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { Star } from 'lucide-react';
-import type { SymbolDef } from '../data/types';
-import type { FormulaView } from '../data/formula-registry';
-import { getRegistry } from '../lib/markupSymbols';
-import { FormulaNav } from '../components/FormulaNav';
-import { PageHeader } from '../components/PageHeader';
-import { SymbolPopover } from '../components/SymbolPopover';
-import {
-  FormulaSectionList,
-  FavoriteSectionList,
-} from '../components/FormulaSections';
-import { useFavoriteStore } from '../store/useFavoriteStore';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useParams } from "next/navigation";
+import { Star } from "lucide-react";
+import type { SymbolDef } from "../data/types";
+import type { FormulaView } from "../data/formula-registry";
+import { getRegistry } from "../lib/markupSymbols";
+import { FormulaNav } from "../components/FormulaNav";
+import { PageHeader } from "../components/PageHeader";
+import { SymbolPopover } from "../components/SymbolPopover";
+import { FormulaSectionList, FavoriteSectionList } from "../components/FormulaSections";
+import { useFavoriteStore } from "../store/useFavoriteStore";
 
 interface FormulaClientProps {
   /** 当前路由对应的公式视图数据（server 端按 routeName 解析后传入） */
@@ -43,8 +40,8 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
   const params = useParams<{ catId?: string }>();
   const catId = params?.catId;
 
-  const [activeCat, setActiveCat] = useState<string>(catId ?? '');
-  const [filter, setFilter] = useState('');
+  const [activeCat, setActiveCat] = useState<string>(catId ?? "");
+  const [filter, setFilter] = useState("");
   const [favMode, setFavMode] = useState(false);
   const [popover, setPopover] = useState<{
     token: string;
@@ -61,7 +58,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
   const favCount = useFavoriteStore((s) => s.count);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-subject', view.subject);
+    document.documentElement.setAttribute("data-subject", view.subject);
     document.title = `${view.title} · 公式手册 · 电子技术基础考纲`;
   }, [view]);
 
@@ -69,13 +66,13 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     if (!catId) return;
     setActiveCat(catId);
     const el = document.getElementById(`cat-${CSS.escape(catId)}`);
-    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
   }, [catId]);
 
   const onNavigate = useCallback((cId: string) => {
     setActiveCat(cId);
     const el = document.getElementById(`cat-${CSS.escape(cId)}`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   // scrollspy 回调：仅更新高亮，绝不触发滚动（否则会覆盖用户点击的目标分类）
@@ -87,11 +84,11 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!registry) return;
       const target = e.target as HTMLElement;
-      const sym = target.closest('.sym') as HTMLElement | null;
+      const sym = target.closest(".sym") as HTMLElement | null;
       if (!sym) return;
       e.preventDefault();
       e.stopPropagation();
-      const cls = sym.getAttribute('class') || '';
+      const cls = sym.getAttribute("class") || "";
       const m = cls.match(/sym-([A-Za-z0-9_-]+)/);
       if (!m) return;
       const token = registry.resolve(m[1]);
@@ -99,7 +96,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
       const def = symbols[token];
       if (def) setPopover({ token, def, anchor: sym });
     },
-    [registry, symbols],
+    [registry, symbols]
   );
 
   const q = filter.trim().toLowerCase();
@@ -107,7 +104,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
 
   const enterFavMode = () => {
     setFavMode(true);
-    setFilter('');
+    setFilter("");
     window.scrollTo({ top: 0 });
   };
   const exitFavMode = () => {
@@ -120,11 +117,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     if (!favMode) return [];
     return allViews
       .map((v) => {
-        const ids = new Set(
-          favList
-            .filter((f) => f.viewId === v.id)
-            .map((f) => f.formulaId),
-        );
+        const ids = new Set(favList.filter((f) => f.viewId === v.id).map((f) => f.formulaId));
         const fs = v.data.formulas.filter((f) => ids.has(f.id));
         return { view: v, formulas: fs };
       })
@@ -135,7 +128,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     <div className="fields-root">
       <PageHeader
         sticky
-        title={favMode ? '★ 收藏公式' : view.title}
+        title={favMode ? "★ 收藏公式" : view.title}
         subtitle={favMode ? `跨科目 · 共 ${favList.length} 式` : view.subtitle}
       >
         <button
@@ -143,12 +136,12 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
           className="fields-fav-toggle"
           data-active={favMode}
           onClick={favMode ? exitFavMode : enterFavMode}
-          title={favMode ? '退出收藏视图' : '查看收藏的公式'}
+          title={favMode ? "退出收藏视图" : "查看收藏的公式"}
         >
           <Star
             size={14}
             strokeWidth={1.6}
-            fill={favMode ? 'currentColor' : 'none'}
+            fill={favMode ? "currentColor" : "none"}
             aria-hidden="true"
           />
           <span>收藏</span>
@@ -172,7 +165,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
                 type="button"
                 className="fields-search__clear"
                 aria-label="清空筛选"
-                onClick={() => setFilter('')}
+                onClick={() => setFilter("")}
               >
                 ✕
               </button>
@@ -192,7 +185,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
           />
         )}
         <div
-          className={`fields-main ${favMode ? 'fields-main--fav' : ''}`}
+          className={`fields-main ${favMode ? "fields-main--fav" : ""}`}
           ref={mainRef}
           onClick={onContainerClick}
         >

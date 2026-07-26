@@ -5,9 +5,9 @@
  * 该记号只含 @/字母/数字，不会触发任何 markdown 或 HTML 转义，可安全穿过渲染管线。
  * 渲染后再用 KaTeX 还原。
  * ========================================================================== */
-import katex from 'katex';
-import { marked } from 'marked';
-import { KATEX_OPTS, escapeHtml } from './render';
+import katex from "katex";
+import { marked } from "marked";
+import { KATEX_OPTS, escapeHtml } from "./render";
 
 const MATH_PLACEHOLDER_RE = /@@MATH(\d+)@@/g;
 
@@ -46,18 +46,15 @@ export function renderMarkdown(md: string): string {
  * 把 protectMath 返回的 store 还原到已渲染的 DOM 容器，并用 KaTeX 渲染公式。
  * 在 .md-body 渲染插入 DOM 后调用。
  */
-export function restoreAndRenderMath(
-  root: HTMLElement,
-  store: string[],
-): void {
+export function restoreAndRenderMath(root: HTMLElement, store: string[]): void {
   if (!store.length || !root) return;
 
   // 1) 还原占位符（在文本节点中）
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
-      if (parent && parent.closest('code, pre')) return NodeFilter.FILTER_REJECT;
-      return node.nodeValue && node.nodeValue.indexOf('@@MATH') !== -1
+      if (parent && parent.closest("code, pre")) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue && node.nodeValue.indexOf("@@MATH") !== -1
         ? NodeFilter.FILTER_ACCEPT
         : NodeFilter.FILTER_REJECT;
     },
@@ -67,10 +64,7 @@ export function restoreAndRenderMath(
   while ((cur = walker.nextNode())) targets.push(cur as Text);
   for (const node of targets) {
     if (!node.nodeValue) continue;
-    node.nodeValue = node.nodeValue.replace(
-      MATH_PLACEHOLDER_RE,
-      (_, i) => store[Number(i)] ?? '',
-    );
+    node.nodeValue = node.nodeValue.replace(MATH_PLACEHOLDER_RE, (_, i) => store[Number(i)] ?? "");
   }
 
   // 2) 用 KaTeX auto-render 思路：扫描文本节点里的 $$ $ \[ \] \( \) 并就地渲染
@@ -78,12 +72,12 @@ export function restoreAndRenderMath(
 }
 
 const DISPLAY_DELIMS: [string, string][] = [
-  ['$$', '$$'],
-  ['\\[', '\\]'],
+  ["$$", "$$"],
+  ["\\[", "\\]"],
 ];
 const INLINE_DELIMS: [string, string][] = [
-  ['\\(', '\\)'],
-  ['$', '$'],
+  ["\\(", "\\)"],
+  ["$", "$"],
 ];
 
 /**
@@ -97,7 +91,7 @@ export function renderMathInElement(root: HTMLElement): void {
       if (!node.nodeValue) continue;
       const replaced = renderTextNode(node.nodeValue);
       if (replaced !== null) {
-        const span = document.createElement('span');
+        const span = document.createElement("span");
         span.innerHTML = replaced;
         node.parentNode?.replaceChild(span, node);
       }
@@ -115,15 +109,10 @@ function collectMathTextNodes(root: HTMLElement): Text[] {
       const parent = node.parentElement;
       if (!parent) return NodeFilter.FILTER_REJECT;
       // 跳过已渲染的 katex 内部
-      if (parent.closest('.katex')) return NodeFilter.FILTER_REJECT;
-      if (parent.closest('code, pre')) return NodeFilter.FILTER_REJECT;
-      const v = node.nodeValue ?? '';
-      if (
-        v.includes('$$') ||
-        v.includes('\\[') ||
-        v.includes('\\(') ||
-        v.includes('$')
-      ) {
+      if (parent.closest(".katex")) return NodeFilter.FILTER_REJECT;
+      if (parent.closest("code, pre")) return NodeFilter.FILTER_REJECT;
+      const v = node.nodeValue ?? "";
+      if (v.includes("$$") || v.includes("\\[") || v.includes("\\(") || v.includes("$")) {
         return NodeFilter.FILTER_ACCEPT;
       }
       return NodeFilter.FILTER_REJECT;
@@ -163,7 +152,7 @@ function renderTextNode(value: string): string | null {
         return escapeHtml(p.text);
       }
     })
-    .join('');
+    .join("");
 }
 
 interface Segment {
@@ -173,16 +162,11 @@ interface Segment {
 }
 
 /** 在已有分段上，按 (left,right) 定界符进一步切分出公式段。 */
-function splitByDelim(
-  parts: Segment[],
-  left: string,
-  right: string,
-  display: boolean,
-): Segment[] {
+function splitByDelim(parts: Segment[], left: string, right: string, display: boolean): Segment[] {
   const out: Segment[] = [];
   const leftEsc = regexEscape(left);
   const rightEsc = regexEscape(right);
-  const re = new RegExp(`${leftEsc}([\\s\\S]+?)${rightEsc}`, 'g');
+  const re = new RegExp(`${leftEsc}([\\s\\S]+?)${rightEsc}`, "g");
 
   for (const seg of parts) {
     if (seg.math) {
@@ -209,13 +193,13 @@ function splitByDelim(
 
 function stripDelims(raw: string): string {
   // $$...$$ / $...$ / \[...\] / \(...\)
-  if (raw.startsWith('$$') && raw.endsWith('$$')) return raw.slice(2, -2);
-  if (raw.startsWith('\\[') && raw.endsWith('\\]')) return raw.slice(2, -2);
-  if (raw.startsWith('\\(') && raw.endsWith('\\)')) return raw.slice(2, -2);
-  if (raw.startsWith('$') && raw.endsWith('$')) return raw.slice(1, -1);
+  if (raw.startsWith("$$") && raw.endsWith("$$")) return raw.slice(2, -2);
+  if (raw.startsWith("\\[") && raw.endsWith("\\]")) return raw.slice(2, -2);
+  if (raw.startsWith("\\(") && raw.endsWith("\\)")) return raw.slice(2, -2);
+  if (raw.startsWith("$") && raw.endsWith("$")) return raw.slice(1, -1);
   return raw;
 }
 
 function regexEscape(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

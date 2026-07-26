@@ -4,26 +4,26 @@
  * ========================================================================== */
 
 function regEscape(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 export function escapeHtml(s: string): string {
   return String(s).replace(
     /[&<>]/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c] as string,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c] as string
   );
 }
 
 function highlightHtml(text: string, query: string): string {
-  if (!text) return '';
-  const re = new RegExp(`(${regEscape(query)})`, 'gi');
+  if (!text) return "";
+  const re = new RegExp(`(${regEscape(query)})`, "gi");
   return text
-    .replace(re, '\u0000$1\u0001')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\u0000/g, '<mark>')
-    .replace(/\u0001/g, '</mark>');
+    .replace(re, "\u0000$1\u0001")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\u0000/g, "<mark>")
+    .replace(/\u0001/g, "</mark>");
 }
 
 interface SearchResultItemProps {
@@ -35,13 +35,7 @@ interface SearchResultItemProps {
 }
 
 /** 搜索结果单条（标题 + 片段高亮） */
-export function SearchResultItem({
-  title,
-  snippet,
-  query,
-  href,
-  onSelect,
-}: SearchResultItemProps) {
+export function SearchResultItem({ title, snippet, query, href, onSelect }: SearchResultItemProps) {
   return (
     <a
       className="search__item"

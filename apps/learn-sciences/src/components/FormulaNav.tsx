@@ -8,8 +8,8 @@
  * href 用真实锚点 #cat-... （原 HashRouter URL #/cat-... 在文件系统路由下无效）；
  * 点击仍 preventDefault 走 onNavigate 平滑滚动，href 仅作语义/可访问性 fallback。
  * ========================================================================== */
-import { useEffect } from 'react';
-import type { Formula, FormulaCategory } from '../data/types';
+import { useEffect } from "react";
+import type { Formula, FormulaCategory } from "../data/types";
 
 interface FormulaNavProps {
   categories: FormulaCategory[];
@@ -29,13 +29,12 @@ export function FormulaNav({
   onNavigate,
   onHighlight,
 }: FormulaNavProps) {
-  const countOf = (catId: string) =>
-    formulas.reduce((n, f) => n + (f.cat === catId ? 1 : 0), 0);
+  const countOf = (catId: string) => formulas.reduce((n, f) => n + (f.cat === catId ? 1 : 0), 0);
 
   // scrollspy：监听区块进入视口，仅更新激活高亮（不触发滚动）
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const sections = document.querySelectorAll('.fields-section');
+    if (!("IntersectionObserver" in window)) return;
+    const sections = document.querySelectorAll(".fields-section");
     if (!sections.length) return;
 
     const obs = new IntersectionObserver(
@@ -49,11 +48,11 @@ export function FormulaNav({
           }
         }
         if (best) {
-          const cat = (best.target as HTMLElement).getAttribute('data-cat');
+          const cat = (best.target as HTMLElement).getAttribute("data-cat");
           if (cat) onHighlight(cat);
         }
       },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 },
+      { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
     );
 
     sections.forEach((s) => obs.observe(s));
@@ -66,7 +65,7 @@ export function FormulaNav({
       {categories.map((c) => (
         <a
           key={c.id}
-          className={`fields-nav__item ${c.id === activeCat ? 'is-active' : ''}`}
+          className={`fields-nav__item ${c.id === activeCat ? "is-active" : ""}`}
           href={`#cat-${c.id}`}
           data-cat={c.id}
           onClick={(e) => {

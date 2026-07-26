@@ -8,13 +8,13 @@
  *
  * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
-import { useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
-import type { Example, Formula, FormulaCategory } from '../data/types';
-import { renderDisplay } from '../lib/katex';
-import { renderRichText } from '../lib/text';
-import { PageHeader } from '../components/PageHeader';
-import { useProgressStore } from '../store/useProgressStore';
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import type { Example, Formula, FormulaCategory } from "../data/types";
+import { renderDisplay } from "../lib/katex";
+import { renderRichText } from "../lib/text";
+import { PageHeader } from "../components/PageHeader";
+import { useProgressStore } from "../store/useProgressStore";
 
 interface ExamplesClientProps {
   categories: FormulaCategory[];
@@ -27,24 +27,20 @@ function buildFormulaMap(formulas: Formula[]): Record<string, Formula> {
   return Object.fromEntries(formulas.map((f) => [f.id, f]));
 }
 
-export function ExamplesClient({
-  categories,
-  examples,
-  formulas,
-}: ExamplesClientProps) {
-  const [catFilter, setCatFilter] = useState<string>('');
+export function ExamplesClient({ categories, examples, formulas }: ExamplesClientProps) {
+  const [catFilter, setCatFilter] = useState<string>("");
   const doneCount = useProgressStore((s) => s.countExamplesDone());
   const formulaMap = useMemo(() => buildFormulaMap(formulas), [formulas]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-subject', 'fields');
-    document.title = '电磁场例题 · 电子技术基础考纲';
+    document.documentElement.setAttribute("data-subject", "fields");
+    document.title = "电磁场例题 · 电子技术基础考纲";
   }, []);
 
   const total = examples.length;
 
   const groups = useMemo(() => {
-    const items = catFilter === '' ? examples : examples.filter((e) => e.cat === catFilter);
+    const items = catFilter === "" ? examples : examples.filter((e) => e.cat === catFilter);
     return categories
       .map((c) => ({
         cat: c,
@@ -55,18 +51,15 @@ export function ExamplesClient({
 
   return (
     <div className="examples-root">
-      <PageHeader
-        title="电磁场例题"
-        subtitle={`已完成 ${doneCount}/${total} · 8 分类`}
-      />
+      <PageHeader title="电磁场例题" subtitle={`已完成 ${doneCount}/${total} · 8 分类`} />
 
       {/* 分类筛选 */}
       <div className="examples-filter">
         <button
           type="button"
           className="examples-chip"
-          data-active={catFilter === ''}
-          onClick={() => setCatFilter('')}
+          data-active={catFilter === ""}
+          onClick={() => setCatFilter("")}
         >
           全部
         </button>
@@ -95,12 +88,7 @@ export function ExamplesClient({
               <em>{g.items.length} 题</em>
             </h3>
             {g.items.map((ex) => (
-              <ExampleCard
-                key={ex.id}
-                ex={ex}
-                categories={categories}
-                formulaMap={formulaMap}
-              />
+              <ExampleCard key={ex.id} ex={ex} categories={categories} formulaMap={formulaMap} />
             ))}
           </section>
         ))
@@ -125,15 +113,15 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
   const [popupFormula, setPopupFormula] = useState<Formula | null>(null);
   const done = useProgressStore((s) => s.isExampleDone(ex.id));
   const setExampleDone = useProgressStore((s) => s.setExampleDone);
-  const catName = categories.find((c) => c.id === ex.cat)?.name ?? '';
+  const catName = categories.find((c) => c.id === ex.cat)?.name ?? "";
 
   useEffect(() => {
     if (!popupFormula) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPopupFormula(null);
+      if (e.key === "Escape") setPopupFormula(null);
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [popupFormula]);
 
   return (
@@ -147,7 +135,7 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
           data-done={done}
           onClick={() => setExampleDone(ex.id, !done)}
         >
-          {done ? '✓ 已完成' : '标记完成'}
+          {done ? "✓ 已完成" : "标记完成"}
         </button>
       </header>
 
@@ -164,8 +152,8 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="example__toggle-icon">{open ? '▾' : '▸'}</span>
-        {open ? '收起解答' : '显示解答'}
+        <span className="example__toggle-icon">{open ? "▾" : "▸"}</span>
+        {open ? "收起解答" : "显示解答"}
         <span className="example__toggle-count">{ex.steps.length} 步</span>
       </button>
 
@@ -245,12 +233,10 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
                 className="formula-popup__math"
                 dangerouslySetInnerHTML={{ __html: renderDisplay(popupFormula.latex) }}
               />
-              {popupFormula.note && (
-                <p className="formula-popup__note">{popupFormula.note}</p>
-              )}
+              {popupFormula.note && <p className="formula-popup__note">{popupFormula.note}</p>}
             </div>
           </>,
-          document.body,
+          document.body
         )}
     </article>
   );

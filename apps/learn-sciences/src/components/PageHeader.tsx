@@ -8,8 +8,8 @@
  *
  * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
-import type { ReactNode } from 'react';
-import Link from 'next/link';
+import type { ReactNode } from "react";
+import Link from "next/link";
 
 interface PageHeaderProps {
   title: string;
@@ -26,13 +26,13 @@ interface PageHeaderProps {
 export function PageHeader({
   title,
   subtitle,
-  backTo = '/',
-  backLabel = '← 主页',
+  backTo = "/",
+  backLabel = "← 主页",
   sticky = false,
   children,
 }: PageHeaderProps) {
   return (
-    <div className={`page-header${sticky ? ' page-header--sticky' : ''}`}>
+    <div className={`page-header${sticky ? "page-header--sticky" : ""}`}>
       <div className="page-header__left">
         <Link className="page-header__back" href={backTo} title="返回考纲">
           {backLabel}

@@ -13,11 +13,7 @@ export function generateStaticParams() {
   return FIELDS_CATEGORIES.map((c) => ({ catId: c.id }));
 }
 
-export default function FieldsCatPage({
-  params,
-}: {
-  params: Promise<{ catId: string }>;
-}) {
+export default function FieldsCatPage({ params }: { params: Promise<{ catId: string }> }) {
   // FormulaClient 用 useParams 取 catId，无需 server 端 await params
   // 但 await 一下让 Next 确认路由参数稳定（且 future-proof 兼容）
   void params;

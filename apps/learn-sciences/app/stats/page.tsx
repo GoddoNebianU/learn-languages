@@ -10,10 +10,6 @@ import { StatsClient } from "@/page-clients/StatsClient";
  */
 export default function StatsPage() {
   return (
-    <StatsClient
-      syllabus={SYLLABUS}
-      formulaViews={FORMULA_VIEWS}
-      examples={FIELDS_EXAMPLES}
-    />
+    <StatsClient syllabus={SYLLABUS} formulaViews={FORMULA_VIEWS} examples={FIELDS_EXAMPLES} />
   );
 }

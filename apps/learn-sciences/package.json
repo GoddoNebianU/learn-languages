@@ -2,13 +2,17 @@
   "name": "electronics-exam-syllabus",
   "version": "2.0.0",
   "private": true,
+  "packageManager": "pnpm@10.12.1",
   "type": "module",
   "description": "电子技术基础（数电 + 模电）考试大纲 · 离线备考工具",
   "scripts": {
     "dev": "next dev",
     "build": "next build && serwist build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
   },
   "dependencies": {
     "@serwist/cli": "^9.5.12",
@@ -30,7 +34,11 @@
     "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "esbuild": "^0.28.1",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.12",
     "postcss": "^8.4.45",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.5.4"
   },

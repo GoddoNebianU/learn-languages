@@ -6,9 +6,9 @@
  * 存于 localStorage（key `ezt-memorize-v1`），值为 key→时间戳。
  * ==========================================================================
  */
-import { create } from 'zustand';
+import { create } from "zustand";
 
-const STORAGE_KEY = 'ezt-memorize-v1';
+const STORAGE_KEY = "ezt-memorize-v1";
 
 type KnownSet = Record<string, number>;
 

@@ -3,13 +3,7 @@
  * ========================================================================== */
 
 /** 题型语义键 */
-export type TopicTypeKey =
-  | 'judge'
-  | 'fill'
-  | 'short'
-  | 'comp'
-  | 'calc'
-  | 'design';
+export type TopicTypeKey = "judge" | "fill" | "short" | "comp" | "calc" | "design";
 
 /** 题型元信息 */
 export interface TopicType {
@@ -119,7 +113,7 @@ export interface Example {
   /** 题目标题/简述 */
   title: string;
   /** 题型 */
-  type?: '概念' | '计算' | '证明' | '综合';
+  type?: "概念" | "计算" | "证明" | "综合";
   /** 题干（用 $...$ 标记行内数学） */
   problem: string;
   /** 分步解答 */

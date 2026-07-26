@@ -8,11 +8,11 @@
  *   - perSubject(): 每科目已复习/总数
  *   - recent(n): 最近复习记录（按时间戳倒序）
  * ========================================================================== */
-import { create } from 'zustand';
-import { SYLLABUS, TOTAL_CHAPTERS } from '../data/syllabus';
+import { create } from "zustand";
+import { SYLLABUS, TOTAL_CHAPTERS } from "../data/syllabus";
 
-const STORAGE_KEY = 'ezt-reviewed';
-const STORAGE_KEY_EXAMPLES = 'ezt-examples-done';
+const STORAGE_KEY = "ezt-reviewed";
+const STORAGE_KEY_EXAMPLES = "ezt-examples-done";
 
 /** 进度 map：`${subjectId}/${chapterId}` → 时间戳(reviewedAt) */
 type ProgressMap = Record<string, number>;
@@ -111,11 +111,9 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
     set({ map: readMap(), exampleMap: readExampleMap() });
   },
 
-  isReviewed: (subjectId, chapterId) =>
-    Boolean(get().map[key(subjectId, chapterId)]),
+  isReviewed: (subjectId, chapterId) => Boolean(get().map[key(subjectId, chapterId)]),
 
-  reviewedAt: (subjectId, chapterId) =>
-    get().map[key(subjectId, chapterId)] ?? 0,
+  reviewedAt: (subjectId, chapterId) => get().map[key(subjectId, chapterId)] ?? 0,
 
   setReviewed: (subjectId, chapterId, reviewed) => {
     const map = { ...get().map };
@@ -139,14 +137,11 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
 
   total: () => TOTAL_CHAPTERS,
 
-  percent: () =>
-    Math.round((Object.keys(get().map).length / TOTAL_CHAPTERS) * 100),
+  percent: () => Math.round((Object.keys(get().map).length / TOTAL_CHAPTERS) * 100),
 
   perSubject: () =>
     SYLLABUS.map((s) => {
-      const reviewed = s.chapters.filter((c) =>
-        Boolean(get().map[key(s.id, c.id)]),
-      ).length;
+      const reviewed = s.chapters.filter((c) => Boolean(get().map[key(s.id, c.id)])).length;
       return {
         subjectId: s.id,
         name: s.name,
@@ -159,7 +154,7 @@ export const useProgressStore = create<ProgressState>()((set, get) => ({
   recent: (n = 8) =>
     Object.entries(get().map)
       .map(([k, at]) => {
-        const [subjectId, chapterId] = k.split('/');
+        const [subjectId, chapterId] = k.split("/");
         return { subjectId, chapterId, at };
       })
       .sort((a, b) => b.at - a.at)

@@ -28,10 +28,7 @@
       }
     ],
     "answer": "\\boxed{E(0.5\\,\\mathrm{cm})=60\\pi\\approx 188\\ \\mathrm{V/m},\\quad E(R)=120\\pi\\approx 377\\ \\mathrm{V/m},\\quad E(2\\,\\mathrm{cm})=30\\pi\\approx 94\\ \\mathrm{V/m}\\ \\text{，均沿径向}}",
-    "related": [
-      "se-gauss-int",
-      "se-e-point"
-    ]
+    "related": ["se-gauss-int", "se-e-point"]
   },
   {
     "id": "ex-se-2",
@@ -62,11 +59,7 @@
       }
     ],
     "answer": "\\boxed{\\varphi_P\\approx 22.5\\ \\mathrm{V},\\quad \\mathbf{E}_P\\approx 29.2\\,\\hat{x}\\ \\mathrm{V/m}}",
-    "related": [
-      "se-pot-point",
-      "se-e-point",
-      "se-coulomb"
-    ]
+    "related": ["se-pot-point", "se-e-point", "se-coulomb"]
   },
   {
     "id": "ex-se-3",
@@ -97,11 +90,7 @@
       }
     ],
     "answer": "\\boxed{C'\\approx 34.6\\ \\mathrm{pF/m},\\quad \\rho_l\\approx 3.46\\times10^{-9}\\ \\mathrm{C/m},\\quad E(a)\\approx 6.21\\times10^{4}\\ \\mathrm{V/m}\\ \\text{（径向）}}",
-    "related": [
-      "se-capacitance",
-      "se-gauss-int",
-      "se-bc-d"
-    ]
+    "related": ["se-capacitance", "se-gauss-int", "se-bc-d"]
   },
   {
     "id": "ex-se-4",
@@ -132,10 +121,7 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{E}(r)=\\dfrac{\\rho_l}{2\\pi\\varepsilon_0 r}\\,\\hat{r},\\quad E(0.5\\,\\mathrm{m})\\approx 3.60\\times10^{4}\\ \\mathrm{V/m}}",
-    "related": [
-      "se-gauss-int",
-      "se-e-point"
-    ]
+    "related": ["se-gauss-int", "se-e-point"]
   },
   {
     "id": "ex-se-5",
@@ -166,11 +152,7 @@
       }
     ],
     "answer": "\\boxed{W_e\\approx 3.54\\ \\mu\\mathrm{J},\\quad w_e\\approx 0.354\\ \\mathrm{J/m^3}}",
-    "related": [
-      "se-energy",
-      "se-energy-density",
-      "se-capacitance"
-    ]
+    "related": ["se-energy", "se-energy-density", "se-capacitance"]
   },
   {
     "id": "ex-se-6",
@@ -205,10 +187,6 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{E}_2=3\\,\\hat{x}+1\\,\\hat{z}\\ \\mathrm{V/m},\\quad \\mathbf{D}_2=4\\varepsilon_0(3\\,\\hat{x}+1\\,\\hat{z}),\\quad \\rho_s=0,\\quad \\tfrac{\\tan\\theta_1}{\\tan\\theta_2}=\\tfrac{\\varepsilon_{r1}}{\\varepsilon_{r2}}}",
-    "related": [
-      "se-bc-d",
-      "se-bc-e",
-      "se-d-const"
-    ]
+    "related": ["se-bc-d", "se-bc-e", "se-d-const"]
   }
 ]

@@ -20,14 +20,7 @@ export function StatsDonut({
   return (
     <div className="stats__donut">
       <svg viewBox="0 0 100 100" width="108" height="108">
-        <circle
-          cx="50"
-          cy="50"
-          r={r}
-          fill="none"
-          stroke="var(--border)"
-          strokeWidth="9"
-        />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--border)" strokeWidth="9" />
         <circle
           cx="50"
           cy="50"
@@ -38,7 +31,7 @@ export function StatsDonut({
           strokeLinecap="round"
           strokeDasharray={`${dash} ${c - dash}`}
           transform="rotate(-90 50 50)"
-          style={{ transition: 'stroke-dasharray 500ms cubic-bezier(0.4,0,0.2,1)' }}
+          style={{ transition: "stroke-dasharray 500ms cubic-bezier(0.4,0,0.2,1)" }}
         />
         <text
           x="50"

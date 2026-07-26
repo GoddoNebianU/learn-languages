@@ -5,7 +5,10 @@
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
   margin-bottom: var(--space-3);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 .formula:hover {
   border-color: var(--border-strong);
@@ -22,7 +25,9 @@
   margin-bottom: var(--space-3);
   letter-spacing: 0.1px;
 }
-.formula__title-text { flex: 0 1 auto; }
+.formula__title-text {
+  flex: 0 1 auto;
+}
 
 /* 「非必背」徽标：莫兰迪哑光灰，低存在感提示 */
 .formula__badge {
@@ -46,8 +51,12 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
-.formula-math .katex-display { margin: 0; }
-.formula-math::-webkit-scrollbar { height: 6px; }
+.formula-math .katex-display {
+  margin: 0;
+}
+.formula-math::-webkit-scrollbar {
+  height: 6px;
+}
 .formula__note {
   font-size: var(--fs-xs);
   color: var(--text-muted);
@@ -62,16 +71,19 @@
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
-  width: 28px; height: 28px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
   display: inline-flex;
-  align-items: center; justify-content: center;
+  align-items: center;
+  justify-content: center;
   color: var(--text-faint);
   opacity: 0.5;
-  transition: color var(--transition-fast),
-              background var(--transition-fast),
-              transform var(--transition-fast),
-              opacity var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
   z-index: 1;
 }
 .formula__fav:hover,
@@ -81,9 +93,13 @@
   opacity: 1;
   transform: scale(1.12);
 }
-.formula__fav[data-fav='true'] {
+.formula__fav[data-fav="true"] {
   color: #b08958;
   opacity: 1;
 }
-.formula__fav-path { transition: d var(--transition); }
-.formula { position: relative; }
+.formula__fav-path {
+  transition: d var(--transition);
+}
+.formula {
+  position: relative;
+}

@@ -12,11 +12,11 @@
  *   改为：AppShell 在构建期把全部章节 md 通过 layout 注入本组件 props
  *   （chaptersIndex: ChapterSearchEntry[]）。索引仍按需 stripMarkdown 构建。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { SYLLABUS } from '../data/syllabus';
-import type { Chapter, Subject } from '../data/types';
-import { SearchResultItem, escapeHtml } from './SearchResultItem';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { SYLLABUS } from "../data/syllabus";
+import type { Chapter, Subject } from "../data/types";
+import { SearchResultItem, escapeHtml } from "./SearchResultItem";
 
 /** 单章节的搜索原料（subject/chapter 元数据 + 原始 md 正文） */
 export interface ChapterSearchEntry {
@@ -38,24 +38,24 @@ interface Hit extends IndexEntry {
 
 function stripMarkdown(md: string): string {
   return md
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/^[#>\-*|+\s]+/gm, '')
-    .replace(/[*_~]/g, '')
-    .replace(/\n{2,}/g, '\n');
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^[#>\-*|+\s]+/gm, "")
+    .replace(/[*_~]/g, "")
+    .replace(/\n{2,}/g, "\n");
 }
 
 function snippet(plain: string, query: string, len = 60): string {
   const lower = plain.toLowerCase();
   const at = lower.indexOf(query.toLowerCase());
-  if (at < 0) return '';
+  if (at < 0) return "";
   const start = Math.max(0, at - len);
   const end = Math.min(plain.length, at + query.length + len);
-  let s = plain.slice(start, end).replace(/\n/g, ' ').trim();
-  if (start > 0) s = '…' + s;
-  if (end < plain.length) s = s + '…';
+  let s = plain.slice(start, end).replace(/\n/g, " ").trim();
+  if (start > 0) s = "…" + s;
+  if (end < plain.length) s = s + "…";
   return s;
 }
 
@@ -64,7 +64,7 @@ interface SearchBoxProps {
 }
 
 export function SearchBox({ chaptersIndex }: SearchBoxProps) {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
   const [building, setBuilding] = useState(false);
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [open, setOpen] = useState(false);
@@ -82,7 +82,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
         chapter,
         plain: stripMarkdown(md),
       })),
-    [chaptersIndex],
+    [chaptersIndex]
   );
 
   const runSearch = useCallback(
@@ -107,7 +107,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
       setBuilding(false);
       setHits(found);
     },
-    [index],
+    [index]
   );
 
   const onChange = (v: string) => {
@@ -129,32 +129,32 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
       }
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === '/' && document.activeElement !== inputRef.current) {
+      if (e.key === "/" && document.activeElement !== inputRef.current) {
         e.preventDefault();
         inputRef.current?.focus();
       }
-      if (e.key === 'Escape' && document.activeElement === inputRef.current) {
+      if (e.key === "Escape" && document.activeElement === inputRef.current) {
         inputRef.current?.blur();
         setOpen(false);
       }
     }
-    document.addEventListener('click', onDocClick);
-    document.addEventListener('keydown', onKey);
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener('click', onDocClick);
-      document.removeEventListener('keydown', onKey);
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onKey);
     };
   }, []);
 
   const go = (subjectId: string, chapterId: string) => {
     router.push(`/${subjectId}/${chapterId}`);
     setOpen(false);
-    setValue('');
+    setValue("");
     setHits(null);
   };
 
   return (
-    <div className={`search ${value ? 'is-active' : ''}`} ref={boxRef}>
+    <div className={`search ${value ? "is-active" : ""}`} ref={boxRef}>
       <span className="search__icon">⌕</span>
       <input
         ref={inputRef}
@@ -176,7 +176,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
           className="search__clear"
           aria-label="清除搜索"
           onClick={() => {
-            setValue('');
+            setValue("");
             setHits(null);
             setOpen(false);
             inputRef.current?.focus();
@@ -189,9 +189,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
         <div className="search__results is-open" role="listbox">
           {building && <div className="search__empty">正在建立索引…</div>}
           {!building && hits && hits.length === 0 && (
-            <div className="search__empty">
-              未找到包含「{escapeHtml(value.trim())}」的章节
-            </div>
+            <div className="search__empty">未找到包含「{escapeHtml(value.trim())}」的章节</div>
           )}
           {!building &&
             hits &&

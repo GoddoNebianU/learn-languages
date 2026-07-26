@@ -3,8 +3,8 @@
  * ProgressTrack.tsx — 侧边栏复习进度条
  * 迁移自 legacy/js/sidebar.js 的 renderProgress。
  * ========================================================================== */
-import { useProgressStore } from '../store/useProgressStore';
-import { TOTAL_CHAPTERS } from '../data/syllabus';
+import { useProgressStore } from "../store/useProgressStore";
+import { TOTAL_CHAPTERS } from "../data/syllabus";
 
 export function ProgressTrack() {
   // 订阅 map 变化，重算计数

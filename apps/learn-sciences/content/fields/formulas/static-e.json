@@ -4,13 +4,7 @@
     "cat": "static-e",
     "title": "库仑定律",
     "latex": "\\mathbf{F}=\\frac{q_1 q_2}{4\\pi\\varepsilon_0 r^2}\\hat{r}",
-    "symbols": [
-      "F",
-      "\\varepsilon_0",
-      "r",
-      "\\hat{r}",
-      "q"
-    ],
+    "symbols": ["F", "\\varepsilon_0", "r", "\\hat{r}", "q"],
     "note": "库仑定律描述真空中两个静止点电荷之间的相互作用力。力的大小与两点电荷量乘积成正比、与距离平方成反比，方向沿二者连线；同号电荷相斥，异号相吸。比例常数 1/(4πε₀) 中 ε₀ 为真空介电常数。库仑定律是静电场全部理论的实验基础。"
   },
   {
@@ -18,13 +12,7 @@
     "cat": "static-e",
     "title": "电场强度（点电荷）",
     "latex": "\\mathbf{E}=\\frac{q}{4\\pi\\varepsilon r^2}\\hat{r}",
-    "symbols": [
-      "E",
-      "q",
-      "\\varepsilon",
-      "r",
-      "\\hat{r}"
-    ],
+    "symbols": ["E", "q", "\\varepsilon", "r", "\\hat{r}"],
     "note": "该式给出点电荷 q 在距其 r 处产生的电场强度。电场方向沿径向：q 为正时指向外，q 为负时指向内。式中 ε 为所在介质的介电常数，真空中取 ε₀。该式可由库仑定律除以试探电荷得到，是构成任意电荷分布电场的基元。"
   },
   {
@@ -32,13 +20,7 @@
     "cat": "static-e",
     "title": "电位移与本构关系",
     "latex": "\\mathbf{D}=\\varepsilon\\mathbf{E}=\\varepsilon_0\\varepsilon_r\\mathbf{E}",
-    "symbols": [
-      "D",
-      "\\varepsilon",
-      "E",
-      "\\varepsilon_0",
-      "\\varepsilon_r"
-    ],
+    "symbols": ["D", "\\varepsilon", "E", "\\varepsilon_0", "\\varepsilon_r"],
     "note": "该式为电介质中的本构关系。电位移 D 仅由自由电荷决定，而电场强度 E 还受介质极化产生的束缚电荷影响，二者通过介电常数 ε 相联系。ε = ε₀·εᵣ，其中 εᵣ 为相对介电常数（真空为 1，常见介质约为 2~10）。引入 D 后高斯定理可避开束缚电荷的复杂性。"
   },
   {
@@ -46,17 +28,7 @@
     "cat": "static-e",
     "title": "高斯定理（积分形式）",
     "latex": "\\oint_{S}\\mathbf{D}\\cdot d\\mathbf{S}=Q=\\int_{V}\\rho\\,dV",
-    "symbols": [
-      "\\oint",
-      "S",
-      "D",
-      "dS",
-      "Q",
-      "\\int",
-      "V",
-      "\\rho",
-      "dV"
-    ],
+    "symbols": ["\\oint", "S", "D", "dS", "Q", "\\int", "V", "\\rho", "dV"],
     "note": "静电场高斯定理的积分形式：穿过任一闭合曲面的电位移通量，等于该曲面所包围体积内自由电荷的代数和。该定理是静电场基本方程之一，适用于任意介质与任意电荷分布。当电荷分布具有球、柱、面对称性时，可借此简便地求出 D 与 E。"
   },
   {
@@ -64,11 +36,7 @@
     "cat": "static-e",
     "title": "高斯定理（微分形式）",
     "latex": "\\nabla\\cdot\\mathbf{D}=\\rho",
-    "symbols": [
-      "\\nabla\\cdot",
-      "D",
-      "\\rho"
-    ],
+    "symbols": ["\\nabla\\cdot", "D", "\\rho"],
     "note": "静电场高斯定理的微分形式：电位移矢量在任一点的散度等于该点的自由电荷体密度。该式表明自由电荷是静电场的通量源，是静电场基本方程之一。其积分形式经高斯散度定理可得此微分形式。",
     "derivation": [
       {
@@ -90,11 +58,7 @@
     "cat": "static-e",
     "title": "电位定义",
     "latex": "\\mathbf{E}=-\\nabla\\varphi",
-    "symbols": [
-      "E",
-      "\\nabla",
-      "\\varphi"
-    ],
+    "symbols": ["E", "\\nabla", "\\varphi"],
     "note": "静电场为保守场（无旋场），沿任一闭合路径做功为零，故可引入标量电位 φ 描述。电场强度等于电位的负梯度，负号表示电场指向电位降低的方向。该定义是静电场引入位函数的依据，由此可将矢量场问题转化为标量场问题。",
     "derivation": [
       {
@@ -116,12 +80,7 @@
     "cat": "static-e",
     "title": "点电荷电位",
     "latex": "\\varphi=\\frac{q}{4\\pi\\varepsilon r}",
-    "symbols": [
-      "\\varphi",
-      "q",
-      "\\varepsilon",
-      "r"
-    ],
+    "symbols": ["\\varphi", "q", "\\varepsilon", "r"],
     "note": "点电荷在距其 r 处产生的电位。通常取无穷远为电位参考点（φ(∞)=0），由此单值地确定空间各点电位。电位为标量场，可直接代数叠加，因此多个电荷的电位计算比电场矢量叠加更为简便。",
     "derivation": [
       {
@@ -143,12 +102,7 @@
     "cat": "static-e",
     "title": "泊松方程",
     "latex": "\\nabla^2\\varphi=-\\frac{\\rho}{\\varepsilon}",
-    "symbols": [
-      "\\nabla^2",
-      "\\varphi",
-      "\\rho",
-      "\\varepsilon"
-    ],
+    "symbols": ["\\nabla^2", "\\varphi", "\\rho", "\\varepsilon"],
     "note": "泊松方程描述存在自由电荷区域内电位满足的偏微分方程。电位拉普拉斯等于负的自由电荷体密度除以介电常数。该方程是静电场边值问题的核心，给定电荷分布与边界条件即可求解电位，进而得到电场。",
     "derivation": [
       {
@@ -170,10 +124,7 @@
     "cat": "static-e",
     "title": "拉普拉斯方程",
     "latex": "\\nabla^2\\varphi=0",
-    "symbols": [
-      "\\nabla^2",
-      "\\varphi"
-    ],
+    "symbols": ["\\nabla^2", "\\varphi"],
     "note": "拉普拉斯方程是泊松方程在无自由电荷区域（ρ=0）的特例。在导体内部、电介质内无电荷区域等场合，电位均满足此方程。它是静电场边值问题的核心方程，结合边界条件可唯一确定无源区电位分布（唯一性定理）。",
     "derivation": [
       {
@@ -191,11 +142,7 @@
     "cat": "static-e",
     "title": "电偶极矩",
     "latex": "\\mathbf{p}=q\\mathbf{l}",
-    "symbols": [
-      "p",
-      "q",
-      "l"
-    ],
+    "symbols": ["p", "q", "l"],
     "note": "电偶极矩描述一对等量异号电荷系统的电性质。p = ql，其中 q 为电荷量，l 为从负电荷指向正电荷的矢量。电偶极子是中性分子极化模型的基础，介质极化强度 P 即为单位体积内电偶极矩之和。"
   },
   {
@@ -203,13 +150,7 @@
     "cat": "static-e",
     "title": "电偶极子电位",
     "latex": "\\varphi=\\frac{p\\cos\\theta}{4\\pi\\varepsilon r^2}",
-    "symbols": [
-      "\\varphi",
-      "p",
-      "\\theta",
-      "\\varepsilon",
-      "r"
-    ],
+    "symbols": ["\\varphi", "p", "\\theta", "\\varepsilon", "r"],
     "note": "电偶极子在远区（r ≫ l）产生的电位。由于正负电荷电位部分相消，远区电位按 1/r² 衰减，比点电荷的 1/r 更快。式中 θ 为观测点相对于偶极矩方向（p 方向）的极角，电位的角向分布呈 cosθ 形式。",
     "derivation": [
       {
@@ -232,14 +173,7 @@
     "cat": "static-e",
     "title": "电场能量",
     "latex": "W_e=\\frac{1}{2}\\int_{V}\\mathbf{D}\\cdot\\mathbf{E}\\,dV",
-    "symbols": [
-      "W_e",
-      "\\int",
-      "V",
-      "D",
-      "E",
-      "dV"
-    ],
+    "symbols": ["W_e", "\\int", "V", "D", "E", "dV"],
     "note": "静电场总储能的表达式，积分遍及电场存在的全部区域（不仅限于电荷分布区域）。能量储存于电场之中，是场的固有属性。在线性介质中，能量正比于电场强度的平方。"
   },
   {
@@ -247,12 +181,7 @@
     "cat": "static-e",
     "title": "电场能量密度",
     "latex": "w_e=\\frac{1}{2}\\mathbf{D}\\cdot\\mathbf{E}=\\frac{1}{2}\\varepsilon E^2",
-    "symbols": [
-      "w_e",
-      "D",
-      "E",
-      "\\varepsilon"
-    ],
+    "symbols": ["w_e", "D", "E", "\\varepsilon"],
     "note": "单位体积内的电场能量称为电场能量密度。其值正比于电场强度的平方，总能量为能量密度的体积分。该式表明能量定域于电场存在的空间，是场的能量观的核心。",
     "derivation": [
       {
@@ -274,11 +203,7 @@
     "cat": "static-e",
     "title": "电容",
     "latex": "C=\\frac{Q}{U}",
-    "symbols": [
-      "C",
-      "Q",
-      "U"
-    ],
+    "symbols": ["C", "Q", "U"],
     "note": "电容定义为导体所带电荷与导体间电压之比。其值仅由导体的几何形状、相对位置及所充介质决定，与电荷量、电压无关。常见结构如平行板电容 C = εS/d、同轴电缆、孤立导体球等。"
   },
   {
@@ -286,11 +211,7 @@
     "cat": "static-e",
     "title": "边界条件：法向 D",
     "latex": "D_{1n}-D_{2n}=\\rho_s\\quad(\\text{无面电荷则 }D_{1n}=D_{2n})",
-    "symbols": [
-      "D",
-      "\\rho_s",
-      "\\hat{n}"
-    ],
+    "symbols": ["D", "\\rho_s", "\\hat{n}"],
     "note": "两种介质分界面上的边界条件之一。当界面上存在自由面电荷时，两侧电位移的法向分量之差等于面电荷密度；无面电荷时法向分量连续。该条件由高斯定理应用于界面处的扁平柱形高斯面得到。",
     "derivation": [
       {
@@ -311,9 +232,7 @@
     "cat": "static-e",
     "title": "边界条件：切向 E",
     "latex": "E_{1t}=E_{2t}",
-    "symbols": [
-      "E"
-    ],
+    "symbols": ["E"],
     "note": "两种介质分界面上的边界条件之一。两侧电场强度的切向分量始终连续，这是静电场无旋（保守性）的直接结果。该条件由静电场环路定理应用于界面处的窄矩形回路得到。",
     "derivation": [
       {

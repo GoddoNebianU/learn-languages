@@ -32,11 +32,7 @@
       }
     ],
     "answer": "\\boxed{f_c\\approx 6.56\\ \\mathrm{GHz},\\quad \\lambda_c=45.72\\ \\mathrm{mm},\\quad \\lambda_g\\approx 39.8\\ \\mathrm{mm},\\quad \\text{TE}_{10}\\text{ 单模可传播}}",
-    "related": [
-      "wg-cutoff-f",
-      "wg-cutoff-lambda",
-      "wg-guide-lambda"
-    ]
+    "related": ["wg-cutoff-f", "wg-cutoff-lambda", "wg-guide-lambda"]
   },
   {
     "id": "ex-wg-2",
@@ -67,9 +63,7 @@
       }
     ],
     "answer": "\\boxed{Z_{\\text{in}}=(50-j100)\\ \\Omega}",
-    "related": [
-      "wg-z0-lossless"
-    ]
+    "related": ["wg-z0-lossless"]
   },
   {
     "id": "ex-wg-3",
@@ -100,10 +94,7 @@
       }
     ],
     "answer": "\\boxed{f_{101}\\approx 9.01\\ \\mathrm{GHz}}",
-    "related": [
-      "wg-resonator",
-      "wg-cutoff-f"
-    ]
+    "related": ["wg-resonator", "wg-cutoff-f"]
   },
   {
     "id": "ex-wg-4",
@@ -134,10 +125,7 @@
       }
     ],
     "answer": "\\boxed{\\Gamma_L=\\tfrac{1}{3},\\ \\mathrm{VSWR}=2,\\ Z_{\\text{in}}(\\lambda/4)=25\\ \\Omega;\\ \\text{匹配段}\\ Z_m\\approx 70.7\\ \\Omega}",
-    "related": [
-      "wg-z0-lossless",
-      "wg-gamma"
-    ]
+    "related": ["wg-z0-lossless", "wg-gamma"]
   },
   {
     "id": "ex-wg-5",
@@ -168,10 +156,6 @@
       }
     ],
     "answer": "\\boxed{v_p\\approx 3.97\\times10^{8}\\ \\mathrm{m/s},\\ v_g\\approx 2.27\\times10^{8}\\ \\mathrm{m/s},\\ v_pv_g=c^{2};\\ v_E=v_g<c}",
-    "related": [
-      "wg-phase-vel",
-      "wg-guide-lambda",
-      "wg-cutoff-f"
-    ]
+    "related": ["wg-phase-vel", "wg-guide-lambda", "wg-cutoff-f"]
   }
 ]

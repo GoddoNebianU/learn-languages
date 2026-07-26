@@ -5,21 +5,21 @@
  * - 无记忆时监听系统偏好变化。
  * 迁移自 legacy/js/theme.js。
  * ========================================================================== */
-import { create } from 'zustand';
+import { create } from "zustand";
 
-export type Theme = 'light' | 'dark';
+export type Theme = "light" | "dark";
 
-const STORAGE_KEY = 'ezt-theme';
-const MQ = '(prefers-color-scheme: dark)';
+const STORAGE_KEY = "ezt-theme";
+const MQ = "(prefers-color-scheme: dark)";
 
 function systemPref(): Theme {
-  return window.matchMedia(MQ).matches ? 'dark' : 'light';
+  return window.matchMedia(MQ).matches ? "dark" : "light";
 }
 
 function storedTheme(): Theme | null {
   try {
     const v = localStorage.getItem(STORAGE_KEY);
-    return v === 'light' || v === 'dark' ? v : null;
+    return v === "light" || v === "dark" ? v : null;
   } catch {
     return null;
   }
@@ -27,8 +27,8 @@ function storedTheme(): Theme | null {
 
 function applyToDom(theme: Theme): void {
   const root = document.documentElement;
-  root.setAttribute('data-theme', theme);
-  root.style.setProperty('color-scheme', theme);
+  root.setAttribute("data-theme", theme);
+  root.style.setProperty("color-scheme", theme);
 }
 
 interface ThemeState {
@@ -44,7 +44,7 @@ interface ThemeState {
 }
 
 export const useThemeStore = create<ThemeState>()((set, get) => ({
-  theme: 'light',
+  theme: "light",
   remembered: false,
 
   init: () => {
@@ -54,9 +54,9 @@ export const useThemeStore = create<ThemeState>()((set, get) => ({
     set({ theme: initial, remembered: stored !== null });
 
     // 监听系统偏好变化：仅当用户未记忆时跟随
-    window.matchMedia(MQ).addEventListener('change', (e) => {
+    window.matchMedia(MQ).addEventListener("change", (e) => {
       if (storedTheme() === null) {
-        const next = e.matches ? 'dark' : 'light';
+        const next = e.matches ? "dark" : "light";
         applyToDom(next);
         set({ theme: next, remembered: false });
       }
@@ -64,7 +64,7 @@ export const useThemeStore = create<ThemeState>()((set, get) => ({
   },
 
   toggle: () => {
-    const next: Theme = get().theme === 'dark' ? 'light' : 'dark';
+    const next: Theme = get().theme === "dark" ? "light" : "dark";
     applyToDom(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);

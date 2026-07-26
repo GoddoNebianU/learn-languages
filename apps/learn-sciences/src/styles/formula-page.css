@@ -9,10 +9,15 @@
   display: flex;
   flex-direction: column;
 }
-.fields-search { position: relative; width: 260px; max-width: 42vw; }
+.fields-search {
+  position: relative;
+  width: 260px;
+  max-width: 42vw;
+}
 .fields-search__icon {
   position: absolute;
-  left: var(--space-3); top: 50%;
+  left: var(--space-3);
+  top: 50%;
   transform: translateY(-50%);
   color: var(--text-faint);
   pointer-events: none;
@@ -29,7 +34,9 @@
   font-size: var(--fs-sm);
   transition: all var(--transition-fast);
 }
-.fields-search__input::placeholder { color: var(--text-faint); }
+.fields-search__input::placeholder {
+  color: var(--text-faint);
+}
 .fields-search__input:focus {
   outline: none;
   background: var(--surface);
@@ -65,7 +72,7 @@
 .fields-nav__item {
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: 'name count' 'brief count';
+  grid-template-areas: "name count" "brief count";
   align-items: center;
   column-gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
@@ -76,7 +83,9 @@
   transition: all var(--transition-fast);
   text-decoration: none;
 }
-.fields-nav__item:hover { background: var(--surface-hover); }
+.fields-nav__item:hover {
+  background: var(--surface-hover);
+}
 .fields-nav__item.is-active {
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
@@ -88,7 +97,9 @@
   color: var(--text);
   line-height: 1.25;
 }
-.fields-nav__item.is-active .fields-nav__name { color: var(--accent-strong); }
+.fields-nav__item.is-active .fields-nav__name {
+  color: var(--accent-strong);
+}
 .fields-nav__brief {
   grid-area: brief;
   font-size: var(--fs-xs);

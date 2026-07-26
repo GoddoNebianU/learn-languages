@@ -3,8 +3,15 @@
  * 迁移自 legacy/js/formula-views.js 的注册思想。
  * 新增一个公式科目只需在 FORMULA_VIEWS 里加一项。
  * ========================================================================== */
-import { FIELDS_CATEGORIES, FIELDS_FORMULAS, FIELDS_SYMBOLS, MODIAN_CATEGORIES, MODIAN_FORMULAS, MODIAN_SYMBOLS } from './content';
-import type { FormulaCategory, Formula as FormulaT, SymbolDict } from './types';
+import {
+  FIELDS_CATEGORIES,
+  FIELDS_FORMULAS,
+  FIELDS_SYMBOLS,
+  MODIAN_CATEGORIES,
+  MODIAN_FORMULAS,
+  MODIAN_SYMBOLS,
+} from "./content";
+import type { FormulaCategory, Formula as FormulaT, SymbolDict } from "./types";
 
 /** 公式视图配置 */
 export interface FormulaView {
@@ -13,7 +20,7 @@ export interface FormulaView {
   /** hash 路由前缀（不含 #），如 'fields' → '#/fields' */
   routeName: string;
   /** 科目主题（data-subject 值） */
-  subject: 'fields' | 'modian';
+  subject: "fields" | "modian";
   /** 工具栏主标题 */
   title: string;
   /** 工具栏副标题 */
@@ -33,14 +40,14 @@ export interface FormulaView {
 
 export const FORMULA_VIEWS: FormulaView[] = [
   {
-    id: 'fields',
-    routeName: 'fields',
-    subject: 'fields',
-    title: '电磁场与电磁波',
+    id: "fields",
+    routeName: "fields",
+    subject: "fields",
+    title: "电磁场与电磁波",
     subtitle: `公式手册 · ${FIELDS_FORMULAS.length} 式 · ${Object.keys(FIELDS_SYMBOLS).length} 符号`,
-    backHref: '#/shudian/01',
-    entryLabel: '电磁场公式',
-    entryTitle: '电磁场与电磁波 · 公式手册',
+    backHref: "#/shudian/01",
+    entryLabel: "电磁场公式",
+    entryTitle: "电磁场与电磁波 · 公式手册",
     data: {
       categories: FIELDS_CATEGORIES,
       formulas: FIELDS_FORMULAS,
@@ -48,14 +55,14 @@ export const FORMULA_VIEWS: FormulaView[] = [
     },
   },
   {
-    id: 'modian-formula',
-    routeName: 'modian-formulas',
-    subject: 'modian',
-    title: '模拟电子技术',
+    id: "modian-formula",
+    routeName: "modian-formulas",
+    subject: "modian",
+    title: "模拟电子技术",
     subtitle: `公式手册 · ${MODIAN_FORMULAS.length} 式 · ${Object.keys(MODIAN_SYMBOLS).length} 符号`,
-    backHref: '#/shudian/01',
-    entryLabel: '模电公式',
-    entryTitle: '模拟电子技术 · 公式手册',
+    backHref: "#/shudian/01",
+    entryLabel: "模电公式",
+    entryTitle: "模拟电子技术 · 公式手册",
     data: {
       categories: MODIAN_CATEGORIES,
       formulas: MODIAN_FORMULAS,

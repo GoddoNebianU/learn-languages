@@ -8,10 +8,10 @@
  * getChapterMarkdown(chapter.file)，但 chapters.ts 现为 server-only（fs 读取），
  * client 不能直接 import。改为：父级（OutlineClient）通过 prop md 传入正文。
  * ========================================================================== */
-import { useEffect, useRef, useState } from 'react';
-import { marked } from 'marked';
-import type { Chapter, Subject } from '../data/types';
-import { protectMath, restoreAndRenderMath } from '../lib/katex';
+import { useEffect, useRef, useState } from "react";
+import { marked } from "marked";
+import type { Chapter, Subject } from "../data/types";
+import { protectMath, restoreAndRenderMath } from "../lib/katex";
 
 interface MarkdownViewProps {
   subject: Subject;
@@ -21,7 +21,7 @@ interface MarkdownViewProps {
 }
 
 interface ViewState {
-  status: 'loading' | 'ready' | 'error';
+  status: "loading" | "ready" | "error";
   html: string;
   /** protectMath 返回的原文仓库，用于还原 */
   store: string[];
@@ -32,18 +32,18 @@ marked.setOptions({ gfm: true, breaks: false });
 
 export function MarkdownView({ chapter, md }: MarkdownViewProps) {
   const [state, setState] = useState<ViewState>({
-    status: 'loading',
-    html: '',
+    status: "loading",
+    html: "",
     store: [],
-    error: '',
+    error: "",
   });
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!md) {
       setState({
-        status: 'error',
-        html: '',
+        status: "error",
+        html: "",
         store: [],
         error: `章节正文未找到：${chapter.file}`,
       });
@@ -51,17 +51,17 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
     }
     const { text: protectedMd, store } = protectMath(md);
     const html = marked.parse(protectedMd, { async: false }) as string;
-    setState({ status: 'ready', html, store, error: '' });
+    setState({ status: "ready", html, store, error: "" });
   }, [chapter.file, md]);
 
   // DOM 插入后还原公式 + KaTeX 渲染 + 表格包裹 + 外链处理
   useEffect(() => {
-    if (state.status !== 'ready' || !bodyRef.current) return;
+    if (state.status !== "ready" || !bodyRef.current) return;
     restoreAndRenderMath(bodyRef.current, state.store);
     postProcess(bodyRef.current);
   }, [state]);
 
-  if (state.status === 'loading') {
+  if (state.status === "loading") {
     return (
       <div className="state state--loading">
         <span className="state__icon">◉</span>
@@ -71,7 +71,7 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
     );
   }
 
-  if (state.status === 'error') {
+  if (state.status === "error") {
     const name = `第${Number(chapter.id)}章 ${chapter.title}`;
     return (
       <div className="state state--error">
@@ -89,35 +89,29 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
     );
   }
 
-  return (
-    <div
-      ref={bodyRef}
-      className="md-body"
-      dangerouslySetInnerHTML={{ __html: state.html }}
-    />
-  );
+  return <div ref={bodyRef} className="md-body" dangerouslySetInnerHTML={{ __html: state.html }} />;
 }
 
 /** marked 后处理：表格包一层 .table-wrap 以便横向滚动；外链新窗口打开 */
 function postProcess(root: HTMLElement): void {
   // ContentBar 已统一显示章节标题/章号/题型徽标/重要度星标，
   // md 正文开头的 h1（章名）和 blockquote（题型分布/重要度）与之重复且可能数据不一致，此处移除。
-  const firstH1 = root.querySelector('h1');
+  const firstH1 = root.querySelector("h1");
   if (firstH1) firstH1.remove();
-  root.querySelectorAll('blockquote').forEach((bq) => {
-    if (/题型分布|重要度/.test(bq.textContent || '')) bq.remove();
+  root.querySelectorAll("blockquote").forEach((bq) => {
+    if (/题型分布|重要度/.test(bq.textContent || "")) bq.remove();
   });
-  root.querySelectorAll('table').forEach((t) => {
+  root.querySelectorAll("table").forEach((t) => {
     const parent = t.parentElement;
-    if (parent && parent.classList.contains('table-wrap')) return;
-    const wrap = document.createElement('div');
-    wrap.className = 'table-wrap';
+    if (parent && parent.classList.contains("table-wrap")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
     parent?.insertBefore(wrap, t);
     wrap.appendChild(t);
   });
   root.querySelectorAll('a[href^="http"]').forEach((a) => {
     const anchor = a as HTMLAnchorElement;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
   });
 }

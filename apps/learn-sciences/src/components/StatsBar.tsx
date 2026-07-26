@@ -2,7 +2,7 @@
  * StatsBar.tsx — 统计面板：单科目横向条形（SVG/CSS）
  * 从 StatsPanel 抽出。
  * ========================================================================== */
-import type { SubjectStat } from '../store/useProgressStore';
+import type { SubjectStat } from "../store/useProgressStore";
 
 /** 单科目横向条形 */
 export function StatsBar({ stat }: { stat: SubjectStat }) {
@@ -21,7 +21,7 @@ export function StatsBar({ stat }: { stat: SubjectStat }) {
           data-subject={stat.subjectId}
           style={{
             width: `${pct}%`,
-            transition: 'width 500ms cubic-bezier(0.4,0,0.2,1)',
+            transition: "width 500ms cubic-bezier(0.4,0,0.2,1)",
           }}
         />
       </div>

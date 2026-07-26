@@ -6,10 +6,10 @@
  * 对外导出保持不变（renderDisplay / renderInline / protectMath /
  * restoreAndRenderMath / renderMathInElement / renderMarkdown）。
  * ========================================================================== */
-export { renderDisplay, renderInline, KATEX_OPTS } from './render';
+export { renderDisplay, renderInline, KATEX_OPTS } from "./render";
 export {
   protectMath,
   renderMarkdown,
   restoreAndRenderMath,
   renderMathInElement,
-} from './protect-math';
+} from "./protect-math";

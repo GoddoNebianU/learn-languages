@@ -5,7 +5,7 @@
  * 把 latex 里属于 symbols 列表的 token 包裹成 \htmlClass{sym sym-KID}{TOKEN}，
  * 渲染后可点击触发符号定义弹窗。
  * ========================================================================== */
-import type { SymbolDict } from '../data/types';
+import type { SymbolDict } from "../data/types";
 
 /** 把 LaTeX token 转成 CSS class 安全 id（KID）。
  *  反斜杠→连字符；{} ^ 等结构字符丢弃；其余非 [A-Za-z0-9_-]→连字符；
@@ -15,11 +15,11 @@ import type { SymbolDict } from '../data/types';
  */
 export function toKid(token: string): string {
   return token
-    .replace(/\\/g, '-')
-    .replace(/[{}\^]/g, '')
-    .replace(/[^A-Za-z0-9_-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/\\/g, "-")
+    .replace(/[{}\^]/g, "")
+    .replace(/[^A-Za-z0-9_-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 /** 注册表：kid → token（点击反查）。按 symbolsDict 缓存，保证每数据集独立。 */
@@ -61,7 +61,7 @@ export function getRegistry(symbolsDict: SymbolDict): Registry {
 
 function isLetter(ch: string | undefined): boolean {
   if (!ch) return false;
-  return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z');
+  return (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z");
 }
 
 interface Interval {
@@ -88,12 +88,10 @@ interface Interval {
 export function markupSymbols(
   latex: string,
   symbols: string[] | undefined,
-  symbolsDict: SymbolDict,
+  symbolsDict: SymbolDict
 ): string {
   if (!latex) return latex;
-  const toks = (symbols ?? []).filter((t) =>
-    Object.prototype.hasOwnProperty.call(symbolsDict, t),
-  );
+  const toks = (symbols ?? []).filter((t) => Object.prototype.hasOwnProperty.call(symbolsDict, t));
   if (!toks.length) return latex;
 
   const { kidOf } = getRegistry(symbolsDict);
@@ -106,8 +104,8 @@ export function markupSymbols(
     while (from <= latex.length) {
       const idx = latex.indexOf(tok, from);
       if (idx === -1) break;
-      const before = idx > 0 ? latex[idx - 1] : '';
-      const after = idx + tok.length < latex.length ? latex[idx + tok.length] : '';
+      const before = idx > 0 ? latex[idx - 1] : "";
+      const after = idx + tok.length < latex.length ? latex[idx + tok.length] : "";
       let ok = true;
       if (isCmd) {
         // 命令型 token：仅查后界，避免匹配成更长命令名（如 \int 撞 \intop）的前缀；
@@ -150,9 +148,9 @@ export function markupSymbols(
     const k = kidOf(iv.token);
     // 若 token 紧跟在 _ 或 ^ 之后（裸下标/上标，如 F_x），KaTeX 不接受函数型命令作脚
     // 本，需额外套一层花括号：_{\htmlClass{...}{x}} 才合法。
-    const prev = iv.start > 0 ? out[iv.start - 1] : '';
+    const prev = iv.start > 0 ? out[iv.start - 1] : "";
     const body = `\\htmlClass{sym sym-${k}}{${mid}}`;
-    const wrapped = prev === '_' || prev === '^' ? `{${body}}` : body;
+    const wrapped = prev === "_" || prev === "^" ? `{${body}}` : body;
     out = out.slice(0, iv.start) + wrapped + out.slice(iv.end);
   }
   return out;

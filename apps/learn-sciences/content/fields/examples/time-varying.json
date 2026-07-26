@@ -24,9 +24,7 @@
       }
     ],
     "answer": "\\boxed{\\mathcal{E}(t)\\approx 1.23\\sin(100\\pi t)\\ \\mathrm{V},\\quad \\mathcal{E}_{\\max}\\approx 1.23\\ \\mathrm{V}}",
-    "related": [
-      "tv-faraday-int"
-    ]
+    "related": ["tv-faraday-int"]
   },
   {
     "id": "ex-tv-2",
@@ -57,10 +55,7 @@
       }
     ],
     "answer": "\\boxed{J_d\\approx 2.55\\times10^{2}\\ \\mathrm{A/m^2},\\quad I_d=2\\ \\mathrm{A},\\quad B(r=3\\,\\mathrm{cm})\\approx 4.80\\ \\mu\\mathrm{T}}",
-    "related": [
-      "tv-displacement",
-      "tv-ampere-int"
-    ]
+    "related": ["tv-displacement", "tv-ampere-int"]
   },
   {
     "id": "ex-tv-3",
@@ -87,12 +82,7 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{H}\\approx 0.265\\cos(\\omega t-\\beta z)\\,\\hat{y}\\ \\mathrm{A/m},\\ \\langle\\mathbf{S}\\rangle\\approx 13.3\\,\\hat{z}\\ \\mathrm{W/m^2},\\ \\langle P\\rangle\\approx 13.3\\ \\mathrm{W}}",
-    "related": [
-      "tv-poynting",
-      "tv-poynting-avg",
-      "pw-eh-rel",
-      "pw-impedance-vac"
-    ]
+    "related": ["tv-poynting", "tv-poynting-avg", "pw-eh-rel", "pw-impedance-vac"]
   },
   {
     "id": "ex-tv-4",
@@ -127,12 +117,7 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{E}=\\dfrac{\\beta H_0}{\\omega\\varepsilon}\\cos(\\omega t-\\beta z)\\,\\hat{x},\\quad \\beta^{2}=\\omega^{2}\\mu\\varepsilon,\\quad v_p=1/\\sqrt{\\mu\\varepsilon}}",
-    "related": [
-      "tv-mx-d1",
-      "tv-mx-d2",
-      "tv-wave-eq",
-      "tv-ampere-int"
-    ]
+    "related": ["tv-mx-d1", "tv-mx-d2", "tv-wave-eq", "tv-ampere-int"]
   },
   {
     "id": "ex-tv-5",
@@ -158,10 +143,6 @@
       }
     ],
     "answer": "\\boxed{\\langle p_d\\rangle=\\tfrac{1}{2}\\sigma|E_0|^{2}e^{-2\\alpha z};\\ \\text{左端}=\\text{净流入功率，右端}=\\text{焦耳热}+\\text{电/磁储能率}}",
-    "related": [
-      "tv-poynting-thm",
-      "tv-poynting",
-      "tv-poynting-avg"
-    ]
+    "related": ["tv-poynting-thm", "tv-poynting", "tv-poynting-avg"]
   }
 ]

@@ -48,21 +48,24 @@
   border-radius: var(--radius-sm);
   padding: 4px var(--space-2);
   cursor: pointer;
-  transition: color var(--transition-fast),
-              background var(--transition-fast),
-              border-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
   user-select: none;
 }
 .memorize-chip:hover {
   border-color: var(--border-strong);
   color: var(--text);
 }
-.memorize-chip[data-active='true'] {
+.memorize-chip[data-active="true"] {
   color: var(--accent-contrast);
   background: var(--accent);
   border-color: var(--accent);
 }
-.memorize-controls__spacer { flex: 1 1 auto; }
+.memorize-controls__spacer {
+  flex: 1 1 auto;
+}
 .memorize-stat {
   font-size: var(--fs-xs);
   color: var(--text-muted);
@@ -73,7 +76,9 @@
   font-weight: 700;
   color: var(--accent-strong);
 }
-.memorize-stat--muted em { color: var(--text); }
+.memorize-stat--muted em {
+  color: var(--text);
+}
 
 /* ---------- 进度条 ---------- */
 .memorize-progress {
@@ -100,13 +105,15 @@
   padding: var(--space-6) var(--space-7) var(--space-5);
   text-align: center;
   cursor: pointer;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 .memorize-card:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-lg);
 }
-.memorize-card[data-revealed='true'] {
+.memorize-card[data-revealed="true"] {
   cursor: default;
 }
 
@@ -120,7 +127,10 @@
   margin-bottom: var(--space-5);
   flex-wrap: wrap;
 }
-.memorize-card__index { font-weight: 700; color: var(--text); }
+.memorize-card__index {
+  font-weight: 700;
+  color: var(--text);
+}
 .memorize-card__cat {
   padding: 2px var(--space-2);
   border: 1px solid var(--border-strong);
@@ -137,14 +147,16 @@
   padding: 2px var(--space-2);
   cursor: pointer;
   user-select: none;
-  transition: color var(--transition-fast), background var(--transition-fast),
-              border-color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .memorize-card__known-toggle:hover {
   color: var(--accent-strong);
   border-color: var(--accent);
 }
-.memorize-card__known-toggle[data-known='true'] {
+.memorize-card__known-toggle[data-known="true"] {
   color: var(--accent-contrast);
   background: var(--accent);
   border-color: var(--accent);
@@ -162,7 +174,7 @@
 .memorize-card__body {
   height: 300px;
   overflow-y: auto;
-  margin: 0 calc(var(--space-7) * -1);   /* 让滚动区横向贴到卡片内边距外缘 */
+  margin: 0 calc(var(--space-7) * -1); /* 让滚动区横向贴到卡片内边距外缘 */
   padding: 0 var(--space-7);
 }
 .memorize-card__body-inner {
@@ -180,8 +192,12 @@
   gap: var(--space-2);
   color: var(--text-faint);
 }
-.memorize-card__hint-line { font-size: var(--fs-sm); }
-.memorize-card__hint-key { font-size: var(--fs-xs); }
+.memorize-card__hint-line {
+  font-size: var(--fs-sm);
+}
+.memorize-card__hint-key {
+  font-size: var(--fs-xs);
+}
 
 .memorize-card__answer {
   display: flex;
@@ -189,8 +205,12 @@
   align-items: center;
   overflow-x: auto;
 }
-.memorize-card__answer .katex-display { margin: 0; }
-.memorize-card__answer::-webkit-scrollbar { height: 6px; }
+.memorize-card__answer .katex-display {
+  margin: 0;
+}
+.memorize-card__answer::-webkit-scrollbar {
+  height: 6px;
+}
 
 /* 答案中可点击符号（与公式手册 .formula-math .sym 一致） */
 .memorize-card__answer .sym {
@@ -199,7 +219,9 @@
   padding: 0 2px;
   margin: 0 -2px;
   border-bottom: 1px dotted color-mix(in srgb, var(--accent) 55%, transparent);
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
 }
 .memorize-card__answer .sym:hover {
   background: var(--accent-soft);
@@ -235,9 +257,10 @@
   border-radius: var(--radius-sm);
   padding: 7px var(--space-3);
   cursor: pointer;
-  transition: background var(--transition-fast),
-              border-color var(--transition-fast),
-              color var(--transition-fast);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
   white-space: nowrap;
 }
 .memorize-btn--ghost {
@@ -255,7 +278,10 @@
   background: var(--accent);
   border: 1px solid var(--accent);
 }
-.memorize-btn--primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.memorize-btn--primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
 
 .memorize-kbd,
 kbd.memorize-kbd {
@@ -303,10 +329,24 @@ kbd.memorize-kbd {
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 600px) {
-  .memorize-root { padding: var(--space-3) var(--space-3) var(--space-7); }
-  .memorize-card { padding: var(--space-5) var(--space-4) var(--space-4); }
-  .memorize-card__title { font-size: var(--fs-lg); margin-bottom: var(--space-4); }
-  .memorize-card__body { height: 220px; }
-  .memorize-card__foot { gap: var(--space-1); }
-  .memorize-btn { padding: 6px var(--space-2); font-size: var(--fs-xs); }
+  .memorize-root {
+    padding: var(--space-3) var(--space-3) var(--space-7);
+  }
+  .memorize-card {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+  .memorize-card__title {
+    font-size: var(--fs-lg);
+    margin-bottom: var(--space-4);
+  }
+  .memorize-card__body {
+    height: 220px;
+  }
+  .memorize-card__foot {
+    gap: var(--space-1);
+  }
+  .memorize-btn {
+    padding: 6px var(--space-2);
+    font-size: var(--fs-xs);
+  }
 }

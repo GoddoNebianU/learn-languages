@@ -5,14 +5,14 @@
  * 数据（SYLLABUS/FORMULA_VIEWS/FIELDS_EXAMPLES）由 server 端 page.tsx 通过
  * props 传入（content.ts / formula-registry.ts 现为 server-only）。
  * ========================================================================== */
-import { useEffect } from 'react';
-import type { Chapter, Example, Subject } from '../data/types';
-import type { FormulaView } from '../data/formula-registry';
-import { PageHeader } from '../components/PageHeader';
-import { StatsDonut } from '../components/StatsDonut';
-import { StatsBar } from '../components/StatsBar';
-import { useProgressStore, type SubjectStat, type RecentReview } from '../store/useProgressStore';
-import { useFavoriteStore } from '../store/useFavoriteStore';
+import { useEffect } from "react";
+import type { Chapter, Example, Subject } from "../data/types";
+import type { FormulaView } from "../data/formula-registry";
+import { PageHeader } from "../components/PageHeader";
+import { StatsDonut } from "../components/StatsDonut";
+import { StatsBar } from "../components/StatsBar";
+import { useProgressStore, type SubjectStat, type RecentReview } from "../store/useProgressStore";
+import { useFavoriteStore } from "../store/useFavoriteStore";
 
 interface StatsClientProps {
   syllabus: Subject[];
@@ -22,7 +22,7 @@ interface StatsClientProps {
 
 function formatTime(ts: number): string {
   const diff = Date.now() - ts;
-  if (diff < 60000) return '刚刚';
+  if (diff < 60000) return "刚刚";
   if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`;
   if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小时前`;
   return `${Math.floor(diff / 86400000)} 天前`;
@@ -32,7 +32,7 @@ function formatTime(ts: number): string {
 function findChapter(
   syllabus: Subject[],
   subjectId: string,
-  chapterId: string,
+  chapterId: string
 ): { subject: Subject; chapter: Chapter } | null {
   const subject = syllabus.find((s) => s.id === subjectId);
   if (!subject) return null;
@@ -53,7 +53,7 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
   const totalExamples = examples.length;
 
   useEffect(() => {
-    document.title = '复习统计 · 电子技术基础考纲';
+    document.title = "复习统计 · 电子技术基础考纲";
   }, []);
 
   return (
@@ -98,16 +98,13 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
         <section className="stats__section">
           <h3 className="stats__section-title">最近复习</h3>
           {recent.length === 0 ? (
-            <div className="stats__empty">
-              还没有复习记录。标记章节为「已复习」后这里会显示。
-            </div>
+            <div className="stats__empty">还没有复习记录。标记章节为「已复习」后这里会显示。</div>
           ) : (
             <ul className="stats__recent">
               {recent.map((r: RecentReview, i) => {
                 const pair = findChapter(syllabus, r.subjectId, r.chapterId);
                 if (!pair) return null;
-                const subjShort =
-                  syllabus.find((s) => s.id === r.subjectId)?.short ?? r.subjectId;
+                const subjShort = syllabus.find((s) => s.id === r.subjectId)?.short ?? r.subjectId;
                 return (
                   <li
                     key={`${r.subjectId}-${r.chapterId}-${r.at}-${i}`}

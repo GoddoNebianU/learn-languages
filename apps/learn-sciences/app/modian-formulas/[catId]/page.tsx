@@ -12,11 +12,7 @@ export function generateStaticParams() {
   return MODIAN_CATEGORIES.map((c) => ({ catId: c.id }));
 }
 
-export default function ModianFormulasCatPage({
-  params,
-}: {
-  params: Promise<{ catId: string }>;
-}) {
+export default function ModianFormulasCatPage({ params }: { params: Promise<{ catId: string }> }) {
   void params;
   const view = getFormulaView("modian-formulas");
   if (!view) notFound();

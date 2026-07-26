@@ -10,12 +10,12 @@
  * 路由下不再有该注册表——这里改为「只有 /:subjectId/:chapterId 大纲路径才
  * 显示侧栏抽屉触发器」的等价判断（SUBJECT_IDS 来自 syllabus）。
  * ========================================================================== */
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useSyllabusStore } from '../store/useSyllabusStore';
-import { SYLLABUS } from '../data/syllabus';
-import { SearchBox, type ChapterSearchEntry } from './SearchBox';
-import { ThemeToggle } from './ThemeToggle';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSyllabusStore } from "../store/useSyllabusStore";
+import { SYLLABUS } from "../data/syllabus";
+import { SearchBox, type ChapterSearchEntry } from "./SearchBox";
+import { ThemeToggle } from "./ThemeToggle";
 
 const SUBJECT_IDS = new Set(SYLLABUS.map((s) => s.id));
 
@@ -25,9 +25,9 @@ interface HeaderProps {
 }
 
 export function Header({ chaptersIndex }: HeaderProps) {
-  const pathname = usePathname() ?? '/';
+  const pathname = usePathname() ?? "/";
   const openSidebar = useSyllabusStore((s) => s.openSidebar);
-  const seg = pathname.replace(/^\/+/, '').split('/')[0];
+  const seg = pathname.replace(/^\/+/, "").split("/")[0];
   const hideChrome = !SUBJECT_IDS.has(seg);
 
   return (

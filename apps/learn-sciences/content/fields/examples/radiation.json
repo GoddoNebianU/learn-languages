@@ -28,11 +28,7 @@
       }
     ],
     "answer": "\\boxed{R_r\\approx 7.90\\ \\Omega,\\quad P\\approx 3.95\\ \\mathrm{W}}",
-    "related": [
-      "rad-resistance",
-      "rad-power",
-      "rad-dipole-far"
-    ]
+    "related": ["rad-resistance", "rad-power", "rad-dipole-far"]
   },
   {
     "id": "ex-rad-2",
@@ -59,10 +55,7 @@
       }
     ],
     "answer": "\\boxed{A_e\\approx 7.96\\times10^{-3}\\ \\mathrm{m^2}\\approx 79.6\\ \\mathrm{cm^2}}",
-    "related": [
-      "rad-gain",
-      "rad-effective-area"
-    ]
+    "related": ["rad-gain", "rad-effective-area"]
   },
   {
     "id": "ex-rad-3",
@@ -93,11 +86,7 @@
       }
     ],
     "answer": "\\boxed{P=146\\ \\mathrm{W},\\quad S_{\\max}(r=1\\,\\mathrm{km})\\approx 19.1\\ \\mu\\mathrm{W/m^2}}",
-    "related": [
-      "rad-halfwave",
-      "rad-power",
-      "rad-gain"
-    ]
+    "related": ["rad-halfwave", "rad-power", "rad-gain"]
   },
   {
     "id": "ex-rad-4",
@@ -128,11 +117,7 @@
       }
     ],
     "answer": "\\boxed{m_0\\approx 7.85\\times10^{-2}\\ \\mathrm{A\\cdot m^2},\\quad R_r\\approx 9.50\\times10^{-4}\\ \\Omega,\\quad P\\approx 0.119\\ \\mathrm{mW}}",
-    "related": [
-      "rad-resistance",
-      "rad-power",
-      "rad-dipole-far"
-    ]
+    "related": ["rad-resistance", "rad-power", "rad-dipole-far"]
   },
   {
     "id": "ex-rad-5",
@@ -167,9 +152,6 @@
       }
     ],
     "answer": "\\boxed{P_r\\approx 7.81\\ \\mathrm{nW}\\approx -51.1\\ \\mathrm{dBm}>-80\\ \\mathrm{dBm},\\ \\text{链路可用}}",
-    "related": [
-      "rad-gain",
-      "rad-effective-area"
-    ]
+    "related": ["rad-gain", "rad-effective-area"]
   }
 ]

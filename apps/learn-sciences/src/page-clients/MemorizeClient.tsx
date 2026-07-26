@@ -11,24 +11,24 @@
  *
  * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { Formula, SymbolDef, SymbolDict } from '../data/types';
-import type { FormulaView } from '../data/formula-registry';
-import { renderDisplay } from '../lib/katex';
-import { getRegistry, markupSymbols } from '../lib/markupSymbols';
-import { PageHeader } from '../components/PageHeader';
-import { SymbolPopover } from '../components/SymbolPopover';
-import { memorizeKey, useMemorizeStore } from '../store/useMemorizeStore';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Formula, SymbolDef, SymbolDict } from "../data/types";
+import type { FormulaView } from "../data/formula-registry";
+import { renderDisplay } from "../lib/katex";
+import { getRegistry, markupSymbols } from "../lib/markupSymbols";
+import { PageHeader } from "../components/PageHeader";
+import { SymbolPopover } from "../components/SymbolPopover";
+import { memorizeKey, useMemorizeStore } from "../store/useMemorizeStore";
 
-const SPACE = ' ';
-const ENTER = 'Enter';
+const SPACE = " ";
+const ENTER = "Enter";
 
 /** 判断事件目标是否在可编辑控件里（键盘快捷键需放行） */
 function isEditableTarget(t: EventTarget | null): boolean {
   const el = t as HTMLElement | null;
   if (!el) return false;
   const tag = el.tagName;
-  return tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || el.isContentEditable;
+  return tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || el.isContentEditable;
 }
 
 /** 线性同余 seeded 随机（给定 seed 产生稳定打乱） */
@@ -49,8 +49,8 @@ interface MemorizeClientProps {
 
 export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
   // —— 选择器状态 ——
-  const [viewId, setViewId] = useState<string>(formulaViews[0]?.id ?? '');
-  const [catFilter, setCatFilter] = useState<string>(''); // '' = 全部分类
+  const [viewId, setViewId] = useState<string>(formulaViews[0]?.id ?? "");
+  const [catFilter, setCatFilter] = useState<string>(""); // '' = 全部分类
   const [mustMemorizeOnly, setMustMemorizeOnly] = useState(true);
   const [shuffleSeed, setShuffleSeed] = useState(0); // 0 = 顺序；>0 = 打乱
 
@@ -68,15 +68,14 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     () =>
       formulas.filter(
         (f) =>
-          (catFilter === '' || f.cat === catFilter) &&
-          (!mustMemorizeOnly || f.memorize !== false),
+          (catFilter === "" || f.cat === catFilter) && (!mustMemorizeOnly || f.memorize !== false)
       ),
-    [formulas, catFilter, mustMemorizeOnly],
+    [formulas, catFilter, mustMemorizeOnly]
   );
 
   const deck = useMemo<Formula[]>(
     () => (shuffleSeed === 0 ? baseDeck : seededShuffle(baseDeck, shuffleSeed)),
-    [baseDeck, shuffleSeed],
+    [baseDeck, shuffleSeed]
   );
 
   const total = deck.length;
@@ -87,13 +86,13 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
   const toggleKnown = useMemorizeStore((s) => s.toggleKnown);
   const knownInDeck = useMemo(
     () => deck.filter((f) => known[memorizeKey(view.id, f.id)]).length,
-    [deck, known, view.id],
+    [deck, known, view.id]
   );
 
   // 主题色随选中科目
   useEffect(() => {
-    document.documentElement.setAttribute('data-subject', view.subject);
-    document.title = '公式背记 · 电子技术基础考纲';
+    document.documentElement.setAttribute("data-subject", view.subject);
+    document.title = "公式背记 · 电子技术基础考纲";
   }, [view]);
 
   // 切换范围（科目/分类/必背）→ 复位闪卡
@@ -124,7 +123,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
 
   const onSelectView = (id: string) => {
     setViewId(id);
-    setCatFilter('');
+    setCatFilter("");
   };
   const onShuffle = () => setShuffleSeed((s) => (s === 0 ? 1 : s + 1));
   const onUnshuffle = () => setShuffleSeed(0);
@@ -136,24 +135,24 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     const onKey = (e: KeyboardEvent) => {
       if (isEditableTarget(e.target)) return;
       const k = e.key;
-      if (k === 'ArrowRight' || k === 'n') {
+      if (k === "ArrowRight" || k === "n") {
         e.preventDefault();
         go(1);
-      } else if (k === 'ArrowLeft' || k === 'l' || k === 'p') {
+      } else if (k === "ArrowLeft" || k === "l" || k === "p") {
         e.preventDefault();
         go(-1);
       } else if (k === SPACE || k === ENTER) {
         e.preventDefault();
         mainAction();
-      } else if (k === 'm') {
+      } else if (k === "m") {
         if (current) {
           e.preventDefault();
           toggleKnown(memorizeKey(view.id, current.id));
         }
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed, total, current, view.id]);
 
@@ -161,33 +160,37 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     () =>
       current
         ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols as SymbolDict))
-        : '',
-    [current, symbols],
+        : "",
+    [current, symbols]
   );
 
   // 符号点击弹窗（与公式手册一致：点答案里的符号 → 显示定义）
-  const [popover, setPopover] = useState<{ token: string; def: SymbolDef; anchor: HTMLElement } | null>(null);
+  const [popover, setPopover] = useState<{
+    token: string;
+    def: SymbolDef;
+    anchor: HTMLElement;
+  } | null>(null);
   const onAnswerClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!registry) return;
-      const sym = (e.target as HTMLElement).closest('.sym') as HTMLElement | null;
+      const sym = (e.target as HTMLElement).closest(".sym") as HTMLElement | null;
       if (!sym) return;
       e.preventDefault();
       e.stopPropagation();
-      const m = (sym.getAttribute('class') || '').match(/sym-([A-Za-z0-9_-]+)/);
+      const m = (sym.getAttribute("class") || "").match(/sym-([A-Za-z0-9_-]+)/);
       if (!m) return;
       const token = registry.resolve(m[1]);
       if (!token) return;
       const def = (symbols as SymbolDict)[token];
       if (def) setPopover({ token, def, anchor: sym });
     },
-    [registry, symbols],
+    [registry, symbols]
   );
 
   const catName =
-    catFilter === ''
-      ? '全部分类'
-      : categories.find((c) => c.id === catFilter)?.name ?? '全部分类';
+    catFilter === ""
+      ? "全部分类"
+      : (categories.find((c) => c.id === catFilter)?.name ?? "全部分类");
 
   return (
     <div className="memorize-root">
@@ -241,7 +244,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
           onClick={shuffleSeed === 0 ? onShuffle : onUnshuffle}
           title="打乱顺序练习"
         >
-          {shuffleSeed === 0 ? '⇄ 打乱' : '↞ 顺序'}
+          {shuffleSeed === 0 ? "⇄ 打乱" : "↞ 顺序"}
         </button>
         <span className="memorize-controls__spacer" />
         <span className="memorize-stat">
@@ -265,16 +268,14 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
         <div className="memorize-empty">
           <span className="memorize-empty__icon">∅</span>
           <p>当前筛选下没有公式。</p>
-          <p className="memorize-empty__hint">
-            试试关闭「仅必背」或切换分类。
-          </p>
+          <p className="memorize-empty__hint">试试关闭「仅必背」或切换分类。</p>
         </div>
       ) : (
         <article
           className="memorize-card"
           data-revealed={revealed}
           onClick={() => (!revealed ? reveal() : undefined)}
-          title={revealed ? '按 → 看下一张' : '点击或按空格揭晓答案'}
+          title={revealed ? "按 → 看下一张" : "点击或按空格揭晓答案"}
         >
           <header className="memorize-card__head">
             <span className="memorize-card__index">
@@ -293,7 +294,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
               }}
               title="标记此公式为已掌握（m）"
             >
-              {currentKnown ? '✓ 会了' : '○ 会了'}
+              {currentKnown ? "✓ 会了" : "○ 会了"}
             </button>
           </header>
 
@@ -316,9 +317,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
                 />
               )}
 
-              {revealed && current.note && (
-                <p className="memorize-card__note">{current.note}</p>
-              )}
+              {revealed && current.note && <p className="memorize-card__note">{current.note}</p>}
             </div>
           </div>
 
@@ -342,7 +341,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
                 mainAction();
               }}
             >
-              {revealed ? '下一张 →' : '揭晓答案'}
+              {revealed ? "下一张 →" : "揭晓答案"}
               <kbd className="memorize-kbd">Space</kbd>
             </button>
 
@@ -362,9 +361,9 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
 
       {/* 键盘提示 */}
       <p className="memorize-keys">
-        <kbd className="memorize-kbd">←</kbd>/<kbd className="memorize-kbd">→</kbd> 翻张 ·{' '}
-        <kbd className="memorize-kbd">Space</kbd> 揭晓/下一张 ·{' '}
-        <kbd className="memorize-kbd">n</kbd>/<kbd className="memorize-kbd">l</kbd> 下一/上一 ·{' '}
+        <kbd className="memorize-kbd">←</kbd>/<kbd className="memorize-kbd">→</kbd> 翻张 ·{" "}
+        <kbd className="memorize-kbd">Space</kbd> 揭晓/下一张 ·{" "}
+        <kbd className="memorize-kbd">n</kbd>/<kbd className="memorize-kbd">l</kbd> 下一/上一 ·{" "}
         <kbd className="memorize-kbd">m</kbd> 标记会了
       </p>
 

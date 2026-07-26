@@ -28,12 +28,7 @@
       }
     ],
     "answer": "\\boxed{E=0.1\\ \\mathrm{V/m},\\ J=5.8\\times10^{6}\\ \\mathrm{A/m^2},\\ I=5.8\\ \\mathrm{A},\\ R\\approx 1.72\\ \\Omega,\\ P=58\\ \\mathrm{W}}",
-    "related": [
-      "st-ohm",
-      "st-current-density",
-      "st-current",
-      "st-joule-p"
-    ]
+    "related": ["st-ohm", "st-current-density", "st-current", "st-joule-p"]
   },
   {
     "id": "ex-st-2",
@@ -64,11 +59,7 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{E}_2=2\\,\\hat{x}+100\\,\\hat{z}\\ \\mathrm{V/m},\\quad \\rho_s\\approx -8.77\\times10^{-10}\\ \\mathrm{C/m^2}}",
-    "related": [
-      "st-bc-j",
-      "st-bc-e",
-      "st-ohm"
-    ]
+    "related": ["st-bc-j", "st-bc-e", "st-ohm"]
   },
   {
     "id": "ex-st-3",
@@ -99,11 +90,7 @@
       }
     ],
     "answer": "\\boxed{R_g\\approx 31.8\\ \\Omega,\\quad \\varphi(10\\,\\mathrm{m})\\approx 1591\\ \\mathrm{V},\\quad U_{\\text{step}}\\approx 118\\ \\mathrm{V}\\ \\text{（危险）}}",
-    "related": [
-      "st-ohm",
-      "st-current",
-      "st-joule-p"
-    ]
+    "related": ["st-ohm", "st-current", "st-joule-p"]
   },
   {
     "id": "ex-st-4",
@@ -137,10 +124,7 @@
       }
     ],
     "answer": "\\boxed{\\rho(t)=\\rho_0 e^{-t/\\tau},\\ \\tau=\\varepsilon/\\sigma;\\quad \\tau_{\\text{Cu}}\\approx 1.53\\times10^{-19}\\ \\mathrm{s},\\ \\tau_{\\text{水}}\\approx 7.08\\ \\mu\\mathrm{s}}",
-    "related": [
-      "st-continuity",
-      "st-ohm"
-    ]
+    "related": ["st-continuity", "st-ohm"]
   },
   {
     "id": "ex-st-5",
@@ -171,10 +155,6 @@
       }
     ],
     "answer": "\\boxed{G'\\approx 3.91\\times10^{-4}\\ \\mathrm{S/m},\\quad I_l'\\approx 39.1\\ \\mathrm{\\mu A/m}\\ (U=100\\ \\mathrm{V})}",
-    "related": [
-      "st-ohm",
-      "st-current-density",
-      "st-continuity"
-    ]
+    "related": ["st-ohm", "st-current-density", "st-continuity"]
   }
 ]

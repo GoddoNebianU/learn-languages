@@ -21,8 +21,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "电子技术基础考纲",
     short_name: "电子技术考纲",
-    description:
-      "电子技术基础（数字电子技术 + 模拟电子技术）考试大纲 · 离线备考工具",
+    description: "电子技术基础（数字电子技术 + 模拟电子技术）考试大纲 · 离线备考工具",
     start_url: "/electronics-exam-syllabus/",
     scope: "/electronics-exam-syllabus/",
     display: "standalone",

@@ -28,10 +28,7 @@
       }
     ],
     "answer": "\\boxed{\\nabla\\cdot\\mathbf{F}=2z\\ \\text{(有源)},\\quad \\nabla\\times\\mathbf{F}=y\\,\\hat{x}-x\\,\\hat{y}\\ \\text{(有旋)}}",
-    "related": [
-      "v-div-cart",
-      "v-curl-cart"
-    ]
+    "related": ["v-div-cart", "v-curl-cart"]
   },
   {
     "id": "ex-vec-2",
@@ -66,11 +63,7 @@
       }
     ],
     "answer": "\\boxed{\\mathbf{F}=-\\nabla\\varphi,\\quad \\varphi=-x^{2}y-y^{2}z-xz^{2}\\ (\\text{取}\\ C=0)}",
-    "related": [
-      "v-curl-cart",
-      "v-grad-cart",
-      "v-id-curlgrad0"
-    ]
+    "related": ["v-curl-cart", "v-grad-cart", "v-id-curlgrad0"]
   },
   {
     "id": "ex-vec-3",
@@ -101,10 +94,7 @@
       }
     ],
     "answer": "\\boxed{\\oint_l\\mathbf{F}\\cdot\\mathrm{d}\\mathbf{l}=\\int_S(\\nabla\\times\\mathbf{F})\\cdot\\mathrm{d}\\mathbf{S}=8\\pi}",
-    "related": [
-      "v-stokes-thm",
-      "v-curl-cart"
-    ]
+    "related": ["v-stokes-thm", "v-curl-cart"]
   },
   {
     "id": "ex-vec-4",
@@ -131,10 +121,7 @@
       }
     ],
     "answer": "\\boxed{\\int_V(\\nabla\\cdot\\mathbf{F})\\,\\mathrm{d}V=\\oint_S\\mathbf{F}\\cdot\\mathrm{d}\\mathbf{S}=32\\pi}",
-    "related": [
-      "v-gauss-div-thm",
-      "v-div-cart"
-    ]
+    "related": ["v-gauss-div-thm", "v-div-cart"]
   },
   {
     "id": "ex-vec-5",
@@ -165,9 +152,6 @@
       }
     ],
     "answer": "\\boxed{\\nabla\\varphi|_P=10\\,\\hat{r}-5\\sqrt{3}\\,\\hat{\\varphi},\\quad |\\nabla\\varphi|_P\\approx 13.2,\\quad \\dfrac{\\partial\\varphi}{\\partial\\hat{\\varphi}}\\big|_P\\approx -8.66}",
-    "related": [
-      "v-cyl-grad",
-      "v-grad-cart"
-    ]
+    "related": ["v-cyl-grad", "v-grad-cart"]
   }
 ]

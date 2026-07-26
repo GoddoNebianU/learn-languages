@@ -6,9 +6,9 @@
  *
  * 受控组件：父级传入 anchor（被点击的 .sym 元素）+ token + 字典；null 则关闭。
  * ========================================================================== */
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { SymbolDef } from '../data/types';
-import { renderInline } from '../lib/katex';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { SymbolDef } from "../data/types";
+import { renderInline } from "../lib/katex";
 
 interface SymbolPopoverProps {
   def: SymbolDef | null;
@@ -17,12 +17,7 @@ interface SymbolPopoverProps {
   onClose: () => void;
 }
 
-export function SymbolPopover({
-  def,
-  token,
-  anchor,
-  onClose,
-}: SymbolPopoverProps) {
+export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProps) {
   const popoverRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
 
@@ -57,15 +52,15 @@ export function SymbolPopover({
     const onScroll = () => position();
     const onResize = () => position();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    document.addEventListener('keydown', onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    document.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('keydown', onKey);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [def, anchor, onClose]);
@@ -76,29 +71,18 @@ export function SymbolPopover({
 
   return (
     <>
-      <div
-        className={`fields-popover-backdrop ${def ? 'is-open' : ''}`}
-        onClick={onClose}
-      />
+      <div className={`fields-popover-backdrop ${def ? "is-open" : ""}`} onClick={onClose} />
       <div
         ref={popoverRef}
-        className={`fields-popover ${def ? 'is-open' : ''}`}
+        className={`fields-popover ${def ? "is-open" : ""}`}
         role="dialog"
         aria-label="符号定义"
         style={pos ?? { left: -9999, top: -9999 }}
       >
-        <button
-          type="button"
-          className="fields-popover__close"
-          aria-label="关闭"
-          onClick={onClose}
-        >
+        <button type="button" className="fields-popover__close" aria-label="关闭" onClick={onClose}>
           ✕
         </button>
-        <div
-          className="fields-popover__sym"
-          dangerouslySetInnerHTML={{ __html: symHtml }}
-        />
+        <div className="fields-popover__sym" dangerouslySetInnerHTML={{ __html: symHtml }} />
         <div className="fields-popover__name">{def.name}</div>
         <div className="fields-popover__desc">{def.desc}</div>
         <div className="fields-popover__unit">单位：{def.unit}</div>

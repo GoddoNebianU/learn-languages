@@ -8,14 +8,14 @@
  *
  * react-router-dom → next：Link → next/link，useNavigate → useRouter。
  * ========================================================================== */
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { SYLLABUS, getSubject, getChapter } from '../data/syllabus';
-import { useSyllabusStore } from '../store/useSyllabusStore';
-import { useFavoriteStore } from '../store/useFavoriteStore';
-import { ChapterList } from './ChapterList';
-import { ProgressTrack } from './ProgressTrack';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { SYLLABUS, getSubject, getChapter } from "../data/syllabus";
+import { useSyllabusStore } from "../store/useSyllabusStore";
+import { useFavoriteStore } from "../store/useFavoriteStore";
+import { ChapterList } from "./ChapterList";
+import { ProgressTrack } from "./ProgressTrack";
 
 export function Sidebar() {
   const router = useRouter();
@@ -29,10 +29,10 @@ export function Sidebar() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') closeSidebar();
+      if (e.key === "Escape") closeSidebar();
     }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [closeSidebar]);
 
   const switchSubject = (id: string) => {
@@ -46,10 +46,7 @@ export function Sidebar() {
 
   return (
     <>
-      <aside
-        className={`sidebar ${sidebarOpen ? 'is-open' : ''}`}
-        aria-label="章节导航"
-      >
+      <aside className={`sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="章节导航">
         <div className="sidebar__progress">
           <ProgressTrack />
         </div>
@@ -71,7 +68,7 @@ export function Sidebar() {
         </div>
 
         <div className="sidebar__subject-label">
-          {subject ? `${subject.name} · ${subject.short}` : ''}
+          {subject ? `${subject.name} · ${subject.short}` : ""}
         </div>
 
         <nav className="sidebar__list" aria-label="章节列表">
@@ -102,9 +99,7 @@ export function Sidebar() {
                       title={`${subjShort} · ${pair.chapter.title}`}
                     >
                       <span className="sidebar__fav-subject">{subjShort}</span>
-                      <span className="sidebar__fav-title">
-                        {pair.chapter.title}
-                      </span>
+                      <span className="sidebar__fav-title">{pair.chapter.title}</span>
                     </Link>
                   </li>
                 );
@@ -115,7 +110,7 @@ export function Sidebar() {
       </aside>
 
       <div
-        className={`sidebar__overlay ${sidebarOpen ? 'is-visible' : ''}`}
+        className={`sidebar__overlay ${sidebarOpen ? "is-visible" : ""}`}
         onClick={closeSidebar}
         aria-hidden="true"
       />
