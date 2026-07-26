@@ -6,6 +6,7 @@
  * props 传入（content.ts / formula-registry.ts 现为 server-only）。
  * ========================================================================== */
 import { useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 import type { Chapter, Example, Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { PageHeader } from "../components/PageHeader";
@@ -42,11 +43,11 @@ function findChapter(
 
 export function StatsClient({ syllabus, formulaViews, examples }: StatsClientProps) {
   const totalReviewed = useProgressStore((s) => Object.keys(s.map).length);
-  const perSubject = useProgressStore((s) => s.perSubject());
-  const recent = useProgressStore((s) => s.recent(12));
+  const perSubject = useProgressStore(useShallow((s) => s.perSubject()));
+  const recent = useProgressStore(useShallow((s) => s.recent(12)));
   const exampleDoneCount = useProgressStore((s) => s.countExamplesDone());
-  const favChapters = useFavoriteStore((s) => s.chapterList());
-  const favFormulas = useFavoriteStore((s) => s.formulaList());
+  const favChapters = useFavoriteStore(useShallow((s) => s.chapterList()));
+  const favFormulas = useFavoriteStore(useShallow((s) => s.formulaList()));
 
   const totalChapters = syllabus.reduce((n, s) => n + s.chapters.length, 0);
   const totalFormulas = formulaViews.reduce((n, v) => n + v.data.formulas.length, 0);

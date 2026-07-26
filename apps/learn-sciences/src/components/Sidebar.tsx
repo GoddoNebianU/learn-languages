@@ -11,6 +11,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { SYLLABUS, getSubject, getChapter } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { useFavoriteStore } from "../store/useFavoriteStore";
@@ -23,7 +24,7 @@ export function Sidebar() {
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const sidebarOpen = useSyllabusStore((s) => s.sidebarOpen);
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
-  const favChapters = useFavoriteStore((s) => s.chapterList());
+  const favChapters = useFavoriteStore(useShallow((s) => s.chapterList()));
 
   const subject = getSubject(activeSubjectId);
 

@@ -19,6 +19,7 @@
  * ========================================================================== */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { useShallow } from "zustand/react/shallow";
 import { Star } from "lucide-react";
 import type { SymbolDef } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
@@ -54,7 +55,7 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
   const { categories, formulas, symbols } = view.data;
   const registry = useMemo(() => getRegistry(symbols), [symbols]);
 
-  const favList = useFavoriteStore((s) => s.formulaList());
+  const favList = useFavoriteStore(useShallow((s) => s.formulaList()));
   const favCount = useFavoriteStore((s) => s.count);
 
   useEffect(() => {
