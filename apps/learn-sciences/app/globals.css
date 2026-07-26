@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "@goddonebianu/design-system";
+@import "@goddonebianu/design-system/tokens.css";
 @import "katex/dist/katex.min.css" layer(utilities);
 
 /* 样式文件暂留在 src/styles/（路由迁移 Todo 6 时统一切到 app/styles/）。 */

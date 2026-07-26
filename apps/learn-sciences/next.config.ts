@@ -8,6 +8,7 @@ import type { NextConfig } from "next";
  * - trailingSlash: 生成 /route/index.html，GitHub Pages 友好
  * - images.unoptimized: 静态导出不支持默认 Image Optimization loader
  * - reactCompiler: 启用 React Compiler（与 learn-languages / learn-music 对齐）
+ * - transpilePackages: 编译 @goddonebianu/design-system 包内的 TSX 源码（ship source 模式）
  *
  * 限制（来自 Next.js 静态导出文档）：
  *   不支持 Server Actions / middleware / Rewrites/Redirects/Headers / ISR /
@@ -19,6 +20,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactCompiler: true,
+  transpilePackages: ["@goddonebianu/design-system"],
 };
 
 export default nextConfig;
