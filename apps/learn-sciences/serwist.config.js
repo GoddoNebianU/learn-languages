@@ -18,7 +18,7 @@
  * 本项目 static export（output:"export"）的三个特殊调整：
  *   - swDest 指向 `out/sw.js`（不是默认的 public/sw.js）：next build 先把 public/
  *     拷到 out/ 后才跑 serwist build，若 swDest=public/sw.js 则产物不在 out/ 里，
- *     部署到 GitHub Pages 后 SW 404。
+ *     部署到 Vercel 后 SW 404。
  *   - globPatterns 把字体扩展名（woff/woff2/ttf/eot/otf）加进 .next/static 扫描：
  *     Serwist 默认的 generateGlobPatterns 不含字体扩展名，会漏掉 60 个 KaTeX
  *     字体文件（在 .next/static/media/），离线数学渲染会坏。
@@ -31,7 +31,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { serwist } from "@serwist/next/config";
 
-const BASE_PATH = "/electronics-exam-syllabus";
+const BASE_PATH = "";
 
 // manifest.webmanifest 由 Next.js 在构建期生成；serwist build 跑在 next build
 // 之后，此时 out/manifest.webmanifest 已存在，可读出来算内容哈希做 revision。

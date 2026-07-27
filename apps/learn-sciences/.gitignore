@@ -20,3 +20,4 @@ next-env.d.ts
 *.tsbuildinfo
 # AI 工具产物（OpenCode/OhMyOpenCode 会话与索引）
 .omo/
+.vercel

@@ -3,8 +3,8 @@
  * sw.ts — Service Worker 源（Serwist config mode）
  *
  * 由 `serwist build`（读 serwist.config.js）注入 precache manifest 后输出到
- * `public/sw.js`，随静态导出一同部署到 GitHub Pages。客户端在
- * ServiceWorkerRegister.tsx 里 register("/electronics-exam-syllabus/sw.js")。
+ * `out/sw.js`，随静态导出一同部署到 Vercel。客户端在
+ * ServiceWorkerRegister.tsx 里 register("/sw.js")。
  *
  * - precacheEntries: self.__SW_MANIFEST 由 @serwist/cli 在构建期注入
  *   （含 Next 产物 + public/ 资产 + 预渲染 HTML，basePath 自动拼接）

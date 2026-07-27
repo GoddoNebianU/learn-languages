@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-- **框架**：Next.js 16 App Router，`output: "export"` 静态导出（部署 GitHub Pages）。
+- **框架**：Next.js 16 App Router，`output: "export"` 静态导出（部署 Vercel）。
 - **React 19** + **TypeScript**（strict）+ **Tailwind CSS v4**（PostCSS `@tailwindcss/postcss`，CSS-first `@theme`）。
 - **Zustand v5**（多 store：theme / progress / favorite / memorize / syllabus）。
 - **Serwist** PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）。
@@ -66,12 +66,11 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 
 ## 4. 静态导出约束（重要）
 
-本项目 `next.config.ts` 用 `output: "export"`，产出 `out/` 静态 HTML 部署到 GitHub Pages。由此带来硬约束：
+本项目 `next.config.ts` 用 `output: "export"`，产出 `out/` 静态 HTML 部署到 Vercel（Vercel 原生支持 static export，检测到后直接托管 `out/`，保留 PWA 离线能力）。由此带来硬约束：
 
 - **不支持** Server Actions、middleware、`rewrites`/`redirects`/`headers`、ISR、Image Optimization、默认 loader。
 - 所有动态路由段（`[subjectId]`、`[chapterId]`、`[catId]`）**必须** export `generateStaticParams` 返回全部预渲染路径。
-- `basePath: "/electronics-exam-syllabus"`（GitHub Pages 子路径）——所有内部链接 / 资源路径都会被自动拼前缀；`serwist.config.js` 里的 precache entries 也要带此前缀。
-- `trailingSlash: true`（生成 `/route/index.html`，GitHub Pages 友好）。
+- 部署在 Vercel 根域名下，无 `basePath`——所有内部链接 / 资源路径用根路径；`serwist.config.js` 的 `BASE_PATH = ""`。
 - `images.unoptimized: true`（静态导出不支持默认 Image Optimization）。
 
 ## 5. PWA / Serwist 约定
@@ -86,7 +85,7 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 ## 6. Push 前必须本地 build 通过
 
 - **`git push` 之前必须运行 `pnpm build` 确认通过**（`next build && serwist build` 两段都绿，产 `out/`）。build 报错时不得 push。
-- 原因：仓库配置了 GitHub Actions 自动部署到 GitHub Pages（`.github/workflows/deploy.yml`），push 到 `main` 后 CI 会 `pnpm install --frozen-lockfile && pnpm build`，再 `upload-pages-artifact path: out` 部署。本地 build 不过 = CI 也不过 = 线上拿不到新代码。
+- 原因：Vercel 部署时会执行同样的 `pnpm build`；本地 build 不过 = Vercel build 也不过 = 部署失败。pre-commit 不跑 build（太慢），需手动验证。
 - Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。
 
 ## 7. 通用约定

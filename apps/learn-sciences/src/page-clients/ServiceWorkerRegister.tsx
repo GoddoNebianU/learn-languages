@@ -2,8 +2,7 @@
 /* ==========================================================================
  * ServiceWorkerRegister.tsx — PWA SW 注册（client-only）
  *
- * 在 AppShell 顶层挂载一次。生产环境注册 /electronics-exam-syllabus/sw.js，
- * scope 与 basePath 对齐（/electronics-exam-syllabus/）。
+ * 在 AppShell 顶层挂载一次。生产环境注册 /sw.js（Vercel 根域名，无 basePath）。
  *
  * - 仅在浏览器 useEffect 里访问 navigator（SSR 安全）
  * - 仅 production 注册：dev 下 sw.js 不存在（disablePrecacheManifest:true），
@@ -12,7 +11,7 @@
  * ========================================================================== */
 import { useEffect } from "react";
 
-const SW_URL = "/electronics-exam-syllabus/sw.js";
+const SW_URL = "/sw.js";
 
 export function ServiceWorkerRegister() {
   useEffect(() => {
