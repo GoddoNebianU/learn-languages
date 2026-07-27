@@ -17,7 +17,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "file:../design-system",
+    "@goddonebianu/design-system": "github:GoddoNebianU/design-system#v0.1.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.0.1",
     "next": "^16.0.0",

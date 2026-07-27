@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@goddonebianu/design-system':
-        specifier: file:../design-system
-        version: file:../design-system(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: github:GoddoNebianU/design-system#v0.1.0
+        version: git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -384,8 +384,9 @@ packages:
   '@formatjs/intl-localematcher@0.8.13':
     resolution: {integrity: sha512-kHEAFOkeJSPNi7c5PaKaRjxcBrJwzzt81ifUu+8uve1EDW/VJl83KsxmqgqNZLzcFEhSliZGvx3+pk/RH0IOmg==}
 
-  '@goddonebianu/design-system@file:../design-system':
-    resolution: {directory: ../design-system, type: directory}
+  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06':
+    resolution: {commit: ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06, repo: git@github.com:GoddoNebianU/design-system.git, type: git}
+    version: 0.1.0
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -3088,7 +3089,7 @@ snapshots:
     dependencies:
       '@formatjs/fast-memoize': 3.1.7
 
-  '@goddonebianu/design-system@file:../design-system(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@radix-ui/react-accordion': 1.2.20(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@radix-ui/react-avatar': 1.2.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
