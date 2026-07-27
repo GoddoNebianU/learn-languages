@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { cn } from "@/lib/cn";
+import { Button } from "@goddonebianu/design-system/button";
 import { useTransition } from "react";
 
 const LANGUAGES: { code: Locale; label: string }[] = [
@@ -26,21 +26,18 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div className="flex items-center gap-1 text-sm">
-      {LANGUAGES.map(({ code }, index) => (
-        <span key={code} className="flex items-center">
-          {index > 0 && <span className="mx-1 text-gray-300">/</span>}
-          <button
-            className={cn(
-              locale === code
-                ? "font-medium text-gray-800"
-                : "text-gray-400 transition-colors hover:text-gray-600"
-            )}
-            onClick={() => switchTo(code)}
-          >
-            {t(code)}
-          </button>
-        </span>
+    <div className="flex items-center gap-1">
+      {LANGUAGES.map(({ code }) => (
+        <Button
+          key={code}
+          variant="ghost"
+          size="sm"
+          selected={locale === code}
+          onClick={() => switchTo(code)}
+          aria-pressed={locale === code}
+        >
+          {t(code)}
+        </Button>
       ))}
     </div>
   );

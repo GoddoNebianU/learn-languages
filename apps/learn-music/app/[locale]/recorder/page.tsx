@@ -4,7 +4,6 @@ import { ArrowLeft, Delete, Trash2, Play, Square } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useRef } from "react";
-import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RecorderFingering } from "@/components/RecorderFingering";
 import {
@@ -13,6 +12,11 @@ import {
   getSolfegeForKey,
   getFrequencyForNoteIndex,
 } from "@/lib/recorderData";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Container } from "@goddonebianu/design-system/container";
+import { Heading } from "@goddonebianu/design-system/heading";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 
 const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
 const NATURAL_MINOR = ["1", "2", "s2", "4", "5", "s5", "s6"];
@@ -23,6 +27,7 @@ const NOTE_GAP_MS = 80;
 
 export default function RecorderPage() {
   const t = useTranslations("recorder");
+  const tCommon = useTranslations("common");
   const [keyIndex, setKeyIndex] = useState(0);
   const [solfegeSeq, setSolfegeSeq] = useState<string[]>([]);
   const [playing, setPlaying] = useState(false);
@@ -98,146 +103,124 @@ export default function RecorderPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="text-gray-600 transition-colors hover:text-gray-800">
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
-          <h1 className="text-sm font-semibold text-gray-800">{t("title")}</h1>
-        </div>
-        <LanguageSwitcher />
+    <div className="bg-background-secondary min-h-screen">
+      <header className="border-b border-border bg-card shadow-sm">
+        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/">
+                <ArrowLeft className="h-4 w-4" />
+                {tCommon("back")}
+              </Link>
+            </Button>
+            <Heading level="h3">{t("title")}</Heading>
+          </div>
+          <LanguageSwitcher />
+        </Container>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-6">
-        <div className="flex flex-col gap-6">
-          <section>
-            <h2 className="mb-2 text-sm font-medium text-gray-600">{t("key")}</h2>
-            <div className="flex flex-wrap gap-1.5">
-              {KEY_NAMES.map((name, idx) => (
-                <button
-                  key={name}
-                  onClick={() => {
-                    setKeyIndex(idx);
-                    setSolfegeSeq([]);
-                  }}
-                  className={cn(
-                    "rounded px-3 py-1.5 text-sm transition-colors",
-                    keyIndex === idx
-                      ? "bg-gray-800 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  )}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="mb-2 text-sm font-medium text-gray-600">{t("solfege")}</h2>
-
-            <div className="mb-3 flex flex-wrap gap-1">
-              {availableSolfege.lower.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
-                >
-                  {s}
-                </button>
-              ))}
-              {availableSolfege.base.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-sm text-gray-700 transition-colors hover:bg-gray-200"
-                >
-                  {s}
-                </button>
-              ))}
-              {availableSolfege.upper.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => addNote(s)}
-                  className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-
-            <div className="mb-3 flex items-center gap-2">
-              <div className="min-h-[2rem] flex-1 rounded border border-gray-200 px-3 py-1.5 text-sm text-gray-700">
-                {solfegeSeq.length > 0 ? (
-                  solfegeSeq.join(" ")
-                ) : (
-                  <span className="text-gray-400">{t("noNotes")}</span>
-                )}
+      <Container size="2xl" padding="sm" className="py-6">
+        <div className="flex flex-col gap-4">
+          <Card padding="md">
+            <div className="flex flex-col gap-3">
+              <h2 className="text-sm font-medium text-muted-foreground">{t("key")}</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {KEY_NAMES.map((name, idx) => (
+                  <Button
+                    key={name}
+                    size="sm"
+                    variant={keyIndex === idx ? "default" : "secondary"}
+                    selected={keyIndex === idx}
+                    onClick={() => {
+                      setKeyIndex(idx);
+                      setSolfegeSeq([]);
+                    }}
+                  >
+                    {name}
+                  </Button>
+                ))}
               </div>
-              <button
-                onClick={removeLast}
-                disabled={solfegeSeq.length === 0}
-                className={cn(
-                  "rounded p-2 transition-colors",
-                  solfegeSeq.length > 0
-                    ? "text-gray-600 hover:bg-gray-100"
-                    : "cursor-not-allowed text-gray-300"
-                )}
-                title={t("backspace")}
-              >
-                <Delete className="h-4 w-4" />
-              </button>
-              <button
-                onClick={clearAll}
-                disabled={solfegeSeq.length === 0}
-                className={cn(
-                  "rounded p-2 transition-colors",
-                  solfegeSeq.length > 0
-                    ? "text-gray-600 hover:bg-gray-100"
-                    : "cursor-not-allowed text-gray-300"
-                )}
-                title={t("clear")}
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
             </div>
+          </Card>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500">{t("presets")}:</span>
-              <button
-                onClick={() => loadPreset(MAJOR_SCALE)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
-              >
-                {t("majorScale")}
-              </button>
-              <button
-                onClick={() => loadPreset(NATURAL_MINOR)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
-              >
-                {t("minorScale")}
-              </button>
-              <button
-                onClick={() => loadPreset(PENTATONIC)}
-                className="rounded bg-gray-100 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-200"
-              >
-                {t("pentatonic")}
-              </button>
+          <Card padding="md">
+            <div className="flex flex-col gap-3">
+              <h2 className="text-sm font-medium text-muted-foreground">{t("solfege")}</h2>
+
+              <div className="flex flex-wrap gap-1.5">
+                {availableSolfege.lower.map((s) => (
+                  <Button
+                    key={s}
+                    size="sm"
+                    variant="secondary"
+                    className="text-xs"
+                    onClick={() => addNote(s)}
+                  >
+                    {s}
+                  </Button>
+                ))}
+                {availableSolfege.base.map((s) => (
+                  <Button key={s} size="sm" variant="secondary" onClick={() => addNote(s)}>
+                    {s}
+                  </Button>
+                ))}
+                {availableSolfege.upper.map((s) => (
+                  <Button
+                    key={s}
+                    size="sm"
+                    variant="secondary"
+                    className="text-xs"
+                    onClick={() => addNote(s)}
+                  >
+                    {s}
+                  </Button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="min-h-[2.5rem] flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground">
+                  {solfegeSeq.length > 0 ? (
+                    solfegeSeq.join(" ")
+                  ) : (
+                    <span className="text-muted-foreground">{t("noNotes")}</span>
+                  )}
+                </div>
+                <IconButton
+                  icon={<Delete className="h-4 w-4" />}
+                  tone="muted"
+                  onClick={removeLast}
+                  disabled={solfegeSeq.length === 0}
+                  title={t("backspace")}
+                />
+                <IconButton
+                  icon={<Trash2 className="h-4 w-4" />}
+                  tone="danger"
+                  onClick={clearAll}
+                  disabled={solfegeSeq.length === 0}
+                  title={t("clear")}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-muted-foreground">{t("presets")}:</span>
+                <Button size="sm" variant="outline" onClick={() => loadPreset(MAJOR_SCALE)}>
+                  {t("majorScale")}
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => loadPreset(NATURAL_MINOR)}>
+                  {t("minorScale")}
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => loadPreset(PENTATONIC)}>
+                  {t("pentatonic")}
+                </Button>
+              </div>
             </div>
-          </section>
+          </Card>
 
-          <section>
-            <button
-              onClick={playing ? stopPlaying : playNotes}
+          <Card padding="md">
+            <Button
+              variant={playing ? "destructive" : "default"}
               disabled={!playing && noteIndexes.length === 0}
-              className={cn(
-                "flex items-center gap-1.5 rounded px-4 py-2 text-sm font-medium transition-colors",
-                playing
-                  ? "bg-gray-800 text-white hover:bg-gray-700"
-                  : noteIndexes.length > 0
-                    ? "bg-gray-800 text-white hover:bg-gray-700"
-                    : "cursor-not-allowed bg-gray-200 text-gray-400"
-              )}
+              onClick={playing ? stopPlaying : playNotes}
             >
               {playing ? (
                 <>
@@ -250,18 +233,18 @@ export default function RecorderPage() {
                   {t("play")}
                 </>
               )}
-            </button>
-          </section>
+            </Button>
+          </Card>
 
-          <section>
+          <Card padding="md">
             {noteIndexes.length > 0 ? (
               <RecorderFingering noteIndexes={noteIndexes} keyIndex={keyIndex} />
             ) : (
-              <div className="py-8 text-center text-sm text-gray-400">{t("noNotes")}</div>
+              <div className="py-8 text-center text-sm text-muted-foreground">{t("noNotes")}</div>
             )}
-          </section>
+          </Card>
         </div>
-      </main>
+      </Container>
     </div>
   );
 }

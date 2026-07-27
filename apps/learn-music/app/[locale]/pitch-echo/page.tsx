@@ -19,6 +19,11 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Container } from "@goddonebianu/design-system/container";
+import { Heading } from "@goddonebianu/design-system/heading";
+import { Range } from "@goddonebianu/design-system/range";
 
 export default function PitchEchoPage() {
   const t = useTranslations("pitchEcho");
@@ -99,26 +104,30 @@ export default function PitchEchoPage() {
   }, [t]);
 
   return (
-    <div className="min-h-screen">
-      <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {tCommon("back")}
-        </Link>
-        <LanguageSwitcher />
+    <div className="bg-background-secondary min-h-screen">
+      <header className="border-b border-border bg-card shadow-sm">
+        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/">
+              <ArrowLeft className="h-4 w-4" />
+              {tCommon("back")}
+            </Link>
+          </Button>
+          <LanguageSwitcher />
+        </Container>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6">
-        <h1 className="text-2xl font-bold text-gray-800">{t("title")}</h1>
-        <p className="text-sm text-gray-500">{t("desc")}</p>
+      <Container size="2xl" padding="sm" className="py-6">
+        <Card padding="lg" className="flex flex-col gap-6">
+          <div className="flex flex-col gap-1">
+            <Heading level="h1">{t("title")}</Heading>
+            <p className="text-sm text-muted-foreground">{t("desc")}</p>
+          </div>
 
-        <div className="mt-6 flex flex-col items-center gap-4">
           {!running && (
-            <button
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-gray-800 px-6 text-sm font-semibold text-white transition-colors hover:bg-gray-900"
+            <Button
+              size="lg"
+              fullWidth
               onClick={() => {
                 mInit();
                 if (ENABLE_AUDIO) aInit();
@@ -126,21 +135,18 @@ export default function PitchEchoPage() {
               }}
             >
               {tCommon("start")}
-            </button>
+            </Button>
           )}
 
           <div className="flex w-full items-center gap-3 text-sm">
-            <span className="shrink-0 text-gray-500">
+            <span className="shrink-0 text-muted-foreground">
               {t("dbThreshold", { value: dbThreshold })}
             </span>
-            <input
-              type="range"
+            <Range
               min={1}
               max={100}
               value={-dbThreshold}
-              onChange={(e) => {
-                setDbThreshold(-parseInt(e.target.value));
-              }}
+              onChange={(v) => setDbThreshold(-v)}
               className="flex-1"
             />
           </div>
@@ -152,8 +158,8 @@ export default function PitchEchoPage() {
             <MyCanvas canvasRef={mCanvasRef} transparent={true} />
             <div style={{ marginTop: START_Y_M + "px" }} className="h-1 w-full bg-black/50"></div>
           </div>
-        </div>
-      </main>
+        </Card>
+      </Container>
     </div>
   );
 }

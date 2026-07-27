@@ -1,7 +1,6 @@
 "use client";
 
 import { Play, Check, X, ArrowLeft, Volume2 } from "lucide-react";
-import { cn } from "@/lib/cn";
 import { useEffect, useRef, useState } from "react";
 import { emaStep } from "@/lib/math";
 import { playRandomKey } from "@/lib/audio";
@@ -11,6 +10,10 @@ import type { PianoKey } from "@/lib/piano";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Button } from "@goddonebianu/design-system/button";
+import { Card } from "@goddonebianu/design-system/card";
+import { Container } from "@goddonebianu/design-system/container";
+import { Heading } from "@goddonebianu/design-system/heading";
 
 const CDEFGAB = "CDEFGAB";
 
@@ -89,106 +92,91 @@ export default function PitchPracticePage() {
   const hasNote = lastPitch.length > 0;
 
   return (
-    <div className="min-h-screen">
-      <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {tCommon("back")}
-        </Link>
-        <LanguageSwitcher />
+    <div className="bg-background-secondary min-h-screen">
+      <header className="border-b border-border bg-card shadow-sm">
+        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/">
+              <ArrowLeft className="h-4 w-4" />
+              {tCommon("back")}
+            </Link>
+          </Button>
+          <LanguageSwitcher />
+        </Container>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-6">
-        <h1 className="text-2xl font-bold text-gray-800">{t("title")}</h1>
-        <p className="text-sm text-gray-500">{t("desc")}</p>
+      <Container size="2xl" padding="sm" className="py-6">
+        <Card padding="lg" className="flex flex-col gap-6">
+          <div className="flex flex-col gap-1">
+            <Heading level="h1">{t("title")}</Heading>
+            <p className="text-sm text-muted-foreground">{t("desc")}</p>
+          </div>
 
-        <div className="mt-6 flex flex-col items-center gap-5">
           <div className="flex h-8 w-full items-center justify-center gap-3 text-sm">
             {hasNote && !playing ? (
               <>
-                <span className="text-gray-500">{t("current")}</span>
-                <button
-                  className={cn(
-                    "rounded-md bg-gray-100 px-4 py-1 font-semibold text-gray-900",
-                    "transition-colors duration-250 hover:bg-gray-200"
-                  )}
-                  onClick={() => setShowAnswer((b) => !b)}
-                >
+                <span className="text-muted-foreground">{t("current")}</span>
+                <Button variant="secondary" size="sm" onClick={() => setShowAnswer((b) => !b)}>
                   {showAnswer && lastKey !== null ? lastKey.scientificName : t("clickToReveal")}
-                </button>
+                </Button>
               </>
             ) : (
-              <span className="text-gray-400">{playing ? t("listening") : t("clickToStart")}</span>
+              <span className="text-muted-foreground">
+                {playing ? t("listening") : t("clickToStart")}
+              </span>
             )}
           </div>
 
           <AccuracyForm accuracy={accuracy} />
-        </div>
 
-        <div className="mt-8 flex flex-col items-center gap-5">
-          <button
-            className={cn(
-              "inline-flex items-center justify-center gap-2 rounded-md font-semibold",
-              "h-12 w-full px-6 text-base",
-              "bg-gray-800 text-white hover:bg-gray-900",
-              "transition-colors duration-250",
-              playing && "bg-gray-600"
-            )}
-            onClick={playing ? stopRound : startRound}
-          >
-            {playing ? (
-              <>
-                <Volume2 className="h-5 w-5 animate-pulse" />
-                <span>{t("playing")}</span>
-              </>
-            ) : hasNote ? (
-              <>
-                <Play className="h-5 w-5" />
-                <span>{t("nextQuestion")}</span>
-              </>
-            ) : (
-              <>
-                <Play className="h-5 w-5" />
-                <span>{tCommon("start")}</span>
-              </>
-            )}
-          </button>
+          <div className="flex flex-col gap-3">
+            <Button
+              size="lg"
+              fullWidth
+              variant={playing ? "secondary" : "default"}
+              onClick={playing ? stopRound : startRound}
+            >
+              {playing ? (
+                <>
+                  <Volume2 className="h-5 w-5 animate-pulse" />
+                  <span>{t("playing")}</span>
+                </>
+              ) : hasNote ? (
+                <>
+                  <Play className="h-5 w-5" />
+                  <span>{t("nextQuestion")}</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-5 w-5" />
+                  <span>{tCommon("start")}</span>
+                </>
+              )}
+            </Button>
 
-          <div className="flex w-full gap-3">
-            <button
-              disabled={!hasNote || playing}
-              className={cn(
-                "inline-flex flex-1 items-center justify-center gap-2 rounded-md font-semibold",
-                "h-10 px-4 text-base",
-                "bg-gray-800 text-white hover:bg-gray-900",
-                "transition-colors duration-250",
-                (!hasNote || playing) && "pointer-events-none opacity-40"
-              )}
-              onClick={() => answerAndNext(true)}
-            >
-              <Check className="h-4 w-4" />
-              <span>{t("gotIt")}</span>
-            </button>
-            <button
-              disabled={!hasNote || playing}
-              className={cn(
-                "inline-flex flex-1 items-center justify-center gap-2 rounded-md font-semibold",
-                "h-10 px-4 text-base",
-                "border border-gray-300 text-gray-700",
-                "transition-colors duration-250 hover:bg-gray-50",
-                (!hasNote || playing) && "pointer-events-none opacity-40"
-              )}
-              onClick={() => answerAndNext(false)}
-            >
-              <X className="h-4 w-4" />
-              <span>{t("missedIt")}</span>
-            </button>
+            <div className="flex w-full gap-3">
+              <Button
+                variant="default"
+                fullWidth
+                disabled={!hasNote || playing}
+                onClick={() => answerAndNext(true)}
+              >
+                <Check className="h-4 w-4" />
+                <span>{t("gotIt")}</span>
+              </Button>
+              <Button
+                variant="outline"
+                fullWidth
+                disabled={!hasNote || playing}
+                onClick={() => answerAndNext(false)}
+              >
+                <X className="h-4 w-4" />
+                <span>{t("missedIt")}</span>
+              </Button>
+            </div>
           </div>
-        </div>
-      </main>
+        </Card>
+      </Container>
     </div>
   );
 }

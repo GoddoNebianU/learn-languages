@@ -1,11 +1,27 @@
 import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Card } from "@goddonebianu/design-system/card";
+import { Container } from "@goddonebianu/design-system/container";
+import { AudioLines, Ear, Wind } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type Props = {
   params: Promise<{ locale: string }>;
 };
+
+type ToolEntry = {
+  href: string;
+  titleKey: "pitchEcho" | "pitchPractice" | "recorder";
+  descKey: "pitchEchoDesc" | "pitchPracticeDesc" | "recorderDesc";
+  icon: LucideIcon;
+};
+
+const TOOLS: ToolEntry[] = [
+  { href: "/pitch-echo", titleKey: "pitchEcho", descKey: "pitchEchoDesc", icon: AudioLines },
+  { href: "/pitch-practice", titleKey: "pitchPractice", descKey: "pitchPracticeDesc", icon: Ear },
+  { href: "/recorder", titleKey: "recorder", descKey: "recorderDesc", icon: Wind },
+];
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -13,59 +29,47 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("home");
 
   return (
-    <div className="min-h-screen">
-      <header className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-gray-800 transition-colors hover:text-gray-600"
-        >
-          Learn Music
-        </Link>
-        <LanguageSwitcher />
+    <div className="bg-background-secondary min-h-screen">
+      <header className="border-b border-border bg-card shadow-sm">
+        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
+          <Link
+            href="/"
+            className="text-sm font-semibold text-foreground transition-colors hover:text-primary-600"
+          >
+            Learn Music
+          </Link>
+          <LanguageSwitcher />
+        </Container>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-8">
-        <div className="flex flex-col items-center gap-6">
+      <Container size="2xl" padding="sm" className="py-10">
+        <div className="flex flex-col items-center gap-8">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-800">{t("title")}</h1>
+            <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
           </div>
-          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-            <Link
-              href="/pitch-echo"
-              className={cn(
-                "rounded-md border border-gray-200 p-6",
-                "transition-colors hover:bg-gray-50",
-                "flex flex-col gap-1"
-              )}
-            >
-              <span className="text-lg font-bold text-gray-800">{t("pitchEcho")}</span>
-              <span className="text-sm text-gray-500">{t("pitchEchoDesc")}</span>
-            </Link>
-            <Link
-              href="/pitch-practice"
-              className={cn(
-                "rounded-md border border-gray-200 p-6",
-                "transition-colors hover:bg-gray-50",
-                "flex flex-col gap-1"
-              )}
-            >
-              <span className="text-lg font-bold text-gray-800">{t("pitchPractice")}</span>
-              <span className="text-sm text-gray-500">{t("pitchPracticeDesc")}</span>
-            </Link>
-            <Link
-              href="/recorder"
-              className={cn(
-                "rounded-md border border-gray-200 p-6",
-                "transition-colors hover:bg-gray-50",
-                "flex flex-col gap-1"
-              )}
-            >
-              <span className="text-lg font-bold text-gray-800">{t("recorder")}</span>
-              <span className="text-sm text-gray-500">{t("recorderDesc")}</span>
-            </Link>
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.map(({ href, titleKey, descKey, icon: Icon }) => (
+              <Link key={href} href={href} className="block h-full">
+                <Card
+                  variant="default"
+                  padding="lg"
+                  className="group h-full hover:-translate-y-0.5 hover:shadow-primary"
+                >
+                  <div className="flex h-full flex-col gap-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-primary-100 text-primary-600 transition-colors group-hover:bg-primary-200">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <h2 className="text-lg font-bold text-card-foreground">{t(titleKey)}</h2>
+                      <p className="text-sm text-muted-foreground">{t(descKey)}</p>
+                    </div>
+                  </div>
+                </Card>
+              </Link>
+            ))}
           </div>
         </div>
-      </main>
+      </Container>
     </div>
   );
 }
