@@ -22,8 +22,8 @@ importers:
         specifier: ^3.2.2
         version: 3.2.2(react@19.2.5)
       '@goddonebianu/design-system':
-        specifier: github:GoddoNebianU/design-system#v0.1.0
-        version: git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+        specifier: git+https://github.com/GoddoNebianU/design-system.git#v0.1.0
+        version: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@langchain/langgraph':
         specifier: ^1.4.7
         version: 1.4.7(@langchain/core@1.2.2(openai@6.37.0(zod@4.4.3)))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(zod@4.4.3)
@@ -816,8 +816,8 @@ packages:
   '@formatjs/intl-localematcher@0.8.6':
     resolution: {integrity: sha512-AZRgUxj0q93lyF7Z5lFS85bLINXuBLX4R3tCKicO6fSWo6cvh9GQfoR3B1WlsqQwefZ1QORTivhInx7gM6HUzQ==}
 
-  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06':
-    resolution: {commit: ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06, repo: git@github.com:GoddoNebianU/design-system.git, type: git}
+  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06':
+    resolution: {tarball: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06}
     version: 0.1.0
     peerDependencies:
       react: '>=18'
@@ -6619,7 +6619,7 @@ snapshots:
     dependencies:
       '@formatjs/fast-memoize': 3.1.4
 
-  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
+  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
       '@radix-ui/react-accordion': 1.2.17(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@radix-ui/react-avatar': 1.2.3(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
