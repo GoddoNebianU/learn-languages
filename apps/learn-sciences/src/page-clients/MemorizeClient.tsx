@@ -12,6 +12,7 @@
  * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Button } from "@goddonebianu/design-system/button";
 import type { Formula, SymbolDef, SymbolDict } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { renderDisplay } from "../lib/katex";
@@ -228,24 +229,26 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
 
       {/* 控制条 */}
       <div className="memorize-controls">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           className="memorize-chip"
           data-active={mustMemorizeOnly}
           onClick={() => setMustMemorizeOnly((v) => !v)}
           title="仅练习考试必背公式（含非必背关闭）"
         >
           ✓ 仅必背
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
           className="memorize-chip"
           data-active={shuffleSeed !== 0}
           onClick={shuffleSeed === 0 ? onShuffle : onUnshuffle}
           title="打乱顺序练习"
         >
           {shuffleSeed === 0 ? "⇄ 打乱" : "↞ 顺序"}
-        </button>
+        </Button>
         <span className="memorize-controls__spacer" />
         <span className="memorize-stat">
           已掌握 <em>{knownInDeck}</em>/{total}
@@ -284,8 +287,9 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
             <span className="memorize-card__cat">
               {categories.find((c) => c.id === current.cat)?.name}
             </span>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               className="memorize-card__known-toggle"
               data-known={currentKnown}
               onClick={(e) => {
@@ -295,7 +299,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
               title="标记此公式为已掌握（m）"
             >
               {currentKnown ? "✓ 会了" : "○ 会了"}
-            </button>
+            </Button>
           </header>
 
           <div className="memorize-card__title">{current.title}</div>
@@ -322,8 +326,9 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
           </div>
 
           <footer className="memorize-card__foot">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               className="memorize-btn memorize-btn--ghost"
               onClick={(e) => {
                 e.stopPropagation();
@@ -331,10 +336,11 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
               }}
             >
               ← 上一张 <kbd className="memorize-kbd">←</kbd>
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              variant="default"
+              size="sm"
               className="memorize-btn memorize-btn--primary"
               onClick={(e) => {
                 e.stopPropagation();
@@ -343,10 +349,11 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
             >
               {revealed ? "下一张 →" : "揭晓答案"}
               <kbd className="memorize-kbd">Space</kbd>
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               className="memorize-btn memorize-btn--ghost"
               onClick={(e) => {
                 e.stopPropagation();
@@ -354,7 +361,7 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
               }}
             >
               下一张 <kbd className="memorize-kbd">→</kbd>
-            </button>
+            </Button>
           </footer>
         </article>
       )}

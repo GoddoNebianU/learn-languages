@@ -20,7 +20,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
-import { Star } from "lucide-react";
+import { Search, Star, X } from "lucide-react";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
 import type { SymbolDef } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { getRegistry } from "../lib/markupSymbols";
@@ -132,44 +135,51 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
         title={favMode ? "★ 收藏公式" : view.title}
         subtitle={favMode ? `跨科目 · 共 ${favList.length} 式` : view.subtitle}
       >
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           className="fields-fav-toggle"
           data-active={favMode}
           onClick={favMode ? exitFavMode : enterFavMode}
           title={favMode ? "退出收藏视图" : "查看收藏的公式"}
+          leftIcon={
+            <Star
+              size={14}
+              strokeWidth={1.6}
+              fill={favMode ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
+          }
         >
-          <Star
-            size={14}
-            strokeWidth={1.6}
-            fill={favMode ? "currentColor" : "none"}
-            aria-hidden="true"
-          />
-          <span>收藏</span>
+          收藏
           {favCount > 0 && <em className="fields-fav-toggle__count">{favCount}</em>}
-        </button>
+        </Button>
         {!favMode && (
           <div className="fields-search">
-            <span className="fields-search__icon">⌕</span>
-            <input
+            <Input
               className="fields-search__input"
+              containerClassName="fields-search__input-wrap"
               type="text"
+              size="sm"
+              variant="bordered"
               placeholder="搜索标题 / 说明 / 符号…"
               autoComplete="off"
               spellCheck={false}
               aria-label="筛选公式"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
+              leftIcon={<Search size={15} />}
             />
             {filter && (
-              <button
-                type="button"
+              <IconButton
+                tone="muted"
                 className="fields-search__clear"
                 aria-label="清空筛选"
+                size={14}
                 onClick={() => setFilter("")}
               >
-                ✕
-              </button>
+                <X />
+              </IconButton>
             )}
           </div>
         )}

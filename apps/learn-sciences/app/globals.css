@@ -1,10 +1,10 @@
 @import "tailwindcss";
-@source "@goddonebianu/design-system";
+@source "../node_modules/@goddonebianu/design-system/src";
 @import "@goddonebianu/design-system/tokens.css";
 @import "katex/dist/katex.min.css" layer(utilities);
 
-/* 样式文件暂留在 src/styles/（路由迁移 Todo 6 时统一切到 app/styles/）。 */
-@import "../src/styles/tokens.css" layer(utilities);
+/* tokens.css 仅 :root 变量；unlayered 以压过 design-system 同名 --accent/--border。 */
+@import "../src/styles/tokens.css";
 @import "../src/styles/tags.css" layer(utilities);
 @import "../src/styles/markdown.css";
 @import "../src/styles/layout.css" layer(utilities);
@@ -115,4 +115,49 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
   }
+}
+
+/* ==========================================================================
+   Design-system → sciences token 桥接（unlayered，源序在 design-system 之后）
+   让 design-system 原语（Button/Card/Input/IconButton 等）消费 sciences 主题值，
+   随 [data-theme] 与 [data-subject] 变化。仅映射 sciences 未定义的名字；
+   --accent / --border 由 tokens.css（也是 unlayered）提供主题值。
+   ========================================================================== */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --input: var(--surface-2);
+  --ring: var(--accent);
+
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --primary-500: var(--accent);
+  --primary-600: var(--accent-strong);
+
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+}
+
+/* design-system 原语用 gray-* utility（text-gray-700 / bg-gray-100 等），
+   原值是固定亮灰阶，暗色主题下对比度坏。这里随 [data-theme] 翻转。 */
+:root[data-theme="dark"] {
+  --color-gray-50: #18181a;
+  --color-gray-100: var(--surface-2);
+  --color-gray-200: var(--surface-2);
+  --color-gray-300: var(--border-strong);
+  --color-gray-400: var(--text-muted);
+  --color-gray-500: var(--text-muted);
+  --color-gray-600: var(--text);
+  --color-gray-700: var(--text);
+  --color-gray-800: var(--text);
+  --color-gray-900: var(--text);
+  --color-gray-950: #f5f5f5;
 }

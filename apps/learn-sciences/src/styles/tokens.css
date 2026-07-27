@@ -56,6 +56,19 @@
   --fields-nav-w: 244px;
 }
 
+/* 默认 accent（无 [data-subject] 时，如主页 / 公式手册页）。电磁场紫灰。
+   被下方 [data-subject="shudian|modian|fields"] 块按 specificity 覆盖。 */
+:root {
+  --accent: #6b6f8a;
+  --accent-2: #7e83a0;
+  --accent-strong: #4a4e6a;
+  --accent-soft: rgba(107, 111, 138, 0.1);
+  --accent-line: #4a4e6a;
+  --accent-glow: var(--glow);
+  --accent-contrast: #ffffff;
+  --accent-text: #6b6f8a;
+}
+
 /* 亮色主题（默认）—— 暖白浅灰底 + 深灰文字 */
 :root,
 :root[data-theme="light"] {

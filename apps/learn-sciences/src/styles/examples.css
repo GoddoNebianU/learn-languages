@@ -321,12 +321,9 @@
   right: var(--space-2);
   width: 28px;
   height: 28px;
+  padding: 0;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  font-size: var(--fs-sm);
-  transition:
-    background var(--transition-fast),
-    color var(--transition-fast);
 }
 .formula-popup__close:hover {
   background: var(--surface-hover);

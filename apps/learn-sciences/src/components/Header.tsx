@@ -12,6 +12,9 @@
  * ========================================================================== */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BarChart3, Menu } from "lucide-react";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { SYLLABUS } from "../data/syllabus";
 import { SearchBox, type ChapterSearchEntry } from "./SearchBox";
@@ -33,14 +36,15 @@ export function Header({ chaptersIndex }: HeaderProps) {
   return (
     <header className="header">
       {!hideChrome && (
-        <button
-          type="button"
-          className="header__menu-btn"
-          aria-label="打开菜单"
+        <IconButton
+          shape="round"
+          tone="muted"
           onClick={openSidebar}
+          aria-label="打开菜单"
+          className="header__menu-btn"
         >
-          ☰
-        </button>
+          <Menu size={20} />
+        </IconButton>
       )}
 
       <Link href="/" className="header__brand">
@@ -54,9 +58,11 @@ export function Header({ chaptersIndex }: HeaderProps) {
       <div className="header__tools">
         {!hideChrome && <SearchBox chaptersIndex={chaptersIndex} />}
 
-        <Link href="/stats" className="icon-btn" title="复习统计" aria-label="查看复习统计">
-          ▥
-        </Link>
+        <Button asChild variant="ghost" size="icon" title="复习统计" aria-label="查看复习统计">
+          <Link href="/stats">
+            <BarChart3 size={20} />
+          </Link>
+        </Button>
 
         <ThemeToggle />
       </div>

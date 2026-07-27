@@ -12,6 +12,7 @@
  * ========================================================================== */
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { Button } from "@goddonebianu/design-system/button";
 import type { Chapter, Subject, TopicRef } from "../data/types";
 import { DEFAULT_ROUTE, TOPIC_TYPES } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
@@ -120,15 +121,16 @@ function ContentBar({
         </div>
       </div>
       <span className="content__bar-spacer" />
-      <button
-        type="button"
+      <Button
+        variant="outline"
+        size="sm"
         className="toggle-review"
         data-reviewed={reviewed}
         onClick={() => setReviewed(subject.id, chapter.id, !reviewed)}
       >
         <span className="toggle-review__box" />
         <span>{reviewed ? "已复习" : "标记已复习"}</span>
-      </button>
+      </Button>
     </div>
   );
 }

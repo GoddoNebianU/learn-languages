@@ -334,9 +334,10 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   text-decoration: none;
   transition:
     border-color var(--transition-fast),
@@ -348,7 +349,9 @@
   border-color: var(--accent);
   background: var(--accent-soft);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 10px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 .home-card__icon {
   font-size: var(--fs-xl);

@@ -10,6 +10,9 @@
  * ========================================================================== */
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { ChevronDown, X } from "lucide-react";
+import { Button } from "@goddonebianu/design-system/button";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
 import type { Example, Formula, FormulaCategory } from "../data/types";
 import { renderDisplay } from "../lib/katex";
 import { renderRichText } from "../lib/text";
@@ -55,24 +58,26 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
       {/* 分类筛选 */}
       <div className="examples-filter">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           className="examples-chip"
           data-active={catFilter === ""}
           onClick={() => setCatFilter("")}
         >
           全部
-        </button>
+        </Button>
         {categories.map((c) => (
-          <button
+          <Button
             key={c.id}
-            type="button"
+            variant="ghost"
+            size="sm"
             className="examples-chip"
             data-active={catFilter === c.id}
             onClick={() => setCatFilter(c.id)}
           >
             {c.name}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -129,14 +134,15 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
       <header className="example__head">
         {ex.type && <span className="example__type">{ex.type}</span>}
         <span className="example__cat">{catName}</span>
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           className="example__done"
           data-done={done}
           onClick={() => setExampleDone(ex.id, !done)}
         >
           {done ? "✓ 已完成" : "标记完成"}
-        </button>
+        </Button>
       </header>
 
       <h4 className="example__title">{ex.title}</h4>
@@ -146,16 +152,17 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
         dangerouslySetInnerHTML={{ __html: renderRichText(ex.problem) }}
       />
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="sm"
         className="example__toggle"
         aria-expanded={open}
+        leftIcon={<ChevronDown size={12} className={open ? "" : "rotate-[-90deg]"} />}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="example__toggle-icon">{open ? "▾" : "▸"}</span>
         {open ? "收起解答" : "显示解答"}
         <span className="example__toggle-count">{ex.steps.length} 步</span>
-      </button>
+      </Button>
 
       {open && (
         <div className="example__solution">
@@ -192,14 +199,15 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
               {ex.related.map((fid) => {
                 const f = formulaMap[fid];
                 return f ? (
-                  <button
+                  <Button
                     key={fid}
-                    type="button"
+                    variant="outline"
+                    size="sm"
                     className="example__related-link"
                     onClick={() => setPopupFormula(f)}
                   >
                     {f.title}
-                  </button>
+                  </Button>
                 ) : (
                   <span key={fid} className="example__related-link is-dangling">
                     {fid}
@@ -220,14 +228,14 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
               aria-hidden="true"
             />
             <div className="formula-popup" role="dialog" aria-modal="true">
-              <button
-                type="button"
+              <IconButton
+                tone="muted"
                 className="formula-popup__close"
                 aria-label="关闭"
                 onClick={() => setPopupFormula(null)}
               >
-                ✕
-              </button>
+                <X size={16} />
+              </IconButton>
               <h4 className="formula-popup__title">{popupFormula.title}</h4>
               <div
                 className="formula-popup__math"

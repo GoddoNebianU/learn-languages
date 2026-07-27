@@ -6,14 +6,14 @@
  * props 传入（content.ts / formula-registry.ts 现为 server-only）。
  * ========================================================================== */
 import { useEffect } from "react";
-import { useShallow } from "zustand/react/shallow";
+import { Card } from "@goddonebianu/design-system/card";
 import type { Chapter, Example, Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { PageHeader } from "../components/PageHeader";
 import { StatsDonut } from "../components/StatsDonut";
 import { StatsBar } from "../components/StatsBar";
-import { useProgressStore, type SubjectStat, type RecentReview } from "../store/useProgressStore";
-import { useFavoriteStore } from "../store/useFavoriteStore";
+import { useProgressStore } from "../store/useProgressStore";
+import { useFavoriteStore, parseChapterKey, parseFormulaKey } from "../store/useFavoriteStore";
 
 interface StatsClientProps {
   syllabus: Subject[];
@@ -42,12 +42,38 @@ function findChapter(
 }
 
 export function StatsClient({ syllabus, formulaViews, examples }: StatsClientProps) {
-  const totalReviewed = useProgressStore((s) => Object.keys(s.map).length);
-  const perSubject = useProgressStore(useShallow((s) => s.perSubject()));
-  const recent = useProgressStore(useShallow((s) => s.recent(12)));
-  const exampleDoneCount = useProgressStore((s) => s.countExamplesDone());
-  const favChapters = useFavoriteStore(useShallow((s) => s.chapterList()));
-  const favFormulas = useFavoriteStore(useShallow((s) => s.formulaList()));
+  /* Select raw state (stable references from Zustand) instead of calling store
+     methods that allocate new arrays/objects on each call — useShallow cannot
+     stabilize those, causing React 19 getServerSnapshot infinite loops. The
+     derived computations below are memoized automatically by React Compiler. */
+  const map = useProgressStore((s) => s.map);
+  const exampleMap = useProgressStore((s) => s.exampleMap);
+  const favItems = useFavoriteStore((s) => s.items);
+
+  const totalReviewed = Object.keys(map).length;
+  const exampleDoneCount = Object.keys(exampleMap).length;
+  const favChapters = Object.keys(favItems).reduce<number>(
+    (n, k) => n + (parseChapterKey(k) ? 1 : 0),
+    0
+  );
+  const favFormulas = Object.keys(favItems).reduce<number>(
+    (n, k) => n + (parseFormulaKey(k) ? 1 : 0),
+    0
+  );
+
+  const perSubject = syllabus.map((s) => {
+    let reviewed = 0;
+    for (const c of s.chapters) if (map[`${s.id}/${c.id}`]) reviewed++;
+    return { subjectId: s.id, name: s.name, short: s.short, reviewed, total: s.chapters.length };
+  });
+
+  const recent = Object.entries(map)
+    .map(([k, at]) => {
+      const [subjectId, chapterId] = k.split("/");
+      return { subjectId, chapterId, at };
+    })
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 12);
 
   const totalChapters = syllabus.reduce((n, s) => n + s.chapters.length, 0);
   const totalFormulas = formulaViews.reduce((n, v) => n + v.data.formulas.length, 0);
@@ -61,32 +87,32 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
     <div className="stats-page">
       <PageHeader title="复习统计" />
       <div className="stats-page__body">
-        <section className="stats__section">
+        <Card variant="default" padding="md" className="stats__section">
           <StatsDonut value={totalReviewed} total={totalChapters} label="章节复习进度" />
-        </section>
+        </Card>
 
-        <section className="stats__section">
+        <Card variant="default" padding="md" className="stats__section">
           <h3 className="stats__section-title">各科目完成率</h3>
           <div className="stats__bars">
-            {perSubject.map((s: SubjectStat) => (
+            {perSubject.map((s) => (
               <StatsBar key={s.subjectId} stat={s} />
             ))}
           </div>
-        </section>
+        </Card>
 
-        <section className="stats__section">
+        <Card variant="default" padding="md" className="stats__section">
           <StatsDonut value={exampleDoneCount} total={totalExamples} label="电磁场例题完成" />
-        </section>
+        </Card>
 
-        <section className="stats__section">
+        <Card variant="default" padding="md" className="stats__section">
           <h3 className="stats__section-title">收藏</h3>
           <div className="stats__cards">
             <div className="stats__card">
-              <div className="stats__card-num">{favFormulas.length}</div>
+              <div className="stats__card-num">{favFormulas}</div>
               <div className="stats__card-label">收藏公式</div>
             </div>
             <div className="stats__card">
-              <div className="stats__card-num">{favChapters.length}</div>
+              <div className="stats__card-num">{favChapters}</div>
               <div className="stats__card-label">收藏章节</div>
             </div>
             <div className="stats__card">
@@ -94,15 +120,15 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
               <div className="stats__card-label">公式总数</div>
             </div>
           </div>
-        </section>
+        </Card>
 
-        <section className="stats__section">
+        <Card variant="default" padding="md" className="stats__section">
           <h3 className="stats__section-title">最近复习</h3>
           {recent.length === 0 ? (
             <div className="stats__empty">还没有复习记录。标记章节为「已复习」后这里会显示。</div>
           ) : (
             <ul className="stats__recent">
-              {recent.map((r: RecentReview, i) => {
+              {recent.map((r, i) => {
                 const pair = findChapter(syllabus, r.subjectId, r.chapterId);
                 if (!pair) return null;
                 const subjShort = syllabus.find((s) => s.id === r.subjectId)?.short ?? r.subjectId;
@@ -120,7 +146,7 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
               })}
             </ul>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   );

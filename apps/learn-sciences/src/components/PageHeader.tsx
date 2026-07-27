@@ -5,11 +5,11 @@
  * 三种全宽页（公式手册 / 背记 / 例题）复用同一套页头结构与样式。
  * sticky 模式用于公式手册全幅粘性工具条（替换原 .fields-toolbar）；
  * 默认模式用于居中单列页（背记 / 例题）。
- *
- * react-router-dom → next：Link → next/link（to → href）。
  * ========================================================================== */
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@goddonebianu/design-system/button";
 
 interface PageHeaderProps {
   title: string;
@@ -27,16 +27,19 @@ export function PageHeader({
   title,
   subtitle,
   backTo = "/",
-  backLabel = "← 主页",
+  backLabel = "主页",
   sticky = false,
   children,
 }: PageHeaderProps) {
   return (
     <div className={`page-header${sticky ? "page-header--sticky" : ""}`}>
       <div className="page-header__left">
-        <Link className="page-header__back" href={backTo} title="返回考纲">
-          {backLabel}
-        </Link>
+        <Button asChild variant="ghost" size="sm">
+          <Link href={backTo} title="返回考纲">
+            <ArrowLeft size={14} className="mr-1" aria-hidden="true" />
+            {backLabel}
+          </Link>
+        </Button>
         <div className="page-header__title">
           <span className="page-header__name">{title}</span>
           {subtitle && <span className="page-header__sub">{subtitle}</span>}
