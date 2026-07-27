@@ -19,7 +19,8 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "postinstall": "prisma generate",
-    "prepare": "husky"
+    "prepare": "husky",
+    "preinstall": "git config --local url.\"https://github.com/\".insteadOf git@github.com: 2>/dev/null || true"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
