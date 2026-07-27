@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@goddonebianu/design-system':
-        specifier: file:../design-system
-        version: file:../design-system(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: github:GoddoNebianU/design-system#v0.1.0
+        version: git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@serwist/cli':
         specifier: ^9.5.12
         version: 9.5.12(@types/node@26.1.1)(browserslist@4.28.6)(esbuild@0.28.1)(typescript@5.9.3)
@@ -388,8 +388,9 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@goddonebianu/design-system@file:../design-system':
-    resolution: {directory: ../design-system, type: directory}
+  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06':
+    resolution: {commit: ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06, repo: git@github.com:GoddoNebianU/design-system.git, type: git}
+    version: 0.1.0
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -3624,7 +3625,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@goddonebianu/design-system@file:../design-system(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@goddonebianu/design-system@git+https://git@github.com:GoddoNebianU/design-system.git#ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@radix-ui/react-accordion': 1.2.20(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@radix-ui/react-avatar': 1.2.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
