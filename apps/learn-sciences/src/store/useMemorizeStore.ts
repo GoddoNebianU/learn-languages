@@ -16,7 +16,8 @@ function readSet(): KnownSet {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as KnownSet) : {};
-  } catch {
+  } catch (e) {
+    console.warn("useMemorizeStore: failed to read known set from localStorage", e);
     return {};
   }
 }
@@ -24,8 +25,8 @@ function readSet(): KnownSet {
 function writeSet(set: KnownSet): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(set));
-  } catch {
-    /* noop */
+  } catch (e) {
+    console.warn("useMemorizeStore: failed to write known set to localStorage", e);
   }
 }
 

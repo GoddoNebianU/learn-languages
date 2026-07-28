@@ -12,41 +12,19 @@
  * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Circle, Inbox, ListOrdered, Shuffle } from "lucide-react";
+import { Check, Inbox, ListOrdered, Shuffle } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
 import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { Progress } from "@goddonebianu/design-system/progress";
 import { Select } from "@goddonebianu/design-system/select";
-import type { Formula, SymbolDef, SymbolDict } from "../data/types";
+import type { Formula, SymbolDef } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
-import { renderDisplay } from "../lib/katex";
-import { getRegistry, markupSymbols } from "../lib/markupSymbols";
 import { PageHeader } from "../components/PageHeader";
 import { SymbolPopover } from "../components/SymbolPopover";
 import { memorizeKey, useMemorizeStore } from "../store/useMemorizeStore";
-
-const SPACE = " ";
-const ENTER = "Enter";
-
-/** 判断事件目标是否在可编辑控件里（键盘快捷键需放行） */
-function isEditableTarget(t: EventTarget | null): boolean {
-  const el = t as HTMLElement | null;
-  if (!el) return false;
-  const tag = el.tagName;
-  return tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || el.isContentEditable;
-}
-
-/** 线性同余 seeded 随机（给定 seed 产生稳定打乱） */
-function seededShuffle<T>(arr: readonly T[], seed: number): T[] {
-  const out = [...arr];
-  let s = seed || 1;
-  for (let i = out.length - 1; i > 0; i--) {
-    s = (s * 1103515245 + 12345) & 0x7fffffff;
-    const j = s % (i + 1);
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+import { seededShuffle } from "./memorize/utils";
+import { useMemorizeKeyboard } from "./memorize/useKeyboardShortcuts";
+import { MemorizeCard } from "./memorize/MemorizeCard";
 
 interface MemorizeClientProps {
   formulaViews: FormulaView[];
@@ -76,7 +54,6 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
 
   const view = formulaViews.find((v) => v.id === viewId) ?? formulaViews[0];
   const { categories, formulas, symbols } = view.data;
-  const registry = getRegistry(symbols as SymbolDict);
 
   // 按当前选择过滤（科目在 viewId 切换时随 view 变）
   const baseDeck: Formula[] = formulas.filter(
@@ -131,33 +108,15 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
   const currentKnown = current ? Boolean(known[memorizeKey(view.id, current.id)]) : false;
 
   // —— 键盘快捷键 ——
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (isEditableTarget(e.target)) return;
-      const k = e.key;
-      if (k === "ArrowRight" || k === "n") {
-        e.preventDefault();
-        go(1);
-      } else if (k === "ArrowLeft" || k === "l" || k === "p") {
-        e.preventDefault();
-        go(-1);
-      } else if (k === SPACE || k === ENTER) {
-        e.preventDefault();
-        mainAction();
-      } else if (k === "m") {
-        if (current) {
-          e.preventDefault();
-          toggleKnown(memorizeKey(view.id, current.id));
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [revealed, total, current, view.id]);
-
-  const answerHtml = current
-    ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols as SymbolDict))
-    : "";
+  useMemorizeKeyboard({
+    total,
+    hasCurrent: Boolean(current),
+    viewId: view.id,
+    revealed,
+    go,
+    mainAction,
+    toggleCurrentKnown: current ? () => toggleKnown(memorizeKey(view.id, current.id)) : () => {},
+  });
 
   // 符号点击弹窗（与公式手册一致：点答案里的符号 → 显示定义）
   const [popover, setPopover] = useState<{
@@ -165,19 +124,6 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     def: SymbolDef;
     anchor: HTMLElement;
   } | null>(null);
-  const onAnswerClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!registry) return;
-    const sym = (e.target as HTMLElement).closest(".sym") as HTMLElement | null;
-    if (!sym) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const m = (sym.getAttribute("class") || "").match(/sym-([A-Za-z0-9_-]+)/);
-    if (!m) return;
-    const token = registry.resolve(m[1]);
-    if (!token) return;
-    const def = (symbols as SymbolDict)[token];
-    if (def) setPopover({ token, def, anchor: sym });
-  };
 
   const catName =
     catFilter === ""
@@ -268,115 +214,27 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
       />
 
       {/* 闪卡 */}
-      {total === 0 ? (
+      {total === 0 || !current ? (
         <EmptyState
           icon={<Inbox size={24} />}
           title="当前筛选下没有公式。"
           description="试试关闭「仅必背」或切换分类。"
         />
       ) : (
-        <article
-          className="memorize-card"
-          data-revealed={revealed}
-          onClick={() => (!revealed ? reveal() : undefined)}
-          title={revealed ? "按 → 看下一张" : "点击或按空格揭晓答案"}
-        >
-          <header className="memorize-card__head">
-            <span className="memorize-card__index">
-              第 {pos + 1} / {total}
-            </span>
-            <span className="memorize-card__cat">
-              {categories.find((c) => c.id === current.cat)?.name}
-            </span>
-            <Button
-              variant={currentKnown ? "default" : "ghost"}
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleKnown(memorizeKey(view.id, current.id));
-              }}
-              title="标记此公式为已掌握（m）"
-              aria-pressed={currentKnown}
-            >
-              {currentKnown ? (
-                <>
-                  <Check size={14} aria-hidden="true" /> 会了
-                </>
-              ) : (
-                <>
-                  <Circle size={14} aria-hidden="true" /> 会了
-                </>
-              )}
-            </Button>
-          </header>
-
-          <div className="memorize-card__title">{current.title}</div>
-
-          <div className="memorize-card__body">
-            <div className="memorize-card__body-inner">
-              {!revealed ? (
-                <div className="memorize-card__hint">
-                  <span className="memorize-card__hint-line">回想这条公式</span>
-                  <span className="memorize-card__hint-key">
-                    点击卡片 / 按 <kbd>Space</kbd> 揭晓
-                  </span>
-                </div>
-              ) : (
-                <div
-                  className="memorize-card__answer"
-                  onClick={onAnswerClick}
-                  dangerouslySetInnerHTML={{ __html: answerHtml }}
-                />
-              )}
-
-              {revealed && current.note && <p className="memorize-card__note">{current.note}</p>}
-            </div>
-          </div>
-
-          <footer className="memorize-card__foot">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(-1);
-              }}
-            >
-              <ArrowLeft size={14} aria-hidden="true" />
-              上一张 <kbd className="memorize-kbd">←</kbd>
-            </Button>
-
-            <Button
-              variant="default"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                mainAction();
-              }}
-            >
-              {revealed ? (
-                <>
-                  下一张
-                  <ArrowRight size={14} aria-hidden="true" />
-                </>
-              ) : (
-                "揭晓答案"
-              )}
-              <kbd className="memorize-kbd">Space</kbd>
-            </Button>
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                go(1);
-              }}
-            >
-              下一张 <kbd className="memorize-kbd">→</kbd>
-            </Button>
-          </footer>
-        </article>
+        <MemorizeCard
+          current={current}
+          pos={pos}
+          total={total}
+          revealed={revealed}
+          currentKnown={currentKnown}
+          categories={categories}
+          symbols={symbols}
+          onReveal={reveal}
+          onGo={go}
+          onMainAction={mainAction}
+          onToggleKnown={() => toggleKnown(memorizeKey(view.id, current.id))}
+          onPopoverChange={setPopover}
+        />
       )}
 
       {/* 键盘提示 */}

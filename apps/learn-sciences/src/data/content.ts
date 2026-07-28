@@ -72,7 +72,9 @@ function assembleByCategory<T extends { cat: string }>(
 
 /* ---------------- 电磁场 ---------------- */
 export const FIELDS_CATEGORIES = fieldsCats as FormulaCategory[];
-export const FIELDS_SYMBOLS = fieldsSyms as unknown as SymbolDict;
+// 单层 as（AGENTS.md 禁双 cast）：JSON 经 resolveJsonModule 推断为字面量结构、
+// 无 index signature，无法直接赋给 Record<string, SymbolDef>。
+export const FIELDS_SYMBOLS = fieldsSyms as SymbolDict;
 export const FIELDS_FORMULAS = assembleByCategory(
   FIELDS_CATEGORIES,
   FIELDS_FORMULA_FILES,
@@ -88,7 +90,7 @@ export const FIELDS_EXAMPLES = assembleByCategory(
 
 /* ---------------- 自动控制原理 ---------------- */
 export const ZIKONG_CATEGORIES = zikongCats as FormulaCategory[];
-export const ZIKONG_SYMBOLS = zikongSyms as unknown as SymbolDict;
+export const ZIKONG_SYMBOLS = zikongSyms as SymbolDict;
 export const ZIKONG_FORMULAS = assembleByCategory(
   ZIKONG_CATEGORIES,
   ZIKONG_FORMULA_FILES,

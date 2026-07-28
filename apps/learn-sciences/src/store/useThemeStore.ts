@@ -20,7 +20,8 @@ function storedTheme(): Theme | null {
   try {
     const v = localStorage.getItem(STORAGE_KEY);
     return v === "light" || v === "dark" ? v : null;
-  } catch {
+  } catch (e) {
+    console.warn("useThemeStore: failed to read theme from localStorage", e);
     return null;
   }
 }
@@ -68,8 +69,8 @@ export const useThemeStore = create<ThemeState>()((set, get) => ({
     applyToDom(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* localStorage 不可用时静默降级 */
+    } catch (e) {
+      console.warn("useThemeStore: failed to persist theme to localStorage", e);
     }
     set({ theme: next, remembered: true });
   },
@@ -78,8 +79,8 @@ export const useThemeStore = create<ThemeState>()((set, get) => ({
     applyToDom(t);
     try {
       localStorage.setItem(STORAGE_KEY, t);
-    } catch {
-      /* noop */
+    } catch (e) {
+      console.warn("useThemeStore: failed to persist theme to localStorage", e);
     }
     set({ theme: t, remembered: true });
   },

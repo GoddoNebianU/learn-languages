@@ -1,6 +1,6 @@
 /* ==========================================================================
    设计令牌（Design Tokens）—— 迁移自 legacy/css/variables.css
-   风格：素雅 / 低饱和 / 中性。亮暗双模式 + 科目主题色（数电灰蓝 / 模电暖灰 / 电磁场紫灰）。
+   风格：素雅 / 低饱和 / 中性。亮暗双模式 + 科目主题色（电磁场紫灰）。
    无渐变、小圆角（3-4px）、细边框。
    ========================================================================== */
 :root {
@@ -56,8 +56,8 @@
   --fields-nav-w: 244px;
 }
 
-/* 默认 accent（无 [data-subject] 时，如主页 / 公式手册页）。电磁场紫灰。
-   被下方 [data-subject="shudian|modian|fields"] 块按 specificity 覆盖。 */
+/* 默认 accent（无 [data-subject] 时，如主页；以及 dianci/zikong 章节页 —— 二者均
+   落到默认电磁场紫灰）。被下方 [data-subject="fields"] 块按 specificity 覆盖。 */
 :root {
   --accent: #6b6f8a;
   --accent-2: #7e83a0;
@@ -114,47 +114,8 @@
   --glow: rgba(0, 0, 0, 0.4);
 }
 
-/* 科目主题色 —— 数电（低饱和灰蓝 / slate） */
-:root[data-subject="shudian"] {
-  --accent: #475569;
-  --accent-2: #64748b;
-  --accent-strong: #334155;
-  --accent-soft: rgba(71, 85, 105, 0.1);
-  --accent-line: #334155;
-  --accent-glow: var(--glow);
-  --accent-contrast: #ffffff;
-  --accent-text: #475569;
-}
-:root[data-theme="dark"][data-subject="shudian"] {
-  --accent: #94a3b8;
-  --accent-2: #94a3b8;
-  --accent-strong: #cbd5e1;
-  --accent-soft: rgba(148, 163, 184, 0.12);
-  --accent-line: #475569;
-  --accent-text: #94a3b8;
-}
-
-/* 科目主题色 —— 模电（低饱和暖灰 / stone） */
-:root[data-subject="modian"] {
-  --accent: #78716c;
-  --accent-2: #8a827b;
-  --accent-strong: #57534e;
-  --accent-soft: rgba(120, 113, 108, 0.1);
-  --accent-line: #57534e;
-  --accent-glow: var(--glow);
-  --accent-contrast: #ffffff;
-  --accent-text: #78716c;
-}
-:root[data-theme="dark"][data-subject="modian"] {
-  --accent: #a8a29e;
-  --accent-2: #a8a29e;
-  --accent-strong: #d6d3d1;
-  --accent-soft: rgba(168, 162, 158, 0.12);
-  --accent-line: #57534e;
-  --accent-text: #a8a29e;
-}
-
-/* 科目主题色 —— 电磁场（低饱和紫灰） */
+/* 科目主题色 —— 电磁场（低饱和紫灰）。dianci 与 zikong 章节页无独立主题块，
+   落到上方默认 :root 紫灰（dianci = 电磁场，同色；zikong 沿用中性底色）。 */
 :root[data-subject="fields"] {
   --accent: #6b6f8a;
   --accent-2: #7e83a0;

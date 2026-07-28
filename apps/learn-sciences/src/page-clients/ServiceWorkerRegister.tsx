@@ -7,7 +7,8 @@
  * - 仅在浏览器 useEffect 里访问 navigator（SSR 安全）
  * - 仅 production 注册：dev 下 sw.js 不存在（disablePrecacheManifest:true），
  *   注册会 404 + 反复触发 update found 循环，所以关掉
- * - 失败静默 catch：SW 注册失败不应阻塞主功能（与原 vite-plugin-pwa 行为一致）
+ * - 失败 console.warn：SW 注册失败不阻塞主功能（与原 vite-plugin-pwa 行为一致），
+ *   但留下日志便于排查（如 HTTPS 缺失 / SW 文件 404）。
  * ========================================================================== */
 import { useEffect } from "react";
 
@@ -19,8 +20,8 @@ export function ServiceWorkerRegister() {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
       return;
     }
-    navigator.serviceWorker.register(SW_URL).catch(() => {
-      /* SW 注册失败不阻塞主功能 */
+    navigator.serviceWorker.register(SW_URL).catch((e: unknown) => {
+      console.warn("ServiceWorker registration failed", e);
     });
   }, []);
 

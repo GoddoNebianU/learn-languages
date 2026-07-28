@@ -74,19 +74,9 @@
   color: var(--accent-strong);
 }
 /* 科目条形图填充色（覆盖 <Progress variant="default"> 的 [&>*]:bg-primary-500，
-   按行动态着色：shudian 灰 / modian 棕。选择器目标 = Progress 内 [role="progressbar"] > div = fill 元素） */
-.stats__bar[data-subject="shudian"] [role="progressbar"] > div {
-  background: #475569;
-}
-.stats__bar[data-subject="modian"] [role="progressbar"] > div {
-  background: #78716c;
-}
-:root[data-theme="dark"] .stats__bar[data-subject="shudian"] [role="progressbar"] > div {
-  background: #94a3b8;
-}
-:root[data-theme="dark"] .stats__bar[data-subject="modian"] [role="progressbar"] > div {
-  background: #a8a29e;
-}
+   按行动态着色。当前两个科目均落到默认电磁场紫灰，无 per-subject 覆盖；
+   若将来引入新主题色，在此按 [data-subject="..."] 补充。选择器目标 =
+   Progress 内 [role="progressbar"] > div = fill 元素） */
 
 /* 卡片网格 */
 .stats__cards {

@@ -21,7 +21,8 @@ function readMap(): ProgressMap {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as ProgressMap) : {};
-  } catch {
+  } catch (e) {
+    console.warn("useProgressStore: failed to read reviewed map from localStorage", e);
     return {};
   }
 }
@@ -29,8 +30,8 @@ function readMap(): ProgressMap {
 function writeMap(map: ProgressMap): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    /* 静默降级 */
+  } catch (e) {
+    console.warn("useProgressStore: failed to write reviewed map to localStorage", e);
   }
 }
 
@@ -38,7 +39,8 @@ function readExampleMap(): ProgressMap {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_EXAMPLES);
     return raw ? (JSON.parse(raw) as ProgressMap) : {};
-  } catch {
+  } catch (e) {
+    console.warn("useProgressStore: failed to read examples-done map from localStorage", e);
     return {};
   }
 }
@@ -46,8 +48,8 @@ function readExampleMap(): ProgressMap {
 function writeExampleMap(map: ProgressMap): void {
   try {
     localStorage.setItem(STORAGE_KEY_EXAMPLES, JSON.stringify(map));
-  } catch {
-    /* 静默降级 */
+  } catch (e) {
+    console.warn("useProgressStore: failed to write examples-done map to localStorage", e);
   }
 }
 

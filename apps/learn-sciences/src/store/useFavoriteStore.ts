@@ -19,7 +19,8 @@ function readSet(): FavoriteSet {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as FavoriteSet) : {};
-  } catch {
+  } catch (e) {
+    console.warn("useFavoriteStore: failed to read favorites from localStorage", e);
     return {};
   }
 }
@@ -27,8 +28,8 @@ function readSet(): FavoriteSet {
 function writeSet(set: FavoriteSet): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(set));
-  } catch {
-    /* noop */
+  } catch (e) {
+    console.warn("useFavoriteStore: failed to write favorites to localStorage", e);
   }
 }
 

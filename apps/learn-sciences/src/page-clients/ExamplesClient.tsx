@@ -63,7 +63,10 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
   return (
     <div className="examples-root">
-      <PageHeader title="电磁场例题" subtitle={`已完成 ${doneCount}/${total} · 8 分类`} />
+      <PageHeader
+        title="电磁场例题"
+        subtitle={`已完成 ${doneCount}/${total} · ${categories.length} 分类`}
+      />
 
       {/* 分类筛选 */}
       <div className="examples-filter">

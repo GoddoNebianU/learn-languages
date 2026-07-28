@@ -67,7 +67,9 @@ interface RawSubject {
 }
 
 /** 按 syllabus/<subject>.json 顺序拼装；首页与侧栏的科目展示顺序由此决定。 */
-const RAW: RawSubject[] = [dianciRaw, zikongRaw] as unknown as RawSubject[];
+// 单层 as（AGENTS.md 禁双 cast）：数组字面量类型 (typeof dianciRaw | typeof zikongRaw)[]
+// 不会自动 widening 到 RawSubject[]，需显式断言到目标元素类型。
+const RAW: RawSubject[] = [dianciRaw, zikongRaw] as RawSubject[];
 
 export const SYLLABUS: Subject[] = RAW.map((s) => ({
   ...s,
