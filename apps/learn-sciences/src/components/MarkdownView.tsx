@@ -8,7 +8,7 @@
  * getChapterMarkdown(chapter.file)，但 chapters.ts 现为 server-only（fs 读取），
  * client 不能直接 import。改为：父级（OutlineClient）通过 prop md 传入正文。
  * ========================================================================== */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { marked } from "marked";
 import type { Chapter, Subject } from "../data/types";
 import { protectMath, restoreAndRenderMath } from "../lib/katex";
@@ -20,58 +20,28 @@ interface MarkdownViewProps {
   md: string;
 }
 
-interface ViewState {
-  status: "loading" | "ready" | "error";
-  html: string;
-  /** protectMath 返回的原文仓库，用于还原 */
-  store: string[];
-  error: string;
-}
-
 marked.setOptions({ gfm: true, breaks: false });
 
 export function MarkdownView({ chapter, md }: MarkdownViewProps) {
-  const [state, setState] = useState<ViewState>({
-    status: "loading",
-    html: "",
-    store: [],
-    error: "",
-  });
-  const bodyRef = useRef<HTMLDivElement>(null);
+  // md 解析是纯同步计算：渲染期推导，React Compiler 自动 memoize（避免 setState in effect 的级联渲染）。
+  const parsed = md
+    ? (() => {
+        const { text: protectedMd, store } = protectMath(md);
+        const html = marked.parse(protectedMd, { async: false }) as string;
+        return { html, store };
+      })()
+    : null;
 
-  useEffect(() => {
-    if (!md) {
-      setState({
-        status: "error",
-        html: "",
-        store: [],
-        error: `章节正文未找到：${chapter.file}`,
-      });
-      return;
-    }
-    const { text: protectedMd, store } = protectMath(md);
-    const html = marked.parse(protectedMd, { async: false }) as string;
-    setState({ status: "ready", html, store, error: "" });
-  }, [chapter.file, md]);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   // DOM 插入后还原公式 + KaTeX 渲染 + 表格包裹 + 外链处理
   useEffect(() => {
-    if (state.status !== "ready" || !bodyRef.current) return;
-    restoreAndRenderMath(bodyRef.current, state.store);
+    if (!parsed || !bodyRef.current) return;
+    restoreAndRenderMath(bodyRef.current, parsed.store);
     postProcess(bodyRef.current);
-  }, [state]);
+  }, [parsed]);
 
-  if (state.status === "loading") {
-    return (
-      <div className="state state--loading">
-        <span className="state__icon">◉</span>
-        <div className="state__title">正在加载大纲…</div>
-        <div className="state__desc">正在拉取章节内容</div>
-      </div>
-    );
-  }
-
-  if (state.status === "error") {
+  if (!parsed) {
     const name = `第${Number(chapter.id)}章 ${chapter.title}`;
     return (
       <div className="state state--error">
@@ -80,7 +50,7 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
         <div className="state__desc">
           {name} 无法加载
           <br />
-          {state.error}
+          章节正文未找到：{chapter.file}
           <br />
           <br />
           请确认通过 http(s):// 访问，而非 file:// 协议。
@@ -89,7 +59,9 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
     );
   }
 
-  return <div ref={bodyRef} className="md-body" dangerouslySetInnerHTML={{ __html: state.html }} />;
+  return (
+    <div ref={bodyRef} className="md-body" dangerouslySetInnerHTML={{ __html: parsed.html }} />
+  );
 }
 
 /** marked 后处理：表格包一层 .table-wrap 以便横向滚动；外链新窗口打开 */

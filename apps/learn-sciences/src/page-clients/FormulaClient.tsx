@@ -17,7 +17,7 @@
  * 数据（view + allViews）由 server 端 page.tsx 通过 props 传入（content.ts
  * 现为 server-only，client 不能直接 import）。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 import { Search, Star, X } from "lucide-react";
@@ -53,10 +53,17 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     anchor: HTMLElement;
   } | null>(null);
 
+  // URL catId 变化 → 同步 activeCat（state-during-render 模式：避免 setState in effect）。
+  const [lastUrlCatId, setLastUrlCatId] = useState<string | undefined>(catId);
+  if (catId !== lastUrlCatId) {
+    setLastUrlCatId(catId);
+    if (catId) setActiveCat(catId);
+  }
+
   const mainRef = useRef<HTMLDivElement>(null);
 
   const { categories, formulas, symbols } = view.data;
-  const registry = useMemo(() => getRegistry(symbols), [symbols]);
+  const registry = getRegistry(symbols);
 
   const favList = useFavoriteStore(useShallow((s) => s.formulaList()));
   const favCount = useFavoriteStore((s) => s.count);
@@ -66,42 +73,39 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
     document.title = `${view.title} · 公式手册 · 电子技术基础考纲`;
   }, [view]);
 
+  // catId 变化的副作用（滚动定位）：useEffect 只做 DOM 操作，不调 setState。
   useEffect(() => {
     if (!catId) return;
-    setActiveCat(catId);
     const el = document.getElementById(`cat-${CSS.escape(catId)}`);
     if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
   }, [catId]);
 
-  const onNavigate = useCallback((cId: string) => {
+  const onNavigate = (cId: string) => {
     setActiveCat(cId);
     const el = document.getElementById(`cat-${CSS.escape(cId)}`);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
+  };
 
   // scrollspy 回调：仅更新高亮，绝不触发滚动（否则会覆盖用户点击的目标分类）
-  const onHighlight = useCallback((cId: string) => {
+  const onHighlight = (cId: string) => {
     setActiveCat(cId);
-  }, []);
+  };
 
-  const onContainerClick = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!registry) return;
-      const target = e.target as HTMLElement;
-      const sym = target.closest(".sym") as HTMLElement | null;
-      if (!sym) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const cls = sym.getAttribute("class") || "";
-      const m = cls.match(/sym-([A-Za-z0-9_-]+)/);
-      if (!m) return;
-      const token = registry.resolve(m[1]);
-      if (!token) return;
-      const def = symbols[token];
-      if (def) setPopover({ token, def, anchor: sym });
-    },
-    [registry, symbols]
-  );
+  const onContainerClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!registry) return;
+    const target = e.target as HTMLElement;
+    const sym = target.closest(".sym") as HTMLElement | null;
+    if (!sym) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const cls = sym.getAttribute("class") || "";
+    const m = cls.match(/sym-([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    const token = registry.resolve(m[1]);
+    if (!token) return;
+    const def = symbols[token];
+    if (def) setPopover({ token, def, anchor: sym });
+  };
 
   const q = filter.trim().toLowerCase();
   const trimmedFilter = filter.trim();
@@ -117,16 +121,15 @@ export function FormulaClient({ view, allViews }: FormulaClientProps) {
   };
 
   // 收藏模式下：跨视图收集已收藏公式，按视图分组
-  const favGroups = useMemo(() => {
-    if (!favMode) return [];
-    return allViews
-      .map((v) => {
-        const ids = new Set(favList.filter((f) => f.viewId === v.id).map((f) => f.formulaId));
-        const fs = v.data.formulas.filter((f) => ids.has(f.id));
-        return { view: v, formulas: fs };
-      })
-      .filter((g) => g.formulas.length > 0);
-  }, [favMode, favList, allViews]);
+  const favGroups = favMode
+    ? allViews
+        .map((v) => {
+          const ids = new Set(favList.filter((f) => f.viewId === v.id).map((f) => f.formulaId));
+          const fs = v.data.formulas.filter((f) => ids.has(f.id));
+          return { view: v, formulas: fs };
+        })
+        .filter((g) => g.formulas.length > 0)
+    : [];
 
   return (
     <div className="fields-root">

@@ -11,7 +11,7 @@
  *
  * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@goddonebianu/design-system/button";
 import type { Formula, SymbolDef, SymbolDict } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
@@ -60,54 +60,49 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
   const [revealed, setRevealed] = useState(false);
   const [seenCount, setSeenCount] = useState(0); // 本次会话已看（揭晓过）计数
 
+  // 切换范围（科目/分类/必背）→ 复位闪卡（state-during-render 模式：避免 setState in effect）。
+  const resetKey = `${viewId}|${catFilter}|${mustMemorizeOnly}`;
+  const [lastResetKey, setLastResetKey] = useState(resetKey);
+  if (lastResetKey !== resetKey) {
+    setLastResetKey(resetKey);
+    setPos(0);
+    setRevealed(false);
+    setSeenCount(0);
+  }
+
   const view = formulaViews.find((v) => v.id === viewId) ?? formulaViews[0];
   const { categories, formulas, symbols } = view.data;
-  const registry = useMemo(() => getRegistry(symbols as SymbolDict), [symbols]);
+  const registry = getRegistry(symbols as SymbolDict);
 
   // 按当前选择过滤（科目在 viewId 切换时随 view 变）
-  const baseDeck = useMemo<Formula[]>(
-    () =>
-      formulas.filter(
-        (f) =>
-          (catFilter === "" || f.cat === catFilter) && (!mustMemorizeOnly || f.memorize !== false)
-      ),
-    [formulas, catFilter, mustMemorizeOnly]
+  const baseDeck: Formula[] = formulas.filter(
+    (f) => (catFilter === "" || f.cat === catFilter) && (!mustMemorizeOnly || f.memorize !== false)
   );
 
-  const deck = useMemo<Formula[]>(
-    () => (shuffleSeed === 0 ? baseDeck : seededShuffle(baseDeck, shuffleSeed)),
-    [baseDeck, shuffleSeed]
-  );
+  const deck: Formula[] = shuffleSeed === 0 ? baseDeck : seededShuffle(baseDeck, shuffleSeed);
 
   const total = deck.length;
   const current = deck[pos];
 
+  // 打乱/总数变化 → 仅隐藏答案、钳制 pos（state-during-render 模式）。
+  const clampKey = `${shuffleSeed}|${total}`;
+  const [lastClampKey, setLastClampKey] = useState(clampKey);
+  if (lastClampKey !== clampKey) {
+    setLastClampKey(clampKey);
+    setRevealed(false);
+    setPos((p) => (total === 0 ? 0 : Math.min(p, total - 1)));
+  }
+
   // 已会集合（订阅）
   const known = useMemorizeStore((s) => s.known);
   const toggleKnown = useMemorizeStore((s) => s.toggleKnown);
-  const knownInDeck = useMemo(
-    () => deck.filter((f) => known[memorizeKey(view.id, f.id)]).length,
-    [deck, known, view.id]
-  );
+  const knownInDeck = deck.filter((f) => known[memorizeKey(view.id, f.id)]).length;
 
   // 主题色随选中科目
   useEffect(() => {
     document.documentElement.setAttribute("data-subject", view.subject);
     document.title = "公式背记 · 电子技术基础考纲";
   }, [view]);
-
-  // 切换范围（科目/分类/必背）→ 复位闪卡
-  useEffect(() => {
-    setPos(0);
-    setRevealed(false);
-    setSeenCount(0);
-  }, [viewId, catFilter, mustMemorizeOnly]);
-
-  // 打乱变化 → 仅隐藏答案、钳制 pos
-  useEffect(() => {
-    setRevealed(false);
-    setPos((p) => (total === 0 ? 0 : Math.min(p, total - 1)));
-  }, [shuffleSeed, total]);
 
   // —— 动作 ——
   const go = (dir: 1 | -1) => {
@@ -154,16 +149,11 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed, total, current, view.id]);
 
-  const answerHtml = useMemo(
-    () =>
-      current
-        ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols as SymbolDict))
-        : "",
-    [current, symbols]
-  );
+  const answerHtml = current
+    ? renderDisplay(markupSymbols(current.latex, current.symbols, symbols as SymbolDict))
+    : "";
 
   // 符号点击弹窗（与公式手册一致：点答案里的符号 → 显示定义）
   const [popover, setPopover] = useState<{
@@ -171,22 +161,19 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
     def: SymbolDef;
     anchor: HTMLElement;
   } | null>(null);
-  const onAnswerClick = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!registry) return;
-      const sym = (e.target as HTMLElement).closest(".sym") as HTMLElement | null;
-      if (!sym) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const m = (sym.getAttribute("class") || "").match(/sym-([A-Za-z0-9_-]+)/);
-      if (!m) return;
-      const token = registry.resolve(m[1]);
-      if (!token) return;
-      const def = (symbols as SymbolDict)[token];
-      if (def) setPopover({ token, def, anchor: sym });
-    },
-    [registry, symbols]
-  );
+  const onAnswerClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!registry) return;
+    const sym = (e.target as HTMLElement).closest(".sym") as HTMLElement | null;
+    if (!sym) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const m = (sym.getAttribute("class") || "").match(/sym-([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    const token = registry.resolve(m[1]);
+    if (!token) return;
+    const def = (symbols as SymbolDict)[token];
+    if (def) setPopover({ token, def, anchor: sym });
+  };
 
   const catName =
     catFilter === ""
