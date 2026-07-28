@@ -93,7 +93,7 @@ export default function PitchPracticePage() {
   const hasNote = lastPitch.length > 0;
 
   return (
-    <div className="bg-background-secondary min-h-screen">
+    <div className="min-h-screen bg-background-secondary">
       <header className="border-b border-border bg-card shadow-sm">
         <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
           <Button variant="ghost" size="sm" asChild>

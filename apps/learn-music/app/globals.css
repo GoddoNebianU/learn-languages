@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "@goddonebianu/design-system";
+@source "../node_modules/@goddonebianu/design-system/src";
 @import "@goddonebianu/design-system/tokens.css";
 
 /* Intentional override: project uses monospace body font for "music notation" aesthetic.
