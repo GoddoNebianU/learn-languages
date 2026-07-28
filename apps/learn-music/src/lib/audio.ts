@@ -162,11 +162,15 @@ export const playRandomKey = async (ctx: AudioContext, callback: (key: PianoKey)
       try {
         osc.stop();
         osc.disconnect();
-      } catch {}
+      } catch {
+        // 节点可能已自然停止/被 GC：清理是 best-effort，无需抛错。
+      }
     });
     try {
       master.disconnect();
-    } catch {}
+    } catch {
+      // master 可能已断开：清理是 best-effort。
+    }
   };
 
   const index = Math.floor(Math.random() * PRACTICE_RANGE.length);
