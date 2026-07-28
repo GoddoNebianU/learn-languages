@@ -250,7 +250,7 @@ function analyzeFile(
   });
 }
 
-export function analyzeCodeReferences(srcDirs: string[]): CodeReferences {
+export function analyzeCodeReferences(srcDir: string): CodeReferences {
   const usedKeys = new Set<string>();
   const dynamicKeySites: string[] = [];
   const rootNamespaceSites: string[] = [];
@@ -263,9 +263,9 @@ export function analyzeCodeReferences(srcDirs: string[]): CodeReferences {
       else if (/\.[tc]sx?$/.test(entry.name)) files.push(full);
     }
   };
-  for (const d of srcDirs) walkSrc(d);
+  walkSrc(srcDir);
 
-  const root = process.cwd();
+  const root = path.resolve(srcDir, "..");
   const configPath = path.join(root, "tsconfig.json");
   let compilerOptions: ts.CompilerOptions = {};
   if (fs.existsSync(configPath)) {

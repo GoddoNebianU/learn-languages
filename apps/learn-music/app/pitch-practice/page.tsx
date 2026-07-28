@@ -8,7 +8,7 @@ import { delay } from "@/lib/utils";
 import { ACCURACY_EMA_ALPHA, REVEAL_DELAY_MS } from "@/lib/config";
 import AccuracyForm from "@/components/AccuracyForm";
 import type { PianoKey } from "@/lib/piano";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@goddonebianu/design-system/button";

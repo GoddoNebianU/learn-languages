@@ -1,15 +1,11 @@
-import { Link } from "@/i18n/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
 import { Heading } from "@goddonebianu/design-system/heading";
 import { AudioLines, Ear, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-
-type Props = {
-  params: Promise<{ locale: string }>;
-};
 
 type ToolEntry = {
   href: string;
@@ -24,9 +20,7 @@ const TOOLS: ToolEntry[] = [
   { href: "/recorder", titleKey: "recorder", descKey: "recorderDesc", icon: Wind },
 ];
 
-export default async function HomePage({ params }: Props) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default async function HomePage() {
   const t = await getTranslations("home");
 
   return (

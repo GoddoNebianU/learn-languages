@@ -1,39 +1,43 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { Button } from "@goddonebianu/design-system/button";
+import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { Button } from "@goddonebianu/design-system/button";
+import { SUPPORTED_LOCALES } from "@/config/i18n";
+import { setLocale } from "@/actions/set-locale";
 
-const LANGUAGES: { code: Locale }[] = [{ code: "en" }, { code: "zh" }];
+const LABEL_KEYS: Record<(typeof SUPPORTED_LOCALES)[number], "en" | "zh"> = {
+  "en-US": "en",
+  "zh-CN": "zh",
+};
 
 export function LanguageSwitcher() {
-  const locale = useLocale() as Locale;
+  const locale = useLocale() as (typeof SUPPORTED_LOCALES)[number];
   const router = useRouter();
-  const pathname = usePathname();
   const t = useTranslations("langSwitch");
   const [, startTransition] = useTransition();
 
-  const switchTo = (next: Locale) => {
+  const switchTo = async (next: (typeof SUPPORTED_LOCALES)[number]) => {
     if (next === locale) return;
+    await setLocale(next);
     startTransition(() => {
-      router.replace(pathname, { locale: next });
+      router.refresh();
     });
   };
 
   return (
     <div className="flex items-center gap-1">
-      {LANGUAGES.map(({ code }) => (
+      {SUPPORTED_LOCALES.map((code) => (
         <Button
           key={code}
           variant="ghost"
           size="sm"
           selected={locale === code}
-          onClick={() => switchTo(code)}
+          onClick={() => void switchTo(code)}
           aria-pressed={locale === code}
         >
-          {t(code)}
+          {t(LABEL_KEYS[code])}
         </Button>
       ))}
     </div>

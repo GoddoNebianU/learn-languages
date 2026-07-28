@@ -27,21 +27,22 @@ import { deleteDeep, loadLocales, pruneEmptyObjects } from "./i18n/json-utils";
 
 const ROOT = process.cwd();
 const MESSAGES_DIR = path.join(ROOT, "messages");
-
-// Next.js App Router: code lives in both src/ (libs, components) and app/ (pages, layouts).
-const SRC_DIRS = ["src", "app"].map((d) => path.join(ROOT, d)).filter((p) => fs.existsSync(p));
+const SRC_DIRS = [path.join(ROOT, "src"), path.join(ROOT, "app")].filter((d) => fs.existsSync(d));
 
 if (!fs.existsSync(MESSAGES_DIR)) {
   console.error(`messages/ not found at ${MESSAGES_DIR} (run from project root)`);
   process.exit(1);
 }
 if (SRC_DIRS.length === 0) {
-  console.error(`No src/ or app/ found at ${ROOT} (run from project root)`);
+  console.error(`Neither src/ nor app/ found (run from project root)`);
   process.exit(1);
 }
 
 const { locales, keyToLocales, allKeys, localeNames } = loadLocales(MESSAGES_DIR);
-const { usedKeys, dynamicKeySites, rootNamespaceSites } = analyzeCodeReferences(SRC_DIRS);
+const codeRefs = SRC_DIRS.map((d) => analyzeCodeReferences(d));
+const usedKeys = new Set<string>(codeRefs.flatMap((r) => [...r.usedKeys]));
+const dynamicKeySites = codeRefs.flatMap((r) => r.dynamicKeySites);
+const rootNamespaceSites = codeRefs.flatMap((r) => r.rootNamespaceSites);
 
 // ---------- results ----------
 const unused = [...allKeys].filter((k) => !usedKeys.has(k)).sort();

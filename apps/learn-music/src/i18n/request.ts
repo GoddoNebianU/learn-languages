@@ -1,10 +1,15 @@
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/config/i18n";
 import { getRequestConfig } from "next-intl/server";
-import { hasLocale } from "next-intl";
-import { routing } from "./routing";
+import { cookies } from "next/headers";
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
-  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
+export default getRequestConfig(async () => {
+  const store = await cookies();
+  const locale = (() => {
+    const locale = store.get("locale")?.value ?? DEFAULT_LOCALE;
+    if (!SUPPORTED_LOCALES.includes(locale as (typeof SUPPORTED_LOCALES)[number]))
+      return DEFAULT_LOCALE;
+    return locale;
+  })();
 
   return {
     locale,

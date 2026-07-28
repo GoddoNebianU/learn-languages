@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, Delete, Trash2, Play, Square } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useRef } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
