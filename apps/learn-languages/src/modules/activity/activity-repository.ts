@@ -25,9 +25,7 @@ export async function repoCreateActivity(input: RepoInputCreateActivity): Promis
         entityId: input.entityId,
         ip: input.ip,
         userAgent: input.userAgent,
-        metadata: input.metadata
-          ? (input.metadata as Prisma.InputJsonValue)
-          : Prisma.JsonNull,
+        metadata: input.metadata ? (input.metadata as Prisma.InputJsonValue) : Prisma.JsonNull,
       },
     });
   } catch (e) {

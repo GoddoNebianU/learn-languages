@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { actionGetDeckById } from "@/modules/deck/deck-action";
-import { getCourse, getChapters, getChapterItem, getChapterVocabulary } from "@/modules/course/course-data";
+import {
+  getCourse,
+  getChapters,
+  getChapterItem,
+  getChapterVocabulary,
+} from "@/modules/course/course-data";
 import type { VocabularyItem } from "@/modules/course/course-content-schemas";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { Memorize } from "./Memorize";
 
-type MemorizeSearchParams = { deck_id?: string; course?: string; chapter?: string; lesson?: string };
+type MemorizeSearchParams = {
+  deck_id?: string;
+  course?: string;
+  chapter?: string;
+  lesson?: string;
+};
 
 function mapVocabToCards(items: VocabularyItem[], queryLang: string): ActionOutputCard[] {
   const now = new Date();
@@ -50,11 +60,14 @@ export async function generateMetadata({
   if (course && chapter) {
     const courseInfo = getCourse(course);
     const chapterInfo = courseInfo ? getChapters(course).find((ch) => ch.id === chapter) : null;
-    const title = courseInfo && chapterInfo ? `${courseInfo.title} — ${chapterInfo.title}` : "Study Mode";
+    const title =
+      courseInfo && chapterInfo ? `${courseInfo.title} — ${chapterInfo.title}` : "Study Mode";
     return { title: `${title} | Learn Languages`, description: "Study chapter vocabulary." };
   }
 
-  const deckInfo = deck_id ? (await actionGetDeckById({ deckId: Number(deck_id) })).data : undefined;
+  const deckInfo = deck_id
+    ? (await actionGetDeckById({ deckId: Number(deck_id) })).data
+    : undefined;
   return {
     title: deckInfo ? `Study: ${deckInfo.name} | Learn Languages` : "Study Mode | Learn Languages",
     description: "Study and memorize flashcards in this deck.",

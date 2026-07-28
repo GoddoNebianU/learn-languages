@@ -32,25 +32,18 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   const searchParams = useSearchParams();
   const { handleResultMessage } = useAuthToast();
 
-  const {
-    query,
-    searchResult,
-    isSearching,
-    setQuery,
-    search,
-    relookup,
-    syncFromUrl,
-  } = useDictionaryStore(
-    useShallow((s) => ({
-      query: s.query,
-      searchResult: s.searchResult,
-      isSearching: s.isSearching,
-      setQuery: s.setQuery,
-      search: s.search,
-      relookup: s.relookup,
-      syncFromUrl: s.syncFromUrl,
-    }))
-  );
+  const { query, searchResult, isSearching, setQuery, search, relookup, syncFromUrl } =
+    useDictionaryStore(
+      useShallow((s) => ({
+        query: s.query,
+        searchResult: s.searchResult,
+        isSearching: s.isSearching,
+        setQuery: s.setQuery,
+        search: s.search,
+        relookup: s.relookup,
+        syncFromUrl: s.syncFromUrl,
+      }))
+    );
 
   const [isSaving, setIsSaving] = useState(false);
   const [selectedDeckId, setSelectedDeckId] = useState<number | undefined>(undefined);
@@ -230,7 +223,12 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
             />
 
             <div className="mt-4 border-t border-gray-200 pt-4">
-              <Button variant="secondary" onClick={relookup} className="text-sm" loading={isSearching}>
+              <Button
+                variant="secondary"
+                onClick={relookup}
+                className="text-sm"
+                loading={isSearching}
+              >
                 <RefreshCw className="h-4 w-4" />
                 {t("relookup")}
               </Button>

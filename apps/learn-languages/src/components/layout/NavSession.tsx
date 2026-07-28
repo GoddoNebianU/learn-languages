@@ -8,7 +8,6 @@ import { MobileMenu } from "./MobileMenu";
 import type { NavigationItem } from "./Navbar";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
-
 function useIsLoggedIn(initialSession: boolean) {
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
   const { data: session, isPending } = authClient.useSession();
@@ -48,7 +47,10 @@ export function UserLink({
   }
 
   return (
-    <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className={`${navLinkClassName} hidden! md:block!`}>
+    <Link
+      href={`/login?redirect=${encodeURIComponent(pathname)}`}
+      className={`${navLinkClassName} hidden! md:block!`}
+    >
       {signInLabel}
     </Link>
   );

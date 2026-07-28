@@ -3,7 +3,8 @@ export const openApiSpec = {
   info: {
     title: "Learn Languages REST API",
     version: "1.1.0",
-    description: "Deck, card, and vocabulary management via HTTP. Requires an API key (Settings → API Keys).",
+    description:
+      "Deck, card, and vocabulary management via HTTP. Requires an API key (Settings → API Keys).",
   },
   servers: [{ url: "/api/v1", description: "API base path" }],
   components: {
@@ -97,17 +98,50 @@ export const openApiSpec = {
         summary: "List decks",
         description: "Returns all decks owned by the authenticated user.",
         responses: {
-          "200": { description: "List of decks", content: { "application/json": { schema: { type: "object", properties: { decks: { type: "array", items: { $ref: "#/components/schemas/Deck" } } } } } } },
-          "401": { description: "Unauthorized", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "200": {
+            description: "List of decks",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    decks: { type: "array", items: { $ref: "#/components/schemas/Deck" } },
+                  },
+                },
+              },
+            },
+          },
+          "401": {
+            description: "Unauthorized",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
       post: {
         tags: ["Decks"],
         summary: "Create deck",
-        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/CreateDeckRequest" } } } },
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/CreateDeckRequest" } },
+          },
+        },
         responses: {
-          "201": { description: "Created deck", content: { "application/json": { schema: { type: "object", properties: { deck: { $ref: "#/components/schemas/Deck" } } } } } },
-          "401": { description: "Unauthorized", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "201": {
+            description: "Created deck",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { deck: { $ref: "#/components/schemas/Deck" } },
+                },
+              },
+            },
+          },
+          "401": {
+            description: "Unauthorized",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
     },
@@ -117,9 +151,25 @@ export const openApiSpec = {
         summary: "Get deck",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         responses: {
-          "200": { description: "Deck details", content: { "application/json": { schema: { type: "object", properties: { deck: { $ref: "#/components/schemas/Deck" } } } } } },
-          "403": { description: "Forbidden (not owner, deck is private)", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
-          "404": { description: "Not found", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "200": {
+            description: "Deck details",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { deck: { $ref: "#/components/schemas/Deck" } },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Forbidden (not owner, deck is private)",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
+          "404": {
+            description: "Not found",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
       put: {
@@ -127,10 +177,28 @@ export const openApiSpec = {
         summary: "Update deck",
         description: "Owner only. All fields optional.",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
-        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/CreateDeckRequest" } } } },
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/CreateDeckRequest" } },
+          },
+        },
         responses: {
-          "200": { description: "Updated deck", content: { "application/json": { schema: { type: "object", properties: { deck: { $ref: "#/components/schemas/Deck" } } } } } },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "200": {
+            description: "Updated deck",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { deck: { $ref: "#/components/schemas/Deck" } },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
       delete: {
@@ -140,7 +208,10 @@ export const openApiSpec = {
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         responses: {
           "204": { description: "Deleted" },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
     },
@@ -151,8 +222,23 @@ export const openApiSpec = {
         description: "Owners see hidden cards; others don't.",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         responses: {
-          "200": { description: "List of cards", content: { "application/json": { schema: { type: "object", properties: { cards: { type: "array", items: { $ref: "#/components/schemas/Card" } } } } } } },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "200": {
+            description: "List of cards",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    cards: { type: "array", items: { $ref: "#/components/schemas/Card" } },
+                  },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
       post: {
@@ -160,10 +246,28 @@ export const openApiSpec = {
         summary: "Create card",
         description: "Owner only.",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
-        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/CreateCardRequest" } } } },
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/CreateCardRequest" } },
+          },
+        },
         responses: {
-          "201": { description: "Created card", content: { "application/json": { schema: { type: "object", properties: { card: { $ref: "#/components/schemas/Card" } } } } } },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "201": {
+            description: "Created card",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { card: { $ref: "#/components/schemas/Card" } },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
     },
@@ -173,10 +277,28 @@ export const openApiSpec = {
         summary: "Update card",
         description: "Owner only. All fields optional.",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
-        requestBody: { required: true, content: { "application/json": { schema: { $ref: "#/components/schemas/CreateCardRequest" } } } },
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/CreateCardRequest" } },
+          },
+        },
         responses: {
-          "200": { description: "Updated card", content: { "application/json": { schema: { type: "object", properties: { card: { $ref: "#/components/schemas/Card" } } } } } },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "200": {
+            description: "Updated card",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: { card: { $ref: "#/components/schemas/Card" } },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
       delete: {
@@ -186,7 +308,10 @@ export const openApiSpec = {
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "integer" } }],
         responses: {
           "204": { description: "Deleted" },
-          "403": { description: "Forbidden", content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } },
+          "403": {
+            description: "Forbidden",
+            content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+          },
         },
       },
     },

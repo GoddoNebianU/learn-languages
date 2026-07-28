@@ -7,28 +7,103 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "بۇرۇن نەدە ئولتۇراتتىڭ؟", "translation": "以前你住在哪里？" },
-      { "speaker": "ئەلى", "text": "مەن بىر كىچىك يېزىدا ئولتۇراتتىم.", "translation": "我住在一个小村庄。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن بىر كىچىك يېزىدا ئولتۇراتتىم.",
+        "translation": "我住在一个小村庄。"
+      },
       { "speaker": "گۈلى", "text": "داداڭ نېمە ئىش قىلاتتى؟", "translation": "你爸爸做什么工作？" },
-      { "speaker": "ئەلى", "text": "دادام دېھقان ئىدى. ئېتىزدا ئىشلەيتتى.", "translation": "我爸爸是农民。在地里干活。" },
-      { "speaker": "گۈلى", "text": "سەن مەكتەپكە قانداق باراتتىڭ؟", "translation": "你怎么去学校？" },
-      { "speaker": "ئەلى", "text": "پىيادە باراتتىم. يىراق ئەمەس ئىدى.", "translation": "步行去。不远。" },
+      {
+        "speaker": "ئەلى",
+        "text": "دادام دېھقان ئىدى. ئېتىزدا ئىشلەيتتى.",
+        "translation": "我爸爸是农民。在地里干活。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەن مەكتەپكە قانداق باراتتىڭ؟",
+        "translation": "你怎么去学校？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "پىيادە باراتتىم. يىراق ئەمەس ئىدى.",
+        "translation": "步行去。不远。"
+      },
       { "speaker": "گۈلى", "text": "دوستلىرىڭ كۆپمىدى؟", "translation": "你的朋友多吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، كۆپ دوستۇم بار ئىدى. بىللە ئوينايتتۇق.", "translation": "是的，我有很多朋友。一起玩。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، كۆپ دوستۇم بار ئىدى. بىللە ئوينايتتۇق.",
+        "translation": "是的，我有很多朋友。一起玩。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بۇرۇن", "translation": "以前／从前", "partOfSpeech": "副词", "example": "بۇرۇن شۇ يەردە ئىدىم." },
-      { "word": "يېزا", "translation": "村庄／乡下", "partOfSpeech": "名词", "example": "كىچىك يېزىدا." },
-      { "word": "ئولتۇراتتىم", "translation": "我（过去常）住", "partOfSpeech": "动词过去持续", "example": "يېزىدا ئولتۇراتتىم." },
-      { "word": "دېھقان", "translation": "农民", "partOfSpeech": "名词", "example": "دادام دېھقان ئىدى." },
-      { "word": "ئىدى", "translation": "是（过去系词）", "partOfSpeech": "动词", "example": "دېھقان ئىدى." },
-      { "word": "ئىشلەيتتى", "translation": "（过去常）工作", "partOfSpeech": "动词过去持续", "example": "ئانام ئىشلەيتتى." },
-      { "word": "نامرات", "translation": "穷的", "partOfSpeech": "形容词", "example": "بىز نامرات ئىدۇق." },
-      { "word": "پىيادە", "translation": "步行", "partOfSpeech": "副词", "example": "پىيادە باراتتىم." },
-      { "word": "باراتتىم", "translation": "我（过去常）去", "partOfSpeech": "动词过去持续", "example": "مەكتەپكە باراتتىم." },
-      { "word": "ئوينايتتىم", "translation": "我（过去常）玩", "partOfSpeech": "动词过去持续", "example": "دوستلار بىلەن ئوينايتتىم." },
-      { "word": "چىراق", "translation": "灯／灯盏", "partOfSpeech": "名词", "example": "چىراق يورۇقىدا." }
+      {
+        "word": "بۇرۇن",
+        "translation": "以前／从前",
+        "partOfSpeech": "副词",
+        "example": "بۇرۇن شۇ يەردە ئىدىم."
+      },
+      {
+        "word": "يېزا",
+        "translation": "村庄／乡下",
+        "partOfSpeech": "名词",
+        "example": "كىچىك يېزىدا."
+      },
+      {
+        "word": "ئولتۇراتتىم",
+        "translation": "我（过去常）住",
+        "partOfSpeech": "动词过去持续",
+        "example": "يېزىدا ئولتۇراتتىم."
+      },
+      {
+        "word": "دېھقان",
+        "translation": "农民",
+        "partOfSpeech": "名词",
+        "example": "دادام دېھقان ئىدى."
+      },
+      {
+        "word": "ئىدى",
+        "translation": "是（过去系词）",
+        "partOfSpeech": "动词",
+        "example": "دېھقان ئىدى."
+      },
+      {
+        "word": "ئىشلەيتتى",
+        "translation": "（过去常）工作",
+        "partOfSpeech": "动词过去持续",
+        "example": "ئانام ئىشلەيتتى."
+      },
+      {
+        "word": "نامرات",
+        "translation": "穷的",
+        "partOfSpeech": "形容词",
+        "example": "بىز نامرات ئىدۇق."
+      },
+      {
+        "word": "پىيادە",
+        "translation": "步行",
+        "partOfSpeech": "副词",
+        "example": "پىيادە باراتتىم."
+      },
+      {
+        "word": "باراتتىم",
+        "translation": "我（过去常）去",
+        "partOfSpeech": "动词过去持续",
+        "example": "مەكتەپكە باراتتىم."
+      },
+      {
+        "word": "ئوينايتتىم",
+        "translation": "我（过去常）玩",
+        "partOfSpeech": "动词过去持续",
+        "example": "دوستلار بىلەن ئوينايتتىم."
+      },
+      {
+        "word": "چىراق",
+        "translation": "灯／灯盏",
+        "partOfSpeech": "名词",
+        "example": "چىراق يورۇقىدا."
+      }
     ]
   },
   "grammar": {
@@ -39,7 +114,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"ئولتۇراتتىم\" 表示？",
-        "options": ["我过去常住（过去持续）", "我住（现在）", "我住了（过去一次）", "我会住（将来）"],
+        "options": [
+          "我过去常住（过去持续）",
+          "我住（现在）",
+          "我住了（过去一次）",
+          "我会住（将来）"
+        ],
         "answer": 0,
         "explanation": "-اتتىم 是过去持续时，表\"过去常\"。"
       },

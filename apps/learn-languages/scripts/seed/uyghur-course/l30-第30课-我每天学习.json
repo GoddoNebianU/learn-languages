@@ -7,29 +7,95 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "ھەر كۈنى نېمە قىلىسەن؟", "translation": "每天你做什么？" },
-      { "speaker": "ئەلى", "text": "مەكتەپكە بارىمەن، دەرس ئاڭلايمەن.", "translation": "去学校，听课。" },
-      { "speaker": "گۈلى", "text": "ئۆيگە قايتقاندا نېمە قىلىسەن؟", "translation": "回家后做什么？" },
-      { "speaker": "ئەلى", "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.", "translation": "写作业，读书。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپكە بارىمەن، دەرس ئاڭلايمەن.",
+        "translation": "去学校，听课。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۆيگە قايتقاندا نېمە قىلىسەن؟",
+        "translation": "回家后做什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.",
+        "translation": "写作业，读书。"
+      },
       { "speaker": "گۈلى", "text": "ھەپتە ئاخىرىچۇ؟", "translation": "周末呢？" },
       { "speaker": "ئەلى", "text": "دوستلار بىلەن ئوينايمەن.", "translation": "和朋友玩。" },
       { "speaker": "گۈلى", "text": "سەن نېمە ئۆگىنىسەن؟", "translation": "你学什么？" },
-      { "speaker": "ئەلى", "text": "مەن تىل ئۆگىنىمەن. قىزىقارلىق!", "translation": "我学语言。有趣！" }
+      {
+        "speaker": "ئەلى",
+        "text": "مەن تىل ئۆگىنىمەن. قىزىقارلىق!",
+        "translation": "我学语言。有趣！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "دەرس ئاڭلايمەن." },
-      { "word": "يازماق", "translation": "写", "partOfSpeech": "动词", "example": "خاتىرە يازىمەن." },
-      { "word": "ئوقۇماق", "translation": "读／学", "partOfSpeech": "动词", "example": "كىتاب ئوقۇيمەن." },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "دەرس ئاڭلايمەن."
+      },
+      {
+        "word": "يازماق",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "خاتىرە يازىمەن."
+      },
+      {
+        "word": "ئوقۇماق",
+        "translation": "读／学",
+        "partOfSpeech": "动词",
+        "example": "كىتاب ئوقۇيمەن."
+      },
       { "word": "ئوينىماق", "translation": "玩", "partOfSpeech": "动词", "example": "ئوينايمەن." },
-      { "word": "ئۆگەنمەك", "translation": "学习", "partOfSpeech": "动词", "example": "تىل ئۆگىنىمەن." },
-      { "word": "قايتىش", "translation": "回", "partOfSpeech": "动词", "example": "ئۆيگە قايتىمەن." },
-      { "word": "ئىشلىمەك", "translation": "做／干", "partOfSpeech": "动词", "example": "تاپشۇرۇق ئىشلەيمەن." },
-      { "word": "خاتىرە", "translation": "笔记／本", "partOfSpeech": "名词", "example": "خاتىرە يازىمەن." },
+      {
+        "word": "ئۆگەنمەك",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "تىل ئۆگىنىمەن."
+      },
+      {
+        "word": "قايتىش",
+        "translation": "回",
+        "partOfSpeech": "动词",
+        "example": "ئۆيگە قايتىمەن."
+      },
+      {
+        "word": "ئىشلىمەك",
+        "translation": "做／干",
+        "partOfSpeech": "动词",
+        "example": "تاپشۇرۇق ئىشلەيمەن."
+      },
+      {
+        "word": "خاتىرە",
+        "translation": "笔记／本",
+        "partOfSpeech": "名词",
+        "example": "خاتىرە يازىمەن."
+      },
       { "word": "تىل", "translation": "语言", "partOfSpeech": "名词", "example": "تىل ئۆگىنىمەن." },
-      { "word": "ھەپتە ئاخىرى", "translation": "周末", "partOfSpeech": "名词词组", "example": "ھەپتە ئاخىرىدا." },
-      { "word": "قىزىقارلىق", "translation": "有趣的", "partOfSpeech": "形容词", "example": "قىزىقارلىق." },
-      { "word": "ھەر كۈنى", "translation": "每天", "partOfSpeech": "副词词组", "example": "ھەر كۈنى بارىمەن." }
+      {
+        "word": "ھەپتە ئاخىرى",
+        "translation": "周末",
+        "partOfSpeech": "名词词组",
+        "example": "ھەپتە ئاخىرىدا."
+      },
+      {
+        "word": "قىزىقارلىق",
+        "translation": "有趣的",
+        "partOfSpeech": "形容词",
+        "example": "قىزىقارلىق."
+      },
+      {
+        "word": "ھەر كۈنى",
+        "translation": "每天",
+        "partOfSpeech": "副词词组",
+        "example": "ھەر كۈنى بارىمەن."
+      }
     ]
   },
   "grammar": {

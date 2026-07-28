@@ -54,7 +54,7 @@ export interface WordWallState {
 export function useWordWall(
   cards: ActionOutputCard[],
   containerW: number,
-  containerH: number,
+  containerH: number
 ): WordWallState {
   const [size, setSize] = useState({ w: containerW, h: containerH });
   const [userCardCount, setUserCardCount] = useState<number | null>(null);

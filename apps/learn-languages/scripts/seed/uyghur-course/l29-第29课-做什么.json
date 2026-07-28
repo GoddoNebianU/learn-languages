@@ -9,27 +9,79 @@
       { "speaker": "گۈلى", "text": "ھەر كۈنى نېمە قىلىسەن؟", "translation": "每天你做什么？" },
       { "speaker": "ئەلى", "text": "ئەتىگەندە ئورنۇمدىن تۇرىمەن.", "translation": "早上我起床。" },
       { "speaker": "گۈلى", "text": "ناشتا قىلامسەن؟", "translation": "你吃早饭吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، نان يەيمەن، چاي ئىچىمەن.", "translation": "是的，吃馕，喝茶。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، نان يەيمەن، چاي ئىچىمەن.",
+        "translation": "是的，吃馕，喝茶。"
+      },
       { "speaker": "گۈلى", "text": "مەكتەپكە بارامسەن؟", "translation": "你去学校吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەكتەپتە دەرس ئاڭلايمەن.", "translation": "是的，在学校听课。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەكتەپتە دەرس ئاڭلايمەن.",
+        "translation": "是的，在学校听课。"
+      },
       { "speaker": "گۈلى", "text": "كەچتە نېمە قىلىسەن؟", "translation": "晚上你做什么？" },
-      { "speaker": "ئەلى", "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.", "translation": "写作业，读书。" }
+      {
+        "speaker": "ئەلى",
+        "text": "تاپشۇرۇق ئىشلەيمەن، كىتاب ئوقۇيمەن.",
+        "translation": "写作业，读书。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "ئىش قىلىمەن." },
-      { "word": "تۇرماق", "translation": "站／起", "partOfSpeech": "动词", "example": "ئورنۇمدىن تۇرىمەن." },
-      { "word": "يۇيماق", "translation": "洗", "partOfSpeech": "动词", "example": "يۈزۈمنى يۇيىمەن." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "دەرس ئاڭلايمەن." },
+      {
+        "word": "تۇرماق",
+        "translation": "站／起",
+        "partOfSpeech": "动词",
+        "example": "ئورنۇمدىن تۇرىمەن."
+      },
+      {
+        "word": "يۇيماق",
+        "translation": "洗",
+        "partOfSpeech": "动词",
+        "example": "يۈزۈمنى يۇيىمەن."
+      },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "دەرس ئاڭلايمەن."
+      },
       { "word": "ئوينىماق", "translation": "玩", "partOfSpeech": "动词", "example": "ئوينايمەن." },
-      { "word": "ئىشلىمەك", "translation": "做（事）／工作", "partOfSpeech": "动词", "example": "ئىشلەيمەن." },
-      { "word": "ئورۇن", "translation": "床／座位", "partOfSpeech": "名词", "example": "ئورنۇمدىن." },
+      {
+        "word": "ئىشلىمەك",
+        "translation": "做（事）／工作",
+        "partOfSpeech": "动词",
+        "example": "ئىشلەيمەن."
+      },
+      {
+        "word": "ئورۇن",
+        "translation": "床／座位",
+        "partOfSpeech": "名词",
+        "example": "ئورنۇمدىن."
+      },
       { "word": "يۈز", "translation": "脸", "partOfSpeech": "名词", "example": "يۈزۈمنى." },
       { "word": "چىش", "translation": "牙／齿", "partOfSpeech": "名词", "example": "چىشىمنى." },
-      { "word": "ناشتا", "translation": "早饭", "partOfSpeech": "名词", "example": "ناشتا قىلىمەن." },
-      { "word": "تاپشۇرۇق", "translation": "作业", "partOfSpeech": "名词", "example": "تاپشۇرۇق ئىشلەيمەن." },
-      { "word": "ھەر كۈنى", "translation": "每天", "partOfSpeech": "副词词组", "example": "ھەر كۈنى." }
+      {
+        "word": "ناشتا",
+        "translation": "早饭",
+        "partOfSpeech": "名词",
+        "example": "ناشتا قىلىمەن."
+      },
+      {
+        "word": "تاپشۇرۇق",
+        "translation": "作业",
+        "partOfSpeech": "名词",
+        "example": "تاپشۇرۇق ئىشلەيمەن."
+      },
+      {
+        "word": "ھەر كۈنى",
+        "translation": "每天",
+        "partOfSpeech": "副词词组",
+        "example": "ھەر كۈنى."
+      }
     ]
   },
   "grammar": {

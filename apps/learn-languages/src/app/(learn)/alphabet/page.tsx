@@ -58,7 +58,7 @@ export default function Alphabet() {
   if (!chosenAlphabet) {
     return (
       <>
-      <PageHeader title={t("chooseCharacters")} subtitle={t("chooseAlphabetHint")} />
+        <PageHeader title={t("chooseCharacters")} subtitle={t("chooseAlphabetHint")} />
 
         <div className="grid grid-cols-2 gap-4">
           {alphabetOptions.map((option) => (
@@ -86,16 +86,12 @@ export default function Alphabet() {
 
   // 加载状态
   if (loadingState === "loading") {
-    return (
-      <div className="text-center text-2xl text-gray-600">{t("loading")}</div>
-    );
+    return <div className="text-center text-2xl text-gray-600">{t("loading")}</div>;
   }
 
   // 错误状态
   if (loadingState === "error") {
-    return (
-      <div className="text-center text-2xl text-red-600">{t("loadFailed")}</div>
-    );
+    return <div className="text-center text-2xl text-red-600">{t("loadFailed")}</div>;
   }
 
   // 字母卡片界面

@@ -47,7 +47,7 @@ export function runInAITrace<T>(
   traceId: string,
   operation: AiOperation | string,
   userId: string,
-  fn: () => Promise<T>,
+  fn: () => Promise<T>
 ): Promise<T> {
   return traceStorage.run({ traceId, operation, userId }, fn);
 }

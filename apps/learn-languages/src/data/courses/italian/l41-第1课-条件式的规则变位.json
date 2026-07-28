@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale forma è corretta per esprimere un desiderio educato? (哪种形式是表达礼貌愿望的正确形式？)",
-        "options": [
-          "Voglio un caffè.",
-          "Vorrei un caffè.",
-          "Volevo un caffè.",
-          "Avrò un caffè."
-        ],
+        "options": ["Voglio un caffè.", "Vorrei un caffè.", "Volevo un caffè.", "Avrò un caffè."],
         "answer": 1,
         "explanation": "条件式“vorrei”比直陈式“voglio”更礼貌，表示愿望。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: 'Lei, cosa _______ (prendere) da mangiare?' (您，会点什么吃的？)",
-        "options": [
-          "prende",
-          "prenderà",
-          "prenderebbe",
-          "ha preso"
-        ],
+        "options": ["prende", "prenderà", "prenderebbe", "ha preso"],
         "answer": 2,
         "explanation": "条件式“prenderebbe”用于礼貌询问。"
       },

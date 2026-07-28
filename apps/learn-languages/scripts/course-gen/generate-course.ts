@@ -23,7 +23,9 @@ function parseArgs() {
   const concurrency = parseInt(get("concurrency", "50"), 10);
   const noFewShot = args.includes("--no-fewshot");
   if (!course) {
-    console.error("Usage: npx tsx generate-course.ts --course <slug> [--concurrency 50] [--max-attempts 3] [--no-fewshot]");
+    console.error(
+      "Usage: npx tsx generate-course.ts --course <slug> [--concurrency 50] [--max-attempts 3] [--no-fewshot]"
+    );
     process.exit(1);
   }
   return { course, maxAttempts, concurrency, noFewShot };
@@ -113,8 +115,13 @@ async function main() {
 
   const { work, skipped } = collectWork(syllabus, courseDir);
   console.log(`\n=== Generating (LangGraph, concurrency=${concurrency}) ===`);
-  console.log(`Lessons: ${work.length + skipped} total, ${skipped} valid (skip), ${work.length} to generate`);
-  if (work.length === 0) { console.log("Nothing to do."); return; }
+  console.log(
+    `Lessons: ${work.length + skipped} total, ${skipped} valid (skip), ${work.length} to generate`
+  );
+  if (work.length === 0) {
+    console.log("Nothing to do.");
+    return;
+  }
   log("run-start", { total: work.length + skipped, skipped, toGenerate: work.length, concurrency });
 
   const config: CourseConfig = { syllabus, fewShot, courseDir, maxAttempts };
@@ -122,13 +129,19 @@ async function main() {
   const t0 = Date.now();
   const { results } = await graph.invoke(
     { workItems: work, results: [] },
-    { configurable: { ...config, max_concurrency: concurrency } },
+    { configurable: { ...config, max_concurrency: concurrency } }
   );
 
-  console.log(`\nGeneration done in ${Math.round((Date.now() - t0) / 1000)}s — ${summarize(results as LessonResult[])}`);
-  for (const r of (results as LessonResult[]).sort((a, b) => a.lessonId.localeCompare(b.lessonId))) {
+  console.log(
+    `\nGeneration done in ${Math.round((Date.now() - t0) / 1000)}s — ${summarize(results as LessonResult[])}`
+  );
+  for (const r of (results as LessonResult[]).sort((a, b) =>
+    a.lessonId.localeCompare(b.lessonId)
+  )) {
     const flag = r.status === "ok" ? " ok " : "FAIL";
-    console.log(`  ${flag}  ${r.lessonId}  ${r.attempts}att  ${r.critiqued ? (r.critiqueAccepted ? "critiqued" : "critique-kept") : "no-critique"}`);
+    console.log(
+      `  ${flag}  ${r.lessonId}  ${r.attempts}att  ${r.critiqued ? (r.critiqueAccepted ? "critiqued" : "critique-kept") : "no-critique"}`
+    );
   }
   log("run-summary", { results });
 
@@ -138,5 +151,8 @@ async function main() {
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((e) => { console.error(e); process.exit(1); });
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

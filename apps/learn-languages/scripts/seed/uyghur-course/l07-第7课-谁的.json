@@ -8,28 +8,107 @@
     "lines": [
       { "speaker": "ئەلى", "text": "بۇ كىمنىڭ سۈرىتى؟", "translation": "这是谁的照片？" },
       { "speaker": "گۈلى", "text": "بۇ مېنىڭ سۈرىتىم.", "translation": "这是我的照片。" },
-      { "speaker": "ئەلى", "text": "بۇ كىم؟ ئۇمۇ سىزنىڭ تونۇشىڭىزمۇ؟", "translation": "这是谁？他也是你的熟人吗？" },
-      { "speaker": "گۈلى", "text": "ياق، ئۇ مېنىڭ ئاپام. ئۇ ئوقۇتقۇچى.", "translation": "不，那是我妈妈。她是老师。" },
-      { "speaker": "ئەلى", "text": "دادىڭىز نېمە ئىش قىلىدۇ؟", "translation": "你爸爸做什么工作？" },
-      { "speaker": "گۈلى", "text": "دادام سودىگەر. ئۇنىڭ دۇكىنى بار.", "translation": "我爸爸是商人。他有店铺。" },
-      { "speaker": "ئەلى", "text": "ئىنىڭىز ياكى سىڭلىڭىز بارمۇ؟", "translation": "你有弟弟或妹妹吗？" },
-      { "speaker": "گۈلى", "text": "ئىككى ئىنىم بار، سىڭلىم يوق.", "translation": "我有两个弟弟，没有妹妹。" }
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ كىم؟ ئۇمۇ سىزنىڭ تونۇشىڭىزمۇ؟",
+        "translation": "这是谁？他也是你的熟人吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ياق، ئۇ مېنىڭ ئاپام. ئۇ ئوقۇتقۇچى.",
+        "translation": "不，那是我妈妈。她是老师。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دادىڭىز نېمە ئىش قىلىدۇ؟",
+        "translation": "你爸爸做什么工作？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام سودىگەر. ئۇنىڭ دۇكىنى بار.",
+        "translation": "我爸爸是商人。他有店铺。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئىنىڭىز ياكى سىڭلىڭىز بارمۇ؟",
+        "translation": "你有弟弟或妹妹吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئىككى ئىنىم بار، سىڭلىم يوق.",
+        "translation": "我有两个弟弟，没有妹妹。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "كىم", "translation": "谁", "partOfSpeech": "代词", "example": "بۇ كىمنىڭ？" },
-      { "word": "كىمنىڭ", "translation": "谁的", "partOfSpeech": "代词＋属格", "example": "بۇ كىمنىڭ سۈرىتى？" },
-      { "word": "ئاپا", "translation": "妈妈（亲昵）", "partOfSpeech": "名词", "example": "ئۇ مېنىڭ ئاپام." },
-      { "word": "ئىنى", "translation": "弟弟（男对）", "partOfSpeech": "名词", "example": "ئىككى ئىنىم بار." },
-      { "word": "ساۋاقداش", "translation": "同学", "partOfSpeech": "名词", "example": "ساۋاقداشلىرىم." },
-      { "word": "سودىگەر", "translation": "商人", "partOfSpeech": "名词", "example": "دادام سودىگەر." },
-      { "word": "دۇكان", "translation": "店铺／商店", "partOfSpeech": "名词", "example": "ئۇنىڭ دۇكىنى بار." },
-      { "word": "ياكى", "translation": "或／或者", "partOfSpeech": "连词", "example": "ئىنىڭىز ياكى سىڭلىڭىز？" },
-      { "word": "توغرىسىدا", "translation": "关于", "partOfSpeech": "后置词", "example": "ئائىلە توغرىسىدا." },
-      { "word": "سۆزلەشمەك", "translation": "谈论／交谈", "partOfSpeech": "动词", "example": "بىز سۆزلەشتۇق." },
-      { "word": "پەقەت", "translation": "只／仅", "partOfSpeech": "副词", "example": "پەقەت بىرلا." },
-      { "word": "ئىككى", "translation": "二／两个", "partOfSpeech": "数词", "example": "ئىككى ئىنىم." }
+      {
+        "word": "كىمنىڭ",
+        "translation": "谁的",
+        "partOfSpeech": "代词＋属格",
+        "example": "بۇ كىمنىڭ سۈرىتى？"
+      },
+      {
+        "word": "ئاپا",
+        "translation": "妈妈（亲昵）",
+        "partOfSpeech": "名词",
+        "example": "ئۇ مېنىڭ ئاپام."
+      },
+      {
+        "word": "ئىنى",
+        "translation": "弟弟（男对）",
+        "partOfSpeech": "名词",
+        "example": "ئىككى ئىنىم بار."
+      },
+      {
+        "word": "ساۋاقداش",
+        "translation": "同学",
+        "partOfSpeech": "名词",
+        "example": "ساۋاقداشلىرىم."
+      },
+      {
+        "word": "سودىگەر",
+        "translation": "商人",
+        "partOfSpeech": "名词",
+        "example": "دادام سودىگەر."
+      },
+      {
+        "word": "دۇكان",
+        "translation": "店铺／商店",
+        "partOfSpeech": "名词",
+        "example": "ئۇنىڭ دۇكىنى بار."
+      },
+      {
+        "word": "ياكى",
+        "translation": "或／或者",
+        "partOfSpeech": "连词",
+        "example": "ئىنىڭىز ياكى سىڭلىڭىز？"
+      },
+      {
+        "word": "توغرىسىدا",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "ئائىلە توغرىسىدا."
+      },
+      {
+        "word": "سۆزلەشمەك",
+        "translation": "谈论／交谈",
+        "partOfSpeech": "动词",
+        "example": "بىز سۆزلەشتۇق."
+      },
+      {
+        "word": "پەقەت",
+        "translation": "只／仅",
+        "partOfSpeech": "副词",
+        "example": "پەقەت بىرلا."
+      },
+      {
+        "word": "ئىككى",
+        "translation": "二／两个",
+        "partOfSpeech": "数词",
+        "example": "ئىككى ئىنىم."
+      }
     ]
   },
   "grammar": {

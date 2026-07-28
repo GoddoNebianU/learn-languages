@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: Quando ___ piccolo, giocavo sempre con i miei amici.",
-        "options": [
-          "ero",
-          "era",
-          "eravamo",
-          "erano"
-        ],
+        "options": ["ero", "era", "eravamo", "erano"],
         "answer": 0,
         "explanation": "Il soggetto è 'io', quindi la forma corretta è 'ero'."
       },

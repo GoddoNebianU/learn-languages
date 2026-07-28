@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "下列哪个单词的发音中，字母c发/tʃ/音？",
-        "options": [
-          "casa",
-          "ciao",
-          "caffè",
-          "cuore"
-        ],
+        "options": ["casa", "ciao", "caffè", "cuore"],
         "answer": 1,
         "explanation": "c在e和i前发/tʃ/，ciao中的c在i前，所以发/tʃ/。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "动词essere的第三人称单数形式是什么？",
-        "options": [
-          "sono",
-          "sei",
-          "è",
-          "siamo"
-        ],
+        "options": ["sono", "sei", "è", "siamo"],
         "answer": 2,
         "explanation": "è是essere的第三人称单数形式，意为‘他/她/它是’。"
       },

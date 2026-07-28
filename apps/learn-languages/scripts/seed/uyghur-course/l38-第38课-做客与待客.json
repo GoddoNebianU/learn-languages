@@ -6,30 +6,105 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "دوست", "text": "كەلدىڭمۇ؟ مەرھەمەت، كىرىڭ!", "translation": "来了吗？请，请进！" },
-      { "speaker": "ئەلى", "text": "رەھمەت. ئۆيۈڭ بەك چىرايلىق ئىكەن.", "translation": "谢谢。你的家很漂亮。" },
-      { "speaker": "دوست", "text": "ئايىغىڭنى سېلىپ كىر. ئولتۇرۇڭ.", "translation": "脱鞋进来。请坐。" },
+      {
+        "speaker": "دوست",
+        "text": "كەلدىڭمۇ؟ مەرھەمەت، كىرىڭ!",
+        "translation": "来了吗？请，请进！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت. ئۆيۈڭ بەك چىرايلىق ئىكەن.",
+        "translation": "谢谢。你的家很漂亮。"
+      },
+      {
+        "speaker": "دوست",
+        "text": "ئايىغىڭنى سېلىپ كىر. ئولتۇرۇڭ.",
+        "translation": "脱鞋进来。请坐。"
+      },
       { "speaker": "ئەلى", "text": "ماقۇل، ئولتۇردۇم.", "translation": "好的，我坐下了。" },
-      { "speaker": "دوست", "text": "سىزگە چاي قۇياي. نان يەڭ.", "translation": "我给您倒茶。吃馕。" },
+      {
+        "speaker": "دوست",
+        "text": "سىزگە چاي قۇياي. نان يەڭ.",
+        "translation": "我给您倒茶。吃馕。"
+      },
       { "speaker": "ئەلى", "text": "رەھمەت، چاينى ئىچتىم.", "translation": "谢谢，我喝了茶。" },
-      { "speaker": "دوست", "text": "يەنە ئاز ئىچىڭ! سىز مېھمان.", "translation": "再多喝点！您是客人。" },
+      {
+        "speaker": "دوست",
+        "text": "يەنە ئاز ئىچىڭ! سىز مېھمان.",
+        "translation": "再多喝点！您是客人。"
+      },
       { "speaker": "ئەلى", "text": "مەن تويۇپ قالدىم. رەھمەت!", "translation": "我饱了。谢谢！" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "مېھمان", "translation": "客人／做客", "partOfSpeech": "名词", "example": "مېھمان بولدۇم." },
-      { "word": "مەرھەمەت", "translation": "请／欢迎", "partOfSpeech": "感叹词", "example": "مەرھەمەت، كىرىڭ!" },
+      {
+        "word": "مېھمان",
+        "translation": "客人／做客",
+        "partOfSpeech": "名词",
+        "example": "مېھمان بولدۇم."
+      },
+      {
+        "word": "مەرھەمەت",
+        "translation": "请／欢迎",
+        "partOfSpeech": "感叹词",
+        "example": "مەرھەمەت، كىرىڭ!"
+      },
       { "word": "ئىشىك", "translation": "门", "partOfSpeech": "名词", "example": "ئىشىكنى ئاچتى." },
-      { "word": "كىرگۈزمەك", "translation": "让进／使进", "partOfSpeech": "动词", "example": "مېنى كىرگۈزدى." },
-      { "word": "كىرمەك", "translation": "进／进入", "partOfSpeech": "动词", "example": "ئۆيگە كىردىم." },
-      { "word": "ئاياق", "translation": "鞋", "partOfSpeech": "名词", "example": "ئايىغىمنى سېلىڭ." },
-      { "word": "سېلىش", "translation": "脱／摘", "partOfSpeech": "动词", "example": "ئايىغىمنى سالدىم." },
-      { "word": "قۇيماق", "translation": "倒（茶等）", "partOfSpeech": "动词", "example": "چاي قۇيۇڭ." },
-      { "word": "تىزمەك", "translation": "摆／摆放", "partOfSpeech": "动词", "example": "نان تىزدى." },
-      { "word": "مېھماندوست", "translation": "好客的", "partOfSpeech": "形容词", "example": "ئۇيغۇرلار مېھماندوست." },
-      { "word": "خىسلىتى", "translation": "品德／德性", "partOfSpeech": "名词", "example": "ئېسىل خىسلىتى." },
-      { "word": "تويۇپ قالماق", "translation": "吃饱了", "partOfSpeech": "动词词组", "example": "مەن تويۇپ قالدىم." }
+      {
+        "word": "كىرگۈزمەك",
+        "translation": "让进／使进",
+        "partOfSpeech": "动词",
+        "example": "مېنى كىرگۈزدى."
+      },
+      {
+        "word": "كىرمەك",
+        "translation": "进／进入",
+        "partOfSpeech": "动词",
+        "example": "ئۆيگە كىردىم."
+      },
+      {
+        "word": "ئاياق",
+        "translation": "鞋",
+        "partOfSpeech": "名词",
+        "example": "ئايىغىمنى سېلىڭ."
+      },
+      {
+        "word": "سېلىش",
+        "translation": "脱／摘",
+        "partOfSpeech": "动词",
+        "example": "ئايىغىمنى سالدىم."
+      },
+      {
+        "word": "قۇيماق",
+        "translation": "倒（茶等）",
+        "partOfSpeech": "动词",
+        "example": "چاي قۇيۇڭ."
+      },
+      {
+        "word": "تىزمەك",
+        "translation": "摆／摆放",
+        "partOfSpeech": "动词",
+        "example": "نان تىزدى."
+      },
+      {
+        "word": "مېھماندوست",
+        "translation": "好客的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇيغۇرلار مېھماندوست."
+      },
+      {
+        "word": "خىسلىتى",
+        "translation": "品德／德性",
+        "partOfSpeech": "名词",
+        "example": "ئېسىل خىسلىتى."
+      },
+      {
+        "word": "تويۇپ قالماق",
+        "translation": "吃饱了",
+        "partOfSpeech": "动词词组",
+        "example": "مەن تويۇپ قالدىم."
+      }
     ]
   },
   "grammar": {

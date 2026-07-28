@@ -170,12 +170,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale articolo è corretto per la parola 'studente'?",
-        "options": [
-          "il studente",
-          "lo studente",
-          "la studente",
-          "l'studente"
-        ],
+        "options": ["il studente", "lo studente", "la studente", "l'studente"],
         "answer": 1,
         "explanation": "'Studente' è un nome maschile che inizia con 's+consonante', quindi richiede l'articolo 'lo'."
       },

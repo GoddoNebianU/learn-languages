@@ -9,12 +9,14 @@ export function useFileUpload() {
   const uploadFile = (
     file: File,
     onSuccess: (url: string) => void,
-    onError?: (error: Error) => void,
+    onError?: (error: Error) => void
   ) => {
     try {
       const maxSize = 1000 * 1024 * 1024;
       if (file.size > maxSize) {
-        throw new Error(`${t("fileSizeExceedsLimit")} (${(file.size / 1024 / 1024).toFixed(2)}MB > 1000MB)`);
+        throw new Error(
+          `${t("fileSizeExceedsLimit")} (${(file.size / 1024 / 1024).toFixed(2)}MB > 1000MB)`
+        );
       }
 
       const url = URL.createObjectURL(file);
@@ -24,10 +26,7 @@ export function useFileUpload() {
     }
   };
 
-  const uploadVideo = (
-    onVideoUpload: (url: string) => void,
-    onError?: (error: Error) => void,
-  ) => {
+  const uploadVideo = (onVideoUpload: (url: string) => void, onError?: (error: Error) => void) => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = "video/*";
@@ -52,7 +51,7 @@ export function useFileUpload() {
 
   const uploadSubtitle = (
     onSubtitleUpload: (url: string) => void,
-    onError?: (error: Error) => void,
+    onError?: (error: Error) => void
   ) => {
     const input = document.createElement("input");
     input.type = "file";

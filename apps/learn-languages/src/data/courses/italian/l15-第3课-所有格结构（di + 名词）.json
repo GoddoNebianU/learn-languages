@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice 'La sedia di Maria' in cinese?",
-        "options": [
-          "玛丽的椅子",
-          "马可的椅子",
-          "我的椅子",
-          "卢卡的椅子"
-        ],
+        "options": ["玛丽的椅子", "马可的椅子", "我的椅子", "卢卡的椅子"],
         "answer": 0,
         "explanation": "'La sedia di Maria' 意为'玛丽的椅子'。"
       },

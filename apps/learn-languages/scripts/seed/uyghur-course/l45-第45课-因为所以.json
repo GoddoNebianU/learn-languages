@@ -8,28 +8,112 @@
     "lines": [
       { "speaker": "گۈلى", "text": "بۈگۈن نېمىشقا كەلمىدىڭ؟", "translation": "今天你为什么没来？" },
       { "speaker": "ئەلى", "text": "چۈنكى ئاغرىپ قالدىم.", "translation": "因为我病了。" },
-      { "speaker": "گۈلى", "text": "شۇڭا سەن ئۆيدە ئارام ئالدىڭ.", "translation": "所以你在家休息。" },
-      { "speaker": "ئەلى", "text": "ھەئە. سەن نېمە ئۈچۈن ئۇيغۇرچە ئۆگىنىسەن؟", "translation": "是的。你为什么学维吾尔语？" },
-      { "speaker": "گۈلى", "text": "مەن ئۇيغۇر مەدەنىيىتى ئۈچۈن ئۆگىنىمەن.", "translation": "我为维吾尔文化而学。" },
-      { "speaker": "ئەلى", "text": "داداڭ نېمە ئۈچۈن شۇنچە تىرىشىدۇ؟", "translation": "你爸爸为什么那么努力？" },
-      { "speaker": "گۈلى", "text": "دادام بىزنىڭ كەلگۈسىمىز ئۈچۈن ئىشلەيدۇ.", "translation": "我爸爸为我们的未来工作。" },
-      { "speaker": "ئەلى", "text": "چۈشەندىم. ھەممە ئادەم بىر نەرسە ئۈچۈن ياشايدۇ.", "translation": "我明白了。每个人都为某事而活。" }
+      {
+        "speaker": "گۈلى",
+        "text": "شۇڭا سەن ئۆيدە ئارام ئالدىڭ.",
+        "translation": "所以你在家休息。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە. سەن نېمە ئۈچۈن ئۇيغۇرچە ئۆگىنىسەن؟",
+        "translation": "是的。你为什么学维吾尔语？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئۇيغۇر مەدەنىيىتى ئۈچۈن ئۆگىنىمەن.",
+        "translation": "我为维吾尔文化而学。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "داداڭ نېمە ئۈچۈن شۇنچە تىرىشىدۇ؟",
+        "translation": "你爸爸为什么那么努力？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام بىزنىڭ كەلگۈسىمىز ئۈچۈن ئىشلەيدۇ.",
+        "translation": "我爸爸为我们的未来工作。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشەندىم. ھەممە ئادەم بىر نەرسە ئۈچۈن ياشايدۇ.",
+        "translation": "我明白了。每个人都为某事而活。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "چۈنكى", "translation": "因为", "partOfSpeech": "连词", "example": "چۈنكى ئاغرىپ قالدىم." },
-      { "word": "شۇڭا", "translation": "所以／因此", "partOfSpeech": "连词", "example": "شۇڭا ئارام ئالدىم." },
-      { "word": "ئۈچۈن", "translation": "为了／为", "partOfSpeech": "后置词", "example": "دوستلار ئۈچۈن." },
-      { "word": "توغرىسىدا", "translation": "关于", "partOfSpeech": "后置词", "example": "تىل توغرىسىدا." },
-      { "word": "گەرچە", "translation": "虽然", "partOfSpeech": "连词", "example": "گەرچە قىيىن بولسىمۇ." },
-      { "word": "بىراق", "translation": "但是／然而", "partOfSpeech": "连词", "example": "چىرايلىق، بىراق قىممەت." },
-      { "word": "ئارام ئالماق", "translation": "休息", "partOfSpeech": "动词词组", "example": "ئارام ئالدىم." },
-      { "word": "كەلگۈسى", "translation": "未来／将来", "partOfSpeech": "名词", "example": "كەلگۈسى ئۈچۈن." },
-      { "word": "تىرىشماق", "translation": "努力／奋斗", "partOfSpeech": "动词", "example": "مەن تىرىشىمەن." },
-      { "word": "مەدەنىيەت", "translation": "文化", "partOfSpeech": "名词", "example": "ئۇيغۇر مەدەنىيىتى." },
-      { "word": "ياشىماق", "translation": "生活／活着", "partOfSpeech": "动词", "example": "بىر نەرسە ئۈچۈن ياشايدۇ." },
-      { "word": "نېمىشقا", "translation": "为什么", "partOfSpeech": "疑问词", "example": "نېمىشقا كەلمىدىڭ？" }
+      {
+        "word": "چۈنكى",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "چۈنكى ئاغرىپ قالدىم."
+      },
+      {
+        "word": "شۇڭا",
+        "translation": "所以／因此",
+        "partOfSpeech": "连词",
+        "example": "شۇڭا ئارام ئالدىم."
+      },
+      {
+        "word": "ئۈچۈن",
+        "translation": "为了／为",
+        "partOfSpeech": "后置词",
+        "example": "دوستلار ئۈچۈن."
+      },
+      {
+        "word": "توغرىسىدا",
+        "translation": "关于",
+        "partOfSpeech": "后置词",
+        "example": "تىل توغرىسىدا."
+      },
+      {
+        "word": "گەرچە",
+        "translation": "虽然",
+        "partOfSpeech": "连词",
+        "example": "گەرچە قىيىن بولسىمۇ."
+      },
+      {
+        "word": "بىراق",
+        "translation": "但是／然而",
+        "partOfSpeech": "连词",
+        "example": "چىرايلىق، بىراق قىممەت."
+      },
+      {
+        "word": "ئارام ئالماق",
+        "translation": "休息",
+        "partOfSpeech": "动词词组",
+        "example": "ئارام ئالدىم."
+      },
+      {
+        "word": "كەلگۈسى",
+        "translation": "未来／将来",
+        "partOfSpeech": "名词",
+        "example": "كەلگۈسى ئۈچۈن."
+      },
+      {
+        "word": "تىرىشماق",
+        "translation": "努力／奋斗",
+        "partOfSpeech": "动词",
+        "example": "مەن تىرىشىمەن."
+      },
+      {
+        "word": "مەدەنىيەت",
+        "translation": "文化",
+        "partOfSpeech": "名词",
+        "example": "ئۇيغۇر مەدەنىيىتى."
+      },
+      {
+        "word": "ياشىماق",
+        "translation": "生活／活着",
+        "partOfSpeech": "动词",
+        "example": "بىر نەرسە ئۈچۈن ياشايدۇ."
+      },
+      {
+        "word": "نېمىشقا",
+        "translation": "为什么",
+        "partOfSpeech": "疑问词",
+        "example": "نېمىشقا كەلمىدىڭ？"
+      }
     ]
   },
   "grammar": {

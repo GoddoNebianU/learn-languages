@@ -25,10 +25,7 @@ export function UserList({ users, emptyMessage }: UserListProps) {
     <div className="space-y-4">
       {users.map((user) => (
         <Card variant="bordered" padding="md" clickable key={user.id}>
-          <Link
-            href={`/users/${user.username || user.id}`}
-            className="flex items-center gap-4"
-          >
+          <Link href={`/users/${user.username || user.id}`} className="flex items-center gap-4">
             {user.image ? (
               <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-full">
                 <Image

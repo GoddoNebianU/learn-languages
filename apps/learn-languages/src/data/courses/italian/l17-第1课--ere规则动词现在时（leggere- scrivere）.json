@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta di 'leggere' per 'noi'?",
-        "options": [
-          "leggiamo",
-          "leggiamo",
-          "leggiamo",
-          "leggiamo"
-        ],
+        "options": ["leggiamo", "leggiamo", "leggiamo", "leggiamo"],
         "answer": 0,
         "explanation": "La forma corretta per 'noi' è 'leggiamo'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Loro _______ (scrivere) una lettera.",
-        "options": [
-          "scrive",
-          "scrivono",
-          "scrivete",
-          "scrivo"
-        ],
+        "options": ["scrive", "scrivono", "scrivete", "scrivo"],
         "answer": 1,
         "explanation": "Loro richiede la terza persona plurale: 'scrivono'."
       },

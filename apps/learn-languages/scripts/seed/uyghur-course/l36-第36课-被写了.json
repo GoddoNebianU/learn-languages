@@ -6,8 +6,16 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ كىتاب كىم تەرىپىدىن يېزىلدى؟", "translation": "这本书是谁写的？" },
-      { "speaker": "ئەلى", "text": "ئۇ ئوقۇتقۇچى تەرىپىدىن يېزىلدى.", "translation": "它由老师写的。" },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ كىتاب كىم تەرىپىدىن يېزىلدى؟",
+        "translation": "这本书是谁写的？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ ئوقۇتقۇچى تەرىپىدىن يېزىلدى.",
+        "translation": "它由老师写的。"
+      },
       { "speaker": "گۈلى", "text": "قانداق تىلدا يېزىلدى؟", "translation": "用什么语言写的？" },
       { "speaker": "ئەلى", "text": "ئۇيغۇرچىدا يېزىلدى.", "translation": "用维吾尔语写的。" },
       { "speaker": "گۈلى", "text": "دەرسلىك نەدە ئوقۇلىدۇ؟", "translation": "课本在哪里被读？" },
@@ -18,17 +26,72 @@
   },
   "vocabulary": {
     "items": [
-      { "word": "يېزىلماق", "translation": "被写（被动）", "partOfSpeech": "动词", "example": "كىتاب يېزىلدى." },
-      { "word": "ئوقۇلماق", "translation": "被读", "partOfSpeech": "动词", "example": "دەرسلىك ئوقۇلىدۇ." },
-      { "word": "بېرىلمەك", "translation": "被给", "partOfSpeech": "动词", "example": "سوئاللار بېرىلدى." },
-      { "word": "كۆرۈلمەك", "translation": "被看", "partOfSpeech": "动词", "example": "بۇ كۆرۈلدى." },
-      { "word": "بىلىنمەك", "translation": "被知道", "partOfSpeech": "动词", "example": "بىلدۈرۈلدى." },
-      { "word": "تەرىپىدىن", "translation": "由……（被动 agent）", "partOfSpeech": "后置词", "example": "ئوقۇتقۇچى تەرىپىدىن." },
-      { "word": "يېزىلدى", "translation": "（被）写了", "partOfSpeech": "动词", "example": "كىتاب يېزىلدى." },
-      { "word": "دەرسلىك", "translation": "课本", "partOfSpeech": "名词", "example": "دەرسلىك ئوقۇلىدۇ." },
-      { "word": "جاۋاب", "translation": "答案／回答", "partOfSpeech": "名词", "example": "جاۋابلار بېرىلدى." },
-      { "word": "خەت", "translation": "信／字", "partOfSpeech": "名词", "example": "خەتلەر يەتكۈزۈلدى." },
-      { "word": "يەتكۈزۈلمەك", "translation": "被送达", "partOfSpeech": "动词", "example": "تېز يەتكۈزۈلدى." },
+      {
+        "word": "يېزىلماق",
+        "translation": "被写（被动）",
+        "partOfSpeech": "动词",
+        "example": "كىتاب يېزىلدى."
+      },
+      {
+        "word": "ئوقۇلماق",
+        "translation": "被读",
+        "partOfSpeech": "动词",
+        "example": "دەرسلىك ئوقۇلىدۇ."
+      },
+      {
+        "word": "بېرىلمەك",
+        "translation": "被给",
+        "partOfSpeech": "动词",
+        "example": "سوئاللار بېرىلدى."
+      },
+      {
+        "word": "كۆرۈلمەك",
+        "translation": "被看",
+        "partOfSpeech": "动词",
+        "example": "بۇ كۆرۈلدى."
+      },
+      {
+        "word": "بىلىنمەك",
+        "translation": "被知道",
+        "partOfSpeech": "动词",
+        "example": "بىلدۈرۈلدى."
+      },
+      {
+        "word": "تەرىپىدىن",
+        "translation": "由……（被动 agent）",
+        "partOfSpeech": "后置词",
+        "example": "ئوقۇتقۇچى تەرىپىدىن."
+      },
+      {
+        "word": "يېزىلدى",
+        "translation": "（被）写了",
+        "partOfSpeech": "动词",
+        "example": "كىتاب يېزىلدى."
+      },
+      {
+        "word": "دەرسلىك",
+        "translation": "课本",
+        "partOfSpeech": "名词",
+        "example": "دەرسلىك ئوقۇلىدۇ."
+      },
+      {
+        "word": "جاۋاب",
+        "translation": "答案／回答",
+        "partOfSpeech": "名词",
+        "example": "جاۋابلار بېرىلدى."
+      },
+      {
+        "word": "خەت",
+        "translation": "信／字",
+        "partOfSpeech": "名词",
+        "example": "خەتلەر يەتكۈزۈلدى."
+      },
+      {
+        "word": "يەتكۈزۈلمەك",
+        "translation": "被送达",
+        "partOfSpeech": "动词",
+        "example": "تېز يەتكۈزۈلدى."
+      },
       { "word": "تىل", "translation": "语言", "partOfSpeech": "名词", "example": "تىل ئۆگىنىلىدۇ." }
     ]
   },

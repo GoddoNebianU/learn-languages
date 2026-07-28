@@ -35,16 +35,25 @@ export function FavoriteCard({ favorite, onRemoveFavorite }: FavoriteCardProps) 
       onClick={() => router.push(`/explore/${favorite.id}`)}
     >
       <div className="flex flex-1 items-center gap-4">
-        <div className="shrink-0 text-primary-500"><Layers size={24} /></div>
+        <div className="shrink-0 text-primary-500">
+          <Layers size={24} />
+        </div>
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-semibold text-gray-900">{favorite.name}</h3>
           <p className="mt-0.5 text-sm text-gray-500">
-            {ft("folderInfo", { userName: favorite.userName ?? favorite.userUsername ?? ft("unknownUser"), totalPairs: favorite.cardCount ?? 0 })}
+            {ft("folderInfo", {
+              userName: favorite.userName ?? favorite.userUsername ?? ft("unknownUser"),
+              totalPairs: favorite.cardCount ?? 0,
+            })}
           </p>
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Heart size={18} className="cursor-pointer fill-red-500 text-red-500 transition-transform hover:scale-110" onClick={handleRemove} />
+        <Heart
+          size={18}
+          className="cursor-pointer fill-red-500 text-red-500 transition-transform hover:scale-110"
+          onClick={handleRemove}
+        />
         <ChevronRight size={20} className="text-gray-400" />
       </div>
     </div>

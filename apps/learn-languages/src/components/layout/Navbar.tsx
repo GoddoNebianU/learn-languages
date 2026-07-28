@@ -9,7 +9,6 @@ import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-
 export interface NavigationItem {
   label: string;
   href: string;

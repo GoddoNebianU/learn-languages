@@ -16,7 +16,13 @@ interface DialogueSectionProps {
   tts: TtsControls;
 }
 
-export function DialogueSection({ lines, illustration, dir, onWordClick, tts }: DialogueSectionProps) {
+export function DialogueSection({
+  lines,
+  illustration,
+  dir,
+  onWordClick,
+  tts,
+}: DialogueSectionProps) {
   const fullDialogueText = lines.map((l) => l.text).join(". ");
 
   return (
@@ -53,7 +59,9 @@ export function DialogueSection({ lines, illustration, dir, onWordClick, tts }: 
             </div>
             <VStack gap={1} align="stretch" className="flex-1">
               <HStack gap={2} align="center">
-                <Text size="sm" weight="semibold" className="text-gray-700">{line.speaker}</Text>
+                <Text size="sm" weight="semibold" className="text-gray-700">
+                  {line.speaker}
+                </Text>
                 <SpeakButtons
                   text={line.text}
                   voice={line.gender}
@@ -68,7 +76,9 @@ export function DialogueSection({ lines, illustration, dir, onWordClick, tts }: 
                 <ClickableWords onClick={onWordClick}>{line.text}</ClickableWords>
               </Text>
               {line.translation && (
-                <Text as="p" size="sm" className="italic text-gray-400">{line.translation}</Text>
+                <Text as="p" size="sm" className="text-gray-400 italic">
+                  {line.translation}
+                </Text>
               )}
             </VStack>
           </HStack>

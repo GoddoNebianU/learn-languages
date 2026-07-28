@@ -154,12 +154,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: 'Penso che Maria ______ (essere) molto preparata.'",
-        "options": [
-          "è",
-          "sia",
-          "sarebbe",
-          "fosse"
-        ],
+        "options": ["è", "sia", "sarebbe", "fosse"],
         "answer": 1,
         "explanation": "Dopo 'penso che' si usa il congiuntivo presente: 'sia'."
       },

@@ -10,7 +10,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
       <div className="md:w-60 md:shrink-0">
         <SettingsSidebar profile={profile} />
       </div>
-      <main className="min-w-0 max-w-3xl flex-1">{children}</main>
+      <main className="max-w-3xl min-w-0 flex-1">{children}</main>
     </div>
   );
 }

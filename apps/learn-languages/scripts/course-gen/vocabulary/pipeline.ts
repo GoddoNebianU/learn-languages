@@ -17,7 +17,10 @@ export interface VocabularyPipelineDeps {
  * lessons, so safe to run for many lessons in parallel (the DeepSeek client's
  * own concurrency valve throttles the actual API calls).
  */
-export async function lemmatizeLesson(lesson: LessonFile, deps: VocabularyPipelineDeps): Promise<LemmatizedToken[]> {
+export async function lemmatizeLesson(
+  lesson: LessonFile,
+  deps: VocabularyPipelineDeps
+): Promise<LemmatizedToken[]> {
   const tokens = extractSurfaceTokens(lesson);
   return lemmatizeTokens(tokens, deps.language);
 }
@@ -31,7 +34,7 @@ export async function assembleVocabulary(
   lesson: LessonFile,
   lemmatized: LemmatizedToken[],
   priorLemmas: ReadonlySet<string>,
-  deps: VocabularyPipelineDeps,
+  deps: VocabularyPipelineDeps
 ): Promise<VocabularyItem[]> {
   const candidates = buildVocabulary(lemmatized, priorLemmas);
   const anchored = pickExamples(candidates, lesson);
@@ -43,7 +46,7 @@ export async function assembleVocabulary(
 export async function generateLessonVocabulary(
   lesson: LessonFile,
   priorLemmas: ReadonlySet<string>,
-  deps: VocabularyPipelineDeps,
+  deps: VocabularyPipelineDeps
 ): Promise<VocabularyItem[]> {
   const lemmatized = await lemmatizeLesson(lesson, deps);
   return assembleVocabulary(lesson, lemmatized, priorLemmas, deps);
@@ -56,7 +59,10 @@ function toVocabularyItem(e: EnrichedCandidate): VocabularyItem {
     translation: e.translation,
     partOfSpeech: e.pos,
     ...(e.exampleText
-      ? { example: e.exampleText, ...(e.exampleTranslation ? { exampleTranslation: e.exampleTranslation } : {}) }
+      ? {
+          example: e.exampleText,
+          ...(e.exampleTranslation ? { exampleTranslation: e.exampleTranslation } : {}),
+        }
       : {}),
   };
 }

@@ -52,7 +52,10 @@ async function fetchWithRetry(
   throw new Error("Max retries exceeded");
 }
 
-async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: boolean }): Promise<string> {
+async function getAnswer(
+  prompt: string | ChatMessage[],
+  options?: { jsonMode?: boolean }
+): Promise<string> {
   const services = await getServices();
   const { apiKey, apiUrl, modelName } = getLlmConfig(services);
 
@@ -60,7 +63,8 @@ async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: 
     throw new Error("LLM API key is not configured. Set it in SystemConfig services.");
   }
 
-  const messages: ChatMessage[] = typeof prompt === "string" ? [{ role: "user", content: prompt }] : prompt;
+  const messages: ChatMessage[] =
+    typeof prompt === "string" ? [{ role: "user", content: prompt }] : prompt;
 
   const body: Record<string, unknown> = {
     model: modelName,
@@ -75,17 +79,14 @@ async function getAnswer(prompt: string | ChatMessage[], options?: { jsonMode?: 
 
   const startedAt = performance.now();
   try {
-    const response = await fetchWithRetry(
-      apiUrl,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify(body),
-      }
-    );
+    const response = await fetchWithRetry(apiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(body),
+    });
 
     if (!response.ok) {
       throw new Error(`AI API request failed: ${response.status}`);

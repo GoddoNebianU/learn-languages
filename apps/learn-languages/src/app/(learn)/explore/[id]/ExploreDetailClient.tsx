@@ -9,7 +9,10 @@ import { useTranslations, useLocale } from "next-intl";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import Link from "next/link";
-import { actionToggleDeckFavorite, actionCheckDeckFavorite } from "@/modules/deck/deck-favorite-action";
+import {
+  actionToggleDeckFavorite,
+  actionCheckDeckFavorite,
+} from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";
 import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
@@ -32,12 +35,14 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
 
   useEffect(() => {
     if (currentUserId) {
-      actionCheckDeckFavorite({ deckId: deck.id }).then((result) => {
-        if (result.success && result.data) {
-          setIsFavorited(result.data.isFavorited);
-          setFavoriteCount(result.data.favoriteCount);
-        }
-      }).catch(() => {});
+      actionCheckDeckFavorite({ deckId: deck.id })
+        .then((result) => {
+          if (result.success && result.data) {
+            setIsFavorited(result.data.isFavorited);
+            setFavoriteCount(result.data.favoriteCount);
+          }
+        })
+        .catch(() => {});
     }
   }, [deck.id, currentUserId]);
 

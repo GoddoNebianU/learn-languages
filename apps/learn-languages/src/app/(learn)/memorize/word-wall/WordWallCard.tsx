@@ -5,11 +5,7 @@ import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import type { CardPlacement } from "./word-wall-layout";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import { Card } from "@goddonebianu/design-system/card";
-import {
-  CardFrontFace,
-  CardBackFace,
-  memorizeFont,
-} from "../card-faces";
+import { CardFrontFace, CardBackFace, memorizeFont } from "../card-faces";
 
 interface WordWallCardProps {
   card: ActionOutputCard;
@@ -145,7 +141,7 @@ export function WordWallCard({
                 />
               </Card>
             </div>
-            <div className="absolute inset-0 flex flex-col [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="absolute inset-0 flex [transform:rotateY(180deg)] flex-col [backface-visibility:hidden]">
               <div {...headerHandlers} className={`${headerBase} border-primary-300`} />
               <div className="flex min-h-0 flex-1 flex-col items-center gap-2 overflow-y-auto rounded-b-xl border border-t-0 border-primary-300 bg-gray-50 p-4">
                 <CardBackFace

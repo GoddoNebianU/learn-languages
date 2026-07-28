@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Mentre ______ (camminare) per strada, ho incontrato Maria.",
-        "options": [
-          "camminavo",
-          "camminai",
-          "camminato",
-          "camminerei"
-        ],
+        "options": ["camminavo", "camminai", "camminato", "camminerei"],
         "answer": 0,
         "explanation": "L'imperfetto 'camminavo' descrive l'azione di sfondo (mentre camminavo), mentre 'ho incontrato' è un'azione specifica."
       },

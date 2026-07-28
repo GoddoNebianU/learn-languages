@@ -88,7 +88,10 @@ export async function serviceGetAdminSettings(): Promise<{
   try {
     let config = await repoGetSystemConfig();
     if (!config) {
-      await repoUpdateSystemConfig({ services: DEFAULT_SERVICES, capabilities: DEFAULT_CAPABILITIES });
+      await repoUpdateSystemConfig({
+        services: DEFAULT_SERVICES,
+        capabilities: DEFAULT_CAPABILITIES,
+      });
       config = await repoGetSystemConfig();
       if (!config) {
         return { success: false, message: "Failed to initialize system config" };

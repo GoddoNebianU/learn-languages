@@ -6,7 +6,7 @@ import { splitSentences } from "./split-sentences";
 export function buildExplainMessages(
   text: string,
   queryLang: string,
-  definitionLang: string,
+  definitionLang: string
 ): ChatMessage[] {
   const sentences = splitSentences(text);
 
@@ -24,7 +24,7 @@ export function buildExplainMessages(
 function buildSingleSentencePrompt(
   sentence: string,
   queryLang: string,
-  definitionLang: string,
+  definitionLang: string
 ): string {
   return `请讲解以下${queryLang}句子，用${definitionLang}撰写（除原文引用外）。输出 Markdown：
 
@@ -42,11 +42,9 @@ function buildSingleSentencePrompt(
 function buildMultiSentencePrompt(
   sentences: string[],
   queryLang: string,
-  definitionLang: string,
+  definitionLang: string
 ): string {
-  const sentenceList = sentences
-    .map((s, i) => `> ${i + 1}. ${escapeXml(s)}`)
-    .join("\n");
+  const sentenceList = sentences.map((s, i) => `> ${i + 1}. ${escapeXml(s)}`).join("\n");
 
   return `请逐句讲解以下${queryLang}文本（共 ${sentences.length} 句），用${definitionLang}撰写（除原文引用外）。输出 Markdown：
 
@@ -66,7 +64,7 @@ ${sentenceList}
 export async function* streamExplainText(
   text: string,
   queryLang: string,
-  definitionLang: string,
+  definitionLang: string
 ): AsyncGenerator<string> {
   const messages = buildExplainMessages(text, queryLang, definitionLang);
   yield* getAnswerStream(messages);

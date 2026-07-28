@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: 'Mia sorella ___ studentessa.'",
-        "options": [
-          "sono",
-          "sei",
-          "è",
-          "siamo"
-        ],
+        "options": ["sono", "sei", "è", "siamo"],
         "answer": 2,
         "explanation": "Il soggetto è 'mia sorella' (terza persona singolare), quindi il verbo essere è 'è'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale frase è corretta?",
-        "options": [
-          "Lui è ingegnere.",
-          "Lui è ingegnera.",
-          "Lui è ingegneri.",
-          "Lui è ingegnere."
-        ],
+        "options": ["Lui è ingegnere.", "Lui è ingegnera.", "Lui è ingegneri.", "Lui è ingegnere."],
         "answer": 0,
         "explanation": "'Ingegnere' è un nome maschile singolare, quindi la frase corretta è 'Lui è ingegnere'."
       },

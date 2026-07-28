@@ -25,10 +25,7 @@ export function showLoginRequiredToast(): void {
  * shows the login toast. Otherwise shows the raw message or fallback.
  * Designed for use in Zustand stores and other non-React contexts.
  */
-export function handleResultMessage(
-  message: string | undefined,
-  fallback?: string,
-): void {
+export function handleResultMessage(message: string | undefined, fallback?: string): void {
   if (isUnauthorizedMessage(message)) {
     showLoginRequiredToast();
     return;

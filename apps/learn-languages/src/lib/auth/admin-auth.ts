@@ -6,14 +6,8 @@ import { ADMIN } from "@/config/app";
 
 const log = createLogger("admin-auth");
 
-const {
-  COOKIE_NAME,
-  JWT_ALGORITHM,
-  SESSION_TTL,
-  JWT_ISSUER,
-  JWT_AUDIENCE,
-  COOKIE_MAX_AGE_S,
-} = ADMIN;
+const { COOKIE_NAME, JWT_ALGORITHM, SESSION_TTL, JWT_ISSUER, JWT_AUDIENCE, COOKIE_MAX_AGE_S } =
+  ADMIN;
 
 function getSecret(): Uint8Array {
   return new TextEncoder().encode(serverEnv.ADMIN_JWT_SECRET || serverEnv.BETTER_AUTH_SECRET);

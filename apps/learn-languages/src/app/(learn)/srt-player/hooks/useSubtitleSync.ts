@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useSrtPlayerStore, getAutoPauseTimeout, setAutoPauseTimeout, clearAutoPauseTimeout, markAutoPaused } from "../stores/srtPlayerStore";
+import {
+  useSrtPlayerStore,
+  getAutoPauseTimeout,
+  setAutoPauseTimeout,
+  clearAutoPauseTimeout,
+  markAutoPaused,
+} from "../stores/srtPlayerStore";
 
 export function useSubtitleSync() {
   const lastIndexRef = useRef<number | null>(null);
@@ -39,11 +45,13 @@ export function useSubtitleSync() {
 
     clearAutoPauseTimeout();
 
-    setAutoPauseTimeout(setTimeout(() => {
-      setAutoPauseTimeout(null);
-      markAutoPaused();
-      pause();
-    }, realTimeUntilPause * 1000));
+    setAutoPauseTimeout(
+      setTimeout(() => {
+        setAutoPauseTimeout(null);
+        markAutoPaused();
+        pause();
+      }, realTimeUntilPause * 1000)
+    );
   };
 
   useEffect(() => {
@@ -87,14 +95,12 @@ export function useSubtitleSync() {
 
   useEffect(() => {
     scheduleAutoPause();
-     
   }, [isPlaying, autoPause, scheduleAutoPause]);
 
   useEffect(() => {
     if (isPlaying && autoPause) {
       scheduleAutoPause();
     }
-     
   }, [playbackRate, currentTime, autoPause, isPlaying, scheduleAutoPause]);
 
   useEffect(() => {

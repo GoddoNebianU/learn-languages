@@ -56,7 +56,7 @@ export function DictionaryResult({
             />
           </h2>
           {result.inflectionNote && (
-            <p className="mb-2 text-sm text-amber-600 bg-amber-50 rounded-md px-3 py-1.5 inline-block">
+            <p className="mb-2 inline-block rounded-md bg-amber-50 px-3 py-1.5 text-sm text-amber-600">
               <InflectionNote note={result.inflectionNote} />
             </p>
           )}

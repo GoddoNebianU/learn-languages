@@ -43,7 +43,7 @@ export function LessonDotsNav({ sections, active, visited, onChange }: LessonDot
   const activeLabel = sections.find((s) => s.id === active)?.labelKey;
 
   return (
-    <VStack gap={1} align="center" className="select-none py-2">
+    <VStack gap={1} align="center" className="py-2 select-none">
       <div
         role="tablist"
         aria-label={t("sections")}
@@ -55,7 +55,9 @@ export function LessonDotsNav({ sections, active, visited, onChange }: LessonDot
           return (
             <button
               key={s.id}
-              ref={(el) => { tabRefs.current[i] = el; }}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
               role="tab"
               id={`lesson-tab-${s.id}`}
               aria-selected={isActive}
@@ -66,7 +68,7 @@ export function LessonDotsNav({ sections, active, visited, onChange }: LessonDot
               onKeyDown={(e) => handleKeyDown(e, i)}
               className={cn(
                 "h-2.5 w-2.5 rounded-full transition-all",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2",
+                "focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:outline-none",
                 isActive && "scale-125 bg-primary-500",
                 !isActive && isVisited && "bg-primary-300 hover:bg-primary-400",
                 !isActive && !isVisited && "bg-gray-300 hover:bg-gray-400"

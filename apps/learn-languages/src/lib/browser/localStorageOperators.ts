@@ -36,10 +36,7 @@ export function getLocalStorageOperator<T extends z.ZodType>(
 
       return result.data;
     } catch (error) {
-      console.error(
-        `[localStorage] Error reading key "${key}":`,
-        errorMessage(error)
-      );
+      console.error(`[localStorage] Error reading key "${key}":`, errorMessage(error));
       return null;
     }
   };
@@ -52,10 +49,7 @@ export function getLocalStorageOperator<T extends z.ZodType>(
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.error(
-        `[localStorage] Error writing key "${key}":`,
-        errorMessage(error)
-      );
+      console.error(`[localStorage] Error writing key "${key}":`, errorMessage(error));
     }
   };
 

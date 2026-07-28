@@ -78,9 +78,7 @@ export const languageProfileSchema = z.object({
       noArticle: z.boolean().optional(),
       noTone: z.boolean().optional(),
       cases: z.array(caseSchema).optional(),
-      possessiveSuffixes: z
-        .array(z.object({ person: z.string(), suffix: z.string() }))
-        .optional(),
+      possessiveSuffixes: z.array(z.object({ person: z.string(), suffix: z.string() })).optional(),
       verbTenses: z.array(tenseSchema).optional(),
       a1GrammarProgression: z.array(z.string()).optional(),
     })
@@ -127,8 +125,12 @@ function matchByLanguageField(lang: string): LanguageProfile | null {
   for (const f of files) {
     try {
       const raw = JSON.parse(readFileSync(f, "utf8"));
-      const profileLang = String(raw?.language ?? "").toLowerCase().trim();
-      const profileSlug = String(raw?.slug ?? "").toLowerCase().trim();
+      const profileLang = String(raw?.language ?? "")
+        .toLowerCase()
+        .trim();
+      const profileSlug = String(raw?.slug ?? "")
+        .toLowerCase()
+        .trim();
       if (profileLang === target || profileSlug === target) {
         return languageProfileSchema.parse(raw);
       }
@@ -170,7 +172,7 @@ export function buildProfileGuidance(profile: LanguageProfile): string {
   const sections: string[] = [];
 
   sections.push(
-    `## 教学档案（来自研究文档 ${profile.source ?? "docs/course-design/" + profile.slug + "/"}，权威参考）`,
+    `## 教学档案（来自研究文档 ${profile.source ?? "docs/course-design/" + profile.slug + "/"}，权威参考）`
   );
 
   sections.push(`### 文字系统：${profile.script.name}
@@ -197,29 +199,39 @@ ${h.consonant ? `- 辅音和谐（Consonant）：${h.consonant}` : ""}`);
 ${g.noGender ? "- 无语法性别" : ""}
 ${g.noArticle ? "- 无冠词" : ""}`);
     if (g.cases?.length) {
-      sections.push(`#### 核心格（A1 必教）\n${g.cases.map((c) => `- ${c.name} ${c.suffix}：${c.meaning}`).join("\n")}`);
+      sections.push(
+        `#### 核心格（A1 必教）\n${g.cases.map((c) => `- ${c.name} ${c.suffix}：${c.meaning}`).join("\n")}`
+      );
     }
     if (g.a1GrammarProgression?.length) {
-      sections.push(`#### A1 语法教学顺序（必须按此推进）\n${g.a1GrammarProgression.map((p, i) => `${i + 1}. ${p}`).join("\n")}`);
+      sections.push(
+        `#### A1 语法教学顺序（必须按此推进）\n${g.a1GrammarProgression.map((p, i) => `${i + 1}. ${p}`).join("\n")}`
+      );
     }
   }
 
   if (profile.learnerDifficulties?.length) {
     const lines = profile.learnerDifficulties.map(
-      (d) => `- [${d.severity}] ${d.issue}：${d.prescription}`,
+      (d) => `- [${d.severity}] ${d.issue}：${d.prescription}`
     );
-    sections.push(`### 学习者难点与处方（针对${profile.learnerLanguage}母语者）\n${lines.join("\n")}`);
+    sections.push(
+      `### 学习者难点与处方（针对${profile.learnerLanguage}母语者）\n${lines.join("\n")}`
+    );
   }
 
   sections.push(`### 教学原则（贯穿全课程）
 ${profile.teachingPrinciples}`);
 
   if (profile.coreDialogueScenes?.length) {
-    sections.push(`### 必须覆盖的核心对话场景\n${profile.coreDialogueScenes.map((s, i) => `${i + 1}. ${s}`).join("\n")}`);
+    sections.push(
+      `### 必须覆盖的核心对话场景\n${profile.coreDialogueScenes.map((s, i) => `${i + 1}. ${s}`).join("\n")}`
+    );
   }
 
   if (profile.culturalAuthenticity?.length) {
-    sections.push(`### 文化真实性要求\n${profile.culturalAuthenticity.map((c) => `- ${c}`).join("\n")}`);
+    sections.push(
+      `### 文化真实性要求\n${profile.culturalAuthenticity.map((c) => `- ${c}`).join("\n")}`
+    );
   }
 
   const result = sections.join("\n\n");

@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta del futuro semplice del verbo 'parlare' per la terza persona singolare?",
-        "options": [
-          "parlerà",
-          "parlirà",
-          "parlerò",
-          "parlerai"
-        ],
+        "options": ["parlerà", "parlirà", "parlerò", "parlerai"],
         "answer": 0,
         "explanation": "La terza persona singolare del futuro semplice di 'parlare' è 'parlerà'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Domani noi ______ (visitare) il museo.",
-        "options": [
-          "visiteremo",
-          "visiteranno",
-          "visiterete",
-          "visiterò"
-        ],
+        "options": ["visiteremo", "visiteranno", "visiterete", "visiterò"],
         "answer": 0,
         "explanation": "Per la prima persona plurale di 'visitare' (verbo -are) si usa 'visiteremo'."
       },

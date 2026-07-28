@@ -35,7 +35,7 @@ async function enrichBatch(items: EnrichInput[], language: string, learnerLangua
       { role: "system", content: `你是 ${language} 词典专家，只返回 JSON。` },
       { role: "user", content: prompt },
     ],
-    { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.2 },
+    { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.2 }
   );
 
   const parsed = z.array(resultSchema).safeParse(JSON.parse(stripMarkdownJson(content)));
@@ -46,12 +46,18 @@ async function enrichBatch(items: EnrichInput[], language: string, learnerLangua
 export async function enrichCards(
   anchored: AnchoredCandidate[],
   language: string,
-  learnerLanguage: string,
+  learnerLanguage: string
 ): Promise<EnrichedCandidate[]> {
   if (anchored.length === 0) return [];
-  const inputs: EnrichInput[] = anchored.map((c) => ({ lemma: c.lemma, pos: c.pos, example: c.exampleText ?? "" }));
+  const inputs: EnrichInput[] = anchored.map((c) => ({
+    lemma: c.lemma,
+    pos: c.pos,
+    example: c.exampleText ?? "",
+  }));
   const batches = chunk(inputs, BATCH_SIZE);
-  const results = (await Promise.all(batches.map((b) => enrichBatch(b, language, learnerLanguage)))).flat();
+  const results = (
+    await Promise.all(batches.map((b) => enrichBatch(b, language, learnerLanguage)))
+  ).flat();
   const byLemma = new Map(results.map((r) => [r.lemma, r]));
 
   const enriched: EnrichedCandidate[] = [];

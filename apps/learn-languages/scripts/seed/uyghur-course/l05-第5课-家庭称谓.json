@@ -6,30 +6,103 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "گۈلى، سىزنىڭ ئائىلىڭىز چوڭمۇ؟", "translation": "古丽，你家大吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، مېنىڭ دادام، ئانام، ئىككى ئاكام بار. سىزچۇ؟", "translation": "是的，我有爸爸、妈妈、两个哥哥。你呢？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ دادام، ئانام، بىر ئاچام بار. مەن ئەڭ كىچىك.", "translation": "我有爸爸、妈妈、一个姐姐。我是最小的。" },
-      { "speaker": "گۈلى", "text": "دادىڭىز نېمە ئىش قىلىدۇ؟", "translation": "你爸爸做什么工作？" },
-      { "speaker": "ئەلى", "text": "دادام ئوقۇتقۇچى. ئانىڭىزچۇ؟", "translation": "我爸爸是老师。你妈妈呢？" },
-      { "speaker": "گۈلى", "text": "ئانام دوختۇر. ئاكىلىرىڭىز ئوقۇغۇچىمۇ؟", "translation": "我妈妈是医生。你的哥哥们是学生吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئۇلار ئالىي مەكتەپتە ئوقۇيدۇ.", "translation": "是的，他们在大学读书。" },
+      {
+        "speaker": "ئەلى",
+        "text": "گۈلى، سىزنىڭ ئائىلىڭىز چوڭمۇ؟",
+        "translation": "古丽，你家大吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، مېنىڭ دادام، ئانام، ئىككى ئاكام بار. سىزچۇ؟",
+        "translation": "是的，我有爸爸、妈妈、两个哥哥。你呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ دادام، ئانام، بىر ئاچام بار. مەن ئەڭ كىچىك.",
+        "translation": "我有爸爸、妈妈、一个姐姐。我是最小的。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادىڭىز نېمە ئىش قىلىدۇ؟",
+        "translation": "你爸爸做什么工作？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دادام ئوقۇتقۇچى. ئانىڭىزچۇ؟",
+        "translation": "我爸爸是老师。你妈妈呢？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئانام دوختۇر. ئاكىلىرىڭىز ئوقۇغۇچىمۇ؟",
+        "translation": "我妈妈是医生。你的哥哥们是学生吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئۇلار ئالىي مەكتەپتە ئوقۇيدۇ.",
+        "translation": "是的，他们在大学读书。"
+      },
       { "speaker": "گۈلى", "text": "بەك ياخشى! خوش!", "translation": "太好了！再见！" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئائىلە", "translation": "家庭", "partOfSpeech": "名词", "example": "مېنىڭ ئائىلەم چوڭ." },
+      {
+        "word": "ئائىلە",
+        "translation": "家庭",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئائىلەم چوڭ."
+      },
       { "word": "ئانا", "translation": "妈妈", "partOfSpeech": "名词", "example": "ئانام دوختۇر." },
-      { "word": "دادا", "translation": "爸爸", "partOfSpeech": "名词", "example": "دادام ئوقۇتقۇچى." },
-      { "word": "ئاكا", "translation": "哥哥", "partOfSpeech": "名词", "example": "مېنىڭ ئىككى ئاكام بار." },
-      { "word": "ئاچا", "translation": "姐姐", "partOfSpeech": "名词", "example": "بىر ئاچام بار." },
+      {
+        "word": "دادا",
+        "translation": "爸爸",
+        "partOfSpeech": "名词",
+        "example": "دادام ئوقۇتقۇچى."
+      },
+      {
+        "word": "ئاكا",
+        "translation": "哥哥",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئىككى ئاكام بار."
+      },
+      {
+        "word": "ئاچا",
+        "translation": "姐姐",
+        "partOfSpeech": "名词",
+        "example": "بىر ئاچام بار."
+      },
       { "word": "ئۇكا", "translation": "弟弟", "partOfSpeech": "名词", "example": "ئۇكام كىچىك." },
       { "word": "سىڭىل", "translation": "妹妹", "partOfSpeech": "名词", "example": "سىڭلىم يوق." },
-      { "word": "بالا", "translation": "孩子", "partOfSpeech": "名词", "example": "ئىككى بالام بار." },
-      { "word": "ئوغۇل", "translation": "儿子／男孩", "partOfSpeech": "名词", "example": "ئوغۇل بالا." },
-      { "word": "قىز", "translation": "女儿／女孩", "partOfSpeech": "名词", "example": "قىز بالا." },
-      { "word": "چوڭ", "translation": "大／年长", "partOfSpeech": "形容词", "example": "ئائىلەم چوڭ." },
-      { "word": "كىچىك", "translation": "小／年幼", "partOfSpeech": "形容词", "example": "مەن ئەڭ كىچىك." }
+      {
+        "word": "بالا",
+        "translation": "孩子",
+        "partOfSpeech": "名词",
+        "example": "ئىككى بالام بار."
+      },
+      {
+        "word": "ئوغۇل",
+        "translation": "儿子／男孩",
+        "partOfSpeech": "名词",
+        "example": "ئوغۇل بالا."
+      },
+      {
+        "word": "قىز",
+        "translation": "女儿／女孩",
+        "partOfSpeech": "名词",
+        "example": "قىز بالا."
+      },
+      {
+        "word": "چوڭ",
+        "translation": "大／年长",
+        "partOfSpeech": "形容词",
+        "example": "ئائىلەم چوڭ."
+      },
+      {
+        "word": "كىچىك",
+        "translation": "小／年幼",
+        "partOfSpeech": "形容词",
+        "example": "مەن ئەڭ كىچىك."
+      }
     ]
   },
   "grammar": {

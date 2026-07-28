@@ -42,7 +42,7 @@ export async function actionGetCourseProgress(courseId: string) {
 
   const progress = await repoFindLessonProgress(
     userId,
-    allItems.map((i) => i.id),
+    allItems.map((i) => i.id)
   );
 
   const progressMap = new Map(progress.map((p) => [p.chapterItemId, p]));

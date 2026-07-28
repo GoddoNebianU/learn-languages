@@ -7,12 +7,7 @@ import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import { getFrontText } from "./card-text";
 import { formatIpaDisplay } from "@/utils/string";
-import {
-  CardFrontFace,
-  CardBackFace,
-  CardReversedSpeak,
-  memorizeFont,
-} from "./card-faces";
+import { CardFrontFace, CardBackFace, CardReversedSpeak, memorizeFont } from "./card-faces";
 
 interface MemorizeCardProps {
   card: ActionOutputCard;
@@ -43,14 +38,16 @@ function MemorizeCard({
     <>
       <Card
         variant="bordered"
-        className={`mb-6 flex min-h-[30dvh] h-auto flex-col ${memorizeFont.className}`}
+        className={`mb-6 flex h-auto min-h-[30dvh] flex-col ${memorizeFont.className}`}
       >
         <div className="flex-1 overflow-visible">
           {isDictation ? (
             <>
               <VStack align="center" justify="center" gap={4} className="min-h-[12dvh] p-8">
                 {card.ipa && (
-                  <div className="text-center font-mono text-2xl text-gray-700">{formatIpaDisplay(card.ipa)}</div>
+                  <div className="text-center font-mono text-2xl text-gray-700">
+                    {formatIpaDisplay(card.ipa)}
+                  </div>
                 )}
                 <SpeakButtons
                   text={displayFront}
@@ -71,7 +68,7 @@ function MemorizeCard({
                     gap={2}
                     className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-8"
                   >
-                    <div className="whitespace-pre-line text-center text-xl text-gray-900 md:text-2xl">
+                    <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
                       {displayFront}
                     </div>
                     <CardBackFace

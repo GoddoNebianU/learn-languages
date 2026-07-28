@@ -73,7 +73,7 @@ export function useMemorizeCards(deckId?: number, initialCards?: ActionOutputCar
     }
 
     const relIdx = from - start;
-    return start + (((relIdx + direction) % range) + range) % range;
+    return start + ((((relIdx + direction) % range) + range) % range);
   };
 
   const setGroupSize = (size: number) => {

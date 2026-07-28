@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice 'Dammelo' in cinese?",
-        "options": [
-          "把它给我",
-          "把它给你",
-          "把它给他",
-          "把它给我们"
-        ],
+        "options": ["把它给我", "把它给你", "把它给他", "把它给我们"],
         "answer": 0,
         "explanation": "'Dammelo' è composto da 'da' (imperativo di dare) + 'mi' (a me) + 'lo' (lo), quindi significa 'dallo a me'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale forma è corretta per l'imperativo negativo di 'Prendere il libro' (tu)?",
-        "options": [
-          "Non prendilo",
-          "Non lo prendere",
-          "Non prenderlo",
-          "Non prendere lo"
-        ],
+        "options": ["Non prendilo", "Non lo prendere", "Non prenderlo", "Non prendere lo"],
         "answer": 2,
         "explanation": "Nell'imperativo negativo di 'tu', il pronome può essere attaccato all'infinito: 'Non prenderlo' è corretto. 'Non lo prendere' è anche possibile ma meno comune."
       },

@@ -77,9 +77,7 @@ describe("security invariants", () => {
     it("action files importing AI services must also import callAI", () => {
       const files: string[] = [];
       walk("src", files);
-      const actionFiles = files.filter(
-        (f) => f.includes("-action.ts") || f.includes("ai/tts.ts"),
-      );
+      const actionFiles = files.filter((f) => f.includes("-action.ts") || f.includes("ai/tts.ts"));
 
       const violations: string[] = [];
       for (const filePath of actionFiles) {

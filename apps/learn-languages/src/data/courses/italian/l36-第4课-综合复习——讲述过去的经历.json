@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Quando (io) _______ piccolo, giocavo sempre in giardino.",
-        "options": [
-          "ero",
-          "sono",
-          "fui",
-          "stavo"
-        ],
+        "options": ["ero", "sono", "fui", "stavo"],
         "answer": 0,
         "explanation": "Per descrivere uno stato passato e continuo si usa l'imperfetto di essere: ero."
       },

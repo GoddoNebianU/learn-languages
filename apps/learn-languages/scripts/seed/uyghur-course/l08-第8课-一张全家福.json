@@ -6,30 +6,118 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "ۋاھ! بۇ چوڭ ئائىلە سۈرىتىكەن!", "translation": "哇！这是大家庭的照片啊！" },
-      { "speaker": "ئەلى", "text": "ھەئە، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.", "translation": "是的，这是我们的全家福。" },
-      { "speaker": "گۈلى", "text": "بۇ بوۋاڭمۇ؟ ئۇ نەچچە ياشقا كىردى؟", "translation": "这是你爷爷吗？他多大了？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئۇ بوۋام، 70 ياشقا كىردى. ئۇ ياندىكى مومام.", "translation": "是的，他是我爷爷，70岁了。旁边的是我奶奶。" },
-      { "speaker": "گۈلى", "text": "سىلەرنىڭ بالىلىرىڭلار كۆپ ئىكەن. سىز نەچچىنچى؟", "translation": "你们孩子很多啊。你排第几？" },
-      { "speaker": "ئەلى", "text": "مەن ئەڭ كىچىك، تۆتىنچى. ئۈچ ئاكا-ئاچام بار.", "translation": "我最小，第四。我有三个哥哥姐姐。" },
+      {
+        "speaker": "گۈلى",
+        "text": "ۋاھ! بۇ چوڭ ئائىلە سۈرىتىكەن!",
+        "translation": "哇！这是大家庭的照片啊！"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.",
+        "translation": "是的，这是我们的全家福。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ بوۋاڭمۇ؟ ئۇ نەچچە ياشقا كىردى؟",
+        "translation": "这是你爷爷吗？他多大了？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئۇ بوۋام، 70 ياشقا كىردى. ئۇ ياندىكى مومام.",
+        "translation": "是的，他是我爷爷，70岁了。旁边的是我奶奶。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سىلەرنىڭ بالىلىرىڭلار كۆپ ئىكەن. سىز نەچچىنچى؟",
+        "translation": "你们孩子很多啊。你排第几？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئەڭ كىچىك، تۆتىنچى. ئۈچ ئاكا-ئاچام بار.",
+        "translation": "我最小，第四。我有三个哥哥姐姐。"
+      },
       { "speaker": "گۈلى", "text": "سىلەر بەك بەختلىك ئىكەنسىلەر!", "translation": "你们真幸福！" },
-      { "speaker": "ئەلى", "text": "رەھمەت! سىزمۇ بىر كۈنۈڭىزنى ئۆيگە ئېلىپ كېلىڭ.", "translation": "谢谢！你也找个时间来我家。" }
+      {
+        "speaker": "ئەلى",
+        "text": "رەھمەت! سىزمۇ بىر كۈنۈڭىزنى ئۆيگە ئېلىپ كېلىڭ.",
+        "translation": "谢谢！你也找个时间来我家。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بوۋا", "translation": "爷爷／老人", "partOfSpeech": "名词", "example": "مېنىڭ بوۋام." },
-      { "word": "موما", "translation": "奶奶", "partOfSpeech": "名词", "example": "مومام 68 ياشتا." },
-      { "word": "ياش", "translation": "年龄／岁", "partOfSpeech": "名词", "example": "نەچچە ياشقا كىردى？" },
-      { "word": "ياشقا كىرمەك", "translation": "满…岁", "partOfSpeech": "词组", "example": "70 ياشقا كىردى." },
-      { "word": "بەختلىك", "translation": "幸福的", "partOfSpeech": "形容词", "example": "بىز بەختلىك." },
-      { "word": "ياندىكى", "translation": "旁边的", "partOfSpeech": "形容词", "example": "ياندىكى ئادەم." },
-      { "word": "نەچچە", "translation": "几／多少（数）", "partOfSpeech": "代词／数词", "example": "نەچچە ياش？" },
-      { "word": "نەچچىنچى", "translation": "第几", "partOfSpeech": "序数词", "example": "سىز نەچچىنچى？" },
-      { "word": "تۆتىنچى", "translation": "第四", "partOfSpeech": "序数词", "example": "مەن تۆتىنچى." },
-      { "word": "ئاكا-ئاچا", "translation": "哥哥姐姐（合）", "partOfSpeech": "名词", "example": "ئاكا-ئاچىلىرىم." },
-      { "word": "ۋاھ", "translation": "哇／惊叹", "partOfSpeech": "感叹词", "example": "ۋاھ، چوڭ ئائىلە!" },
-      { "word": "بىر كۈنى", "translation": "某天／改天", "partOfSpeech": "词组", "example": "بىر كۈنى كېلىڭ." }
+      {
+        "word": "بوۋا",
+        "translation": "爷爷／老人",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ بوۋام."
+      },
+      {
+        "word": "موما",
+        "translation": "奶奶",
+        "partOfSpeech": "名词",
+        "example": "مومام 68 ياشتا."
+      },
+      {
+        "word": "ياش",
+        "translation": "年龄／岁",
+        "partOfSpeech": "名词",
+        "example": "نەچچە ياشقا كىردى？"
+      },
+      {
+        "word": "ياشقا كىرمەك",
+        "translation": "满…岁",
+        "partOfSpeech": "词组",
+        "example": "70 ياشقا كىردى."
+      },
+      {
+        "word": "بەختلىك",
+        "translation": "幸福的",
+        "partOfSpeech": "形容词",
+        "example": "بىز بەختلىك."
+      },
+      {
+        "word": "ياندىكى",
+        "translation": "旁边的",
+        "partOfSpeech": "形容词",
+        "example": "ياندىكى ئادەم."
+      },
+      {
+        "word": "نەچچە",
+        "translation": "几／多少（数）",
+        "partOfSpeech": "代词／数词",
+        "example": "نەچچە ياش？"
+      },
+      {
+        "word": "نەچچىنچى",
+        "translation": "第几",
+        "partOfSpeech": "序数词",
+        "example": "سىز نەچچىنچى？"
+      },
+      {
+        "word": "تۆتىنچى",
+        "translation": "第四",
+        "partOfSpeech": "序数词",
+        "example": "مەن تۆتىنچى."
+      },
+      {
+        "word": "ئاكا-ئاچا",
+        "translation": "哥哥姐姐（合）",
+        "partOfSpeech": "名词",
+        "example": "ئاكا-ئاچىلىرىم."
+      },
+      {
+        "word": "ۋاھ",
+        "translation": "哇／惊叹",
+        "partOfSpeech": "感叹词",
+        "example": "ۋاھ، چوڭ ئائىلە!"
+      },
+      {
+        "word": "بىر كۈنى",
+        "translation": "某天／改天",
+        "partOfSpeech": "词组",
+        "example": "بىر كۈنى كېلىڭ."
+      }
     ]
   },
   "grammar": {

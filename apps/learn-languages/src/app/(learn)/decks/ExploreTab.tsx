@@ -81,7 +81,7 @@ export function ExploreTab({ tab, currentUserId }: ExploreTabProps) {
             decks: prev.decks.map((d) => (d.id === deckId ? { ...d, favoriteCount } : d)),
             favoritesMap: { ...prev.favoritesMap, [deckId]: { isFavorited, favoriteCount } },
           }
-        : prev,
+        : prev
     );
   };
 

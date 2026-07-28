@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è il participio passato di 'fare'?",
-        "options": [
-          "fato",
-          "fatto",
-          "fatto",
-          "fatto"
-        ],
+        "options": ["fato", "fatto", "fatto", "fatto"],
         "answer": 1,
         "explanation": "Il participio passato di 'fare' è 'fatto'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Ieri ho _____ una poesia. (scrivere)",
-        "options": [
-          "scrivuto",
-          "scritto",
-          "scrivato",
-          "scritto"
-        ],
+        "options": ["scrivuto", "scritto", "scrivato", "scritto"],
         "answer": 1,
         "explanation": "Il participio passato di 'scrivere' è 'scritto'."
       },

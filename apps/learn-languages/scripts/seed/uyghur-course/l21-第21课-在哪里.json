@@ -9,11 +9,23 @@
       { "speaker": "ئەلى", "text": "گۈلى، سەن نەدە؟", "translation": "古丽，你在哪里？" },
       { "speaker": "گۈلى", "text": "مەن ئۆيدە. سەنچۇ؟", "translation": "我在家里。你呢？" },
       { "speaker": "ئەلى", "text": "مەن مەكتەپتە، سىنىپتا.", "translation": "我在学校，在教室。" },
-      { "speaker": "گۈلى", "text": "ئەخمەت نەدە؟ ئۆيدىمۇ؟", "translation": "艾合麦特在哪里？在家吗？" },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەخمەت نەدە؟ ئۆيدىمۇ؟",
+        "translation": "艾合麦特在哪里？在家吗？"
+      },
       { "speaker": "ئەلى", "text": "ياق، ئۇ دۇكاندا.", "translation": "不，他在商店。" },
       { "speaker": "گۈلى", "text": "ئوقۇتقۇچىچۇ؟", "translation": "老师呢？" },
-      { "speaker": "ئەلى", "text": "ئوقۇتقۇچى ئىشخانىدا. كىتابىڭ نەدە؟", "translation": "老师在办公室。你的书在哪里？" },
-      { "speaker": "گۈلى", "text": "كىتابىم سومكىدا، ئۈستەلدە ئەمەس.", "translation": "我的书在包里，不在桌上。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ئوقۇتقۇچى ئىشخانىدا. كىتابىڭ نەدە؟",
+        "translation": "老师在办公室。你的书在哪里？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "كىتابىم سومكىدا، ئۈستەلدە ئەمەس.",
+        "translation": "我的书在包里，不在桌上。"
+      }
     ]
   },
   "vocabulary": {
@@ -21,14 +33,44 @@
       { "word": "مەكتەپ", "translation": "学校", "partOfSpeech": "名词", "example": "مەكتەپتە." },
       { "word": "سىنىپ", "translation": "教室", "partOfSpeech": "名词", "example": "سىنىپتا." },
       { "word": "ئۆي", "translation": "家／房子", "partOfSpeech": "名词", "example": "ئۆيدە." },
-      { "word": "دۇكان", "translation": "商店／店铺", "partOfSpeech": "名词", "example": "دۇكاندا." },
-      { "word": "ئىشخانا", "translation": "办公室", "partOfSpeech": "名词", "example": "ئىشخانىدا." },
+      {
+        "word": "دۇكان",
+        "translation": "商店／店铺",
+        "partOfSpeech": "名词",
+        "example": "دۇكاندا."
+      },
+      {
+        "word": "ئىشخانا",
+        "translation": "办公室",
+        "partOfSpeech": "名词",
+        "example": "ئىشخانىدا."
+      },
       { "word": "ئۈستەل", "translation": "桌子", "partOfSpeech": "名词", "example": "ئۈستەلدە." },
       { "word": "سومكا", "translation": "书包／包", "partOfSpeech": "名词", "example": "سومكىدا." },
-      { "word": "ئورۇندۇق", "translation": "椅子", "partOfSpeech": "名词", "example": "ئورۇندۇقتا." },
-      { "word": "يېنى", "translation": "旁边／身边", "partOfSpeech": "名词", "example": "يېنىمدا." },
-      { "word": "نەدە", "translation": "在哪里", "partOfSpeech": "疑问词", "example": "سەن نەدە？" },
-      { "word": "ئولتۇرماق", "translation": "坐", "partOfSpeech": "动词", "example": "ئورۇندۇقتا ئولتۇرىمەن." },
+      {
+        "word": "ئورۇندۇق",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "ئورۇندۇقتا."
+      },
+      {
+        "word": "يېنى",
+        "translation": "旁边／身边",
+        "partOfSpeech": "名词",
+        "example": "يېنىمدا."
+      },
+      {
+        "word": "نەدە",
+        "translation": "在哪里",
+        "partOfSpeech": "疑问词",
+        "example": "سەن نەدە？"
+      },
+      {
+        "word": "ئولتۇرماق",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ئورۇندۇقتا ئولتۇرىمەن."
+      },
       { "word": "قېشى", "translation": "身旁／附近", "partOfSpeech": "名词", "example": "قېشىمدا." }
     ]
   },

@@ -33,15 +33,15 @@ export function GrammarContent({ blocks }: GrammarContentProps) {
   return (
     <div
       className={
-        "prose prose-gray max-w-none text-gray-700 leading-relaxed " +
+        "prose max-w-none leading-relaxed text-gray-700 prose-gray " +
         // Paragraph
         "[&_p]:my-1.5 " +
         // Sub-heading (h4 — h3 is reserved for section heading)
         "[&_h4]:mt-3.5 [&_h4]:mb-1.5 [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-gray-800 " +
         // Note (sidebar aside)
-        "[_.note]:my-2 [&_.note]:border-l-[3px] [&_.note]:border-gray-300 [&_.note]:bg-gray-50 [&_.note]:py-1 [&_.note]:pl-2.5 [&_.note]:pr-2 [&_.note]:text-xs [&_.note]:text-gray-600 " +
+        "[&_.note]:border-l-[3px] [&_.note]:border-gray-300 [&_.note]:bg-gray-50 [&_.note]:py-1 [&_.note]:pr-2 [&_.note]:pl-2.5 [&_.note]:text-xs [&_.note]:text-gray-600 [_.note]:my-2 " +
         // Lists — bare style (no bullets), mirror source ul.bare
-        "[&_ul]:list-none [&_ul]:pl-0 [&_ul]:my-1 [&_ul]:space-y-0.5 " +
+        "[&_ul]:my-1 [&_ul]:list-none [&_ul]:space-y-0.5 [&_ul]:pl-0 " +
         "[&_li]:leading-relaxed " +
         // RTL inline span from EnrichedText
         "[&_span[dir=rtl]]:isolate " +

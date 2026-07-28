@@ -17,11 +17,7 @@ export async function generateMetadata({
   return { title: article ? `${article.title} | Learn Languages` : "Library" };
 }
 
-export default async function ArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
   const article = getArticle(slug);

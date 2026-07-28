@@ -18,7 +18,16 @@ import { useDictionaryLookup } from "@/hooks/useDictionaryLookup";
 import type { ArticleDetail } from "@/modules/library/article-schema";
 import type { TtsVoice } from "@/shared/constants/preferences";
 
-const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto", "kurdish", "sindhi"];
+const RTL_LANGUAGES = [
+  "uyghur",
+  "arabic",
+  "hebrew",
+  "persian",
+  "urdu",
+  "pashto",
+  "kurdish",
+  "sindhi",
+];
 
 interface ArticleClientProps {
   article: ArticleDetail;

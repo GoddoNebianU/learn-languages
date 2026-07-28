@@ -7,29 +7,105 @@
   "dialogue": {
     "lines": [
       { "speaker": "ئەلى", "text": "داداڭ نەدىن كەلدى؟", "translation": "你爸爸从哪里来？" },
-      { "speaker": "گۈلى", "text": "دادام ئىشتىن كەلدى. سېنىڭچۇ؟", "translation": "我爸爸从工作来。你的呢？" },
-      { "speaker": "ئەلى", "text": "دادام ئۇرۇمچىدىن كەلدى. تۈنۈگۈن.", "translation": "我爸爸从乌鲁木齐来。昨天。" },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام ئىشتىن كەلدى. سېنىڭچۇ؟",
+        "translation": "我爸爸从工作来。你的呢？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "دادام ئۇرۇمچىدىن كەلدى. تۈنۈگۈن.",
+        "translation": "我爸爸从乌鲁木齐来。昨天。"
+      },
       { "speaker": "گۈلى", "text": "ئاپاڭچۇ؟ ئۇ نەدىن؟", "translation": "你妈妈呢？她从哪里？" },
-      { "speaker": "ئەلى", "text": "ئاپام بازاردىن كەلدى. نان ئالدى.", "translation": "我妈妈从巴扎来。买了馕。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئاپام بازاردىن كەلدى. نان ئالدى.",
+        "translation": "我妈妈从巴扎来。买了馕。"
+      },
       { "speaker": "گۈلى", "text": "ئاكاڭمۇ كەلدىمۇ؟", "translation": "你哥哥也来了吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئاكام قەشقەردىن كەلدى.", "translation": "是的，我哥哥从喀什来。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئاكام قەشقەردىن كەلدى.",
+        "translation": "是的，我哥哥从喀什来。"
+      },
       { "speaker": "گۈلى", "text": "ھەممىڭلار ئۆيدىمۇ؟", "translation": "你们都在家吗？" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئىش", "translation": "工作／事", "partOfSpeech": "名词", "example": "ئىشتىن كەلدى." },
-      { "word": "بازار", "translation": "市场／巴扎", "partOfSpeech": "名词", "example": "بازاردىن كەلدى." },
-      { "word": "قەشقەر", "translation": "喀什", "partOfSpeech": "专有名词", "example": "قەشقەردىن كەلدى." },
-      { "word": "تۈنۈگۈن", "translation": "昨天", "partOfSpeech": "副词", "example": "تۈنۈگۈن كەلدى." },
-      { "word": "كەلمەك", "translation": "来", "partOfSpeech": "动词", "example": "مەكتەپتىن كەلدىم." },
-      { "word": "كېيىن", "translation": "以后／之后", "partOfSpeech": "后置词", "example": "تاماقتىن كېيىن." },
-      { "word": "ھەممە", "translation": "全部／所有", "partOfSpeech": "代词", "example": "ھەممىمىز." },
-      { "word": "ئۆيگە", "translation": "回家（向格）", "partOfSpeech": "名词＋向格", "example": "ئۆيگە كەلدۇق." },
-      { "word": "ئىشلىمەك", "translation": "工作／干活", "partOfSpeech": "动词", "example": "دادام ئىشلەيدۇ." },
-      { "word": "كېلىش", "translation": "来（动名词）", "partOfSpeech": "动词", "example": "ئۆيگە كەلدۇق." },
-      { "word": "بۈگۈن", "translation": "今天", "partOfSpeech": "副词", "example": "بۈگۈن كەلدىم." },
-      { "word": "چىقمىقى", "translation": "出／出去", "partOfSpeech": "动词", "example": "سىرتقا چىقتىم." }
+      {
+        "word": "ئىش",
+        "translation": "工作／事",
+        "partOfSpeech": "名词",
+        "example": "ئىشتىن كەلدى."
+      },
+      {
+        "word": "بازار",
+        "translation": "市场／巴扎",
+        "partOfSpeech": "名词",
+        "example": "بازاردىن كەلدى."
+      },
+      {
+        "word": "قەشقەر",
+        "translation": "喀什",
+        "partOfSpeech": "专有名词",
+        "example": "قەشقەردىن كەلدى."
+      },
+      {
+        "word": "تۈنۈگۈن",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "تۈنۈگۈن كەلدى."
+      },
+      {
+        "word": "كەلمەك",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "مەكتەپتىن كەلدىم."
+      },
+      {
+        "word": "كېيىن",
+        "translation": "以后／之后",
+        "partOfSpeech": "后置词",
+        "example": "تاماقتىن كېيىن."
+      },
+      {
+        "word": "ھەممە",
+        "translation": "全部／所有",
+        "partOfSpeech": "代词",
+        "example": "ھەممىمىز."
+      },
+      {
+        "word": "ئۆيگە",
+        "translation": "回家（向格）",
+        "partOfSpeech": "名词＋向格",
+        "example": "ئۆيگە كەلدۇق."
+      },
+      {
+        "word": "ئىشلىمەك",
+        "translation": "工作／干活",
+        "partOfSpeech": "动词",
+        "example": "دادام ئىشلەيدۇ."
+      },
+      {
+        "word": "كېلىش",
+        "translation": "来（动名词）",
+        "partOfSpeech": "动词",
+        "example": "ئۆيگە كەلدۇق."
+      },
+      {
+        "word": "بۈگۈن",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "بۈگۈن كەلدىم."
+      },
+      {
+        "word": "چىقمىقى",
+        "translation": "出／出去",
+        "partOfSpeech": "动词",
+        "example": "سىرتقا چىقتىم."
+      }
     ]
   },
   "grammar": {

@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si forma l'imperativo di 'parlare' per la forma di cortesia (Lei)?",
-        "options": [
-          "parla",
-          "parli",
-          "parlate",
-          "parlino"
-        ],
+        "options": ["parla", "parli", "parlate", "parlino"],
         "answer": 1,
         "explanation": "Per la forma di cortesia (Lei), i verbi in -are cambiano la desinenza in -i: parli."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma negativa dell'imperativo di 'leggere' per voi?",
-        "options": [
-          "Non legga",
-          "Non leggete",
-          "Non leggere",
-          "Non leggiamo"
-        ],
+        "options": ["Non legga", "Non leggete", "Non leggere", "Non leggiamo"],
         "answer": 1,
         "explanation": "Per voi, l'imperativo negativo si forma con 'non' + imperativo affermativo: non leggete."
       },

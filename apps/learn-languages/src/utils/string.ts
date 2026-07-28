@@ -5,7 +5,10 @@
  * `formatIpaDisplay` for rendering.
  */
 export function stripIpaBrackets(ipa: string): string {
-  return ipa.trim().replace(/^[\[\]/\\]+/, "").replace(/[\[\]/\\]+$/, "");
+  return ipa
+    .trim()
+    .replace(/^[\[\]/\\]+/, "")
+    .replace(/[\[\]/\\]+$/, "");
 }
 
 /**

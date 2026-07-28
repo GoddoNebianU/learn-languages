@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si forma l'imperativo negativo per la seconda persona singolare (tu) del verbo 'parlare'?",
-        "options": [
-          "Non parla!",
-          "Non parlare!",
-          "Non parli!",
-          "Non parlate!"
-        ],
+        "options": ["Non parla!", "Non parlare!", "Non parli!", "Non parlate!"],
         "answer": 1,
         "explanation": "L'imperativo negativo per 'tu' si forma con 'non' + infinito: 'Non parlare!'"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta dell'imperativo (Lei) del verbo 'dire' con il pronome 'lo'?",
-        "options": [
-          "Dillo!",
-          "Lo dica!",
-          "Dicalo!",
-          "Lo dica!"
-        ],
+        "options": ["Dillo!", "Lo dica!", "Dicalo!", "Lo dica!"],
         "answer": 2,
         "explanation": "Per 'Lei', l'imperativo di 'dire' è 'dica', e il pronome si attacca: 'Dicalo!'"
       },

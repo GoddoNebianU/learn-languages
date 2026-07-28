@@ -7,29 +7,95 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "سېنىڭ ئۆيۈڭ قانداق؟", "translation": "你的房间怎么样？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ ئۆيۈم چوڭ ھەم رەتلىك.", "translation": "我的房间又大又整齐。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ ئۆيۈم چوڭ ھەم رەتلىك.",
+        "translation": "我的房间又大又整齐。"
+      },
       { "speaker": "گۈلى", "text": "نېمە بار؟", "translation": "有什么？" },
-      { "speaker": "ئەلى", "text": "بىر ئۈستەل، ئىككى ئورۇندۇق، بىر كارىۋات بار.", "translation": "有一张桌子、两把椅子、一张床。" },
+      {
+        "speaker": "ئەلى",
+        "text": "بىر ئۈستەل، ئىككى ئورۇندۇق، بىر كارىۋات بار.",
+        "translation": "有一张桌子、两把椅子、一张床。"
+      },
       { "speaker": "گۈلى", "text": "ئۈستەلدە نېمە بار؟", "translation": "桌上有什么？" },
-      { "speaker": "ئەلى", "text": "نۇرغۇن كىتابلار، بەش قەلەم، ئۈچ دەپتەر.", "translation": "很多书、五支笔、三个本子。" },
+      {
+        "speaker": "ئەلى",
+        "text": "نۇرغۇن كىتابلار، بەش قەلەم، ئۈچ دەپتەر.",
+        "translation": "很多书、五支笔、三个本子。"
+      },
       { "speaker": "گۈلى", "text": "كىتابلار يېڭىمۇ؟", "translation": "书是新的吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، يېڭى. دەپتەرلەر قېلىن. تاملاردا سۈرەتلەر بار.", "translation": "是的，新的。本子厚。墙上有照片。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، يېڭى. دەپتەرلەر قېلىن. تاملاردا سۈرەتلەر بار.",
+        "translation": "是的，新的。本子厚。墙上有照片。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "كارىۋات", "translation": "床", "partOfSpeech": "名词", "example": "بىر كارىۋات." },
-      { "word": "تام", "translation": "墙", "partOfSpeech": "名词", "example": "تاملاردا سۈرەتلەر." },
-      { "word": "ئۈستى", "translation": "上面／之上", "partOfSpeech": "名词／后置词", "example": "ئۈستەل ئۈستىدە." },
-      { "word": "چىرايلىق", "translation": "漂亮的／美丽的", "partOfSpeech": "形容词", "example": "چىرايلىق سۈرەتلەر." },
-      { "word": "ھەم", "translation": "和／也（连）", "partOfSpeech": "连词", "example": "چوڭ ھەم رەتلىك." },
-      { "word": "قانداق", "translation": "怎么样", "partOfSpeech": "疑问词", "example": "ئۆيۈڭ قانداق？" },
-      { "word": "سانىماق", "translation": "数／计算", "partOfSpeech": "动词", "example": "ساناپ باق." },
-      { "word": "يارايسەن", "translation": "真棒／做得好", "partOfSpeech": "感叹词／动词", "example": "يارايسەن!" },
-      { "word": "ئۆگەتمەك", "translation": "教／教授", "partOfSpeech": "动词", "example": "ماڭا ئۆگەت." },
-      { "word": "سىنىپ", "translation": "教室／班级", "partOfSpeech": "名词", "example": "سىنىپتا ئوقۇغۇچىلار." },
+      {
+        "word": "تام",
+        "translation": "墙",
+        "partOfSpeech": "名词",
+        "example": "تاملاردا سۈرەتلەر."
+      },
+      {
+        "word": "ئۈستى",
+        "translation": "上面／之上",
+        "partOfSpeech": "名词／后置词",
+        "example": "ئۈستەل ئۈستىدە."
+      },
+      {
+        "word": "چىرايلىق",
+        "translation": "漂亮的／美丽的",
+        "partOfSpeech": "形容词",
+        "example": "چىرايلىق سۈرەتلەر."
+      },
+      {
+        "word": "ھەم",
+        "translation": "和／也（连）",
+        "partOfSpeech": "连词",
+        "example": "چوڭ ھەم رەتلىك."
+      },
+      {
+        "word": "قانداق",
+        "translation": "怎么样",
+        "partOfSpeech": "疑问词",
+        "example": "ئۆيۈڭ قانداق？"
+      },
+      {
+        "word": "سانىماق",
+        "translation": "数／计算",
+        "partOfSpeech": "动词",
+        "example": "ساناپ باق."
+      },
+      {
+        "word": "يارايسەن",
+        "translation": "真棒／做得好",
+        "partOfSpeech": "感叹词／动词",
+        "example": "يارايسەن!"
+      },
+      {
+        "word": "ئۆگەتمەك",
+        "translation": "教／教授",
+        "partOfSpeech": "动词",
+        "example": "ماڭا ئۆگەت."
+      },
+      {
+        "word": "سىنىپ",
+        "translation": "教室／班级",
+        "partOfSpeech": "名词",
+        "example": "سىنىپتا ئوقۇغۇچىلار."
+      },
       { "word": "قول", "translation": "手", "partOfSpeech": "名词", "example": "بەش قول." },
-      { "word": "كۈن", "translation": "天／日／太阳", "partOfSpeech": "名词", "example": "يەتتە كۈن." }
+      {
+        "word": "كۈن",
+        "translation": "天／日／太阳",
+        "partOfSpeech": "名词",
+        "example": "يەتتە كۈن."
+      }
     ]
   },
   "grammar": {

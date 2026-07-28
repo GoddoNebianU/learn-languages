@@ -35,12 +35,7 @@ const STATIC_ROUTES = [
   { path: "/api-docs", priority: 0.4, changeFrequency: "monthly" as const },
 ];
 
-const LOCALES = [
-  "en-US",
-  "zh-CN",
-  "ug-CN",
-  "eo",
-];
+const LOCALES = ["en-US", "zh-CN", "ug-CN", "eo"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -64,9 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: route.changeFrequency,
         priority: route.priority * 0.9,
         alternates: {
-          languages: Object.fromEntries(
-            LOCALES.map((l) => [l, `${BASE_URL}${route.path}`])
-          ),
+          languages: Object.fromEntries(LOCALES.map((l) => [l, `${BASE_URL}${route.path}`])),
         },
       });
     }

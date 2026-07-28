@@ -7,29 +7,93 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "سېنىڭ يۇرتۇڭ قەيەر؟", "translation": "你的家乡在哪里？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ يۇرتۇم قەشقەر. شىنجاڭدىكى ئەڭ قەدىمىي شەھەر.", "translation": "我的家乡是喀什。新疆最古老的城市。" },
-      { "speaker": "گۈلى", "text": "قەشقەرنىڭ ئەڭ داڭلىق نېمىسى؟", "translation": "喀什最有名的是什么？" },
-      { "speaker": "ئەلى", "text": "ئەڭ داڭلىقى پولۇ، ئەڭ گۈزەل جايى قەدىمىي شەھەر.", "translation": "最有名的是抓饭，最美的地方是古城。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ يۇرتۇم قەشقەر. شىنجاڭدىكى ئەڭ قەدىمىي شەھەر.",
+        "translation": "我的家乡是喀什。新疆最古老的城市。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "قەشقەرنىڭ ئەڭ داڭلىق نېمىسى؟",
+        "translation": "喀什最有名的是什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئەڭ داڭلىقى پولۇ، ئەڭ گۈزەل جايى قەدىمىي شەھەر.",
+        "translation": "最有名的是抓饭，最美的地方是古城。"
+      },
       { "speaker": "گۈلى", "text": "ھاۋاسى قانداق؟", "translation": "天气怎么样？" },
-      { "speaker": "ئەلى", "text": "يازدا ئەڭ ئىسسىق، قىشتا ئەڭ سوغۇق.", "translation": "夏天最热，冬天最冷。" },
-      { "speaker": "گۈلى", "text": "سەن قەشقەرنى ياخشى كۆرەمسەن؟", "translation": "你喜欢喀什吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەن يۇرتۇمنى ئەڭ ياخشى كۆرىمەن!", "translation": "是的，我最爱我的家乡！" }
+      {
+        "speaker": "ئەلى",
+        "text": "يازدا ئەڭ ئىسسىق، قىشتا ئەڭ سوغۇق.",
+        "translation": "夏天最热，冬天最冷。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەن قەشقەرنى ياخشى كۆرەمسەن؟",
+        "translation": "你喜欢喀什吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەن يۇرتۇمنى ئەڭ ياخشى كۆرىمەن!",
+        "translation": "是的，我最爱我的家乡！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "يۇرت", "translation": "家乡／故乡", "partOfSpeech": "名词", "example": "مېنىڭ يۇرتۇم." },
+      {
+        "word": "يۇرت",
+        "translation": "家乡／故乡",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ يۇرتۇم."
+      },
       { "word": "شەھەر", "translation": "城市", "partOfSpeech": "名词", "example": "چوڭ شەھەر." },
-      { "word": "قەدىمىي", "translation": "古老的", "partOfSpeech": "形容词", "example": "ئەڭ قەدىمىي شەھەر." },
-      { "word": "داڭلىق", "translation": "著名的", "partOfSpeech": "形容词", "example": "ئەڭ داڭلىق." },
-      { "word": "گۈزەل", "translation": "美丽的", "partOfSpeech": "形容词", "example": "ئەڭ گۈزەل جاي." },
-      { "word": "جاي", "translation": "地方／处所", "partOfSpeech": "名词", "example": "گۈزەل جاي." },
-      { "word": "يېمەكلىك", "translation": "食物", "partOfSpeech": "名词", "example": "ئەڭ داڭلىق يېمەكلىك." },
+      {
+        "word": "قەدىمىي",
+        "translation": "古老的",
+        "partOfSpeech": "形容词",
+        "example": "ئەڭ قەدىمىي شەھەر."
+      },
+      {
+        "word": "داڭلىق",
+        "translation": "著名的",
+        "partOfSpeech": "形容词",
+        "example": "ئەڭ داڭلىق."
+      },
+      {
+        "word": "گۈزەل",
+        "translation": "美丽的",
+        "partOfSpeech": "形容词",
+        "example": "ئەڭ گۈزەل جاي."
+      },
+      {
+        "word": "جاي",
+        "translation": "地方／处所",
+        "partOfSpeech": "名词",
+        "example": "گۈزەل جاي."
+      },
+      {
+        "word": "يېمەكلىك",
+        "translation": "食物",
+        "partOfSpeech": "名词",
+        "example": "ئەڭ داڭلىق يېمەكلىك."
+      },
       { "word": "كوچا", "translation": "街道", "partOfSpeech": "名词", "example": "ئەڭ چوڭ كوچا." },
       { "word": "ئىسسىق", "translation": "热", "partOfSpeech": "形容词", "example": "ئەڭ ئىسسىق." },
       { "word": "سوغۇق", "translation": "冷", "partOfSpeech": "形容词", "example": "ئەڭ سوغۇق." },
-      { "word": "بىرى", "translation": "一个／之一", "partOfSpeech": "数词＋3sg领属", "example": "شەھەرلەرنىڭ بىرى." },
-      { "word": "شىنجاڭ", "translation": "新疆", "partOfSpeech": "专有名词", "example": "شىنجاڭدىكى." }
+      {
+        "word": "بىرى",
+        "translation": "一个／之一",
+        "partOfSpeech": "数词＋3sg领属",
+        "example": "شەھەرلەرنىڭ بىرى."
+      },
+      {
+        "word": "شىنجاڭ",
+        "translation": "新疆",
+        "partOfSpeech": "专有名词",
+        "example": "شىنجاڭدىكى."
+      }
     ]
   },
   "grammar": {
@@ -47,7 +111,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "形容词\"چوڭ\"的三级是？",
-        "options": ["چوڭ / چوڭراق / ئەڭ چوڭ", "چوڭ / چوڭى / چوڭلار", "چوڭ / چوڭمۇ / چوڭى", "چوڭ / چوڭدەك / چوڭلۇق"],
+        "options": [
+          "چوڭ / چوڭراق / ئەڭ چوڭ",
+          "چوڭ / چوڭى / چوڭلار",
+          "چوڭ / چوڭمۇ / چوڭى",
+          "چوڭ / چوڭدەك / چوڭلۇق"
+        ],
         "answer": 0,
         "explanation": "原级-比较级-最高级：چوڭ / چوڭراق / ئەڭ چوڭ。"
       },
@@ -60,7 +129,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بۇ شەھەرنىڭ ئەڭ داڭلىق يېمەكلىكى\" 中 ئەڭ داڭلىق 是？",
-        "options": ["最著名的（最高级）", "更著名的（比较级）", "著名的（原级）", "不著名的（否定）"],
+        "options": [
+          "最著名的（最高级）",
+          "更著名的（比较级）",
+          "著名的（原级）",
+          "不著名的（否定）"
+        ],
         "answer": 0,
         "explanation": "ئەڭ + داڭلىق = 最著名。"
       }

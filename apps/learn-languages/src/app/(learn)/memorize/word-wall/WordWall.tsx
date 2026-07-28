@@ -58,7 +58,7 @@ export function WordWall({
   const atLast = wall.batch >= wall.totalBatches - 1;
 
   return (
-    <div className="relative w-screen [margin-left:calc(50%_-_50vw)] [margin-right:calc(50%_-_50vw)]">
+    <div className="relative [margin-right:calc(50%_-_50vw)] [margin-left:calc(50%_-_50vw)] w-screen">
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6">
         <VStack gap={3} align="stretch">
           {/* 卡片墙主体（relative + absolute 定位） */}

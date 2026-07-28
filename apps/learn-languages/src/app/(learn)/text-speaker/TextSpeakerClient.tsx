@@ -47,7 +47,17 @@ export function TextSpeakerClient() {
   const [selectedLanguage, setSelectedLanguage] = useState<string>("Auto");
   const [customLanguage, setCustomLanguage] = useState<string>("");
   const [ipa, setIPA] = useState<string>("");
-  const { speak, replay, stop, reset, isPlaying, isLoading, hasAudio, audioRef, setSpeed: applySpeed } = useAudioPlayer();
+  const {
+    speak,
+    replay,
+    stop,
+    reset,
+    isPlaying,
+    isLoading,
+    hasAudio,
+    audioRef,
+    setSpeed: applySpeed,
+  } = useAudioPlayer();
   const { showLoginToast } = useAuthToast();
 
   const { data: session } = authClient.useSession();
@@ -190,11 +200,7 @@ export function TextSpeakerClient() {
   return (
     <>
       {/* 文本输入区域 */}
-      <Card
-        variant="bordered"
-        padding="none"
-        className="font-serif"
-      >
+      <Card variant="bordered" padding="none" className="font-serif">
         {/* 文本输入框 */}
         <Textarea
           variant="bordered"
@@ -204,9 +210,9 @@ export function TextSpeakerClient() {
         />
         {/* IPA 显示区域 */}
         {(ipa.length !== 0 && (
-            <div className="h-18 overflow-auto border-b border-gray-200 px-4 text-gray-600">
-              {formatIpaDisplay(ipa)}
-            </div>
+          <div className="h-18 overflow-auto border-b border-gray-200 px-4 text-gray-600">
+            {formatIpaDisplay(ipa)}
+          </div>
         )) || <div className="h-18"></div>}
 
         {/* 控制按钮区域 */}

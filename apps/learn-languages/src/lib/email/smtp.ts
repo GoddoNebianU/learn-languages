@@ -40,7 +40,9 @@ export async function sendEmail({ to, subject, html, text }: SendEmailOptions) {
   try {
     const services = await getServices();
     const smtp = getSmtpConfig(services);
-    const info = await (await getTransporter()).sendMail({
+    const info = await (
+      await getTransporter()
+    ).sendMail({
       from: smtp.from || smtp.user,
       to,
       subject,

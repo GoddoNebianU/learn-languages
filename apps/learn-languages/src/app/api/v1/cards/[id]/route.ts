@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseIdParam, parseBody, forbidden, notFound, actionError, withApiRoute } from "@/lib/api-route-helpers";
+import {
+  requireAuth,
+  parseIdParam,
+  parseBody,
+  forbidden,
+  notFound,
+  actionError,
+  withApiRoute,
+} from "@/lib/api-route-helpers";
 import { serviceCheckOwnership } from "@/modules/deck/deck-service";
 import {
   serviceGetCardById,
@@ -11,10 +19,12 @@ import {
 const cardMeaningSchema = z.object({
   partOfSpeech: z.string().nullable(),
   definition: z.string(),
-  examples: z.array(z.object({
-    example: z.string(),
-    translation: z.string().nullable().optional(),
-  })),
+  examples: z.array(
+    z.object({
+      example: z.string(),
+      translation: z.string().nullable().optional(),
+    })
+  ),
 });
 
 const cardUpdateSchema = z.object({
@@ -26,7 +36,13 @@ const cardUpdateSchema = z.object({
   meanings: z.array(cardMeaningSchema).optional(),
 });
 
-function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; definition: string; examples: Array<{ example: string; translation?: string | null }> }>) {
+function serializeCardMeanings(
+  meanings: Array<{
+    partOfSpeech: string | null;
+    definition: string;
+    examples: Array<{ example: string; translation?: string | null }>;
+  }>
+) {
   return meanings.map((m) => ({
     partOfSpeech: m.partOfSpeech,
     definition: m.definition,
@@ -39,10 +55,7 @@ async function getCardDeckId(cardId: number): Promise<number | null> {
   return card?.deckId ?? null;
 }
 
-export const PUT = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const PUT = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -73,17 +86,19 @@ export const PUT = withApiRoute<{ id: string }>(async (
 
   return NextResponse.json({
     card: {
-      id: card.id, deckId: card.deckId, word: card.word, ipa: card.ipa,
-      queryLang: card.queryLang, cardType: card.cardType, hidden: card.hidden,
+      id: card.id,
+      deckId: card.deckId,
+      word: card.word,
+      ipa: card.ipa,
+      queryLang: card.queryLang,
+      cardType: card.cardType,
+      hidden: card.hidden,
       meanings: serializeCardMeanings(card.meanings ?? []),
     },
   });
 }, "PUT /api/v1/cards/[id]");
 
-export const DELETE = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const DELETE = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 

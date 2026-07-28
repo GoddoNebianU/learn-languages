@@ -77,15 +77,13 @@ export async function repoUpdateCard(input: RepoInputUpdateCard): Promise<void> 
         select: { id: true },
       });
       const meanings = input.meanings;
-      const allExamples = createdMeanings
-        .slice(0, meanings.length)
-        .flatMap((meaning, i) =>
-          (meanings[i].examples ?? []).map((e) => ({
-            meaningId: meaning.id,
-            example: e.example,
-            translation: e.translation ?? null,
-          }))
-        );
+      const allExamples = createdMeanings.slice(0, meanings.length).flatMap((meaning, i) =>
+        (meanings[i].examples ?? []).map((e) => ({
+          meaningId: meaning.id,
+          example: e.example,
+          translation: e.translation ?? null,
+        }))
+      );
       if (allExamples.length > 0) {
         await tx.cardExample.createMany({ data: allExamples });
       }
@@ -117,7 +115,11 @@ export async function repoGetCardById(cardId: number): Promise<RepoOutputCard | 
     where: { id: cardId },
     include: {
       meanings: {
-        select: { partOfSpeech: true, definition: true, examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } } },
+        select: {
+          partOfSpeech: true,
+          definition: true,
+          examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } },
+        },
         orderBy: { createdAt: "asc" },
       },
     },
@@ -133,7 +135,11 @@ export async function repoGetCardsByDeckId(
     where: includeHidden ? { deckId } : { deckId, hidden: false },
     include: {
       meanings: {
-        select: { partOfSpeech: true, definition: true, examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } } },
+        select: {
+          partOfSpeech: true,
+          definition: true,
+          examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } },
+        },
         orderBy: { createdAt: "asc" },
       },
     },
@@ -150,7 +156,8 @@ export async function repoGetRandomCard(
 ): Promise<RepoOutputCard | null> {
   const { deckId, excludeIds = [], includeHidden = false } = input;
   const baseWhere = includeHidden ? { deckId } : { deckId, hidden: false };
-  const whereClause = excludeIds.length > 0 ? { ...baseWhere, id: { notIn: excludeIds } } : baseWhere;
+  const whereClause =
+    excludeIds.length > 0 ? { ...baseWhere, id: { notIn: excludeIds } } : baseWhere;
   const count = await prisma.card.count({ where: whereClause });
   if (count === 0) {
     return null;
@@ -160,7 +167,11 @@ export async function repoGetRandomCard(
     where: whereClause,
     include: {
       meanings: {
-        select: { partOfSpeech: true, definition: true, examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } } },
+        select: {
+          partOfSpeech: true,
+          definition: true,
+          examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } },
+        },
         orderBy: { createdAt: "asc" },
       },
     },
@@ -233,7 +244,11 @@ export async function repoGetCardByWord(
     where: { deckId: input.deckId, word: input.word },
     include: {
       meanings: {
-        select: { partOfSpeech: true, definition: true, examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } } },
+        select: {
+          partOfSpeech: true,
+          definition: true,
+          examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } },
+        },
         orderBy: { createdAt: "asc" },
       },
     },
@@ -246,9 +261,9 @@ export async function repoReorderCards(input: RepoInputReorderCards): Promise<vo
   await prisma.$transaction(
     input.cardIds.map((cardId, index) =>
       prisma.card.update({
-          where: { id: cardId, deckId: input.deckId },
-          data: { sortOrder: index, updatedAt: new Date() },
-        })
+        where: { id: cardId, deckId: input.deckId },
+        data: { sortOrder: index, updatedAt: new Date() },
+      })
     )
   );
   log.info("Cards reordered", { deckId: input.deckId, count: input.cardIds.length });

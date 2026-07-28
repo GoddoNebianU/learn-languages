@@ -17,19 +17,23 @@ export const syllabusSchema = z.object({
     teachingPrinciples: z.string(),
   }),
   notes: z.string().optional(),
-  chapters: z.array(z.object({
-    id: z.string(),
-    title: z.string(),
-    goal: z.string(),
-    lessons: z.array(z.object({
+  chapters: z.array(
+    z.object({
       id: z.string(),
       title: z.string(),
-      role: z.enum(["intro", "expand", "synthesis", "review"]),
-      grammarPoints: z.array(z.string()),
-      vocabularyDomain: z.string(),
-      dialogueScene: z.string(),
-    })),
-  })),
+      goal: z.string(),
+      lessons: z.array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          role: z.enum(["intro", "expand", "synthesis", "review"]),
+          grammarPoints: z.array(z.string()),
+          vocabularyDomain: z.string(),
+          dialogueScene: z.string(),
+        })
+      ),
+    })
+  ),
 });
 
 export type Syllabus = z.infer<typeof syllabusSchema>;

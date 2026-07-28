@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale frase usa correttamente il pronome combinato?",
-        "options": [
-          "Mi lo dai?",
-          "Me lo dai?",
-          "Dai mi lo?",
-          "Lo mi dai?"
-        ],
+        "options": ["Mi lo dai?", "Me lo dai?", "Dai mi lo?", "Lo mi dai?"],
         "answer": 1,
         "explanation": "La forma corretta del pronome combinato per mi + lo è 'me lo'. Quindi 'Me lo dai?' è giusto."
       },

@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Noi _____ al mare sabato.",
-        "options": [
-          "vado",
-          "vai",
-          "andiamo",
-          "vanno"
-        ],
+        "options": ["vado", "vai", "andiamo", "vanno"],
         "answer": 2,
         "explanation": "Noi 对应 andiamo。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Che cosa _____ tu oggi?",
-        "options": [
-          "faccio",
-          "fai",
-          "fa",
-          "fanno"
-        ],
+        "options": ["faccio", "fai", "fa", "fanno"],
         "answer": 1,
         "explanation": "Tu 对应 fai。"
       },

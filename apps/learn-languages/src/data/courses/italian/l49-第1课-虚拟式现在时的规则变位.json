@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Spero che tu _____ presto. (arrivare)",
-        "options": [
-          "arrivi",
-          "arriva",
-          "arrivano",
-          "arriviamo"
-        ],
+        "options": ["arrivi", "arriva", "arrivano", "arriviamo"],
         "answer": 0,
         "explanation": "虚拟式现在时，tu 的变位是 arrivi。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Temo che loro non _____ la situazione. (capire)",
-        "options": [
-          "capiscano",
-          "capiscono",
-          "capisca",
-          "capiamo"
-        ],
+        "options": ["capiscano", "capiscono", "capisca", "capiamo"],
         "answer": 0,
         "explanation": "loro 的虚拟式变位是 capiscano。"
       },

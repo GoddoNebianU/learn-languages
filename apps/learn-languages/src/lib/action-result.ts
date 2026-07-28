@@ -53,7 +53,7 @@ export const UNKNOWN_ERROR_RESULT = {
 export async function withActionErrorHandling<T>(
   fn: () => Promise<T>,
   logLabel: string,
-  fallbackMessage: string = UNKNOWN_ERROR_MESSAGE,
+  fallbackMessage: string = UNKNOWN_ERROR_MESSAGE
 ): Promise<T> {
   try {
     return await fn();

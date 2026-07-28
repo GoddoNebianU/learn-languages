@@ -29,8 +29,16 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
 
   const [word, setWord] = useState("");
   const [ipa, setIpa] = useState("");
-  const { meanings, setMeanings, addMeaning, removeMeaning, updateMeaning, addExample, removeExample, updateExample } =
-    useMeaningsForm();
+  const {
+    meanings,
+    setMeanings,
+    addMeaning,
+    removeMeaning,
+    updateMeaning,
+    addExample,
+    removeExample,
+    updateExample,
+  } = useMeaningsForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const showIpa = card?.cardType === "WORD" || card?.cardType === "PHRASE";
@@ -47,7 +55,7 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
               id: crypto.randomUUID(),
               examples: m.examples.map((e) => ({ ...e, id: crypto.randomUUID() })),
             }))
-          : [{ partOfSpeech: null, definition: "", examples: [], id: crypto.randomUUID() }],
+          : [{ partOfSpeech: null, definition: "", examples: [], id: crypto.randomUUID() }]
       );
       /* eslint-enable react-hooks/set-state-in-effect */
     }

@@ -5,7 +5,11 @@ import { lessonFileSchema } from "./course-types";
 
 export function parseLesson(content: string): LessonFile | null {
   try {
-    const raw = JSON.parse(content.startsWith("```") ? content.replace(/```(?:json)?\s*([\s\S]*?)```/, "$1").trim() : content);
+    const raw = JSON.parse(
+      content.startsWith("```")
+        ? content.replace(/```(?:json)?\s*([\s\S]*?)```/, "$1").trim()
+        : content
+    );
     const result = lessonFileSchema.safeParse(raw);
     return result.success ? result.data : null;
   } catch {
@@ -37,11 +41,15 @@ export function findFewShotExample(dataDir: string, courseSlug: string): string 
       const lesson = JSON.parse(readFileSync(lessonPath, "utf8"));
       const parts: string[] = ["## 质量参考（来自现有课程，请达到或超过此质量水平）"];
       if (lesson.article?.body) parts.push(`文章示例: ${lesson.article.body.slice(0, 200)}`);
-      if (lesson.dialogue?.lines) parts.push(`对话示例: ${JSON.stringify(lesson.dialogue.lines.slice(0, 3))}`);
-      if (lesson.vocabulary?.items) parts.push(`词汇示例: ${JSON.stringify(lesson.vocabulary.items.slice(0, 3))}`);
+      if (lesson.dialogue?.lines)
+        parts.push(`对话示例: ${JSON.stringify(lesson.dialogue.lines.slice(0, 3))}`);
+      if (lesson.vocabulary?.items)
+        parts.push(`词汇示例: ${JSON.stringify(lesson.vocabulary.items.slice(0, 3))}`);
       if (lesson.grammar?.body) parts.push(`语法示例: ${lesson.grammar.body.slice(0, 300)}`);
       return parts.join("\n");
     }
-  } catch {}
+  } catch {
+    // 启发式检索 few-shot 样本：解析/读取失败时返回 null，调用方降级到无示例 prompt。
+  }
   return null;
 }

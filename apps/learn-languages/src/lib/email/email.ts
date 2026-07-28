@@ -63,7 +63,7 @@ function renderEmailHtml(userName: string, url: string, t: EmailTemplateTranslat
 export function generateVerificationEmailHtml(
   url: string,
   userName: string,
-  t: EmailTemplateTranslations,
+  t: EmailTemplateTranslations
 ): string {
   return renderEmailHtml(userName, url, t);
 }
@@ -71,7 +71,7 @@ export function generateVerificationEmailHtml(
 export function generateResetPasswordEmailHtml(
   url: string,
   userName: string,
-  t: EmailTemplateTranslations,
+  t: EmailTemplateTranslations
 ): string {
   return renderEmailHtml(userName, url, t);
 }

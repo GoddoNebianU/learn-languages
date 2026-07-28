@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: 'Se avessi tempo, ______ al mare.'",
-        "options": [
-          "andrei",
-          "andavo",
-          "andrò",
-          "vado"
-        ],
+        "options": ["andrei", "andavo", "andrò", "vado"],
         "answer": 0,
         "explanation": "条件式现在时表示假设：'如果我有时间，我会去海边。'"
       },

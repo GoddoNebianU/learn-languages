@@ -102,7 +102,11 @@ export function useAudioPlayer() {
     }
   };
 
-  const speak = async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE, forceRefresh = true): Promise<void> => {
+  const speak = async (
+    text: string,
+    voice: TtsVoice = DEFAULT_TTS_VOICE,
+    forceRefresh = true
+  ): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -160,7 +164,11 @@ export function useAudioPlayer() {
   };
 
   const playOrReplay = async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE): Promise<void> => {
-    if (blobUrlRef.current && lastSpokenTextRef.current === text && lastSpokenVoiceRef.current === voice) {
+    if (
+      blobUrlRef.current &&
+      lastSpokenTextRef.current === text &&
+      lastSpokenVoiceRef.current === voice
+    ) {
       await replay();
     } else {
       await speak(text, voice, false);

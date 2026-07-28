@@ -98,10 +98,7 @@ function loadCourseMeta(courseId: string): ParsedCourseMeta | null {
   }
 }
 
-function loadLessonFile(
-  courseId: string,
-  file: string
-): ParsedLessonFile | null {
+function loadLessonFile(courseId: string, file: string): ParsedLessonFile | null {
   if (!getCourseSlugs().includes(courseId)) return null;
   if (!file || file.includes("/") || file.includes("\\") || file.includes("..")) return null;
   const cacheKey = `${courseId}/${file}`;
@@ -177,10 +174,7 @@ export function getChapters(courseId: string): OfficialChapter[] {
 }
 
 /** Returns lightweight item summaries for a chapter (no content JSON). */
-export function getChapterItems(
-  courseId: string,
-  chapterId: string
-): OfficialChapterItemSummary[] {
+export function getChapterItems(courseId: string, chapterId: string): OfficialChapterItemSummary[] {
   const meta = loadCourseMeta(courseId);
   if (!meta) return [];
   const chapter = meta.chapters.find((ch) => ch.id === chapterId);
@@ -204,7 +198,7 @@ const ILLUSTRATION_TARGETS = ["dialogue", "article"] as const;
 function computeIllustration(
   courseId: string,
   lessonId: string,
-  lessonTitle: string,
+  lessonTitle: string
 ): LessonContent["illustration"] {
   const result: NonNullable<LessonContent["illustration"]> = {};
   for (const target of ILLUSTRATION_TARGETS) {
@@ -220,10 +214,7 @@ function computeIllustration(
 }
 
 /** Returns full chapter item detail including lesson content. */
-export function getChapterItem(
-  courseId: string,
-  itemId: string
-): OfficialChapterItem | null {
+export function getChapterItem(courseId: string, itemId: string): OfficialChapterItem | null {
   const meta = loadCourseMeta(courseId);
   if (!meta) return null;
 
@@ -260,9 +251,7 @@ export function getChapterItem(
 export function searchCourses(query: string): OfficialCourseSummary[] {
   const q = query.toLowerCase();
   return getAllCourses().filter(
-    (c) =>
-      c.title.toLowerCase().includes(q) ||
-      c.description.toLowerCase().includes(q)
+    (c) => c.title.toLowerCase().includes(q) || c.description.toLowerCase().includes(q)
   );
 }
 
@@ -271,10 +260,7 @@ export function searchCourses(query: string): OfficialCourseSummary[] {
  * deduplicated by normalized word (trim + lowercase). First occurrence wins.
  * Returns an empty array if the course or chapter is not found.
  */
-export function getChapterVocabulary(
-  courseId: string,
-  chapterId: string
-): VocabularyItem[] {
+export function getChapterVocabulary(courseId: string, chapterId: string): VocabularyItem[] {
   const meta = loadCourseMeta(courseId);
   if (!meta) return [];
   const chapter = meta.chapters.find((ch) => ch.id === chapterId);

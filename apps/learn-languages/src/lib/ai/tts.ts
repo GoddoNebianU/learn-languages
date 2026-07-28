@@ -123,7 +123,7 @@ async function pollTaskUntilDone(
 
 async function fetchPrimaryTtsAudio(
   text: string,
-  voice: TtsVoice,
+  voice: TtsVoice
 ): Promise<{ ok: true; buffer: ArrayBuffer; contentType: string } | { ok: false }> {
   const config = await getTtsProviderConfig();
   if (!hasPrimary(config)) return { ok: false };
@@ -313,7 +313,7 @@ async function fetchPrimaryTtsAudio(
 export async function synthesizeTts(
   text: string,
   voice: TtsVoice = DEFAULT_TTS_VOICE,
-  forceRefresh = false,
+  forceRefresh = false
 ): Promise<TtsOutput | null> {
   try {
     const { callAI } = await import("@/lib/ai/gateway");

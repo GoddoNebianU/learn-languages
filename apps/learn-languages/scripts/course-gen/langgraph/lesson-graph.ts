@@ -10,9 +10,18 @@ function cfg(config: LangGraphRunnableConfig): CourseConfig {
   return config.configurable as unknown as CourseConfig;
 }
 
-async function generateNode(state: LessonGraphState, config: LangGraphRunnableConfig): Promise<Partial<LessonGraphState>> {
+async function generateNode(
+  state: LessonGraphState,
+  config: LangGraphRunnableConfig
+): Promise<Partial<LessonGraphState>> {
   const { syllabus, fewShot } = cfg(config);
-  const parts = buildLessonPromptParts(syllabus, state.chapterIdx, state.lessonIdx, fewShot, state.feedback);
+  const parts = buildLessonPromptParts(
+    syllabus,
+    state.chapterIdx,
+    state.lessonIdx,
+    fewShot,
+    state.feedback
+  );
 
   let draft: LessonFile | null = null;
   let feedback: string | undefined;
@@ -22,7 +31,7 @@ async function generateNode(state: LessonGraphState, config: LangGraphRunnableCo
         { role: "system", content: parts.system },
         { role: "user", content: parts.user },
       ],
-      { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.4 },
+      { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.4 }
     );
     draft = parseLesson(content);
     if (!draft) {
@@ -41,7 +50,10 @@ function routeAfterGenerate(state: LessonGraphState): "critique" | "generate" | 
   return END;
 }
 
-async function critiqueNode(state: LessonGraphState, config: LangGraphRunnableConfig): Promise<Partial<LessonGraphState>> {
+async function critiqueNode(
+  state: LessonGraphState,
+  config: LangGraphRunnableConfig
+): Promise<Partial<LessonGraphState>> {
   const { syllabus } = cfg(config);
   const draft = state.draft;
   if (!draft) return { finalLesson: null, status: "failed" };

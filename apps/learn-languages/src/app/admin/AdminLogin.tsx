@@ -45,10 +45,7 @@ export function AdminLogin(_props: AdminLoginProps) {
 
   return (
     <>
-      <PageHeader
-        title={t("title")}
-        subtitle={t("subtitle")}
-      />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <form onSubmit={handleSubmit} className="mx-auto max-w-md space-y-4">
         <Field label={t("password")} errorText={error || undefined}>
@@ -67,7 +64,7 @@ export function AdminLogin(_props: AdminLoginProps) {
               icon={showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-              className="absolute right-2 top-1/2 -translate-y-1/2"
+              className="absolute top-1/2 right-2 -translate-y-1/2"
             />
           </div>
         </Field>

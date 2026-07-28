@@ -35,7 +35,13 @@ type DictResult = {
   inflectionNote?: InflectionNoteData;
 };
 
-export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: DictionaryPanelProps) {
+export function DictionaryPanel({
+  word,
+  queryLang,
+  defLang,
+  context,
+  onClose,
+}: DictionaryPanelProps) {
   const t = useTranslations("dictionary");
   const tc = useTranslations("common");
   const pathname = usePathname();
@@ -46,7 +52,13 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
   const doLookup = (forceRefresh: boolean) => {
     setLoading(true);
     setError(null);
-    actionLookUpDictionary({ text: word, queryLang, definitionLang: defLang, context, forceRefresh })
+    actionLookUpDictionary({
+      text: word,
+      queryLang,
+      definitionLang: defLang,
+      context,
+      forceRefresh,
+    })
       .then((res) => {
         if (res.success && res.data) {
           setResult(res.data);
@@ -74,7 +86,12 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
       actions={
         result && !loading ? (
           <>
-            <IconButton onClick={() => doLookup(true)} disabled={loading} aria-label={t("relookup")} title={t("relookup")}>
+            <IconButton
+              onClick={() => doLookup(true)}
+              disabled={loading}
+              aria-label={t("relookup")}
+              title={t("relookup")}
+            >
               <RefreshCw size={16} />
             </IconButton>
             <a
@@ -103,7 +120,10 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
         {error && !loading && (
           <div className="py-4 text-center text-sm text-muted-foreground">
             {isUnauthorizedMessage(error) ? (
-              <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className="text-primary-500 underline hover:text-primary-600">
+              <Link
+                href={`/login?redirect=${encodeURIComponent(pathname)}`}
+                className="text-primary-500 underline hover:text-primary-600"
+              >
                 {tc("pleaseLogin")}
               </Link>
             ) : (
@@ -116,7 +136,8 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
           <div className="space-y-3">
             {result.standardForm !== word && (
               <p className="text-sm text-muted-foreground">
-                {t("standardForm")} <span className="font-medium text-gray-700">{result.standardForm}</span>
+                {t("standardForm")}{" "}
+                <span className="font-medium text-gray-700">{result.standardForm}</span>
               </p>
             )}
             {result.inflectionNote && (
@@ -126,15 +147,27 @@ export function DictionaryPanel({ word, queryLang, defLang, context, onClose }: 
             )}
             {result.entries.map((entry, i) => (
               <div key={i} className="rounded-lg bg-gray-50 p-3">
-                {entry.ipa && <p className="mb-1 font-mono text-sm text-muted-foreground">{formatIpaDisplay(entry.ipa)}</p>}
+                {entry.ipa && (
+                  <p className="mb-1 font-mono text-sm text-muted-foreground">
+                    {formatIpaDisplay(entry.ipa)}
+                  </p>
+                )}
                 {entry.partOfSpeech && (
-                  <span className="mb-1 inline-block rounded bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700">{entry.partOfSpeech}</span>
+                  <span className="mb-1 inline-block rounded bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700">
+                    {entry.partOfSpeech}
+                  </span>
                 )}
                 <p className="text-sm font-medium text-foreground">{entry.definition}</p>
                 {entry.example && (
                   <div className="mt-1">
-                    <p className="text-sm italic text-muted-foreground">&ldquo;{entry.example}&rdquo;</p>
-                    {entry.exampleTranslation && <p className="text-sm text-gray-400">&ldquo;{entry.exampleTranslation}&rdquo;</p>}
+                    <p className="text-sm text-muted-foreground italic">
+                      &ldquo;{entry.example}&rdquo;
+                    </p>
+                    {entry.exampleTranslation && (
+                      <p className="text-sm text-gray-400">
+                        &ldquo;{entry.exampleTranslation}&rdquo;
+                      </p>
+                    )}
                   </div>
                 )}
               </div>

@@ -27,7 +27,7 @@ export function readLesson(path: string): LessonFile | null {
 export function updateLessonSection<K extends keyof LessonContent>(
   path: string,
   section: K,
-  data: LessonContent[K],
+  data: LessonContent[K]
 ): void {
   const current: LessonFile = readLesson(path) ?? { title: "" };
   const next: LessonFile = { ...current, [section]: data };

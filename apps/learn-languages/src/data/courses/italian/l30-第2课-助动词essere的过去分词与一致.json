@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Maria e Sofia ______ al parco ieri.",
-        "options": [
-          "sono andato",
-          "sono andata",
-          "sono andati",
-          "sono andate"
-        ],
+        "options": ["sono andato", "sono andata", "sono andati", "sono andate"],
         "answer": 3,
         "explanation": "Maria e Sofia sono due femmine, quindi il participio passato deve essere femminile plurale: andate."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Luca ______ a casa alle sette.",
-        "options": [
-          "è tornato",
-          "è tornata",
-          "ha tornato",
-          "è tornati"
-        ],
+        "options": ["è tornato", "è tornata", "ha tornato", "è tornati"],
         "answer": 0,
         "explanation": "Luca è maschile singolare, quindi si usa 'è tornato'. Il verbo tornare vuole essere."
       },

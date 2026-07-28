@@ -246,24 +246,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "下列哪个字母代表 /b/ 音？",
-        "options": [
-          "ت",
-          "ب",
-          "پ",
-          "ن"
-        ],
+        "options": ["ت", "ب", "پ", "ن"],
         "answer": 1,
         "explanation": "ب (be) 带一个下点，发 /b/。ت 发 /t/，پ 发 /p/，ن 发 /n/。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "维吾尔语书写方向是？",
-        "options": [
-          "从左向右",
-          "从右向左",
-          "从上向下",
-          "从下向上"
-        ],
+        "options": ["从左向右", "从右向左", "从上向下", "从下向上"],
         "answer": 1,
         "explanation": "维吾尔语使用阿拉伯字母，从右向左书写。"
       },

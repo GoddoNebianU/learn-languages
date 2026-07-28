@@ -7,7 +7,9 @@ import { actionGetUsage } from "@/modules/rate-limit/rate-limit-action";
 
 export function UsageSection() {
   const t = useTranslations("settings");
-  const [usage, setUsage] = useState<{ used: number; limit: number; remaining: number } | null>(null);
+  const [usage, setUsage] = useState<{ used: number; limit: number; remaining: number } | null>(
+    null
+  );
 
   useEffect(() => {
     actionGetUsage()
@@ -29,9 +31,7 @@ export function UsageSection() {
           <span className="font-medium text-gray-700">
             {usage.used} / {usage.limit}
           </span>
-          <span className="text-gray-500">
-            {t("usageRemaining", { count: usage.remaining })}
-          </span>
+          <span className="text-gray-500">{t("usageRemaining", { count: usage.remaining })}</span>
         </div>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-gray-200">
           <div

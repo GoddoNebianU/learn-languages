@@ -7,29 +7,91 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "ئەتىگەندە نەگە باردىڭ؟", "translation": "早上你去了哪里？" },
-      { "speaker": "ئەلى", "text": "مەكتەپكە باردىم. ئۆيدىن چىقتىم.", "translation": "去了学校。从家出来。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپكە باردىم. ئۆيدىن چىقتىم.",
+        "translation": "去了学校。从家出来。"
+      },
       { "speaker": "گۈلى", "text": "چۈشتە نەدە بولدۇڭ؟", "translation": "中午你在哪里？" },
-      { "speaker": "ئەلى", "text": "چۈشتە ئاشخانىدا. تاماق يېدىم.", "translation": "中午在餐厅。吃了饭。" },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشتە ئاشخانىدا. تاماق يېدىم.",
+        "translation": "中午在餐厅。吃了饭。"
+      },
       { "speaker": "گۈلى", "text": "چۈشتىن كېيىنچۇ؟", "translation": "下午呢？" },
-      { "speaker": "ئەلى", "text": "مەيداندا ئوينىدىم. دوستلار بىلەن.", "translation": "在广场玩。和朋友们。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مەيداندا ئوينىدىم. دوستلار بىلەن.",
+        "translation": "在广场玩。和朋友们。"
+      },
       { "speaker": "گۈلى", "text": "كەچتە نەدە؟", "translation": "晚上在哪里？" },
       { "speaker": "ئەلى", "text": "كەچتە ئۆيدە. ئۇخلىدىم.", "translation": "晚上在家。睡觉了。" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئەتىگەن", "translation": "早上", "partOfSpeech": "名词／副词", "example": "ئەتىگەندە." },
-      { "word": "چىقمىقى", "translation": "出／出去", "partOfSpeech": "动词", "example": "ئۆيدىن چىقتىم." },
-      { "word": "ئوينىماق", "translation": "玩／玩耍", "partOfSpeech": "动词", "example": "مەيداندا ئوينىدىم." },
-      { "word": "مەيدان", "translation": "广场／操场", "partOfSpeech": "名词", "example": "مەيداندا." },
+      {
+        "word": "ئەتىگەن",
+        "translation": "早上",
+        "partOfSpeech": "名词／副词",
+        "example": "ئەتىگەندە."
+      },
+      {
+        "word": "چىقمىقى",
+        "translation": "出／出去",
+        "partOfSpeech": "动词",
+        "example": "ئۆيدىن چىقتىم."
+      },
+      {
+        "word": "ئوينىماق",
+        "translation": "玩／玩耍",
+        "partOfSpeech": "动词",
+        "example": "مەيداندا ئوينىدىم."
+      },
+      {
+        "word": "مەيدان",
+        "translation": "广场／操场",
+        "partOfSpeech": "名词",
+        "example": "مەيداندا."
+      },
       { "word": "ئۇخلىماق", "translation": "睡觉", "partOfSpeech": "动词", "example": "ئۇخلىدىم." },
-      { "word": "بولماق", "translation": "是／成为", "partOfSpeech": "动词", "example": "نەدە بولدۇڭ？" },
-      { "word": "قايتىش", "translation": "回／返回", "partOfSpeech": "动词", "example": "ئۆيگە قايتتىم." },
+      {
+        "word": "بولماق",
+        "translation": "是／成为",
+        "partOfSpeech": "动词",
+        "example": "نەدە بولدۇڭ？"
+      },
+      {
+        "word": "قايتىش",
+        "translation": "回／返回",
+        "partOfSpeech": "动词",
+        "example": "ئۆيگە قايتتىم."
+      },
       { "word": "كەچ", "translation": "晚上／傍晚", "partOfSpeech": "名词", "example": "كەچتە." },
-      { "word": "بىر كۈن", "translation": "一天", "partOfSpeech": "名词词组", "example": "بىر كۈنۈم." },
-      { "word": "سىرت", "translation": "外面／外", "partOfSpeech": "名词", "example": "سىرتقا چىقتىم." },
-      { "word": "ئىچى", "translation": "里面／内", "partOfSpeech": "名词", "example": "ئۆينىڭ ئىچىدە." },
-      { "word": "دوستلار", "translation": "朋友们", "partOfSpeech": "名词复数", "example": "دوستلار بىلەن." }
+      {
+        "word": "بىر كۈن",
+        "translation": "一天",
+        "partOfSpeech": "名词词组",
+        "example": "بىر كۈنۈم."
+      },
+      {
+        "word": "سىرت",
+        "translation": "外面／外",
+        "partOfSpeech": "名词",
+        "example": "سىرتقا چىقتىم."
+      },
+      {
+        "word": "ئىچى",
+        "translation": "里面／内",
+        "partOfSpeech": "名词",
+        "example": "ئۆينىڭ ئىچىدە."
+      },
+      {
+        "word": "دوستلار",
+        "translation": "朋友们",
+        "partOfSpeech": "名词复数",
+        "example": "دوستلار بىلەن."
+      }
     ]
   },
   "grammar": {

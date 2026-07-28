@@ -77,6 +77,6 @@ export const entriesGenerationResultSchema: z.ZodType<EntriesGenerationResult> =
       partOfSpeech: z.string().optional(),
       example: z.string(),
       exampleTranslation: z.string().optional(),
-    }),
+    })
   ),
 });

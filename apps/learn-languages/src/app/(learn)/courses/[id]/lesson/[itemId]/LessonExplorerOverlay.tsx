@@ -26,7 +26,13 @@ export interface LessonExplorerOverlayProps {
   onClose: () => void;
 }
 
-export function LessonExplorerOverlay({ word, sentenceText, queryLang, defLang, onClose }: LessonExplorerOverlayProps) {
+export function LessonExplorerOverlay({
+  word,
+  sentenceText,
+  queryLang,
+  defLang,
+  onClose,
+}: LessonExplorerOverlayProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex flex-col items-center gap-4 overflow-y-auto bg-black/30 p-4 pt-[8vh] lg:flex-row lg:items-start lg:justify-center lg:pt-[10vh]"

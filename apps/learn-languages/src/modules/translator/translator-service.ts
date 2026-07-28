@@ -16,11 +16,19 @@ export const serviceTranslateText = async (
   dto: ServiceInputTranslateText
 ): Promise<ServiceOutputTranslateText> => {
   const { sourceText, targetLanguage, sourceLanguage, needIpa } = dto;
-  log.info("Translating text", { sourceTextLength: sourceText.length, targetLanguage, sourceLanguage, needIpa });
+  log.info("Translating text", {
+    sourceTextLength: sourceText.length,
+    targetLanguage,
+    sourceLanguage,
+    needIpa,
+  });
 
   const response = await executeTranslation(sourceText, targetLanguage, needIpa, sourceLanguage);
 
-  log.info("Translation completed", { sourceLanguage: response.sourceLanguage, targetLanguage: response.targetLanguage });
+  log.info("Translation completed", {
+    sourceLanguage: response.sourceLanguage,
+    targetLanguage: response.targetLanguage,
+  });
   return {
     sourceText: response.sourceText,
     translatedText: response.translatedText,

@@ -1,6 +1,11 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { articleSchema, type Article, type ArticleDetail, type ArticleSummary } from "./article-schema";
+import {
+  articleSchema,
+  type Article,
+  type ArticleDetail,
+  type ArticleSummary,
+} from "./article-schema";
 
 // ============================================
 // Loader (server-side only — reads JSON from disk)

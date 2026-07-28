@@ -35,17 +35,14 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Invalid request body", issues: parsed.error.issues },
-      { status: 400 },
+      { status: 400 }
     );
   }
   const { text, queryLang, definitionLang, forceRefresh } = parsed.data;
 
   const rl = await checkRateLimit(userId);
   if (!rl.allowed) {
-    return NextResponse.json(
-      { error: rateLimitMessage(rl.used, rl.limit) },
-      { status: 429 },
-    );
+    return NextResponse.json({ error: rateLimitMessage(rl.used, rl.limit) }, { status: 429 });
   }
 
   const params: Record<string, string> = {

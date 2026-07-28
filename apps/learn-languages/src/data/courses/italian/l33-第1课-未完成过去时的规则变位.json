@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta dell'imperfetto per completare la frase: 'Da piccolo, io ___ (giocare) con i miei amici.'",
-        "options": [
-          "giocavo",
-          "giocavi",
-          "giocava",
-          "giocavamo"
-        ],
+        "options": ["giocavo", "giocavi", "giocava", "giocavamo"],
         "answer": 0,
         "explanation": "La forma corretta per la prima persona singolare (io) è 'giocavo'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta dell'imperfetto per 'loro' del verbo 'leggere'?",
-        "options": [
-          "leggevo",
-          "leggevi",
-          "leggeva",
-          "leggevano"
-        ],
+        "options": ["leggevo", "leggevi", "leggeva", "leggevano"],
         "answer": 3,
         "explanation": "La terza persona plurale (loro) dell'imperfetto di 'leggere' è 'leggevano'."
       },

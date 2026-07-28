@@ -13,9 +13,20 @@ export interface FloatingPanelProps {
   className?: string;
 }
 
-export function FloatingPanel({ header, actions, onClose, children, className }: FloatingPanelProps) {
+export function FloatingPanel({
+  header,
+  actions,
+  onClose,
+  children,
+  className,
+}: FloatingPanelProps) {
   return (
-    <div className={cn("flex h-full w-full flex-col overflow-hidden rounded-xl bg-card shadow-xl", className)}>
+    <div
+      className={cn(
+        "flex h-full w-full flex-col overflow-hidden rounded-xl bg-card shadow-xl",
+        className
+      )}
+    >
       <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-3">
         <div className="flex items-center gap-2">{header}</div>
         <div className="flex items-center gap-1">

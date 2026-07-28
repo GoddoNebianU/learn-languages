@@ -6,30 +6,101 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ئەخمەت، بۇ مېنىڭ دوستۇم گۈلى. گۈلى، بۇ ئەخمەت.", "translation": "艾合麦提，这是我朋友古丽。古丽，这是艾合麦提。" },
-      { "speaker": "ئەخمەت", "text": "ياخشىمۇسىز، گۈلى! سىز بىلەن تونۇشقىنىمغا خۇشالمەن.", "translation": "您好，古丽！很高兴认识您。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئەخمەت، بۇ مېنىڭ دوستۇم گۈلى. گۈلى، بۇ ئەخمەت.",
+        "translation": "艾合麦提，这是我朋友古丽。古丽，这是艾合麦提。"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "ياخشىمۇسىز، گۈلى! سىز بىلەن تونۇشقىنىمغا خۇشالمەن.",
+        "translation": "您好，古丽！很高兴认识您。"
+      },
       { "speaker": "گۈلى", "text": "مەنمۇ شۇنداق، رەھمەت.", "translation": "我也是，谢谢。" },
       { "speaker": "ئەخمەت", "text": "سىز نەدىن كەلدىڭىز؟", "translation": "您从哪里来？" },
-      { "speaker": "گۈلى", "text": "مەن ئۇرۇمچىدىن. ئۆزىڭىزچۇ؟", "translation": "我从乌鲁木齐来。您呢？" },
-      { "speaker": "ئەخمەت", "text": "مەن قەشقەردىن. بىز بىللە ئولتۇرايلى.", "translation": "我从喀什来。我们一起坐吧。" },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئۇرۇمچىدىن. ئۆزىڭىزچۇ؟",
+        "translation": "我从乌鲁木齐来。您呢？"
+      },
+      {
+        "speaker": "ئەخمەت",
+        "text": "مەن قەشقەردىن. بىز بىللە ئولتۇرايلى.",
+        "translation": "我从喀什来。我们一起坐吧。"
+      },
       { "speaker": "گۈلى", "text": "ماقۇل، رەھمەت.", "translation": "好的，谢谢。" },
       { "speaker": "ئەلى", "text": "بىز دائىم بىللە بولايلى!", "translation": "我们要经常在一起！" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بىلەن", "translation": "和／与／同", "partOfSpeech": "后置词／连词", "example": "مەن ئەلى بىلەن كەلدىم." },
-      { "word": "تونۇشماق", "translation": "相识／认识", "partOfSpeech": "动词", "example": "بىز تونۇشتۇق." },
-      { "word": "تونۇشتۇرماق", "translation": "介绍", "partOfSpeech": "动词", "example": "مەن ئۇنى تونۇشتۇردۇم." },
-      { "word": "خۇشال", "translation": "高兴／快乐", "partOfSpeech": "形容词", "example": "مەن خۇشال." },
-      { "word": "شۇنداق", "translation": "如此／那样／是的", "partOfSpeech": "副词", "example": "مەنمۇ شۇنداق." },
+      {
+        "word": "بىلەن",
+        "translation": "和／与／同",
+        "partOfSpeech": "后置词／连词",
+        "example": "مەن ئەلى بىلەن كەلدىم."
+      },
+      {
+        "word": "تونۇشماق",
+        "translation": "相识／认识",
+        "partOfSpeech": "动词",
+        "example": "بىز تونۇشتۇق."
+      },
+      {
+        "word": "تونۇشتۇرماق",
+        "translation": "介绍",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇنى تونۇشتۇردۇم."
+      },
+      {
+        "word": "خۇشال",
+        "translation": "高兴／快乐",
+        "partOfSpeech": "形容词",
+        "example": "مەن خۇشال."
+      },
+      {
+        "word": "شۇنداق",
+        "translation": "如此／那样／是的",
+        "partOfSpeech": "副词",
+        "example": "مەنمۇ شۇنداق."
+      },
       { "word": "ئۆز", "translation": "自己", "partOfSpeech": "代词", "example": "ئۆزىڭىزچۇ？" },
-      { "word": "بىللە", "translation": "一起", "partOfSpeech": "副词", "example": "بىز بىللە بارايلى." },
-      { "word": "سۆھبەت", "translation": "谈话／交谈", "partOfSpeech": "名词", "example": "سۆھبەت قىلماق." },
-      { "word": "دائىم", "translation": "经常／总是", "partOfSpeech": "副词", "example": "بىز دائىم كۆرۈشىمىز." },
-      { "word": "ئۇچراشماق", "translation": "遇见／相遇", "partOfSpeech": "动词", "example": "بىز ئۇچراشتۇق." },
-      { "word": "ماقۇل", "translation": "同意／好的", "partOfSpeech": "形容词／感叹词", "example": "ماقۇل، شۇنداق قىلايلى." },
-      { "word": "ئولتۇرماق", "translation": "坐／居住", "partOfSpeech": "动词", "example": "بۇ يەردە ئولتۇرۇڭ." }
+      {
+        "word": "بىللە",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "بىز بىللە بارايلى."
+      },
+      {
+        "word": "سۆھبەت",
+        "translation": "谈话／交谈",
+        "partOfSpeech": "名词",
+        "example": "سۆھبەت قىلماق."
+      },
+      {
+        "word": "دائىم",
+        "translation": "经常／总是",
+        "partOfSpeech": "副词",
+        "example": "بىز دائىم كۆرۈشىمىز."
+      },
+      {
+        "word": "ئۇچراشماق",
+        "translation": "遇见／相遇",
+        "partOfSpeech": "动词",
+        "example": "بىز ئۇچراشتۇق."
+      },
+      {
+        "word": "ماقۇل",
+        "translation": "同意／好的",
+        "partOfSpeech": "形容词／感叹词",
+        "example": "ماقۇل، شۇنداق قىلايلى."
+      },
+      {
+        "word": "ئولتۇرماق",
+        "translation": "坐／居住",
+        "partOfSpeech": "动词",
+        "example": "بۇ يەردە ئولتۇرۇڭ."
+      }
     ]
   },
   "grammar": {

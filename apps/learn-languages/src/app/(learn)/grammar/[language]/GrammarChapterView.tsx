@@ -18,17 +18,9 @@ import { useTranslations } from "next-intl";
 import { Card } from "@goddonebianu/design-system/card";
 import { VStack } from "@goddonebianu/design-system/stack";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Printer,
-  ArrowLeft,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Printer, ArrowLeft } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import type {
-  GrammarManifestEntry,
-  GrammarPage,
-} from "@/lib/grammar/grammar-schema";
+import type { GrammarManifestEntry, GrammarPage } from "@/lib/grammar/grammar-schema";
 import { GrammarContent } from "./GrammarContent";
 
 interface GrammarChapterViewProps {
@@ -52,10 +44,7 @@ export function GrammarChapterView({
     <>
       <div className="mb-4 flex items-center justify-between">
         <IconButton aria-label={t("back")}>
-          <Link
-            href={`/grammar/${language}`}
-            className="inline-flex items-center"
-          >
+          <Link href={`/grammar/${language}`} className="inline-flex items-center">
             <ChevronLeft size={20} />
           </Link>
         </IconButton>
@@ -64,10 +53,7 @@ export function GrammarChapterView({
         </IconButton>
       </div>
 
-      <PageHeader
-        title={page.title.zh}
-        subtitle={page.subtitle}
-      />
+      <PageHeader title={page.title.zh} subtitle={page.subtitle} />
 
       <Card variant="bordered" padding="lg">
         <header className="mb-4 border-b border-gray-200 pb-2">
@@ -102,10 +88,7 @@ export function GrammarChapterView({
       </Card>
 
       {(prevEntry || nextEntry) && (
-        <nav
-          aria-label={t("chapterNav")}
-          className="mt-6 flex items-center justify-between gap-2"
-        >
+        <nav aria-label={t("chapterNav")} className="mt-6 flex items-center justify-between gap-2">
           {prevEntry ? (
             <ChapterLink
               direction="prev"
@@ -160,9 +143,7 @@ function ChapterLink({ direction, href, label, title }: ChapterLinkProps) {
         <ChevronLeft size={16} className="shrink-0 text-gray-400 group-hover:text-primary-600" />
       )}
       <span className="flex flex-col">
-        <span className="text-[0.65rem] uppercase tracking-wide text-gray-400">
-          {label}
-        </span>
+        <span className="text-[0.65rem] tracking-wide text-gray-400 uppercase">{label}</span>
         <span className="leading-snug">{title}</span>
       </span>
       {!isPrev && (

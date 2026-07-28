@@ -55,11 +55,13 @@ export function TranslatorClient() {
 
   useEffect(() => {
     if (!isLoggedIn) return;
-    actionGetMyDecks().then((result) => {
-      if (result.success && result.data) {
-        setDecks(result.data);
-      }
-    }).catch(() => {});
+    actionGetMyDecks()
+      .then((result) => {
+        if (result.success && result.data) {
+          setDecks(result.data);
+        }
+      })
+      .catch(() => {});
   }, [isLoggedIn]);
 
   const tts = async (text: string, forceRefresh = false) => {

@@ -64,7 +64,9 @@ if (findings.length > 0) {
   for (const f of findings) console.error(`  ${f.file}:${f.line}  ${f.fn}()`);
   console.error(`\nFix options:`);
   console.error(`  1. Call getCurrentUserId() / callAI() / verifyAdminSession() in the function`);
-  console.error(`  2. Add '${PUBLIC_MARKER}' at top of file if ALL exports are intentionally public`);
+  console.error(
+    `  2. Add '${PUBLIC_MARKER}' at top of file if ALL exports are intentionally public`
+  );
   process.exit(1);
 }
 console.log(`PASS: all server actions have auth checks.`);

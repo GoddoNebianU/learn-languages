@@ -9,10 +9,13 @@ export function LoginPrompt({ tab }: { tab: string }) {
   const t = useTranslations("decks");
   const pathname = usePathname();
   const tabLabel =
-    tab === "my" ? t("myDecks") :
-    tab === "explore" ? t("exploreTab") :
-    tab === "favorites" ? t("favoritesTab") :
-    tab;
+    tab === "my"
+      ? t("myDecks")
+      : tab === "explore"
+        ? t("exploreTab")
+        : tab === "favorites"
+          ? t("favoritesTab")
+          : tab;
   return (
     <div className="py-12 text-center">
       <p className="mb-4 text-gray-500">{t("loginRequired", { tab: tabLabel })}</p>

@@ -2,7 +2,7 @@ import type { LemmatizedToken, VocabularyCandidate } from "./types";
 
 export function buildVocabulary(
   tokens: LemmatizedToken[],
-  priorLemmas: ReadonlySet<string>,
+  priorLemmas: ReadonlySet<string>
 ): VocabularyCandidate[] {
   const byLemma = new Map<string, VocabularyCandidate>();
   for (const t of tokens) {

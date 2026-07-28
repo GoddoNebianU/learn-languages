@@ -32,6 +32,6 @@ export async function actionRequestPasswordReset(
       return result;
     },
     "Password reset request failed",
-    "发送重置邮件失败，请稍后重试",
+    "发送重置邮件失败，请稍后重试"
   );
 }

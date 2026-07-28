@@ -14,7 +14,7 @@ function lessonOf(syllabus: Syllabus, chapterIdx: number, lessonIdx: number) {
 
 async function processLesson(
   state: typeof OverallState.State,
-  config: LangGraphRunnableConfig,
+  config: LangGraphRunnableConfig
 ): Promise<Partial<typeof OverallState.State>> {
   const { syllabus, courseDir, maxAttempts } = config.configurable as unknown as CourseConfig;
   const lesson = lessonOf(syllabus, state.chapterIdx, state.lessonIdx);
@@ -49,7 +49,10 @@ async function processLesson(
 }
 
 function fanOutLessons(state: typeof OverallState.State): Send[] {
-  return state.workItems.map((wi: WorkItem) => new Send("processLesson", { chapterIdx: wi.chapterIdx, lessonIdx: wi.lessonIdx }));
+  return state.workItems.map(
+    (wi: WorkItem) =>
+      new Send("processLesson", { chapterIdx: wi.chapterIdx, lessonIdx: wi.lessonIdx })
+  );
 }
 
 export function buildCourseGraph() {

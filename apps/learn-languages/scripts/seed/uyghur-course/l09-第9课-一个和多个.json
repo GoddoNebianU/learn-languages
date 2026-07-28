@@ -10,25 +10,78 @@
       { "speaker": "گۈلى", "text": "نېمە بار؟ كىتاب بارمۇ؟", "translation": "有什么？有书吗？" },
       { "speaker": "ئەلى", "text": "ھەئە، نۇرغۇن كىتابلار بار.", "translation": "有，有很多书。" },
       { "speaker": "گۈلى", "text": "دەپتەرلەرمۇ بارمۇ؟", "translation": "也有本子吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، تۆت دەپتەر بار. قەلەملەرمۇ بار.", "translation": "有，有四个本子。也有笔。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، تۆت دەپتەر بار. قەلەملەرمۇ بار.",
+        "translation": "有，有四个本子。也有笔。"
+      },
       { "speaker": "گۈلى", "text": "ئورۇندۇقلار قانچە؟", "translation": "椅子几个？" },
-      { "speaker": "ئەلى", "text": "ئىككى ئورۇندۇق. ئۈستەل بىر.", "translation": "两把椅子。桌子一张。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئىككى ئورۇندۇق. ئۈستەل بىر.",
+        "translation": "两把椅子。桌子一张。"
+      },
       { "speaker": "گۈلى", "text": "بەك رەتلىك ئىكەن!", "translation": "真整齐！" }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "ئۈستەل", "translation": "桌子", "partOfSpeech": "名词", "example": "بىر ئۈستەل." },
-      { "word": "ئورۇندۇق", "translation": "椅子", "partOfSpeech": "名词", "example": "ئىككى ئورۇندۇق." },
-      { "word": "كىتاب", "translation": "书", "partOfSpeech": "名词", "example": "نۇرغۇن كىتابلار." },
-      { "word": "دەپتەر", "translation": "本子／笔记本", "partOfSpeech": "名词", "example": "تۆت دەپتەر." },
+      {
+        "word": "ئورۇندۇق",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "ئىككى ئورۇندۇق."
+      },
+      {
+        "word": "كىتاب",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "نۇرغۇن كىتابلار."
+      },
+      {
+        "word": "دەپتەر",
+        "translation": "本子／笔记本",
+        "partOfSpeech": "名词",
+        "example": "تۆت دەپتەر."
+      },
       { "word": "قەلەم", "translation": "笔", "partOfSpeech": "名词", "example": "ئۈچ قەلەم." },
-      { "word": "نەرسە", "translation": "东西／事物", "partOfSpeech": "名词", "example": "بۇ نەرسىلەر." },
-      { "word": "نۇرغۇن", "translation": "很多／许多", "partOfSpeech": "形容词／数词", "example": "نۇرغۇن كىتابلار." },
-      { "word": "رەتلىك", "translation": "整齐的／有条理的", "partOfSpeech": "形容词", "example": "بەك رەتلىك." },
-      { "word": "قېلىن", "translation": "厚的", "partOfSpeech": "形容词", "example": "دەپتەرلەر قېلىن." },
-      { "word": "ئىنچىكە", "translation": "细的／精细的", "partOfSpeech": "形容词", "example": "قەلەملەر ئىنچىكە." },
-      { "word": "يېڭى", "translation": "新的", "partOfSpeech": "形容词", "example": "كىتابلار يېڭى." },
+      {
+        "word": "نەرسە",
+        "translation": "东西／事物",
+        "partOfSpeech": "名词",
+        "example": "بۇ نەرسىلەر."
+      },
+      {
+        "word": "نۇرغۇن",
+        "translation": "很多／许多",
+        "partOfSpeech": "形容词／数词",
+        "example": "نۇرغۇن كىتابلار."
+      },
+      {
+        "word": "رەتلىك",
+        "translation": "整齐的／有条理的",
+        "partOfSpeech": "形容词",
+        "example": "بەك رەتلىك."
+      },
+      {
+        "word": "قېلىن",
+        "translation": "厚的",
+        "partOfSpeech": "形容词",
+        "example": "دەپتەرلەر قېلىن."
+      },
+      {
+        "word": "ئىنچىكە",
+        "translation": "细的／精细的",
+        "partOfSpeech": "形容词",
+        "example": "قەلەملەر ئىنچىكە."
+      },
+      {
+        "word": "يېڭى",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "كىتابلار يېڭى."
+      },
       { "word": "كونا", "translation": "旧的", "partOfSpeech": "形容词", "example": "كونا كىتاب." }
     ]
   },

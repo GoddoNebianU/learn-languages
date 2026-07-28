@@ -167,12 +167,18 @@ export async function serviceCheckDeckFavorite(
   }
 }
 
-export async function serviceCheckDeckFavorites(
-  input: ServiceInputCheckDeckFavorites
-): Promise<{ success: boolean; data?: Record<number, ServiceOutputDeckFavorite>; message: string }> {
+export async function serviceCheckDeckFavorites(input: ServiceInputCheckDeckFavorites): Promise<{
+  success: boolean;
+  data?: Record<number, ServiceOutputDeckFavorite>;
+  message: string;
+}> {
   try {
     const result = await repoCheckDeckFavorites(input);
-    return { success: true, data: Object.fromEntries(result), message: "Favorite statuses retrieved" };
+    return {
+      success: true,
+      data: Object.fromEntries(result),
+      message: "Favorite statuses retrieved",
+    };
   } catch (error) {
     log.error("Failed to check deck favorites batch", { error, deckCount: input.deckIds.length });
     return { success: false, message: "Failed to check favorite statuses" };

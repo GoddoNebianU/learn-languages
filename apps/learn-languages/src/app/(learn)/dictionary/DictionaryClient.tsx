@@ -30,15 +30,14 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
 
   const isReadingMode = searchParams.get("mode") === "reading";
 
-  const { queryLang, definitionLang, setQueryLang, setDefinitionLang } =
-    useDictionaryStore(
-      useShallow((s) => ({
-        queryLang: s.queryLang,
-        definitionLang: s.definitionLang,
-        setQueryLang: s.setQueryLang,
-        setDefinitionLang: s.setDefinitionLang,
-      }))
-    );
+  const { queryLang, definitionLang, setQueryLang, setDefinitionLang } = useDictionaryStore(
+    useShallow((s) => ({
+      queryLang: s.queryLang,
+      definitionLang: s.definitionLang,
+      setQueryLang: s.setQueryLang,
+      setDefinitionLang: s.setDefinitionLang,
+    }))
+  );
 
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
   const { data: session } = authClient.useSession();
@@ -47,11 +46,13 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
 
   useEffect(() => {
     if (noSignup || session?.user?.id) {
-      actionGetMyDecks().then((result) => {
-        if (result.success && result.data) {
-          setDecks(result.data);
-        }
-      }).catch(() => {});
+      actionGetMyDecks()
+        .then((result) => {
+          if (result.success && result.data) {
+            setDecks(result.data);
+          }
+        })
+        .catch(() => {});
     }
   }, [session?.user?.id, noSignup]);
 
@@ -125,11 +126,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
         </div>
       </Card>
 
-      {isReadingMode ? (
-        <ReadingMode {...modeProps} />
-      ) : (
-        <NormalMode {...modeProps} />
-      )}
+      {isReadingMode ? <ReadingMode {...modeProps} /> : <NormalMode {...modeProps} />}
     </>
   );
 }

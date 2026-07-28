@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: 'Spero che loro ____ (arrivare) in tempo.'",
-        "options": [
-          "arrivano",
-          "arrivino",
-          "arriverebbero",
-          "sono arrivati"
-        ],
+        "options": ["arrivano", "arrivino", "arriverebbero", "sono arrivati"],
         "answer": 1,
         "explanation": "Dopo 'sperare che' si usa il congiuntivo presente: 'arrivino'."
       },

@@ -7,9 +7,7 @@
  * Use on both the consumption side (before `router.push(redirect)`) and the
  * propagation side (before forwarding into another `?redirect=`).
  */
-export function getSafeRedirectPath(
-  path: string | null | undefined
-): string | null {
+export function getSafeRedirectPath(path: string | null | undefined): string | null {
   if (!path) return null;
   // Must be relative: starts with "/" but not "//" or "/\"
   if (!path.startsWith("/")) return null;

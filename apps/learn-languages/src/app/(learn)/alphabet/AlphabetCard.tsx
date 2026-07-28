@@ -69,7 +69,6 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-     
   }, [goToPrevious, goToNext, goToRandom, onBack]);
 
   // 触摸滑动支持
@@ -160,7 +159,7 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
                 selected={showRoman}
                 onClick={() => setShowRoman(!showRoman)}
                 className="rounded-full px-3 py-1 text-sm transition-colors"
-              pill
+                pill
               >
                 {t("roman")}
               </Button>
@@ -180,15 +179,25 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
 
         {/* 字母主要内容显示区域 */}
         {viewMode === "table" ? (
-          <div dir={isRTL ? "rtl" : "ltr"} className="mb-8 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+          <div
+            dir={isRTL ? "rtl" : "ltr"}
+            className="mb-8 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
+          >
             {alphabet.map((letter, i) => (
-              <div key={i} className="rounded-lg border border-gray-200 p-3 text-center hover:border-primary-300 hover:shadow-sm transition-all">
+              <div
+                key={i}
+                className="rounded-lg border border-gray-200 p-3 text-center transition-all hover:border-primary-300 hover:shadow-sm"
+              >
                 <div className="text-3xl font-bold text-gray-800 md:text-4xl">{letter.letter}</div>
                 {showIPA && (
                   <>
-                    <div className="mt-1 text-sm text-gray-500">{formatIpaDisplay(letter.letter_sound_ipa)}</div>
+                    <div className="mt-1 text-sm text-gray-500">
+                      {formatIpaDisplay(letter.letter_sound_ipa)}
+                    </div>
                     {letter.letter_name_ipa && (
-                      <div className="text-xs text-gray-400">{formatIpaDisplay(letter.letter_name_ipa)}</div>
+                      <div className="text-xs text-gray-400">
+                        {formatIpaDisplay(letter.letter_name_ipa)}
+                      </div>
                     )}
                   </>
                 )}
@@ -199,29 +208,29 @@ export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardPro
             ))}
           </div>
         ) : (
-        <div className="mb-8 text-center">
-          {/* 字母本身（可隐藏） */}
-          {showLetter ? (
-            <div className="mb-4 text-6xl font-bold text-gray-800 md:text-8xl">
-              {currentLetter.letter}
-            </div>
-          ) : (
-            <div className="mb-4 flex h-20 items-center justify-center text-6xl font-bold text-gray-300 md:h-24 md:text-8xl">
-              <span className="text-2xl text-gray-400 md:text-3xl">?</span>
-            </div>
-          )}
+          <div className="mb-8 text-center">
+            {/* 字母本身（可隐藏） */}
+            {showLetter ? (
+              <div className="mb-4 text-6xl font-bold text-gray-800 md:text-8xl">
+                {currentLetter.letter}
+              </div>
+            ) : (
+              <div className="mb-4 flex h-20 items-center justify-center text-6xl font-bold text-gray-300 md:h-24 md:text-8xl">
+                <span className="text-2xl text-gray-400 md:text-3xl">?</span>
+              </div>
+            )}
 
-          {/* IPA 音标显示 */}
-          {showIPA && (
-            <div className="mb-2 text-2xl text-gray-600 md:text-3xl">
-              {formatIpaDisplay(currentLetter.letter_sound_ipa)}
-            </div>
-          )}
+            {/* IPA 音标显示 */}
+            {showIPA && (
+              <div className="mb-2 text-2xl text-gray-600 md:text-3xl">
+                {formatIpaDisplay(currentLetter.letter_sound_ipa)}
+              </div>
+            )}
 
-          {/* 罗马音显示（日语） */}
-          {showRoman && hasRomanization && currentLetter.roman_letter && (
-            <div className="text-lg text-gray-500 md:text-xl">{currentLetter.roman_letter}</div>
-          )}
+            {/* 罗马音显示（日语） */}
+            {showRoman && hasRomanization && currentLetter.roman_letter && (
+              <div className="text-lg text-gray-500 md:text-xl">{currentLetter.roman_letter}</div>
+            )}
           </div>
         )}
 

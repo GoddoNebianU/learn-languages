@@ -6,30 +6,118 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ بىر يىلدا نېمە ئۆگەندىڭ؟", "translation": "这一年你学了什么？" },
-      { "speaker": "ئەلى", "text": "مەن ئۇيغۇرچە ئۆگەندىم. خۇشالمەن!", "translation": "我学了维吾尔语。我很高兴！" },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ بىر يىلدا نېمە ئۆگەندىڭ؟",
+        "translation": "这一年你学了什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن ئۇيغۇرچە ئۆگەندىم. خۇشالمەن!",
+        "translation": "我学了维吾尔语。我很高兴！"
+      },
       { "speaker": "گۈلى", "text": "نېمىلەرنى بىلىسەن؟", "translation": "你会什么？" },
-      { "speaker": "ئەلى", "text": "سالام بېرىمەن، ئىسمىمنى دەيمەن، ئائىلەمنى تونۇشتۇرىمەن.", "translation": "问好、说名字、介绍家庭。" },
-      { "speaker": "گۈلى", "text": "سانىيالامسەن؟ ۋاقىتنى دېيەلەمسەن؟", "translation": "你能数数吗？能说时间吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، سانىيالايمەن، ۋاقىتنى دەيمەن.", "translation": "是的，能数数，能说时间。" },
-      { "speaker": "گۈلى", "text": "تاماق بۇيرۇتالامسەن؟ يول سورىيالامسەن؟", "translation": "你能点餐吗？能问路吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بۇلارنىڭ ھەممىسىنى قىلالايمەن. رەھمەت ساڭا!", "translation": "是的，这些我都会了。谢谢你！" }
+      {
+        "speaker": "ئەلى",
+        "text": "سالام بېرىمەن، ئىسمىمنى دەيمەن، ئائىلەمنى تونۇشتۇرىمەن.",
+        "translation": "问好、说名字、介绍家庭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سانىيالامسەن؟ ۋاقىتنى دېيەلەمسەن؟",
+        "translation": "你能数数吗？能说时间吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، سانىيالايمەن، ۋاقىتنى دەيمەن.",
+        "translation": "是的，能数数，能说时间。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "تاماق بۇيرۇتالامسەن؟ يول سورىيالامسەن؟",
+        "translation": "你能点餐吗？能问路吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بۇلارنىڭ ھەممىسىنى قىلالايمەن. رەھمەت ساڭا!",
+        "translation": "是的，这些我都会了。谢谢你！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بىر يىل", "translation": "一年", "partOfSpeech": "名词词组", "example": "بىر يىل ئۆگەندىم." },
-      { "word": "ئارقىلىق", "translation": "通过／经由", "partOfSpeech": "后置词", "example": "ئۆگىنىش ئارقىلىق." },
-      { "word": "خېلى", "translation": "相当／挺", "partOfSpeech": "副词", "example": "خېلى ياخشى." },
-      { "word": "ئەمدى", "translation": "现在／今后", "partOfSpeech": "副词", "example": "ئەمدى بىلىمەن." },
-      { "word": "بېرىش", "translation": "给（动名词）", "partOfSpeech": "动词", "example": "سالام بېرىمەن." },
-      { "word": "تونۇشتۇرماق", "translation": "介绍", "partOfSpeech": "动词", "example": "ئائىلەمنى تونۇشتۇرىمەن." },
-      { "word": "ساناش", "translation": "数（动名词）", "partOfSpeech": "动词", "example": "سانىيالايمەن." },
-      { "word": "بۇيرۇتماق", "translation": "点／订", "partOfSpeech": "动词", "example": "تاماق بۇيرۇتالايمەن." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "يول سورىيالايمەن." },
-      { "word": "بازارلىشىش", "translation": "买东西／购物", "partOfSpeech": "动词", "example": "بازارلىشالايمەن." },
-      { "word": "دوست تۇتماق", "translation": "交朋友", "partOfSpeech": "词组", "example": "دوست تۇتالايمەن." },
-      { "word": "كۆۋرۈك", "translation": "桥／桥梁", "partOfSpeech": "名词", "example": "دوستلۇق كۆۋرۈكى." }
+      {
+        "word": "بىر يىل",
+        "translation": "一年",
+        "partOfSpeech": "名词词组",
+        "example": "بىر يىل ئۆگەندىم."
+      },
+      {
+        "word": "ئارقىلىق",
+        "translation": "通过／经由",
+        "partOfSpeech": "后置词",
+        "example": "ئۆگىنىش ئارقىلىق."
+      },
+      {
+        "word": "خېلى",
+        "translation": "相当／挺",
+        "partOfSpeech": "副词",
+        "example": "خېلى ياخشى."
+      },
+      {
+        "word": "ئەمدى",
+        "translation": "现在／今后",
+        "partOfSpeech": "副词",
+        "example": "ئەمدى بىلىمەن."
+      },
+      {
+        "word": "بېرىش",
+        "translation": "给（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سالام بېرىمەن."
+      },
+      {
+        "word": "تونۇشتۇرماق",
+        "translation": "介绍",
+        "partOfSpeech": "动词",
+        "example": "ئائىلەمنى تونۇشتۇرىمەن."
+      },
+      {
+        "word": "ساناش",
+        "translation": "数（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سانىيالايمەن."
+      },
+      {
+        "word": "بۇيرۇتماق",
+        "translation": "点／订",
+        "partOfSpeech": "动词",
+        "example": "تاماق بۇيرۇتالايمەن."
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "يول سورىيالايمەن."
+      },
+      {
+        "word": "بازارلىشىش",
+        "translation": "买东西／购物",
+        "partOfSpeech": "动词",
+        "example": "بازارلىشالايمەن."
+      },
+      {
+        "word": "دوست تۇتماق",
+        "translation": "交朋友",
+        "partOfSpeech": "词组",
+        "example": "دوست تۇتالايمەن."
+      },
+      {
+        "word": "كۆۋرۈك",
+        "translation": "桥／桥梁",
+        "partOfSpeech": "名词",
+        "example": "دوستلۇق كۆۋرۈكى."
+      }
     ]
   },
   "grammar": {

@@ -6,30 +6,97 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ۋەي، گۈلى؟ نېمە قىلىۋاتىسەن؟", "translation": "喂，古丽？你在做什么？" },
+      {
+        "speaker": "ئەلى",
+        "text": "ۋەي، گۈلى؟ نېمە قىلىۋاتىسەن؟",
+        "translation": "喂，古丽？你在做什么？"
+      },
       { "speaker": "گۈلى", "text": "كىتاب ئوقۇۋاتىمەن. سەنچۇ؟", "translation": "我在读书。你呢？" },
       { "speaker": "ئەلى", "text": "مەن تاپشۇرۇق ئىشلەۋاتىمەن.", "translation": "我在写作业。" },
       { "speaker": "گۈلى", "text": "ئەخمەت نېمە قىلىۋاتىدۇ؟", "translation": "艾合麦特在做什么？" },
       { "speaker": "ئەلى", "text": "ئۇ پۇتبول ئويناۋاتىدۇ.", "translation": "他在踢足球。" },
       { "speaker": "گۈلى", "text": "داداڭچۇ؟ ئۇ نەدە؟", "translation": "你爸爸呢？他在哪里？" },
-      { "speaker": "ئەلى", "text": "دادام ئىشلەۋاتىدۇ. ئىشخانىدا.", "translation": "我爸爸在工作。在办公室。" },
-      { "speaker": "گۈلى", "text": "ماقۇل، ساڭا دەخلى قىلماي. خوش!", "translation": "好的，不打扰你了。再见！" }
+      {
+        "speaker": "ئەلى",
+        "text": "دادام ئىشلەۋاتىدۇ. ئىشخانىدا.",
+        "translation": "我爸爸在工作。在办公室。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ماقۇل، ساڭا دەخلى قىلماي. خوش!",
+        "translation": "好的，不打扰你了。再见！"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تېلېفون", "translation": "电话", "partOfSpeech": "名词", "example": "تېلېفون قىلدىم." },
-      { "word": "قىلىۋاتماق", "translation": "正在做（进行时）", "partOfSpeech": "动词", "example": "نېمە قىلىۋاتىسەن？" },
-      { "word": "ئوقۇۋاتماق", "translation": "正在读", "partOfSpeech": "动词", "example": "ئوقۇۋاتىمەن." },
-      { "word": "ئىشلەۋاتماق", "translation": "正在做／工作", "partOfSpeech": "动词", "example": "ئىشلەۋاتىدۇ." },
-      { "word": "ئويناۋاتماق", "translation": "正在玩", "partOfSpeech": "动词", "example": "ئويناۋاتىدۇ." },
-      { "word": "ئېلىش", "translation": "接（电话）／拿", "partOfSpeech": "动词", "example": "تېلېفوننى ئالدى." },
-      { "word": "پۇتبول", "translation": "足球", "partOfSpeech": "名词", "example": "پۇتبول ئوينايمەن." },
-      { "word": "دەخلى", "translation": "打扰／妨碍", "partOfSpeech": "名词", "example": "دەخلى قىلماي." },
-      { "word": "ۋەي", "translation": "喂（电话）", "partOfSpeech": "感叹词", "example": "ۋەي، گۈلى？" },
+      {
+        "word": "تېلېفون",
+        "translation": "电话",
+        "partOfSpeech": "名词",
+        "example": "تېلېفون قىلدىم."
+      },
+      {
+        "word": "قىلىۋاتماق",
+        "translation": "正在做（进行时）",
+        "partOfSpeech": "动词",
+        "example": "نېمە قىلىۋاتىسەن？"
+      },
+      {
+        "word": "ئوقۇۋاتماق",
+        "translation": "正在读",
+        "partOfSpeech": "动词",
+        "example": "ئوقۇۋاتىمەن."
+      },
+      {
+        "word": "ئىشلەۋاتماق",
+        "translation": "正在做／工作",
+        "partOfSpeech": "动词",
+        "example": "ئىشلەۋاتىدۇ."
+      },
+      {
+        "word": "ئويناۋاتماق",
+        "translation": "正在玩",
+        "partOfSpeech": "动词",
+        "example": "ئويناۋاتىدۇ."
+      },
+      {
+        "word": "ئېلىش",
+        "translation": "接（电话）／拿",
+        "partOfSpeech": "动词",
+        "example": "تېلېفوننى ئالدى."
+      },
+      {
+        "word": "پۇتبول",
+        "translation": "足球",
+        "partOfSpeech": "名词",
+        "example": "پۇتبول ئوينايمەن."
+      },
+      {
+        "word": "دەخلى",
+        "translation": "打扰／妨碍",
+        "partOfSpeech": "名词",
+        "example": "دەخلى قىلماي."
+      },
+      {
+        "word": "ۋەي",
+        "translation": "喂（电话）",
+        "partOfSpeech": "感叹词",
+        "example": "ۋەي، گۈلى？"
+      },
       { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "مەن سورىدىم." },
-      { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "نېمە قىلىۋاتىسەن？" },
-      { "word": "خەۋەر", "translation": "消息／音讯", "partOfSpeech": "名词", "example": "خەۋىرىڭ بارمۇ？" }
+      {
+        "word": "قىلماق",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "نېمە قىلىۋاتىسەن？"
+      },
+      {
+        "word": "خەۋەر",
+        "translation": "消息／音讯",
+        "partOfSpeech": "名词",
+        "example": "خەۋىرىڭ بارمۇ？"
+      }
     ]
   },
   "grammar": {
@@ -60,7 +127,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "进行时和现在-未来时的区别是？",
-        "options": ["进行时表此刻，现在-未来时表习惯/将来", "两者完全相同", "进行时表过去", "现在-未来时表此刻"],
+        "options": [
+          "进行时表此刻，现在-未来时表习惯/将来",
+          "两者完全相同",
+          "进行时表过去",
+          "现在-未来时表此刻"
+        ],
         "answer": 0,
         "explanation": "进行时 -ۋات- 表此刻，aorist 表习惯或将来。"
       }

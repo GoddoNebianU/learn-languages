@@ -4,11 +4,7 @@ import z from "zod";
 import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { generateApiKey } from "./api-key-service";
-import {
-  repoCreateApiKey,
-  repoListApiKeysByUserId,
-  repoRevokeApiKey,
-} from "./api-key-repository";
+import { repoCreateApiKey, repoListApiKeysByUserId, repoRevokeApiKey } from "./api-key-repository";
 
 const createSchema = z.object({ name: z.string().min(1).max(100) });
 
@@ -17,7 +13,8 @@ export async function actionCreateApiKey(input: unknown) {
   if (!userId) return UNAUTHORIZED_RESULT;
 
   const parsed = createSchema.safeParse(input);
-  if (!parsed.success) return { success: false as const, message: "Name is required (max 100 chars)" };
+  if (!parsed.success)
+    return { success: false as const, message: "Name is required (max 100 chars)" };
 
   const { plaintext, keyHash, keyPrefix } = generateApiKey();
   const created = await repoCreateApiKey({
@@ -30,7 +27,13 @@ export async function actionCreateApiKey(input: unknown) {
   return {
     success: true as const,
     message: "API key created",
-    data: { id: created.id, plaintext, keyPrefix, name: created.name, createdAt: created.createdAt },
+    data: {
+      id: created.id,
+      plaintext,
+      keyPrefix,
+      name: created.name,
+      createdAt: created.createdAt,
+    },
   };
 }
 

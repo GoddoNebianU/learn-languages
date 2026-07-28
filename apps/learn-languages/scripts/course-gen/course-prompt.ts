@@ -24,13 +24,13 @@ function profileLessonGuidance(profile: LanguageProfile | null): string {
 
   const parts: string[] = [];
   const critical = profile.learnerDifficulties?.filter(
-    (d) => d.severity === "critical" || d.severity === "high",
+    (d) => d.severity === "critical" || d.severity === "high"
   );
   if (critical?.length) {
     parts.push(
       `### 学习者高频错误与处方（必须主动规避）\n${critical
         .map((d) => `- ${d.issue}：${d.prescription}`)
-        .join("\n")}`,
+        .join("\n")}`
     );
   }
   if (profile.culturalAuthenticity?.length) {
@@ -38,7 +38,7 @@ function profileLessonGuidance(profile: LanguageProfile | null): string {
       `### 文化真实性（对话场景必须贴近）\n${profile.culturalAuthenticity
         .slice(0, 6)
         .map((c) => `- ${c}`)
-        .join("\n")}`,
+        .join("\n")}`
     );
   }
   if (profile.coreVocabulary) {
@@ -53,11 +53,7 @@ function profileLessonGuidance(profile: LanguageProfile | null): string {
   return result;
 }
 
-function buildPreviousContext(
-  syllabus: Syllabus,
-  chapterIdx: number,
-  lessonIdx: number,
-): string {
+function buildPreviousContext(syllabus: Syllabus, chapterIdx: number, lessonIdx: number): string {
   const lines: string[] = [];
   for (let ci = 0; ci <= chapterIdx; ci++) {
     const ch = syllabus.chapters[ci];
@@ -67,9 +63,7 @@ function buildPreviousContext(
       lines.push(`  ${l.id} ${l.title}: ${l.grammarPoints.join("、")}`);
     }
   }
-  return lines.length > 0
-    ? `已学课程及语法点：\n${lines.join("\n")}`
-    : "（本课为课程第一课）";
+  return lines.length > 0 ? `已学课程及语法点：\n${lines.join("\n")}` : "（本课为课程第一课）";
 }
 
 /**
@@ -90,7 +84,7 @@ export function buildLessonPromptParts(
   chapterIdx: number,
   lessonIdx: number,
   fewShot: string | null,
-  feedback: string | undefined,
+  feedback: string | undefined
 ): PromptParts {
   const chapter = syllabus.chapters[chapterIdx];
   const lesson = chapter.lessons[lessonIdx];
@@ -100,9 +94,7 @@ export function buildLessonPromptParts(
   const enforcement = syllabus.languageAnalysis.scriptEnforcement;
   const principles = syllabus.languageAnalysis.teachingPrinciples;
   const profileGuidance = profileLessonGuidance(loadProfile(lang));
-  const notesBlock = syllabus.notes
-    ? `\n## 备注（用户要求，必须遵守）\n${syllabus.notes}\n`
-    : "";
+  const notesBlock = syllabus.notes ? `\n## 备注（用户要求，必须遵守）\n${syllabus.notes}\n` : "";
   const fewShotBlock = fewShot ? `\n${fewShot}\n` : "";
 
   const system = `你是一位语言教材编写专家，只返回 JSON。

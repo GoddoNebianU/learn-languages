@@ -33,8 +33,6 @@ export function isAuthError(error: unknown): boolean {
  * Check if a server action result (the { success, message } pattern)
  * indicates an auth failure.
  */
-export function isUnauthorizedResult(
-  result: { success: boolean; message?: string },
-): boolean {
+export function isUnauthorizedResult(result: { success: boolean; message?: string }): boolean {
   return !result.success && isUnauthorizedMessage(result.message);
 }

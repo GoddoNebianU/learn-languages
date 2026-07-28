@@ -39,7 +39,10 @@ export function FavoritesTab({ tab }: FavoritesTabProps) {
           <p className="text-sm text-gray-500">{dt("loading")}</p>
         </VStack>
       ) : !favorites || favorites.length === 0 ? (
-        <EmptyState icon={<Heart size={24} className="text-gray-400" />} title={dt("noFavorites")} />
+        <EmptyState
+          icon={<Heart size={24} className="text-gray-400" />}
+          title={dt("noFavorites")}
+        />
       ) : (
         favorites.map((fav) => (
           <FavoriteCard key={fav.id} favorite={fav} onRemoveFavorite={handleRemoveFavorite} />

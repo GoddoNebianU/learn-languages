@@ -7,9 +7,7 @@ import { ResetPasswordClient } from "./ResetPasswordClient";
 export default async function ResetPasswordPage() {
   if (!(await hasCapability("email"))) notFound();
   return (
-    <Suspense
-      fallback={<Spinner />}
-    >
+    <Suspense fallback={<Spinner />}>
       <ResetPasswordClient />
     </Suspense>
   );

@@ -12,33 +12,37 @@ import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-resul
 export async function actionLookUpDictionary(
   input: unknown
 ): Promise<ActionOutputLookUpDictionary> {
-  return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+  return withActionErrorHandling(
+    async () => {
+      const userId = await getCurrentUserId();
+      if (!userId) return UNAUTHORIZED_RESULT;
 
-    const validated = validateActionInputLookUpDictionary(input);
+      const validated = validateActionInputLookUpDictionary(input);
 
-    const result = await callAI(
-      "dictionary",
-      {
-        text: validated.text,
-        queryLang: validated.queryLang,
-        definitionLang: validated.definitionLang,
-      },
-      validated.forceRefresh,
-      () =>
-        serviceDictionaryLookup({
+      const result = await callAI(
+        "dictionary",
+        {
           text: validated.text,
           queryLang: validated.queryLang,
           definitionLang: validated.definitionLang,
-          options: {
-            context: validated.context,
-            forceRefresh: validated.forceRefresh,
-          },
-        }),
-      userId,
-    );
+        },
+        validated.forceRefresh,
+        () =>
+          serviceDictionaryLookup({
+            text: validated.text,
+            queryLang: validated.queryLang,
+            definitionLang: validated.definitionLang,
+            options: {
+              context: validated.context,
+              forceRefresh: validated.forceRefresh,
+            },
+          }),
+        userId
+      );
 
-    return { success: true, message: "Lookup successful", data: result };
-  }, "Dictionary lookup failed", "Lookup failed");
+      return { success: true, message: "Lookup successful", data: result };
+    },
+    "Dictionary lookup failed",
+    "Lookup failed"
+  );
 }

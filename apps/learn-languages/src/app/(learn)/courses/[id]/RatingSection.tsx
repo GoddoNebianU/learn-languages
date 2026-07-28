@@ -9,7 +9,10 @@ import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import { Card } from "@goddonebianu/design-system/card";
 import { Button } from "@goddonebianu/design-system/button";
 import { Textarea } from "@goddonebianu/design-system/textarea";
-import { actionGetCourseRating, actionSubmitRating } from "@/modules/course/course-community-action";
+import {
+  actionGetCourseRating,
+  actionSubmitRating,
+} from "@/modules/course/course-community-action";
 
 interface RatingData {
   id: number;
@@ -25,29 +28,41 @@ interface RatingSectionProps {
 
 export function RatingSection({ courseId }: RatingSectionProps) {
   const t = useTranslations("courses.rating");
-  const [data, setData] = useState<{ average: number; count: number; ratings: RatingData[] } | null>(null);
+  const [data, setData] = useState<{
+    average: number;
+    count: number;
+    ratings: RatingData[];
+  } | null>(null);
   const [myRating, setMyRating] = useState(0);
   const [myReview, setMyReview] = useState("");
   const [hover, setHover] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    actionGetCourseRating(courseId).then((res) => {
-      if (res.success && res.data) setData(res.data as typeof data);
-    }).catch(() => {});
+    actionGetCourseRating(courseId)
+      .then((res) => {
+        if (res.success && res.data) setData(res.data as typeof data);
+      })
+      .catch(() => {});
   }, [courseId]);
 
   const handleSubmit = async () => {
     if (myRating === 0) return;
     setSubmitting(true);
-    const res = await actionSubmitRating({ courseId, rating: myRating, review: myReview.trim() || undefined });
+    const res = await actionSubmitRating({
+      courseId,
+      rating: myRating,
+      review: myReview.trim() || undefined,
+    });
     if (res.success) {
       toast.success(t("submitted"));
       setMyRating(0);
       setMyReview("");
-      actionGetCourseRating(courseId).then((res) => {
-        if (res.success && res.data) setData(res.data as typeof data);
-      }).catch(() => {});
+      actionGetCourseRating(courseId)
+        .then((res) => {
+          if (res.success && res.data) setData(res.data as typeof data);
+        })
+        .catch(() => {});
     }
     setSubmitting(false);
   };
@@ -63,7 +78,11 @@ export function RatingSection({ courseId }: RatingSectionProps) {
                 <Star
                   key={s}
                   size={16}
-                  className={s <= Math.round(data.average) ? "fill-amber-400 text-amber-400" : "text-gray-300"}
+                  className={
+                    s <= Math.round(data.average)
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-gray-300"
+                  }
                 />
               ))}
             </HStack>
@@ -77,10 +96,20 @@ export function RatingSection({ courseId }: RatingSectionProps) {
           <span className="text-sm font-semibold text-gray-700">{t("yourRating")}</span>
           <HStack gap={1}>
             {[1, 2, 3, 4, 5].map((s) => (
-              <button key={s} type="button" onMouseEnter={() => setHover(s)} onMouseLeave={() => setHover(0)} onClick={() => setMyRating(s)}>
+              <button
+                key={s}
+                type="button"
+                onMouseEnter={() => setHover(s)}
+                onMouseLeave={() => setHover(0)}
+                onClick={() => setMyRating(s)}
+              >
                 <Star
                   size={24}
-                  className={(hover || myRating) >= s ? "fill-amber-400 text-amber-400 transition-colors" : "text-gray-300 transition-colors hover:text-amber-300"}
+                  className={
+                    (hover || myRating) >= s
+                      ? "fill-amber-400 text-amber-400 transition-colors"
+                      : "text-gray-300 transition-colors hover:text-amber-300"
+                  }
                 />
               </button>
             ))}
@@ -104,24 +133,32 @@ export function RatingSection({ courseId }: RatingSectionProps) {
 
       {data && data.ratings.length > 0 && (
         <VStack gap={2} align="stretch">
-          {data.ratings.filter((r) => r.review).map((r) => (
-            <Card key={r.id} variant="bordered" padding="sm">
-              <VStack gap={1} align="stretch">
-                <HStack gap={2} align="center">
-                  <HStack gap={0}>
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} size={12} className={s <= r.rating ? "fill-amber-400 text-amber-400" : "text-gray-300"} />
-                    ))}
+          {data.ratings
+            .filter((r) => r.review)
+            .map((r) => (
+              <Card key={r.id} variant="bordered" padding="sm">
+                <VStack gap={1} align="stretch">
+                  <HStack gap={2} align="center">
+                    <HStack gap={0}>
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star
+                          key={s}
+                          size={12}
+                          className={
+                            s <= r.rating ? "fill-amber-400 text-amber-400" : "text-gray-300"
+                          }
+                        />
+                      ))}
+                    </HStack>
+                    <span className="text-xs font-medium text-gray-600">
+                      {r.user.displayUsername || r.user.username || "Anonymous"}
+                    </span>
+                    <span className="text-xs text-gray-400">{formatDate(r.createdAt)}</span>
                   </HStack>
-                  <span className="text-xs font-medium text-gray-600">
-                    {r.user.displayUsername || r.user.username || "Anonymous"}
-                  </span>
-                  <span className="text-xs text-gray-400">{formatDate(r.createdAt)}</span>
-                </HStack>
-                <p className="text-sm text-gray-700">{r.review}</p>
-              </VStack>
-            </Card>
-          ))}
+                  <p className="text-sm text-gray-700">{r.review}</p>
+                </VStack>
+              </Card>
+            ))}
         </VStack>
       )}
     </VStack>

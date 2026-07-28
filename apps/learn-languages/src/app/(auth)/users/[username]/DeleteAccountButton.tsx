@@ -48,7 +48,8 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
 
   return (
     <>
-      <Button variant="link"
+      <Button
+        variant="link"
         onClick={() => setShowModal(true)}
         className="text-xs text-gray-400 hover:text-red-500"
       >

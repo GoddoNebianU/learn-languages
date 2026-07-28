@@ -26,12 +26,22 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgv } from "../shared/cli";
 import { chunk } from "../shared/chunk";
-import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "../shared/llm-client";
+import {
+  callDeepSeek,
+  stripMarkdownJson,
+  printCost,
+  critiqueAndRevise,
+} from "../shared/llm-client";
 import { generateImage, printImageCost } from "../shared/image-client";
 import { initLogger, log } from "../shared/run-logger";
 import { topicSpecSchema, type TopicSpec } from "./library-types";
 import { parseArticle, isArticleValid } from "./library-validate";
-import { buildTopicsPrompt, buildArticlePrompt, buildCoverScenePrompt, buildCoverImagePrompt } from "./library-prompt";
+import {
+  buildTopicsPrompt,
+  buildArticlePrompt,
+  buildCoverScenePrompt,
+  buildCoverImagePrompt,
+} from "./library-prompt";
 import type { Article } from "../../src/modules/library/article-schema";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -52,8 +62,8 @@ function parseArgs() {
 
   if (!lang) {
     console.error(
-      'Usage: npx tsx scripts/library-gen/generate-articles.ts --lang <language> --count <N>\n' +
-        '  [--paragraphs 4] [--concurrency 5] [--max-attempts 3] [--hint "..."] [--critique] [--illustrations] [--force]',
+      "Usage: npx tsx scripts/library-gen/generate-articles.ts --lang <language> --count <N>\n" +
+        '  [--paragraphs 4] [--concurrency 5] [--max-attempts 3] [--hint "..."] [--critique] [--illustrations] [--force]'
     );
     process.exit(1);
   }
@@ -61,11 +71,26 @@ function parseArgs() {
     console.error("--count <N> is required and must be >= 1");
     process.exit(1);
   }
-  return { lang, count, paragraphs, concurrency, maxAttempts, hint, force, critique, illustrations };
+  return {
+    lang,
+    count,
+    paragraphs,
+    concurrency,
+    maxAttempts,
+    hint,
+    force,
+    critique,
+    illustrations,
+  };
 }
 
 function slugify(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "library";
+  return (
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "library"
+  );
 }
 
 // ============================================
@@ -79,7 +104,7 @@ async function generateTopics(lang: string, count: number, hint: string): Promis
         { role: "system", content: `你是一位${lang}阅读材料编辑，只返回 JSON。` },
         { role: "user", content: buildTopicsPrompt(lang, count, hint) },
       ],
-      { jsonMode: true, temperature: 0.6 },
+      { jsonMode: true, temperature: 0.6 }
     );
     try {
       const raw = JSON.parse(stripMarkdownJson(content));
@@ -87,11 +112,17 @@ async function generateTopics(lang: string, count: number, hint: string): Promis
       if (result.success) {
         // dedupe by slug, cap at count
         const seen = new Set<string>();
-        return result.data.filter((t) => (seen.has(t.slug) ? false : seen.add(t.slug))).slice(0, count);
+        return result.data
+          .filter((t) => (seen.has(t.slug) ? false : seen.add(t.slug)))
+          .slice(0, count);
       }
-      console.error(`  topic attempt ${attempt + 1} validation failed: ${JSON.stringify(result.error.issues.slice(0, 2))}`);
+      console.error(
+        `  topic attempt ${attempt + 1} validation failed: ${JSON.stringify(result.error.issues.slice(0, 2))}`
+      );
     } catch (e) {
-      console.error(`  topic attempt ${attempt + 1} parse failed: ${e instanceof Error ? e.message : e}`);
+      console.error(
+        `  topic attempt ${attempt + 1} parse failed: ${e instanceof Error ? e.message : e}`
+      );
     }
   }
   return [];
@@ -106,7 +137,7 @@ async function generateOneArticle(
   spec: TopicSpec,
   paragraphs: number,
   maxAttempts: number,
-  useCritique: boolean,
+  useCritique: boolean
 ): Promise<{ article: Article; critiqued: boolean } | null> {
   const todayIso = new Date().toISOString().slice(0, 10);
   let article: Article | null = null;
@@ -117,7 +148,7 @@ async function generateOneArticle(
         { role: "system", content: `你是一位${lang}作家，只返回 JSON。` },
         { role: "user", content: buildArticlePrompt(lang, spec, paragraphs, todayIso) },
       ],
-      { jsonMode: true, temperature: 0.5 },
+      { jsonMode: true, temperature: 0.5 }
     );
     article = parseArticle(content);
     if (article) break;
@@ -145,7 +176,9 @@ async function generateOneArticle(
         critiqued = true;
       }
     } catch (e) {
-      console.log(`    ${spec.slug} critique failed, keeping original: ${e instanceof Error ? e.message : e}`);
+      console.log(
+        `    ${spec.slug} critique failed, keeping original: ${e instanceof Error ? e.message : e}`
+      );
     }
   }
 
@@ -154,7 +187,11 @@ async function generateOneArticle(
 
 function writeArticle(article: Article): void {
   mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(join(DATA_DIR, `${article.slug}.json`), JSON.stringify(article, null, 2) + "\n", "utf8");
+  writeFileSync(
+    join(DATA_DIR, `${article.slug}.json`),
+    JSON.stringify(article, null, 2) + "\n",
+    "utf8"
+  );
 }
 
 // ============================================
@@ -181,10 +218,13 @@ async function generateCover(article: Article): Promise<boolean> {
   }
   const { content: scene } = await callDeepSeek(
     [
-      { role: "system", content: "You are a visual art director. Return only the single scene sentence." },
+      {
+        role: "system",
+        content: "You are a visual art director. Return only the single scene sentence.",
+      },
       { role: "user", content: buildCoverScenePrompt(article) },
     ],
-    { temperature: 0.4, thinking: false },
+    { temperature: 0.4, thinking: false }
   );
   const { b64 } = await generateImage(buildCoverImagePrompt(scene.trim()));
   writeFileSync(outPath, Buffer.from(b64, "base64"));
@@ -220,20 +260,30 @@ async function main() {
           console.log(`  skip (exists): ${spec.slug}`);
           return { slug: spec.slug, ok: true as const, critiqued: false };
         }
-        const r = await generateOneArticle(opts.lang, spec, opts.paragraphs, opts.maxAttempts, opts.critique);
+        const r = await generateOneArticle(
+          opts.lang,
+          spec,
+          opts.paragraphs,
+          opts.maxAttempts,
+          opts.critique
+        );
         if (!r) {
           console.log(`  FAIL: ${spec.slug}`);
           return { slug: spec.slug, ok: false as const, critiqued: false };
         }
         writeArticle(r.article);
-        console.log(`  ok: ${spec.slug} (${r.article.paragraphs.length} paragraphs${r.critiqued ? ", critiqued" : ""})`);
+        console.log(
+          `  ok: ${spec.slug} (${r.article.paragraphs.length} paragraphs${r.critiqued ? ", critiqued" : ""})`
+        );
         return { slug: spec.slug, ok: true as const, critiqued: r.critiqued };
-      }),
+      })
     );
     summary.push(...settled);
   }
   const okCount = summary.filter((r) => r.ok).length;
-  console.log(`\nArticles: ${okCount}/${specs.length} ok in ${Math.round((Date.now() - t0) / 1000)}s`);
+  console.log(
+    `\nArticles: ${okCount}/${specs.length} ok in ${Math.round((Date.now() - t0) / 1000)}s`
+  );
 
   if (opts.illustrations) {
     console.log("\n=== Phase C: cover illustrations ===");

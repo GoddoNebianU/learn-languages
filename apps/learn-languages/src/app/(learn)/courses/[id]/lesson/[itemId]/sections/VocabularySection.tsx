@@ -37,8 +37,12 @@ export function VocabularySection({ items, courseId, lessonId, dir, tts }: Vocab
           <thead>
             <tr className="border-b-2 border-gray-200">
               <th className="px-3 py-2 text-left font-semibold text-gray-700">{t("word")}</th>
-              <th className="px-3 py-2 text-left font-semibold text-gray-700">{t("pronunciation")}</th>
-              <th className="px-3 py-2 text-left font-semibold text-gray-700">{t("translation")}</th>
+              <th className="px-3 py-2 text-left font-semibold text-gray-700">
+                {t("pronunciation")}
+              </th>
+              <th className="px-3 py-2 text-left font-semibold text-gray-700">
+                {t("translation")}
+              </th>
               <th className="px-3 py-2 text-left font-semibold text-gray-700">{t("example")}</th>
               <th className="px-3 py-2"></th>
             </tr>
@@ -46,13 +50,17 @@ export function VocabularySection({ items, courseId, lessonId, dir, tts }: Vocab
           <tbody>
             {items.map((item, i) => (
               <tr key={i} className="border-b border-gray-100">
-                <td className="px-3 py-2 font-medium text-gray-900" dir={dir}>{item.word}</td>
-                <td className="px-3 py-2 text-gray-500">{formatIpaDisplay(item.pronunciation) || "—"}</td>
+                <td className="px-3 py-2 font-medium text-gray-900" dir={dir}>
+                  {item.word}
+                </td>
+                <td className="px-3 py-2 text-gray-500">
+                  {formatIpaDisplay(item.pronunciation) || "—"}
+                </td>
                 <td className="px-3 py-2 text-gray-700">{item.translation}</td>
                 <td className="px-3 py-2 text-gray-500" dir={dir}>
                   {item.example || "—"}
                   {item.exampleTranslation && (
-                    <div className="text-xs italic text-gray-400">{item.exampleTranslation}</div>
+                    <div className="text-xs text-gray-400 italic">{item.exampleTranslation}</div>
                   )}
                 </td>
                 <td className="px-3 py-2">

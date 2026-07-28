@@ -14,14 +14,14 @@
 
 ## 研究如何影响代码
 
-| 研究产出 | 代码消费点 |
-|---------|----------|
-| `uyghur/02-语言学概览.md` → 文字系统 + 元音和谐 | `language-profiles/uyghur.json` 的 `scriptEnforcement` |
-| `uyghur/03-字母教学策略.md` + `04-语法重点.md` → 教学顺序 | `language-profiles/uyghur.json` 的 `teachingPrinciples` |
-| `uyghur/05-中国学习者难点.md` → 负迁移处方 | `language-profiles/uyghur.json` 的 `learnerDifficulties` |
-| `uyghur/06-核心词汇表.md` → A1 必教 200 词 | `language-profiles/uyghur.json` 的 `coreVocabulary` |
-| `uyghur/06b-情景对话库.md` → 10 个核心对话 | `language-profiles/uyghur.json` 的 `coreDialogues` |
-| `uyghur/08-16周课程路径.md` → 章节编排 | `src/data/courses/uyghur2/syllabus.json` |
+| 研究产出                                                  | 代码消费点                                               |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| `uyghur/02-语言学概览.md` → 文字系统 + 元音和谐           | `language-profiles/uyghur.json` 的 `scriptEnforcement`   |
+| `uyghur/03-字母教学策略.md` + `04-语法重点.md` → 教学顺序 | `language-profiles/uyghur.json` 的 `teachingPrinciples`  |
+| `uyghur/05-中国学习者难点.md` → 负迁移处方                | `language-profiles/uyghur.json` 的 `learnerDifficulties` |
+| `uyghur/06-核心词汇表.md` → A1 必教 200 词                | `language-profiles/uyghur.json` 的 `coreVocabulary`      |
+| `uyghur/06b-情景对话库.md` → 10 个核心对话                | `language-profiles/uyghur.json` 的 `coreDialogues`       |
+| `uyghur/08-16周课程路径.md` → 章节编排                    | `src/data/courses/uyghur2/syllabus.json`                 |
 
 ## 如何为本语言新增研究
 

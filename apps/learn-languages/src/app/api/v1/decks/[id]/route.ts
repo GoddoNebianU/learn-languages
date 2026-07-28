@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseIdParam, parseBody, forbidden, notFound, actionError, withApiRoute } from "@/lib/api-route-helpers";
+import {
+  requireAuth,
+  parseIdParam,
+  parseBody,
+  forbidden,
+  notFound,
+  actionError,
+  withApiRoute,
+} from "@/lib/api-route-helpers";
 import { visibilitySchema } from "@/lib/validation";
 import {
   serviceGetDeckById,
@@ -15,10 +23,7 @@ const deckUpdateSchema = z.object({
   visibility: visibilitySchema.optional(),
 });
 
-export const GET = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const GET = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -36,10 +41,7 @@ export const GET = withApiRoute<{ id: string }>(async (
   return NextResponse.json({ deck: result.data });
 }, "GET /api/v1/decks/[id]");
 
-export const PUT = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const PUT = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -65,10 +67,7 @@ export const PUT = withApiRoute<{ id: string }>(async (
   return NextResponse.json({ deck: full.data });
 }, "PUT /api/v1/decks/[id]");
 
-export const DELETE = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const DELETE = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 

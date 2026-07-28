@@ -7,29 +7,88 @@
   "dialogue": {
     "lines": [
       { "speaker": "ئەلى", "text": "بۇ كۆڭلەك قانچە پۇل؟", "translation": "这件连衣裙多少钱？" },
-      { "speaker": "ساتقۇچى", "text": "ئەللىك يۈەن. قىزىل رەڭلىك.", "translation": "五十元。红色的。" },
-      { "speaker": "ئەلى", "text": "قىزىلنى ياقتۇرمىدىم. كۆك بارمۇ؟", "translation": "我不喜欢红的。有蓝的吗？" },
-      { "speaker": "ساتقۇچى", "text": "ھەئە، كۆك رەڭلىكمۇ بار.", "translation": "是的，也有蓝色的。" },
-      { "speaker": "ئەلى", "text": "كۆكىنى كۆرۈپ باقاي. مۇشۇنىڭدەك.", "translation": "我看看蓝的。像这样的。" },
-      { "speaker": "ساتقۇچى", "text": "مانا، بۇ كۆك، چوڭراق.", "translation": "这是，蓝色，更大些。" },
-      { "speaker": "ئەلى", "text": "مەن كىيىپ باقاي. مۇۋاپىق ئىكەن.", "translation": "我试试。合适。" },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "ئەللىك يۈەن. قىزىل رەڭلىك.",
+        "translation": "五十元。红色的。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "قىزىلنى ياقتۇرمىدىم. كۆك بارمۇ؟",
+        "translation": "我不喜欢红的。有蓝的吗？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "ھەئە، كۆك رەڭلىكمۇ بار.",
+        "translation": "是的，也有蓝色的。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "كۆكىنى كۆرۈپ باقاي. مۇشۇنىڭدەك.",
+        "translation": "我看看蓝的。像这样的。"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "مانا، بۇ كۆك، چوڭراق.",
+        "translation": "这是，蓝色，更大些。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "مەن كىيىپ باقاي. مۇۋاپىق ئىكەن.",
+        "translation": "我试试。合适。"
+      },
       { "speaker": "ساتقۇچى", "text": "يارىشىپتۇ! ئالامسىز؟", "translation": "很合身！您买吗？" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "كىيىم", "translation": "衣服", "partOfSpeech": "名词", "example": "كىيىم سېتىۋالىمەن." },
-      { "word": "كۆڭلەك", "translation": "连衣裙／衬衫", "partOfSpeech": "名词", "example": "قىزىل كۆڭلەك." },
-      { "word": "قىزىل", "translation": "红", "partOfSpeech": "形容词", "example": "قىزىل رەڭلىك." },
-      { "word": "كۆك", "translation": "蓝／青", "partOfSpeech": "形容词", "example": "كۆك رەڭلىك." },
+      {
+        "word": "كىيىم",
+        "translation": "衣服",
+        "partOfSpeech": "名词",
+        "example": "كىيىم سېتىۋالىمەن."
+      },
+      {
+        "word": "كۆڭلەك",
+        "translation": "连衣裙／衬衫",
+        "partOfSpeech": "名词",
+        "example": "قىزىل كۆڭلەك."
+      },
+      {
+        "word": "قىزىل",
+        "translation": "红",
+        "partOfSpeech": "形容词",
+        "example": "قىزىل رەڭلىك."
+      },
+      {
+        "word": "كۆك",
+        "translation": "蓝／青",
+        "partOfSpeech": "形容词",
+        "example": "كۆك رەڭلىك."
+      },
       { "word": "قارا", "translation": "黑", "partOfSpeech": "形容词", "example": "قارا كىيىم." },
       { "word": "ئاق", "translation": "白", "partOfSpeech": "形容词", "example": "ئاق كۆڭلەك." },
       { "word": "سېرىق", "translation": "黄", "partOfSpeech": "形容词", "example": "سېرىق گۈل." },
       { "word": "يېشىل", "translation": "绿", "partOfSpeech": "形容词", "example": "يېشىل چىمەن." },
-      { "word": "رەڭ", "translation": "颜色", "partOfSpeech": "名词", "example": "رەڭگىنى ياقتۇردۇم." },
+      {
+        "word": "رەڭ",
+        "translation": "颜色",
+        "partOfSpeech": "名词",
+        "example": "رەڭگىنى ياقتۇردۇم."
+      },
       { "word": "كىيمەك", "translation": "穿", "partOfSpeech": "动词", "example": "كىيىپ باقاي." },
-      { "word": "ياراشماق", "translation": "合适／相配", "partOfSpeech": "动词", "example": "يارىشىپتۇ!" },
-      { "word": "سېتىۋالماق", "translation": "买（购）", "partOfSpeech": "动词", "example": "كۆڭلەك سېتىۋالدىم." }
+      {
+        "word": "ياراشماق",
+        "translation": "合适／相配",
+        "partOfSpeech": "动词",
+        "example": "يارىشىپتۇ!"
+      },
+      {
+        "word": "سېتىۋالماق",
+        "translation": "买（购）",
+        "partOfSpeech": "动词",
+        "example": "كۆڭلەك سېتىۋالدىم."
+      }
     ]
   },
   "grammar": {

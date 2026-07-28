@@ -182,12 +182,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: 'Marco e Sofia _____ (ballare) insieme.'",
-        "options": [
-          "ballo",
-          "balli",
-          "balla",
-          "ballano"
-        ],
+        "options": ["ballo", "balli", "balla", "ballano"],
         "answer": 3,
         "explanation": "Marco e Sofia 是第三人称复数，动词 ballare 变位为 ballano。"
       },

@@ -19,7 +19,7 @@ function makeCacheKey(operation: string, params: Record<string, string>): string
 export async function getCached<T>(
   operation: string,
   params: Record<string, string>,
-  schema?: ZodType<T>,
+  schema?: ZodType<T>
 ): Promise<T | null> {
   try {
     const key = makeCacheKey(operation, params);
@@ -48,15 +48,18 @@ export async function getCached<T>(
 export async function setCached<T>(
   operation: string,
   params: Record<string, string>,
-  output: T,
+  output: T
 ): Promise<void> {
   try {
     const key = makeCacheKey(operation, params);
     await repoUpsertAiCache(operation, key, params, output);
   } catch (e) {
-    log.warn("Cache write failed; next identical request will re-run executor and consume rate-limit quota", {
-      operation,
-      error: String(e),
-    });
+    log.warn(
+      "Cache write failed; next identical request will re-run executor and consume rate-limit quota",
+      {
+        operation,
+        error: String(e),
+      }
+    );
   }
 }

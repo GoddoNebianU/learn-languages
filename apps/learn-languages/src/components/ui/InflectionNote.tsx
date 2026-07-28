@@ -21,9 +21,7 @@ const ARROW = "→";
 export function InflectionNote({ note }: InflectionNoteProps) {
   return (
     <>
-      <span dir="auto">
-        {note.leadIn}
-      </span>
+      <span dir="auto">{note.leadIn}</span>
       {note.chain.map((item, i) => (
         <span key={i}>
           <bdi dir="auto" aria-hidden="true">
@@ -32,9 +30,7 @@ export function InflectionNote({ note }: InflectionNoteProps) {
           </bdi>
           <bdi dir="auto">
             {item.term}
-            {item.note && (
-              <span className="text-gray-400">（{item.note}）</span>
-            )}
+            {item.note && <span className="text-gray-400">（{item.note}）</span>}
           </bdi>
         </span>
       ))}

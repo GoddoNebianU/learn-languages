@@ -48,14 +48,14 @@ ${UNIVERSAL_CHECKS}
  */
 export async function linguisticCritiqueAndRevise(
   lessonJson: string,
-  language: string,
+  language: string
 ): Promise<string> {
   const { content: critique } = await callDeepSeek(
     [
       { role: "system", content: critiqueSystemPrompt(language) },
       { role: "user", content: `--- 课程内容 ---\n${lessonJson}` },
     ],
-    { model: "deepseek-v4-pro", thinking: true, reasoningEffort: "high", temperature: 0.2 },
+    { model: "deepseek-v4-pro", thinking: true, reasoningEffort: "high", temperature: 0.2 }
   );
 
   const { content: revised } = await callDeepSeek(
@@ -66,7 +66,7 @@ export async function linguisticCritiqueAndRevise(
         content: `--- 审校意见 ---\n${critique}\n\n--- 原始内容 ---\n${lessonJson}`,
       },
     ],
-    { jsonMode: true, temperature: 0.2 },
+    { jsonMode: true, temperature: 0.2 }
   );
 
   return revised;

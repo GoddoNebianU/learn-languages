@@ -73,9 +73,7 @@ export async function repoGetUserProfileStats(
     }),
   ]);
 
-  const countsByAction = new Map(
-    activityGroups.map((g) => [g.action, g._count._all] as const)
-  );
+  const countsByAction = new Map(activityGroups.map((g) => [g.action, g._count._all] as const));
 
   return {
     enrolledCoursesCount,
@@ -129,9 +127,7 @@ export async function repoDeleteUserCascade(
   return { success: true };
 }
 
-export async function repoUpdateOwnProfile(
-  dto: RepoInputUpdateOwnProfile
-): Promise<void> {
+export async function repoUpdateOwnProfile(dto: RepoInputUpdateOwnProfile): Promise<void> {
   await prisma.user.update({
     where: { id: dto.userId },
     data: {

@@ -42,7 +42,12 @@ export function buildTopicsPrompt(lang: string, count: number, hint: string): st
 }
 
 /** Phase B: ask DeepSeek to write one full article from a topic spec. */
-export function buildArticlePrompt(lang: string, spec: TopicSpec, paragraphCount: number, todayIso: string): string {
+export function buildArticlePrompt(
+  lang: string,
+  spec: TopicSpec,
+  paragraphCount: number,
+  todayIso: string
+): string {
   return `你是一位${lang}作家。请根据以下主题写一篇${lang}短文。
 
 主题：${spec.title}

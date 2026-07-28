@@ -80,7 +80,12 @@ export type ActionOutputChapterItem = {
   content: LessonContent | null;
 };
 
-export type { LessonContent, VocabularyItem, DialogueLine, ExerciseQuestion } from "./course-content-schemas";
+export type {
+  LessonContent,
+  VocabularyItem,
+  DialogueLine,
+  ExerciseQuestion,
+} from "./course-content-schemas";
 
 import type { LessonContent } from "./course-content-schemas";
 

@@ -84,7 +84,10 @@ function CourseGrid({ courses }: { courses: CardCourse[] }) {
   const t = useTranslations("courses");
   if (courses.length === 0) {
     return (
-      <EmptyState icon={<BookOpen size={24} className="text-gray-400" />} title={t("noCoursesFound")} />
+      <EmptyState
+        icon={<BookOpen size={24} className="text-gray-400" />}
+        title={t("noCoursesFound")}
+      />
     );
   }
   return (
@@ -129,20 +132,27 @@ export function CoursesClient({ initialPublicCourses, isLoggedIn }: CoursesClien
     setLoading(false);
   };
 
-  const displayed: CardCourse[] = tab === "explore"
-    ? publicCourses.map(toCardCourse)
-    : enrolledCourses.map(toCardCourse);
+  const displayed: CardCourse[] =
+    tab === "explore" ? publicCourses.map(toCardCourse) : enrolledCourses.map(toCardCourse);
 
   return (
     <VStack gap={4} align="stretch">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
       <HStack gap={2} align="center">
-        <Button variant={tab === "explore" ? "default" : "secondary"} size="sm" onClick={() => handleTabChange("explore")}>
+        <Button
+          variant={tab === "explore" ? "default" : "secondary"}
+          size="sm"
+          onClick={() => handleTabChange("explore")}
+        >
           {t("tabExplore")}
         </Button>
         {isLoggedIn && (
-          <Button variant={tab === "enrolled" ? "default" : "secondary"} size="sm" onClick={() => handleTabChange("enrolled")}>
+          <Button
+            variant={tab === "enrolled" ? "default" : "secondary"}
+            size="sm"
+            onClick={() => handleTabChange("enrolled")}
+          >
             {t("tabEnrolled")}
           </Button>
         )}

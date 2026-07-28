@@ -107,8 +107,11 @@ function extractUsage(raw: CompletionUsage | undefined): TokenUsage {
   return {
     prompt_tokens: raw?.prompt_tokens ?? 0,
     completion_tokens: raw?.completion_tokens ?? 0,
-    prompt_cache_hit_tokens: ext?.prompt_cache_hit_tokens ?? ext?.prompt_tokens_details?.cached_tokens ?? 0,
-    prompt_cache_miss_tokens: ext?.prompt_cache_miss_tokens ?? (raw?.prompt_tokens ?? 0) - (ext?.prompt_cache_hit_tokens ?? 0),
+    prompt_cache_hit_tokens:
+      ext?.prompt_cache_hit_tokens ?? ext?.prompt_tokens_details?.cached_tokens ?? 0,
+    prompt_cache_miss_tokens:
+      ext?.prompt_cache_miss_tokens ??
+      (raw?.prompt_tokens ?? 0) - (ext?.prompt_cache_hit_tokens ?? 0),
   };
 }
 
@@ -118,15 +121,25 @@ function trackUsage(usage: TokenUsage, isPro: boolean) {
   const out = isPro ? PRO_PRICE_OUTPUT : PRICE_OUTPUT;
   _promptTokens += usage.prompt_tokens;
   _completionTokens += usage.completion_tokens;
-  _cost += (usage.prompt_cache_hit_tokens * hit + usage.prompt_cache_miss_tokens * miss + usage.completion_tokens * out) / 1_000_000;
+  _cost +=
+    (usage.prompt_cache_hit_tokens * hit +
+      usage.prompt_cache_miss_tokens * miss +
+      usage.completion_tokens * out) /
+    1_000_000;
 }
 
-export async function callDeepSeek(messages: ChatMessage[], options: CallOptions = {}): Promise<DeepSeekResult> {
+export async function callDeepSeek(
+  messages: ChatMessage[],
+  options: CallOptions = {}
+): Promise<DeepSeekResult> {
   const model = options.model ?? DEFAULT_MODEL;
   const isPro = model.includes("pro");
   const thinking = options.thinking ?? false;
   const thinkingSpec: ThinkingSpec = thinking
-    ? { type: "enabled", ...(options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}) }
+    ? {
+        type: "enabled",
+        ...(options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}),
+      }
     : { type: "disabled" };
 
   const params: DeepSeekCreateParams = {
@@ -141,7 +154,8 @@ export async function callDeepSeek(messages: ChatMessage[], options: CallOptions
   const choice = completion.choices?.[0];
   const content = choice?.message?.content;
   if (!content) {
-    const reasoning = (choice?.message as { reasoning_content?: string } | undefined)?.reasoning_content;
+    const reasoning = (choice?.message as { reasoning_content?: string } | undefined)
+      ?.reasoning_content;
     const finish = choice?.finish_reason ?? "unknown";
     const hint = reasoning
       ? ` — model spent the completion budget on reasoning_content (finish=${finish}); set thinking:false or raise max_tokens`
@@ -161,7 +175,9 @@ export function stripMarkdownJson(content: string): string {
 export function printCost(label: string) {
   const r = getCostReport();
   console.log(`\n${label}:`);
-  console.log(`  Tokens: ${r.promptTokens.toLocaleString()} prompt + ${r.completionTokens.toLocaleString()} completion`);
+  console.log(
+    `  Tokens: ${r.promptTokens.toLocaleString()} prompt + ${r.completionTokens.toLocaleString()} completion`
+  );
   console.log(`  Cost: ¥${r.costCNY.toFixed(4)}`);
 }
 
@@ -171,7 +187,7 @@ export async function critiqueAndRevise(content: string, critiquePrompt: string)
       { role: "system", content: "你是一位严格的语言教学审查专家。请逐一指出问题，不要修改内容。" },
       { role: "user", content: `${critiquePrompt}\n\n${content}` },
     ],
-    { model: "deepseek-v4-pro", thinking: true, reasoningEffort: "high", temperature: 0.3 },
+    { model: "deepseek-v4-pro", thinking: true, reasoningEffort: "high", temperature: 0.3 }
   );
 
   const { content: revised } = await callDeepSeek(
@@ -182,7 +198,7 @@ export async function critiqueAndRevise(content: string, critiquePrompt: string)
         content: `根据以下审查意见改进内容。保留原有 JSON 格式和所有字段，只返回改进后的 JSON，不要其他文字。\n\n审查意见：\n${critique}\n\n原始内容：\n${content}`,
       },
     ],
-    { jsonMode: true, temperature: 0.3 },
+    { jsonMode: true, temperature: 0.3 }
   );
 
   return revised;

@@ -22,7 +22,7 @@ interface MeaningsEditorProps {
     meaningIndex: number,
     exampleIndex: number,
     field: "example" | "translation",
-    value: string,
+    value: string
   ) => void;
 }
 
@@ -49,7 +49,11 @@ export function MeaningsEditor({
     <>
       <HStack justify="between" className="mb-2">
         <label className="block text-sm font-medium text-gray-800">{t("meanings")} *</label>
-        <Button variant="link" onClick={addMeaning} className="text-sm text-blue-600 hover:text-blue-700">
+        <Button
+          variant="link"
+          onClick={addMeaning}
+          className="text-sm text-blue-600 hover:text-blue-700"
+        >
           {t("addMeaning")}
         </Button>
       </HStack>
@@ -93,9 +97,7 @@ export function MeaningsEditor({
                       <div className="flex-1">
                         <Textarea
                           value={ex.example}
-                          onChange={(e) =>
-                            updateExample(index, exIdx, "example", e.target.value)
-                          }
+                          onChange={(e) => updateExample(index, exIdx, "example", e.target.value)}
                           placeholder={t("examplePlaceholder")}
                           className="min-h-[40px] w-full text-sm"
                         />
@@ -109,16 +111,15 @@ export function MeaningsEditor({
                     </HStack>
                     <Input
                       value={ex.translation || ""}
-                      onChange={(e) =>
-                        updateExample(index, exIdx, "translation", e.target.value)
-                      }
+                      onChange={(e) => updateExample(index, exIdx, "translation", e.target.value)}
                       placeholder={t("translationPlaceholder")}
                       className="w-full text-sm"
                       size="sm"
                     />
                   </div>
                 ))}
-                <Button variant="link"
+                <Button
+                  variant="link"
                   onClick={() => addExample(index)}
                   className="text-xs text-blue-600 hover:text-blue-700"
                 >

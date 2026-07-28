@@ -7,29 +7,94 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "ئەتە نېمە قىلىسەن؟", "translation": "明天你做什么？" },
-      { "speaker": "ئەلى", "text": "ئەگەر ھاۋا ياخشى بولسا، سىرتقا چىقىمەن.", "translation": "如果天气好，我出门。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئەگەر ھاۋا ياخشى بولسا، سىرتقا چىقىمەن.",
+        "translation": "如果天气好，我出门。"
+      },
       { "speaker": "گۈلى", "text": "ئەگەر يامغۇر ياغسىچۇ؟", "translation": "如果下雨呢？" },
-      { "speaker": "ئەلى", "text": "ئۆيدە قالىمەن، كىتاب ئوقۇيمەن.", "translation": "留在家，读书。" },
-      { "speaker": "گۈلى", "text": "ئەگەر ۋاقتىم بولسا، ساڭا كېلەمدىم؟", "translation": "如果我有时间，我来找你吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، كەلسەڭ بىز بىللە تاماق يەيمىز.", "translation": "是的，你来我们就一起吃饭。" },
-      { "speaker": "گۈلى", "text": "ئەگەر پۇلۇڭ بولسا، نېمە ئالىسەن؟", "translation": "如果你有钱，你买什么？" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۆيدە قالىمەن، كىتاب ئوقۇيمەن.",
+        "translation": "留在家，读书。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەگەر ۋاقتىم بولسا، ساڭا كېلەمدىم؟",
+        "translation": "如果我有时间，我来找你吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، كەلسەڭ بىز بىللە تاماق يەيمىز.",
+        "translation": "是的，你来我们就一起吃饭。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئەگەر پۇلۇڭ بولسا، نېمە ئالىسەن؟",
+        "translation": "如果你有钱，你买什么？"
+      },
       { "speaker": "ئەلى", "text": "يېڭى كىتاب ئالسام.", "translation": "我买新书。" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئەگەر", "translation": "如果", "partOfSpeech": "连词", "example": "ئەگەر بارساڭ." },
-      { "word": "بولسا", "translation": "如果是（条件式）", "partOfSpeech": "动词条件式", "example": "ياخشى بولسا." },
-      { "word": "ياغماق", "translation": "下（雨）／降", "partOfSpeech": "动词", "example": "يامغۇر ياغسا." },
+      {
+        "word": "ئەگەر",
+        "translation": "如果",
+        "partOfSpeech": "连词",
+        "example": "ئەگەر بارساڭ."
+      },
+      {
+        "word": "بولسا",
+        "translation": "如果是（条件式）",
+        "partOfSpeech": "动词条件式",
+        "example": "ياخشى بولسا."
+      },
+      {
+        "word": "ياغماق",
+        "translation": "下（雨）／降",
+        "partOfSpeech": "动词",
+        "example": "يامغۇر ياغسا."
+      },
       { "word": "يامغۇر", "translation": "雨", "partOfSpeech": "名词", "example": "يامغۇر ياغدى." },
       { "word": "پۇل", "translation": "钱", "partOfSpeech": "名词", "example": "پۇلۇم بولسا." },
-      { "word": "ياردەم", "translation": "帮助", "partOfSpeech": "名词", "example": "ماڭا ياردەم قىل." },
-      { "word": "قالماق", "translation": "留下／待", "partOfSpeech": "动词", "example": "ئۆيدە قالىمەن." },
-      { "word": "ۋاقىت", "translation": "时间", "partOfSpeech": "名词", "example": "ۋاقتىڭ بولسا." },
-      { "word": "سىرت", "translation": "外面", "partOfSpeech": "名词", "example": "سىرتقا چىقىمەن." },
-      { "word": "ھاۋا", "translation": "天气／空气", "partOfSpeech": "名词", "example": "ھاۋا ياخشى." },
+      {
+        "word": "ياردەم",
+        "translation": "帮助",
+        "partOfSpeech": "名词",
+        "example": "ماڭا ياردەم قىل."
+      },
+      {
+        "word": "قالماق",
+        "translation": "留下／待",
+        "partOfSpeech": "动词",
+        "example": "ئۆيدە قالىمەن."
+      },
+      {
+        "word": "ۋاقىت",
+        "translation": "时间",
+        "partOfSpeech": "名词",
+        "example": "ۋاقتىڭ بولسا."
+      },
+      {
+        "word": "سىرت",
+        "translation": "外面",
+        "partOfSpeech": "名词",
+        "example": "سىرتقا چىقىمەن."
+      },
+      {
+        "word": "ھاۋا",
+        "translation": "天气／空气",
+        "partOfSpeech": "名词",
+        "example": "ھاۋا ياخشى."
+      },
       { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "ياردەم قىل." },
-      { "word": "قىلاتتىم", "translation": "我就会做（假设）", "partOfSpeech": "动词", "example": "شۇنداق قىلاتتىم." }
+      {
+        "word": "قىلاتتىم",
+        "translation": "我就会做（假设）",
+        "partOfSpeech": "动词",
+        "example": "شۇنداق قىلاتتىم."
+      }
     ]
   },
   "grammar": {

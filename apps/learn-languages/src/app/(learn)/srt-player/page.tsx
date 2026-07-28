@@ -166,11 +166,7 @@ export default function SrtPlayerPage() {
           <Button variant="secondary" size="sm" onClick={handlePlaybackRateChange}>
             {playbackRate}x
           </Button>
-          <Button
-            variant={autoPause ? "default" : "secondary"}
-            size="sm"
-            onClick={toggleAutoPause}
-          >
+          <Button variant={autoPause ? "default" : "secondary"} size="sm" onClick={toggleAutoPause}>
             {srtT("autoPause", { enabled: autoPause ? srtT("on") : srtT("off") })}
           </Button>
         </HStack>

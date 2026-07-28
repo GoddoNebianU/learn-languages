@@ -43,7 +43,7 @@ function findExample(surfaces: string[], spans: ExampleSpan[]): ExampleSpan | nu
  */
 export function pickExamples(
   candidates: VocabularyCandidate[],
-  lesson: Pick<LessonFile, "article" | "dialogue">,
+  lesson: Pick<LessonFile, "article" | "dialogue">
 ): AnchoredCandidate[] {
   const spans = collectSpans(lesson);
   return candidates.map((candidate) => {

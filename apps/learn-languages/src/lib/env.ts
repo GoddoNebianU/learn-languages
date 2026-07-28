@@ -8,10 +8,7 @@ const envSchema = z.object({
     .url("BETTER_AUTH_URL must be a valid URL (e.g. https://example.com)")
     .optional(),
   ADMIN_PASSWORD: z.string().min(1, "ADMIN_PASSWORD is required"),
-  ADMIN_JWT_SECRET: z
-    .string()
-    .min(1, "ADMIN_JWT_SECRET must be a non-empty string")
-    .optional(),
+  ADMIN_JWT_SECRET: z.string().min(1, "ADMIN_JWT_SECRET must be a non-empty string").optional(),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
 });
 

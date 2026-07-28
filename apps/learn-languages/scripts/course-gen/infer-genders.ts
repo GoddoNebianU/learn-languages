@@ -79,10 +79,10 @@ Return ONLY a JSON object mapping the index number to gender: {"0": "male", "1":
 Speakers:
 ${list}`;
 
-  const { content } = await callDeepSeek(
-    [{ role: "user", content: prompt }],
-    { jsonMode: true, temperature: 0.1 },
-  );
+  const { content } = await callDeepSeek([{ role: "user", content: prompt }], {
+    jsonMode: true,
+    temperature: 0.1,
+  });
   const raw = JSON.parse(content) as Record<string, string>;
   const map = new Map<string, Gender>();
   speakers.forEach((s, i) => {
@@ -96,9 +96,7 @@ ${list}`;
 // Phase 3: Article gender inference
 // ============================================
 
-async function inferArticleGenders(
-  entries: LessonEntry[],
-): Promise<Map<string, Gender>> {
+async function inferArticleGenders(entries: LessonEntry[]): Promise<Map<string, Gender>> {
   const result = new Map<string, Gender>();
   const pending = entries.filter((e) => {
     const art = e.data.article;
@@ -124,10 +122,10 @@ Return ONLY JSON: [{"i": 0, "g": "male"}, ...]
 Articles:
 ${batchText}`;
 
-    const { content } = await callDeepSeek(
-      [{ role: "user", content: prompt }],
-      { jsonMode: true, temperature: 0.1 },
-    );
+    const { content } = await callDeepSeek([{ role: "user", content: prompt }], {
+      jsonMode: true,
+      temperature: 0.1,
+    });
 
     try {
       const parsed = JSON.parse(content) as Array<{ i: number; g: string }>;
@@ -138,7 +136,9 @@ ${batchText}`;
     } catch {
       for (const entry of batch) result.set(entry.path, "female");
     }
-    console.log(`  articles: ${Math.min(i + ARTICLE_BATCH_SIZE, pending.length)}/${pending.length}`);
+    console.log(
+      `  articles: ${Math.min(i + ARTICLE_BATCH_SIZE, pending.length)}/${pending.length}`
+    );
   }
   return result;
 }
@@ -150,7 +150,7 @@ ${batchText}`;
 function applyGenders(
   entries: LessonEntry[],
   speakerMap: Map<string, Gender>,
-  articleMap: Map<string, Gender>,
+  articleMap: Map<string, Gender>
 ): { dialogueUpdated: number; articlesUpdated: number } {
   let dialogueUpdated = 0;
   let articlesUpdated = 0;
@@ -205,5 +205,8 @@ async function main() {
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((e) => { console.error(e); process.exit(1); });
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

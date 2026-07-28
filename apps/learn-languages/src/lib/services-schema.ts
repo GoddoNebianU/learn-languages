@@ -60,7 +60,11 @@ export const DEFAULT_CAPABILITIES: Record<CapabilityKey, boolean> = {
 
 // ─── Services Defaults (canonical source - keep in sync with schema @default) ──
 export const DEFAULT_SERVICES: Services = {
-  llm: { apiKey: "", apiUrl: "https://api.deepseek.com/chat/completions", modelName: "deepseek-v4-flash" },
+  llm: {
+    apiKey: "",
+    apiUrl: "https://api.deepseek.com/chat/completions",
+    modelName: "deepseek-v4-flash",
+  },
   tts: { apiKey: "" },
   smtp: { host: "", port: 587, secure: false, user: "", pass: "", from: "" },
   rateLimit: { dailyLimit: 30 },

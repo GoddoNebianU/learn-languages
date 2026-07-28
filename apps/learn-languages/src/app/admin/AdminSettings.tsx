@@ -3,16 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Eye,
-  EyeOff,
-  Gauge,
-  Mail,
-  Volume2,
-  Server,
-  ToggleLeft,
-  Users,
-} from "lucide-react";
+import { Eye, EyeOff, Gauge, Mail, Volume2, Server, ToggleLeft, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@goddonebianu/design-system/button";
@@ -34,13 +25,28 @@ interface AdminSettingsProps {
       tts: {
         apiKey: string;
       };
-      smtp: { host: string; port: number; secure: boolean; user: string; pass: string; from: string };
+      smtp: {
+        host: string;
+        port: number;
+        secure: boolean;
+        user: string;
+        pass: string;
+        from: string;
+      };
       rateLimit?: { dailyLimit: string };
     };
   };
 }
 
-function SectionCard({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function SectionCard({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <Card variant="bordered" padding="md">
       <div className="mb-4 flex items-center gap-2">
@@ -52,35 +58,79 @@ function SectionCard({ icon, title, children }: { icon: React.ReactNode; title: 
   );
 }
 
-function PasswordInput({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+function PasswordInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
   const t = useTranslations("admin.settings");
   const [show, setShow] = useState(false);
   return (
     <Field label={label}>
       <div className="relative">
-        <Input variant="bordered" type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+        <Input
+          variant="bordered"
+          type={show ? "text" : "password"}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+        />
         <IconButton
           tone="muted"
           shape="round"
           icon={show ? <EyeOff size={18} /> : <Eye size={18} />}
           onClick={() => setShow(!show)}
           aria-label={show ? t("hidePassword") : t("showPassword")}
-          className="absolute right-2 top-1/2 -translate-y-1/2"
+          className="absolute top-1/2 right-2 -translate-y-1/2"
         />
       </div>
     </Field>
   );
 }
 
-function LabeledInput({ label, value, onChange, type = "text", placeholder }: { label: string; value: string | number; onChange: (v: string) => void; type?: string; placeholder?: string }) {
+function LabeledInput({
+  label,
+  value,
+  onChange,
+  type = "text",
+  placeholder,
+}: {
+  label: string;
+  value: string | number;
+  onChange: (v: string) => void;
+  type?: string;
+  placeholder?: string;
+}) {
   return (
     <Field label={label}>
-      <Input variant="bordered" type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <Input
+        variant="bordered"
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+      />
     </Field>
   );
 }
 
-function ToggleField({ label, description, checked, onChange }: { label: string; description: string; checked: boolean; onChange: (v: boolean) => void }) {
+function ToggleField({
+  label,
+  description,
+  checked,
+  onChange,
+}: {
+  label: string;
+  description: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
   return (
     <div className="flex items-start gap-3">
       <div className="mt-0.5">
@@ -105,7 +155,9 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
   const [llm, setLlm] = useState(initialSettings.services.llm);
   const [tts, setTts] = useState(initialSettings.services.tts);
   const [smtp, setSmtp] = useState(initialSettings.services.smtp);
-  const [rateLimit, setRateLimit] = useState<{ dailyLimit: string }>(initialSettings.services.rateLimit ?? { dailyLimit: "30" });
+  const [rateLimit, setRateLimit] = useState<{ dailyLimit: string }>(
+    initialSettings.services.rateLimit ?? { dailyLimit: "30" }
+  );
 
   function updateLlm(key: keyof typeof llm, value: string) {
     setLlm((prev) => ({ ...prev, [key]: value }));
@@ -158,7 +210,9 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
             <div className="flex items-center gap-3">
               <Users size={20} className="text-gray-500" />
               <div>
-                <span className="block text-sm font-medium text-gray-900">{t("userManagement")}</span>
+                <span className="block text-sm font-medium text-gray-900">
+                  {t("userManagement")}
+                </span>
                 <span className="block text-xs text-gray-500">{t("userManagementDesc")}</span>
               </div>
             </div>
@@ -167,40 +221,110 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
 
         <SectionCard icon={<ToggleLeft size={20} />} title={t("featureFlags")}>
           <div className="space-y-3">
-            <ToggleField label={t("userRegistration")} description={t("userRegistrationDesc")} checked={caps.signup} onChange={(v) => setCaps((p) => ({ ...p, signup: v }))} />
-            <ToggleField label={t("userProfiles")} description={t("userProfilesDesc")} checked={caps.userProfile} onChange={(v) => setCaps((p) => ({ ...p, userProfile: v }))} />
-            <ToggleField label={t("socialFeatures")} description={t("socialFeaturesDesc")} checked={caps.social} onChange={(v) => setCaps((p) => ({ ...p, social: v }))} />
-            <ToggleField label={t("emailFeatures")} description={t("emailFeaturesDesc")} checked={caps.email} onChange={(v) => setCaps((p) => ({ ...p, email: v }))} />
+            <ToggleField
+              label={t("userRegistration")}
+              description={t("userRegistrationDesc")}
+              checked={caps.signup}
+              onChange={(v) => setCaps((p) => ({ ...p, signup: v }))}
+            />
+            <ToggleField
+              label={t("userProfiles")}
+              description={t("userProfilesDesc")}
+              checked={caps.userProfile}
+              onChange={(v) => setCaps((p) => ({ ...p, userProfile: v }))}
+            />
+            <ToggleField
+              label={t("socialFeatures")}
+              description={t("socialFeaturesDesc")}
+              checked={caps.social}
+              onChange={(v) => setCaps((p) => ({ ...p, social: v }))}
+            />
+            <ToggleField
+              label={t("emailFeatures")}
+              description={t("emailFeaturesDesc")}
+              checked={caps.email}
+              onChange={(v) => setCaps((p) => ({ ...p, email: v }))}
+            />
           </div>
         </SectionCard>
 
         <SectionCard icon={<Server size={20} />} title={t("llmService")}>
           <div className="space-y-4">
-            <PasswordInput label={t("apiKey")} value={llm.apiKey} onChange={(v) => updateLlm("apiKey", v)} placeholder="sk-..." />
-            <LabeledInput label={t("apiUrl")} value={llm.apiUrl} onChange={(v) => updateLlm("apiUrl", v)} placeholder="https://api.openai.com/v1/chat/completions" />
-            <LabeledInput label={t("modelName")} value={llm.modelName} onChange={(v) => updateLlm("modelName", v)} placeholder="gpt-4" />
+            <PasswordInput
+              label={t("apiKey")}
+              value={llm.apiKey}
+              onChange={(v) => updateLlm("apiKey", v)}
+              placeholder="sk-..."
+            />
+            <LabeledInput
+              label={t("apiUrl")}
+              value={llm.apiUrl}
+              onChange={(v) => updateLlm("apiUrl", v)}
+              placeholder="https://api.openai.com/v1/chat/completions"
+            />
+            <LabeledInput
+              label={t("modelName")}
+              value={llm.modelName}
+              onChange={(v) => updateLlm("modelName", v)}
+              placeholder="gpt-4"
+            />
           </div>
         </SectionCard>
 
         <SectionCard icon={<Volume2 size={20} />} title={t("ttsService")}>
           <div className="space-y-4">
-            <PasswordInput label={t("inferenceApiKey")} value={tts.apiKey} onChange={(v) => updateTts("apiKey", v)} placeholder="inf_..." />
+            <PasswordInput
+              label={t("inferenceApiKey")}
+              value={tts.apiKey}
+              onChange={(v) => updateTts("apiKey", v)}
+              placeholder="inf_..."
+            />
           </div>
         </SectionCard>
 
         <SectionCard icon={<Mail size={20} />} title={t("smtpService")}>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <LabeledInput label={t("host")} value={smtp.host} onChange={(v) => updateSmtp("host", v)} placeholder="smtp.example.com" />
-              <LabeledInput label={t("port")} value={smtp.port} onChange={(v) => updateSmtp("port", v)} type="number" placeholder="587" />
+              <LabeledInput
+                label={t("host")}
+                value={smtp.host}
+                onChange={(v) => updateSmtp("host", v)}
+                placeholder="smtp.example.com"
+              />
+              <LabeledInput
+                label={t("port")}
+                value={smtp.port}
+                onChange={(v) => updateSmtp("port", v)}
+                type="number"
+                placeholder="587"
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <LabeledInput label={t("username")} value={smtp.user} onChange={(v) => updateSmtp("user", v)} placeholder="user@example.com" />
-              <PasswordInput label={t("password")} value={smtp.pass} onChange={(v) => updateSmtp("pass", v)} placeholder="SMTP password" />
+              <LabeledInput
+                label={t("username")}
+                value={smtp.user}
+                onChange={(v) => updateSmtp("user", v)}
+                placeholder="user@example.com"
+              />
+              <PasswordInput
+                label={t("password")}
+                value={smtp.pass}
+                onChange={(v) => updateSmtp("pass", v)}
+                placeholder="SMTP password"
+              />
             </div>
-            <LabeledInput label={t("fromAddress")} value={smtp.from} onChange={(v) => updateSmtp("from", v)} placeholder="noreply@example.com" />
+            <LabeledInput
+              label={t("fromAddress")}
+              value={smtp.from}
+              onChange={(v) => updateSmtp("from", v)}
+              placeholder="noreply@example.com"
+            />
             <div className="flex items-center gap-2">
-              <Switch checked={smtp.secure} onCheckedChange={(v) => updateSmtp("secure", v)} aria-label={t("useSslTls")} />
+              <Switch
+                checked={smtp.secure}
+                onCheckedChange={(v) => updateSmtp("secure", v)}
+                aria-label={t("useSslTls")}
+              />
               <span className="text-sm font-medium text-gray-700">{t("useSslTls")}</span>
             </div>
           </div>
@@ -211,7 +335,9 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
             <LabeledInput
               label={t("dailyAiLimit")}
               value={String(rateLimit.dailyLimit ?? "30")}
-              onChange={(v) => setRateLimit((prev: { dailyLimit: string }) => ({ ...prev, dailyLimit: v }))}
+              onChange={(v) =>
+                setRateLimit((prev: { dailyLimit: string }) => ({ ...prev, dailyLimit: v }))
+              }
               type="number"
               placeholder="30"
             />

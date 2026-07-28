@@ -21,14 +21,9 @@ interface SortableDeckCardProps {
 }
 
 export function SortableDeckCard({ deck, onUpdateDeck, onDeleteDeck }: SortableDeckCardProps) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: deck.id });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: deck.id,
+  });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -84,44 +79,44 @@ const DeckCard = ({ deck, onUpdateDeck, onDeleteDeck }: DeckCardProps) => {
     }
   };
 
-const handleRename = async (e: React.MouseEvent) => {
-  e.stopPropagation();
-  setShowRenameModal(true);
-};
+  const handleRename = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowRenameModal(true);
+  };
 
-const handleRenameConfirm = async () => {
-  if (renameValue && renameValue.trim().length > 0) {
-    const result = await actionUpdateDeck({
-      deckId: deck.id,
-      name: renameValue.trim(),
-    });
-    if (result.success) {
-      onUpdateDeck(deck.id, { name: renameValue.trim() });
-    } else {
-      handleResultMessage(result.message);
+  const handleRenameConfirm = async () => {
+    if (renameValue && renameValue.trim().length > 0) {
+      const result = await actionUpdateDeck({
+        deckId: deck.id,
+        name: renameValue.trim(),
+      });
+      if (result.success) {
+        onUpdateDeck(deck.id, { name: renameValue.trim() });
+      } else {
+        handleResultMessage(result.message);
+      }
     }
-  }
-  setShowRenameModal(false);
-  setRenameValue("");
-};
+    setShowRenameModal(false);
+    setRenameValue("");
+  };
 
-const handleDelete = async (e: React.MouseEvent) => {
-  e.stopPropagation();
-  setShowDeleteModal(true);
-};
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowDeleteModal(true);
+  };
 
-const handleDeleteConfirm = async () => {
-  if (deleteConfirmValue === deck.name) {
-    const result = await actionDeleteDeck({ deckId: deck.id });
-    if (result.success) {
-      onDeleteDeck(deck.id);
-    } else {
-      handleResultMessage(result.message);
+  const handleDeleteConfirm = async () => {
+    if (deleteConfirmValue === deck.name) {
+      const result = await actionDeleteDeck({ deckId: deck.id });
+      if (result.success) {
+        onDeleteDeck(deck.id);
+      } else {
+        handleResultMessage(result.message);
+      }
     }
-  }
-  setShowDeleteModal(false);
-  setDeleteConfirmValue("");
-};
+    setShowDeleteModal(false);
+    setDeleteConfirmValue("");
+  };
 
   return (
     <>
@@ -138,7 +133,9 @@ const handleDeleteConfirm = async () => {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="min-w-0 overflow-x-auto whitespace-nowrap font-semibold text-gray-900">{deck.name}</h3>
+              <h3 className="min-w-0 overflow-x-auto font-semibold whitespace-nowrap text-gray-900">
+                {deck.name}
+              </h3>
               <span className="flex shrink-0 items-center gap-1 text-xs text-gray-400">
                 {deck.visibility === "PUBLIC" ? <Globe size={12} /> : <Lock size={12} />}
                 {deck.visibility === "PUBLIC" ? t("public") : t("private")}
@@ -183,9 +180,7 @@ const handleDeleteConfirm = async () => {
             <p className="text-gray-700">{t("rename")}</p>
 
             <div className="mt-4">
-              <label className="mb-2 block text-sm font-medium text-gray-700">
-                {t("newName")}
-              </label>
+              <label className="mb-2 block text-sm font-medium text-gray-700">{t("newName")}</label>
               <Input
                 type="text"
                 value={renameValue}
@@ -200,9 +195,7 @@ const handleDeleteConfirm = async () => {
             <Button variant="secondary" onClick={() => setShowRenameModal(false)}>
               {t("cancel")}
             </Button>
-            <Button onClick={handleRenameConfirm}>
-              {t("rename")}
-            </Button>
+            <Button onClick={handleRenameConfirm}>{t("rename")}</Button>
           </div>
         </div>
       </Modal>
@@ -232,9 +225,7 @@ const handleDeleteConfirm = async () => {
             <Button variant="secondary" onClick={() => setShowDeleteModal(false)}>
               {t("cancel")}
             </Button>
-            <Button onClick={handleDeleteConfirm}>
-              {t("deleteDeck")}
-            </Button>
+            <Button onClick={handleDeleteConfirm}>{t("deleteDeck")}</Button>
           </div>
         </div>
       </Modal>

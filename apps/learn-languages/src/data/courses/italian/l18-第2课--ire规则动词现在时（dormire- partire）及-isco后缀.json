@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Loro ______ (partire) per Roma domani.",
-        "options": [
-          "partono",
-          "partite",
-          "partiamo",
-          "parte"
-        ],
+        "options": ["partono", "partite", "partiamo", "parte"],
         "answer": 0,
         "explanation": "Loro（他们）是第三人称复数，规则-ire动词partire的变位是partono。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Tu ______ (capire) l'italiano?",
-        "options": [
-          "capisci",
-          "capisce",
-          "capite",
-          "capisco"
-        ],
+        "options": ["capisci", "capisce", "capite", "capisco"],
         "answer": 0,
         "explanation": "Tu（你）是第二人称单数，带-isco动词capire的变位是capisci。"
       },

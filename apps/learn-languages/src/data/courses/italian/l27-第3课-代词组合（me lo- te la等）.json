@@ -182,12 +182,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice 'Lo do a te' con i pronomi combinati?",
-        "options": [
-          "Te lo do.",
-          "Ti lo do.",
-          "Lo ti do.",
-          "Do te lo."
-        ],
+        "options": ["Te lo do.", "Ti lo do.", "Lo ti do.", "Do te lo."],
         "answer": 0,
         "explanation": "La forma corretta è 'te lo do' perché 'ti' diventa 'te' e si combina con 'lo'."
       },

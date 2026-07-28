@@ -6,30 +6,79 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "سېنىڭ تۇغۇلغان كۈنۈڭ قاچان؟", "translation": "你的生日是什么时候？" },
-      { "speaker": "ئەلى", "text": "بەشىنچى ئاينىڭ ئون بەشىنچى كۈنى. سېنىڭچۇ؟", "translation": "五月十五日。你的呢？" },
-      { "speaker": "گۈلى", "text": "مېنىڭ سەككىزىنچى ئايدا. ياز پەسلى.", "translation": "我的在八月。夏季。" },
+      {
+        "speaker": "گۈلى",
+        "text": "سېنىڭ تۇغۇلغان كۈنۈڭ قاچان؟",
+        "translation": "你的生日是什么时候？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بەشىنچى ئاينىڭ ئون بەشىنچى كۈنى. سېنىڭچۇ؟",
+        "translation": "五月十五日。你的呢？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مېنىڭ سەككىزىنچى ئايدا. ياز پەسلى.",
+        "translation": "我的在八月。夏季。"
+      },
       { "speaker": "ئەلى", "text": "ياز ئىسسىق، شۇنداقمۇ؟", "translation": "夏天热，是吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، ياز بەك ئىسسىق. باھار ئىللىق.", "translation": "是的，夏天很热。春天温暖。" },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، ياز بەك ئىسسىق. باھار ئىللىق.",
+        "translation": "是的，夏天很热。春天温暖。"
+      },
       { "speaker": "ئەلى", "text": "قىشچۇ؟ قىش سوغۇقمۇ؟", "translation": "冬天呢？冬天冷吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، قىش سوغۇق. كۈز سالقىن.", "translation": "是的，冬天冷。秋天凉爽。" },
-      { "speaker": "ئەلى", "text": "چۈشەندىم. تۆت پەسىل بار.", "translation": "我明白了。有四个季节。" }
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، قىش سوغۇق. كۈز سالقىن.",
+        "translation": "是的，冬天冷。秋天凉爽。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "چۈشەندىم. تۆت پەسىل بار.",
+        "translation": "我明白了。有四个季节。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تۇغۇلغان كۈن", "translation": "生日", "partOfSpeech": "名词词组", "example": "مېنىڭ تۇغۇلغان كۈنۈم." },
-      { "word": "ئاي", "translation": "月／月份", "partOfSpeech": "名词", "example": "بەشىنچى ئاي." },
+      {
+        "word": "تۇغۇلغان كۈن",
+        "translation": "生日",
+        "partOfSpeech": "名词词组",
+        "example": "مېنىڭ تۇغۇلغان كۈنۈم."
+      },
+      {
+        "word": "ئاي",
+        "translation": "月／月份",
+        "partOfSpeech": "名词",
+        "example": "بەشىنچى ئاي."
+      },
       { "word": "باھار", "translation": "春季", "partOfSpeech": "名词", "example": "باھار پەسلى." },
       { "word": "ياز", "translation": "夏季", "partOfSpeech": "名词", "example": "ياز ئىسسىق." },
       { "word": "كۈز", "translation": "秋季", "partOfSpeech": "名词", "example": "كۈز سالقىن." },
       { "word": "قىش", "translation": "冬季", "partOfSpeech": "名词", "example": "قىش سوغۇق." },
       { "word": "پەسىل", "translation": "季节", "partOfSpeech": "名词", "example": "تۆت پەسىل." },
-      { "word": "ھاۋا", "translation": "天气／空气", "partOfSpeech": "名词", "example": "ھاۋا ئىسسىق." },
+      {
+        "word": "ھاۋا",
+        "translation": "天气／空气",
+        "partOfSpeech": "名词",
+        "example": "ھاۋا ئىسسىق."
+      },
       { "word": "ئىسسىق", "translation": "热", "partOfSpeech": "形容词", "example": "ياز ئىسسىق." },
       { "word": "سوغۇق", "translation": "冷", "partOfSpeech": "形容词", "example": "قىش سوغۇق." },
-      { "word": "ئىللىق", "translation": "温暖", "partOfSpeech": "形容词", "example": "باھار ئىللىق." },
-      { "word": "سالقىن", "translation": "凉爽", "partOfSpeech": "形容词", "example": "كۈز سالقىن." }
+      {
+        "word": "ئىللىق",
+        "translation": "温暖",
+        "partOfSpeech": "形容词",
+        "example": "باھار ئىللىق."
+      },
+      {
+        "word": "سالقىن",
+        "translation": "凉爽",
+        "partOfSpeech": "形容词",
+        "example": "كۈز سالقىن."
+      }
     ]
   },
   "grammar": {

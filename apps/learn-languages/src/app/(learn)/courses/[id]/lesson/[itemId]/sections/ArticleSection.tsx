@@ -21,7 +21,11 @@ interface ArticleSectionProps {
 }
 
 function stripMarkdown(md: string): string {
-  return md.replace(/[#*`>\-_~\[\]]/g, "").replace(/\|/g, " ").replace(/\n{2,}/g, ". ").trim();
+  return md
+    .replace(/[#*`>\-_~\[\]]/g, "")
+    .replace(/\|/g, " ")
+    .replace(/\n{2,}/g, ". ")
+    .trim();
 }
 
 export function ArticleSection({
@@ -36,10 +40,14 @@ export function ArticleSection({
   const t = useTranslations("courses.lesson");
   const markdownComponents = {
     p: ({ children }: { children?: React.ReactNode }) => (
-      <p><ClickableWords onClick={onWordClick}>{children}</ClickableWords></p>
+      <p>
+        <ClickableWords onClick={onWordClick}>{children}</ClickableWords>
+      </p>
     ),
     li: ({ children }: { children?: React.ReactNode }) => (
-      <li><ClickableWords onClick={onWordClick}>{children}</ClickableWords></li>
+      <li>
+        <ClickableWords onClick={onWordClick}>{children}</ClickableWords>
+      </li>
     ),
   };
 
@@ -75,7 +83,7 @@ export function ArticleSection({
 
       {translation && translation.trim() && (
         <div className="rounded-lg bg-gray-50 p-4">
-          <Text size="xs" weight="semibold" className="mb-1 uppercase tracking-wide text-gray-400">
+          <Text size="xs" weight="semibold" className="mb-1 tracking-wide text-gray-400 uppercase">
             {t("translation")}
           </Text>
           <MarkdownRenderer className="prose-sm text-gray-600">{translation}</MarkdownRenderer>

@@ -20,7 +20,10 @@ import { VocabularySection } from "./sections/VocabularySection";
 import { GrammarSection } from "./sections/GrammarSection";
 import { ExerciseSection } from "./sections/ExerciseSection";
 import { CommentSection } from "../../CommentSection";
-import { actionMarkLessonViewed, actionMarkLessonCompleted } from "@/modules/course/course-progress-action";
+import {
+  actionMarkLessonViewed,
+  actionMarkLessonCompleted,
+} from "@/modules/course/course-progress-action";
 import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent } from "@/modules/course/course-content-schemas";
@@ -28,7 +31,16 @@ import { lessonContentSchema } from "@/modules/course/course-content-schemas";
 import { SECTION_ORDER } from "./types";
 import type { TabId, SectionMeta, TtsControls } from "./types";
 
-const RTL_LANGUAGES = ["uyghur", "arabic", "hebrew", "persian", "urdu", "pashto", "kurdish", "sindhi"];
+const RTL_LANGUAGES = [
+  "uyghur",
+  "arabic",
+  "hebrew",
+  "persian",
+  "urdu",
+  "pashto",
+  "kurdish",
+  "sindhi",
+];
 
 interface LessonViewClientProps {
   lesson: ActionOutputChapterItem;
@@ -44,7 +56,13 @@ function parseLesson(content: LessonContent | null): LessonContent {
   return result.success ? result.data : {};
 }
 
-export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage, currentUserId }: LessonViewClientProps) {
+export function LessonViewClient({
+  lesson,
+  courseTitle,
+  courseId,
+  courseLanguage,
+  currentUserId,
+}: LessonViewClientProps) {
   const t = useTranslations("courses.lesson");
   const te = useTranslations("courses.lesson.exerciseQuestions");
   const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
@@ -71,24 +89,31 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
       arrangeWords: te("arrangeWords"),
       translateToTarget: te("translateToTarget"),
     },
-    lesson.id,
+    lesson.id
   );
 
   const sections: SectionMeta[] = SECTION_ORDER.filter((s) => {
     switch (s.id) {
-      case "dialogue": return !!content.dialogue && content.dialogue.lines.length > 0;
-      case "article": return !!content.article && content.article.body.trim().length > 0;
-      case "vocabulary": return !!content.vocabulary && content.vocabulary.items.length > 0;
-      case "grammar": return !!content.grammar && content.grammar.body.trim().length > 0;
-      case "exercises": return generatedQuestions.length > 0;
-      case "review": return true;
-      default: return false;
+      case "dialogue":
+        return !!content.dialogue && content.dialogue.lines.length > 0;
+      case "article":
+        return !!content.article && content.article.body.trim().length > 0;
+      case "vocabulary":
+        return !!content.vocabulary && content.vocabulary.items.length > 0;
+      case "grammar":
+        return !!content.grammar && content.grammar.body.trim().length > 0;
+      case "exercises":
+        return generatedQuestions.length > 0;
+      case "review":
+        return true;
+      default:
+        return false;
     }
   });
 
   const [activeTab, setActiveTab] = useState<TabId>(() => sections[0]?.id ?? "dialogue");
-  const [visited, setVisited] = useState<Set<TabId>>(() =>
-    new Set(sections[0] ? [sections[0].id] : [])
+  const [visited, setVisited] = useState<Set<TabId>>(
+    () => new Set(sections[0] ? [sections[0].id] : [])
   );
 
   const tts: TtsControls = { speak, playOrReplay, isLoading, isLoggedIn, onTtsError };
@@ -131,8 +156,12 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
       <VStack gap={6} align="stretch">
         <HStack justify="between" align="start" wrap>
           <div>
-            <Heading level="h1" dir={dir}>{lesson.title}</Heading>
-            <Text as="p" size="sm" tone="muted" className="mt-1">{courseTitle}</Text>
+            <Heading level="h1" dir={dir}>
+              {lesson.title}
+            </Heading>
+            <Text as="p" size="sm" tone="muted" className="mt-1">
+              {courseTitle}
+            </Text>
           </div>
           <HStack gap={1} align="center" className="shrink-0">
             {[0.5, 0.75, 1, 1.25, 1.5].map((rate) => (
@@ -203,13 +232,22 @@ export function LessonViewClient({ lesson, courseTitle, courseId, courseLanguage
                       <Check size={16} /> {t("completed")}
                     </Badge>
                   ) : (
-                    <Button variant="default" loading={markingDone} onClick={handleMarkComplete} className="gap-2">
+                    <Button
+                      variant="default"
+                      loading={markingDone}
+                      onClick={handleMarkComplete}
+                      className="gap-2"
+                    >
                       <Check size={16} />
                       {t("markComplete")}
                     </Button>
                   )}
                 </div>
-                <CommentSection courseId={courseId} chapterItemId={lesson.id} currentUserId={currentUserId} />
+                <CommentSection
+                  courseId={courseId}
+                  chapterItemId={lesson.id}
+                  currentUserId={currentUserId}
+                />
               </VStack>
             )}
           </VStack>

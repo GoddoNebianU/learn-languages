@@ -27,13 +27,25 @@ export function DecksClient({ userId }: DecksClientProps) {
 
       {/* Tab bar */}
       <div className="mb-4 flex items-center gap-2">
-        <Button variant={tab === "my" ? "default" : "secondary"} size="sm" onClick={() => setTab("my")}>
+        <Button
+          variant={tab === "my" ? "default" : "secondary"}
+          size="sm"
+          onClick={() => setTab("my")}
+        >
           {dt("myDecks")}
         </Button>
-        <Button variant={tab === "explore" ? "default" : "secondary"} size="sm" onClick={() => setTab("explore")}>
+        <Button
+          variant={tab === "explore" ? "default" : "secondary"}
+          size="sm"
+          onClick={() => setTab("explore")}
+        >
           {dt("exploreTab")}
         </Button>
-        <Button variant={tab === "favorites" ? "default" : "secondary"} size="sm" onClick={() => setTab("favorites")}>
+        <Button
+          variant={tab === "favorites" ? "default" : "secondary"}
+          size="sm"
+          onClick={() => setTab("favorites")}
+        >
           {dt("favoritesTab")}
         </Button>
       </div>
@@ -57,11 +69,7 @@ export function DecksClient({ userId }: DecksClientProps) {
       </div>
 
       <div className={tab === "favorites" ? "" : "hidden"}>
-        {currentUserId ? (
-          <FavoritesTab tab={tab} />
-        ) : (
-          <LoginPrompt tab="favorites" />
-        )}
+        {currentUserId ? <FavoritesTab tab={tab} /> : <LoginPrompt tab="favorites" />}
       </div>
     </>
   );

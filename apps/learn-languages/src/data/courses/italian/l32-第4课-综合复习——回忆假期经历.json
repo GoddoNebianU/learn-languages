@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta del passato prossimo: \"Ieri, Maria e Luca _____ (andare) al cinema.\"",
-        "options": [
-          "sono andato",
-          "sono andati",
-          "hanno andato",
-          "sono andate"
-        ],
+        "options": ["sono andato", "sono andati", "hanno andato", "sono andate"],
         "answer": 1,
         "explanation": "Il verbo 'andare' usa l'ausiliare 'essere'. Il soggetto 'Maria e Luca' è maschile plurale, quindi il participio passato è 'andati'."
       },

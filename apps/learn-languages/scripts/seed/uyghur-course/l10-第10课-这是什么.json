@@ -9,27 +9,93 @@
       { "speaker": "ئەلى", "text": "بۇ نېمە؟", "translation": "这是什么？" },
       { "speaker": "گۈلى", "text": "بۇ كىتاب. ئۇ نېمە؟", "translation": "这是书。那是什么？" },
       { "speaker": "ئەلى", "text": "ئۇ قەلەم. ئاۋۇ نېمە؟", "translation": "那是笔。那个是什么？" },
-      { "speaker": "گۈلى", "text": "ئاۋۇ ئۈستەل. شۇ نېمە؟", "translation": "那是桌子。那个是什么？" },
-      { "speaker": "ئەلى", "text": "شۇ ئورۇندۇق. بۇلار سېنىڭمۇ؟", "translation": "那是椅子。这些是你的吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، ھەممىسى مېنىڭ. يېڭىمۇ؟", "translation": "是的，都是我的。是新的吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بەك ياخشى. كونىلىرى قېنى؟", "translation": "是的，很好。旧的呢？" },
+      {
+        "speaker": "گۈلى",
+        "text": "ئاۋۇ ئۈستەل. شۇ نېمە؟",
+        "translation": "那是桌子。那个是什么？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "شۇ ئورۇندۇق. بۇلار سېنىڭمۇ؟",
+        "translation": "那是椅子。这些是你的吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، ھەممىسى مېنىڭ. يېڭىمۇ؟",
+        "translation": "是的，都是我的。是新的吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بەك ياخشى. كونىلىرى قېنى؟",
+        "translation": "是的，很好。旧的呢？"
+      },
       { "speaker": "گۈلى", "text": "كونىلىرى ئۆيدە.", "translation": "旧的在家里。" }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "بۇلار", "translation": "这些", "partOfSpeech": "代词", "example": "بۇلار مېنىڭ." },
-      { "word": "ئۇلار", "translation": "那些／他们", "partOfSpeech": "代词", "example": "ئۇلار يېڭى." },
-      { "word": "شۇلار", "translation": "那些（特定）", "partOfSpeech": "代词", "example": "شۇلار كېرەك." },
-      { "word": "ئاۋۇلار", "translation": "那些（更远）", "partOfSpeech": "代词", "example": "ئاۋۇلار كىمنىڭ？" },
-      { "word": "ھەممە", "translation": "全部／所有", "partOfSpeech": "代词", "example": "ھەممىسى يېڭى." },
-      { "word": "ھەممىسى", "translation": "都是", "partOfSpeech": "代词", "example": "ھەممىسى مېنىڭ." },
-      { "word": "نەرسە", "translation": "东西", "partOfSpeech": "名词", "example": "بۇ نېمە نەرسە？" },
-      { "word": "كېرەك", "translation": "需要／必要", "partOfSpeech": "形容词／动词", "example": "شۇلار كېرەك." },
-      { "word": "قېنى", "translation": "呢／在哪儿", "partOfSpeech": "副词／语气词", "example": "كونىلىرى قېنى？" },
-      { "word": "سېنىڭ", "translation": "你的", "partOfSpeech": "代词＋属格", "example": "بۇلار سېنىڭمۇ？" },
+      {
+        "word": "ئۇلار",
+        "translation": "那些／他们",
+        "partOfSpeech": "代词",
+        "example": "ئۇلار يېڭى."
+      },
+      {
+        "word": "شۇلار",
+        "translation": "那些（特定）",
+        "partOfSpeech": "代词",
+        "example": "شۇلار كېرەك."
+      },
+      {
+        "word": "ئاۋۇلار",
+        "translation": "那些（更远）",
+        "partOfSpeech": "代词",
+        "example": "ئاۋۇلار كىمنىڭ？"
+      },
+      {
+        "word": "ھەممە",
+        "translation": "全部／所有",
+        "partOfSpeech": "代词",
+        "example": "ھەممىسى يېڭى."
+      },
+      {
+        "word": "ھەممىسى",
+        "translation": "都是",
+        "partOfSpeech": "代词",
+        "example": "ھەممىسى مېنىڭ."
+      },
+      {
+        "word": "نەرسە",
+        "translation": "东西",
+        "partOfSpeech": "名词",
+        "example": "بۇ نېمە نەرسە？"
+      },
+      {
+        "word": "كېرەك",
+        "translation": "需要／必要",
+        "partOfSpeech": "形容词／动词",
+        "example": "شۇلار كېرەك."
+      },
+      {
+        "word": "قېنى",
+        "translation": "呢／在哪儿",
+        "partOfSpeech": "副词／语气词",
+        "example": "كونىلىرى قېنى？"
+      },
+      {
+        "word": "سېنىڭ",
+        "translation": "你的",
+        "partOfSpeech": "代词＋属格",
+        "example": "بۇلار سېنىڭمۇ？"
+      },
       { "word": "كونا", "translation": "旧的", "partOfSpeech": "形容词", "example": "كونا كىتاب." },
-      { "word": "ئىچى", "translation": "里面／内", "partOfSpeech": "名词", "example": "ئۆينىڭ ئىچىدە." }
+      {
+        "word": "ئىچى",
+        "translation": "里面／内",
+        "partOfSpeech": "名词",
+        "example": "ئۆينىڭ ئىچىدە."
+      }
     ]
   },
   "grammar": {

@@ -1,4 +1,8 @@
-import type { DialogueLine, VocabularyItem, ExerciseQuestion } from "@/modules/course/course-content-schemas";
+import type {
+  DialogueLine,
+  VocabularyItem,
+  ExerciseQuestion,
+} from "@/modules/course/course-content-schemas";
 
 function createRng(seed: number): () => number {
   let s = seed | 0;
@@ -30,7 +34,12 @@ function pickRandom<T>(arr: T[], n: number, rng: () => number): T[] {
   return shuffle(arr, rng).slice(0, n);
 }
 
-function distractors(items: VocabularyItem[], correct: string, count: number, rng: () => number): string[] {
+function distractors(
+  items: VocabularyItem[],
+  correct: string,
+  count: number,
+  rng: () => number
+): string[] {
   const pool = items.filter((v) => v.translation !== correct).map((v) => v.translation);
   return pickRandom(pool, count, rng);
 }
@@ -47,7 +56,7 @@ export function generateExercises(
   dialogue: DialogueLine[],
   custom: ExerciseQuestion[],
   messages: ExerciseMessages,
-  seed: string | number,
+  seed: string | number
 ): ExerciseQuestion[] {
   const rng = createRng(hashSeed(seed));
   const questions: ExerciseQuestion[] = [];
@@ -87,7 +96,12 @@ export function generateExercises(
       questions.push({
         type: "MULTIPLE_CHOICE",
         question: `${messages.arrangeWords}\n${shuffledWords.join(" / ")}`,
-        options: [line.text, shuffle(words, rng).join(" "), shuffle(words, rng).join(" "), shuffle(words, rng).join(" ")],
+        options: [
+          line.text,
+          shuffle(words, rng).join(" "),
+          shuffle(words, rng).join(" "),
+          shuffle(words, rng).join(" "),
+        ],
         answer: 0,
         explanation: line.translation ?? "",
       });

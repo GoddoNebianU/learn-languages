@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la frase corretta: \"Io ___ regalo un fiore.\" (我送她一枝花。)",
-        "options": [
-          "la",
-          "le",
-          "gli",
-          "lo"
-        ],
+        "options": ["la", "le", "gli", "lo"],
         "answer": 1,
         "explanation": "Le è il pronome indiretto femminile singolare (a lei)."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: \"Lui ___ dice la verità.\" (他对我说实话。)",
-        "options": [
-          "mi",
-          "ti",
-          "gli",
-          "ci"
-        ],
+        "options": ["mi", "ti", "gli", "ci"],
         "answer": 0,
         "explanation": "Mi è il pronome indiretto di prima persona singolare (a me)."
       },

@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: Se ______ più tempo, viaggerei di più.",
-        "options": [
-          "avessi",
-          "ho",
-          "avevo",
-          "avrò"
-        ],
+        "options": ["avessi", "ho", "avevo", "avrò"],
         "answer": 0,
         "explanation": "Nelle frasi ipotetiche con il condizionale presente, la protasi richiede il congiuntivo imperfetto (avessi)."
       },

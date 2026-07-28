@@ -23,9 +23,7 @@ import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
  *   if (typeof auth !== "string") return auth;
  *   const userId = auth;
  */
-export async function requireUserId(): Promise<
-  string | typeof UNAUTHORIZED_RESULT
-> {
+export async function requireUserId(): Promise<string | typeof UNAUTHORIZED_RESULT> {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
   return userId;
@@ -39,9 +37,7 @@ export async function requireUserId(): Promise<
  *   const auth = await requireAdmin();
  *   if (auth !== true) return auth;
  */
-export async function requireAdmin(): Promise<
-  true | typeof UNAUTHORIZED_RESULT
-> {
+export async function requireAdmin(): Promise<true | typeof UNAUTHORIZED_RESULT> {
   const isAuth = await verifyAdminSession();
   if (!isAuth) return UNAUTHORIZED_RESULT;
   return true;

@@ -9,7 +9,9 @@ const AI_ACTIONS = [
   "translator.gen_language",
 ] as const;
 
-export async function checkRateLimit(userId: string): Promise<{ allowed: boolean; used: number; limit: number }> {
+export async function checkRateLimit(
+  userId: string
+): Promise<{ allowed: boolean; used: number; limit: number }> {
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
 

@@ -106,7 +106,9 @@ export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalP
         onAdded();
         setWord("");
         setIpa("");
-        setMeanings([{ partOfSpeech: null, definition: "", examples: [], id: crypto.randomUUID() }]);
+        setMeanings([
+          { partOfSpeech: null, definition: "", examples: [], id: crypto.randomUUID() },
+        ]);
         toast.success(t("cardAdded"));
       })
       .catch((error: unknown) => {

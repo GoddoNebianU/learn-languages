@@ -45,8 +45,7 @@ export function SecuritySection() {
     });
   }
 
-  const canSubmit =
-    !!currentPassword && !!newPassword && !!confirmPassword && !isPending;
+  const canSubmit = !!currentPassword && !!newPassword && !!confirmPassword && !isPending;
 
   return (
     <Card variant="flat" padding="md" className="space-y-4">

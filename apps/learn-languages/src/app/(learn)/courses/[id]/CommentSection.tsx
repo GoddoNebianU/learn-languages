@@ -11,7 +11,11 @@ import { Badge } from "@goddonebianu/design-system/badge";
 import { Button } from "@goddonebianu/design-system/button";
 import { Input } from "@goddonebianu/design-system/input";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { actionGetCourseComments, actionAddComment, actionDeleteComment } from "@/modules/course/course-community-action";
+import {
+  actionGetCourseComments,
+  actionAddComment,
+  actionDeleteComment,
+} from "@/modules/course/course-community-action";
 
 interface CommentData {
   id: string;
@@ -35,14 +39,17 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
   const t = useTranslations("courses.comment");
 
   const load = () => {
-    actionGetCourseComments(courseId, chapterItemId).then((res) => {
-      if (res.success && res.data) setComments(res.data as CommentData[]);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    actionGetCourseComments(courseId, chapterItemId)
+      .then((res) => {
+        if (res.success && res.data) setComments(res.data as CommentData[]);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   };
 
-   
-  useEffect(() => { load(); }, [courseId, chapterItemId, load]);
+  useEffect(() => {
+    load();
+  }, [courseId, chapterItemId, load]);
 
   const handleSubmit = async () => {
     if (!content.trim()) return;
@@ -98,21 +105,19 @@ export function CommentSection({ courseId, chapterItemId, currentUserId }: Comme
                     <span className="text-xs font-semibold text-gray-700">
                       {c.user.displayUsername || c.user.username || "Anonymous"}
                     </span>
-                    <span className="text-xs text-gray-400">
-                      {formatDate(c.createdAt)}
-                    </span>
+                    <span className="text-xs text-gray-400">{formatDate(c.createdAt)}</span>
                   </HStack>
                   <p className="text-sm text-gray-800">{c.content}</p>
                 </VStack>
                 {currentUserId && currentUserId === c.userId && (
-                <IconButton
-                  size={20}
-                  className="text-gray-300 hover:text-error-500"
-                  onClick={() => handleDelete(c.id)}
-                  aria-label={t("delete")}
-                >
-                  <Trash2 size={14} />
-                </IconButton>
+                  <IconButton
+                    size={20}
+                    className="text-gray-300 hover:text-error-500"
+                    onClick={() => handleDelete(c.id)}
+                    aria-label={t("delete")}
+                  >
+                    <Trash2 size={14} />
+                  </IconButton>
                 )}
               </HStack>
             </Card>

@@ -31,17 +31,21 @@ async function lemmatizeBatch(batch: string[], language: string): Promise<Lemmat
       { role: "system", content: `你是 ${language} 语言形态学专家，只返回 JSON。` },
       { role: "user", content: prompt },
     ],
-    { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.2 },
+    { model: "deepseek-v4-pro", jsonMode: true, thinking: false, temperature: 0.2 }
   );
 
   const parsed = z.array(itemSchema).safeParse(JSON.parse(stripMarkdownJson(content)));
-  if (!parsed.success) throw new Error(`lemmatize batch failed validation: ${parsed.error.message}`);
+  if (!parsed.success)
+    throw new Error(`lemmatize batch failed validation: ${parsed.error.message}`);
 
   const batchSet = new Set(batch);
   return parsed.data.filter((it) => batchSet.has(it.surface));
 }
 
-export async function lemmatizeTokens(tokens: string[], language: string): Promise<LemmatizedToken[]> {
+export async function lemmatizeTokens(
+  tokens: string[],
+  language: string
+): Promise<LemmatizedToken[]> {
   if (tokens.length === 0) return [];
   const batches = chunk(tokens, BATCH_SIZE);
   const results = await Promise.all(batches.map((b) => lemmatizeBatch(b, language)));

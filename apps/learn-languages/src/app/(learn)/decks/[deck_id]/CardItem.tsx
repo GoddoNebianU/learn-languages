@@ -72,7 +72,9 @@ export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandleProps }
 
   return (
     <>
-      <div className={`group flex items-center border-b border-gray-100 transition-colors hover:bg-gray-50 ${card.hidden ? "opacity-40" : ""}`}>
+      <div
+        className={`group flex items-center border-b border-gray-100 transition-colors hover:bg-gray-50 ${card.hidden ? "opacity-40" : ""}`}
+      >
         {!isReadOnly && dragHandleProps && (
           <div
             ref={dragHandleProps.ref as React.Ref<HTMLDivElement>}

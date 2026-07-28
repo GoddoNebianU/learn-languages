@@ -6,30 +6,101 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "تۈنۈگۈن مەكتەپكە كەلمىدىڭ. نېمە بولدۇڭ؟", "translation": "昨天你没来学校。你怎么了？" },
-      { "speaker": "ئەلى", "text": "ئاغرىپ قالدىم، دوختۇرخانىغا باردىم.", "translation": "我病了，去医院。" },
+      {
+        "speaker": "گۈلى",
+        "text": "تۈنۈگۈن مەكتەپكە كەلمىدىڭ. نېمە بولدۇڭ؟",
+        "translation": "昨天你没来学校。你怎么了？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئاغرىپ قالدىم، دوختۇرخانىغا باردىم.",
+        "translation": "我病了，去医院。"
+      },
       { "speaker": "گۈلى", "text": "ياخشى بولۇپ قالدىڭمۇ؟", "translation": "你好了吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ساقايدىم. رەھمەت.", "translation": "是的，痊愈了。谢谢。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ساقايدىم. رەھمەت.",
+        "translation": "是的，痊愈了。谢谢。"
+      },
       { "speaker": "گۈلى", "text": "سەن ئۇرۇمچىگە بارغانمۇ؟", "translation": "你去过乌鲁木齐吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بىر قېتىم بارغانمەن.", "translation": "是的，去过一次。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بىر قېتىم بارغانمەن.",
+        "translation": "是的，去过一次。"
+      },
       { "speaker": "گۈلى", "text": "قەشقەرگىچۇ؟", "translation": "喀什呢？" },
       { "speaker": "ئەلى", "text": "ياق، قەشقەرگە بارمىغانمەن.", "translation": "不，没去过喀什。" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بارمىدىم", "translation": "我没去", "partOfSpeech": "动词过去否定", "example": "مەكتەپكە بارمىدىم." },
-      { "word": "ئاغرىماق", "translation": "痛／病", "partOfSpeech": "动词", "example": "ئاغرىپ قالدىم." },
-      { "word": "ساقىماق", "translation": "痊愈／恢复", "partOfSpeech": "动词", "example": "ساقايدىم." },
-      { "word": "دوختۇرخانا", "translation": "医院", "partOfSpeech": "名词", "example": "دوختۇرخانىغا." },
-      { "word": "بۇرۇن", "translation": "以前／从前", "partOfSpeech": "副词", "example": "بۇرۇن بارغانمەن." },
-      { "word": "بارغانمەن", "translation": "我去过", "partOfSpeech": "叙述过去时", "example": "ئۇرۇمچىگە بارغانمەن." },
-      { "word": "بارمىغانمەن", "translation": "我没去过", "partOfSpeech": "叙述过去否定", "example": "قەشقەرگە بارمىغانمەن." },
-      { "word": "ئۆگەنگەنمەن", "translation": "我学过", "partOfSpeech": "叙述过去时", "example": "ئىنگلىزچە ئۆگەنگەنمەن." },
+      {
+        "word": "بارمىدىم",
+        "translation": "我没去",
+        "partOfSpeech": "动词过去否定",
+        "example": "مەكتەپكە بارمىدىم."
+      },
+      {
+        "word": "ئاغرىماق",
+        "translation": "痛／病",
+        "partOfSpeech": "动词",
+        "example": "ئاغرىپ قالدىم."
+      },
+      {
+        "word": "ساقىماق",
+        "translation": "痊愈／恢复",
+        "partOfSpeech": "动词",
+        "example": "ساقايدىم."
+      },
+      {
+        "word": "دوختۇرخانا",
+        "translation": "医院",
+        "partOfSpeech": "名词",
+        "example": "دوختۇرخانىغا."
+      },
+      {
+        "word": "بۇرۇن",
+        "translation": "以前／从前",
+        "partOfSpeech": "副词",
+        "example": "بۇرۇن بارغانمەن."
+      },
+      {
+        "word": "بارغانمەن",
+        "translation": "我去过",
+        "partOfSpeech": "叙述过去时",
+        "example": "ئۇرۇمچىگە بارغانمەن."
+      },
+      {
+        "word": "بارمىغانمەن",
+        "translation": "我没去过",
+        "partOfSpeech": "叙述过去否定",
+        "example": "قەشقەرگە بارمىغانمەن."
+      },
+      {
+        "word": "ئۆگەنگەنمەن",
+        "translation": "我学过",
+        "partOfSpeech": "叙述过去时",
+        "example": "ئىنگلىزچە ئۆگەنگەنمەن."
+      },
       { "word": "قېتىم", "translation": "次／回", "partOfSpeech": "名词", "example": "بىر قېتىم." },
-      { "word": "چۈنكى", "translation": "因为", "partOfSpeech": "连词", "example": "چۈنكى ئاغرىپ قالدىم." },
-      { "word": "ياخشى بولۇش", "translation": "好起来", "partOfSpeech": "词组", "example": "ياخشى بولۇپ قالدى." },
-      { "word": "نېمە بولدۇڭ", "translation": "你怎么了", "partOfSpeech": "词组", "example": "نېمە بولدۇڭ？" }
+      {
+        "word": "چۈنكى",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "چۈنكى ئاغرىپ قالدىم."
+      },
+      {
+        "word": "ياخشى بولۇش",
+        "translation": "好起来",
+        "partOfSpeech": "词组",
+        "example": "ياخشى بولۇپ قالدى."
+      },
+      {
+        "word": "نېمە بولدۇڭ",
+        "translation": "你怎么了",
+        "partOfSpeech": "词组",
+        "example": "نېمە بولدۇڭ？"
+      }
     ]
   },
   "grammar": {
@@ -47,7 +118,12 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "\"بارغانمەن\" 与 \"باردىم\" 的区别？",
-        "options": ["بارغانمەن表经历\"去过\"，باردىم表具体过去\"去了\"", "两者相同", "بارغانمەن表将来", "باردىم表否定"],
+        "options": [
+          "بارغانمەن表经历\"去过\"，باردىم表具体过去\"去了\"",
+          "两者相同",
+          "بارغانمەن表将来",
+          "باردىم表否定"
+        ],
         "answer": 0,
         "explanation": "-غان 表经历，-دى 表具体过去动作。"
       },

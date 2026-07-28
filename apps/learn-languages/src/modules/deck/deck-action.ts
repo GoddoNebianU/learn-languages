@@ -280,29 +280,33 @@ export async function actionSearchPublicDecks(
 export async function actionReorderDecks(
   input: unknown
 ): Promise<{ success: boolean; message: string }> {
-  return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
-    const validated = validateActionInputReorderDecks(input);
-    const result = await serviceGetDecksByUserId({ userId });
-    if (!result.success || !result.data) {
-      return { success: false, message: "Failed to verify deck ownership" };
-    }
-    const userDeckIds = new Set(result.data.map((d) => d.id));
-    if (!validated.deckIds.every((id) => userDeckIds.has(id))) {
-      return { success: false, message: "Some decks do not belong to you" };
-    }
-    const reorderResult = await serviceReorderDecks({ userId, deckIds: validated.deckIds });
-    if (reorderResult.success) {
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.DECK.REORDER,
-        entityType: "deck",
-        metadata: { count: validated.deckIds.length },
-      });
-    }
-    return reorderResult;
-  }, "Failed to reorder decks", "Failed to reorder decks");
+  return withActionErrorHandling(
+    async () => {
+      const userId = await getCurrentUserId();
+      if (!userId) {
+        return UNAUTHORIZED_RESULT;
+      }
+      const validated = validateActionInputReorderDecks(input);
+      const result = await serviceGetDecksByUserId({ userId });
+      if (!result.success || !result.data) {
+        return { success: false, message: "Failed to verify deck ownership" };
+      }
+      const userDeckIds = new Set(result.data.map((d) => d.id));
+      if (!validated.deckIds.every((id) => userDeckIds.has(id))) {
+        return { success: false, message: "Some decks do not belong to you" };
+      }
+      const reorderResult = await serviceReorderDecks({ userId, deckIds: validated.deckIds });
+      if (reorderResult.success) {
+        await logActivity({
+          userId,
+          action: ACTIVITY_ACTIONS.DECK.REORDER,
+          entityType: "deck",
+          metadata: { count: validated.deckIds.length },
+        });
+      }
+      return reorderResult;
+    },
+    "Failed to reorder decks",
+    "Failed to reorder decks"
+  );
 }

@@ -7,13 +7,25 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "سېنىڭ ئۆيۈڭ قانداق؟", "translation": "你的房间怎么样？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ ئۆيۈم چوڭ ھەم يورۇق.", "translation": "我的房间又大又明亮。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ ئۆيۈم چوڭ ھەم يورۇق.",
+        "translation": "我的房间又大又明亮。"
+      },
       { "speaker": "گۈلى", "text": "ئۈستەللىرىڭچۇ؟", "translation": "你的桌子呢？" },
-      { "speaker": "ئەلى", "text": "بۇ ئۈستەل چوڭ، ئۇ ئۈستەل كىچىك.", "translation": "这张桌子大，那张小。" },
+      {
+        "speaker": "ئەلى",
+        "text": "بۇ ئۈستەل چوڭ، ئۇ ئۈستەل كىچىك.",
+        "translation": "这张桌子大，那张小。"
+      },
       { "speaker": "گۈلى", "text": "كىتابلىرىڭ يېڭىمۇ؟", "translation": "你的书是新的吗？" },
       { "speaker": "ئەلى", "text": "بەزىسى يېڭى، بەزىسى كونا.", "translation": "有些新，有些旧。" },
       { "speaker": "گۈلى", "text": "ئۆيۈڭ پاكىزىمۇ؟", "translation": "你的房间干净吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بەك پاكىزە ۋە رەتلىك.", "translation": "是的，很干净整齐。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بەك پاكىزە ۋە رەتلىك.",
+        "translation": "是的，很干净整齐。"
+      }
     ]
   },
   "vocabulary": {
@@ -21,14 +33,29 @@
       { "word": "چوڭ", "translation": "大", "partOfSpeech": "形容词", "example": "چوڭ ئۆي." },
       { "word": "كىچىك", "translation": "小", "partOfSpeech": "形容词", "example": "كىچىك بالا." },
       { "word": "ياخشى", "translation": "好", "partOfSpeech": "形容词", "example": "ياخشى كىتاب." },
-      { "word": "يامان", "translation": "坏／糟糕", "partOfSpeech": "形容词", "example": "يامان ئىش." },
+      {
+        "word": "يامان",
+        "translation": "坏／糟糕",
+        "partOfSpeech": "形容词",
+        "example": "يامان ئىش."
+      },
       { "word": "يېڭى", "translation": "新", "partOfSpeech": "形容词", "example": "يېڭى كىتاب." },
       { "word": "كونا", "translation": "旧", "partOfSpeech": "形容词", "example": "كونا ئۆي." },
       { "word": "ئۇزۇن", "translation": "长", "partOfSpeech": "形容词", "example": "ئۇزۇن يول." },
       { "word": "قىسقا", "translation": "短", "partOfSpeech": "形容词", "example": "قىسقا چاچ." },
       { "word": "يورۇق", "translation": "明亮", "partOfSpeech": "形容词", "example": "يورۇق ئۆي." },
-      { "word": "پاكىزە", "translation": "干净", "partOfSpeech": "形容词", "example": "پاكىزە سۇ." },
-      { "word": "رەتلىك", "translation": "整齐", "partOfSpeech": "形容词", "example": "رەتلىك ئۆي." },
+      {
+        "word": "پاكىزە",
+        "translation": "干净",
+        "partOfSpeech": "形容词",
+        "example": "پاكىزە سۇ."
+      },
+      {
+        "word": "رەتلىك",
+        "translation": "整齐",
+        "partOfSpeech": "形容词",
+        "example": "رەتلىك ئۆي."
+      },
       { "word": "گۈزەل", "translation": "美丽", "partOfSpeech": "形容词", "example": "گۈزەل گۈل." }
     ]
   },

@@ -25,9 +25,7 @@ import { errorMessage } from "@/lib/errors";
 const log = createLogger("api");
 
 /** Extract API-key-authenticated userId or return 401. */
-export async function requireAuth(
-  request: NextRequest,
-): Promise<string | NextResponse> {
+export async function requireAuth(request: NextRequest): Promise<string | NextResponse> {
   const userId = await getApiUserId(request);
   if (!userId) {
     log.debug("401 Unauthorized", { path: request.nextUrl?.pathname });
@@ -39,16 +37,13 @@ export async function requireAuth(
 /** Parse a numeric path param or return 400. */
 export async function parseIdParam(
   params: Promise<{ id: string }>,
-  label = "ID",
+  label = "ID"
 ): Promise<number | NextResponse> {
   const { id } = await params;
   const numId = parseInt(id, 10);
   if (isNaN(numId)) {
     log.debug("400 Invalid id param", { label, id });
-    return NextResponse.json(
-      { error: `Invalid ${label}` },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: `Invalid ${label}` }, { status: 400 });
   }
   return numId;
 }
@@ -56,7 +51,7 @@ export async function parseIdParam(
 /** Parse and validate the request body with a Zod schema or return 400. */
 export async function parseBody<S extends z.ZodType>(
   request: NextRequest,
-  schema: S,
+  schema: S
 ): Promise<z.infer<S> | NextResponse> {
   const body = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
@@ -67,7 +62,7 @@ export async function parseBody<S extends z.ZodType>(
     });
     return NextResponse.json(
       { error: "Invalid request body", issues: parsed.error.issues },
-      { status: 400 },
+      { status: 400 }
     );
   }
   return parsed.data;
@@ -89,9 +84,7 @@ export function notFound(message = "Not found"): NextResponse {
  * If the action result is unsuccessful, return a 500 response.
  * Otherwise returns null so the caller can continue.
  */
-export function actionError(
-  result: { success: boolean; message: string },
-): NextResponse | null {
+export function actionError(result: { success: boolean; message: string }): NextResponse | null {
   if (!result.success) {
     log.error("500 Service action failed", { message: result.message });
     return NextResponse.json({ error: result.message }, { status: 500 });
@@ -112,7 +105,7 @@ type RouteContext<T extends Record<string, string>> = { params: Promise<T> };
  */
 export function withApiRoute<T extends Record<string, string> = Record<string, string>>(
   handler: (request: NextRequest, context: RouteContext<T>) => Promise<NextResponse>,
-  label: string,
+  label: string
 ): (request: NextRequest, context: RouteContext<T>) => Promise<NextResponse> {
   return async (request, context) => {
     try {

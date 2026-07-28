@@ -11,7 +11,11 @@ import { formatDate } from "@/lib/format-date";
 import { Alert } from "@goddonebianu/design-system/alert";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { actionCreateApiKey, actionListApiKeys, actionRevokeApiKey } from "@/modules/api-key/api-key-action";
+import {
+  actionCreateApiKey,
+  actionListApiKeys,
+  actionRevokeApiKey,
+} from "@/modules/api-key/api-key-action";
 
 interface ApiKeyDisplay {
   id: string;
@@ -179,8 +183,7 @@ export function ApiKeysSection() {
                   </div>
                   <div className="text-xs text-gray-400">
                     {t("created", { date: formatDate(key.createdAt) })}
-                    {key.lastUsedAt &&
-                      ` · ${t("lastUsed", { date: formatDate(key.lastUsedAt) })}`}
+                    {key.lastUsedAt && ` · ${t("lastUsed", { date: formatDate(key.lastUsedAt) })}`}
                   </div>
                 </div>
                 <Button

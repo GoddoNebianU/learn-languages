@@ -30,7 +30,7 @@ export function GrammarTable({ block }: GrammarTableProps) {
     <div className="my-3 w-full overflow-x-auto">
       <table className="w-full border-collapse text-sm">
         {caption && (
-          <caption className="caption-top pb-1.5 pt-0 text-left text-xs text-gray-600">
+          <caption className="caption-top pt-0 pb-1.5 text-left text-xs text-gray-600">
             <EnrichedText text={caption} />
           </caption>
         )}

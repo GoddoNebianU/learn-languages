@@ -2,7 +2,10 @@
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
-import { validateActionInputAddComment, validateActionInputSubmitRating } from "./course-action-dto";
+import {
+  validateActionInputAddComment,
+  validateActionInputSubmitRating,
+} from "./course-action-dto";
 import {
   repoGetCourseComments,
   repoCreateComment,
@@ -18,20 +21,28 @@ export async function actionGetCourseComments(courseId: string, chapterItemId?: 
   return { success: true, message: "OK", data: comments };
 }
 
-export async function actionAddComment(input: { courseId: string; content: string; chapterItemId?: string }) {
+export async function actionAddComment(input: {
+  courseId: string;
+  content: string;
+  chapterItemId?: string;
+}) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputAddComment(input);
-    const comment = await repoCreateComment(
-      userId,
-      validatedInput.courseId,
-      validatedInput.chapterItemId ?? null,
-      validatedInput.content.trim(),
-    );
-    return { success: true, message: "OK", data: comment };
-  }, "Failed to add comment", "Failed to add comment");
+  return withActionErrorHandling(
+    async () => {
+      const validatedInput = validateActionInputAddComment(input);
+      const comment = await repoCreateComment(
+        userId,
+        validatedInput.courseId,
+        validatedInput.chapterItemId ?? null,
+        validatedInput.content.trim()
+      );
+      return { success: true, message: "OK", data: comment };
+    },
+    "Failed to add comment",
+    "Failed to add comment"
+  );
 }
 
 export async function actionDeleteComment(commentId: string) {
@@ -51,7 +62,8 @@ export async function actionDeleteComment(commentId: string) {
 export async function actionGetCourseRating(courseId: string) {
   const ratings = await repoGetCourseRatings(courseId);
 
-  const avg = ratings.length > 0 ? ratings.reduce((acc, r) => acc + r.rating, 0) / ratings.length : 0;
+  const avg =
+    ratings.length > 0 ? ratings.reduce((acc, r) => acc + r.rating, 0) / ratings.length : 0;
   return {
     success: true,
     message: "OK",
@@ -63,18 +75,26 @@ export async function actionGetCourseRating(courseId: string) {
   };
 }
 
-export async function actionSubmitRating(input: { courseId: string; rating: number; review?: string }) {
+export async function actionSubmitRating(input: {
+  courseId: string;
+  rating: number;
+  review?: string;
+}) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputSubmitRating(input);
-    await repoUpsertRating(
-      userId,
-      validatedInput.courseId,
-      validatedInput.rating,
-      validatedInput.review?.trim() || null,
-    );
-    return { success: true, message: "OK" };
-  }, "Failed to submit rating", "Failed to submit rating");
+  return withActionErrorHandling(
+    async () => {
+      const validatedInput = validateActionInputSubmitRating(input);
+      await repoUpsertRating(
+        userId,
+        validatedInput.courseId,
+        validatedInput.rating,
+        validatedInput.review?.trim() || null
+      );
+      return { success: true, message: "OK" };
+    },
+    "Failed to submit rating",
+    "Failed to submit rating"
+  );
 }

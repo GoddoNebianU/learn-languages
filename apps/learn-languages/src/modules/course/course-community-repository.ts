@@ -15,7 +15,7 @@ export async function repoCreateComment(
   userId: string,
   courseId: string,
   chapterItemId: string | null,
-  content: string,
+  content: string
 ) {
   return prisma.courseComment.create({
     data: { userId, courseId, chapterItemId, content },
@@ -49,7 +49,7 @@ export async function repoUpsertRating(
   userId: string,
   courseId: string,
   rating: number,
-  review: string | null,
+  review: string | null
 ): Promise<void> {
   await prisma.courseRating.upsert({
     where: { userId_courseId: { userId, courseId } },

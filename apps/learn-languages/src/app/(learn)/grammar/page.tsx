@@ -39,9 +39,7 @@ export default async function GrammarIndexPage() {
               padding="md"
               className={
                 "flex h-full flex-col items-center justify-center text-center transition-all " +
-                (lang.available
-                  ? "hover:border-primary-300 hover:shadow-md"
-                  : "opacity-70")
+                (lang.available ? "hover:border-primary-300 hover:shadow-md" : "opacity-70")
               }
             >
               <span
@@ -63,11 +61,7 @@ export default async function GrammarIndexPage() {
           );
 
           return lang.available ? (
-            <Link
-              key={lang.value}
-              href={`/grammar/${lang.value}`}
-              className="block h-full"
-            >
+            <Link key={lang.value} href={`/grammar/${lang.value}`} className="block h-full">
               {content}
             </Link>
           ) : (

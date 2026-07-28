@@ -182,12 +182,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice '他们互相帮助' in italiano?",
-        "options": [
-          "Loro si aiutano.",
-          "Loro aiutano si.",
-          "Loro aiutano loro.",
-          "Loro si aiuta."
-        ],
+        "options": ["Loro si aiutano.", "Loro aiutano si.", "Loro aiutano loro.", "Loro si aiuta."],
         "answer": 0,
         "explanation": "互相反身使用复数反身代词si，动词变位为第三人称复数：loro si aiutano。"
       },

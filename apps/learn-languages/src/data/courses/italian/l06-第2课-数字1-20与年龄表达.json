@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice '我20岁' in italiano?",
-        "options": [
-          "Io sono 20 anni.",
-          "Io ho 20 anni.",
-          "Io avere 20 anni.",
-          "Io hai 20 anni."
-        ],
+        "options": ["Io sono 20 anni.", "Io ho 20 anni.", "Io avere 20 anni.", "Io hai 20 anni."],
         "answer": 1,
         "explanation": "表达年龄用avere（有），不是essere。正确形式是'Io ho 20 anni.'"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è il numero 17 in italiano?",
-        "options": [
-          "diciassette",
-          "diciannove",
-          "diciotto",
-          "sedici"
-        ],
+        "options": ["diciassette", "diciannove", "diciotto", "sedici"],
         "answer": 0,
         "explanation": "17是diciassette，18是diciotto，19是diciannove，16是sedici。"
       },

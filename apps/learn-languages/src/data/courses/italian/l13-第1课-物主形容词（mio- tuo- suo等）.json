@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: 'Questa è ______ penna.' (这是______笔。)",
-        "options": [
-          "mio",
-          "mia",
-          "miei",
-          "mie"
-        ],
+        "options": ["mio", "mia", "miei", "mie"],
         "answer": 1,
         "explanation": "penna 是阴性单数名词，所以要用 mia。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: 'I ______ libri sono sul tavolo.' (我们的书在桌子上。)",
-        "options": [
-          "nostro",
-          "nostra",
-          "nostri",
-          "nostre"
-        ],
+        "options": ["nostro", "nostra", "nostri", "nostre"],
         "answer": 2,
         "explanation": "libri 是阳性复数名词，所以要用 nostri。"
       },

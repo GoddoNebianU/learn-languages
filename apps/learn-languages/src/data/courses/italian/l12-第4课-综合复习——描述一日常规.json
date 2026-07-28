@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: \"Io _____ (avere) un gatto.\"",
-        "options": [
-          "ho",
-          "hai",
-          "ha",
-          "hanno"
-        ],
+        "options": ["ho", "hai", "ha", "hanno"],
         "answer": 0,
         "explanation": "La forma corretta per \"io\" è \"ho\"."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: \"Loro _____ (andare) al cinema stasera.\"",
-        "options": [
-          "vado",
-          "vai",
-          "va",
-          "vanno"
-        ],
+        "options": ["vado", "vai", "va", "vanno"],
         "answer": 3,
         "explanation": "La forma corretta per \"loro\" è \"vanno\"."
       },

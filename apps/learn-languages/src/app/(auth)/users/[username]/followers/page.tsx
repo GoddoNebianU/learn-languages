@@ -37,10 +37,10 @@ export default async function FollowersPage({ params }: FollowersPageProps) {
 
   return (
     <Card padding="md">
-        <h1 className="mb-6 text-2xl font-bold text-gray-800">
-          {t("followersOf", { username: user.displayUsername || user.username || "User" })}
-        </h1>
-        <UserList users={followers} emptyMessage={t("noFollowers")} />
-      </Card>
+      <h1 className="mb-6 text-2xl font-bold text-gray-800">
+        {t("followersOf", { username: user.displayUsername || user.username || "User" })}
+      </h1>
+      <UserList users={followers} emptyMessage={t("noFollowers")} />
+    </Card>
   );
 }

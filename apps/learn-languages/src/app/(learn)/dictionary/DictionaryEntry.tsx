@@ -14,7 +14,15 @@ interface DictionaryEntryProps {
   onClickWord: (word: string, context?: string) => void;
 }
 
-export function DictionaryEntry({ entry, speak, playOrReplay, isLoading, onError, isLoggedIn, onClickWord }: DictionaryEntryProps) {
+export function DictionaryEntry({
+  entry,
+  speak,
+  playOrReplay,
+  isLoading,
+  onError,
+  isLoggedIn,
+  onClickWord,
+}: DictionaryEntryProps) {
   const t = useTranslations("dictionary");
 
   return (
@@ -40,7 +48,14 @@ export function DictionaryEntry({ entry, speak, playOrReplay, isLoading, onError
             <p className="border-l-4 border-[#35786f] pl-4 text-gray-700">
               <ClickableWords onClick={onClickWord}>{entry.example}</ClickableWords>
             </p>
-            <SpeakButtons text={entry.example} playOrReplay={playOrReplay} regenerate={speak} isLoading={isLoading} onError={onError} isLoggedIn={isLoggedIn} />
+            <SpeakButtons
+              text={entry.example}
+              playOrReplay={playOrReplay}
+              regenerate={speak}
+              isLoading={isLoading}
+              onError={onError}
+              isLoggedIn={isLoggedIn}
+            />
           </div>
         </div>
       )}

@@ -102,10 +102,10 @@ if (argv.has("--delete-unused")) {
   }
   fs.writeFileSync(BASELINE_PATH, JSON.stringify({ unused: [] }, null, 2) + "\n");
   console.log(
-    `Deleted ${unused.length} unused key(s) from ${localeNames.length} locale(s) and pruned empty namespaces.`,
+    `Deleted ${unused.length} unused key(s) from ${localeNames.length} locale(s) and pruned empty namespaces.`
   );
   console.log(
-    `Cleared baseline at ${path.relative(ROOT, BASELINE_PATH)} — re-run with --check to confirm 0 unused.`,
+    `Cleared baseline at ${path.relative(ROOT, BASELINE_PATH)} — re-run with --check to confirm 0 unused.`
   );
   process.exit(0);
 }
@@ -118,27 +118,27 @@ if (argv.has("--check")) {
   const failures: string[] = [];
   if (notInJson.length)
     failures.push(
-      `${notInJson.length} code reference(s) match no JSON key (typo/missing):\n  ${notInJson.join("\n  ")}`,
+      `${notInJson.length} code reference(s) match no JSON key (typo/missing):\n  ${notInJson.join("\n  ")}`
     );
   if (totalMissing)
     failures.push(
-      `${totalMissing} missing translation(s) across ${missingByLocale.size} locale(s) — key exists in some messages/*.json but not all:\n${fmtLocaleKeys(missingByLocale)}`,
+      `${totalMissing} missing translation(s) across ${missingByLocale.size} locale(s) — key exists in some messages/*.json but not all:\n${fmtLocaleKeys(missingByLocale)}`
     );
   if (totalEmpties)
     failures.push(
-      `${totalEmpties} empty translation value(s) across ${emptiesByLocale.size} locale(s) — null / "" / whitespace placeholder:\n${fmtLocaleKeys(emptiesByLocale)}`,
+      `${totalEmpties} empty translation value(s) across ${emptiesByLocale.size} locale(s) — null / "" / whitespace placeholder:\n${fmtLocaleKeys(emptiesByLocale)}`
     );
   if (dynamicKeySites.length)
     failures.push(
-      `${dynamicKeySites.length} unresolved dynamic key site(s):\n  ${dynamicKeySites.join("\n  ")}`,
+      `${dynamicKeySites.length} unresolved dynamic key site(s):\n  ${dynamicKeySites.join("\n  ")}`
     );
   if (rootNamespaceSites.length)
     failures.push(
-      `${rootNamespaceSites.length} root-namespace useTranslations() site(s):\n  ${rootNamespaceSites.join("\n  ")}`,
+      `${rootNamespaceSites.length} root-namespace useTranslations() site(s):\n  ${rootNamespaceSites.join("\n  ")}`
     );
   if (newUnused.length)
     failures.push(
-      `${newUnused.length} NEW unused key(s) not in baseline:\n  ${newUnused.join("\n  ")}`,
+      `${newUnused.length} NEW unused key(s) not in baseline:\n  ${newUnused.join("\n  ")}`
     );
 
   if (failures.length) {
@@ -147,20 +147,20 @@ if (argv.has("--check")) {
     console.error(`Total unused: ${unused.length} (baseline: ${baseline.size})`);
     if (totalMissing || totalEmpties)
       console.error(
-        `Translations: ${totalMissing} missing, ${totalEmpties} empty across ${localeNames.length} locales`,
+        `Translations: ${totalMissing} missing, ${totalEmpties} empty across ${localeNames.length} locales`
       );
     if (staleBaseline.length)
       console.error(
-        `Note: ${staleBaseline.length} baseline key(s) are now used — run with --update-baseline to shrink it.`,
+        `Note: ${staleBaseline.length} baseline key(s) are now used — run with --update-baseline to shrink it.`
       );
     process.exit(1);
   }
   console.log(
-    `PASS: i18n check — ${unused.length} unused key(s) all in baseline, ${totalMissing} missing translation(s), ${totalEmpties} empty value(s), 0 regressions.`,
+    `PASS: i18n check — ${unused.length} unused key(s) all in baseline, ${totalMissing} missing translation(s), ${totalEmpties} empty value(s), 0 regressions.`
   );
   if (staleBaseline.length)
     console.log(
-      `Note: ${staleBaseline.length} baseline key(s) are now used (cleanup) — run with --update-baseline to shrink it.`,
+      `Note: ${staleBaseline.length} baseline key(s) are now used (cleanup) — run with --update-baseline to shrink it.`
     );
   process.exit(0);
 }
@@ -168,34 +168,35 @@ if (argv.has("--check")) {
 console.log(`Locales scanned: ${localeNames.length} (${localeNames.join(", ")})`);
 console.log(`Distinct keys across all locales: ${allKeys.size}`);
 console.log(
-  `Keys referenced from code: ${usedKeys.size} (${notInJson.length} of those match no JSON key)`,
+  `Keys referenced from code: ${usedKeys.size} (${notInJson.length} of those match no JSON key)`
 );
-console.log(
-  `\n=== Translation completeness (${totalMissing} missing, ${totalEmpties} empty) ===`,
-);
+console.log(`\n=== Translation completeness (${totalMissing} missing, ${totalEmpties} empty) ===`);
 if (totalMissing) console.log(`\n${fmtLocaleKeys(missingByLocale)}`);
 else console.log(`All ${localeNames.length} locales define the full ${allKeys.size}-key set.`);
-if (totalEmpties) console.log(`\n--- empty / placeholder values ---\n${fmtLocaleKeys(emptiesByLocale)}`);
+if (totalEmpties)
+  console.log(`\n--- empty / placeholder values ---\n${fmtLocaleKeys(emptiesByLocale)}`);
 
 console.log(`\n=== ${unused.length} UNUSED key(s) across ${byNs.size} namespace(s) ===\n`);
 for (const [ns, keys] of [...byNs.entries()].sort((a, b) => b[1].length - a[1].length)) {
   console.log(`[${ns}]  (${keys.length})`);
   for (const k of keys) {
     const locs = keyToLocales.get(k)!;
-    console.log(`  ${k}${locs.length === localeNames.length ? "" : `   (only in: ${locs.join(", ")})`}`);
+    console.log(
+      `  ${k}${locs.length === localeNames.length ? "" : `   (only in: ${locs.join(", ")})`}`
+    );
   }
   console.log();
 }
 
 if (notInJson.length) {
   console.log(
-    `\n=== ${notInJson.length} code reference(s) matching NO JSON key (typo or missing key) ===`,
+    `\n=== ${notInJson.length} code reference(s) matching NO JSON key (typo or missing key) ===`
   );
   for (const k of notInJson) console.log(`  ${k}`);
 }
 if (dynamicKeySites.length) {
   console.log(
-    `\n=== ${dynamicKeySites.length} dynamic key site(s) (CANNOT resolve — manual review) ===`,
+    `\n=== ${dynamicKeySites.length} dynamic key site(s) (CANNOT resolve — manual review) ===`
   );
   for (const s of dynamicKeySites) console.log(`  ${s}`);
 }

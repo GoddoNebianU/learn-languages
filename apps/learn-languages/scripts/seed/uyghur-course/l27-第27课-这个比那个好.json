@@ -6,29 +6,104 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "گۈلى", "text": "بۇ ئىككى قاچىدىن قايسى ياخشى؟", "translation": "这两个碗哪个好？" },
-      { "speaker": "ساتقۇچى", "text": "بۇ چوڭراق، ئۇ كىچىكرەك.", "translation": "这个大些，那个小些。" },
+      {
+        "speaker": "گۈلى",
+        "text": "بۇ ئىككى قاچىدىن قايسى ياخشى؟",
+        "translation": "这两个碗哪个好？"
+      },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "بۇ چوڭراق، ئۇ كىچىكرەك.",
+        "translation": "这个大些，那个小些。"
+      },
       { "speaker": "گۈلى", "text": "چوڭى قانچە پۇل؟", "translation": "大的多少钱？" },
-      { "speaker": "ساتقۇچى", "text": "چوڭى ئەللىك، كىچىكى ئوتتۇز.", "translation": "大的五十，小的三十。" },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "چوڭى ئەللىك، كىچىكى ئوتتۇز.",
+        "translation": "大的五十，小的三十。"
+      },
       { "speaker": "گۈلى", "text": "چوڭى قىممەترەكمۇ؟", "translation": "大的贵些吗？" },
-      { "speaker": "ساتقۇچى", "text": "ھەئە، چوڭ بولغاچقا قىممەترەك.", "translation": "是的，因为大所以贵些。" },
+      {
+        "speaker": "ساتقۇچى",
+        "text": "ھەئە، چوڭ بولغاچقا قىممەترەك.",
+        "translation": "是的，因为大所以贵些。"
+      },
       { "speaker": "گۈلى", "text": "ئەمسە كىچىكرەكىنى ئالاي.", "translation": "那我买小些的。" },
-      { "speaker": "ساتقۇچى", "text": "ماقۇل، بۇ سۈپەتلىكرەك، ياخشىراق.", "translation": "好的，这个质量好些，更好。" }
+      {
+        "speaker": "ساتقۇچى",
+        "text": "ماقۇل، بۇ سۈپەتلىكرەك، ياخشىراق.",
+        "translation": "好的，这个质量好些，更好。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "قايسى", "translation": "哪个", "partOfSpeech": "代词", "example": "قايسى ياخشى？" },
-      { "word": "چوڭراق", "translation": "更大", "partOfSpeech": "形容词＋比较级", "example": "بۇ چوڭراق." },
-      { "word": "كىچىكرەك", "translation": "更小", "partOfSpeech": "形容词＋比较级", "example": "ئۇ كىچىكرەك." },
-      { "word": "قىممەترەك", "translation": "更贵", "partOfSpeech": "形容词＋比较级", "example": "قىممەترەكمۇ？" },
-      { "word": "ئەرزانراق", "translation": "更便宜", "partOfSpeech": "形容词＋比较级", "example": "ئەرزانراقى." },
-      { "word": "ياخشىراق", "translation": "更好", "partOfSpeech": "形容词＋比较级", "example": "ياخشىراق." },
-      { "word": "چوڭى", "translation": "大的（名词化）", "partOfSpeech": "形容词＋3sg领属", "example": "چوڭى ئەللىك." },
-      { "word": "كىچىكى", "translation": "小的", "partOfSpeech": "形容词＋3sg领属", "example": "كىچىكى ئوتتۇز." },
-      { "word": "سۈپەتلىك", "translation": "优质的", "partOfSpeech": "形容词", "example": "سۈپەتلىكرەك." },
-      { "word": "بولغاچقا", "translation": "因为", "partOfSpeech": "连词", "example": "چوڭ بولغاچقا." },
-      { "word": "ئەمسە", "translation": "那么／既然如此", "partOfSpeech": "副词", "example": "ئەمسە ئالاي." },
+      {
+        "word": "قايسى",
+        "translation": "哪个",
+        "partOfSpeech": "代词",
+        "example": "قايسى ياخشى？"
+      },
+      {
+        "word": "چوڭراق",
+        "translation": "更大",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "بۇ چوڭراق."
+      },
+      {
+        "word": "كىچىكرەك",
+        "translation": "更小",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "ئۇ كىچىكرەك."
+      },
+      {
+        "word": "قىممەترەك",
+        "translation": "更贵",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "قىممەترەكمۇ？"
+      },
+      {
+        "word": "ئەرزانراق",
+        "translation": "更便宜",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "ئەرزانراقى."
+      },
+      {
+        "word": "ياخشىراق",
+        "translation": "更好",
+        "partOfSpeech": "形容词＋比较级",
+        "example": "ياخشىراق."
+      },
+      {
+        "word": "چوڭى",
+        "translation": "大的（名词化）",
+        "partOfSpeech": "形容词＋3sg领属",
+        "example": "چوڭى ئەللىك."
+      },
+      {
+        "word": "كىچىكى",
+        "translation": "小的",
+        "partOfSpeech": "形容词＋3sg领属",
+        "example": "كىچىكى ئوتتۇز."
+      },
+      {
+        "word": "سۈپەتلىك",
+        "translation": "优质的",
+        "partOfSpeech": "形容词",
+        "example": "سۈپەتلىكرەك."
+      },
+      {
+        "word": "بولغاچقا",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "چوڭ بولغاچقا."
+      },
+      {
+        "word": "ئەمسە",
+        "translation": "那么／既然如此",
+        "partOfSpeech": "副词",
+        "example": "ئەمسە ئالاي."
+      },
       { "word": "يەنە", "translation": "又／再", "partOfSpeech": "副词", "example": "يەنە بىرنى." }
     ]
   },

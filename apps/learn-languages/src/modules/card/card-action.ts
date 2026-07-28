@@ -16,10 +16,7 @@ import {
   serviceGetCardByWord,
   serviceReorderCards,
 } from "./card-service";
-import type {
-  ActionOutputCard,
-  ActionOutputGetCardByWord,
-} from "./card-action-dto";
+import type { ActionOutputCard, ActionOutputGetCardByWord } from "./card-action-dto";
 import type { RepoOutputCard } from "./card-repository-dto";
 import {
   validateActionInputCreateCard,
@@ -198,7 +195,10 @@ export async function actionReorderCards(
     const validated = validateActionInputReorderCards(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to reorder cards in this deck" };
+      return {
+        success: false,
+        message: "You do not have permission to reorder cards in this deck",
+      };
     }
     const result = await serviceReorderCards(validated.deckId, validated.cardIds);
     if (result.success) {

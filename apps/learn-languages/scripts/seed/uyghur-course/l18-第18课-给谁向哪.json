@@ -6,26 +6,94 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "نېمە قىلدىڭ؟ سوۋغات بەردىڭمۇ؟", "translation": "你做了什么？送礼物了吗？" },
-      { "speaker": "گۈلى", "text": "ھەئە، مەن ئانامغا گۈل بەردىم.", "translation": "是的，我给妈妈送了花。" },
-      { "speaker": "ئەلى", "text": "ئاكاڭچۇ؟ ئۇ كىمگە بەردى؟", "translation": "你哥哥呢？他给谁？" },
-      { "speaker": "گۈلى", "text": "ئاكام دادامغا كىتاب بەردى.", "translation": "我哥哥给爸爸一本书。" },
+      {
+        "speaker": "ئەلى",
+        "text": "نېمە قىلدىڭ؟ سوۋغات بەردىڭمۇ؟",
+        "translation": "你做了什么？送礼物了吗？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ھەئە، مەن ئانامغا گۈل بەردىم.",
+        "translation": "是的，我给妈妈送了花。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئاكاڭچۇ؟ ئۇ كىمگە بەردى؟",
+        "translation": "你哥哥呢？他给谁？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئاكام دادامغا كىتاب بەردى.",
+        "translation": "我哥哥给爸爸一本书。"
+      },
       { "speaker": "ئەلى", "text": "ساڭا كىم بەردى؟", "translation": "谁给了你？" },
-      { "speaker": "گۈلى", "text": "ماڭا سىڭلىم بەردى، رەسىم بەردى.", "translation": "我妹妹给了我，给了画。" },
-      { "speaker": "ئەلى", "text": "بەك ياخشى! ماڭىمۇ بىر نەرسە بەر!", "translation": "太好了！也给我点东西！" },
-      { "speaker": "گۈلى", "text": "ماقۇل، ساڭا قەلەم بېرەي.", "translation": "好的，我给你一支笔。" }
+      {
+        "speaker": "گۈلى",
+        "text": "ماڭا سىڭلىم بەردى، رەسىم بەردى.",
+        "translation": "我妹妹给了我，给了画。"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "بەك ياخشى! ماڭىمۇ بىر نەرسە بەر!",
+        "translation": "太好了！也给我点东西！"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ماقۇل، ساڭا قەلەم بېرەي.",
+        "translation": "好的，我给你一支笔。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "بەرمەك", "translation": "给／给予", "partOfSpeech": "动词", "example": "ئانامغا بەردىم." },
-      { "word": "ئېلىش", "translation": "拿／取／买", "partOfSpeech": "动词", "example": "مەن ئالدىم." },
-      { "word": "خەت", "translation": "信／字", "partOfSpeech": "名词", "example": "گۈلىگە خەت يازدىم." },
-      { "word": "جاۋاب", "translation": "回答／答复", "partOfSpeech": "名词", "example": "ماڭا جاۋاب بەردى." },
-      { "word": "رەسىم", "translation": "画／图画", "partOfSpeech": "名词", "example": "رەسىم سىزدىم." },
-      { "word": "سوۋغات", "translation": "礼物", "partOfSpeech": "名词", "example": "سوۋغات بەردىم." },
-      { "word": "سىزماق", "translation": "画／绘制", "partOfSpeech": "动词", "example": "رەسىم سىزدىم." },
-      { "word": "بىر-بىرىگە", "translation": "互相／彼此", "partOfSpeech": "代词＋向格", "example": "بىر-بىرىمىزگە بەردۇق." },
+      {
+        "word": "بەرمەك",
+        "translation": "给／给予",
+        "partOfSpeech": "动词",
+        "example": "ئانامغا بەردىم."
+      },
+      {
+        "word": "ئېلىش",
+        "translation": "拿／取／买",
+        "partOfSpeech": "动词",
+        "example": "مەن ئالدىم."
+      },
+      {
+        "word": "خەت",
+        "translation": "信／字",
+        "partOfSpeech": "名词",
+        "example": "گۈلىگە خەت يازدىم."
+      },
+      {
+        "word": "جاۋاب",
+        "translation": "回答／答复",
+        "partOfSpeech": "名词",
+        "example": "ماڭا جاۋاب بەردى."
+      },
+      {
+        "word": "رەسىم",
+        "translation": "画／图画",
+        "partOfSpeech": "名词",
+        "example": "رەسىم سىزدىم."
+      },
+      {
+        "word": "سوۋغات",
+        "translation": "礼物",
+        "partOfSpeech": "名词",
+        "example": "سوۋغات بەردىم."
+      },
+      {
+        "word": "سىزماق",
+        "translation": "画／绘制",
+        "partOfSpeech": "动词",
+        "example": "رەسىم سىزدىم."
+      },
+      {
+        "word": "بىر-بىرىگە",
+        "translation": "互相／彼此",
+        "partOfSpeech": "代词＋向格",
+        "example": "بىر-بىرىمىزگە بەردۇق."
+      },
       { "word": "ئىچمەك", "translation": "喝", "partOfSpeech": "动词", "example": "سۇ ئىچتىم." },
       { "word": "يېمەك", "translation": "吃", "partOfSpeech": "动词", "example": "نان يېدىم." },
       { "word": "نان", "translation": "馕／饼", "partOfSpeech": "名词", "example": "نان يېدىم." },

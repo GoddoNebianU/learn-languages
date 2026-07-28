@@ -8,9 +8,21 @@
     "lines": [
       { "speaker": "ئوقۇتقۇچى", "text": "بالىلار، ئولتۇرۇڭلار!", "translation": "孩子们，坐下！" },
       { "speaker": "ئوقۇغۇچىلار", "text": "ماقۇل، ئوقۇتقۇچى.", "translation": "好的，老师。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "كىتابنى ئېچىڭلار، دەرسنى ئاڭلاڭلار.", "translation": "打开书，听课。" },
-      { "speaker": "ئوقۇغۇچىلار", "text": "ماقۇل. بىز ئاڭلايمىز.", "translation": "好的。我们听。" },
-      { "speaker": "ئوقۇتقۇچى", "text": "سوئال سوراڭلار، تەپىلماڭلار!", "translation": "提问吧，别害羞！" },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "كىتابنى ئېچىڭلار، دەرسنى ئاڭلاڭلار.",
+        "translation": "打开书，听课。"
+      },
+      {
+        "speaker": "ئوقۇغۇچىلار",
+        "text": "ماقۇل. بىز ئاڭلايمىز.",
+        "translation": "好的。我们听。"
+      },
+      {
+        "speaker": "ئوقۇتقۇچى",
+        "text": "سوئال سوراڭلار، تەپىلماڭلار!",
+        "translation": "提问吧，别害羞！"
+      },
       { "speaker": "ئەلى", "text": "ئوقۇتقۇچى، مەن سوراي.", "translation": "老师，我问。" },
       { "speaker": "ئوقۇتقۇچى", "text": "سورا، ئەلى! ياخشى!", "translation": "问吧，艾力！好！" },
       { "speaker": "ئەلى", "text": "رەھمەت! مەن چۈشەندىم.", "translation": "谢谢！我明白了。" }
@@ -18,18 +30,68 @@
   },
   "vocabulary": {
     "items": [
-      { "word": "ئولتۇرماق", "translation": "坐", "partOfSpeech": "动词", "example": "ئولتۇرۇڭلار." },
-      { "word": "ئاچماق", "translation": "打开", "partOfSpeech": "动词", "example": "كىتابنى ئېچىڭلار." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "سوئال سوراڭلار." },
-      { "word": "تەپىلماق", "translation": "害羞／畏缩", "partOfSpeech": "动词", "example": "تەپىلماڭلار." },
-      { "word": "بالىلار", "translation": "孩子们", "partOfSpeech": "名词", "example": "بالىلار، ئولتۇرۇڭلار." },
+      {
+        "word": "ئولتۇرماق",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "ئولتۇرۇڭلار."
+      },
+      {
+        "word": "ئاچماق",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "كىتابنى ئېچىڭلار."
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "سوئال سوراڭلار."
+      },
+      {
+        "word": "تەپىلماق",
+        "translation": "害羞／畏缩",
+        "partOfSpeech": "动词",
+        "example": "تەپىلماڭلار."
+      },
+      {
+        "word": "بالىلار",
+        "translation": "孩子们",
+        "partOfSpeech": "名词",
+        "example": "بالىلار، ئولتۇرۇڭلار."
+      },
       { "word": "سوئال", "translation": "问题", "partOfSpeech": "名词", "example": "سوئال سوراڭ." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "دەرسنى ئاڭلاڭلار." },
-      { "word": "قىلماق", "translation": "做", "partOfSpeech": "动词", "example": "تاپشۇرۇقنى قىلىڭلار." },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "دەرسنى ئاڭلاڭلار."
+      },
+      {
+        "word": "قىلماق",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "تاپشۇرۇقنى قىلىڭلار."
+      },
       { "word": "چۈشەنمەك", "translation": "明白", "partOfSpeech": "动词", "example": "چۈشەندىم." },
-      { "word": "سوراش", "translation": "问（动名词）", "partOfSpeech": "动词", "example": "سوراڭلار." },
-      { "word": "ئوقۇتقۇچى", "translation": "老师", "partOfSpeech": "名词", "example": "ئوقۇتقۇچى دېدى." },
-      { "word": "ماقۇل", "translation": "好的／同意", "partOfSpeech": "感叹词", "example": "ماقۇل، ئوقۇتقۇچى." }
+      {
+        "word": "سوراش",
+        "translation": "问（动名词）",
+        "partOfSpeech": "动词",
+        "example": "سوراڭلار."
+      },
+      {
+        "word": "ئوقۇتقۇچى",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "ئوقۇتقۇچى دېدى."
+      },
+      {
+        "word": "ماقۇل",
+        "translation": "好的／同意",
+        "partOfSpeech": "感叹词",
+        "example": "ماقۇل، ئوقۇتقۇچى."
+      }
     ]
   },
   "grammar": {

@@ -28,7 +28,11 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { actionGetCardsByDeckId, actionDeleteCard, actionReorderCards } from "@/modules/card/card-action";
+import {
+  actionGetCardsByDeckId,
+  actionDeleteCard,
+  actionReorderCards,
+} from "@/modules/card/card-action";
 import { actionGetDeckById, actionDeleteDeck } from "@/modules/deck/deck-action";
 import type { ActionOutputCard } from "@/modules/card/card-action-dto";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
@@ -44,14 +48,9 @@ interface SortableCardItemProps {
 }
 
 function SortableCardItem({ card, isReadOnly, onDel, onUpdated }: SortableCardItemProps) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: card.id });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: card.id,
+  });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -240,9 +239,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         {isLoading ? (
           <VStack align="center" gap={4} className="p-8">
             <Skeleton variant="circular" className="h-8 w-8" />
-            <p className="text-sm text-gray-600">
-              {t("loadingProgress", { loaded, total })}
-            </p>
+            <p className="text-sm text-gray-600">{t("loadingProgress", { loaded, total })}</p>
             <div className="h-2 w-64 overflow-hidden rounded-full bg-primary-200">
               <div
                 className="h-full rounded-full bg-primary-500 transition-all duration-300"
@@ -260,10 +257,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
           >
-            <SortableContext
-              items={cards.map((c) => c.id)}
-              strategy={verticalListSortingStrategy}
-            >
+            <SortableContext items={cards.map((c) => c.id)} strategy={verticalListSortingStrategy}>
               {cards.map((card) => (
                 <SortableCardItem
                   key={card.id}
@@ -285,11 +279,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
         onAdded={refreshCards}
       />
 
-      <Modal
-        open={showDeleteDeckConfirm}
-        onClose={() => setShowDeleteDeckConfirm(false)}
-        size="sm"
-      >
+      <Modal open={showDeleteDeckConfirm} onClose={() => setShowDeleteDeckConfirm(false)} size="sm">
         <div className="p-4">
           <p className="mb-4 text-gray-700">{t("deleteDeckConfirm")}</p>
           <div className="flex justify-end gap-2">

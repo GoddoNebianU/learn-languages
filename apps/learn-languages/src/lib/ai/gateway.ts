@@ -24,7 +24,7 @@ const ACTIVITY_MAP: Record<string, string> = {
 export class AIGatewayError extends ExpectedError {
   constructor(
     message: string,
-    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED",
+    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED"
   ) {
     super(message);
     this.name = "AIGatewayError";
@@ -37,7 +37,7 @@ export async function callAI<T>(
   forceRefresh: boolean,
   executor: () => Promise<T>,
   userId?: string,
-  schema?: ZodType<T>,
+  schema?: ZodType<T>
 ): Promise<T> {
   const resolvedUserId = userId ?? (await getCurrentUserId());
   if (!resolvedUserId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);

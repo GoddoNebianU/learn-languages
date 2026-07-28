@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: Domani io ______ a casa tutto il giorno.",
-        "options": [
-          "sarò",
-          "sarai",
-          "sarà",
-          "saremo"
-        ],
+        "options": ["sarò", "sarai", "sarà", "saremo"],
         "answer": 0,
         "explanation": "Il soggetto è 'io', quindi la forma corretta è 'sarò'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale verbo è corretto? Loro ______ una torta per la festa.",
-        "options": [
-          "farò",
-          "farai",
-          "farà",
-          "faranno"
-        ],
+        "options": ["farò", "farai", "farà", "faranno"],
         "answer": 3,
         "explanation": "Il soggetto è 'loro', quindi la forma corretta è 'faranno'."
       },

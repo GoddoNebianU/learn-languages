@@ -81,14 +81,22 @@
  * retriggering this animation.
  */
 @keyframes lesson-section-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .lesson-section-in {
   animation: lesson-section-in 200ms ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  .lesson-section-in { animation: none; }
+  .lesson-section-in {
+    animation: none;
+  }
 }
 
 /**
@@ -114,9 +122,15 @@
  *   page h1 (text-2xl, 26px) > prose h1 (text-xl, 22px) > prose h2
  *   (text-lg, 19px) > prose h3 (text-base, 17px) > body (16px)
  */
-.prose.prose :where(h1) { font-size: var(--text-xl); }
-.prose.prose :where(h2) { font-size: var(--text-lg); }
-.prose.prose :where(h3) { font-size: var(--text-base); }
+.prose.prose :where(h1) {
+  font-size: var(--text-xl);
+}
+.prose.prose :where(h2) {
+  font-size: var(--text-lg);
+}
+.prose.prose :where(h3) {
+  font-size: var(--text-base);
+}
 
 /**
  * learn-languages 专属 @theme — 老维文（阿拉伯字母）字体栈
@@ -130,8 +144,9 @@
  * 到其他常见 Arabic 字体。
  */
 @theme {
-  --font-ug: var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma",
-             "Alkatip Tor", "Scheherazade New", "Amiri", serif;
+  --font-ug:
+    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor", "Scheherazade New", "Amiri",
+    serif;
 }
 
 /**
@@ -242,15 +257,30 @@ samp {
   }
 
   /* 标题紧凑、避免标题后断页 */
-  h1 { font-size: 17pt; }
-  h2 { font-size: 15.5pt; page-break-after: avoid; }
-  h3 { page-break-after: avoid; }
-  h4 { page-break-after: avoid; }
+  h1 {
+    font-size: 17pt;
+  }
+  h2 {
+    font-size: 15.5pt;
+    page-break-after: avoid;
+  }
+  h3 {
+    page-break-after: avoid;
+  }
+  h4 {
+    page-break-after: avoid;
+  }
 
   /* 表格：行不跨页、thead 重复、保留 RTL */
-  table { page-break-inside: auto; }
-  tr { page-break-inside: avoid; }
-  thead { display: table-header-group; }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
   th {
     background: #eaeaea !important;
     -webkit-print-color-adjust: exact;
@@ -264,7 +294,9 @@ samp {
   }
 
   /* 移除滚动锚点偏移 — 打印从顶部开始 */
-  .scroll-mt-20 { scroll-margin-top: 0 !important; }
+  .scroll-mt-20 {
+    scroll-margin-top: 0 !important;
+  }
 
   /* 链接不要打印出 URL（避免在每个 TOC 条目后跟 #id） */
   a[href]:after {

@@ -81,7 +81,9 @@ export const useSrtPlayerStore = create<SrtPlayerStore>()(
       setSubtitleUrl: (url) => set((state) => ({ subtitle: { ...state.subtitle, url } })),
       setSubtitleData: (data) => set((state) => ({ subtitle: { ...state.subtitle, data } })),
       setCurrentSubtitle: (text, index) =>
-        set((state) => ({ subtitle: { ...state.subtitle, currentText: text, currentIndex: index } })),
+        set((state) => ({
+          subtitle: { ...state.subtitle, currentText: text, currentIndex: index },
+        })),
       setCurrentTime: (time) => set((state) => ({ video: { ...state.video, currentTime: time } })),
       setDuration: (duration) => set((state) => ({ video: { ...state.video, duration } })),
       setPlaybackRate: (rate) =>

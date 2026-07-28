@@ -69,11 +69,20 @@ export function LibraryClient({ articles, languages }: LibraryClientProps) {
 
       {languages.length > 0 && (
         <HStack gap={2} align="center" wrap>
-          <Button variant={activeLang === "" ? "default" : "secondary"} size="sm" onClick={() => setActiveLang("")}>
+          <Button
+            variant={activeLang === "" ? "default" : "secondary"}
+            size="sm"
+            onClick={() => setActiveLang("")}
+          >
             {t("allLanguages")}
           </Button>
           {languages.map((lang) => (
-            <Button key={lang} variant={activeLang === lang ? "default" : "secondary"} size="sm" onClick={() => setActiveLang(lang)}>
+            <Button
+              key={lang}
+              variant={activeLang === lang ? "default" : "secondary"}
+              size="sm"
+              onClick={() => setActiveLang(lang)}
+            >
               {lang}
             </Button>
           ))}

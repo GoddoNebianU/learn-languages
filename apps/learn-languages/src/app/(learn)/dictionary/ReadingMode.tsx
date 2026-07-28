@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { DictionaryResult } from "./DictionaryResult";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
-import { actionGetCardByWord, actionCreateCard, actionUpdateCard, actionDeleteCard } from "@/modules/card/card-action";
+import {
+  actionGetCardByWord,
+  actionCreateCard,
+  actionUpdateCard,
+  actionDeleteCard,
+} from "@/modules/card/card-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 import type { TSharedItem } from "@/shared/types/dictionary-type";
 import { Input } from "@goddonebianu/design-system/input";
@@ -46,8 +51,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
   const prevLengthRef = useRef(0);
 
   const hasDeck = selectedDeckId !== null;
-  const isProcessing =
-    processingState === "looking-up" || processingState === "saving";
+  const isProcessing = processingState === "looking-up" || processingState === "saving";
 
   useEffect(() => {
     if (readingSearchResult) {
@@ -86,7 +90,9 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
       case "done":
         return {
           icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
-          text: lastResult ? t("savedStatus", { word: lastResult.word, deckName: lastResult.deckName }) : "",
+          text: lastResult
+            ? t("savedStatus", { word: lastResult.word, deckName: lastResult.deckName })
+            : "",
         };
       case "error":
         return {

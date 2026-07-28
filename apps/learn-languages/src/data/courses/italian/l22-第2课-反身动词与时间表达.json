@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Che ora è? (Sono le otto e un quarto) 意思是：",
-        "options": [
-          "八点整",
-          "八点一刻",
-          "八点半",
-          "差一刻八点"
-        ],
+        "options": ["八点整", "八点一刻", "八点半", "差一刻八点"],
         "answer": 1,
         "explanation": "‘e un quarto’表示过一刻，所以是八点一刻。"
       },

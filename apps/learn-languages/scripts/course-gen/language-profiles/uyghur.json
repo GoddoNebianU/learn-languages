@@ -137,15 +137,114 @@
     }
   ],
   "coreVocabulary": {
-    "pronouns": ["مەن men", "سەن sen", "سىز siz", "ئۇ u", "بىز biz", "سىلەر siler", "ئۇلار ular", "بۇ bu", "نېمە nëme"],
-    "greetings": ["ياخشىمۇسىز yaxshimusiz", "ئەسسالامۇ ئەلەيكۇم essalamu eleikum", "سالم salam", "رەھمەت rehmet", "خەير خوش xeyr xosh", "كەچۈرۈڭ kechürüng", "ھېچ ئىش يوق hech ish yoq"],
-    "highFreqVerbs": ["بول- bol- 是", "بار- bar- 去", "كەل- kel- 来", "قىل- qil- 做", "ئوقۇ- oqu- 学/读", "يې- yë- 吃", "ئىچ- ich- 喝", "كۆر- köz- 看", "دې- de- 说", "ئال- al- 买/拿", "بەر- ber- 给", "ئۆگەن- ögen- 学习", "بىل- bil- 知道", "چۈشەن- chüshen- 理解", "سۆزلە- sözle- 说", "ئىشلە- ishle- 工作"],
-    "numbers": ["بىر bir", "ئىككى ikki", "ئۈچ üch", "تۆت töt", "بەش besh", "ئالتە alte", "يەتتە yette", "سەككىز sekkiz", "توققۇز toqquz", "ئون on", "يىگىرمە yigirme", "ئوتتۇز ottuz", "يۈز yüz", "مىڭ ming"],
-    "family": ["ئاتا ata", "ئانا ana", "ئاكا aka", "ئاچا acha", "ئۇكا uka", "سىڭىل singil", "دوست dost", "ئوقۇتقۇچى oqutquchi"],
-    "food": ["سۇ suu", "چاي chay", "نان nan", "گۆش gösh", "پولۇ polu", "لەغمەن läghmän", "كاۋاپ kawap", "ئالما alma", "ئۈزۈم üzüm", "قوغۇن qoghun"],
-    "time": ["بۈگۈن bügün", "ئەتە ete", "تۈنۈگۈن tünügün", "ھازىر hazir", "كۈن kün", "ھەپتە hepte", "ئاي ay", "يىل yil", "سائەت saet"],
-    "places": ["ئۆy öy", "مەكتەپ mektep", "بازار bazar", "دوختۇرخانا doxturxana", "چايخانا chayxana", "ئاشخانا ashxana", "كۈتۈپخانا kütpxana"],
-    "directions": ["ئۈستۈن üstün", "ئاستى asti", "ئىچى ichi", "سىرتى sirti", "ئالدى aldi", "كەينى keyni", "ئوڭ ong", "سول sol", "يېقىن yëqin", "يىراق yëraq"]
+    "pronouns": [
+      "مەن men",
+      "سەن sen",
+      "سىز siz",
+      "ئۇ u",
+      "بىز biz",
+      "سىلەر siler",
+      "ئۇلار ular",
+      "بۇ bu",
+      "نېمە nëme"
+    ],
+    "greetings": [
+      "ياخشىمۇسىز yaxshimusiz",
+      "ئەسسالامۇ ئەلەيكۇم essalamu eleikum",
+      "سالم salam",
+      "رەھمەت rehmet",
+      "خەير خوش xeyr xosh",
+      "كەچۈرۈڭ kechürüng",
+      "ھېچ ئىش يوق hech ish yoq"
+    ],
+    "highFreqVerbs": [
+      "بول- bol- 是",
+      "بار- bar- 去",
+      "كەل- kel- 来",
+      "قىل- qil- 做",
+      "ئوقۇ- oqu- 学/读",
+      "يې- yë- 吃",
+      "ئىچ- ich- 喝",
+      "كۆر- köz- 看",
+      "دې- de- 说",
+      "ئال- al- 买/拿",
+      "بەر- ber- 给",
+      "ئۆگەن- ögen- 学习",
+      "بىل- bil- 知道",
+      "چۈشەن- chüshen- 理解",
+      "سۆزلە- sözle- 说",
+      "ئىشلە- ishle- 工作"
+    ],
+    "numbers": [
+      "بىر bir",
+      "ئىككى ikki",
+      "ئۈچ üch",
+      "تۆت töt",
+      "بەش besh",
+      "ئالتە alte",
+      "يەتتە yette",
+      "سەككىز sekkiz",
+      "توققۇز toqquz",
+      "ئون on",
+      "يىگىرمە yigirme",
+      "ئوتتۇز ottuz",
+      "يۈز yüz",
+      "مىڭ ming"
+    ],
+    "family": [
+      "ئاتا ata",
+      "ئانا ana",
+      "ئاكا aka",
+      "ئاچا acha",
+      "ئۇكا uka",
+      "سىڭىل singil",
+      "دوست dost",
+      "ئوقۇتقۇچى oqutquchi"
+    ],
+    "food": [
+      "سۇ suu",
+      "چاي chay",
+      "نان nan",
+      "گۆش gösh",
+      "پولۇ polu",
+      "لەغمەن läghmän",
+      "كاۋاپ kawap",
+      "ئالما alma",
+      "ئۈزۈم üzüm",
+      "قوغۇن qoghun"
+    ],
+    "time": [
+      "بۈگۈن bügün",
+      "ئەتە ete",
+      "تۈنۈگۈن tünügün",
+      "ھازىر hazir",
+      "كۈن kün",
+      "ھەپتە hepte",
+      "ئاي ay",
+      "يىل yil",
+      "سائەت saet"
+    ],
+    "places": [
+      "ئۆy öy",
+      "مەكتەپ mektep",
+      "بازار bazar",
+      "دوختۇرخانا doxturxana",
+      "چايخانا chayxana",
+      "ئاشخانا ashxana",
+      "كۈتۈپخانا kütpxana"
+    ],
+    "directions": [
+      "ئۈستۈن üstün",
+      "ئاستى asti",
+      "ئىچى ichi",
+      "سىرتى sirti",
+      "ئالدى aldi",
+      "كەينى keyni",
+      "ئوڭ ong",
+      "سول sol",
+      "يېقىن yëqin",
+      "يىراق yëraq"
+    ]
   },
   "coreDialogueScenes": [
     "问候（yaxshimusiz / qandaq ehwalingiz / rehmet）",

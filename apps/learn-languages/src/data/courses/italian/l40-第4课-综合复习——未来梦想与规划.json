@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: 'Quando ___ trent'anni, viaggerò per il mondo.'",
-        "options": [
-          "avrò",
-          "ho",
-          "avevo",
-          "avrei"
-        ],
+        "options": ["avrò", "ho", "avevo", "avrei"],
         "answer": 0,
         "explanation": "Nelle frasi temporali con 'quando' che si riferiscono al futuro, si usa il futuro semplice. 'Avere' al futuro è 'avrò'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta del verbo 'fare' alla terza persona singolare del futuro?",
-        "options": [
-          "farà",
-          "faccia",
-          "faceva",
-          "ha fatto"
-        ],
+        "options": ["farà", "faccia", "faceva", "ha fatto"],
         "answer": 0,
         "explanation": "'Fare' al futuro semplice ha la radice 'far-' e la desinenza '-à' per la terza persona singolare: 'farà'."
       },

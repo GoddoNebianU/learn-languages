@@ -7,9 +7,7 @@ import { SignUpClient } from "./SignUpClient";
 export default async function SignUpPage() {
   if (!(await hasCapability("signup"))) notFound();
   return (
-    <Suspense
-      fallback={<Spinner />}
-    >
+    <Suspense fallback={<Spinner />}>
       <SignUpClient />
     </Suspense>
   );

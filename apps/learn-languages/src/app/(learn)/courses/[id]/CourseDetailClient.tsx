@@ -40,11 +40,7 @@ interface CourseDetailClientProps {
   currentUserId: string | null;
 }
 
-export function CourseDetailClient({
-  course,
-  chapters,
-  currentUserId,
-}: CourseDetailClientProps) {
+export function CourseDetailClient({ course, chapters, currentUserId }: CourseDetailClientProps) {
   const t = useTranslations("courses.detail");
   const tc = useTranslations("courses");
   const { handleResultMessage } = useAuthToast();
@@ -59,23 +55,29 @@ export function CourseDetailClient({
       setEnrollLoading(false);
       return;
     }
-    actionCheckEnrollment(course.id).then((res) => {
-      if (res.success && res.data) setEnrolled(res.data.enrolled);
-      setEnrollLoading(false);
-    }).catch(() => setEnrollLoading(false));
+    actionCheckEnrollment(course.id)
+      .then((res) => {
+        if (res.success && res.data) setEnrolled(res.data.enrolled);
+        setEnrollLoading(false);
+      })
+      .catch(() => setEnrollLoading(false));
   }, [course.id, currentUserId]);
 
   useEffect(() => {
     if (!currentUserId) return;
-    import("@/modules/course/course-progress-action").then(({ actionGetCourseProgress }) => {
-      actionGetCourseProgress(course.id).then((res) => {
-        if (res.success && res.data) {
-          const map: Record<string, string> = {};
-          for (const item of res.data.items) map[item.id] = item.status;
-          setProgress(map);
-        }
-      }).catch(() => {});
-    }).catch(() => {});
+    import("@/modules/course/course-progress-action")
+      .then(({ actionGetCourseProgress }) => {
+        actionGetCourseProgress(course.id)
+          .then((res) => {
+            if (res.success && res.data) {
+              const map: Record<string, string> = {};
+              for (const item of res.data.items) map[item.id] = item.status;
+              setProgress(map);
+            }
+          })
+          .catch(() => {});
+      })
+      .catch(() => {});
   }, [course.id, currentUserId]);
 
   const handleToggleEnroll = async () => {
@@ -134,19 +136,20 @@ export function CourseDetailClient({
         </Card>
       ) : (
         <VStack gap={3} align="stretch">
-          {currentUserId && (() => {
-            const total = chapters.reduce((acc, ch) => acc + ch.items.length, 0);
-            const done = Object.values(progress).filter((s) => s === "completed").length;
-            return (
-              <Progress
-                variant="success"
-                value={total > 0 ? (done / total) * 100 : 0}
-                size="sm"
-                showLabel={false}
-                className="flex-1"
-              />
-            );
-          })()}
+          {currentUserId &&
+            (() => {
+              const total = chapters.reduce((acc, ch) => acc + ch.items.length, 0);
+              const done = Object.values(progress).filter((s) => s === "completed").length;
+              return (
+                <Progress
+                  variant="success"
+                  value={total > 0 ? (done / total) * 100 : 0}
+                  size="sm"
+                  showLabel={false}
+                  className="flex-1"
+                />
+              );
+            })()}
           {chapters.map((chapter, idx) => {
             const singleItem = chapter.items.length === 1 ? chapter.items[0] : null;
 
@@ -167,11 +170,17 @@ export function CourseDetailClient({
                             : "bg-primary-100 text-primary-700"
                         }`}
                       >
-                        {status === "completed" ? <CheckCircle2 size={16} className="text-success-500" /> : idx + 1}
+                        {status === "completed" ? (
+                          <CheckCircle2 size={16} className="text-success-500" />
+                        ) : (
+                          idx + 1
+                        )}
                       </span>
                       <BookOpen size={16} className="shrink-0 text-gray-400" />
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold text-gray-900">{singleItem.title}</span>
+                        <span className="block text-sm font-semibold text-gray-900">
+                          {singleItem.title}
+                        </span>
                         {titlesDiffer && (
                           <span className="block text-xs text-gray-400">{chapter.title}</span>
                         )}
@@ -197,7 +206,9 @@ export function CourseDetailClient({
                     {idx + 1}
                   </span>
                   <span className="flex-1 font-semibold text-gray-900">{chapter.title}</span>
-                  <Badge variant="neutral">{t("lessonsCount", { count: chapter.items.length })}</Badge>
+                  <Badge variant="neutral">
+                    {t("lessonsCount", { count: chapter.items.length })}
+                  </Badge>
                   <Link
                     href={`/memorize?course=${course.id}&chapter=${chapter.id}`}
                     className="inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-3 py-1.5 text-sm font-medium text-primary-700 transition-colors hover:bg-primary-100"
@@ -218,13 +229,21 @@ export function CourseDetailClient({
                         className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-gray-50"
                       >
                         <span className="text-gray-400">
-                          {item.type === "LESSON" ? <BookOpen size={16} /> :
-                           item.type === "ARTICLE" ? <FileText size={16} /> :
-                           item.type === "DIALOGUE" ? <MessagesSquare size={16} /> :
-                           item.type === "EXERCISE" ? <ListChecks size={16} /> :
-                           <BookOpen size={16} />}
+                          {item.type === "LESSON" ? (
+                            <BookOpen size={16} />
+                          ) : item.type === "ARTICLE" ? (
+                            <FileText size={16} />
+                          ) : item.type === "DIALOGUE" ? (
+                            <MessagesSquare size={16} />
+                          ) : item.type === "EXERCISE" ? (
+                            <ListChecks size={16} />
+                          ) : (
+                            <BookOpen size={16} />
+                          )}
                         </span>
-                        <span className="flex-1 text-sm font-medium text-gray-800">{item.title}</span>
+                        <span className="flex-1 text-sm font-medium text-gray-800">
+                          {item.title}
+                        </span>
                         <ChevronRight size={16} className="text-gray-300" />
                       </Link>
                     ))}

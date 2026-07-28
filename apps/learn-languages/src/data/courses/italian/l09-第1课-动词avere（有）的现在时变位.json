@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Marco ___ una macchina rossa.",
-        "options": [
-          "ho",
-          "hai",
-          "ha",
-          "hanno"
-        ],
+        "options": ["ho", "hai", "ha", "hanno"],
         "answer": 2,
         "explanation": "Marco è terza persona singolare, quindi si usa 'ha'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Io ___ vent'anni.",
-        "options": [
-          "ho",
-          "hai",
-          "ha",
-          "hanno"
-        ],
+        "options": ["ho", "hai", "ha", "hanno"],
         "answer": 0,
         "explanation": "Io richiede la forma 'ho'."
       },

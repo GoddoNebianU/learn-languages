@@ -10,7 +10,7 @@ function loadSyllabus(slug: string) {
   const raw = JSON.parse(readFileSync(join(DATA_DIR, slug, "syllabus.json"), "utf8"));
   if (Array.isArray(raw.chapterFiles) && !Array.isArray(raw.chapters)) {
     raw.chapters = raw.chapterFiles.map((rel: string) =>
-      JSON.parse(readFileSync(join(DATA_DIR, slug, rel), "utf8")),
+      JSON.parse(readFileSync(join(DATA_DIR, slug, rel), "utf8"))
     );
     delete raw.chapterFiles;
   }
@@ -44,7 +44,7 @@ describe("buildLessonPromptParts — cache-stability contract", () => {
       0,
       0,
       "## 质量参考\n示例文章: ...",
-      undefined,
+      undefined
     );
 
     // few-shot changes the system content but is itself stable across lessons
@@ -53,7 +53,7 @@ describe("buildLessonPromptParts — cache-stability contract", () => {
       3,
       1,
       "## 质量参考\n示例文章: ...",
-      undefined,
+      undefined
     );
     expect(withFewShot.system).toBe(withFewShotAgain.system);
     expect(without.system).not.toBe(withFewShot.system);

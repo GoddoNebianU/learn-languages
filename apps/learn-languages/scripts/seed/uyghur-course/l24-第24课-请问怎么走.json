@@ -6,30 +6,95 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "كەچۈرۈڭ ئاكا، مەكتەپ نەدە؟", "translation": "劳驾哥哥，学校在哪里？" },
-      { "speaker": "ئادەم", "text": "مەكتەپ ئاۋۇ تەرەپتە. يېقىن.", "translation": "学校在那边。很近。" },
+      {
+        "speaker": "ئەلى",
+        "text": "كەچۈرۈڭ ئاكا، مەكتەپ نەدە؟",
+        "translation": "劳驾哥哥，学校在哪里？"
+      },
+      {
+        "speaker": "ئادەم",
+        "text": "مەكتەپ ئاۋۇ تەرەپتە. يېقىن.",
+        "translation": "学校在那边。很近。"
+      },
       { "speaker": "ئەلى", "text": "قانداق ماڭىمەن؟", "translation": "我怎么走？" },
-      { "speaker": "ئادەم", "text": "مۇشۇ يولدىن مېڭىڭ. ئۇدۇل مېڭىڭ.", "translation": "沿这条路走。直走。" },
+      {
+        "speaker": "ئادەم",
+        "text": "مۇشۇ يولدىن مېڭىڭ. ئۇدۇل مېڭىڭ.",
+        "translation": "沿这条路走。直走。"
+      },
       { "speaker": "ئەلى", "text": "ئاندىن قېنى؟", "translation": "然后呢？" },
-      { "speaker": "ئادەم", "text": "ئاندىن سولغا بۇرۇلۇڭ. ئوڭغا ئەمەس.", "translation": "然后左转。不是右。" },
+      {
+        "speaker": "ئادەم",
+        "text": "ئاندىن سولغا بۇرۇلۇڭ. ئوڭغا ئەمەس.",
+        "translation": "然后左转。不是右。"
+      },
       { "speaker": "ئەلى", "text": "ماقۇل. يىراقمۇ؟", "translation": "好的。远吗？" },
-      { "speaker": "ئادەم", "text": "ياق، يېقىن. ئىككى مىنۇتتا بارىسىز.", "translation": "不，近。两分钟就到。" }
+      {
+        "speaker": "ئادەم",
+        "text": "ياق، يېقىن. ئىككى مىنۇتتا بارىسىز.",
+        "translation": "不，近。两分钟就到。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
       { "word": "يول", "translation": "路", "partOfSpeech": "名词", "example": "يولدىن ماڭدىم." },
-      { "word": "تەرەپ", "translation": "方向／边", "partOfSpeech": "名词", "example": "ئاۋۇ تەرەپتە." },
-      { "word": "سول", "translation": "左", "partOfSpeech": "名词／形容词", "example": "سولغا بۇرۇلۇڭ." },
-      { "word": "ئوڭ", "translation": "右", "partOfSpeech": "名词／形容词", "example": "ئوڭغا بۇرۇلۇڭ." },
-      { "word": "ئۇدۇل", "translation": "直／一直", "partOfSpeech": "副词", "example": "ئۇدۇل مېڭىڭ." },
+      {
+        "word": "تەرەپ",
+        "translation": "方向／边",
+        "partOfSpeech": "名词",
+        "example": "ئاۋۇ تەرەپتە."
+      },
+      {
+        "word": "سول",
+        "translation": "左",
+        "partOfSpeech": "名词／形容词",
+        "example": "سولغا بۇرۇلۇڭ."
+      },
+      {
+        "word": "ئوڭ",
+        "translation": "右",
+        "partOfSpeech": "名词／形容词",
+        "example": "ئوڭغا بۇرۇلۇڭ."
+      },
+      {
+        "word": "ئۇدۇل",
+        "translation": "直／一直",
+        "partOfSpeech": "副词",
+        "example": "ئۇدۇل مېڭىڭ."
+      },
       { "word": "يېقىن", "translation": "近", "partOfSpeech": "形容词", "example": "يېقىن." },
       { "word": "يىراق", "translation": "远", "partOfSpeech": "形容词", "example": "يىراقمۇ？" },
-      { "word": "مۇشۇ", "translation": "这／这个", "partOfSpeech": "代词", "example": "مۇشۇ يولدىن." },
-      { "word": "ئاندىن", "translation": "然后／之后", "partOfSpeech": "副词", "example": "ئاندىن بۇرۇلۇڭ." },
-      { "word": "بۇرۇلماق", "translation": "转／转弯", "partOfSpeech": "动词", "example": "سولغا بۇرۇلۇڭ." },
-      { "word": "مېڭىش", "translation": "走／行", "partOfSpeech": "动词", "example": "يولدىن مېڭىڭ." },
-      { "word": "كەچۈرۈڭ", "translation": "劳驾／对不起", "partOfSpeech": "感叹词", "example": "كەچۈرۈڭ ئاكا." }
+      {
+        "word": "مۇشۇ",
+        "translation": "这／这个",
+        "partOfSpeech": "代词",
+        "example": "مۇشۇ يولدىن."
+      },
+      {
+        "word": "ئاندىن",
+        "translation": "然后／之后",
+        "partOfSpeech": "副词",
+        "example": "ئاندىن بۇرۇلۇڭ."
+      },
+      {
+        "word": "بۇرۇلماق",
+        "translation": "转／转弯",
+        "partOfSpeech": "动词",
+        "example": "سولغا بۇرۇلۇڭ."
+      },
+      {
+        "word": "مېڭىش",
+        "translation": "走／行",
+        "partOfSpeech": "动词",
+        "example": "يولدىن مېڭىڭ."
+      },
+      {
+        "word": "كەچۈرۈڭ",
+        "translation": "劳驾／对不起",
+        "partOfSpeech": "感叹词",
+        "example": "كەچۈرۈڭ ئاكا."
+      }
     ]
   },
   "grammar": {

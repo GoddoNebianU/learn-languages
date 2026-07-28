@@ -40,7 +40,12 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
       }
       actions={
         markdown && !loading ? (
-          <IconButton onClick={() => start({ text, queryLang, definitionLang: defLang }, true)} disabled={loading} aria-label={t("regenerate")} title={t("regenerate")}>
+          <IconButton
+            onClick={() => start({ text, queryLang, definitionLang: defLang }, true)}
+            disabled={loading}
+            aria-label={t("regenerate")}
+            title={t("regenerate")}
+          >
             <RefreshCw size={16} />
           </IconButton>
         ) : undefined
@@ -48,7 +53,9 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
       onClose={onClose}
     >
       <div className="shrink-0 border-b border-gray-100 bg-gray-50 px-5 py-3">
-        <p className="text-sm text-gray-600" dir="auto">{text}</p>
+        <p className="text-sm text-gray-600" dir="auto">
+          {text}
+        </p>
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-4">
@@ -62,7 +69,10 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
         {error && !loading && (
           <div className="py-4 text-center text-sm text-muted-foreground">
             {isUnauthorizedMessage(error) ? (
-              <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className="text-primary-500 underline hover:text-primary-600">
+              <Link
+                href={`/login?redirect=${encodeURIComponent(pathname)}`}
+                className="text-primary-500 underline hover:text-primary-600"
+              >
                 {tc("pleaseLogin")}
               </Link>
             ) : (
@@ -71,7 +81,9 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
           </div>
         )}
 
-        {markdown && <MarkdownRenderer className="prose-sm text-gray-700">{markdown}</MarkdownRenderer>}
+        {markdown && (
+          <MarkdownRenderer className="prose-sm text-gray-700">{markdown}</MarkdownRenderer>
+        )}
       </div>
     </FloatingPanel>
   );

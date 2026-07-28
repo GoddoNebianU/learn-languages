@@ -82,17 +82,13 @@ describe("pickExamples", () => {
 
   it("matches whole words only, not substrings", () => {
     // "بار" must NOT match inside "بازارغا" (different whole word)
-    const candidates: VocabularyCandidate[] = [
-      { lemma: "بار", pos: "动词", surfaces: ["بار"] },
-    ];
+    const candidates: VocabularyCandidate[] = [{ lemma: "بار", pos: "动词", surfaces: ["بار"] }];
     const anchored = pickExamples(candidates, lesson());
     expect(anchored[0].exampleText).toBeUndefined();
   });
 
   it("leaves exampleText undefined when no span contains any surface form", () => {
-    const candidates: VocabularyCandidate[] = [
-      { lemma: "يوق", pos: "动词", surfaces: ["يوق"] },
-    ];
+    const candidates: VocabularyCandidate[] = [{ lemma: "يوق", pos: "动词", surfaces: ["يوق"] }];
     const anchored = pickExamples(candidates, lesson());
     expect(anchored[0].exampleText).toBeUndefined();
     expect(anchored[0].exampleTranslation).toBeUndefined();

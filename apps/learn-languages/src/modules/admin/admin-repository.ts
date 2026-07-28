@@ -11,7 +11,6 @@ export interface Capabilities {
   userProfile: boolean;
   social: boolean;
   email: boolean;
-
 }
 
 export interface RepoOutputSystemConfig {
@@ -159,10 +158,7 @@ export async function repoDeleteUserCascade(userId: string): Promise<void> {
   log.info("User deleted", { userId });
 }
 
-export async function repoSetUserEmailVerified(
-  userId: string,
-  verified: boolean
-): Promise<void> {
+export async function repoSetUserEmailVerified(userId: string, verified: boolean): Promise<void> {
   await prisma.user.update({
     where: { id: userId },
     data: { emailVerified: verified },
@@ -198,10 +194,7 @@ export async function repoUpdateUser(input: RepoInputUpdateUser): Promise<void> 
   log.info("User updated", { userId: input.userId });
 }
 
-export async function repoUpdateUserPassword(
-  userId: string,
-  passwordHash: string
-): Promise<void> {
+export async function repoUpdateUserPassword(userId: string, passwordHash: string): Promise<void> {
   await prisma.account.updateMany({
     where: { userId, providerId: "credential" },
     data: { password: passwordHash },

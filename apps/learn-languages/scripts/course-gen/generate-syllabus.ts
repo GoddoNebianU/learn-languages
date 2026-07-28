@@ -11,7 +11,12 @@ import { z } from "zod";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { callDeepSeek, stripMarkdownJson, printCost, critiqueAndRevise } from "../shared/llm-client";
+import {
+  callDeepSeek,
+  stripMarkdownJson,
+  printCost,
+  critiqueAndRevise,
+} from "../shared/llm-client";
 import { loadProfile, buildProfileGuidance, type LanguageProfile } from "./language-profiles";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -30,19 +35,23 @@ const syllabusSchema = z.object({
     scriptEnforcement: z.string(),
     teachingPrinciples: z.string(),
   }),
-  chapters: z.array(z.object({
-    id: z.string(),
-    title: z.string(),
-    goal: z.string(),
-    lessons: z.array(z.object({
+  chapters: z.array(
+    z.object({
       id: z.string(),
       title: z.string(),
-      role: z.enum(["intro", "expand", "synthesis", "review"]),
-      grammarPoints: z.array(z.string()),
-      vocabularyDomain: z.string(),
-      dialogueScene: z.string(),
-    })),
-  })),
+      goal: z.string(),
+      lessons: z.array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          role: z.enum(["intro", "expand", "synthesis", "review"]),
+          grammarPoints: z.array(z.string()),
+          vocabularyDomain: z.string(),
+          dialogueScene: z.string(),
+        })
+      ),
+    })
+  ),
 });
 
 type Syllabus = z.infer<typeof syllabusSchema>;
@@ -60,13 +69,18 @@ function parseArgs() {
   const noProfile = args.includes("--no-profile");
 
   if (!lang) {
-    console.error("Usage: npx tsx scripts/seed/generate-syllabus.ts --lang <language> [--learner Chinese] [--chapters 12] [--level 'beginner to intermediate'] [--no-profile]");
+    console.error(
+      "Usage: npx tsx scripts/seed/generate-syllabus.ts --lang <language> [--learner Chinese] [--chapters 12] [--level 'beginner to intermediate'] [--no-profile]"
+    );
     process.exit(1);
   }
   return { lang, learner, chapters, level, noProfile };
 }
 
-function buildPrompt(opts: { lang: string; learner: string; chapters: number; level: string }, profile: LanguageProfile | null): string {
+function buildPrompt(
+  opts: { lang: string; learner: string; chapters: number; level: string },
+  profile: LanguageProfile | null
+): string {
   const profileGuidance = profile ? buildProfileGuidance(profile) : null;
   const analysisInstructions = profile
     ? `## 第一步：语言分析（来自权威教学档案，必须直接采用）
@@ -152,11 +166,15 @@ ${analysisInstructions}
 
 async function main() {
   const opts = parseArgs();
-  console.log(`Generating syllabus: ${opts.lang} → ${opts.learner}, ${opts.chapters} chapters, ${opts.level}`);
+  console.log(
+    `Generating syllabus: ${opts.lang} → ${opts.learner}, ${opts.chapters} chapters, ${opts.level}`
+  );
 
   const profile = opts.noProfile ? null : loadProfile(opts.lang);
   if (profile) {
-    console.log(`Loaded research-derived profile: ${profile.script.name} (${profile.script.letterCount} letters, source: ${profile.source ?? profile.slug})`);
+    console.log(
+      `Loaded research-derived profile: ${profile.script.name} (${profile.script.letterCount} letters, source: ${profile.source ?? profile.slug})`
+    );
   } else if (!opts.noProfile) {
     console.log("No profile found — falling back to LLM free-form language analysis");
   } else {
@@ -172,7 +190,7 @@ async function main() {
         { role: "system", content: "你是一位语言课程设计专家，只返回 JSON 格式的教学大纲。" },
         { role: "user", content: buildPrompt(opts, profile) },
       ],
-      { jsonMode: true, thinking: true, temperature: 0.5 },
+      { jsonMode: true, thinking: true, temperature: 0.5 }
     );
 
     try {
@@ -182,9 +200,13 @@ async function main() {
         syllabus = result.data;
         break;
       }
-      console.error(`Attempt ${attempt + 1}: validation failed: ${JSON.stringify(result.error.issues.slice(0, 2))}`);
+      console.error(
+        `Attempt ${attempt + 1}: validation failed: ${JSON.stringify(result.error.issues.slice(0, 2))}`
+      );
     } catch (e) {
-      console.error(`Attempt ${attempt + 1}: JSON parse failed: ${e instanceof Error ? e.message : e}`);
+      console.error(
+        `Attempt ${attempt + 1}: JSON parse failed: ${e instanceof Error ? e.message : e}`
+      );
     }
   }
 
@@ -231,8 +253,13 @@ async function main() {
   console.log(`Chapters: ${syllabus.chapters.length}, Lessons: ${totalLessons}`);
   console.log(`\nNext steps:`);
   console.log(`  1. Review and edit ${syllabusPath}`);
-  console.log(`  2. Run: DEEPSEEK_API_KEY=REDACTED
+  console.log(
+    `  2. Run: DEEPSEEK_API_KEY=REDACTED
+  );
   printCost("Syllabus generation");
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

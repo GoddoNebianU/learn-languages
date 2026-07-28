@@ -79,9 +79,8 @@ function analyzeFile(
   checker: ts.TypeChecker,
   usedKeys: Set<string>,
   dynamicKeySites: string[],
-  rootNamespaceSites: string[],
+  rootNamespaceSites: string[]
 ): void {
-
   const walk = (visit: (n: ts.Node) => void) => {
     const go = (n: ts.Node) => {
       visit(n);
@@ -163,7 +162,7 @@ function analyzeFile(
       const ns = nsArg ? literalText(nsArg) : null;
       if (ns === null) {
         rootNamespaceSites.push(
-          `${filePath}:${sf.getLineAndCharacterOfPosition(decl.getStart()).line + 1}`,
+          `${filePath}:${sf.getLineAndCharacterOfPosition(decl.getStart()).line + 1}`
         );
         continue;
       }
@@ -246,7 +245,7 @@ function analyzeFile(
     }
 
     dynamicKeySites.push(
-      `${filePath}:${sf.getLineAndCharacterOfPosition(node.getStart()).line + 1}`,
+      `${filePath}:${sf.getLineAndCharacterOfPosition(node.getStart()).line + 1}`
     );
   });
 }

@@ -17,11 +17,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CourseDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function CourseDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
   const course = getCourse(id);
@@ -37,11 +33,5 @@ export default async function CourseDetailPage({
     })),
   }));
 
-  return (
-    <CourseDetailClient
-      course={course}
-      chapters={chaptersWithItems}
-      currentUserId={userId}
-    />
-  );
+  return <CourseDetailClient course={course} chapters={chaptersWithItems} currentUserId={userId} />;
 }

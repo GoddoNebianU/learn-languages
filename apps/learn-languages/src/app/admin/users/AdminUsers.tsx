@@ -3,14 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  UserPlus,
-  Trash2,
-  CheckCircle2,
-  Circle,
-  Pencil,
-} from "lucide-react";
+import { ArrowLeft, UserPlus, Trash2, CheckCircle2, Circle, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@goddonebianu/design-system/button";
@@ -161,7 +154,12 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
         )}
 
         <Field label={t("search")}>
-          <Input variant="bordered" value={search} onChange={(e) => handleSearch(e.target.value)} placeholder={t("searchPlaceholder")} />
+          <Input
+            variant="bordered"
+            value={search}
+            onChange={(e) => handleSearch(e.target.value)}
+            placeholder={t("searchPlaceholder")}
+          />
         </Field>
 
         <Card variant="bordered" padding="md">
@@ -216,11 +214,7 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                           >
                             {isDeleting ? t("deleting") : t("confirmDelete")}
                           </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setConfirmingId(null)}
-                          >
+                          <Button variant="ghost" size="sm" onClick={() => setConfirmingId(null)}>
                             {t("cancel")}
                           </Button>
                         </span>
@@ -241,7 +235,9 @@ export function AdminUsers({ initialUsers, initialSearch }: AdminUsersProps) {
                             onClick={() => setConfirmingId(user.id)}
                             disabled={isSystemAdmin(user)}
                             aria-label={t("deleteUser")}
-                            title={isSystemAdmin(user) ? t("cannotDeleteSystemAdmin") : t("deleteUser")}
+                            title={
+                              isSystemAdmin(user) ? t("cannotDeleteSystemAdmin") : t("deleteUser")
+                            }
                           />
                         </span>
                       )}

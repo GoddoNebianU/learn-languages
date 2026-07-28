@@ -26,7 +26,7 @@ export function EnrichedText({ text }: EnrichedTextProps) {
     <>
       {segments.map((seg, i) =>
         seg.isUg ? (
-          <span key={i} dir="rtl" className="font-ug isolate inline-block">
+          <span key={i} dir="rtl" className="isolate inline-block font-ug">
             {seg.text}
           </span>
         ) : (

@@ -51,7 +51,9 @@ function parseArgs(): { course: string; lang: string | null; chapters: number } 
   const chapters = parseInt(get("chapters") ?? "12", 10);
 
   if (!course) {
-    console.error("Usage: npx tsx scripts/course-gen/generate-all.ts --course <slug> [--lang <Lang>] [--chapters 12]");
+    console.error(
+      "Usage: npx tsx scripts/course-gen/generate-all.ts --course <slug> [--lang <Lang>] [--chapters 12]"
+    );
     console.error("  --course  course slug (required, e.g. uyghur2)");
     console.error("  --lang    target language for new course (triggers step 1)");
     console.error("  --chapters  number of chapters for step 1 (default 12)");
@@ -88,7 +90,7 @@ function buildSteps(opts: { course: string; lang: string | null; chapters: numbe
       script: "infer-genders.ts",
       label: `Step ${offset + 2}: infer-genders.ts (global)`,
       args: [],
-    },
+    }
   );
 
   return steps;
@@ -98,7 +100,9 @@ function verifySyllabus(course: string): void {
   const syllabusPath = join(COURSES_DIR, course, "syllabus.json");
   if (!existsSync(syllabusPath)) {
     console.error(`\nFAIL: syllabus.json not found at ${syllabusPath}`);
-    console.error(`Run step 1 first: npx tsx scripts/course-gen/generate-syllabus.ts --lang <Lang>`);
+    console.error(
+      `Run step 1 first: npx tsx scripts/course-gen/generate-syllabus.ts --lang <Lang>`
+    );
     process.exit(1);
   }
   const raw = JSON.parse(readFileSync(syllabusPath, "utf8")) as { id?: string };

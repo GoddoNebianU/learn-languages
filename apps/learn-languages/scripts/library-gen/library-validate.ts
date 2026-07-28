@@ -10,7 +10,7 @@ export function parseArticle(content: string): Article | null {
     const raw = JSON.parse(
       content.startsWith("```")
         ? content.replace(/```(?:json)?\s*([\s\S]*?)```/, "$1").trim()
-        : content,
+        : content
     );
     const result = articleSchema.safeParse(raw);
     return result.success ? result.data : null;

@@ -75,7 +75,12 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
         let offset = 0;
         const allCards: ActionOutputCard[] = [];
         while (true) {
-          const result = await actionGetCardsByDeckId({ deckId: id, limit: BATCH_SIZE, offset, includeHidden });
+          const result = await actionGetCardsByDeckId({
+            deckId: id,
+            limit: BATCH_SIZE,
+            offset,
+            includeHidden,
+          });
           if (ignore) return;
           if (!result.success || !result.data) {
             setError(result.message);

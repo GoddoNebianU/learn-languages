@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Penso che lui _____ un bravo attore.",
-        "options": [
-          "è",
-          "sia",
-          "sii",
-          "siamo"
-        ],
+        "options": ["è", "sia", "sii", "siamo"],
         "answer": 1,
         "explanation": "Dopo 'penso che' si usa il congiuntivo presente: 'sia' (terza persona singolare di essere)."
       },

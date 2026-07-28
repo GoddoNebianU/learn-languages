@@ -88,32 +88,36 @@ export async function actionAdminLogin(formData: FormData) {
     };
   }
 
-  return withActionErrorHandling(async () => {
-    const adminPassword = getAdminPassword();
+  return withActionErrorHandling(
+    async () => {
+      const adminPassword = getAdminPassword();
 
-    if (safeCompare(password, adminPassword)) {
-      loginAttempts.delete(ip);
-      await createAdminSession();
+      if (safeCompare(password, adminPassword)) {
+        loginAttempts.delete(ip);
+        await createAdminSession();
+        await logActivity({
+          userId: null,
+          action: ACTIVITY_ACTIONS.ADMIN.LOGIN,
+          entityType: "admin",
+          ip,
+        });
+        log.info("Admin authenticated");
+        return { success: true as const, message: "Logged in" };
+      }
+
       await logActivity({
         userId: null,
-        action: ACTIVITY_ACTIONS.ADMIN.LOGIN,
+        action: ACTIVITY_ACTIONS.ADMIN.LOGIN_FAILED,
         entityType: "admin",
         ip,
+        metadata: { reason: "invalid_password" },
       });
-      log.info("Admin authenticated");
-      return { success: true as const, message: "Logged in" };
-    }
-
-    await logActivity({
-      userId: null,
-      action: ACTIVITY_ACTIONS.ADMIN.LOGIN_FAILED,
-      entityType: "admin",
-      ip,
-      metadata: { reason: "invalid_password" },
-    });
-    recordFailedAttempt(ip);
-    return { success: false as const, message: "Invalid password" };
-  }, "Admin login failed", "Login failed");
+      recordFailedAttempt(ip);
+      return { success: false as const, message: "Invalid password" };
+    },
+    "Admin login failed",
+    "Login failed"
+  );
 }
 
 // @public
@@ -199,7 +203,11 @@ export async function actionUpdateAdminSettings(input: unknown) {
 const createUserSchema = z.object({
   name: z.string().min(1).max(100),
   email: z.string().email(),
-  username: z.string().min(3).max(30).regex(/^[a-zA-Z0-9_]+$/, "letters, numbers, underscores only"),
+  username: z
+    .string()
+    .min(3)
+    .max(30)
+    .regex(/^[a-zA-Z0-9_]+$/, "letters, numbers, underscores only"),
   password: z.string().min(8),
   emailVerified: z.boolean().optional(),
 });
@@ -276,7 +284,11 @@ const updateUserSchema = z.object({
   userId: z.string().min(1),
   name: z.string().min(1).max(100),
   email: z.string().email(),
-  username: z.string().min(3).max(30).regex(/^[a-zA-Z0-9_]+$/, "letters, numbers, underscores only"),
+  username: z
+    .string()
+    .min(3)
+    .max(30)
+    .regex(/^[a-zA-Z0-9_]+$/, "letters, numbers, underscores only"),
   password: z.string().optional(),
 });
 

@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Marco e Lucia ______ ballare insieme.",
-        "options": [
-          "posso",
-          "puoi",
-          "possono",
-          "potete"
-        ],
+        "options": ["posso", "puoi", "possono", "potete"],
         "answer": 2,
         "explanation": "Il soggetto è 'Marco e Lucia' (loro), quindi la forma corretta è 'possono'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Io non ______ cantare bene.",
-        "options": [
-          "so",
-          "sai",
-          "sa",
-          "sanno"
-        ],
+        "options": ["so", "sai", "sa", "sanno"],
         "answer": 0,
         "explanation": "Il soggetto è 'io', quindi la forma corretta è 'so'."
       },

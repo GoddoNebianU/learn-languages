@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: 'Io ______ andare al cinema stasera.' (volere)",
-        "options": [
-          "voglio",
-          "vuole",
-          "vogliamo",
-          "volete"
-        ],
+        "options": ["voglio", "vuole", "vogliamo", "volete"],
         "answer": 0,
         "explanation": "Con 'io' si usa 'voglio'."
       },

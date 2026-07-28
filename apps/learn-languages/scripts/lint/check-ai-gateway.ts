@@ -13,7 +13,8 @@ const AI_IMPORT_PATTERNS = [
 
 function walk(dir: string, out: string[]) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") || entry.name === "generated" || entry.name === "node_modules") continue;
+    if (entry.name.startsWith(".") || entry.name === "generated" || entry.name === "node_modules")
+      continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, out);
     else if (/\.ts$/.test(entry.name)) out.push(full);
@@ -43,7 +44,9 @@ for (const filePath of files) {
 }
 
 if (findings.length > 0) {
-  console.error(`FAIL: ${findings.length} file(s) import AI services without using callAI gateway:\n`);
+  console.error(
+    `FAIL: ${findings.length} file(s) import AI services without using callAI gateway:\n`
+  );
   for (const f of findings) console.error(`  ${f.file}  — ${f.reason}`);
   console.error(`\nAll AI calls must go through callAI() in src/lib/ai/gateway.ts.`);
   console.error(`See AGENTS.md for the rule.`);

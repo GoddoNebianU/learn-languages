@@ -82,7 +82,7 @@ export function printImageCost(label: string) {
 
 export async function generateImage(
   prompt: string,
-  options: ImageOptions = {},
+  options: ImageOptions = {}
 ): Promise<ImageResult> {
   const model = options.model ?? DEFAULT_MODEL;
   const size = options.size ?? DEFAULT_SIZE;

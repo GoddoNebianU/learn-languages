@@ -11,7 +11,11 @@ interface GrammarSectionProps {
 }
 
 function stripMarkdown(md: string): string {
-  return md.replace(/[#*`>\-_~\[\]]/g, "").replace(/\|/g, " ").replace(/\n{2,}/g, ". ").trim();
+  return md
+    .replace(/[#*`>\-_~\[\]]/g, "")
+    .replace(/\|/g, " ")
+    .replace(/\n{2,}/g, ". ")
+    .trim();
 }
 
 export function GrammarSection({ body, tts }: GrammarSectionProps) {

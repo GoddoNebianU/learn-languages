@@ -6,30 +6,100 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "ياخشىمۇسىز! ئىسمىڭىز نېمە؟", "translation": "您好！您叫什么名字？" },
+      {
+        "speaker": "ئەلى",
+        "text": "ياخشىمۇسىز! ئىسمىڭىز نېمە؟",
+        "translation": "您好！您叫什么名字？"
+      },
       { "speaker": "گۈلى", "text": "مېنىڭ ئىسمىم گۈلى. سىزچۇ؟", "translation": "我叫古丽。您呢？" },
-      { "speaker": "ئەلى", "text": "مېنىڭ ئىسمىم ئەلى. سىز نەدىن كەلدىڭىز؟", "translation": "我叫艾力。您从哪里来？" },
-      { "speaker": "گۈلى", "text": "مەن ئۇرۇمچىدىن كەلدىم. سىزمۇ ئوقۇغۇچىمۇ؟", "translation": "我从乌鲁木齐来。您也是学生吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەنمۇ ئوقۇغۇچى. دادىڭىز نېمە ئىش قىلىدۇ؟", "translation": "是的，我也是学生。您爸爸做什么工作？" },
-      { "speaker": "گۈلى", "text": "دادام دوختۇر، ئانام خىزمەتچى.", "translation": "我爸爸是医生，妈妈是职员。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مېنىڭ ئىسمىم ئەلى. سىز نەدىن كەلدىڭىز؟",
+        "translation": "我叫艾力。您从哪里来？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "مەن ئۇرۇمچىدىن كەلدىم. سىزمۇ ئوقۇغۇچىمۇ؟",
+        "translation": "我从乌鲁木齐来。您也是学生吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەنمۇ ئوقۇغۇچى. دادىڭىز نېمە ئىش قىلىدۇ؟",
+        "translation": "是的，我也是学生。您爸爸做什么工作？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "دادام دوختۇر، ئانام خىزمەتچى.",
+        "translation": "我爸爸是医生，妈妈是职员。"
+      },
       { "speaker": "ئەلى", "text": "رەھمەت! خوش!", "translation": "谢谢！再见！" },
       { "speaker": "گۈلى", "text": "خەيرى-خوش!", "translation": "再见！" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "ئىسىم", "translation": "名字", "partOfSpeech": "名词", "example": "مېنىڭ ئىسمىم ئەلى." },
+      {
+        "word": "ئىسىم",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئىسمىم ئەلى."
+      },
       { "word": "كىم", "translation": "谁", "partOfSpeech": "代词", "example": "سىز كىم؟" },
       { "word": "نېمە", "translation": "什么", "partOfSpeech": "代词", "example": "بۇ نېمە؟" },
-      { "word": "كەلمەك", "translation": "来", "partOfSpeech": "动词", "example": "مەن ئۇرۇمچىدىن كەلدىم." },
-      { "word": "شىنجاڭ", "translation": "新疆", "partOfSpeech": "专有名词", "example": "ئۇ شىنجاڭلىق." },
-      { "word": "ئۇرۇمچى", "translation": "乌鲁木齐", "partOfSpeech": "专有名词", "example": "ئۇرۇمچى چوڭ شەھەر." },
-      { "word": "خىزمەتچى", "translation": "职员／工作人员", "partOfSpeech": "名词", "example": "ئانام خىزمەتچى." },
-      { "word": "سودىگەر", "translation": "商人", "partOfSpeech": "名词", "example": "ئۇ سودىگەر ئەمەس." },
-      { "word": "دوختۇر", "translation": "医生", "partOfSpeech": "名词", "example": "دادام دوختۇر." },
-      { "word": "سورىماق", "translation": "问", "partOfSpeech": "动词", "example": "مەن سەندىن سورايمەن." },
-      { "word": "دېمەك", "translation": "说／讲", "partOfSpeech": "动词", "example": "ئۇ نېمە دەيدۇ؟" },
-      { "word": "ھەئە", "translation": "是的", "partOfSpeech": "感叹词", "example": "ھەئە، مەن ئوقۇغۇچى." }
+      {
+        "word": "كەلمەك",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "مەن ئۇرۇمچىدىن كەلدىم."
+      },
+      {
+        "word": "شىنجاڭ",
+        "translation": "新疆",
+        "partOfSpeech": "专有名词",
+        "example": "ئۇ شىنجاڭلىق."
+      },
+      {
+        "word": "ئۇرۇمچى",
+        "translation": "乌鲁木齐",
+        "partOfSpeech": "专有名词",
+        "example": "ئۇرۇمچى چوڭ شەھەر."
+      },
+      {
+        "word": "خىزمەتچى",
+        "translation": "职员／工作人员",
+        "partOfSpeech": "名词",
+        "example": "ئانام خىزمەتچى."
+      },
+      {
+        "word": "سودىگەر",
+        "translation": "商人",
+        "partOfSpeech": "名词",
+        "example": "ئۇ سودىگەر ئەمەس."
+      },
+      {
+        "word": "دوختۇر",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "دادام دوختۇر."
+      },
+      {
+        "word": "سورىماق",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "مەن سەندىن سورايمەن."
+      },
+      {
+        "word": "دېمەك",
+        "translation": "说／讲",
+        "partOfSpeech": "动词",
+        "example": "ئۇ نېمە دەيدۇ؟"
+      },
+      {
+        "word": "ھەئە",
+        "translation": "是的",
+        "partOfSpeech": "感叹词",
+        "example": "ھەئە، مەن ئوقۇغۇچى."
+      }
     ]
   },
   "grammar": {

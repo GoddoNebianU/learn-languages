@@ -107,9 +107,7 @@ export function SignUpClient() {
   if (verificationSent) {
     return (
       <AuthFormShell title={t("verifyYourEmail")}>
-        <p className="text-center text-gray-600">
-          {t("verificationEmailSentHint", { email })}
-        </p>
+        <p className="text-center text-gray-600">{t("verificationEmailSentHint", { email })}</p>
         <Link href="/login" className="text-primary-500 hover:underline">
           {t("backToLogin")}
         </Link>

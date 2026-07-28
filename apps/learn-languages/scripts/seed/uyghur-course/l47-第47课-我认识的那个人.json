@@ -7,28 +7,107 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "كەلگەن ئادەم كىم؟", "translation": "来的人是谁？" },
-      { "speaker": "ئەلى", "text": "ئۇ مېنىڭ تونۇيدىغان ئۇستازىم.", "translation": "他是我认识的老师。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ مېنىڭ تونۇيدىغان ئۇستازىم.",
+        "translation": "他是我认识的老师。"
+      },
       { "speaker": "گۈلى", "text": "ئۇ ساڭا نېمە ئۆگەتتى؟", "translation": "他教你什么？" },
-      { "speaker": "ئەلى", "text": "ئۇ ماڭا ئۆگەتكەن بىلىملەرنى ئۇنتۇمىدىم.", "translation": "他教我的知识我没忘。" },
-      { "speaker": "گۈلى", "text": "ئۇ سۆزلىگەن گەپلەر قانداق؟", "translation": "他说的话怎么样？" },
-      { "speaker": "ئەلى", "text": "ئۇ سۆزلىگەن گەپلەر بەك ئورۇنلۇق.", "translation": "他说的话很有道理。" },
-      { "speaker": "گۈلى", "text": "سەن ئوقۇغان كىتابلار قىزىقارلىقمۇ؟", "translation": "你读的书有趣吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، مەن ئوقۇغان كىتابلار بەك قىزىقارلىق.", "translation": "是的，我读的书很有趣。" }
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ ماڭا ئۆگەتكەن بىلىملەرنى ئۇنتۇمىدىم.",
+        "translation": "他教我的知识我没忘。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "ئۇ سۆزلىگەن گەپلەر قانداق؟",
+        "translation": "他说的话怎么样？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ئۇ سۆزلىگەن گەپلەر بەك ئورۇنلۇق.",
+        "translation": "他说的话很有道理。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "سەن ئوقۇغان كىتابلار قىزىقارلىقمۇ؟",
+        "translation": "你读的书有趣吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، مەن ئوقۇغان كىتابلار بەك قىزىقارلىق.",
+        "translation": "是的，我读的书很有趣。"
+      }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تونۇماق", "translation": "认识／结识", "partOfSpeech": "动词", "example": "مەن تونۇيمەن." },
-      { "word": "ئۇستاز", "translation": "大师／导师", "partOfSpeech": "名词", "example": "مېنىڭ ئۇستازىم." },
-      { "word": "بىلىم", "translation": "知识", "partOfSpeech": "名词", "example": "ئۆگەتكەن بىلىملەر." },
-      { "word": "ئۇنتۇماق", "translation": "忘记", "partOfSpeech": "动词", "example": "ئۇنتۇمىدىم." },
-      { "word": "ئورۇنلۇق", "translation": "有道理的／恰当的", "partOfSpeech": "形容词", "example": "بەك ئورۇنلۇق." },
-      { "word": "ھېكايە", "translation": "故事", "partOfSpeech": "名词", "example": "يېزىلغان ھېكايىلەر." },
-      { "word": "ئېسىم", "translation": "记忆／印象", "partOfSpeech": "名词", "example": "ئېسىمدە." },
-      { "word": "ناخشا", "translation": "歌曲", "partOfSpeech": "名词", "example": "ئاڭلىغان ناخشىلار." },
-      { "word": "گەپ", "translation": "话／言语", "partOfSpeech": "名词", "example": "سۆزلىگەن گەپلەر." },
-      { "word": "كىچىك", "translation": "小的", "partOfSpeech": "形容词", "example": "كىچىك ۋاقتىمدا." },
-      { "word": "ئاڭلىماق", "translation": "听", "partOfSpeech": "动词", "example": "ئاڭلىغان ناخشىلار." },
+      {
+        "word": "تونۇماق",
+        "translation": "认识／结识",
+        "partOfSpeech": "动词",
+        "example": "مەن تونۇيمەن."
+      },
+      {
+        "word": "ئۇستاز",
+        "translation": "大师／导师",
+        "partOfSpeech": "名词",
+        "example": "مېنىڭ ئۇستازىم."
+      },
+      {
+        "word": "بىلىم",
+        "translation": "知识",
+        "partOfSpeech": "名词",
+        "example": "ئۆگەتكەن بىلىملەر."
+      },
+      {
+        "word": "ئۇنتۇماق",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "ئۇنتۇمىدىم."
+      },
+      {
+        "word": "ئورۇنلۇق",
+        "translation": "有道理的／恰当的",
+        "partOfSpeech": "形容词",
+        "example": "بەك ئورۇنلۇق."
+      },
+      {
+        "word": "ھېكايە",
+        "translation": "故事",
+        "partOfSpeech": "名词",
+        "example": "يېزىلغان ھېكايىلەر."
+      },
+      {
+        "word": "ئېسىم",
+        "translation": "记忆／印象",
+        "partOfSpeech": "名词",
+        "example": "ئېسىمدە."
+      },
+      {
+        "word": "ناخشا",
+        "translation": "歌曲",
+        "partOfSpeech": "名词",
+        "example": "ئاڭلىغان ناخشىلار."
+      },
+      {
+        "word": "گەپ",
+        "translation": "话／言语",
+        "partOfSpeech": "名词",
+        "example": "سۆزلىگەن گەپلەر."
+      },
+      {
+        "word": "كىچىك",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "كىچىك ۋاقتىمدا."
+      },
+      {
+        "word": "ئاڭلىماق",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "ئاڭلىغان ناخشىلار."
+      },
       { "word": "ياد", "translation": "记忆", "partOfSpeech": "名词", "example": "يادىمدا." }
     ]
   },

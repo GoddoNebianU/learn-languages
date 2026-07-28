@@ -5,7 +5,10 @@ import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { Table, THead, TBody, TR, TH, TD } from "@goddonebianu/design-system/table";
 import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { actionGetUserProfileByUsername, actionGetUserProfileStats } from "@/modules/auth/auth-action";
+import {
+  actionGetUserProfileByUsername,
+  actionGetUserProfileStats,
+} from "@/modules/auth/auth-action";
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";
 import { formatDate } from "@/lib/format-date";
@@ -74,20 +77,60 @@ export default async function UserPage({ params }: UserPageProps) {
   const profileStats =
     statsResult.success && statsResult.data
       ? statsResult.data
-      : { enrolledCoursesCount: 0, completedLessonsCount: 0, translationsCount: 0, lookupsCount: 0 };
+      : {
+          enrolledCoursesCount: 0,
+          completedLessonsCount: 0,
+          translationsCount: 0,
+          lookupsCount: 0,
+        };
 
   const decksCount = decks.length;
   const totalCards = decks.reduce((sum, deck) => sum + (deck.cardCount ?? 0), 0);
 
   const stats = [
-    { icon: Flame, value: user.currentStreak, label: t("stats.currentStreak"), iconClass: "text-orange-500" },
-    { icon: Trophy, value: user.longestStreak, label: t("stats.longestStreak"), iconClass: "text-amber-500" },
-    { icon: Library, value: decksCount, label: t("stats.decksCreated"), iconClass: "text-blue-500" },
+    {
+      icon: Flame,
+      value: user.currentStreak,
+      label: t("stats.currentStreak"),
+      iconClass: "text-orange-500",
+    },
+    {
+      icon: Trophy,
+      value: user.longestStreak,
+      label: t("stats.longestStreak"),
+      iconClass: "text-amber-500",
+    },
+    {
+      icon: Library,
+      value: decksCount,
+      label: t("stats.decksCreated"),
+      iconClass: "text-blue-500",
+    },
     { icon: Layers, value: totalCards, label: t("stats.totalCards"), iconClass: "text-violet-500" },
-    { icon: GraduationCap, value: profileStats.enrolledCoursesCount, label: t("stats.coursesEnrolled"), iconClass: "text-emerald-500" },
-    { icon: CheckCircle2, value: profileStats.completedLessonsCount, label: t("stats.lessonsCompleted"), iconClass: "text-green-500" },
-    { icon: Languages, value: profileStats.translationsCount, label: t("stats.translations"), iconClass: "text-cyan-500" },
-    { icon: BookOpen, value: profileStats.lookupsCount, label: t("stats.lookups"), iconClass: "text-rose-500" },
+    {
+      icon: GraduationCap,
+      value: profileStats.enrolledCoursesCount,
+      label: t("stats.coursesEnrolled"),
+      iconClass: "text-emerald-500",
+    },
+    {
+      icon: CheckCircle2,
+      value: profileStats.completedLessonsCount,
+      label: t("stats.lessonsCompleted"),
+      iconClass: "text-green-500",
+    },
+    {
+      icon: Languages,
+      value: profileStats.translationsCount,
+      label: t("stats.translations"),
+      iconClass: "text-cyan-500",
+    },
+    {
+      icon: BookOpen,
+      value: profileStats.lookupsCount,
+      label: t("stats.lookups"),
+      iconClass: "text-rose-500",
+    },
   ];
 
   const isOwnProfile = session?.user?.username === username || session?.user?.email === username;
@@ -107,7 +150,9 @@ export default async function UserPage({ params }: UserPageProps) {
           <div className="flex items-center gap-3">
             {isOwnProfile && (
               <>
-                <Button variant="link" href="/logout">{t("logout")}</Button>
+                <Button variant="link" href="/logout">
+                  {t("logout")}
+                </Button>
                 <DeleteAccountButton username={username} />
               </>
             )}
@@ -197,9 +242,7 @@ export default async function UserPage({ params }: UserPageProps) {
           </div>
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("memberSince")}</dt>
-            <dd className="mt-1 text-sm text-gray-900">
-              {formatDate(user.createdAt, locale)}
-            </dd>
+            <dd className="mt-1 text-sm text-gray-900">{formatDate(user.createdAt, locale)}</dd>
           </div>
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("lastActive")}</dt>
@@ -209,9 +252,7 @@ export default async function UserPage({ params }: UserPageProps) {
           </div>
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("profileUpdated")}</dt>
-            <dd className="mt-1 text-sm text-gray-900">
-              {formatDate(user.updatedAt, locale)}
-            </dd>
+            <dd className="mt-1 text-sm text-gray-900">{formatDate(user.updatedAt, locale)}</dd>
           </div>
           <div>
             <dt className="text-sm font-medium text-gray-500">{t("userId")}</dt>
@@ -232,7 +273,9 @@ export default async function UserPage({ params }: UserPageProps) {
                   <TH scope="col">{t("decks.deckName")}</TH>
                   <TH scope="col">{t("decks.totalCards")}</TH>
                   <TH scope="col">{t("decks.createdAt")}</TH>
-                  <TH scope="col" className="text-right">{t("decks.actions")}</TH>
+                  <TH scope="col" className="text-right">
+                    {t("decks.actions")}
+                  </TH>
                 </TR>
               </THead>
               <TBody>
@@ -243,10 +286,8 @@ export default async function UserPage({ params }: UserPageProps) {
                       <div className="text-gray-500">ID: {deck.id}</div>
                     </TD>
                     <TD className="whitespace-nowrap">{deck.cardCount ?? 0}</TD>
-                    <TD className="whitespace-nowrap">
-                      {formatDate(deck.createdAt, locale)}
-                    </TD>
-                    <TD className="whitespace-nowrap text-right">
+                    <TD className="whitespace-nowrap">{formatDate(deck.createdAt, locale)}</TD>
+                    <TD className="text-right whitespace-nowrap">
                       <Link href={`/decks/${deck.id}`}>
                         <Button variant="link">{t("decks.view")}</Button>
                       </Link>

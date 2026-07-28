@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la frase corretta per sostituire 'Vedo Maria.' con un pronome diretto.",
-        "options": [
-          "La vedo.",
-          "Lo vedo.",
-          "Le vedo.",
-          "Li vedo."
-        ],
+        "options": ["La vedo.", "Lo vedo.", "Le vedo.", "Li vedo."],
         "answer": 0,
         "explanation": "Maria è femminile singolare, quindi si usa 'la'."
       },

@@ -38,7 +38,11 @@ export async function executeDictionaryLookup(
     };
 
     if (!options?.forceRefresh) {
-      const lemmaCached = await getCached<ServiceOutputLookUp>("dictionary", lemmaParams, serviceOutputLookUpSchema);
+      const lemmaCached = await getCached<ServiceOutputLookUp>(
+        "dictionary",
+        lemmaParams,
+        serviceOutputLookUpSchema
+      );
       if (lemmaCached?.entries?.length) {
         log.info("[Cache] Lemma cache hit, skipping entry generation", { standardForm });
         return {

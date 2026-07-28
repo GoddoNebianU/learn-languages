@@ -170,24 +170,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Complete the sentence: Io ___ studente.",
-        "options": [
-          "sono",
-          "sei",
-          "è",
-          "siamo"
-        ],
+        "options": ["sono", "sei", "è", "siamo"],
         "answer": 0,
         "explanation": "Io 对应 sono。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Choose the correct form: Loro ___ italiani.",
-        "options": [
-          "è",
-          "siamo",
-          "sono",
-          "siete"
-        ],
+        "options": ["è", "siamo", "sono", "siete"],
         "answer": 2,
         "explanation": "Loro 对应 sono。"
       },

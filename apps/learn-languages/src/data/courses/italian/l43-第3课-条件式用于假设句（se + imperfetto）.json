@@ -170,12 +170,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa la frase: Se _______ (io/avere) tempo, _______ (io/andare) al mare.",
-        "options": [
-          "avessi, andrei",
-          "avevo, andavo",
-          "ho, vado",
-          "avrò, andrò"
-        ],
+        "options": ["avessi, andrei", "avevo, andavo", "ho, vado", "avrò, andrò"],
         "answer": 0,
         "explanation": "Nella frase ipotetica della possibilità, si usa il congiuntivo imperfetto nella subordinata e il condizionale presente nella principale. 'Se avessi tempo, andrei al mare.'"
       },

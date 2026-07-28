@@ -24,11 +24,7 @@ export interface CardFaceProps {
 
 /** 包裹朗读/查词等交互控件：阻止 click 冒泡到卡片祖先，避免误触发。 */
 export function NoBubble({ children }: { children: ReactNode }) {
-  return (
-    <span onClick={(e) => e.stopPropagation()}>
-      {children}
-    </span>
-  );
+  return <span onClick={(e) => e.stopPropagation()}>{children}</span>;
 }
 
 /** 正面（问题侧）：单词或反向时的释义聚合 + ipa + 朗读。 */
@@ -42,9 +38,13 @@ export function CardFrontFace({
   const text = getFrontText(card, isReversed);
   return (
     <VStack align="center" justify="center" gap={2}>
-      <div className="whitespace-pre-line text-center text-xl text-gray-900 md:text-2xl">{text}</div>
+      <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
+        {text}
+      </div>
       {!isReversed && card.ipa && (
-        <div className="text-center font-mono text-lg text-gray-500">{formatIpaDisplay(card.ipa)}</div>
+        <div className="text-center font-mono text-lg text-gray-500">
+          {formatIpaDisplay(card.ipa)}
+        </div>
       )}
       <NoBubble>
         <SpeakButtons
@@ -74,7 +74,9 @@ export function CardBackFace({
       <VStack align="center" gap={1}>
         <span className="text-center text-xl text-gray-900 md:text-2xl">{card.word}</span>
         {card.ipa && (
-          <span className="text-center font-mono text-lg text-gray-500">{formatIpaDisplay(card.ipa)}</span>
+          <span className="text-center font-mono text-lg text-gray-500">
+            {formatIpaDisplay(card.ipa)}
+          </span>
         )}
       </VStack>
     );
@@ -104,14 +106,14 @@ export function CardBackFace({
                     size={14}
                   />
                 </NoBubble>
-                <span className="text-sm italic text-gray-500">
+                <span className="text-sm text-gray-500 italic">
                   <NoBubble>
                     <ClickableWords onClick={(w, c) => onClickWord?.(w, c)}>
                       {e.example}
                     </ClickableWords>
                   </NoBubble>
                   {e.translation && (
-                    <span className="mt-0.5 block not-italic text-gray-400">{e.translation}</span>
+                    <span className="mt-0.5 block text-gray-400 not-italic">{e.translation}</span>
                   )}
                 </span>
               </div>

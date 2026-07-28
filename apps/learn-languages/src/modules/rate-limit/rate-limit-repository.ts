@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/db";
 
-export async function repoCountAiActionsSince(userId: string, since: Date, actions: string[]): Promise<number> {
+export async function repoCountAiActionsSince(
+  userId: string,
+  since: Date,
+  actions: string[]
+): Promise<number> {
   return prisma.activityLog.count({
     where: {
       userId,

@@ -261,7 +261,11 @@ export function SingleCardView({
 
       <HStack justify="center">
         {!showAnswer && !isCardMode ? (
-          <Button variant="secondary" onClick={handleShowAnswer} className="rounded-full px-8 text-lg">
+          <Button
+            variant="secondary"
+            onClick={handleShowAnswer}
+            className="rounded-full px-8 text-lg"
+          >
             {t("showAnswer")}
             <span className="ml-2 text-xs opacity-60">Space</span>
           </Button>

@@ -5,7 +5,7 @@ export async function repoUpsertLessonProgress(
   chapterItemId: string,
   status: "in_progress" | "completed",
   lastViewedAt: Date,
-  completedAt: Date | null,
+  completedAt: Date | null
 ): Promise<void> {
   await prisma.lessonProgress.upsert({
     where: { userId_chapterItemId: { userId, chapterItemId } },
@@ -37,7 +37,7 @@ export async function repoUpdateUserStreak(
   userId: string,
   currentStreak: number,
   longestStreak: number,
-  lastActiveDate: Date,
+  lastActiveDate: Date
 ): Promise<void> {
   await prisma.user.update({
     where: { id: userId },

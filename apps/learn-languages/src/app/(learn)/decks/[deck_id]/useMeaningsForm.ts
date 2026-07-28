@@ -26,9 +26,7 @@ function createExample(): ExampleWithId {
  * (and the shared MeaningsEditor) can use the positions directly.
  */
 export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
-  const [meanings, setMeanings] = useState<MeaningWithId[]>(
-    initialMeanings ?? [createMeaning()],
-  );
+  const [meanings, setMeanings] = useState<MeaningWithId[]>(initialMeanings ?? [createMeaning()]);
 
   const addMeaning = () => {
     setMeanings((prev) => [...prev, createMeaning()]);
@@ -38,21 +36,15 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
     setMeanings((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : prev));
   };
 
-  const updateMeaning = (
-    index: number,
-    field: "partOfSpeech" | "definition",
-    value: string,
-  ) => {
-    setMeanings((prev) =>
-      prev.map((m, i) => (i === index ? { ...m, [field]: value || null } : m)),
-    );
+  const updateMeaning = (index: number, field: "partOfSpeech" | "definition", value: string) => {
+    setMeanings((prev) => prev.map((m, i) => (i === index ? { ...m, [field]: value || null } : m)));
   };
 
   const addExample = (meaningIndex: number) => {
     setMeanings((prev) =>
       prev.map((m, i) =>
-        i === meaningIndex ? { ...m, examples: [...m.examples, createExample()] } : m,
-      ),
+        i === meaningIndex ? { ...m, examples: [...m.examples, createExample()] } : m
+      )
     );
   };
 
@@ -61,8 +53,8 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
       prev.map((m, i) =>
         i === meaningIndex
           ? { ...m, examples: m.examples.filter((_, ei) => ei !== exampleIndex) }
-          : m,
-      ),
+          : m
+      )
     );
   };
 
@@ -70,7 +62,7 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
     meaningIndex: number,
     exampleIndex: number,
     field: "example" | "translation",
-    value: string,
+    value: string
   ) => {
     setMeanings((prev) =>
       prev.map((m, i) =>
@@ -78,11 +70,11 @@ export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
           ? {
               ...m,
               examples: m.examples.map((e, ei) =>
-                ei === exampleIndex ? { ...e, [field]: value || null } : e,
+                ei === exampleIndex ? { ...e, [field]: value || null } : e
               ),
             }
-          : m,
-      ),
+          : m
+      )
     );
   };
 

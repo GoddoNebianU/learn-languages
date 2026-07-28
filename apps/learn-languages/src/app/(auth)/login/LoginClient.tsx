@@ -130,9 +130,7 @@ export function LoginClient() {
 
       {showResendOption && (
         <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm">
-          <p className="mb-2 text-yellow-800">
-            {t("emailNotVerifiedHint")}
-          </p>
+          <p className="mb-2 text-yellow-800">{t("emailNotVerifiedHint")}</p>
           <Button variant="link" onClick={handleResendVerification} className="text-sm">
             {t("resendVerification")}
           </Button>

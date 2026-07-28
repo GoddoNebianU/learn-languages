@@ -18,7 +18,7 @@ type TabLoaderResult<T> = { success: boolean; data?: T; message?: string };
 export function useDecksTabData<T>(
   tab: string,
   expectedTab: string,
-  loader: () => Promise<TabLoaderResult<T>>,
+  loader: () => Promise<TabLoaderResult<T>>
 ) {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);

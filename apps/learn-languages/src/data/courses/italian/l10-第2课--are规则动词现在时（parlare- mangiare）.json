@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Io _____ italiano.",
-        "options": [
-          "parlo",
-          "parli",
-          "parla",
-          "parlano"
-        ],
+        "options": ["parlo", "parli", "parla", "parlano"],
         "answer": 0,
         "explanation": "Con il soggetto 'io' si usa la desinenza -o: parlo."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Qual è la forma corretta? Voi _____ la pizza?",
-        "options": [
-          "mangio",
-          "mangi",
-          "mangiate",
-          "mangiano"
-        ],
+        "options": ["mangio", "mangi", "mangiate", "mangiano"],
         "answer": 2,
         "explanation": "Con 'voi' si usa la desinenza -ate: mangiate."
       },

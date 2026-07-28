@@ -20,12 +20,24 @@ import { getTranslations } from "next-intl/server";
 
 async function getVerificationEmailTranslations(): Promise<EmailTemplateTranslations> {
   const t = await getTranslations("email.verification");
-  return { subject: t("subject"), greeting: t("greeting"), body: t("body"), buttonText: t("buttonText"), footer: t("footer") };
+  return {
+    subject: t("subject"),
+    greeting: t("greeting"),
+    body: t("body"),
+    buttonText: t("buttonText"),
+    footer: t("footer"),
+  };
 }
 
 async function getResetPasswordEmailTranslations(): Promise<EmailTemplateTranslations> {
   const t = await getTranslations("email.resetPassword");
-  return { subject: t("subject"), greeting: t("greeting"), body: t("body"), buttonText: t("buttonText"), footer: t("footer") };
+  return {
+    subject: t("subject"),
+    greeting: t("greeting"),
+    body: t("body"),
+    buttonText: t("buttonText"),
+    footer: t("footer"),
+  };
 }
 
 export const auth = betterAuth({

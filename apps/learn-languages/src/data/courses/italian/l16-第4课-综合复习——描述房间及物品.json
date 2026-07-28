@@ -180,12 +180,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Come si dice '你的书' in italiano? (如何用意大利语说'你的书'?)",
-        "options": [
-          "Il tuo libro",
-          "La tua libro",
-          "I tuoi libri",
-          "Le tue libri"
-        ],
+        "options": ["Il tuo libro", "La tua libro", "I tuoi libri", "Le tue libri"],
         "answer": 0,
         "explanation": "Libro是阳性单数，所以用tuo，前面加定冠词il。"
       },

@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la frase corretta: Quando ___ l'estate, andremo al mare.",
-        "options": [
-          "arriva",
-          "arriverà",
-          "è arrivata",
-          "arrivava"
-        ],
+        "options": ["arriva", "arriverà", "è arrivata", "arrivava"],
         "answer": 1,
         "explanation": "Nella frase temporale con 'quando', se il verbo principale è al futuro, anche il verbo della subordinata deve essere al futuro. Quindi 'arriverà' è la forma corretta."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: Quando ___ in spiaggia, nuoteremo.",
-        "options": [
-          "siamo",
-          "saremo",
-          "eravamo",
-          "siamo stati"
-        ],
+        "options": ["siamo", "saremo", "eravamo", "siamo stati"],
         "answer": 1,
         "explanation": "Il verbo 'essere' nella subordinata deve essere al futuro: 'saremo'."
       },

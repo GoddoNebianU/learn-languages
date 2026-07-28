@@ -14,7 +14,11 @@ interface CardListProps {
 
 export function CardList({ children, className }: CardListProps) {
   return (
-    <Card variant="bordered" padding="none" className={cn("max-h-none overflow-visible", className)}>
+    <Card
+      variant="bordered"
+      padding="none"
+      className={cn("max-h-none overflow-visible", className)}
+    >
       <VStack gap={0} align="stretch">
         {children}
       </VStack>

@@ -119,7 +119,7 @@ export function generatePlacements(
   count: number,
   cardW: number,
   cardH: number,
-  seed: number,
+  seed: number
 ): CardPlacement[] {
   if (layout.maxFit <= 0) return [];
   const n = Math.max(0, Math.min(count, layout.maxFit));

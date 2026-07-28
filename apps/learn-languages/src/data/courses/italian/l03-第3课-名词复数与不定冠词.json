@@ -176,24 +176,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Quale forma è corretta per \"un amico\" al plurale?",
-        "options": [
-          "un amici",
-          "degli amici",
-          "una amici",
-          "un'amici"
-        ],
+        "options": ["un amici", "degli amici", "una amici", "un'amici"],
         "answer": 1,
         "explanation": "不定冠词没有复数形式，复数时用部分冠词degli（因为amico以元音开头，阳性复数用degli）。"
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: \"Vorrei _____ mela.\"",
-        "options": [
-          "un",
-          "una",
-          "un'",
-          "uno"
-        ],
+        "options": ["un", "una", "un'", "uno"],
         "answer": 1,
         "explanation": "mela是阴性单数，以辅音开头，所以用una。"
       },

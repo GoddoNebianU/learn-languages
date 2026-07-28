@@ -11,11 +11,28 @@ interface DictionaryModalProps {
   onClose: () => void;
 }
 
-export function DictionaryModal({ word, queryLang, defLang, context, onClose }: DictionaryModalProps) {
+export function DictionaryModal({
+  word,
+  queryLang,
+  defLang,
+  context,
+  onClose,
+}: DictionaryModalProps) {
   return (
-    <Modal open onClose={onClose} size="sm" className="overflow-visible bg-transparent p-0 shadow-none">
+    <Modal
+      open
+      onClose={onClose}
+      size="sm"
+      className="overflow-visible bg-transparent p-0 shadow-none"
+    >
       <div className="max-h-[70vh]">
-        <DictionaryPanel word={word} queryLang={queryLang} defLang={defLang} context={context} onClose={onClose} />
+        <DictionaryPanel
+          word={word}
+          queryLang={queryLang}
+          defLang={defLang}
+          context={context}
+          onClose={onClose}
+        />
       </div>
     </Modal>
   );

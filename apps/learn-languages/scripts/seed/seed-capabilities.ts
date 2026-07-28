@@ -26,7 +26,11 @@ async function main() {
   await prisma.systemConfig.upsert({
     where: { id: 1 },
     update: { ...DEFAULT_CAPABILITIES, services: DEFAULT_SERVICES as unknown as InputJsonValue },
-    create: { id: 1, ...DEFAULT_CAPABILITIES, services: DEFAULT_SERVICES as unknown as InputJsonValue },
+    create: {
+      id: 1,
+      ...DEFAULT_CAPABILITIES,
+      services: DEFAULT_SERVICES as unknown as InputJsonValue,
+    },
   });
   console.log("SystemConfig seeded:", {
     capabilities: DEFAULT_CAPABILITIES,

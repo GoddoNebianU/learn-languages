@@ -176,12 +176,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Io _____ alle sette ogni mattina.",
-        "options": [
-          "mi sveglio",
-          "ti svegli",
-          "si sveglia",
-          "ci svegliamo"
-        ],
+        "options": ["mi sveglio", "ti svegli", "si sveglia", "ci svegliamo"],
         "answer": 0,
         "explanation": "Con il soggetto 'io' si usa 'mi sveglio'."
       },

@@ -29,7 +29,11 @@ type SeedCard = {
   ipa: string | null;
   queryLang: string;
   cardType: CardType;
-  meanings: { partOfSpeech: string | null; definition: string; examples: { example: string; translation?: string | null }[] }[];
+  meanings: {
+    partOfSpeech: string | null;
+    definition: string;
+    examples: { example: string; translation?: string | null }[];
+  }[];
 };
 
 const vocabularyCards: SeedCard[] = cardData.vocabulary.map(([word, ipa, pos, def, ex]) => ({
@@ -53,7 +57,9 @@ const sentenceCards: SeedCard[] = cardData.sentenceEnglish.map((s, i) => ({
   ipa: null,
   queryLang: "English",
   cardType: "SENTENCE" as CardType,
-  meanings: [{ partOfSpeech: null, definition: cardData.sentenceTranslations[i] ?? "", examples: [] }],
+  meanings: [
+    { partOfSpeech: null, definition: cardData.sentenceTranslations[i] ?? "", examples: [] },
+  ],
 }));
 
 const businessWordCards: SeedCard[] = cardData.businessWords.map(([word, ipa, pos, def, ex]) => ({
@@ -72,16 +78,25 @@ const businessPhraseCards: SeedCard[] = cardData.businessPhrases.map(([phrase, d
   meanings: [{ partOfSpeech: null, definition: def, examples: [{ example: ex }] }],
 }));
 
-const businessSentenceTranslations = cardData.businessSentenceTranslations as Record<string, string>;
+const businessSentenceTranslations = cardData.businessSentenceTranslations as Record<
+  string,
+  string
+>;
 const businessSentenceCards: SeedCard[] = cardData.businessSentenceEnglish.map((s) => ({
   word: s,
   ipa: null,
   queryLang: "English",
   cardType: "SENTENCE" as CardType,
-  meanings: [{ partOfSpeech: null, definition: businessSentenceTranslations[s] ?? "", examples: [] }],
+  meanings: [
+    { partOfSpeech: null, definition: businessSentenceTranslations[s] ?? "", examples: [] },
+  ],
 }));
 
-const businessCards: SeedCard[] = [...businessWordCards, ...businessPhraseCards, ...businessSentenceCards];
+const businessCards: SeedCard[] = [
+  ...businessWordCards,
+  ...businessPhraseCards,
+  ...businessSentenceCards,
+];
 
 async function main() {
   const user = await prisma.user.findFirst({
@@ -105,10 +120,18 @@ async function main() {
   }
 
   const decks = [
-    { name: SEED_DECK_PREFIX + "英语核心词汇", desc: "100个常用英语单词，含IPA音标", cards: vocabularyCards },
+    {
+      name: SEED_DECK_PREFIX + "英语核心词汇",
+      desc: "100个常用英语单词，含IPA音标",
+      cards: vocabularyCards,
+    },
     { name: SEED_DECK_PREFIX + "常用英语短语", desc: "100个高频英语短语", cards: phraseCards },
     { name: SEED_DECK_PREFIX + "英语日常句子", desc: "100个日常英语句子", cards: sentenceCards },
-    { name: SEED_DECK_PREFIX + "商务英语", desc: "100个商务英语词汇、短语和句子", cards: businessCards },
+    {
+      name: SEED_DECK_PREFIX + "商务英语",
+      desc: "100个商务英语词汇、短语和句子",
+      cards: businessCards,
+    },
   ];
 
   for (const deckData of decks) {

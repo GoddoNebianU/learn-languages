@@ -32,9 +32,7 @@ export function buildCardPayloadFromLookup(data: TSharedItem): {
   const meanings = data.entries.map((e) => ({
     partOfSpeech: e.partOfSpeech ?? null,
     definition: e.definition,
-    examples: e.example
-      ? [{ example: e.example, translation: e.exampleTranslation ?? null }]
-      : [],
+    examples: e.example ? [{ example: e.example, translation: e.exampleTranslation ?? null }] : [],
   }));
 
   return { cardType, ipa, meanings };
@@ -48,7 +46,7 @@ export function buildCardPayloadFromLookup(data: TSharedItem): {
 export function buildDictionaryUrl(
   word: string,
   queryLang: string,
-  definitionLang: string,
+  definitionLang: string
 ): string {
   const params = new URLSearchParams({
     q: word,

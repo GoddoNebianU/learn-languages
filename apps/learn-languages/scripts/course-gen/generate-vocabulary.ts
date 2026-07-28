@@ -25,8 +25,17 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { printCost } from "../shared/llm-client";
-import { listLessonsOrdered, readLesson, updateLessonSection, type LessonRef } from "./shared/lesson-io";
-import { lemmatizeLesson, assembleVocabulary, type VocabularyPipelineDeps } from "./vocabulary/pipeline";
+import {
+  listLessonsOrdered,
+  readLesson,
+  updateLessonSection,
+  type LessonRef,
+} from "./shared/lesson-io";
+import {
+  lemmatizeLesson,
+  assembleVocabulary,
+  type VocabularyPipelineDeps,
+} from "./vocabulary/pipeline";
 import { LemmaStore, lemmasOfVocabulary } from "./vocabulary/lemma-store";
 import type { LemmatizedToken } from "./vocabulary/types";
 
@@ -45,7 +54,9 @@ function parseArgs() {
   };
   const course = get("course");
   if (!course) {
-    console.error("Usage: npx tsx scripts/course-gen/generate-vocabulary.ts --course <slug> [--start l01] [--dry-run] [--max-attempts 3]");
+    console.error(
+      "Usage: npx tsx scripts/course-gen/generate-vocabulary.ts --course <slug> [--start l01] [--dry-run] [--max-attempts 3]"
+    );
     process.exit(1);
   }
   return {
@@ -67,7 +78,9 @@ async function retry<T>(label: string, fn: () => Promise<T>, maxAttempts: number
       return await fn();
     } catch (err) {
       lastError = err;
-      console.error(`    ${label} attempt ${attempt}/${maxAttempts} failed: ${err instanceof Error ? err.message : String(err)}`);
+      console.error(
+        `    ${label} attempt ${attempt}/${maxAttempts} failed: ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   }
   throw lastError;
@@ -76,7 +89,7 @@ async function retry<T>(label: string, fn: () => Promise<T>, maxAttempts: number
 async function tokenizePhase(
   lessons: LessonRef[],
   deps: VocabularyPipelineDeps,
-  maxAttempts: number,
+  maxAttempts: number
 ): Promise<{ tokenized: Map<string, LemmatizedToken[]>; failed: Set<string> }> {
   const tokenized = new Map<string, LemmatizedToken[]>();
   const failed = new Set<string>();
@@ -89,13 +102,17 @@ async function tokenizePhase(
         return;
       }
       try {
-        const lemmas = await retry(`${ref.id} tokenize`, () => lemmatizeLesson(lesson, deps), maxAttempts);
+        const lemmas = await retry(
+          `${ref.id} tokenize`,
+          () => lemmatizeLesson(lesson, deps),
+          maxAttempts
+        );
         tokenized.set(ref.id, lemmas);
         console.log(`  TOK   ${ref.id}  ${lemmas.length} tokens`);
       } catch {
         failed.add(ref.id);
       }
-    }),
+    })
   );
   return { tokenized, failed };
 }
@@ -114,20 +131,26 @@ async function main() {
 
   const startIndex = start ? lessons.findIndex((l) => l.id === start) : 0;
   if (start && startIndex < 0) {
-    console.error(`--start lesson "${start}" not found. Available: ${lessons.map((l) => l.id).join(", ")}`);
+    console.error(
+      `--start lesson "${start}" not found. Available: ${lessons.map((l) => l.id).join(", ")}`
+    );
     process.exit(1);
   }
 
   const seed = lessons.slice(0, startIndex);
   const regen = lessons.slice(startIndex);
   console.log(`Course: ${title} (${course}) — ${language} → ${learnerLanguage}`);
-  console.log(`Mode: ${dryRun ? "DRY-RUN (no writes)" : "WRITE"} | start at ${lessons[startIndex].id} | ${regen.length} to regenerate\n`);
+  console.log(
+    `Mode: ${dryRun ? "DRY-RUN (no writes)" : "WRITE"} | start at ${lessons[startIndex].id} | ${regen.length} to regenerate\n`
+  );
 
   const t0 = Date.now();
 
   console.log(`Phase 1: parallel tokenize (${regen.length} lessons)...`);
   const { tokenized, failed: tokenizeFailed } = await tokenizePhase(regen, deps, maxAttempts);
-  console.log(`  tokenize done in ${Math.round((Date.now() - t0) / 1000)}s — ${tokenized.size} ok, ${tokenizeFailed.size} failed\n`);
+  console.log(
+    `  tokenize done in ${Math.round((Date.now() - t0) / 1000)}s — ${tokenized.size} ok, ${tokenizeFailed.size} failed\n`
+  );
 
   console.log("Phase 2: sequential dedup + enrich + write...");
   const store = new LemmaStore();
@@ -142,26 +165,40 @@ async function main() {
     const lemmatized = tokenized.get(ref.id);
     if (!lemmatized) continue;
     const lesson = readLesson(ref.path);
-    if (!lesson) { failed++; continue; }
+    if (!lesson) {
+      failed++;
+      continue;
+    }
 
     try {
       const priorSize = store.size;
-      const vocab = await retry(`${ref.id} enrich`, () => assembleVocabulary(lesson, lemmatized, store.snapshot(), deps), maxAttempts);
+      const vocab = await retry(
+        `${ref.id} enrich`,
+        () => assembleVocabulary(lesson, lemmatized, store.snapshot(), deps),
+        maxAttempts
+      );
       if (!dryRun) updateLessonSection(ref.path, "vocabulary", { items: vocab });
       store.addLemmas(vocab.map((v) => v.word));
       regenerated++;
-      console.log(`  ${dryRun ? "DRY " : " OK "}  ${ref.id}  ${vocab.length} new words (cumulative ${store.size}, prior ${priorSize})`);
+      console.log(
+        `  ${dryRun ? "DRY " : " OK "}  ${ref.id}  ${vocab.length} new words (cumulative ${store.size}, prior ${priorSize})`
+      );
     } catch (err) {
       failed++;
       console.error(`  FAIL  ${ref.id}  ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
-  console.log(`\nDone in ${Math.round((Date.now() - t0) / 1000)}s — ${regenerated} regenerated, ${failed} failed, cumulative ${store.size} lemmas`);
+  console.log(
+    `\nDone in ${Math.round((Date.now() - t0) / 1000)}s — ${regenerated} regenerated, ${failed} failed, cumulative ${store.size} lemmas`
+  );
   printCost("Total");
   process.exit(0);
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((e) => { console.error(e); process.exit(1); });
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

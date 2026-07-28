@@ -27,9 +27,9 @@ function TextCard({ item, handleUse, handleDel }: TextCardProps) {
     <div className="m-2 grid grid-cols-8 rounded-lg border-b border-gray-200 bg-gray-100 p-2">
       <div className="col-span-7" onClick={onUseClick}>
         <div className="max-h-26 overflow-y-auto text-3xl hover:cursor-pointer">{item.text}</div>
-          <div className="max-h-16 overflow-x-auto overflow-y-auto text-xl whitespace-nowrap text-gray-600">
-            {formatIpaDisplay(item.ipa)}
-          </div>
+        <div className="max-h-16 overflow-x-auto overflow-y-auto text-xl whitespace-nowrap text-gray-600">
+          {formatIpaDisplay(item.ipa)}
+        </div>
       </div>
       <div className="m-2 flex items-center justify-center border-l-2 border-gray-300">
         <IconButton
@@ -83,7 +83,8 @@ export function SaveList({ show = false, handleUse }: SaveListProps) {
         <div className="mx-4 my-4 rounded-lg border border-gray-200 p-2 md:mx-32">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm text-gray-600">{t("saved")}</p>
-            <Button variant="link"
+            <Button
+              variant="link"
               onClick={handleDeleteAll}
               className="text-xs text-gray-500 hover:text-gray-800"
             >

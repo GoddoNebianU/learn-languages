@@ -188,12 +188,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Completa: 'Questa è ______ casa.' (这是______房子。)",
-        "options": [
-          "mio",
-          "mia",
-          "miei",
-          "mie"
-        ],
+        "options": ["mio", "mia", "miei", "mie"],
         "answer": 1,
         "explanation": "casa 是阴性单数，所以物主形容词应为 mia。"
       },

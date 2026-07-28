@@ -244,7 +244,11 @@ export async function repoToggleDeckFavorite(
     return { isFavorited, favoriteCount };
   });
 
-  log.info("Deck favorite toggled", { isFavorited: result.isFavorited, favoriteCount: result.favoriteCount, deckId: input.deckId });
+  log.info("Deck favorite toggled", {
+    isFavorited: result.isFavorited,
+    favoriteCount: result.favoriteCount,
+    deckId: input.deckId,
+  });
   return result;
 }
 
@@ -324,7 +328,10 @@ export async function repoSearchPublicDecks(
   const decks = await prisma.deck.findMany({
     where: {
       visibility: Visibility.PUBLIC,
-      OR: [{ name: { contains: query, mode: "insensitive" } }, { desc: { contains: query, mode: "insensitive" } }],
+      OR: [
+        { name: { contains: query, mode: "insensitive" } },
+        { desc: { contains: query, mode: "insensitive" } },
+      ],
     },
     include: {
       _count: {

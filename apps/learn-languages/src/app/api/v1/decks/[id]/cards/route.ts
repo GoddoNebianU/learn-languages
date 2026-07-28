@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-import { requireAuth, parseIdParam, parseBody, forbidden, notFound, withApiRoute } from "@/lib/api-route-helpers";
+import {
+  requireAuth,
+  parseIdParam,
+  parseBody,
+  forbidden,
+  notFound,
+  withApiRoute,
+} from "@/lib/api-route-helpers";
 import { serviceCheckOwnership, serviceGetDeckById } from "@/modules/deck/deck-service";
 import {
   serviceGetCardsByDeckId,
@@ -11,10 +18,14 @@ import {
 const cardMeaningSchema = z.object({
   partOfSpeech: z.string().nullable(),
   definition: z.string(),
-  examples: z.array(z.object({
-    example: z.string(),
-    translation: z.string().nullable().optional(),
-  })).default([]),
+  examples: z
+    .array(
+      z.object({
+        example: z.string(),
+        translation: z.string().nullable().optional(),
+      })
+    )
+    .default([]),
 });
 
 const cardCreateSchema = z.object({
@@ -25,7 +36,13 @@ const cardCreateSchema = z.object({
   meanings: z.array(cardMeaningSchema).optional().default([]),
 });
 
-function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; definition: string; examples: Array<{ example: string; translation?: string | null }> }>) {
+function serializeCardMeanings(
+  meanings: Array<{
+    partOfSpeech: string | null;
+    definition: string;
+    examples: Array<{ example: string; translation?: string | null }>;
+  }>
+) {
   return meanings.map((m) => ({
     partOfSpeech: m.partOfSpeech,
     definition: m.definition,
@@ -33,10 +50,7 @@ function serializeCardMeanings(meanings: Array<{ partOfSpeech: string | null; de
   }));
 }
 
-export const GET = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const GET = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -66,10 +80,7 @@ export const GET = withApiRoute<{ id: string }>(async (
   });
 }, "GET /api/v1/decks/[id]/cards");
 
-export const POST = withApiRoute<{ id: string }>(async (
-  request: NextRequest,
-  { params },
-) => {
+export const POST = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
   if (userId instanceof NextResponse) return userId;
 
@@ -90,16 +101,25 @@ export const POST = withApiRoute<{ id: string }>(async (
     cardType: data.cardType,
     meanings: data.meanings,
   });
-  if (!created.success || !created.cardId) return NextResponse.json({ error: created.message }, { status: 500 });
+  if (!created.success || !created.cardId)
+    return NextResponse.json({ error: created.message }, { status: 500 });
 
   const card = await serviceGetCardById(created.cardId);
   if (!card) return NextResponse.json({ error: "Created but failed to fetch" }, { status: 500 });
 
-  return NextResponse.json({
-    card: {
-      id: card.id, deckId: card.deckId, word: card.word, ipa: card.ipa,
-      queryLang: card.queryLang, cardType: card.cardType, hidden: card.hidden,
-      meanings: serializeCardMeanings(card.meanings ?? []),
+  return NextResponse.json(
+    {
+      card: {
+        id: card.id,
+        deckId: card.deckId,
+        word: card.word,
+        ipa: card.ipa,
+        queryLang: card.queryLang,
+        cardType: card.cardType,
+        hidden: card.hidden,
+        meanings: serializeCardMeanings(card.meanings ?? []),
+      },
     },
-  }, { status: 201 });
+    { status: 201 }
+  );
 }, "POST /api/v1/decks/[id]/cards");

@@ -16,7 +16,13 @@ function detectScript(text: string): ScriptFamily {
     const cp = char.codePointAt(0);
     if (cp === undefined) continue;
     // Arabic + Arabic Extended + Arabic Presentation Forms
-    if ((cp >= 0x0600 && cp <= 0x06ff) || (cp >= 0x0750 && cp <= 0x077f) || (cp >= 0xfb50 && cp <= 0xfdff) || (cp >= 0xfe70 && cp <= 0xfeff)) return "arabic";
+    if (
+      (cp >= 0x0600 && cp <= 0x06ff) ||
+      (cp >= 0x0750 && cp <= 0x077f) ||
+      (cp >= 0xfb50 && cp <= 0xfdff) ||
+      (cp >= 0xfe70 && cp <= 0xfeff)
+    )
+      return "arabic";
     // CJK Unified Ideographs + CJK Extension A/B
     if ((cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf)) return "cjk";
     // Hiragana + Katakana (treat as CJK since Japanese uses kanji too)
@@ -168,7 +174,7 @@ function validatePreprocessResult(result: PreprocessResult): PreprocessResult {
 }
 
 function normalizeInflectionNote(
-  raw: PreprocessResult["inflectionNote"],
+  raw: PreprocessResult["inflectionNote"]
 ): InflectionNoteData | undefined {
   if (!raw) return undefined;
   const leadIn = raw.leadIn.trim();
@@ -190,7 +196,7 @@ function normalizeInflectionNote(
  */
 function normalizeInflectionNoteDirection(
   result: PreprocessResult,
-  input: string,
+  input: string
 ): PreprocessResult {
   const note = result.inflectionNote;
   if (!note || note.chain.length < 2) return result;
@@ -239,7 +245,10 @@ export async function preprocessInput(text: string, queryLang: string): Promise<
         `上一次你返回了 "${result.standardForm}"，这是用户原始输入，不是查询语言的词。请将输入翻译为查询语言"${queryLang}"的对应词。`
       );
 
-      if (retried.isValid && retried.standardForm.trim().toLowerCase() !== text.trim().toLowerCase()) {
+      if (
+        retried.isValid &&
+        retried.standardForm.trim().toLowerCase() !== text.trim().toLowerCase()
+      ) {
         log.info("Retry succeeded", { standardForm: retried.standardForm });
         finalResult = retried;
       } else {
@@ -258,7 +267,11 @@ export async function preprocessInput(text: string, queryLang: string): Promise<
   }
 }
 
-async function callPreprocessLLM(text: string, queryLang: string, retryHint?: string): Promise<PreprocessResult> {
+async function callPreprocessLLM(
+  text: string,
+  queryLang: string,
+  retryHint?: string
+): Promise<PreprocessResult> {
   const prompt = buildPreprocessPrompt(text, queryLang, retryHint);
 
   const result = await getAnswer(

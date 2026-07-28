@@ -6,11 +6,31 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "سىنىپتا قانچە ئوقۇغۇچى بار؟", "translation": "教室里有多少学生？" },
-      { "speaker": "گۈلى", "text": "يىگىرمە ئوقۇغۇچى بار. سەنچۇ، سانىيالامسەن؟", "translation": "有二十个学生。你呢，你会数吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بىر، ئىككى، ئۈچ... ئون.", "translation": "会，一、二、三……十。" },
-      { "speaker": "گۈلى", "text": "يارايسەن! ئون بارماق بارمۇ؟", "translation": "真棒！有十个手指吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، ئون بارماق. بەش قول.", "translation": "是的，十个手指。五只手。" },
+      {
+        "speaker": "ئەلى",
+        "text": "سىنىپتا قانچە ئوقۇغۇچى بار؟",
+        "translation": "教室里有多少学生？"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "يىگىرمە ئوقۇغۇچى بار. سەنچۇ، سانىيالامسەن؟",
+        "translation": "有二十个学生。你呢，你会数吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بىر، ئىككى، ئۈچ... ئون.",
+        "translation": "会，一、二、三……十。"
+      },
+      {
+        "speaker": "گۈلى",
+        "text": "يارايسەن! ئون بارماق بارمۇ؟",
+        "translation": "真棒！有十个手指吗？"
+      },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، ئون بارماق. بەش قول.",
+        "translation": "是的，十个手指。五只手。"
+      },
       { "speaker": "گۈلى", "text": "ئۈستەلدە نەچچە كىتاب؟", "translation": "桌上有几本书？" },
       { "speaker": "ئەلى", "text": "تۆت كىتاب. قەلەم ئۈچ.", "translation": "四本书。笔三支。" },
       { "speaker": "گۈلى", "text": "بەك ياخشى! ماڭا ئۆگەت!", "translation": "太好了！教我！" }
@@ -19,17 +39,42 @@
   "vocabulary": {
     "items": [
       { "word": "بىر", "translation": "一", "partOfSpeech": "数词", "example": "بىر كىتاب." },
-      { "word": "ئىككى", "translation": "二", "partOfSpeech": "数词", "example": "ئىككى ئورۇندۇق." },
+      {
+        "word": "ئىككى",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "ئىككى ئورۇندۇق."
+      },
       { "word": "ئۈچ", "translation": "三", "partOfSpeech": "数词", "example": "ئۈچ قەلەم." },
       { "word": "تۆت", "translation": "四", "partOfSpeech": "数词", "example": "تۆت كىتاب." },
       { "word": "بەش", "translation": "五", "partOfSpeech": "数词", "example": "بەش قول." },
-      { "word": "ئالتە", "translation": "六", "partOfSpeech": "数词", "example": "ئالتە ئوقۇغۇچى." },
+      {
+        "word": "ئالتە",
+        "translation": "六",
+        "partOfSpeech": "数词",
+        "example": "ئالتە ئوقۇغۇچى."
+      },
       { "word": "يەتتە", "translation": "七", "partOfSpeech": "数词", "example": "يەتتە كۈن." },
-      { "word": "سەككىز", "translation": "八", "partOfSpeech": "数词", "example": "سەككىز دەپتەر." },
+      {
+        "word": "سەككىز",
+        "translation": "八",
+        "partOfSpeech": "数词",
+        "example": "سەككىز دەپتەر."
+      },
       { "word": "توققۇز", "translation": "九", "partOfSpeech": "数词", "example": "توققۇز قىز." },
       { "word": "ئون", "translation": "十", "partOfSpeech": "数词", "example": "ئون بارماق." },
-      { "word": "يىگىرمە", "translation": "二十", "partOfSpeech": "数词", "example": "يىگىرمە ئوقۇغۇچى." },
-      { "word": "بارماق", "translation": "手指", "partOfSpeech": "名词", "example": "ئون بارمىقىم بار." }
+      {
+        "word": "يىگىرمە",
+        "translation": "二十",
+        "partOfSpeech": "数词",
+        "example": "يىگىرمە ئوقۇغۇچى."
+      },
+      {
+        "word": "بارماق",
+        "translation": "手指",
+        "partOfSpeech": "名词",
+        "example": "ئون بارمىقىم بار."
+      }
     ]
   },
   "grammar": {

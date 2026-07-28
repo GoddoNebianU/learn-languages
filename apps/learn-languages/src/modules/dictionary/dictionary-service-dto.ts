@@ -24,7 +24,7 @@ export const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> = z.objec
       partOfSpeech: z.string().optional(),
       example: z.string(),
       exampleTranslation: z.string().optional(),
-    }),
+    })
   ),
   inflectionNote: inflectionNoteSchema
     .nullable()

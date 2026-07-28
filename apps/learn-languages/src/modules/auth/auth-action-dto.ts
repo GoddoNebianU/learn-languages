@@ -24,9 +24,7 @@ const schemaActionInputGetUserProfileStats = z.object({
   userId: z.string().min(1),
 });
 
-export type ActionInputGetUserProfileStats = z.infer<
-  typeof schemaActionInputGetUserProfileStats
->;
+export type ActionInputGetUserProfileStats = z.infer<typeof schemaActionInputGetUserProfileStats>;
 
 export const validateActionInputGetUserProfileStats = generateValidator(
   schemaActionInputGetUserProfileStats
@@ -72,9 +70,7 @@ const schemaActionInputUpdateOwnProfile = z.object({
   image: z.string().max(LENGTH_MAX_IMAGE_URL).trim().nullish(),
 });
 
-export type ActionInputUpdateOwnProfile = z.infer<
-  typeof schemaActionInputUpdateOwnProfile
->;
+export type ActionInputUpdateOwnProfile = z.infer<typeof schemaActionInputUpdateOwnProfile>;
 
 export const validateActionInputUpdateOwnProfile = generateValidator(
   schemaActionInputUpdateOwnProfile

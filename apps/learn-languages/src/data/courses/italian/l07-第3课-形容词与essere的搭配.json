@@ -164,24 +164,14 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: Maria è ______.",
-        "options": [
-          "alto",
-          "alta",
-          "alti",
-          "alte"
-        ],
+        "options": ["alto", "alta", "alti", "alte"],
         "answer": 1,
         "explanation": "Maria è femminile singolare, quindi l'aggettivo deve essere 'alta'."
       },
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la forma corretta: I ragazzi sono ______.",
-        "options": [
-          "simpatico",
-          "simpatica",
-          "simpatici",
-          "simpatiche"
-        ],
+        "options": ["simpatico", "simpatica", "simpatici", "simpatiche"],
         "answer": 2,
         "explanation": "'Ragazzi' è maschile plurale, quindi 'simpatici'."
       },

@@ -6,29 +6,90 @@
   },
   "dialogue": {
     "lines": [
-      { "speaker": "ئەلى", "text": "قاراڭ، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.", "translation": "看，这是我们的全家福。" },
+      {
+        "speaker": "ئەلى",
+        "text": "قاراڭ، بۇ بىزنىڭ ئائىلە سۈرىتىمىز.",
+        "translation": "看，这是我们的全家福。"
+      },
       { "speaker": "گۈلى", "text": "بۇ كىم؟ دادىڭىزمۇ؟", "translation": "这是谁？是你爸爸吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بۇ دادام. ئۇ ئانام.", "translation": "是的，这是我爸爸。那是我妈妈。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بۇ دادام. ئۇ ئانام.",
+        "translation": "是的，这是我爸爸。那是我妈妈。"
+      },
       { "speaker": "گۈلى", "text": "بۇ ئاكىڭىزمۇ؟", "translation": "这是你哥哥吗？" },
-      { "speaker": "ئەلى", "text": "ياق، بۇ ئاكام ئەمەس، بۇ ئۇكام.", "translation": "不是，这不是我哥哥，这是我弟弟。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ياق، بۇ ئاكام ئەمەس، بۇ ئۇكام.",
+        "translation": "不是，这不是我哥哥，这是我弟弟。"
+      },
       { "speaker": "گۈلى", "text": "سىلەرنىڭ ئاچاڭلار بارمۇ؟", "translation": "你们有姐姐吗？" },
-      { "speaker": "ئەلى", "text": "ھەئە، بىزنىڭ بىر ئاچىمىز بار. ئۇ ئوقۇغۇچى.", "translation": "是的，我们有一个姐姐。她是学生。" },
+      {
+        "speaker": "ئەلى",
+        "text": "ھەئە، بىزنىڭ بىر ئاچىمىز بار. ئۇ ئوقۇغۇچى.",
+        "translation": "是的，我们有一个姐姐。她是学生。"
+      },
       { "speaker": "گۈلى", "text": "بەك ياخشى ئائىلە ئىكەن!", "translation": "真是个好家庭！" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "سۈرەت", "translation": "照片／图画", "partOfSpeech": "名词", "example": "بۇ ئائىلە سۈرىتى." },
+      {
+        "word": "سۈرەت",
+        "translation": "照片／图画",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئائىلە سۈرىتى."
+      },
       { "word": "بۇ", "translation": "这", "partOfSpeech": "代词", "example": "بۇ كىم？" },
-      { "word": "شۇ", "translation": "那（近指）", "partOfSpeech": "代词", "example": "شۇ ئادەم كىم？" },
-      { "word": "ئادەم", "translation": "人／大人", "partOfSpeech": "名词", "example": "بۇ چوڭ ئادەم." },
-      { "word": "ئۆي", "translation": "家／房子", "partOfSpeech": "名词", "example": "بىزنىڭ ئۆيىمىز." },
-      { "word": "پەقەت", "translation": "只／仅", "partOfSpeech": "副词", "example": "پەقەت بىز بار." },
+      {
+        "word": "شۇ",
+        "translation": "那（近指）",
+        "partOfSpeech": "代词",
+        "example": "شۇ ئادەم كىم？"
+      },
+      {
+        "word": "ئادەم",
+        "translation": "人／大人",
+        "partOfSpeech": "名词",
+        "example": "بۇ چوڭ ئادەم."
+      },
+      {
+        "word": "ئۆي",
+        "translation": "家／房子",
+        "partOfSpeech": "名词",
+        "example": "بىزنىڭ ئۆيىمىز."
+      },
+      {
+        "word": "پەقەت",
+        "translation": "只／仅",
+        "partOfSpeech": "副词",
+        "example": "پەقەت بىز بار."
+      },
       { "word": "قارىماق", "translation": "看", "partOfSpeech": "动词", "example": "ماڭا قاراڭ." },
-      { "word": "سىلەر", "translation": "你们", "partOfSpeech": "代词", "example": "سىلەرنىڭ ئۆيۈڭلار." },
-      { "word": "بىزنىڭ", "translation": "我们的", "partOfSpeech": "代词＋属格", "example": "بىزنىڭ ئائىلىمىز." },
-      { "word": "ئۇلارنىڭ", "translation": "他们的", "partOfSpeech": "代词＋属格", "example": "ئۇلارنىڭ بالىسى." },
-      { "word": "ئىكەن", "translation": "是（转述）", "partOfSpeech": "动词", "example": "ياخشى ئائىلە ئىكەن." },
+      {
+        "word": "سىلەر",
+        "translation": "你们",
+        "partOfSpeech": "代词",
+        "example": "سىلەرنىڭ ئۆيۈڭلار."
+      },
+      {
+        "word": "بىزنىڭ",
+        "translation": "我们的",
+        "partOfSpeech": "代词＋属格",
+        "example": "بىزنىڭ ئائىلىمىز."
+      },
+      {
+        "word": "ئۇلارنىڭ",
+        "translation": "他们的",
+        "partOfSpeech": "代词＋属格",
+        "example": "ئۇلارنىڭ بالىسى."
+      },
+      {
+        "word": "ئىكەن",
+        "translation": "是（转述）",
+        "partOfSpeech": "动词",
+        "example": "ياخشى ئائىلە ئىكەن."
+      },
       { "word": "بەك", "translation": "很／非常", "partOfSpeech": "副词", "example": "بەك ياخشى." }
     ]
   },

@@ -164,12 +164,7 @@
       {
         "type": "MULTIPLE_CHOICE",
         "question": "Scegli la frase corretta: \"Noi _____ ogni giorno.\" (我们每天见面。)",
-        "options": [
-          "ci vediamo",
-          "vediamo ci",
-          "si vediamo",
-          "vederci"
-        ],
+        "options": ["ci vediamo", "vediamo ci", "si vediamo", "vederci"],
         "answer": 0,
         "explanation": "在简单时态中，反身代词放在动词前。'ci' 是 noi 的反身代词，'vediamo' 是 vedere 的变位。"
       },

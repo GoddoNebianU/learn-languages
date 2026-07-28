@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { Prisma } from "../../../generated/prisma/client";
 
 export async function repoFindAiCache(
-  cacheKey: string,
+  cacheKey: string
 ): Promise<{ output: unknown; updatedAt: Date } | null> {
   const entry = await prisma.aiCache.findUnique({
     where: { cacheKey },
@@ -15,7 +15,7 @@ export async function repoUpsertAiCache(
   operation: string,
   cacheKey: string,
   params: Record<string, string>,
-  output: unknown,
+  output: unknown
 ): Promise<void> {
   await prisma.aiCache.upsert({
     where: { cacheKey },

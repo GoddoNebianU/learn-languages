@@ -13,20 +13,24 @@ import { errorMessage } from "@/lib/errors";
 const log = createLogger("translator-action");
 
 export const actionTranslateText = async (input: unknown): Promise<ActionOutputTranslateText> => {
-  return withActionErrorHandling(async () => {
-    const validated = validateActionInputTranslateText(input);
-    const result = await callAI(
-      "translate",
-      {
-        sourceText: validated.sourceText,
-        sourceLanguage: validated.sourceLanguage || "auto",
-        targetLanguage: validated.targetLanguage,
-      },
-      validated.forceRetranslate,
-      () => serviceTranslateText(validated),
-    );
-    return { success: true, message: "Translation completed", data: result };
-  }, "Translation failed", "Translation failed");
+  return withActionErrorHandling(
+    async () => {
+      const validated = validateActionInputTranslateText(input);
+      const result = await callAI(
+        "translate",
+        {
+          sourceText: validated.sourceText,
+          sourceLanguage: validated.sourceLanguage || "auto",
+          targetLanguage: validated.targetLanguage,
+        },
+        validated.forceRetranslate,
+        () => serviceTranslateText(validated)
+      );
+      return { success: true, message: "Translation completed", data: result };
+    },
+    "Translation failed",
+    "Translation failed"
+  );
 };
 
 export const genIPA = async (text: string, forceRefresh = false): Promise<string> => {
@@ -46,4 +50,3 @@ export const genLanguage = async (text: string, forceRefresh = false): Promise<s
     return "";
   }
 };
-

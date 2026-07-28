@@ -7,29 +7,97 @@
   "dialogue": {
     "lines": [
       { "speaker": "گۈلى", "text": "تۈنۈگۈن نېمە قىلدىڭ؟", "translation": "昨天你做了什么？" },
-      { "speaker": "ئەلى", "text": "مەكتەپكە باردىم، دەرس ئاڭلىدىم.", "translation": "去了学校，听课。" },
+      {
+        "speaker": "ئەلى",
+        "text": "مەكتەپكە باردىم، دەرس ئاڭلىدىم.",
+        "translation": "去了学校，听课。"
+      },
       { "speaker": "گۈلى", "text": "چۈشتە نېمە يېدىڭ؟", "translation": "中午你吃了什么？" },
       { "speaker": "ئەلى", "text": "دوستلار بىلەن پولۇ يېدىم.", "translation": "和朋友吃了抓饭。" },
       { "speaker": "گۈلى", "text": "چۈشتىن كېيىن نەگە باردىڭ؟", "translation": "下午你去了哪里？" },
-      { "speaker": "ئەلى", "text": "كۇتۇپخانىغا باردىم، كىتاب ئوقۇدۇم.", "translation": "去了图书馆，读书。" },
+      {
+        "speaker": "ئەلى",
+        "text": "كۇتۇپخانىغا باردىم، كىتاب ئوقۇدۇم.",
+        "translation": "去了图书馆，读书。"
+      },
       { "speaker": "گۈلى", "text": "كەچتە نېمە قىلدىڭ؟", "translation": "晚上你做了什么？" },
       { "speaker": "ئەلى", "text": "ئۆيگە قايتتىم، ئۇخلىدىم.", "translation": "回家，睡觉。" }
     ]
   },
   "vocabulary": {
     "items": [
-      { "word": "تۈنۈگۈن", "translation": "昨天", "partOfSpeech": "副词", "example": "تۈنۈگۈن باردىم." },
-      { "word": "باردىم", "translation": "我去了", "partOfSpeech": "动词过去时", "example": "مەكتەپكە باردىم." },
-      { "word": "كۇتۇپخانا", "translation": "图书馆", "partOfSpeech": "名词", "example": "كۇتۇپخانىغا باردىم." },
-      { "word": "چارچىماق", "translation": "累／疲劳", "partOfSpeech": "动词", "example": "بەك چارچىدىم." },
-      { "word": "قايتتىم", "translation": "我回了", "partOfSpeech": "动词过去时", "example": "ئۆيگە قايتتىم." },
-      { "word": "ئاڭلىدىم", "translation": "我听了", "partOfSpeech": "动词过去时", "example": "دەرس ئاڭلىدىم." },
-      { "word": "يازدىم", "translation": "我写了", "partOfSpeech": "动词过去时", "example": "خاتىرە يازدىم." },
-      { "word": "يېدىم", "translation": "我吃了", "partOfSpeech": "动词过去时", "example": "پولۇ يېدىم." },
-      { "word": "ئوقۇدۇم", "translation": "我读了", "partOfSpeech": "动词过去时", "example": "كىتاب ئوقۇدۇم." },
-      { "word": "ئۇخلىدىم", "translation": "我睡了", "partOfSpeech": "动词过去时", "example": "ئۇخلىدىم." },
-      { "word": "ئىشلىدىم", "translation": "我做了", "partOfSpeech": "动词过去时", "example": "تاپشۇرۇق ئىشلىدىم." },
-      { "word": "بولدۇم", "translation": "我（成）了", "partOfSpeech": "动词过去时", "example": "خۇشال بولدۇم." }
+      {
+        "word": "تۈنۈگۈن",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "تۈنۈگۈن باردىم."
+      },
+      {
+        "word": "باردىم",
+        "translation": "我去了",
+        "partOfSpeech": "动词过去时",
+        "example": "مەكتەپكە باردىم."
+      },
+      {
+        "word": "كۇتۇپخانا",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "كۇتۇپخانىغا باردىم."
+      },
+      {
+        "word": "چارچىماق",
+        "translation": "累／疲劳",
+        "partOfSpeech": "动词",
+        "example": "بەك چارچىدىم."
+      },
+      {
+        "word": "قايتتىم",
+        "translation": "我回了",
+        "partOfSpeech": "动词过去时",
+        "example": "ئۆيگە قايتتىم."
+      },
+      {
+        "word": "ئاڭلىدىم",
+        "translation": "我听了",
+        "partOfSpeech": "动词过去时",
+        "example": "دەرس ئاڭلىدىم."
+      },
+      {
+        "word": "يازدىم",
+        "translation": "我写了",
+        "partOfSpeech": "动词过去时",
+        "example": "خاتىرە يازدىم."
+      },
+      {
+        "word": "يېدىم",
+        "translation": "我吃了",
+        "partOfSpeech": "动词过去时",
+        "example": "پولۇ يېدىم."
+      },
+      {
+        "word": "ئوقۇدۇم",
+        "translation": "我读了",
+        "partOfSpeech": "动词过去时",
+        "example": "كىتاب ئوقۇدۇم."
+      },
+      {
+        "word": "ئۇخلىدىم",
+        "translation": "我睡了",
+        "partOfSpeech": "动词过去时",
+        "example": "ئۇخلىدىم."
+      },
+      {
+        "word": "ئىشلىدىم",
+        "translation": "我做了",
+        "partOfSpeech": "动词过去时",
+        "example": "تاپشۇرۇق ئىشلىدىم."
+      },
+      {
+        "word": "بولدۇم",
+        "translation": "我（成）了",
+        "partOfSpeech": "动词过去时",
+        "example": "خۇشال بولدۇم."
+      }
     ]
   },
   "grammar": {

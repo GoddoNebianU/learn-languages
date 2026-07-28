@@ -59,7 +59,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
   const handleDragEnd = async (event: DragEndEvent) => {
@@ -80,7 +80,9 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
   };
 
   const handleUpdateDeck = (deckId: number, updates: Partial<ActionOutputDeck>) => {
-    setMyDecks((prev) => (prev ? prev.map((d) => (d.id === deckId ? { ...d, ...updates } : d)) : prev));
+    setMyDecks((prev) =>
+      prev ? prev.map((d) => (d.id === deckId ? { ...d, ...updates } : d)) : prev
+    );
   };
 
   const handleDeleteDeck = (deckId: number) => {
@@ -118,12 +120,27 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
             <p className="text-sm text-gray-500">{dt("loading")}</p>
           </VStack>
         ) : !myDecks || myDecks.length === 0 ? (
-          <EmptyState icon={<Layers size={24} className="text-gray-400" />} title={dt("noDecksYet")} />
+          <EmptyState
+            icon={<Layers size={24} className="text-gray-400" />}
+            title={dt("noDecksYet")}
+          />
         ) : (
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-            <SortableContext items={myDecks.map((d) => d.id)} strategy={verticalListSortingStrategy}>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext
+              items={myDecks.map((d) => d.id)}
+              strategy={verticalListSortingStrategy}
+            >
               {myDecks.map((deck) => (
-                <SortableDeckCard key={deck.id} deck={deck} onUpdateDeck={handleUpdateDeck} onDeleteDeck={handleDeleteDeck} />
+                <SortableDeckCard
+                  key={deck.id}
+                  deck={deck}
+                  onUpdateDeck={handleUpdateDeck}
+                  onDeleteDeck={handleDeleteDeck}
+                />
               ))}
             </SortableContext>
           </DndContext>
@@ -136,12 +153,22 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
           <div className="space-y-4">
             <p className="text-gray-700">{dt("create")}</p>
             <div className="mt-4">
-              <label className="mb-2 block text-sm font-medium text-gray-700">{dt("enterDeckName")}</label>
-              <Input type="text" value={newDeckName} onChange={(e) => setNewDeckName(e.target.value)} variant="bordered" placeholder={dt("enterDeckName")} />
+              <label className="mb-2 block text-sm font-medium text-gray-700">
+                {dt("enterDeckName")}
+              </label>
+              <Input
+                type="text"
+                value={newDeckName}
+                onChange={(e) => setNewDeckName(e.target.value)}
+                variant="bordered"
+                placeholder={dt("enterDeckName")}
+              />
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            <Button variant="secondary" onClick={() => setShowCreateModal(false)}>{dt("cancel")}</Button>
+            <Button variant="secondary" onClick={() => setShowCreateModal(false)}>
+              {dt("cancel")}
+            </Button>
             <Button onClick={handleCreateDeckConfirm}>{dt("create")}</Button>
           </div>
         </div>
