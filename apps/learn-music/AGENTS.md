@@ -16,7 +16,7 @@ app/
     ├── pitch-practice/page.tsx # /pitch-practice — ear training quiz
     └── recorder/page.tsx      # /recorder — recorder fingering chart + audio playback
 src/
-├── middleware.ts              # next-intl middleware (locale negotiation, matcher excludes api/_next/static)
+├── middleware.ts → ../proxy.ts   # next-intl proxy (Next.js 16: middleware→proxy, lives at root next to app/)
 ├── globalStore.ts             # Zustand (single store, currently dbThreshold)
 ├── i18n/
 │   ├── routing.ts             # defineRouting: locales ["en","zh"], defaultLocale "en", exports Locale type
@@ -61,7 +61,7 @@ messages/
 | Add/modify translations           | `messages/{en,zh}.json`                          | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*`, `langSwitch.*`  |
 | Change locale routing config      | `src/i18n/routing.ts`                            | `defineRouting` — locales, defaultLocale                                                             |
 | Change language switcher          | `src/components/LanguageSwitcher.tsx`            | Uses `useRouter().replace(pathname, {locale})` from `@/i18n/navigation`                              |
-| Change middleware matcher         | `src/middleware.ts`                              | next-intl `createMiddleware(routing)`                                                                |
+| Change middleware matcher         | `proxy.ts` (root)                                | next-intl `createMiddleware(routing)` (Next.js 16 renamed `middleware.ts`→`proxy.ts`)                |
 
 ## CONVENTIONS
 
@@ -118,6 +118,6 @@ Husky `pre-commit` runs `lint-staged` (eslint on `*.{ts,tsx}`, prettier --check 
 - Audio synthesis uses multi-harmonic oscillators (triangle + sine overtones) with ADSR envelope.
 - No tests exist in this project (no framework installed, no test scripts).
 - No CI/CD pipeline configured for this repo (no `.github/workflows`); deployment is via Vercel dashboard.
-- Locale lives in the URL path (`/en`, `/zh`), negotiated by `src/middleware.ts` (next-intl).
+- Locale lives in the URL path (`/en`, `/zh`), negotiated by `proxy.ts` (root; Next.js 16 renamed `middleware.ts`→`proxy.ts`).
 - `app/globals.css` hardcodes `font-family: mono` on body (not using Tailwind font utility).
 - next-intl `generateStaticParams` in `app/[locale]/layout.tsx` returns both locales — both are statically prerendered.
