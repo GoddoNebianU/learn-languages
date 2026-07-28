@@ -1,7 +1,7 @@
 "use server";
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, forbiddenResult, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { mapVisibility, mapVisibilityToService } from "./deck-helpers";
@@ -91,7 +91,7 @@ export async function actionUpdateDeck(
 
     const isOwner = await checkDeckOwnership(validatedInput.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to update this deck" };
+      return forbiddenResult("update this deck");
     }
 
     const result = await serviceUpdateDeck({
@@ -122,7 +122,7 @@ export async function actionDeleteDeck(
 
     const isOwner = await checkDeckOwnership(validatedInput.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to delete this deck" };
+      return forbiddenResult("delete this deck");
     }
 
     const result = await serviceDeleteDeck({ deckId: validatedInput.deckId });
@@ -154,7 +154,7 @@ export async function actionGetDeckById(
     if (result.data.visibility === "PRIVATE") {
       const userId = await getCurrentUserId();
       if (!userId || userId !== result.data.userId) {
-        return { success: false, message: "You do not have permission to view this deck" };
+        return forbiddenResult("view this deck");
       }
     }
 

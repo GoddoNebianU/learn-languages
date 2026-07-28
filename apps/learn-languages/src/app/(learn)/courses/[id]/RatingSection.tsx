@@ -5,6 +5,7 @@ import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { formatDate } from "@/lib/format-date";
+import { safeActionLoad } from "@/lib/action-loader";
 import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import { Card } from "@goddonebianu/design-system/card";
 import { Button } from "@goddonebianu/design-system/button";
@@ -28,6 +29,7 @@ interface RatingSectionProps {
 
 export function RatingSection({ courseId }: RatingSectionProps) {
   const t = useTranslations("courses.rating");
+  const tc = useTranslations("common");
   const [data, setData] = useState<{
     average: number;
     count: number;
@@ -39,12 +41,10 @@ export function RatingSection({ courseId }: RatingSectionProps) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    actionGetCourseRating(courseId)
-      .then((res) => {
-        if (res.success && res.data) setData(res.data as typeof data);
-      })
-      .catch(() => {});
-  }, [courseId]);
+    void safeActionLoad(actionGetCourseRating(courseId), (d) => setData(d as typeof data), {
+      onError: () => toast.error(tc("loadFailed")),
+    });
+  }, [courseId, tc]);
 
   const handleSubmit = async () => {
     if (myRating === 0) return;
@@ -58,11 +58,9 @@ export function RatingSection({ courseId }: RatingSectionProps) {
       toast.success(t("submitted"));
       setMyRating(0);
       setMyReview("");
-      actionGetCourseRating(courseId)
-        .then((res) => {
-          if (res.success && res.data) setData(res.data as typeof data);
-        })
-        .catch(() => {});
+      void safeActionLoad(actionGetCourseRating(courseId), (d) => setData(d as typeof data), {
+        onError: () => toast.error(tc("loadFailed")),
+      });
     }
     setSubmitting(false);
   };

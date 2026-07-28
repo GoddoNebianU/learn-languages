@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
+import { safeActionLoad } from "@/lib/action-loader";
 import { Badge } from "@goddonebianu/design-system/badge";
 import { Card } from "@goddonebianu/design-system/card";
 import { VStack, HStack } from "@goddonebianu/design-system/stack";
@@ -43,6 +44,7 @@ interface CourseDetailClientProps {
 export function CourseDetailClient({ course, chapters, currentUserId }: CourseDetailClientProps) {
   const t = useTranslations("courses.detail");
   const tc = useTranslations("courses");
+  const tCommon = useTranslations("common");
   const { handleResultMessage } = useAuthToast();
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
@@ -55,30 +57,27 @@ export function CourseDetailClient({ course, chapters, currentUserId }: CourseDe
       setEnrollLoading(false);
       return;
     }
-    actionCheckEnrollment(course.id)
-      .then((res) => {
-        if (res.success && res.data) setEnrolled(res.data.enrolled);
-        setEnrollLoading(false);
-      })
-      .catch(() => setEnrollLoading(false));
+    void safeActionLoad(actionCheckEnrollment(course.id), (data) =>
+      setEnrolled(data.enrolled)
+    ).finally(() => setEnrollLoading(false));
   }, [course.id, currentUserId]);
 
   useEffect(() => {
     if (!currentUserId) return;
     import("@/modules/course/course-progress-action")
       .then(({ actionGetCourseProgress }) => {
-        actionGetCourseProgress(course.id)
-          .then((res) => {
-            if (res.success && res.data) {
-              const map: Record<string, string> = {};
-              for (const item of res.data.items) map[item.id] = item.status;
-              setProgress(map);
-            }
-          })
-          .catch(() => {});
+        void safeActionLoad(
+          actionGetCourseProgress(course.id),
+          (data) => {
+            const map: Record<string, string> = {};
+            for (const item of data.items) map[item.id] = item.status;
+            setProgress(map);
+          },
+          { onError: () => toast.error(tCommon("loadFailed")) }
+        );
       })
-      .catch(() => {});
-  }, [course.id, currentUserId]);
+      .catch((e) => console.warn(`[CourseDetailClient] dynamic import failed: ${e}`));
+  }, [course.id, currentUserId, tCommon]);
 
   const handleToggleEnroll = async () => {
     setTogglingEnroll(true);

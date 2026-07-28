@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
+import { safeActionLoad } from "@/lib/action-loader";
 import Link from "next/link";
 import {
   actionToggleDeckFavorite,
@@ -35,14 +36,10 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
 
   useEffect(() => {
     if (currentUserId) {
-      actionCheckDeckFavorite({ deckId: deck.id })
-        .then((result) => {
-          if (result.success && result.data) {
-            setIsFavorited(result.data.isFavorited);
-            setFavoriteCount(result.data.favoriteCount);
-          }
-        })
-        .catch(() => {});
+      void safeActionLoad(actionCheckDeckFavorite({ deckId: deck.id }), (data) => {
+        setIsFavorited(data.isFavorited);
+        setFavoriteCount(data.favoriteCount);
+      });
     }
   }, [deck.id, currentUserId]);
 

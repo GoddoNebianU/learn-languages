@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Card } from "@goddonebianu/design-system/card";
+import { safeActionLoad } from "@/lib/action-loader";
 import { actionGetUsage } from "@/modules/rate-limit/rate-limit-action";
 
 export function UsageSection() {
@@ -12,11 +13,7 @@ export function UsageSection() {
   );
 
   useEffect(() => {
-    actionGetUsage()
-      .then((res) => {
-        if (res.success && res.data) setUsage(res.data);
-      })
-      .catch(() => {});
+    void safeActionLoad(actionGetUsage(), (data) => setUsage(data));
   }, []);
 
   if (!usage) return null;

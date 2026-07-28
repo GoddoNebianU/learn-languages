@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { createLogger } from "@/lib/logger";
 import { getServices, getLlmConfig } from "@/lib/capability";
 import { captureAIGeneration } from "@/lib/observability/ai-tracing";
@@ -14,6 +15,38 @@ export type ChatMessage =
   | { role: "system"; content: string }
   | { role: "user"; content: string }
   | { role: "assistant"; content: string };
+
+// OpenAI-compatible chat completion transport schema. `passthrough` keeps
+// vendor-specific fields (reasoning, tool calls, logprobs) without breaking
+// validation. Same shape covers both non-stream (`message.content`) and
+// stream (`delta.content`) responses; the wrapper picks the right branch.
+const usageSchema = z
+  .object({
+    prompt_tokens: z.number().optional(),
+    completion_tokens: z.number().optional(),
+  })
+  .passthrough();
+
+const llmCompletionChunkSchema = z
+  .object({
+    id: z.string().optional(),
+    choices: z
+      .array(
+        z
+          .object({
+            delta: z.object({ content: z.string().nullable().optional() }).passthrough().optional(),
+            message: z
+              .object({ content: z.string().nullable().optional() })
+              .passthrough()
+              .optional(),
+            finish_reason: z.string().nullable().optional(),
+          })
+          .passthrough()
+      )
+      .optional(),
+    usage: usageSchema.optional(),
+  })
+  .passthrough();
 
 /** Map the configured LLM endpoint to a PostHog provider ID for cost auto-calc. */
 function deriveProvider(apiUrl: string): string {
@@ -92,11 +125,12 @@ async function getAnswer(
       throw new Error(`AI API request failed: ${response.status}`);
     }
 
-    const data = (await response.json()) as {
-      id?: string;
-      choices?: Array<{ message?: { content?: string }; finish_reason?: string }>;
-      usage?: { prompt_tokens?: number; completion_tokens?: number };
-    };
+    const json = await response.json();
+    const parsed = llmCompletionChunkSchema.safeParse(json);
+    if (!parsed.success) {
+      throw new Error(`AI API response failed schema validation: ${parsed.error.message}`);
+    }
+    const data = parsed.data;
     const content = data.choices?.[0]?.message?.content;
 
     if (!content) {
@@ -113,7 +147,7 @@ async function getAnswer(
       httpStatus: response.status,
       inputTokens: data.usage?.prompt_tokens,
       outputTokens: data.usage?.completion_tokens,
-      stopReason: data.choices?.[0]?.finish_reason,
+      stopReason: data.choices?.[0]?.finish_reason ?? undefined,
       completionId: data.id,
       modelParameters: { temperature: LLM_TEMPERATURE, jsonMode: options?.jsonMode ?? false },
     });
@@ -201,21 +235,19 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
             if (!data) continue;
 
             try {
-              const parsed = JSON.parse(data) as {
-                id?: string;
-                choices?: Array<{ delta?: { content?: string | null }; finish_reason?: string }>;
-                usage?: { prompt_tokens?: number; completion_tokens?: number };
-              };
-              if (parsed.id) completionId = parsed.id;
-              if (parsed.usage) usage = parsed.usage;
-              const content = parsed.choices?.[0]?.delta?.content;
+              const parsed = llmCompletionChunkSchema.safeParse(JSON.parse(data));
+              if (!parsed.success) continue;
+              const chunk = parsed.data;
+              if (chunk.id) completionId = chunk.id;
+              if (chunk.usage) usage = chunk.usage;
+              const content = chunk.choices?.[0]?.delta?.content;
               if (content) {
                 if (firstTokenAt === null) firstTokenAt = performance.now();
                 fullOutput += content;
                 yield content;
               }
-              if (parsed.choices?.[0]?.finish_reason) {
-                lastFinishReason = parsed.choices[0].finish_reason;
+              if (chunk.choices?.[0]?.finish_reason) {
+                lastFinishReason = chunk.choices[0].finish_reason;
               }
             } catch {
               // skip malformed/keep-alive chunks

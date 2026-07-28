@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import z from "zod";
 import {
   requireAuth,
   parseIdParam,
@@ -15,40 +14,7 @@ import {
   serviceUpdateCard,
   serviceDeleteCard,
 } from "@/modules/card/card-service";
-
-const cardMeaningSchema = z.object({
-  partOfSpeech: z.string().nullable(),
-  definition: z.string(),
-  examples: z.array(
-    z.object({
-      example: z.string(),
-      translation: z.string().nullable().optional(),
-    })
-  ),
-});
-
-const cardUpdateSchema = z.object({
-  word: z.string().min(1).optional(),
-  ipa: z.string().nullable().optional(),
-  queryLang: z.string().optional(),
-  cardType: z.enum(["WORD", "PHRASE", "SENTENCE"]).optional(),
-  hidden: z.boolean().optional(),
-  meanings: z.array(cardMeaningSchema).optional(),
-});
-
-function serializeCardMeanings(
-  meanings: Array<{
-    partOfSpeech: string | null;
-    definition: string;
-    examples: Array<{ example: string; translation?: string | null }>;
-  }>
-) {
-  return meanings.map((m) => ({
-    partOfSpeech: m.partOfSpeech,
-    definition: m.definition,
-    examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })),
-  }));
-}
+import { restCardUpdateSchema, serializeCardMeanings } from "@/modules/card/card-serializer";
 
 async function getCardDeckId(cardId: number): Promise<number | null> {
   const card = await serviceGetCardById(cardId);
@@ -68,7 +34,7 @@ export const PUT = withApiRoute<{ id: string }>(async (request: NextRequest, { p
   const isOwner = await serviceCheckOwnership({ deckId, userId });
   if (!isOwner) return forbidden();
 
-  const data = await parseBody(request, cardUpdateSchema);
+  const data = await parseBody(request, restCardUpdateSchema);
   if (data instanceof NextResponse) return data;
 
   const result = await serviceUpdateCard({

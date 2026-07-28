@@ -1,5 +1,6 @@
 "use server";
 
+import { z } from "zod";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import { getServices, getTtsConfig } from "@/lib/capability";
@@ -59,25 +60,45 @@ function authHeaders(apiKey: string): Record<string, string> {
   };
 }
 
-function extractAudioUri(output: unknown): string | null {
-  if (!output || typeof output !== "object") return null;
-  const o = output as Record<string, unknown>;
-  const audio = o.audio;
+// OmniVoice `output` is observed as either a bare URL string or `{ uri }`.
+// `.passthrough()` keeps other keys; canonical shapes are validated explicitly,
+// anything else falls through to a recursive URL search.
+const audioOutputSchema = z.union([z.string(), z.object({ uri: z.string() }).passthrough()]);
 
-  if (typeof audio === "string" && audio.startsWith("http")) return audio;
-  if (audio && typeof audio === "object") {
-    const uri = (audio as Record<string, unknown>).uri;
-    if (typeof uri === "string" && uri.startsWith("http")) return uri;
-  }
-  for (const v of Object.values(o)) {
-    if (typeof v === "string" && v.startsWith("http")) return v;
-    if (v && typeof v === "object") {
-      const uri = (v as Record<string, unknown>).uri;
-      if (typeof uri === "string" && uri.startsWith("http")) return uri;
+function findHttpUrl(value: unknown): string | null {
+  if (typeof value === "string" && /^https?:\/\//.test(value)) return value;
+  if (value && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    const uri = obj.uri;
+    if (typeof uri === "string" && /^https?:\/\//.test(uri)) return uri;
+    for (const v of Object.values(obj)) {
+      const hit = findHttpUrl(v);
+      if (hit) return hit;
     }
   }
   return null;
 }
+
+function extractAudioUri(output: unknown): string | null {
+  if (!output) return null;
+  const parsed = audioOutputSchema.safeParse(output);
+  if (parsed.success) {
+    if (typeof parsed.data === "string") return parsed.data;
+    return parsed.data.uri;
+  }
+  return findHttpUrl(output);
+}
+
+// `.passthrough()` preserves unknown fields so error/metadata variations
+// across OmniVoice versions stay visible in logs without breaking the parse.
+const omnivoiceTaskSchema = z
+  .object({
+    status: z.number(),
+    id: z.string().optional(),
+    output: z.unknown().optional(),
+    error: z.unknown().optional(),
+  })
+  .passthrough();
 
 async function pollTaskUntilDone(
   taskId: string,
@@ -101,8 +122,16 @@ async function pollTaskUntilDone(
       log.warn("OmniVoice poll failed", { status: resp.status });
       return { ok: false };
     }
-    const task = (await resp.json()) as Record<string, unknown>;
-    const status = task.status as number;
+    const json = await resp.json();
+    const parsed = omnivoiceTaskSchema.safeParse(json);
+    if (!parsed.success) {
+      log.warn("OmniVoice poll response failed schema validation", {
+        error: parsed.error.message,
+      });
+      return { ok: false };
+    }
+    const task = parsed.data;
+    const status = task.status;
 
     if (status === STATUS_COMPLETED) {
       const uri = extractAudioUri(task.output);
@@ -175,7 +204,24 @@ async function fetchPrimaryTtsAudio(
       });
       return { ok: false };
     }
-    const task = (await submitResp.json()) as Record<string, unknown>;
+    const submitJson = await submitResp.json();
+    const submitParsed = omnivoiceTaskSchema.safeParse(submitJson);
+    if (!submitParsed.success) {
+      log.warn("OmniVoice submit response failed schema validation", {
+        error: submitParsed.error.message,
+      });
+      await captureAIGeneration({
+        provider: TTS_PROVIDER,
+        model: TTS_MODEL,
+        baseURL: RUN_URL,
+        input: inputSummary,
+        output: null,
+        latencySec: (performance.now() - startedAt) / 1000,
+        error: "OmniVoice submit response failed schema validation",
+      });
+      return { ok: false };
+    }
+    const task = submitParsed.data;
 
     let audioUri: string;
     if (task.status === STATUS_COMPLETED) {
@@ -209,7 +255,7 @@ async function fetchPrimaryTtsAudio(
       });
       return { ok: false };
     } else {
-      const taskId = task.id as string | undefined;
+      const taskId = task.id;
       if (!taskId) {
         log.warn("OmniVoice submit response missing task id");
         await captureAIGeneration({

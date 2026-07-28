@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { z } from "zod";
 
 export interface ExplainStreamParams {
   text: string;
@@ -8,11 +9,17 @@ export interface ExplainStreamParams {
   definitionLang: string;
 }
 
-interface StreamEvent {
-  delta?: string;
-  done?: boolean;
-  error?: string;
-}
+// Wire format for `/api/explain/stream` SSE events. Unknown fields are
+// ignored via `.passthrough()` so server-side additions don't break the client.
+const streamEventSchema = z
+  .object({
+    delta: z.string().optional(),
+    done: z.boolean().optional(),
+    error: z.string().optional(),
+  })
+  .passthrough();
+
+type StreamEvent = z.infer<typeof streamEventSchema>;
 
 /**
  * Consumes the `/api/explain/stream` SSE endpoint and exposes the explanation
@@ -83,12 +90,15 @@ export function useExplainStream(): {
             const data = line.slice(5).trim();
             if (!data) continue;
 
-            let evt: StreamEvent;
+            let json: unknown;
             try {
-              evt = JSON.parse(data) as StreamEvent;
+              json = JSON.parse(data);
             } catch {
               continue;
             }
+            const result = streamEventSchema.safeParse(json);
+            if (!result.success) continue;
+            const evt = result.data;
 
             if (evt.delta) setMarkdown((prev) => prev + evt.delta);
             if (evt.done) setLoading(false);

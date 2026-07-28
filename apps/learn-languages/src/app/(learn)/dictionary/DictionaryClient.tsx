@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useDictionaryStore, setDictionaryToastMessages } from "./stores/dictionaryStore";
 import { useShallow } from "zustand/react/shallow";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { safeActionLoad } from "@/lib/action-loader";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { HStack } from "@goddonebianu/design-system/stack";
@@ -46,13 +47,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
 
   useEffect(() => {
     if (noSignup || session?.user?.id) {
-      actionGetMyDecks()
-        .then((result) => {
-          if (result.success && result.data) {
-            setDecks(result.data);
-          }
-        })
-        .catch(() => {});
+      void safeActionLoad(actionGetMyDecks(), (data) => setDecks(data));
     }
   }, [session?.user?.id, noSignup]);
 

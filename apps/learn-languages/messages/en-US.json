@@ -534,7 +534,8 @@
       "notFoundTitle": "404 - Page Not Found",
       "notFoundDesc": "The page you are looking for does not exist.",
       "goHome": "Go Home"
-    }
+    },
+    "loadFailed": "Loading failed, please try again"
   },
   "courses": {
     "title": "Courses",

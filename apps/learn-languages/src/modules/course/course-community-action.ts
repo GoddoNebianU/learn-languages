@@ -1,7 +1,7 @@
 "use server";
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, forbiddenResult, withActionErrorHandling } from "@/lib/action-result";
 import {
   validateActionInputAddComment,
   validateActionInputSubmitRating,
@@ -51,7 +51,7 @@ export async function actionDeleteComment(commentId: string) {
 
   const comment = await repoFindCommentOwner(commentId);
   if (!comment || comment.userId !== userId) {
-    return { success: false, message: "Forbidden" };
+    return forbiddenResult("delete this comment");
   }
 
   await repoDeleteComment(commentId);

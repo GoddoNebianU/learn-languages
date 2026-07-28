@@ -36,6 +36,21 @@ export const UNKNOWN_ERROR_RESULT = {
 } as const;
 
 /**
+ * Build a forbidden-result for ownership rejections. Centralizes the message
+ * format so call sites don't hand-roll `{ success: false, message: "You do
+ * not have permission to ..." }`. Pass the action suffix, e.g.
+ * `forbiddenResult("update this card")`.
+ *
+ * Returns a narrow `{ success: false; message: string }` (not the wider
+ * `ActionResult`) so caller-side union narrowing on `success: true` branches
+ * keeps working — e.g. actions that also return `{ success: true; cardId }`
+ * stay accessible after the `if (!isOwner) return forbiddenResult(...)` guard.
+ */
+export function forbiddenResult(action: string): { success: false; message: string } {
+  return { success: false, message: `You do not have permission to ${action}` };
+}
+
+/**
  * Wraps an action body in standard error handling: any ExpectedError
  * (ValidateError / LookUpError / AIGatewayError / auth) surfaces its message,
  * all other errors are logged and return a failure result with the fallback

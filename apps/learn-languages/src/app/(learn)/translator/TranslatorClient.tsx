@@ -10,6 +10,7 @@ import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
 import { useAuthToast } from "@/hooks/useAuthToast";
+import { safeActionLoad } from "@/lib/action-loader";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -55,13 +56,7 @@ export function TranslatorClient() {
 
   useEffect(() => {
     if (!isLoggedIn) return;
-    actionGetMyDecks()
-      .then((result) => {
-        if (result.success && result.data) {
-          setDecks(result.data);
-        }
-      })
-      .catch(() => {});
+    void safeActionLoad(actionGetMyDecks(), (data) => setDecks(data));
   }, [isLoggedIn]);
 
   const tts = async (text: string, forceRefresh = false) => {

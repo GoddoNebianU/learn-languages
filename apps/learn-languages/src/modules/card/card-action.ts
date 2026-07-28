@@ -3,7 +3,7 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { repoGetCardHash } from "./card-repository";
 import { repoIsDeckPublic } from "@/modules/deck/deck-repository";
-import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
+import { UNAUTHORIZED_RESULT, forbiddenResult, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
@@ -65,7 +65,7 @@ export async function actionCreateCard(input: unknown) {
     const validated = validateActionInputCreateCard(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to add cards to this deck" };
+      return forbiddenResult("add cards to this deck");
     }
     const result = await serviceCreateCard(validated);
     if (result.success) {
@@ -89,7 +89,7 @@ export async function actionUpdateCard(input: unknown) {
     }
     const isOwner = await checkDeckOwnership(card.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to update this card" };
+      return forbiddenResult("update this card");
     }
     const result = await serviceUpdateCard(validated);
     if (result.success) {
@@ -113,7 +113,7 @@ export async function actionDeleteCard(input: unknown) {
     }
     const isOwner = await checkDeckOwnership(card.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to delete this card" };
+      return forbiddenResult("delete this card");
     }
     const result = await serviceDeleteCard(validated);
     if (result.success) {
@@ -134,7 +134,7 @@ export async function actionGetCardsByDeckId(input: unknown) {
     const validated = validateActionInputGetCardsByDeckId(input);
     const hasAccess = await checkDeckAccess(validated.deckId);
     if (!hasAccess) {
-      return { success: false, message: "You do not have permission to view cards in this deck" };
+      return forbiddenResult("view cards in this deck");
     }
     const cards = await serviceGetCardsByDeckId(validated);
     return {
@@ -152,7 +152,7 @@ export async function actionGetCardByWord(input: unknown): Promise<ActionOutputG
     const validated = validateActionInputCheckCardExistsByWord(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
-      return { success: false, message: "You do not have permission to check this deck" };
+      return forbiddenResult("check this deck");
     }
     const card = await serviceGetCardByWord({
       deckId: validated.deckId,
@@ -179,7 +179,7 @@ export async function actionGetCardHash(input: unknown): Promise<{
     const validated = validateActionInputGetCardCount(input);
     const hasAccess = await checkDeckAccess(validated.deckId);
     if (!hasAccess) {
-      return { success: false, message: "You do not have permission to view cards in this deck" };
+      return forbiddenResult("view cards in this deck");
     }
     const hash = await repoGetCardHash(validated.deckId, validated.includeHidden ?? false);
     return { success: true, message: "Hash fetched", data: hash };
@@ -195,10 +195,7 @@ export async function actionReorderCards(
     const validated = validateActionInputReorderCards(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
-      return {
-        success: false,
-        message: "You do not have permission to reorder cards in this deck",
-      };
+      return forbiddenResult("reorder cards in this deck");
     }
     const result = await serviceReorderCards(validated.deckId, validated.cardIds);
     if (result.success) {

@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import z from "zod";
 import {
   requireAuth,
   parseIdParam,
@@ -14,41 +13,7 @@ import {
   serviceCreateCard,
   serviceGetCardById,
 } from "@/modules/card/card-service";
-
-const cardMeaningSchema = z.object({
-  partOfSpeech: z.string().nullable(),
-  definition: z.string(),
-  examples: z
-    .array(
-      z.object({
-        example: z.string(),
-        translation: z.string().nullable().optional(),
-      })
-    )
-    .default([]),
-});
-
-const cardCreateSchema = z.object({
-  word: z.string().min(1),
-  ipa: z.string().nullable().optional(),
-  queryLang: z.string().optional().default("English"),
-  cardType: z.enum(["WORD", "PHRASE", "SENTENCE"]).optional().default("WORD"),
-  meanings: z.array(cardMeaningSchema).optional().default([]),
-});
-
-function serializeCardMeanings(
-  meanings: Array<{
-    partOfSpeech: string | null;
-    definition: string;
-    examples: Array<{ example: string; translation?: string | null }>;
-  }>
-) {
-  return meanings.map((m) => ({
-    partOfSpeech: m.partOfSpeech,
-    definition: m.definition,
-    examples: (m.examples ?? []).map((e) => ({ example: e.example, translation: e.translation })),
-  }));
-}
+import { restCardCreateSchema, serializeCardMeanings } from "@/modules/card/card-serializer";
 
 export const GET = withApiRoute<{ id: string }>(async (request: NextRequest, { params }) => {
   const userId = await requireAuth(request);
@@ -90,7 +55,7 @@ export const POST = withApiRoute<{ id: string }>(async (request: NextRequest, { 
   const isOwner = await serviceCheckOwnership({ deckId, userId });
   if (!isOwner) return forbidden("Forbidden — not deck owner");
 
-  const data = await parseBody(request, cardCreateSchema);
+  const data = await parseBody(request, restCardCreateSchema);
   if (data instanceof NextResponse) return data;
 
   const created = await serviceCreateCard({
