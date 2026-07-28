@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Learn Sciences",
     short_name: "Learn Sciences",
-    description: "数电 · 模电 · 电磁场与电磁波 · 自动控制原理 考试大纲 · 离线备考工具",
+    description: "工科考试大纲与公式手册 · 离线备考工具",
     start_url: "/",
     scope: "/",
     display: "standalone",

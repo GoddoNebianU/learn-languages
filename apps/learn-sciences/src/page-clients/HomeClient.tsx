@@ -43,7 +43,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
       <div className="mb-10 flex flex-col gap-2">
         <Heading level="h1">Learn Sciences</Heading>
         <Text tone="muted" size="lg">
-          数电 · 模电 · 电磁场与电磁波 · 自动控制原理
+          考试大纲 · 公式手册 · 离线备考
         </Text>
       </div>
 

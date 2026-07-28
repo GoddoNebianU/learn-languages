@@ -19,7 +19,7 @@ const ANTI_FUIT_SCRIPT = `(function(){try{var t=localStorage.getItem('ezt-theme'
 
 export const metadata: Metadata = {
   title: "Learn Sciences · 工科考纲手册",
-  description: "数电 · 模电 · 电磁场与电磁波 · 自动控制原理 考试大纲 · 离线备考工具",
+  description: "工科考试大纲与公式手册 · 离线备考工具",
   icons: {
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23475569'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' fill='white' text-anchor='middle' font-family='system-ui,sans-serif'%3EL%3C/text%3E%3C/svg%3E",
   },
