@@ -6,7 +6,9 @@
  *
  * 受控组件：父级传入 anchor（被点击的 .sym 元素）+ token + 字典；null 则关闭。
  * ========================================================================== */
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Popover, PopoverAnchor, PopoverContent } from "@goddonebianu/design-system/popover";
+import { X } from "lucide-react";
 import type { SymbolDef } from "../data/types";
 import { renderInline } from "../lib/katex";
 
@@ -18,73 +20,34 @@ interface SymbolPopoverProps {
 }
 
 export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProps) {
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
-
-  // 定位：锚点下方居中，空间不足翻上方
-  const position = () => {
-    if (!popoverRef.current || !anchor) return;
-    const r = anchor.getBoundingClientRect();
-    const pw = popoverRef.current.offsetWidth;
-    const ph = popoverRef.current.offsetHeight;
-    const gap = 10;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
-    let left = r.left + r.width / 2 - pw / 2;
-    let top = r.bottom + gap;
-    if (top + ph > vh - 10) top = r.top - ph - gap; // 下方不够翻上方
-    left = Math.max(10, Math.min(left, vw - pw - 10));
-    top = Math.max(10, Math.min(top, vh - ph - 10));
-    setPos({ left, top });
-  };
-
-  useLayoutEffect(() => {
-    if (def) {
-      requestAnimationFrame(position);
-    }
-  }, [def, anchor]);
-
-  // 滚动 / 缩放 / ESC 时重定位或关闭
-  useEffect(() => {
-    if (!def) return;
-    const onScroll = () => position();
-    const onResize = () => position();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [def, anchor, onClose]);
-
-  if (!def || !token) return null;
+  if (!def || !token || !anchor) return null;
 
   const symHtml = renderInline(token);
+  // PopoverAnchor 接受 virtualRef 用于把已有 DOM 节点作为定位锚点
+  // （父级通过 click handler 捕获的 .sym HTMLElement，不在此组件的 React 树内）。
+  const anchorRef: { current: HTMLElement | null } = { current: anchor };
 
   return (
-    <>
-      <div className={`fields-popover-backdrop ${def ? "is-open" : ""}`} onClick={onClose} />
-      <div
-        ref={popoverRef}
-        className={`fields-popover ${def ? "is-open" : ""}`}
-        role="dialog"
-        aria-label="符号定义"
-        style={pos ?? { left: -9999, top: -9999 }}
-      >
-        <button type="button" className="fields-popover__close" aria-label="关闭" onClick={onClose}>
-          ✕
-        </button>
+    <Popover
+      open
+      onOpenChange={(o) => {
+        if (!o) onClose();
+      }}
+    >
+      <PopoverAnchor virtualRef={anchorRef} />
+      <PopoverContent align="start" sideOffset={4} className="fields-popover is-open">
+        <IconButton
+          icon={<X size={14} />}
+          tone="muted"
+          onClick={onClose}
+          aria-label="关闭"
+          className="fields-popover__close"
+        />
         <div className="fields-popover__sym" dangerouslySetInnerHTML={{ __html: symHtml }} />
         <div className="fields-popover__name">{def.name}</div>
         <div className="fields-popover__desc">{def.desc}</div>
         <div className="fields-popover__unit">单位：{def.unit}</div>
-      </div>
-    </>
+      </PopoverContent>
+    </Popover>
   );
 }

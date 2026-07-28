@@ -1,5 +1,10 @@
 "use client";
-import { useState } from "react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@goddonebianu/design-system/accordion";
 import type { DerivationStep, SymbolDict } from "../data/types";
 import { markupSymbols } from "../lib/markupSymbols";
 import { renderInline } from "../lib/katex";
@@ -35,8 +40,6 @@ function renderTextWithMath(text: string, allTokens: string[], dict: SymbolDict)
 }
 
 export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
-  const [open, setOpen] = useState(false);
-
   const allTokens = Object.keys(symbols);
 
   const rendered = steps.map((s) => ({
@@ -48,38 +51,34 @@ export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
   }));
 
   return (
-    <div className="derivation" data-open={open}>
-      <button
-        type="button"
-        className="derivation__toggle"
-        aria-expanded={open}
-        onClick={(e) => {
-          e.stopPropagation();
-          setOpen((v) => !v);
-        }}
-      >
-        <span className="derivation__toggle-icon">{open ? "▾" : "▸"}</span>
-        推导
-        <span className="derivation__toggle-count">{steps.length} 步</span>
-      </button>
-      {open && (
-        <ol className="derivation__list">
-          {rendered.map((s, i) => (
-            <li className="derivation__step" key={i}>
-              <span
-                className="derivation__step-text"
-                dangerouslySetInnerHTML={{ __html: s.textHtml }}
-              />
-              {s.mathHtml && (
+    <Accordion type="single" collapsible className="derivation">
+      <AccordionItem value="step" className="border-0">
+        <AccordionTrigger
+          className="derivation__toggle justify-start hover:no-underline"
+          onClick={(e) => e.stopPropagation()}
+        >
+          推导
+          <span className="derivation__toggle-count">{steps.length} 步</span>
+        </AccordionTrigger>
+        <AccordionContent className="p-0">
+          <ol className="derivation__list">
+            {rendered.map((s, i) => (
+              <li className="derivation__step" key={i}>
                 <span
-                  className="derivation__step-math"
-                  dangerouslySetInnerHTML={{ __html: s.mathHtml }}
+                  className="derivation__step-text"
+                  dangerouslySetInnerHTML={{ __html: s.textHtml }}
                 />
-              )}
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
+                {s.mathHtml && (
+                  <span
+                    className="derivation__step-math"
+                    dangerouslySetInnerHTML={{ __html: s.mathHtml }}
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

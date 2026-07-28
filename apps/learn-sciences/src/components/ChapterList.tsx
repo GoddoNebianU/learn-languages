@@ -9,35 +9,12 @@
  * ========================================================================== */
 import Link from "next/link";
 import { Star } from "lucide-react";
-import type { Chapter, TopicRef } from "../data/types";
-import { TOPIC_TYPES } from "../data/syllabus";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import type { Chapter } from "../data/types";
 import { useProgressStore } from "../store/useProgressStore";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { useFavoriteStore, chapterFavKey } from "../store/useFavoriteStore";
-
-function Stars({ n }: { n: number }) {
-  return (
-    <span className="chapter__stars">
-      {"★".repeat(n)}
-      <span className="dim">{"★".repeat(5 - n)}</span>
-    </span>
-  );
-}
-
-function Badges({ topics }: { topics: TopicRef[] }) {
-  return (
-    <>
-      {topics.map((t, i) => {
-        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: "fill" as const };
-        return (
-          <span key={i} className="badge" data-type={meta.type}>
-            {meta.label} {t.range}
-          </span>
-        );
-      })}
-    </>
-  );
-}
+import { Stars, Badges } from "./chapter-meta";
 
 interface ChapterListProps {
   subjectId: string;
@@ -78,8 +55,16 @@ export function ChapterList({ subjectId, chapters, activeChapterId }: ChapterLis
                 <Badges topics={c.topics} />
               </span>
             </span>
-            <button
-              type="button"
+            <IconButton
+              icon={
+                <Star
+                  size={13}
+                  strokeWidth={1.8}
+                  fill={fav ? "currentColor" : "none"}
+                  aria-hidden="true"
+                />
+              }
+              tone="muted"
               className="chapter__fav"
               data-fav={fav}
               aria-label={fav ? "取消收藏章节" : "收藏章节"}
@@ -90,14 +75,7 @@ export function ChapterList({ subjectId, chapters, activeChapterId }: ChapterLis
                 e.stopPropagation();
                 toggleFavorite(favKey);
               }}
-            >
-              <Star
-                size={13}
-                strokeWidth={1.8}
-                fill={fav ? "currentColor" : "none"}
-                aria-hidden="true"
-              />
-            </button>
+            />
           </Link>
         );
       })}

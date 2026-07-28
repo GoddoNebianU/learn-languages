@@ -1,83 +1,6 @@
 /* ==========================================================================
-   统计面板 StatsPanel（右侧抽屉 + 纯 SVG 图表）
+   统计页 StatsClient（环形图 + 条形图 + 卡片网格）
    ========================================================================== */
-.stats-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
-  background: rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(1px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--transition);
-}
-.stats-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-.stats-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100vh;
-  height: 100dvh;
-  width: min(420px, 92vw);
-  z-index: calc(var(--z-overlay) + 1);
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  visibility: hidden;
-  transition:
-    transform var(--transition),
-    visibility 0s 0.3s;
-}
-.stats-drawer.is-open {
-  transform: translateX(0);
-  visibility: visible;
-  transition:
-    transform var(--transition),
-    visibility 0s;
-}
-.stats-drawer__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.stats-drawer__title {
-  font-size: var(--fs-md);
-  font-weight: 700;
-  color: var(--text);
-}
-.stats-drawer__close {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-faint);
-  font-size: var(--fs-sm);
-  transition: all var(--transition-fast);
-}
-.stats-drawer__close:hover {
-  background: var(--surface-hover);
-  color: var(--text);
-}
-.stats-drawer__body {
-  flex: 1;
-  overflow-y: auto;
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
 .stats__section {
   display: flex;
   flex-direction: column;
@@ -150,27 +73,18 @@
   font-weight: 700;
   color: var(--accent-strong);
 }
-.stats__bar-track {
-  height: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-.stats__bar-fill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-}
-.stats__bar-fill[data-subject="shudian"] {
+/* 科目条形图填充色（覆盖 <Progress variant="default"> 的 [&>*]:bg-primary-500，
+   按行动态着色：shudian 灰 / modian 棕。选择器目标 = Progress 内 [role="progressbar"] > div = fill 元素） */
+.stats__bar[data-subject="shudian"] [role="progressbar"] > div {
   background: #475569;
 }
-.stats__bar-fill[data-subject="modian"] {
+.stats__bar[data-subject="modian"] [role="progressbar"] > div {
   background: #78716c;
 }
-:root[data-theme="dark"] .stats__bar-fill[data-subject="shudian"] {
+:root[data-theme="dark"] .stats__bar[data-subject="shudian"] [role="progressbar"] > div {
   background: #94a3b8;
 }
-:root[data-theme="dark"] .stats__bar-fill[data-subject="modian"] {
+:root[data-theme="dark"] .stats__bar[data-subject="modian"] [role="progressbar"] > div {
   background: #a8a29e;
 }
 
@@ -204,12 +118,6 @@
 }
 
 /* 最近复习 */
-.stats__empty {
-  font-size: var(--fs-sm);
-  color: var(--text-faint);
-  line-height: var(--lh-normal);
-  padding: var(--space-3) 0;
-}
 .stats__recent {
   display: flex;
   flex-direction: column;

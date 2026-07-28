@@ -1,9 +1,6 @@
 /* 公式卡片 */
 .formula {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-5);
+  position: relative;
   margin-bottom: var(--space-3);
   transition:
     border-color var(--transition-fast),
@@ -29,20 +26,6 @@
   flex: 0 1 auto;
 }
 
-/* 「非必背」徽标：莫兰迪哑光灰，低存在感提示 */
-.formula__badge {
-  flex: 0 0 auto;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1;
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  color: var(--text-muted);
-  background: var(--bg-soft, transparent);
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-}
 .formula-math {
   display: flex;
   justify-content: center;
@@ -99,7 +82,4 @@
 }
 .formula__fav-path {
   transition: d var(--transition);
-}
-.formula {
-  position: relative;
 }

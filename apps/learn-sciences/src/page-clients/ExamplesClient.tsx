@@ -9,10 +9,21 @@
  * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { ChevronDown, X } from "lucide-react";
+import { Check, Inbox } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@goddonebianu/design-system/accordion";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@goddonebianu/design-system/dialog";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import type { Example, Formula, FormulaCategory } from "../data/types";
 import { renderDisplay } from "../lib/katex";
 import { renderRichText } from "../lib/text";
@@ -81,7 +92,7 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
       {/* 题目分组 */}
       {groups.length === 0 ? (
-        <div className="examples-empty">暂无例题。</div>
+        <EmptyState icon={<Inbox size={24} />} title="暂无例题" />
       ) : (
         groups.map((g) => (
           <section key={g.cat.id} className="examples-section" id={`excat-${g.cat.id}`}>
@@ -118,15 +129,6 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
   const setExampleDone = useProgressStore((s) => s.setExampleDone);
   const catName = categories.find((c) => c.id === ex.cat)?.name ?? "";
 
-  useEffect(() => {
-    if (!popupFormula) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPopupFormula(null);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [popupFormula]);
-
   return (
     <article className="example" id={`ex-${ex.id}`} data-done={done}>
       <header className="example__head">
@@ -137,9 +139,10 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
           size="sm"
           className="example__done"
           data-done={done}
+          leftIcon={done ? <Check size={14} /> : undefined}
           onClick={() => setExampleDone(ex.id, !done)}
         >
-          {done ? "✓ 已完成" : "标记完成"}
+          {done ? "已完成" : "标记完成"}
         </Button>
       </header>
 
@@ -150,100 +153,96 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
         dangerouslySetInnerHTML={{ __html: renderRichText(ex.problem) }}
       />
 
-      <Button
-        variant="ghost"
-        size="sm"
-        className="example__toggle"
-        aria-expanded={open}
-        leftIcon={<ChevronDown size={12} className={open ? "" : "rotate-[-90deg]"} />}
-        onClick={() => setOpen((v) => !v)}
+      <Accordion
+        type="single"
+        collapsible
+        value={open ? "solution" : undefined}
+        onValueChange={(v) => setOpen(v === "solution")}
+        className="example__disclosure"
       >
-        {open ? "收起解答" : "显示解答"}
-        <span className="example__toggle-count">{ex.steps.length} 步</span>
-      </Button>
+        <AccordionItem value="solution" className="border-0">
+          <AccordionTrigger className="example__toggle justify-start hover:no-underline">
+            {open ? "收起解答" : "显示解答"}
+            <span className="example__toggle-count">{ex.steps.length} 步</span>
+          </AccordionTrigger>
+          <AccordionContent className="p-0">
+            <div className="example__solution">
+              <ol className="example__steps">
+                {ex.steps.map((s, i) => (
+                  <li className="example__step" key={i}>
+                    <span
+                      className="example__step-text"
+                      dangerouslySetInnerHTML={{ __html: renderRichText(s.text) }}
+                    />
+                    {s.latex && (
+                      <div
+                        className="example__step-math"
+                        dangerouslySetInnerHTML={{ __html: renderDisplay(s.latex) }}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ol>
 
-      {open && (
-        <div className="example__solution">
-          <ol className="example__steps">
-            {ex.steps.map((s, i) => (
-              <li className="example__step" key={i}>
-                <span
-                  className="example__step-text"
-                  dangerouslySetInnerHTML={{ __html: renderRichText(s.text) }}
-                />
-                {s.latex && (
+              {ex.answer && (
+                <div className="example__answer">
+                  <span className="example__answer-label">答案</span>
                   <div
-                    className="example__step-math"
-                    dangerouslySetInnerHTML={{ __html: renderDisplay(s.latex) }}
+                    className="example__answer-math"
+                    dangerouslySetInnerHTML={{ __html: renderDisplay(ex.answer) }}
                   />
-                )}
-              </li>
-            ))}
-          </ol>
+                </div>
+              )}
 
-          {ex.answer && (
-            <div className="example__answer">
-              <span className="example__answer-label">答案</span>
-              <div
-                className="example__answer-math"
-                dangerouslySetInnerHTML={{ __html: renderDisplay(ex.answer) }}
-              />
+              {ex.related && ex.related.length > 0 && (
+                <div className="example__related">
+                  <span className="example__related-label">相关公式：</span>
+                  {ex.related.map((fid) => {
+                    const f = formulaMap[fid];
+                    return f ? (
+                      <Button
+                        key={fid}
+                        variant="outline"
+                        size="sm"
+                        className="example__related-link"
+                        onClick={() => setPopupFormula(f)}
+                      >
+                        {f.title}
+                      </Button>
+                    ) : (
+                      <span key={fid} className="example__related-link is-dangling">
+                        {fid}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          )}
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
 
-          {ex.related && ex.related.length > 0 && (
-            <div className="example__related">
-              <span className="example__related-label">相关公式：</span>
-              {ex.related.map((fid) => {
-                const f = formulaMap[fid];
-                return f ? (
-                  <Button
-                    key={fid}
-                    variant="outline"
-                    size="sm"
-                    className="example__related-link"
-                    onClick={() => setPopupFormula(f)}
-                  >
-                    {f.title}
-                  </Button>
-                ) : (
-                  <span key={fid} className="example__related-link is-dangling">
-                    {fid}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {popupFormula &&
-        createPortal(
-          <>
-            <div
-              className="formula-popup-backdrop"
-              onClick={() => setPopupFormula(null)}
-              aria-hidden="true"
-            />
-            <div className="formula-popup" role="dialog" aria-modal="true">
-              <IconButton
-                tone="muted"
-                className="formula-popup__close"
-                aria-label="关闭"
-                onClick={() => setPopupFormula(null)}
-              >
-                <X size={16} />
-              </IconButton>
-              <h4 className="formula-popup__title">{popupFormula.title}</h4>
+      <Dialog
+        open={popupFormula !== null}
+        onOpenChange={(o) => {
+          if (!o) setPopupFormula(null);
+        }}
+      >
+        <DialogContent className="formula-popup">
+          {popupFormula && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="formula-popup__title">{popupFormula.title}</DialogTitle>
+              </DialogHeader>
               <div
                 className="formula-popup__math"
                 dangerouslySetInnerHTML={{ __html: renderDisplay(popupFormula.latex) }}
               />
               {popupFormula.note && <p className="formula-popup__note">{popupFormula.note}</p>}
-            </div>
-          </>,
-          document.body
-        )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </article>
   );
 }

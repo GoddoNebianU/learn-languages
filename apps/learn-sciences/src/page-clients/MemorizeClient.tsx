@@ -12,7 +12,11 @@
  * 数据（FORMULA_VIEWS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
 import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, Circle, Inbox, ListOrdered, Shuffle } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
+import { Progress } from "@goddonebianu/design-system/progress";
+import { Select } from "@goddonebianu/design-system/select";
 import type { Formula, SymbolDef, SymbolDict } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { renderDisplay } from "../lib/katex";
@@ -185,7 +189,8 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
       <PageHeader title="公式背记" subtitle={`${view.title} · ${catName}`}>
         <label className="memorize-select">
           <span>科目</span>
-          <select
+          <Select
+            variant="bordered"
             value={viewId}
             onChange={(e) => onSelectView(e.target.value)}
             aria-label="选择科目"
@@ -195,11 +200,12 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
                 {v.title}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="memorize-select">
           <span>分类</span>
-          <select
+          <Select
+            variant="bordered"
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
             aria-label="选择分类"
@@ -210,31 +216,39 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
                 {c.name}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </PageHeader>
 
       {/* 控制条 */}
       <div className="memorize-controls">
         <Button
-          variant="ghost"
+          variant={mustMemorizeOnly ? "default" : "ghost"}
           size="sm"
-          className="memorize-chip"
-          data-active={mustMemorizeOnly}
+          pill
           onClick={() => setMustMemorizeOnly((v) => !v)}
           title="仅练习考试必背公式（含非必背关闭）"
+          aria-pressed={mustMemorizeOnly}
         >
-          ✓ 仅必背
+          <Check size={14} aria-hidden="true" /> 仅必背
         </Button>
         <Button
-          variant="ghost"
+          variant={shuffleSeed !== 0 ? "default" : "ghost"}
           size="sm"
-          className="memorize-chip"
-          data-active={shuffleSeed !== 0}
+          pill
           onClick={shuffleSeed === 0 ? onShuffle : onUnshuffle}
           title="打乱顺序练习"
+          aria-pressed={shuffleSeed !== 0}
         >
-          {shuffleSeed === 0 ? "⇄ 打乱" : "↞ 顺序"}
+          {shuffleSeed === 0 ? (
+            <>
+              <Shuffle size={14} aria-hidden="true" /> 打乱
+            </>
+          ) : (
+            <>
+              <ListOrdered size={14} aria-hidden="true" /> 顺序
+            </>
+          )}
         </Button>
         <span className="memorize-controls__spacer" />
         <span className="memorize-stat">
@@ -246,20 +260,20 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
       </div>
 
       {/* 进度条 */}
-      <div className="memorize-progress" aria-hidden="true">
-        <div
-          className="memorize-progress__bar"
-          style={{ width: `${total === 0 ? 0 : (knownInDeck / total) * 100}%` }}
-        />
-      </div>
+      <Progress
+        value={total === 0 ? 0 : (knownInDeck / total) * 100}
+        size="sm"
+        showLabel={false}
+        aria-label="记忆进度"
+      />
 
       {/* 闪卡 */}
       {total === 0 ? (
-        <div className="memorize-empty">
-          <span className="memorize-empty__icon">∅</span>
-          <p>当前筛选下没有公式。</p>
-          <p className="memorize-empty__hint">试试关闭「仅必背」或切换分类。</p>
-        </div>
+        <EmptyState
+          icon={<Inbox size={24} />}
+          title="当前筛选下没有公式。"
+          description="试试关闭「仅必背」或切换分类。"
+        />
       ) : (
         <article
           className="memorize-card"
@@ -275,17 +289,24 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
               {categories.find((c) => c.id === current.cat)?.name}
             </span>
             <Button
-              variant="ghost"
+              variant={currentKnown ? "default" : "ghost"}
               size="sm"
-              className="memorize-card__known-toggle"
-              data-known={currentKnown}
               onClick={(e) => {
                 e.stopPropagation();
                 toggleKnown(memorizeKey(view.id, current.id));
               }}
               title="标记此公式为已掌握（m）"
+              aria-pressed={currentKnown}
             >
-              {currentKnown ? "✓ 会了" : "○ 会了"}
+              {currentKnown ? (
+                <>
+                  <Check size={14} aria-hidden="true" /> 会了
+                </>
+              ) : (
+                <>
+                  <Circle size={14} aria-hidden="true" /> 会了
+                </>
+              )}
             </Button>
           </header>
 
@@ -316,32 +337,37 @@ export function MemorizeClient({ formulaViews }: MemorizeClientProps) {
             <Button
               variant="ghost"
               size="sm"
-              className="memorize-btn memorize-btn--ghost"
               onClick={(e) => {
                 e.stopPropagation();
                 go(-1);
               }}
             >
-              ← 上一张 <kbd className="memorize-kbd">←</kbd>
+              <ArrowLeft size={14} aria-hidden="true" />
+              上一张 <kbd className="memorize-kbd">←</kbd>
             </Button>
 
             <Button
               variant="default"
               size="sm"
-              className="memorize-btn memorize-btn--primary"
               onClick={(e) => {
                 e.stopPropagation();
                 mainAction();
               }}
             >
-              {revealed ? "下一张 →" : "揭晓答案"}
+              {revealed ? (
+                <>
+                  下一张
+                  <ArrowRight size={14} aria-hidden="true" />
+                </>
+              ) : (
+                "揭晓答案"
+              )}
               <kbd className="memorize-kbd">Space</kbd>
             </Button>
 
             <Button
               variant="ghost"
               size="sm"
-              className="memorize-btn memorize-btn--ghost"
               onClick={(e) => {
                 e.stopPropagation();
                 go(1);

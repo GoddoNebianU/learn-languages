@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { Tabs, TabsList, TabsTrigger } from "@goddonebianu/design-system/tabs";
 import { SYLLABUS, getSubject, getChapter } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { useFavoriteStore } from "../store/useFavoriteStore";
@@ -52,21 +53,16 @@ export function Sidebar() {
           <ProgressTrack />
         </div>
 
-        <div className="sidebar__tabs" role="tablist">
-          {SYLLABUS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className="tab"
-              data-subject={s.id}
-              data-active={s.id === activeSubjectId}
-              onClick={() => switchSubject(s.id)}
-            >
-              {s.short}
-              <span className="tab__count">{s.chapters.length}</span>
-            </button>
-          ))}
-        </div>
+        <Tabs value={activeSubjectId} onValueChange={switchSubject}>
+          <TabsList className="sidebar__tabs">
+            {SYLLABUS.map((s) => (
+              <TabsTrigger key={s.id} value={s.id} className="flex-1">
+                {s.short}
+                <span className="tab__count">{s.chapters.length}</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
 
         <div className="sidebar__subject-label">
           {subject ? `${subject.name} · ${subject.short}` : ""}

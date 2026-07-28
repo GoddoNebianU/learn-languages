@@ -12,43 +12,20 @@
  * ========================================================================== */
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Button } from "@goddonebianu/design-system/button";
+import { Switch } from "@goddonebianu/design-system/switch";
 import type { Chapter, Subject, TopicRef } from "../data/types";
-import { DEFAULT_ROUTE, TOPIC_TYPES } from "../data/syllabus";
+import { DEFAULT_ROUTE } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { useProgressStore } from "../store/useProgressStore";
 import { MarkdownView } from "../components/MarkdownView";
 import { Breadcrumb } from "../components/Breadcrumb";
+import { Stars, Badges } from "../components/chapter-meta";
 
 interface OutlineClientProps {
   subject: Subject;
   chapter: Chapter;
   /** 章节正文 md（server 端 chapters.ts 读取后传入；缺失则 MarkdownView 显示错误态） */
   md: string;
-}
-
-function Stars({ n }: { n: number }) {
-  return (
-    <span className="chapter__stars">
-      {"★".repeat(n)}
-      <span className="dim">{"★".repeat(5 - n)}</span>
-    </span>
-  );
-}
-
-function Badges({ topics }: { topics: TopicRef[] }) {
-  return (
-    <>
-      {topics.map((t, i) => {
-        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: "fill" as const };
-        return (
-          <span key={i} className="badge" data-type={meta.type}>
-            {meta.label} {t.range}
-          </span>
-        );
-      })}
-    </>
-  );
 }
 
 export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
@@ -121,16 +98,16 @@ function ContentBar({
         </div>
       </div>
       <span className="content__bar-spacer" />
-      <Button
-        variant="outline"
-        size="sm"
-        className="toggle-review"
-        data-reviewed={reviewed}
-        onClick={() => setReviewed(subject.id, chapter.id, !reviewed)}
-      >
-        <span className="toggle-review__box" />
-        <span>{reviewed ? "已复习" : "标记已复习"}</span>
-      </Button>
+      <div className="toggle-review">
+        <Switch
+          checked={reviewed}
+          onCheckedChange={(next) => setReviewed(subject.id, chapter.id, next)}
+          aria-label="标记已复习"
+        />
+        <span className="text-sm font-medium text-foreground">
+          {reviewed ? "已复习" : "标记已复习"}
+        </span>
+      </div>
     </div>
   );
 }

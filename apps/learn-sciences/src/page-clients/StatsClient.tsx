@@ -6,7 +6,10 @@
  * props 传入（content.ts / formula-registry.ts 现为 server-only）。
  * ========================================================================== */
 import { useEffect } from "react";
+import { History } from "lucide-react";
 import { Card } from "@goddonebianu/design-system/card";
+import { Heading } from "@goddonebianu/design-system/heading";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import type { Chapter, Example, Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 import { PageHeader } from "../components/PageHeader";
@@ -92,7 +95,9 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
         </Card>
 
         <Card variant="default" padding="md" className="stats__section">
-          <h3 className="stats__section-title">各科目完成率</h3>
+          <Heading level="h3" className="stats__section-title">
+            各科目完成率
+          </Heading>
           <div className="stats__bars">
             {perSubject.map((s) => (
               <StatsBar key={s.subjectId} stat={s} />
@@ -105,7 +110,9 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
         </Card>
 
         <Card variant="default" padding="md" className="stats__section">
-          <h3 className="stats__section-title">收藏</h3>
+          <Heading level="h3" className="stats__section-title">
+            收藏
+          </Heading>
           <div className="stats__cards">
             <div className="stats__card">
               <div className="stats__card-num">{favFormulas}</div>
@@ -123,9 +130,15 @@ export function StatsClient({ syllabus, formulaViews, examples }: StatsClientPro
         </Card>
 
         <Card variant="default" padding="md" className="stats__section">
-          <h3 className="stats__section-title">最近复习</h3>
+          <Heading level="h3" className="stats__section-title">
+            最近复习
+          </Heading>
           {recent.length === 0 ? (
-            <div className="stats__empty">还没有复习记录。标记章节为「已复习」后这里会显示。</div>
+            <EmptyState
+              icon={<History size={24} />}
+              title="还没有复习记录"
+              description="标记章节为「已复习」后这里会显示。"
+            />
           ) : (
             <ul className="stats__recent">
               {recent.map((r, i) => {

@@ -14,6 +14,10 @@
  * ========================================================================== */
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Popover, PopoverAnchor, PopoverContent } from "@goddonebianu/design-system/popover";
+import { Search, X } from "lucide-react";
 import { SYLLABUS } from "../data/syllabus";
 import type { Chapter, Subject } from "../data/types";
 import { SearchResultItem, escapeHtml } from "./SearchResultItem";
@@ -69,7 +73,6 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<number | null>(null);
   const router = useRouter();
 
@@ -114,13 +117,8 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
     debounceRef.current = window.setTimeout(() => runSearch(v), 200);
   };
 
-  // 点击外部关闭 + 快捷键
+  // 外部点击关闭由 Popover 接管；此处仅保留键盘快捷键。
   useEffect(() => {
-    function onDocClick(e: MouseEvent) {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
     function onKey(e: KeyboardEvent) {
       if (e.key === "/" && document.activeElement !== inputRef.current) {
         e.preventDefault();
@@ -131,10 +129,8 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
         setOpen(false);
       }
     }
-    document.addEventListener("click", onDocClick);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("click", onDocClick);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -147,38 +143,43 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
   };
 
   return (
-    <div className={`search ${value ? "is-active" : ""}`} ref={boxRef}>
-      <span className="search__icon">⌕</span>
-      <input
-        ref={inputRef}
-        className="search__input"
-        type="text"
-        placeholder="搜索章节或知识点…（按 / 聚焦）"
-        autoComplete="off"
-        spellCheck={false}
-        aria-label="全文搜索"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onFocus={() => {
-          if (value.trim()) runSearch(value);
-        }}
-      />
-      {value && (
-        <button
-          type="button"
-          className="search__clear"
-          aria-label="清除搜索"
-          onClick={() => {
-            setValue("");
-            setHits(null);
-            setOpen(false);
-            inputRef.current?.focus();
-          }}
-        >
-          ✕
-        </button>
-      )}
-      {open && (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverAnchor asChild>
+        <div className={`search ${value ? "is-active" : ""}`}>
+          <Input
+            ref={inputRef}
+            variant="search"
+            leftIcon={<Search size={16} />}
+            className="search__input"
+            type="text"
+            placeholder="搜索章节或知识点…（按 / 聚焦）"
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="全文搜索"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onFocus={() => {
+              if (value.trim()) runSearch(value);
+            }}
+          />
+          {value && (
+            <IconButton
+              icon={<X size={14} />}
+              tone="muted"
+              shape="round"
+              aria-label="清除搜索"
+              className="search__clear"
+              onClick={() => {
+                setValue("");
+                setHits(null);
+                setOpen(false);
+                inputRef.current?.focus();
+              }}
+            />
+          )}
+        </div>
+      </PopoverAnchor>
+      <PopoverContent align="start" sideOffset={4} className="w-80 max-w-[420px] p-0">
         <div className="search__results is-open" role="listbox">
           {building && <div className="search__empty">正在建立索引…</div>}
           {!building && hits && hits.length === 0 && (
@@ -209,7 +210,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
               );
             })}
         </div>
-      )}
-    </div>
+      </PopoverContent>
+    </Popover>
   );
 }

@@ -17,19 +17,6 @@
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
-.memorize-select select {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 3px var(--space-2);
-  cursor: pointer;
-}
-.memorize-select select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
 
 /* ---------- 控制条 ---------- */
 .memorize-controls {
@@ -38,30 +25,6 @@
   gap: var(--space-2);
   margin-bottom: var(--space-2);
   flex-wrap: wrap;
-}
-.memorize-chip {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 4px var(--space-2);
-  cursor: pointer;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast),
-    border-color var(--transition-fast);
-  user-select: none;
-}
-.memorize-chip:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-.memorize-chip[data-active="true"] {
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border-color: var(--accent);
 }
 .memorize-controls__spacer {
   flex: 1 1 auto;
@@ -78,21 +41,6 @@
 }
 .memorize-stat--muted em {
   color: var(--text);
-}
-
-/* ---------- 进度条 ---------- */
-.memorize-progress {
-  height: 3px;
-  background: var(--border);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-  margin-bottom: var(--space-5);
-}
-.memorize-progress__bar {
-  height: 100%;
-  background: var(--accent);
-  border-radius: var(--radius-pill);
-  transition: width var(--transition);
 }
 
 /* ---------- 闪卡 ---------- */
@@ -135,31 +83,6 @@
   padding: 2px var(--space-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-}
-.memorize-card__known-toggle {
-  margin-left: auto;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 2px var(--space-2);
-  cursor: pointer;
-  user-select: none;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast),
-    border-color var(--transition-fast);
-}
-.memorize-card__known-toggle:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent);
-}
-.memorize-card__known-toggle[data-known="true"] {
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border-color: var(--accent);
 }
 
 .memorize-card__title {
@@ -248,40 +171,6 @@
   margin-top: var(--space-6);
   flex-wrap: wrap;
 }
-.memorize-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  padding: 7px var(--space-3);
-  cursor: pointer;
-  transition:
-    background var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
-  white-space: nowrap;
-}
-.memorize-btn--ghost {
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-}
-.memorize-btn--ghost:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.memorize-btn--primary {
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border: 1px solid var(--accent);
-}
-.memorize-btn--primary:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-}
 
 .memorize-kbd,
 kbd.memorize-kbd {
@@ -294,29 +183,6 @@ kbd.memorize-kbd {
   border-radius: var(--radius-sm);
   padding: 1px 5px;
   margin-left: 2px;
-}
-.memorize-btn--primary .memorize-kbd {
-  color: var(--accent-contrast);
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-/* ---------- 空态 ---------- */
-.memorize-empty {
-  text-align: center;
-  padding: var(--space-8) var(--space-4);
-  color: var(--text-muted);
-}
-.memorize-empty__icon {
-  display: block;
-  font-size: var(--fs-2xl);
-  color: var(--text-faint);
-  margin-bottom: var(--space-3);
-}
-.memorize-empty__hint {
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
-  margin-top: var(--space-2);
 }
 
 /* ---------- 底部键盘提示 ---------- */

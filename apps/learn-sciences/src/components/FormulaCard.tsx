@@ -6,6 +6,9 @@
  * 右上角星标按钮：收藏 toggle（viewId + formulaId）。
  * ========================================================================== */
 import { Star } from "lucide-react";
+import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Badge } from "@goddonebianu/design-system/badge";
+import { Card } from "@goddonebianu/design-system/card";
 import type { Formula, SymbolDict } from "../data/types";
 import { markupSymbols } from "../lib/markupSymbols";
 import { renderDisplay } from "../lib/katex";
@@ -27,9 +30,17 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
   const toggleFavorite = useFavoriteStore((s) => s.toggleFavorite);
 
   return (
-    <article className="formula" id={`f-${formula.id}`}>
-      <button
-        type="button"
+    <Card variant="bordered" padding="md" className="formula" id={`f-${formula.id}`}>
+      <IconButton
+        icon={
+          <Star
+            size={16}
+            strokeWidth={1.6}
+            fill={isFavorite ? "currentColor" : "none"}
+            aria-hidden="true"
+          />
+        }
+        tone="muted"
         className="formula__fav"
         data-fav={isFavorite}
         aria-label={isFavorite ? "取消收藏" : "收藏公式"}
@@ -39,23 +50,17 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
           e.stopPropagation();
           toggleFavorite(key);
         }}
-      >
-        <Star
-          size={16}
-          strokeWidth={1.6}
-          fill={isFavorite ? "currentColor" : "none"}
-          aria-hidden="true"
-        />
-      </button>
+      />
       <h4 className="formula__title">
         <span className="formula__title-text">{formula.title}</span>
         {formula.memorize === false && (
-          <span
-            className="formula__badge formula__badge--optional"
+          <Badge
+            variant="neutral"
+            size="sm"
             title="非必背：试卷公式表常给出，或可由已背公式现场推出"
           >
             非必背
-          </span>
+          </Badge>
         )}
       </h4>
       <div className="formula-math" dangerouslySetInnerHTML={{ __html: mathHtml }} />
@@ -63,6 +68,6 @@ export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
       {formula.derivation && formula.derivation.length > 0 && (
         <DerivationSteps steps={formula.derivation} symbols={symbols} />
       )}
-    </article>
+    </Card>
   );
 }

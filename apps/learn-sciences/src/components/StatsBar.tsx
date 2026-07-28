@@ -1,7 +1,4 @@
-/* ==========================================================================
- * StatsBar.tsx — 统计面板：单科目横向条形（SVG/CSS）
- * 从 StatsPanel 抽出。
- * ========================================================================== */
+import { Progress } from "@goddonebianu/design-system/progress";
 import type { SubjectStat } from "../store/useProgressStore";
 
 /** 单科目横向条形 */
@@ -15,16 +12,14 @@ export function StatsBar({ stat }: { stat: SubjectStat }) {
           <em>{stat.reviewed}</em>/{stat.total} · {pct}%
         </span>
       </div>
-      <div className="stats__bar-track">
-        <div
-          className="stats__bar-fill"
-          data-subject={stat.subjectId}
-          style={{
-            width: `${pct}%`,
-            transition: "width 500ms cubic-bezier(0.4,0,0.2,1)",
-          }}
-        />
-      </div>
+      <Progress
+        value={pct}
+        size="sm"
+        showLabel={false}
+        data-subject={stat.subjectId}
+        className="stats__bar"
+        aria-label={`${stat.name} 复习进度`}
+      />
     </div>
   );
 }

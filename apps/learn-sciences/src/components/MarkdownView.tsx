@@ -10,6 +10,8 @@
  * ========================================================================== */
 import { useEffect, useRef } from "react";
 import { marked } from "marked";
+import { AlertCircle } from "lucide-react";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import type { Chapter, Subject } from "../data/types";
 import { protectMath, restoreAndRenderMath } from "../lib/katex";
 
@@ -44,18 +46,16 @@ export function MarkdownView({ chapter, md }: MarkdownViewProps) {
   if (!parsed) {
     const name = `第${Number(chapter.id)}章 ${chapter.title}`;
     return (
-      <div className="state state--error">
-        <span className="state__icon">✕</span>
-        <div className="state__title">加载失败</div>
-        <div className="state__desc">
+      <EmptyState icon={<AlertCircle size={24} />} title="加载失败">
+        <p className="mt-1 text-sm text-muted-foreground">
           {name} 无法加载
           <br />
           章节正文未找到：{chapter.file}
           <br />
           <br />
           请确认通过 http(s):// 访问，而非 file:// 协议。
-        </div>
-      </div>
+        </p>
+      </EmptyState>
     );
   }
 

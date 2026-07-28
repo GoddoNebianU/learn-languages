@@ -1,8 +1,9 @@
 "use client";
 /* ==========================================================================
  * ProgressTrack.tsx — 侧边栏复习进度条
- * 迁移自 legacy/js/sidebar.js 的 renderProgress。
+ * 迁移自 legacy/js/sidebar.js 的 renderProgress.
  * ========================================================================== */
+import { Progress } from "@goddonebianu/design-system/progress";
 import { useProgressStore } from "../store/useProgressStore";
 import { TOTAL_CHAPTERS } from "../data/syllabus";
 
@@ -20,9 +21,7 @@ export function ProgressTrack() {
           已复习 <em>{done}</em> / {TOTAL_CHAPTERS}
         </span>
       </div>
-      <div className="progress__bar">
-        <div className="progress__fill" style={{ width: `${pct}%` }} />
-      </div>
+      <Progress value={pct} size="sm" showLabel={false} aria-label="学习进度" />
     </div>
   );
 }

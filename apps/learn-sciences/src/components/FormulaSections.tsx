@@ -4,6 +4,8 @@
  * ========================================================================== */
 import type { Formula, FormulaCategory, SymbolDict } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
+import { SearchX, StarOff } from "lucide-react";
+import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { FormulaCard } from "./FormulaCard";
 
 function regEscape(s: string): string {
@@ -120,10 +122,11 @@ export function FormulaSectionList({
         ) : null
       )}
       {query && !any && (
-        <div className="state">
-          <div className="state__title">没有匹配的公式</div>
-          <div className="state__desc">试试其他关键词（标题、说明或符号名），或清空筛选。</div>
-        </div>
+        <EmptyState
+          icon={<SearchX size={24} />}
+          title="没有匹配的公式"
+          description="试试其他关键词（标题、说明或符号名），或清空筛选。"
+        />
       )}
     </>
   );
@@ -163,10 +166,11 @@ export function FavoriteSectionList({
 }) {
   if (groups.length === 0) {
     return (
-      <div className="state">
-        <div className="state__title">还没有收藏的公式</div>
-        <div className="state__desc">在公式卡片右上角点 ☆ 即可收藏，便于跨科目速查。</div>
-      </div>
+      <EmptyState
+        icon={<StarOff size={24} />}
+        title="还没有收藏的公式"
+        description="在公式卡片右上角点 ☆ 即可收藏，便于跨科目速查。"
+      />
     );
   }
   return (
