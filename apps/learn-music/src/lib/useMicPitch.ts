@@ -1,4 +1,4 @@
-import { useCallback, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { PitchDetector } from "pitchy";
 import {
   MAX_FREQ,
@@ -89,7 +89,7 @@ export function useMicPitch() {
       .catch(() => {});
   };
 
-  const mCleanup = useCallback(() => {
+  const mCleanup = () => {
     if (animationFrameRef.current !== null) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
@@ -104,7 +104,7 @@ export function useMicPitch() {
     }
     pitchHistoryRef.current = [];
     setPitchResult({ pitch: -1, volume: -Infinity });
-  }, []);
+  };
 
   return { pitchResult, mInit, mCleanup };
 }
