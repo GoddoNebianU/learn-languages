@@ -1,11 +1,15 @@
 /* ==========================================================================
  * syllabus.ts — 大纲元数据 + 重要度计算逻辑
  *
- * 知识数据（科目/章节/题型分布）已迁至 content/syllabus.json；本文件只保留
- * 逻辑：题型权重、parseCount、calcImportance，以及对外查询函数。
+ * 知识数据（科目/章节/题型分布）已拆分至 content/syllabus/<subject>.json（每
+ * 科目一文件，规避 400 行上限）；本文件静态 import 各科目 JSON 后拼装为数组，
+ * 保持 client-safe（无 Node fs 依赖，client 组件可直接 import）。
  * ========================================================================== */
 import type { Chapter, Subject, TopicType, TopicTypeKey, TopicRef } from "./types";
-import rawSyllabus from "../../content/syllabus.json";
+import shudianaRaw from "../../content/syllabus/shudian.json";
+import modianRaw from "../../content/syllabus/modian.json";
+import dianciRaw from "../../content/syllabus/dianci.json";
+import zikongRaw from "../../content/syllabus/zikong.json";
 
 export const TOPIC_TYPES: Record<TopicTypeKey, TopicType> = {
   judge: { label: "判断", type: "judge" },
@@ -49,7 +53,7 @@ function calcImportance(topics: TopicRef[]): {
   return { importance, importanceReason: `${parts.join("+")} 共${score}分` };
 }
 
-/** 大纲原始数据形态（来自 content/syllabus.json，不含计算字段） */
+/** 大纲原始数据形态（来自 content/syllabus/<subject>.json，不含计算字段） */
 interface RawChapter extends Omit<Chapter, "importance" | "importanceReason"> {
   /** 可选手动指定重要度（topics 为空时使用，如不关联题库的科目） */
   importance?: 1 | 2 | 3 | 4 | 5;
@@ -64,7 +68,8 @@ interface RawSubject {
   chapters: RawChapter[];
 }
 
-const RAW: RawSubject[] = rawSyllabus as unknown as RawSubject[];
+/** 按 syllabus/<subject>.json 顺序拼装；首页与侧栏的科目展示顺序由此决定。 */
+const RAW: RawSubject[] = [shudianaRaw, modianRaw, dianciRaw, zikongRaw] as unknown as RawSubject[];
 
 export const SYLLABUS: Subject[] = RAW.map((s) => ({
   ...s,

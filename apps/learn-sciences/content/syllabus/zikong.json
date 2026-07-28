@@ -1,0 +1,72 @@
+{
+  "id": "zikong",
+  "name": "自动控制原理",
+  "short": "自控",
+  "dir": "content/chapters/zikong",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "自动控制的一般概念",
+      "file": "content/chapters/zikong/01-自动控制的一般概念.md",
+      "topics": [],
+      "importance": 4,
+      "importanceReason": "反馈思想与稳准快基本要求贯穿全课程"
+    },
+    {
+      "id": "02",
+      "title": "控制系统的数学模型",
+      "file": "content/chapters/zikong/02-控制系统的数学模型.md",
+      "topics": [],
+      "importance": 5,
+      "importanceReason": "传递函数与结构图是后续所有分析的基石"
+    },
+    {
+      "id": "03",
+      "title": "时域响应分析",
+      "file": "content/chapters/zikong/03-时域响应分析.md",
+      "topics": [],
+      "importance": 5,
+      "importanceReason": "性能指标、劳斯稳定、稳态误差核心必考"
+    },
+    {
+      "id": "04",
+      "title": "根轨迹法",
+      "file": "content/chapters/zikong/04-根轨迹法.md",
+      "topics": [],
+      "importance": 4,
+      "importanceReason": "图解分析参数变化对极点的影响"
+    },
+    {
+      "id": "05",
+      "title": "频域分析法",
+      "file": "content/chapters/zikong/05-频域分析法.md",
+      "topics": [],
+      "importance": 5,
+      "importanceReason": "奈氏判据、伯德图、裕度工程实用核心"
+    },
+    {
+      "id": "06",
+      "title": "控制系统的校正与综合",
+      "file": "content/chapters/zikong/06-控制系统的校正与综合.md",
+      "topics": [],
+      "importance": 4,
+      "importanceReason": "PID 与超前滞后校正是设计应用"
+    },
+    {
+      "id": "07",
+      "title": "离散与非线性系统",
+      "file": "content/chapters/zikong/07-离散与非线性系统.md",
+      "topics": [],
+      "importance": 3,
+      "importanceReason": "数字控制与非线性现象的拓展内容"
+    },
+    {
+      "id": "08",
+      "title": "状态空间分析法",
+      "file": "content/chapters/zikong/08-状态空间分析法.md",
+      "topics": [],
+      "importance": 4,
+      "importanceReason": "现代控制理论基础，可控性与状态反馈"
+    }
+  ]
+}

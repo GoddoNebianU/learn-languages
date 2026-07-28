@@ -1,0 +1,94 @@
+{
+  "id": "shudian",
+  "name": "数字电子技术",
+  "short": "数电",
+  "dir": "content/chapters/shudian",
+  "chapters": [
+    {
+      "id": "01",
+      "title": "数字逻辑概论",
+      "file": "content/chapters/shudian/01-数字逻辑概论.md",
+      "topics": [
+        { "key": "judge", "range": "1-8" },
+        { "key": "fill", "range": "1-7" }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "逻辑代数基础",
+      "file": "content/chapters/shudian/02-逻辑代数基础.md",
+      "topics": [
+        { "key": "judge", "range": "9-13" },
+        { "key": "fill", "range": "8-14" },
+        { "key": "short", "range": "5-7" }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "门电路",
+      "file": "content/chapters/shudian/03-门电路.md",
+      "topics": [
+        { "key": "judge", "range": "14-21" },
+        { "key": "fill", "range": "15-20" }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "组合逻辑电路",
+      "file": "content/chapters/shudian/04-组合逻辑电路.md",
+      "topics": [
+        { "key": "judge", "range": "22-28" },
+        { "key": "fill", "range": "21-26" },
+        { "key": "comp", "range": "24-26" }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "锁存器与触发器",
+      "file": "content/chapters/shudian/05-锁存器与触发器.md",
+      "topics": [
+        { "key": "judge", "range": "29-33" },
+        { "key": "fill", "range": "27-29" },
+        { "key": "short", "range": "3-4" }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "时序逻辑电路",
+      "file": "content/chapters/shudian/06-时序逻辑电路.md",
+      "topics": [
+        { "key": "judge", "range": "34-44" },
+        { "key": "fill", "range": "30-35" },
+        { "key": "comp", "range": "1-2" }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "半导体存储器",
+      "file": "content/chapters/shudian/07-半导体存储器.md",
+      "topics": [
+        { "key": "judge", "range": "45-50" },
+        { "key": "fill", "range": "36-40" }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "脉冲波形的产生与整形",
+      "file": "content/chapters/shudian/08-脉冲波形的产生与整形.md",
+      "topics": [
+        { "key": "judge", "range": "51-54" },
+        { "key": "fill", "range": "41-43" },
+        { "key": "short", "range": "1-2" }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "数模与模数转换",
+      "file": "content/chapters/shudian/09-数模与模数转换.md",
+      "topics": [
+        { "key": "judge", "range": "55-60" },
+        { "key": "fill", "range": "44-50" }
+      ]
+    }
+  ]
+}
