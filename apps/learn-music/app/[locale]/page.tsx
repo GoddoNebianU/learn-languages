@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
+import { Heading } from "@goddonebianu/design-system/heading";
 import { AudioLines, Ear, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -45,7 +46,9 @@ export default async function HomePage({ params }: Props) {
       <Container size="2xl" padding="sm" className="py-10">
         <div className="flex flex-col items-center gap-8">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
+            <Heading level="h1" className="text-3xl">
+              {t("title")}
+            </Heading>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TOOLS.map(({ href, titleKey, descKey, icon: Icon }) => (
@@ -60,7 +63,7 @@ export default async function HomePage({ params }: Props) {
                       <Icon className="h-6 w-6" />
                     </span>
                     <div className="flex flex-col gap-1">
-                      <h2 className="text-lg font-bold text-card-foreground">{t(titleKey)}</h2>
+                      <Heading level="h3">{t(titleKey)}</Heading>
                       <p className="text-sm text-muted-foreground">{t(descKey)}</p>
                     </div>
                   </div>

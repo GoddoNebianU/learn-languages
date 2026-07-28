@@ -1,6 +1,8 @@
 "use client";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@goddonebianu/design-system/cn";
+import { Progress } from "@goddonebianu/design-system/progress";
+import { Text } from "@goddonebianu/design-system/text";
 import { useTranslations } from "next-intl";
 
 interface AccuracyFormProps {
@@ -13,7 +15,9 @@ export default function AccuracyForm({ accuracy }: AccuracyFormProps) {
   const t = useTranslations("common");
   return (
     <div className="w-full">
-      <h3 className="mb-2 text-sm font-medium text-gray-700">{t("accuracy")}</h3>
+      <Text as="label" size="sm" weight="medium" tone="muted" className="mb-2">
+        {t("accuracy")}
+      </Text>
       <div className="grid grid-cols-7 gap-1.5">
         {accuracy.map((acc, index) => {
           const note = CDEFGAB[index];
@@ -23,23 +27,23 @@ export default function AccuracyForm({ accuracy }: AccuracyFormProps) {
             <div
               key={index}
               className={cn(
-                "flex flex-col items-center justify-center rounded-md border border-gray-200 py-2",
+                "flex flex-col items-center justify-center rounded-md border border-border py-2",
                 "transition-colors duration-250"
               )}
             >
-              <span className="text-base font-bold text-gray-800">{note}</span>
-              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-gray-200">
-                <div
-                  className="h-full rounded-full bg-gray-800 transition-all duration-500"
-                  style={{
-                    width: acc === -1 ? "0%" : `${Math.min(acc, 100)}%`,
-                  }}
-                />
-              </div>
+              <span className="text-base font-bold text-card-foreground">{note}</span>
+              <Progress
+                value={acc === -1 ? 0 : acc}
+                size="sm"
+                showLabel={false}
+                variant={acc >= 80 ? "success" : acc >= 50 ? "warning" : "error"}
+                aria-label={t("accuracy")}
+                className="mt-1"
+              />
               <span
                 className={cn(
                   "mt-1 text-xs font-medium",
-                  acc === -1 ? "text-gray-400" : "text-gray-600"
+                  acc === -1 ? "text-muted-foreground" : "text-foreground"
                 )}
               >
                 {displayValue}

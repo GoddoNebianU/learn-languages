@@ -17,6 +17,8 @@ import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
 import { Heading } from "@goddonebianu/design-system/heading";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Input } from "@goddonebianu/design-system/input";
+import { Text } from "@goddonebianu/design-system/text";
 
 const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
 const NATURAL_MINOR = ["1", "2", "s2", "4", "5", "s5", "s6"];
@@ -123,7 +125,9 @@ export default function RecorderPage() {
         <div className="flex flex-col gap-4">
           <Card padding="md">
             <div className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium text-muted-foreground">{t("key")}</h2>
+              <Text as="label" size="sm" weight="medium" tone="muted">
+                {t("key")}
+              </Text>
               <div className="flex flex-wrap gap-1.5">
                 {KEY_NAMES.map((name, idx) => (
                   <Button
@@ -145,7 +149,9 @@ export default function RecorderPage() {
 
           <Card padding="md">
             <div className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium text-muted-foreground">{t("solfege")}</h2>
+              <Text as="label" size="sm" weight="medium" tone="muted">
+                {t("solfege")}
+              </Text>
 
               <div className="flex flex-wrap gap-1.5">
                 {availableSolfege.lower.map((s) => (
@@ -178,13 +184,12 @@ export default function RecorderPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="min-h-[2.5rem] flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground">
-                  {solfegeSeq.length > 0 ? (
-                    solfegeSeq.join(" ")
-                  ) : (
-                    <span className="text-muted-foreground">{t("noNotes")}</span>
-                  )}
-                </div>
+                <Input
+                  readOnly
+                  value={solfegeSeq.join(" ")}
+                  placeholder={t("noNotes")}
+                  className="min-h-[2.5rem] flex-1"
+                />
                 <IconButton
                   icon={<Delete className="h-4 w-4" />}
                   tone="muted"

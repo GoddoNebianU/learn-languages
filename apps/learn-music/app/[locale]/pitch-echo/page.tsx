@@ -156,7 +156,10 @@ export default function PitchEchoPage() {
             {ENABLE_AUDIO && <MyCanvas canvasRef={aCanvasRef} transparent={false} />}
 
             <MyCanvas canvasRef={mCanvasRef} transparent={true} />
-            <div style={{ marginTop: START_Y_M + "px" }} className="h-1 w-full bg-black/50"></div>
+            <div
+              style={{ marginTop: START_Y_M + "px" }}
+              className="h-1 w-full bg-foreground/50"
+            ></div>
           </div>
         </Card>
       </Container>

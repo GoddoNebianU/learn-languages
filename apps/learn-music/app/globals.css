@@ -2,6 +2,8 @@
 @source "@goddonebianu/design-system";
 @import "@goddonebianu/design-system/tokens.css";
 
+/* Intentional override: project uses monospace body font for "music notation" aesthetic.
+   This overrides @goddonebianu/design-system/tokens.css default sans-serif stack. */
 body {
   background-color: white;
   font-family: mono;
