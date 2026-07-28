@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { DerivationStep, SymbolDict } from "../data/types";
 import { markupSymbols } from "../lib/markupSymbols";
 import { renderInline } from "../lib/katex";
@@ -37,19 +37,15 @@ function renderTextWithMath(text: string, allTokens: string[], dict: SymbolDict)
 export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
   const [open, setOpen] = useState(false);
 
-  const allTokens = useMemo(() => Object.keys(symbols), [symbols]);
+  const allTokens = Object.keys(symbols);
 
-  const rendered = useMemo(
-    () =>
-      steps.map((s) => ({
-        textHtml: renderTextWithMath(s.text, allTokens, symbols),
-        mathHtml:
-          s.latex != null && s.latex !== ""
-            ? renderInline(markupSymbols(s.latex, allTokens, symbols))
-            : "",
-      })),
-    [steps, allTokens, symbols]
-  );
+  const rendered = steps.map((s) => ({
+    textHtml: renderTextWithMath(s.text, allTokens, symbols),
+    mathHtml:
+      s.latex != null && s.latex !== ""
+        ? renderInline(markupSymbols(s.latex, allTokens, symbols))
+        : "",
+  }));
 
   return (
     <div className="derivation" data-open={open}>

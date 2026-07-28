@@ -12,7 +12,7 @@
  *   改为：AppShell 在构建期把全部章节 md 通过 layout 注入本组件 props
  *   （chaptersIndex: ChapterSearchEntry[]）。索引仍按需 stripMarkdown 构建。
  * ========================================================================== */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SYLLABUS } from "../data/syllabus";
 import type { Chapter, Subject } from "../data/types";
@@ -74,41 +74,34 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
   const router = useRouter();
 
   // chaptersIndex 为 prop，每次都拿到同一份；stripMarkdown 是纯函数，
-  // 用 useMemo 缓存避免每次搜索都重建索引。
-  const index = useMemo<IndexEntry[]>(
-    () =>
-      chaptersIndex.map(({ subject, chapter, md }) => ({
-        subject,
-        chapter,
-        plain: stripMarkdown(md),
-      })),
-    [chaptersIndex]
-  );
+  // 直接计算即可（React Compiler 自动 memoize）。
+  const index: IndexEntry[] = chaptersIndex.map(({ subject, chapter, md }) => ({
+    subject,
+    chapter,
+    plain: stripMarkdown(md),
+  }));
 
-  const runSearch = useCallback(
-    (rawQuery: string) => {
-      const query = rawQuery.trim();
-      if (!query) {
-        setHits(null);
-        setOpen(false);
-        return;
+  const runSearch = (rawQuery: string) => {
+    const query = rawQuery.trim();
+    if (!query) {
+      setHits(null);
+      setOpen(false);
+      return;
+    }
+    setBuilding(true);
+    setOpen(true);
+    const q = query.toLowerCase();
+    const found: Hit[] = [];
+    for (const entry of index) {
+      const inTitle = entry.chapter.title.toLowerCase().includes(q);
+      const at = entry.plain.toLowerCase().indexOf(q);
+      if (inTitle || at >= 0) {
+        found.push({ ...entry, inTitle, snippet: snippet(entry.plain, query) });
       }
-      setBuilding(true);
-      setOpen(true);
-      const q = query.toLowerCase();
-      const found: Hit[] = [];
-      for (const entry of index) {
-        const inTitle = entry.chapter.title.toLowerCase().includes(q);
-        const at = entry.plain.toLowerCase().indexOf(q);
-        if (inTitle || at >= 0) {
-          found.push({ ...entry, inTitle, snippet: snippet(entry.plain, query) });
-        }
-      }
-      setBuilding(false);
-      setHits(found);
-    },
-    [index]
-  );
+    }
+    setBuilding(false);
+    setHits(found);
+  };
 
   const onChange = (v: string) => {
     setValue(v);

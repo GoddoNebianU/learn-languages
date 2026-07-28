@@ -8,7 +8,7 @@
  *
  * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, X } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
@@ -33,7 +33,7 @@ function buildFormulaMap(formulas: Formula[]): Record<string, Formula> {
 export function ExamplesClient({ categories, examples, formulas }: ExamplesClientProps) {
   const [catFilter, setCatFilter] = useState<string>("");
   const doneCount = useProgressStore((s) => s.countExamplesDone());
-  const formulaMap = useMemo(() => buildFormulaMap(formulas), [formulas]);
+  const formulaMap = buildFormulaMap(formulas);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-subject", "fields");
@@ -42,15 +42,13 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
   const total = examples.length;
 
-  const groups = useMemo(() => {
-    const items = catFilter === "" ? examples : examples.filter((e) => e.cat === catFilter);
-    return categories
-      .map((c) => ({
-        cat: c,
-        items: items.filter((e) => e.cat === c.id),
-      }))
-      .filter((g) => g.items.length > 0);
-  }, [catFilter, categories, examples]);
+  const items = catFilter === "" ? examples : examples.filter((e) => e.cat === catFilter);
+  const groups = categories
+    .map((c) => ({
+      cat: c,
+      items: items.filter((e) => e.cat === c.id),
+    }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <div className="examples-root">

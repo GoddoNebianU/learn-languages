@@ -5,7 +5,6 @@
  * 符号点击由父级做事件委托（监听 .sym），本组件只负责渲染。
  * 右上角星标按钮：收藏 toggle（viewId + formulaId）。
  * ========================================================================== */
-import { useMemo } from "react";
 import { Star } from "lucide-react";
 import type { Formula, SymbolDict } from "../data/types";
 import { markupSymbols } from "../lib/markupSymbols";
@@ -21,10 +20,7 @@ interface FormulaCardProps {
 }
 
 export function FormulaCard({ formula, symbols, viewId }: FormulaCardProps) {
-  const mathHtml = useMemo(() => {
-    const marked = markupSymbols(formula.latex, formula.symbols, symbols);
-    return renderDisplay(marked);
-  }, [formula.latex, formula.symbols, symbols]);
+  const mathHtml = renderDisplay(markupSymbols(formula.latex, formula.symbols, symbols));
 
   const key = formulaFavKey(viewId, formula.id);
   const isFavorite = useFavoriteStore((s) => Boolean(s.items[key]));
