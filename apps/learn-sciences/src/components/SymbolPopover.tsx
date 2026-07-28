@@ -43,7 +43,6 @@ export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProp
     if (def) {
       requestAnimationFrame(position);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [def, anchor]);
 
   // 滚动 / 缩放 / ESC 时重定位或关闭
@@ -62,7 +61,6 @@ export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProp
       window.removeEventListener("resize", onResize);
       document.removeEventListener("keydown", onKey);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [def, anchor, onClose]);
 
   if (!def || !token) return null;
