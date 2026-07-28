@@ -6,10 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { Button } from "@goddonebianu/design-system/button";
 import { useTransition } from "react";
 
-const LANGUAGES: { code: Locale; label: string }[] = [
-  { code: "en", label: "EN" },
-  { code: "zh", label: "中文" },
-];
+const LANGUAGES: { code: Locale }[] = [{ code: "en" }, { code: "zh" }];
 
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale;

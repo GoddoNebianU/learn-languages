@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { emaStep } from "@/lib/math";
 import { playRandomKey } from "@/lib/audio";
 import { delay } from "@/lib/utils";
+import { ACCURACY_EMA_ALPHA, REVEAL_DELAY_MS } from "@/lib/config";
 import AccuracyForm from "@/components/AccuracyForm";
 import type { PianoKey } from "@/lib/piano";
 import { Link } from "@/i18n/navigation";
@@ -61,7 +62,7 @@ export default function PitchPracticePage() {
       setLastKey(key);
     });
 
-    await delay(1500);
+    await delay(REVEAL_DELAY_MS);
     setShowAnswer(true);
     setPlaying(false);
     playingRef.current = false;
@@ -82,7 +83,7 @@ export default function PitchPracticePage() {
       setAccuracy((acc) => acc.map((ac, i) => (i === index ? (bingo ? 100 : 0) : ac)));
     } else {
       setAccuracy((acc) =>
-        acc.map((ac, i) => (i === index ? emaStep(ac, bingo ? 100 : 0, 0.07) : ac))
+        acc.map((ac, i) => (i === index ? emaStep(ac, bingo ? 100 : 0, ACCURACY_EMA_ALPHA) : ac))
       );
     }
 

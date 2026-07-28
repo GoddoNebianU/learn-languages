@@ -6,6 +6,7 @@ import {
   PITCH_SMOOTHING_ATTENUATION_COEFFICIENT,
   PITCH_SMOOTHING_WINDOW,
 } from "./config";
+import { smoothPitchBuffer } from "./math";
 import { useGlobalStore } from "../globalStore";
 
 interface PitchResult {
@@ -13,7 +14,12 @@ interface PitchResult {
   volume: number;
 }
 
-export function useMicPitch() {
+interface UseMicPitchOptions {
+  /** Called when mic access / setup fails (permission denied, no device, hardware error). */
+  onError?: (e: unknown) => void;
+}
+
+export function useMicPitch(options?: UseMicPitchOptions) {
   const [pitchResult, setPitchResult] = useState<PitchResult>({ pitch: -1, volume: -Infinity });
   const audioContextRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -21,22 +27,13 @@ export function useMicPitch() {
   const pitchHistoryRef = useRef<number[]>([]);
   const { dbThreshold } = useGlobalStore();
 
-  const smoothPitch = (newPitch: number) => {
-    const ph = pitchHistoryRef.current;
-    ph.push(newPitch);
-    if (ph.length > PITCH_SMOOTHING_WINDOW) {
-      ph.shift();
-    }
-    const N = ph.length;
-    const ws = Array.from({ length: N }).map((_, i) => {
-      return Math.pow(1 - PITCH_SMOOTHING_ATTENUATION_COEFFICIENT, N - i);
-    });
-    return (
-      ph.reduce((p, v, i) => {
-        return p + v * ws[i];
-      }) / ws.reduce((p, v) => p + v)
+  const smoothPitch = (newPitch: number) =>
+    smoothPitchBuffer(
+      pitchHistoryRef.current,
+      newPitch,
+      PITCH_SMOOTHING_WINDOW,
+      PITCH_SMOOTHING_ATTENUATION_COEFFICIENT
     );
-  };
 
   const calculateVolume = (input: Float32Array): number => {
     let sum = 0;
@@ -86,7 +83,10 @@ export function useMicPitch() {
         };
         updatePitch();
       })
-      .catch(() => {});
+      .catch((e: unknown) => {
+        // Surface mic failures (permission denial / no-device / hardware) instead of swallowing.
+        options?.onError?.(e);
+      });
   };
 
   const mCleanup = () => {

@@ -1,6 +1,7 @@
 {
   "home": {
     "title": "Music Learning Tools",
+    "brand": "Learn Music",
     "pitchEcho": "Pitch Echo",
     "pitchEchoDesc": "Real-time mic pitch detection",
     "pitchPractice": "Pitch Practice",
@@ -11,7 +12,8 @@
   "common": {
     "back": "Back",
     "start": "Start",
-    "accuracy": "Accuracy"
+    "accuracy": "Accuracy",
+    "micError": "Microphone access failed. Please check permissions."
   },
   "pitchEcho": {
     "title": "Pitch Echo",

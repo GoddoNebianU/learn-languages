@@ -116,7 +116,6 @@ export function mCanvasDraw({
   // 绘制
   for (const block of blockQueue.current) {
     mctx.fillStyle = block.type === "white" ? BLOCK_COLOR_WHITE_M : BLOCK_COLOR_BLACK_M;
-    // mctx.fillStyle = `rgba(${block.type === "white" ? "0, 0, 255" : "0, 255, 0"}, ${BLOCK_OPACITY})`;
     mctx.fillRect(
       getBlockX(block),
       START_Y_M + block.y,

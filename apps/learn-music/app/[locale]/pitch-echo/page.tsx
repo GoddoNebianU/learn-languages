@@ -11,6 +11,8 @@ import {
   BLACK_KEY_COUNT,
   DEFAULT_SONG_URL,
   ENABLE_AUDIO,
+  LANDSCAPE_BREAKPOINT_PX,
+  RENDER_FPS,
   START_Y_M,
   WHITE_KEY_COUNT,
 } from "@/lib/config";
@@ -42,12 +44,20 @@ export default function PitchEchoPage() {
   );
   const [running, setRunning] = useState(false);
   const [isFirstInterval, setIsFirstInterval] = useState(true);
-  const { pitchResult: mPitch, mInit, mCleanup } = useMicPitch();
+  const {
+    pitchResult: mPitch,
+    mInit,
+    mCleanup,
+  } = useMicPitch({
+    onError: () => toast.error(tCommon("micError")),
+  });
   const mPitchRef = useRef(mPitch);
   useEffect(() => {
     mPitchRef.current = mPitch;
   });
-  const { pitchList, aInit } = useAudioFilePitch(DEFAULT_SONG_URL);
+  const { pitchList, aInit } = useAudioFilePitch(DEFAULT_SONG_URL, {
+    onError: () => toast.error(tCommon("micError")),
+  });
 
   const mBlockQueue = useRef<
     Array<{ type: "white" | "black"; index: number; y: number; len: number }>
@@ -80,7 +90,7 @@ export default function PitchEchoPage() {
         setBlackKeysPressed: setMBlackKeysPressed,
         blockQueue: mBlockQueue,
       });
-    }, 1000 / 60);
+    }, 1000 / RENDER_FPS);
     return () => {
       if (timer.current) window.clearInterval(timer.current);
     };
@@ -94,7 +104,7 @@ export default function PitchEchoPage() {
 
   useEffect(() => {
     const check = () => {
-      if (window.innerWidth < 768 && window.innerWidth < window.innerHeight) {
+      if (window.innerWidth < LANDSCAPE_BREAKPOINT_PX && window.innerWidth < window.innerHeight) {
         toast(t("landscapeHint"), { duration: 5000, id: "landscape-hint" });
       }
     };

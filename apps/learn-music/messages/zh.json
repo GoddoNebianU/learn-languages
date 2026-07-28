@@ -1,6 +1,7 @@
 {
   "home": {
     "title": "音乐学习工具集",
+    "brand": "音乐学习",
     "pitchEcho": "音高回声",
     "pitchEchoDesc": "麦克风音高检测",
     "pitchPractice": "听音练习",
@@ -11,7 +12,8 @@
   "common": {
     "back": "返回",
     "start": "开始",
-    "accuracy": "正确率"
+    "accuracy": "正确率",
+    "micError": "无法访问麦克风，请检查权限。"
   },
   "pitchEcho": {
     "title": "Pitch Echo",

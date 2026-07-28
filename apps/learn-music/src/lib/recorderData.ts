@@ -84,8 +84,6 @@ export const COL_X_OFFSET = 122;
 export const COL_WIDTH = 42;
 export const DIAGRAM_Y = 56;
 export const DIAGRAM_HEIGHT = 208;
-export const NAME_Y = 264;
-export const NAME_HEIGHT = 18;
 export const NUMBER_Y_START = 282;
 export const NUMBER_HEIGHT = 54;
 

@@ -12,6 +12,13 @@ import {
   getSolfegeForKey,
   getFrequencyForNoteIndex,
 } from "@/lib/recorderData";
+import {
+  RECORDER_ATTACK_S,
+  RECORDER_NOTE_DURATION_MS,
+  RECORDER_NOTE_GAP_MS,
+  RECORDER_PEAK_GAIN,
+  RECORDER_RELEASE_RAMP_S,
+} from "@/lib/config";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
@@ -23,9 +30,6 @@ import { Text } from "@goddonebianu/design-system/text";
 const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
 const NATURAL_MINOR = ["1", "2", "s2", "4", "5", "s5", "s6"];
 const PENTATONIC = ["1", "2", "3", "5", "6"];
-
-const NOTE_DURATION_MS = 450;
-const NOTE_GAP_MS = 80;
 
 export default function RecorderPage() {
   const t = useTranslations("recorder");
@@ -90,15 +94,20 @@ export default function RecorderPage() {
 
       const now = ctx.currentTime;
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.35, now + 0.04);
-      gain.gain.setValueAtTime(0.35, now + NOTE_DURATION_MS / 1000 - 0.06);
-      gain.gain.linearRampToValueAtTime(0, now + NOTE_DURATION_MS / 1000);
+      gain.gain.linearRampToValueAtTime(RECORDER_PEAK_GAIN, now + RECORDER_ATTACK_S);
+      gain.gain.setValueAtTime(
+        RECORDER_PEAK_GAIN,
+        now + RECORDER_NOTE_DURATION_MS / 1000 - RECORDER_RELEASE_RAMP_S
+      );
+      gain.gain.linearRampToValueAtTime(0, now + RECORDER_NOTE_DURATION_MS / 1000);
 
       osc.connect(gain).connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + NOTE_DURATION_MS / 1000);
+      osc.stop(now + RECORDER_NOTE_DURATION_MS / 1000);
 
-      await new Promise<void>((r) => setTimeout(r, NOTE_DURATION_MS + NOTE_GAP_MS));
+      await new Promise<void>((r) =>
+        setTimeout(r, RECORDER_NOTE_DURATION_MS + RECORDER_NOTE_GAP_MS)
+      );
     }
 
     stopPlaying();

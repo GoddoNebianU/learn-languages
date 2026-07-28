@@ -1,6 +1,15 @@
 import { delay } from "./utils";
 import { getKeyByFreq, PIANO_KEYS, type PianoKey } from "./piano";
-import { MIN_KEY_INDEX } from "./config";
+import {
+  MIN_KEY_INDEX,
+  PRACTICE_ADSR_ATTACK,
+  PRACTICE_ADSR_DECAY,
+  PRACTICE_ADSR_RELEASE,
+  PRACTICE_ADSR_SUSTAIN_LEVEL,
+  PRACTICE_INTERVAL_MS,
+  PRACTICE_PLAY_MS,
+  PRACTICE_RANGE_TOTAL_MS,
+} from "./config";
 
 // === Pitch Analysis Utils (pitch-echo) ===
 
@@ -124,10 +133,10 @@ export const playRandomKey = async (ctx: AudioContext, callback: (key: PianoKey)
     const master = ctx.createGain();
     master.connect(ctx.destination);
 
-    const attack = 0.01;
-    const decay = 0.15;
-    const sustainLevel = 0.3;
-    const release = 0.1;
+    const attack = PRACTICE_ADSR_ATTACK;
+    const decay = PRACTICE_ADSR_DECAY;
+    const sustainLevel = PRACTICE_ADSR_SUSTAIN_LEVEL;
+    const release = PRACTICE_ADSR_RELEASE;
 
     master.gain.setValueAtTime(0, now);
     master.gain.linearRampToValueAtTime(0.35, now + attack);
@@ -177,16 +186,13 @@ export const playRandomKey = async (ctx: AudioContext, callback: (key: PianoKey)
   callback(findKey(PRACTICE_RANGE[index]));
 
   for (const pitch of PRACTICE_RANGE) {
-    await playKey(pitch, 2500 / PRACTICE_RANGE.length);
+    await playKey(pitch, PRACTICE_RANGE_TOTAL_MS / PRACTICE_RANGE.length);
   }
 
-  const interval_ms = 250;
-  const play_ms = 400;
-
-  await delay(interval_ms);
-  await playKey(ROOT, play_ms);
-  await delay(interval_ms);
-  await playKey(ROOT, play_ms);
-  await delay(interval_ms);
-  await playKey(PRACTICE_RANGE[index], play_ms);
+  await delay(PRACTICE_INTERVAL_MS);
+  await playKey(ROOT, PRACTICE_PLAY_MS);
+  await delay(PRACTICE_INTERVAL_MS);
+  await playKey(ROOT, PRACTICE_PLAY_MS);
+  await delay(PRACTICE_INTERVAL_MS);
+  await playKey(PRACTICE_RANGE[index], PRACTICE_PLAY_MS);
 };

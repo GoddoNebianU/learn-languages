@@ -14,9 +14,7 @@ export default function MyCanvas({ canvasRef, transparent }: MCanvasProps) {
         style={{ width: "100%" }}
         className={transparent ? "opacity-50" : undefined}
         ref={canvasRef}
-      >
-        Your browser does not support canvas.
-      </canvas>
+      />
     </div>
   );
 }

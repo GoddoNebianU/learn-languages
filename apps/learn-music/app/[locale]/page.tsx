@@ -37,7 +37,7 @@ export default async function HomePage({ params }: Props) {
             href="/"
             className="text-sm font-semibold text-foreground transition-colors hover:text-primary-600"
           >
-            Learn Music
+            {t("brand")}
           </Link>
           <LanguageSwitcher />
         </Container>
