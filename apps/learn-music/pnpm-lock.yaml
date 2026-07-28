@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@goddonebianu/design-system':
-        specifier: git+https://github.com/GoddoNebianU/design-system.git#v0.1.0
-        version: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: git+https://github.com/GoddoNebianU/design-system.git#main
+        version: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/31b9d2c035cbe78c74d04d9fbfc9b1dcd451fedf(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -384,8 +384,8 @@ packages:
   '@formatjs/intl-localematcher@0.8.13':
     resolution: {integrity: sha512-kHEAFOkeJSPNi7c5PaKaRjxcBrJwzzt81ifUu+8uve1EDW/VJl83KsxmqgqNZLzcFEhSliZGvx3+pk/RH0IOmg==}
 
-  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06':
-    resolution: {tarball: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06}
+  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/31b9d2c035cbe78c74d04d9fbfc9b1dcd451fedf':
+    resolution: {tarball: https://codeload.github.com/GoddoNebianU/design-system/tar.gz/31b9d2c035cbe78c74d04d9fbfc9b1dcd451fedf}
     version: 0.1.0
     peerDependencies:
       react: '>=18'
@@ -3089,7 +3089,7 @@ snapshots:
     dependencies:
       '@formatjs/fast-memoize': 3.1.7
 
-  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/ff6bf95f08f8311a4feb6a3931dc2dc9aa854e06(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@goddonebianu/design-system@https://codeload.github.com/GoddoNebianU/design-system/tar.gz/31b9d2c035cbe78c74d04d9fbfc9b1dcd451fedf(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@radix-ui/react-accordion': 1.2.20(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@radix-ui/react-avatar': 1.2.6(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
