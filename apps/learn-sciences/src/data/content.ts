@@ -20,8 +20,6 @@ import { join } from "node:path";
 import type { Example, Formula, FormulaCategory, SymbolDict } from "./types";
 import fieldsCats from "../../content/fields/categories.json";
 import fieldsSyms from "../../content/fields/symbols.json";
-import modianCats from "../../content/modian/categories.json";
-import modianSyms from "../../content/modian/symbols.json";
 import zikongCats from "../../content/zikong/categories.json";
 import zikongSyms from "../../content/zikong/symbols.json";
 
@@ -51,7 +49,6 @@ function readJsonDir(subdir: string): Record<string, unknown> {
 
 const FIELDS_FORMULA_FILES = readJsonDir("fields/formulas") as Record<string, Formula[]>;
 const FIELDS_EXAMPLE_FILES = readJsonDir("fields/examples") as Record<string, Example[]>;
-const MODIAN_FORMULA_FILES = readJsonDir("modian/formulas") as Record<string, Formula[]>;
 const ZIKONG_FORMULA_FILES = readJsonDir("zikong/formulas") as Record<string, Formula[]>;
 
 /** 按 categories 顺序拼装某子目录下的条目（公式/例题通用）；缺失文件给出告警 */
@@ -87,16 +84,6 @@ export const FIELDS_EXAMPLES = assembleByCategory(
   FIELDS_EXAMPLE_FILES,
   "examples",
   "fields"
-);
-
-/* ---------------- 模电 ---------------- */
-export const MODIAN_CATEGORIES = modianCats as FormulaCategory[];
-export const MODIAN_SYMBOLS = modianSyms as unknown as SymbolDict;
-export const MODIAN_FORMULAS = assembleByCategory(
-  MODIAN_CATEGORIES,
-  MODIAN_FORMULA_FILES,
-  "formulas",
-  "modian"
 );
 
 /* ---------------- 自动控制原理 ---------------- */

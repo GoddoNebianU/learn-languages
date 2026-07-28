@@ -3,7 +3,7 @@
  *
  * 章节正文构建期内联为字符串（替代 import.meta.glob ?raw）：dev/build 一致、
  * 无重复副本、离线可用。chapter.file 形如
- * 'content/chapters/shudian/01-数字逻辑概论.md'（见 content/syllabus.json）。
+ * 'content/chapters/dianci/01-矢量分析.md'（见 content/syllabus/<subject>.json）。
  *
  * 运行环境约束（Next.js static export）：
  *   本模块顶层使用 Node fs，只能在 server 代码（app/ 页面或 server-only 模块）
@@ -16,7 +16,7 @@ const CONTENT_ROOT = join(process.cwd(), "content");
 const CHAPTERS_DIR = join(CONTENT_ROOT, "chapters");
 
 interface ChapterMdEntry {
-  /** chapter.file 形如 'content/chapters/shudian/01-数字逻辑概论.md' */
+  /** chapter.file 形如 'content/chapters/dianci/01-矢量分析.md' */
   file: string;
   md: string;
 }
@@ -44,7 +44,7 @@ function loadAllChapters(): ChapterMdEntry[] {
     for (const name of files) {
       const full = join(subjectDir, name);
       const md = readFileSync(full, "utf8");
-      // chapter.file 形如 'content/chapters/shudian/01-数字逻辑概论.md'
+      // chapter.file 形如 'content/chapters/dianci/01-矢量分析.md'
       const file = `content/chapters/${subject}/${name}`;
       entries.push({ file, md });
     }

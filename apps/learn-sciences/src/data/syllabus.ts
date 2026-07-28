@@ -6,8 +6,6 @@
  * 保持 client-safe（无 Node fs 依赖，client 组件可直接 import）。
  * ========================================================================== */
 import type { Chapter, Subject, TopicType, TopicTypeKey, TopicRef } from "./types";
-import shudianaRaw from "../../content/syllabus/shudian.json";
-import modianRaw from "../../content/syllabus/modian.json";
 import dianciRaw from "../../content/syllabus/dianci.json";
 import zikongRaw from "../../content/syllabus/zikong.json";
 
@@ -69,7 +67,7 @@ interface RawSubject {
 }
 
 /** 按 syllabus/<subject>.json 顺序拼装；首页与侧栏的科目展示顺序由此决定。 */
-const RAW: RawSubject[] = [shudianaRaw, modianRaw, dianciRaw, zikongRaw] as unknown as RawSubject[];
+const RAW: RawSubject[] = [dianciRaw, zikongRaw] as unknown as RawSubject[];
 
 export const SYLLABUS: Subject[] = RAW.map((s) => ({
   ...s,
@@ -108,4 +106,4 @@ export function flattenChapters(): { subject: Subject; chapter: Chapter }[] {
   return list;
 }
 
-export const DEFAULT_ROUTE = { subjectId: "shudian", chapterId: "01" } as const;
+export const DEFAULT_ROUTE = { subjectId: "zikong", chapterId: "01" } as const;

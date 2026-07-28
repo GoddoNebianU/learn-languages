@@ -37,7 +37,7 @@ export interface Chapter {
 
 /** 科目 */
 export interface Subject {
-  /** "shudian" | "modian" */
+  /** "dianci" | "zikong" */
   id: string;
   /** 科目中文名 */
   name: string;

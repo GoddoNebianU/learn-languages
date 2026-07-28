@@ -1,10 +1,10 @@
 "use client";
 /* ==========================================================================
  * FormulaClient.tsx — 公式手册页（数据驱动）的 client 部分
- * 路由 /<routeName>[/<catId>]，routeName ∈ {fields, modian-formulas}。
+ * 路由 /<routeName>[/<catId>]，routeName ∈ {fields, zikong-formulas}。
  * 职责：
  *   - 取公式视图配置（分类/公式/符号字典）
- *   - 设 <html data-subject>（主题色：fields 紫灰 / modian 暖灰）
+ *   - 设 <html data-subject>（主题色：fields 紫灰 / zikong 暖灰）
  *   - 工具条（返回 + 标题 + 筛选 + ★收藏切换）+ 左分类导航 + 右公式区
  *   - 符号点击委托：.sym → KID → token → 弹窗
  *   - 滚动联动高亮（FormulaNav scrollspy）

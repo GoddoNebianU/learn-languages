@@ -4,7 +4,7 @@ import { OutlineClient } from "@/page-clients/OutlineClient";
 import { notFound } from "next/navigation";
 
 /**
- * 大纲页（兜底动态路由）：/shudian/01、/modian/02、/dianci/05 等。
+ * 大纲页（兜底动态路由）：/dianci/01、/zikong/02 等。
  *
  * Server Component：
  *   - generateStaticParams 从 syllabus 枚举所有 subjectId × chapterId 组合

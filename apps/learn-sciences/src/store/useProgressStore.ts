@@ -1,6 +1,6 @@
 /* ==========================================================================
  * useProgressStore.ts — 复习进度标记
- * 数据以 { "shudian/01": timestamp } 存于 localStorage。
+ * 数据以 { "zikong/01": timestamp } 存于 localStorage。
  * map 的 value 即 reviewedAt（标记复习的时间戳）。
  * 迁移自 legacy/js/progress.js。Zustand 订阅替代原先的 listeners。
  *

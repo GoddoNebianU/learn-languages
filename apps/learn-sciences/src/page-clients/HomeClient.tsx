@@ -3,12 +3,10 @@ import { useEffect } from "react";
 import Link from "next/link";
 import {
   BarChart3,
-  Binary,
   Brain,
   Calculator,
   FileText,
   SlidersHorizontal,
-  Waves,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -19,8 +17,6 @@ import type { Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 
 const SUBJECT_ICONS: Record<string, LucideIcon> = {
-  shudian: Binary,
-  modian: Waves,
   dianci: Zap,
   zikong: SlidersHorizontal,
 };

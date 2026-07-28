@@ -7,7 +7,7 @@
 import { create } from "zustand";
 
 interface SyllabusState {
-  /** 当前科目 id（shudian | modian）；公式页可临时设为 fields/modian */
+  /** 当前科目 id（dianci | zikong）；公式页可临时设为 fields/zikong */
   activeSubjectId: string;
   /** 移动端抽屉开合 */
   sidebarOpen: boolean;
@@ -18,7 +18,7 @@ interface SyllabusState {
 }
 
 export const useSyllabusStore = create<SyllabusState>()((set) => ({
-  activeSubjectId: "shudian",
+  activeSubjectId: "zikong",
   sidebarOpen: false,
   setActiveSubject: (id) => set({ activeSubjectId: id }),
   openSidebar: () => set({ sidebarOpen: true }),
