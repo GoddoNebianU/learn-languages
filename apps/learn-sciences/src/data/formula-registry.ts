@@ -10,6 +10,9 @@ import {
   MODIAN_CATEGORIES,
   MODIAN_FORMULAS,
   MODIAN_SYMBOLS,
+  ZIKONG_CATEGORIES,
+  ZIKONG_FORMULAS,
+  ZIKONG_SYMBOLS,
 } from "./content";
 import type { FormulaCategory, Formula as FormulaT, SymbolDict } from "./types";
 
@@ -20,7 +23,7 @@ export interface FormulaView {
   /** hash 路由前缀（不含 #），如 'fields' → '#/fields' */
   routeName: string;
   /** 科目主题（data-subject 值） */
-  subject: "fields" | "modian";
+  subject: "fields" | "modian" | "zikong";
   /** 工具栏主标题 */
   title: string;
   /** 工具栏副标题 */
@@ -67,6 +70,21 @@ export const FORMULA_VIEWS: FormulaView[] = [
       categories: MODIAN_CATEGORIES,
       formulas: MODIAN_FORMULAS,
       symbols: MODIAN_SYMBOLS,
+    },
+  },
+  {
+    id: "zikong-formula",
+    routeName: "zikong-formulas",
+    subject: "zikong",
+    title: "自动控制原理",
+    subtitle: `公式手册 · ${ZIKONG_FORMULAS.length} 式 · ${Object.keys(ZIKONG_SYMBOLS).length} 符号`,
+    backHref: "#/zikong/01",
+    entryLabel: "自控公式",
+    entryTitle: "自动控制原理 · 公式手册",
+    data: {
+      categories: ZIKONG_CATEGORIES,
+      formulas: ZIKONG_FORMULAS,
+      symbols: ZIKONG_SYMBOLS,
     },
   },
 ];

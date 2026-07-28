@@ -22,6 +22,8 @@ import fieldsCats from "../../content/fields/categories.json";
 import fieldsSyms from "../../content/fields/symbols.json";
 import modianCats from "../../content/modian/categories.json";
 import modianSyms from "../../content/modian/symbols.json";
+import zikongCats from "../../content/zikong/categories.json";
+import zikongSyms from "../../content/zikong/symbols.json";
 
 const CONTENT_ROOT = join(process.cwd(), "content");
 
@@ -50,6 +52,7 @@ function readJsonDir(subdir: string): Record<string, unknown> {
 const FIELDS_FORMULA_FILES = readJsonDir("fields/formulas") as Record<string, Formula[]>;
 const FIELDS_EXAMPLE_FILES = readJsonDir("fields/examples") as Record<string, Example[]>;
 const MODIAN_FORMULA_FILES = readJsonDir("modian/formulas") as Record<string, Formula[]>;
+const ZIKONG_FORMULA_FILES = readJsonDir("zikong/formulas") as Record<string, Formula[]>;
 
 /** 按 categories 顺序拼装某子目录下的条目（公式/例题通用）；缺失文件给出告警 */
 function assembleByCategory<T extends { cat: string }>(
@@ -94,4 +97,14 @@ export const MODIAN_FORMULAS = assembleByCategory(
   MODIAN_FORMULA_FILES,
   "formulas",
   "modian"
+);
+
+/* ---------------- 自动控制原理 ---------------- */
+export const ZIKONG_CATEGORIES = zikongCats as FormulaCategory[];
+export const ZIKONG_SYMBOLS = zikongSyms as unknown as SymbolDict;
+export const ZIKONG_FORMULAS = assembleByCategory(
+  ZIKONG_CATEGORIES,
+  ZIKONG_FORMULA_FILES,
+  "formulas",
+  "zikong"
 );
