@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.12.1",
   "type": "module",
-  "description": "工科考试大纲与公式手册 · 离线备考工具",
+  "description": "\u5de5\u79d1\u8003\u8bd5\u5927\u7eb2\u4e0e\u516c\u5f0f\u624b\u518c \u00b7 \u79bb\u7ebf\u5907\u8003\u5de5\u5177",
   "scripts": {
     "dev": "next dev",
     "build": "next build && serwist build",
@@ -14,10 +14,11 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "preinstall": "git config --local url.\"https://github.com/GoddoneNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "git+https://github.com/GoddoNebianU/design-system.git#v0.1.0",
+    "@goddonebianu/design-system": "git+https://github.com/GoddoNebianU/design-system.git#main",
     "@serwist/cli": "^9.5.12",
     "@serwist/next": "^9.5.12",
     "katex": "^0.16.11",
