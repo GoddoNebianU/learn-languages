@@ -2,8 +2,8 @@
 /* ==========================================================================
  * Header.tsx — 顶栏
  * 入口按钮与高亮、是否隐藏汉堡/搜索，由当前路径首段决定。
- * 全宽页（公式手册 / 背记 / 例题 / 统计 / 主页）隐藏汉堡与搜索，避免误触发大纲
- * 抽屉遮罩盖住全宽主区。统计与主题切换始终显示。
+ * 全宽页（公式手册 / 例题 / 主页）隐藏汉堡与搜索，避免误触发大纲
+ * 抽屉遮罩盖住全宽主区。主题切换始终显示。
  *
  * 迁移自 react-router-dom：useLocation → next/navigation usePathname，
  * Link → next/link。原 FULL_WIDTH_SEGMENTS 来自 app-pages 注册表，现文件系统
@@ -12,8 +12,7 @@
  * ========================================================================== */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Menu } from "lucide-react";
-import { Button } from "@goddonebianu/design-system/button";
+import { Menu } from "lucide-react";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { SYLLABUS } from "../data/syllabus";
@@ -57,13 +56,6 @@ export function Header({ chaptersIndex }: HeaderProps) {
 
       <div className="header__tools">
         {!hideChrome && <SearchBox chaptersIndex={chaptersIndex} />}
-
-        <Button asChild variant="ghost" size="icon" title="复习统计" aria-label="查看复习统计">
-          <Link href="/stats">
-            <BarChart3 size={20} />
-          </Link>
-        </Button>
-
         <ThemeToggle />
       </div>
     </header>

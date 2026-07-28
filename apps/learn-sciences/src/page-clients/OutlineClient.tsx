@@ -4,7 +4,7 @@
  * 路由 /<subjectId>/<chapterId>。职责：
  *   - 校验路由（无效则回退默认）
  *   - 同步 store.activeSubjectId + <html data-subject>（主题色）
- *   - 渲染章节工具条（标题/星标/徽标/标记已复习）+ MarkdownView + 面包屑
+ *   - 渲染章节工具条（标题/星标/徽标）+ MarkdownView + 面包屑
  * 迁移自 legacy/js/content.js + main.js 的 outline 分支。
  *
  * react-router-dom → next：useParams/useNavigate → useParams/useRouter。
@@ -12,11 +12,9 @@
  * ========================================================================== */
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Switch } from "@goddonebianu/design-system/switch";
-import type { Chapter, Subject, TopicRef } from "../data/types";
+import type { Chapter, Subject } from "../data/types";
 import { DEFAULT_ROUTE } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
-import { useProgressStore } from "../store/useProgressStore";
 import { MarkdownView } from "../components/MarkdownView";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { Stars, Badges } from "../components/chapter-meta";
@@ -57,58 +55,24 @@ export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
       <Breadcrumb current={fullTitle} />
       <DocTitle title={`${chapter.title} · ${subject.name} · 电子技术基础考纲`} />
       <article className="content">
-        <ContentBar subject={subject} chapter={chapter} />
+        <div className="content__bar">
+          <div>
+            <div className="content__bar-title">
+              <small>{chapter.id}</small>
+              {fullTitle}
+            </div>
+            <div className="chapter__meta" style={{ marginTop: 6 }}>
+              <Stars n={chapter.importance} />
+              {chapter.importanceReason && (
+                <span className="chapter__importance-reason">{chapter.importanceReason}</span>
+              )}
+              <Badges topics={chapter.topics} />
+            </div>
+          </div>
+        </div>
         <MarkdownView subject={subject} chapter={chapter} md={md} />
       </article>
     </>
-  );
-}
-
-/** 章节顶部工具条（章号 + 标题 + 星标 + 徽标 + 标记已复习） */
-function ContentBar({
-  subject,
-  chapter,
-}: {
-  subject: { id: string };
-  chapter: {
-    id: string;
-    title: string;
-    importance: number;
-    importanceReason?: string;
-    topics: TopicRef[];
-  };
-}) {
-  const map = useProgressStore((s) => s.map);
-  const setReviewed = useProgressStore((s) => s.setReviewed);
-  const reviewed = Boolean(map[`${subject.id}/${chapter.id}`]);
-  const fullTitle = `第${Number(chapter.id)}章 ${chapter.title}`;
-  return (
-    <div className="content__bar">
-      <div>
-        <div className="content__bar-title">
-          <small>{chapter.id}</small>
-          {fullTitle}
-        </div>
-        <div className="chapter__meta" style={{ marginTop: 6 }}>
-          <Stars n={chapter.importance} />
-          {chapter.importanceReason && (
-            <span className="chapter__importance-reason">{chapter.importanceReason}</span>
-          )}
-          <Badges topics={chapter.topics} />
-        </div>
-      </div>
-      <span className="content__bar-spacer" />
-      <div className="toggle-review">
-        <Switch
-          checked={reviewed}
-          onCheckedChange={(next) => setReviewed(subject.id, chapter.id, next)}
-          aria-label="标记已复习"
-        />
-        <span className="text-sm font-medium text-foreground">
-          {reviewed ? "已复习" : "标记已复习"}
-        </span>
-      </div>
-    </div>
   );
 }
 

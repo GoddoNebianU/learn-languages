@@ -48,38 +48,3 @@
   padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 }
-
-/* 公式卡片收藏星标（右上角） */
-.formula__fav {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-faint);
-  opacity: 0.5;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast),
-    transform var(--transition-fast),
-    opacity var(--transition-fast);
-  z-index: 1;
-}
-.formula__fav:hover,
-.formula__fav:focus-visible {
-  color: var(--accent);
-  background: var(--accent-soft);
-  opacity: 1;
-  transform: scale(1.12);
-}
-.formula__fav[data-fav="true"] {
-  color: #b08958;
-  opacity: 1;
-}
-.formula__fav-path {
-  transition: d var(--transition);
-}

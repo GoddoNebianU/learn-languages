@@ -5,7 +5,7 @@
  * 取代 src/App.tsx 的 HashRouter 布局壳。职责：
  *   - 用 usePathname 决定是否渲染侧栏（只有大纲路径 /:subjectId/:chapterId
  *     才显示；其他全宽页只渲染 Header + 主区）
- *   - 一次性初始化所有 zustand store（从 localStorage 读取）
+ *   - 一次性初始化 zustand theme store（从 localStorage 读取）
  *   - 渲染 Header + Sidebar + main，children 是 server 端各 page.tsx 的产物
  *
  * children 与 chaptersIndex 均由 app/layout.tsx（server）以 props 形式注入：
@@ -21,9 +21,6 @@ import type { ChapterSearchEntry } from "@/components/SearchBox";
 import { ServiceWorkerRegister } from "@/page-clients/ServiceWorkerRegister";
 import { SYLLABUS } from "@/data/syllabus";
 import { useThemeStore } from "@/store/useThemeStore";
-import { useProgressStore } from "@/store/useProgressStore";
-import { useFavoriteStore } from "@/store/useFavoriteStore";
-import { useMemorizeStore } from "@/store/useMemorizeStore";
 
 const SUBJECT_IDS = new Set(SYLLABUS.map((s) => s.id));
 
@@ -37,12 +34,9 @@ export function AppShell({ children, chaptersIndex }: AppShellProps) {
   const seg = pathname.replace(/^\/+/, "").split("/")[0];
   const showSidebar = SUBJECT_IDS.has(seg);
 
-  // 一次性初始化所有 store（client 端从 localStorage 读取）
+  // 一次性初始化 theme store（client 端从 localStorage 读取并应用主题）
   useEffect(() => {
     useThemeStore.getState().init();
-    useProgressStore.getState().init();
-    useFavoriteStore.getState().init();
-    useMemorizeStore.getState().init();
   }, []);
 
   return (

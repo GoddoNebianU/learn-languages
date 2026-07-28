@@ -16,10 +16,7 @@
 | **公式推导**     | 101 个推导性公式附分步推导（折叠展开，每步 KaTeX 渲染）   |
 | **符号点击弹窗** | 公式/推导里每个符号可点击 → 弹窗显示名称/释义/单位        |
 | **公式搜索**     | 按标题/说明/符号名释义模糊搜索，命中高亮                  |
-| **收藏夹**       | 收藏公式（跨科目「★ 收藏」筛选）+ 收藏章节快捷访问        |
-| **复习统计**     | SVG 环形/条形图，各科目完成率 + 最近复习时间线            |
 | **全文搜索**     | 惰性建内存索引，命中高亮、按科目分组                      |
-| **复习进度**     | 每章标记已复习，localStorage 持久化                       |
 | **亮/暗主题**    | localStorage 记忆，跟随系统 `prefers-color-scheme`        |
 | **PWA**          | 可安装到手机桌面，Service Worker 缓存全部资源离线运行     |
 | **响应式**       | 桌面侧边栏常驻，移动端抽屉化                              |
@@ -30,7 +27,7 @@
 
 - **React 18** + **Vite 5** + **TypeScript**
 - **Tailwind CSS v3**（素雅配色，CSS 变量 + Tailwind config）
-- **Zustand**（主题/进度/收藏/路由 状态管理）
+- **Zustand**（主题/UI 状态管理）
 - **React Router v6** HashRouter（GitHub Pages 子路径友好）
 - **KaTeX**（LaTeX 渲染）+ **marked**（markdown 渲染）
 - **vite-plugin-pwa**（Service Worker + manifest，离线缓存）
@@ -52,11 +49,9 @@
 │   ├── main.tsx  App.tsx  routes.tsx  index.css
 │   ├── components/             ← Header Sidebar ChapterList FormulaCard
 │   │                             FormulaNav FormulaSections MarkdownView
-│   │                             DerivationSteps SymbolPopover SearchBox
-│   │                             StatsPanel StatsDonut StatsBar ...
+│   │                             DerivationSteps SymbolPopover SearchBox ...
 │   ├── pages/                  ← OutlinePage FormulaPage
-│   ├── store/                  ← useThemeStore useProgressStore
-│   │                             useFavoriteStore useSyllabusStore
+│   ├── store/                  ← useThemeStore useSyllabusStore
 │   ├── lib/                    ← markupSymbols protect-math render katex assets
 │   ├── data/                   ← syllabus fields(+推导) modian-formulas(+推导)
 │   │                             formula-registry types

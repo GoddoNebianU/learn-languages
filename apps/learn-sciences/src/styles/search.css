@@ -111,35 +111,7 @@
   font-size: var(--fs-sm);
 }
 
-/* 进度条 */
-.progress {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.progress__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.progress__label {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-}
-.progress__count {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: var(--text);
-}
-.progress__count em {
-  font-style: normal;
-  color: var(--accent);
-}
-/* 内容工具条 + 标记已复习 */
+/* 章节顶部工具条（章号 + 标题 + 重要度/题型徽标） */
 .content__bar {
   display: flex;
   align-items: center;
@@ -160,12 +132,4 @@
   font-weight: 600;
   color: var(--accent);
   margin-right: var(--space-2);
-}
-.content__bar-spacer {
-  flex: 1;
-}
-.toggle-review {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
 }

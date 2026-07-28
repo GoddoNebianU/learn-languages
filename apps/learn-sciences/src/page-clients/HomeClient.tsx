@@ -1,15 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import Link from "next/link";
-import {
-  BarChart3,
-  Brain,
-  Calculator,
-  FileText,
-  SlidersHorizontal,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { Calculator, FileText, SlidersHorizontal, Zap, type LucideIcon } from "lucide-react";
 import { Card } from "@goddonebianu/design-system/card";
 import { Heading } from "@goddonebianu/design-system/heading";
 import { Text } from "@goddonebianu/design-system/text";
@@ -20,12 +12,6 @@ const SUBJECT_ICONS: Record<string, LucideIcon> = {
   dianci: Zap,
   zikong: SlidersHorizontal,
 };
-
-const TOOLS: Array<{ to: string; icon: LucideIcon; title: string; desc: string }> = [
-  { to: "/memorize", icon: Brain, title: "公式背诵", desc: "闪卡训练 · 选择题模式" },
-  { to: "/examples", icon: FileText, title: "电磁场例题", desc: "期末考点全覆盖" },
-  { to: "/stats", icon: BarChart3, title: "复习统计", desc: "进度概览 · 最近复习记录" },
-];
 
 interface HomeClientProps {
   syllabus: Subject[];
@@ -105,27 +91,22 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
 
         <section>
           <Heading level="h3" className="mb-4">
-            复习工具
+            例题
           </Heading>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {TOOLS.map((t) => {
-              const Icon = t.icon;
-              return (
-                <Link key={t.to} href={t.to} className="block">
-                  <Card variant="bordered" clickable padding="sm" className="h-full">
-                    <div className="flex flex-row items-center gap-3">
-                      <Icon size={20} className="shrink-0 text-accent" />
-                      <div className="flex flex-col gap-0.5">
-                        <Text weight="semibold">{t.title}</Text>
-                        <Text size="sm" tone="muted">
-                          {t.desc}
-                        </Text>
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              );
-            })}
+            <Link href="/examples" className="block">
+              <Card variant="bordered" clickable padding="sm" className="h-full">
+                <div className="flex flex-row items-center gap-3">
+                  <FileText size={20} className="shrink-0 text-accent" />
+                  <div className="flex flex-col gap-0.5">
+                    <Text weight="semibold">电磁场例题</Text>
+                    <Text size="sm" tone="muted">
+                      期末考点全覆盖
+                    </Text>
+                  </div>
+                </div>
+              </Card>
+            </Link>
           </div>
         </section>
       </div>

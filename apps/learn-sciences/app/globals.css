@@ -13,11 +13,9 @@
 @import "../src/styles/search.css" layer(utilities);
 @import "../src/styles/formula-page.css" layer(utilities);
 @import "../src/styles/formula-card.css" layer(utilities);
-@import "../src/styles/memorize.css" layer(utilities);
 @import "../src/styles/examples.css" layer(utilities);
 @import "../src/styles/derivation.css" layer(utilities);
 @import "../src/styles/formula-extras.css" layer(utilities);
-@import "../src/styles/stats.css" layer(utilities);
 @import "../src/styles/responsive.css" layer(utilities);
 
 @theme {

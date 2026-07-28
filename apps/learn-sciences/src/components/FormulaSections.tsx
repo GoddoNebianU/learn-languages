@@ -1,10 +1,9 @@
 /* ==========================================================================
  * FormulaSections.tsx — 公式手册页的列表/分组渲染
- * 从 FormulaPage 抽出：分类节渲染、收藏分组渲染、空态、筛选高亮。
+ * 从 FormulaPage 抽出：分类节渲染、空态、筛选高亮。
  * ========================================================================== */
 import type { Formula, FormulaCategory, SymbolDict } from "../data/types";
-import type { FormulaView } from "../data/formula-registry";
-import { SearchX, StarOff } from "lucide-react";
+import { SearchX } from "lucide-react";
 import { EmptyState } from "@goddonebianu/design-system/empty-state";
 import { FormulaCard } from "./FormulaCard";
 
@@ -49,18 +48,11 @@ interface FormulaSectionProps {
   category: FormulaCategory;
   formulas: Formula[];
   symbols: SymbolDict;
-  viewId: string;
   filterText: string;
 }
 
 /** 单个分类节（已过滤后的公式列表） */
-export function FormulaSection({
-  category,
-  formulas,
-  symbols,
-  viewId,
-  filterText,
-}: FormulaSectionProps) {
+export function FormulaSection({ category, formulas, symbols, filterText }: FormulaSectionProps) {
   return (
     <section
       key={category.id}
@@ -78,7 +70,7 @@ export function FormulaSection({
         <p className="fields-section__brief">{category.brief}</p>
       </header>
       {formulas.map((f) => (
-        <FormulaCard key={f.id} formula={f} symbols={symbols} viewId={viewId} />
+        <FormulaCard key={f.id} formula={f} symbols={symbols} />
       ))}
     </section>
   );
@@ -88,7 +80,6 @@ interface FormulaSectionListProps {
   categories: FormulaCategory[];
   formulas: Formula[];
   symbols: SymbolDict;
-  viewId: string;
   query: string;
   filterText: string;
 }
@@ -98,7 +89,6 @@ export function FormulaSectionList({
   categories,
   formulas,
   symbols,
-  viewId,
   query,
   filterText,
 }: FormulaSectionListProps) {
@@ -116,7 +106,6 @@ export function FormulaSectionList({
             category={c}
             formulas={fs}
             symbols={symbols}
-            viewId={viewId}
             filterText={filterText}
           />
         ) : null
@@ -128,56 +117,6 @@ export function FormulaSectionList({
           description="试试其他关键词（标题、说明或符号名），或清空筛选。"
         />
       )}
-    </>
-  );
-}
-
-/** 单个收藏分组（按公式视图分组） */
-export function FavoriteFormulaSection({
-  view,
-  formulas,
-}: {
-  view: FormulaView;
-  formulas: Formula[];
-}) {
-  return (
-    <section key={view.id} className="fields-section" data-cat={view.id}>
-      <header className="fields-section__head">
-        <h3 className="fields-section__title">{view.title}</h3>
-        <p className="fields-section__brief">{view.subtitle}</p>
-      </header>
-      {formulas.map((f) => (
-        <FormulaCard
-          key={`${view.id}-${f.id}`}
-          formula={f}
-          symbols={view.data.symbols}
-          viewId={view.id}
-        />
-      ))}
-    </section>
-  );
-}
-
-/** 收藏分组列表 + 无收藏空态 */
-export function FavoriteSectionList({
-  groups,
-}: {
-  groups: { view: FormulaView; formulas: Formula[] }[];
-}) {
-  if (groups.length === 0) {
-    return (
-      <EmptyState
-        icon={<StarOff size={24} />}
-        title="还没有收藏的公式"
-        description="在公式卡片右上角点 ☆ 即可收藏，便于跨科目速查。"
-      />
-    );
-  }
-  return (
-    <>
-      {groups.map(({ view, formulas }) => (
-        <FavoriteFormulaSection key={view.id} view={view} formulas={formulas} />
-      ))}
     </>
   );
 }

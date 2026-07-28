@@ -6,7 +6,7 @@
 
 - **框架**：Next.js 16 App Router，`output: "export"` 静态导出（部署 Vercel）。
 - **React 19** + **TypeScript**（strict）+ **Tailwind CSS v4**（PostCSS `@tailwindcss/postcss`，CSS-first `@theme`）。
-- **Zustand v5**（多 store：theme / progress / favorite / memorize / syllabus）。
+- **Zustand v5**（双 store：theme / syllabus）。
 - **Serwist** PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）。
 - **KaTeX** + **marked**（公式渲染 + 章节正文 markdown）。
 - 无 i18n（纯中文）。
@@ -24,8 +24,6 @@ app/
 ├── fields/{page,[catId]/page}.tsx       # 电磁场公式
 ├── modian-formulas/{page,[catId]/page}.tsx  # 模电公式
 ├── examples/page.tsx          # 例题
-├── memorize/page.tsx          # 记忆卡
-├── stats/page.tsx             # 学习统计
 └── [subjectId]/[chapterId]/page.tsx     # 大纲章节正文
 src/
 ├── components/                # UI 组件（PageHeader、Header、Sidebar、FormulaCard 等）
@@ -80,7 +78,7 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 - **`swDest` 指向 `out/sw.js`**（不是 `public/sw.js`）：`next build` 先把 `public/` 拷到 `out/` 后才跑 serwist build，若写 `public/sw.js` 则产物不在 `out/` 里，部署后 SW 404。
 - **KaTeX 字体必须覆盖**：`serwist.config.js` 的 `globPatterns` 显式加了字体扩展名（`woff`/`woff2`/`ttf`/`eot`/`otf`），否则 Serwist 默认扩展名列表会漏掉 `.next/static/media/` 下 60 个 KaTeX 字体文件，离线数学渲染会坏。
 - `additionalPrecacheEntries` 显式补 `manifest.webmanifest`（非 HTML，被 `precachePrerendered` 漏掉）。
-- **localStorage key 不可改动**：`ezt-theme`（主题）+ 各 store 的 key（progress / favorite / memorize）是用户学习进度数据，改名即丢数据。`app/layout.tsx` 的 anti-FUIT 脚本同步读 `ezt-theme`。
+- **localStorage key 不可改动**：`ezt-theme`（主题）是用户偏好数据，改名即丢数据。`app/layout.tsx` 的 anti-FUIT 脚本同步读 `ezt-theme`。
 
 ## 6. Push 前必须本地 build 通过
 

@@ -5,7 +5,7 @@
 /* 章节项 */
 .chapter {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
@@ -48,27 +48,10 @@
   border-radius: var(--radius-sm);
   flex-shrink: 0;
   transition: all var(--transition-fast);
-  position: relative;
 }
 .chapter[data-active="true"] .chapter__num {
   background: var(--accent-line);
   color: var(--accent-contrast);
-}
-.chapter[data-reviewed="true"] .chapter__num::after {
-  content: "✓";
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  width: 14px;
-  height: 14px;
-  font-size: 9px;
-  font-weight: 800;
-  background: var(--success);
-  color: #fff;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--surface);
 }
 .chapter__body {
   min-width: 0;

@@ -1,4 +1,4 @@
-import { FORMULA_VIEWS, getFormulaView } from "@/data/formula-registry";
+import { getFormulaView } from "@/data/formula-registry";
 import { FormulaClient } from "@/page-clients/FormulaClient";
 import { notFound } from "next/navigation";
 
@@ -11,5 +11,5 @@ import { notFound } from "next/navigation";
 export default function ZikongFormulasPage() {
   const view = getFormulaView("zikong-formulas");
   if (!view) notFound();
-  return <FormulaClient view={view} allViews={FORMULA_VIEWS} />;
+  return <FormulaClient view={view} />;
 }

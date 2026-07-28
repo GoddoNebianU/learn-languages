@@ -1,4 +1,4 @@
-import { FORMULA_VIEWS, getFormulaView } from "@/data/formula-registry";
+import { getFormulaView } from "@/data/formula-registry";
 import { FIELDS_CATEGORIES } from "@/data/content";
 import { FormulaClient } from "@/page-clients/FormulaClient";
 import { notFound } from "next/navigation";
@@ -19,5 +19,5 @@ export default function FieldsCatPage({ params }: { params: Promise<{ catId: str
   void params;
   const view = getFormulaView("fields");
   if (!view) notFound();
-  return <FormulaClient view={view} allViews={FORMULA_VIEWS} />;
+  return <FormulaClient view={view} />;
 }

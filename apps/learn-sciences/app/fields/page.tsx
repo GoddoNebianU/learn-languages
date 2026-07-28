@@ -1,4 +1,4 @@
-import { FORMULA_VIEWS, getFormulaView } from "@/data/formula-registry";
+import { getFormulaView } from "@/data/formula-registry";
 import { FormulaClient } from "@/page-clients/FormulaClient";
 import { notFound } from "next/navigation";
 
@@ -10,5 +10,5 @@ import { notFound } from "next/navigation";
 export default function FieldsPage() {
   const view = getFormulaView("fields");
   if (!view) notFound();
-  return <FormulaClient view={view} allViews={FORMULA_VIEWS} />;
+  return <FormulaClient view={view} />;
 }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    page.css — 共享页头（PageHeader）
-   替换原 .fields-toolbar / .memorize-toolbar / .examples-toolbar 三份重复。
+   替换原 .fields-toolbar / .examples-toolbar 两份重复。
    sticky 模式复刻原公式手册粘性工具条；默认模式为居中单列页页头。
    ========================================================================== */
 .page-header {

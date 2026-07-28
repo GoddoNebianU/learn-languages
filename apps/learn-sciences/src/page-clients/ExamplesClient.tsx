@@ -9,7 +9,7 @@
  * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
  * ========================================================================== */
 import { useEffect, useState } from "react";
-import { Check, Inbox } from "lucide-react";
+import { Inbox } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
 import {
   Accordion,
@@ -28,7 +28,6 @@ import type { Example, Formula, FormulaCategory } from "../data/types";
 import { renderDisplay } from "../lib/katex";
 import { renderRichText } from "../lib/text";
 import { PageHeader } from "../components/PageHeader";
-import { useProgressStore } from "../store/useProgressStore";
 
 interface ExamplesClientProps {
   categories: FormulaCategory[];
@@ -43,7 +42,6 @@ function buildFormulaMap(formulas: Formula[]): Record<string, Formula> {
 
 export function ExamplesClient({ categories, examples, formulas }: ExamplesClientProps) {
   const [catFilter, setCatFilter] = useState<string>("");
-  const doneCount = useProgressStore((s) => s.countExamplesDone());
   const formulaMap = buildFormulaMap(formulas);
 
   useEffect(() => {
@@ -63,10 +61,7 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
   return (
     <div className="examples-root">
-      <PageHeader
-        title="电磁场例题"
-        subtitle={`已完成 ${doneCount}/${total} · ${categories.length} 分类`}
-      />
+      <PageHeader title="电磁场例题" subtitle={`${total} 题 · ${categories.length} 分类`} />
 
       {/* 分类筛选 */}
       <div className="examples-filter">
@@ -128,25 +123,13 @@ interface ExampleCardProps {
 function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
   const [open, setOpen] = useState(false);
   const [popupFormula, setPopupFormula] = useState<Formula | null>(null);
-  const done = useProgressStore((s) => s.isExampleDone(ex.id));
-  const setExampleDone = useProgressStore((s) => s.setExampleDone);
   const catName = categories.find((c) => c.id === ex.cat)?.name ?? "";
 
   return (
-    <article className="example" id={`ex-${ex.id}`} data-done={done}>
+    <article className="example" id={`ex-${ex.id}`}>
       <header className="example__head">
         {ex.type && <span className="example__type">{ex.type}</span>}
         <span className="example__cat">{catName}</span>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="example__done"
-          data-done={done}
-          leftIcon={done ? <Check size={14} /> : undefined}
-          onClick={() => setExampleDone(ex.id, !done)}
-        >
-          {done ? "已完成" : "标记完成"}
-        </Button>
       </header>
 
       <h4 className="example__title">{ex.title}</h4>

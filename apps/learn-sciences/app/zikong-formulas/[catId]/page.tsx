@@ -1,4 +1,4 @@
-import { FORMULA_VIEWS, getFormulaView } from "@/data/formula-registry";
+import { getFormulaView } from "@/data/formula-registry";
 import { ZIKONG_CATEGORIES } from "@/data/content";
 import { FormulaClient } from "@/page-clients/FormulaClient";
 import { notFound } from "next/navigation";
@@ -16,5 +16,5 @@ export default function ZikongFormulasCatPage({ params }: { params: Promise<{ ca
   void params;
   const view = getFormulaView("zikong-formulas");
   if (!view) notFound();
-  return <FormulaClient view={view} allViews={FORMULA_VIEWS} />;
+  return <FormulaClient view={view} />;
 }

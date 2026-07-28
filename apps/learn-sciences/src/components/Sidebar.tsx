@@ -1,23 +1,17 @@
 "use client";
 /* ==========================================================================
- * Sidebar.tsx — 侧边栏（科目 Tab + 进度条 + 章节列表 + 收藏章节快捷列表 +
- *                移动端抽屉）
+ * Sidebar.tsx — 侧边栏（科目 Tab + 章节列表 + 移动端抽屉）
  * 迁移自 legacy/js/sidebar.js。
  * activeSubjectId 来自 store（由路由同步设置）；点击 Tab 切换科目并跳首章。
- * 统计入口在 Header（全局可见，含公式页），此处不重复。
  *
  * react-router-dom → next：Link → next/link，useNavigate → useRouter。
  * ========================================================================== */
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useShallow } from "zustand/react/shallow";
 import { Tabs, TabsList, TabsTrigger } from "@goddonebianu/design-system/tabs";
-import { SYLLABUS, getSubject, getChapter } from "../data/syllabus";
+import { SYLLABUS, getSubject } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
-import { useFavoriteStore } from "../store/useFavoriteStore";
 import { ChapterList } from "./ChapterList";
-import { ProgressTrack } from "./ProgressTrack";
 
 export function Sidebar() {
   const router = useRouter();
@@ -25,7 +19,6 @@ export function Sidebar() {
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const sidebarOpen = useSyllabusStore((s) => s.sidebarOpen);
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
-  const favChapters = useFavoriteStore(useShallow((s) => s.chapterList()));
 
   const subject = getSubject(activeSubjectId);
 
@@ -49,10 +42,6 @@ export function Sidebar() {
   return (
     <>
       <aside className={`sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="章节导航">
-        <div className="sidebar__progress">
-          <ProgressTrack />
-        </div>
-
         <Tabs value={activeSubjectId} onValueChange={switchSubject}>
           <TabsList className="sidebar__tabs">
             {SYLLABUS.map((s) => (
@@ -77,33 +66,6 @@ export function Sidebar() {
             />
           )}
         </nav>
-
-        {favChapters.length > 0 && (
-          <div className="sidebar__favorites">
-            <div className="sidebar__fav-label">收藏章节 · {favChapters.length}</div>
-            <ul className="sidebar__fav-list">
-              {favChapters.map(({ subjectId, chapterId }) => {
-                const pair = getChapter(subjectId, chapterId);
-                if (!pair) return null;
-                const subjShort = getSubject(subjectId)?.short ?? subjectId;
-                return (
-                  <li key={`${subjectId}/${chapterId}`}>
-                    <Link
-                      href={`/${subjectId}/${chapterId}`}
-                      className="sidebar__fav-item"
-                      data-subject={subjectId}
-                      onClick={closeSidebar}
-                      title={`${subjShort} · ${pair.chapter.title}`}
-                    >
-                      <span className="sidebar__fav-subject">{subjShort}</span>
-                      <span className="sidebar__fav-title">{pair.chapter.title}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
       </aside>
 
       <div
