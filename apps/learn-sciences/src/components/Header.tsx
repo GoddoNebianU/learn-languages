@@ -48,9 +48,9 @@ export function Header({ chaptersIndex }: HeaderProps) {
       )}
 
       <Link href="/" className="header__brand">
-        <div className="header__logo">电</div>
+        <div className="header__logo">L</div>
         <div className="header__title">
-          电子技术基础
+          Learn Sciences
           <small>考纲手册</small>
         </div>
       </Link>

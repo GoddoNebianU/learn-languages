@@ -1,8 +1,8 @@
-# 电子技术基础考纲 · 备考工具
+# Learn Sciences · 工科考纲手册
 
-数电 + 模电**考试大纲**与**公式手册**，React + Vite + TypeScript 构建，PWA 离线可用。
+数电 · 模电 · 电磁场与电磁波 · 自动控制原理的**考试大纲**与**公式手册**，Next.js + React 19 + TypeScript 构建，PWA 离线可用。
 
-🔗 **在线访问**：<https://goddonebianu.github.io/electronics-exam-syllabus/>
+🔗 **在线访问**：Vercel 部署（PWA 静态导出）
 
 ---
 

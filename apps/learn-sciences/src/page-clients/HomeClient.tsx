@@ -38,14 +38,14 @@ interface HomeClientProps {
 
 export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
   useEffect(() => {
-    document.title = "电子技术基础 · 考纲手册";
+    document.title = "Learn Sciences · 工科考纲手册";
     document.documentElement.removeAttribute("data-subject");
   }, []);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-10 flex flex-col gap-2">
-        <Heading level="h1">电子技术基础</Heading>
+        <Heading level="h1">Learn Sciences</Heading>
         <Text tone="muted" size="lg">
           数电 · 模电 · 电磁场与电磁波 · 自动控制原理
         </Text>

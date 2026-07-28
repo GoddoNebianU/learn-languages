@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.12.1",
   "type": "module",
-  "description": "电子技术基础（数电 + 模电）考试大纲 · 离线备考工具",
+  "description": "数电 · 模电 · 电磁场与电磁波 · 自动控制原理 考试大纲 · 离线备考工具",
   "scripts": {
     "dev": "next dev",
     "build": "next build && serwist build",

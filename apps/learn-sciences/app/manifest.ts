@@ -17,9 +17,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "电子技术基础考纲",
-    short_name: "电子技术考纲",
-    description: "电子技术基础（数字电子技术 + 模拟电子技术）考试大纲 · 离线备考工具",
+    name: "Learn Sciences",
+    short_name: "Learn Sciences",
+    description: "数电 · 模电 · 电磁场与电磁波 · 自动控制原理 考试大纲 · 离线备考工具",
     start_url: "/",
     scope: "/",
     display: "standalone",
