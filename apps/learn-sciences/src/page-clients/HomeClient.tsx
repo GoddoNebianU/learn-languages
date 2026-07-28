@@ -1,27 +1,34 @@
 "use client";
-/* ==========================================================================
- * HomeClient.tsx — 主页（功能入口枢纽）的 client 部分
- *
- * 所有页面入口以卡片形式展示在主页，Header 只保留 logo（回主页）+
- * 主题切换。取代原来把 7 个入口塞在顶栏的拥挤设计。
- *
- * react-router-dom → next：Link → next/link（to → href）。
- * ========================================================================== */
 import { useEffect } from "react";
 import Link from "next/link";
+import {
+  BarChart3,
+  Binary,
+  Brain,
+  Calculator,
+  FileText,
+  SlidersHorizontal,
+  Waves,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import { Card } from "@goddonebianu/design-system/card";
+import { Heading } from "@goddonebianu/design-system/heading";
+import { Text } from "@goddonebianu/design-system/text";
 import type { Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
 
-const SUBJECT_ICONS: Record<string, string> = {
-  shudian: "🔢",
-  modian: "📡",
-  dianci: "⚡",
+const SUBJECT_ICONS: Record<string, LucideIcon> = {
+  shudian: Binary,
+  modian: Waves,
+  dianci: Zap,
+  zikong: SlidersHorizontal,
 };
 
-const TOOLS = [
-  { to: "/memorize", icon: "🧠", title: "公式背诵", desc: "闪卡训练 · 选择题模式" },
-  { to: "/examples", icon: "📝", title: "电磁场例题", desc: "40 题 · 期末考点全覆盖" },
-  { to: "/stats", icon: "📊", title: "复习统计", desc: "进度概览 · 最近复习记录" },
+const TOOLS: Array<{ to: string; icon: LucideIcon; title: string; desc: string }> = [
+  { to: "/memorize", icon: Brain, title: "公式背诵", desc: "闪卡训练 · 选择题模式" },
+  { to: "/examples", icon: FileText, title: "电磁场例题", desc: "期末考点全覆盖" },
+  { to: "/stats", icon: BarChart3, title: "复习统计", desc: "进度概览 · 最近复习记录" },
 ];
 
 interface HomeClientProps {
@@ -36,56 +43,96 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
   }, []);
 
   return (
-    <div className="home">
-      <div className="home__hero">
-        <h1 className="home__title">电子技术基础</h1>
-        <p className="home__subtitle">数电 · 模电 · 电磁场与电磁波</p>
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-10 flex flex-col gap-2">
+        <Heading level="h1">电子技术基础</Heading>
+        <Text tone="muted" size="lg">
+          数电 · 模电 · 电磁场与电磁波 · 自动控制原理
+        </Text>
       </div>
 
-      <section className="home__section">
-        <h2 className="home__section-title">章节大纲</h2>
-        <div className="home__grid">
-          {syllabus.map((s) => (
-            <Link key={s.id} href={`/${s.id}/01`} className="home-card" data-subject={s.id}>
-              <span className="home-card__icon">{SUBJECT_ICONS[s.id] ?? "📖"}</span>
-              <div className="home-card__body">
-                <span className="home-card__title">{s.name}</span>
-                <span className="home-card__desc">{s.chapters.length} 章</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div className="flex flex-col gap-10">
+        <section>
+          <Heading level="h3" className="mb-4">
+            章节大纲
+          </Heading>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {syllabus.map((s) => {
+              const Icon = SUBJECT_ICONS[s.id] ?? FileText;
+              return (
+                <Link key={s.id} href={`/${s.id}/01`} className="block">
+                  <Card
+                    variant="bordered"
+                    clickable
+                    padding="sm"
+                    data-subject={s.id}
+                    className="h-full"
+                  >
+                    <div className="flex flex-row items-center gap-3">
+                      <Icon size={20} className="shrink-0 text-accent" />
+                      <div className="flex flex-col gap-0.5">
+                        <Text weight="semibold">{s.name}</Text>
+                        <Text size="sm" tone="muted">
+                          {s.chapters.length} 章
+                        </Text>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
 
-      <section className="home__section">
-        <h2 className="home__section-title">公式手册</h2>
-        <div className="home__grid">
-          {formulaViews.map((v) => (
-            <Link key={v.id} href={`/${v.routeName}`} className="home-card">
-              <span className="home-card__icon">📐</span>
-              <div className="home-card__body">
-                <span className="home-card__title">{v.title}</span>
-                <span className="home-card__desc">{v.subtitle}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <section>
+          <Heading level="h3" className="mb-4">
+            公式手册
+          </Heading>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {formulaViews.map((v) => (
+              <Link key={v.id} href={`/${v.routeName}`} className="block">
+                <Card variant="bordered" clickable padding="sm" className="h-full">
+                  <div className="flex flex-row items-center gap-3">
+                    <Calculator size={20} className="shrink-0 text-accent" />
+                    <div className="flex flex-col gap-0.5">
+                      <Text weight="semibold">{v.title}</Text>
+                      <Text size="sm" tone="muted">
+                        {v.subtitle}
+                      </Text>
+                    </div>
+                  </div>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <section className="home__section">
-        <h2 className="home__section-title">复习工具</h2>
-        <div className="home__grid">
-          {TOOLS.map((t) => (
-            <Link key={t.to} href={t.to} className="home-card">
-              <span className="home-card__icon">{t.icon}</span>
-              <div className="home-card__body">
-                <span className="home-card__title">{t.title}</span>
-                <span className="home-card__desc">{t.desc}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <section>
+          <Heading level="h3" className="mb-4">
+            复习工具
+          </Heading>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <Link key={t.to} href={t.to} className="block">
+                  <Card variant="bordered" clickable padding="sm" className="h-full">
+                    <div className="flex flex-row items-center gap-3">
+                      <Icon size={20} className="shrink-0 text-accent" />
+                      <div className="flex flex-col gap-0.5">
+                        <Text weight="semibold">{t.title}</Text>
+                        <Text size="sm" tone="muted">
+                          {t.desc}
+                        </Text>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
