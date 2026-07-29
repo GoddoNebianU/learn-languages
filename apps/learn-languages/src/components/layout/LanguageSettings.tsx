@@ -15,6 +15,10 @@ const languages = [
   { code: "zh-CN", label: "中文" },
   { code: "ug-CN", label: "ئۇيغۇرچە" },
   { code: "eo", label: "Esperanto" },
+  { code: "fr-FR", label: "Français" },
+  { code: "es-ES", label: "Español" },
+  { code: "it-IT", label: "Italiano" },
+  { code: "de-DE", label: "Deutsch" },
 ];
 
 export function LanguageSettings() {

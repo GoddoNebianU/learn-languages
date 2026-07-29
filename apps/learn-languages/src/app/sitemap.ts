@@ -35,7 +35,7 @@ const STATIC_ROUTES = [
   { path: "/api-docs", priority: 0.4, changeFrequency: "monthly" as const },
 ];
 
-const LOCALES = ["en-US", "zh-CN", "ug-CN", "eo"];
+const LOCALES = ["en-US", "zh-CN", "ug-CN", "eo", "fr-FR", "es-ES", "it-IT", "de-DE"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
