@@ -1,8 +1,8 @@
-# LEARN-MUSIC
+# LEARN-MUSIC · 学音乐
 
 ## OVERVIEW
 
-Music learning tools (ear training + pitch detection). React 19 + TypeScript + Next.js 16 (App Router) + Tailwind CSS v4. Bilingual (EN/ZH) via next-intl (cookie-based, no URL locale segment — same architecture as learn-languages). Zustand v5 for the single global store. Consumes `@goddonebianu/design-system` for UI primitives (card/shadow aesthetic — same as learn-languages). Deployed on Vercel.
+Music learning tools (ear training + pitch detection). React 19 + TypeScript + Next.js 16 (App Router) + Tailwind CSS v4. 8-language i18n via next-intl (en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE; cookie-based, no URL locale segment — same architecture as learn-everything / learn-languages). Zustand v5 for the single global store. Consumes `@goddonebianu/design-system` for UI primitives (card/shadow aesthetic). Deployed on Vercel.
 
 ## STRUCTURE
 
@@ -17,7 +17,7 @@ app/
 proxy.ts                       # Cookie-based locale detection (Accept-Language → locale cookie)
 src/
 ├── config/
-│   └── i18n.ts                # SUPPORTED_LOCALES (en-US, zh-CN) + DEFAULT_LOCALE
+│   └── i18n.ts                # SUPPORTED_LOCALES (8 locales) + DEFAULT_LOCALE
 ├── globalStore.ts             # Zustand (single store, currently dbThreshold)
 ├── i18n/
 │   └── request.ts             # getRequestConfig: reads locale cookie → import messages/<locale>.json
@@ -37,31 +37,37 @@ src/
     ├── MyCanvas.tsx           # Canvas wrapper (fixed resolution, CSS scales display) — specialized
     ├── AccuracyForm.tsx       # 7-column accuracy grid with progress bars — specialized
     ├── RecorderFingering.tsx  # CSS sprite cropper for recorder fingering chart — specialized
-    └── LanguageSwitcher.tsx   # EN / 中文 toggle (every page header) — sets locale cookie + router.refresh
+    └── LanguageSwitcher.tsx   # Dropdown menu (all 8 locales, every page header) — sets locale cookie + window.location.reload
 messages/
-├── en-US.json                 # English — namespaces: home, common, pitchEcho, pitchPractice, recorder, langSwitch
-└── zh-CN.json                 # Chinese
+├── en-US.json                 # English — namespaces: home, common, pitchEcho, pitchPractice, recorder
+├── zh-CN.json                 # Chinese
+├── ug-CN.json                 # Uyghur (RTL Arabic script; uses bundled Noto Naskh font via .font-ug)
+├── eo.json                    # Esperanto
+├── fr-FR.json                 # French
+├── es-ES.json                 # Spanish
+├── it-IT.json                 # Italian
+└── de-DE.json                 # German
 ```
 
 ## WHERE TO LOOK
 
-| Task                              | Location                                        | Notes                                                                                               |
-| --------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Change audio playback/sound       | `src/lib/audio.ts`                              | `playRandomKey` — harmonics + ADSR envelope                                                         |
-| Change piano key range            | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE`                                                  |
-| Change canvas drawing             | `src/lib/canvas.ts`                             | `mCanvasDraw` (mic), `aCanvasDraw` (audio file)                                                     |
-| Add new page                      | `app/<segment>/page.tsx`                        | Server page: `getTranslations`; client page: `"use client"` + `useTranslations`                     |
-| Add new locale                    | `src/config/i18n.ts` + `messages/<locale>.json` | Add code to `SUPPORTED_LOCALES`, create message file, update `LanguageSwitcher` `LABEL_KEYS`        |
-| Change global state               | `src/globalStore.ts`                            | Zustand — currently only `dbThreshold`                                                              |
-| Change piano visualization        | `src/components/Piano.tsx`                      | Responsive flex layout, aligns with canvas                                                          |
-| Change accuracy display           | `src/components/AccuracyForm.tsx`               | 7-column grid with progress bars                                                                    |
-| Change recorder fingering display | `src/components/RecorderFingering.tsx`          | CSS sprite cropping from `public/recorder/zhifa.png`                                                |
-| Change recorder note/key data     | `src/lib/recorderData.ts`                       | Note indexes, solfege mappings, sprite constants                                                    |
-| Add/modify translations           | `messages/{en-US,zh-CN}.json`                   | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*`, `langSwitch.*` |
-| Change locale config              | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`, `DEFAULT_LOCALE`                                                               |
-| Change language switcher          | `src/components/LanguageSwitcher.tsx`           | Sets `locale` cookie + `router.refresh()`                                                           |
-| Change proxy matcher              | `proxy.ts` (root)                               | Custom cookie-based locale detection (Next.js 16 `proxy.ts`)                                        |
-| Run i18n lint                     | `pnpm lint:i18n`                                | AST-based dead-key + translation completeness check (scripts/lint/find-unused-i18n-keys.ts)         |
+| Task                              | Location                                        | Notes                                                                                                                                      |
+| --------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Change audio playback/sound       | `src/lib/audio.ts`                              | `playRandomKey` — harmonics + ADSR envelope                                                                                                |
+| Change piano key range            | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE`                                                                                         |
+| Change canvas drawing             | `src/lib/canvas.ts`                             | `mCanvasDraw` (mic), `aCanvasDraw` (audio file)                                                                                            |
+| Add new page                      | `app/<segment>/page.tsx`                        | Server page: `getTranslations`; client page: `"use client"` + `useTranslations`                                                            |
+| Add new locale                    | `src/config/i18n.ts` + `messages/<locale>.json` | Add code to `SUPPORTED_LOCALES`, create message file (all 5 namespaces), add native label to `LanguageSwitcher`'s static `languages` array |
+| Change global state               | `src/globalStore.ts`                            | Zustand — currently only `dbThreshold`                                                                                                     |
+| Change piano visualization        | `src/components/Piano.tsx`                      | Responsive flex layout, aligns with canvas                                                                                                 |
+| Change accuracy display           | `src/components/AccuracyForm.tsx`               | 7-column grid with progress bars                                                                                                           |
+| Change recorder fingering display | `src/components/RecorderFingering.tsx`          | CSS sprite cropping from `public/recorder/zhifa.png`                                                                                       |
+| Change recorder note/key data     | `src/lib/recorderData.ts`                       | Note indexes, solfege mappings, sprite constants                                                                                           |
+| Add/modify translations           | `messages/*.json`                               | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*`                                                        |
+| Change locale config              | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`, `DEFAULT_LOCALE`                                                                                                      |
+| Change language switcher          | `src/components/LanguageSwitcher.tsx`           | Dropdown menu; sets `locale` cookie + `window.location.reload()`                                                                           |
+| Change proxy matcher              | `proxy.ts` (root)                               | Custom cookie-based locale detection (Next.js 16 `proxy.ts`)                                                                               |
+| Run i18n lint                     | `pnpm lint:i18n`                                | AST-based dead-key + translation completeness check (scripts/lint/find-unused-i18n-keys.ts)                                                |
 
 ## CONVENTIONS
 
@@ -72,13 +78,13 @@ messages/
 - **IconButton 用法**: 纯图标按钮（删除/清空等）用 `<IconButton icon={...} tone="muted|danger" />`。需链接导航时不能用 IconButton（无 `asChild`），改用 `<Button asChild variant="ghost" size="sm">` + Link。
 - **cn()** from `src/lib/cn.ts` — clsx + tailwind-merge。Use for all conditional classes.
 - **Default exports** for page components, **named exports** for lib utilities and small components.
-- **next-intl i18n (cookie-based)**: Locale resolved from `locale` cookie (set by `proxy.ts` from Accept-Language on first visit). `useTranslations('Namespace')` in client components; `getTranslations('Namespace')` in server components. No URL locale segment — standard `next/link` for navigation. Locale switching via `LanguageSwitcher` sets cookie + `router.refresh()`.
+- **next-intl i18n (cookie-based, 8 locales)**: Locale resolved from `locale` cookie (set by `proxy.ts` from Accept-Language on first visit, covering zh/fr/es/it/de/ug/eo families). `useTranslations('Namespace')` in client components; `getTranslations('Namespace')` in server components. No URL locale segment — standard `next/link` for navigation. Locale switching via `LanguageSwitcher` dropdown sets cookie + `window.location.reload()`. Uyghur (ug-CN) uses bundled Noto Naskh Arabic font via `.font-ug` utility (mirrors learn-languages' setup).
 - **Container 用法**: 内容宽度约束用 `<Container size="2xl" padding="sm">`（工具页 + 首页统一宽度）。
 - **Tailwind CSS v4** via `@import "tailwindcss"` in `app/globals.css`. `@source "../node_modules/@goddonebianu/design-system/src"` + `@import "@goddonebianu/design-system/tokens.css"` 已配（扫描包内 class + 注入语义 token）。
 - **React Compiler** enabled via `reactCompiler: true` in `next.config.ts` — do NOT hand-write `useMemo`/`useCallback`/`memo()`.
 - **No `as any`**, no `@ts-ignore` — enforced by eslint (`eslint-config-next` + typescript-eslint).
 - **All user-visible text** must use `t()` from `useTranslations()` / `getTranslations()` — no hardcoded Chinese/English in components.
-- **LanguageSwitcher** in every page header (right side) — built on `<Button variant="ghost" size="sm" selected=...>`.
+- **LanguageSwitcher** in every page header (right side) — dropdown menu built on `@goddonebianu/design-system/dropdown-menu` with 8 locale items (native names). Sets `locale` cookie client-side + `window.location.reload()`.
 - **Hooks in lib/** — `useMicPitch`, `useAudioFilePitch` live alongside pure utilities, no separate `hooks/` dir.
 - **Path alias** `@/*` → `./src/*` (tsconfig paths).
 - **Error handling**: `async/await` + try/catch, or `.then().catch()` — never naked `.then()` without `.catch()`.
@@ -116,6 +122,6 @@ Husky `pre-commit` runs `lint-staged` (eslint on `*.{ts,tsx}`, prettier --check 
 - Audio synthesis uses multi-harmonic oscillators (triangle + sine overtones) with ADSR envelope.
 - No tests exist in this project (no framework installed, no test scripts).
 - No CI/CD pipeline configured for this repo (no `.github/workflows`); deployment is via Vercel dashboard.
-- Locale is cookie-based (no URL segment). `proxy.ts` detects from Accept-Language on first visit and sets `locale` cookie. Switching via `LanguageSwitcher` updates cookie + `router.refresh()`.
+- Locale is cookie-based (no URL segment). `proxy.ts` detects from Accept-Language on first visit (covering zh/fr/es/it/de/ug/eo families) and sets `locale` cookie. Switching via `LanguageSwitcher` dropdown updates cookie + `window.location.reload()`.
 - `app/globals.css` hardcodes `font-family: mono` on body (not using Tailwind font utility).
 - i18n lint (`pnpm lint:i18n`) uses AST-based analysis (`scripts/lint/i18n/ast-analyzer.ts`) — detects dead keys, missing translations, empty placeholders, dynamic key sites. Baseline for known-unused keys at `scripts/lint/i18n-unused-baseline.json`.

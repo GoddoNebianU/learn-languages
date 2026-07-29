@@ -1,0 +1,60 @@
+{
+  "home": {
+    "title": "Aprender Música",
+    "brand": "Aprender Música",
+    "pitchEcho": "Eco de Tono",
+    "pitchEchoDesc": "Detección de tono en tiempo real con micrófono",
+    "pitchPractice": "Práctica de Tono",
+    "pitchPracticeDesc": "Entrenamiento auditivo",
+    "recorder": "Digitación de Flauta",
+    "recorderDesc": "Consulta de la tabla de digitación para flauta dulce"
+  },
+  "common": {
+    "back": "Volver",
+    "start": "Iniciar",
+    "accuracy": "Precisión",
+    "micError": "No se pudo acceder al micrófono. Comprueba los permisos.",
+    "switchLanguage": "Cambiar idioma"
+  },
+  "pitchEcho": {
+    "title": "Eco de Tono",
+    "desc": "Detección de tono en tiempo real con micrófono",
+    "landscapeHint": "Gira tu dispositivo a modo horizontal para una mejor experiencia",
+    "dbThreshold": "Umbral dB: {value} dB"
+  },
+  "pitchPractice": {
+    "title": "Desarrolla Tu Oído",
+    "desc": "Mejora tu reconocimiento de tono",
+    "current": "Actual:",
+    "clickToReveal": "Haz clic para revelar",
+    "listening": "Escuchando...",
+    "clickToStart": "Haz clic en el botón de abajo para empezar",
+    "playing": "Reproduciendo...",
+    "nextQuestion": "Siguiente",
+    "gotIt": "Acertado",
+    "missedIt": "Fallado",
+    "noteNames": {
+      "C": "Do",
+      "D": "Re",
+      "E": "Mi",
+      "F": "Fa",
+      "G": "Sol",
+      "A": "La",
+      "B": "Si"
+    }
+  },
+  "recorder": {
+    "title": "Digitación de Flauta",
+    "key": "Tonalidad",
+    "solfege": "Solfeo",
+    "presets": "Preajustes",
+    "majorScale": "Mayor",
+    "minorScale": "Menor natural",
+    "pentatonic": "Pentatónica",
+    "clear": "Limpiar",
+    "backspace": "Borrar",
+    "noNotes": "Toca las notas de arriba para añadirlas",
+    "play": "Reproducir",
+    "stop": "Detener"
+  }
+}

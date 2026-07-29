@@ -1,45 +1,55 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { Button } from "@goddonebianu/design-system/button";
-import { SUPPORTED_LOCALES } from "@/config/i18n";
-import { setLocale } from "@/actions/set-locale";
+import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { Languages } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@goddonebianu/design-system/dropdown-menu";
 
-const LABEL_KEYS: Record<(typeof SUPPORTED_LOCALES)[number], "en" | "zh"> = {
-  "en-US": "en",
-  "zh-CN": "zh",
-};
+const languages = [
+  { code: "en-US", label: "English" },
+  { code: "zh-CN", label: "中文" },
+  { code: "ug-CN", label: "ئۇيغۇرچە" },
+  { code: "eo", label: "Esperanto" },
+  { code: "fr-FR", label: "Français" },
+  { code: "es-ES", label: "Español" },
+  { code: "it-IT", label: "Italiano" },
+  { code: "de-DE", label: "Deutsch" },
+];
 
 export function LanguageSwitcher() {
-  const locale = useLocale() as (typeof SUPPORTED_LOCALES)[number];
-  const router = useRouter();
-  const t = useTranslations("langSwitch");
-  const [, startTransition] = useTransition();
+  const t = useTranslations("common");
+  const [pendingLocale, setPendingLocale] = useState<string | null>(null);
 
-  const switchTo = async (next: (typeof SUPPORTED_LOCALES)[number]) => {
-    if (next === locale) return;
-    await setLocale(next);
-    startTransition(() => {
-      router.refresh();
-    });
-  };
+  useEffect(() => {
+    if (pendingLocale) {
+      document.cookie = `locale=${pendingLocale}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+      window.location.reload();
+    }
+  }, [pendingLocale]);
 
   return (
-    <div className="flex items-center gap-1">
-      {SUPPORTED_LOCALES.map((code) => (
-        <Button
-          key={code}
-          variant="ghost"
-          size="sm"
-          selected={locale === code}
-          onClick={() => void switchTo(code)}
-          aria-pressed={locale === code}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-md p-2 transition-colors hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          aria-label={t("switchLanguage")}
         >
-          {t(LABEL_KEYS[code])}
-        </Button>
-      ))}
-    </div>
+          <Languages size={20} />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-40">
+        {languages.map((lang) => (
+          <DropdownMenuItem key={lang.code} onClick={() => setPendingLocale(lang.code)}>
+            {lang.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

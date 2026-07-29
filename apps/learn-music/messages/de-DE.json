@@ -1,0 +1,60 @@
+{
+  "home": {
+    "title": "Musik Lernen",
+    "brand": "Musik Lernen",
+    "pitchEcho": "Tonhöhen-Echo",
+    "pitchEchoDesc": "Echtzeit-Tonhöhenerkennung per Mikrofon",
+    "pitchPractice": "Tonhöhen-Übung",
+    "pitchPracticeDesc": "Gehörbildung",
+    "recorder": "Blockflöten-Griff",
+    "recorderDesc": "Nachschlag der Griffbrettpausen für Blockflöte"
+  },
+  "common": {
+    "back": "Zurück",
+    "start": "Starten",
+    "accuracy": "Genauigkeit",
+    "micError": "Mikrofonzugriff fehlgeschlagen. Bitte Berechtigungen prüfen.",
+    "switchLanguage": "Sprache wechseln"
+  },
+  "pitchEcho": {
+    "title": "Tonhöhen-Echo",
+    "desc": "Echtzeit-Tonhöhenerkennung per Mikrofon",
+    "landscapeHint": "Drehe dein Gerät ins Querformat für ein besseres Erlebnis",
+    "dbThreshold": "dB-Schwelle: {value} dB"
+  },
+  "pitchPractice": {
+    "title": "Trainiere Dein Gehör",
+    "desc": "Verbessere deine Tonhöhen-Erkennung",
+    "current": "Aktuell:",
+    "clickToReveal": "Zum Aufdecken klicken",
+    "listening": "Hört zu...",
+    "clickToStart": "Klicke auf die Schaltfläche unten, um zu beginnen",
+    "playing": "Wird wiedergegeben...",
+    "nextQuestion": "Weiter",
+    "gotIt": "Getroffen",
+    "missedIt": "Verfehlt",
+    "noteNames": {
+      "C": "Do",
+      "D": "Re",
+      "E": "Mi",
+      "F": "Fa",
+      "G": "Sol",
+      "A": "La",
+      "B": "Si"
+    }
+  },
+  "recorder": {
+    "title": "Blockflöten-Griff",
+    "key": "Tonart",
+    "solfege": "Solfège",
+    "presets": "Voreinstellungen",
+    "majorScale": "Dur",
+    "minorScale": "Natürliches Moll",
+    "pentatonic": "Pentatonik",
+    "clear": "Leeren",
+    "backspace": "Löschen",
+    "noNotes": "Tippe oben auf Noten, um sie hinzuzufügen",
+    "play": "Abspielen",
+    "stop": "Stopp"
+  }
+}

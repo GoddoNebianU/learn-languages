@@ -1,0 +1,60 @@
+{
+  "home": {
+    "title": "Lernu Muzikon",
+    "brand": "Lernu Muzikon",
+    "pitchEcho": "Ton-Eĥo",
+    "pitchEchoDesc": "Realtempa detekto de tonalto per mikrofono",
+    "pitchPractice": "Tonalta Ekzercado",
+    "pitchPracticeDesc": "Trejnado de orelo",
+    "recorder": "Fingrado de Bekfluto",
+    "recorderDesc": "Serĉo de fingradtabelo por bekfluto"
+  },
+  "common": {
+    "back": "Reen",
+    "start": "Komenci",
+    "accuracy": "Precizeco",
+    "micError": "Mikrofono ne alireblas. Bonvolu kontroli la permesojn.",
+    "switchLanguage": "Ŝanĝi lingvon"
+  },
+  "pitchEcho": {
+    "title": "Ton-Eĥo",
+    "desc": "Realtempa detekto de tonalto per mikrofono",
+    "landscapeHint": "Turnu vian aparaton horizontale por pli bona sperto",
+    "dbThreshold": "Sojlo dB: {value}dB"
+  },
+  "pitchPractice": {
+    "title": "Trejnu Vian Orelon",
+    "desc": "Plibonigu vian rekonn de tonalto",
+    "current": "Nuna:",
+    "clickToReveal": "Klaku por malkaŝi",
+    "listening": "Aŭskultante...",
+    "clickToStart": "Klaku la suban butonon por komenci",
+    "playing": "Ludante...",
+    "nextQuestion": "Sekva",
+    "gotIt": "Ĝuste",
+    "missedIt": "Maltrafis",
+    "noteNames": {
+      "C": "Do",
+      "D": "Re",
+      "E": "Mi",
+      "F": "Fa",
+      "G": "Sol",
+      "A": "La",
+      "B": "Si"
+    }
+  },
+  "recorder": {
+    "title": "Fingrado de Bekfluto",
+    "key": "Tonalo",
+    "solfege": "Solfeĝo",
+    "presets": "Antaŭagordoj",
+    "majorScale": "Maĵora",
+    "minorScale": "Natura minora",
+    "pentatonic": "Pentatona",
+    "clear": "Vakigi",
+    "backspace": "Forigi",
+    "noNotes": "Klaku suprajn notojn por aldoni",
+    "play": "Ludi",
+    "stop": "Haltigi"
+  }
+}

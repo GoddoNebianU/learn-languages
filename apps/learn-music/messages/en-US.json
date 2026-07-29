@@ -1,6 +1,6 @@
 {
   "home": {
-    "title": "Music Learning Tools",
+    "title": "Learn Music",
     "brand": "Learn Music",
     "pitchEcho": "Pitch Echo",
     "pitchEchoDesc": "Real-time mic pitch detection",
@@ -13,7 +13,8 @@
     "back": "Back",
     "start": "Start",
     "accuracy": "Accuracy",
-    "micError": "Microphone access failed. Please check permissions."
+    "micError": "Microphone access failed. Please check permissions.",
+    "switchLanguage": "Switch language"
   },
   "pitchEcho": {
     "title": "Pitch Echo",
@@ -41,10 +42,6 @@
       "A": "La",
       "B": "Si"
     }
-  },
-  "langSwitch": {
-    "en": "EN",
-    "zh": "中文"
   },
   "recorder": {
     "title": "Recorder Fingering",
