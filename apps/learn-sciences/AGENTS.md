@@ -1,6 +1,6 @@
-# AGENTS.md — 项目协作约定
+# AGENTS.md — 项目协作约定（学科学 · learn-sciences）
 
-本文件为所有参与者（含 AI 代理）记录本仓库的工程约定。改动代码前请先遵守此处规则。
+科学学科学习工具（考纲 + 公式 + 例题，PWA 离线）。本文件为所有参与者（含 AI 代理）记录本仓库的工程约定。改动代码前请先遵守此处规则。
 
 ## 技术栈
 
@@ -9,29 +9,36 @@
 - **Zustand v5**（双 store：theme / syllabus）。
 - **Serwist** PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）。
 - **KaTeX** + **marked**（公式渲染 + 章节正文 markdown）。
-- 无 i18n（纯中文）。
+- **next-intl**（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；URL `[locale]` 段路由——静态导出下 `proxy.ts`/cookie 不可用，必须用段路由 + `generateStaticParams` 交叉积）。
 
 ## 目录结构
 
 ```
 app/
-├── layout.tsx                 # 根布局（server）：anti-FUIT 脚本 + 构建期加载 chaptersIndex
+├── layout.tsx                 # 根布局（pass-through）：next-intl 静态导出标准模式，仅 return children
+├── page.tsx                   # / → redirect 到 /zh-CN/（默认 locale）
 ├── _app-shell.tsx             # client 壳：Sidebar 显隐 + store 初始化 + ServiceWorkerRegister
 ├── globals.css                # Tailwind v4 入口 + 全局样式
-├── manifest.ts                # PWA manifest（Next.js Metadata API）
+├── manifest.ts                # PWA manifest（Next.js Metadata API，locale 中立英文）
 ├── sw.ts                      # Serwist service worker 源
-├── page.tsx                   # / 首页
-├── fields/{page,[catId]/page}.tsx       # 电磁场公式
-├── modian-formulas/{page,[catId]/page}.tsx  # 模电公式
-├── examples/page.tsx          # 例题
-└── [subjectId]/[chapterId]/page.tsx     # 大纲章节正文
+└── [locale]/                  # 所有路由在 [locale] 段下（8 语言交叉积）
+    ├── layout.tsx             # locale 布局：<html lang={locale}> + anti-FUIT + AppShell + NextIntlClientProvider + generateStaticParams + generateMetadata
+    ├── page.tsx               # 首页
+    ├── examples/page.tsx      # 例题
+    ├── fields/{page,[catId]/page}.tsx       # 电磁场公式
+    ├── zikong-formulas/{page,[catId]/page}.tsx  # 自控公式
+    └── [subjectId]/[chapterId]/page.tsx     # 大纲章节正文
+messages/                      # 8 个 locale 文件（zh-CN 是源，en-US 是英文翻译基准）
+├── {zh-CN,en-US,ug-CN,eo,fr-FR,es-ES,it-IT,de-DE}.json
 src/
-├── components/                # UI 组件（PageHeader、Header、Sidebar、FormulaCard 等）
-├── data/                      # 数据加载层（server-only，用 Node fs）
+├── config/i18n.ts             # SUPPORTED_LOCALES (8) + DEFAULT_LOCALE + LOCALE_LABELS + withLocale()
+├── i18n/request.ts            # getRequestConfig：从 requestLocale（段参数）解析 → import messages/<locale>.json
+├── components/                # UI 组件（PageHeader、Header、Sidebar、FormulaCard、LanguageSwitcher 等）
+├── data/                      # 数据加载层（server-only，用 Node fs）—— 内容保持源语言（中文），不随 locale 翻译
 │   ├── content.ts             # 公式/符号/例题/分类加载（readdirSync/readFileSync）
 │   ├── chapters.ts            # 章节正文 markdown 读取
-│   ├── formula-registry.ts    # 公式视图注册表（数据驱动）
-│   ├── syllabus.ts            # 大纲结构
+│   ├── formula-registry.ts    # 公式视图注册表（数据驱动；UI 文案已外移到 messages.formulaViews）
+│   ├── syllabus.ts            # 大纲结构（TOPIC_TYPES 语义 type 留在数据层；展示文案走 messages.topicTypes）
 │   └── types.ts               # 内容类型 schema
 ├── lib/                       # 渲染工具（katex、text、render、protect-math）
 ├── page-clients/              # 各页 client 组件（HomeClient、FormulaClient 等）

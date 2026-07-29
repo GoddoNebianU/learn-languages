@@ -92,3 +92,31 @@
   color: var(--text-muted);
   line-height: 1.4;
 }
+
+/* 语言切换器菜单项 */
+.lang-switch__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+.lang-switch__item:hover,
+.lang-switch__item:focus-visible {
+  background: var(--surface-hover);
+  outline: none;
+}
+.lang-switch__item[data-active="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}

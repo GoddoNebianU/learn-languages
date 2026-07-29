@@ -1,13 +1,12 @@
-import { SYLLABUS } from "@/data/syllabus";
-import { FORMULA_VIEWS } from "@/data/formula-registry";
-import { HomeClient } from "@/page-clients/HomeClient";
+import { redirect } from "next/navigation";
+import { DEFAULT_LOCALE } from "@/config/i18n";
 
 /**
- * 主页（功能入口枢纽）。
+ * `/` 重定向到默认 locale。
  *
- * Server Component：构建期一次性取 SYLLABUS + FORMULA_VIEWS，序列化进 RSC
- * payload 传给 HomeClient（client）。原 HashRouter 的 HomePage 迁移至此。
+ * 静态导出下 next/navigation 的 redirect() 会产出一个带 meta refresh 的静态 HTML
+ * （/ → /{DEFAULT_LOCALE}/），由静态主机或 CDN 直接处理，无需 edge runtime。
  */
-export default function HomePage() {
-  return <HomeClient syllabus={SYLLABUS} formulaViews={FORMULA_VIEWS} />;
+export default function RootPage() {
+  redirect(`/${DEFAULT_LOCALE}`);
 }

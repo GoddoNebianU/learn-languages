@@ -5,10 +5,10 @@
  * 滚动联动高亮当前分类（IntersectionObserver scrollspy）。
  * 迁移自 legacy/js/formula-core.js 的 renderNav + setupScrollSpy。
  *
- * href 用真实锚点 #cat-... （原 HashRouter URL #/cat-... 在文件系统路由下无效）；
- * 点击仍 preventDefault 走 onNavigate 平滑滚动，href 仅作语义/可访问性 fallback。
+ * href 用真实锚点 #cat-...；点击仍 preventDefault 走 onNavigate 平滑滚动。
  * ========================================================================== */
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import type { Formula, FormulaCategory } from "../data/types";
 
 interface FormulaNavProps {
@@ -29,6 +29,7 @@ export function FormulaNav({
   onNavigate,
   onHighlight,
 }: FormulaNavProps) {
+  const t = useTranslations("formula");
   const countOf = (catId: string) => formulas.reduce((n, f) => n + (f.cat === catId ? 1 : 0), 0);
 
   // scrollspy：监听区块进入视口，仅更新激活高亮（不触发滚动）
@@ -60,8 +61,8 @@ export function FormulaNav({
   }, [onHighlight]);
 
   return (
-    <nav className="fields-nav" aria-label="公式分类导航">
-      <div className="fields-nav__label">章节分类</div>
+    <nav className="fields-nav" aria-label={t("navAria")}>
+      <div className="fields-nav__label">{t("navLabel")}</div>
       {categories.map((c) => (
         <a
           key={c.id}

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import {
   Accordion,
   AccordionItem,
@@ -40,6 +41,7 @@ function renderTextWithMath(text: string, allTokens: string[], dict: SymbolDict)
 }
 
 export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
+  const t = useTranslations("formula");
   const allTokens = Object.keys(symbols);
 
   const rendered = steps.map((s) => ({
@@ -57,8 +59,10 @@ export function DerivationSteps({ steps, symbols }: DerivationStepsProps) {
           className="derivation__toggle justify-start hover:no-underline"
           onClick={(e) => e.stopPropagation()}
         >
-          推导
-          <span className="derivation__toggle-count">{steps.length} 步</span>
+          {t("derivation")}
+          <span className="derivation__toggle-count">
+            {t("stepsCount", { count: steps.length })}
+          </span>
         </AccordionTrigger>
         <AccordionContent className="p-0">
           <ol className="derivation__list">

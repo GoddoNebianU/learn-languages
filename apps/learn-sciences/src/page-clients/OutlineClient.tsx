@@ -1,19 +1,20 @@
 "use client";
 /* ==========================================================================
  * OutlineClient.tsx — 大纲页的 client 部分
- * 路由 /<subjectId>/<chapterId>。职责：
+ * 路由 /{locale}/<subjectId>/<chapterId>。职责：
  *   - 校验路由（无效则回退默认）
  *   - 同步 store.activeSubjectId + <html data-subject>（主题色）
  *   - 渲染章节工具条（标题/星标/徽标）+ MarkdownView + 面包屑
- * 迁移自 legacy/js/content.js + main.js 的 outline 分支。
  *
- * react-router-dom → next：useParams/useNavigate → useParams/useRouter。
  * 章节 md 由 server 端 page.tsx 通过 props 传入（chapters.ts 现为 server-only）。
+ * 第N章模板 / 文档标题模板走 messages.outline。
  * ========================================================================== */
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import type { Chapter, Subject } from "../data/types";
 import { DEFAULT_ROUTE } from "../data/syllabus";
+import { withLocale } from "../config/i18n";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { MarkdownView } from "../components/MarkdownView";
 import { Breadcrumb } from "../components/Breadcrumb";
@@ -27,6 +28,8 @@ interface OutlineClientProps {
 }
 
 export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
+  const locale = useLocale();
+  const t = useTranslations("outline");
   const params = useParams<{ subjectId?: string; chapterId?: string }>();
   const subjectId = params?.subjectId ?? "";
   const chapterId = params?.chapterId ?? "";
@@ -37,9 +40,9 @@ export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
   // 路由校验：无效回退默认（防御性，generateStaticParams 已保证只生成有效组合）
   useEffect(() => {
     if (!subjectId || !chapterId) {
-      router.push(`/${DEFAULT_ROUTE.subjectId}/${DEFAULT_ROUTE.chapterId}`);
+      router.push(withLocale(locale, `/${DEFAULT_ROUTE.subjectId}/${DEFAULT_ROUTE.chapterId}`));
     }
-  }, [subjectId, chapterId, router]);
+  }, [subjectId, chapterId, router, locale]);
 
   // 同步科目主题色 + 侧边栏激活科目；移动端选章后关抽屉
   useEffect(() => {
@@ -48,12 +51,12 @@ export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
     closeSidebar();
   }, [subject, setActiveSubject, closeSidebar]);
 
-  const fullTitle = `第${Number(chapter.id)}章 ${chapter.title}`;
+  const fullTitle = t("chapterTitle", { n: Number(chapter.id), title: chapter.title });
 
   return (
     <>
       <Breadcrumb current={fullTitle} />
-      <DocTitle title={`${chapter.title} · ${subject.name} · 电子技术基础考纲`} />
+      <DocTitle title={t("docTitle", { title: chapter.title, subject: subject.name })} />
       <article className="content">
         <div className="content__bar">
           <div>
@@ -70,7 +73,7 @@ export function OutlineClient({ subject, chapter, md }: OutlineClientProps) {
             </div>
           </div>
         </div>
-        <MarkdownView subject={subject} chapter={chapter} md={md} />
+        <MarkdownView chapter={chapter} md={md} />
       </article>
     </>
   );

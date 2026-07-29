@@ -1,6 +1,6 @@
-# Learn Sciences · 工科考纲手册
+# 学科学 · Learn Sciences
 
-工科考试大纲与公式手册，Next.js + React 19 + TypeScript 构建，PWA 离线可用。
+科学学科学习工具（考纲 + 公式 + 例题），Next.js + React 19 + TypeScript 构建，PWA 离线可用。支持 8 语言（中文 / English / ئۇيغۇرچە / Esperanto / Français / Español / Italiano / Deutsch）。
 
 🔗 **在线访问**：Vercel 部署（PWA 静态导出）
 

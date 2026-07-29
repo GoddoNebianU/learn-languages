@@ -6,9 +6,10 @@
  * 每题：题干（行内数学）+ 可折叠分步解答 + 最终答案 + 关联公式跳转。
  * 题干默认显示，解答默认折叠（先自己想，再展开核对）。
  *
- * 数据（FIELDS_CATEGORIES/EXAMPLES/FORMULAS）由 server 端 page.tsx 通过 props 传入。
+ * 数据由 server 端 page.tsx 通过 props 传入；UI 文案走 messages.examples。
  * ========================================================================== */
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Inbox } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
 import {
@@ -43,11 +44,12 @@ function buildFormulaMap(formulas: Formula[]): Record<string, Formula> {
 export function ExamplesClient({ categories, examples, formulas }: ExamplesClientProps) {
   const [catFilter, setCatFilter] = useState<string>("");
   const formulaMap = buildFormulaMap(formulas);
+  const t = useTranslations("examples");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-subject", "fields");
-    document.title = "电磁场例题 · 电子技术基础考纲";
-  }, []);
+    document.title = t("docTitle");
+  }, [t]);
 
   const total = examples.length;
 
@@ -61,7 +63,10 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
   return (
     <div className="examples-root">
-      <PageHeader title="电磁场例题" subtitle={`${total} 题 · ${categories.length} 分类`} />
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle", { count: total, categories: categories.length })}
+      />
 
       {/* 分类筛选 */}
       <div className="examples-filter">
@@ -72,7 +77,7 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
           data-active={catFilter === ""}
           onClick={() => setCatFilter("")}
         >
-          全部
+          {t("all")}
         </Button>
         {categories.map((c) => (
           <Button
@@ -90,14 +95,14 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
 
       {/* 题目分组 */}
       {groups.length === 0 ? (
-        <EmptyState icon={<Inbox size={24} />} title="暂无例题" />
+        <EmptyState icon={<Inbox size={24} />} title={t("empty")} />
       ) : (
         groups.map((g) => (
           <section key={g.cat.id} className="examples-section" id={`excat-${g.cat.id}`}>
             <h3 className="examples-section__title">
               <span>{g.cat.name}</span>
               <small>{g.cat.brief}</small>
-              <em>{g.items.length} 题</em>
+              <em>{t("itemCount", { count: g.items.length })}</em>
             </h3>
             {g.items.map((ex) => (
               <ExampleCard key={ex.id} ex={ex} categories={categories} formulaMap={formulaMap} />
@@ -106,9 +111,7 @@ export function ExamplesClient({ categories, examples, formulas }: ExamplesClien
         ))
       )}
 
-      <p className="examples-hint">
-        提示：先自己想，再点「显示解答」核对分步过程。点关联公式可跳到公式手册。
-      </p>
+      <p className="examples-hint">{t("hint")}</p>
     </div>
   );
 }
@@ -124,6 +127,7 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
   const [open, setOpen] = useState(false);
   const [popupFormula, setPopupFormula] = useState<Formula | null>(null);
   const catName = categories.find((c) => c.id === ex.cat)?.name ?? "";
+  const t = useTranslations("examples");
 
   return (
     <article className="example" id={`ex-${ex.id}`}>
@@ -148,8 +152,10 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
       >
         <AccordionItem value="solution" className="border-0">
           <AccordionTrigger className="example__toggle justify-start hover:no-underline">
-            {open ? "收起解答" : "显示解答"}
-            <span className="example__toggle-count">{ex.steps.length} 步</span>
+            {open ? t("hideSolution") : t("showSolution")}
+            <span className="example__toggle-count">
+              {t("stepsCount", { count: ex.steps.length })}
+            </span>
           </AccordionTrigger>
           <AccordionContent className="p-0">
             <div className="example__solution">
@@ -172,7 +178,7 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
 
               {ex.answer && (
                 <div className="example__answer">
-                  <span className="example__answer-label">答案</span>
+                  <span className="example__answer-label">{t("answer")}</span>
                   <div
                     className="example__answer-math"
                     dangerouslySetInnerHTML={{ __html: renderDisplay(ex.answer) }}
@@ -182,7 +188,7 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
 
               {ex.related && ex.related.length > 0 && (
                 <div className="example__related">
-                  <span className="example__related-label">相关公式：</span>
+                  <span className="example__related-label">{t("relatedLabel")}</span>
                   {ex.related.map((fid) => {
                     const f = formulaMap[fid];
                     return f ? (

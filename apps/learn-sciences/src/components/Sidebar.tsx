@@ -4,17 +4,21 @@
  * 迁移自 legacy/js/sidebar.js。
  * activeSubjectId 来自 store（由路由同步设置）；点击 Tab 切换科目并跳首章。
  *
- * react-router-dom → next：Link → next/link，useNavigate → useRouter。
+ * i18n：跳转目标需带 locale 前缀（/{locale}/{subjectId}/{chapterId}）。
  * ========================================================================== */
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Tabs, TabsList, TabsTrigger } from "@goddonebianu/design-system/tabs";
 import { SYLLABUS, getSubject } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
+import { withLocale } from "../config/i18n";
 import { ChapterList } from "./ChapterList";
 
 export function Sidebar() {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("nav");
   const activeSubjectId = useSyllabusStore((s) => s.activeSubjectId);
   const setActiveSubject = useSyllabusStore((s) => s.setActiveSubject);
   const sidebarOpen = useSyllabusStore((s) => s.sidebarOpen);
@@ -35,13 +39,13 @@ export function Sidebar() {
     setActiveSubject(id);
     const subj = getSubject(id);
     if (subj && subj.chapters.length) {
-      router.push(`/${id}/${subj.chapters[0].id}`);
+      router.push(withLocale(locale, `/${id}/${subj.chapters[0].id}`));
     }
   };
 
   return (
     <>
-      <aside className={`sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="章节导航">
+      <aside className={`sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label={t("sidebarAria")}>
         <Tabs value={activeSubjectId} onValueChange={switchSubject}>
           <TabsList className="sidebar__tabs">
             {SYLLABUS.map((s) => (
@@ -57,7 +61,7 @@ export function Sidebar() {
           {subject ? `${subject.name} · ${subject.short}` : ""}
         </div>
 
-        <nav className="sidebar__list" aria-label="章节列表">
+        <nav className="sidebar__list" aria-label={t("chapterListAria")}>
           {subject && (
             <ChapterList
               subjectId={subject.id}

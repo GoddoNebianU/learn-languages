@@ -1,7 +1,7 @@
 "use client";
 /* ==========================================================================
  * FormulaClient.tsx — 公式手册页（数据驱动）的 client 部分
- * 路由 /<routeName>[/<catId>]，routeName ∈ {fields, zikong-formulas}。
+ * 路由 /{locale}/<routeName>[/<catId>]，routeName ∈ {fields, zikong-formulas}。
  * 职责：
  *   - 取公式视图配置（分类/公式/符号字典）
  *   - 设 <html data-subject>（主题色：fields 紫灰 / zikong 暖灰）
@@ -9,15 +9,13 @@
  *   - 符号点击委托：.sym → KID → token → 弹窗
  *   - 滚动联动高亮（FormulaNav scrollspy）
  *   - 搜索范围：标题 / 说明 / 符号 name+desc（symbolsDict）；命中高亮
- * 列表/分组/空态渲染见 components/FormulaSections.tsx。
- * 迁移自 legacy/js/formula-view.js + formula-core.js 的 mountFormulaPage。
  *
- * react-router-dom → next：useParams → next/navigation useParams。
- * 数据（view）由 server 端 page.tsx 通过 props 传入（content.ts
- * 现为 server-only，client 不能直接 import）。
+ * 视图标题/副标题来自 messages.formulaViews（按 view.id），副标题的公式/符号计数
+ * 由本组件从 view.data 计算后注入 ICU 占位符。
  * ========================================================================== */
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Search, X } from "lucide-react";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { Input } from "@goddonebianu/design-system/input";
@@ -58,10 +56,18 @@ export function FormulaClient({ view }: FormulaClientProps) {
   const { categories, formulas, symbols } = view.data;
   const registry = getRegistry(symbols);
 
+  const t = useTranslations("formula");
+  const tFV = useTranslations("formulaViews");
+  const viewTitle = tFV(`${view.id}.title`);
+  const viewSubtitle = tFV(`${view.id}.subtitle`, {
+    formulaCount: formulas.length,
+    symbolCount: Object.keys(symbols).length,
+  });
+
   useEffect(() => {
     document.documentElement.setAttribute("data-subject", view.subject);
-    document.title = `${view.title} · 公式手册 · 电子技术基础考纲`;
-  }, [view]);
+    document.title = t("docTitle", { title: viewTitle });
+  }, [view, t, viewTitle]);
 
   // catId 变化的副作用（滚动定位）：useEffect 只做 DOM 操作，不调 setState。
   useEffect(() => {
@@ -102,7 +108,7 @@ export function FormulaClient({ view }: FormulaClientProps) {
 
   return (
     <div className="fields-root">
-      <PageHeader sticky title={view.title} subtitle={view.subtitle}>
+      <PageHeader sticky title={viewTitle} subtitle={viewSubtitle}>
         <div className="fields-search">
           <Input
             className="fields-search__input"
@@ -110,10 +116,10 @@ export function FormulaClient({ view }: FormulaClientProps) {
             type="text"
             size="sm"
             variant="bordered"
-            placeholder="搜索标题 / 说明 / 符号…"
+            placeholder={t("searchPlaceholder")}
             autoComplete="off"
             spellCheck={false}
-            aria-label="筛选公式"
+            aria-label={t("searchAria")}
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             leftIcon={<Search size={15} />}
@@ -122,7 +128,7 @@ export function FormulaClient({ view }: FormulaClientProps) {
             <IconButton
               tone="muted"
               className="fields-search__clear"
-              aria-label="清空筛选"
+              aria-label={t("clearAria")}
               size={14}
               onClick={() => setFilter("")}
             >

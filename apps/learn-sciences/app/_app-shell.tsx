@@ -31,7 +31,8 @@ interface AppShellProps {
 
 export function AppShell({ children, chaptersIndex }: AppShellProps) {
   const pathname = usePathname() ?? "/";
-  const seg = pathname.replace(/^\/+/, "").split("/")[0];
+  // i18n 后路径为 /{locale}/{subjectId}/…，判断大纲路径需跳过 locale 段
+  const seg = pathname.replace(/^\/+/, "").split("/")[1] ?? "";
   const showSidebar = SUBJECT_IDS.has(seg);
 
   // 一次性初始化 theme store（client 端从 localStorage 读取并应用主题）

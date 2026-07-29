@@ -1,7 +1,10 @@
 /* ==========================================================================
  * FormulaSections.tsx — 公式手册页的列表/分组渲染
  * 从 FormulaPage 抽出：分类节渲染、空态、筛选高亮。
+ *
+ * 空态文案走 messages.formula（无匹配 / 提示）。
  * ========================================================================== */
+import { useTranslations } from "next-intl";
 import type { Formula, FormulaCategory, SymbolDict } from "../data/types";
 import { SearchX } from "lucide-react";
 import { EmptyState } from "@goddonebianu/design-system/empty-state";
@@ -92,6 +95,7 @@ export function FormulaSectionList({
   query,
   filterText,
 }: FormulaSectionListProps) {
+  const t = useTranslations("formula");
   const visible = categories.map((c) => ({
     c,
     fs: formulas.filter((f) => f.cat === c.id && matchFormula(f, symbols, query)),
@@ -113,8 +117,8 @@ export function FormulaSectionList({
       {query && !any && (
         <EmptyState
           icon={<SearchX size={24} />}
-          title="没有匹配的公式"
-          description="试试其他关键词（标题、说明或符号名），或清空筛选。"
+          title={t("noMatch")}
+          description={t("noMatchHint")}
         />
       )}
     </>

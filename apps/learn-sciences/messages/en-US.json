@@ -1,0 +1,106 @@
+{
+  "common": {
+    "home": "Home",
+    "back": "Back to syllabus",
+    "close": "Close",
+    "switchLanguage": "Switch language",
+    "openMenu": "Open menu",
+    "themeToLightTitle": "Switch to light",
+    "themeToDarkTitle": "Switch to dark",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme"
+  },
+  "nav": {
+    "brand": "Learn Sciences",
+    "brandSubtitle": "Syllabus Handbook",
+    "rootCrumb": "Electronics Fundamentals",
+    "pathAria": "Path",
+    "sidebarAria": "Chapter navigation",
+    "chapterListAria": "Chapter list"
+  },
+  "home": {
+    "title": "Learn Sciences",
+    "subtitle": "Exam syllabus · Formula handbook · Offline study",
+    "outlineSection": "Chapter outlines",
+    "formulaSection": "Formula handbook",
+    "examplesSection": "Worked examples",
+    "chaptersCount": "{count} chapters",
+    "examplesTitle": "Electromagnetic field examples",
+    "examplesSubtitle": "Full final-exam coverage",
+    "docTitle": "Learn Sciences · Science Learning Tool"
+  },
+  "outline": {
+    "chapterTitle": "Chapter {n} {title}",
+    "docTitle": "{title} · {subject} · Learn Sciences",
+    "importanceAria": "Importance {n} / 5"
+  },
+  "formula": {
+    "searchPlaceholder": "Search title / description / symbol…",
+    "searchAria": "Filter formulas",
+    "clearAria": "Clear filter",
+    "navAria": "Formula category navigation",
+    "navLabel": "Chapter categories",
+    "notMemorized": "Optional",
+    "notMemorizedTip": "Optional: often provided on the exam formula sheet, or derivable from formulas you've already memorized",
+    "unitLabel": "Unit: {unit}",
+    "noMatch": "No matching formulas",
+    "noMatchHint": "Try other keywords (title, description, or symbol name), or clear the filter.",
+    "derivation": "Derivation",
+    "stepsCount": "{count} steps",
+    "docTitle": "{title} · Formula handbook · Learn Sciences"
+  },
+  "examples": {
+    "title": "Electromagnetic field examples",
+    "subtitle": "{count} problems · {categories} categories",
+    "all": "All",
+    "empty": "No examples",
+    "showSolution": "Show solution",
+    "hideSolution": "Hide solution",
+    "stepsCount": "{count} steps",
+    "answer": "Answer",
+    "relatedLabel": "Related formulas:",
+    "itemCount": "{count} problems",
+    "hint": "Tip: try it yourself first, then click \"Show solution\" to check the step-by-step process. Click a related formula to jump to the handbook.",
+    "docTitle": "Electromagnetic field examples · Learn Sciences"
+  },
+  "search": {
+    "placeholder": "Search chapters or topics… (press / to focus)",
+    "aria": "Full-text search",
+    "clearAria": "Clear search",
+    "indexing": "Building index…",
+    "noMatch": "No chapters found containing \"{query}\"",
+    "groupCount": "{name} ({count})"
+  },
+  "errors": {
+    "loadFailed": "Failed to load",
+    "cannotLoad": "{name} could not be loaded",
+    "chapterNotFound": "Chapter content not found: {file}",
+    "httpHint": "Make sure you are accessing via http(s)://, not the file:// protocol."
+  },
+  "topicTypes": {
+    "judge": "True/False",
+    "fill": "Fill-in",
+    "short": "Short answer",
+    "comp": "Comprehensive",
+    "calc": "Calculation",
+    "design": "Design"
+  },
+  "formulaViews": {
+    "fields": {
+      "title": "Electromagnetic Fields and Waves",
+      "subtitle": "Formula handbook · {formulaCount} formulas · {symbolCount} symbols",
+      "entryLabel": "EM field formulas",
+      "entryTitle": "Electromagnetic Fields and Waves · Formula handbook"
+    },
+    "zikong-formula": {
+      "title": "Automatic Control Theory",
+      "subtitle": "Formula handbook · {formulaCount} formulas · {symbolCount} symbols",
+      "entryLabel": "Control formulas",
+      "entryTitle": "Automatic Control Theory · Formula handbook"
+    }
+  },
+  "metadata": {
+    "title": "Learn Sciences · Science Learning Tool",
+    "description": "Science subjects, syllabi, and formula handbook — offline study tool"
+  }
+}

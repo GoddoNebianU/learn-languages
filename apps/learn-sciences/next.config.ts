@@ -1,4 +1,13 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+/**
+ * next-intl 编译插件。
+ *
+ * request.ts 位于默认路径 ./src/i18n/request.ts，故 createNextIntlPlugin() 无需
+ * 显式传参。插件接管 next-intl 的 babel/swc 转换与 messages 解析。
+ */
+const withNextIntl = createNextIntlPlugin();
 
 /**
  * Next.js 16 静态导出配置（Vercel 部署）。
@@ -19,4 +28,4 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@goddonebianu/design-system"],
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

@@ -4,21 +4,17 @@
  * 输入防抖；结果按科目分组；命中片段高亮；点击跳转。
  * 迁移自 legacy/js/search.js。单条结果渲染见 SearchResultItem.tsx。
  *
- * react-router-dom → next：useNavigate → useRouter（push）。
- *
- * 数据来源变化（与 chapters.ts 一致）：
- *   原本首次搜索时调用 getChapterMarkdown(chapter.file) 取章节 md，但
- *   chapters.ts 现在是 server-only（fs 读取），client 不能直接 import。
- *   改为：AppShell 在构建期把全部章节 md 通过 layout 注入本组件 props
- *   （chaptersIndex: ChapterSearchEntry[]）。索引仍按需 stripMarkdown 构建。
+ * i18n：跳转目标 / 占位符 / 空态文案均走 messages.search；链接带 locale 前缀。
  * ========================================================================== */
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { Input } from "@goddonebianu/design-system/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@goddonebianu/design-system/popover";
 import { Search, X } from "lucide-react";
 import { SYLLABUS } from "../data/syllabus";
+import { withLocale } from "../config/i18n";
 import type { Chapter, Subject } from "../data/types";
 import { SearchResultItem, escapeHtml } from "./SearchResultItem";
 
@@ -68,6 +64,8 @@ interface SearchBoxProps {
 }
 
 export function SearchBox({ chaptersIndex }: SearchBoxProps) {
+  const locale = useLocale();
+  const t = useTranslations("search");
   const [value, setValue] = useState("");
   const [building, setBuilding] = useState(false);
   const [hits, setHits] = useState<Hit[] | null>(null);
@@ -136,7 +134,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
   }, []);
 
   const go = (subjectId: string, chapterId: string) => {
-    router.push(`/${subjectId}/${chapterId}`);
+    router.push(withLocale(locale, `/${subjectId}/${chapterId}`));
     setOpen(false);
     setValue("");
     setHits(null);
@@ -152,10 +150,10 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
             leftIcon={<Search size={16} />}
             className="search__input"
             type="text"
-            placeholder="搜索章节或知识点…（按 / 聚焦）"
+            placeholder={t("placeholder")}
             autoComplete="off"
             spellCheck={false}
-            aria-label="全文搜索"
+            aria-label={t("aria")}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onFocus={() => {
@@ -167,7 +165,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
               icon={<X size={14} />}
               tone="muted"
               shape="round"
-              aria-label="清除搜索"
+              aria-label={t("clearAria")}
               className="search__clear"
               onClick={() => {
                 setValue("");
@@ -181,9 +179,14 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
       </PopoverAnchor>
       <PopoverContent align="start" sideOffset={4} className="w-80 max-w-[420px] p-0">
         <div className="search__results is-open" role="listbox">
-          {building && <div className="search__empty">正在建立索引…</div>}
+          {building && <div className="search__empty">{t("indexing")}</div>}
           {!building && hits && hits.length === 0 && (
-            <div className="search__empty">未找到包含「{escapeHtml(value.trim())}」的章节</div>
+            <div
+              className="search__empty"
+              dangerouslySetInnerHTML={{
+                __html: t("noMatch", { query: escapeHtml(value.trim()) }),
+              }}
+            />
           )}
           {!building &&
             hits &&
@@ -194,7 +197,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
               return (
                 <div key={subj.id}>
                   <div className="search__group-label">
-                    {subj.name}（{group.length}）
+                    {t("groupCount", { name: subj.name, count: group.length })}
                   </div>
                   {group.map((h) => (
                     <SearchResultItem
@@ -202,7 +205,7 @@ export function SearchBox({ chaptersIndex }: SearchBoxProps) {
                       title={h.chapter.title}
                       snippet={h.snippet}
                       query={value.trim()}
-                      href={`/${h.subject.id}/${h.chapter.id}`}
+                      href={withLocale(locale, `/${h.subject.id}/${h.chapter.id}`)}
                       onSelect={() => go(h.subject.id, h.chapter.id)}
                     />
                   ))}

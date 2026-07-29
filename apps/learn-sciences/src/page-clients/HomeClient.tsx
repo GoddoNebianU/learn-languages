@@ -1,12 +1,14 @@
 "use client";
 import { useEffect } from "react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Calculator, FileText, SlidersHorizontal, Zap, type LucideIcon } from "lucide-react";
 import { Card } from "@goddonebianu/design-system/card";
 import { Heading } from "@goddonebianu/design-system/heading";
 import { Text } from "@goddonebianu/design-system/text";
 import type { Subject } from "../data/types";
 import type { FormulaView } from "../data/formula-registry";
+import { withLocale } from "../config/i18n";
 
 const SUBJECT_ICONS: Record<string, LucideIcon> = {
   dianci: Zap,
@@ -19,30 +21,34 @@ interface HomeClientProps {
 }
 
 export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
+  const locale = useLocale();
+  const t = useTranslations("home");
+  const tFV = useTranslations("formulaViews");
+
   useEffect(() => {
-    document.title = "Learn Sciences · 工科考纲手册";
+    document.title = t("docTitle");
     document.documentElement.removeAttribute("data-subject");
-  }, []);
+  }, [t]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-10 flex flex-col gap-2">
-        <Heading level="h1">Learn Sciences</Heading>
+        <Heading level="h1">{t("title")}</Heading>
         <Text tone="muted" size="lg">
-          考试大纲 · 公式手册 · 离线备考
+          {t("subtitle")}
         </Text>
       </div>
 
       <div className="flex flex-col gap-10">
         <section>
           <Heading level="h3" className="mb-4">
-            章节大纲
+            {t("outlineSection")}
           </Heading>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {syllabus.map((s) => {
               const Icon = SUBJECT_ICONS[s.id] ?? FileText;
               return (
-                <Link key={s.id} href={`/${s.id}/01`} className="block">
+                <Link key={s.id} href={withLocale(locale, `/${s.id}/01`)} className="block">
                   <Card
                     variant="bordered"
                     clickable
@@ -55,7 +61,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
                       <div className="flex flex-col gap-0.5">
                         <Text weight="semibold">{s.name}</Text>
                         <Text size="sm" tone="muted">
-                          {s.chapters.length} 章
+                          {t("chaptersCount", { count: s.chapters.length })}
                         </Text>
                       </div>
                     </div>
@@ -68,18 +74,21 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
 
         <section>
           <Heading level="h3" className="mb-4">
-            公式手册
+            {t("formulaSection")}
           </Heading>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {formulaViews.map((v) => (
-              <Link key={v.id} href={`/${v.routeName}`} className="block">
+              <Link key={v.id} href={withLocale(locale, `/${v.routeName}`)} className="block">
                 <Card variant="bordered" clickable padding="sm" className="h-full">
                   <div className="flex flex-row items-center gap-3">
                     <Calculator size={20} className="shrink-0 text-accent" />
                     <div className="flex flex-col gap-0.5">
-                      <Text weight="semibold">{v.title}</Text>
+                      <Text weight="semibold">{tFV(`${v.id}.title`)}</Text>
                       <Text size="sm" tone="muted">
-                        {v.subtitle}
+                        {tFV(`${v.id}.subtitle`, {
+                          formulaCount: v.data.formulas.length,
+                          symbolCount: Object.keys(v.data.symbols).length,
+                        })}
                       </Text>
                     </div>
                   </div>
@@ -91,17 +100,17 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
 
         <section>
           <Heading level="h3" className="mb-4">
-            例题
+            {t("examplesSection")}
           </Heading>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <Link href="/examples" className="block">
+            <Link href={withLocale(locale, "/examples")} className="block">
               <Card variant="bordered" clickable padding="sm" className="h-full">
                 <div className="flex flex-row items-center gap-3">
                   <FileText size={20} className="shrink-0 text-accent" />
                   <div className="flex flex-col gap-0.5">
-                    <Text weight="semibold">电磁场例题</Text>
+                    <Text weight="semibold">{t("examplesTitle")}</Text>
                     <Text size="sm" tone="muted">
-                      期末考点全覆盖
+                      {t("examplesSubtitle")}
                     </Text>
                   </div>
                 </div>

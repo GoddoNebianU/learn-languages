@@ -12,6 +12,9 @@ import type { MetadataRoute } from "next";
  *
  * `dynamic = "force-static"`：output:"export" 要求所有路由静态化，manifest
  * 路由默认按 dynamic 处理需显式声明。
+ *
+ * name / description 为 locale 中立的英文（manifest 是单文件、不随 [locale] 段分发）；
+ * 各 locale 的 <title>/<description> 由 [locale]/layout.tsx 的 generateMetadata 提供。
  */
 export const dynamic = "force-static";
 
@@ -19,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Learn Sciences",
     short_name: "Learn Sciences",
-    description: "工科考试大纲与公式手册 · 离线备考工具",
+    description: "Science subjects, syllabi, and formula handbook — offline study tool",
     start_url: "/",
     scope: "/",
     display: "standalone",

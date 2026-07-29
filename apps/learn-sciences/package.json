@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.12.1",
   "type": "module",
-  "description": "\u5de5\u79d1\u8003\u8bd5\u5927\u7eb2\u4e0e\u516c\u5f0f\u624b\u518c \u00b7 \u79bb\u7ebf\u5907\u8003\u5de5\u5177",
+  "description": "工科考试大纲与公式手册 · 离线备考工具",
   "scripts": {
     "dev": "next dev",
     "build": "next build && serwist build",
@@ -25,6 +25,7 @@
     "lucide-react": "^1.27.0",
     "marked": "^12.0.2",
     "next": "^16.2.12",
+    "next-intl": "^4.13.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "serwist": "^9.5.12",

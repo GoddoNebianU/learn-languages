@@ -3,7 +3,10 @@
  * FormulaCard.tsx — 单条公式卡片
  * markupSymbols(latex, symbols, dict) → KaTeX display 渲染。
  * 符号点击由父级做事件委托（监听 .sym），本组件只负责渲染。
+ *
+ * 「非必背」徽标文案 + tooltip 走 messages.formula。
  * ========================================================================== */
+import { useTranslations } from "next-intl";
 import { Badge } from "@goddonebianu/design-system/badge";
 import { Card } from "@goddonebianu/design-system/card";
 import type { Formula, SymbolDict } from "../data/types";
@@ -17,6 +20,7 @@ interface FormulaCardProps {
 }
 
 export function FormulaCard({ formula, symbols }: FormulaCardProps) {
+  const t = useTranslations("formula");
   const mathHtml = renderDisplay(markupSymbols(formula.latex, formula.symbols, symbols));
 
   return (
@@ -24,12 +28,8 @@ export function FormulaCard({ formula, symbols }: FormulaCardProps) {
       <h4 className="formula__title">
         <span className="formula__title-text">{formula.title}</span>
         {formula.memorize === false && (
-          <Badge
-            variant="neutral"
-            size="sm"
-            title="非必背：试卷公式表常给出，或可由已背公式现场推出"
-          >
-            非必背
+          <Badge variant="neutral" size="sm" title={t("notMemorizedTip")}>
+            {t("notMemorized")}
           </Badge>
         )}
       </h4>

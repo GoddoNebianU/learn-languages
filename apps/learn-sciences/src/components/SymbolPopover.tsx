@@ -5,7 +5,9 @@
  * 迁移自 legacy/js/formula-core.js 的 createPopover。
  *
  * 受控组件：父级传入 anchor（被点击的 .sym 元素）+ token + 字典；null 则关闭。
+ * 「单位：」前缀走 messages.formula.unitLabel（ICU {unit}）。
  * ========================================================================== */
+import { useTranslations } from "next-intl";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { Popover, PopoverAnchor, PopoverContent } from "@goddonebianu/design-system/popover";
 import { X } from "lucide-react";
@@ -20,11 +22,12 @@ interface SymbolPopoverProps {
 }
 
 export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProps) {
+  const t = useTranslations("formula");
+  const tCommon = useTranslations("common");
   if (!def || !token || !anchor) return null;
 
   const symHtml = renderInline(token);
   // PopoverAnchor 接受 virtualRef 用于把已有 DOM 节点作为定位锚点
-  // （父级通过 click handler 捕获的 .sym HTMLElement，不在此组件的 React 树内）。
   const anchorRef: { current: HTMLElement | null } = { current: anchor };
 
   return (
@@ -40,13 +43,13 @@ export function SymbolPopover({ def, token, anchor, onClose }: SymbolPopoverProp
           icon={<X size={14} />}
           tone="muted"
           onClick={onClose}
-          aria-label="关闭"
+          aria-label={tCommon("close")}
           className="fields-popover__close"
         />
         <div className="fields-popover__sym" dangerouslySetInnerHTML={{ __html: symHtml }} />
         <div className="fields-popover__name">{def.name}</div>
         <div className="fields-popover__desc">{def.desc}</div>
-        <div className="fields-popover__unit">单位：{def.unit}</div>
+        <div className="fields-popover__unit">{t("unitLabel", { unit: def.unit })}</div>
       </PopoverContent>
     </Popover>
   );

@@ -5,8 +5,12 @@
  * 抽自 ChapterList.tsx 与 OutlineClient.tsx 的重复定义。
  * - Stars：5 颗 lucide Star（前 n 颗填充，其余描边）替代旧 Unicode "★"
  * - Badges：design-system <Badge> 替代旧 .badge[data-type] CSS 类
+ *
+ * 题型徽标的展示文案（判断 / 填空 / …）取自 messages.topicTypes，按 topic.key
+ * 查表；TOPIC_TYPES 仍提供语义 type（驱动 Badge variant，与 locale 无关）。
  * ========================================================================== */
 import { Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@goddonebianu/design-system/badge";
 import type { TopicRef } from "../data/types";
 import { TOPIC_TYPES } from "../data/syllabus";
@@ -25,11 +29,12 @@ const TAG_VARIANT_MAP: Record<string, BadgeVariant> = {
 
 /** 章节重要度星标（共 5 颗，前 n 颗高亮，其余暗淡） */
 export function Stars({ n }: { n: number }) {
+  const t = useTranslations("outline");
   return (
     <span
       className="chapter__stars"
       style={{ display: "inline-flex", gap: 1 }}
-      aria-label={`重要度 ${n} / 5`}
+      aria-label={t("importanceAria", { n })}
     >
       {Array.from({ length: 5 }, (_, i) => (
         <Star
@@ -45,16 +50,17 @@ export function Stars({ n }: { n: number }) {
   );
 }
 
-/** 章节题型徽标组（映射到 design-system Badge 语义变体） */
+/** 章节题型徽标组（映射到 design-system Badge 语义变体；文案走 i18n） */
 export function Badges({ topics }: { topics: TopicRef[] }) {
+  const t = useTranslations("topicTypes");
   return (
     <>
-      {topics.map((t, i) => {
-        const meta = TOPIC_TYPES[t.key] ?? { label: t.key, type: "fill" as const };
-        const variant = TAG_VARIANT_MAP[meta.type] ?? "neutral";
+      {topics.map((topic, i) => {
+        const meta = TOPIC_TYPES[topic.key];
+        const variant = TAG_VARIANT_MAP[meta?.type ?? "fill"] ?? "neutral";
         return (
           <Badge key={i} variant={variant} size="sm">
-            {meta.label} {t.range}
+            {t(topic.key)} {topic.range}
           </Badge>
         );
       })}

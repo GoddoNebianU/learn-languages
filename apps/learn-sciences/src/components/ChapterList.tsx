@@ -4,10 +4,12 @@
  * 渲染某科目的章节项（章号 + 标题 + 题型徽标）。
  * 迁移自 legacy/js/sidebar.js 的 renderList。
  *
- * react-router-dom → next：Link → next/link（to → href）。
+ * i18n：链接 href 需带 locale 前缀。
  * ========================================================================== */
 import Link from "next/link";
+import { useLocale } from "next-intl";
 import type { Chapter } from "../data/types";
+import { withLocale } from "../config/i18n";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { Stars, Badges } from "./chapter-meta";
 
@@ -18,6 +20,7 @@ interface ChapterListProps {
 }
 
 export function ChapterList({ subjectId, chapters, activeChapterId }: ChapterListProps) {
+  const locale = useLocale();
   const closeSidebar = useSyllabusStore((s) => s.closeSidebar);
 
   return (
@@ -27,7 +30,7 @@ export function ChapterList({ subjectId, chapters, activeChapterId }: ChapterLis
         return (
           <Link
             key={c.id}
-            href={`/${subjectId}/${c.id}`}
+            href={withLocale(locale, `/${subjectId}/${c.id}`)}
             className="chapter"
             data-subject={subjectId}
             data-chapter={c.id}
