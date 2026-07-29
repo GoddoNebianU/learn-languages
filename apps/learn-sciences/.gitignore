@@ -21,3 +21,4 @@ next-env.d.ts
 # AI 工具产物（OpenCode/OhMyOpenCode 会话与索引）
 .omo/
 .vercel
+.codegraph/
