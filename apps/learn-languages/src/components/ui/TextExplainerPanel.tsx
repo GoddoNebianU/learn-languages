@@ -39,7 +39,7 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
         </>
       }
       actions={
-        markdown && !loading ? (
+        !loading && (markdown || error) ? (
           <IconButton
             onClick={() => start({ text, queryLang, definitionLang: defLang }, true)}
             disabled={loading}
