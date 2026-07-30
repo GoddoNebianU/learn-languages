@@ -90,14 +90,15 @@ export function generateExercises(
   if (dialogue.length >= 2) {
     const sampled = pickRandom(dialogue, Math.min(3, dialogue.length), rng);
     for (const line of sampled) {
-      const words = line.text.split(/\s+/).filter((w) => w.length > 0);
+      const lineText = line.sentences.join(" ");
+      const words = lineText.split(/\s+/).filter((w) => w.length > 0);
       if (words.length < 3) continue;
       const shuffledWords = shuffle(words, rng);
       questions.push({
         type: "MULTIPLE_CHOICE",
         question: `${messages.arrangeWords}\n${shuffledWords.join(" / ")}`,
         options: [
-          line.text,
+          lineText,
           shuffle(words, rng).join(" "),
           shuffle(words, rng).join(" "),
           shuffle(words, rng).join(" "),
@@ -109,11 +110,12 @@ export function generateExercises(
 
     const transLine = pickRandom(dialogue, 1, rng)[0];
     if (transLine && transLine.translation) {
+      const transText = transLine.sentences.join(" ");
       questions.push({
         type: "FILL_BLANK",
         question: `${messages.translateToTarget}\n${transLine.translation}`,
-        answer: transLine.text,
-        explanation: transLine.text,
+        answer: transText,
+        explanation: transText,
       });
     }
   }
