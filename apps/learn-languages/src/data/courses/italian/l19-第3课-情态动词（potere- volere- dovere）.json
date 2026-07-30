@@ -1,58 +1,68 @@
 {
   "article": {
-    "body": "Oggi è sabato e non devo lavorare. Posso dormire fino a tardi, ma voglio alzarmi presto per fare una passeggiata al parco. Mia sorella deve studiare per l'esame di matematica, ma non può concentrarsi perché c'è troppo rumore. Io posso aiutarla? Lei dice: 'Sì, puoi spiegarmi i problemi.' Dopo pranzo, vogliamo andare al cinema. Mio fratello non vuole venire perché deve finire un progetto. Alla fine, decidiamo di andare tutti insieme domani.",
     "translation": "今天是星期六，我不必工作。我可以睡到很晚，但我想早起去公园散步。我妹妹必须为数学考试学习，但她无法集中注意力，因为太吵了。我能帮她吗？她说：“是的，你可以给我解释问题。”午饭后，我们想去电影院。我哥哥不想来，因为他必须完成一个项目。最后，我们决定明天一起去。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Oggi è sabato e non devo lavorare.",
+        "Posso dormire fino a tardi, ma voglio alzarmi presto per fare una passeggiata al parco.",
+        "Mia sorella deve studiare per l'esame di matematica, ma non può concentrarsi perché c'è troppo rumore.",
+        "Io posso aiutarla?",
+        "Lei dice: 'Sì, puoi spiegarmi i problemi.' Dopo pranzo, vogliamo andare al cinema.",
+        "Mio fratello non vuole venire perché deve finire un progetto.",
+        "Alla fine, decidiamo di andare tutti insieme domani."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao, Anna! Oggi possiamo andare al mare?",
         "translation": "你好，安娜！今天我们可以去海边吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao, Anna!", "Oggi possiamo andare al mare?"]
       },
       {
         "speaker": "Anna",
-        "text": "Mi dispiace, non posso. Devo finire i compiti di italiano.",
         "translation": "对不起，我不能。我必须完成意大利语作业。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Mi dispiace, non posso.", "Devo finire i compiti di italiano."]
       },
       {
         "speaker": "Marco",
-        "text": "Capisco. Vuoi che ti aiuti?",
         "translation": "我明白。你想让我帮你吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Capisco.", "Vuoi che ti aiuti?"]
       },
       {
         "speaker": "Anna",
-        "text": "Sì, grazie! Puoi spiegarmi la grammatica?",
         "translation": "是的，谢谢！你能给我解释语法吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, grazie!", "Puoi spiegarmi la grammatica?"]
       },
       {
         "speaker": "Marco",
-        "text": "Certo! Dobbiamo studiare i verbi modali oggi.",
         "translation": "当然！我们今天必须学习情态动词。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Certo!", "Dobbiamo studiare i verbi modali oggi."]
       },
       {
         "speaker": "Anna",
-        "text": "Perfetto. Dopo possiamo andare al mare?",
         "translation": "完美。之后我们可以去海边吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Perfetto.", "Dopo possiamo andare al mare?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, se vuoi. Ma io devo tornare a casa per le sei.",
         "translation": "是的，如果你愿意。但我必须在六点前回家。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, se vuoi.", "Ma io devo tornare a casa per le sei."]
       },
       {
         "speaker": "Anna",
-        "text": "Va bene. Allora, cominciamo a studiare!",
         "translation": "好的。那么，我们开始学习吧！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Va bene.", "Allora, cominciamo a studiare!"]
       }
     ]
   },

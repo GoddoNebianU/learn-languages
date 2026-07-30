@@ -1,58 +1,70 @@
 {
   "article": {
-    "body": "Maria è una ragazza italiana. Lei è alta e bella. I suoi occhi sono azzurri e i suoi capelli sono biondi. Oggi Maria è felice perché incontra un amico. L'amico si chiama Luca. Luca è basso e magro, ma è molto simpatico. Loro sono studenti all'università. Maria è intelligente e Luca è divertente. Insieme sono una bella coppia.",
     "translation": "玛丽亚是一个意大利女孩。她个子高，很漂亮。她的眼睛是蓝色的，头发是金色的。今天玛丽亚很开心，因为她要见一个朋友。朋友叫卢卡。卢卡个子矮，瘦瘦的，但他非常友好。他们是大学的学生。玛丽亚聪明，卢卡有趣。他们在一起是一对漂亮的组合。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Maria è una ragazza italiana.",
+        "Lei è alta e bella.",
+        "I suoi occhi sono azzurri e i suoi capelli sono biondi.",
+        "Oggi Maria è felice perché incontra un amico.",
+        "L'amico si chiama Luca.",
+        "Luca è basso e magro, ma è molto simpatico.",
+        "Loro sono studenti all'università.",
+        "Maria è intelligente e Luca è divertente.",
+        "Insieme sono una bella coppia."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
-        "text": "Ciao Luca! Come stai?",
         "translation": "你好卢卡！你好吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Luca!", "Come stai?"]
       },
       {
         "speaker": "Luca",
-        "text": "Ciao Maria! Sto bene, grazie. E tu?",
         "translation": "你好玛丽亚！我很好，谢谢。你呢？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Maria!", "Sto bene, grazie.", "E tu?"]
       },
       {
         "speaker": "Maria",
-        "text": "Anch'io sto bene. Sei contento di vedermi?",
         "translation": "我也很好。你见到我开心吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Anch'io sto bene.", "Sei contento di vedermi?"]
       },
       {
         "speaker": "Luca",
-        "text": "Certo! Sei sempre bella. Oggi sei molto elegante.",
         "translation": "当然！你总是很漂亮。今天你非常优雅。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Certo!", "Sei sempre bella.", "Oggi sei molto elegante."]
       },
       {
         "speaker": "Maria",
-        "text": "Grazie! Anche tu sei simpatico. Ma sei stanco? Hai occhiaie.",
         "translation": "谢谢！你也很友好。但是你累了吗？你有黑眼圈。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Grazie!", "Anche tu sei simpatico.", "Ma sei stanco?", "Hai occhiaie."]
       },
       {
         "speaker": "Luca",
-        "text": "Sì, sono stanco perché ho studiato molto. Ma ora sono felice con te.",
         "translation": "是的，我累了，因为我学习了很多。但现在和你在一起我很开心。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, sono stanco perché ho studiato molto.", "Ma ora sono felice con te."]
       },
       {
         "speaker": "Maria",
-        "text": "Allora andiamo a prendere un caffè. Sei d'accordo?",
         "translation": "那我们去喝杯咖啡吧。你同意吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Allora andiamo a prendere un caffè.", "Sei d'accordo?"]
       },
       {
         "speaker": "Luca",
-        "text": "Buona idea! Andiamo!",
         "translation": "好主意！我们走吧！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Buona idea!", "Andiamo!"]
       }
     ]
   },

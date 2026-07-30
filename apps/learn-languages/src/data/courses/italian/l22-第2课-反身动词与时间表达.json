@@ -1,58 +1,77 @@
 {
   "article": {
-    "body": "Ogni mattina, Maria si sveglia alle sette. Poi si alza e si lava il viso. Dopo, fa colazione con caffè e pane. Alle otto, esce di casa e va al lavoro. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno, pranza con i colleghi. La sera, torna a casa e si riposa. Alle dieci, si addormenta. La sua giornata è molto regolare.",
     "translation": "每天早上，玛丽亚七点醒来。然后她起床并洗脸。之后，她吃早餐，有咖啡和面包。八点，她出门去上班。她在办公室从九点工作到五点。中午，她和同事们一起吃午餐。晚上，她回家休息。十点，她入睡。她的一天非常有规律。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ogni mattina, Maria si sveglia alle sette.",
+        "Poi si alza e si lava il viso.",
+        "Dopo, fa colazione con caffè e pane.",
+        "Alle otto, esce di casa e va al lavoro.",
+        "Lavora in un ufficio dalle nove alle cinque.",
+        "A mezzogiorno, pranza con i colleghi.",
+        "La sera, torna a casa e si riposa.",
+        "Alle dieci, si addormenta.",
+        "La sua giornata è molto regolare."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Che ora è, per favore?",
         "translation": "请问几点了？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Che ora è, per favore?"]
       },
       {
         "speaker": "Anna",
-        "text": "Sono le otto e un quarto. Perché?",
         "translation": "八点一刻。怎么了？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sono le otto e un quarto.", "Perché?"]
       },
       {
         "speaker": "Marco",
-        "text": "Devo andare a lezione alle nove. Mi sveglio tardi oggi.",
         "translation": "我九点要去上课。今天起晚了。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Devo andare a lezione alle nove.", "Mi sveglio tardi oggi."]
       },
       {
         "speaker": "Anna",
-        "text": "Allora sbrigati! Ti alzi sempre tardi?",
         "translation": "那快点儿！你总是起得晚吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Allora sbrigati!", "Ti alzi sempre tardi?"]
       },
       {
         "speaker": "Marco",
-        "text": "No, di solito mi alzo alle sette. Ma ieri sera mi sono addormentato tardi.",
         "translation": "不，我通常七点起床。但昨晚我睡得很晚。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "No, di solito mi alzo alle sette.",
+          "Ma ieri sera mi sono addormentato tardi."
+        ]
       },
       {
         "speaker": "Anna",
-        "text": "Capisco. Anche io a volte mi addormento tardi. Che ora finisce la lezione?",
         "translation": "我明白了。我有时也睡得晚。课几点结束？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "Capisco.",
+          "Anche io a volte mi addormento tardi.",
+          "Che ora finisce la lezione?"
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "Alle undici e mezza. Poi pranzo con gli amici.",
         "translation": "十一点半。然后我和朋友们吃午饭。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Alle undici e mezza.", "Poi pranzo con gli amici."]
       },
       {
         "speaker": "Anna",
-        "text": "Bene, divertiti! Io devo prepararmi per l'esame.",
         "translation": "好的，玩得开心！我得准备考试了。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Bene, divertiti!", "Io devo prepararmi per l'esame."]
       }
     ]
   },

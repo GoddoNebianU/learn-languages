@@ -1,58 +1,69 @@
 {
   "article": {
-    "body": "Domani andrò a Roma per lavoro. Prenderò il treno delle sette e arriverò alle nove. Lavorerò in ufficio fino alle cinque. Poi cenerò con i colleghi in un ristorante tipico. Il giorno dopo visiterò il Colosseo e la Fontana di Trevi. Tornerò a casa sabato sera. Sarà un viaggio breve ma interessante. Spero che tutto vada bene.",
     "translation": "明天我将去罗马出差。我将乘坐七点的火车，九点到达。我将在办公室工作到五点。然后我将和同事在一家典型餐馆吃晚餐。第二天我将参观斗兽场和特雷维喷泉。我将在周六晚上回家。这将是一次短暂但有趣的旅行。我希望一切顺利。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Domani andrò a Roma per lavoro.",
+        "Prenderò il treno delle sette e arriverò alle nove.",
+        "Lavorerò in ufficio fino alle cinque.",
+        "Poi cenerò con i colleghi in un ristorante tipico.",
+        "Il giorno dopo visiterò il Colosseo e la Fontana di Trevi.",
+        "Tornerò a casa sabato sera.",
+        "Sarà un viaggio breve ma interessante.",
+        "Spero che tutto vada bene."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Anna, che cosa farai domani?",
         "translation": "你好安娜，你明天做什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Anna, che cosa farai domani?"]
       },
       {
         "speaker": "Anna",
-        "text": "Domani lavorerò fino a tardi. E tu?",
         "translation": "明天我要工作到很晚。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Domani lavorerò fino a tardi.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Io partirò per Milano. Prenderò l'aereo alle dieci.",
         "translation": "我将出发去米兰。我将乘坐十点的飞机。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Io partirò per Milano.", "Prenderò l'aereo alle dieci."]
       },
       {
         "speaker": "Anna",
-        "text": "Che bello! Resterai lì per molto?",
         "translation": "真棒！你会在那里待很久吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che bello!", "Resterai lì per molto?"]
       },
       {
         "speaker": "Marco",
-        "text": "No, tornerò venerdì. E tu, quando finirai di lavorare?",
         "translation": "不，我周五回来。你呢，你什么时候结束工作？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["No, tornerò venerdì.", "E tu, quando finirai di lavorare?"]
       },
       {
         "speaker": "Anna",
-        "text": "Finirò alle otto. Poi cenerò con Maria.",
         "translation": "我八点结束。然后和玛丽亚吃晚餐。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Finirò alle otto.", "Poi cenerò con Maria."]
       },
       {
         "speaker": "Marco",
-        "text": "Bene, divertiti! Ci sentiamo presto.",
         "translation": "好的，玩得开心！我们很快联系。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Bene, divertiti!", "Ci sentiamo presto."]
       },
       {
         "speaker": "Anna",
-        "text": "Grazie, anche tu! Buon viaggio!",
         "translation": "谢谢，你也是！旅途愉快！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Grazie, anche tu!", "Buon viaggio!"]
       }
     ]
   },

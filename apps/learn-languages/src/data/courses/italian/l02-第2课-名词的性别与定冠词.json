@@ -1,64 +1,70 @@
 {
   "article": {
-    "body": "Oggi è una bella giornata. Marco presenta la sua famiglia a Lucia. Lui dice: \"Questa è mia madre, Maria. Lei è molto gentile. Questo è mio padre, Antonio. Lui è un medico. Ecco mio fratello, Luca. Lui è uno studente. E questa è mia sorella, Sofia. Lei è piccola.\" Lucia sorride e dice: \"La tua famiglia è molto simpatica!\"",
     "translation": "今天是个好天气。马尔科向露西亚介绍他的家人。他说：“这是我的母亲，玛丽亚。她很和蔼。这是我的父亲，安东尼奥。他是一名医生。这是我的兄弟，卢卡。他是一名学生。这是我的妹妹，索菲亚。她很小。”露西亚笑着说：“你的家人很友好！”",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una bella giornata.",
+        "Marco presenta la sua famiglia a Lucia.",
+        "Lui dice: \"Questa è mia madre, Maria. Lei è molto gentile. Questo è mio padre, Antonio. Lui è un medico. Ecco mio fratello, Luca. Lui è uno studente. E questa è mia sorella, Sofia. Lei è piccola.\" Lucia sorride e dice: \"La tua famiglia è molto simpatica!\""
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Lucia! Oggi ti presento la mia famiglia.",
         "translation": "你好露西亚！今天我给你介绍我的家人。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Lucia!", "Oggi ti presento la mia famiglia."]
       },
       {
         "speaker": "Lucia",
-        "text": "Ciao Marco! Sono contenta. Chi è questa signora?",
         "translation": "你好马尔科！我很高兴。这位女士是谁？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Marco!", "Sono contenta.", "Chi è questa signora?"]
       },
       {
         "speaker": "Marco",
-        "text": "È mia madre, Maria. Lei è insegnante.",
         "translation": "她是我的母亲，玛丽亚。她是老师。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["È mia madre, Maria.", "Lei è insegnante."]
       },
       {
         "speaker": "Lucia",
-        "text": "Piacere, signora Maria. E lui? È tuo padre?",
         "translation": "很高兴认识您，玛丽亚女士。那他呢？是你父亲吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Piacere, signora Maria.", "E lui?", "È tuo padre?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, è mio padre, Antonio. Lui è medico.",
         "translation": "是的，他是我的父亲，安东尼奥。他是医生。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, è mio padre, Antonio.", "Lui è medico."]
       },
       {
         "speaker": "Lucia",
-        "text": "E i ragazzi? Sono tuoi fratelli?",
         "translation": "那这些年轻人呢？是你的兄弟姐妹吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["E i ragazzi?", "Sono tuoi fratelli?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, il ragazzo alto è mio fratello Luca, e la bambina è mia sorella Sofia.",
         "translation": "是的，高个子男孩是我的兄弟卢卡，小女孩是我的妹妹索菲亚。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, il ragazzo alto è mio fratello Luca, e la bambina è mia sorella Sofia."]
       },
       {
         "speaker": "Lucia",
-        "text": "Che bella famiglia! Il gatto è vostro?",
         "translation": "多好的家庭啊！这只猫是你们的吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che bella famiglia!", "Il gatto è vostro?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, il gatto si chiama Romeo. È molto simpatico.",
         "translation": "是的，这只猫叫罗密欧。它很可爱。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, il gatto si chiama Romeo.", "È molto simpatico."]
       }
     ]
   },

@@ -1,58 +1,71 @@
 {
   "article": {
-    "body": "Oggi è sabato. Marco e Lucia partono per Roma. Partono alle otto del mattino. Marco dorme in treno perché è stanco. Lucia legge un libro. Dopo due ore, arrivano a Roma. Poi vanno in albergo. La sera, cenano in un ristorante tipico. Mangiano pasta e bevono vino. Sono felici.",
     "translation": "今天是星期六。马可和露西亚出发去罗马。他们早上八点出发。马可在火车上睡觉，因为他累了。露西亚读一本书。两小时后，他们到达罗马。然后他们去酒店。晚上，他们在一家特色餐厅吃晚餐。他们吃意大利面，喝葡萄酒。他们很开心。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è sabato.",
+        "Marco e Lucia partono per Roma.",
+        "Partono alle otto del mattino.",
+        "Marco dorme in treno perché è stanco.",
+        "Lucia legge un libro.",
+        "Dopo due ore, arrivano a Roma.",
+        "Poi vanno in albergo.",
+        "La sera, cenano in un ristorante tipico.",
+        "Mangiano pasta e bevono vino.",
+        "Sono felici."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Lucia, a che ora partiamo domani?",
         "translation": "露西亚，我们明天几点出发？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Lucia, a che ora partiamo domani?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Partiamo alle sette. Non dimenticare i biglietti!",
         "translation": "我们七点出发。别忘了车票！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Partiamo alle sette.", "Non dimenticare i biglietti!"]
       },
       {
         "speaker": "Marco",
-        "text": "Va bene. Io dormo in treno, tu?",
         "translation": "好的。我在火车上睡觉，你呢？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Va bene.", "Io dormo in treno, tu?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Io leggo un libro. Dormire in treno è noioso.",
         "translation": "我读一本书。在火车上睡觉很无聊。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Io leggo un libro.", "Dormire in treno è noioso."]
       },
       {
         "speaker": "Marco",
-        "text": "Ma io sono stanco! Dormo volentieri.",
         "translation": "但是我累了！我很乐意睡觉。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ma io sono stanco!", "Dormo volentieri."]
       },
       {
         "speaker": "Lucia",
-        "text": "D'accordo. Dopo, andiamo a vedere il Colosseo?",
         "translation": "好吧。之后，我们去看罗马斗兽场吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["D'accordo.", "Dopo, andiamo a vedere il Colosseo?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, certo. Partiamo subito dopo l'arrivo?",
         "translation": "是的，当然。我们到达后马上出发吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, certo.", "Partiamo subito dopo l'arrivo?"]
       },
       {
         "speaker": "Lucia",
-        "text": "No, prima lasciamo le valigie in albergo.",
         "translation": "不，我们先把行李放在酒店。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["No, prima lasciamo le valigie in albergo."]
       }
     ]
   },

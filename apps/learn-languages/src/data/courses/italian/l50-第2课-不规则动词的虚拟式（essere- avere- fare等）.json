@@ -1,58 +1,72 @@
 {
   "article": {
-    "body": "Molti critici ritengono che 'La vita è bella' sia un capolavoro del cinema italiano. È importante che il pubblico comprenda il messaggio profondo del film. Spero che tu veda questo film almeno una volta. Credo che Roberto Benigni abbia fatto un lavoro eccezionale. Non penso che sia facile raccontare l'Olocausto con umorismo. È necessario che gli spettatori conoscano la storia italiana. Dubito che tutti apprezzino il finale. Tuttavia, è certo che il film abbia vinto tre premi Oscar.",
     "translation": "许多评论家认为《美丽人生》是意大利电影的一部杰作。重要的是观众要理解电影的深刻信息。我希望你至少看一次这部电影。我相信罗伯托·贝尼尼做了出色的工作。我不认为用幽默讲述大屠杀是容易的。观众有必要了解意大利历史。我怀疑是否所有人都欣赏结局。然而，可以肯定的是这部电影赢得了三项奥斯卡奖。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Molti critici ritengono che 'La vita è bella' sia un capolavoro del cinema italiano.",
+        "È importante che il pubblico comprenda il messaggio profondo del film.",
+        "Spero che tu veda questo film almeno una volta.",
+        "Credo che Roberto Benigni abbia fatto un lavoro eccezionale.",
+        "Non penso che sia facile raccontare l'Olocausto con umorismo.",
+        "È necessario che gli spettatori conoscano la storia italiana.",
+        "Dubito che tutti apprezzino il finale.",
+        "Tuttavia, è certo che il film abbia vinto tre premi Oscar."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Hai visto 'La vita è bella'? Penso che sia un film fantastico.",
         "translation": "你看过《美丽人生》吗？我认为它是一部很棒的电影。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Hai visto 'La vita è bella'?", "Penso che sia un film fantastico."]
       },
       {
         "speaker": "Sofia",
-        "text": "Sì, l'ho visto. Credo che Benigni abbia fatto una performance indimenticabile.",
         "translation": "是的，我看过。我相信贝尼尼做出了令人难忘的表演。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "Sì, l'ho visto.",
+          "Credo che Benigni abbia fatto una performance indimenticabile."
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "È importante che il film mostri l'amore di un padre per suo figlio.",
         "translation": "重要的是电影展示了一位父亲对儿子的爱。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["È importante che il film mostri l'amore di un padre per suo figlio."]
       },
       {
         "speaker": "Sofia",
-        "text": "Sono d'accordo. Spero che tutti possano vedere questo film.",
         "translation": "我同意。我希望所有人都能看到这部电影。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sono d'accordo.", "Spero che tutti possano vedere questo film."]
       },
       {
         "speaker": "Marco",
-        "text": "Dubito che alcuni capiscano il messaggio, ma è un capolavoro.",
         "translation": "我怀疑有些人是否理解这个信息，但它是杰作。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Dubito che alcuni capiscano il messaggio, ma è un capolavoro."]
       },
       {
         "speaker": "Sofia",
-        "text": "Forse non è facile, ma è necessario che lo studino a scuola.",
         "translation": "也许不容易，但有必要在学校学习它。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Forse non è facile, ma è necessario che lo studino a scuola."]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, credo che sia un film educativo. Che ne pensi?",
         "translation": "是的，我认为它是一部有教育意义的电影。你觉得呢？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, credo che sia un film educativo.", "Che ne pensi?"]
       },
       {
         "speaker": "Sofia",
-        "text": "Penso che tu abbia ragione. Dovremmo parlarne di più.",
         "translation": "我认为你是对的。我们应该多谈谈它。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Penso che tu abbia ragione.", "Dovremmo parlarne di più."]
       }
     ]
   },

@@ -1,58 +1,73 @@
 {
   "article": {
-    "body": "Domani sarà una giornata speciale. Io e i miei amici faremo una gita al mare. Il tempo sarà bello e il sole splenderà. Marco porterà il pranzo e io porterò le bevande. Anna farà una torta per tutti. Noi saremo felici e ci divertiremo molto. Alla sera torneremo a casa stanchi ma contenti. Questa promessa la manterremo.",
     "translation": "明天将是特别的一天。我和我的朋友们将去海边郊游。天气会很好，太阳会照耀。马可会带午餐，我会带饮料。安娜会为大家做一个蛋糕。我们会很开心，会玩得很愉快。晚上我们会回到家，疲惫但满足。我们会遵守这个承诺。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Domani sarà una giornata speciale.",
+        "Io e i miei amici faremo una gita al mare.",
+        "Il tempo sarà bello e il sole splenderà.",
+        "Marco porterà il pranzo e io porterò le bevande.",
+        "Anna farà una torta per tutti.",
+        "Noi saremo felici e ci divertiremo molto.",
+        "Alla sera torneremo a casa stanchi ma contenti.",
+        "Questa promessa la manterremo."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Cosa farai domani?",
         "translation": "你明天做什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Cosa farai domani?"]
       },
       {
         "speaker": "Anna",
-        "text": "Domani andrò al mare con i miei amici. E tu?",
         "translation": "明天我和朋友们去海边。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Domani andrò al mare con i miei amici.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Anch'io vorrei venire, ma devo studiare. Sarò molto impegnato.",
         "translation": "我也想来，但我必须学习。我会很忙。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Anch'io vorrei venire, ma devo studiare.", "Sarò molto impegnato."]
       },
       {
         "speaker": "Anna",
-        "text": "Che peccato! Ma potrai venire la prossima volta. Ti prometto che ti inviterò.",
         "translation": "真可惜！但你可以下次来。我保证会邀请你。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "Che peccato!",
+          "Ma potrai venire la prossima volta.",
+          "Ti prometto che ti inviterò."
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "Grazie! Allora, cosa porterai da mangiare?",
         "translation": "谢谢！那么，你会带什么吃的？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie!", "Allora, cosa porterai da mangiare?"]
       },
       {
         "speaker": "Anna",
-        "text": "Farò una torta al cioccolato. Sarà buonissima!",
         "translation": "我会做一个巧克力蛋糕。会非常好吃！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Farò una torta al cioccolato.", "Sarà buonissima!"]
       },
       {
         "speaker": "Marco",
-        "text": "Che bello! Sono sicuro che sarà fantastica. Buona gita!",
         "translation": "太棒了！我肯定它会很美味。祝你郊游愉快！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Che bello!", "Sono sicuro che sarà fantastica.", "Buona gita!"]
       },
       {
         "speaker": "Anna",
-        "text": "Grazie! Ci vediamo dopo. A presto!",
         "translation": "谢谢！回头见。再见！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Grazie!", "Ci vediamo dopo.", "A presto!"]
       }
     ]
   },

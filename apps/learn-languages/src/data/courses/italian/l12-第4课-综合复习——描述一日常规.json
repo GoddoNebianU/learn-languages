@@ -1,64 +1,76 @@
 {
   "article": {
-    "body": "Ogni giorno, Maria si alza alle sette. Fa colazione con caffè e pane. Poi va al lavoro in autobus. Lavora in un ufficio dalle nove alle cinque. A mezzogiorno mangia un panino con i colleghi. Dopo il lavoro, torna a casa e fa la spesa. La sera, guarda la televisione o legge un libro. A volte fa una passeggiata nel parco. Cena alle otto e poi va a letto alle dieci.",
     "translation": "每天，玛丽亚七点起床。她吃早餐，有咖啡和面包。然后她乘公交车去上班。她在办公室从九点工作到五点。中午她和同事们吃一个三明治。下班后，她回家并购物。晚上，她看电视或读书。有时她在公园散步。她八点吃晚饭，然后十点上床睡觉。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ogni giorno, Maria si alza alle sette.",
+        "Fa colazione con caffè e pane.",
+        "Poi va al lavoro in autobus.",
+        "Lavora in un ufficio dalle nove alle cinque.",
+        "A mezzogiorno mangia un panino con i colleghi.",
+        "Dopo il lavoro, torna a casa e fa la spesa.",
+        "La sera, guarda la televisione o legge un libro.",
+        "A volte fa una passeggiata nel parco.",
+        "Cena alle otto e poi va a letto alle dieci."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
-        "text": "Ciao, Luca! Che fai oggi?",
         "translation": "你好，卢卡！你今天做什么？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao, Luca!", "Che fai oggi?"]
       },
       {
         "speaker": "Luca",
-        "text": "Ciao, Maria! Oggi ho molto da fare. La mattina vado in palestra.",
         "translation": "你好，玛丽亚！今天我有好多事要做。早上去健身房。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao, Maria!", "Oggi ho molto da fare.", "La mattina vado in palestra."]
       },
       {
         "speaker": "Maria",
-        "text": "Ah, che bravo! E dopo la palestra?",
         "translation": "啊，真棒！那健身房之后呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ah, che bravo!", "E dopo la palestra?"]
       },
       {
         "speaker": "Luca",
-        "text": "Poi vado in biblioteca a studiare. Ho un esame la settimana prossima.",
         "translation": "然后我去图书馆学习。我下周有个考试。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Poi vado in biblioteca a studiare.", "Ho un esame la settimana prossima."]
       },
       {
         "speaker": "Maria",
-        "text": "Capisco. Anch'io studio spesso in biblioteca. A che ora mangi?",
         "translation": "我明白。我也经常在图书馆学习。你几点吃饭？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Capisco.", "Anch'io studio spesso in biblioteca.", "A che ora mangi?"]
       },
       {
         "speaker": "Luca",
-        "text": "Di solito mangio alle tredici, un panino al bar vicino all'università.",
         "translation": "我通常一点吃，在大学附近的酒吧吃个三明治。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Di solito mangio alle tredici, un panino al bar vicino all'università."]
       },
       {
         "speaker": "Maria",
-        "text": "Anch'io mangio un panino a volte. Ma oggi ho portato la pasta da casa.",
         "translation": "我有时也吃三明治。但今天我从家带了意面。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Anch'io mangio un panino a volte.", "Ma oggi ho portato la pasta da casa."]
       },
       {
         "speaker": "Luca",
-        "text": "Che fortuna! La pasta è più buona. Beh, io vado ora. A dopo!",
         "translation": "真幸运！意面更好吃。好了，我现在走了。回头见！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Che fortuna!", "La pasta è più buona.", "Beh, io vado ora.", "A dopo!"]
       },
       {
         "speaker": "Maria",
-        "text": "A dopo! Buona giornata!",
         "translation": "回头见！祝你有美好的一天！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["A dopo!", "Buona giornata!"]
       }
     ]
   },

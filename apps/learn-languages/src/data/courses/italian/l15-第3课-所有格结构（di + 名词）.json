@@ -1,58 +1,71 @@
 {
   "article": {
-    "body": "La camera di Marco è molto grande. Il letto di Marco è vicino alla finestra. La scrivania di Maria è nell'angolo. Sulla scrivania ci sono i libri di Maria. La sedia di Marco è davanti alla scrivania. L'armadio di Maria è accanto alla porta. I vestiti di Maria sono nell'armadio. Il tappeto di Marco è sotto il letto. La lampada di Maria è sul comodino. Questa è la casa di Marco e Maria.",
     "translation": "马可的房间非常大。马可的床靠近窗户。玛丽的书桌在角落里。书桌上有玛丽的书。马可的椅子在书桌前面。玛丽的衣柜在门旁边。玛丽的衣服在衣柜里。马可的地毯在床底下。玛丽的台灯在床头柜上。这是马可和玛丽的家。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "La camera di Marco è molto grande.",
+        "Il letto di Marco è vicino alla finestra.",
+        "La scrivania di Maria è nell'angolo.",
+        "Sulla scrivania ci sono i libri di Maria.",
+        "La sedia di Marco è davanti alla scrivania.",
+        "L'armadio di Maria è accanto alla porta.",
+        "I vestiti di Maria sono nell'armadio.",
+        "Il tappeto di Marco è sotto il letto.",
+        "La lampada di Maria è sul comodino.",
+        "Questa è la casa di Marco e Maria."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Di chi è questa camera?",
         "translation": "这是谁的房间？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Di chi è questa camera?"]
       },
       {
         "speaker": "Maria",
-        "text": "È la camera di Luca. Lui è il mio amico.",
         "translation": "这是卢卡的房间。他是我的朋友。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["È la camera di Luca.", "Lui è il mio amico."]
       },
       {
         "speaker": "Marco",
-        "text": "E di chi è quel libro sulla scrivania?",
         "translation": "那么书桌上那本书是谁的？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["E di chi è quel libro sulla scrivania?"]
       },
       {
         "speaker": "Maria",
-        "text": "È il libro di Luca. Lui studia sempre qui.",
         "translation": "是卢卡的书。他总是在这里学习。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["È il libro di Luca.", "Lui studia sempre qui."]
       },
       {
         "speaker": "Marco",
-        "text": "Dov'è la sedia di Luca?",
         "translation": "卢卡的椅子在哪里？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Dov'è la sedia di Luca?"]
       },
       {
         "speaker": "Maria",
-        "text": "La sedia di Luca è sotto la finestra. Ma ora lui non c'è.",
         "translation": "卢卡的椅子在窗户下面。但现在他不在。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["La sedia di Luca è sotto la finestra.", "Ma ora lui non c'è."]
       },
       {
         "speaker": "Marco",
-        "text": "Capisco. E questa è la tua camera?",
         "translation": "我明白了。这是你的房间吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Capisco.", "E questa è la tua camera?"]
       },
       {
         "speaker": "Maria",
-        "text": "No, la mia camera è accanto a questa. La camera di Luca è più grande.",
         "translation": "不，我的房间在这间旁边。卢卡的房间更大。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["No, la mia camera è accanto a questa.", "La camera di Luca è più grande."]
       }
     ]
   },

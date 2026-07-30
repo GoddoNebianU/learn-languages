@@ -1,70 +1,92 @@
 {
   "article": {
-    "body": "L'estate scorsa, Marco e la sua famiglia sono andati in vacanza al mare. Hanno preso il treno da Milano fino a Rimini. Il viaggio è stato lungo ma divertente. Appena arrivati, hanno lasciato le valigie in albergo e sono subito corsi in spiaggia. Il mare era calmo e l'acqua era limpida. Marco ha nuotato per ore e ha fatto molte foto. Sua sorella ha raccolto conchiglie sulla riva. La sera, hanno mangiato una pizza in una trattoria tipica. Tutti si sono divertiti molto e hanno promesso di tornare l'anno prossimo.",
     "translation": "去年夏天，马可和他的家人去海边度假了。他们坐火车从米兰到里米尼。旅途很长但很有趣。一到那里，他们就放下行李在酒店，然后立刻跑向海滩。海面平静，海水清澈。马可游了好几个小时，还拍了很多照片。他的妹妹在岸边捡贝壳。晚上，他们在一家典型的餐馆吃了披萨。大家都玩得很开心，并承诺明年再来。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "L'estate scorsa, Marco e la sua famiglia sono andati in vacanza al mare.",
+        "Hanno preso il treno da Milano fino a Rimini.",
+        "Il viaggio è stato lungo ma divertente.",
+        "Appena arrivati, hanno lasciato le valigie in albergo e sono subito corsi in spiaggia.",
+        "Il mare era calmo e l'acqua era limpida.",
+        "Marco ha nuotato per ore e ha fatto molte foto.",
+        "Sua sorella ha raccolto conchiglie sulla riva.",
+        "La sera, hanno mangiato una pizza in una trattoria tipica.",
+        "Tutti si sono divertiti molto e hanno promesso di tornare l'anno prossimo."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Anna",
-        "text": "Ciao Luca! Come sono state le tue vacanze?",
         "translation": "你好卢卡！你的假期过得怎么样？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Luca!", "Come sono state le tue vacanze?"]
       },
       {
         "speaker": "Luca",
-        "text": "Ciao Anna! Sono state fantastiche! Sono andato in Sicilia con alcuni amici.",
         "translation": "你好安娜！太棒了！我和几个朋友去了西西里岛。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "Ciao Anna!",
+          "Sono state fantastiche!",
+          "Sono andato in Sicilia con alcuni amici."
+        ]
       },
       {
         "speaker": "Anna",
-        "text": "Che bello! Cosa avete fatto lì?",
         "translation": "真棒！你们在那里做了什么？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che bello!", "Cosa avete fatto lì?"]
       },
       {
         "speaker": "Luca",
-        "text": "Abbiamo visitato molti posti storici, come il teatro greco di Siracusa. Abbiamo anche mangiato un gelato ogni giorno!",
         "translation": "我们参观了许多历史遗迹，比如锡拉库萨的希腊剧院。我们还每天吃冰淇淋！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "Abbiamo visitato molti posti storici, come il teatro greco di Siracusa.",
+          "Abbiamo anche mangiato un gelato ogni giorno!"
+        ]
       },
       {
         "speaker": "Anna",
-        "text": "E il tempo com'è stato?",
         "translation": "天气怎么样？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["E il tempo com'è stato?"]
       },
       {
         "speaker": "Luca",
-        "text": "È stato sempre soleggiato, ma un giorno ha piovuto. Per fortuna avevamo portato l'ombrello.",
         "translation": "一直晴朗，但有一天下了雨。幸好我们带了伞。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "È stato sempre soleggiato, ma un giorno ha piovuto.",
+          "Per fortuna avevamo portato l'ombrello."
+        ]
       },
       {
         "speaker": "Anna",
-        "text": "Avete fatto qualche escursione?",
         "translation": "你们去远足了吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Avete fatto qualche escursione?"]
       },
       {
         "speaker": "Luca",
-        "text": "Sì, siamo saliti sull'Etna! È stata un'esperienza indimenticabile.",
         "translation": "是的，我们登上了埃特纳火山！那是一次难忘的经历。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, siamo saliti sull'Etna!", "È stata un'esperienza indimenticabile."]
       },
       {
         "speaker": "Anna",
-        "text": "Che meraviglia! Io invece sono rimasta a casa a studiare...",
         "translation": "太棒了！而我却待在家里学习……",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che meraviglia!", "Io invece sono rimasta a casa a studiare..."]
       },
       {
         "speaker": "Luca",
-        "text": "Oh, mi dispiace! Ma la prossima volta vieni con noi!",
         "translation": "哦，真遗憾！但下次你和我们一起去吧！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Oh, mi dispiace!", "Ma la prossima volta vieni con noi!"]
       }
     ]
   },

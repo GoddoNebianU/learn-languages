@@ -1,70 +1,78 @@
 {
   "article": {
-    "body": "Oggi è il compleanno di Marco. Lui ha 18 anni. La sua amica Lucia ha 19 anni. Marco dice: \"Buon compleanno a me!\" Lucia chiede: \"Quanti anni hai?\" Marco risponde: \"Ho 18 anni. E tu?\" Lucia dice: \"Io ho 19 anni.\" Poi arrivano altri amici: Giovanni ha 20 anni, Sofia ha 17 anni. Tutti festeggiano insieme.",
     "translation": "今天是马可的生日。他18岁。他的朋友露琪亚19岁。马可说：“祝我生日快乐！”露琪亚问：“你几岁？”马可回答：“我18岁。你呢？”露琪亚说：“我19岁。”然后其他朋友来了：乔瓦尼20岁，索菲亚17岁。大家一起庆祝。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è il compleanno di Marco.",
+        "Lui ha 18 anni.",
+        "La sua amica Lucia ha 19 anni.",
+        "Marco dice: \"Buon compleanno a me!\" Lucia chiede: \"Quanti anni hai?\" Marco risponde: \"Ho 18 anni. E tu?\" Lucia dice: \"Io ho 19 anni.\" Poi arrivano altri amici: Giovanni ha 20 anni, Sofia ha 17 anni.",
+        "Tutti festeggiano insieme."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Lucia! Oggi è il mio compleanno.",
         "translation": "你好露琪亚！今天是我的生日。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Lucia!", "Oggi è il mio compleanno."]
       },
       {
         "speaker": "Lucia",
-        "text": "Auguri Marco! Quanti anni hai?",
         "translation": "恭喜马可！你几岁了？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Auguri Marco!", "Quanti anni hai?"]
       },
       {
         "speaker": "Marco",
-        "text": "Grazie! Ho 18 anni. E tu?",
         "translation": "谢谢！我18岁。你呢？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie!", "Ho 18 anni.", "E tu?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Io ho 19 anni. Sei più giovane di me!",
         "translation": "我19岁。你比我年轻！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Io ho 19 anni.", "Sei più giovane di me!"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, ma tu sei più grande. Quanti anni ha Giovanni?",
         "translation": "是的，但你更大。乔瓦尼几岁？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, ma tu sei più grande.", "Quanti anni ha Giovanni?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Giovanni ha 20 anni. È il più grande.",
         "translation": "乔瓦尼20岁。他是最大的。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Giovanni ha 20 anni.", "È il più grande."]
       },
       {
         "speaker": "Marco",
-        "text": "E Sofia? Quanti anni ha?",
         "translation": "那索菲亚呢？她几岁？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["E Sofia?", "Quanti anni ha?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Sofia ha 17 anni. È la più giovane.",
         "translation": "索菲亚17岁。她是最年轻的。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sofia ha 17 anni.", "È la più giovane."]
       },
       {
         "speaker": "Marco",
-        "text": "Allora siamo in quattro: 18, 19, 20 e 17 anni.",
         "translation": "那么我们四个人：18、19、20和17岁。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Allora siamo in quattro: 18, 19, 20 e 17 anni."]
       },
       {
         "speaker": "Lucia",
-        "text": "Esatto! Buon compleanno ancora!",
         "translation": "没错！再次祝你生日快乐！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Esatto!", "Buon compleanno ancora!"]
       }
     ]
   },

@@ -1,64 +1,79 @@
 {
   "article": {
-    "body": "Ieri ho comprato un libro nuovo. Ho pagato venti euro. Il libro è molto interessante. Ho letto due capitoli. Poi ho mangiato una pizza con mia sorella. Abbiamo parlato di molti argomenti. Dopo cena, ho guardato un film. È stato un giorno bello.",
     "translation": "昨天我买了一本新书。我付了二十欧元。这本书非常有趣。我读了两章。然后我和我妹妹吃了一块披萨。我们谈论了很多话题。晚饭后，我看了一部电影。这是美好的一天。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ieri ho comprato un libro nuovo.",
+        "Ho pagato venti euro.",
+        "Il libro è molto interessante.",
+        "Ho letto due capitoli.",
+        "Poi ho mangiato una pizza con mia sorella.",
+        "Abbiamo parlato di molti argomenti.",
+        "Dopo cena, ho guardato un film.",
+        "È stato un giorno bello."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao, Anna! Cosa hai fatto ieri?",
         "translation": "你好，安娜！你昨天做了什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao, Anna!", "Cosa hai fatto ieri?"]
       },
       {
         "speaker": "Anna",
-        "text": "Ciao, Marco! Ieri sono andata al mercato. Ho comprato della frutta e della verdura.",
         "translation": "你好，马可！昨天我去了市场。我买了一些水果和蔬菜。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "Ciao, Marco!",
+          "Ieri sono andata al mercato.",
+          "Ho comprato della frutta e della verdura."
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "Quanto hai pagato per le mele?",
         "translation": "你为苹果付了多少钱？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Quanto hai pagato per le mele?"]
       },
       {
         "speaker": "Anna",
-        "text": "Ho pagato tre euro per un chilo. E tu? Hai comprato qualcosa?",
         "translation": "我为一公斤付了三欧元。你呢？你买了什么吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ho pagato tre euro per un chilo.", "E tu?", "Hai comprato qualcosa?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, ho comprato un libro di storia. Ho pagato quindici euro.",
         "translation": "是的，我买了一本历史书。我付了十五欧元。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, ho comprato un libro di storia.", "Ho pagato quindici euro."]
       },
       {
         "speaker": "Anna",
-        "text": "Che bello! Hai già letto il libro?",
         "translation": "太棒了！你已经读了这本书吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che bello!", "Hai già letto il libro?"]
       },
       {
         "speaker": "Marco",
-        "text": "No, non ho letto ancora. Ma ho guardato un film ieri sera.",
         "translation": "不，我还没读。但我昨晚看了一部电影。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["No, non ho letto ancora.", "Ma ho guardato un film ieri sera."]
       },
       {
         "speaker": "Anna",
-        "text": "Ah, sì? Che film hai guardato?",
         "translation": "啊，是吗？你看了什么电影？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ah, sì?", "Che film hai guardato?"]
       },
       {
         "speaker": "Marco",
-        "text": "Ho guardato un film italiano. È stato molto divertente.",
         "translation": "我看了一部意大利电影。非常有趣。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ho guardato un film italiano.", "È stato molto divertente."]
       }
     ]
   },

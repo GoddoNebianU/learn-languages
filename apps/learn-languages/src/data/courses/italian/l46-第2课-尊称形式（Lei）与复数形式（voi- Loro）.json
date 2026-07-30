@@ -1,58 +1,63 @@
 {
   "article": {
-    "body": "Il dottor Rossi dà istruzioni al paziente. 'Signore, prenda queste medicine tre volte al giorno. Non mangi cibi grassi. Beva molta acqua. Faccia una passeggiata ogni mattina. Non fumi, per favore. Riposi molto. Se ha febbre, mi chiami subito. Segua questi consigli e guarirà presto.'",
     "translation": "罗西医生给病人指示。‘先生，请每天服用这些药三次。不要吃油腻的食物。多喝水。每天早上散步。请不要吸烟。多休息。如果发烧，立即给我打电话。遵循这些建议，您很快就会康复。’",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Il dottor Rossi dà istruzioni al paziente.",
+        "'Signore, prenda queste medicine tre volte al giorno. Non mangi cibi grassi. Beva molta acqua. Faccia una passeggiata ogni mattina. Non fumi, per favore. Riposi molto. Se ha febbre, mi chiami subito. Segua questi consigli e guarirà presto.'"
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Dottor Rossi",
-        "text": "Buongiorno, signore. Si sieda, prego.",
         "translation": "早上好，先生。请坐。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Buongiorno, signore.", "Si sieda, prego."]
       },
       {
         "speaker": "Paziente",
-        "text": "Buongiorno, dottore. Ho un forte mal di testa.",
         "translation": "早上好，医生。我头痛得厉害。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Buongiorno, dottore.", "Ho un forte mal di testa."]
       },
       {
         "speaker": "Dottor Rossi",
-        "text": "Capisco. Mi dica, da quanto tempo ha questo dolore?",
         "translation": "我明白了。告诉我，这个疼痛持续多久了？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Capisco.", "Mi dica, da quanto tempo ha questo dolore?"]
       },
       {
         "speaker": "Paziente",
-        "text": "Da tre giorni. Ho anche un po' di febbre.",
         "translation": "三天了。我还有点发烧。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Da tre giorni.", "Ho anche un po' di febbre."]
       },
       {
         "speaker": "Dottor Rossi",
-        "text": "Prenda questa medicina due volte al giorno. Non beva alcolici.",
         "translation": "每天服用这种药两次。不要喝酒。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Prenda questa medicina due volte al giorno.", "Non beva alcolici."]
       },
       {
         "speaker": "Paziente",
-        "text": "Va bene. E per la febbre?",
         "translation": "好的。那发烧呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Va bene.", "E per la febbre?"]
       },
       {
         "speaker": "Dottor Rossi",
-        "text": "Se la febbre supera i 38 gradi, mi chiami subito. Riposi molto.",
         "translation": "如果体温超过38度，立即给我打电话。多休息。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Se la febbre supera i 38 gradi, mi chiami subito.", "Riposi molto."]
       },
       {
         "speaker": "Paziente",
-        "text": "Grazie, dottore. Seguirò i suoi consigli.",
         "translation": "谢谢医生。我会遵循您的建议。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Grazie, dottore.", "Seguirò i suoi consigli."]
       }
     ]
   },

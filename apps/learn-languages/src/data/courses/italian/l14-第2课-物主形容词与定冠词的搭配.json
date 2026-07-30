@@ -1,70 +1,81 @@
 {
   "article": {
-    "body": "Oggi è una bella giornata. Marco e Lucia sono a casa. Marco presenta la sua famiglia a Lucia. Lui dice: 'Questa è la mia nonna. Lei si chiama Maria. Questo è il mio nonno. Lui si chiama Giuseppe.' Lucia guarda le foto e dice: 'I tuoi nonni sono simpatici. La tua casa è molto bella.' Marco sorride e risponde: 'Grazie, la nostra casa è piccola ma accogliente.' Poi Marco mostra la sua camera. 'Il mio letto è comodo,' dice. Lucia vede anche il gatto di Marco. 'Il tuo gatto è molto carino,' dice lei. Marco è contento.",
     "translation": "今天是个好天气。马可和露琪亚在家。马可向露琪亚介绍他的家人。他说：‘这是我的奶奶。她叫玛丽亚。这是我的爷爷。他叫朱塞佩。’露琪亚看着照片说：‘你的爷爷奶奶很和蔼。你的房子很漂亮。’马可微笑着回答：‘谢谢，我们的房子虽小但舒适。’然后马可展示他的房间。‘我的床很舒服，’他说。露琪亚还看到了马可的猫。‘你的猫很可爱，’她说。马可很高兴。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una bella giornata.",
+        "Marco e Lucia sono a casa.",
+        "Marco presenta la sua famiglia a Lucia.",
+        "Lui dice: 'Questa è la mia nonna. Lei si chiama Maria. Questo è il mio nonno. Lui si chiama Giuseppe.' Lucia guarda le foto e dice: 'I tuoi nonni sono simpatici. La tua casa è molto bella.' Marco sorride e risponde: 'Grazie, la nostra casa è piccola ma accogliente.' Poi Marco mostra la sua camera.",
+        "'Il mio letto è comodo,' dice.",
+        "Lucia vede anche il gatto di Marco.",
+        "'Il tuo gatto è molto carino,' dice lei.",
+        "Marco è contento."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Lucia, benvenuta a casa mia!",
         "translation": "你好露琪亚，欢迎来我家！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Lucia, benvenuta a casa mia!"]
       },
       {
         "speaker": "Lucia",
-        "text": "Grazie Marco. La tua casa è molto bella.",
         "translation": "谢谢马可。你的房子很漂亮。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Grazie Marco.", "La tua casa è molto bella."]
       },
       {
         "speaker": "Marco",
-        "text": "Grazie. Ti presento la mia famiglia. Questa è la mia nonna, Maria.",
         "translation": "谢谢。我给你介绍我的家人。这是我的奶奶，玛丽亚。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie.", "Ti presento la mia famiglia.", "Questa è la mia nonna, Maria."]
       },
       {
         "speaker": "Lucia",
-        "text": "Piacere, signora Maria. I vostri nonni sono simpatici.",
         "translation": "很高兴认识您，玛丽亚女士。你们的爷爷奶奶很和蔼。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Piacere, signora Maria.", "I vostri nonni sono simpatici."]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, sono molto gentili. E questo è il mio gatto, Romeo.",
         "translation": "是的，他们很友善。这是我的猫，罗密欧。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, sono molto gentili.", "E questo è il mio gatto, Romeo."]
       },
       {
         "speaker": "Lucia",
-        "text": "Oh, il tuo gatto è bellissimo! Anche io ho un gatto, ma è piccolo.",
         "translation": "哦，你的猫真漂亮！我也有一只猫，但它很小。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Oh, il tuo gatto è bellissimo!", "Anche io ho un gatto, ma è piccolo."]
       },
       {
         "speaker": "Marco",
-        "text": "Davvero? Come si chiama il tuo gatto?",
         "translation": "真的吗？你的猫叫什么名字？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Davvero?", "Come si chiama il tuo gatto?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Si chiama Leo. È un gatto bianco e nero.",
         "translation": "它叫莱奥。是一只黑白相间的猫。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Si chiama Leo.", "È un gatto bianco e nero."]
       },
       {
         "speaker": "Marco",
-        "text": "Che carino! Forse un giorno possiamo farli conoscere.",
         "translation": "真可爱！也许有一天我们可以让它们认识。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Che carino!", "Forse un giorno possiamo farli conoscere."]
       },
       {
         "speaker": "Lucia",
-        "text": "Sarebbe bello. Grazie per l'invito, Marco.",
         "translation": "那太好了。谢谢邀请，马可。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sarebbe bello.", "Grazie per l'invito, Marco."]
       }
     ]
   },

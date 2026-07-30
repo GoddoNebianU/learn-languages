@@ -1,58 +1,72 @@
 {
   "article": {
-    "body": "Molti cittadini credono che la democrazia sia il miglior sistema politico. Tuttavia, alcuni esperti pensano che non sia sempre efficace. È importante che i giovani partecipino attivamente alla vita pubblica. Il governo spera che le nuove leggi riducano la disuguaglianza. Nonostante ciò, molti dubitano che i cambiamenti siano sufficienti. È possibile che la situazione migliori gradualmente. I leader politici vogliono che i cittadini abbiano fiducia nelle istituzioni. Per questo, è necessario che il dialogo sia aperto e costruttivo.",
     "translation": "许多公民相信民主是最好的政治制度。然而，一些专家认为它并不总是有效的。年轻人积极参与公共生活很重要。政府希望新法律能减少不平等。尽管如此，许多人怀疑这些变化是否足够。情况可能会逐渐改善。政治领袖希望公民对机构有信心。因此，对话必须开放且富有建设性。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Molti cittadini credono che la democrazia sia il miglior sistema politico.",
+        "Tuttavia, alcuni esperti pensano che non sia sempre efficace.",
+        "È importante che i giovani partecipino attivamente alla vita pubblica.",
+        "Il governo spera che le nuove leggi riducano la disuguaglianza.",
+        "Nonostante ciò, molti dubitano che i cambiamenti siano sufficienti.",
+        "È possibile che la situazione migliori gradualmente.",
+        "I leader politici vogliono che i cittadini abbiano fiducia nelle istituzioni.",
+        "Per questo, è necessario che il dialogo sia aperto e costruttivo."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Cosa pensi della nuova proposta di legge?",
         "translation": "你对新法律提案怎么看？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Cosa pensi della nuova proposta di legge?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Credo che sia troppo vaga. Non credo che risolva i problemi reali.",
         "translation": "我认为它太模糊了。我不认为它能解决真正的问题。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Credo che sia troppo vaga.", "Non credo che risolva i problemi reali."]
       },
       {
         "speaker": "Marco",
-        "text": "Forse hai ragione, ma è importante che il parlamento la discuta.",
         "translation": "也许你说得对，但议会讨论它很重要。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Forse hai ragione, ma è importante che il parlamento la discuta."]
       },
       {
         "speaker": "Lucia",
-        "text": "Spero che i deputati ascoltino le opinioni dei cittadini.",
         "translation": "我希望议员们听取公民的意见。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Spero che i deputati ascoltino le opinioni dei cittadini."]
       },
       {
         "speaker": "Marco",
-        "text": "Dubito che lo facciano davvero. Spesso seguono solo la linea del partito.",
         "translation": "我怀疑他们是否真的会这样做。他们常常只遵循党派路线。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "Dubito che lo facciano davvero.",
+          "Spesso seguono solo la linea del partito."
+        ]
       },
       {
         "speaker": "Lucia",
-        "text": "È triste, ma è vero. Bisogna che la società civile si mobiliti.",
         "translation": "很可悲，但这是真的。公民社会必须动员起来。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["È triste, ma è vero.", "Bisogna che la società civile si mobiliti."]
       },
       {
         "speaker": "Marco",
-        "text": "Sono d'accordo. È necessario che ci sia più trasparenza.",
         "translation": "我同意。需要更多的透明度。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sono d'accordo.", "È necessario che ci sia più trasparenza."]
       },
       {
         "speaker": "Lucia",
-        "text": "Speriamo che in futuro le cose cambino.",
         "translation": "希望将来事情会改变。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Speriamo che in futuro le cose cambino."]
       }
     ]
   },

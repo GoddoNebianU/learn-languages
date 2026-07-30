@@ -1,58 +1,69 @@
 {
   "article": {
-    "body": "Ieri Maria e Luca sono andati al mare. Sono partiti presto la mattina. Maria è arrivata in spiaggia alle nove. Luca è venuto con la sua amica Sofia. Sofia è rimasta tutto il giorno. Loro sono stati molto felici. La sera sono tornati a casa tardi. Maria è stata contenta della giornata.",
     "translation": "昨天玛丽亚和卢卡去了海边。他们一大早出发了。玛丽亚九点到达海滩。卢卡和他的朋友索菲亚一起来了。索菲亚待了一整天。他们非常开心。晚上他们很晚才回家。玛丽亚对这一天很满意。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ieri Maria e Luca sono andati al mare.",
+        "Sono partiti presto la mattina.",
+        "Maria è arrivata in spiaggia alle nove.",
+        "Luca è venuto con la sua amica Sofia.",
+        "Sofia è rimasta tutto il giorno.",
+        "Loro sono stati molto felici.",
+        "La sera sono tornati a casa tardi.",
+        "Maria è stata contenta della giornata."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
-        "text": "Ciao Luca, dove sei andato ieri?",
         "translation": "你好卢卡，你昨天去哪里了？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Luca, dove sei andato ieri?"]
       },
       {
         "speaker": "Luca",
-        "text": "Sono andato al parco con Sofia. E tu?",
         "translation": "我和索菲亚去了公园。你呢？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sono andato al parco con Sofia.", "E tu?"]
       },
       {
         "speaker": "Maria",
-        "text": "Io sono andata al cinema con Anna. Il film è stato bello.",
         "translation": "我和安娜去了电影院。电影很好看。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Io sono andata al cinema con Anna.", "Il film è stato bello."]
       },
       {
         "speaker": "Luca",
-        "text": "Ah, che bello! Sofia e io siamo venuti a casa tua, ma non c'eri.",
         "translation": "啊，真好！索菲亚和我去了你家，但你不在。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ah, che bello!", "Sofia e io siamo venuti a casa tua, ma non c'eri."]
       },
       {
         "speaker": "Maria",
-        "text": "Scusa, non lo sapevo. Siete stati al parco tutto il giorno?",
         "translation": "抱歉，我不知道。你们在公园待了一整天吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Scusa, non lo sapevo.", "Siete stati al parco tutto il giorno?"]
       },
       {
         "speaker": "Luca",
-        "text": "Sì, siamo stati lì fino alle cinque. Poi Sofia è andata a casa.",
         "translation": "是的，我们在那里待到五点。然后索菲亚回家了。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, siamo stati lì fino alle cinque.", "Poi Sofia è andata a casa."]
       },
       {
         "speaker": "Maria",
-        "text": "Io sono tornata a casa alle sette. Domani andiamo insieme al mare?",
         "translation": "我七点回的家。明天我们一起去海边吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Io sono tornata a casa alle sette.", "Domani andiamo insieme al mare?"]
       },
       {
         "speaker": "Luca",
-        "text": "Volentieri! A che ora partiamo?",
         "translation": "很乐意！我们几点出发？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Volentieri!", "A che ora partiamo?"]
       }
     ]
   },

@@ -1,58 +1,70 @@
 {
   "article": {
-    "body": "Oggi Maria va al mercato. Lei vuole comprare della frutta. Vede delle mele belle e le compra. Poi vede un amico, Paolo. Lo saluta e chiede: 'Come stai?' Paolo risponde: 'Bene, grazie. Hai comprato le mele?' Maria dice: 'Sì, le ho comprate.' Paolo vuole anche lui delle mele, ma non ha soldi. Maria le compra per lui. Lui la ringrazia. Alla fine, Maria torna a casa e mangia una mela. È contenta.",
     "translation": "今天玛丽亚去市场。她想买一些水果。她看到一些漂亮的苹果，就买了它们。然后她看到一个朋友，保罗。她向他打招呼并问：‘你好吗？’保罗回答：‘很好，谢谢。你买了苹果吗？’玛丽亚说：‘是的，我买了它们。’保罗也想要一些苹果，但他没有钱。玛丽亚为他买了它们。他感谢她。最后，玛丽亚回家吃了一个苹果。她很高兴。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Oggi Maria va al mercato.",
+        "Lei vuole comprare della frutta.",
+        "Vede delle mele belle e le compra.",
+        "Poi vede un amico, Paolo.",
+        "Lo saluta e chiede: 'Come stai?' Paolo risponde: 'Bene, grazie. Hai comprato le mele?' Maria dice: 'Sì, le ho comprate.' Paolo vuole anche lui delle mele, ma non ha soldi.",
+        "Maria le compra per lui.",
+        "Lui la ringrazia.",
+        "Alla fine, Maria torna a casa e mangia una mela.",
+        "È contenta."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Maria",
-        "text": "Buongiorno, signore. Vorrei comprare delle mele.",
         "translation": "早上好，先生。我想买一些苹果。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Buongiorno, signore.", "Vorrei comprare delle mele."]
       },
       {
         "speaker": "Venditore",
-        "text": "Buongiorno, signora. Le mele sono molto buone oggi. Quante ne vuole?",
         "translation": "早上好，女士。今天的苹果非常好。您想要多少？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Buongiorno, signora.", "Le mele sono molto buone oggi.", "Quante ne vuole?"]
       },
       {
         "speaker": "Maria",
-        "text": "Ne prendo sei. Le vede? Sono belle.",
         "translation": "我拿六个。您看到了吗？它们很漂亮。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ne prendo sei.", "Le vede?", "Sono belle."]
       },
       {
         "speaker": "Venditore",
-        "text": "Sì, le vedo. Ecco, le metto nel sacchetto. Vuole altro?",
         "translation": "是的，我看到了。给您，我把它们放进袋子里。您还要别的吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, le vedo.", "Ecco, le metto nel sacchetto.", "Vuole altro?"]
       },
       {
         "speaker": "Maria",
-        "text": "No, grazie. Quanto costano?",
         "translation": "不，谢谢。多少钱？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["No, grazie.", "Quanto costano?"]
       },
       {
         "speaker": "Venditore",
-        "text": "Sono tre euro. Li paga in contanti?",
         "translation": "三欧元。您用现金支付吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sono tre euro.", "Li paga in contanti?"]
       },
       {
         "speaker": "Maria",
-        "text": "Sì, ecco tre euro. Grazie.",
         "translation": "是的，给您三欧元。谢谢。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, ecco tre euro.", "Grazie."]
       },
       {
         "speaker": "Venditore",
-        "text": "Grazie a lei. Arrivederci!",
         "translation": "谢谢您。再见！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie a lei.", "Arrivederci!"]
       }
     ]
   },

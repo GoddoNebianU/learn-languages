@@ -1,58 +1,78 @@
 {
   "article": {
-    "body": "Quando ero piccolo, vivevo in una piccola citta vicino al mare. Ogni estate andavo al mare con la mia famiglia. Ricordo che il sole splendeva sempre e l'acqua era calda. Un giorno, mentre nuotavo, ho visto un delfino. Era bellissimo! Saltava fuori dall'acqua e poi si tuffava di nuovo. Io e mio fratello abbiamo gridato dalla gioia. Quella estate e stata indimenticabile.",
     "translation": "当我小时候，我住在一个靠近海边的小城市。每年夏天我都和家人去海边。我记得太阳总是照耀着，水是温暖的。有一天，当我游泳时，我看到了一只海豚。它非常美丽！它跳出水面然后又跳入水中。我和我哥哥高兴地喊叫。那个夏天令人难忘。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Quando ero piccolo, vivevo in una piccola citta vicino al mare.",
+        "Ogni estate andavo al mare con la mia famiglia.",
+        "Ricordo che il sole splendeva sempre e l'acqua era calda.",
+        "Un giorno, mentre nuotavo, ho visto un delfino.",
+        "Era bellissimo!",
+        "Saltava fuori dall'acqua e poi si tuffava di nuovo.",
+        "Io e mio fratello abbiamo gridato dalla gioia.",
+        "Quella estate e stata indimenticabile."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Anna, cosa facevi ieri quando ti ho chiamato?",
         "translation": "你好安娜，昨天我给你打电话时你在做什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Anna, cosa facevi ieri quando ti ho chiamato?"]
       },
       {
         "speaker": "Anna",
-        "text": "Ciao Marco, stavo leggendo un libro. Perche?",
         "translation": "你好马可，我正在读一本书。怎么了？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Marco, stavo leggendo un libro.", "Perche?"]
       },
       {
         "speaker": "Marco",
-        "text": "Volevo chiederti se andavi alla festa di Luca ieri sera.",
         "translation": "我想问你昨晚是否去卢卡的派对。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Volevo chiederti se andavi alla festa di Luca ieri sera."]
       },
       {
         "speaker": "Anna",
-        "text": "No, non ci sono andata. Mentre mi preparavo, ha iniziato a piovere forte, quindi sono rimasta a casa.",
         "translation": "不，我没去。当我准备的时候，开始下大雨，所以我待在家里了。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "No, non ci sono andata.",
+          "Mentre mi preparavo, ha iniziato a piovere forte, quindi sono rimasta a casa."
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "Peccato! La festa era divertente. C'erano molte persone e si ballava.",
         "translation": "真可惜！派对很有趣。有很多人，大家都在跳舞。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Peccato!", "La festa era divertente.", "C'erano molte persone e si ballava."]
       },
       {
         "speaker": "Anna",
-        "text": "Che cosa hai mangiato? Io avevo preparato una torta, ma non l'ho portata.",
         "translation": "你吃了什么？我准备了一个蛋糕，但我没带去。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": [
+          "Che cosa hai mangiato?",
+          "Io avevo preparato una torta, ma non l'ho portata."
+        ]
       },
       {
         "speaker": "Marco",
-        "text": "Abbiamo mangiato pizza e bevuto vino. Luca aveva fatto anche una grigliata.",
         "translation": "我们吃了披萨，喝了酒。卢卡还做了烧烤。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": [
+          "Abbiamo mangiato pizza e bevuto vino.",
+          "Luca aveva fatto anche una grigliata."
+        ]
       },
       {
         "speaker": "Anna",
-        "text": "Sembra bello. La prossima volta voglio venire anch'io.",
         "translation": "听起来不错。下次我也想去。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sembra bello.", "La prossima volta voglio venire anch'io."]
       }
     ]
   },

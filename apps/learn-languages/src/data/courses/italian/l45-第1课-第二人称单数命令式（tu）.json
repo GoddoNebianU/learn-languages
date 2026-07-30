@@ -1,58 +1,68 @@
 {
   "article": {
-    "body": "Marco è a Roma per la prima volta. Vuole visitare il Colosseo, ma non conosce la strada. Chiede informazioni a un passante. Il passante dice: 'Gira a destra, poi cammina dritto per due minuti. Vedrai il Colosseo sulla sinistra.' Marco ringrazia e segue le indicazioni. Dopo poco, arriva al Colosseo. È molto emozionato. Scatta una foto e la manda agli amici.",
     "translation": "马可第一次来罗马。他想参观斗兽场，但不认识路。他向一个路人问路。路人说：‘向右转，然后直走两分钟。你会看到斗兽场在左边。’马可道谢并按照指示走。过了一会儿，他到达了斗兽场。他非常激动。他拍了一张照片并发给朋友们。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Marco è a Roma per la prima volta.",
+        "Vuole visitare il Colosseo, ma non conosce la strada.",
+        "Chiede informazioni a un passante.",
+        "Il passante dice: 'Gira a destra, poi cammina dritto per due minuti. Vedrai il Colosseo sulla sinistra.' Marco ringrazia e segue le indicazioni.",
+        "Dopo poco, arriva al Colosseo.",
+        "È molto emozionato.",
+        "Scatta una foto e la manda agli amici."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Scusa, puoi dirmi come arrivare al Colosseo?",
         "translation": "打扰一下，你能告诉我怎么去斗兽场吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Scusa, puoi dirmi come arrivare al Colosseo?"]
       },
       {
         "speaker": "Passante",
-        "text": "Certo. Gira a destra al primo incrocio.",
         "translation": "当然。在第一个十字路口向右转。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Certo.", "Gira a destra al primo incrocio."]
       },
       {
         "speaker": "Marco",
-        "text": "Gira a destra?",
         "translation": "向右转？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Gira a destra?"]
       },
       {
         "speaker": "Passante",
-        "text": "Sì, e poi cammina dritto per due minuti.",
         "translation": "是的，然后直走两分钟。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, e poi cammina dritto per due minuti."]
       },
       {
         "speaker": "Marco",
-        "text": "Dopo due minuti, cosa vedo?",
         "translation": "两分钟后，我会看到什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Dopo due minuti, cosa vedo?"]
       },
       {
         "speaker": "Passante",
-        "text": "Vedrai il Colosseo sulla sinistra. Non preoccuparti, è facile.",
         "translation": "你会看到斗兽场在左边。别担心，很容易。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Vedrai il Colosseo sulla sinistra.", "Non preoccuparti, è facile."]
       },
       {
         "speaker": "Marco",
-        "text": "Grazie mille! Sei molto gentile.",
         "translation": "非常感谢！你真好。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie mille!", "Sei molto gentile."]
       },
       {
         "speaker": "Passante",
-        "text": "Di niente. Buona visita!",
         "translation": "不客气。祝你参观愉快！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Di niente.", "Buona visita!"]
       }
     ]
   },

@@ -1,70 +1,84 @@
 {
   "article": {
-    "body": "Oggi è sabato. Marco e Lucia non vanno a scuola. Loro fanno una gita al mare. Marco prende la macchina e va a prendere Lucia. Lucia fa colazione con il caffè e i biscotti. Poi loro vanno alla stazione. Lì prendono il treno per la spiaggia. Sul treno, Marco legge un libro e Lucia ascolta musica. Arrivano alla spiaggia e fanno una passeggiata. Poi mangiano un gelato. Che bella giornata!",
     "translation": "今天是星期六。马可和露西亚不去上学。他们去海边郊游。马可开车去接露西亚。露西亚吃早餐，喝咖啡吃饼干。然后他们去车站。在那里他们坐火车去海滩。在火车上，马可看书，露西亚听音乐。他们到达海滩并散步。然后他们吃了一个冰淇淋。多么美好的一天！",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è sabato.",
+        "Marco e Lucia non vanno a scuola.",
+        "Loro fanno una gita al mare.",
+        "Marco prende la macchina e va a prendere Lucia.",
+        "Lucia fa colazione con il caffè e i biscotti.",
+        "Poi loro vanno alla stazione.",
+        "Lì prendono il treno per la spiaggia.",
+        "Sul treno, Marco legge un libro e Lucia ascolta musica.",
+        "Arrivano alla spiaggia e fanno una passeggiata.",
+        "Poi mangiano un gelato.",
+        "Che bella giornata!"
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao Lucia, che fai questo fine settimana?",
         "translation": "你好露西亚，这个周末你做什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao Lucia, che fai questo fine settimana?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Ciao Marco, non so ancora. Forse vado al cinema. E tu?",
         "translation": "你好马可，还不知道。也许我去看电影。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Marco, non so ancora.", "Forse vado al cinema.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Io vado al mare con la mia famiglia. Vuoi venire?",
         "translation": "我和家人去海边。你想来吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Io vado al mare con la mia famiglia.", "Vuoi venire?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Volentieri! Che giorno andate?",
         "translation": "很乐意！你们哪天去？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Volentieri!", "Che giorno andate?"]
       },
       {
         "speaker": "Marco",
-        "text": "Andiamo sabato mattina. Facciamo colazione insieme e poi partiamo.",
         "translation": "我们周六早上出发。一起吃早餐然后出发。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Andiamo sabato mattina.", "Facciamo colazione insieme e poi partiamo."]
       },
       {
         "speaker": "Lucia",
-        "text": "Perfetto! Allora vengo con voi. Cosa porto?",
         "translation": "完美！那我和你们一起去。我带什么？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Perfetto!", "Allora vengo con voi.", "Cosa porto?"]
       },
       {
         "speaker": "Marco",
-        "text": "Porta un costume da bagno e un asciugamano. Io porto il pranzo.",
         "translation": "带泳衣和毛巾。我带午餐。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Porta un costume da bagno e un asciugamano.", "Io porto il pranzo."]
       },
       {
         "speaker": "Lucia",
-        "text": "Va bene. A che ora ci vediamo?",
         "translation": "好的。我们几点见？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Va bene.", "A che ora ci vediamo?"]
       },
       {
         "speaker": "Marco",
-        "text": "Alle otto davanti a casa tua. Ciao!",
         "translation": "八点在你家门前。再见！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Alle otto davanti a casa tua.", "Ciao!"]
       },
       {
         "speaker": "Lucia",
-        "text": "Ciao Marco, a sabato!",
         "translation": "再见马可，周六见！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao Marco, a sabato!"]
       }
     ]
   },

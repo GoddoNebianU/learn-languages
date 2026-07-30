@@ -1,70 +1,82 @@
 {
   "article": {
-    "body": "La mia camera è abbastanza grande. Il mio letto è vicino alla finestra. Sulla scrivania ci sono i miei libri e il mio computer. La mia sedia è comoda. Nell'armadio ci sono i miei vestiti e le mie scarpe. I miei poster preferiti sono appesi al muro. Il mio tappeto è morbido. La mia lampada è sul comodino. Questa è la mia stanza, mi piace molto.",
     "translation": "我的房间相当大。我的床靠近窗户。书桌上有我的书和我的电脑。我的椅子很舒服。衣柜里有我的衣服和我的鞋子。我最喜欢的海报挂在墙上。我的地毯很柔软。我的台灯在床头柜上。这是我的房间，我非常喜欢。",
-    "gender": "female"
+    "gender": "female",
+    "paragraphs": [
+      [
+        "La mia camera è abbastanza grande.",
+        "Il mio letto è vicino alla finestra.",
+        "Sulla scrivania ci sono i miei libri e il mio computer.",
+        "La mia sedia è comoda.",
+        "Nell'armadio ci sono i miei vestiti e le mie scarpe.",
+        "I miei poster preferiti sono appesi al muro.",
+        "Il mio tappeto è morbido.",
+        "La mia lampada è sul comodino.",
+        "Questa è la mia stanza, mi piace molto."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao, Anna! Questa è la tua camera?",
         "translation": "你好，安娜！这是你的房间吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao, Anna!", "Questa è la tua camera?"]
       },
       {
         "speaker": "Anna",
-        "text": "Sì, è la mia camera. Benvenuto!",
         "translation": "是的，这是我的房间。欢迎！",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, è la mia camera.", "Benvenuto!"]
       },
       {
         "speaker": "Marco",
-        "text": "Che bella! Di chi è questa scrivania?",
         "translation": "真漂亮！这张书桌是谁的？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Che bella!", "Di chi è questa scrivania?"]
       },
       {
         "speaker": "Anna",
-        "text": "È la mia scrivania. I miei libri sono qui.",
         "translation": "这是我的书桌。我的书在这里。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["È la mia scrivania.", "I miei libri sono qui."]
       },
       {
         "speaker": "Marco",
-        "text": "E questi poster? Sono tuoi?",
         "translation": "这些海报呢？是你的吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["E questi poster?", "Sono tuoi?"]
       },
       {
         "speaker": "Anna",
-        "text": "Sì, sono i miei poster preferiti. E quello è il mio letto.",
         "translation": "是的，它们是我最喜欢的海报。那是我的床。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, sono i miei poster preferiti.", "E quello è il mio letto."]
       },
       {
         "speaker": "Marco",
-        "text": "Il tuo letto è molto grande! Di chi è questa sedia?",
         "translation": "你的床很大！这把椅子是谁的？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Il tuo letto è molto grande!", "Di chi è questa sedia?"]
       },
       {
         "speaker": "Anna",
-        "text": "È la sedia del mio fratello. Lui studia qui a volte.",
         "translation": "这是我哥哥的椅子。他有时在这里学习。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["È la sedia del mio fratello.", "Lui studia qui a volte."]
       },
       {
         "speaker": "Marco",
-        "text": "Capisco. E l'armadio? È tuo?",
         "translation": "我明白了。衣柜呢？是你的吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Capisco.", "E l'armadio?", "È tuo?"]
       },
       {
         "speaker": "Anna",
-        "text": "Sì, è il mio armadio. I miei vestiti sono dentro.",
         "translation": "是的，是我的衣柜。我的衣服在里面。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sì, è il mio armadio.", "I miei vestiti sono dentro."]
       }
     ]
   },

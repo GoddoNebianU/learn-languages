@@ -1,64 +1,77 @@
 {
   "article": {
-    "body": "Marco è uno studente italiano. Lui è di Roma, ma ora è a Milano. La sua amica Lucia è una professoressa. Lei è molto gentile. Marco e Lucia sono amici. Loro sono in un caffè. Il caffè è buono. Anche la torta è buona. Marco è contento. Lucia è contenta anche lei.",
     "translation": "Marco是一名意大利学生。他来自罗马，但现在在米兰。他的朋友Lucia是一名教授。她非常友善。Marco和Lucia是朋友。他们在一家咖啡馆里。咖啡很好喝。蛋糕也很好吃。Marco很高兴。Lucia也很高兴。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Marco è uno studente italiano.",
+        "Lui è di Roma, ma ora è a Milano.",
+        "La sua amica Lucia è una professoressa.",
+        "Lei è molto gentile.",
+        "Marco e Lucia sono amici.",
+        "Loro sono in un caffè.",
+        "Il caffè è buono.",
+        "Anche la torta è buona.",
+        "Marco è contento.",
+        "Lucia è contenta anche lei."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Marco",
-        "text": "Ciao, Lucia! Come stai?",
         "translation": "你好，Lucia！你好吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ciao, Lucia!", "Come stai?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Ciao, Marco! Sto bene, grazie. E tu?",
         "translation": "你好，Marco！我很好，谢谢。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Ciao, Marco!", "Sto bene, grazie.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Anch'io sto bene. Di dove sei?",
         "translation": "我也很好。你是哪里人？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Anch'io sto bene.", "Di dove sei?"]
       },
       {
         "speaker": "Lucia",
-        "text": "Sono di Firenze. E tu?",
         "translation": "我是佛罗伦萨人。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Sono di Firenze.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Io sono di Roma. Sei una studentessa?",
         "translation": "我是罗马人。你是学生吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Io sono di Roma.", "Sei una studentessa?"]
       },
       {
         "speaker": "Lucia",
-        "text": "No, non sono una studentessa. Sono una professoressa. E tu?",
         "translation": "不，我不是学生。我是教授。你呢？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["No, non sono una studentessa.", "Sono una professoressa.", "E tu?"]
       },
       {
         "speaker": "Marco",
-        "text": "Io sono uno studente. Studio all'università.",
         "translation": "我是学生。我在大学学习。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Io sono uno studente.", "Studio all'università."]
       },
       {
         "speaker": "Lucia",
-        "text": "Che bello! Allora, siamo amici?",
         "translation": "太好了！那么，我们是朋友吗？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Che bello!", "Allora, siamo amici?"]
       },
       {
         "speaker": "Marco",
-        "text": "Sì, siamo amici!",
         "translation": "是的，我们是朋友！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, siamo amici!"]
       }
     ]
   },

@@ -1,70 +1,79 @@
 {
   "article": {
-    "body": "Oggi è una bella giornata. Marco e Lucia vanno al bar. Marco ordina un caffè e una brioche. Lucia prende un tè e una mela. Al banco, il barista dice: \"Buongiorno! Cosa desiderate?\" Marco risponde: \"Un caffè, per favore.\" Il barista prepara il caffè e lo serve. Poi, Lucia chiede: \"Avete delle mele?\" Il barista dice: \"Sì, abbiamo delle mele fresche.\" Alla fine, Marco e Lucia pagano e salutano il barista.",
     "translation": "今天天气很好。马可和露琪亚去咖啡馆。马可点了一杯咖啡和一个牛角面包。露琪亚要了一杯茶和一个苹果。在柜台，咖啡师说：“早上好！你们想要什么？”马可回答：“一杯咖啡，谢谢。”咖啡师准备好咖啡并端上来。然后，露琪亚问：“你们有苹果吗？”咖啡师说：“是的，我们有新鲜的苹果。”最后，马可和露琪亚付了钱并向咖啡师告别。",
-    "gender": "male"
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una bella giornata.",
+        "Marco e Lucia vanno al bar.",
+        "Marco ordina un caffè e una brioche.",
+        "Lucia prende un tè e una mela.",
+        "Al banco, il barista dice: \"Buongiorno! Cosa desiderate?\" Marco risponde: \"Un caffè, per favore.\" Il barista prepara il caffè e lo serve.",
+        "Poi, Lucia chiede: \"Avete delle mele?\" Il barista dice: \"Sì, abbiamo delle mele fresche.\" Alla fine, Marco e Lucia pagano e salutano il barista."
+      ]
+    ]
   },
   "dialogue": {
     "lines": [
       {
         "speaker": "Barista",
-        "text": "Buongiorno! Cosa desiderate?",
         "translation": "早上好！你们想要什么？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Buongiorno!", "Cosa desiderate?"]
       },
       {
         "speaker": "Marco",
-        "text": "Buongiorno! Vorrei un caffè e una brioche, per favore.",
         "translation": "早上好！我想要一杯咖啡和一个牛角面包，谢谢。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Buongiorno!", "Vorrei un caffè e una brioche, per favore."]
       },
       {
         "speaker": "Lucia",
-        "text": "Per me, un tè e una mela, grazie.",
         "translation": "给我来一杯茶和一个苹果，谢谢。",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Per me, un tè e una mela, grazie."]
       },
       {
         "speaker": "Barista",
-        "text": "Va bene. Un caffè, una brioche, un tè e una mela. Subito.",
         "translation": "好的。一杯咖啡，一个牛角面包，一杯茶和一个苹果。马上来。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Va bene.", "Un caffè, una brioche, un tè e una mela.", "Subito."]
       },
       {
         "speaker": "Marco",
-        "text": "Avete delle mele buone?",
         "translation": "你们有好苹果吗？",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Avete delle mele buone?"]
       },
       {
         "speaker": "Barista",
-        "text": "Sì, le mele sono fresche. Sono molto buone.",
         "translation": "是的，苹果很新鲜。它们很好吃。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sì, le mele sono fresche.", "Sono molto buone."]
       },
       {
         "speaker": "Lucia",
-        "text": "Perfetto. Quanto costa tutto?",
         "translation": "完美。总共多少钱？",
-        "gender": "female"
+        "gender": "female",
+        "sentences": ["Perfetto.", "Quanto costa tutto?"]
       },
       {
         "speaker": "Barista",
-        "text": "Sono cinque euro e cinquanta centesimi.",
         "translation": "一共五欧元五十欧分。",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Sono cinque euro e cinquanta centesimi."]
       },
       {
         "speaker": "Marco",
-        "text": "Ecco a lei. Arrivederci!",
         "translation": "给您。再见！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Ecco a lei.", "Arrivederci!"]
       },
       {
         "speaker": "Barista",
-        "text": "Grazie e arrivederci!",
         "translation": "谢谢，再见！",
-        "gender": "male"
+        "gender": "male",
+        "sentences": ["Grazie e arrivederci!"]
       }
     ]
   },
