@@ -21,8 +21,8 @@ const ARTICLE_BATCH_SIZE = 10;
 type Gender = "male" | "female";
 
 type LessonFile = {
-  article?: { body: string; translation?: string; gender?: Gender };
-  dialogue?: { lines: Array<{ speaker: string; text: string; gender?: Gender }> };
+  article?: { paragraphs: string[][]; translation?: string; gender?: Gender };
+  dialogue?: { lines: Array<{ speaker: string; sentences: string[]; gender?: Gender }> };
   [key: string]: unknown;
 };
 
@@ -100,7 +100,7 @@ async function inferArticleGenders(entries: LessonEntry[]): Promise<Map<string, 
   const result = new Map<string, Gender>();
   const pending = entries.filter((e) => {
     const art = e.data.article;
-    return art?.body?.trim() && !art.gender;
+    return art?.paragraphs?.length && !art.gender;
   });
 
   for (let i = 0; i < pending.length; i += ARTICLE_BATCH_SIZE) {
@@ -108,7 +108,7 @@ async function inferArticleGenders(entries: LessonEntry[]): Promise<Map<string, 
     const batchText = batch
       .map((e, j) => {
         const art = e.data.article!;
-        const orig = art.body.slice(0, 150);
+        const orig = art.paragraphs.flat().join(" ").slice(0, 150);
         const tr = (art.translation ?? "").slice(0, 200);
         return `[${j}] ${orig}\n    translation: ${tr}`;
       })
@@ -167,7 +167,7 @@ function applyGenders(
       }
     }
 
-    if (data.article?.body?.trim() && !data.article.gender) {
+    if (data.article?.paragraphs?.length && !data.article.gender) {
       data.article.gender = articleMap.get(path) ?? "female";
       articlesUpdated++;
       changed = true;

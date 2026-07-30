@@ -110,7 +110,7 @@ export function extractDialogueCast(lesson: LessonFile, roster: CharacterRoster)
  */
 export function extractArticleCast(lesson: LessonFile, roster: CharacterRoster): CastMember[] {
   if (!lesson.article) return [];
-  const text = `${lesson.article.body ?? ""} ${lesson.article.translation ?? ""}`;
+  const text = `${lesson.article.paragraphs.flat().join(" ")} ${lesson.article.translation ?? ""}`;
   const narratorGender = lesson.article.gender;
   const out: CastMember[] = [];
   const seen = new Set<string>();
@@ -196,7 +196,9 @@ function dialogueExcerpt(lesson: LessonFile, maxLines = 5): string {
   const lines = lesson.dialogue?.lines ?? [];
   return lines
     .slice(0, maxLines)
-    .map((l) => `${l.speaker}: ${l.text}${l.translation ? ` (${l.translation})` : ""}`)
+    .map(
+      (l) => `${l.speaker}: ${l.sentences.join(" ")}${l.translation ? ` (${l.translation})` : ""}`
+    )
     .join("\n");
 }
 
@@ -236,7 +238,7 @@ export function buildArticleScenePrompt(
   const ctx = buildBaseContext(syllabus, chapterIdx, lessonIdx);
   const syllabusLesson = syllabus.chapters[chapterIdx].lessons[lessonIdx];
   const translation = lesson.article?.translation ?? "";
-  const body = lesson.article?.body ?? "";
+  const body = lesson.article?.paragraphs.flat().join(" ") ?? "";
 
   return `You are a visual art director for a language-learning textbook.
 Produce ONE concise English sentence (max 35 words) describing the ideal illustration

@@ -139,13 +139,13 @@ export function collectSpeakers(courseDir: string): SpeakerWithSamples[] {
       const existing = agg.get(name);
       if (existing) {
         if (existing.sampleLines.length < MAX_SAMPLES) {
-          existing.sampleLines.push(line.translation ?? line.text);
+          existing.sampleLines.push(line.translation ?? line.sentences.join(" "));
         }
       } else {
         agg.set(name, {
           name,
           gender: line.gender,
-          sampleLines: [line.translation ?? line.text].slice(0, MAX_SAMPLES),
+          sampleLines: [line.translation ?? line.sentences.join(" ")].slice(0, MAX_SAMPLES),
         });
       }
     }
