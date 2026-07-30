@@ -40,7 +40,10 @@ export function findFewShotExample(dataDir: string, courseSlug: string): string 
       if (!existsSync(lessonPath)) continue;
       const lesson = JSON.parse(readFileSync(lessonPath, "utf8"));
       const parts: string[] = ["## 质量参考（来自现有课程，请达到或超过此质量水平）"];
-      if (lesson.article?.body) parts.push(`文章示例: ${lesson.article.body.slice(0, 200)}`);
+      if (lesson.article?.paragraphs) {
+        const flat = lesson.article.paragraphs.map((p: string[]) => p.join(" ")).join("\n\n");
+        parts.push(`文章示例: ${flat.slice(0, 200)}`);
+      }
       if (lesson.dialogue?.lines)
         parts.push(`对话示例: ${JSON.stringify(lesson.dialogue.lines.slice(0, 3))}`);
       if (lesson.vocabulary?.items)
