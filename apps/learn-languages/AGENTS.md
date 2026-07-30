@@ -41,6 +41,7 @@
 - AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
 - 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
+- **Zod v4 `.optional()` 不接受 `null`**：Zod v4 的 `.optional()` 严格只允许 `T | undefined`，不含 `null`。外部 API 返回 `null` 的字段（如 DeepSeek 流式 chunk 的 `"usage": null`）必须用 `.nullish()`（`= .nullable().optional()`，接受 `T | null | undefined`）。`.optional()` 会导致 `safeParse()` 静默失败，流式场景下表现为"数据到达但零输出、`finish_reason` 为 `null` 也不报错"——极难排查。写 schema 时对每个可能为 null 的外部字段逐一检查
 - `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`
 - Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传
 - 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统
