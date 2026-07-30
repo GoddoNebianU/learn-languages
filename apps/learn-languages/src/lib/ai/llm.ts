@@ -44,7 +44,7 @@ const llmCompletionChunkSchema = z
           .passthrough()
       )
       .optional(),
-    usage: usageSchema.optional(),
+    usage: usageSchema.nullish(),
   })
   .passthrough();
 
@@ -203,6 +203,7 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(LLM_STREAM_TIMEOUT_MS),
+      cache: "no-store",
     });
 
     if (!response.ok) {
