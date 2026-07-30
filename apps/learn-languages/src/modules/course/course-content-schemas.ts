@@ -11,7 +11,11 @@ export const vocabularyItemSchema = z.object({
 
 export const dialogueLineSchema = z.object({
   speaker: z.string(),
-  text: z.string(),
+  /**
+   * 一句一元素的句子数组。点词讲解时只发送被点击的那一句，而非整行。
+   * 每个元素是一条完整句子（保留句末标点），由生成脚本按句切分。
+   */
+  sentences: z.array(z.string().min(1)).min(1),
   translation: z.string().optional(),
   gender: z.enum(["male", "female"]),
 });
@@ -27,7 +31,12 @@ export const exerciseQuestionSchema = z.object({
 export const lessonContentSchema = z.object({
   article: z
     .object({
-      body: z.string(),
+      /**
+       * 段落→句子的二维数组。外层每个元素是一个自然段，内层每个元素是一条
+       * 完整句子（保留句末标点）。点词讲解只发送被点击句子所在的那一条，
+       * 而非整段——这是采用句子数组而非单字符串的根本原因。
+       */
+      paragraphs: z.array(z.array(z.string().min(1)).min(1)).min(1),
       translation: z.string().optional(),
       gender: z.enum(["male", "female"]),
     })
