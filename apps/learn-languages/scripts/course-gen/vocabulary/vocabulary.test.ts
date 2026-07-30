@@ -8,11 +8,20 @@ import type { LemmatizedToken, VocabularyCandidate } from "./types";
 
 const lesson = (overrides: Partial<LessonFile> = {}): LessonFile => ({
   title: "t",
-  article: { body: "بۈگۈن بازارغا باردىم. ئالما كۆردۈم.", translation: "x", gender: "male" },
+  article: {
+    paragraphs: [["بۈگۈن بازارغا باردىم.", "ئالما كۆردۈم."]],
+    translation: "x",
+    gender: "male",
+  },
   dialogue: {
     lines: [
-      { speaker: "A", text: "نېمە كۆردۈڭ؟", translation: "你看到了什么？", gender: "female" },
-      { speaker: "B", text: "ئالما كۆردۈم.", translation: "我看到了苹果。", gender: "male" },
+      {
+        speaker: "A",
+        sentences: ["نېمە كۆردۈڭ؟"],
+        translation: "你看到了什么？",
+        gender: "female",
+      },
+      { speaker: "B", sentences: ["ئالما كۆردۈم."], translation: "我看到了苹果。", gender: "male" },
     ],
   },
   ...overrides,

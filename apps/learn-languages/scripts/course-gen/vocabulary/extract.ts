@@ -14,8 +14,8 @@ export function tokenize(text: string): string[] {
 
 export function extractSurfaceTokens(lesson: Pick<LessonFile, "article" | "dialogue">): string[] {
   const texts: string[] = [];
-  if (lesson.article?.body) texts.push(lesson.article.body);
-  if (lesson.dialogue?.lines) texts.push(...lesson.dialogue.lines.map((l) => l.text));
+  if (lesson.article?.paragraphs) texts.push(...lesson.article.paragraphs.flat());
+  if (lesson.dialogue?.lines) texts.push(...lesson.dialogue.lines.flatMap((l) => l.sentences));
 
   const tokens = new Set<string>();
   for (const text of texts) for (const token of tokenize(text)) tokens.add(token);

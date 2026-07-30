@@ -8,19 +8,21 @@ interface ExampleSpan {
   words: Set<string>;
 }
 
-const SENTENCE_SPLIT = /[.؟!?！？\n]+/u;
-
 function toSpan(text: string, translation?: string): ExampleSpan {
   return { text, translation, words: new Set(tokenize(text)) };
 }
 
 function collectSpans(lesson: Pick<LessonFile, "article" | "dialogue">): ExampleSpan[] {
   const spans: ExampleSpan[] = [];
+  // 对话以整行为单位：translation 是行级对齐，按句拆开会丢失译文关联。
   if (lesson.dialogue?.lines) {
-    for (const line of lesson.dialogue.lines) spans.push(toSpan(line.text, line.translation));
+    for (const line of lesson.dialogue.lines) {
+      spans.push(toSpan(line.sentences.join(" "), line.translation));
+    }
   }
-  if (lesson.article?.body) {
-    for (const sentence of lesson.article.body.split(SENTENCE_SPLIT)) {
+  // 文章已按句存储，直接展平；文章无逐句译文。
+  if (lesson.article?.paragraphs) {
+    for (const sentence of lesson.article.paragraphs.flat()) {
       const trimmed = sentence.trim();
       if (trimmed) spans.push(toSpan(trimmed));
     }
