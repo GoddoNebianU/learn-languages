@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { Fragment } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { VStack, HStack } from "@goddonebianu/design-system/stack";
@@ -11,7 +11,7 @@ import { ClickableWords } from "@/components/ui/ClickableWords";
 import type { TextDir, WordClickHandler, TtsControls } from "../types";
 
 interface ArticleSectionProps {
-  body: string;
+  paragraphs: string[][];
   translation?: string;
   gender: "male" | "female";
   illustration?: { path: string; alt: string };
@@ -20,16 +20,8 @@ interface ArticleSectionProps {
   tts: TtsControls;
 }
 
-function stripMarkdown(md: string): string {
-  return md
-    .replace(/[#*`>\-_~\[\]]/g, "")
-    .replace(/\|/g, " ")
-    .replace(/\n{2,}/g, ". ")
-    .trim();
-}
-
 export function ArticleSection({
-  body,
+  paragraphs,
   translation,
   gender,
   illustration,
@@ -38,24 +30,13 @@ export function ArticleSection({
   tts,
 }: ArticleSectionProps) {
   const t = useTranslations("courses.lesson");
-  const markdownComponents = {
-    p: ({ children }: { children?: React.ReactNode }) => (
-      <p>
-        <ClickableWords onClick={onWordClick}>{children}</ClickableWords>
-      </p>
-    ),
-    li: ({ children }: { children?: React.ReactNode }) => (
-      <li>
-        <ClickableWords onClick={onWordClick}>{children}</ClickableWords>
-      </li>
-    ),
-  };
+  const fullText = paragraphs.flat().join(" ");
 
   return (
     <VStack gap={4} align="stretch">
       <HStack justify="end" align="center">
         <SpeakButtons
-          text={stripMarkdown(body)}
+          text={fullText}
           voice={gender}
           playOrReplay={tts.playOrReplay}
           regenerate={tts.speak}
@@ -77,8 +58,19 @@ export function ArticleSection({
         </div>
       )}
 
-      <div dir={dir}>
-        <MarkdownRenderer components={markdownComponents}>{body}</MarkdownRenderer>
+      <div dir={dir} className="space-y-4">
+        {paragraphs.map((paragraph, i) => (
+          <p key={i}>
+            {paragraph.map((sentence, j) => (
+              <Fragment key={j}>
+                {j > 0 && " "}
+                <span className="rounded box-decoration-clone transition-colors hover:bg-amber-50">
+                  <ClickableWords onClick={onWordClick}>{sentence}</ClickableWords>
+                </span>
+              </Fragment>
+            ))}
+          </p>
+        ))}
       </div>
 
       {translation && translation.trim() && (

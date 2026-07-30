@@ -97,7 +97,7 @@ export function LessonViewClient({
       case "dialogue":
         return !!content.dialogue && content.dialogue.lines.length > 0;
       case "article":
-        return !!content.article && content.article.body.trim().length > 0;
+        return !!content.article && content.article.paragraphs.length > 0;
       case "vocabulary":
         return !!content.vocabulary && content.vocabulary.items.length > 0;
       case "grammar":
@@ -200,7 +200,7 @@ export function LessonViewClient({
             )}
             {activeTab === "article" && content.article && (
               <ArticleSection
-                body={content.article.body}
+                paragraphs={content.article.paragraphs}
                 translation={content.article.translation}
                 gender={content.article.gender}
                 illustration={content.illustration?.article}

@@ -16,7 +16,7 @@ import { getDictDefLang } from "@/shared/constants/dictionary";
  *
  * Usage:
  *   const { onWordClick, explorerModal } = useLessonWordExplorer(courseLang);
- *   <ClickableWords onClick={onWordClick}>{line.text}</ClickableWords>
+ *   <ClickableWords onClick={onWordClick}>{sentence}</ClickableWords>
  *   ...render tree...
  *   {explorerModal}
  */

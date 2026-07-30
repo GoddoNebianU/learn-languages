@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import { VStack, HStack } from "@goddonebianu/design-system/stack";
 import { Text } from "@goddonebianu/design-system/text";
@@ -23,7 +24,7 @@ export function DialogueSection({
   onWordClick,
   tts,
 }: DialogueSectionProps) {
-  const fullDialogueText = lines.map((l) => l.text).join(". ");
+  const fullDialogueText = lines.flatMap((l) => l.sentences).join(" ");
 
   return (
     <VStack gap={4} align="stretch">
@@ -63,7 +64,7 @@ export function DialogueSection({
                   {line.speaker}
                 </Text>
                 <SpeakButtons
-                  text={line.text}
+                  text={line.sentences.join(" ")}
                   voice={line.gender}
                   playOrReplay={tts.playOrReplay}
                   regenerate={tts.speak}
@@ -73,7 +74,14 @@ export function DialogueSection({
                 />
               </HStack>
               <Text as="p" dir={dir}>
-                <ClickableWords onClick={onWordClick}>{line.text}</ClickableWords>
+                {line.sentences.map((sentence, j) => (
+                  <Fragment key={j}>
+                    {j > 0 && " "}
+                    <span className="rounded box-decoration-clone transition-colors hover:bg-amber-50">
+                      <ClickableWords onClick={onWordClick}>{sentence}</ClickableWords>
+                    </span>
+                  </Fragment>
+                ))}
               </Text>
               {line.translation && (
                 <Text as="p" size="sm" className="text-gray-400 italic">
