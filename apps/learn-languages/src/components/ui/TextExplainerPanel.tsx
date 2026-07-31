@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
 import { GraduationCap, RefreshCw } from "lucide-react";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { Spinner } from "@goddonebianu/design-system/spinner";
 import { FloatingPanel } from "@/components/ui/FloatingPanel";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
-import { useExplainStream } from "@/hooks/useExplainStream";
 import { useTranslations } from "next-intl";
 import { isUnauthorizedMessage } from "@/lib/auth-error";
 import { usePathname } from "next/navigation";
@@ -14,20 +12,24 @@ import Link from "next/link";
 
 export interface TextExplainerPanelProps {
   text: string;
-  queryLang: string;
-  defLang: string;
+  markdown: string;
+  loading: boolean;
+  error: string | null;
+  onRegenerate: () => void;
   onClose: () => void;
 }
 
-export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextExplainerPanelProps) {
+export function TextExplainerPanel({
+  text,
+  markdown,
+  loading,
+  error,
+  onRegenerate,
+  onClose,
+}: TextExplainerPanelProps) {
   const t = useTranslations("explainer");
   const tc = useTranslations("common");
   const pathname = usePathname();
-  const { markdown, loading, error, start } = useExplainStream();
-
-  useEffect(() => {
-    start({ text, queryLang, definitionLang: defLang });
-  }, [text, queryLang, defLang]);
 
   return (
     <FloatingPanel
@@ -41,7 +43,7 @@ export function TextExplainerPanel({ text, queryLang, defLang, onClose }: TextEx
       actions={
         !loading && (markdown || error) ? (
           <IconButton
-            onClick={() => start({ text, queryLang, definitionLang: defLang }, true)}
+            onClick={onRegenerate}
             disabled={loading}
             aria-label={t("regenerate")}
             title={t("regenerate")}

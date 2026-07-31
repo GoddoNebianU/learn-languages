@@ -19,11 +19,18 @@ import { TextExplainerPanel } from "@/components/ui/TextExplainerPanel";
  */
 export interface LessonExplorerOverlayProps {
   word: string;
-  /** The sentence (dialogue line) or paragraph (article block) containing the clicked word. */
+  /** The sentence containing the clicked word. */
   sentenceText: string;
   queryLang: string;
   defLang: string;
   onClose: () => void;
+  /** Explain stream display state, owned by `useLessonWordExplorer` so it survives panel close. */
+  explain: {
+    markdown: string;
+    loading: boolean;
+    error: string | null;
+    onRegenerate: () => void;
+  };
 }
 
 export function LessonExplorerOverlay({
@@ -32,6 +39,7 @@ export function LessonExplorerOverlay({
   queryLang,
   defLang,
   onClose,
+  explain,
 }: LessonExplorerOverlayProps) {
   return (
     <div
@@ -56,8 +64,10 @@ export function LessonExplorerOverlay({
       >
         <TextExplainerPanel
           text={sentenceText}
-          queryLang={queryLang}
-          defLang={defLang}
+          markdown={explain.markdown}
+          loading={explain.loading}
+          error={explain.error}
+          onRegenerate={explain.onRegenerate}
           onClose={onClose}
         />
       </div>
