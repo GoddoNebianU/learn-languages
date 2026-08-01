@@ -10,7 +10,7 @@
  *
  * children 与 chaptersIndex 均由 app/layout.tsx（server）以 props 形式注入：
  *   - children：当前路由对应的 page.tsx 渲染结果
- *   - chaptersIndex：构建期一次性读取的全部章节 md，供 Header → SearchBox 搜索
+ *   - chaptersIndex：构建期一次性读取的全部章节 md，供 Sidebar → SearchBox 搜索
  * ========================================================================== */
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -43,8 +43,8 @@ export function AppShell({ children, chaptersIndex }: AppShellProps) {
   return (
     <div className={`app ${showSidebar ? "" : "app--full"}`}>
       <ServiceWorkerRegister />
-      <Header chaptersIndex={chaptersIndex} />
-      {showSidebar && <Sidebar />}
+      <Header />
+      {showSidebar && <Sidebar chaptersIndex={chaptersIndex} />}
       <main className="main">{children}</main>
     </div>
   );

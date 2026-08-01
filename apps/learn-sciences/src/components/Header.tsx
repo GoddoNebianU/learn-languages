@@ -1,33 +1,39 @@
 "use client";
 /* ==========================================================================
- * Header.tsx — 顶栏
- * 入口按钮与高亮、是否隐藏汉堡/搜索，由当前路径首段决定。
- * 全宽页（公式手册 / 例题 / 主页）隐藏汉堡与搜索，避免误触发大纲
- * 抽屉遮罩盖住全宽主区。主题切换 + 语言切换始终显示。
+ * Header.tsx — 统一顶栏（learn-languages 风格）
  *
- * i18n：路径首段现在是 [locale]（如 /zh-CN/…），所以判断「是否大纲路径」需跳过
- * locale 段，看 segments[1] 是否为已知 subjectId。
+ * 消费 @goddonebianu/design-system/navbar 共享原语（NavbarBar +
+ * navLinkClassName + navbarIconButtonClassName），退役旧 .header* BEM CSS。
+ *
+ * 内容：brand（logo "L" + 标题 + 副标题，回首页）+ LanguageSettings（URL 段版）
+ * + 移动端汉堡（仅大纲路径，开 Sidebar 章节抽屉，max-sidebar 断点对齐 900px）。
+ *
+ * 相比旧 Header 的差异：
+ *   - 移除 ThemeToggle（暗模式 store 保留，navbar 不放入口，对齐 learn-languages）
+ *   - SearchBox 移入 Sidebar（章节搜索贴近章节列表，navbar 保持极简）
+ *   - 无 auth / session / UserLink（本项目无认证）
+ *
+ * grid-area:header 让 NavbarBar 落入 .app 网格的 header 区；sticky top-0
+ * 替代旧 .header 的 position:sticky（z-40 = --z-header）。
  * ========================================================================== */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { cn } from "@goddonebianu/design-system/cn";
+import {
+  NavbarBar,
+  navLinkClassName,
+  navbarIconButtonClassName,
+} from "@goddonebianu/design-system/navbar";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { SYLLABUS } from "../data/syllabus";
 import { withLocale } from "../config/i18n";
-import { SearchBox, type ChapterSearchEntry } from "./SearchBox";
-import { ThemeToggle } from "./ThemeToggle";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageSettings } from "./LanguageSettings";
 
 const SUBJECT_IDS = new Set(SYLLABUS.map((s) => s.id));
 
-interface HeaderProps {
-  /** 全部章节正文索引，供 SearchBox 搜索（构建期内联，由 AppShell 从 layout 注入） */
-  chaptersIndex: ChapterSearchEntry[];
-}
-
-export function Header({ chaptersIndex }: HeaderProps) {
+export function Header() {
   const pathname = usePathname() ?? "/";
   const locale = useLocale();
   const t = useTranslations("nav");
@@ -35,35 +41,37 @@ export function Header({ chaptersIndex }: HeaderProps) {
   const openSidebar = useSyllabusStore((s) => s.openSidebar);
   // 跳过 /{locale}/ 前缀后的首段判断大纲路径
   const seg = pathname.replace(/^\/+/, "").split("/")[1] ?? "";
-  const hideChrome = !SUBJECT_IDS.has(seg);
+  const onSyllabus = SUBJECT_IDS.has(seg);
 
   return (
-    <header className="header">
-      {!hideChrome && (
-        <IconButton
-          shape="round"
-          tone="muted"
-          onClick={openSidebar}
-          aria-label={tCommon("openMenu")}
-          className="header__menu-btn"
-        >
-          <Menu size={20} />
-        </IconButton>
-      )}
-
-      <Link href={withLocale(locale, "/")} className="header__brand">
-        <div className="header__logo">L</div>
-        <div className="header__title">
-          {t("brand")}
-          <small>{t("brandSubtitle")}</small>
-        </div>
+    <NavbarBar className="sticky top-0 z-40 [grid-area:header]">
+      <Link href={withLocale(locale, "/")} className={navLinkClassName}>
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/15 text-base font-extrabold">
+          L
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-sm font-bold">{t("brand")}</span>
+          <span className="hidden text-[0.6875rem] font-medium text-white/70 sm:block">
+            {t("brandSubtitle")}
+          </span>
+        </span>
       </Link>
 
-      <div className="header__tools">
-        {!hideChrome && <SearchBox chaptersIndex={chaptersIndex} />}
-        <LanguageSwitcher />
-        <ThemeToggle />
+      <div className="flex items-center gap-0.5">
+        {onSyllabus && (
+          // hidden 默认；max-sidebar:flex（<=899px，Sidebar 变抽屉时）才显示，
+          // 与 .app 网格 @media(max-width:900px) 抽屉断点对齐（--breakpoint-sidebar）。
+          <button
+            type="button"
+            className={cn(navbarIconButtonClassName, "hidden max-sidebar:flex")}
+            onClick={openSidebar}
+            aria-label={tCommon("openMenu")}
+          >
+            <Menu size={24} />
+          </button>
+        )}
+        <LanguageSettings />
       </div>
-    </header>
+    </NavbarBar>
   );
 }

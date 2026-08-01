@@ -14,8 +14,14 @@ import { SYLLABUS, getSubject } from "../data/syllabus";
 import { useSyllabusStore } from "../store/useSyllabusStore";
 import { withLocale } from "../config/i18n";
 import { ChapterList } from "./ChapterList";
+import { SearchBox, type ChapterSearchEntry } from "./SearchBox";
 
-export function Sidebar() {
+interface SidebarProps {
+  /** 全部章节正文索引，供顶部 SearchBox 全文搜索（构建期内联，由 AppShell 注入） */
+  chaptersIndex: ChapterSearchEntry[];
+}
+
+export function Sidebar({ chaptersIndex }: SidebarProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("nav");
@@ -46,6 +52,9 @@ export function Sidebar() {
   return (
     <>
       <aside className={`sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label={t("sidebarAria")}>
+        <div className="px-3 pt-3">
+          <SearchBox chaptersIndex={chaptersIndex} />
+        </div>
         <Tabs value={activeSubjectId} onValueChange={switchSubject}>
           <TabsList className="sidebar__tabs">
             {SYLLABUS.map((s) => (

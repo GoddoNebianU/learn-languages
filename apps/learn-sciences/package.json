@@ -18,7 +18,7 @@
     "preinstall": "git config --local url.\"https://github.com/GoddoneNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "git+https://github.com/GoddoNebianU/design-system.git#main",
+    "@goddonebianu/design-system": "github:GoddoNebianU/design-system#main",
     "@serwist/cli": "^9.5.12",
     "@serwist/next": "^9.5.12",
     "katex": "^0.16.11",

@@ -95,6 +95,10 @@
   --z-index-header: 40;
   --z-index-overlay: 50;
   --z-index-search: 60;
+
+  /* 与 layout.css 的 .app @media(max-width:900px) 抽屉断点对齐：控制 navbar
+     内汉堡按钮在 Sidebar 变抽屉时才显示（max-sidebar:flex）。 */
+  --breakpoint-sidebar: 900px;
 }
 
 /*
