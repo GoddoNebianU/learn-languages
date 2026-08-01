@@ -1,0 +1,82 @@
+services:
+  learn-everything:
+    build:
+      context: .
+      dockerfile: apps/learn-everything/Dockerfile
+    env_file:
+      - apps/learn-everything/.env
+    restart: unless-stopped
+    networks:
+      - edge
+
+  learn-languages:
+    build:
+      context: .
+      dockerfile: apps/learn-languages/Dockerfile
+    env_file:
+      - apps/learn-languages/.env
+    restart: unless-stopped
+    networks:
+      - edge
+
+  learn-music:
+    build:
+      context: .
+      dockerfile: apps/learn-music/Dockerfile
+    env_file:
+      - apps/learn-music/.env
+    restart: unless-stopped
+    networks:
+      - edge
+
+  learn-sciences:
+    build:
+      context: .
+      dockerfile: apps/learn-sciences/Dockerfile
+    env_file:
+      - apps/learn-sciences/.env
+    restart: unless-stopped
+    networks:
+      - edge
+
+  learn-together:
+    build:
+      context: .
+      dockerfile: apps/learn-together/Dockerfile
+    env_file:
+      - apps/learn-together/.env
+    restart: unless-stopped
+    networks:
+      - edge
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      # Directory mount — UUID placeholder only appears inside config.yml,
+      # never in this compose file. credentials.json is gitignored.
+      - ./cloudflared:/etc/cloudflared:ro
+    depends_on:
+      - learn-everything
+      - learn-languages
+      - learn-music
+      - learn-sciences
+      - learn-together
+    networks:
+      - edge
+
+  cron:
+    build:
+      context: ./cron
+    env_file:
+      - ./cron/.env
+    depends_on:
+      - learn-together
+    restart: unless-stopped
+    networks:
+      - edge
+
+networks:
+  edge:
+    driver: bridge

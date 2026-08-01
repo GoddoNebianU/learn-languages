@@ -1,0 +1,16 @@
+tunnel: <TUNNEL-UUID>
+credentials-file: /etc/cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  - hostname: lernu.cc
+    service: http://learn-everything:3000
+  - hostname: lang.lernu.cc
+    service: http://learn-languages:3000
+  - hostname: music.lernu.cc
+    service: http://learn-music:3000
+  - hostname: sci.lernu.cc
+    service: http://learn-sciences:3000
+  - hostname: together.lernu.cc
+    service: http://learn-together:3000
+  # MANDATORY catch-all — cloudflared refuses to start without it.
+  - service: http_status:404

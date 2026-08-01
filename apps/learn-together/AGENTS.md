@@ -1,6 +1,6 @@
 # LEARN-TOGETHER · 学一起
 
-lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system`。
+lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `together.lernu.cc`（Docker compose，详见根 `AGENTS.md`「部署拓扑」与 `DEPLOY.md`）。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。
 
 ## 任务完成流程
 
@@ -85,7 +85,7 @@ src/modules/{name}/
 | `sync/`      | 实时 sync（presence 心跳 + 消息拉取 + auto-0 在线兜底 + cron 离线兜底 + 空房解散） |
 | `shared/`    | 跨模块工具（`getCurrentUserId` / `requireUserId`，`action-utils.ts`）              |
 
-组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（git URL 依赖跟踪 `main` 分支，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn` 消费；升级包跑 `pnpm update @goddonebianu/design-system`），业务组件位于 `src/components/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
+组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（monorepo workspace 包 `workspace:*`，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn` 消费），业务组件位于 `src/components/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
 
 `page.tsx` 是薄壳组件：如果页面需要客户端交互，提取 `*Client.tsx` 组件，`page.tsx` 只负责渲染壳和传递初始 props，不应超过 ~50 行。
 
@@ -104,7 +104,7 @@ const userId = auth;
 
 **关键约束（与 learn-languages 消费者一致）：**
 
-- **登录入口在 `lernu.cc`**：本仓库无 login/signup/logout 页。所有「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(currentPath)` 统一构造（`NEXT_PUBLIC_BASE_URL` 拼绝对目标）。redirect 值必须绝对 URL，否则宿主回流丢子域。`NEXT_PUBLIC_BASE_URL` 生产必须设（`https://room.lernu.cc`）。
+- **登录入口在 `lernu.cc`**：本仓库无 login/signup/logout 页。所有「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(currentPath)` 统一构造（`NEXT_PUBLIC_BASE_URL` 拼绝对目标）。redirect 值必须绝对 URL，否则宿主回流丢子域。`NEXT_PUBLIC_BASE_URL` 生产必须设（`https://together.lernu.cc`）。
 - **`useSecureCookies` 显式钉死** `NODE_ENV === "production"`（不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，避免 dev cookie 名 `__Secure-` 前缀不对称）。
 - **`username()` plugin 必须保留**：让 session 形状与宿主一致。
 - **signOut 两步**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie。先 `auth.api.signOut({headers})` 作废 DB session，再 `redirect(hostLogoutUrl())` 跳宿主 `/logout` 清 cookie。
@@ -129,9 +129,9 @@ const userId = auth;
 | `ROOM_SEARCH_TAKE`     | 50      | `searchRooms`（大厅搜索）返回上限                               |
 | `ROOM_PASSWORD_ROUNDS` | 10      | 房间密码 bcrypt cost（bcryptjs）                                |
 
-**auto-0 双保险**：时段结束未填的评分，在线用户由下次 sync 内嵌 auto-0 补，离线用户由 Vercel Cron 扫描补。客户端 3 分钟倒计时只是 UI 引导，不保证兜底。触发对象 = 该时段 presence 覆盖的用户（服务端按 membership 区间判定，不信客户端时钟）。
+**auto-0 双保险**：时段结束未填的评分，在线用户由下次 sync 内嵌 auto-0 补，离线用户由 cron sidecar 扫描补。客户端 3 分钟倒计时只是 UI 引导，不保证兜底。触发对象 = 该时段 presence 覆盖的用户（服务端按 membership 区间判定，不信客户端时钟）。
 
-**Cron sweep**（`app/api/cron/sweep/route.ts`，`vercel.json` 每分钟触发）：`CRON_SECRET` 守卫（`Authorization: Bearer $CRON_SECRET`，Vercel Cron 自动发），扫描全库做离线用户 auto-0 + 无人房间解散。这是离线用户 auto-0 的唯一路径（sync 的懒变体只覆盖持续轮询的用户）。`CRON_SECRET` 生产必设，未配则路由返 503 拒绝执行。
+**Cron sweep**（`app/api/cron/sweep/route.ts`，由 monorepo 的 cron sidecar 每分钟触发）：`CRON_SECRET` 守卫（`Authorization: Bearer $CRON_SECRET`，cron 容器自动发），扫描全库做离线用户 auto-0 + 无人房间解散。这是离线用户 auto-0 的唯一路径（sync 的懒变体只覆盖持续轮询的用户）。`CRON_SECRET` 生产必设，未配则路由返 503 拒绝执行。
 
 ## 房间生命周期
 
@@ -184,7 +184,7 @@ app/
 │   ├── page.tsx               # / — 大厅（active rooms 列表 + 搜索 + 建房）
 │   └── rooms/[roomId]/page.tsx # 房间详情（三 tab：聊天/统计/设置）
 ├── api/
-│   └── cron/sweep/route.ts    # Vercel Cron 入口（CRON_SECRET 守卫，每分钟 auto-0 + 解散）
+│   └── cron/sweep/route.ts    # cron sidecar 入口（CRON_SECRET 守卫，每分钟 auto-0 + 解散）
 proxy.ts                        # Cookie-based locale 检测（同 learn-everything 架构）
 messages/<8 locales>.json
 src/
@@ -243,4 +243,4 @@ Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --ch
 
 ## 部署
 
-Vercel，框架选 Next.js。域名 `room.lernu.cc`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，Vercel Cron 守卫）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。
+Docker compose（service `learn-together`，子域名 `together.lernu.cc`）。构建经根 `docker-compose.yml` → `apps/learn-together/Dockerfile`（Next.js standalone）。域名经根 `cloudflared/config.yml` 的 ingress 规则路由。**必需环境变量**（见 `apps/learn-together/.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://together.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://together.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，与 `cron/.env` 同值——cron sidecar 每分钟 hit `/api/cron/sweep`）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `DEPLOY.md`。

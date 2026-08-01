@@ -1,6 +1,6 @@
 # LEARN-EVERYTHING · 学一切
 
-lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**身兼两职**：(1) 入口索引站，四张卡片指向四个子域名学习项目；(2) **中心认证宿主**（SSO host），唯一拥有 better-auth 的 auth schema DDL，注册/登录/邮件验证/忘记密码/登出全在此。Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + next-intl（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；cookie-based，无 URL locale 段）+ Prisma 7（仅 `auth` schema）+ better-auth + nodemailer。消费 `@goddonebianu/design-system` 做 UI 原语。部署在 Vercel，根域名 `lernu.cc`。
+lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**身兼两职**：(1) 入口索引站，四张卡片指向四个子域名学习项目；(2) **中心认证宿主**（SSO host），唯一拥有 better-auth 的 auth schema DDL，注册/登录/邮件验证/忘记密码/登出全在此。Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + next-intl（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；cookie-based，无 URL locale 段）+ Prisma 7（仅 `auth` schema）+ better-auth + nodemailer。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business` 做 UI 原语。Docker compose 部署，根域名 `lernu.cc`。
 
 ## 定位
 
@@ -164,4 +164,4 @@ Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --ch
 
 ## 部署
 
-Vercel，框架选 Next.js。根域名 `lernu.cc`。子域名 DNS 各自指向对应子站的 Vercel project。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL`（`https://lernu.cc`）、`SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM`。`NEXT_PUBLIC_BASE_URL` 可选（默认 `https://lernu.cc`，控制 `metadataBase`）。改 `BETTER_AUTH_SECRET` 必须同步改两消费者的同环境值，否则 SSO token 跨 app 解析失败。
+Docker compose（service `learn-everything`，根域名 `lernu.cc`）。构建经根 `docker-compose.yml` → `apps/learn-everything/Dockerfile`（Next.js standalone）。域名经根 `cloudflared/config.yml` 的 ingress 规则路由。**必需环境变量**（见 `apps/learn-everything/.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL`（`https://lernu.cc`）、`SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM`。`NEXT_PUBLIC_BASE_URL` 可选（默认 `https://lernu.cc`，控制 `metadataBase`）。改 `BETTER_AUTH_SECRET` 必须同步改两消费者（learn-languages / learn-together）的同环境值，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `DEPLOY.md`。

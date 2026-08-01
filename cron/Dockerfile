@@ -1,0 +1,6 @@
+FROM alpine:3.20
+RUN apk add --no-cache curl busybox-suid bash gettext
+WORKDIR /app
+COPY crontab entrypoint.sh /app/
+RUN chmod +x entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]

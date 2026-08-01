@@ -2,7 +2,7 @@
 
 ## OVERVIEW
 
-Music learning tools (ear training + pitch detection). React 19 + TypeScript + Next.js 16 (App Router) + Tailwind CSS v4. 8-language i18n via next-intl (en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE; cookie-based, no URL locale segment — same architecture as learn-everything / learn-languages). Zustand v5 for the single global store. Consumes `@goddonebianu/design-system` for UI primitives (card/shadow aesthetic). Deployed on Vercel.
+Music learning tools (ear training + pitch detection). React 19 + TypeScript + Next.js 16 (App Router) + Tailwind CSS v4. 8-language i18n via next-intl (en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE; cookie-based, no URL locale segment — same architecture as learn-everything / learn-languages). Zustand v5 for the single global store. Consumes `@goddonebianu/design-system` for UI primitives (card/shadow aesthetic). Docker compose deployment (service `learn-music`, subdomain `music.lernu.cc`).
 
 ## STRUCTURE
 
@@ -121,7 +121,7 @@ Husky `pre-commit` runs `lint-staged` (eslint on `*.{ts,tsx}`, prettier --check 
 - `sonner` toast library mounted globally via `<Toaster position="top-center" />` in `app/layout.tsx`.
 - Audio synthesis uses multi-harmonic oscillators (triangle + sine overtones) with ADSR envelope.
 - No tests exist in this project (no framework installed, no test scripts).
-- No CI/CD pipeline configured for this repo (no `.github/workflows`); deployment is via Vercel dashboard.
+- Deployment is via Docker compose (root `docker-compose.yml`, service `learn-music`); see root `DEPLOY.md` for the full runbook. No `.github/workflows` CI pipeline.
 - Locale is cookie-based (no URL segment). `proxy.ts` detects from Accept-Language on first visit (covering zh/fr/es/it/de/ug/eo families) and sets `locale` cookie. Switching via `LanguageSwitcher` dropdown updates cookie + `window.location.reload()`.
 - `app/globals.css` hardcodes `font-family: mono` on body (not using Tailwind font utility).
 - i18n lint (`pnpm lint:i18n`) uses AST-based analysis (`scripts/lint/i18n/ast-analyzer.ts`) — detects dead keys, missing translations, empty placeholders, dynamic key sites. Baseline for known-unused keys at `scripts/lint/i18n-unused-baseline.json`.

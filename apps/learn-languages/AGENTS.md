@@ -154,7 +154,7 @@ src/modules/{name}/
 └── {name}-repository-dto.ts
 ```
 
-组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（git URL 依赖跟踪 `main` 分支，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn`、`ThemeProvider`/`useTheme` 从 `@goddonebianu/design-system/theme-provider`、主题预设从 `@goddonebianu/design-system/theme-presets` 消费；升级包跑 `pnpm update @goddonebianu/design-system`），业务组件位于 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
+组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（monorepo workspace 包 `workspace:*`，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn`、`ThemeProvider`/`useTheme` 从 `@goddonebianu/design-system/theme-provider`、主题预设从 `@goddonebianu/design-system/theme-presets` 消费），业务组件位于 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。
 
 `page.tsx` 是薄壳组件：如果页面需要客户端交互，提取 `*Client.tsx` 组件，`page.tsx` 只负责渲染壳和传递初始 props，不应超过 ~50 行。禁止在 `page.tsx` 中堆砌 10+ 个 state 和复杂业务逻辑。
 
