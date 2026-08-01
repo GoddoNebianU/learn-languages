@@ -21,7 +21,7 @@
     "format:fix": "prettier --write .",
     "postinstall": "prisma generate",
     "prepare": "husky",
-    "preinstall": "git config --local url.\"https://github.com/GoddoNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
+    "preinstall": "git config --global url.\"https://github.com/GoddoNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
   },
   "dependencies": {
     "@goddonebianu/design-system": "git+https://github.com/GoddoNebianU/design-system.git#main",
