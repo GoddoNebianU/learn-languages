@@ -55,7 +55,7 @@ export function NavbarBar({ children, className, ...props }: NavbarBarProps) {
     <header
       className={cn(
         "flex h-16 w-full items-center justify-between bg-primary-500 px-4 text-white shadow-sm md:px-8",
-        className
+        className,
       )}
       {...props}
     >

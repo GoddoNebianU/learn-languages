@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
-import { getServices, getTtsConfig } from "@/lib/capability";
+import { getTtsConfig } from "@/lib/capability";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -41,8 +41,7 @@ const MAX_POLLS = 55;
 // ==================== 配置访问 ====================
 
 async function getTtsProviderConfig() {
-  const services = await getServices();
-  const c = getTtsConfig(services);
+  const c = getTtsConfig();
   return { apiKey: c.apiKey };
 }
 

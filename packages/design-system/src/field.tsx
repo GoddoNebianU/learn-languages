@@ -25,7 +25,14 @@ interface FieldProps {
   className?: string;
 }
 
-export function Field({ label, errorText, helperText, required, children, className }: FieldProps) {
+export function Field({
+  label,
+  errorText,
+  helperText,
+  required,
+  children,
+  className,
+}: FieldProps) {
   const autoId = useId();
   const id = children.props.id ?? autoId;
   const errorId = `${id}-error`;
@@ -41,17 +48,24 @@ export function Field({ label, errorText, helperText, required, children, classN
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={id} className="mb-1 block text-sm font-medium text-foreground">
+        <label
+          htmlFor={id}
+          className="mb-1 block text-sm font-medium text-foreground"
+        >
           {label}
           {required && <span className="ml-0.5 text-error-500">*</span>}
         </label>
       )}
       {child}
       {errorText && (
-        <p id={errorId} className="mt-1 text-sm text-error-500">{errorText}</p>
+        <p id={errorId} className="mt-1 text-sm text-error-500">
+          {errorText}
+        </p>
       )}
       {!errorText && helperText && (
-        <p id={helpId} className="mt-1 text-sm text-muted-foreground">{helperText}</p>
+        <p id={helpId} className="mt-1 text-sm text-muted-foreground">
+          {helperText}
+        </p>
       )}
     </div>
   );

@@ -100,6 +100,10 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 - **路径别名** `@/*` → `src/*`（tsconfig paths）。
 - **错误处理**：`async/await` + try/catch，或 `.then().catch()`——不留空 catch、不吞异常。
 
+## 环境配置
+
+learn-sciences **不读取任何 `process.env.*`**（已验证），仅消费 Next.js 自带的 `NODE_ENV`（在 `src/components/ServiceWorkerRegister.tsx:20` 处用于区分 dev/prod SW 注册策略）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-sciences/Dockerfile` 里 line 21 之后的 ENV placeholder 块存在仅为模板对齐（与其他 4 个 app 的 Dockerfile 结构一致），构建与运行均不消费这些值——`next build && serwist build` 与 standalone server 不需要任何业务环境变量。
+
 ## 命令速查
 
 ```bash

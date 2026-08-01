@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createLogger } from "@/lib/logger";
-import { getServices, getLlmConfig } from "@/lib/capability";
+import { getLlmConfig } from "@/lib/capability";
 import { captureAIGeneration } from "@/lib/observability/ai-tracing";
 
 const log = createLogger("llm");
@@ -89,11 +89,10 @@ async function getAnswer(
   prompt: string | ChatMessage[],
   options?: { jsonMode?: boolean }
 ): Promise<string> {
-  const services = await getServices();
-  const { apiKey, apiUrl, modelName } = getLlmConfig(services);
+  const { apiKey, apiUrl, modelName } = getLlmConfig();
 
   if (!apiKey) {
-    throw new Error("LLM API key is not configured. Set services.llm.apiKey in config.json.");
+    throw new Error("LLM_API_KEY is not configured. Set it in your .env file.");
   }
 
   const messages: ChatMessage[] =
@@ -170,11 +169,10 @@ async function getAnswer(
 
 /** Streaming variant of `getAnswer` — yields incremental content deltas from the DeepSeek SSE response (`data: [DONE]` terminates). No retry: a mid-stream retry would need to re-send the entire request. */
 async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string> {
-  const services = await getServices();
-  const { apiKey, apiUrl, modelName } = getLlmConfig(services);
+  const { apiKey, apiUrl, modelName } = getLlmConfig();
 
   if (!apiKey) {
-    throw new Error("LLM API key is not configured. Set services.llm.apiKey in config.json.");
+    throw new Error("LLM_API_KEY is not configured. Set it in your .env file.");
   }
 
   const body: Record<string, unknown> = {

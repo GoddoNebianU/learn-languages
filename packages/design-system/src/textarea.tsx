@@ -9,7 +9,9 @@ export type TextareaVariant = VariantProps<typeof fieldVariants>["variant"];
 export type TextareaSize = VariantProps<typeof fieldVariants>["size"];
 
 export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>, VariantProps<typeof fieldVariants> {
+  extends
+    React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+    VariantProps<typeof fieldVariants> {
   autoResize?: boolean;
   containerClassName?: string;
 }
@@ -27,7 +29,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       rows = 3,
       ...props
     },
-    ref
+    ref,
   ) => {
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       if (autoResize) {
@@ -54,7 +56,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     ) : (
       textareaEl
     );
-  }
+  },
 );
 
 Textarea.displayName = "Textarea";

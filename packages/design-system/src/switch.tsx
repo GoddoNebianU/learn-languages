@@ -15,8 +15,10 @@ import { focusRing, disabledStyles } from "./_shared";
  * <Switch checked={enabled} onCheckedChange={setEnabled} />
  * ```
  */
-export interface SwitchProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "type"> {
+export interface SwitchProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onChange" | "type"
+> {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
 }
@@ -37,19 +39,19 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
           focusRing,
           disabledStyles,
           checked ? "bg-primary-500" : "bg-border",
-          className
+          className,
         )}
         {...props}
       >
         <span
           className={cn(
             "inline-block h-4 w-4 transform rounded-full bg-card shadow transition-transform",
-            checked ? "translate-x-6" : "translate-x-1"
+            checked ? "translate-x-6" : "translate-x-1",
           )}
         />
       </button>
     );
-  }
+  },
 );
 
 Switch.displayName = "Switch";

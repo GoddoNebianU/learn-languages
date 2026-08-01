@@ -52,11 +52,13 @@ const progressVariants = cva(
       size: "md",
       variant: "default",
     },
-  }
+  },
 );
 
 interface ProgressProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof progressVariants> {
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof progressVariants> {
   value: number;
   showLabel?: boolean;
   label?: string;
@@ -100,7 +102,7 @@ export function Progress({
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-500 ease-out",
-                indeterminate && "animate-pulse"
+                indeterminate && "animate-pulse",
               )}
               style={{ width: `${clampedValue}%` }}
             />

@@ -18,10 +18,31 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# config.json is included by COPY . . (NOT in .dockerignore) — Next.js reads it
-# at build time for NEXT_PUBLIC_* inlining (next.config.ts env block) and the
-# server bundle statically imports it via src/lib/config.ts. Values are baked
-# into the image; to change config, edit config.json and rebuild.
+# Build-time ENV placeholders — real values injected at runtime via docker-compose
+# env_file. These exist solely so t3-env createEnv() parse doesn't crash during
+# `next build`. NEXT_PUBLIC_* are ARG-overridable (baked into the client bundle
+# at build time); server values are dev-defaults overwritten at runtime.
+ARG NEXT_PUBLIC_BASE_URL="http://lang.dev.lernu.cc:43221"
+ARG NEXT_PUBLIC_LERNU_ORIGIN="http://dev.lernu.cc:43220"
+ARG NEXT_PUBLIC_POSTHOG_KEY=""
+ARG NEXT_PUBLIC_POSTHOG_HOST="https://app.posthog.com"
+ENV DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev" \
+    BETTER_AUTH_SECRET=REDACTED
+    BETTER_AUTH_URL="http://lang.dev.lernu.cc:43221" \
+    NODE_ENV="development" \
+    ENABLE_SIGNUP="true" \
+    ENABLE_USER_PROFILE="true" \
+    ENABLE_SOCIAL="true" \
+    ENABLE_EMAIL="true" \
+    LLM_API_KEY=REDACTED
+    LLM_API_URL="https://api.deepseek.com" \
+    LLM_MODEL_NAME="deepseek-chat" \
+    TTS_API_KEY=REDACTED
+    RATE_LIMIT_DAILY_LIMIT="3000" \
+    NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL \
+    NEXT_PUBLIC_LERNU_ORIGIN=$NEXT_PUBLIC_LERNU_ORIGIN \
+    NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY \
+    NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
 RUN pnpm -r run postinstall

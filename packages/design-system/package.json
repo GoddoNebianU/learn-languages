@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Pure presentation-layer UI primitives (Radix + CVA) shared across lernu.cc projects. Ships TypeScript source for Tailwind v4 @source scanning.",
   "license": "MIT",
+  "scripts": {
+    "lint": "eslint src/"
+  },
   "exports": {
     "./cn": {
       "types": "./src/cn.ts",
@@ -173,6 +176,9 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.6.0"
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0"
   }
 }

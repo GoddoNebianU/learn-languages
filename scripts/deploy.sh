@@ -50,6 +50,20 @@ sync_configs() {
   info "配置同步完成"
 }
 
+# ─── 跨 app 不变量校验（VPS 侧 .env 真值） ───
+# SCP 上传脚本 → SSH 在 VPS 上 --strict 执行（要求真实 .env 存在）。
+# 操作机本地 .env 与 VPS .env 可能漂移（DEPLOY.md §7：直接在 VPS 改），
+# 因此必须以 VPS 上的真值为校验基准，而不是本地。
+check_invariants() {
+  info "校验跨 app 不变量（VPS 侧 .env）..."
+  scp "$ROOT/scripts/check-cross-app-invariants.ts" "$VPS:$VPS_PATH/scripts/" >/dev/null
+  if ! ssh "$VPS" "cd $VPS_PATH && npx --yes tsx scripts/check-cross-app-invariants.ts --strict"; then
+    err "Invariant check FAILED — deploy aborted"
+    exit 1
+  fi
+  info "不变量校验通过"
+}
+
 # ─── 本地 build ───
 build_images() {
   info "本地 build 所有镜像..."
@@ -130,15 +144,18 @@ echo "=========================================="
 case "$MODE" in
   --push-only)
     sync_configs
+    check_invariants
     push_images
     deploy_vps
     ;;
   --vps-only)
     sync_configs
+    check_invariants
     deploy_vps
     ;;
   *)
     sync_configs
+    check_invariants
     build_images
     push_images
     deploy_vps

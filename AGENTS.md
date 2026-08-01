@@ -174,6 +174,43 @@ monorepo 有两个共享包，位于 `packages/`，均以 **pnpm workspace 包**
 
 部署/运维详细 runbook（CF Tunnel 一次性设置、secrets provisioning、smoke test、更新、rollback）见 [`DEPLOY.md`](./DEPLOY.md)。
 
+## 配置系统（.env 统一）
+
+所有 app 的配置统一走 `process.env`，无 JSON 配置文件。需要校验的 app 用 `src/lib/env.ts` 暴露类型化导出。
+
+**各 app 配置形态：**
+
+| app              | `src/lib/env.ts` | 校验方式                 | 备注                                 |
+| ---------------- | ---------------- | ------------------------ | ------------------------------------ |
+| learn-everything | 有               | `@t3-oss/env-nextjs`+Zod | SSO 宿主，SMTP/auth/portal 全 env 化 |
+| learn-languages  | 有               | `@t3-oss/env-nextjs`+Zod | 原 `config.json` 已移除（见下）      |
+| learn-together   | 有               | 直读 `process.env`       | 无 t3-env 包装，`env.ts` 聚合导出    |
+| learn-music      | 无               | 无                       | config-free，仅少量 `NEXT_PUBLIC_*`  |
+| learn-sciences   | 无               | 无                       | config-free，仅少量 `NEXT_PUBLIC_*`  |
+
+**learn-languages `config.json` 已移除：** 原 `config.json`（运行时 JSON 配置）+ `src/lib/config.ts`（加载器）已完整删除。所有配置项（DB / auth / LLM / TTS / 4 个 feature flag / rate limit）改由 `src/lib/env.ts` 的 `serverEnv`（`@t3-oss/env-nextjs` + Zod v4）从 `process.env` 校验读取。capability 系统（`src/lib/capability/`）同步改读 `serverEnv.ENABLE_*` / `serverEnv.LLM_*`。
+
+**跨 app 不变量：** 部分 secret 必须跨 app 一致，否则静默故障：
+
+- `BETTER_AUTH_SECRET`：learn-everything + learn-languages + learn-together 三端同值（SSO HMAC 签名，不一致则 token 跨 app 解析失败）
+- `CRON_SECRET`：cron sidecar + learn-together 同值（cron 鉴权，不一致则 sweep 静默 401）
+
+`scripts/check-cross-app-invariants.ts` 读各 app 的 `.env` 比对这两个 key。`scripts/deploy.sh` 在 VPS 侧部署前以 `--strict` 模式强制执行（要求真实 `.env`，不允许 `.env.example` 兜底），drift 则部署中止。本地手动校验：`npx tsx scripts/check-cross-app-invariants.ts`。
+
+**Docker `NEXT_PUBLIC_*` build-args：** Next.js 的 `NEXT_PUBLIC_*` 在 build 时烘焙进 client bundle，运行时 `env_file` 无法覆盖。各 auth app 的 `Dockerfile` 用 `ARG NEXT_PUBLIC_*`（带 dev 默认值）接收，`docker-compose.yml` 的 `build.args` 从 operator shell 的 `<APP_PREFIX>_NEXT_PUBLIC_*` 映射传入。learn-languages 示例：
+
+```yaml
+# docker-compose.yml（节选）
+learn-languages:
+  build:
+    dockerfile: apps/learn-languages/Dockerfile
+    args:
+      NEXT_PUBLIC_BASE_URL: ${LEARN_LANGUAGES_NEXT_PUBLIC_BASE_URL:-https://lang.lernu.cc}
+      NEXT_PUBLIC_LERNU_ORIGIN: ${LEARN_LANGUAGES_NEXT_PUBLIC_LERNU_ORIGIN:-https://lernu.cc}
+```
+
+operator 不 export 这些变量时回落到 compose 内的 production 默认值，生产部署零配置。非默认构建（staging 等）需在 `docker compose build` 前 export 对应变量。Server-side env（`DATABASE_URL` / `BETTER_AUTH_SECRET` / `LLM_API_KEY` 等）不走 build-arg，运行时由 `env_file: [apps/<app>/.env]` 注入，详见 DEPLOY.md §2。
+
 ## 本地开发（dev.lernu.cc pseudo-subdomains + 跨子域 SSO）
 
 本地 dev 通过 `dev.lernu.cc` 这一组 **真实 lernu.cc 域名的伪子域名**（`dev.lernu.cc` / `lang.dev.lernu.cc` / `music.dev.lernu.cc` / `sci.dev.lernu.cc` / `room.dev.lernu.cc`）跑 5 个 Next.js dev server，**完全复用生产 SSO 架构**（cookie domain `lernu.cc`、跨子域 cookie 自动登录、宿主+消费者三端对称）。

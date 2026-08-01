@@ -133,6 +133,8 @@ const userId = auth;
 
 **Cron sweep**（`app/api/cron/sweep/route.ts`，由 monorepo 的 cron sidecar 每分钟触发）：`CRON_SECRET` 守卫（`Authorization: Bearer $CRON_SECRET`，cron 容器自动发），扫描全库做离线用户 auto-0 + 无人房间解散。这是离线用户 auto-0 的唯一路径（sync 的懒变体只覆盖持续轮询的用户）。`CRON_SECRET` 生产必设，未配则路由返 503 拒绝执行。
 
+**`CRON_SECRET` parity**（与 `BETTER_AUTH_SECRET` 跨端同值同理）：`CRON_SECRET` 经 `src/lib/env.ts`（serverEnv zod schema）校验，必须与 monorepo 根 `cron/.env` 同值——cron sidecar 用它发 `Authorization: Bearer $CRON_SECRET` 请求 `/api/cron/sweep`，本 app 用同值校验。改一边不改另一边 → cron 调用 401、离线用户的 auto-0 与无人房间解散全部失效（在线用户仍由 sync 懒变体兜底，但离线用户的兜底路径彻底断掉）。dev 环境两端的 `.env` 也必须同值（dev server + cron sidecar 同时跑时）。
+
 ## 房间生命周期
 
 - **房间存在条件**：至少 1 个在线成员。无人房间由 sync（懒）或 cron（扫描）解散。
@@ -198,7 +200,7 @@ src/
 │   ├── auth-redirect.ts       # loginRedirectUrl + hostLogoutUrl（指向 lernu.cc）
 │   ├── action-result.ts       # ActionResult 类型 + UNAUTHORIZED_RESULT + withActionErrorHandling
 │   ├── db/                    # Prisma client（PrismaPg adapter，generated/prisma/）
-│   ├── env.ts                 # zod 校验 DATABASE_URL/BETTER_AUTH_*/NEXT_PUBLIC_BASE_URL/CRON_SECRET
+│   ├── env.ts                 # serverEnv zod 校验 DATABASE_URL/BETTER_AUTH_*/NEXT_PUBLIC_BASE_URL/CRON_SECRET（CRON_SECRET 必须与 cron sidecar 同值）
 │   ├── errors.ts              # ExpectedError / ValidateError / LookUpError
 │   └── logger/                # Winston
 ├── modules/                   # 业务三层（room/room-view/checkin/sync/shared）

@@ -18,7 +18,10 @@ import * as React from "react";
 import { cn } from "./cn";
 import { focusRing } from "./_shared";
 
-export interface RangeProps extends Omit<React.ComponentPropsWithoutRef<"input">, "onChange"> {
+export interface RangeProps extends Omit<
+  React.ComponentPropsWithoutRef<"input">,
+  "onChange"
+> {
   /** 当前值 */
   value: number;
   /** 值变化回调 */
@@ -30,7 +33,10 @@ export interface RangeProps extends Omit<React.ComponentPropsWithoutRef<"input">
 }
 
 export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
-  ({ value, min = 0, max, onChange, disabled = false, className, ...props }, ref) => {
+  (
+    { value, min = 0, max, onChange, disabled = false, className, ...props },
+    ref,
+  ) => {
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       const newValue = parseInt(event.target.value, 10);
       onChange(newValue);
@@ -51,7 +57,7 @@ export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
           "h-2 w-full cursor-pointer appearance-none rounded-lg",
           focusRing,
           disabled && "cursor-not-allowed opacity-50",
-          className
+          className,
         )}
         style={{
           background: `linear-gradient(to right, var(--color-primary-700, #374151) 0%, var(--color-primary-700, #374151) ${progressPercentage}%, var(--color-border, #e5e7eb) ${progressPercentage}%, var(--color-border, #e5e7eb) 100%)`,
@@ -59,7 +65,7 @@ export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
         {...props}
       />
     );
-  }
+  },
 );
 
 Range.displayName = "Range";

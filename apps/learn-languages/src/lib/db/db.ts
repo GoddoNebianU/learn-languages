@@ -1,8 +1,8 @@
 import { PrismaClient } from "../../../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { config } from "../config";
+import { serverEnv } from "../env";
 
-const adapter = new PrismaPg({ connectionString: config.database.url });
+const adapter = new PrismaPg({ connectionString: serverEnv.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 export { prisma };

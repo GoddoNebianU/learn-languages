@@ -18,7 +18,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# Build-time env (union of ALL apps' zod requirements for prisma generate + next build)
+# learn-sciences reads only NODE_ENV (in ServiceWorkerRegister.tsx:20); placeholder block retained for template alignment
 ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
 ENV DATABASE_URL=$DATABASE_URL \
     BETTER_AUTH_SECRET=REDACTED

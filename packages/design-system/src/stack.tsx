@@ -72,11 +72,13 @@ const stackVariants = cva(
       justify: "start",
       wrap: false,
     },
-  }
+  },
 );
 
 interface StackProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof stackVariants> {
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof stackVariants> {
   children: React.ReactNode;
   gap?: number | string;
   inline?: boolean;
@@ -98,9 +100,11 @@ function Stack({
       className={cn(
         stackVariants({ direction, align, justify, wrap }),
         gap &&
-          (typeof gap === "number" ? (GAP_MAP[gap] ?? `gap-[${gap * 0.25}rem]`) : `gap-[${gap}]`),
+          (typeof gap === "number"
+            ? (GAP_MAP[gap] ?? `gap-[${gap * 0.25}rem]`)
+            : `gap-[${gap}]`),
         inline && "inline-flex",
-        className
+        className,
       )}
       {...props}
     >

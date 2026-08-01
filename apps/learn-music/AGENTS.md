@@ -114,6 +114,10 @@ pnpm format:fix     # prettier --write .
 
 Husky `pre-commit` runs `lint-staged` (eslint on `*.{ts,tsx}`, prettier --check on `*.{ts,tsx,css,json,md}`).
 
+## 环境配置
+
+learn-music **不读取任何 `process.env.*`**（已验证）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-music/Dockerfile` 里 line 21 之后的 ENV placeholder 块存在仅为模板对齐（与其他 4 个 app 的 Dockerfile 结构一致），构建与运行均不消费这些值——`next build` 与 standalone server 不需要任何环境变量。
+
 ## NOTES
 
 - `pitchy` library handles mic pitch detection — see `src/lib/useMicPitch.ts`.

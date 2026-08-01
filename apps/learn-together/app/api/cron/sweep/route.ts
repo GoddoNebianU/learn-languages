@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { serverEnv } from "@/lib/env";
 import { createLogger } from "@/lib/logger";
 import { cronSweepAllRooms } from "@/modules/sync/cron-service";
 
@@ -18,7 +19,7 @@ export const maxDuration = 300;
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
   const provided = req.headers.get("authorization");
-  const secret = process.env.CRON_SECRET;
+  const secret = serverEnv.CRON_SECRET;
   if (!secret) {
     log.error("CRON_SECRET not configured — refusing to run sweep");
     return NextResponse.json({ error: "Cron secret not configured" }, { status: 503 });

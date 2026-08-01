@@ -6,7 +6,11 @@ export const Table = React.forwardRef<
   React.TableHTMLAttributes<HTMLTableElement>
 >(function Table({ className, children, ...props }, ref) {
   return (
-    <table ref={ref} className={cn("w-full border-collapse text-sm", className)} {...props}>
+    <table
+      ref={ref}
+      className={cn("w-full border-collapse text-sm", className)}
+      {...props}
+    >
       {children}
     </table>
   );
@@ -17,7 +21,11 @@ export const THead = React.forwardRef<
   React.HTMLAttributes<HTMLTableSectionElement>
 >(function THead({ className, children, ...props }, ref) {
   return (
-    <thead ref={ref} className={cn("border-b-2 border-border-secondary", className)} {...props}>
+    <thead
+      ref={ref}
+      className={cn("border-b-2 border-border-secondary", className)}
+      {...props}
+    >
       {children}
     </thead>
   );
@@ -27,7 +35,11 @@ export const TBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(function TBody({ className, children, ...props }, ref) {
-  return <tbody ref={ref} className={cn(className)} {...props}>{children}</tbody>;
+  return (
+    <tbody ref={ref} className={cn(className)} {...props}>
+      {children}
+    </tbody>
+  );
 });
 
 export const TR = React.forwardRef<
@@ -35,7 +47,14 @@ export const TR = React.forwardRef<
   React.HTMLAttributes<HTMLTableRowElement>
 >(function TR({ className, children, ...props }, ref) {
   return (
-    <tr ref={ref} className={cn("border-b border-border-secondary last:border-0", className)} {...props}>
+    <tr
+      ref={ref}
+      className={cn(
+        "border-b border-border-secondary last:border-0",
+        className,
+      )}
+      {...props}
+    >
       {children}
     </tr>
   );
@@ -46,7 +65,14 @@ export const TH = React.forwardRef<
   React.ThHTMLAttributes<HTMLTableCellElement>
 >(function TH({ className, children, ...props }, ref) {
   return (
-    <th ref={ref} className={cn("py-2 px-4 text-left font-semibold text-foreground", className)} {...props}>
+    <th
+      ref={ref}
+      className={cn(
+        "py-2 px-4 text-left font-semibold text-foreground",
+        className,
+      )}
+      {...props}
+    >
       {children}
     </th>
   );
@@ -57,7 +83,11 @@ export const TD = React.forwardRef<
   React.TdHTMLAttributes<HTMLTableCellElement>
 >(function TD({ className, children, ...props }, ref) {
   return (
-    <td ref={ref} className={cn("py-2 px-4 text-foreground-secondary", className)} {...props}>
+    <td
+      ref={ref}
+      className={cn("py-2 px-4 text-foreground-secondary", className)}
+      {...props}
+    >
       {children}
     </td>
   );

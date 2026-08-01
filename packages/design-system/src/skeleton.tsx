@@ -44,11 +44,13 @@ const skeletonVariants = cva(
       variant: "text",
       animated: true,
     },
-  }
+  },
 );
 
 export interface SkeletonProps
-  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof skeletonVariants> {}
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof skeletonVariants> {}
 
 /**
  * Skeleton 骨架屏组件
@@ -63,7 +65,11 @@ export function Skeleton({
     <div
       role="status"
       aria-busy="true"
-      className={cn("bg-background-tertiary", skeletonVariants({ variant, animated }), className)}
+      className={cn(
+        "bg-background-tertiary",
+        skeletonVariants({ variant, animated }),
+        className,
+      )}
       {...props}
     />
   );

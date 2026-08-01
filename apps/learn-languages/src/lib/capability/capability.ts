@@ -1,33 +1,40 @@
-import { config } from "@/lib/config";
+import { serverEnv } from "@/lib/env";
 
-// Capabilities & services are read from config.json (single source of truth,
-// baked at build time). No DB reads, no cache, no invalidation.
+// Capabilities & services are read from process.env via @/lib/env (validated
+// at startup by Zod). No DB reads, no cache, no invalidation.
 //
 // Public API stays async-shaped to keep callers stable (the previous impl was
 // async because it hit the DB; keep `await getCapabilities()` etc.).
 
+const capabilities = {
+  signup: serverEnv.ENABLE_SIGNUP,
+  userProfile: serverEnv.ENABLE_USER_PROFILE,
+  social: serverEnv.ENABLE_SOCIAL,
+  email: serverEnv.ENABLE_EMAIL,
+};
+
 export async function getCapabilities(): Promise<Record<string, boolean>> {
-  return { ...config.capabilities };
+  return { ...capabilities };
 }
 
 export async function hasCapability(name: string): Promise<boolean> {
-  return config.capabilities[name as keyof typeof config.capabilities] ?? false;
+  return capabilities[name as keyof typeof capabilities] ?? false;
 }
 
-export async function getServices() {
-  return config.services;
+// ─── Service config accessors ──
+
+export function getLlmConfig() {
+  return {
+    apiKey: serverEnv.LLM_API_KEY,
+    apiUrl: serverEnv.LLM_API_URL,
+    modelName: serverEnv.LLM_MODEL_NAME,
+  };
 }
 
-// ─── Service config accessors (typed pass-throughs) ──
-
-export function getLlmConfig(services: typeof config.services) {
-  return services.llm;
+export function getTtsConfig() {
+  return { apiKey: serverEnv.TTS_API_KEY };
 }
 
-export function getTtsConfig(services: typeof config.services) {
-  return services.tts;
-}
-
-export function getRateLimitConfig(services: typeof config.services) {
-  return services.rateLimit;
+export function getRateLimitConfig() {
+  return { dailyLimit: serverEnv.RATE_LIMIT_DAILY_LIMIT };
 }

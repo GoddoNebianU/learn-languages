@@ -1,4 +1,4 @@
-import { getServices, getRateLimitConfig } from "@/lib/capability";
+import { getRateLimitConfig } from "@/lib/capability";
 import { repoCountAiActionsSince } from "@/modules/rate-limit/rate-limit-repository";
 
 const AI_ACTIONS = [
@@ -15,8 +15,7 @@ export async function checkRateLimit(
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
 
-  const services = await getServices();
-  const { dailyLimit } = getRateLimitConfig(services);
+  const { dailyLimit } = getRateLimitConfig();
 
   const used = await repoCountAiActionsSince(userId, startOfDay, [...AI_ACTIONS]);
 

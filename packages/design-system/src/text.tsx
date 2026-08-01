@@ -30,7 +30,7 @@ const textVariants = cva("", {
   defaultVariants: {
     size: "md",
     weight: "normal",
-      tone: "default",
+    tone: "default",
     align: "left",
   },
 });
@@ -38,7 +38,8 @@ const textVariants = cva("", {
 type TextAs = "span" | "p" | "div" | "strong" | "em" | "label";
 
 interface TextProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof textVariants> {
   as?: TextAs;
 }

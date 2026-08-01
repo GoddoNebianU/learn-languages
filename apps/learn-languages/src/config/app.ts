@@ -3,7 +3,7 @@
  *
  * All "magic numbers" and tunable parameters that were previously
  * scattered across individual modules now live here.
- * Runtime/environment-dependent values live in src/lib/config.ts (config.json).
+ * Runtime/environment-dependent values live in src/lib/env.ts (process.env via zod).
  */
 
 // ─── Auth: IP Rate Limiting ─────────────────────────────

@@ -1,0 +1,31 @@
+name: check-invariants
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  env-example-doc-parity:
+    name: Cross-app env invariants (doc parity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # pnpm is pinned via corepack (package.json#packageManager).
+      - uses: pnpm/action-setup@v4
+
+      # Frozen lockfile — CI must fail if the lockfile is out of sync.
+      - run: pnpm install --frozen-lockfile
+
+      # NOTE: CI has no access to real .env (gitignored). This runs the
+      # invariant script in NON-strict mode, so it falls back to each
+      # app's .env.example. This therefore only validates DOC PARITY of
+      # the committed templates, NOT real secret parity. Real .env
+      # parity is enforced VPS-side by scripts/deploy.sh::check_invariants
+      # (which SSH-runs with --strict against the operator's actual .env).
+      - run: npx --yes tsx scripts/check-cross-app-invariants.ts

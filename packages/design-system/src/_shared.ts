@@ -10,8 +10,7 @@ import { cva } from "class-variance-authority";
 export const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-export const disabledStyles =
-  "disabled:cursor-not-allowed disabled:opacity-50";
+export const disabledStyles = "disabled:cursor-not-allowed disabled:opacity-50";
 
 export const transition = "transition-all duration-250";
 
@@ -28,7 +27,8 @@ export const fieldVariants = cva(
         bordered: "border-border bg-white",
         filled: "border-transparent bg-muted",
         search: "border-border-secondary bg-white pl-10 rounded-full",
-        light: "border-transparent bg-muted shadow-sm hover:bg-background-tertiary font-semibold cursor-pointer",
+        light:
+          "border-transparent bg-muted shadow-sm hover:bg-background-tertiary font-semibold cursor-pointer",
       },
       size: {
         sm: "h-9 px-3 text-sm",
@@ -42,14 +42,18 @@ export const fieldVariants = cva(
     },
     compoundVariants: [
       { variant: "filled", error: true, className: "bg-error-50" },
-      { variant: "light", error: true, className: "bg-error-50 hover:bg-error-100" },
+      {
+        variant: "light",
+        error: true,
+        className: "bg-error-50 hover:bg-error-100",
+      },
     ],
     defaultVariants: {
       variant: "default",
       size: "md",
       error: false,
     },
-  }
+  },
 );
 
 export type FieldVariant = "default" | "bordered" | "filled";

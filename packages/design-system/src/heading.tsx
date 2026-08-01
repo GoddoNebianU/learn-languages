@@ -19,7 +19,8 @@ const headingVariants = cva("text-foreground", {
 type HeadingLevel = "h1" | "h2" | "h3" | "h4";
 
 interface HeadingProps
-  extends React.HTMLAttributes<HTMLHeadingElement>,
+  extends
+    React.HTMLAttributes<HTMLHeadingElement>,
     VariantProps<typeof headingVariants> {
   level?: HeadingLevel;
 }
@@ -32,10 +33,7 @@ export function Heading({
 }: HeadingProps) {
   const Component = level;
   return (
-    <Component
-      className={cn(headingVariants({ level }), className)}
-      {...props}
-    >
+    <Component className={cn(headingVariants({ level }), className)} {...props}>
       {children}
     </Component>
   );

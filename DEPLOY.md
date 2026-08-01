@@ -95,7 +95,7 @@ Then edit each file and fill in real values. Generate secrets with:
 openssl rand -hex 32
 ```
 
-The root [`.env.example`](./.env.example) documents every key per app and uses prefixes only to disambiguate — when filling the per-app `.env`, **strip the prefix** (the apps read unprefixed keys like `DATABASE_URL`, `BETTER_AUTH_SECRET`, `SMTP_HOST`, ...).
+The root [`.env.example`](./.env.example) is an index: it lists which env file each app reads and flags the cross-app invariants. The actual keys (unprefixed: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `SMTP_HOST`, ...) live in each `apps/<app>/.env.example`. Copy those files verbatim, then fill in real values.
 
 ### CRITICAL cross-app invariants (silent breakage if violated)
 
@@ -141,6 +141,28 @@ docker compose ps            # all 7 should be Up
 First build is slow (pnpm install per app + `next build`). Subsequent builds reuse BuildKit layer cache (`--mount=type=cache,id=pnpm,...`). learn-languages is the heaviest (AI deps + Prisma client).
 
 If `docker compose up` fails immediately on `cron` with `env file ... not found`, you skipped §2 — every `env_file` entry must exist as a real file.
+
+### `NEXT_PUBLIC_*` build-args (baked at build time)
+
+Next.js bakes `NEXT_PUBLIC_*` variables into the client bundle at **build** time. Runtime `env_file` values cannot override them later. Each auth app's `Dockerfile` declares `ARG NEXT_PUBLIC_*` (with dev defaults so `next build` does not crash on missing vars), and `docker-compose.yml`'s `build.args` maps operator-shell vars onto them.
+
+For **learn-languages**, `docker-compose.yml` reads these from the operator's shell:
+
+| compose build-arg          | operator shell var                         | default if unset          |
+| -------------------------- | ------------------------------------------ | ------------------------- |
+| `NEXT_PUBLIC_BASE_URL`     | `LEARN_LANGUAGES_NEXT_PUBLIC_BASE_URL`     | `https://lang.lernu.cc`   |
+| `NEXT_PUBLIC_LERNU_ORIGIN` | `LEARN_LANGUAGES_NEXT_PUBLIC_LERNU_ORIGIN` | `https://lernu.cc`        |
+| `NEXT_PUBLIC_POSTHOG_KEY`  | `LEARN_LANGUAGES_NEXT_PUBLIC_POSTHOG_KEY`  | (empty, analytics off)    |
+| `NEXT_PUBLIC_POSTHOG_HOST` | `LEARN_LANGUAGES_NEXT_PUBLIC_POSTHOG_HOST` | `https://app.posthog.com` |
+
+**Production builds need no action.** If the operator shell does not export these vars, compose falls back to the production defaults above. For a non-default build (staging, custom domain), export before `docker compose build`:
+
+```bash
+export LEARN_LANGUAGES_NEXT_PUBLIC_BASE_URL=https://lang-staging.lernu.cc
+docker compose build learn-languages
+```
+
+Server-side env (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `LLM_API_KEY`, ...) is **not** baked. It is injected at runtime via `env_file: [apps/<app>/.env]` (see §2). Changing a server-side value only needs an `.env` edit plus `docker compose up -d <service>`; changing a `NEXT_PUBLIC_*` value requires a rebuild.
 
 ---
 

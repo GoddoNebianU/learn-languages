@@ -15,7 +15,18 @@ export interface SelectProps
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ variant = "default", size = "md", error = false, className, containerClassName, children, ...props }, ref) => {
+  (
+    {
+      variant = "default",
+      size = "md",
+      error = false,
+      className,
+      containerClassName,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     return (
       <div className={cn("relative", containerClassName)}>
         <select
@@ -23,7 +34,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           className={cn(
             fieldVariants({ variant, size, error }),
             "appearance-none items-center justify-between pr-8",
-            className
+            className,
           )}
           aria-invalid={error ? "true" : undefined}
           {...props}
@@ -38,7 +49,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         </div>
       </div>
     );
-  }
+  },
 );
 
 Select.displayName = "Select";

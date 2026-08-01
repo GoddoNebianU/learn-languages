@@ -18,7 +18,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# Build-time env (union of ALL apps' zod requirements for prisma generate + next build)
+# learn-together env.ts zod requirements — CRON_SECRET placeholder exists for build-time parse; operator MUST set it for production via env_file
 ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
 ENV DATABASE_URL=$DATABASE_URL \
     BETTER_AUTH_SECRET=REDACTED

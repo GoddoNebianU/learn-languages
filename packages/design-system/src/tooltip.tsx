@@ -19,7 +19,7 @@ const TooltipContent = React.forwardRef<
       className={cn(
         "z-modal overflow-hidden rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md",
         "data-[state=delayed-open]:animate-in data-[state=closed]:animate-out",
-        className
+        className,
       )}
       {...props}
     />
