@@ -1,0 +1,6 @@
+node_modules
+.next
+.omo
+.codegraph
+.env
+*.tsbuildinfo
