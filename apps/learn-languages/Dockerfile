@@ -18,20 +18,10 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# Build-time env (union of ALL apps' zod requirements for prisma generate + next build)
-ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
-ENV DATABASE_URL=$DATABASE_URL \
-    BETTER_AUTH_SECRET=REDACTED
-    BETTER_AUTH_URL="https://lang.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://lang.lernu.cc" \
-    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
-    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
-    SMTP_USER=REDACTED
-    CRON_SECRET=REDACTED
-    ADMIN_PASSWORD="build-placeholder" \
-    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
-    NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
-    NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
+# config.json is included by COPY . . (NOT in .dockerignore) — Next.js reads it
+# at build time for NEXT_PUBLIC_* inlining (next.config.ts env block) and the
+# server bundle statically imports it via src/lib/config.ts. Values are baked
+# into the image; to change config, edit config.json and rebuild.
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
 RUN pnpm -r run postinstall

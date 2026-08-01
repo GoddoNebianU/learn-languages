@@ -45,6 +45,9 @@ next-env.d.ts
 
 build.sh
 
+# Local config (real values, baked into build). Template is config.example.json.
+config.json
+
 test.ts
 test.js
 /generated/prisma

@@ -9,24 +9,6 @@ datasource db {
 }
 
 // ============================================
-// System Config & Capabilities
-// ============================================
-
-model SystemConfig {
-  id          Int      @id @default(1)
-  signup      Boolean  @default(true)
-  userProfile Boolean  @default(true)
-  social      Boolean  @default(true)
-  email       Boolean  @default(true)
-  services    Json     @default("{}")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@schema("learn-languages")
-  @@map("system_config")
-}
-
-// ============================================
 // User & Auth
 // ============================================
 

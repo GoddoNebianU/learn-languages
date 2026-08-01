@@ -4,7 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { username } from "better-auth/plugins";
 
 import { prisma } from "../db";
-import { serverEnv } from "../env";
+import { config } from "../config";
 
 // Thin consumer instance.
 //
@@ -24,10 +24,10 @@ import { serverEnv } from "../env";
 // ends to "secure only in prod" makes the cookie name identical in every
 // environment.
 export const auth = betterAuth({
-  secret: serverEnv.BETTER_AUTH_SECRET,
-  baseURL: serverEnv.BETTER_AUTH_URL,
+  secret: config.auth.secret,
+  baseURL: config.auth.url,
   advanced: {
-    useSecureCookies: serverEnv.NODE_ENV === "production",
+    useSecureCookies: process.env.NODE_ENV === "production",
     crossSubDomainCookies: {
       enabled: true,
       domain: "lernu.cc",

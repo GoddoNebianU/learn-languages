@@ -16,8 +16,9 @@ services:
       context: .
       dockerfile: apps/learn-languages/Dockerfile
       network: host
-    env_file:
-    - apps/learn-languages/.env
+    # Config is baked into the image at build time via apps/learn-languages/config.json
+    # (read by next.config.ts for NEXT_PUBLIC_* inlining and statically imported by
+    # src/lib/config.ts). No runtime env_file needed.
     restart: unless-stopped
     networks:
     - edge

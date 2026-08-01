@@ -1,8 +1,7 @@
 import winston from "winston";
 import { devTransport, prodConsoleTransport, getFileTransport } from "./transports";
-import { serverEnv } from "@/lib/env";
 
-const isDev = serverEnv.NODE_ENV !== "production";
+const isDev = process.env.NODE_ENV !== "production";
 
 const logLevel = process.env.LOG_LEVEL ?? (isDev ? "debug" : "info");
 

@@ -3,7 +3,7 @@
  *
  * All "magic numbers" and tunable parameters that were previously
  * scattered across individual modules now live here.
- * Environment-dependent values are still in src/lib/env.ts.
+ * Runtime/environment-dependent values live in src/lib/config.ts (config.json).
  */
 
 // ─── Auth: IP Rate Limiting ─────────────────────────────
@@ -16,22 +16,6 @@ export const AUTH = {
   LOGIN_MAX_FAILS: 5,
   /** Login rate-limit window in milliseconds (15 minutes) */
   LOGIN_WINDOW_MS: 15 * 60 * 1000,
-} as const;
-
-// ─── Admin Session ──────────────────────────────────────
-export const ADMIN = {
-  /** Cookie name for admin session token */
-  COOKIE_NAME: "admin_session",
-  /** JWT signing algorithm */
-  JWT_ALGORITHM: "HS256" as const,
-  /** Session expiry duration string (jose format) */
-  SESSION_TTL: "8h",
-  /** JWT issuer claim */
-  JWT_ISSUER: "learn-languages-admin",
-  /** JWT audience claim */
-  JWT_AUDIENCE: "admin-panel",
-  /** Cookie max-age in seconds (must match SESSION_TTL) */
-  COOKIE_MAX_AGE_S: 8 * 60 * 60,
 } as const;
 
 // ─── IP Limiter ─────────────────────────────────────────

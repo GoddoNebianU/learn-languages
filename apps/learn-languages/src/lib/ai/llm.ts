@@ -93,7 +93,7 @@ async function getAnswer(
   const { apiKey, apiUrl, modelName } = getLlmConfig(services);
 
   if (!apiKey) {
-    throw new Error("LLM API key is not configured. Set it in SystemConfig services.");
+    throw new Error("LLM API key is not configured. Set services.llm.apiKey in config.json.");
   }
 
   const messages: ChatMessage[] =
@@ -174,7 +174,7 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
   const { apiKey, apiUrl, modelName } = getLlmConfig(services);
 
   if (!apiKey) {
-    throw new Error("LLM API key is not configured. Set it in SystemConfig services.");
+    throw new Error("LLM API key is not configured. Set services.llm.apiKey in config.json.");
   }
 
   const body: Record<string, unknown> = {
