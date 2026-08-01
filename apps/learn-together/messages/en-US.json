@@ -1,0 +1,119 @@
+{
+  "lobby": {
+    "title": "Study Rooms",
+    "subtitle": "Join a live session or create your own room.",
+    "searchPlaceholder": "Search rooms…",
+    "create": "Create room",
+    "passwordProtected": "Password protected",
+    "onlineCount": "{count} online",
+    "ownerLabel": "Owner",
+    "emptyTitle": "No active rooms yet",
+    "emptyDescription": "Be the first — create a room and invite others to study together.",
+    "noResults": "No rooms match your search.",
+    "createDialog": {
+      "title": "Create a study room",
+      "description": "Set up a room for focused, collaborative study.",
+      "nameLabel": "Room name",
+      "namePlaceholder": "e.g. Focused study session",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "What will you study? (optional)",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Leave empty for an open room",
+      "passwordHint": "Optional. Members will need this password to join.",
+      "submit": "Create room",
+      "cancel": "Cancel",
+      "success": "Room created",
+      "errorNameRequired": "Please enter a room name.",
+      "errorGeneric": "Could not create the room. Please try again."
+    },
+    "joinDialog": {
+      "title": "Password required",
+      "description": "Enter the password to join \"{name}\".",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Room password",
+      "submit": "Join room",
+      "cancel": "Cancel",
+      "success": "Joined room",
+      "errorGeneric": "Could not join the room. Please try again."
+    }
+  },
+  "common": {
+    "openMenu": "Open menu",
+    "switchLanguage": "Switch language"
+  },
+  "navbar": {
+    "title": "Learn Together",
+    "sign_in": "Sign In",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "room": {
+    "tabs": {
+      "chat": "Chat",
+      "stats": "Statistics",
+      "settings": "Settings"
+    },
+    "onlineCount": "{count} online",
+    "back": "Back to lobby",
+    "syncOffline": "Connection lost — retrying…",
+    "dissolved": {
+      "title": "Room closed",
+      "description": "This room is no longer active. Returning to the lobby.",
+      "toast": "The room has been closed."
+    },
+    "chat": {
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "empty": "No messages yet. Say hello!",
+      "tooLong": "Message exceeds {max} characters.",
+      "emptyContent": "Message cannot be empty.",
+      "sendFailed": "Could not send the message. Please try again."
+    },
+    "checkin": {
+      "title": "Check in",
+      "description": "Rate your last study session.",
+      "timer": "{seconds}s left",
+      "timerExpired": "Time is up — recording as 0.",
+      "ratingLabel": "Self-rating",
+      "rating0": "Didn't study",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "What did you learn?",
+      "notePlaceholder": "Briefly describe what you studied…",
+      "noteRequired": "Please briefly describe what you learned.",
+      "submit": "Submit",
+      "success": "Check-in saved.",
+      "failed": "Could not save the check-in. Please try again."
+    },
+    "stats": {
+      "presentNow": "Online now",
+      "recentTitle": "Recent check-ins",
+      "colUser": "Member",
+      "colSlot": "Slot",
+      "colRating": "Rating",
+      "colNote": "Note",
+      "totalCheckIns": "{count} check-ins",
+      "empty": "No check-ins yet.",
+      "noNote": "None",
+      "anon": "Former member"
+    },
+    "settings": {
+      "name": "Room name",
+      "description": "Description",
+      "password": "Password",
+      "passwordSet": "Protected",
+      "passwordOpen": "Open",
+      "ownerBadge": "Owner",
+      "schedule": "Daily schedule",
+      "scheduleEmpty": "No schedule set.",
+      "scheduleHint": "Schedule is read-only in this version.",
+      "noDescription": "No description.",
+      "dangerZone": "Leave the room",
+      "leaveRoom": "Leave room",
+      "dissolveRoom": "Close room",
+      "leaveSuccess": "You left the room.",
+      "leaveFailed": "Could not leave the room. Please try again.",
+      "dissolveSuccess": "Room closed.",
+      "dissolveFailed": "Could not close the room. Please try again."
+    }
+  }
+}

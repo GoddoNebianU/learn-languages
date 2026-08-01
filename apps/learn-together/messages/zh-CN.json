@@ -1,0 +1,119 @@
+{
+  "lobby": {
+    "title": "学习房间",
+    "subtitle": "加入正在进行的自习，或创建你自己的房间。",
+    "searchPlaceholder": "搜索房间…",
+    "create": "创建房间",
+    "passwordProtected": "需要密码",
+    "onlineCount": "{count} 人在线",
+    "ownerLabel": "房主",
+    "emptyTitle": "暂无活跃房间",
+    "emptyDescription": "来当第一个吧——创建一个房间，邀请伙伴一起学习。",
+    "noResults": "没有找到匹配的房间。",
+    "createDialog": {
+      "title": "创建学习房间",
+      "description": "建立一个专注、协作的学习房间。",
+      "nameLabel": "房间名称",
+      "namePlaceholder": "例如：专注自习",
+      "descriptionLabel": "描述",
+      "descriptionPlaceholder": "你们要学什么？（可选）",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "留空则公开开放",
+      "passwordHint": "可选。成员加入时需要输入此密码。",
+      "submit": "创建房间",
+      "cancel": "取消",
+      "success": "房间已创建",
+      "errorNameRequired": "请输入房间名称。",
+      "errorGeneric": "无法创建房间，请重试。"
+    },
+    "joinDialog": {
+      "title": "需要密码",
+      "description": "输入密码以加入「{name}」。",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "房间密码",
+      "submit": "加入房间",
+      "cancel": "取消",
+      "success": "已加入房间",
+      "errorGeneric": "无法加入房间，请重试。"
+    }
+  },
+  "common": {
+    "openMenu": "打开菜单",
+    "switchLanguage": "切换语言"
+  },
+  "navbar": {
+    "title": "Learn Together",
+    "sign_in": "登录",
+    "profile": "个人资料",
+    "settings": "设置"
+  },
+  "room": {
+    "tabs": {
+      "chat": "聊天",
+      "stats": "统计",
+      "settings": "设置"
+    },
+    "onlineCount": "{count} 人在线",
+    "back": "返回大厅",
+    "syncOffline": "连接中断，正在重试…",
+    "dissolved": {
+      "title": "房间已关闭",
+      "description": "该房间已不再活跃，正在返回大厅。",
+      "toast": "房间已关闭。"
+    },
+    "chat": {
+      "placeholder": "写点什么…",
+      "send": "发送",
+      "empty": "还没有消息，打个招呼吧！",
+      "tooLong": "消息不能超过 {max} 个字符。",
+      "emptyContent": "消息不能为空。",
+      "sendFailed": "发送失败，请重试。"
+    },
+    "checkin": {
+      "title": "打卡",
+      "description": "为刚才的学习时段打个分吧。",
+      "timer": "剩余 {seconds} 秒",
+      "timerExpired": "时间到——将以 0 分记录。",
+      "ratingLabel": "自评",
+      "rating0": "没学习",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "这段时间学了啥？",
+      "notePlaceholder": "简要写写你学了什么…",
+      "noteRequired": "请简要写写你学了什么。",
+      "submit": "提交",
+      "success": "打卡已保存。",
+      "failed": "保存打卡失败，请重试。"
+    },
+    "stats": {
+      "presentNow": "当前在线",
+      "recentTitle": "近期打卡",
+      "colUser": "成员",
+      "colSlot": "时段",
+      "colRating": "评分",
+      "colNote": "笔记",
+      "totalCheckIns": "共 {count} 次打卡",
+      "empty": "还没有打卡记录。",
+      "noNote": "无",
+      "anon": "已退出成员"
+    },
+    "settings": {
+      "name": "房间名称",
+      "description": "描述",
+      "password": "密码",
+      "passwordSet": "已加密",
+      "passwordOpen": "开放",
+      "ownerBadge": "房主",
+      "schedule": "每日时间表",
+      "scheduleEmpty": "未设置时间表。",
+      "scheduleHint": "当前版本时间表为只读。",
+      "noDescription": "暂无描述。",
+      "dangerZone": "离开房间",
+      "leaveRoom": "离开房间",
+      "dissolveRoom": "关闭房间",
+      "leaveSuccess": "你已离开房间。",
+      "leaveFailed": "离开房间失败，请重试。",
+      "dissolveSuccess": "房间已关闭。",
+      "dissolveFailed": "关闭房间失败，请重试。"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "lobby": {
+    "title": "Studĉambroj",
+    "subtitle": "Aliĝu al vivanta sesio aŭ kreu vian propran ĉambron.",
+    "searchPlaceholder": "Serĉi ĉambrojn…",
+    "create": "Krei ĉambron",
+    "passwordProtected": "Protektita per pasvorto",
+    "onlineCount": "{count} enreta",
+    "ownerLabel": "Posedanto",
+    "emptyTitle": "Ankoraŭ nenia aktiva ĉambro",
+    "emptyDescription": "Estu la unua — kreu ĉambron kaj invitu aliajn studi kune.",
+    "noResults": "Neniu ĉambro kongruas kun via serĉo.",
+    "createDialog": {
+      "title": "Krei studĉambron",
+      "description": "Starigu ĉambron por fokusita, komuna studado.",
+      "nameLabel": "Nomo de ĉambro",
+      "namePlaceholder": "ekz. Fokusa studsesio",
+      "descriptionLabel": "Priskribo",
+      "descriptionPlaceholder": "Kion vi studos? (malnepra)",
+      "passwordLabel": "Pasvorto",
+      "passwordPlaceholder": "Malplena por malferma ĉambro",
+      "passwordHint": "Malnepra. Membroj bezonos ĉi tiun pasvorton por aliĝi.",
+      "submit": "Krei ĉambron",
+      "cancel": "Nuligi",
+      "success": "Ĉambro kreita",
+      "errorNameRequired": "Bonvolu enigi nomon de ĉambro.",
+      "errorGeneric": "Ne eblis krei la ĉambron. Bonvolu provi denove."
+    },
+    "joinDialog": {
+      "title": "Pasvorto bezonata",
+      "description": "Enigu la pasvorton por aliĝi al «{name}».",
+      "passwordLabel": "Pasvorto",
+      "passwordPlaceholder": "Ĉambra pasvorto",
+      "submit": "Aliĝi al ĉambro",
+      "cancel": "Nuligi",
+      "success": "Aliĝis al ĉambro",
+      "errorGeneric": "Ne eblis aliĝi al la ĉambro. Bonvolu provi denove."
+    }
+  },
+  "common": {
+    "openMenu": "Malfermi menuon",
+    "switchLanguage": "Ŝanĝi lingvon"
+  },
+  "navbar": {
+    "title": "Learn Together",
+    "sign_in": "Ensaluti",
+    "profile": "Profilo",
+    "settings": "Agordoj"
+  },
+  "room": {
+    "tabs": {
+      "chat": "Babilo",
+      "stats": "Statistikoj",
+      "settings": "Agordoj"
+    },
+    "onlineCount": "{count} enreta",
+    "back": "Reen al la vestiblo",
+    "syncOffline": "Konekto perdiĝis — reprovas…",
+    "dissolved": {
+      "title": "Ĉambro fermiĝis",
+      "description": "Ĉi tiu ĉambro ne plu aktivas. Reirante al la vestiblo.",
+      "toast": "La ĉambro fermiĝis."
+    },
+    "chat": {
+      "placeholder": "Skribu mesaĝon…",
+      "send": "Sendi",
+      "empty": "Ankoraŭ neniu mesaĝo. Salutu!",
+      "tooLong": "Mesaĝo superas {max} signojn.",
+      "emptyContent": "Mesaĝo ne povas esti malplena.",
+      "sendFailed": "Ne eblis sendi la mesaĝon. Bonvolu reprovi."
+    },
+    "checkin": {
+      "title": "Kontroli",
+      "description": "Pritaksu vian lastan studan seancon.",
+      "timer": "{seconds} s restas",
+      "timerExpired": "Tempo finiĝis — registrita kiel 0.",
+      "ratingLabel": "Mempritakso",
+      "rating0": "Ne studis",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "Kion vi lernis?",
+      "notePlaceholder": "Resume priskribu kion vi studis…",
+      "noteRequired": "Bonvolu resume priskribi kion vi lernis.",
+      "submit": "Sendi",
+      "success": "Kontrolo konserviĝis.",
+      "failed": "Ne eblis konservi la kontrolon. Bonvolu reprovi."
+    },
+    "stats": {
+      "presentNow": "Enretaj nun",
+      "recentTitle": "Lastaj kontroloj",
+      "colUser": "Membro",
+      "colSlot": "Intervalo",
+      "colRating": "Pritakso",
+      "colNote": "Noto",
+      "totalCheckIns": "{count} kontroloj",
+      "empty": "Ankoraŭ neniu kontrolo.",
+      "noNote": "Neniu",
+      "anon": "Eksa membro"
+    },
+    "settings": {
+      "name": "Nomo de ĉambro",
+      "description": "Priskribo",
+      "password": "Pasvorto",
+      "passwordSet": "Protektita",
+      "passwordOpen": "Malferma",
+      "ownerBadge": "Posedanto",
+      "schedule": "Ĉiutaga horaro",
+      "scheduleEmpty": "Neniu horaro fiksita.",
+      "scheduleHint": "Horaro estas nurlega en ĉi tiu versio.",
+      "noDescription": "Neniu priskribo.",
+      "dangerZone": "Forlasi la ĉambron",
+      "leaveRoom": "Forlasi ĉambron",
+      "dissolveRoom": "Fermi ĉambron",
+      "leaveSuccess": "Vi forlasis la ĉambron.",
+      "leaveFailed": "Ne eblis forlasi la ĉambron. Bonvolu reprovi.",
+      "dissolveSuccess": "Ĉambro fermita.",
+      "dissolveFailed": "Ne eblis fermi la ĉambron. Bonvolu reprovi."
+    }
+  }
+}

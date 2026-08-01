@@ -1,0 +1,119 @@
+{
+  "lobby": {
+    "title": "ئۆگىنىش ئۆيلىرى",
+    "subtitle": "بىر ئۆگىنىش ئولىشىغا قوشۇلۇڭ ياكى ئۆزىڭىزنىڭ ئۆيىنى قۇرۇڭ.",
+    "searchPlaceholder": "ئۆي ئىزدەش…",
+    "create": "ئۆي قۇرۇش",
+    "passwordProtected": "پارول زۆرۈر",
+    "onlineCount": "{count} ئادەم توردا",
+    "ownerLabel": "خوجايىن",
+    "emptyTitle": "تېخى ئاكتىپ ئۆي يوق",
+    "emptyDescription": "بىرىنچى بولۇڭ — ئۆي قۇرۇپ باشقىلارنى بىللە ئۆگىنىشكە تەكلىپ قىلىڭ.",
+    "noResults": "ئىزدىشىڭىزگە ماس كېلىدىغان ئۆي تېپىلمىدى.",
+    "createDialog": {
+      "title": "ئۆگىنىش ئۆيى قۇرۇش",
+      "description": "كۆڭۈل قويۇپ ھەمكارلىشىپ ئۆگىنىدىغان ئۆي قۇرۇڭ.",
+      "nameLabel": "ئۆي نامى",
+      "namePlaceholder": "مەسىلەن: كۆڭۈل قويۇپ ئۆگىنىش",
+      "descriptionLabel": "چۈشەندۈرۈش",
+      "descriptionPlaceholder": "نېمە ئۆگىنىسىز؟ (ئىختىيارىي)",
+      "passwordLabel": "پارول",
+      "passwordPlaceholder": "ئوچۇق ئۆي ئۈچۈن قۇرۇق قويۇڭ",
+      "passwordHint": "ئىختىيارىي. ئەزالار قوشۇلۇشتا مۇشۇ پارولنى كىرگۈزىدۇ.",
+      "submit": "ئۆي قۇرۇش",
+      "cancel": "بىكار قىلىش",
+      "success": "ئۆي قۇرۇلدى",
+      "errorNameRequired": "ئۆي نامىنى كىرگۈزۈڭ.",
+      "errorGeneric": "ئۆينى قۇرالمىدۇق، قايتا سىناڭ."
+    },
+    "joinDialog": {
+      "title": "پارول زۆرۈر",
+      "description": "«{name}» گە قوشۇلۇش ئۈچۈن پارولنى كىرگۈزۈڭ.",
+      "passwordLabel": "پارول",
+      "passwordPlaceholder": "ئۆي پارولى",
+      "submit": "ئۆيگە قوشۇلۇش",
+      "cancel": "بىكار قىلىش",
+      "success": "ئۆيگە قوشۇلدىڭىز",
+      "errorGeneric": "ئۆيگە قوشۇلالمىدۇق، قايتا سىناڭ."
+    }
+  },
+  "common": {
+    "openMenu": "تىزىملىكنى ئېچىش",
+    "switchLanguage": "تىل ئالماشتۇرۇش"
+  },
+  "navbar": {
+    "title": "Learn Together",
+    "sign_in": "كىرىش",
+    "profile": "شەخسىي ئۇچۇر",
+    "settings": "تەڭشەكلەر"
+  },
+  "room": {
+    "tabs": {
+      "chat": "پاراڭخانا",
+      "stats": "ئىستاتىستىكا",
+      "settings": "تەڭشەكلەر"
+    },
+    "onlineCount": "{count} ئادەم توردا",
+    "back": "زالغا قايتىش",
+    "syncOffline": "باغلىنىش ئۈزۈلدى، قايتا سىنالماقتا…",
+    "dissolved": {
+      "title": "ئۆي تاقالدى",
+      "description": "بۇ ئۆي ئەمدى ئاكتىپ ئەمەس. زالغا قايتىۋاتىدۇ.",
+      "toast": "ئۆي تاقالدى."
+    },
+    "chat": {
+      "placeholder": "بىر نەرسە يازماق…",
+      "send": "ئەۋەتىش",
+      "empty": "تېخى ئۇچۇر يوق. سالاملىشىڭ!",
+      "tooLong": "ئۇچۇر {max} ھەرپتىن ئېشىپ كەتتى.",
+      "emptyContent": "ئۇچۇر بوش بولمايدۇ.",
+      "sendFailed": "ئۇچۇر ئەۋەتكىلى بولمىدى. قايتا سىناڭ."
+    },
+    "checkin": {
+      "title": "تىزىملاش",
+      "description": "ئاخىرقى ئۆگىنىش مەزگىلىڭىزنى باھالاڭ.",
+      "timer": "{seconds} سېكۇنت قالدى",
+      "timerExpired": "ۋاقىت توشتى — 0 دەپ خاتىرىلىنىدۇ.",
+      "ratingLabel": "ئۆز-ئۆزىنى باھالاش",
+      "rating0": "ئۆگەنمىدىم",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "نېمە ئۆگەندىڭىز؟",
+      "notePlaceholder": "ئۆگەنگەنلىرىڭىزنى قىسقىچە يېزىڭ…",
+      "noteRequired": "ئۆگەنگەنلىرىڭىزنى قىسقىچە يېزىڭ.",
+      "submit": "يوللاش",
+      "success": "تىزىملاش ساقلاندى.",
+      "failed": "تىزىملاش ساقلانمىدى. قايتا سىناڭ."
+    },
+    "stats": {
+      "presentNow": "ھازىر توردا",
+      "recentTitle": "يېقىنقى تەكشۈرۈشلەر",
+      "colUser": "ئەزا",
+      "colSlot": "مەزگىل",
+      "colRating": "نومۇر",
+      "colNote": "خاتىرە",
+      "totalCheckIns": "جەمئىي {count} قېتىم تەكشۈرۈش",
+      "empty": "تېخى تەكشۈرۈش يوق.",
+      "noNote": "يوق",
+      "anon": "ئايرىلغان ئەزا"
+    },
+    "settings": {
+      "name": "ئۆي نامى",
+      "description": "چۈشەندۈرۈش",
+      "password": "پارول",
+      "passwordSet": "قوغدالغان",
+      "passwordOpen": "ئوچۇق",
+      "ownerBadge": "ئىگىسى",
+      "schedule": "كۈنلۈك جەدۋەل",
+      "scheduleEmpty": "جەدۋەل بېكىتىلمىگەن.",
+      "scheduleHint": "بۇ نەشرىدە جەدۋەل پەقەت ئوقۇشقىلا بولىدۇ.",
+      "noDescription": "چۈشەندۈرۈش يوق.",
+      "dangerZone": "ئۆيدىن ئايرىلىش",
+      "leaveRoom": "ئۆيدىن ئايرىلىش",
+      "dissolveRoom": "ئۆينى تاقاش",
+      "leaveSuccess": "ئۆيدىن ئايرىلدىڭىز.",
+      "leaveFailed": "ئايرىلىش مەغلۇپ بولدى. قايتا سىناڭ.",
+      "dissolveSuccess": "ئۆي تاقالدى.",
+      "dissolveFailed": "تاقاش مەغلۇپ بولدى. قايتا سىناڭ."
+    }
+  }
+}
