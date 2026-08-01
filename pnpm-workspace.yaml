@@ -1,0 +1,26 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@prisma/client": true
+  "@prisma/engines": true
+  "@scarf/scarf": false
+  "@swc/core": true
+  "@tree-sitter-grammars/tree-sitter-yaml": true
+  better-sqlite3: true
+  core-js: false
+  core-js-pure: false
+  esbuild: true
+  prisma: true
+  sharp: true
+  tree-sitter: true
+  tree-sitter-json: true
+  unrs-resolver: true
+
+overrides:
+  "@types/react": 19.2.14
+  "@types/react-dom": 19.2.3
+
+sharedWorkspaceLockfile: true

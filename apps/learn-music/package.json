@@ -14,11 +14,10 @@
     "lint:i18n": "tsx scripts/lint/find-unused-i18n-keys.ts --check",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "prepare": "husky",
-    "preinstall": "git config --local url.\"https://github.com/GoddoNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
+    "prepare": "husky"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "github:GoddoNebianU/design-system#main",
+    "@goddonebianu/design-system": "workspace:*",
     "clsx": "^2.1.1",
     "lucide-react": "^1.0.1",
     "next": "^16.0.0",

@@ -1,0 +1,23 @@
+{
+  "name": "lernu.cc",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.19.0+sha512.7881f3ed590d472c4a955e2b88b2121791116066dcc88cbca3849ec9b60f1bbaa6d2ccb221fa91da4e1c65bef2bcbe379365aea7ac539c7bf86dedc3a1b22dce",
+  "scripts": {
+    "build": "pnpm -r --filter='./apps/*' build",
+    "dev:learn-everything": "pnpm --filter learn-everything dev",
+    "dev:learn-languages": "pnpm --filter learn-languages dev",
+    "dev:learn-music": "pnpm --filter learn-music dev",
+    "dev:learn-sciences": "pnpm --filter learn-sciences dev",
+    "dev:learn-together": "pnpm --filter learn-together dev",
+    "lint": "pnpm -r --filter='./apps/*' lint",
+    "lint:auth-schema-drift": "pnpm --filter learn-everything lint:auth-schema-drift && pnpm --filter learn-languages lint:auth-schema-drift && pnpm --filter learn-together lint:auth-schema-drift",
+    "typecheck": "pnpm -r --filter='./apps/*' typecheck",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.0.0"
+  }
+}

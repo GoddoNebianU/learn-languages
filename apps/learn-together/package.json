@@ -20,11 +20,10 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "postinstall": "prisma generate",
-    "prepare": "husky",
-    "preinstall": "git config --global url.\"https://github.com/GoddoNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
+    "prepare": "husky"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "github:GoddoNebianU/design-system#main",
+    "@goddonebianu/design-system": "workspace:*",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "bcryptjs": "^3.0.3",
