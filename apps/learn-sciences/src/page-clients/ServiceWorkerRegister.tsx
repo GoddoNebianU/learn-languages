@@ -2,7 +2,8 @@
 /* ==========================================================================
  * ServiceWorkerRegister.tsx — PWA SW 注册（client-only）
  *
- * 在 AppShell 顶层挂载一次。生产环境注册 /sw.js（Vercel 根域名，无 basePath）。
+ * 在 AppShell 顶层挂载一次。生产环境注册 /sw.js（standalone server 从
+ * public/ 提供，无 basePath）。
  *
  * - 仅在浏览器 useEffect 里访问 navigator（SSR 安全）
  * - 仅 production 注册：dev 下 sw.js 不存在（disablePrecacheManifest:true），

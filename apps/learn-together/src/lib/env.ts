@@ -11,7 +11,7 @@ const envSchema = z.object({
     .string()
     .url("NEXT_PUBLIC_BASE_URL must be a valid URL (e.g. https://together.lernu.cc)")
     .optional(),
-  /** Shared secret for the Vercel Cron sweep route. Required in production
+  /** Shared secret for the cron sidecar sweep route. Required in production
    * (the cron refuses to run without it); optional in dev (no cron triggers). */
   CRON_SECRET: z.string().min(1).optional(),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),

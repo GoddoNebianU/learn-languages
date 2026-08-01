@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -10,20 +11,21 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 /**
- * Next.js 16 静态导出配置（Vercel 部署）。
+ * Next.js 16 standalone server 配置（Docker 部署）。
  *
- * - output: "export" → 产 `out/` 静态 HTML，Vercel 检测到后部署静态站点（保留 PWA 离线能力）
- * - images.unoptimized: 静态导出不支持默认 Image Optimization loader
+ * - output: "standalone" → 产 `.next/standalone/`，含最小 node server + 依赖，
+ *   供 Docker 镜像直接运行（node server.js）
+ * - outputFileTracingRoot: monorepo 根（apps/<app>/ 上两级），让 file tracing
+ *   捕获 workspace 依赖（design-system 包源码）
  * - reactCompiler: 启用 React Compiler（与 learn-languages / learn-music 对齐）
  * - transpilePackages: 编译 @goddonebianu/design-system 包内的 TSX 源码（ship source 模式）
  *
- * 限制（来自 Next.js 静态导出文档）：
- *   不支持 Server Actions / middleware / Rewrites/Redirects/Headers / ISR /
- *   Image Optimization / 默认 loader。
+ * [locale] 段路由 + generateStaticParams 在 server 模式下仍有效（作为路由预渲染提示，
+ * 非硬约束）。
  */
 const nextConfig: NextConfig = {
-  output: "export",
-  images: { unoptimized: true },
+  output: "standalone",
+  outputFileTracingRoot: path.join(__dirname, "../../"),
   reactCompiler: true,
   transpilePackages: ["@goddonebianu/design-system"],
 };

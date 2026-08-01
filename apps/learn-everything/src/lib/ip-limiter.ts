@@ -3,9 +3,9 @@ import { IP_LIMITER } from "@/config/app";
 /**
  * In-memory IP rate limiter for the auth host.
  *
- * SERVERLESS CAVEAT (Vercel): each serverless instance keeps its own Map, so
- * this is BEST-EFFORT only — an attacker hitting multiple instances bypasses
- * the per-IP cap. On a single warm instance the limits hold normally. A real
+ * Single-instance limiter; multi-replica deployments need Redis. Each process
+ * keeps its own Map, so an attacker hitting multiple replicas bypasses the
+ * per-IP cap. On a single instance the limits hold normally. A real
  * shared-store limiter (Redis / Upstash) is a separate scope; for now we
  * accept the trade-off to avoid an external dependency.
  */

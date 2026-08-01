@@ -13,9 +13,11 @@ node_modules/
 .tmp/
 # 旧 Vite 产物（已切 Next.js，保留历史 ignore）
 dist/
-# Next.js 产物：静态导出（out/）+ 构建缓存与类型（.next/）
-out/
+# Next.js 产物：构建缓存与类型（.next/）
+# standalone server mode: serwist build 产 public/sw.js（注入 precache manifest，
+# 含内容哈希，每次构建变化），与 .next/ 同属构建产物
 .next/
+public/sw.js
 next-env.d.ts
 *.tsbuildinfo
 # AI 工具产物（OpenCode/OhMyOpenCode 会话与索引）

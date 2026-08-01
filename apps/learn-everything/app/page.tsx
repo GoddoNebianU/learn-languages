@@ -32,7 +32,7 @@ const PROJECTS: ProjectEntry[] = [
     icon: Atom,
   },
   {
-    href: "https://room.lernu.cc",
+    href: "https://together.lernu.cc",
     titleKey: "togetherTitle",
     descKey: "togetherDesc",
     icon: Users,

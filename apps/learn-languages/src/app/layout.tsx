@@ -7,8 +7,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Toaster } from "sonner";
 import { StrictMode } from "react";
 import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getCapabilities } from "@/lib/capability";
 import { CapabilityHydrator } from "@/components/capability-hydrator";
 import { PostHogProvider } from "./posthog-provider";
@@ -76,8 +74,6 @@ export default async function RootLayout({
             </ThemeProvider>
           </PostHogProvider>
         </StrictMode>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

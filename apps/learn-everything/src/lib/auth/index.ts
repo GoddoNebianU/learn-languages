@@ -45,19 +45,22 @@ export const auth = betterAuth({
   // ─── SSO triple (cross-subdomain session sharing) ────────────────────
   // secret must match every consumer (learn-languages, learn-together).
   // cookiePrefix stays at the default `better-auth` so the session cookie
-  // name is identical across hosts. useSecureCookies is NOT hardcoded —
-  // better-auth derives it from the baseURL protocol (https → __Secure-
-  // prefixed cookie; http://localhost → plain). The three prod subdomains
-  // are all https, so the cookie name is consistent across them.
+  // name is identical across hosts. useSecureCookies is explicitly pinned to
+  // NODE_ENV === "production" (root AGENTS.md SSO mandate) so the cookie
+  // name prefix is identical across host + consumers in BOTH dev (http → no
+  // __Secure- prefix) and prod (https → __Secure- prefix). Letting better-auth
+  // derive it from the baseURL protocol would let a dev/prod scheme mismatch
+  // silently break SSO with a __Secure- prefix asymmetry between apps.
   secret: serverEnv.BETTER_AUTH_SECRET,
   baseURL: serverEnv.BETTER_AUTH_URL,
   advanced: {
+    useSecureCookies: serverEnv.NODE_ENV === "production",
     crossSubDomainCookies: {
       enabled: true,
       domain: "lernu.cc",
     },
   },
-  trustedOrigins: ["https://lernu.cc", "https://lang.lernu.cc", "https://room.lernu.cc"],
+  trustedOrigins: ["https://lernu.cc", "https://lang.lernu.cc", "https://together.lernu.cc"],
 
   database: prismaAdapter(prisma, {
     provider: "postgresql",

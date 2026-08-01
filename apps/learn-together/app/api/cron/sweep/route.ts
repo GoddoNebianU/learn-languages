@@ -5,10 +5,9 @@ import { cronSweepAllRooms } from "@/modules/sync/cron-service";
 const log = createLogger("cron-sweep-route");
 
 /**
- * Vercel Cron sweep endpoint. Scheduled in vercel.json as `* * * * *` (every
- * minute). Guards on `Authorization: Bearer $CRON_SECRET` — Vercel Cron sends
- * this header automatically; without the secret anyone could trigger costly
- * full-DB sweeps.
+ * Cron sweep endpoint. Triggered by the cron sidecar container every minute
+ * (it sends `Authorization: Bearer $CRON_SECRET`). Without the secret anyone
+ * could trigger costly full-DB sweeps.
  *
  * Non-optional (Metis#2): the only path that auto-zeros offline users' slots
  * and dissolves rooms when nobody is syncing. The sync action's lazy variants
