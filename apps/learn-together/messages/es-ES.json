@@ -37,10 +37,15 @@
       "errorGeneric": "No se pudo unir a la sala. Inténtalo de nuevo."
     }
   },
+  "common": {
+    "openMenu": "Abrir menú",
+    "switchLanguage": "Cambiar idioma"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "Iniciar sesión",
-    "logout": "Cerrar sesión"
+    "title": "Learn Together",
+    "sign_in": "Iniciar sesión",
+    "profile": "Perfil",
+    "settings": "Ajustes"
   },
   "room": {
     "tabs": {

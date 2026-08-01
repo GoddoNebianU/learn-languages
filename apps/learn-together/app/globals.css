@@ -1,3 +1,8 @@
 @import "tailwindcss";
 @source "../node_modules/@goddonebianu/design-system/src";
 @import "@goddonebianu/design-system/tokens.css";
+
+:root {
+  --navbar-h: 4rem;
+  --page-min-h: calc(100dvh - var(--navbar-h));
+}

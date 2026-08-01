@@ -37,10 +37,15 @@
       "errorGeneric": "Impossibile unirsi alla stanza. Riprova."
     }
   },
+  "common": {
+    "openMenu": "Apri menu",
+    "switchLanguage": "Cambia lingua"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "Accedi",
-    "logout": "Esci"
+    "title": "Learn Together",
+    "sign_in": "Accedi",
+    "profile": "Profilo",
+    "settings": "Impostazioni"
   },
   "room": {
     "tabs": {

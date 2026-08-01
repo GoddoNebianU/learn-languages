@@ -37,10 +37,15 @@
       "errorGeneric": "Ne eblis aliĝi al la ĉambro. Bonvolu provi denove."
     }
   },
+  "common": {
+    "openMenu": "Malfermi menuon",
+    "switchLanguage": "Ŝanĝi lingvon"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "Ensaluti",
-    "logout": "Elsaluti"
+    "title": "Learn Together",
+    "sign_in": "Ensaluti",
+    "profile": "Profilo",
+    "settings": "Agordoj"
   },
   "room": {
     "tabs": {

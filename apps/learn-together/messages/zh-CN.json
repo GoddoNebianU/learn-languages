@@ -37,10 +37,15 @@
       "errorGeneric": "无法加入房间，请重试。"
     }
   },
+  "common": {
+    "openMenu": "打开菜单",
+    "switchLanguage": "切换语言"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "登录",
-    "logout": "退出"
+    "title": "Learn Together",
+    "sign_in": "登录",
+    "profile": "个人资料",
+    "settings": "设置"
   },
   "room": {
     "tabs": {

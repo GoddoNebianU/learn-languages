@@ -37,10 +37,15 @@
       "errorGeneric": "ئۆيگە قوشۇلالمىدۇق، قايتا سىناڭ."
     }
   },
+  "common": {
+    "openMenu": "تىزىملىكنى ئېچىش",
+    "switchLanguage": "تىل ئالماشتۇرۇش"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "كىرىش",
-    "logout": "چىكىنىش"
+    "title": "Learn Together",
+    "sign_in": "كىرىش",
+    "profile": "شەخسىي ئۇچۇر",
+    "settings": "تەڭشەكلەر"
   },
   "room": {
     "tabs": {

@@ -37,10 +37,15 @@
       "errorGeneric": "Raum konnte nicht beigetreten werden. Bitte erneut versuchen."
     }
   },
+  "common": {
+    "openMenu": "Menü öffnen",
+    "switchLanguage": "Sprache wechseln"
+  },
   "navbar": {
-    "brand": "Learn Together",
-    "login": "Anmelden",
-    "logout": "Abmelden"
+    "title": "Learn Together",
+    "sign_in": "Anmelden",
+    "profile": "Profil",
+    "settings": "Einstellungen"
   },
   "room": {
     "tabs": {
