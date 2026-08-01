@@ -21,8 +21,8 @@ COPY . .
 # Build-time env (Oracle round-2): zod validation + NEXT_PUBLIC inlining
 ENV DATABASE_URL="postgresql://build-placeholder" \
     BETTER_AUTH_SECRET=REDACTED
-    BETTER_AUTH_URL="https://together.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://together.lernu.cc"
+    BETTER_AUTH_URL="https://room.lernu.cc" \
+    NEXT_PUBLIC_BASE_URL="https://room.lernu.cc"
 RUN pnpm --filter learn-together build
 
 FROM node:22-slim AS runner

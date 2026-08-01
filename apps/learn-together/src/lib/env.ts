@@ -5,11 +5,11 @@ const envSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(1, "BETTER_AUTH_SECRET is required"),
   BETTER_AUTH_URL: z
     .string()
-    .url("BETTER_AUTH_URL must be a valid URL (e.g. https://together.lernu.cc)")
+    .url("BETTER_AUTH_URL must be a valid URL (e.g. https://room.lernu.cc)")
     .optional(),
   NEXT_PUBLIC_BASE_URL: z
     .string()
-    .url("NEXT_PUBLIC_BASE_URL must be a valid URL (e.g. https://together.lernu.cc)")
+    .url("NEXT_PUBLIC_BASE_URL must be a valid URL (e.g. https://room.lernu.cc)")
     .optional(),
   /** Shared secret for the cron sidecar sweep route. Required in production
    * (the cron refuses to run without it); optional in dev (no cron triggers). */

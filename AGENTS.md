@@ -62,7 +62,7 @@ lernu.cc/
 | PWA      | 无                                            | 无                                              | 无                                 | Serwist（injectManifest）                  | 无                                             |
 | Auth     | **better-auth（SSO 宿主）**                   | better-auth（**消费者**）                       | 无                                 | 无                                         | better-auth（**消费者**）                      |
 | DB       | **PostgreSQL + Prisma 7（auth schema 宿主）** | PostgreSQL + Prisma 7（learn-languages schema） | 无                                 | 无                                         | PostgreSQL + Prisma 7（learn-together schema） |
-| 部署     | Docker compose（`lernu.cc`）                  | Docker compose（`lang.lernu.cc`）               | Docker compose（`music.lernu.cc`） | Docker compose（`sci.lernu.cc`）           | Docker compose（`together.lernu.cc`）          |
+| 部署     | Docker compose（`lernu.cc`）                  | Docker compose（`lang.lernu.cc`）               | Docker compose（`music.lernu.cc`） | Docker compose（`sci.lernu.cc`）           | Docker compose（`room.lernu.cc`）              |
 
 **含义：**
 
@@ -150,15 +150,15 @@ monorepo 有两个共享包，位于 `packages/`，均以 **pnpm workspace 包**
 
 ### 子域名映射（canonical）
 
-| 子域名              | compose service    | app             |
-| ------------------- | ------------------ | --------------- |
-| `lernu.cc`          | `learn-everything` | 门户 + SSO 宿主 |
-| `lang.lernu.cc`     | `learn-languages`  | 学语言          |
-| `music.lernu.cc`    | `learn-music`      | 学音乐          |
-| `sci.lernu.cc`      | `learn-sciences`   | 学科学（PWA）   |
-| `together.lernu.cc` | `learn-together`   | 学一起 / 自习室 |
+| 子域名           | compose service    | app             |
+| ---------------- | ------------------ | --------------- |
+| `lernu.cc`       | `learn-everything` | 门户 + SSO 宿主 |
+| `lang.lernu.cc`  | `learn-languages`  | 学语言          |
+| `music.lernu.cc` | `learn-music`      | 学音乐          |
+| `sci.lernu.cc`   | `learn-sciences`   | 学科学（PWA）   |
+| `room.lernu.cc`  | `learn-together`   | 学一起 / 自习室 |
 
-> 子域名是 canonical 的——学习室项目子域名为 `together.lernu.cc`（旧名已废弃）。
+> 子域名是 canonical 的——学习室项目子域名为 `room.lernu.cc`（旧名已废弃）。
 
 ### 服务拓扑
 
@@ -169,9 +169,73 @@ monorepo 有两个共享包，位于 `packages/`，均以 **pnpm workspace 包**
 
 部署/运维详细 runbook（CF Tunnel 一次性设置、secrets provisioning、smoke test、更新、rollback）见 [`DEPLOY.md`](./DEPLOY.md)。
 
+## 本地开发（dev.lernu.cc pseudo-subdomains + 跨子域 SSO）
+
+本地 dev 通过 `dev.lernu.cc` 这一组 **真实 lernu.cc 域名的伪子域名**（`dev.lernu.cc` / `lang.dev.lernu.cc` / `music.dev.lernu.cc` / `sci.dev.lernu.cc` / `room.dev.lernu.cc`）跑 5 个 Next.js dev server，**完全复用生产 SSO 架构**（cookie domain `lernu.cc`、跨子域 cookie 自动登录、宿主+消费者三端对称）。
+
+### 一次性 /etc/hosts 设置
+
+`dev.lernu.cc` 等域名是真实公网 DNS 指向 Cloudflare 的子域名——为了让本地浏览器解析到 `127.0.0.1`，需要在 `/etc/hosts` 加一行（脚本幂等，已存在则跳过）：
+
+```bash
+sudo sh scripts/dev/setup-hosts.sh
+```
+
+写入条目：`127.0.0.1 dev.lernu.cc lang.dev.lernu.cc music.dev.lernu.cc sci.dev.lernu.cc room.dev.lernu.cc`。
+
+> 因为这些都是 `lernu.cc` 的（子）域名，浏览器把 cookie 写到 parent domain `lernu.cc` 时，**dev 子域与生产子域共享 parent domain**——`crossSubDomainCookies.domain: "lernu.cc"` 在 dev/prod 都生效，无需为 dev 单独配。
+
+### 端口分配（root `package.json` dev scripts）
+
+每个 app 固定一个 dev 端口，与 `scripts/dev/setup-hosts.sh` 一一对应：
+
+| 脚本                        | dev URL                        | 端口 | app             |
+| --------------------------- | ------------------------------ | ---- | --------------- |
+| `pnpm dev:learn-everything` | http://dev.lernu.cc:3000       | 3000 | 门户 + SSO 宿主 |
+| `pnpm dev:learn-languages`  | http://lang.dev.lernu.cc:3001  | 3001 | 学语言          |
+| `pnpm dev:learn-music`      | http://music.dev.lernu.cc:3002 | 3002 | 学音乐          |
+| `pnpm dev:learn-sciences`   | http://sci.dev.lernu.cc:3003   | 3003 | 学科学          |
+| `pnpm dev:learn-together`   | http://room.dev.lernu.cc:3004  | 3004 | 学一起          |
+
+dev scripts 用 `next dev -p <port> -H 0.0.0.0`，`-H 0.0.0.0` 让 dev server 接受来自 `dev.lernu.cc` 等 hostname（不只是 `localhost`）的连接。
+
+### SSO 流程（dev 验证）
+
+1. 跑 `pnpm dev:learn-everything`（宿主，:3000）+ 至少一个消费者（如 `pnpm dev:learn-together` :3004）。
+2. 浏览器访问 `http://room.dev.lernu.cc:3004/`——未登录会被跳到 `http://dev.lernu.cc:3000/login?redirect=http://room.dev.lernu.cc:3004/`。
+3. 在 :3000 登录（注意 dev cookie **无 `__Secure-` 前缀、无 `Secure` 属性**，因为 `useSecureCookies = NODE_ENV === "production"` 在 dev 为 false——HTTP 可读写）。
+4. 登录成功后宿主 `getSafeSubdomainRedirectPath` 放行 `http://room.dev.lernu.cc:3004/`（dev 模式信任 origin，含 `http:`），浏览器跳回 :3004——**已登录**（`.lernu.cc` parent domain cookie 自动带上）。
+
+### dev 模式的 trustedOrigins + safe-redirect 放行
+
+`apps/learn-everything/src/lib/auth/index.ts` 与 `src/lib/safe-subdomain-redirect.ts` 都用 `process.env.NODE_ENV === "development"` 守卫加 dev origin：
+
+```ts
+trustedOrigins: [
+  "https://lernu.cc", "https://lang.lernu.cc", "https://room.lernu.cc",
+  ...(process.env.NODE_ENV === "development"
+    ? ["http://dev.lernu.cc:3000", "http://lang.dev.lernu.cc:3001", "http://room.dev.lernu.cc:3004"]
+    : []),
+],
+```
+
+`safe-subdomain-redirect.ts` 同样在 dev 模式放行 `http:` protocol（否则 protocol guard 会拦 http）。生产 build (`NODE_ENV=production`) 不含 dev origin，零安全影响。
+
+### per-app dev .env（gitignored）
+
+每个 auth app 的 dev `.env`（`apps/<app>/.env`，gitignored）需把 `BETTER_AUTH_URL` + `NEXT_PUBLIC_BASE_URL` 钉到 dev URL，并把 `BETTER_AUTH_SECRET` 在三端设为**同一值**（HMAC 签名要求）：
+
+| app              | BETTER_AUTH_URL                 | NEXT_PUBLIC_BASE_URL             | NEXT_PUBLIC_LERNU_ORIGIN   |
+| ---------------- | ------------------------------- | -------------------------------- | -------------------------- |
+| learn-everything | `http://dev.lernu.cc:3000`      | (无，宿主默认从 BETTER_AUTH_URL) | —                          |
+| learn-languages  | `http://lang.dev.lernu.cc:3001` | `http://lang.dev.lernu.cc:3001`  | `http://dev.lernu.cc:3000` |
+| learn-together   | `http://room.dev.lernu.cc:3004` | `http://room.dev.lernu.cc:3004`  | `http://dev.lernu.cc:3000` |
+
+> learn-languages 自带的 `--experimental-https`（在 app 内部 `dev` script）会被 root `pnpm dev:learn-languages` 绕过（root script 直接 `next dev`，不走 app 内部 script）——dev SSO 用 HTTP，不要 HTTPS。
+
 ## 跨子域 SSO（中心宿主 + 消费者）
 
-lernu.cc 采用 **better-auth 跨子域 cookie SSO**：单一账户体系，跨 `lernu.cc` / `lang.lernu.cc` / `together.lernu.cc` 自动登录。
+lernu.cc 采用 **better-auth 跨子域 cookie SSO**：单一账户体系，跨 `lernu.cc` / `lang.lernu.cc` / `room.lernu.cc` 自动登录。
 
 **宿主与消费者：**
 
@@ -183,7 +247,7 @@ lernu.cc 采用 **better-auth 跨子域 cookie SSO**：单一账户体系，跨 
 - **账户数据库共用 learn-languages 的 Postgres**（dev + prod 同一实例）。三 schema 并存：`auth`（better-auth 身份 + AuthEvent）、`learn-languages`（业务）、`learn-together`（业务）。跨 schema FK 引用 `auth.user.id` 工作，onDelete 按 schema 声明生效。
 - **`BETTER_AUTH_SECRET` 三端同值**（per-environment：dev `.env` 一组、prod `.env.production` 一组）。HMAC 签名校验靠它，不一致则 token 跨 app 解析失败。
 - **cookie 契约**：宿主 `advanced.crossSubDomainCookies: { enabled: true, domain: "lernu.cc" }` + `trustedOrigins` 含三子域。session cookie 名两端必须一致：`useSecureCookies` 显式钉死为 `NODE_ENV === "production"`（不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev 一端 http 一端 https 会导致 cookie 名 `__Secure-` 前缀不对称）。
-- **登录入口唯一**：消费者无登录页，所有「请登录」跳 `lernu.cc/login?redirect=<绝对 URL>`（必须是 `*.lernu.cc` 绝对地址，宿主 `getSafeSubdomainRedirectPath` 只放行 `lernu.cc`/`lang.lernu.cc`/`together.lernu.cc` 三 origin）。消费者用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(pathname)` 统一构造，禁止散落手写。
+- **登录入口唯一**：消费者无登录页，所有「请登录」跳 `lernu.cc/login?redirect=<绝对 URL>`（必须是 `*.lernu.cc` 绝对地址，宿主 `getSafeSubdomainRedirectPath` 只放行 `lernu.cc`/`lang.lernu.cc`/`room.lernu.cc` 三 origin）。消费者用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(pathname)` 统一构造，禁止散落手写。
 - **登出两步**：子域无法清父域（`.lernu.cc`）cookie（RFC 6265）。消费者 `signOutAction` 先作废 DB session（`auth.api.signOut`），再 `redirect(hostLogoutUrl())` 跳宿主 `/logout` 清 cookie。
 - **SMTP 经 env，非 DB**：邮件凭证（host/port/secure/user/pass/from）是 learn-everything 的静态环境变量（`SMTP_*`，`src/lib/env.ts` zod 校验），不存 SystemConfig 表。改 SMTP 需 redeploy。消费者无 SMTP 配置、无邮件发送能力。
 - **CI auth 漂移守卫**：两个消费者都有 `scripts/lint/check-auth-schema-drift.ts`（直查 `information_schema` + `pg_tables` 比 identity 列 + auth 表存在性）+ `.husky/pre-push` 钩子 + `pnpm db:push-safe`（守卫在前，drift 则 `db push` 不执行）。消费者任何 `git push` 前、`db push` 前都会拦截漂移的 auth 镜像。

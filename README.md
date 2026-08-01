@@ -9,7 +9,7 @@ lernu.cc/
 │   ├── learn-languages/    # lang.lernu.cc   — AI translation / dictionary / TTS / courses
 │   ├── learn-music/        # music.lernu.cc  — ear training + pitch detection
 │   ├── learn-sciences/     # sci.lernu.cc    — exam syllabus + formulas (PWA)
-│   └── learn-together/     # together.lernu.cc — collaborative study rooms
+│   └── learn-together/     # room.lernu.cc — collaborative study rooms
 └── packages/
     ├── design-system/      # @goddonebianu/design-system — pure UI primitives
     └── shared-business/    # @lernu/shared-business — i18n/auth-aware shared components
@@ -43,7 +43,7 @@ pnpm dev:learn-everything   # lernu.cc portal + auth host
 pnpm dev:learn-languages    # lang.lernu.cc
 pnpm dev:learn-music        # music.lernu.cc
 pnpm dev:learn-sciences     # sci.lernu.cc
-pnpm dev:learn-together     # together.lernu.cc
+pnpm dev:learn-together     # room.lernu.cc
 ```
 
 Auth consumers (learn-languages, learn-together) redirect login to the learn-everything host — for local cross-app SSO, run `pnpm dev:learn-everything` alongside the consumer and point `NEXT_PUBLIC_LERNU_ORIGIN` at it. See each app's `AGENTS.md` for app-specific dev setup.

@@ -10,7 +10,7 @@ ingress:
     service: http://learn-music:3000
   - hostname: sci.lernu.cc
     service: http://learn-sciences:3000
-  - hostname: together.lernu.cc
+  - hostname: room.lernu.cc
     service: http://learn-together:3000
   # MANDATORY catch-all — cloudflared refuses to start without it.
   - service: http_status:404

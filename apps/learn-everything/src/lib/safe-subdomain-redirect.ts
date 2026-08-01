@@ -9,8 +9,8 @@
  *
  * This guard opens that one door safely:
  *   - same-origin relative paths (`/decks`, `/profile`) pass through
- *   - absolute URLs whose origin is one of the three trusted lernu.cc
- *     subdomains (lernu.cc / lang.lernu.cc / together.lernu.cc) pass
+ *   - absolute URLs whose origin is one of the trusted lernu.cc
+ *     subdomains (lernu.cc / lang.lernu.cc / room.lernu.cc) pass
  *     through with their path/query/hash preserved
  *   - everything else (e.g. `https://evil.com`, `//evil.com`, `/\evil.com`,
  *     `javascript:...`) returns null, defeating open-redirect attacks
@@ -22,7 +22,10 @@
 const ALLOWED_SSO_ORIGINS = new Set<string>([
   "https://lernu.cc",
   "https://lang.lernu.cc",
-  "https://together.lernu.cc",
+  "https://room.lernu.cc",
+  ...(process.env.NODE_ENV === "development"
+    ? ["http://dev.lernu.cc:3000", "http://lang.dev.lernu.cc:3001", "http://room.dev.lernu.cc:3004"]
+    : []),
 ]);
 
 /**
@@ -53,8 +56,10 @@ export function getSafeSubdomainRedirectPath(target: string | null | undefined):
   // ── Absolute URL branch ───────────────────────────────────────────────
   // Parse and match origin against the SSO whitelist. `new URL` rejects
   // bare hosts ("evil.com") and non-URL inputs; only true absolute URLs with
-  // a scheme parse. We then confirm the scheme is https and the host is one
-  // of our subdomains (exact match — no wildcard, no port, no userinfo).
+  // a scheme parse. We then confirm the scheme is https (or http in dev, to
+  // allow the http://dev.lernu.cc:* pseudo-subdomains used for local SSO
+  // testing) and the host is one of our subdomains (exact match — no
+  // wildcard, no port, no userinfo).
   let url: URL;
   try {
     url = new URL(trimmed);
@@ -62,7 +67,8 @@ export function getSafeSubdomainRedirectPath(target: string | null | undefined):
     return null;
   }
 
-  if (url.protocol !== "https:") return null;
+  const isDev = process.env.NODE_ENV === "development";
+  if (url.protocol !== "https:" && !(isDev && url.protocol === "http:")) return null;
   if (!ALLOWED_SSO_ORIGINS.has(url.origin)) return null;
 
   // Reject embedded userinfo (https://user@host) — origin already includes

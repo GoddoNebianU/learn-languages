@@ -2,7 +2,7 @@
 
 Operator-facing runbook for deploying the lernu.cc monorepo (5 Next.js apps + cloudflared + cron sidecar) on a single Docker host fronted by a Cloudflare Tunnel. The architecture and topology live in [`AGENTS.md`](./AGENTS.md) (「部署拓扑」); this file is the step-by-step.
 
-> **Canonical subdomains** (do not improvise): `lernu.cc` · `lang.lernu.cc` · `music.lernu.cc` · `sci.lernu.cc` · `together.lernu.cc`. The study-room app's subdomain is `together.lernu.cc` (an older name is deprecated).
+> **Canonical subdomains** (do not improvise): `lernu.cc` · `lang.lernu.cc` · `music.lernu.cc` · `sci.lernu.cc` · `room.lernu.cc`. The study-room app's subdomain is `room.lernu.cc` (an older name is deprecated).
 
 ---
 
@@ -40,7 +40,7 @@ docker run --rm -v "$(pwd)/cloudflared:/root/.cloudflared" cloudflare/cloudflare
 
 # (c) Route DNS for each of the 5 hostnames. Creates a CNAME
 #     <hostname> -> <TUNNEL-UUID>.cfargotunnel.com. Run once per hostname.
-for host in lernu.cc lang.lernu.cc music.lernu.cc sci.lernu.cc together.lernu.cc; do
+for host in lernu.cc lang.lernu.cc music.lernu.cc sci.lernu.cc room.lernu.cc; do
   docker run --rm -v "$(pwd)/cloudflared:/root/.cloudflared" cloudflare/cloudflared:latest \
     tunnel route dns lernu.cc "$host"
 done
@@ -173,7 +173,7 @@ Each line should print the start of an HTML document (not a connection error).
 Through the tunnel (proves DNS + ingress + TLS end-to-end):
 
 ```bash
-for host in lernu.cc lang.lernu.cc music.lernu.cc sci.lernu.cc together.lernu.cc; do
+for host in lernu.cc lang.lernu.cc music.lernu.cc sci.lernu.cc room.lernu.cc; do
   echo "=== https://$host ==="
   curl -sk -o /dev/null -w "%{http_code}\n" "https://$host"
 done
@@ -182,9 +182,9 @@ done
 
 SSO roundtrip (proves the cross-subdomain cookie):
 
-1. Visit `https://lernu.cc/login?redirect=https://together.lernu.cc/`.
+1. Visit `https://lernu.cc/login?redirect=https://room.lernu.cc/`.
 2. Log in (or sign up).
-3. You should land on `https://together.lernu.cc/` **already authenticated** — no second login prompt. The `.lernu.cc` cookie set by the host is readable by the consumer.
+3. You should land on `https://room.lernu.cc/` **already authenticated** — no second login prompt. The `.lernu.cc` cookie set by the host is readable by the consumer.
 
 Cron (proves the sidecar is firing + `CRON_SECRET` matches):
 

@@ -7,7 +7,7 @@ import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://together.lernu.cc";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://room.lernu.cc";
 
 export const metadata: Metadata = {
   title: {

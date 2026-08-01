@@ -60,7 +60,18 @@ export const auth = betterAuth({
       domain: "lernu.cc",
     },
   },
-  trustedOrigins: ["https://lernu.cc", "https://lang.lernu.cc", "https://together.lernu.cc"],
+  trustedOrigins: [
+    "https://lernu.cc",
+    "https://lang.lernu.cc",
+    "https://room.lernu.cc",
+    ...(process.env.NODE_ENV === "development"
+      ? [
+          "http://dev.lernu.cc:3000",
+          "http://lang.dev.lernu.cc:3001",
+          "http://room.dev.lernu.cc:3004",
+        ]
+      : []),
+  ],
 
   database: prismaAdapter(prisma, {
     provider: "postgresql",
