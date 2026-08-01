@@ -1,0 +1,63 @@
+{
+  "navbar": {
+    "title": "Imparare la Musica",
+    "home": "Home"
+  },
+  "home": {
+    "title": "Imparare la Musica",
+    "pitchEcho": "Eco dell'Intonazione",
+    "pitchEchoDesc": "Rilevamento dell'intonazione in tempo reale tramite microfono",
+    "pitchPractice": "Pratica dell'Intonazione",
+    "pitchPracticeDesc": "Allenamento dell'orecchio",
+    "recorder": "Diteggiatura del Flauto",
+    "recorderDesc": "Consulta della tabella di diteggiatura per flauto dolce"
+  },
+  "common": {
+    "start": "Avvia",
+    "accuracy": "Precisione",
+    "micError": "Accesso al microfono non riuscito. Controlla i permessi.",
+    "switchLanguage": "Cambia lingua",
+    "openMenu": "Apri menu"
+  },
+  "pitchEcho": {
+    "title": "Eco dell'Intonazione",
+    "desc": "Rilevamento dell'intonazione in tempo reale tramite microfono",
+    "landscapeHint": "Ruota il dispositivo in orizzontale per un'esperienza migliore",
+    "dbThreshold": "Soglia dB: {value} dB"
+  },
+  "pitchPractice": {
+    "title": "Affina il Tuo Orecchio",
+    "desc": "Migliora il riconoscimento dell'intonazione",
+    "current": "Corrente:",
+    "clickToReveal": "Clicca per rivelare",
+    "listening": "In ascolto...",
+    "clickToStart": "Clicca il pulsante qui sotto per iniziare",
+    "playing": "Riproduzione...",
+    "nextQuestion": "Avanti",
+    "gotIt": "Indovinato",
+    "missedIt": "Sbagliato",
+    "noteNames": {
+      "C": "Do",
+      "D": "Re",
+      "E": "Mi",
+      "F": "Fa",
+      "G": "Sol",
+      "A": "La",
+      "B": "Si"
+    }
+  },
+  "recorder": {
+    "title": "Diteggiatura del Flauto",
+    "key": "Tonalità",
+    "solfege": "Solfeggio",
+    "presets": "Preimpostazioni",
+    "majorScale": "Maggiore",
+    "minorScale": "Minore naturale",
+    "pentatonic": "Pentatonica",
+    "clear": "Cancella",
+    "backspace": "Backspace",
+    "noNotes": "Tocca le note sopra per aggiungerle",
+    "play": "Riproduci",
+    "stop": "Ferma"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "navbar": {
+    "title": "Apprendre la Musique",
+    "home": "Accueil"
+  },
+  "home": {
+    "title": "Apprendre la Musique",
+    "pitchEcho": "Écho de Hauteur",
+    "pitchEchoDesc": "Détection de hauteur en temps réel via le micro",
+    "pitchPractice": "Pratique de Hauteur",
+    "pitchPracticeDesc": "Entraînement de l'oreille",
+    "recorder": "Doigté de Flûte",
+    "recorderDesc": "Recherche de tableau de doigté pour flûte à bec"
+  },
+  "common": {
+    "start": "Démarrer",
+    "accuracy": "Précision",
+    "micError": "Échec de l'accès au microphone. Veuillez vérifier les autorisations.",
+    "switchLanguage": "Changer de langue",
+    "openMenu": "Ouvrir le menu"
+  },
+  "pitchEcho": {
+    "title": "Écho de Hauteur",
+    "desc": "Détection de hauteur en temps réel via le micro",
+    "landscapeHint": "Pivotez votre appareil en mode paysage pour une meilleure expérience",
+    "dbThreshold": "Seuil dB : {value} dB"
+  },
+  "pitchPractice": {
+    "title": "Affinez Votre Oreille",
+    "desc": "Améliorez votre reconnaissance des hauteurs",
+    "current": "Actuel :",
+    "clickToReveal": "Cliquez pour révéler",
+    "listening": "À l'écoute...",
+    "clickToStart": "Cliquez sur le bouton ci-dessous pour commencer",
+    "playing": "Lecture...",
+    "nextQuestion": "Suivant",
+    "gotIt": "Trouvé",
+    "missedIt": "Manqué",
+    "noteNames": {
+      "C": "Do",
+      "D": "Ré",
+      "E": "Mi",
+      "F": "Fa",
+      "G": "Sol",
+      "A": "La",
+      "B": "Si"
+    }
+  },
+  "recorder": {
+    "title": "Doigté de Flûte",
+    "key": "Tonalité",
+    "solfege": "Solfège",
+    "presets": "Préréglages",
+    "majorScale": "Majeur",
+    "minorScale": "Mineur naturelle",
+    "pentatonic": "Pentatonique",
+    "clear": "Effacer",
+    "backspace": "Retour",
+    "noNotes": "Touchez les notes ci-dessus pour les ajouter",
+    "play": "Lire",
+    "stop": "Arrêter"
+  }
+}
