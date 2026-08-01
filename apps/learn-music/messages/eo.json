@@ -16,7 +16,6 @@
     "start": "Komenci",
     "accuracy": "Precizeco",
     "micError": "Mikrofono ne alireblas. Bonvolu kontroli la permesojn.",
-    "switchLanguage": "Ŝanĝi lingvon",
     "openMenu": "Malfermi menuon"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "Klaku suprajn notojn por aldoni",
     "play": "Ludi",
     "stop": "Haltigi"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Ŝanĝi lingvon"
+    }
   }
 }

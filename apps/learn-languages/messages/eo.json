@@ -476,7 +476,6 @@
     "searchFailed": "Serĉo malsukcesis",
     "reLookupSuccessful": "Re-serĉo sukcesis",
     "reLookupFailed": "Re-serĉo malsukcesis",
-    "switchLanguage": "Ŝanĝi lingvon",
     "openMenu": "Malfermi menuon",
     "unknownError": "Nekonata eraro",
     "errors": {
@@ -671,5 +670,10 @@
     "title": "Fraza Klarigo",
     "loading": "Generado de klarigo…",
     "regenerate": "Regeneri"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Ŝanĝi lingvon"
+    }
   }
 }

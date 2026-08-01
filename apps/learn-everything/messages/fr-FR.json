@@ -81,7 +81,11 @@
     "settings": "Paramètres"
   },
   "common": {
-    "openMenu": "Ouvrir le menu",
-    "switchLanguage": "Changer de langue"
+    "openMenu": "Ouvrir le menu"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Changer de langue"
+    }
   }
 }

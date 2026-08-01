@@ -3,7 +3,6 @@
     "home": "Home",
     "back": "Torna al programma",
     "close": "Chiudi",
-    "switchLanguage": "Cambia lingua",
     "openMenu": "Apri menu",
     "themeToLightTitle": "Passa a chiaro",
     "themeToDarkTitle": "Passa a scuro",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Imparare le Scienze · Strumento per imparare le scienze",
     "description": "Scienze · programmi e formulario · strumento di studio offline"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Cambia lingua"
+    }
   }
 }

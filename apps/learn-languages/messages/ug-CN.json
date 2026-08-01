@@ -476,7 +476,6 @@
     "searchFailed": "ئىزدەش مەغلۇپ بولدى",
     "reLookupSuccessful": "قايتا ئىزدەش مۇۋەپپەقىيەتلىك بولدى",
     "reLookupFailed": "قايتا ئىزدەش مەغلۇپ بولدى",
-    "switchLanguage": "تىل ئالماشتۇرۇش",
     "openMenu": "تىزىملىكنى ئېچىش",
     "unknownError": "نامەلۇم خاتالىق",
     "errors": {
@@ -671,5 +670,10 @@
     "title": "جۈملە چۈشەندۈرۈلۈشى",
     "loading": "چۈشەندۈرۈلۈش ھاسىل قىلىنماقتا…",
     "regenerate": "قايتا ھاسىللاش"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "تىل ئالماشتۇرۇش"
+    }
   }
 }

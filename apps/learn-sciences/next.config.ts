@@ -18,7 +18,8 @@ const withNextIntl = createNextIntlPlugin();
  * - outputFileTracingRoot: monorepo 根（apps/<app>/ 上两级），让 file tracing
  *   捕获 workspace 依赖（design-system 包源码）
  * - reactCompiler: 启用 React Compiler（与 learn-languages / learn-music 对齐）
- * - transpilePackages: 编译 @goddonebianu/design-system 包内的 TSX 源码（ship source 模式）
+ * - transpilePackages: 编译 @goddonebianu/design-system + @lernu/shared-business
+ *   包内的 TSX 源码（ship source 模式）
  *
  * [locale] 段路由 + generateStaticParams 在 server 模式下仍有效（作为路由预渲染提示，
  * 非硬约束）。
@@ -27,7 +28,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../"),
   reactCompiler: true,
-  transpilePackages: ["@goddonebianu/design-system"],
+  transpilePackages: ["@goddonebianu/design-system", "@lernu/shared-business"],
 };
 
 export default withNextIntl(nextConfig);

@@ -3,7 +3,6 @@
     "home": "Home",
     "back": "Back to syllabus",
     "close": "Close",
-    "switchLanguage": "Switch language",
     "openMenu": "Open menu",
     "themeToLightTitle": "Switch to light",
     "themeToDarkTitle": "Switch to dark",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Learn Sciences · Science Learning Tool",
     "description": "Science subjects, syllabi, and formula handbook — offline study tool"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Switch language"
+    }
   }
 }

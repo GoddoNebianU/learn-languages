@@ -81,7 +81,11 @@
     "settings": "تەڭشەكلەر"
   },
   "common": {
-    "openMenu": "تىزىملىكنى ئېچىش",
-    "switchLanguage": "تىل ئالماشتۇرۇش"
+    "openMenu": "تىزىملىكنى ئېچىش"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "تىل ئالماشتۇرۇش"
+    }
   }
 }

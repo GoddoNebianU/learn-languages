@@ -476,7 +476,6 @@
     "searchFailed": "Search failed",
     "reLookupSuccessful": "Re-lookup successful",
     "reLookupFailed": "Re-lookup failed",
-    "switchLanguage": "Switch language",
     "openMenu": "Open menu",
     "unknownError": "Unknown error",
     "errors": {
@@ -671,5 +670,10 @@
     "title": "Sentence Explanation",
     "loading": "Generating explanation…",
     "regenerate": "Regenerate"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Switch language"
+    }
   }
 }

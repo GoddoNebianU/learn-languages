@@ -16,7 +16,6 @@
     "start": "Démarrer",
     "accuracy": "Précision",
     "micError": "Échec de l'accès au microphone. Veuillez vérifier les autorisations.",
-    "switchLanguage": "Changer de langue",
     "openMenu": "Ouvrir le menu"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "Touchez les notes ci-dessus pour les ajouter",
     "play": "Lire",
     "stop": "Arrêter"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Changer de langue"
+    }
   }
 }

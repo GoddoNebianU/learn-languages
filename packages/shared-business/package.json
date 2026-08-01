@@ -1,0 +1,37 @@
+{
+  "name": "@lernu/shared-business",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared business UI components (with next-intl coupling) consumed across lernu.cc apps. Ships TypeScript source for transpilePackages + Tailwind v4 @source scanning. Scope is intentionally narrow: only components whose per-app source variants are structurally near-identical across consumers are extracted here (Wave 4 EXIT CONDITION — divergent components stay per-app).",
+  "license": "MIT",
+  "exports": {
+    "./language-switcher": {
+      "types": "./src/language-switcher.tsx",
+      "import": "./src/language-switcher.tsx"
+    },
+    "./auth-form-shell": {
+      "types": "./src/auth-form-shell.tsx",
+      "import": "./src/auth-form-shell.tsx"
+    },
+    "./messages": {
+      "types": "./src/messages.ts",
+      "import": "./src/messages.ts"
+    }
+  },
+  "dependencies": {
+    "@goddonebianu/design-system": "workspace:*",
+    "lucide-react": "^1.8.0"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "next-intl": "^4.9.1",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -476,7 +476,6 @@
     "searchFailed": "搜索失败",
     "reLookupSuccessful": "重新查询成功",
     "reLookupFailed": "重新查询失败",
-    "switchLanguage": "切换语言",
     "openMenu": "打开菜单",
     "unknownError": "未知错误",
     "errors": {
@@ -671,5 +670,10 @@
     "title": "句子讲解",
     "loading": "生成讲解中…",
     "regenerate": "重新生成"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "切换语言"
+    }
   }
 }

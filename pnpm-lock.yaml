@@ -21,6 +21,9 @@ importers:
       '@goddonebianu/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
+      '@lernu/shared-business':
+        specifier: workspace:*
+        version: link:../../packages/shared-business
       '@prisma/adapter-pg':
         specifier: ^7.7.0
         version: 7.9.1
@@ -157,6 +160,9 @@ importers:
       '@langchain/langgraph':
         specifier: ^1.4.7
         version: 1.4.8(@langchain/core@1.2.4(openai@6.49.0(zod@4.4.3)))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(zod@4.4.3)
+      '@lernu/shared-business':
+        specifier: workspace:*
+        version: link:../../packages/shared-business
       '@posthog/ai':
         specifier: ^8.4.0
         version: 8.6.0(@langchain/core@1.2.4(openai@6.49.0(zod@4.4.3)))(openai@6.49.0(zod@4.4.3))(posthog-node@5.47.0)
@@ -371,6 +377,9 @@ importers:
       '@goddonebianu/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
+      '@lernu/shared-business':
+        specifier: workspace:*
+        version: link:../../packages/shared-business
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -450,6 +459,9 @@ importers:
       '@goddonebianu/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
+      '@lernu/shared-business':
+        specifier: workspace:*
+        version: link:../../packages/shared-business
       '@serwist/cli':
         specifier: ^9.5.12
         version: 9.5.12(@types/node@26.1.2)(browserslist@4.28.6)(esbuild@0.28.1)(typescript@5.9.3)
@@ -541,6 +553,9 @@ importers:
       '@goddonebianu/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
+      '@lernu/shared-business':
+        specifier: workspace:*
+        version: link:../../packages/shared-business
       '@prisma/adapter-pg':
         specifier: ^7.7.0
         version: 7.9.1
@@ -704,6 +719,37 @@ importers:
       tailwind-merge:
         specifier: ^3.5.0
         version: 3.6.0
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      typescript:
+        specifier: ^5.6.0
+        version: 5.9.3
+
+  packages/shared-business:
+    dependencies:
+      '@goddonebianu/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+      lucide-react:
+        specifier: ^1.8.0
+        version: 1.28.0(react@19.2.5)
+      next:
+        specifier: '>=14'
+        version: 16.2.12(@babel/core@7.29.7(supports-color@7.2.0))(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
+      next-intl:
+        specifier: ^4.9.1
+        version: 4.13.4(next@16.2.12(@babel/core@7.29.7(supports-color@7.2.0))(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(react@19.2.5)(typescript@5.9.3)
+      react:
+        specifier: '>=18'
+        version: 19.2.5
+      react-dom:
+        specifier: '>=18'
+        version: 19.2.5(react@19.2.5)
     devDependencies:
       '@types/react':
         specifier: 19.2.14

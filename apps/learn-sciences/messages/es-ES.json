@@ -3,7 +3,6 @@
     "home": "Inicio",
     "back": "Volver al temario",
     "close": "Cerrar",
-    "switchLanguage": "Cambiar idioma",
     "openMenu": "Abrir menú",
     "themeToLightTitle": "Cambiar a claro",
     "themeToDarkTitle": "Cambiar a oscuro",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Aprender Ciencias · Herramienta para aprender ciencias",
     "description": "Ciencias · programas y manual de fórmulas · herramienta de estudio sin conexión"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Cambiar idioma"
+    }
   }
 }

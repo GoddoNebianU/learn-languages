@@ -7,6 +7,7 @@
  * 的产物里。
  * ========================================================================== */
 import { getRequestConfig } from "next-intl/server";
+import { getSharedMessages } from "@lernu/shared-business/messages";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/config/i18n";
 
 export { isLocale };
@@ -14,8 +15,9 @@ export { isLocale };
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale: Locale = requested && isLocale(requested) ? requested : DEFAULT_LOCALE;
+  const appMessages = (await import(`../../messages/${locale}.json`)).default;
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: { ...appMessages, shared: await getSharedMessages(locale) },
   };
 });

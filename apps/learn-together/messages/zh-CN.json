@@ -38,8 +38,7 @@
     }
   },
   "common": {
-    "openMenu": "打开菜单",
-    "switchLanguage": "切换语言"
+    "openMenu": "打开菜单"
   },
   "navbar": {
     "title": "Learn Together",
@@ -114,6 +113,11 @@
       "leaveFailed": "离开房间失败，请重试。",
       "dissolveSuccess": "房间已关闭。",
       "dissolveFailed": "关闭房间失败，请重试。"
+    }
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "切换语言"
     }
   }
 }

@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/config/i18n";
+import { getSharedMessages } from "@lernu/shared-business/messages";
 import { getRequestConfig } from "next-intl/server";
 import { cookies } from "next/headers";
 
@@ -11,8 +12,9 @@ export default getRequestConfig(async () => {
     return locale;
   })();
 
+  const appMessages = (await import(`../../messages/${locale}.json`)).default;
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: { ...appMessages, shared: await getSharedMessages(locale) },
   };
 });

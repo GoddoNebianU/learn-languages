@@ -476,7 +476,6 @@
     "searchFailed": "Ricerca fallita",
     "reLookupSuccessful": "Nuova ricerca riuscita",
     "reLookupFailed": "Nuova ricerca fallita",
-    "switchLanguage": "Cambia lingua",
     "openMenu": "Apri menu",
     "unknownError": "Errore sconosciuto",
     "errors": {
@@ -671,5 +670,10 @@
     "title": "Spiegazione della frase",
     "loading": "Generazione della spiegazione…",
     "regenerate": "Rigenera"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Cambia lingua"
+    }
   }
 }

@@ -3,7 +3,6 @@
     "home": "Hejmo",
     "back": "Reen al programo",
     "close": "Fermi",
-    "switchLanguage": "Ŝanĝi lingvon",
     "openMenu": "Malfermi menuon",
     "themeToLightTitle": "Ŝanĝi al hela",
     "themeToDarkTitle": "Ŝanĝi al malhela",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Lernu Sciencojn · Scienco-Lernilo",
     "description": "Sciencoj · programo kaj formularo · eksterreta lernilo"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Ŝanĝi lingvon"
+    }
   }
 }

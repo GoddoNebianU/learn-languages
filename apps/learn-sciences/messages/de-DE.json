@@ -3,7 +3,6 @@
     "home": "Start",
     "back": "Zurück zum Lehrplan",
     "close": "Schließen",
-    "switchLanguage": "Sprache wechseln",
     "openMenu": "Menü öffnen",
     "themeToLightTitle": "Zu Hell wechseln",
     "themeToDarkTitle": "Zu Dunkel wechseln",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Wissenschaft Lernen · Wissenschafts-Lernwerkzeug",
     "description": "Wissenschaften · Lehrpläne und Formelsammlung · Offline-Lernwerkzeug"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Sprache wechseln"
+    }
   }
 }

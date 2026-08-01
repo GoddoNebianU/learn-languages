@@ -16,7 +16,6 @@
     "start": "Starten",
     "accuracy": "Genauigkeit",
     "micError": "Mikrofonzugriff fehlgeschlagen. Bitte Berechtigungen prüfen.",
-    "switchLanguage": "Sprache wechseln",
     "openMenu": "Menü öffnen"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "Tippe oben auf Noten, um sie hinzuzufügen",
     "play": "Abspielen",
     "stop": "Stopp"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Sprache wechseln"
+    }
   }
 }

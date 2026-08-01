@@ -16,7 +16,6 @@
     "start": "Avvia",
     "accuracy": "Precisione",
     "micError": "Accesso al microfono non riuscito. Controlla i permessi.",
-    "switchLanguage": "Cambia lingua",
     "openMenu": "Apri menu"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "Tocca le note sopra per aggiungerle",
     "play": "Riproduci",
     "stop": "Ferma"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Cambia lingua"
+    }
   }
 }

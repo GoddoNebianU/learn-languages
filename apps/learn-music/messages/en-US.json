@@ -16,7 +16,6 @@
     "start": "Start",
     "accuracy": "Accuracy",
     "micError": "Microphone access failed. Please check permissions.",
-    "switchLanguage": "Switch language",
     "openMenu": "Open menu"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "Tap notes above to add",
     "play": "Play",
     "stop": "Stop"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Switch language"
+    }
   }
 }

@@ -3,7 +3,6 @@
     "home": "主页",
     "back": "返回考纲",
     "close": "关闭",
-    "switchLanguage": "切换语言",
     "openMenu": "打开菜单",
     "themeToLightTitle": "切换到亮色",
     "themeToDarkTitle": "切换到暗色",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "学科学 · 科学学习工具",
     "description": "科学学科 · 考纲与公式手册 · 离线备考工具"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "切换语言"
+    }
   }
 }

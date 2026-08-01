@@ -38,8 +38,7 @@
     }
   },
   "common": {
-    "openMenu": "Abrir menú",
-    "switchLanguage": "Cambiar idioma"
+    "openMenu": "Abrir menú"
   },
   "navbar": {
     "title": "Learn Together",
@@ -114,6 +113,11 @@
       "leaveFailed": "No se pudo salir de la sala. Inténtalo de nuevo.",
       "dissolveSuccess": "Sala cerrada.",
       "dissolveFailed": "No se pudo cerrar la sala. Inténtalo de nuevo."
+    }
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Cambiar idioma"
     }
   }
 }

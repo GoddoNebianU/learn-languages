@@ -81,7 +81,11 @@
     "settings": "Agordoj"
   },
   "common": {
-    "openMenu": "Malfermi menuon",
-    "switchLanguage": "Ŝanĝi lingvon"
+    "openMenu": "Malfermi menuon"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Ŝanĝi lingvon"
+    }
   }
 }

@@ -1,1 +1,5 @@
-{ "unused": [] }
+{
+  "unused": [
+    "shared.LanguageSwitcher.switchLanguage"
+  ]
+}

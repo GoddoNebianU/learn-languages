@@ -38,8 +38,7 @@
     }
   },
   "common": {
-    "openMenu": "Malfermi menuon",
-    "switchLanguage": "Ŝanĝi lingvon"
+    "openMenu": "Malfermi menuon"
   },
   "navbar": {
     "title": "Learn Together",
@@ -114,6 +113,11 @@
       "leaveFailed": "Ne eblis forlasi la ĉambron. Bonvolu reprovi.",
       "dissolveSuccess": "Ĉambro fermita.",
       "dissolveFailed": "Ne eblis fermi la ĉambron. Bonvolu reprovi."
+    }
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Ŝanĝi lingvon"
     }
   }
 }

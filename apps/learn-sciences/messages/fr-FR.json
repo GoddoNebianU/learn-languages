@@ -3,7 +3,6 @@
     "home": "Accueil",
     "back": "Retour au programme",
     "close": "Fermer",
-    "switchLanguage": "Changer de langue",
     "openMenu": "Ouvrir le menu",
     "themeToLightTitle": "Passer en clair",
     "themeToDarkTitle": "Passer en sombre",
@@ -102,5 +101,10 @@
   "metadata": {
     "title": "Apprendre les Sciences · Outil d'apprentissage des sciences",
     "description": "Sciences · programmes et formulaire · outil d'étude hors ligne"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Changer de langue"
+    }
   }
 }

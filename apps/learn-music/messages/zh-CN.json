@@ -16,7 +16,6 @@
     "start": "开始",
     "accuracy": "正确率",
     "micError": "无法访问麦克风，请检查权限。",
-    "switchLanguage": "切换语言",
     "openMenu": "打开菜单"
   },
   "pitchEcho": {
@@ -59,5 +58,10 @@
     "noNotes": "点击上方唱名添加",
     "play": "试听",
     "stop": "停止"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "切换语言"
+    }
   }
 }

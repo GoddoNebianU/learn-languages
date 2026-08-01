@@ -38,8 +38,7 @@
     }
   },
   "common": {
-    "openMenu": "تىزىملىكنى ئېچىش",
-    "switchLanguage": "تىل ئالماشتۇرۇش"
+    "openMenu": "تىزىملىكنى ئېچىش"
   },
   "navbar": {
     "title": "Learn Together",
@@ -114,6 +113,11 @@
       "leaveFailed": "ئايرىلىش مەغلۇپ بولدى. قايتا سىناڭ.",
       "dissolveSuccess": "ئۆي تاقالدى.",
       "dissolveFailed": "تاقاش مەغلۇپ بولدى. قايتا سىناڭ."
+    }
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "تىل ئالماشتۇرۇش"
     }
   }
 }
