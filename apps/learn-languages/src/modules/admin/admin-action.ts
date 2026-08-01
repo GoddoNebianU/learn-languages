@@ -4,7 +4,7 @@ import { timingSafeEqual } from "crypto";
 import { headers } from "next/headers";
 import z from "zod";
 import { createLogger } from "@/lib/logger";
-import { llmSchema, ttsSchema, smtpSchema } from "@/lib/services-schema";
+import { llmSchema, ttsSchema } from "@/lib/services-schema";
 import { requireAdmin } from "@/lib/action-guards";
 import { withActionErrorHandling } from "@/lib/action-result";
 import { AUTH } from "@/config/app";
@@ -164,7 +164,6 @@ const settingsSchema = z.object({
     .object({
       llm: llmSchema.optional(),
       tts: ttsSchema.optional(),
-      smtp: smtpSchema.optional(),
       rateLimit: z
         .object({
           dailyLimit: z.union([z.string(), z.number()]),
@@ -188,8 +187,6 @@ export async function actionUpdateAdminSettings(input: unknown) {
 
   const updateResult = await serviceUpdateAdminSettings(result.data);
   if (updateResult.success) {
-    const { clearSmtpTransporter } = await import("@/lib/email/smtp");
-    clearSmtpTransporter();
     invalidateCapabilityCache();
     await logActivity({
       userId: null,

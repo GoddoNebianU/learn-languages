@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { auth } from "@/lib/auth";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default async function ProfilePage() {
   const session = await auth.api.getSession({ headers: await headers() });
 
   if (!session?.user?.id) {
-    redirect("/login?redirect=/profile");
+    redirect(loginRedirectUrl("/profile"));
   }
 
   redirect(session.user.username ? `/users/${session.user.username}` : "/decks");

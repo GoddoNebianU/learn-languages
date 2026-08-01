@@ -11,6 +11,7 @@ import { buildDictionaryUrl } from "@/utils/dictionary";
 import { formatIpaDisplay } from "@/utils/string";
 import { useTranslations } from "next-intl";
 import { isUnauthorizedMessage } from "@/lib/auth-error";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { InflectionNoteData } from "@/shared/types/dictionary-type";
@@ -121,7 +122,7 @@ export function DictionaryPanel({
           <div className="py-4 text-center text-sm text-muted-foreground">
             {isUnauthorizedMessage(error) ? (
               <Link
-                href={`/login?redirect=${encodeURIComponent(pathname)}`}
+                href={loginRedirectUrl(pathname)}
                 className="text-primary-500 underline hover:text-primary-600"
               >
                 {tc("pleaseLogin")}

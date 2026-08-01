@@ -124,7 +124,7 @@ export async function repoGetFollowers(
           username: true,
           displayUsername: true,
           image: true,
-          bio: true,
+          userProfile: { select: { bio: true } },
         },
       },
     },
@@ -138,7 +138,13 @@ export async function repoGetFollowers(
     followerId: f.followerId,
     followingId: f.followingId,
     createdAt: f.createdAt,
-    user: f.follower,
+    user: {
+      id: f.follower.id,
+      username: f.follower.username,
+      displayUsername: f.follower.displayUsername,
+      image: f.follower.image,
+      bio: f.follower.userProfile?.bio ?? null,
+    },
   }));
 }
 
@@ -157,7 +163,7 @@ export async function repoGetFollowing(
           username: true,
           displayUsername: true,
           image: true,
-          bio: true,
+          userProfile: { select: { bio: true } },
         },
       },
     },
@@ -171,6 +177,12 @@ export async function repoGetFollowing(
     followerId: f.followerId,
     followingId: f.followingId,
     createdAt: f.createdAt,
-    user: f.following,
+    user: {
+      id: f.following.id,
+      username: f.following.username,
+      displayUsername: f.following.displayUsername,
+      image: f.following.image,
+      bio: f.following.userProfile?.bio ?? null,
+    },
   }));
 }

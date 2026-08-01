@@ -14,17 +14,6 @@ export const ttsSchema = z.object({
 });
 export type TtsConfig = z.infer<typeof ttsSchema>;
 
-// ─── SMTP ────────────────────────────────────────────────
-export const smtpSchema = z.object({
-  host: z.string(),
-  port: z.number(),
-  secure: z.boolean(),
-  user: z.string(),
-  pass: z.string(),
-  from: z.string(),
-});
-export type SmtpConfig = z.infer<typeof smtpSchema>;
-
 // ─── Rate Limit ──────────────────────────────────────────
 export const rateLimitSchema = z.object({
   dailyLimit: z.number(),
@@ -35,14 +24,6 @@ export type RateLimitConfig = z.infer<typeof rateLimitSchema>;
 export const servicesSchema = z.object({
   llm: llmSchema.optional().default({ apiKey: "", apiUrl: "", modelName: "" }),
   tts: ttsSchema.optional().default({ apiKey: "" }),
-  smtp: smtpSchema.optional().default({
-    host: "",
-    port: 587,
-    secure: false,
-    user: "",
-    pass: "",
-    from: "",
-  }),
   rateLimit: rateLimitSchema.optional().default({ dailyLimit: 30 }),
 });
 export type Services = z.infer<typeof servicesSchema>;
@@ -66,7 +47,6 @@ export const DEFAULT_SERVICES: Services = {
     modelName: "deepseek-v4-flash",
   },
   tts: { apiKey: "" },
-  smtp: { host: "", port: 587, secure: false, user: "", pass: "", from: "" },
   rateLimit: { dailyLimit: 30 },
 };
 

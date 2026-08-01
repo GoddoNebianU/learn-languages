@@ -4,6 +4,7 @@ import { navLinkClassName } from "./nav-link-style";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth/auth-client";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 import { MobileMenu } from "./MobileMenu";
 import type { NavigationItem } from "./Navbar";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
@@ -47,10 +48,7 @@ export function UserLink({
   }
 
   return (
-    <Link
-      href={`/login?redirect=${encodeURIComponent(pathname)}`}
-      className={`${navLinkClassName} hidden! md:block!`}
-    >
+    <Link href={loginRedirectUrl(pathname)} className={`${navLinkClassName} hidden! md:block!`}>
       {signInLabel}
     </Link>
   );

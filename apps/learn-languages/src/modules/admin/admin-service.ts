@@ -41,14 +41,6 @@ export interface ServiceInputUpdateAdminSettings {
   services?: {
     llm?: { apiKey: string; apiUrl: string; modelName: string };
     tts?: { apiKey: string };
-    smtp?: {
-      host: string;
-      port: number;
-      secure: boolean;
-      user: string;
-      pass: string;
-      from: string;
-    };
     rateLimit?: { dailyLimit: string | number };
   };
 }
@@ -63,14 +55,6 @@ export interface AdminSettingsData {
     };
     tts: {
       apiKey: string;
-    };
-    smtp: {
-      host: string;
-      port: number;
-      secure: boolean;
-      user: string;
-      pass: string;
-      from: string;
     };
     rateLimit: {
       dailyLimit: string;
@@ -120,14 +104,6 @@ export async function serviceGetAdminSettings(): Promise<{
           tts: {
             apiKey: maskSecret(services.tts.apiKey),
           },
-          smtp: {
-            host: services.smtp.host,
-            port: services.smtp.port,
-            secure: services.smtp.secure,
-            user: services.smtp.user,
-            pass: maskSecret(services.smtp.pass),
-            from: services.smtp.from,
-          },
           rateLimit: {
             dailyLimit: String(services.rateLimit.dailyLimit),
           },
@@ -165,12 +141,6 @@ export async function serviceUpdateAdminSettings(
     if (input.services?.tts) {
       mergedServices.tts = {
         apiKey: preserveSecret(input.services.tts.apiKey, currentServices.tts.apiKey),
-      };
-    }
-    if (input.services?.smtp) {
-      mergedServices.smtp = {
-        ...input.services.smtp,
-        pass: preserveSecret(input.services.smtp.pass, currentServices.smtp.pass),
       };
     }
     if (input.services?.rateLimit) {

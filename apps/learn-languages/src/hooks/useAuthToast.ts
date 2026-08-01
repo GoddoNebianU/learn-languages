@@ -4,18 +4,19 @@ import { useRouter, usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { isUnauthorizedMessage } from "@/lib/auth-error";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 
 /**
  * Hook that provides auth-aware error handling for server action results.
  * When a result indicates the user isn't logged in, shows a friendly
- * toast with a "Login" button that redirects to /login?redirect=...
+ * toast with a "Login" button that redirects to the lernu.cc host login.
  */
 export function useAuthToast() {
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("common");
 
-  const loginUrl = `/login?redirect=${encodeURIComponent(pathname)}`;
+  const loginUrl = loginRedirectUrl(pathname);
 
   const showLoginToast = () => {
     toast.error(t("pleaseLogin"), {

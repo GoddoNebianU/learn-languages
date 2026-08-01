@@ -15,38 +15,70 @@ import {
 
 const log = createLogger("auth-repository");
 
-const USER_PUBLIC_SELECT = {
+// displayUsername/image are better-auth identity (auth.User); bio/streaks were
+// split to UserProfile in T1. Do NOT add bio back here — read it via the relation.
+const USER_IDENTITY_SELECT = {
   id: true,
   emailVerified: true,
   username: true,
   displayUsername: true,
   image: true,
-  bio: true,
   createdAt: true,
   updatedAt: true,
+} as const;
+
+const USER_PROFILE_SELECT = {
+  bio: true,
   currentStreak: true,
   longestStreak: true,
   lastActiveDate: true,
 } as const;
+
+type SelectedUser = {
+  id: string;
+  emailVerified: boolean;
+  username: string;
+  displayUsername: string | null;
+  image: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  userProfile: {
+    bio: string | null;
+    currentStreak: number;
+    longestStreak: number;
+    lastActiveDate: Date | null;
+  } | null;
+};
+
+// Streaks default to 0 (not null) when the profile row doesn't exist yet — a
+// new user has a zero streak, matching the UserProfile @default(0) columns.
+function flattenUserProfile(user: SelectedUser): NonNullable<RepoOutputUserProfile> {
+  const { userProfile, ...rest } = user;
+  return {
+    ...rest,
+    bio: userProfile?.bio ?? null,
+    currentStreak: userProfile?.currentStreak ?? 0,
+    longestStreak: userProfile?.longestStreak ?? 0,
+    lastActiveDate: userProfile?.lastActiveDate ?? null,
+  };
+}
 
 export async function repoFindUserByUsername(
   dto: RepoInputFindUserByUsername
 ): Promise<RepoOutputUserProfile> {
   const user = await prisma.user.findUnique({
     where: { username: dto.username },
-    select: USER_PUBLIC_SELECT,
+    select: { ...USER_IDENTITY_SELECT, userProfile: { select: USER_PROFILE_SELECT } },
   });
-
-  return user;
+  return user ? flattenUserProfile(user) : null;
 }
 
 export async function repoFindUserById(dto: RepoInputFindUserById): Promise<RepoOutputUserProfile> {
   const user = await prisma.user.findUnique({
     where: { id: dto.id },
-    select: USER_PUBLIC_SELECT,
+    select: { ...USER_IDENTITY_SELECT, userProfile: { select: USER_PROFILE_SELECT } },
   });
-
-  return user;
+  return user ? flattenUserProfile(user) : null;
 }
 
 export async function repoFindUserByEmail(
@@ -54,10 +86,9 @@ export async function repoFindUserByEmail(
 ): Promise<RepoOutputUserProfile> {
   const user = await prisma.user.findUnique({
     where: { email: dto.email },
-    select: USER_PUBLIC_SELECT,
+    select: { ...USER_IDENTITY_SELECT, userProfile: { select: USER_PROFILE_SELECT } },
   });
-
-  return user;
+  return user ? flattenUserProfile(user) : null;
 }
 
 export async function repoGetUserProfileStats(
@@ -128,13 +159,20 @@ export async function repoDeleteUserCascade(
 }
 
 export async function repoUpdateOwnProfile(dto: RepoInputUpdateOwnProfile): Promise<void> {
-  await prisma.user.update({
-    where: { id: dto.userId },
-    data: {
-      displayUsername: dto.displayUsername,
-      bio: dto.bio,
-      image: dto.image,
-    },
-  });
+  // Profile row may not exist yet for a new user → upsert (not update).
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: dto.userId },
+      data: {
+        displayUsername: dto.displayUsername,
+        image: dto.image,
+      },
+    }),
+    prisma.userProfile.upsert({
+      where: { userId: dto.userId },
+      create: { userId: dto.userId, bio: dto.bio },
+      update: { bio: dto.bio },
+    }),
+  ]);
   log.info("User profile updated", { userId: dto.userId });
 }

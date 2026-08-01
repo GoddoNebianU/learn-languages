@@ -3,6 +3,7 @@
 import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { errorMessage } from "@/lib/errors";
 import { auth } from "@/lib/auth";
+import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createLogger } from "@/lib/logger";
@@ -43,14 +44,16 @@ export async function signOutAction() {
       entityType: "session",
     });
 
-    redirect("/login");
+    // Then hand off to the host: a subdomain response cannot delete a parent-
+    // domain (`.lernu.cc`) cookie — only the host that set it can (RFC 6265).
+    redirect(hostLogoutUrl());
   } catch (e) {
     // redirect() throws NEXT_REDIRECT which must be re-thrown, not swallowed.
     if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) {
       throw e;
     }
     log.error("Sign out failed", { error: e });
-    redirect("/login");
+    redirect(hostLogoutUrl());
   }
 }
 

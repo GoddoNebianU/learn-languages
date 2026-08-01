@@ -9,6 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@goddonebianu/design-system/dropdown-menu";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 import type { NavigationItem } from "./Navbar";
 
 interface MobileMenuProps {
@@ -19,12 +20,9 @@ export function MobileMenu({ items }: MobileMenuProps) {
   const pathname = usePathname();
   const t = useTranslations("common");
 
-  const resolveHref = (href: string) => {
-    if (href.startsWith("/login") && !href.includes("?redirect=")) {
-      return `/login?redirect=${encodeURIComponent(pathname)}`;
-    }
-    return href;
-  };
+  // "/login" is a marker, not a real route (T13 deleted it); Navbar is a
+  // server component with no pathname, so the host URL is resolved here.
+  const resolveHref = (href: string) => (href === "/login" ? loginRedirectUrl(pathname) : href);
 
   return (
     <DropdownMenu>

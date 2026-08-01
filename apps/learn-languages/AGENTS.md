@@ -1,22 +1,23 @@
 # LEARN-LANGUAGES
 
-全栈语言学习平台。AI 翻译、词典、TTS、课程系统、牌组背单词。Next.js 16 App Router + PostgreSQL + better-auth + next-intl。
+全栈语言学习平台。AI 翻译、词典、TTS、课程系统、牌组背单词。Next.js 16 App Router + PostgreSQL + better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ next-intl。本仓库只管 `learn-languages` 业务 schema，auth schema 只读镜像（DDL 由 learn-everything 宿主推），见「认证」。
 
 ## 任务完成流程
 
 每次代码修改完成后，必须按顺序执行：
 
 ```
-1. pnpm lint              # 代码质量
-2. pnpm lint:auth         # 认证检查
-3. pnpm lint:ai-gateway   # AI 网关检查
-4. pnpm lint:i18n         # i18n 死键 + 翻译完整性检查
-5. pnpm lint:max-lines    # 文件行数检查
-6. pnpm build             # 构建验证
-7. git commit             # 提交改动
+1. pnpm lint                  # 代码质量
+2. pnpm lint:auth             # 认证检查
+3. pnpm lint:auth-schema-drift # auth schema 镜像漂移自检（消费者禁止推 auth DDL）
+4. pnpm lint:ai-gateway       # AI 网关检查
+5. pnpm lint:i18n             # i18n 死键 + 翻译完整性检查
+6. pnpm lint:max-lines        # 文件行数检查
+7. pnpm build                 # 构建验证（依赖 UserProfile 关系，schema 变更须先 db push 两库）
+8. git commit                 # 提交改动
 ```
 
-> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。删除/重命名文件时，必须同步更新引用该文件的测试和导入。
+> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。删除/重命名文件时，必须同步更新引用该文件的测试和导入。`lint:auth-schema-drift` 也会被 `.husky/pre-push` 钩子 + `pnpm db:push-safe` 强制——任何 `git push` / `db push` 前都会拦截漂移的 auth 镜像。
 
 ## 工程原则
 
@@ -37,7 +38,7 @@
 - 所有 API 路由必须校验 ownership（GET 也不例外），请求体用 Zod 校验
 - schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则
 - `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
-- schema 变更时先 `prisma db push` 到 `.env` 和 `.env.production` 两个库
+- schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库（消费者禁止推 auth DDL，守卫在前）
 - AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
 - 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
@@ -106,6 +107,8 @@ TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定�
 
 ## 认证
 
+**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。详细机制见根 `AGENTS.md`「共享资源 · 跨子域 SSO」。
+
 ```typescript
 import { requireUserId } from "@/lib/action-guards";
 const auth = await requireUserId();
@@ -113,11 +116,19 @@ if (typeof auth !== "string") return auth; // returns UNAUTHORIZED_RESULT
 const userId = auth;
 ```
 
-`requireUserId()` 自动适配单/多用户模式，返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。
+`requireUserId()` 自动适配单/多用户模式，返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 是薄实例（~45 行）：`prismaAdapter(同 DB)` + `secret(同值)` + `baseURL` + `crossSubDomainCookies(对称)` + `trustedOrigins` + `plugins:[nextCookies(), username()]`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
 
-公开访问模式：Server Component 取 `userId`（可能为 null），传 `isLoggedIn` prop 给 Client 组件，不 redirect。
+**关键约束：**
 
-登录跳转：`/login` 页通过 `?redirect=` 参数控制登录后跳转目标。所有指向 `/login` 的链接必须传入当前页面路径作为 redirect 参数（`/login?redirect=${encodeURIComponent(pathname)}`），无 redirect 参数时默认跳转 `/decks`。消费端（`router.push(redirect)` / `redirect(url)`）必须先用 `getSafeRedirectPath()` 校验，防止开放重定向攻击。
+- **登录入口在 `lernu.cc`，不在本仓库**：本仓库无 login/signup/logout 页（已删）。所有「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(currentPath)` 统一构造（复用 `NEXT_PUBLIC_BASE_URL` 拼绝对目标，禁止散落手写 `encodeURIComponent`）。redirect 值必须是绝对 URL（不是相对 pathname），否则宿主回流会跳到 `lernu.cc/decks` 而非 `lang.lernu.cc/decks`。`NEXT_PUBLIC_BASE_URL` 生产必须设（`https://lang.lernu.cc`），未设时回退相对路径（dev 友好，prod 会丢子域）。
+- **`useSecureCookies` 显式钉死** `NODE_ENV === "production"`：不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev 一端 http 一端 https（experimental-https）会让 cookie 名 `__Secure-` 前缀不对称，lang 读不到宿主发的 cookie。
+- **`username()` plugin 必须保留**：宿主 session 的 user 对象带 `username` / `displayUsername`，plugin 让 lang 侧 `auth.api.getSession()` 返回类型与宿主形状一致。
+- **`auth-client.ts` 必须保留**：NavSession / PostHog / DictionaryClient / DecksClient / TranslatorClient 等 9+ 个 client 组件用 `authClient.useSession()` 读 session、`authClient.signOut()` 登出。
+- **signOut 两步**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie。`signOutAction` 先 `auth.api.signOut({headers})` 作废共享 DB 的 session 记录，再 `redirect(hostLogoutUrl())` 跳宿主 `/logout` 清 cookie。删第二步会「DB session 作废但浏览器 cookie 仍在」→ 登出无效。注释里写明此约束。
+- **profile/streak 读写 `UserProfile`（split-write + flatten-read）**：`bio` / `currentStreak` / `longestStreak` / `lastActiveDate` 已从 `auth.User` 迁到 `learn-languages.UserProfile`。`auth-repository.ts` 用 `select: { ...USER_IDENTITY_SELECT, userProfile: {...} }` 查关联，再 `flattenUserProfile()` 展平回原 DTO shape（action/service/consumer 零改动）。写用 split-write：`displayUsername`/`image` 写 `prisma.user.update`，`bio` 写 `prisma.userProfile.upsert`，包在 `$transaction` 里。`displayUsername` **留在 `auth.User`**（`username()` 插件身份字段，与 `username` 成对），不可误移到 UserProfile。无 profile 行的新用户 streak 返回 `{0,0,null}` default（匹配 `@default(0)` 列语义 + caller 控制流）。
+- **admin 已去 SMTP / signup-email / email 开关**：SMTP 配置在 learn-everything 的 env，不在本仓库。`AdminSettings` UI 的 SMTP 区 + signup/email ToggleField 已删；`services-schema` / `capability` / `admin-action` / `admin-service` 链路同步清理。`CAPABILITY_KEYS` + DB 列保留（schema.prisma 不可动），admin 无法再改这两个开关，保持 DB 默认值。
+- **消费者绝不推 auth DDL**：`prisma/schema.prisma` 的 `datasource.schemas = ["auth", "learn-languages", "public"]`，4 身份模型 + AuthEvent 只读镜像（含本仓库的 back-relations，按 consumer 设计合法 diverge）。`pnpm db:push-safe` = `lint:auth-schema-drift && prisma db push`，守卫在前拦截漂移。宿主新增 auth 表时本仓库必须同步镜像，否则 `db push` 静默 drop（AuthEvent 事故的教训）。
+- **`BETTER_AUTH_SECRET` 与宿主同值**（per-environment：dev 一组、prod 一组）。改它必须同步改宿主 + learn-together，否则 SSO token 跨 app 解析失败。
 
 ## 关键业务规则
 
@@ -150,19 +161,21 @@ src/modules/{name}/
 ## 数据库
 
 ```bash
-# schema 变更
-DATABASE_URL=dev_db_url  pnpm prisma db push
-DATABASE_URL=prod_db_url pnpm prisma db push
+# schema 变更（只推 learn-languages schema；auth schema 由 learn-everything 宿主管）
+DATABASE_URL=dev_db_url  pnpm db:push-safe   # 守卫在前，auth 镜像 drift 则不执行
+DATABASE_URL=prod_db_url pnpm db:push-safe
 ```
 
-- 用 `prisma db push`，不用 migration
-- Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`
-- `SystemConfig` 是单行表（id=1），存 4 个功能开关 + services JSON
+- 用 `prisma db push`，不用 migration；**消费者必须用 `pnpm db:push-safe`**（`lint:auth-schema-drift && prisma db push`），不用裸 `db push`
+- Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`；`datasource.schemas = ["auth", "learn-languages", "public"]`（auth 镜像只读 + enum 在 public）
+- `UserProfile`（`learn-languages.user_profile`）：`bio` / `currentStreak` / `longestStreak` / `lastActiveDate` 的家，与 `auth.User` 一对一（`userId` 关联，`onDelete: Cascade`）。repository 层 flatten/spit-write 吸收 schema 变化，action/service 零感知。**build 依赖 UserProfile 关系**：schema 变更（加列/改关系）须先 `db:push-safe` 两库再 build，否则 typecheck 报 `userProfile` 字段缺失
+- `SystemConfig` 是单行表（id=1），存 4 个功能开关 + services JSON（SMTP 已从 services 移除，凭证在 learn-everything env）
 - `AiCache` 用 `cacheKey @unique` upsert，`@@index([operation])`；结果有效期见 `AI_CACHE.TTL_MS`，过期清理见 `scripts/cleanup-ai-cache.ts`
+- **auth schema 只读镜像**：4 身份模型（User/Session/Account/Verification）+ AuthEvent 必须镜像，identity 列与宿主一致；本仓库的 back-relations（decks/follows/...）按 consumer 设计 diverge，drift 守卫忽略 relation 字段只比 identity 列
 
 ## 技术栈
 
-Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7 · better-auth · next-intl (4 语言: en-US/zh-CN/ug-CN/eo) · ESLint ^9
+Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7（multiSchema：`learn-languages` 业务 + `auth` 只读镜像）· better-auth（**消费者**，薄实例只读 session）· next-intl (4 语言: en-US/zh-CN/ug-CN/eo) · ESLint ^9
 
 ## secrets.txt
 

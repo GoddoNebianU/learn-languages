@@ -96,10 +96,6 @@ export function getTtsConfig(services: Services) {
   return services.tts;
 }
 
-export function getSmtpConfig(services: Services) {
-  return services.smtp;
-}
-
 export function getRateLimitConfig(services: Services) {
   return services.rateLimit;
 }

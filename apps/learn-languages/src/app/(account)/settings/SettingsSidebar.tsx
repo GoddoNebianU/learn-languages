@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@goddonebianu/design-system/cn";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 
 interface SidebarProfile {
   displayUsername: string | null;
@@ -83,7 +84,7 @@ export function SettingsSidebar({ profile }: { profile: SidebarProfile | null })
               <p className="truncate text-sm font-semibold text-gray-800">{name}</p>
             ) : (
               <Link
-                href="/login?redirect=/settings"
+                href={loginRedirectUrl("/settings")}
                 className="text-sm font-medium text-primary-500 hover:underline"
               >
                 {tSettings("nav.signIn")}

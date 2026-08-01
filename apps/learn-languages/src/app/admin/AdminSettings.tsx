@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Gauge, Mail, Volume2, Server, ToggleLeft, Users } from "lucide-react";
+import { Eye, EyeOff, Gauge, Volume2, Server, ToggleLeft, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@goddonebianu/design-system/button";
@@ -24,14 +24,6 @@ interface AdminSettingsProps {
       llm: { apiKey: string; apiUrl: string; modelName: string };
       tts: {
         apiKey: string;
-      };
-      smtp: {
-        host: string;
-        port: number;
-        secure: boolean;
-        user: string;
-        pass: string;
-        from: string;
       };
       rateLimit?: { dailyLimit: string };
     };
@@ -154,17 +146,12 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
   const [caps, setCaps] = useState(initialSettings.capabilities);
   const [llm, setLlm] = useState(initialSettings.services.llm);
   const [tts, setTts] = useState(initialSettings.services.tts);
-  const [smtp, setSmtp] = useState(initialSettings.services.smtp);
   const [rateLimit, setRateLimit] = useState<{ dailyLimit: string }>(
     initialSettings.services.rateLimit ?? { dailyLimit: "30" }
   );
 
   function updateLlm(key: keyof typeof llm, value: string) {
     setLlm((prev) => ({ ...prev, [key]: value }));
-  }
-
-  function updateSmtp(key: keyof typeof smtp, value: string | boolean | number) {
-    setSmtp((prev) => ({ ...prev, [key]: value }));
   }
 
   function updateTts(key: keyof typeof tts, value: string) {
@@ -175,7 +162,7 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
     startSaveTransition(async () => {
       const result = await actionUpdateAdminSettings({
         capabilities: caps,
-        services: { llm, tts, smtp, rateLimit },
+        services: { llm, tts, rateLimit },
       });
 
       if (result.success) {
@@ -222,12 +209,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
         <SectionCard icon={<ToggleLeft size={20} />} title={t("featureFlags")}>
           <div className="space-y-3">
             <ToggleField
-              label={t("userRegistration")}
-              description={t("userRegistrationDesc")}
-              checked={caps.signup}
-              onChange={(v) => setCaps((p) => ({ ...p, signup: v }))}
-            />
-            <ToggleField
               label={t("userProfiles")}
               description={t("userProfilesDesc")}
               checked={caps.userProfile}
@@ -238,12 +219,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
               description={t("socialFeaturesDesc")}
               checked={caps.social}
               onChange={(v) => setCaps((p) => ({ ...p, social: v }))}
-            />
-            <ToggleField
-              label={t("emailFeatures")}
-              description={t("emailFeaturesDesc")}
-              checked={caps.email}
-              onChange={(v) => setCaps((p) => ({ ...p, email: v }))}
             />
           </div>
         </SectionCard>
@@ -279,54 +254,6 @@ export function AdminSettings({ initialSettings }: AdminSettingsProps) {
               onChange={(v) => updateTts("apiKey", v)}
               placeholder="inf_..."
             />
-          </div>
-        </SectionCard>
-
-        <SectionCard icon={<Mail size={20} />} title={t("smtpService")}>
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <LabeledInput
-                label={t("host")}
-                value={smtp.host}
-                onChange={(v) => updateSmtp("host", v)}
-                placeholder="smtp.example.com"
-              />
-              <LabeledInput
-                label={t("port")}
-                value={smtp.port}
-                onChange={(v) => updateSmtp("port", v)}
-                type="number"
-                placeholder="587"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <LabeledInput
-                label={t("username")}
-                value={smtp.user}
-                onChange={(v) => updateSmtp("user", v)}
-                placeholder="user@example.com"
-              />
-              <PasswordInput
-                label={t("password")}
-                value={smtp.pass}
-                onChange={(v) => updateSmtp("pass", v)}
-                placeholder="SMTP password"
-              />
-            </div>
-            <LabeledInput
-              label={t("fromAddress")}
-              value={smtp.from}
-              onChange={(v) => updateSmtp("from", v)}
-              placeholder="noreply@example.com"
-            />
-            <div className="flex items-center gap-2">
-              <Switch
-                checked={smtp.secure}
-                onCheckedChange={(v) => updateSmtp("secure", v)}
-                aria-label={t("useSslTls")}
-              />
-              <span className="text-sm font-medium text-gray-700">{t("useSslTls")}</span>
-            </div>
           </div>
         </SectionCard>
 

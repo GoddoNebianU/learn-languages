@@ -1,5 +1,6 @@
 import { toast } from "sonner";
 import { isUnauthorizedMessage } from "./auth-error";
+import { loginRedirectUrl } from "./auth-redirect";
 
 /**
  * Show a login-required toast with a "Login" action button.
@@ -9,7 +10,7 @@ import { isUnauthorizedMessage } from "./auth-error";
  * For React components, prefer useAuthToast() from "@/hooks/useAuthToast".
  */
 export function showLoginRequiredToast(): void {
-  const loginUrl = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+  const loginUrl = loginRedirectUrl(window.location.pathname);
   toast.error("Please log in first", {
     action: {
       label: "Login",

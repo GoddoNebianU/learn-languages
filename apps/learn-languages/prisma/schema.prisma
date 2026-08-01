@@ -5,6 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["auth", "learn-languages", "public"]
 }
 
 // ============================================
@@ -21,6 +22,7 @@ model SystemConfig {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  @@schema("learn-languages")
   @@map("system_config")
 }
 
@@ -36,12 +38,8 @@ model User {
   image           String?
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
-  displayUsername String?
   username        String         @unique
-  bio             String?
-  currentStreak   Int            @default(0)
-  longestStreak   Int            @default(0)
-  lastActiveDate  DateTime?
+  displayUsername String?
   accounts        Account[]
   decks           Deck[]
   deckFavorites   DeckFavorite[]
@@ -54,7 +52,10 @@ model User {
   lessonProgress  LessonProgress[]
   courseComments  CourseComment[]
   courseRatings   CourseRating[]
+  userProfile     UserProfile?
+  authEvents      AuthEvent[]
 
+  @@schema("auth")
   @@map("user")
 }
 
@@ -70,6 +71,7 @@ model Session {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@schema("auth")
   @@map("session")
 }
 
@@ -90,6 +92,7 @@ model Account {
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@schema("auth")
   @@map("account")
 }
 
@@ -102,7 +105,47 @@ model Verification {
   updatedAt  DateTime @updatedAt
 
   @@index([identifier])
+  @@schema("auth")
   @@map("verification")
+}
+
+model AuthEvent {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String?
+  ip         String?
+  userAgent  String?  @db.Text
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@schema("auth")
+  @@map("authevent")
+}
+
+// ============================================
+// User Profile (learn-languages; split from auth.User in T1)
+// ============================================
+
+model UserProfile {
+  id              String    @id @default(cuid())
+  userId          String
+  bio             String?   @db.Text
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  lastActiveDate  DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([userId], map: "user_profile_userId_unique")
+  @@schema("learn-languages")
+  @@map("user_profile")
 }
 
 // ============================================
@@ -112,12 +155,16 @@ model Verification {
 enum Visibility {
   PUBLIC
   PRIVATE
+
+  @@schema("public")
 }
 
 enum CardType {
   WORD
   PHRASE
   SENTENCE
+
+  @@schema("public")
 }
 
 model Deck {
@@ -135,6 +182,7 @@ model Deck {
 
   @@index([userId])
   @@index([visibility])
+  @@schema("learn-languages")
   @@map("decks")
 }
 
@@ -154,6 +202,7 @@ model Card {
 
   @@index([deckId])
   @@index([word])
+  @@schema("learn-languages")
   @@map("cards")
 }
 
@@ -168,6 +217,7 @@ model CardMeaning {
   examples     CardExample[]
 
   @@index([cardId])
+  @@schema("learn-languages")
   @@map("card_meanings")
 }
 
@@ -181,6 +231,7 @@ model CardExample {
   meaning     CardMeaning @relation(fields: [meaningId], references: [id], onDelete: Cascade)
 
   @@index([meaningId])
+  @@schema("learn-languages")
   @@map("card_examples")
 }
 
@@ -195,6 +246,7 @@ model DeckFavorite {
   @@unique([userId, deckId])
   @@index([userId])
   @@index([deckId])
+  @@schema("learn-languages")
   @@map("deck_favorites")
 }
 
@@ -214,6 +266,7 @@ model Follow {
   @@unique([followerId, followingId])
   @@index([followerId])
   @@index([followingId])
+  @@schema("learn-languages")
   @@map("follows")
 }
 
@@ -234,6 +287,7 @@ model ApiKey {
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@schema("learn-languages")
   @@map("api_keys")
 }
 
@@ -258,6 +312,7 @@ model ActivityLog {
   @@index([action])
   @@index([createdAt])
   @@index([userId, createdAt])
+  @@schema("learn-languages")
   @@map("activity_logs")
 }
 
@@ -280,6 +335,7 @@ model LessonProgress {
 
   @@unique([userId, chapterItemId])
   @@index([userId])
+  @@schema("learn-languages")
   @@map("lesson_progress")
 }
 
@@ -294,6 +350,7 @@ model CourseComment {
 
   @@index([courseId, chapterItemId])
   @@index([userId])
+  @@schema("learn-languages")
   @@map("course_comments")
 }
 
@@ -309,6 +366,7 @@ model CourseRating {
 
   @@unique([userId, courseId])
   @@index([courseId])
+  @@schema("learn-languages")
   @@map("course_ratings")
 }
 
@@ -322,6 +380,7 @@ model CourseEnrollment {
   @@unique([userId, courseId])
   @@index([userId])
   @@index([courseId])
+  @@schema("learn-languages")
   @@map("course_enrollments")
 }
 
@@ -335,5 +394,6 @@ model AiCache {
   updatedAt DateTime @updatedAt
 
   @@index([operation])
+  @@schema("learn-languages")
   @@map("ai_cache")
 }

@@ -27,10 +27,12 @@ export async function repoFindUserStreak(userId: string): Promise<{
   longestStreak: number;
   lastActiveDate: Date | null;
 } | null> {
-  return prisma.user.findUnique({
-    where: { id: userId },
+  const profile = await prisma.userProfile.findUnique({
+    where: { userId },
     select: { currentStreak: true, longestStreak: true, lastActiveDate: true },
   });
+  // No profile row yet → treat as zero streak (matches UserProfile @default(0)).
+  return profile ?? { currentStreak: 0, longestStreak: 0, lastActiveDate: null };
 }
 
 export async function repoUpdateUserStreak(
@@ -39,8 +41,9 @@ export async function repoUpdateUserStreak(
   longestStreak: number,
   lastActiveDate: Date
 ): Promise<void> {
-  await prisma.user.update({
-    where: { id: userId },
-    data: { currentStreak, longestStreak, lastActiveDate },
+  await prisma.userProfile.upsert({
+    where: { userId },
+    create: { userId, currentStreak, longestStreak, lastActiveDate },
+    update: { currentStreak, longestStreak, lastActiveDate },
   });
 }
