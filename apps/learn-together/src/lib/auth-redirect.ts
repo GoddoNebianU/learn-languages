@@ -22,7 +22,7 @@
 // (NEXT_PUBLIC_LERNU_ORIGIN=http://localhost:3000 to target the local host).
 const LERNU_ORIGIN = process.env.NEXT_PUBLIC_LERNU_ORIGIN ?? "https://lernu.cc";
 
-// This app's own public origin, e.g. https://together.lernu.cc. Reuses the SEO
+// This app's own public origin, e.g. https://room.lernu.cc. Reuses the SEO
 // base URL so the redirect target is an absolute `*.lernu.cc` URL the host
 // recognizes as a sibling subdomain. When unset, falls back to a relative
 // path — absolute is REQUIRED for cross-subdomain return after login.

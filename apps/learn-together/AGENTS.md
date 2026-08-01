@@ -1,6 +1,6 @@
 # LEARN-TOGETHER · 学一起
 
-lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `together.lernu.cc`。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system`。
+lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system`。
 
 ## 任务完成流程
 
@@ -104,7 +104,7 @@ const userId = auth;
 
 **关键约束（与 learn-languages 消费者一致）：**
 
-- **登录入口在 `lernu.cc`**：本仓库无 login/signup/logout 页。所有「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(currentPath)` 统一构造（`NEXT_PUBLIC_BASE_URL` 拼绝对目标）。redirect 值必须绝对 URL，否则宿主回流丢子域。`NEXT_PUBLIC_BASE_URL` 生产必须设（`https://together.lernu.cc`）。
+- **登录入口在 `lernu.cc`**：本仓库无 login/signup/logout 页。所有「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，用 `src/lib/auth-redirect.ts` 的 `loginRedirectUrl(currentPath)` 统一构造（`NEXT_PUBLIC_BASE_URL` 拼绝对目标）。redirect 值必须绝对 URL，否则宿主回流丢子域。`NEXT_PUBLIC_BASE_URL` 生产必须设（`https://room.lernu.cc`）。
 - **`useSecureCookies` 显式钉死** `NODE_ENV === "production"`（不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，避免 dev cookie 名 `__Secure-` 前缀不对称）。
 - **`username()` plugin 必须保留**：让 session 形状与宿主一致。
 - **signOut 两步**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie。先 `auth.api.signOut({headers})` 作废 DB session，再 `redirect(hostLogoutUrl())` 跳宿主 `/logout` 清 cookie。
@@ -243,4 +243,4 @@ Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --ch
 
 ## 部署
 
-Vercel，框架选 Next.js。域名 `together.lernu.cc`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://together.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://together.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，Vercel Cron 守卫）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。
+Vercel，框架选 Next.js。域名 `room.lernu.cc`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，Vercel Cron 守卫）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。
