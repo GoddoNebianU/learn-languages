@@ -476,16 +476,11 @@
     "searchFailed": "ئىزدەش مەغلۇپ بولدى",
     "reLookupSuccessful": "قايتا ئىزدەش مۇۋەپپەقىيەتلىك بولدى",
     "reLookupFailed": "قايتا ئىزدەش مەغلۇپ بولدى",
-    "openMenu": "تىزىملىكنى ئېچىش",
     "unknownError": "نامەلۇم خاتالىق",
     "errors": {
       "title": "Something went wrong!",
-      "unexpected": "An unexpected error occurred",
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
-      "tryAgain": "Try again",
-      "notFoundTitle": "404 - Page Not Found",
-      "notFoundDesc": "The page you are looking for does not exist.",
-      "goHome": "Go Home"
+      "tryAgain": "Try again"
     },
     "loadFailed": "يۈكلەش مەغلۇب بولدى، قايتا سىناڭ"
   },
@@ -674,6 +669,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "تىل ئالماشتۇرۇش"
+    },
+    "MobileMenu": {
+      "openMenu": "تىزىملىكنى ئېچىش"
+    },
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
     }
   }
 }

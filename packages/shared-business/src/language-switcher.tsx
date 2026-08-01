@@ -44,16 +44,17 @@ export const SUPPORTED_LOCALES = [
 
 /** Native-name labels. The dropdown always shows the native name regardless
  * of the active locale (standard language-picker convention). */
-export const LOCALE_LABELS: Record<(typeof SUPPORTED_LOCALES)[number], string> = {
-  "en-US": "English",
-  "zh-CN": "中文",
-  "ug-CN": "ئۇيغۇرچە",
-  eo: "Esperanto",
-  "fr-FR": "Français",
-  "es-ES": "Español",
-  "it-IT": "Italiano",
-  "de-DE": "Deutsch",
-};
+export const LOCALE_LABELS: Record<(typeof SUPPORTED_LOCALES)[number], string> =
+  {
+    "en-US": "English",
+    "zh-CN": "中文",
+    "ug-CN": "ئۇيغۇرچە",
+    eo: "Esperanto",
+    "fr-FR": "Français",
+    "es-ES": "Español",
+    "it-IT": "Italiano",
+    "de-DE": "Deutsch",
+  };
 
 /** Narrowing guard — useful when the consumer hands us a runtime string. */
 export function isSupportedLocale(value: string): boolean {

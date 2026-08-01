@@ -1,0 +1,85 @@
+/* ==========================================================================
+   globals.css — shared lernu.cc global styles
+   ==========================================================================
+   Extracted from learn-languages' globals.css. Consumed by every cookie-based
+   app via `@import "@lernu/shared-business/globals.css";` in their own
+   globals.css (AFTER tailwind + tokens.css so these rules win on equal
+   specificity by source order).
+
+   Scope: layout CSS variables + focus/selection/scrollbar + prose heading
+   alignment. Per-app concerns (fonts, print, domain-specific classes) stay
+   in each app's own globals.css.
+   ========================================================================== */
+
+/**
+ * Layout dimensions — navbar height + derived page min height.
+ *
+ * --navbar-h matches NavbarBar's h-16 (4rem). --page-min-h is the viewport
+ * minus the navbar, used by PageLayout / main wrappers to eliminate the bottom
+ * gap without causing scroll on short pages.
+ */
+:root {
+  --navbar-h: 4rem;
+  --page-min-h: calc(100dvh - var(--navbar-h));
+}
+
+/**
+ * Align prose heading sizes with the design system text scale.
+ *
+ * By default @tailwindcss/typography hardcodes em-based font sizes for
+ * prose headings (e.g. h1=2.25em, h2=1.5em). These are independent of the
+ * --text-* CSS variables used by the Heading design component and :root,
+ * causing visual hierarchy inversion — content sub-headings
+ * appear larger than their parent section headings.
+ *
+ * Uses :where() on heading tags so utility classes (text-4xl etc.) can still
+ * override at the element level via the higher cascade priority of the
+ * utilities layer. The .prose class selector gives just enough specificity
+ * to beat the plugin's :where()-wrapped rules.
+ */
+.prose.prose :where(h1) {
+  font-size: var(--text-xl);
+}
+.prose.prose :where(h2) {
+  font-size: var(--text-lg);
+}
+.prose.prose :where(h3) {
+  font-size: var(--text-base);
+}
+
+/**
+ * Focus visibility — consistent outline across all apps.
+ */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/**
+ * Selection text style.
+ */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+/**
+ * Scrollbar style.
+ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--foreground-tertiary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-secondary);
+}

@@ -15,8 +15,7 @@
   "common": {
     "start": "Start",
     "accuracy": "Accuracy",
-    "micError": "Microphone access failed. Please check permissions.",
-    "openMenu": "Open menu"
+    "micError": "Microphone access failed. Please check permissions."
   },
   "pitchEcho": {
     "title": "Pitch Echo",
@@ -62,6 +61,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Switch language"
+    },
+    "MobileMenu": {
+      "openMenu": "Open menu"
+    },
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
     }
   }
 }

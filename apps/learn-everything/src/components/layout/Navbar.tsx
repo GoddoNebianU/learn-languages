@@ -1,18 +1,14 @@
-import { NavbarBar, navLinkClassName } from "@goddonebianu/design-system/navbar";
-import Link from "next/link";
-import { Home, Settings, User } from "lucide-react";
+import { NavbarShell } from "@lernu/shared-business/navbar-shell";
+import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
+import { Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
 
-export interface NavigationItem {
-  label: string;
-  href: string;
-  icon?: ReactNode;
-}
+// Re-export so existing local imports of NavigationItem still work.
+export type { NavigationItem };
 
 export async function Navbar() {
   const t = await getTranslations("navbar");
@@ -31,28 +27,23 @@ export async function Navbar() {
   ];
 
   return (
-    <NavbarBar>
-      <Link href="/" className={`${navLinkClassName} hidden! border-b md:block!`}>
-        {t("title")}
-      </Link>
-      <Link href="/" className={`${navLinkClassName} block! md:hidden!`}>
-        <Home size={20} />
-      </Link>
-      <div className="flex items-center justify-center gap-0.5">
-        <LanguageSettings />
-        <UserLink
-          profileLabel={t("profile")}
-          signInLabel={t("sign_in")}
+    <NavbarShell brandLabel={t("title")}>
+      <LanguageSettings />
+      <UserLink
+        profileHref="/profile"
+        profileLabel={t("profile")}
+        signInLabel={t("sign_in")}
+        initialSession={isLoggedIn}
+        signInHrefBuilder={() => "/login"}
+      />
+      <div className="md:hidden!">
+        <MobileMenuSession
+          loggedInItems={loggedInMobileItems}
+          loggedOutItems={loggedOutMobileItems}
           initialSession={isLoggedIn}
+          variant="link"
         />
-        <div className="md:hidden!">
-          <MobileMenuSession
-            loggedInItems={loggedInMobileItems}
-            loggedOutItems={loggedOutMobileItems}
-            initialSession={isLoggedIn}
-          />
-        </div>
       </div>
-    </NavbarBar>
+    </NavbarShell>
   );
 }

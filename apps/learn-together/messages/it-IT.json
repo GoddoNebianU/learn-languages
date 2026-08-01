@@ -37,9 +37,7 @@
       "errorGeneric": "Impossibile unirsi alla stanza. Riprova."
     }
   },
-  "common": {
-    "openMenu": "Apri menu"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "Accedi",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Cambia lingua"
+    },
+    "MobileMenu": {
+      "openMenu": "Apri menu"
+    },
+    "Errors": {
+      "title": "Si è verificato un errore!",
+      "unexpected": "Si è verificato un errore imprevisto",
+      "tryAgain": "Riprova",
+      "notFoundTitle": "404 - Pagina non trovata",
+      "notFoundDesc": "La pagina che stai cercando non esiste.",
+      "goHome": "Vai alla home"
     }
   }
 }

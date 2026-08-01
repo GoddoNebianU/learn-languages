@@ -37,9 +37,7 @@
       "errorGeneric": "No se pudo unir a la sala. Inténtalo de nuevo."
     }
   },
-  "common": {
-    "openMenu": "Abrir menú"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "Iniciar sesión",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Cambiar idioma"
+    },
+    "MobileMenu": {
+      "openMenu": "Abrir menú"
+    },
+    "Errors": {
+      "title": "¡Algo salió mal!",
+      "unexpected": "Se produjo un error inesperado",
+      "tryAgain": "Intentar de nuevo",
+      "notFoundTitle": "404 - Página no encontrada",
+      "notFoundDesc": "La página que buscas no existe.",
+      "goHome": "Ir al inicio"
     }
   }
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Container } from "@goddonebianu/design-system/container";
 import { useTranslations } from "next-intl";
+import { ErrorState } from "@lernu/shared-business/error-states";
 
 export default function Error({
   error,
@@ -11,16 +10,13 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const t = useTranslations("common.errors");
+  const t = useTranslations("shared.Errors");
   return (
-    <Container size="md">
-      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 text-center">
-        <h2 className="text-2xl font-bold text-gray-900">{t("title")}</h2>
-        <p className="text-gray-600">{error.message || t("unexpected")}</p>
-        <Button variant="default" onClick={reset}>
-          {t("tryAgain")}
-        </Button>
-      </div>
-    </Container>
+    <ErrorState
+      title={t("title")}
+      message={error.message || t("unexpected")}
+      tryAgainLabel={t("tryAgain")}
+      onReset={reset}
+    />
   );
 }

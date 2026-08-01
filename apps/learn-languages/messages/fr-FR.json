@@ -476,16 +476,11 @@
     "searchFailed": "Échec de la recherche",
     "reLookupSuccessful": "Nouvelle recherche réussie",
     "reLookupFailed": "Échec de la nouvelle recherche",
-    "openMenu": "Ouvrir le menu",
     "unknownError": "Erreur inconnue",
     "errors": {
       "title": "Une erreur s'est produite !",
-      "unexpected": "Une erreur inattendue s'est produite",
       "unexpectedRequest": "Une erreur inattendue s'est produite lors du traitement de votre demande.",
-      "tryAgain": "Réessayer",
-      "notFoundTitle": "404 - Page introuvable",
-      "notFoundDesc": "La page que vous recherchez n'existe pas.",
-      "goHome": "Retour à l'accueil"
+      "tryAgain": "Réessayer"
     },
     "loadFailed": "Échec du chargement, veuillez réessayer"
   },
@@ -674,6 +669,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Changer de langue"
+    },
+    "MobileMenu": {
+      "openMenu": "Ouvrir le menu"
+    },
+    "Errors": {
+      "title": "Une erreur s'est produite !",
+      "unexpected": "Une erreur inattendue s'est produite",
+      "tryAgain": "Réessayer",
+      "notFoundTitle": "404 - Page introuvable",
+      "notFoundDesc": "La page que vous recherchez n'existe pas.",
+      "goHome": "Retour à l'accueil"
     }
   }
 }

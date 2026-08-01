@@ -1,20 +1,18 @@
-import { NavbarBar, navLinkClassName } from "@goddonebianu/design-system/navbar";
+import { NavbarShell } from "@lernu/shared-business/navbar-shell";
+import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
+import { navLinkClassName } from "@goddonebianu/design-system/navbar";
 import Link from "next/link";
-import { Home, Settings, User } from "lucide-react";
+import { Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/lib/auth";
 import { hasCapability } from "@/lib/capability";
+import { loginRedirectUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
 
-export interface NavigationItem {
-  label: string;
-  href: string;
-  icon?: ReactNode;
-  external?: boolean;
-}
+// Re-export so existing local imports of NavigationItem still work.
+export type { NavigationItem };
 
 export async function Navbar() {
   const t = await getTranslations("navbar");
@@ -43,32 +41,29 @@ export async function Navbar() {
   ];
 
   return (
-    <NavbarBar>
-      <Link href="/" className={`${navLinkClassName} hidden! border-b md:block!`}>
-        {t("title")}
+    <NavbarShell brandLabel={t("title")}>
+      <LanguageSettings />
+      <Link href="/settings" className={`${navLinkClassName} hidden! md:block!`}>
+        {t("settings")}
       </Link>
-      <Link href="/" className={`${navLinkClassName} block! md:hidden!`}>
-        <Home size={20} />
-      </Link>
-      <div className="flex items-center justify-center gap-0.5">
-        <LanguageSettings />
-        <Link href="/settings" className={`${navLinkClassName} hidden! md:block!`}>
-          {t("settings")}
-        </Link>
+      {hasSignup && (
         <UserLink
-          profileLabel={t("profile")}
+          profileHref={hasUserProfile ? "/profile" : "/settings"}
+          profileLabel={hasUserProfile ? t("profile") : t("settings")}
           signInLabel={t("sign_in")}
-          settingsLabel={t("settings")}
           initialSession={isLoggedIn}
+          signInHrefBuilder={loginRedirectUrl}
         />
-        <div className="md:hidden!">
-          <MobileMenuSession
-            loggedInItems={loggedInMobileItems}
-            loggedOutItems={loggedOutMobileItems}
-            initialSession={isLoggedIn}
-          />
-        </div>
+      )}
+      <div className="md:hidden!">
+        <MobileMenuSession
+          loggedInItems={loggedInMobileItems}
+          loggedOutItems={loggedOutMobileItems}
+          initialSession={isLoggedIn}
+          variant="anchor"
+          resolveHref={loginRedirectUrl}
+        />
       </div>
-    </NavbarBar>
+    </NavbarShell>
   );
 }

@@ -80,12 +80,21 @@
     "profile": "Profilo",
     "settings": "Agordoj"
   },
-  "common": {
-    "openMenu": "Malfermi menuon"
-  },
+  "common": {},
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Ŝanĝi lingvon"
+    },
+    "MobileMenu": {
+      "openMenu": "Malfermi menuon"
+    },
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
     }
   }
 }

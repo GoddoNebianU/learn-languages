@@ -37,9 +37,7 @@
       "errorGeneric": "Raum konnte nicht beigetreten werden. Bitte erneut versuchen."
     }
   },
-  "common": {
-    "openMenu": "Menü öffnen"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "Anmelden",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Sprache wechseln"
+    },
+    "MobileMenu": {
+      "openMenu": "Menü öffnen"
+    },
+    "Errors": {
+      "title": "Etwas ist schiefgelaufen!",
+      "unexpected": "Ein unerwarteter Fehler ist aufgetreten",
+      "tryAgain": "Erneut versuchen",
+      "notFoundTitle": "404 - Seite nicht gefunden",
+      "notFoundDesc": "Die gesuchte Seite existiert nicht.",
+      "goHome": "Zur Startseite"
     }
   }
 }

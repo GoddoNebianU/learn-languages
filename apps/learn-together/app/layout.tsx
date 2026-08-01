@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <ThemeProvider>
           <NextIntlClientProvider>
             <Navbar />
-            {children}
+            <main className="min-h-[var(--page-min-h)] bg-background-secondary">{children}</main>
             <Toaster />
           </NextIntlClientProvider>
         </ThemeProvider>

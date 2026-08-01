@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { Toaster } from "sonner";
+import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -40,13 +41,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const locale = await getLocale();
 
   return (
-    <html lang={locale}>
-      <body>
-        <NextIntlClientProvider>
-          <Navbar />
-          {children}
-          <Toaster />
-        </NextIntlClientProvider>
+    <html lang={locale} suppressHydrationWarning>
+      <body className="antialiased">
+        <ThemeProvider>
+          <NextIntlClientProvider>
+            <Navbar />
+            <main className="min-h-[var(--page-min-h)] bg-background-secondary">{children}</main>
+            <Toaster />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

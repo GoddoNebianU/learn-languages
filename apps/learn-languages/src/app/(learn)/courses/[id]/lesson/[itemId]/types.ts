@@ -3,12 +3,7 @@ import type { TtsVoice } from "@/shared/constants/preferences";
 export type TabId = "dialogue" | "article" | "vocabulary" | "grammar" | "exercises" | "review";
 
 export type LessonLabelKey =
-  | "dialogue"
-  | "article"
-  | "vocabulary"
-  | "grammar"
-  | "exercises"
-  | "review";
+  "dialogue" | "article" | "vocabulary" | "grammar" | "exercises" | "review";
 
 export interface SectionMeta {
   id: TabId;

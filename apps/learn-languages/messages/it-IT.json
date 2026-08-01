@@ -476,16 +476,11 @@
     "searchFailed": "Ricerca fallita",
     "reLookupSuccessful": "Nuova ricerca riuscita",
     "reLookupFailed": "Nuova ricerca fallita",
-    "openMenu": "Apri menu",
     "unknownError": "Errore sconosciuto",
     "errors": {
       "title": "Si è verificato un errore!",
-      "unexpected": "Si è verificato un errore imprevisto",
       "unexpectedRequest": "Si è verificato un errore imprevisto durante l'elaborazione della tua richiesta.",
-      "tryAgain": "Riprova",
-      "notFoundTitle": "404 - Pagina non trovata",
-      "notFoundDesc": "La pagina che stai cercando non esiste.",
-      "goHome": "Vai alla home"
+      "tryAgain": "Riprova"
     },
     "loadFailed": "Caricamento fallito, riprova"
   },
@@ -674,6 +669,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Cambia lingua"
+    },
+    "MobileMenu": {
+      "openMenu": "Apri menu"
+    },
+    "Errors": {
+      "title": "Si è verificato un errore!",
+      "unexpected": "Si è verificato un errore imprevisto",
+      "tryAgain": "Riprova",
+      "notFoundTitle": "404 - Pagina non trovata",
+      "notFoundDesc": "La pagina che stai cercando non esiste.",
+      "goHome": "Vai alla home"
     }
   }
 }

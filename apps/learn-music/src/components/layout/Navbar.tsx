@@ -1,16 +1,12 @@
-import { NavbarBar, navLinkClassName } from "@goddonebianu/design-system/navbar";
-import Link from "next/link";
+import { NavbarShell } from "@lernu/shared-business/navbar-shell";
+import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
+import { MobileMenu } from "@lernu/shared-business/mobile-menu";
 import { Home, AudioLines, Ear, Wind } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
 import { LanguageSettings } from "./LanguageSettings";
-import { MobileMenu } from "./MobileMenu";
 
-export interface NavigationItem {
-  label: string;
-  href: string;
-  icon?: ReactNode;
-}
+// Re-export so existing local imports of NavigationItem still work.
+export type { NavigationItem };
 
 export async function Navbar() {
   const t = await getTranslations("navbar");
@@ -24,19 +20,11 @@ export async function Navbar() {
   ];
 
   return (
-    <NavbarBar>
-      <Link href="/" className={`${navLinkClassName} hidden! border-b md:block!`}>
-        {t("title")}
-      </Link>
-      <Link href="/" className={`${navLinkClassName} block! md:hidden!`}>
-        <Home size={20} />
-      </Link>
-      <div className="flex items-center justify-center gap-0.5">
-        <LanguageSettings />
-        <div className="md:hidden!">
-          <MobileMenu items={items} />
-        </div>
+    <NavbarShell brandLabel={t("title")}>
+      <LanguageSettings />
+      <div className="md:hidden!">
+        <MobileMenu items={items} variant="link" />
       </div>
-    </NavbarBar>
+    </NavbarShell>
   );
 }

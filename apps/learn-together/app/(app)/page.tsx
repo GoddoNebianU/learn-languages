@@ -23,9 +23,5 @@ export default async function LobbyPage() {
   const result = await getActiveRooms();
   const rooms = result.success ? (result.rooms ?? []) : [];
 
-  return (
-    <main className="min-h-[calc(100vh-4rem)] bg-background-secondary">
-      <LobbyClient rooms={rooms} />
-    </main>
-  );
+  return <LobbyClient rooms={rooms} />;
 }

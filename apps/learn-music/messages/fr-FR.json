@@ -15,8 +15,7 @@
   "common": {
     "start": "Démarrer",
     "accuracy": "Précision",
-    "micError": "Échec de l'accès au microphone. Veuillez vérifier les autorisations.",
-    "openMenu": "Ouvrir le menu"
+    "micError": "Échec de l'accès au microphone. Veuillez vérifier les autorisations."
   },
   "pitchEcho": {
     "title": "Écho de Hauteur",
@@ -62,6 +61,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Changer de langue"
+    },
+    "MobileMenu": {
+      "openMenu": "Ouvrir le menu"
+    },
+    "Errors": {
+      "title": "Une erreur s'est produite !",
+      "unexpected": "Une erreur inattendue s'est produite",
+      "tryAgain": "Réessayer",
+      "notFoundTitle": "404 - Page introuvable",
+      "notFoundDesc": "La page que vous recherchez n'existe pas.",
+      "goHome": "Retour à l'accueil"
     }
   }
 }

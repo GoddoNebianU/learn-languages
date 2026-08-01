@@ -80,12 +80,21 @@
     "profile": "Profil",
     "settings": "Einstellungen"
   },
-  "common": {
-    "openMenu": "Menü öffnen"
-  },
+  "common": {},
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Sprache wechseln"
+    },
+    "MobileMenu": {
+      "openMenu": "Menü öffnen"
+    },
+    "Errors": {
+      "title": "Etwas ist schiefgelaufen!",
+      "unexpected": "Ein unerwarteter Fehler ist aufgetreten",
+      "tryAgain": "Erneut versuchen",
+      "notFoundTitle": "404 - Seite nicht gefunden",
+      "notFoundDesc": "Die gesuchte Seite existiert nicht.",
+      "goHome": "Zur Startseite"
     }
   }
 }

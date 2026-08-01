@@ -37,9 +37,7 @@
       "errorGeneric": "ئۆيگە قوشۇلالمىدۇق، قايتا سىناڭ."
     }
   },
-  "common": {
-    "openMenu": "تىزىملىكنى ئېچىش"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "كىرىش",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "تىل ئالماشتۇرۇش"
+    },
+    "MobileMenu": {
+      "openMenu": "تىزىملىكنى ئېچىش"
+    },
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
     }
   }
 }

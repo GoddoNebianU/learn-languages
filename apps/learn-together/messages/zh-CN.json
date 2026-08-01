@@ -37,9 +37,7 @@
       "errorGeneric": "无法加入房间，请重试。"
     }
   },
-  "common": {
-    "openMenu": "打开菜单"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "登录",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "切换语言"
+    },
+    "MobileMenu": {
+      "openMenu": "打开菜单"
+    },
+    "Errors": {
+      "title": "出错了！",
+      "unexpected": "发生了意外错误",
+      "tryAgain": "重试",
+      "notFoundTitle": "404 - 页面未找到",
+      "notFoundDesc": "您要查找的页面不存在。",
+      "goHome": "返回首页"
     }
   }
 }

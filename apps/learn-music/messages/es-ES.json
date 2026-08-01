@@ -15,8 +15,7 @@
   "common": {
     "start": "Iniciar",
     "accuracy": "Precisión",
-    "micError": "No se pudo acceder al micrófono. Comprueba los permisos.",
-    "openMenu": "Abrir menú"
+    "micError": "No se pudo acceder al micrófono. Comprueba los permisos."
   },
   "pitchEcho": {
     "title": "Eco de Tono",
@@ -62,6 +61,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Cambiar idioma"
+    },
+    "MobileMenu": {
+      "openMenu": "Abrir menú"
+    },
+    "Errors": {
+      "title": "¡Algo salió mal!",
+      "unexpected": "Se produjo un error inesperado",
+      "tryAgain": "Intentar de nuevo",
+      "notFoundTitle": "404 - Página no encontrada",
+      "notFoundDesc": "La página que buscas no existe.",
+      "goHome": "Ir al inicio"
     }
   }
 }

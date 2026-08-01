@@ -37,9 +37,7 @@
       "errorGeneric": "Impossible de rejoindre la salle. Veuillez réessayer."
     }
   },
-  "common": {
-    "openMenu": "Ouvrir le menu"
-  },
+  "common": {},
   "navbar": {
     "title": "Learn Together",
     "sign_in": "Connexion",
@@ -118,6 +116,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Changer de langue"
+    },
+    "MobileMenu": {
+      "openMenu": "Ouvrir le menu"
+    },
+    "Errors": {
+      "title": "Une erreur s'est produite !",
+      "unexpected": "Une erreur inattendue s'est produite",
+      "tryAgain": "Réessayer",
+      "notFoundTitle": "404 - Page introuvable",
+      "notFoundDesc": "La page que vous recherchez n'existe pas.",
+      "goHome": "Retour à l'accueil"
     }
   }
 }

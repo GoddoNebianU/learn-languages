@@ -1,52 +1,13 @@
 "use client";
 
-import { navLinkClassName } from "@goddonebianu/design-system/navbar";
-import Link from "next/link";
-import { authClient } from "@/lib/auth/auth-client";
-import { MobileMenu } from "./MobileMenu";
-import type { NavigationItem } from "./Navbar";
-
-function useIsLoggedIn(initialSession: boolean) {
-  const { data: session, isPending } = authClient.useSession();
-  return isPending ? initialSession : !!session;
-}
-
-interface UserLinkProps {
-  profileLabel: string;
-  signInLabel: string;
-  initialSession: boolean;
-}
-
-export function UserLink({ profileLabel, signInLabel, initialSession }: UserLinkProps) {
-  const isLoggedIn = useIsLoggedIn(initialSession);
-
-  if (isLoggedIn) {
-    return (
-      <Link href="/profile" className={`${navLinkClassName} hidden! md:block!`}>
-        {profileLabel}
-      </Link>
-    );
-  }
-
-  return (
-    <Link href="/login" className={`${navLinkClassName} hidden! md:block!`}>
-      {signInLabel}
-    </Link>
-  );
-}
-
-interface MobileMenuSessionProps {
-  loggedInItems: NavigationItem[];
-  loggedOutItems: NavigationItem[];
-  initialSession: boolean;
-}
-
-export function MobileMenuSession({
-  loggedInItems,
-  loggedOutItems,
-  initialSession,
-}: MobileMenuSessionProps) {
-  const isLoggedIn = useIsLoggedIn(initialSession);
-  const items = isLoggedIn ? loggedInItems : loggedOutItems;
-  return <MobileMenu items={items} />;
-}
+/**
+ * learn-everything session cluster — thin re-export from shared-business.
+ *
+ * learn-everything is the SSO HOST: it owns /login and /profile as local
+ * routes, so the sign-in href is a static "/login" (no cross-origin redirect).
+ * The MobileMenu uses next/link (variant="link") for local routes.
+ *
+ * Kept as a local file so the existing `import { UserLink, MobileMenuSession }`
+ * sites in Navbar.tsx stay unchanged.
+ */
+export { UserLink, MobileMenuSession } from "@lernu/shared-business/nav-session";

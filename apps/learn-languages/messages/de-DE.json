@@ -476,16 +476,11 @@
     "searchFailed": "Suche fehlgeschlagen",
     "reLookupSuccessful": "Erneute Suche erfolgreich",
     "reLookupFailed": "Erneute Suche fehlgeschlagen",
-    "openMenu": "Menü öffnen",
     "unknownError": "Unbekannter Fehler",
     "errors": {
       "title": "Etwas ist schiefgelaufen!",
-      "unexpected": "Ein unerwarteter Fehler ist aufgetreten",
       "unexpectedRequest": "Bei der Verarbeitung deiner Anfrage ist ein unerwarteter Fehler aufgetreten.",
-      "tryAgain": "Erneut versuchen",
-      "notFoundTitle": "404 - Seite nicht gefunden",
-      "notFoundDesc": "Die gesuchte Seite existiert nicht.",
-      "goHome": "Zur Startseite"
+      "tryAgain": "Erneut versuchen"
     },
     "loadFailed": "Laden fehlgeschlagen, bitte versuche es erneut"
   },
@@ -674,6 +669,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Sprache wechseln"
+    },
+    "MobileMenu": {
+      "openMenu": "Menü öffnen"
+    },
+    "Errors": {
+      "title": "Etwas ist schiefgelaufen!",
+      "unexpected": "Ein unerwarteter Fehler ist aufgetreten",
+      "tryAgain": "Erneut versuchen",
+      "notFoundTitle": "404 - Seite nicht gefunden",
+      "notFoundDesc": "Die gesuchte Seite existiert nicht.",
+      "goHome": "Zur Startseite"
     }
   }
 }

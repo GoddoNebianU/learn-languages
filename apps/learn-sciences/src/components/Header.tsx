@@ -5,13 +5,14 @@
  * 消费 @goddonebianu/design-system/navbar 共享原语（NavbarBar +
  * navLinkClassName + navbarIconButtonClassName），退役旧 .header* BEM CSS。
  *
- * 内容：brand（logo "L" + 标题 + 副标题，回首页）+ LanguageSettings（URL 段版）
+ * 内容：brand（文本标题，回首页）+ LanguageSettings（URL 段版）
  * + 移动端汉堡（仅大纲路径，开 Sidebar 章节抽屉，max-sidebar 断点对齐 900px）。
  *
  * 相比旧 Header 的差异：
  *   - 移除 ThemeToggle（暗模式 store 保留，navbar 不放入口，对齐 learn-languages）
  *   - SearchBox 移入 Sidebar（章节搜索贴近章节列表，navbar 保持极简）
  *   - 无 auth / session / UserLink（本项目无认证）
+ *   - Brand 从 logo "L" 盒 + 标题 + 副标题 简化为纯文本标题，对齐其他 4 个 app
  *
  * grid-area:header 让 NavbarBar 落入 .app 网格的 header 区；sticky top-0
  * 替代旧 .header 的 position:sticky（z-40 = --z-header）。
@@ -19,7 +20,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import { Home, Menu } from "lucide-react";
 import { cn } from "@goddonebianu/design-system/cn";
 import {
   NavbarBar,
@@ -45,16 +46,14 @@ export function Header() {
 
   return (
     <NavbarBar className="sticky top-0 z-40 [grid-area:header]">
-      <Link href={withLocale(locale, "/")} className={navLinkClassName}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-white/15 text-base font-extrabold">
-          L
-        </span>
-        <span className="flex flex-col leading-tight">
-          <span className="text-sm font-bold">{t("brand")}</span>
-          <span className="hidden text-[0.6875rem] font-medium text-white/70 sm:block">
-            {t("brandSubtitle")}
-          </span>
-        </span>
+      <Link
+        href={withLocale(locale, "/")}
+        className={`${navLinkClassName} hidden! border-b md:block!`}
+      >
+        {t("brand")}
+      </Link>
+      <Link href={withLocale(locale, "/")} className={`${navLinkClassName} block! md:hidden!`}>
+        <Home size={20} />
       </Link>
 
       <div className="flex items-center gap-0.5">

@@ -14,6 +14,27 @@
       "types": "./src/auth-form-shell.tsx",
       "import": "./src/auth-form-shell.tsx"
     },
+    "./mobile-menu": {
+      "types": "./src/mobile-menu.tsx",
+      "import": "./src/mobile-menu.tsx"
+    },
+    "./nav-session": {
+      "types": "./src/nav-session.tsx",
+      "import": "./src/nav-session.tsx"
+    },
+    "./page-layout": {
+      "types": "./src/page-layout.tsx",
+      "import": "./src/page-layout.tsx"
+    },
+    "./error-states": {
+      "types": "./src/error-states.tsx",
+      "import": "./src/error-states.tsx"
+    },
+    "./navbar-shell": {
+      "types": "./src/navbar-shell.tsx",
+      "import": "./src/navbar-shell.tsx"
+    },
+    "./globals.css": "./src/globals.css",
     "./messages": {
       "types": "./src/messages.ts",
       "import": "./src/messages.ts"

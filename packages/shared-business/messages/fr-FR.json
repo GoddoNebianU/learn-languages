@@ -1,5 +1,16 @@
 {
   "LanguageSwitcher": {
     "switchLanguage": "Changer de langue"
+  },
+  "MobileMenu": {
+    "openMenu": "Ouvrir le menu"
+  },
+  "Errors": {
+    "title": "Une erreur s'est produite !",
+    "unexpected": "Une erreur inattendue s'est produite",
+    "tryAgain": "Réessayer",
+    "notFoundTitle": "404 - Page introuvable",
+    "notFoundDesc": "La page que vous recherchez n'existe pas.",
+    "goHome": "Retour à l'accueil"
   }
 }

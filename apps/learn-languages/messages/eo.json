@@ -476,16 +476,11 @@
     "searchFailed": "Serĉo malsukcesis",
     "reLookupSuccessful": "Re-serĉo sukcesis",
     "reLookupFailed": "Re-serĉo malsukcesis",
-    "openMenu": "Malfermi menuon",
     "unknownError": "Nekonata eraro",
     "errors": {
       "title": "Something went wrong!",
-      "unexpected": "An unexpected error occurred",
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
-      "tryAgain": "Try again",
-      "notFoundTitle": "404 - Page Not Found",
-      "notFoundDesc": "The page you are looking for does not exist.",
-      "goHome": "Go Home"
+      "tryAgain": "Try again"
     },
     "loadFailed": "Ŝarĝado malsukcesis, bonvolu provi denove"
   },
@@ -674,6 +669,17 @@
   "shared": {
     "LanguageSwitcher": {
       "switchLanguage": "Ŝanĝi lingvon"
+    },
+    "MobileMenu": {
+      "openMenu": "Malfermi menuon"
+    },
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
     }
   }
 }

@@ -1,5 +1,3 @@
 {
-  "unused": [
-    "shared.LanguageSwitcher.switchLanguage"
-  ]
+  "unused": ["shared.LanguageSwitcher.switchLanguage", "shared.MobileMenu.openMenu"]
 }
