@@ -4,18 +4,18 @@
 
 ## 技术栈
 
-- **框架**：Next.js 16 App Router，`output: "export"` 静态导出（Docker compose 部署，子域名 `sci.lernu.cc`）。
+- **框架**：Next.js 16 App Router，`output: "standalone"` standalone server（Docker compose 部署，子域名 `sci.lernu.cc`）。
 - **React 19** + **TypeScript**（strict）+ **Tailwind CSS v4**（PostCSS `@tailwindcss/postcss`，CSS-first `@theme`）。
 - **Zustand v5**（双 store：theme / syllabus）。
 - **Serwist** PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）。
 - **KaTeX** + **marked**（公式渲染 + 章节正文 markdown）。
-- **next-intl**（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；URL `[locale]` 段路由——静态导出下 `proxy.ts`/cookie 不可用，必须用段路由 + `generateStaticParams` 交叉积）。
+- **next-intl**（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；URL `[locale]` 段路由 + `generateStaticParams` 预渲染所有 locale 交叉积——历史选型，standalone server 模式下段路由作为预渲染提示保留）。
 
 ## 目录结构
 
 ```
 app/
-├── layout.tsx                 # 根布局（pass-through）：next-intl 静态导出标准模式，仅 return children
+├── layout.tsx                 # 根布局（pass-through）：next-intl 标准模式，仅 return children
 ├── page.tsx                   # / → redirect 到 /zh-CN/（默认 locale）
 ├── _app-shell.tsx             # client 壳：Sidebar 显隐 + store 初始化 + ServiceWorkerRegister
 ├── globals.css                # Tailwind v4 入口 + 全局样式
@@ -69,29 +69,27 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 - 全宽页页头（返回链接 + 标题 + 右侧控件槽）统一用 `src/components/PageHeader.tsx`，样式在 `src/styles/page.css`；不得在各页重复实现 toolbar。
 - 渲染含 `$...$` 行内数学的纯文本用 `src/lib/text.ts` 的 `renderRichText`；需要符号点击弹窗的仍用 `DerivationSteps` 自带版本。
 
-## 4. 静态导出约束（重要）
+## 4. Standalone server 模式
 
-本项目 `next.config.ts` 用 `output: "export"`，产出 `out/` 静态 HTML。部署形态：Docker compose（service `learn-sciences`），compose 内的 server 进程托管 `out/`（保留 PWA 离线能力）。由此带来硬约束：
+本项目 `next.config.ts` 用 `output: "standalone"`，产出 `.next/standalone/`（含最小 node server + 依赖），供 Docker 镜像直接运行（`node server.js`）。支持 Server Actions / middleware / ISR。
 
-- **不支持** Server Actions、middleware、`rewrites`/`redirects`/`headers`、ISR、Image Optimization、默认 loader。
-- 所有动态路由段（`[subjectId]`、`[chapterId]`、`[catId]`）**必须** export `generateStaticParams` 返回全部预渲染路径。
-- 部署在根域名下，无 `basePath`——所有内部链接 / 资源路径用根路径；`serwist.config.js` 的 `BASE_PATH = ""`。
-- `images.unoptimized: true`（静态导出不支持默认 Image Optimization）。
+- 部署形态：Docker compose（service `learn-sciences`），Next.js standalone server 在容器内监听 :3000，经 host port `127.0.0.1:43223` 映射，由 VPS 上 cloudflared systemd 服务路由。
+- `[locale]` 段路由 + `generateStaticParams` 仍保留（历史选型，非硬约束），作为路由预渲染提示。
+- 部署在根域名下，无 `basePath`——所有内部链接 / 资源路径用根路径。
 
 ## 5. PWA / Serwist 约定
 
 - **Serwist**（`@serwist/next` + `@serwist/cli`，injectManifest 模式）取代了 Vite 时代的 `vite-plugin-pwa`。原因：`next-pwa` / `@ducanh2912/next-pwa` 是 webpack-only，破坏 Turbopack（Next 16 默认）。
-- service worker 源在 `app/sw.ts`，由 `serwist build`（`serwist.config.js`）编译注入 precache manifest 到 `out/sw.js`。
-- **`swDest` 指向 `out/sw.js`**（不是 `public/sw.js`）：`next build` 先把 `public/` 拷到 `out/` 后才跑 serwist build，若写 `public/sw.js` 则产物不在 `out/` 里，部署后 SW 404。
+- service worker 源在 `app/sw.ts`，由 `serwist build`（`serwist.config.js`）编译注入 precache manifest 到 `public/sw.js`。
+- **`swDest` 指向 `public/sw.js`**：Next.js standalone 把 `public/` 拷到 `.next/standalone/apps/learn-sciences/public/`，由 standalone server 在 `/sw.js` 提供。
 - **KaTeX 字体必须覆盖**：`serwist.config.js` 的 `globPatterns` 显式加了字体扩展名（`woff`/`woff2`/`ttf`/`eot`/`otf`），否则 Serwist 默认扩展名列表会漏掉 `.next/static/media/` 下 60 个 KaTeX 字体文件，离线数学渲染会坏。
-- `additionalPrecacheEntries` 显式补 `manifest.webmanifest`（非 HTML，被 `precachePrerendered` 漏掉）。
+- `manifest.webmanifest` 不再显式 precache：它由 Next.js Metadata API（`app/manifest.ts`）生成、运行时在 `/manifest.webmanifest` 提供，SW 的 runtime cache（`@serwist/next/worker` 的 `defaultCache`）会在首次访问时 fetch + cache。
 - **localStorage key 不可改动**：`ezt-theme`（主题）是用户偏好数据，改名即丢数据。`app/layout.tsx` 的 anti-FUIT 脚本同步读 `ezt-theme`。
 
-## 6. Push 前必须本地 build 通过
+## 6. 构建与提交
 
-- **`git push` 之前必须运行 `pnpm build` 确认通过**（`next build && serwist build` 两段都绿，产 `out/`）。build 报错时不得 push。
-- 原因：Docker compose 部署时会执行同样的 `pnpm build`（`apps/learn-sciences/Dockerfile`）；本地 build 不过 = 镜像 build 也不过 = 部署失败。pre-commit 不跑 build（太慢），需手动验证。
-- Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。
+- 生产构建由 Docker 完成（`apps/learn-sciences/Dockerfile` 多阶段 build：`pnpm build` = `next build && serwist build` → standalone `.next/standalone/`），由根 `scripts/deploy.sh` 一键驱动（build → push TCR → VPS pull → restart → smoke test）。
+- Husky `pre-commit`（在 monorepo root）运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。
 
 ## 7. 通用约定
 
@@ -106,8 +104,8 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 
 ```bash
 pnpm dev            # next dev
-pnpm build          # next build && serwist build → out/
-pnpm start          # next start（本地预览静态导出用 npx serve out 更准确）
+pnpm build          # next build && serwist build → .next/standalone/
+pnpm start          # next start
 pnpm lint           # eslint
 pnpm lint:max-lines # 400 行文件上限检查
 pnpm typecheck      # tsc --noEmit

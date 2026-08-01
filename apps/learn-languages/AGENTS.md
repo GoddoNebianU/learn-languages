@@ -40,7 +40,7 @@
 - `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
 - schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库（消费者禁止推 auth DDL，守卫在前）
 - AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`），不再使用 `bigmodel/` 或 `providers/llm|tts`
-- 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（en-US / zh-CN / ug-CN / eo，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
+- 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE，见 `src/config/i18n.ts`）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
 - 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
 - **Zod v4 `.optional()` 不接受 `null`**：Zod v4 的 `.optional()` 严格只允许 `T | undefined`，不含 `null`。外部 API 返回 `null` 的字段（如 DeepSeek 流式 chunk 的 `"usage": null`）必须用 `.nullish()`（`= .nullable().optional()`，接受 `T | null | undefined`）。`.optional()` 会导致 `safeParse()` 静默失败，流式场景下表现为"数据到达但零输出、`finish_reason` 为 `null` 也不报错"——极难排查。写 schema 时对每个可能为 null 的外部字段逐一检查
 - `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`
@@ -175,7 +175,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 ## 技术栈
 
-Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7（multiSchema：`learn-languages` 业务 + `auth` 只读镜像）· better-auth（**消费者**，薄实例只读 session）· next-intl (4 语言: en-US/zh-CN/ug-CN/eo) · ESLint ^9
+Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7（multiSchema：`learn-languages` 业务 + `auth` 只读镜像）· better-auth（**消费者**，薄实例只读 session）· next-intl (8 语言: en-US/zh-CN/ug-CN/eo/fr-FR/es-ES/it-IT/de-DE) · ESLint ^9
 
 ## secrets.txt
 

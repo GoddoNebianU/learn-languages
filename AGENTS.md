@@ -8,7 +8,7 @@ lernu.cc（品牌名「学一切」/「Learn Everything」）是一个**单 git 
 
 - 根目录（`/`）**是**一个 git repo（pnpm workspace），统一历史、统一 issue/PR。
 - 5 个应用位于 `apps/<app>/`，2 个共享包位于 `packages/{design-system,shared-business}/`。
-- 部署形态：**Docker compose（`docker-compose.yml`）+ Cloudflare Tunnel**（单 tunnel、5 ingress 规则）。详见「部署拓扑」。Vercel 时代已结束（迁移详见 `.omo/plans/monorepo-docker-migration.md`）。
+- 部署形态：**Docker compose（`docker-compose.yml`）+ Cloudflare Tunnel**（单 tunnel、5 ingress 规则）。详见「部署拓扑」。
 - `.omo/` 是规划工作目录（prometheus planner 产物），不属于代码，执行后可清。
 
 ```
@@ -16,7 +16,7 @@ lernu.cc/
 ├── AGENTS.md              # 本文件（monorepo 宪法 + 索引）
 ├── README.md              # quickstart（指向本文件 + DEPLOY.md）
 ├── DEPLOY.md              # 部署 runbook（CF Tunnel + secrets + compose + smoke test）
-├── docker-compose.yml     # 5 apps + cloudflared + cron sidecar，共享 edge bridge 网络
+├── docker-compose.yml     # 5 apps + cron sidecar（+ 可选 cloudflared 容器），共享 edge bridge 网络
 ├── .env.example           # 所有 app 的 env 键文档（per-app .env 由 operator 拆分）
 ├── pnpm-workspace.yaml    # workspace 定义（apps/* + packages/*）
 ├── package.json           # 根 scripts（dev:<app> / build / lint / typecheck）
@@ -29,20 +29,20 @@ lernu.cc/
 ├── packages/
 │   ├── design-system/     # @goddonebianu/design-system · 纯展示层原语（零业务耦合）
 │   └── shared-business/   # @lernu/shared-business · 业务耦合允许的共享组件（i18n/auth-aware）
-├── cloudflared/           # CF Tunnel 配置（config.yml + gitignored 凭证）
+├── cloudflared/           # CF Tunnel 配置（可选 locally-managed 容器模式，生产用 systemd remotely-managed）
 ├── cron/                  # crond sidecar（每分钟 hit learn-together sweep 端点）
 └── .omo/                  # 规划工作目录（drafts/plans/evidence）
 ```
 
 ## 项目索引
 
-| 项目                 | 路径                     | 定位                                                                 | 技术栈要点                                                                                                                    | 详细约定                                                               |
-| -------------------- | ------------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **learn-everything** | `apps/learn-everything/` | 根域名门户（学一切）· 入口索引站 · **中心认证宿主**                  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Prisma 7 · better-auth · nodemailer                      | [`apps/learn-everything/AGENTS.md`](./apps/learn-everything/AGENTS.md) |
-| **learn-languages**  | `apps/learn-languages/`  | 全栈语言学习平台 · 学语言（AI 翻译/词典/TTS/课程/牌组）· auth 消费者 | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · better-auth（消费者）· Prisma 7 · Zod v4                 | [`apps/learn-languages/AGENTS.md`](./apps/learn-languages/AGENTS.md)   |
-| **learn-music**      | `apps/learn-music/`      | 音乐学习工具 · 学音乐（耳训 + 音高检测 + 竖笛指法）                  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Zustand v5                                               | [`apps/learn-music/AGENTS.md`](./apps/learn-music/AGENTS.md)           |
-| **learn-sciences**   | `apps/learn-sciences/`   | 科学学科学习工具 · 学科学（考纲 + 公式 + 例题，PWA 离线）            | Next.js 16 App Router(static export) · React 19 · Tailwind v4 · next-intl(8 语言，URL [locale] 段) · Serwist PWA · Zustand v5 | [`apps/learn-sciences/AGENTS.md`](./apps/learn-sciences/AGENTS.md)     |
-| **learn-together**   | `apps/learn-together/`   | 协作自习室 · 学一起（房间 / 实时 presence / 时段打卡）· auth 消费者  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Prisma 7 · better-auth（消费者）· Zustand v5 · Zod v4    | [`apps/learn-together/AGENTS.md`](./apps/learn-together/AGENTS.md)     |
+| 项目                 | 路径                     | 定位                                                                 | 技术栈要点                                                                                                                 | 详细约定                                                               |
+| -------------------- | ------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **learn-everything** | `apps/learn-everything/` | 根域名门户（学一切）· 入口索引站 · **中心认证宿主**                  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Prisma 7 · better-auth · nodemailer                   | [`apps/learn-everything/AGENTS.md`](./apps/learn-everything/AGENTS.md) |
+| **learn-languages**  | `apps/learn-languages/`  | 全栈语言学习平台 · 学语言（AI 翻译/词典/TTS/课程/牌组）· auth 消费者 | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · better-auth（消费者）· Prisma 7 · Zod v4              | [`apps/learn-languages/AGENTS.md`](./apps/learn-languages/AGENTS.md)   |
+| **learn-music**      | `apps/learn-music/`      | 音乐学习工具 · 学音乐（耳训 + 音高检测 + 竖笛指法）                  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Zustand v5                                            | [`apps/learn-music/AGENTS.md`](./apps/learn-music/AGENTS.md)           |
+| **learn-sciences**   | `apps/learn-sciences/`   | 科学学科学习工具 · 学科学（考纲 + 公式 + 例题，PWA 离线）            | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言，URL [locale] 段) · Serwist PWA · Zustand v5             | [`apps/learn-sciences/AGENTS.md`](./apps/learn-sciences/AGENTS.md)     |
+| **learn-together**   | `apps/learn-together/`   | 协作自习室 · 学一起（房间 / 实时 presence / 时段打卡）· auth 消费者  | Next.js 16 App Router · React 19 · Tailwind v4 · next-intl(8 语言) · Prisma 7 · better-auth（消费者）· Zustand v5 · Zod v4 | [`apps/learn-together/AGENTS.md`](./apps/learn-together/AGENTS.md)     |
 
 > 8 语言 = en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE。
 
@@ -50,26 +50,26 @@ lernu.cc/
 
 跨项目共享代码前，必须先核对下表。**差异是真实阻断点，不是风格问题。**
 
-| 维度     | learn-everything                              | learn-languages                                 | learn-music                        | learn-sciences                             | learn-together                                 |
-| -------- | --------------------------------------------- | ----------------------------------------------- | ---------------------------------- | ------------------------------------------ | ---------------------------------------------- |
-| 框架     | Next.js 16 App Router                         | Next.js 16 App Router（RSC / server actions）   | Next.js 16 App Router              | Next.js 16 App Router（**static export**） | Next.js 16 App Router（RSC / server actions）  |
-| React    | 19                                            | 19                                              | 19                                 | 19                                         | 19                                             |
-| 路由     | Next App Router                               | Next App Router                                 | Next App Router                    | Next App Router（`[locale]` 段）           | Next App Router                                |
-| Tailwind | **v4**（`@import "tailwindcss"`）             | **v4**（CSS-first `@theme`/`@source`）          | **v4**（`@import "tailwindcss"`）  | **v4**（`@tailwindcss/postcss`）           | **v4**（`@import "tailwindcss"`）              |
-| i18n     | next-intl（8 语言，cookie）                   | next-intl（8 语言，cookie）                     | next-intl（8 语言，cookie）        | next-intl（8 语言，URL `[locale]` 段）     | next-intl（8 语言，cookie）                    |
-| 状态     | 无                                            | Zustand + server state                          | Zustand v5                         | Zustand v5                                 | Zustand v5                                     |
-| 美学     | shadcn 风（card / shadow / Radix）            | shadcn 风（card / shadow / Radix）              | shadcn 风（card / shadow / Radix） | shadcn 风（card / shadow / Radix）         | shadcn 风（card / shadow / Radix）             |
-| PWA      | 无                                            | 无                                              | 无                                 | Serwist（injectManifest）                  | 无                                             |
-| Auth     | **better-auth（SSO 宿主）**                   | better-auth（**消费者**）                       | 无                                 | 无                                         | better-auth（**消费者**）                      |
-| DB       | **PostgreSQL + Prisma 7（auth schema 宿主）** | PostgreSQL + Prisma 7（learn-languages schema） | 无                                 | 无                                         | PostgreSQL + Prisma 7（learn-together schema） |
-| 部署     | Docker compose（`lernu.cc`）                  | Docker compose（`lang.lernu.cc`）               | Docker compose（`music.lernu.cc`） | Docker compose（`sci.lernu.cc`）           | Docker compose（`room.lernu.cc`）              |
+| 维度     | learn-everything                              | learn-languages                                 | learn-music                        | learn-sciences                         | learn-together                                 |
+| -------- | --------------------------------------------- | ----------------------------------------------- | ---------------------------------- | -------------------------------------- | ---------------------------------------------- |
+| 框架     | Next.js 16 App Router                         | Next.js 16 App Router（RSC / server actions）   | Next.js 16 App Router              | Next.js 16 App Router                  | Next.js 16 App Router（RSC / server actions）  |
+| React    | 19                                            | 19                                              | 19                                 | 19                                     | 19                                             |
+| 路由     | Next App Router                               | Next App Router                                 | Next App Router                    | Next App Router（`[locale]` 段）       | Next App Router                                |
+| Tailwind | **v4**（`@import "tailwindcss"`）             | **v4**（CSS-first `@theme`/`@source`）          | **v4**（`@import "tailwindcss"`）  | **v4**（`@tailwindcss/postcss`）       | **v4**（`@import "tailwindcss"`）              |
+| i18n     | next-intl（8 语言，cookie）                   | next-intl（8 语言，cookie）                     | next-intl（8 语言，cookie）        | next-intl（8 语言，URL `[locale]` 段） | next-intl（8 语言，cookie）                    |
+| 状态     | 无                                            | Zustand + server state                          | Zustand v5                         | Zustand v5                             | Zustand v5                                     |
+| 美学     | shadcn 风（card / shadow / Radix）            | shadcn 风（card / shadow / Radix）              | shadcn 风（card / shadow / Radix） | shadcn 风（card / shadow / Radix）     | shadcn 风（card / shadow / Radix）             |
+| PWA      | 无                                            | 无                                              | 无                                 | Serwist（injectManifest）              | 无                                             |
+| Auth     | **better-auth（SSO 宿主）**                   | better-auth（**消费者**）                       | 无                                 | 无                                     | better-auth（**消费者**）                      |
+| DB       | **PostgreSQL + Prisma 7（auth schema 宿主）** | PostgreSQL + Prisma 7（learn-languages schema） | 无                                 | 无                                     | PostgreSQL + Prisma 7（learn-together schema） |
+| 部署     | Docker compose（`lernu.cc`）                  | Docker compose（`lang.lernu.cc`）               | Docker compose（`music.lernu.cc`） | Docker compose（`sci.lernu.cc`）       | Docker compose（`room.lernu.cc`）              |
 
 **含义：**
 
 - **五项目技术栈已对齐**：Next.js 16 App Router + React 19 + Tailwind v4。learn-everything 是门户 + 中心认证宿主（auth schema 唯一宿主），learn-languages / learn-music / learn-sciences / learn-together 四个学习项目按各自定位组合能力。learn-music 与 learn-sciences 的架构迁移（unify-architecture plan）已完成。
-- **学习项目 i18n 已统一**：均用 next-intl 支持 8 语言（en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE）。learn-everything / learn-languages / learn-music / learn-together 用 cookie-based locale（无 URL 段，`proxy.ts` 检测）；learn-sciences 因静态导出约束用 URL `[locale]` 段路由（`generateStaticParams` 预渲染所有 locale）。
+- **学习项目 i18n 已统一**：均用 next-intl 支持 8 语言（en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE）。learn-everything / learn-languages / learn-music / learn-together 用 cookie-based locale（无 URL 段，`proxy.ts` 检测）；learn-sciences 沿用 URL `[locale]` 段路由（历史选型，standalone server 模式下仍保留段路由 + `generateStaticParams` 预渲染）。
 - **学习项目 UI 美学已统一**：均通过 `@goddonebianu/design-system` 包消费 shadcn 风（card / shadow / Radix）原语。learn-music 旧的「禁 card / 3-color rule」（Vite 时代遗留）已在接入包时同步修订。
-- **learn-sciences** 是静态导出（`output: "export"`，由 compose 内的 server 进程托管 `out/`），不支持 Server Actions / middleware / ISR；动态路由必须 `generateStaticParams`（含 `[locale]` 段的交叉积）。Wave 3 todo 15 已把 Serwist `swDest` 钉到 `public/sw.js` 并由 `next build && serwist build` 产出。
+- **learn-sciences** 是 standalone server（`output: "standalone"`），Docker 部署。支持 Server Actions / middleware / ISR；`[locale]` 段路由 + `generateStaticParams` 作为路由预渲染提示保留（非硬约束）。Serwist `swDest` 钉到 `public/sw.js`，由 `next build && serwist build` 产出。
 - **认证架构（中心宿主 + 消费者）**：learn-everything 是 SSO 宿主，唯一拥有 auth schema DDL（注册/登录/邮件验证/忘记密码全在 `lernu.cc`）；learn-languages 与 learn-together 是消费者，镜像 auth schema 只读、不推 auth DDL。详见「共享资源 · 跨子域 SSO」。
 - 任何带 `next/*`、`next-intl`、`better-auth`、`Prisma` 的代码**只能在项目内**，不可进共享层。
 
@@ -126,7 +126,7 @@ monorepo 有两个共享包，位于 `packages/`，均以 **pnpm workspace 包**
 1. `package.json`：`"@goddonebianu/design-system": "workspace:*"`
 2. Tailwind v4 CSS：`@source "../node_modules/@goddonebianu/design-system/src"`（让 Tailwind 扫描包内 class）+ `@import "@goddonebianu/design-system/tokens.css"`（注入设计 token）
 3. Next.js 消费端：`transpilePackages: ["@goddonebianu/design-system"]`
-4. **无需 `.npmrc`、无需 `preinstall`**——workspace 包由 pnpm 直接 link，不再走 git URL（旧 git-URL + `insteadOf` HTTPS 重写方案已在 monorepo 合并后废弃）
+4. **无需 `.npmrc`**——workspace 包由 pnpm 直接 link
 
 ### `@lernu/shared-business`（业务耦合允许 · i18n/auth-aware）
 
@@ -144,28 +144,33 @@ monorepo 有两个共享包，位于 `packages/`，均以 **pnpm workspace 包**
 
 **依赖：** `@goddonebianu/design-system`（`workspace:*`）+ `lucide-react`；peerDepend `next` / `next-intl` / `react`。无 `next/*`、`better-auth`、`Prisma` 依赖——auth shape 经类型透传（接 props），不直接 import。
 
-## 部署拓扑（Docker compose + Cloudflare Tunnel）
+## 部署拓扑（VPS + Docker compose + Cloudflare Tunnel）
 
-5 个 app + cloudflared + cron sidecar 跑在同一台 Docker host 上，共享 `edge` bridge 网络。**无任何 host port 暴露**——外部访问唯一入口是 Cloudflare Tunnel。
+生产部署在**单台 VPS**（`root@vps.example.com`，2 core / 2G RAM / Ubuntu 24.04）上，由 **Docker compose + Cloudflare Tunnel** 组合提供服务。**无任何公网 host port 暴露**——外部访问唯一入口是 Cloudflare Tunnel。
 
 ### 子域名映射（canonical）
 
-| 子域名           | compose service    | app             |
-| ---------------- | ------------------ | --------------- |
-| `lernu.cc`       | `learn-everything` | 门户 + SSO 宿主 |
-| `lang.lernu.cc`  | `learn-languages`  | 学语言          |
-| `music.lernu.cc` | `learn-music`      | 学音乐          |
-| `sci.lernu.cc`   | `learn-sciences`   | 学科学（PWA）   |
-| `room.lernu.cc`  | `learn-together`   | 学一起 / 自习室 |
+| 子域名           | compose service    | host port       | app             |
+| ---------------- | ------------------ | --------------- | --------------- |
+| `lernu.cc`       | `learn-everything` | 127.0.0.1:43220 | 门户 + SSO 宿主 |
+| `lang.lernu.cc`  | `learn-languages`  | 127.0.0.1:43221 | 学语言          |
+| `music.lernu.cc` | `learn-music`      | 127.0.0.1:43222 | 学音乐          |
+| `sci.lernu.cc`   | `learn-sciences`   | 127.0.0.1:43223 | 学科学（PWA）   |
+| `room.lernu.cc`  | `learn-together`   | 127.0.0.1:43224 | 学一起 / 自习室 |
 
 > 子域名是 canonical 的——学习室项目子域名为 `room.lernu.cc`（旧名已废弃）。
 
 ### 服务拓扑
 
-- **`docker-compose.yml`**：7 个服务（5 apps + cloudflared + cron），1 个 `edge` bridge network。各 app 的 `build.context: .`，`dockerfile: apps/<app>/Dockerfile`（Wave 6 写的多阶段 standalone build）。无 postgres/redis service——**外部 Postgres**（详见 DEPLOY.md），各 app 经 `env_file: [apps/<app>/.env]` 的 `DATABASE_URL` 连。
-- **`cloudflared`**：官方 `cloudflare/cloudflared:latest` 镜像，locally-managed mode（`tunnel run --config /etc/cloudflared/config.yml`）。配置在 `cloudflared/config.yml`，凭证 `cloudflared/<TUNNEL-UUID>.json`（gitignored）。单 tunnel，5 ingress 规则按子域名路由到对应 service name（`http://learn-everything:3000` 等——Docker DNS 解析 service name，**不用 localhost**）。结尾必须有 `service: http_status:404` 兜底，否则 cloudflared 拒绝启动。Tunnel 创建/DNS 路由是**手动一次性步骤**（`cloudflared tunnel login/create/route dns`），见 DEPLOY.md。
-- **`cron`**：alpine:3.20 + crond，每分钟 hit `http://learn-together:3000/api/cron/sweep`（learn-together 的 auto-0 兜底 + 无人房间解散）。`CRON_SECRET` 经 `envsubst`（来自 `gettext` 包）注入 crontab；entrypoint 校验 `CRON_SECRET` 必须纯字母数字（防 shell 注入）。
-- **smoke test 不用 host curl**：apps 无 host port 暴露，只能 `docker compose exec <app> wget -qO- http://localhost:3000/`（容器内 localhost）。外部 smoke 走 tunnel：`curl -sk https://lernu.cc`。
+- **VPS**：`root@vps.example.com`（2 core / 2G RAM），仓库部署路径 `/opt/lernu.cc`。
+- **`docker-compose.yml`**：6 个 build 服务（5 apps + cron sidecar），全部挂在 `edge` bridge network（172.18.0.0/16）。各 app 的 `build.context: .`，`dockerfile: apps/<app>/Dockerfile`（多阶段 standalone build）。镜像推送到 **TCR 个人版** `registry.example.com/lernu/*`，由 `scripts/deploy.sh` 一键部署（build → push → VPS pull → restart → smoke test）。无 postgres/redis service——**宿主机 Postgres**（详见下文）。
+- **VPS `docker-compose.override.yml`**（gitignored，不在仓库）：把 5 个 app 容器的 :3000 映射到 `127.0.0.1:43220-43224`（仅 loopback，不对外暴露）。
+- **cloudflared**（生产）：**systemd 服务**（非 Docker 容器），**remotely-managed 模式**（token 认证，ingress 规则在 Cloudflare Dashboard 配置——5 个子域名 → `http://localhost:43220-43224`）。仓库 `cloudflared/` 目录 + `docker-compose.yml` 里的 cloudflared service 是**可选的 locally-managed 容器模式**（备选方案，生产不用）。Tunnel 创建/DNS 路由是**手动一次性步骤**，见 DEPLOY.md。
+- **Postgres**：VPS **宿主机** Postgres 16（`listen_addresses='*'`，`pg_hba.conf` 允许 Docker 网段 `172.18.0.0/16`），3 schema 共存：`auth`（better-auth 身份 + AuthEvent）、`learn-languages`（业务）、`learn-together`（业务）。Docker 容器经 Docker gateway `172.18.0.1:5432` 连宿主 Postgres，各 app 经 `env_file: [apps/<app>/.env]` 的 `DATABASE_URL` 连。
+- **cron**：alpine:3.20 + crond sidecar，每分钟 hit `http://learn-together:3000/api/cron/sweep`（learn-together 的 auto-0 兜底 + 无人房间解散）。`CRON_SECRET` 经 `envsubst`（来自 `gettext` 包）注入 crontab；entrypoint 校验 `CRON_SECRET` 必须纯字母数字（防 shell 注入）。
+- **Docker base images**：`docker.1ms.run/library/node:22-slim`（Docker Hub 国内镜像，Docker Hub 在国内不可达）。
+- **npm registry**：`https://mirrors.cloud.tencent.com/npm/`（腾讯云 npm 镜像）。
+- **smoke test**：`scripts/deploy.sh` 部署末尾自动 `curl http://localhost:{43220..43224}/`（宿主 loopback）。外部 smoke 走 tunnel：`curl -sk https://lernu.cc`。
 
 部署/运维详细 runbook（CF Tunnel 一次性设置、secrets provisioning、smoke test、更新、rollback）见 [`DEPLOY.md`](./DEPLOY.md)。
 
@@ -189,22 +194,22 @@ sudo sh scripts/dev/setup-hosts.sh
 
 每个 app 固定一个 dev 端口，与 `scripts/dev/setup-hosts.sh` 一一对应：
 
-| 脚本                        | dev URL                        | 端口 | app             |
-| --------------------------- | ------------------------------ | ---- | --------------- |
-| `pnpm dev:learn-everything` | http://dev.lernu.cc:3000       | 3000 | 门户 + SSO 宿主 |
-| `pnpm dev:learn-languages`  | http://lang.dev.lernu.cc:3001  | 3001 | 学语言          |
-| `pnpm dev:learn-music`      | http://music.dev.lernu.cc:3002 | 3002 | 学音乐          |
-| `pnpm dev:learn-sciences`   | http://sci.dev.lernu.cc:3003   | 3003 | 学科学          |
-| `pnpm dev:learn-together`   | http://room.dev.lernu.cc:3004  | 3004 | 学一起          |
+| 脚本                        | dev URL                         | 端口  | app             |
+| --------------------------- | ------------------------------- | ----- | --------------- |
+| `pnpm dev:learn-everything` | http://dev.lernu.cc:43220       | 43220 | 门户 + SSO 宿主 |
+| `pnpm dev:learn-languages`  | http://lang.dev.lernu.cc:43221  | 43221 | 学语言          |
+| `pnpm dev:learn-music`      | http://music.dev.lernu.cc:43222 | 43222 | 学音乐          |
+| `pnpm dev:learn-sciences`   | http://sci.dev.lernu.cc:43223   | 43223 | 学科学          |
+| `pnpm dev:learn-together`   | http://room.dev.lernu.cc:43224  | 43224 | 学一起          |
 
 dev scripts 用 `next dev -p <port> -H 0.0.0.0`，`-H 0.0.0.0` 让 dev server 接受来自 `dev.lernu.cc` 等 hostname（不只是 `localhost`）的连接。
 
 ### SSO 流程（dev 验证）
 
-1. 跑 `pnpm dev:learn-everything`（宿主，:3000）+ 至少一个消费者（如 `pnpm dev:learn-together` :3004）。
-2. 浏览器访问 `http://room.dev.lernu.cc:3004/`——未登录会被跳到 `http://dev.lernu.cc:3000/login?redirect=http://room.dev.lernu.cc:3004/`。
-3. 在 :3000 登录（注意 dev cookie **无 `__Secure-` 前缀、无 `Secure` 属性**，因为 `useSecureCookies = NODE_ENV === "production"` 在 dev 为 false——HTTP 可读写）。
-4. 登录成功后宿主 `getSafeSubdomainRedirectPath` 放行 `http://room.dev.lernu.cc:3004/`（dev 模式信任 origin，含 `http:`），浏览器跳回 :3004——**已登录**（`.lernu.cc` parent domain cookie 自动带上）。
+1. 跑 `pnpm dev:learn-everything`（宿主，:43220）+ 至少一个消费者（如 `pnpm dev:learn-together` :43224）。
+2. 浏览器访问 `http://room.dev.lernu.cc:43224/`——未登录会被跳到 `http://dev.lernu.cc:43220/login?redirect=http://room.dev.lernu.cc:43224/`。
+3. 在 :43220 登录（注意 dev cookie **无 `__Secure-` 前缀、无 `Secure` 属性**，因为 `useSecureCookies = NODE_ENV === "production"` 在 dev 为 false——HTTP 可读写）。
+4. 登录成功后宿主 `getSafeSubdomainRedirectPath` 放行 `http://room.dev.lernu.cc:43224/`（dev 模式信任 origin，含 `http:`），浏览器跳回 :43224——**已登录**（`.lernu.cc` parent domain cookie 自动带上）。
 
 ### dev 模式的 trustedOrigins + safe-redirect 放行
 
@@ -214,7 +219,7 @@ dev scripts 用 `next dev -p <port> -H 0.0.0.0`，`-H 0.0.0.0` 让 dev server �
 trustedOrigins: [
   "https://lernu.cc", "https://lang.lernu.cc", "https://room.lernu.cc",
   ...(process.env.NODE_ENV === "development"
-    ? ["http://dev.lernu.cc:3000", "http://lang.dev.lernu.cc:3001", "http://room.dev.lernu.cc:3004"]
+    ? ["http://dev.lernu.cc:43220", "http://lang.dev.lernu.cc:43221", "http://room.dev.lernu.cc:43224"]
     : []),
 ],
 ```
@@ -225,11 +230,11 @@ trustedOrigins: [
 
 每个 auth app 的 dev `.env`（`apps/<app>/.env`，gitignored）需把 `BETTER_AUTH_URL` + `NEXT_PUBLIC_BASE_URL` 钉到 dev URL，并把 `BETTER_AUTH_SECRET` 在三端设为**同一值**（HMAC 签名要求）：
 
-| app              | BETTER_AUTH_URL                 | NEXT_PUBLIC_BASE_URL             | NEXT_PUBLIC_LERNU_ORIGIN   |
-| ---------------- | ------------------------------- | -------------------------------- | -------------------------- |
-| learn-everything | `http://dev.lernu.cc:3000`      | (无，宿主默认从 BETTER_AUTH_URL) | —                          |
-| learn-languages  | `http://lang.dev.lernu.cc:3001` | `http://lang.dev.lernu.cc:3001`  | `http://dev.lernu.cc:3000` |
-| learn-together   | `http://room.dev.lernu.cc:3004` | `http://room.dev.lernu.cc:3004`  | `http://dev.lernu.cc:3000` |
+| app              | BETTER_AUTH_URL                  | NEXT_PUBLIC_BASE_URL             | NEXT_PUBLIC_LERNU_ORIGIN    |
+| ---------------- | -------------------------------- | -------------------------------- | --------------------------- |
+| learn-everything | `http://dev.lernu.cc:43220`      | (无，宿主默认从 BETTER_AUTH_URL) | —                           |
+| learn-languages  | `http://lang.dev.lernu.cc:43221` | `http://lang.dev.lernu.cc:43221` | `http://dev.lernu.cc:43220` |
+| learn-together   | `http://room.dev.lernu.cc:43224` | `http://room.dev.lernu.cc:43224` | `http://dev.lernu.cc:43220` |
 
 > learn-languages 自带的 `--experimental-https`（在 app 内部 `dev` script）会被 root `pnpm dev:learn-languages` 绕过（root script 直接 `next dev`，不走 app 内部 script）——dev SSO 用 HTTP，不要 HTTPS。
 
@@ -265,7 +270,7 @@ lernu.cc 采用 **better-auth 跨子域 cookie SSO**：单一账户体系，跨 
 3. **共享层严格零业务耦合。** 任何 `next/*` / `next-intl` / `better-auth` / `Prisma` / 项目业务类型 → 不可进 `@goddonebianu/design-system`；业务耦合允许进 `@lernu/shared-business`（但 auth shape 仍只经类型透传，不直接 import）。
 4. **各项目任务流程按各自 AGENTS.md。** learn-languages 与 learn-everything 有完整 `lint → lint:auth → ... → build → commit` 链；learn-everything / learn-music / learn-sciences / learn-together 均有 Husky pre-commit（lint-staged）+ `pnpm build`；learn-sciences 额外由 CI 强制 push 前 build；learn-languages 与 learn-together（auth 消费者）额外有 `lint:auth-schema-drift` + `.husky/pre-push` 钩子防 auth 镜像漂移。从 monorepo root 一律用 `pnpm --filter <app> <cmd>` 驱动。
 5. **共享包的改动要考虑对五个消费端的影响。** 五项目均已接入 `@goddonebianu/design-system` 与 `@lernu/shared-business`（`workspace:*`），包的 API 稳定性是它们正常工作的前提。
-6. **五个项目统一在 monorepo 内、统一部署。** Docker compose（`docker-compose.yml`）跑 5 apps + cloudflared + cron；learn-everything / learn-languages / learn-music / learn-together 是 Next.js server 模式，learn-sciences 是 static export（`out/` 静态导出后由 compose 内的 server 进程托管）。详见「部署拓扑」与 DEPLOY.md。
+6. **五个项目统一在 monorepo 内、统一部署。** Docker compose（`docker-compose.yml`）跑 5 apps + cron sidecar；所有 app 都是 Next.js standalone server 模式，由 cloudflared systemd 服务统一暴露 5 个子域名。详见「部署拓扑」与 DEPLOY.md。
 
 ## 技术栈对齐状态
 

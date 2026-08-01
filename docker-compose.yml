@@ -1,82 +1,85 @@
 services:
   learn-everything:
+    image: registry.example.com/lernu/learn-everything:latest
     build:
       context: .
       dockerfile: apps/learn-everything/Dockerfile
+      network: host
     env_file:
-      - apps/learn-everything/.env
+    - apps/learn-everything/.env
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
   learn-languages:
+    image: registry.example.com/lernu/learn-languages:latest
     build:
       context: .
       dockerfile: apps/learn-languages/Dockerfile
+      network: host
     env_file:
-      - apps/learn-languages/.env
+    - apps/learn-languages/.env
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
   learn-music:
+    image: registry.example.com/lernu/learn-music:latest
     build:
       context: .
       dockerfile: apps/learn-music/Dockerfile
+      network: host
     env_file:
-      - apps/learn-music/.env
+    - apps/learn-music/.env
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
   learn-sciences:
+    image: registry.example.com/lernu/learn-sciences:latest
     build:
       context: .
       dockerfile: apps/learn-sciences/Dockerfile
+      network: host
     env_file:
-      - apps/learn-sciences/.env
+    - apps/learn-sciences/.env
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
   learn-together:
+    image: registry.example.com/lernu/learn-together:latest
     build:
       context: .
       dockerfile: apps/learn-together/Dockerfile
+      network: host
     env_file:
-      - apps/learn-together/.env
+    - apps/learn-together/.env
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    image: docker.1ms.run/cloudflare/cloudflared:latest
     restart: unless-stopped
     command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
     volumes:
-      # Directory mount — UUID placeholder only appears inside config.yml,
-      # never in this compose file. credentials.json is gitignored.
-      - ./cloudflared:/etc/cloudflared:ro
+    - ./cloudflared:/etc/cloudflared:ro
     depends_on:
-      - learn-everything
-      - learn-languages
-      - learn-music
-      - learn-sciences
-      - learn-together
+    - learn-everything
+    - learn-languages
+    - learn-music
+    - learn-sciences
+    - learn-together
     networks:
-      - edge
-
+    - edge
   cron:
+    image: registry.example.com/lernu/cron:latest
     build:
       context: ./cron
+      network: host
     env_file:
-      - ./cron/.env
+    - ./cron/.env
     depends_on:
-      - learn-together
+    - learn-together
     restart: unless-stopped
     networks:
-      - edge
-
+    - edge
 networks:
   edge:
     driver: bridge

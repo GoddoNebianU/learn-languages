@@ -6,13 +6,13 @@
 # Usage: sudo sh scripts/dev/setup-hosts.sh
 #
 # After running, access dev servers at:
-#   Portal:      http://dev.lernu.cc:3000
-#   Languages:   http://lang.dev.lernu.cc:3001
-#   Music:       http://music.dev.lernu.cc:3002
-#   Sciences:    http://sci.dev.lernu.cc:3003
-#   Together:    http://room.dev.lernu.cc:3004
+#   Portal:      http://dev.lernu.cc:43220
+#   Languages:   http://lang.dev.lernu.cc:43221
+#   Music:       http://music.dev.lernu.cc:43222
+#   Sciences:    http://sci.dev.lernu.cc:43223
+#   Together:    http://room.dev.lernu.cc:43224
 #
-# SSO flow: log in at dev.lernu.cc:3000 → navigate to lang.dev.lernu.cc:3001 → already logged in.
+# SSO flow: log in at dev.lernu.cc:43220 → navigate to lang.dev.lernu.cc:43221 → already logged in.
 # Cookie domain "lernu.cc" is the parent of all *.dev.lernu.cc subdomains.
 
 set -eu
@@ -28,8 +28,8 @@ echo "$ENTRY" >> /etc/hosts
 echo "Added dev.lernu.cc subdomains to /etc/hosts."
 echo ""
 echo "Dev URLs:"
-echo "  Portal:      http://dev.lernu.cc:3000"
-echo "  Languages:   http://lang.dev.lernu.cc:3001"
-echo "  Music:       http://music.dev.lernu.cc:3002"
-echo "  Sciences:    http://sci.dev.lernu.cc:3003"
-echo "  Together:    http://room.dev.lernu.cc:3004"
+echo "  Portal:      http://dev.lernu.cc:43220"
+echo "  Languages:   http://lang.dev.lernu.cc:43221"
+echo "  Music:       http://music.dev.lernu.cc:43222"
+echo "  Sciences:    http://sci.dev.lernu.cc:43223"
+echo "  Together:    http://room.dev.lernu.cc:43224"

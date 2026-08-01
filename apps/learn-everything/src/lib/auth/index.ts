@@ -66,9 +66,9 @@ export const auth = betterAuth({
     "https://room.lernu.cc",
     ...(process.env.NODE_ENV === "development"
       ? [
-          "http://dev.lernu.cc:3000",
-          "http://lang.dev.lernu.cc:3001",
-          "http://room.dev.lernu.cc:3004",
+          "http://dev.lernu.cc:43220",
+          "http://lang.dev.lernu.cc:43221",
+          "http://room.dev.lernu.cc:43224",
         ]
       : []),
   ],

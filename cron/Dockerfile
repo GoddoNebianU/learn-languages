@@ -1,4 +1,4 @@
-FROM alpine:3.20
+FROM docker.1ms.run/library/alpine:3.20
 RUN apk add --no-cache curl busybox-suid bash gettext
 WORKDIR /app
 COPY crontab entrypoint.sh /app/

@@ -1,7 +1,7 @@
-# syntax=docker/dockerfile:1.7
-FROM node:22-slim AS base
+FROM docker.1ms.run/library/node:22-slim AS base
 ENV PNPM_HOME="/pnpm" PATH="$PNPM_HOME/bin:$PATH" CI=1 DOCKER_BUILDKIT=1
 RUN corepack enable
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 FROM base AS deps
@@ -14,18 +14,30 @@ COPY apps/learn-sciences/package.json ./apps/learn-sciences/package.json
 COPY apps/learn-together/package.json ./apps/learn-together/package.json
 COPY packages/design-system/package.json ./packages/design-system/package.json
 COPY packages/shared-business/package.json ./packages/shared-business/package.json
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --registry=https://mirrors.cloud.tencent.com/npm/ --ignore-scripts
 
 FROM deps AS builder
 COPY . .
-# Build-time env (Oracle round-2): zod validation + NEXT_PUBLIC inlining
-ENV DATABASE_URL="postgresql://build-placeholder" \
+# Build-time env (union of ALL apps' zod requirements for prisma generate + next build)
+ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
+ENV DATABASE_URL=$DATABASE_URL \
     BETTER_AUTH_SECRET=REDACTED
     BETTER_AUTH_URL="https://room.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://room.lernu.cc"
+    NEXT_PUBLIC_BASE_URL="https://room.lernu.cc" \
+    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
+    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
+    SMTP_USER=REDACTED
+    CRON_SECRET=REDACTED
+    ADMIN_PASSWORD="build-placeholder" \
+    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
+    NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
+    NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
+RUN for d in apps/*/; do mkdir -p "${d}public"; done
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
+RUN pnpm -r run postinstall
 RUN pnpm --filter learn-together build
 
-FROM node:22-slim AS runner
+FROM docker.1ms.run/library/node:22-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
