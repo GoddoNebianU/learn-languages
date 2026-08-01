@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+next-env.d.ts
+.sisyphus/
+.vercel
+
+# Prisma
+/generated
+
+# Env (secrets — never commit; .env.example is tracked)
+.env
+.env.production
+.env.local
