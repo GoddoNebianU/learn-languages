@@ -1,0 +1,27 @@
+# Build output
+.next/
+out/
+build/
+
+# Generated code
+generated/
+src/generated/
+
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Prisma generated client
+generated/prisma/
+
+# Environment files
+.env*
+
+# Logs
+logs/
+
+# OS files
+.DS_Store
+
+# TypeScript build info
+tsconfig.tsbuildinfo

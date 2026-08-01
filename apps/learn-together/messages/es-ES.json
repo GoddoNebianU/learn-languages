@@ -1,0 +1,114 @@
+{
+  "lobby": {
+    "title": "Salas de estudio",
+    "subtitle": "Únete a una sesión en directo o crea tu propia sala.",
+    "searchPlaceholder": "Buscar salas…",
+    "create": "Crear sala",
+    "passwordProtected": "Protegida por contraseña",
+    "onlineCount": "{count} en línea",
+    "ownerLabel": "Propietario",
+    "emptyTitle": "Aún no hay salas activas",
+    "emptyDescription": "Sé el primero: crea una sala e invita a otros a estudiar juntos.",
+    "noResults": "Ninguna sala coincide con tu búsqueda.",
+    "createDialog": {
+      "title": "Crear una sala de estudio",
+      "description": "Configura una sala para un estudio colaborativo y concentrado.",
+      "nameLabel": "Nombre de la sala",
+      "namePlaceholder": "p. ej. Sesión de estudio concentrada",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "¿Qué vais a estudiar? (opcional)",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Déjalo vacío para una sala abierta",
+      "passwordHint": "Opcional. Los miembros necesitarán esta contraseña para unirse.",
+      "submit": "Crear sala",
+      "cancel": "Cancelar",
+      "success": "Sala creada",
+      "errorNameRequired": "Introduce un nombre para la sala.",
+      "errorGeneric": "No se pudo crear la sala. Inténtalo de nuevo."
+    },
+    "joinDialog": {
+      "title": "Se requiere contraseña",
+      "description": "Introduce la contraseña para unirte a «{name}».",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Contraseña de la sala",
+      "submit": "Unirse a la sala",
+      "cancel": "Cancelar",
+      "success": "Te has unido a la sala",
+      "errorGeneric": "No se pudo unir a la sala. Inténtalo de nuevo."
+    }
+  },
+  "navbar": {
+    "brand": "Learn Together",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión"
+  },
+  "room": {
+    "tabs": {
+      "chat": "Chat",
+      "stats": "Estadísticas",
+      "settings": "Ajustes"
+    },
+    "onlineCount": "{count} en línea",
+    "back": "Volver al vestíbulo",
+    "syncOffline": "Conexión perdida — reintentando…",
+    "dissolved": {
+      "title": "Sala cerrada",
+      "description": "Esta sala ya no está activa. Volviendo al vestíbulo.",
+      "toast": "La sala ha sido cerrada."
+    },
+    "chat": {
+      "placeholder": "Escribe un mensaje…",
+      "send": "Enviar",
+      "empty": "Aún no hay mensajes. ¡Saluda!",
+      "tooLong": "El mensaje supera {max} caracteres.",
+      "emptyContent": "El mensaje no puede estar vacío.",
+      "sendFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+    },
+    "checkin": {
+      "title": "Registro",
+      "description": "Valora tu última sesión de estudio.",
+      "timer": "{seconds} s restantes",
+      "timerExpired": "Tiempo agotado — registrado como 0.",
+      "ratingLabel": "Autovaloración",
+      "rating0": "No estudié",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "¿Qué aprendiste?",
+      "notePlaceholder": "Describe brevemente qué estudiaste…",
+      "noteRequired": "Por favor describe brevemente lo que aprendiste.",
+      "submit": "Enviar",
+      "success": "Registro guardado.",
+      "failed": "No se pudo guardar el registro. Inténtalo de nuevo."
+    },
+    "stats": {
+      "presentNow": "En línea ahora",
+      "recentTitle": "Registros recientes",
+      "colUser": "Miembro",
+      "colSlot": "Tramo",
+      "colRating": "Valoración",
+      "colNote": "Nota",
+      "totalCheckIns": "{count} registros",
+      "empty": "Aún no hay registros.",
+      "noNote": "Ninguna",
+      "anon": "Miembro anterior"
+    },
+    "settings": {
+      "name": "Nombre de la sala",
+      "description": "Descripción",
+      "password": "Contraseña",
+      "passwordSet": "Protegida",
+      "passwordOpen": "Abierta",
+      "ownerBadge": "Propietario",
+      "schedule": "Horario diario",
+      "scheduleEmpty": "Sin horario fijado.",
+      "scheduleHint": "El horario es de solo lectura en esta versión.",
+      "noDescription": "Sin descripción.",
+      "dangerZone": "Salir de la sala",
+      "leaveRoom": "Salir de la sala",
+      "dissolveRoom": "Cerrar la sala",
+      "leaveSuccess": "Has salido de la sala.",
+      "leaveFailed": "No se pudo salir de la sala. Inténtalo de nuevo.",
+      "dissolveSuccess": "Sala cerrada.",
+      "dissolveFailed": "No se pudo cerrar la sala. Inténtalo de nuevo."
+    }
+  }
+}

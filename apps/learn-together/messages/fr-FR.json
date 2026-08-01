@@ -1,0 +1,114 @@
+{
+  "lobby": {
+    "title": "Salles d'étude",
+    "subtitle": "Rejoignez une session en direct ou créez votre propre salle.",
+    "searchPlaceholder": "Rechercher des salles…",
+    "create": "Créer une salle",
+    "passwordProtected": "Protégée par mot de passe",
+    "onlineCount": "{count} en ligne",
+    "ownerLabel": "Propriétaire",
+    "emptyTitle": "Aucune salle active",
+    "emptyDescription": "Soyez le premier — créez une salle et invitez d'autres personnes à étudier ensemble.",
+    "noResults": "Aucune salle ne correspond à votre recherche.",
+    "createDialog": {
+      "title": "Créer une salle d'étude",
+      "description": "Configurez une salle pour une étude collaborative et concentrée.",
+      "nameLabel": "Nom de la salle",
+      "namePlaceholder": "ex. Session d'étude concentrée",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Qu'allez-vous étudier ? (facultatif)",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Laisser vide pour une salle ouverte",
+      "passwordHint": "Facultatif. Les membres auront besoin de ce mot de passe pour rejoindre.",
+      "submit": "Créer la salle",
+      "cancel": "Annuler",
+      "success": "Salle créée",
+      "errorNameRequired": "Veuillez saisir un nom de salle.",
+      "errorGeneric": "Impossible de créer la salle. Veuillez réessayer."
+    },
+    "joinDialog": {
+      "title": "Mot de passe requis",
+      "description": "Saisissez le mot de passe pour rejoindre « {name} ».",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Mot de passe de la salle",
+      "submit": "Rejoindre la salle",
+      "cancel": "Annuler",
+      "success": "Salle rejointe",
+      "errorGeneric": "Impossible de rejoindre la salle. Veuillez réessayer."
+    }
+  },
+  "navbar": {
+    "brand": "Learn Together",
+    "login": "Connexion",
+    "logout": "Déconnexion"
+  },
+  "room": {
+    "tabs": {
+      "chat": "Discussion",
+      "stats": "Statistiques",
+      "settings": "Paramètres"
+    },
+    "onlineCount": "{count} en ligne",
+    "back": "Retour au hall",
+    "syncOffline": "Connexion perdue — nouvelle tentative…",
+    "dissolved": {
+      "title": "Salon fermé",
+      "description": "Ce salon n'est plus actif. Retour au hall.",
+      "toast": "Le salon a été fermé."
+    },
+    "chat": {
+      "placeholder": "Écrivez un message…",
+      "send": "Envoyer",
+      "empty": "Pas encore de message. Dites bonjour !",
+      "tooLong": "Le message dépasse {max} caractères.",
+      "emptyContent": "Le message ne peut pas être vide.",
+      "sendFailed": "Impossible d'envoyer le message. Veuillez réessayer."
+    },
+    "checkin": {
+      "title": "Pointage",
+      "description": "Évaluez votre dernière session d'étude.",
+      "timer": "{seconds} s restantes",
+      "timerExpired": "Temps écoulé — enregistré comme 0.",
+      "ratingLabel": "Auto-évaluation",
+      "rating0": "Pas étudié",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "Qu'avez-vous appris ?",
+      "notePlaceholder": "Décrivez brièvement ce que vous avez étudié…",
+      "noteRequired": "Veuillez décrire brièvement ce que vous avez appris.",
+      "submit": "Envoyer",
+      "success": "Pointage enregistré.",
+      "failed": "Impossible d'enregistrer le pointage. Veuillez réessayer."
+    },
+    "stats": {
+      "presentNow": "En ligne maintenant",
+      "recentTitle": "Vérifications récentes",
+      "colUser": "Membre",
+      "colSlot": "Créneau",
+      "colRating": "Évaluation",
+      "colNote": "Commentaire",
+      "totalCheckIns": "{count} vérifications",
+      "empty": "Aucune vérification.",
+      "noNote": "Aucune",
+      "anon": "Ancien membre"
+    },
+    "settings": {
+      "name": "Nom du salon",
+      "description": "Description",
+      "password": "Mot de passe",
+      "passwordSet": "Protégé",
+      "passwordOpen": "Ouvert",
+      "ownerBadge": "Propriétaire",
+      "schedule": "Programme quotidien",
+      "scheduleEmpty": "Aucun programme défini.",
+      "scheduleHint": "Le programme est en lecture seule dans cette version.",
+      "noDescription": "Aucune description.",
+      "dangerZone": "Quitter le salon",
+      "leaveRoom": "Quitter le salon",
+      "dissolveRoom": "Fermer le salon",
+      "leaveSuccess": "Vous avez quitté le salon.",
+      "leaveFailed": "Impossible de quitter le salon. Veuillez réessayer.",
+      "dissolveSuccess": "Salon fermé.",
+      "dissolveFailed": "Impossible de fermer le salon. Veuillez réessayer."
+    }
+  }
+}

@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["auth", "learn-together"]
+}
+
+// ============================================
+// User & Auth (auth schema — owned by learn-everything, the auth host)
+//
+// The four better-auth identity models (User/Session/Account/Verification)
+// mirror the shared dev/prod Postgres `auth` schema. learn-everything owns
+// the auth DDL; learn-together is a consumer and keeps this mirror read-only —
+// it must never push auth DDL. Identity columns are diffed by
+// scripts/lint/check-auth-schema-drift.ts (which also enforces that every
+// auth-schema table is mirrored, or consumer `db push` would silently drop it).
+//
+// AuthEvent is host-owned audit trail, written by better-auth databaseHooks.
+// It MUST be mirrored here — omitting it makes `db push` drop auth.authevent.
+//
+// learn-together's User mirror carries its own back-relations
+// (ownedRooms/roomMemberships/chatMessages/checkIns); these diverge per
+// consumer by design and are ignored by the identity-column drift guard.
+// ============================================
+
+model User {
+  id              String   @id
+  name            String
+  email           String   @unique
+  emailVerified   Boolean  @default(false)
+  image           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  username        String   @unique
+  displayUsername String?
+  accounts        Account[]
+  sessions        Session[]
+  authEvents      AuthEvent[]
+  // learn-together back-relations (per-consumer; not identity columns).
+  ownedRooms       Room[]            @relation("RoomOwner")
+  roomMemberships  RoomMembership[]
+  chatMessages     ChatMessage[]
+  checkIns         CheckIn[]
+
+  @@schema("auth")
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@schema("auth")
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@schema("auth")
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@schema("auth")
+  @@map("verification")
+}
+
+model AuthEvent {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String?
+  ip         String?
+  userAgent  String?  @db.Text
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@schema("auth")
+  @@map("authevent")
+}
+
+// ============================================
+// learn-together own models (learn-together schema)
+//
+// Deletion semantics:
+//   - Room hard-delete (dissolve) → Cascade clears memberships/messages/checkins.
+//   - Room soft-delete (dissolvedAt set) → Cascade NOT triggered; rows survive
+//     for historical analytics (CheckIn stats etc.).
+//   - User account deletion (host-side) → SetNull on the userId FK of every
+//     learn-together row, preserving analytics. Owner-owned rooms are marked
+//     dissolved by a later sync (T21); the SetNull on Room.ownerId does NOT
+//     itself dissolve the room.
+// ============================================
+
+model Room {
+  id           String      @id @default(cuid())
+  name         String
+  description  String      @default("") @db.Text
+  passwordHash String?
+  ownerId      String?
+  schedule     Json        @default("[]")
+  createdAt    DateTime    @default(now())
+  dissolvedAt  DateTime?
+
+  owner        User?            @relation("RoomOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  memberships  RoomMembership[]
+  messages     ChatMessage[]
+  checkIns     CheckIn[]
+
+  @@index([dissolvedAt])
+  @@index([ownerId])
+  @@schema("learn-together")
+  @@map("rooms")
+}
+
+model RoomMembership {
+  id          String    @id @default(cuid())
+  roomId      String
+  userId      String?
+  joinedAt    DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  leftAt      DateTime?
+  leftReason  String?
+
+  room        Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([roomId, leftAt, lastSeenAt])
+  @@index([userId])
+  @@schema("learn-together")
+  @@map("room_memberships")
+}
+
+model ChatMessage {
+  id        String    @id @default(cuid())
+  roomId    String
+  userId    String?
+  content   String    @db.Text
+  createdAt DateTime  @default(now())
+
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([roomId, createdAt])
+  @@index([userId])
+  @@schema("learn-together")
+  @@map("chat_messages")
+}
+
+model CheckIn {
+  id        String    @id @default(cuid())
+  roomId    String
+  userId    String?
+  slotStart DateTime
+  slotEnd   DateTime
+  rating    Int
+  note      String?   @db.Text
+  createdAt DateTime  @default(now())
+
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user      User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([roomId, userId, slotStart])
+  @@index([roomId, slotStart])
+  @@index([userId])
+  @@schema("learn-together")
+  @@map("checkins")
+}

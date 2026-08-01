@@ -1,0 +1,114 @@
+{
+  "lobby": {
+    "title": "Stanze di studio",
+    "subtitle": "Unisciti a una sessione in diretta o crea la tua stanza.",
+    "searchPlaceholder": "Cerca stanze…",
+    "create": "Crea stanza",
+    "passwordProtected": "Protetta da password",
+    "onlineCount": "{count} online",
+    "ownerLabel": "Proprietario",
+    "emptyTitle": "Nessuna stanza attiva",
+    "emptyDescription": "Sii il primo: crea una stanza e invita altri a studiare insieme.",
+    "noResults": "Nessuna stanza corrisponde alla tua ricerca.",
+    "createDialog": {
+      "title": "Crea una stanza di studio",
+      "description": "Configura una stanza per uno studio collaborativo e concentrato.",
+      "nameLabel": "Nome della stanza",
+      "namePlaceholder": "es. Sessione di studio concentrata",
+      "descriptionLabel": "Descrizione",
+      "descriptionPlaceholder": "Cosa studierete? (facoltativo)",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Lascia vuoto per una stanza aperta",
+      "passwordHint": "Facoltativo. I membri dovranno inserire questa password per unirsi.",
+      "submit": "Crea stanza",
+      "cancel": "Annulla",
+      "success": "Stanza creata",
+      "errorNameRequired": "Inserisci un nome per la stanza.",
+      "errorGeneric": "Impossibile creare la stanza. Riprova."
+    },
+    "joinDialog": {
+      "title": "Password richiesta",
+      "description": "Inserisci la password per unirti a «{name}».",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Password della stanza",
+      "submit": "Unisciti alla stanza",
+      "cancel": "Annulla",
+      "success": "Ti sei unito alla stanza",
+      "errorGeneric": "Impossibile unirsi alla stanza. Riprova."
+    }
+  },
+  "navbar": {
+    "brand": "Learn Together",
+    "login": "Accedi",
+    "logout": "Esci"
+  },
+  "room": {
+    "tabs": {
+      "chat": "Chat",
+      "stats": "Statistiche",
+      "settings": "Impostazioni"
+    },
+    "onlineCount": "{count} online",
+    "back": "Torna alla lobby",
+    "syncOffline": "Connessione persa — nuovo tentativo…",
+    "dissolved": {
+      "title": "Stanza chiusa",
+      "description": "Questa stanza non è più attiva. Ritorno alla lobby.",
+      "toast": "La stanza è stata chiusa."
+    },
+    "chat": {
+      "placeholder": "Scrivi un messaggio…",
+      "send": "Invia",
+      "empty": "Nessun messaggio. Scrivi ciao!",
+      "tooLong": "Il messaggio supera i {max} caratteri.",
+      "emptyContent": "Il messaggio non può essere vuoto.",
+      "sendFailed": "Impossibile inviare il messaggio. Riprova."
+    },
+    "checkin": {
+      "title": "Registrazione",
+      "description": "Valuta la tua ultima sessione di studio.",
+      "timer": "{seconds} s rimanenti",
+      "timerExpired": "Tempo scaduto — registrato come 0.",
+      "ratingLabel": "Autovalutazione",
+      "rating0": "Non studiato",
+      "ratingValue": "{rating}/5",
+      "noteLabel": "Cosa hai imparato?",
+      "notePlaceholder": "Descrivi brevemente cosa hai studiato…",
+      "noteRequired": "Descrivi brevemente cosa hai imparato.",
+      "submit": "Invia",
+      "success": "Registrazione salvata.",
+      "failed": "Impossibile salvare la registrazione. Riprova."
+    },
+    "stats": {
+      "presentNow": "Online ora",
+      "recentTitle": "Check-in recenti",
+      "colUser": "Membro",
+      "colSlot": "Fascia",
+      "colRating": "Valutazione",
+      "colNote": "Nota",
+      "totalCheckIns": "{count} check-in",
+      "empty": "Nessun check-in.",
+      "noNote": "Nessuna",
+      "anon": "Ex membro"
+    },
+    "settings": {
+      "name": "Nome della stanza",
+      "description": "Descrizione",
+      "password": "Password",
+      "passwordSet": "Protetta",
+      "passwordOpen": "Aperta",
+      "ownerBadge": "Proprietario",
+      "schedule": "Orario giornaliero",
+      "scheduleEmpty": "Nessun orario impostato.",
+      "scheduleHint": "L'orario è in sola lettura in questa versione.",
+      "noDescription": "Nessuna descrizione.",
+      "dangerZone": "Lascia la stanza",
+      "leaveRoom": "Lascia la stanza",
+      "dissolveRoom": "Chiudi la stanza",
+      "leaveSuccess": "Hai lasciato la stanza.",
+      "leaveFailed": "Impossibile lasciare la stanza. Riprova.",
+      "dissolveSuccess": "Stanza chiusa.",
+      "dissolveFailed": "Impossibile chiudere la stanza. Riprova."
+    }
+  }
+}
