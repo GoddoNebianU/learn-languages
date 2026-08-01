@@ -1,0 +1,144 @@
+[
+  {
+    "id": "st-current-density",
+    "cat": "steady-e",
+    "title": "电流密度",
+    "latex": "\\mathbf{J}=\\rho\\mathbf{v}",
+    "symbols": ["J", "\\rho", "v"],
+    "note": "体电流密度 J 描述空间某点处单位时间内垂直穿过单位面积的电荷量。其大小等于电荷体密度与载流子定向运动速度的乘积，方向规定为正电荷运动的方向（负电荷运动则相反方向）。单位为 A/m²。"
+  },
+  {
+    "id": "st-ohm",
+    "cat": "steady-e",
+    "title": "欧姆定律（微分形式）",
+    "latex": "\\mathbf{J}=\\sigma\\mathbf{E}",
+    "symbols": ["J", "\\sigma", "E"],
+    "note": "欧姆定律的微分形式，描述导体中任一点处电流密度与电场强度的正比关系。比例系数 σ 称为电导率，是材料属性（金属约为 10⁷ S/m 量级，绝缘体近乎为零）。该式是宏观欧姆定律 U=IR 在连续介质中的推广，适用条件为线性各向同性导体。",
+    "derivation": [
+      {
+        "text": "一段均匀导体长 $l$、截面 $S$，电阻 $R=\\frac{l}{\\sigma S}$"
+      },
+      {
+        "text": "两端电压 $U=El$，电流 $I=JS$，代入欧姆定律 $U=IR$",
+        "latex": "El=\\frac{l}{\\sigma S}\\cdot JS"
+      },
+      {
+        "text": "消去 $l$、$S$",
+        "latex": "\\mathbf{J}=\\sigma\\mathbf{E}"
+      }
+    ]
+  },
+  {
+    "id": "st-current",
+    "cat": "steady-e",
+    "title": "电流（积分关系）",
+    "latex": "I=\\int_{S}\\mathbf{J}\\cdot d\\mathbf{S}",
+    "symbols": ["I", "\\int", "S", "J", "dS"],
+    "note": "电流的积分定义。穿过某曲面 S 的电流强度等于电流密度矢量在该面上的通量。当电流密度均匀且与截面垂直时，可简化为 I = J·S。该式建立了体分布电流（场量 J）与电路量 I 之间的联系。"
+  },
+  {
+    "id": "st-joule-p",
+    "cat": "steady-e",
+    "title": "焦耳定律（功率密度）",
+    "latex": "p=\\mathbf{J}\\cdot\\mathbf{E}=\\sigma E^2",
+    "symbols": ["p", "J", "E", "\\sigma"],
+    "note": "焦耳定律的微分形式，给出导体中单位体积内转化为焦耳热的功率。其值等于电流密度与电场强度的点积，亦等于电导率乘以电场强度的平方。该式是宏观焦耳定律 P=UI 在连续介质中的推广。",
+    "derivation": [
+      {
+        "text": "一段导体体积 $V=Sl$，两端电压 $U$、电流 $I$，焦耳功率 $P=UI$"
+      },
+      {
+        "text": "功率密度 $p=P/V$，代入 $U=El$、$I=JS$",
+        "latex": "p=\\frac{UI}{Sl}=\\frac{(El)(JS)}{Sl}"
+      },
+      {
+        "text": "化简，并代入 $J=\\sigma E$",
+        "latex": "p=\\mathbf{J}\\cdot\\mathbf{E}=\\sigma E^{2}"
+      }
+    ]
+  },
+  {
+    "id": "st-joule-pwr",
+    "cat": "steady-e",
+    "title": "焦耳总功率",
+    "latex": "P=\\int_{V}\\mathbf{J}\\cdot\\mathbf{E}\\,dV",
+    "symbols": ["P", "\\int", "V", "J", "E", "dV"],
+    "note": "导体区域内总焦耳热损耗功率，为功率密度 p = J·E 在该区域上的体积分。该式用于计算电阻器件的发热、传输线损耗等工程问题。在线性均匀导体中可简化为 P = I²R。",
+    "memorize": false
+  },
+  {
+    "id": "st-continuity",
+    "cat": "steady-e",
+    "title": "电流连续性方程",
+    "latex": "\\nabla\\cdot\\mathbf{J}=-\\frac{\\partial\\rho}{\\partial t}",
+    "symbols": ["\\nabla\\cdot", "J", "\\partial", "\\rho", "t"],
+    "note": "电流连续性方程是电荷守恒定律的微分形式：单位时间内某点电荷密度的减少等于该点电流密度的散度。对于恒定电流，电荷分布不随时间变化（∂ρ/∂t=0），方程退化为 ∇·J=0，即恒定电流场为无源场。",
+    "derivation": [
+      {
+        "text": "电荷守恒：单位时间流出闭合面的电荷等于内部电荷减少率",
+        "latex": "\\oint_{S}\\mathbf{J}\\cdot d\\mathbf{S}=-\\frac{dQ}{dt}=-\\frac{d}{dt}\\int_{V}\\rho\\,dV"
+      },
+      {
+        "text": "左边用高斯散度定理",
+        "latex": "\\int_{V}(\\nabla\\cdot\\mathbf{J})\\,dV=-\\int_{V}\\frac{\\partial\\rho}{\\partial t}\\,dV"
+      },
+      {
+        "text": "对任意体积成立，被积函数相等",
+        "latex": "\\nabla\\cdot\\mathbf{J}=-\\frac{\\partial\\rho}{\\partial t}"
+      }
+    ]
+  },
+  {
+    "id": "st-steady-eq1",
+    "cat": "steady-e",
+    "title": "恒定电场方程（电流连续）",
+    "latex": "\\oint_{S}\\mathbf{J}\\cdot d\\mathbf{S}=0",
+    "symbols": ["\\oint", "S", "J", "dS"],
+    "note": "恒定电场的基本方程之一（积分形式）。恒定电流条件下，任一闭合面内电流密度的通量为零，即流入与流出闭合面的电流相等，闭合面内无电荷堆积。这是电荷守恒在恒定条件下的体现。"
+  },
+  {
+    "id": "st-steady-eq2",
+    "cat": "steady-e",
+    "title": "恒定电场方程（保守）",
+    "latex": "\\oint_{l}\\mathbf{E}\\cdot d\\mathbf{l}=0",
+    "symbols": ["\\oint", "E", "dl"],
+    "note": "恒定电场的基本方程之一（积分形式）。在电源外部区域，恒定电场沿任一闭合路径的环量为零，即恒定电场无旋，为保守场。由此可引入电位，并在导体中满足 J = σE。"
+  },
+  {
+    "id": "st-bc-j",
+    "cat": "steady-e",
+    "title": "边界条件：法向电流",
+    "latex": "J_{1n}=J_{2n}\\;\\Leftrightarrow\\;\\sigma_1 E_{1n}=\\sigma_2 E_{2n}",
+    "symbols": ["J", "\\sigma", "E", "\\hat{n}"],
+    "note": "两种导电介质分界面上的边界条件之一。恒定电流且无电荷堆积时，两侧电流密度的法向分量连续。代入本构关系 J=σE，可得 σ₁E₁ₙ = σ₂E₂ₙ，反映不同电导率介质中电场法向分量的分配关系。",
+    "derivation": [
+      {
+        "text": "恒定电流时 $\\frac{\\partial\\rho}{\\partial t}=0$，连续性方程退化为 $\\nabla\\cdot\\mathbf{J}=0$ 即 $\\oint\\mathbf{J}\\cdot d\\mathbf{S}=0$"
+      },
+      {
+        "text": "分界面取 pillbox 高斯面",
+        "latex": "J_{1n}S-J_{2n}S=0"
+      },
+      {
+        "text": "电流密度法向分量连续",
+        "latex": "J_{1n}=J_{2n}"
+      }
+    ]
+  },
+  {
+    "id": "st-bc-e",
+    "cat": "steady-e",
+    "title": "边界条件：切向 E",
+    "latex": "E_{1t}=E_{2t}",
+    "symbols": ["E"],
+    "note": "两种导电介质分界面上的边界条件之一。两侧电场强度的切向分量始终连续，这是恒定电场无旋性的直接结果。结合法向电流连续条件，可求解两种介质中的电场与电流分布。"
+  },
+  {
+    "id": "st-emf",
+    "cat": "steady-e",
+    "title": "电动势",
+    "latex": "\\mathcal{E}=\\oint_{l}\\mathbf{E}_{\\text{非}}\\cdot d\\mathbf{l}",
+    "symbols": ["\\oint", "E", "dl"],
+    "note": "电动势定义为非静电力对应的非保守场沿闭合路径的线积分。在电源内部，非静电场（如化学力、洛伦兹力等）做功将其他形式能量转化为电能，以维持外电路中的恒定电流。电动势是描述电源将非电能转化为电能能力的物理量，单位为伏特。"
+  }
+]

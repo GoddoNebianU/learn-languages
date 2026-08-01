@@ -1,0 +1,106 @@
+{
+  "common": {
+    "home": "Home",
+    "back": "Torna al programma",
+    "close": "Chiudi",
+    "switchLanguage": "Cambia lingua",
+    "openMenu": "Apri menu",
+    "themeToLightTitle": "Passa a chiaro",
+    "themeToDarkTitle": "Passa a scuro",
+    "themeToLight": "Passa a tema chiaro",
+    "themeToDark": "Passa a tema scuro"
+  },
+  "nav": {
+    "brand": "Imparare le Scienze",
+    "brandSubtitle": "Manuale del programma",
+    "rootCrumb": "Fondamenti di elettronica",
+    "pathAria": "Percorso",
+    "sidebarAria": "Navigazione capitoli",
+    "chapterListAria": "Elenco capitoli"
+  },
+  "home": {
+    "title": "Imparare le Scienze",
+    "subtitle": "Programma d'esame · Formulario · Studio offline",
+    "outlineSection": "Programma capitoli",
+    "formulaSection": "Formulario",
+    "examplesSection": "Esempi",
+    "chaptersCount": "{count} capitoli",
+    "examplesTitle": "Esempi di campo elettromagnetico",
+    "examplesSubtitle": "Copertura completa dell'esame finale",
+    "docTitle": "Imparare le Scienze · Strumento per imparare le scienze"
+  },
+  "outline": {
+    "chapterTitle": "Capitolo {n} {title}",
+    "docTitle": "{title} · {subject} · Imparare le Scienze",
+    "importanceAria": "Importanza {n} / 5"
+  },
+  "formula": {
+    "searchPlaceholder": "Cerca titolo / descrizione / simbolo…",
+    "searchAria": "Filtra formule",
+    "clearAria": "Cancella filtro",
+    "navAria": "Navigazione categorie formule",
+    "navLabel": "Categorie capitoli",
+    "notMemorized": "Opzionale",
+    "notMemorizedTip": "Opzionale: spesso fornito nel formulario d'esame, o derivabile da formule già memorizzate",
+    "unitLabel": "Unità: {unit}",
+    "noMatch": "Nessuna formula corrispondente",
+    "noMatchHint": "Prova altre parole chiave (titolo, descrizione o nome del simbolo), o cancella il filtro.",
+    "derivation": "Dimostrazione",
+    "stepsCount": "{count} passaggi",
+    "docTitle": "{title} · Formulario · Imparare le Scienze"
+  },
+  "examples": {
+    "title": "Esempi di campo elettromagnetico",
+    "subtitle": "{count} problemi · {categories} categorie",
+    "all": "Tutti",
+    "empty": "Nessun esempio",
+    "showSolution": "Mostra soluzione",
+    "hideSolution": "Nascondi soluzione",
+    "stepsCount": "{count} passaggi",
+    "answer": "Risposta",
+    "relatedLabel": "Formule correlate:",
+    "itemCount": "{count} problemi",
+    "hint": "Suggerimento: pensaci prima da solo, poi clicca «Mostra soluzione» per verificare il procedimento passo passo. Clicca una formula correlata per andare al formulario.",
+    "docTitle": "Esempi di campi elettromagnetici · Imparare le Scienze"
+  },
+  "search": {
+    "placeholder": "Cerca capitoli o argomenti… (premi / per evidenziare)",
+    "aria": "Ricerca full-text",
+    "clearAria": "Cancella ricerca",
+    "indexing": "Costruzione indice…",
+    "noMatch": "Nessun capitolo trovato contenente «{query}»",
+    "groupCount": "{name} ({count})"
+  },
+  "errors": {
+    "loadFailed": "Caricamento fallito",
+    "cannotLoad": "Impossibile caricare {name}",
+    "chapterNotFound": "Contenuto del capitolo non trovato: {file}",
+    "httpHint": "Assicurati di accedere tramite http(s)://, e non tramite il protocollo file://."
+  },
+  "topicTypes": {
+    "judge": "Vero/Falso",
+    "fill": "Completamento",
+    "short": "Risposta breve",
+    "comp": "Sintesi",
+    "calc": "Calcolo",
+    "design": "Progetto"
+  },
+  "formulaViews": {
+    "fields": {
+      "title": "Campi e onde elettromagnetiche",
+      "subtitle": "Formulario · {formulaCount} formule · {symbolCount} simboli",
+      "entryLabel": "Formule di campo EM",
+      "entryTitle": "Campi e onde elettromagnetiche · Formulario"
+    },
+    "zikong-formula": {
+      "title": "Teoria del controllo automatico",
+      "subtitle": "Formulario · {formulaCount} formule · {symbolCount} simboli",
+      "entryLabel": "Formule di controllo",
+      "entryTitle": "Teoria del controllo automatico · Formulario"
+    }
+  },
+  "metadata": {
+    "title": "Imparare le Scienze · Strumento per imparare le scienze",
+    "description": "Scienze · programmi e formulario · strumento di studio offline"
+  }
+}

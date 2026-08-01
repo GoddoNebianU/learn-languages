@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ss-equation",
+    "cat": "state-space",
+    "title": "状态空间表达式（标准型）",
+    "latex": "\\dot{\\mathbf{x}}=\\mathbf{Ax}+\\mathbf{Bu},\\quad \\mathbf{y}=\\mathbf{Cx}+\\mathbf{Du}",
+    "symbols": [
+      "\\dot{\\mathbf{x}}",
+      "\\mathbf{x}",
+      "\\mathbf{u}",
+      "\\mathbf{y}",
+      "\\mathbf{A}",
+      "\\mathbf{B}",
+      "\\mathbf{C}"
+    ],
+    "note": "状态空间描述是现代控制理论的基础，适用于线性/非线性、定常/时变、单变量/多变量系统。它由状态方程 ẋ=Ax+Bu（一阶微分方程组）和输出方程 y=Cx+Du（代数方程）两部分组成。x 是 n 维状态向量（系统内部完整描述），u 是输入向量，y 是输出向量，A 是系统矩阵（n×n），B 是输入矩阵，C 是输出矩阵，D 是直馈矩阵（常为零）。状态变量个数 n 等于系统独立储能元件个数，与传递函数阶数相同（最小实现情形）。状态空间描述比传递函数更完整——它不仅描述输入输出关系，还描述系统内部动态。"
+  },
+  {
+    "id": "ss-solution",
+    "cat": "state-space",
+    "title": "线性定常状态方程解（状态转移矩阵）",
+    "latex": "\\mathbf{x}(t)=e^{\\mathbf{A}t}\\mathbf{x}(0)+\\int_0^t e^{\\mathbf{A}(t-\\tau)}\\mathbf{B}\\mathbf{u}(\\tau)\\,d\\tau",
+    "symbols": ["\\mathbf{x}", "\\mathbf{A}", "\\mathbf{B}", "\\mathbf{u}", "t"],
+    "note": "状态方程 ẋ=Ax+Bu 的解由两部分组成：自由运动项 e^{At}x(0)（仅由初始状态引起）和受迫项 ∫e^{A(t−τ)}Bu(τ)dτ（由输入引起）。e^{At} 称为状态转移矩阵 Φ(t)，是矩阵指数，定义为 e^{At}=I+At+(At)²/2!+…。它满足 Φ(0)=I，Φ(t₁+t₂)=Φ(t₁)Φ(t₂)，Φ⁻¹(t)=Φ(−t)。系统稳定性由 A 的特征值决定（与传递函数极点相同）：A 的所有特征值实部为负则系统渐近稳定。求 e^{At} 常用方法：拉氏反变换法 (sI−A)⁻¹、凯莱-哈密顿法、特征值对角化、约旦标准形。"
+  },
+  {
+    "id": "ss-controllable",
+    "cat": "state-space",
+    "title": "可控性判据（可控性矩阵满秩）",
+    "latex": "\\mathbf{Q}_c=\\begin{bmatrix}\\mathbf{B} & \\mathbf{AB} & \\mathbf{A}^2\\mathbf{B} & \\cdots & \\mathbf{A}^{n-1}\\mathbf{B}\\end{bmatrix},\\quad \\text{可控}\\iff \\text{rank}(\\mathbf{Q}_c)=n",
+    "symbols": ["\\mathbf{Q}_c", "\\mathbf{A}", "\\mathbf{B}", "n"],
+    "note": "可控性指输入 u 能否在有限时间内把系统状态从任意初态转移到任意终态。线性定常系统完全可控的充要条件是可控性矩阵 Qc=[B, AB, A²B, …, A^{n−1}B] 满秩（秩为 n）。物理意义：若某状态方向与输入解耦（不被输入影响），则该状态不可控，Qc 出现线性相关列。可控性是状态反馈极点配置的前提——只有完全可控的系统才能任意配置闭环极点。对偶地，可观测性指能否由有限时间内的输出 y 唯一确定初态 x(0)，判据是可观测性矩阵 Qo=[Cᵀ, AᵀCᵀ, …, (Aᵀ)^{n−1}Cᵀ] 满秩。卡尔曼对偶原理：可控 ↔ 可观测在系统与其对偶系统之间互相对应。"
+  },
+  {
+    "id": "ss-observable",
+    "cat": "state-space",
+    "title": "可观测性判据（可观测性矩阵满秩）",
+    "latex": "\\mathbf{Q}_o=\\begin{bmatrix}\\mathbf{C}\\\\ \\mathbf{CA}\\\\ \\mathbf{CA}^2\\\\ \\vdots\\\\ \\mathbf{CA}^{n-1}\\end{bmatrix},\\quad \\text{可观测}\\iff \\text{rank}(\\mathbf{Q}_o)=n",
+    "symbols": ["\\mathbf{Q}_o", "\\mathbf{A}", "\\mathbf{C}", "n"],
+    "note": "可观测性指能否由有限时间内的输出测量 y(t) 与输入 u(t) 唯一确定系统的初始状态 x(0)。线性定常系统完全可观测的充要条件是可观测性矩阵 Qo=[Cᵀ, AᵀCᵀ, (Aᵀ)²Cᵀ, …, (Aᵀ)^{n−1}Cᵀ]ᵀ 满秩（秩为 n）。物理意义：若某状态模式在输出中毫无反映（输出矩阵 C 把该模式滤掉），则该状态不可观测。可观测性是设计状态观测器的前提。与可控性的对偶关系：系统 (A, B, C) 的可控性等价于对偶系统 (Aᵀ, Cᵀ, Bᵀ) 的可观测性。传递函数完全描述系统的充要条件是系统既可控又可观测（卡尔曼典范分解）。"
+  },
+  {
+    "id": "ss-feedback",
+    "cat": "state-space",
+    "title": "状态反馈极点配置",
+    "latex": "\\mathbf{u}=-\\mathbf{Kx},\\quad \\dot{\\mathbf{x}}=(\\mathbf{A}-\\mathbf{BK})\\mathbf{x},\\quad \\text{任意配置}\\iff \\text{可控}",
+    "symbols": ["\\mathbf{K}", "\\mathbf{x}", "\\mathbf{u}", "\\mathbf{A}", "\\mathbf{B}"],
+    "note": "状态反馈 u=−Kx 是现代控制中最基本的控制律，K 为反馈增益矩阵。引入反馈后闭环系统矩阵变为 A−BK，其特征值即闭环极点。系统能任意配置闭环极点（从而任意设计动态性能）的充要条件是原系统 (A, B) 完全可控——这再次说明可控性的重要性。设计 K 的常用方法：(1) 直接法（低阶）——由期望极点反解特征方程系数；(2) 阿克曼（Ackermann）公式 K=[0 … 0 1]Qc⁻¹φ(A)，其中 φ(s)=Π(s−λᵢ) 是期望特征多项式；(3) 极点配置 MATLAB place 函数。状态反馈不改变系统型别，但可改变闭环极点。"
+  },
+  {
+    "id": "ss-observer",
+    "cat": "state-space",
+    "title": "全维状态观测器与分离定理",
+    "latex": "\\dot{\\hat{\\mathbf{x}}}=\\mathbf{A}\\hat{\\mathbf{x}}+\\mathbf{Bu}+\\mathbf{L}(\\mathbf{y}-\\mathbf{C}\\hat{\\mathbf{x}}),\\quad \\dot{e}=(\\mathbf{A}-\\mathbf{LC})e",
+    "symbols": [
+      "\\dot{\\hat{\\mathbf{x}}}",
+      "\\mathbf{L}",
+      "\\mathbf{x}",
+      "\\mathbf{u}",
+      "\\mathbf{y}",
+      "\\mathbf{A}",
+      "\\mathbf{C}"
+    ],
+    "note": "状态反馈要求所有状态可测，但实际中许多状态无法直接测量（如内部温度、加速度积分等）。状态观测器是重构系统状态的辅助动态系统：输入相同的 u，叠加输出误差 (y−Cˆx) 经增益 L 反馈修正，使估计状态 ˆx 渐近跟踪真实状态 x。估计误差 e=x−ˆx 的动态方程 é=(A−LC)e，可见误差收敛速度由 A−LC 的特征值决定。能任意配置观测器极点的充要条件是原系统 (A, C) 完全可观测。分离定理（分离原理）：在控制器为“观测器 + 状态反馈”的组合系统中，状态反馈增益 K 与观测器增益 L 可独立设计——K 按期望闭环极点设计，L 按期望观测器收敛速度设计（一般比闭环极点快 2~5 倍）。该定理极大简化了现代控制器的设计。"
+  }
+]

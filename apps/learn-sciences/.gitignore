@@ -1,0 +1,24 @@
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+# 依赖（零构建，防御性）
+node_modules/
+# Python 虚拟环境（电路图生成脚本 scripts/gen_circuits.py 用）
+.venv/
+# 日志/临时
+*.log
+.tmp/
+# 旧 Vite 产物（已切 Next.js，保留历史 ignore）
+dist/
+# Next.js 产物：静态导出（out/）+ 构建缓存与类型（.next/）
+out/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+# AI 工具产物（OpenCode/OhMyOpenCode 会话与索引）
+.omo/
+.vercel
+.codegraph/
