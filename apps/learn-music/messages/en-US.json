@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Learn Music",
+    "home": "Home"
+  },
   "home": {
     "title": "Learn Music",
-    "brand": "Learn Music",
     "pitchEcho": "Pitch Echo",
     "pitchEchoDesc": "Real-time mic pitch detection",
     "pitchPractice": "Pitch Practice",
@@ -10,11 +13,11 @@
     "recorderDesc": "Recorder fingering chart lookup"
   },
   "common": {
-    "back": "Back",
     "start": "Start",
     "accuracy": "Accuracy",
     "micError": "Microphone access failed. Please check permissions.",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Switch language",
+    "openMenu": "Open menu"
   },
   "pitchEcho": {
     "title": "Pitch Echo",

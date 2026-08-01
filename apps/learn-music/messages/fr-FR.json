@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Apprendre la Musique",
+    "home": "Accueil"
+  },
   "home": {
     "title": "Apprendre la Musique",
-    "brand": "Apprendre la Musique",
     "pitchEcho": "Écho de Hauteur",
     "pitchEchoDesc": "Détection de hauteur en temps réel via le micro",
     "pitchPractice": "Pratique de Hauteur",
@@ -10,11 +13,11 @@
     "recorderDesc": "Recherche de tableau de doigté pour flûte à bec"
   },
   "common": {
-    "back": "Retour",
     "start": "Démarrer",
     "accuracy": "Précision",
     "micError": "Échec de l'accès au microphone. Veuillez vérifier les autorisations.",
-    "switchLanguage": "Changer de langue"
+    "switchLanguage": "Changer de langue",
+    "openMenu": "Ouvrir le menu"
   },
   "pitchEcho": {
     "title": "Écho de Hauteur",

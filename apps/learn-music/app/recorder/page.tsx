@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowLeft, Delete, Trash2, Play, Square } from "lucide-react";
-import Link from "next/link";
+import { Delete, Trash2, Play, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useRef } from "react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RecorderFingering } from "@/components/RecorderFingering";
 import {
   KEY_NAMES,
@@ -33,7 +31,6 @@ const PENTATONIC = ["1", "2", "3", "5", "6"];
 
 export default function RecorderPage() {
   const t = useTranslations("recorder");
-  const tCommon = useTranslations("common");
   const [keyIndex, setKeyIndex] = useState(0);
   const [solfegeSeq, setSolfegeSeq] = useState<string[]>([]);
   const [playing, setPlaying] = useState(false);
@@ -114,151 +111,135 @@ export default function RecorderPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background-secondary">
-      <header className="border-b border-border bg-card shadow-sm">
-        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/">
-                <ArrowLeft className="h-4 w-4" />
-                {tCommon("back")}
-              </Link>
-            </Button>
-            <Heading level="h3">{t("title")}</Heading>
+    <Container size="2xl" padding="sm" className="py-6">
+      <div className="flex flex-col gap-4">
+        <Heading level="h1">{t("title")}</Heading>
+        <Card padding="md">
+          <div className="flex flex-col gap-3">
+            <Text as="label" size="sm" weight="medium" tone="muted">
+              {t("key")}
+            </Text>
+            <div className="flex flex-wrap gap-1.5">
+              {KEY_NAMES.map((name, idx) => (
+                <Button
+                  key={name}
+                  size="sm"
+                  variant={keyIndex === idx ? "default" : "secondary"}
+                  selected={keyIndex === idx}
+                  onClick={() => {
+                    setKeyIndex(idx);
+                    setSolfegeSeq([]);
+                  }}
+                >
+                  {name}
+                </Button>
+              ))}
+            </div>
           </div>
-          <LanguageSwitcher />
-        </Container>
-      </header>
+        </Card>
 
-      <Container size="2xl" padding="sm" className="py-6">
-        <div className="flex flex-col gap-4">
-          <Card padding="md">
-            <div className="flex flex-col gap-3">
-              <Text as="label" size="sm" weight="medium" tone="muted">
-                {t("key")}
-              </Text>
-              <div className="flex flex-wrap gap-1.5">
-                {KEY_NAMES.map((name, idx) => (
-                  <Button
-                    key={name}
-                    size="sm"
-                    variant={keyIndex === idx ? "default" : "secondary"}
-                    selected={keyIndex === idx}
-                    onClick={() => {
-                      setKeyIndex(idx);
-                      setSolfegeSeq([]);
-                    }}
-                  >
-                    {name}
-                  </Button>
-                ))}
-              </div>
+        <Card padding="md">
+          <div className="flex flex-col gap-3">
+            <Text as="label" size="sm" weight="medium" tone="muted">
+              {t("solfege")}
+            </Text>
+
+            <div className="flex flex-wrap gap-1.5">
+              {availableSolfege.lower.map((s) => (
+                <Button
+                  key={s}
+                  size="sm"
+                  variant="secondary"
+                  className="text-xs"
+                  onClick={() => addNote(s)}
+                >
+                  {s}
+                </Button>
+              ))}
+              {availableSolfege.base.map((s) => (
+                <Button key={s} size="sm" variant="secondary" onClick={() => addNote(s)}>
+                  {s}
+                </Button>
+              ))}
+              {availableSolfege.upper.map((s) => (
+                <Button
+                  key={s}
+                  size="sm"
+                  variant="secondary"
+                  className="text-xs"
+                  onClick={() => addNote(s)}
+                >
+                  {s}
+                </Button>
+              ))}
             </div>
-          </Card>
 
-          <Card padding="md">
-            <div className="flex flex-col gap-3">
-              <Text as="label" size="sm" weight="medium" tone="muted">
-                {t("solfege")}
-              </Text>
-
-              <div className="flex flex-wrap gap-1.5">
-                {availableSolfege.lower.map((s) => (
-                  <Button
-                    key={s}
-                    size="sm"
-                    variant="secondary"
-                    className="text-xs"
-                    onClick={() => addNote(s)}
-                  >
-                    {s}
-                  </Button>
-                ))}
-                {availableSolfege.base.map((s) => (
-                  <Button key={s} size="sm" variant="secondary" onClick={() => addNote(s)}>
-                    {s}
-                  </Button>
-                ))}
-                {availableSolfege.upper.map((s) => (
-                  <Button
-                    key={s}
-                    size="sm"
-                    variant="secondary"
-                    className="text-xs"
-                    onClick={() => addNote(s)}
-                  >
-                    {s}
-                  </Button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Input
-                  readOnly
-                  value={solfegeSeq.join(" ")}
-                  placeholder={t("noNotes")}
-                  className="min-h-[2.5rem] flex-1"
-                />
-                <IconButton
-                  icon={<Delete className="h-4 w-4" />}
-                  tone="muted"
-                  onClick={removeLast}
-                  disabled={solfegeSeq.length === 0}
-                  title={t("backspace")}
-                />
-                <IconButton
-                  icon={<Trash2 className="h-4 w-4" />}
-                  tone="danger"
-                  onClick={clearAll}
-                  disabled={solfegeSeq.length === 0}
-                  title={t("clear")}
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-muted-foreground">{t("presets")}:</span>
-                <Button size="sm" variant="outline" onClick={() => loadPreset(MAJOR_SCALE)}>
-                  {t("majorScale")}
-                </Button>
-                <Button size="sm" variant="outline" onClick={() => loadPreset(NATURAL_MINOR)}>
-                  {t("minorScale")}
-                </Button>
-                <Button size="sm" variant="outline" onClick={() => loadPreset(PENTATONIC)}>
-                  {t("pentatonic")}
-                </Button>
-              </div>
+            <div className="flex items-center gap-2">
+              <Input
+                readOnly
+                value={solfegeSeq.join(" ")}
+                placeholder={t("noNotes")}
+                className="min-h-[2.5rem] flex-1"
+              />
+              <IconButton
+                icon={<Delete className="h-4 w-4" />}
+                tone="muted"
+                onClick={removeLast}
+                disabled={solfegeSeq.length === 0}
+                title={t("backspace")}
+              />
+              <IconButton
+                icon={<Trash2 className="h-4 w-4" />}
+                tone="danger"
+                onClick={clearAll}
+                disabled={solfegeSeq.length === 0}
+                title={t("clear")}
+              />
             </div>
-          </Card>
 
-          <Card padding="md">
-            <Button
-              variant={playing ? "destructive" : "default"}
-              disabled={!playing && noteIndexes.length === 0}
-              onClick={playing ? stopPlaying : playNotes}
-            >
-              {playing ? (
-                <>
-                  <Square className="h-4 w-4" />
-                  {t("stop")}
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" />
-                  {t("play")}
-                </>
-              )}
-            </Button>
-          </Card>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted-foreground">{t("presets")}:</span>
+              <Button size="sm" variant="outline" onClick={() => loadPreset(MAJOR_SCALE)}>
+                {t("majorScale")}
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => loadPreset(NATURAL_MINOR)}>
+                {t("minorScale")}
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => loadPreset(PENTATONIC)}>
+                {t("pentatonic")}
+              </Button>
+            </div>
+          </div>
+        </Card>
 
-          <Card padding="md">
-            {noteIndexes.length > 0 ? (
-              <RecorderFingering noteIndexes={noteIndexes} keyIndex={keyIndex} />
+        <Card padding="md">
+          <Button
+            variant={playing ? "destructive" : "default"}
+            disabled={!playing && noteIndexes.length === 0}
+            onClick={playing ? stopPlaying : playNotes}
+          >
+            {playing ? (
+              <>
+                <Square className="h-4 w-4" />
+                {t("stop")}
+              </>
             ) : (
-              <div className="py-8 text-center text-sm text-muted-foreground">{t("noNotes")}</div>
+              <>
+                <Play className="h-4 w-4" />
+                {t("play")}
+              </>
             )}
-          </Card>
-        </div>
-      </Container>
-    </div>
+          </Button>
+        </Card>
+
+        <Card padding="md">
+          {noteIndexes.length > 0 ? (
+            <RecorderFingering noteIndexes={noteIndexes} keyIndex={keyIndex} />
+          ) : (
+            <div className="py-8 text-center text-sm text-muted-foreground">{t("noNotes")}</div>
+          )}
+        </Card>
+      </div>
+    </Container>
   );
 }

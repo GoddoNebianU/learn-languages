@@ -17,10 +17,7 @@ import {
   WHITE_KEY_COUNT,
 } from "@/lib/config";
 import { useGlobalStore } from "@/globalStore";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
@@ -114,65 +111,51 @@ export default function PitchEchoPage() {
   }, [t]);
 
   return (
-    <div className="min-h-screen bg-background-secondary">
-      <header className="border-b border-border bg-card shadow-sm">
-        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/">
-              <ArrowLeft className="h-4 w-4" />
-              {tCommon("back")}
-            </Link>
+    <Container size="2xl" padding="sm" className="py-6">
+      <Card padding="lg" className="flex flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <Heading level="h1">{t("title")}</Heading>
+          <p className="text-sm text-muted-foreground">{t("desc")}</p>
+        </div>
+
+        {!running && (
+          <Button
+            size="lg"
+            fullWidth
+            onClick={() => {
+              mInit();
+              if (ENABLE_AUDIO) aInit();
+              setRunning(true);
+            }}
+          >
+            {tCommon("start")}
           </Button>
-          <LanguageSwitcher />
-        </Container>
-      </header>
+        )}
 
-      <Container size="2xl" padding="sm" className="py-6">
-        <Card padding="lg" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1">
-            <Heading level="h1">{t("title")}</Heading>
-            <p className="text-sm text-muted-foreground">{t("desc")}</p>
-          </div>
+        <div className="flex w-full items-center gap-3 text-sm">
+          <span className="shrink-0 text-muted-foreground">
+            {t("dbThreshold", { value: dbThreshold })}
+          </span>
+          <Range
+            min={1}
+            max={100}
+            value={-dbThreshold}
+            onChange={(v) => setDbThreshold(-v)}
+            className="flex-1"
+          />
+        </div>
 
-          {!running && (
-            <Button
-              size="lg"
-              fullWidth
-              onClick={() => {
-                mInit();
-                if (ENABLE_AUDIO) aInit();
-                setRunning(true);
-              }}
-            >
-              {tCommon("start")}
-            </Button>
-          )}
+        <Piano whiteKeysPressed={mWhiteKeysPressed} blackKeysPressed={mBlackKeysPressed} />
+        <div className="relative w-full">
+          {ENABLE_AUDIO && <MyCanvas canvasRef={aCanvasRef} transparent={false} />}
 
-          <div className="flex w-full items-center gap-3 text-sm">
-            <span className="shrink-0 text-muted-foreground">
-              {t("dbThreshold", { value: dbThreshold })}
-            </span>
-            <Range
-              min={1}
-              max={100}
-              value={-dbThreshold}
-              onChange={(v) => setDbThreshold(-v)}
-              className="flex-1"
-            />
-          </div>
-
-          <Piano whiteKeysPressed={mWhiteKeysPressed} blackKeysPressed={mBlackKeysPressed} />
-          <div className="relative w-full">
-            {ENABLE_AUDIO && <MyCanvas canvasRef={aCanvasRef} transparent={false} />}
-
-            <MyCanvas canvasRef={mCanvasRef} transparent={true} />
-            <div
-              style={{ marginTop: START_Y_M + "px" }}
-              className="h-1 w-full bg-foreground/50"
-            ></div>
-          </div>
-        </Card>
-      </Container>
-    </div>
+          <MyCanvas canvasRef={mCanvasRef} transparent={true} />
+          <div
+            style={{ marginTop: START_Y_M + "px" }}
+            className="h-1 w-full bg-foreground/50"
+          ></div>
+        </div>
+      </Card>
+    </Container>
   );
 }

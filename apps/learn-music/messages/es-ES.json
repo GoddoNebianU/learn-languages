@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Aprender Música",
+    "home": "Inicio"
+  },
   "home": {
     "title": "Aprender Música",
-    "brand": "Aprender Música",
     "pitchEcho": "Eco de Tono",
     "pitchEchoDesc": "Detección de tono en tiempo real con micrófono",
     "pitchPractice": "Práctica de Tono",
@@ -10,11 +13,11 @@
     "recorderDesc": "Consulta de la tabla de digitación para flauta dulce"
   },
   "common": {
-    "back": "Volver",
     "start": "Iniciar",
     "accuracy": "Precisión",
     "micError": "No se pudo acceder al micrófono. Comprueba los permisos.",
-    "switchLanguage": "Cambiar idioma"
+    "switchLanguage": "Cambiar idioma",
+    "openMenu": "Abrir menú"
   },
   "pitchEcho": {
     "title": "Eco de Tono",

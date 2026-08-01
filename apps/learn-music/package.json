@@ -18,7 +18,7 @@
     "preinstall": "git config --local url.\"https://github.com/GoddoNebianU/design-system\".insteadOf \"git@github.com:GoddoNebianU/design-system\" 2>/dev/null || true"
   },
   "dependencies": {
-    "@goddonebianu/design-system": "git+https://github.com/GoddoNebianU/design-system.git#main",
+    "@goddonebianu/design-system": "github:GoddoNebianU/design-system#main",
     "clsx": "^2.1.1",
     "lucide-react": "^1.0.1",
     "next": "^16.0.0",

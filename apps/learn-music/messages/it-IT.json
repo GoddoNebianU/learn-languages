@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Imparare la Musica",
+    "home": "Home"
+  },
   "home": {
     "title": "Imparare la Musica",
-    "brand": "Imparare la Musica",
     "pitchEcho": "Eco dell'Intonazione",
     "pitchEchoDesc": "Rilevamento dell'intonazione in tempo reale tramite microfono",
     "pitchPractice": "Pratica dell'Intonazione",
@@ -10,11 +13,11 @@
     "recorderDesc": "Consulta della tabella di diteggiatura per flauto dolce"
   },
   "common": {
-    "back": "Indietro",
     "start": "Avvia",
     "accuracy": "Precisione",
     "micError": "Accesso al microfono non riuscito. Controlla i permessi.",
-    "switchLanguage": "Cambia lingua"
+    "switchLanguage": "Cambia lingua",
+    "openMenu": "Apri menu"
   },
   "pitchEcho": {
     "title": "Eco dell'Intonazione",

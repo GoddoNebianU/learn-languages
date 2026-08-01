@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Check, X, ArrowLeft, Volume2 } from "lucide-react";
+import { Play, Check, X, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { emaStep } from "@/lib/math";
 import { playRandomKey } from "@/lib/audio";
@@ -8,9 +8,7 @@ import { delay } from "@/lib/utils";
 import { ACCURACY_EMA_ALPHA, REVEAL_DELAY_MS } from "@/lib/config";
 import AccuracyForm from "@/components/AccuracyForm";
 import type { PianoKey } from "@/lib/piano";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
@@ -93,91 +91,77 @@ export default function PitchPracticePage() {
   const hasNote = lastPitch.length > 0;
 
   return (
-    <div className="min-h-screen bg-background-secondary">
-      <header className="border-b border-border bg-card shadow-sm">
-        <Container size="2xl" padding="sm" className="flex h-14 items-center justify-between">
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/">
-              <ArrowLeft className="h-4 w-4" />
-              {tCommon("back")}
-            </Link>
-          </Button>
-          <LanguageSwitcher />
-        </Container>
-      </header>
+    <Container size="2xl" padding="sm" className="py-6">
+      <Card padding="lg" className="flex flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <Heading level="h1">{t("title")}</Heading>
+          <p className="text-sm text-muted-foreground">{t("desc")}</p>
+        </div>
 
-      <Container size="2xl" padding="sm" className="py-6">
-        <Card padding="lg" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1">
-            <Heading level="h1">{t("title")}</Heading>
-            <p className="text-sm text-muted-foreground">{t("desc")}</p>
-          </div>
+        <div className="flex h-8 w-full items-center justify-center gap-3 text-sm">
+          {hasNote && !playing ? (
+            <>
+              <span className="text-muted-foreground">{t("current")}</span>
+              <Button variant="secondary" size="sm" onClick={() => setShowAnswer((b) => !b)}>
+                {showAnswer && lastKey !== null ? lastKey.scientificName : t("clickToReveal")}
+              </Button>
+            </>
+          ) : (
+            <span className="text-muted-foreground">
+              {playing ? t("listening") : t("clickToStart")}
+            </span>
+          )}
+        </div>
 
-          <div className="flex h-8 w-full items-center justify-center gap-3 text-sm">
-            {hasNote && !playing ? (
+        <AccuracyForm accuracy={accuracy} />
+
+        <div className="flex flex-col gap-3">
+          <Button
+            size="lg"
+            fullWidth
+            variant={playing ? "secondary" : "default"}
+            onClick={playing ? stopRound : startRound}
+          >
+            {playing ? (
               <>
-                <span className="text-muted-foreground">{t("current")}</span>
-                <Button variant="secondary" size="sm" onClick={() => setShowAnswer((b) => !b)}>
-                  {showAnswer && lastKey !== null ? lastKey.scientificName : t("clickToReveal")}
-                </Button>
+                <Volume2 className="h-5 w-5 animate-pulse" />
+                <span>{t("playing")}</span>
+              </>
+            ) : hasNote ? (
+              <>
+                <Play className="h-5 w-5" />
+                <span>{t("nextQuestion")}</span>
               </>
             ) : (
-              <span className="text-muted-foreground">
-                {playing ? t("listening") : t("clickToStart")}
-              </span>
+              <>
+                <Play className="h-5 w-5" />
+                <span>{tCommon("start")}</span>
+              </>
             )}
-          </div>
+          </Button>
 
-          <AccuracyForm accuracy={accuracy} />
-
-          <div className="flex flex-col gap-3">
+          <div className="flex w-full gap-3">
             <Button
-              size="lg"
+              variant="default"
               fullWidth
-              variant={playing ? "secondary" : "default"}
-              onClick={playing ? stopRound : startRound}
+              disabled={!hasNote || playing}
+              onClick={() => answerAndNext(true)}
             >
-              {playing ? (
-                <>
-                  <Volume2 className="h-5 w-5 animate-pulse" />
-                  <span>{t("playing")}</span>
-                </>
-              ) : hasNote ? (
-                <>
-                  <Play className="h-5 w-5" />
-                  <span>{t("nextQuestion")}</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-5 w-5" />
-                  <span>{tCommon("start")}</span>
-                </>
-              )}
+              <Check className="h-4 w-4" />
+              <span>{t("gotIt")}</span>
             </Button>
-
-            <div className="flex w-full gap-3">
-              <Button
-                variant="default"
-                fullWidth
-                disabled={!hasNote || playing}
-                onClick={() => answerAndNext(true)}
-              >
-                <Check className="h-4 w-4" />
-                <span>{t("gotIt")}</span>
-              </Button>
-              <Button
-                variant="outline"
-                fullWidth
-                disabled={!hasNote || playing}
-                onClick={() => answerAndNext(false)}
-              >
-                <X className="h-4 w-4" />
-                <span>{t("missedIt")}</span>
-              </Button>
-            </div>
+            <Button
+              variant="outline"
+              fullWidth
+              disabled={!hasNote || playing}
+              onClick={() => answerAndNext(false)}
+            >
+              <X className="h-4 w-4" />
+              <span>{t("missedIt")}</span>
+            </Button>
           </div>
-        </Card>
-      </Container>
-    </div>
+        </div>
+      </Card>
+    </Container>
   );
 }

@@ -2,6 +2,11 @@
 @source "../node_modules/@goddonebianu/design-system/src";
 @import "@goddonebianu/design-system/tokens.css";
 
+:root {
+  --navbar-h: 4rem;
+  --page-min-h: calc(100dvh - var(--navbar-h));
+}
+
 /* learn-music 专属 @theme — 老维文（阿拉伯字母）字体栈
  *
  * 优先使用 Uyghur-locale 系统/用户安装的字体（UKIJ / Alkatip），

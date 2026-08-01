@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Musik Lernen",
+    "home": "Startseite"
+  },
   "home": {
     "title": "Musik Lernen",
-    "brand": "Musik Lernen",
     "pitchEcho": "Tonhöhen-Echo",
     "pitchEchoDesc": "Echtzeit-Tonhöhenerkennung per Mikrofon",
     "pitchPractice": "Tonhöhen-Übung",
@@ -10,11 +13,11 @@
     "recorderDesc": "Nachschlag der Griffbrettpausen für Blockflöte"
   },
   "common": {
-    "back": "Zurück",
     "start": "Starten",
     "accuracy": "Genauigkeit",
     "micError": "Mikrofonzugriff fehlgeschlagen. Bitte Berechtigungen prüfen.",
-    "switchLanguage": "Sprache wechseln"
+    "switchLanguage": "Sprache wechseln",
+    "openMenu": "Menü öffnen"
   },
   "pitchEcho": {
     "title": "Tonhöhen-Echo",

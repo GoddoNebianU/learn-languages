@@ -1,7 +1,10 @@
 {
+  "navbar": {
+    "title": "Lernu Muzikon",
+    "home": "Hejmo"
+  },
   "home": {
     "title": "Lernu Muzikon",
-    "brand": "Lernu Muzikon",
     "pitchEcho": "Ton-Eĥo",
     "pitchEchoDesc": "Realtempa detekto de tonalto per mikrofono",
     "pitchPractice": "Tonalta Ekzercado",
@@ -10,11 +13,11 @@
     "recorderDesc": "Serĉo de fingradtabelo por bekfluto"
   },
   "common": {
-    "back": "Reen",
     "start": "Komenci",
     "accuracy": "Precizeco",
     "micError": "Mikrofono ne alireblas. Bonvolu kontroli la permesojn.",
-    "switchLanguage": "Ŝanĝi lingvon"
+    "switchLanguage": "Ŝanĝi lingvon",
+    "openMenu": "Malfermi menuon"
   },
   "pitchEcho": {
     "title": "Ton-Eĥo",
