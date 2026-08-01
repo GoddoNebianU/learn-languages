@@ -9,6 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@goddonebianu/design-system/dropdown-menu";
+import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 import { loginRedirectUrl } from "@/lib/auth-redirect";
 import type { NavigationItem } from "./Navbar";
 
@@ -27,11 +28,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          aria-label={t("openMenu")}
-        >
+        <button type="button" className={navbarIconButtonClassName} aria-label={t("openMenu")}>
           <Menu size={24} />
         </button>
       </DropdownMenuTrigger>

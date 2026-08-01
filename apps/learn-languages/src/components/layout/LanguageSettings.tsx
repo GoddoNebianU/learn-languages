@@ -9,6 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@goddonebianu/design-system/dropdown-menu";
+import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 
 const languages = [
   { code: "en-US", label: "English" },
@@ -37,7 +38,7 @@ export function LanguageSettings() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className={navbarIconButtonClassName}
           aria-label={t("switchLanguage")}
         >
           <Languages size={20} />

@@ -1,4 +1,4 @@
-import { navLinkClassName } from "./nav-link-style";
+import { NavbarBar, navLinkClassName } from "@goddonebianu/design-system/navbar";
 import Link from "next/link";
 import { Home, Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
@@ -43,7 +43,7 @@ export async function Navbar() {
   ];
 
   return (
-    <div className="flex h-16 w-full items-center justify-between bg-primary-500 px-4 text-white shadow-sm md:px-8">
+    <NavbarBar>
       <Link href="/" className={`${navLinkClassName} hidden! border-b md:block!`}>
         {t("title")}
       </Link>
@@ -69,6 +69,6 @@ export async function Navbar() {
           />
         </div>
       </div>
-    </div>
+    </NavbarBar>
   );
 }

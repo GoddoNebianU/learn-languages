@@ -1,6 +1,6 @@
 "use client";
 
-import { navLinkClassName } from "./nav-link-style";
+import { navLinkClassName } from "@goddonebianu/design-system/navbar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth/auth-client";
