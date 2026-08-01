@@ -1,0 +1,225 @@
+{
+  "article": {
+    "translation": "今天马可向卢卡展示了一张他家人的照片。照片里有他的父母、他的妹妹和他的弟弟。他的父亲是工程师，母亲是教授。他的妹妹是大学生。他的弟弟很小，只有十岁。马可很高兴谈论他的家人。卢卡很高兴认识马可的家人。照片很漂亮，所有人都在微笑。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi Marco mostra una foto della sua famiglia a Luca.",
+        "Nella foto ci sono i suoi genitori, sua sorella e suo fratello.",
+        "Suo padre è un ingegnere e sua madre è una professoressa.",
+        "Sua sorella è studentessa all'università.",
+        "Suo fratello è piccolo, ha solo dieci anni.",
+        "Marco è molto felice di parlare della sua famiglia.",
+        "Luca è contento di conoscere la famiglia di Marco.",
+        "La foto è molto bella e tutti sorridono."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好卢卡，看看这张我家人的照片！",
+        "gender": "male",
+        "sentences": ["Ciao Luca, guarda questa foto della mia famiglia!"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "多漂亮的照片！这些人是谁？",
+        "gender": "male",
+        "sentences": ["Che bella foto!", "Chi sono queste persone?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "这是我的父母。我父亲是工程师，我母亲是教授。",
+        "gender": "male",
+        "sentences": [
+          "Questi sono i miei genitori.",
+          "Mio padre è ingegnere e mia madre è professoressa."
+        ]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "他们呢？是你的兄弟姐妹吗？",
+        "gender": "male",
+        "sentences": ["E loro?", "Sono i tuoi fratelli?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，这是我妹妹玛丽亚，这是我弟弟保罗。玛丽亚是大学生。",
+        "gender": "male",
+        "sentences": [
+          "Sì, questa è mia sorella Maria e questo è mio fratello Paolo.",
+          "Maria è studentessa all'università."
+        ]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "保罗几岁？",
+        "gender": "male",
+        "sentences": ["Quanti anni ha Paolo?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "保罗十岁。他很小。",
+        "gender": "male",
+        "sentences": ["Paolo ha dieci anni.", "È molto piccolo."]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "你们的家庭很美好。照片里你们都很开心。",
+        "gender": "male",
+        "sentences": ["La vostra famiglia è molto bella.", "Siete tutti felici nella foto."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢，卢卡！你的家庭也美好吗？",
+        "gender": "male",
+        "sentences": ["Grazie, Luca!", "Anche la tua famiglia è bella?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "是的，我的家庭也很美好。我父亲是医生，我母亲是护士。",
+        "gender": "male",
+        "sentences": [
+          "Sì, anche la mia famiglia è bella.",
+          "Mio padre è medico e mia madre è infermiera."
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "famiglia",
+        "pronunciation": "/faˈmiʎʎa/",
+        "translation": "家庭",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mia famiglia è grande.",
+        "exampleTranslation": "我的家庭很大。"
+      },
+      {
+        "word": "genitori",
+        "pronunciation": "/dʒeniˈtori/",
+        "translation": "父母",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "I miei genitori sono insegnanti.",
+        "exampleTranslation": "我的父母是老师。"
+      },
+      {
+        "word": "padre",
+        "pronunciation": "/ˈpadre/",
+        "translation": "父亲",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mio padre è alto.",
+        "exampleTranslation": "我的父亲很高。"
+      },
+      {
+        "word": "madre",
+        "pronunciation": "/ˈmadre/",
+        "translation": "母亲",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Mia madre è gentile.",
+        "exampleTranslation": "我的母亲很和蔼。"
+      },
+      {
+        "word": "sorella",
+        "pronunciation": "/soˈrɛlla/",
+        "translation": "姐妹",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Mia sorella ha quindici anni.",
+        "exampleTranslation": "我的妹妹十五岁。"
+      },
+      {
+        "word": "fratello",
+        "pronunciation": "/fraˈtɛllo/",
+        "translation": "兄弟",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mio fratello è studente.",
+        "exampleTranslation": "我的兄弟是学生。"
+      },
+      {
+        "word": "ingegnere",
+        "pronunciation": "/indʒeɲˈɲɛre/",
+        "translation": "工程师",
+        "partOfSpeech": "名词（阳性/阴性）",
+        "example": "Mio padre è ingegnere.",
+        "exampleTranslation": "我的父亲是工程师。"
+      },
+      {
+        "word": "professoressa",
+        "pronunciation": "/profesˈsɔressa/",
+        "translation": "女教授",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Mia madre è professoressa di storia.",
+        "exampleTranslation": "我的母亲是历史教授。"
+      },
+      {
+        "word": "studente",
+        "pronunciation": "/stuˈdɛnte/",
+        "translation": "学生（男）",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Mio fratello è studente.",
+        "exampleTranslation": "我的兄弟是学生。"
+      },
+      {
+        "word": "studentessa",
+        "pronunciation": "/studenˈtessa/",
+        "translation": "女学生",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Mia sorella è studentessa.",
+        "exampleTranslation": "我的妹妹是学生。"
+      },
+      {
+        "word": "foto",
+        "pronunciation": "/ˈfɔto/",
+        "translation": "照片",
+        "partOfSpeech": "名词（阴性，不变）",
+        "example": "Questa è una foto della mia famiglia.",
+        "exampleTranslation": "这是一张我家的照片。"
+      },
+      {
+        "word": "bello",
+        "pronunciation": "/ˈbɛllo/",
+        "translation": "美丽的",
+        "partOfSpeech": "形容词",
+        "example": "La foto è bella.",
+        "exampleTranslation": "照片很漂亮。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词 essere 的变位与用法\n\n动词 **essere**（是）是不规则动词，用于描述身份、国籍、职业、状态等。其现在时变位如下：\n\n| 人称 | 变位 | 中文 |\n|------|------|------|\n| io | sono | 我是 |\n| tu | sei | 你是（非正式） |\n| lui/lei/Lei | è | 他/她/您（正式）是 |\n| noi | siamo | 我们是 |\n| voi | siete | 你们是 |\n| loro | sono | 他们是 |\n\n**例句**：\n- Io sono italiano. （我是意大利人。）\n- Lui è ingegnere. （他是工程师。）\n- Noi siamo studenti. （我们是学生。）\n\n## 名词的性与数\n\n意大利语名词有阴阳性，通常以 -o 结尾为阳性，-a 结尾为阴性。复数形式：阳性 -o 变 -i，阴性 -a 变 -e。\n\n**示例**：\n- padre (父亲) → padri (父亲们)\n- madre (母亲) → madri (母亲们)\n- studente (男学生) → studenti (男学生们)\n- studentessa (女学生) → studentesse (女学生们)\n\n**注意**：以 -e 结尾的名词，复数变为 -i，如：ingegnere → ingegneri。\n\n## 形容词与名词的一致\n\n形容词必须与所修饰的名词在性和数上保持一致。通常形容词放在名词后。\n\n**示例**：\n- un padre alto (一个高的父亲) → padri alti (高的父亲们)\n- una madre alta (一个高的母亲) → madri alte (高的母亲们)\n- uno studente alto (一个高的男学生) → studenti alti (高的男学生们)\n- una studentessa alta (一个高的女学生) → studentesse alte (高的女学生们)\n\n**注意**：形容词 bello 在阳性单数名词前有特殊形式：bel (用于辅音开头的阳性名词，如 bel ragazzo), bell' (用于元音开头的阳性名词，如 bell'amico), bello (用于 s+辅音、z、gn 等开头的阳性名词，如 bello studente)。阴性单数为 bella，复数阳性为 belli，复数阴性为 belle。\n\n## 数字 1-20 与年龄表达\n\n数字 1-20：\n1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci, 11 undici, 12 dodici, 13 tredici, 14 quattordici, 15 quindici, 16 sedici, 17 diciassette, 18 diciotto, 19 diciannove, 20 venti.\n\n年龄表达：用动词 **avere**（有）而非 essere。例如：\n- Io ho dieci anni. （我十岁。）\n- Lui ha vent'anni. （他二十岁。）\n\n注意：avere 的变位：io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno。\n\n## 国籍表达\n\n国籍形容词与名词一致。例如：\n- italiano (意大利的，阳性单数) → italiani (阳性复数)\n- italiana (意大利的，阴性单数) → italiane (阴性复数)\n\n**例句**：\n- Lui è italiano. （他是意大利人。）\n- Lei è italiana. （她是意大利人。）\n- Loro sono italiani. （他们是意大利人。）\n- Loro sono italiane. （她们是意大利人。）\n\n注意：国籍形容词首字母通常小写。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: 'Mia sorella ___ studentessa.'",
+        "options": ["sono", "sei", "è", "siamo"],
+        "answer": 2,
+        "explanation": "Il soggetto è 'mia sorella' (terza persona singolare), quindi il verbo essere è 'è'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": ["Lui è ingegnere.", "Lui è ingegnera.", "Lui è ingegneri.", "Lui è ingegnere."],
+        "answer": 0,
+        "explanation": "'Ingegnere' è un nome maschile singolare, quindi la frase corretta è 'Lui è ingegnere'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'I miei genitori ___ (essere) felici.'",
+        "answer": "sono",
+        "explanation": "Il soggetto 'i miei genitori' è terza persona plurale, quindi il verbo essere è 'sono'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Mio fratello ha dieci ___.' (età)",
+        "answer": "anni",
+        "explanation": "Per esprimere l'età si usa 'avere' + numero + 'anni'."
+      }
+    ]
+  },
+  "title": "第4课：综合复习——介绍自己与家人"
+}

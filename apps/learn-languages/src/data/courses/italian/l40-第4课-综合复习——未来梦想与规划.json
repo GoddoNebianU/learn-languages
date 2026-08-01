@@ -1,0 +1,207 @@
+{
+  "article": {
+    "translation": "Quando sarò grande, diventerò un architetto. Progetterò case ecologiche e parchi verdi. Lavorerò in uno studio moderno a Milano. Ogni giorno incontrerò clienti e discuterò progetti. Quando avrò trent'anni, viaggerò per il mondo per studiare edifici famosi. Forse un giorno costruirò un grattacielo a New York. Ma prima, finirò l'università e imparerò molte lingue. La mia vita sarà piena di avventure e successi.",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Quando sarò grande, diventerò un architetto.",
+        "Progetterò case ecologiche e parchi verdi.",
+        "Lavorerò in uno studio moderno a Milano.",
+        "Ogni giorno incontrerò clienti e discuterò progetti.",
+        "Quando avrò trent'anni, viaggerò per il mondo per studiare edifici famosi.",
+        "Forse un giorno costruirò un grattacielo a New York.",
+        "Ma prima, finirò l'università e imparerò molte lingue.",
+        "La mia vita sarà piena di avventure e successi."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "Cosa farai quando finirai l'università?",
+        "gender": "male",
+        "sentences": ["Cosa farai quando finirai l'università?"]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "Diventerò una giornalista. Lavorerò per un giornale importante.",
+        "gender": "female",
+        "sentences": ["Diventerò una giornalista.", "Lavorerò per un giornale importante."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "Che bello! Io invece aprirò un ristorante italiano a Tokyo.",
+        "gender": "male",
+        "sentences": ["Che bello!", "Io invece aprirò un ristorante italiano a Tokyo."]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "Davvero? Quando lo farai?",
+        "gender": "female",
+        "sentences": ["Davvero?", "Quando lo farai?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "Appena avrò abbastanza soldi. Prima lavorerò come chef in un ristorante famoso.",
+        "gender": "male",
+        "sentences": [
+          "Appena avrò abbastanza soldi.",
+          "Prima lavorerò come chef in un ristorante famoso."
+        ]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "E dove vivrai?",
+        "gender": "female",
+        "sentences": ["E dove vivrai?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "Vivrò a Tokyo, vicino al ristorante. Sarà un'avventura!",
+        "gender": "male",
+        "sentences": ["Vivrò a Tokyo, vicino al ristorante.", "Sarà un'avventura!"]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "Spero che i tuoi sogni si realizzino!",
+        "gender": "female",
+        "sentences": ["Spero che i tuoi sogni si realizzino!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "architetto",
+        "pronunciation": "/ar.kiˈtet.to/",
+        "translation": "architetto",
+        "partOfSpeech": "sostantivo maschile",
+        "example": "Mio zio è un architetto famoso.",
+        "exampleTranslation": "Mio zio è un architetto famoso."
+      },
+      {
+        "word": "progettare",
+        "pronunciation": "/pro.dʒetˈta.re/",
+        "translation": "progettare",
+        "partOfSpeech": "verbo",
+        "example": "L'ingegnere progetta un nuovo ponte.",
+        "exampleTranslation": "L'ingegnere progetta un nuovo ponte."
+      },
+      {
+        "word": "ecologico",
+        "pronunciation": "/e.koˈlɔ.dʒi.ko/",
+        "translation": "ecologico",
+        "partOfSpeech": "aggettivo",
+        "example": "Questa casa è molto ecologica.",
+        "exampleTranslation": "Questa casa è molto ecologica."
+      },
+      {
+        "word": "studio",
+        "pronunciation": "/ˈstu.djo/",
+        "translation": "studio",
+        "partOfSpeech": "sostantivo maschile",
+        "example": "Lavoro in uno studio di design.",
+        "exampleTranslation": "Lavoro in uno studio di design."
+      },
+      {
+        "word": "cliente",
+        "pronunciation": "/ˈkljɛn.te/",
+        "translation": "cliente",
+        "partOfSpeech": "sostantivo maschile/femminile",
+        "example": "Il cliente è soddisfatto del servizio.",
+        "exampleTranslation": "Il cliente è soddisfatto del servizio."
+      },
+      {
+        "word": "discutere",
+        "pronunciation": "/diˈsku.te.re/",
+        "translation": "discutere",
+        "partOfSpeech": "verbo",
+        "example": "Dobbiamo discutere il progetto domani.",
+        "exampleTranslation": "Dobbiamo discutere il progetto domani."
+      },
+      {
+        "word": "viaggiare",
+        "pronunciation": "/vjadˈdʒa.re/",
+        "translation": "viaggiare",
+        "partOfSpeech": "verbo",
+        "example": "Mi piace viaggiare in paesi lontani.",
+        "exampleTranslation": "Mi piace viaggiare in paesi lontani."
+      },
+      {
+        "word": "grattacielo",
+        "pronunciation": "/ɡrat.taˈtʃɛ.lo/",
+        "translation": "grattacielo",
+        "partOfSpeech": "sostantivo maschile",
+        "example": "Il grattacielo più alto del mondo è a Dubai.",
+        "exampleTranslation": "Il grattacielo più alto del mondo è a Dubai."
+      },
+      {
+        "word": "università",
+        "pronunciation": "/u.ni.ver.siˈta/",
+        "translation": "università",
+        "partOfSpeech": "sostantivo femminile",
+        "example": "L'università di Bologna è molto antica.",
+        "exampleTranslation": "L'università di Bologna è molto antica."
+      },
+      {
+        "word": "successo",
+        "pronunciation": "/sutˈtʃɛs.so/",
+        "translation": "successo",
+        "partOfSpeech": "sostantivo maschile",
+        "example": "Il suo film ha avuto molto successo.",
+        "exampleTranslation": "Il suo film ha avuto molto successo."
+      },
+      {
+        "word": "giornalista",
+        "pronunciation": "/dʒor.naˈli.sta/",
+        "translation": "giornalista",
+        "partOfSpeech": "sostantivo maschile/femminile",
+        "example": "La giornalista intervista il presidente.",
+        "exampleTranslation": "La giornalista intervista il presidente."
+      },
+      {
+        "word": "ristorante",
+        "pronunciation": "/ri.stoˈran.te/",
+        "translation": "ristorante",
+        "partOfSpeech": "sostantivo maschile",
+        "example": "Andiamo a cena in un ristorante italiano.",
+        "exampleTranslation": "Andiamo a cena in un ristorante italiano."
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## Simple Future Tense (Futuro Semplice)\n\nThe simple future tense is used to talk about events that will happen in the future. It is formed by adding specific endings to the infinitive of the verb, after removing the final -e.\n\n### Regular Conjugation\n\n| Person | -are verbs (parlare) | -ere verbs (leggere) | -ire verbs (dormire) |\n|--------|----------------------|----------------------|----------------------|\n| io     | parlerò              | leggerò              | dormirò              |\n| tu     | parlerai             | leggerai             | dormirai             |\n| lui/lei/Lei | parlerà        | leggerà              | dormirà              |\n| noi    | parleremo            | leggeremo            | dormiremo            |\n| voi    | parlerete            | leggerete            | dormirete            |\n| loro   | parleranno           | leggeranno           | dormiranno           |\n\n### Irregular Verbs\n\nSome common verbs have irregular stems in the future tense:\n\n| Verb   | Stem     | Example (io) |\n|--------|----------|--------------|\n| essere | sar-     | sarò         |\n| avere  | avr-     | avrò         |\n| fare   | far-     | farò         |\n| andare | andr-    | andrò        |\n| potere | potr-    | potrò        |\n| volere | vorr-    | vorrò        |\n| dovere | dovr-    | dovrò        |\n| vedere | vedr-    | vedrò        |\n| vivere | vivr-    | vivrò        |\n\n### Usage in Time Clauses\n\nWhen the main clause is in the future, the subordinate clause introduced by \"quando\" (when), \"appena\" (as soon as), \"dopo che\" (after), etc., also uses the future tense (not the present as in English).\n\n- **Quando sarò grande, diventerò un architetto.** (When I grow up, I will become an architect.)\n- **Appena avrò soldi, comprerò una casa.** (As soon as I have money, I will buy a house.)\n\n### Examples\n\n- **L'anno prossimo viaggerò in Italia.** (Next year I will travel to Italy.)\n- **Domani faremo una festa.** (Tomorrow we will have a party.)\n- **Loro non verranno alla riunione.** (They will not come to the meeting.)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: 'Quando ___ trent'anni, viaggerò per il mondo.'",
+        "options": ["avrò", "ho", "avevo", "avrei"],
+        "answer": 0,
+        "explanation": "Nelle frasi temporali con 'quando' che si riferiscono al futuro, si usa il futuro semplice. 'Avere' al futuro è 'avrò'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma corretta del verbo 'fare' alla terza persona singolare del futuro?",
+        "options": ["farà", "faccia", "faceva", "ha fatto"],
+        "answer": 0,
+        "explanation": "'Fare' al futuro semplice ha la radice 'far-' e la desinenza '-à' per la terza persona singolare: 'farà'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il futuro semplice: 'Io e Marco (andare) ___ al cinema domani.'",
+        "answer": "andremo",
+        "explanation": "'Andare' al futuro ha la radice 'andr-' e per la prima persona plurale la desinenza '-emo': 'andremo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il futuro semplice: 'Tu (essere) ___ un grande chef un giorno.'",
+        "answer": "sarai",
+        "explanation": "'Essere' al futuro ha la radice 'sar-' e per la seconda persona singolare la desinenza '-ai': 'sarai'."
+      }
+    ]
+  },
+  "title": "第4课：综合复习——未来梦想与规划"
+}

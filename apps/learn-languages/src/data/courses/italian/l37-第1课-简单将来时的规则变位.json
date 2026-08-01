@@ -1,0 +1,204 @@
+{
+  "article": {
+    "translation": "明天我将去罗马出差。我将乘坐七点的火车，九点到达。我将在办公室工作到五点。然后我将和同事在一家典型餐馆吃晚餐。第二天我将参观斗兽场和特雷维喷泉。我将在周六晚上回家。这将是一次短暂但有趣的旅行。我希望一切顺利。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Domani andrò a Roma per lavoro.",
+        "Prenderò il treno delle sette e arriverò alle nove.",
+        "Lavorerò in ufficio fino alle cinque.",
+        "Poi cenerò con i colleghi in un ristorante tipico.",
+        "Il giorno dopo visiterò il Colosseo e la Fontana di Trevi.",
+        "Tornerò a casa sabato sera.",
+        "Sarà un viaggio breve ma interessante.",
+        "Spero che tutto vada bene."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好安娜，你明天做什么？",
+        "gender": "male",
+        "sentences": ["Ciao Anna, che cosa farai domani?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "明天我要工作到很晚。你呢？",
+        "gender": "female",
+        "sentences": ["Domani lavorerò fino a tardi.", "E tu?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我将出发去米兰。我将乘坐十点的飞机。",
+        "gender": "male",
+        "sentences": ["Io partirò per Milano.", "Prenderò l'aereo alle dieci."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "真棒！你会在那里待很久吗？",
+        "gender": "female",
+        "sentences": ["Che bello!", "Resterai lì per molto?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "不，我周五回来。你呢，你什么时候结束工作？",
+        "gender": "male",
+        "sentences": ["No, tornerò venerdì.", "E tu, quando finirai di lavorare?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "我八点结束。然后和玛丽亚吃晚餐。",
+        "gender": "female",
+        "sentences": ["Finirò alle otto.", "Poi cenerò con Maria."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "好的，玩得开心！我们很快联系。",
+        "gender": "male",
+        "sentences": ["Bene, divertiti!", "Ci sentiamo presto."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "谢谢，你也是！旅途愉快！",
+        "gender": "female",
+        "sentences": ["Grazie, anche tu!", "Buon viaggio!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "domani",
+        "pronunciation": "/doˈmani/",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "Domani andrò al mare.",
+        "exampleTranslation": "明天我将去海边。"
+      },
+      {
+        "word": "lavorare",
+        "pronunciation": "/lavoˈrare/",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "Lavorerò in ufficio domani.",
+        "exampleTranslation": "明天我将在办公室工作。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtire/",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "Partirò per Roma domani mattina.",
+        "exampleTranslation": "明天早上我将出发去罗马。"
+      },
+      {
+        "word": "prendere",
+        "pronunciation": "/ˈprɛndere/",
+        "translation": "拿；乘坐",
+        "partOfSpeech": "动词",
+        "example": "Prenderò il treno delle sette.",
+        "exampleTranslation": "我将乘坐七点的火车。"
+      },
+      {
+        "word": "arrivare",
+        "pronunciation": "/arriˈvare/",
+        "translation": "到达",
+        "partOfSpeech": "动词",
+        "example": "Arriverò alle nove.",
+        "exampleTranslation": "我将在九点到达。"
+      },
+      {
+        "word": "cenare",
+        "pronunciation": "/tʃeˈnare/",
+        "translation": "吃晚餐",
+        "partOfSpeech": "动词",
+        "example": "Ceneremo in un ristorante.",
+        "exampleTranslation": "我们将在一家餐馆吃晚餐。"
+      },
+      {
+        "word": "visitare",
+        "pronunciation": "/viziˈtare/",
+        "translation": "参观",
+        "partOfSpeech": "动词",
+        "example": "Visiterò il museo domani.",
+        "exampleTranslation": "明天我将参观博物馆。"
+      },
+      {
+        "word": "tornare",
+        "pronunciation": "/torˈnare/",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "Tornerò a casa sabato.",
+        "exampleTranslation": "我将在周六回家。"
+      },
+      {
+        "word": "viaggio",
+        "pronunciation": "/ˈvjad.dʒo/",
+        "translation": "旅行",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Sarà un viaggio interessante.",
+        "exampleTranslation": "这将是一次有趣的旅行。"
+      },
+      {
+        "word": "sperare",
+        "pronunciation": "/speˈrare/",
+        "translation": "希望",
+        "partOfSpeech": "动词",
+        "example": "Spero che tutto vada bene.",
+        "exampleTranslation": "我希望一切顺利。"
+      },
+      {
+        "word": "fino a",
+        "pronunciation": "/ˈfi.no a/",
+        "translation": "直到",
+        "partOfSpeech": "介词短语",
+        "example": "Lavorerò fino alle cinque.",
+        "exampleTranslation": "我将工作到五点。"
+      },
+      {
+        "word": "presto",
+        "pronunciation": "/ˈprɛsto/",
+        "translation": "早；很快",
+        "partOfSpeech": "副词",
+        "example": "Ci sentiamo presto.",
+        "exampleTranslation": "我们很快联系。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 简单将来时（Futuro Semplice）的规则变位\n\n简单将来时用于表示将来发生的动作或状态。其变位通过在动词词干后添加特定词尾构成。\n\n### 变位规则\n\n| 人称 | -are 动词 (parlare) | -ere 动词 (leggere) | -ire 动词 (dormire) |\n|------|---------------------|---------------------|---------------------|\n| io   | parlerò             | leggerò             | dormirò             |\n| tu   | parlerai            | leggerai            | dormirai            |\n| lui/lei/Lei | parlerà      | leggerà             | dormirà             |\n| noi  | parleremo           | leggeremo           | dormiremo           |\n| voi  | parlerete           | leggerete           | dormirete           |\n| loro | parleranno          | leggeranno          | dormiranno          |\n\n注意：-are 动词变位时，词干中的 a 变为 e（例如 parlare → parler-）。-ere 和 -ire 动词则直接去掉词尾 -re 后添加词尾（例如 leggere → legger-，dormire → dormir-）。\n\n### 例句\n- Domani **parlerò** con il professore. (明天我将和教授谈话。)\n- Tu **leggerai** questo libro? (你会读这本书吗？)\n- Lui **dormirà** fino a tardi. (他将睡到很晚。)\n- Noi **partiremo** per Roma. (我们将出发去罗马。)\n- Voi **finirete** il lavoro? (你们会完成工作吗？)\n- Loro **arriveranno** alle otto. (他们将在八点到达。)\n\n### 与现在时的对比\n现在时也可以表示将来，但简单将来时更明确。例如：\n- Domani **vado** al cinema. (现在时，表示确定的计划)\n- Domani **andrò** al cinema. (将来时，强调未来的动作)\n\n### 注意\n部分动词变位时词干会发生变化，例如：\n- fare → farò, farai, farà...\n- dare → darò, darai, darà...\n- stare → starò, starai, starà...\n这些不规则变位将在后续课程中学习。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma corretta del futuro semplice del verbo 'parlare' per la terza persona singolare?",
+        "options": ["parlerà", "parlirà", "parlerò", "parlerai"],
+        "answer": 0,
+        "explanation": "La terza persona singolare del futuro semplice di 'parlare' è 'parlerà'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Domani noi ______ (visitare) il museo.",
+        "options": ["visiteremo", "visiteranno", "visiterete", "visiterò"],
+        "answer": 0,
+        "explanation": "Per la prima persona plurale di 'visitare' (verbo -are) si usa 'visiteremo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il futuro semplice del verbo 'leggere': Tu ______ (leggere) questo libro domani?",
+        "answer": "leggerai",
+        "explanation": "La seconda persona singolare del futuro semplice di 'leggere' è 'leggerai'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il futuro semplice del verbo 'dormire': Loro ______ (dormire) fino a tardi.",
+        "answer": "dormiranno",
+        "explanation": "La terza persona plurale del futuro semplice di 'dormire' è 'dormiranno'."
+      }
+    ]
+  },
+  "title": "第1课：简单将来时的规则变位"
+}

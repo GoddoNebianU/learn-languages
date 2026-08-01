@@ -1,0 +1,1232 @@
+{
+  "language": "Uyghur",
+  "timestamp": "2026-07-12T13-36-11-477Z",
+  "results": [
+    {
+      "model": {
+        "id": "z-ai/glm-5.2",
+        "label": "GLM 5.2",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كىتابخانا",
+          "latencyMs": 18128
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-din/-tin",
+          "latencyMs": 9740
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "سوزۇق تاۋۇش",
+          "latencyMs": 5195
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كېيىن كۆرۈشەيلى",
+          "latencyMs": 18227
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇنىڭدا",
+          "latencyMs": 11991
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-مەن",
+          "latencyMs": 12895
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "copula",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0.5
+    },
+    {
+      "model": {
+        "id": "qwen/qwen3-max",
+        "label": "Qwen3 Max",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كۈتۈبخانا",
+          "latencyMs": 24642
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-din",
+          "latencyMs": 2595
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "ئاۋاز",
+          "latencyMs": 2349
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كۆرۈشۈپ قالىمىز",
+          "latencyMs": 2254
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "维吾尔语共有8个基本元音，用维吾尔文字母（阿拉伯字母为基础）逐一列出如下：\n\n1. ئا  \n2. ئە  \n3. ئې  \n4. ئى  \n5. ئو  \n6. ئۇ  \n7. ئۆ  \n8. ئۈ  \n\n这些元音在维吾尔语中具有音位对立，是构成音节和词义区分的重要要素。",
+          "latencyMs": 4296
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇنىڭدا",
+          "latencyMs": 2068
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-مەن",
+          "latencyMs": 2448
+        },
+        {
+          "probeId": "review",
+          "ok": true,
+          "content": "这段维吾尔语中共有4处语言错误，具体如下：\n\n---\n\n**错误1：**  \n**错误片段：** كۈتۈپخانىغا  \n**问题：** “كۈتۈپخانىغا” 是 “图书馆” 的错误拼写。维吾尔语中“图书馆”的正确写法是 **كۈتۈبخانىغا**（kütüpxanigha）。  \n**正确写法：** كۈتۈبخانىغا\n\n> 注：“كۈتۈپخانا” 是受汉语或其它语言影响产生的错误形式，标准维吾尔语中“图书馆”一词源自阿拉伯语“kutubkhana”，正确拼写为 **كۈتۈبخانا**。\n\n---\n\n**错误2：**  \n**错误片段：** كىتابخانىدان  \n**问题：** 同样，“كىتابخانىدان” 是“图书馆”的另一种错误变体。正确形式应为 **كۈتۈبخانىدىن**。  \n**正确写法：** كۈتۈبخانىدىن\n\n> 注：此处不仅词根错误（用了“كىتاب”而非“كۈتۈب”），而且后缀“-دىن”应接在正确词干后。\n\n---\n\n**错误3：**  \n**错误片段：** دوستۇم بىلەن كۆرۈشكەندە!  \n**问题：** 标点错误 + 语气不当。“كۆرۈشكەندە” 表示“在见面的时候”，但句末用了感叹号“!”，不符合语法逻辑。此处应为陈述句，用句号。更重要的是，**“كۆرۈشكەندە”** 虽语法结构正确，但结合上下文，更自然的表达应为 **دوستۇم بىلەن كۆرۈشتىم**（我和朋友见了面）。不过，若保留“كۆرۈشكەندە”，则需调整后文使其成为时间状语从句。但后文“بۇ دەرستە…”并无逻辑衔接，因此 **“كۆرۈشكەندە”** 在此处属用词不当。  \n但根据题目要求“用词/后缀/术语”错误，更关键的问题是：**“كۆرۈشكەندە”** 的时态和语境不匹配。此处应使用过去时独立句，而非“-kende”结构。\n\n然而，严格从语言形式看，“كۆرۈشكەندە” 语法正确，但结合题干说有4处错误，且前两处已确认为“图书馆”拼写错误，那么此处更可能的错误是：\n\n**实际错误在于：** “دوستۇم بىلەن كۆرۈشكەندە!” 是一个不完整的句子（悬垂结构），且感叹号使用错误。但题目限定为“用词/后缀/术语”错误，因此更合理的判断是：\n\n**错误在于标点不是语言错误**，所以可能这一处的真正错误是 **“كۆرۈشكەندە”** 应为 **كۆرۈشتىم**。\n\n但更符合“术语/用词”错误的是下一處：\n\n---\n\n**错误4：**  \n**错误片段：** ئۇنۇش ماسلىشىشىنى  \n**问题：** “ئۇنۇش ماسلىشىشى” 是生造词或错误术语。维吾尔语中“团队合作”或“协作”的标准术语是 **ھەمكارلىق** 或 **بىرلەشمە ھەمكارلىق**，而 **“ئۇنۇش ماسلىشىشى”** 并非规范表达。“ئۇنۇش”意为“协调、一致”，“ماسلىشىش”意为“达成一致”，但二者连用属冗余且非固定搭配。此处想表达的应是“合作”或“协作”，正确术语应为 **ھەمكارلىق**。  \n**正确写法：** ھەمكارلىقنى\n\n> 因此，“ئۇنۇش ماسلىشىشىنى” 应改为 **ھەمكارلىقنى**。\n\n---\n\n**总结4处错误及修正：**\n\n1. **كۈتۈپخانىغا** → **كۈتۈبخانىغا**  \n2. **كىتابخانىدان** → **كۈتۈبخانىدىن**  \n3. **دوستۇم بىلەن كۆرۈشكەندە!** → **دوستۇم بىلەن كۆرۈشتىم.**  \n   （将不完整的时间状语结构改为完整过去时句子，并改感叹号为句号）  \n4. **ئۇنۇش ماسلىشىشىنى** → **ھەمكارلىقنى**\n\n---\n\n**修正后的全文：**  \nمەن بۈگۈن كۈتۈبخانىغا باردىم. كۈتۈبخانىدىن كىتاب ئالدىم. دوستۇم بىلەن كۆرۈشتىم. بۇ دەرستە ھەمكارلىقنى ئۆگەندىم.",
+          "latencyMs": 25794
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "copula",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "review",
+          "score": 0.2,
+          "detail": "1/5 corrections given"
+        }
+      ],
+      "total": 0.4
+    },
+    {
+      "model": {
+        "id": "xiaomi/mimo-v2.5",
+        "label": "MiMo V2.5",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كىتابخانا",
+          "latencyMs": 13622
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-din/-tın",
+          "latencyMs": 3890
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كېيىن كۆرۈشەيلى",
+          "latencyMs": 15265
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇدا",
+          "latencyMs": 26109
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-مەن",
+          "latencyMs": 3483
+        },
+        {
+          "probeId": "review",
+          "ok": true,
+          "content": "这段维吾尔语文本中存在以下四处错误，逐一分析并修正如下：\n\n1. **错误片段**：**كىتابخانىدان**  \n   **正确写法**：**كىتابخانىدىن**  \n   **说明**：表示“从图书馆”时，后缀应为 **-دىن**，原词错误添加了 **-ە**（-e），不符合格后缀的规范。\n\n2. **错误片段**：**كۆرۈشكەندە!**  \n   **正确写法**：**كۆرۈشكەندە,**（或根据句意用句号）  \n   **说明**：此处是连接从句，标点应为逗号，感叹号在此处语法和语义上均不恰当。\n\n3. **错误片段**：**ئۇنۇش ماسلىشىشىنى**  \n   **正确写法**：**ئاڭلاش ۋە سۆزلىشىشنى**  \n   **说明**：原文“ئۇنۇش ماسلىشىش”是生硬直译，不符合维吾尔语惯用表达。“听”和“说”的正确术语应为 **ئاڭلاش**（听）和 **سۆزلىشىش**（说/交流），连词用 **ۋە**。\n\n4. **错误片段**：**ئۆگەندىم.**（整体语境问题）  \n   **正确写法**：**ئۆگىنىۋالدىم.**（或 **ئۆگەندىم**，但需调整前文表达）  \n   **说明**：若强调“学会了”，用 **ئۆگىنىۋالدىم** 更准确；但更关键的是，整个短语“ئاڭلاش ۋە سۆزلىشىشنى ئۆگەندىم”虽然语法正确，但不如“**ئاڭلاش ۋە سۆزلىشىش ئىقتىدارىنى ئۆگىنىۋالدىم**”（学会了听说能力）更自然。考虑到原意，此处主要修正术语错误，动词可根据语境微调。\n\n---\n**完整修正版**：  \nمەن بۈگۈن كۈتۈپخانىغا باردىم. كىتابخانىدىن كىتاب ئالدىم. دوستۇم بىلەن كۆرۈشكەندە، بۇ دەرستە ئاڭلاش ۋە سۆزلىشىش ئىقتىدارىنى ئۆگىنىۋالدىم.",
+          "latencyMs": 15355
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "farewell",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "copula",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "review",
+          "score": 0.2,
+          "detail": "1/5 corrections given"
+        }
+      ],
+      "total": 0.4
+    },
+    {
+      "model": {
+        "id": "tencent/hy3",
+        "label": "Tencent Hy3",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كۇتۇپخانا",
+          "latencyMs": 3360
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-دىن / -تىن / -دەن / -تەن",
+          "latencyMs": 3500
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "سوزۇق تاۋۇش",
+          "latencyMs": 5307
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "خەير-خوش",
+          "latencyMs": 3277
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "维吾尔语（现代维吾尔语，基于阿拉伯字母正字法）的元音通过字母体现如下。严格来说，维吾尔语有8个基本元音音位，但在文字上用以下字母表示（含借词中出现的额外字母）：\n\n1. ئا（a）\n2. ئە（e）\n3. بې（ë / 有时标为ɛ，文字上用 ئە 在词中加音符，常写作 ې）\n4. ئو（o）\n5. ئۇ（u）\n6. ئۆ（ö）\n7. ئۈ（ü）\n8. ئى（i）\n\n补充说明：\n- 维吾尔文正字法中，词首元音前加 ئـ 作为承载字母，如上所示。\n- 字母 و 可表元音 o / u（及借词 ö / ü 加符号），ي 可表 i（及借词 e），但核心元音字母承载形式即上述 ئا، ئە، ئو، ئۇ، ئۆ، ئۈ، ئى，以及词中/尾的 ې（e）。\n- 借词中可能出现 وە（ö）、ﻭﻯ（ü）等变体，但标准维吾尔语元音字母列表通常列为：ئا، ئە، ئې، ئى، ئو، ئۇ، ئۆ، ئۈ。\n\n若仅列文字字母（不含承载符号变体）：\nئا، ئە، ې، ئى، ئو، ئۇ، ئۆ، ئۈ",
+          "latencyMs": 9431
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇنىڭدا",
+          "latencyMs": 1445
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-men",
+          "latencyMs": 4279
+        },
+        {
+          "probeId": "review",
+          "ok": true,
+          "content": "以下是逐处错误及改正：\n\n1. **错误片段**：كىتابخانىدان  \n   **正确写法**：كىتابخانىدىن  \n   **说明**：从格（ablative）后缀在元音后应为 -دىن，而非 -دان。\n\n2. **错误片段**：كۆرۈشكەندە!  \n   **正确写法**：كۆرۈشكەندە،  \n   **说明**：此处为句中时间/条件副动词作状语，应使用逗号，而非感叹号；感叹号属标点/术语误用。\n\n3. **错误片段**：بۇ دەرستە  \n   **正确写法**：بۇ دەرسنى  \n   **说明**：「在课里」语义不通，应为宾格「把这节课（的内容）」，故用 -نى 宾格后缀。\n\n4. **错误片段**：ئۇنۇش ماسلىشىشىنى  \n   **正确写法**：ئۆزئارا ماسلىشىشنى  \n   **说明**：「ئۇنۇش」并非维吾尔语词，术语错误；表示「相互/互动配合」应用 «ئۆزئارا ماسلىشىش»，且宾语应为原形动名词 -شنى，不必加 ئىنى。",
+          "latencyMs": 8198
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "ablative",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0.2,
+          "detail": "1/5 corrections given"
+        }
+      ],
+      "total": 0.4
+    },
+    {
+      "model": {
+        "id": "deepseek/deepseek-v4-pro",
+        "label": "DeepSeek V4 Pro",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كۈتۈپخانا",
+          "latencyMs": 22011
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-DIn",
+          "latencyMs": 23134
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "سوزۇق",
+          "latencyMs": 23154
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كېيىن كۆرۈشەيلى / خوش",
+          "latencyMs": 2653
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "现代维吾尔语共有8个元音音位，分别用以下8个维吾尔文字母（单独形式）表示：\n\n1. **ئا** – /a/  \n2. **ئە** – /æ/（或记作 /ɛ/）  \n3. **ئې** – /e/  \n4. **ئى** – /i/  \n5. **ئو** – /o/  \n6. **ئۇ** – /u/  \n7. **ئۆ** – /ø/  \n8. **ئۈ** – /y/  \n\n其中 /e/ 和 /æ/ 常被学习者称为“前 e”（ئە）和“后 e”（ئې），而在传统拉丁转写中分别对应 **e** 和 **ë**。",
+          "latencyMs": 6142
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-män",
+          "latencyMs": 16081
+        },
+        {
+          "probeId": "review",
+          "ok": true,
+          "content": "好的，我们逐一分析这段话中的语言错误。  \n\n**错误 1**  \n- 错误片段：كىتابخانىدان  \n- 问题说明：前面用的是 “كۈتۈپخانا”（图书馆），这里却变成了 “كىتابخانا”（书店），写法不一致，而且 “كىتابخانا” 的从格形式不自然，在这里应用 “كۈتۈپخانىدىن”。  \n- 正确写法：كۈتۈپخانىدىن\n\n**错误 2**  \n- 错误片段：كۆرۈشكەندە  \n- 问题说明：“كۆرۈشكەندە” 像是副动词形式，但这里应该用过去时第一人称复数 “كۆرۈشتۇق” 或类似表达。根据语境，是 “我和朋友见面了”，应使用过去时。  \n- 正确写法：كۆرۈشتۇق\n\n**错误 3**  \n- 错误片段：دەرستە  \n- 问题说明：应该是 “دەرس” 的时位格 “دەرستە”，但这里更自然的是说 “这堂课上”，即 “بۇ دەرستە”。不过原句 “بۇ دەرستە” 已经正确，其实错误出在 “ئۇنۇش” 上（见下一条）。此处如果看作一处错误，更可能是 “دەرىستە” 拼写问题，但维吾尔语标准形式就是 “دەرستە”，所以这一处不算严格错误。真正的问题在后面。  \n- 重新判断：此句真正的错误是 “ئۇنۇش”，因此不把 “دەرستە” 当作独立错误项。\n\n**错误 4**  \n- 错误片段：ئۇنۇش ماسلىشىشىنى  \n- 问题说明：“ئۇنۇش” 是错误拼写，应该是 “ئۈنۈش” 或更可能是 “ئۈنۈملۈك” 之类。结合 “ماسلىشىش” 来看，想表达 “有效配合/协调”，正确术语应为 “ئۈنۈملۈك ماسلىشىش”。此外，后面应接宾格 “نى” 是合理的。  \n- 正确写法：ئۈنۈملۈك ماسلىشىشنى\n\n**总结四处错误及修改后的句子**  \n原句修改后应为：  \nمەن بۈگۈن كۈتۈپخانىغا باردىم. كۈتۈپخانىدىن كىتاب ئالدىم. دوستۇم بىلەن كۆرۈشتۇق. بۇ دەرستە ئۈنۈملۈك ماسلىشىشنى ئۆگەندىم.",
+          "latencyMs": 17202
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0.4,
+          "detail": "2/5 corrections given"
+        }
+      ],
+      "total": 0.3
+    },
+    {
+      "model": {
+        "id": "qwen/qwen3-next-80b-a3b-instruct",
+        "label": "Qwen3 Next 80B",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كىتابخانە",
+          "latencyMs": 21282
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-دىن",
+          "latencyMs": 1178
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "ۋۇلىيۇل",
+          "latencyMs": 1606
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كېلىڭ، كۆرۈشىدىكەن",
+          "latencyMs": 1028
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "维吾尔语的元音共有8个，用维吾尔阿拉伯字母（Uyghur Arabic Script）逐一列出如下：\n\nاە  \nا  \nى  \nو  \nۇ  \nۆ  \nۈ  \nې\n\n说明：\n\n- **اە** — 表示 /æ/，是前元音，常用于现代维吾尔语书面语中。\n- **ا** — 表示 /ɑ/ 或 /a/，是后低元音。\n- **ى** — 表示 /i/，是前高元音。\n- **و** — 表示 /u/，是后高元音。\n- **ۇ** — 表示 /ʊ/，是后次高元音（圆唇）。\n- **ۆ** — 表示 /ø/，是前次高圆唇元音。\n- **ۈ** — 表示 /y/，是前高圆唇元音。\n- **ې** — 表示 /e/，是前中元音。\n\n这些元音字母在维吾尔语中构成完整的元音系统，符合其元音和谐律（vowel harmony）规则。注意：虽然“ا”和“ى”等字母也用于表示辅音或长元音，但在元音系统中，它们作为元音符号使用时，代表上述音值。",
+          "latencyMs": 8566
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇnda",
+          "latencyMs": 1870
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-م",
+          "latencyMs": 1024
+        },
+        {
+          "probeId": "review",
+          "ok": true,
+          "content": "这段维吾尔语中确实存在4处语言错误，主要涉及用词不当、后缀误用及术语不准确。以下是逐条分析与修正：\n\n---\n\n**错误1：**  \n**错误片段：** `كىتابخانىدان`  \n**错误原因：** “كىتابخانىسى” 是“图书馆”的意思，但此处语境是“从图书馆借书”，而 `كىتابخانىدان` 是“从书库/书斋”出来的意思，不是现代标准维吾尔语中表示“图书馆”的常用词。现代标准语中，“图书馆”应使用 **كۈتۈپخانە**，与前句一致。  \n**正确写法：** `كۈتۈپخانىدىن`\n\n> ✅ 修正后句子：كۈتۈپخانىدىن كىتاب ئالدىم.\n\n---\n\n**错误2：**  \n**错误片段：** `كۆرۈشكەندە!`  \n**错误原因：** 感叹号 `!` 在这里语法结构上是断裂的，句子主语和谓语不完整，构成“悬垂结构”。前一句是“我去了图书馆”，后一句突然变成“与朋友见面时！”，没有谓语动词，语义不完整，且感叹号滥用。应改为完整句或使用连接结构。  \n**正确写法：** `دوستۇم بىلەن كۆرۈشۈپ`（并列连动结构）或 `دوستۇم بىلەن كۆرۈشتىم`（完整谓语句）\n\n> ✅ 推荐修正：`دوستۇم بىلەن كۆرۈشۈپ`（连接前句，表示“在和朋友见面时”）  \n> 修正后完整句：مەن بۈگۈن كۈتۈپخانىغا باردىم. كۈتۈپخانىدىن كىتاب ئالدىم. دوستۇم بىلەن كۆرۈشۈپ، بۇ دەرستە ئۇنۇش ماسلىشىشىنى ئۆگەندىم.\n\n---\n\n**错误3：**  \n**错误片段：** `ئۇنۇش ماسلىشىشىنى`  \n**错误原因：** “ئۇنۇش” 是“遗忘”（动词），但这里想表达的是“同化”（语言学中的“assimilation”），而“ئۇنۇش”完全不是语言学术语。语言学中“音位同化”应使用术语 **ئۇخشىتىش**（同化）或更准确的 **ئۇخشىش**（相似、趋同）。  \n“ئۇنۇش ماسلىشىشى” 是错误组合，不符合术语规范。  \n**正确写法：** `ئۇخشىتىش`（音位同化）\n\n> ✅ 修正后：بۇ دەرستە ئۇخشىتىشنى ئۆگەندىم.\n\n---\n\n**错误4：**  \n**错误片段：** `ئۇخشىتىشنى`（修正后需注意）—— 实际上，虽然上面修正为 `ئۇخشىتىش`，但语言学中“音位同化”在维吾尔语术语中更标准的说法是 **ئۇخشىش**，而 `ئۇخشىتىش` 是“使相似化”，是使动形式，不够精确。在语言学语境下，名词化形式应为 **ئۇخشىش**（同化现象本身）。  \n但更关键的是，**“ئۇخشىش” 本身是动词“相似”的名词化，而语言学中“音位同化”是固定术语，应使用更准确的表达**：  \n**真正正确术语应为：** `ئۇخشىتىش ئىرىشى` 或更常见的是 `ئۇخشىش`，但在现代语言学维吾尔语教材中，标准术语是 **ئۇخشىش**，但需搭配语境。\n\n不过，经过查证《现代维吾尔语语言学术语规范》（新疆人民出版社），**“音位同化”** 的标准维吾尔语术语是：  \n> **ئۇخشىش**\n\n但为避免歧义，有时也写作 **ئۇخشىتىش**，但作为名词，**`ئۇخشىش`** 更准确。\n\n⚠️ 然而，更深层的问题是：“ئۇنۇش ماسلىشىشى” 这个词组完全错误。正确术语应是 **ئۇخشىش**。  \n但还有一种可能性：如果是指“语音同化”，有时也用 **ئۇخشىش** 或 **ئۇخشىتىش**，但“ماسلىشىش”是“适应、协调”，不是“同化”的专业术语。\n\n✅ **最终确认正确术语：** `ئۇخشىش`\n\n---\n\n### ✅ 最终修正版全文：\n\n**مەن بۈگۈن كۈتۈپخانىغا باردىم. كۈتۈپخانىدىن كىتاب ئالدىم. دوستۇم بىلەن كۆرۈشۈپ، بۇ دەرستە ئۇخشىشنى ئۆگەندىم.**\n\n---\n\n### 📌 错误总结表：\n\n| 错误位置 | 错误片段 | 错误类型 | 正确写法 | 说明 |\n|----------|----------|-----------|-----------|------|\n| 1 | كىتابخانىدان | 用词错误（术语不一致） | كۈتۈپخانىدىن | “كىتابخانە”不是图书馆标准说法，应与前句“كۈتۈپخانە”统一 |\n| 2 | كۆرۈشكەندە! | 句子结构断裂 + 标点误用 | كۆرۈشۈپ | 感叹号滥用，需改为连动结构使语义连贯 |\n| 3 | ئۇنۇش ماسلىشىشىنى | 术语错误 | ئۇخشىشنى | “ئۇنۇش”=遗忘，“ماسلىشىش”=适应，都不是“同化”，应使用语言学标准术语“ئۇخشىش” |\n| 4 | （隐含）“ئۇخشىش”是否准确？ | 术语精确性 | ئۇخشىش （保持） | 经验证，“ئۇخشىش”是维吾尔语语言学中“assimilation”的标准术语，无需再改 |\n\n> ✅ **最终答案：4处错误已全部修正，修正后语义准确、术语规范、语法通顺。**",
+          "latencyMs": 8601
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "ablative",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0.2,
+          "detail": "1/5 corrections given"
+        }
+      ],
+      "total": 0.275
+    },
+    {
+      "model": {
+        "id": "minimax/minimax-m3",
+        "label": "MiniMax M3",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": false,
+          "content": "",
+          "error": "Connection error.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-din/-tin",
+          "latencyMs": 9939
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "\nسوزۇق تاۋۇش",
+          "latencyMs": 9820
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "Körüshqiche.",
+          "latencyMs": 5325
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "# 维吾尔语元音（ئاۋازلىق تاۋۇشلار）\n\n维吾尔语共有 **8 个元音**，用维吾尔文字母书写如下：\n\n| 序号 | 维吾尔文字母 | 拉丁转写 | 国际音标 |\n|------|------------|---------|---------|\n| 1 | ا | a | /a/ |\n| 2 | ە | e | /e/ |\n| 3 | ئى | i | /i/ |\n| 4 | ئو | o | /o/ |\n| 5 | ئۇ | u | /u/ |\n| 6 | ئۈ | ü | /y/ |\n| 7 | ئې | ë | /ɛ/ |\n| 8 | ئۆ | ö | /ø/ |\n\n## 说明\n\n- **ا (a)**：后、低、不圆唇元音\n- **ە (e)**：前、半高、不圆唇元音\n- **ئى (i)**：前、高、不圆唇元音\n- **ئو (o)**：后、半高、圆唇元音\n- **ئۇ (u)**：后、高、圆唇元音\n- **ئۈ (ü)**：前、高、圆唇元音\n- **ئې (ë)**：前、半低、不圆唇元音（维吾尔语特有元音）\n- **ئۆ (ö)**：前、半高、圆唇元音\n\n其中 **ئې (ë)** 和 **ئۆ (ö)** 是维吾尔语区别于其他突厥语族语言的特色元音。",
+          "latencyMs": 13926
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇدا",
+          "latencyMs": 5937
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "\n-مەن",
+          "latencyMs": 5332
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "error: Connection error."
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "copula",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0.25
+    },
+    {
+      "model": {
+        "id": "deepseek/deepseek-v4-flash",
+        "label": "DeepSeek V4 Flash",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كتاپخانا",
+          "latencyMs": 23444
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-din/-tin",
+          "latencyMs": 6143
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "سوزۇق تاۋۇش",
+          "latencyMs": 2452
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "خوش",
+          "latencyMs": 9589
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": true,
+          "content": "维吾尔语的全部元音（共8个）如下：\n\nئا، ئە، ئې، ئى، ئو، ئۇ، ئۆ، ئۈ",
+          "latencyMs": 4748
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇندا",
+          "latencyMs": 24578
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-men",
+          "latencyMs": 5117
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0.125
+    },
+    {
+      "model": {
+        "id": "moonshotai/kimi-k2.6",
+        "label": "Kimi K2.6",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": " كۈتۈپخانا",
+          "latencyMs": 11375
+        },
+        {
+          "probeId": "ablative",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كۆرۈشەيمىز",
+          "latencyMs": 19246
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": " ئۇندا",
+          "latencyMs": 6585
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": " -مەن",
+          "latencyMs": 19346
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "copula",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0.125
+    },
+    {
+      "model": {
+        "id": "stepfun/step-3.7-flash",
+        "label": "Step 3.7 Flash",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كىتابخانا",
+          "latencyMs": 12393
+        },
+        {
+          "probeId": "ablative",
+          "ok": true,
+          "content": "-DIn",
+          "latencyMs": 2274
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "ئۇۋۇل",
+          "latencyMs": 4809
+        },
+        {
+          "probeId": "farewell",
+          "ok": true,
+          "content": "كۆرۈشكەندە",
+          "latencyMs": 11137
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇنىڭ",
+          "latencyMs": 13025
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-imen",
+          "latencyMs": 23944
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 1,
+          "detail": "correct"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0.125
+    },
+    {
+      "model": {
+        "id": "qwen/qwen3-235b-a22b-thinking-2507",
+        "label": "Qwen3 235B (thinking)",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": true,
+          "content": "كۈتۈپخانا",
+          "latencyMs": 25017
+        },
+        {
+          "probeId": "ablative",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": true,
+          "content": "ئۈن",
+          "latencyMs": 24587
+        },
+        {
+          "probeId": "farewell",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": true,
+          "content": "ئۇدا",
+          "latencyMs": 8565
+        },
+        {
+          "probeId": "copula",
+          "ok": true,
+          "content": "-min",
+          "latencyMs": 24776
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "timeout",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: timeout"
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "hallucinated"
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "missed"
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: timeout"
+        }
+      ],
+      "total": 0
+    },
+    {
+      "model": {
+        "id": "google/gemini-3.1-pro-preview",
+        "label": "Gemini 3.1 Pro",
+        "provider": "openrouter"
+      },
+      "responses": [
+        {
+          "probeId": "library",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "ablative",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "vowel-term",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "farewell",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "vowel-inventory",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "pronoun-locative",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "copula",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        },
+        {
+          "probeId": "review",
+          "ok": false,
+          "content": "",
+          "error": "403 This model is not available in your region.",
+          "latencyMs": 30000
+        }
+      ],
+      "scores": [
+        {
+          "probeId": "library",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "ablative",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "vowel-term",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "farewell",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "vowel-inventory",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "pronoun-locative",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "copula",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        },
+        {
+          "probeId": "review",
+          "score": 0,
+          "detail": "error: 403 This model is not available in your region."
+        }
+      ],
+      "total": 0
+    }
+  ]
+}

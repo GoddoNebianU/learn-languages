@@ -1,0 +1,219 @@
+{
+  "article": {
+    "translation": "今天是个好天气。马可和露西亚在家。马可有一本书。书是他的。露西亚有一支笔。笔是她的。然后马可拿起电话。电话是他的。露西亚问：“我的包在哪里？”马可回答：“你的包在桌子上。”露西亚看了看，看到了包。是她的包。他们很开心。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una bella giornata.",
+        "Marco e Lucia sono a casa.",
+        "Marco ha un libro.",
+        "Il libro è suo.",
+        "Lucia ha una penna.",
+        "La penna è sua.",
+        "Poi Marco prende il telefono.",
+        "Il telefono è suo.",
+        "Lucia chiede: 'Dov'è la mia borsa?' Marco risponde: 'La tua borsa è sul tavolo.' Lucia guarda e vede la borsa.",
+        "È la sua borsa.",
+        "Sono felici."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好露西亚，这是我的书吗？",
+        "gender": "male",
+        "sentences": ["Ciao Lucia, questo è il mio libro?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "不，马可，那本书是我的。你的书在椅子上。",
+        "gender": "female",
+        "sentences": ["No, Marco, quel libro è mio.", "Il tuo libro è sulla sedia."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "啊，对不起！这支笔呢？是你的吗？",
+        "gender": "male",
+        "sentences": ["Ah, scusa!", "E questa penna?", "È tua?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "是的，是我的笔。谢谢。你的电话呢？在哪里？",
+        "gender": "female",
+        "sentences": ["Sì, è la mia penna.", "Grazie.", "E il tuo telefono?", "Dov'è?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我的电话在我的口袋里。看！",
+        "gender": "male",
+        "sentences": ["Il mio telefono è nella mia tasca.", "Ecco!"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "好的。现在，我们的书在哪里？",
+        "gender": "female",
+        "sentences": ["Bene.", "Ora, dove sono i nostri libri?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我们的书在桌子上。看到了吗？",
+        "gender": "male",
+        "sentences": ["I nostri libri sono sul tavolo.", "Vedi?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "是的，谢谢。你们的笔呢？在这里吗？",
+        "gender": "female",
+        "sentences": ["Sì, grazie.", "E le vostre penne?", "Sono qui?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我们的笔在包里。你的笔在桌子上。",
+        "gender": "male",
+        "sentences": ["Le nostre penne sono nella borsa.", "Le tue penne sono sul banco."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "完美。那么，一切井然有序。",
+        "gender": "female",
+        "sentences": ["Perfetto.", "Allora, tutto è in ordine."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "mio",
+        "pronunciation": "/ˈmi.o/",
+        "translation": "我的",
+        "partOfSpeech": "物主形容词",
+        "example": "Questo è il mio libro.",
+        "exampleTranslation": "这是我的书。"
+      },
+      {
+        "word": "tuo",
+        "pronunciation": "/ˈtu.o/",
+        "translation": "你的",
+        "partOfSpeech": "物主形容词",
+        "example": "Dov'è la tua penna?",
+        "exampleTranslation": "你的笔在哪里？"
+      },
+      {
+        "word": "suo",
+        "pronunciation": "/ˈsu.o/",
+        "translation": "他的/她的/您的",
+        "partOfSpeech": "物主形容词",
+        "example": "Il suo telefono è nuovo.",
+        "exampleTranslation": "他的/她的/您的电话是新的。"
+      },
+      {
+        "word": "nostro",
+        "pronunciation": "/ˈnɔ.stro/",
+        "translation": "我们的",
+        "partOfSpeech": "物主形容词",
+        "example": "I nostri amici sono simpatici.",
+        "exampleTranslation": "我们的朋友们很友好。"
+      },
+      {
+        "word": "vostro",
+        "pronunciation": "/ˈvɔ.stro/",
+        "translation": "你们的",
+        "partOfSpeech": "物主形容词",
+        "example": "Le vostre borse sono grandi.",
+        "exampleTranslation": "你们的包很大。"
+      },
+      {
+        "word": "loro",
+        "pronunciation": "/ˈlo.ro/",
+        "translation": "他们的/她们的/您的（复数）",
+        "partOfSpeech": "物主形容词",
+        "example": "I loro libri sono sul tavolo.",
+        "exampleTranslation": "他们的书在桌子上。"
+      },
+      {
+        "word": "libro",
+        "pronunciation": "/ˈli.bro/",
+        "translation": "书",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Ho un libro interessante.",
+        "exampleTranslation": "我有一本有趣的书。"
+      },
+      {
+        "word": "penna",
+        "pronunciation": "/ˈpen.na/",
+        "translation": "笔",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La penna è blu.",
+        "exampleTranslation": "笔是蓝色的。"
+      },
+      {
+        "word": "borsa",
+        "pronunciation": "/ˈbor.sa/",
+        "translation": "包",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mia borsa è rossa.",
+        "exampleTranslation": "我的包是红色的。"
+      },
+      {
+        "word": "tavolo",
+        "pronunciation": "/ˈta.vo.lo/",
+        "translation": "桌子",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il tavolo è di legno.",
+        "exampleTranslation": "桌子是木制的。"
+      },
+      {
+        "word": "sedia",
+        "pronunciation": "/ˈsɛ.dja/",
+        "translation": "椅子",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La sedia è comoda.",
+        "exampleTranslation": "椅子很舒服。"
+      },
+      {
+        "word": "telefono",
+        "pronunciation": "/teˈlɛ.fo.no/",
+        "translation": "电话",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il telefono squilla.",
+        "exampleTranslation": "电话响了。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 物主形容词 (Aggettivi possessivi)\n\n物主形容词用来表示所属关系，相当于中文的“我的”、“你的”等。在意大利语中，物主形容词必须与所修饰的名词在性和数上保持一致。\n\n### 物主形容词的形式\n\n| 人称 | 单数阳性 | 单数阴性 | 复数阳性 | 复数阴性 |\n|------|----------|----------|----------|----------|\n| 我 (io) | mio | mia | miei | mie |\n| 你 (tu) | tuo | tua | tuoi | tue |\n| 他/她/您 (lui/lei/Lei) | suo | sua | suoi | sue |\n| 我们 (noi) | nostro | nostra | nostri | nostre |\n| 你们 (voi) | vostro | vostra | vostri | vostre |\n| 他们 (loro) | loro | loro | loro | loro |\n\n注意：loro 是不变的，无论名词的性和数如何，都使用同一形式。\n\n### 用法规则\n\n1. 物主形容词通常放在名词前面，并且前面一般需要冠词（定冠词或不定冠词），除非是表示家庭成员的某些情况（如“mio padre”通常不加冠词，但本课不深入）。\n   - 例如：il mio libro (我的书), la tua penna (你的笔), i nostri amici (我们的朋友)\n\n2. 物主形容词与名词的性数一致：\n   - 阳性单数名词前用 mio, tuo, suo, nostro, vostro, loro\n   - 阴性单数名词前用 mia, tua, sua, nostra, vostra, loro\n   - 阳性复数名词前用 miei, tuoi, suoi, nostri, vostri, loro\n   - 阴性复数名词前用 mie, tue, sue, nostre, vostre, loro\n\n### 例句对比\n\n| 意大利语 | 中文翻译 |\n|----------|----------|\n| Il mio libro è interessante. | 我的书很有趣。 |\n| La tua penna è blu. | 你的笔是蓝色的。 |\n| I suoi amici sono simpatici. | 他/她的朋友们很友好。 |\n| Le nostre borse sono grandi. | 我们的包很大。 |\n| I vostri telefoni sono nuovi. | 你们的电话是新的。 |\n| I loro libri sono sul tavolo. | 他们的书在桌子上。 |\n\n注意：物主形容词不能单独使用，必须与名词连用。例如，不能说“Questo è mio”，而要说“Questo è il mio libro”或“Questo libro è mio”（后者是名词性用法，但本课不涉及）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: 'Questa è ______ penna.' (这是______笔。)",
+        "options": ["mio", "mia", "miei", "mie"],
+        "answer": 1,
+        "explanation": "penna 是阴性单数名词，所以要用 mia。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: 'I ______ libri sono sul tavolo.' (我们的书在桌子上。)",
+        "options": ["nostro", "nostra", "nostri", "nostre"],
+        "answer": 2,
+        "explanation": "libri 是阳性复数名词，所以要用 nostri。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Dov'è la ______ borsa?' (你的包在哪里？) (tuo/tua/tuoi/tue)",
+        "answer": "tua",
+        "explanation": "borsa 是阴性单数名词，所以要用 tua。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'I ______ amici sono simpatici.' (他的朋友们很友好。) (suo/sua/suoi/sue)",
+        "answer": "suoi",
+        "explanation": "amici 是阳性复数名词，所以要用 suoi。"
+      }
+    ]
+  },
+  "title": "第1课：物主形容词（mio, tuo, suo等）"
+}

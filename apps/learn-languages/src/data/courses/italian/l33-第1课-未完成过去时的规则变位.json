@@ -1,0 +1,210 @@
+{
+  "article": {
+    "translation": "小时候，我经常和朋友们在公园里玩。每天放学后，我们跑回家吃点心。然后，我们一起做作业。我姐姐读童话书，而我给祖父母写信。晚上，我们看电视，笑得很开心。有时，我的父母带我们去看电影。我记得假期里我睡得很晚。多么美好的回忆！",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Da bambino, io giocavo sempre nel parco con i miei amici.",
+        "Ogni giorno, dopo la scuola, correvamo a casa e mangiavamo la merenda.",
+        "Poi, studiavamo insieme i compiti.",
+        "Mia sorella leggeva i libri di fiabe, mentre io scrivevo le lettere ai nonni.",
+        "La sera, guardavamo la televisione e ridevamo molto.",
+        "A volte, i miei genitori ci portavano al cinema.",
+        "Ricordo che dormivo tardi durante le vacanze.",
+        "Che bei ricordi!"
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好安娜，你小时候做什么？",
+        "gender": "male",
+        "sentences": ["Ciao Anna, cosa facevi da piccola?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你好马可！小时候，我经常和我的表兄弟姐妹们玩。",
+        "gender": "female",
+        "sentences": ["Ciao Marco!", "Da bambina, giocavo spesso con i miei cugini."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我也和我的表兄弟姐妹们玩。你们在哪里玩？",
+        "gender": "male",
+        "sentences": ["Anch'io giocavo con i miei cugini.", "Dove giocavate?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "我们在奶奶的花园里玩。有一棵大树。",
+        "gender": "female",
+        "sentences": ["Giocavamo nel giardino della nonna.", "C'era un grande albero."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "真棒！我和我哥哥在公园里踢足球。",
+        "gender": "male",
+        "sentences": ["Che bello!", "Io e mio fratello giocavamo a calcio nel parco."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你也学习很多吗？我每天晚饭后学习。",
+        "gender": "female",
+        "sentences": ["Anche tu studiavi molto?", "Io studiavo ogni giorno dopo cena."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，我总是在学习，但有时我看电视。",
+        "gender": "male",
+        "sentences": ["Sì, studiavo sempre, ma a volte guardavo la TV."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "我也看动画片。我非常喜欢它们！",
+        "gender": "female",
+        "sentences": ["Anch'io guardavo i cartoni animati.", "Mi piacevano tanto!"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "多么美好的回忆！现在我们必须学习未完成过去时。",
+        "gender": "male",
+        "sentences": ["Che bei ricordi!", "Ora dobbiamo studiare l'imperfetto."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "giocare",
+        "pronunciation": "/dʒoˈkaːre/",
+        "translation": "玩",
+        "partOfSpeech": "动词",
+        "example": "Da bambino, giocavo con i miei amici.",
+        "exampleTranslation": "小时候，我和朋友们玩。"
+      },
+      {
+        "word": "studiare",
+        "pronunciation": "/stuˈdjaːre/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Ogni giorno studiavo i compiti.",
+        "exampleTranslation": "我每天做作业。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "Mia sorella leggeva i libri di fiabe.",
+        "exampleTranslation": "我姐姐读童话书。"
+      },
+      {
+        "word": "scrivere",
+        "pronunciation": "/ˈskriːvere/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Io scrivevo le lettere ai nonni.",
+        "exampleTranslation": "我给祖父母写信。"
+      },
+      {
+        "word": "dormire",
+        "pronunciation": "/dorˈmiːre/",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "Dormivo tardi durante le vacanze.",
+        "exampleTranslation": "假期里我睡得很晚。"
+      },
+      {
+        "word": "parco",
+        "pronunciation": "/ˈparko/",
+        "translation": "公园",
+        "partOfSpeech": "名词",
+        "example": "Giocavamo nel parco ogni giorno.",
+        "exampleTranslation": "我们每天在公园里玩。"
+      },
+      {
+        "word": "amico",
+        "pronunciation": "/aˈmiːko/",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "I miei amici venivano a casa mia.",
+        "exampleTranslation": "我的朋友们来我家。"
+      },
+      {
+        "word": "merenda",
+        "pronunciation": "/meˈrɛnda/",
+        "translation": "点心",
+        "partOfSpeech": "名词",
+        "example": "Dopo la scuola mangiavamo la merenda.",
+        "exampleTranslation": "放学后我们吃点心。"
+      },
+      {
+        "word": "televisione",
+        "pronunciation": "/televiˈzjoːne/",
+        "translation": "电视",
+        "partOfSpeech": "名词",
+        "example": "La sera guardavamo la televisione.",
+        "exampleTranslation": "晚上我们看电视。"
+      },
+      {
+        "word": "ricordo",
+        "pronunciation": "/riˈkɔrdo/",
+        "translation": "回忆",
+        "partOfSpeech": "名词",
+        "example": "Che bei ricordi!",
+        "exampleTranslation": "多么美好的回忆！"
+      },
+      {
+        "word": "bambino",
+        "pronunciation": "/bamˈbiːno/",
+        "translation": "小孩",
+        "partOfSpeech": "名词",
+        "example": "Da bambino, giocavo sempre.",
+        "exampleTranslation": "小时候，我总是在玩。"
+      },
+      {
+        "word": "cugino",
+        "pronunciation": "/kuˈdʒiːno/",
+        "translation": "表兄弟",
+        "partOfSpeech": "名词",
+        "example": "Giocavo con i miei cugini.",
+        "exampleTranslation": "我和我的表兄弟们玩。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 未完成过去时 (Imperfetto)\n\n未完成过去时用于描述过去持续、习惯性或重复的动作，以及背景描述。其变位规则如下：\n\n### -are 动词变位\n去掉词尾 -are，加上 -avo, -avi, -ava, -avamo, -avate, -avano。\n\n| 人称 | 变位 | 示例 (parlare) |\n|------|------|----------------|\n| io   | -avo | parlavo        |\n| tu   | -avi | parlavi        |\n| lui/lei/Lei | -ava | parlava |\n| noi  | -avamo | parlavamo    |\n| voi  | -avate | parlavate    |\n| loro | -avano | parlavano    |\n\n### -ere 动词变位\n去掉词尾 -ere，加上 -evo, -evi, -eva, -evamo, -evate, -evano。\n\n| 人称 | 变位 | 示例 (leggere) |\n|------|------|----------------|\n| io   | -evo | leggevo        |\n| tu   | -evi | leggevi        |\n| lui/lei/Lei | -eva | leggeva |\n| noi  | -evamo | leggevamo    |\n| voi  | -evate | leggevate    |\n| loro | -evano | leggevano    |\n\n### -ire 动词变位\n去掉词尾 -ire，加上 -ivo, -ivi, -iva, -ivamo, -ivate, -ivano。\n\n| 人称 | 变位 | 示例 (dormire) |\n|------|------|----------------|\n| io   | -ivo | dormivo        |\n| tu   | -ivi | dormivi        |\n| lui/lei/Lei | -iva | dormiva |\n| noi  | -ivamo | dormivamo    |\n| voi  | -ivate | dormivate    |\n| loro | -ivano | dormivano    |\n\n### 用法\n- 描述过去习惯性动作：\"Da bambino, giocavo sempre nel parco.\" (小时候，我总是在公园玩。)\n- 描述过去持续状态：\"Era una bella giornata.\" (那是一个好天气。)\n- 提供背景信息：\"Mentre mangiavo, suonò il telefono.\" (我正在吃饭时，电话响了。)\n\n注意：未完成过去时与近过去时 (passato prossimo) 不同，后者用于完成的一次性动作。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta dell'imperfetto per completare la frase: 'Da piccolo, io ___ (giocare) con i miei amici.'",
+        "options": ["giocavo", "giocavi", "giocava", "giocavamo"],
+        "answer": 0,
+        "explanation": "La forma corretta per la prima persona singolare (io) è 'giocavo'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma corretta dell'imperfetto per 'loro' del verbo 'leggere'?",
+        "options": ["leggevo", "leggevi", "leggeva", "leggevano"],
+        "answer": 3,
+        "explanation": "La terza persona plurale (loro) dell'imperfetto di 'leggere' è 'leggevano'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: 'Noi ___ (studiare) ogni giorno.'",
+        "answer": "studiavamo",
+        "explanation": "La prima persona plurale (noi) dell'imperfetto di 'studiare' è 'studiavamo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: 'Tu ___ (dormire) molto da bambino?'",
+        "answer": "dormivi",
+        "explanation": "La seconda persona singolare (tu) dell'imperfetto di 'dormire' è 'dormivi'."
+      }
+    ]
+  },
+  "title": "第1课：未完成过去时的规则变位"
+}

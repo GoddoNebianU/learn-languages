@@ -1,0 +1,224 @@
+{
+  "article": {
+    "translation": "今天是Marco典型的一天。他七点半醒来。然后他起床去洗手间洗漱。之后，他吃早餐，喝咖啡吃饼干。八点一刻他出门去上班。他在办公室从九点工作到五点。中午他和同事在一家小餐馆吃午饭。五点半他回家。晚上他看电视休息。十一点他准备上床睡觉，很快就睡着了。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una giornata tipica per Marco.",
+        "Si sveglia alle sette e mezza.",
+        "Poi si alza e va in bagno per lavarsi.",
+        "Dopo, fa colazione con caffè e biscotti.",
+        "Alle otto e un quarto esce di casa e va al lavoro.",
+        "Lavora in un ufficio dalle nove alle cinque.",
+        "A mezzogiorno pranza con i colleghi in una trattoria.",
+        "Alle cinque e mezza torna a casa.",
+        "La sera si riposa guardando la televisione.",
+        "Alle undici si prepara per andare a letto e si addormenta subito."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好Anna，你今天过得怎么样？",
+        "gender": "male",
+        "sentences": ["Ciao Anna, come va la tua giornata?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你好Marco，一切都好。今天早上我醒得很晚，八点！",
+        "gender": "female",
+        "sentences": ["Ciao Marco, tutto bene.", "Stamattina mi sono svegliata tardi, alle otto!"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "啊，真幸运！我总是七点起床。然后你马上洗漱了吗？",
+        "gender": "male",
+        "sentences": [
+          "Ah, che fortuna!",
+          "Io mi alzo sempre alle sette.",
+          "Poi ti sei lavata subito?"
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "是的，我快速洗漱穿衣。然后我吃了一个羊角面包当早餐。",
+        "gender": "female",
+        "sentences": [
+          "Sì, mi sono lavata e vestita in fretta.",
+          "Poi ho fatto colazione con un cornetto."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "早餐后，你做了什么？",
+        "gender": "male",
+        "sentences": ["E dopo colazione, cosa hai fatto?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "我去了大学。我学习到中午。你呢？",
+        "gender": "female",
+        "sentences": ["Sono andata in università.", "Ho studiato fino a mezzogiorno.", "E tu?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我工作了一整天。五点时我休息了一会儿。",
+        "gender": "male",
+        "sentences": ["Io ho lavorato tutto il giorno.", "Alle cinque mi sono riposato un po'."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "真无聊！今晚我们见面吃晚饭吗？",
+        "gender": "female",
+        "sentences": ["Che noia!", "Stasera ci vediamo per cena?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "很乐意！我们八点在老地方餐厅见。",
+        "gender": "male",
+        "sentences": ["Volentieri!", "Ci incontriamo alle otto al solito ristorante."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "svegliarsi",
+        "pronunciation": "/zveʎˈʎarsi/",
+        "translation": "醒来",
+        "partOfSpeech": "反身动词",
+        "example": "Mi sveglio alle sette ogni giorno.",
+        "exampleTranslation": "我每天七点醒来。"
+      },
+      {
+        "word": "alzarsi",
+        "pronunciation": "/alˈtsarsi/",
+        "translation": "起床",
+        "partOfSpeech": "反身动词",
+        "example": "Dopo essermi svegliato, mi alzo subito.",
+        "exampleTranslation": "醒来后，我马上起床。"
+      },
+      {
+        "word": "lavarsi",
+        "pronunciation": "/laˈvarsi/",
+        "translation": "洗漱",
+        "partOfSpeech": "反身动词",
+        "example": "Ogni mattina mi lavo il viso.",
+        "exampleTranslation": "每天早上我洗脸。"
+      },
+      {
+        "word": "vestirsi",
+        "pronunciation": "/vesˈtirsi/",
+        "translation": "穿衣",
+        "partOfSpeech": "反身动词",
+        "example": "Mi vesto in fretta quando sono in ritardo.",
+        "exampleTranslation": "迟到时我快速穿衣。"
+      },
+      {
+        "word": "farsi la doccia",
+        "pronunciation": "/ˈfarsi la ˈdottʃa/",
+        "translation": "淋浴",
+        "partOfSpeech": "短语",
+        "example": "Dopo la palestra, mi faccio una doccia.",
+        "exampleTranslation": "健身之后，我淋浴。"
+      },
+      {
+        "word": "riposarsi",
+        "pronunciation": "/ripoˈzarsi/",
+        "translation": "休息",
+        "partOfSpeech": "反身动词",
+        "example": "La sera mi riposo sul divano.",
+        "exampleTranslation": "晚上我在沙发上休息。"
+      },
+      {
+        "word": "addormentarsi",
+        "pronunciation": "/addormentˈarsi/",
+        "translation": "入睡",
+        "partOfSpeech": "反身动词",
+        "example": "Mi addormento sempre guardando la TV.",
+        "exampleTranslation": "我总是在看电视时入睡。"
+      },
+      {
+        "word": "incontrarsi",
+        "pronunciation": "/inkonˈtrarsi/",
+        "translation": "见面",
+        "partOfSpeech": "反身动词",
+        "example": "Ci incontriamo al bar alle cinque.",
+        "exampleTranslation": "我们五点在酒吧见面。"
+      },
+      {
+        "word": "mezzogiorno",
+        "pronunciation": "/meddzoˈdʒorno/",
+        "translation": "中午",
+        "partOfSpeech": "名词",
+        "example": "A mezzogiorno mangio sempre un panino.",
+        "exampleTranslation": "中午我总是吃一个三明治。"
+      },
+      {
+        "word": "colazione",
+        "pronunciation": "/kolaˈtsjone/",
+        "translation": "早餐",
+        "partOfSpeech": "名词",
+        "example": "Faccio colazione con latte e cereali.",
+        "exampleTranslation": "我早餐喝牛奶吃麦片。"
+      },
+      {
+        "word": "cena",
+        "pronunciation": "/ˈtʃena/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词",
+        "example": "La cena è pronta alle sette e mezza.",
+        "exampleTranslation": "晚餐七点半准备好了。"
+      },
+      {
+        "word": "giornata",
+        "pronunciation": "/dʒorˈnata/",
+        "translation": "一天（指经历）",
+        "partOfSpeech": "名词",
+        "example": "Oggi è stata una giornata lunga.",
+        "exampleTranslation": "今天是漫长的一天。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 反身动词的现在时变位\n\n反身动词由动词原形加上反身代词构成。反身代词随主语变化：mi (我), ti (你), si (他/她/您), ci (我们), vi (你们), si (他们)。\n\n### 变位规则\n以 -arsi, -ersi, -irsi 结尾的反身动词，变位时去掉 -si，然后按规则动词变位，并在动词前加上相应的反身代词。\n\n**示例：svegliarsi (醒来)**\n\n| 人称 | 变位 | 翻译 |\n|------|------|------|\n| io | mi sveglio | 我醒来 |\n| tu | ti svegli | 你醒来 |\n| lui/lei/Lei | si sveglia | 他/她/您醒来 |\n| noi | ci svegliamo | 我们醒来 |\n| voi | vi svegliate | 你们醒来 |\n| loro | si svegliano | 他们醒来 |\n\n**其他常见反身动词：**\n- alzarsi (起床): mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano\n- lavarsi (洗漱): mi lavo, ti lavi, si lava, ci laviamo, vi lavate, si lavano\n- vestirsi (穿衣): mi vesto, ti vesti, si veste, ci vestiamo, vi vestite, si vestono\n- riposarsi (休息): mi riposo, ti riposi, si riposa, ci riposiamo, vi riposate, si riposano\n- addormentarsi (入睡): mi addormento, ti addormenti, si addormenta, ci addormentiamo, vi addormentate, si addormentano\n\n### 代词位置\n在简单时态（如现在时）中，反身代词位于动词之前。例如：\n- **Mi** alzo alle sette. (我七点起床。)\n- **Ti** vesti in fretta? (你穿得快吗？)\n\n在复合时态（如近过去时）中，反身代词位于助动词之前，且过去分词要与主语性数一致。例如：\n- **Mi** sono svegliato/a tardi. (我醒晚了。)\n- **Si** sono lavati. (他们洗漱了。)\n\n### 时间表达\n常用时间表达方式：\n- Che ora è? / Che ore sono? (几点了？)\n- È l'una. (一点。)\n- Sono le due. (两点。)\n- Sono le tre e mezza. (三点半。)\n- Sono le quattro e un quarto. (四点一刻。)\n- Sono le cinque meno dieci. (差十分五点。)\n\n时间状语通常放在句末或句首：\n- Mi sveglio **alle sette**. (我七点醒来。)\n- **Alle otto** esco di casa. (八点我出门。)\n\n### 互相反身\n互相反身表示动作在两人或多人之间相互进行，使用复数反身代词（ci, vi, si）。例如：\n- Noi **ci** vediamo domani. (我们明天见面。)\n- Voi **vi** scrivete spesso? (你们经常写信吗？)\n- Loro **si** aiutano. (他们互相帮助。)\n\n注意：互相反身动词的变位与普通反身动词相同，但语义上强调相互性。\n\n### 综合运用\n在本课中，我们通过日记形式描述一天的活动，综合运用反身动词、时间表达和代词位置。例如：\n> Oggi **mi** sono svegliato alle sette. **Mi** sono alzato e **mi** sono lavato. Poi **mi** sono vestito e ho fatto colazione. Alle otto **mi** sono incontrato con un amico. **Ci** siamo visti al bar. La sera **mi** sono riposato e **mi** sono addormentato alle undici.\n\n翻译：今天我七点醒来。我起床并洗漱。然后我穿衣并吃早餐。八点我和一个朋友见面。我们在酒吧见了面。晚上我休息，十一点入睡。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta? (哪句话是正确的？)",
+        "options": [
+          "Io svegliarsi alle sette.",
+          "Io mi sveglio alle sette.",
+          "Io sveglio alle sette.",
+          "Io mi svegli alle sette."
+        ],
+        "answer": 1,
+        "explanation": "反身动词变位时，反身代词mi放在动词前，动词按规则变位：io mi sveglio。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice '他们互相帮助' in italiano?",
+        "options": ["Loro si aiutano.", "Loro aiutano si.", "Loro aiutano loro.", "Loro si aiuta."],
+        "answer": 0,
+        "explanation": "互相反身使用复数反身代词si，动词变位为第三人称复数：loro si aiutano。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Ogni mattina io ________ (alzarsi) alle sette. (每天早上我七点起床。)",
+        "answer": "mi alzo",
+        "explanation": "主语io，反身代词mi，动词alzarsi变位为alzo。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Ieri sera noi ________ (incontrarsi) al cinema. (昨晚我们在电影院见面。)",
+        "answer": "ci siamo incontrati",
+        "explanation": "近过去时，助动词essere，反身代词ci，过去分词incontrato与主语noi性数一致（阳性复数）。"
+      }
+    ]
+  },
+  "title": "第4课：综合复习——描述一天活动"
+}

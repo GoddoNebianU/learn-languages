@@ -1,0 +1,205 @@
+{
+  "article": {
+    "translation": "昨天我做了一个蛋糕给聚会。我告诉我妈妈我会自己准备。我拿了面粉、鸡蛋和糖。我把食谱写在一张纸上。然后我打开了烤箱，把蛋糕放了进去。半小时后，我看到它烤好了。我关掉了烤箱，等了一会儿。最后，我把蛋糕分给了大家。那是一个美好的夜晚。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ieri ho fatto una torta per la festa.",
+        "Ho detto a mia madre che l'avrei preparata io.",
+        "Ho preso la farina, le uova e lo zucchero.",
+        "Ho scritto la ricetta su un foglio.",
+        "Poi ho aperto il forno e ho messo la torta dentro.",
+        "Dopo mezz'ora, ho visto che era cotta.",
+        "Ho chiuso il forno e ho aspettato.",
+        "Alla fine, ho offerto la torta a tutti.",
+        "È stata una bella serata."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "translation": "你昨晚做了什么？",
+        "gender": "female",
+        "sentences": ["Cosa hai fatto ieri sera?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我给我的朋友们做了晚餐。我做了烤意面。",
+        "gender": "male",
+        "sentences": ["Ho cucinato la cena per i miei amici.", "Ho fatto la pasta al forno."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "真棒！你告诉他们你是厨师了吗？",
+        "gender": "female",
+        "sentences": ["Che bello!", "Hai detto loro che eri tu il cuoco?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，我告诉他们是我准备的。他们很欣赏。",
+        "gender": "male",
+        "sentences": ["Sì, ho detto che l'avevo preparata io.", "Hanno apprezzato molto."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "那你喝了什么？",
+        "gender": "female",
+        "sentences": ["E cosa hai bevuto?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我们喝了红酒。我还为此写了一首诗。",
+        "gender": "male",
+        "sentences": ["Abbiamo bevuto vino rosso.", "Ho anche scritto una poesia per l'occasione."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你写了一首诗？真棒！",
+        "gender": "female",
+        "sentences": ["Hai scritto una poesia?", "Che bravo!"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢。晚餐后我读了那首诗。那是一个特别的夜晚。",
+        "gender": "male",
+        "sentences": ["Grazie.", "Ho letto la poesia dopo cena.", "È stata una serata speciale."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "fare",
+        "pronunciation": "/ˈfaːre/",
+        "translation": "做，制作",
+        "partOfSpeech": "动词",
+        "example": "Ieri ho fatto una torta.",
+        "exampleTranslation": "昨天我做了一个蛋糕。"
+      },
+      {
+        "word": "dire",
+        "pronunciation": "/ˈdiːre/",
+        "translation": "说，告诉",
+        "partOfSpeech": "动词",
+        "example": "Ho detto la verità.",
+        "exampleTranslation": "我说了实话。"
+      },
+      {
+        "word": "scrivere",
+        "pronunciation": "/ˈskriːvere/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Ho scritto una lettera.",
+        "exampleTranslation": "我写了一封信。"
+      },
+      {
+        "word": "aprire",
+        "pronunciation": "/aˈpriːre/",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "Ho aperto la finestra.",
+        "exampleTranslation": "我打开了窗户。"
+      },
+      {
+        "word": "chiudere",
+        "pronunciation": "/ˈkjuːdere/",
+        "translation": "关闭",
+        "partOfSpeech": "动词",
+        "example": "Ho chiuso la porta.",
+        "exampleTranslation": "我关上了门。"
+      },
+      {
+        "word": "offrire",
+        "pronunciation": "/ofˈfriːre/",
+        "translation": "提供，请客",
+        "partOfSpeech": "动词",
+        "example": "Ho offerto un caffè a Maria.",
+        "exampleTranslation": "我请玛丽亚喝了一杯咖啡。"
+      },
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈlɛddʒere/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "Ho letto un libro interessante.",
+        "exampleTranslation": "我读了一本有趣的书。"
+      },
+      {
+        "word": "prendere",
+        "pronunciation": "/ˈprɛndere/",
+        "translation": "拿，取",
+        "partOfSpeech": "动词",
+        "example": "Ho preso il telefono.",
+        "exampleTranslation": "我拿了电话。"
+      },
+      {
+        "word": "vedere",
+        "pronunciation": "/veˈdeːre/",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "Ho visto un film ieri.",
+        "exampleTranslation": "我昨天看了一部电影。"
+      },
+      {
+        "word": "mettere",
+        "pronunciation": "/ˈmettere/",
+        "translation": "放，放置",
+        "partOfSpeech": "动词",
+        "example": "Ho messo il libro sul tavolo.",
+        "exampleTranslation": "我把书放在了桌子上。"
+      },
+      {
+        "word": "torta",
+        "pronunciation": "/ˈtorta/",
+        "translation": "蛋糕",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La torta è buona.",
+        "exampleTranslation": "蛋糕很好吃。"
+      },
+      {
+        "word": "ricetta",
+        "pronunciation": "/riˈtʃetta/",
+        "translation": "食谱，处方",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Ho seguito la ricetta.",
+        "exampleTranslation": "我按照食谱做了。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 不规则过去分词\n\n在意大利语中，许多常用动词的过去分词是不规则的，需要单独记忆。以下是本课涉及的不规则过去分词及其对应的动词不定式：\n\n| 不定式 | 过去分词 | 中文翻译 |\n|--------|----------|----------|\n| fare | fatto | 做 |\n| dire | detto | 说 |\n| scrivere | scritto | 写 |\n| aprire | aperto | 打开 |\n| chiudere | chiuso | 关闭 |\n| offrire | offerto | 提供 |\n| leggere | letto | 读 |\n| prendere | preso | 拿 |\n| vedere | visto | 看见 |\n| mettere | messo | 放 |\n\n这些过去分词与助动词avere或essere一起构成近过去时（passato prossimo）。例如：\n\n- Ho fatto una torta. (我做了一个蛋糕。)\n- Ho detto la verità. (我说了实话。)\n- Ho scritto una lettera. (我写了一封信。)\n- Ho aperto la finestra. (我打开了窗户。)\n- Ho chiuso la porta. (我关上了门。)\n- Ho offerto un caffè. (我请喝了一杯咖啡。)\n- Ho letto un libro. (我读了一本书。)\n- Ho preso il telefono. (我拿了电话。)\n- Ho visto un film. (我看了一部电影。)\n- Ho messo il libro sul tavolo. (我把书放在了桌子上。)\n\n注意：当使用助动词essere时，过去分词需要与主语的性数一致。例如：\n\n- Maria è andata a casa. (玛丽亚回家了。)\n- I ragazzi sono partiti. (男孩们出发了。)\n\n但在本课中，我们主要关注avere作助动词的情况，此时过去分词通常不变（除非有直接宾语代词提前，但那是更高级的内容）。\n\n### 不规则过去分词的记忆技巧\n\n许多不规则过去分词以 -tto, -sto, -so 结尾。例如：\n- -tto: fatto, detto, scritto\n- -sto: visto, chiuso, aperto (注意：aperto不是-sto，但类似)\n- -so: preso, messo\n\n建议通过反复练习和造句来巩固记忆。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è il participio passato di 'fare'?",
+        "options": ["fato", "fatto", "fatto", "fatto"],
+        "answer": 1,
+        "explanation": "Il participio passato di 'fare' è 'fatto'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Ieri ho _____ una poesia. (scrivere)",
+        "options": ["scrivuto", "scritto", "scrivato", "scritto"],
+        "answer": 1,
+        "explanation": "Il participio passato di 'scrivere' è 'scritto'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Marco ha _____ (dire) la verità.",
+        "answer": "detto",
+        "explanation": "Il participio passato di 'dire' è 'detto'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Noi abbiamo _____ (aprire) la porta.",
+        "answer": "aperto",
+        "explanation": "Il participio passato di 'aprire' è 'aperto'."
+      }
+    ]
+  },
+  "title": "第3课：不规则过去分词"
+}

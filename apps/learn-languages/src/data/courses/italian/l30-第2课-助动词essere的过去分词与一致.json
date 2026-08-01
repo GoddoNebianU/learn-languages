@@ -1,0 +1,204 @@
+{
+  "article": {
+    "translation": "昨天玛丽亚和卢卡去了海边。他们一大早出发了。玛丽亚九点到达海滩。卢卡和他的朋友索菲亚一起来了。索菲亚待了一整天。他们非常开心。晚上他们很晚才回家。玛丽亚对这一天很满意。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ieri Maria e Luca sono andati al mare.",
+        "Sono partiti presto la mattina.",
+        "Maria è arrivata in spiaggia alle nove.",
+        "Luca è venuto con la sua amica Sofia.",
+        "Sofia è rimasta tutto il giorno.",
+        "Loro sono stati molto felici.",
+        "La sera sono tornati a casa tardi.",
+        "Maria è stata contenta della giornata."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "translation": "你好卢卡，你昨天去哪里了？",
+        "gender": "female",
+        "sentences": ["Ciao Luca, dove sei andato ieri?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我和索菲亚去了公园。你呢？",
+        "gender": "male",
+        "sentences": ["Sono andato al parco con Sofia.", "E tu?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我和安娜去了电影院。电影很好看。",
+        "gender": "female",
+        "sentences": ["Io sono andata al cinema con Anna.", "Il film è stato bello."]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "啊，真好！索菲亚和我去了你家，但你不在。",
+        "gender": "male",
+        "sentences": ["Ah, che bello!", "Sofia e io siamo venuti a casa tua, ma non c'eri."]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "抱歉，我不知道。你们在公园待了一整天吗？",
+        "gender": "female",
+        "sentences": ["Scusa, non lo sapevo.", "Siete stati al parco tutto il giorno?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "是的，我们在那里待到五点。然后索菲亚回家了。",
+        "gender": "male",
+        "sentences": ["Sì, siamo stati lì fino alle cinque.", "Poi Sofia è andata a casa."]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我七点回的家。明天我们一起去海边吗？",
+        "gender": "female",
+        "sentences": ["Io sono tornata a casa alle sette.", "Domani andiamo insieme al mare?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "很乐意！我们几点出发？",
+        "gender": "male",
+        "sentences": ["Volentieri!", "A che ora partiamo?"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "andare",
+        "pronunciation": "/anˈdaːre/",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "Ieri sono andato al mare.",
+        "exampleTranslation": "昨天我去了海边。"
+      },
+      {
+        "word": "venire",
+        "pronunciation": "/veˈniːre/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "Luca è venuto con me.",
+        "exampleTranslation": "卢卡和我一起来了。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "Siamo partiti alle otto.",
+        "exampleTranslation": "我们八点出发了。"
+      },
+      {
+        "word": "arrivare",
+        "pronunciation": "/arriˈvaːre/",
+        "translation": "到达",
+        "partOfSpeech": "动词",
+        "example": "Maria è arrivata in spiaggia.",
+        "exampleTranslation": "玛丽亚到达了海滩。"
+      },
+      {
+        "word": "tornare",
+        "pronunciation": "/torˈnaːre/",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "Sono tornati a casa tardi.",
+        "exampleTranslation": "他们很晚才回家。"
+      },
+      {
+        "word": "stare",
+        "pronunciation": "/ˈstaːre/",
+        "translation": "待，在",
+        "partOfSpeech": "动词",
+        "example": "Siamo stati al parco tutto il giorno.",
+        "exampleTranslation": "我们在公园待了一整天。"
+      },
+      {
+        "word": "essere",
+        "pronunciation": "/ˈɛssere/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Il film è stato bello.",
+        "exampleTranslation": "电影很好看。"
+      },
+      {
+        "word": "rimanere",
+        "pronunciation": "/rimaˈneːre/",
+        "translation": "留下",
+        "partOfSpeech": "动词",
+        "example": "Sofia è rimasta tutto il giorno.",
+        "exampleTranslation": "索菲亚待了一整天。"
+      },
+      {
+        "word": "spiaggia",
+        "pronunciation": "/ˈspjaddʒa/",
+        "translation": "海滩",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La spiaggia è bella.",
+        "exampleTranslation": "海滩很美。"
+      },
+      {
+        "word": "parco",
+        "pronunciation": "/ˈparko/",
+        "translation": "公园",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il parco è grande.",
+        "exampleTranslation": "公园很大。"
+      },
+      {
+        "word": "cinema",
+        "pronunciation": "/ˈtʃiːnema/",
+        "translation": "电影院",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Sono andato al cinema.",
+        "exampleTranslation": "我去了电影院。"
+      },
+      {
+        "word": "giornata",
+        "pronunciation": "/dʒorˈnaːta/",
+        "translation": "一天（指白天）",
+        "partOfSpeech": "名词（阴性）",
+        "example": "È stata una bella giornata.",
+        "exampleTranslation": "真是美好的一天。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 助动词essere的过去分词与性数一致\n\n在意大利语中，近过去时（passato prossimo）由助动词（avere或essere）的现在时变位加上过去分词构成。当使用essere作助动词时，过去分词必须与主语的性数保持一致。\n\n### 哪些动词用essere作助动词？\n- 大部分表示移动或状态变化的动词（如andare, venire, partire, arrivare, tornare, stare, rimanere）\n- 反身动词（如svegliarsi, alzarsi）\n- 系动词essere本身\n\n### 过去分词的变化规则\n规则动词的过去分词：\n- -are动词：去掉-are加-ato（如parlare → parlato）\n- -ere动词：去掉-ere加-uto（如credere → creduto）\n- -ire动词：去掉-ire加-ito（如dormire → dormito）\n\n但用essere的动词很多是不规则的，例如：\n- andare → andato\n- venire → venuto\n- partire → partito\n- arrivare → arrivato\n- tornare → tornato\n- stare → stato\n- rimanere → rimasto\n- essere → stato\n\n### 性数一致规则\n过去分词作为形容词，必须与主语的性数一致：\n- 阳性单数：-o\n- 阴性单数：-a\n- 阳性复数：-i\n- 阴性复数：-e\n\n例如：\n| 主语 | 助动词 | 过去分词 | 例句 |\n|------|--------|----------|------|\n| io (maschile) | sono | andato | Io sono andato al mare. |\n| io (femminile) | sono | andata | Io sono andata al mare. |\n| tu (maschile) | sei | partito | Tu sei partito presto. |\n| tu (femminile) | sei | partita | Tu sei partita presto. |\n| lui/lei | è | arrivato/a | Lui è arrivato; Lei è arrivata. |\n| noi | siamo | andati/e | Noi siamo andati (maschile o misto); Noi siamo andate (tutte femmine). |\n| voi | siete | venuti/e | Voi siete venuti (maschile o misto); Voi siete venute (tutte femmine). |\n| loro | sono | andati/e | Loro sono andati (maschile o misto); Loro sono andate (tutte femmine). |\n\n注意：当主语是混合性别时，通常使用阳性复数形式。\n\n### 对比：avere vs essere\n用avere作助动词时，过去分词通常不变（除非前面有直接宾语代词，但那是更高级的规则）。而用essere时，过去分词必须变化。\n\n| 助动词 | 过去分词变化 | 例句 |\n|--------|--------------|------|\n| avere | 通常不变 | Ho mangiato una mela. (mangiato不变) |\n| essere | 与主语一致 | Sono andato/a al cinema. |\n\n### 本课重点\n本课聚焦于移动动词（andare, venire, partire, arrivare, tornare, stare, rimanere）以及essere本身。记住：这些动词的过去分词必须与主语性数一致。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Maria e Sofia ______ al parco ieri.",
+        "options": ["sono andato", "sono andata", "sono andati", "sono andate"],
+        "answer": 3,
+        "explanation": "Maria e Sofia sono due femmine, quindi il participio passato deve essere femminile plurale: andate."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Luca ______ a casa alle sette.",
+        "options": ["è tornato", "è tornata", "ha tornato", "è tornati"],
+        "answer": 0,
+        "explanation": "Luca è maschile singolare, quindi si usa 'è tornato'. Il verbo tornare vuole essere."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Noi (andare) ______ al cinema ieri sera. (maschile)",
+        "answer": "siamo andati",
+        "explanation": "Noi maschile o misto: siamo andati."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Voi (venire) ______ alla festa? (femminile)",
+        "answer": "siete venute",
+        "explanation": "Voi femminile: siete venute."
+      }
+    ]
+  },
+  "title": "第2课：助动词essere的过去分词与一致"
+}

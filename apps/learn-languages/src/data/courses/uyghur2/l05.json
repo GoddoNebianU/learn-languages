@@ -1,0 +1,327 @@
+{
+  "article": {
+    "translation": "今天我们在家学习。家里有苹果、葡萄和馕。我吃苹果。葡萄很甜。马吃草。这个工作很优秀。我做工作。这个房子大。那个房子小。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "بۈگۈن بىز ئۆيدە ئوقۇيمىز.",
+        "ئۆيدە ئالما، ئۈزۈم ۋە نان بار.",
+        "مەن ئالمىنى يەيمەن.",
+        "ئۈزۈم تاتلىق.",
+        "ئات ئوت يەيدۇ.",
+        "بۇ ئىش ئېسىل.",
+        "مەن ئىشنى قىلىمەن.",
+        "بۇ ئۆي چوڭ.",
+        "ئۇ ئۆي كىچىك."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "ئەخمەت",
+        "translation": "这是什么？",
+        "gender": "male",
+        "sentences": ["بۇ نېمە؟"]
+      },
+      {
+        "speaker": "ئايشەم",
+        "translation": "这是苹果。",
+        "gender": "female",
+        "sentences": ["بۇ ئالما."]
+      },
+      {
+        "speaker": "ئەخمەت",
+        "translation": "苹果的第一个音是什么？",
+        "gender": "male",
+        "sentences": ["ئالمىنىڭ بىرىنچى تاۋۇشى قايسى؟"]
+      },
+      {
+        "speaker": "ئايشەم",
+        "translation": "苹果的第一个音是「ئا」。",
+        "gender": "female",
+        "sentences": ["ئالمىنىڭ بىرىنچى تاۋۇشى «ئا»."]
+      },
+      {
+        "speaker": "ئەخمەت",
+        "translation": "「ئا」属于哪个组？",
+        "gender": "male",
+        "sentences": ["«ئا» قايسى گۇرۇپپىغا تەۋە؟"]
+      },
+      {
+        "speaker": "ئايشەم",
+        "translation": "「ئا」是后元音。",
+        "gender": "female",
+        "sentences": ["«ئا» كەينى سوزۇق تاۋۇش."]
+      },
+      {
+        "speaker": "ئەخمەت",
+        "translation": "那么，这个葡萄的第一个音呢？",
+        "gender": "male",
+        "sentences": ["ئۇنداقتا، بۇ ئۈزۈمنىڭ بىرىنچى تاۋۇشىچۇ؟"]
+      },
+      {
+        "speaker": "ئايشەم",
+        "translation": "葡萄的第一个音是「ئۈ」，它是前元音。",
+        "gender": "female",
+        "sentences": ["ئۈزۈمنىڭ بىرىنچى تاۋۇشى «ئۈ»، ئۇ ئالدى سوزۇق تاۋۇش."]
+      },
+      {
+        "speaker": "ئەخمەت",
+        "translation": "我们今天在家学习。「家」的第一个音是「ئۆ」，它也是前元音。",
+        "gender": "male",
+        "sentences": [
+          "بىز بۈگۈن ئۆيدە ئوقۇيمىز.",
+          "«ئۆي»نىڭ بىرىنچى تاۋۇشى «ئۆ»، ئۇمۇ ئالدى سوزۇق تاۋۇش."
+        ]
+      },
+      {
+        "speaker": "ئايشەم",
+        "translation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？",
+        "gender": "female",
+        "sentences": [
+          "توغرا.",
+          "ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟"
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ئالما",
+        "pronunciation": "/ɑlˈmɑ/",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئالما.",
+        "exampleTranslation": "这是苹果。"
+      },
+      {
+        "word": "ئۈزۈم",
+        "pronunciation": "/yˈzym/",
+        "translation": "葡萄",
+        "partOfSpeech": "名词",
+        "example": "ئۇنداقتا، بۇ ئۈزۈمنىڭ بىرىنچى تاۋۇشىچۇ؟",
+        "exampleTranslation": "那么，这个葡萄的第一个音呢？"
+      },
+      {
+        "word": "يې",
+        "pronunciation": "/je/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "مەن ئالمىنى يەيمەن",
+        "exampleTranslation": "我吃苹果。"
+      },
+      {
+        "word": "تاتلىق",
+        "pronunciation": "/tɑtˈlɯq/",
+        "translation": "甜的",
+        "partOfSpeech": "形容词",
+        "example": "ئۈزۈم تاتلىق",
+        "exampleTranslation": "葡萄是甜的。"
+      },
+      {
+        "word": "ئات",
+        "pronunciation": "/ɑt/",
+        "translation": "马",
+        "partOfSpeech": "名词",
+        "example": "ئات ئوت يەيدۇ",
+        "exampleTranslation": "马吃草。"
+      },
+      {
+        "word": "ئوت",
+        "pronunciation": "/ot/",
+        "translation": "草",
+        "partOfSpeech": "名词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      },
+      {
+        "word": "ئىش",
+        "pronunciation": "/iʃ/",
+        "translation": "事情",
+        "partOfSpeech": "名词",
+        "example": "بۇ ئىش ئېسىل",
+        "exampleTranslation": "这件事很好。"
+      },
+      {
+        "word": "ئېسىل",
+        "pronunciation": "/eˈsil/",
+        "translation": "好的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئىش ئېسىل",
+        "exampleTranslation": "这件事很好。"
+      },
+      {
+        "word": "قىل",
+        "pronunciation": "/qɯl/",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "مەن ئىشنى قىلىمەن",
+        "exampleTranslation": "我做事情。"
+      },
+      {
+        "word": "چوڭ",
+        "pronunciation": "/tʃoŋ/",
+        "translation": "大的",
+        "partOfSpeech": "形容词",
+        "example": "بۇ ئۆي چوڭ",
+        "exampleTranslation": "这个房子大。"
+      },
+      {
+        "word": "كىچىك",
+        "pronunciation": "/kiˈtʃik/",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "ئۇ ئۆي كىچىك",
+        "exampleTranslation": "那个房子小。"
+      },
+      {
+        "word": "تاۋۇش",
+        "pronunciation": "/tɑˈwuʃ/",
+        "translation": "音",
+        "partOfSpeech": "名词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى قايسى؟",
+        "exampleTranslation": "苹果的第一个音是什么？"
+      },
+      {
+        "word": "قايسى",
+        "pronunciation": "/qɑjsi/",
+        "translation": "哪个",
+        "partOfSpeech": "代词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى قايسى؟",
+        "exampleTranslation": "苹果的第一个音是什么？"
+      },
+      {
+        "word": "ئا",
+        "pronunciation": "/ɑ/",
+        "translation": "啊",
+        "partOfSpeech": "感叹词",
+        "example": "ئالمىنىڭ بىرىنچى تاۋۇشى «ئا».",
+        "exampleTranslation": "苹果的第一个音是「ئا」。"
+      },
+      {
+        "word": "گۇرۇپپا",
+        "pronunciation": "/ɡuruppɑ/",
+        "translation": "组",
+        "partOfSpeech": "名词",
+        "example": "«ئا» قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "「ئا」属于哪个组？"
+      },
+      {
+        "word": "تەۋە",
+        "pronunciation": "/tɛwɛ/",
+        "translation": "属于",
+        "partOfSpeech": "后置词",
+        "example": "«ئا» قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "「ئا」属于哪个组？"
+      },
+      {
+        "word": "كەينى",
+        "pronunciation": "/kɛjni/",
+        "translation": "后",
+        "partOfSpeech": "名词",
+        "example": "«ئا» كەينى سوزۇق تاۋۇش.",
+        "exampleTranslation": "「ئا」是后元音。"
+      },
+      {
+        "word": "سوزۇق",
+        "pronunciation": "/sozuq/",
+        "translation": "元音",
+        "partOfSpeech": "形容词",
+        "example": "«ئا» كەينى سوزۇق تاۋۇش.",
+        "exampleTranslation": "「ئا」是后元音。"
+      },
+      {
+        "word": "ئۇنداق",
+        "pronunciation": "/undɑq/",
+        "translation": "那样",
+        "partOfSpeech": "代词",
+        "example": "ئۇنداقتا، بۇ ئۈزۈمنىڭ بىرىنچى تاۋۇشىچۇ؟",
+        "exampleTranslation": "那么，这个葡萄的第一个音呢？"
+      },
+      {
+        "word": "ئۈ",
+        "pronunciation": "/y/",
+        "translation": "ü",
+        "partOfSpeech": "名词",
+        "example": "ئۈزۈمنىڭ بىرىنچى تاۋۇشى «ئۈ»، ئۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "葡萄的第一个音是「ئۈ」，它是前元音。"
+      },
+      {
+        "word": "ئال",
+        "pronunciation": "/ɑl/",
+        "translation": "前",
+        "partOfSpeech": "名词",
+        "example": "ئۈزۈمنىڭ بىرىنچى تاۋۇشى «ئۈ»، ئۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "葡萄的第一个音是「ئۈ」，它是前元音。"
+      },
+      {
+        "word": "ئۆ",
+        "pronunciation": "/ø/",
+        "translation": "ö",
+        "partOfSpeech": "名词",
+        "example": "بىز بۈگۈن ئۆيدە ئوقۇيمىز. «ئۆي»نىڭ بىرىنچى تاۋۇشى «ئۆ»، ئۇمۇ ئالدى سوزۇق تاۋۇش.",
+        "exampleTranslation": "我们今天在家学习。「家」的第一个音是「ئۆ」，它也是前元音。"
+      },
+      {
+        "word": "توغرا",
+        "pronunciation": "/toʁrɑ/",
+        "translation": "正确",
+        "partOfSpeech": "形容词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      },
+      {
+        "word": "سوئال",
+        "pronunciation": "/soʔɑl/",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      },
+      {
+        "word": "سورىماق",
+        "pronunciation": "/sorimɑq/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "توغرا. ئەمدى مەن بىر سوئال سورايمەن: «ئوت»نىڭ بىرىنچى تاۋۇشى نېمە ۋە قايسى گۇرۇپپىغا تەۋە؟",
+        "exampleTranslation": "正确。现在我问一个问题：「火」的第一个音是什么，属于哪个组？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 维吾尔语 8 元音系统与前后分类\n\n维吾尔语共有 8 个元音，它们分为前元音和后元音两大类。这是维吾尔语元音和谐的基础。\n\n### 8 个元音及其发音\n\n| 元音字母 | 国际音标 | 近似汉语发音 | 前后分类 |\n|----------|----------|--------------|----------|\n| ئا (a)   | /ɑ/      | 类似“啊”，但舌位更后 | 后元音 |\n| ئە (e)   | /æ/ 或 /ɛ/ | 类似英语 cat 中的 a，口型较大 | 前元音 |\n| ئو (o)   | /o/      | 类似“哦”，但唇更圆 | 后元音 |\n| ئۇ (u)   | /u/      | 类似“乌”，唇圆 | 后元音 |\n| ئۆ (ö)   | /ø/      | 类似德语 ö，或汉语“约”的韵母 | 前元音 |\n| ئۈ (ü)   | /y/      | 类似汉语“鱼”的韵母 | 前元音 |\n| ئې (ë)   | /e/      | 类似英语 bed 中的 e，口型较小 | 前元音 |\n| ئى (i)   | /i/      | 类似“衣” | 透明元音 |\n\n### 前元音 vs 后元音\n\n- **后元音**：ئا (a)、ئو (o)、ئۇ (u)。发音时舌位靠后。\n- **前元音**：ئە (e)、ئۆ (ö)、ئۈ (ü)、ئې (ë)。发音时舌位靠前。\n- **透明元音**：ئى (i) 是透明元音，它不强制要求词内其他元音与之和谐，可以出现在前元音或后元音的词中。\n\n### 元音和谐的基本规则\n\n维吾尔语中，一个词内的元音通常要么都是前元音，要么都是后元音。这就是元音和谐。例如：\n\n- 后元音词：ئالما (alma) 苹果 — 两个元音都是后元音 a。\n- 前元音词：ئۆي (öy) 家 — 元音 ö 是前元音。\n- 混合元音词：通常不允许，但借词或复合词可能例外。\n\n透明元音 i 可以出现在前后元音词中，不影响和谐。例如：\n- كىچىك (kichik) 小的 — 元音 i 是透明元音，词内其他元音 i 也是透明元音，所以不违反和谐。\n- ئېسىل (esil) 优秀的 — 元音 e 是前元音，i 是透明元音，可以共存。\n\n### 如何判断一个词的前后元音属性\n\n1. 看词中第一个元音（如果第一个元音是 i，则看下一个非透明元音）。\n2. 如果第一个非透明元音是后元音（a, o, u），则整个词按后元音处理，添加后缀时使用后元音变体。\n3. 如果第一个非透明元音是前元音（e, ö, ü, ë），则整个词按前元音处理，添加后缀时使用前元音变体。\n\n例如：\n- ئالما (alma) → 后元音词，复数后缀用 -لار (-lar)：ئالمىلار (almilar)\n- ئۆي (öy) → 前元音词，复数后缀用 -لەر (-ler)：ئۆيلەر (öyler)\n\n### 练习：识别元音\n\n请指出下列词中划线元音是前元音还是后元音：\n1. ئالما (alma) 中的 a → 后元音\n2. ئۈزۈم (üzüm) 中的 ü → 前元音\n3. ئوت (ot) 中的 o → 后元音\n4. ئېسىل (esil) 中的 e → 前元音\n5. ئىش (ish) 中的 i → 透明元音\n\n掌握 8 元音及其前后分类是学习维吾尔语的关键一步，后续所有语法后缀的添加都依赖于元音和谐规则。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个词中的元音全是后元音？",
+        "options": ["ئالما", "ئۆي", "ئۈزۈم", "ئېسىل"],
+        "answer": 0,
+        "explanation": "ئالما 中的两个元音都是后元音 a。其他选项都包含前元音：ئۆي 中的 ö，ئۈزۈم 中的 ü，ئېسىل 中的 e。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个元音是透明元音，可以出现在前元音或后元音词中？",
+        "options": ["ئا", "ئو", "ئى", "ئۆ"],
+        "answer": 2,
+        "explanation": "ئى (i) 是透明元音，不强制要求词内其他元音与之和谐。ئا 和 ئو 是后元音，ئۆ 是前元音。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئۆي 一词的第一个元音是____（请填写字母，如 ئا），它属于____元音（前/后）。",
+        "answer": "ئۆ，前",
+        "explanation": "ئۆي 的第一个元音是 ئۆ，它是前元音。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "ئالما 一词的第一个元音是____，它属于____元音。",
+        "answer": "ئا，后",
+        "explanation": "ئالما 的第一个元音是 ئا，它是后元音。"
+      }
+    ]
+  },
+  "title": "第5课：8 元音系统与前后分类"
+}

@@ -1,0 +1,399 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["auth", "learn-languages", "public"]
+}
+
+// ============================================
+// System Config & Capabilities
+// ============================================
+
+model SystemConfig {
+  id          Int      @id @default(1)
+  signup      Boolean  @default(true)
+  userProfile Boolean  @default(true)
+  social      Boolean  @default(true)
+  email       Boolean  @default(true)
+  services    Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@schema("learn-languages")
+  @@map("system_config")
+}
+
+// ============================================
+// User & Auth
+// ============================================
+
+model User {
+  id              String         @id
+  name            String
+  email           String         @unique
+  emailVerified   Boolean        @default(false)
+  image           String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  username        String         @unique
+  displayUsername String?
+  accounts        Account[]
+  decks           Deck[]
+  deckFavorites   DeckFavorite[]
+  sessions        Session[]
+  followers       Follow[]       @relation("UserFollowers")
+  following       Follow[]       @relation("UserFollowing")
+  activities      ActivityLog[]
+  apiKeys         ApiKey[]
+  courseEnrollments CourseEnrollment[]
+  lessonProgress  LessonProgress[]
+  courseComments  CourseComment[]
+  courseRatings   CourseRating[]
+  userProfile     UserProfile?
+  authEvents      AuthEvent[]
+
+  @@schema("auth")
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@schema("auth")
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@schema("auth")
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@schema("auth")
+  @@map("verification")
+}
+
+model AuthEvent {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String?
+  ip         String?
+  userAgent  String?  @db.Text
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@schema("auth")
+  @@map("authevent")
+}
+
+// ============================================
+// User Profile (learn-languages; split from auth.User in T1)
+// ============================================
+
+model UserProfile {
+  id              String    @id @default(cuid())
+  userId          String
+  bio             String?   @db.Text
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  lastActiveDate  DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([userId], map: "user_profile_userId_unique")
+  @@schema("learn-languages")
+  @@map("user_profile")
+}
+
+// ============================================
+// Deck & Card
+// ============================================
+
+enum Visibility {
+  PUBLIC
+  PRIVATE
+
+  @@schema("public")
+}
+
+enum CardType {
+  WORD
+  PHRASE
+  SENTENCE
+
+  @@schema("public")
+}
+
+model Deck {
+  id         Int            @id @default(autoincrement())
+  name       String
+  desc       String         @default("") @db.Text
+  userId     String
+  visibility Visibility     @default(PRIVATE)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  sortOrder  Int            @default(0)
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards      Card[]
+  favorites  DeckFavorite[]
+
+  @@index([userId])
+  @@index([visibility])
+  @@schema("learn-languages")
+  @@map("decks")
+}
+
+model Card {
+  id        Int           @id @default(autoincrement())
+  deckId    Int
+  word      String
+  ipa       String?
+  queryLang String
+  cardType  CardType      @default(WORD)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  sortOrder Int           @default(0)
+  hidden    Boolean       @default(false)
+  deck      Deck          @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  meanings  CardMeaning[]
+
+  @@index([deckId])
+  @@index([word])
+  @@schema("learn-languages")
+  @@map("cards")
+}
+
+model CardMeaning {
+  id           Int      @id @default(autoincrement())
+  cardId       Int
+  partOfSpeech String?
+  definition   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  card         Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  examples     CardExample[]
+
+  @@index([cardId])
+  @@schema("learn-languages")
+  @@map("card_meanings")
+}
+
+model CardExample {
+  id          Int      @id @default(autoincrement())
+  meaningId   Int
+  example     String
+  translation String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  meaning     CardMeaning @relation(fields: [meaningId], references: [id], onDelete: Cascade)
+
+  @@index([meaningId])
+  @@schema("learn-languages")
+  @@map("card_examples")
+}
+
+model DeckFavorite {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  deckId    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deck      Deck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deckId])
+  @@index([userId])
+  @@index([deckId])
+  @@schema("learn-languages")
+  @@map("deck_favorites")
+}
+
+// ============================================
+// Social
+// ============================================
+
+model Follow {
+  id          String   @id @default(cuid())
+  followerId  String   @map("follower_id")
+  followingId String   @map("following_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  follower  User @relation("UserFollowers", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("UserFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+  @@schema("learn-languages")
+  @@map("follows")
+}
+
+// ============================================
+// API Keys (for REST API access)
+// ============================================
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  keyHash    String    @unique
+  keyPrefix  String
+  userId     String
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@schema("learn-languages")
+  @@map("api_keys")
+}
+
+// ============================================
+// Activity Log (audit trail of user operations)
+// ============================================
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String?
+  entityId   String?
+  ip         String?
+  userAgent  String?  @db.Text
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@schema("learn-languages")
+  @@map("activity_logs")
+}
+
+// ============================================
+// Courses — official course content is served from JSON files in
+// src/data/courses/. Per-user data below references courses/chapters
+// by stable string slug IDs (e.g. "uyghur", "l01").
+// ============================================
+
+model LessonProgress {
+  id            Int      @id @default(autoincrement())
+  userId        String
+  chapterItemId String
+  status        String   @default("not_started")
+  lastViewedAt  DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chapterItemId])
+  @@index([userId])
+  @@schema("learn-languages")
+  @@map("lesson_progress")
+}
+
+model CourseComment {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      String
+  chapterItemId String?
+  content       String   @db.Text
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([courseId, chapterItemId])
+  @@index([userId])
+  @@schema("learn-languages")
+  @@map("course_comments")
+}
+
+model CourseRating {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  courseId  String
+  rating    Int
+  review    String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@schema("learn-languages")
+  @@map("course_ratings")
+}
+
+model CourseEnrollment {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
+  @@schema("learn-languages")
+  @@map("course_enrollments")
+}
+
+model AiCache {
+  id        Int      @id @default(autoincrement())
+  operation String
+  cacheKey  String   @unique
+  input     Json
+  output    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([operation])
+  @@schema("learn-languages")
+  @@map("ai_cache")
+}

@@ -1,0 +1,221 @@
+{
+  "article": {
+    "translation": "今天是个好天气。马可和露琪亚在家。马可向露琪亚介绍他的家人。他说：‘这是我的奶奶。她叫玛丽亚。这是我的爷爷。他叫朱塞佩。’露琪亚看着照片说：‘你的爷爷奶奶很和蔼。你的房子很漂亮。’马可微笑着回答：‘谢谢，我们的房子虽小但舒适。’然后马可展示他的房间。‘我的床很舒服，’他说。露琪亚还看到了马可的猫。‘你的猫很可爱，’她说。马可很高兴。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è una bella giornata.",
+        "Marco e Lucia sono a casa.",
+        "Marco presenta la sua famiglia a Lucia.",
+        "Lui dice: 'Questa è la mia nonna. Lei si chiama Maria. Questo è il mio nonno. Lui si chiama Giuseppe.' Lucia guarda le foto e dice: 'I tuoi nonni sono simpatici. La tua casa è molto bella.' Marco sorride e risponde: 'Grazie, la nostra casa è piccola ma accogliente.' Poi Marco mostra la sua camera.",
+        "'Il mio letto è comodo,' dice.",
+        "Lucia vede anche il gatto di Marco.",
+        "'Il tuo gatto è molto carino,' dice lei.",
+        "Marco è contento."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好露琪亚，欢迎来我家！",
+        "gender": "male",
+        "sentences": ["Ciao Lucia, benvenuta a casa mia!"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "谢谢马可。你的房子很漂亮。",
+        "gender": "female",
+        "sentences": ["Grazie Marco.", "La tua casa è molto bella."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢。我给你介绍我的家人。这是我的奶奶，玛丽亚。",
+        "gender": "male",
+        "sentences": ["Grazie.", "Ti presento la mia famiglia.", "Questa è la mia nonna, Maria."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "很高兴认识您，玛丽亚女士。你们的爷爷奶奶很和蔼。",
+        "gender": "female",
+        "sentences": ["Piacere, signora Maria.", "I vostri nonni sono simpatici."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，他们很友善。这是我的猫，罗密欧。",
+        "gender": "male",
+        "sentences": ["Sì, sono molto gentili.", "E questo è il mio gatto, Romeo."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "哦，你的猫真漂亮！我也有一只猫，但它很小。",
+        "gender": "female",
+        "sentences": ["Oh, il tuo gatto è bellissimo!", "Anche io ho un gatto, ma è piccolo."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "真的吗？你的猫叫什么名字？",
+        "gender": "male",
+        "sentences": ["Davvero?", "Come si chiama il tuo gatto?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "它叫莱奥。是一只黑白相间的猫。",
+        "gender": "female",
+        "sentences": ["Si chiama Leo.", "È un gatto bianco e nero."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "真可爱！也许有一天我们可以让它们认识。",
+        "gender": "male",
+        "sentences": ["Che carino!", "Forse un giorno possiamo farli conoscere."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "那太好了。谢谢邀请，马可。",
+        "gender": "female",
+        "sentences": ["Sarebbe bello.", "Grazie per l'invito, Marco."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "nonna",
+        "pronunciation": "/ˈnɔnna/",
+        "translation": "奶奶，外婆",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mia nonna si chiama Maria.",
+        "exampleTranslation": "我的奶奶叫玛丽亚。"
+      },
+      {
+        "word": "nonno",
+        "pronunciation": "/ˈnɔnno/",
+        "translation": "爷爷，外公",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il tuo nonno è simpatico.",
+        "exampleTranslation": "你的爷爷很和蔼。"
+      },
+      {
+        "word": "mio",
+        "pronunciation": "/ˈmi.o/",
+        "translation": "我的",
+        "partOfSpeech": "物主形容词（阳性单数）",
+        "example": "Questo è il mio libro.",
+        "exampleTranslation": "这是我的书。"
+      },
+      {
+        "word": "tua",
+        "pronunciation": "/ˈtu.a/",
+        "translation": "你的",
+        "partOfSpeech": "物主形容词（阴性单数）",
+        "example": "La tua casa è bella.",
+        "exampleTranslation": "你的房子很漂亮。"
+      },
+      {
+        "word": "nostra",
+        "pronunciation": "/ˈnɔstra/",
+        "translation": "我们的",
+        "partOfSpeech": "物主形容词（阴性单数）",
+        "example": "La nostra famiglia è grande.",
+        "exampleTranslation": "我们的家庭很大。"
+      },
+      {
+        "word": "vostri",
+        "pronunciation": "/ˈvɔstri/",
+        "translation": "你们的",
+        "partOfSpeech": "物主形容词（阳性复数）",
+        "example": "I vostri nonni sono gentili.",
+        "exampleTranslation": "你们的爷爷奶奶很友善。"
+      },
+      {
+        "word": "gatto",
+        "pronunciation": "/ˈɡatto/",
+        "translation": "猫",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il mio gatto si chiama Romeo.",
+        "exampleTranslation": "我的猫叫罗密欧。"
+      },
+      {
+        "word": "casa",
+        "pronunciation": "/ˈkaːza/",
+        "translation": "房子，家",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La tua casa è accogliente.",
+        "exampleTranslation": "你的房子很舒适。"
+      },
+      {
+        "word": "simpatico",
+        "pronunciation": "/simˈpaːtiko/",
+        "translation": "和蔼的，讨人喜欢的",
+        "partOfSpeech": "形容词",
+        "example": "I tuoi nonni sono simpatici.",
+        "exampleTranslation": "你的爷爷奶奶很和蔼。"
+      },
+      {
+        "word": "bellissimo",
+        "pronunciation": "/belˈlissimo/",
+        "translation": "非常漂亮的",
+        "partOfSpeech": "形容词（绝对最高级）",
+        "example": "Il tuo gatto è bellissimo.",
+        "exampleTranslation": "你的猫非常漂亮。"
+      },
+      {
+        "word": "presentare",
+        "pronunciation": "/prezenˈtaːre/",
+        "translation": "介绍",
+        "partOfSpeech": "动词（-are）",
+        "example": "Ti presento la mia famiglia.",
+        "exampleTranslation": "我给你介绍我的家人。"
+      },
+      {
+        "word": "chiamarsi",
+        "pronunciation": "/kjaˈmarsi/",
+        "translation": "名叫，称为",
+        "partOfSpeech": "动词（反身）",
+        "example": "Come si chiama il tuo gatto?",
+        "exampleTranslation": "你的猫叫什么名字？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 物主形容词与定冠词的搭配\n\n在意大利语中，物主形容词（mio, tuo, suo, nostro, vostro, loro）通常需要与定冠词连用。例如：\n- **il mio libro**（我的书）\n- **la tua casa**（你的房子）\n- **i nostri amici**（我们的朋友）\n- **le vostre foto**（你们的照片）\n\n### 例外：亲属关系（单数）\n当物主形容词修饰单数的亲属名词（如 padre, madre, fratello, sorella, nonno, nonna 等）时，通常**省略定冠词**。例如：\n- **mio padre**（我的父亲）而不是 *il mio padre*\n- **tua madre**（你的母亲）\n- **suo fratello**（他的兄弟）\n- **nostra nonna**（我们的奶奶）\n\n但注意：\n- 如果亲属名词是复数形式，则必须使用定冠词：**i miei genitori**（我的父母）\n- 如果亲属名词带有修饰语（如形容词），则通常使用定冠词：**il mio caro nonno**（我亲爱的爷爷）\n- 对于loro（他们的），即使修饰单数亲属，也保留定冠词：**il loro padre**（他们的父亲）\n\n### 物主形容词与名词的性数一致\n物主形容词必须与所修饰的名词在性和数上保持一致。下表总结了物主形容词的形式：\n\n| 人称 | 阳性单数 | 阴性单数 | 阳性复数 | 阴性复数 |\n|------|----------|----------|----------|----------|\n| 我的  | mio      | mia      | miei     | mie      |\n| 你的  | tuo      | tua      | tuoi     | tue      |\n| 他/她/它的 | suo | sua | suoi | sue |\n| 我们的 | nostro | nostra | nostri | nostre |\n| 你们的 | vostro | vostra | vostri | vostre |\n| 他们的 | loro | loro | loro | loro |\n\n注意：loro 是不变的，始终为 loro。\n\n### 例句对比\n\n| 带定冠词（一般情况） | 不带定冠词（单数亲属） |\n|----------------------|------------------------|\n| il mio libro         | mio padre              |\n| la tua casa          | tua madre              |\n| i suoi amici         | suo fratello           |\n| le nostre foto       | nostra sorella         |\n| i vostri genitori    | vostro nonno           |\n| il loro gatto        | il loro padre（保留冠词）|\n\n### 总结\n- 一般情况下，物主形容词前要加定冠词。\n- 单数亲属名词（如 padre, madre, fratello, sorella, nonno, nonna）前省略定冠词，但复数亲属名词或带有修饰语时需加冠词。\n- 物主形容词必须与名词的性数一致。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta? (哪句话是正确的？)",
+        "options": [
+          "Il mio nonno è simpatico.",
+          "Mio nonno è simpatico.",
+          "Mio il nonno è simpatico.",
+          "Nonno mio è simpatico."
+        ],
+        "answer": 1,
+        "explanation": "单数亲属名词前省略定冠词，所以正确形式是 'Mio nonno è simpatico.'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: 'Questa è ______ casa.' (这是______房子。)",
+        "options": ["mio", "mia", "miei", "mie"],
+        "answer": 1,
+        "explanation": "casa 是阴性单数，所以物主形容词应为 mia。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: '______ (我的) genitori sono simpatici.'",
+        "answer": "I miei",
+        "explanation": "genitori 是阳性复数，且是亲属名词复数，需用定冠词 i 和物主形容词 miei。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: '______ (你们的) nonna è molto gentile.'",
+        "answer": "Vostra",
+        "explanation": "nonna 是阴性单数亲属名词，省略冠词，物主形容词用 vostra。"
+      }
+    ]
+  },
+  "title": "第2课：物主形容词与定冠词的搭配"
+}

@@ -1,0 +1,210 @@
+{
+  "article": {
+    "translation": "今天玛丽亚去市场。她想买一些水果。她看到一些漂亮的苹果，就买了它们。然后她看到一个朋友，保罗。她向他打招呼并问：‘你好吗？’保罗回答：‘很好，谢谢。你买了苹果吗？’玛丽亚说：‘是的，我买了它们。’保罗也想要一些苹果，但他没有钱。玛丽亚为他买了它们。他感谢她。最后，玛丽亚回家吃了一个苹果。她很高兴。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Oggi Maria va al mercato.",
+        "Lei vuole comprare della frutta.",
+        "Vede delle mele belle e le compra.",
+        "Poi vede un amico, Paolo.",
+        "Lo saluta e chiede: 'Come stai?' Paolo risponde: 'Bene, grazie. Hai comprato le mele?' Maria dice: 'Sì, le ho comprate.' Paolo vuole anche lui delle mele, ma non ha soldi.",
+        "Maria le compra per lui.",
+        "Lui la ringrazia.",
+        "Alla fine, Maria torna a casa e mangia una mela.",
+        "È contenta."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "translation": "早上好，先生。我想买一些苹果。",
+        "gender": "female",
+        "sentences": ["Buongiorno, signore.", "Vorrei comprare delle mele."]
+      },
+      {
+        "speaker": "Venditore",
+        "translation": "早上好，女士。今天的苹果非常好。您想要多少？",
+        "gender": "male",
+        "sentences": ["Buongiorno, signora.", "Le mele sono molto buone oggi.", "Quante ne vuole?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我拿六个。您看到了吗？它们很漂亮。",
+        "gender": "female",
+        "sentences": ["Ne prendo sei.", "Le vede?", "Sono belle."]
+      },
+      {
+        "speaker": "Venditore",
+        "translation": "是的，我看到了。给您，我把它们放进袋子里。您还要别的吗？",
+        "gender": "male",
+        "sentences": ["Sì, le vedo.", "Ecco, le metto nel sacchetto.", "Vuole altro?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "不，谢谢。多少钱？",
+        "gender": "female",
+        "sentences": ["No, grazie.", "Quanto costano?"]
+      },
+      {
+        "speaker": "Venditore",
+        "translation": "三欧元。您用现金支付吗？",
+        "gender": "male",
+        "sentences": ["Sono tre euro.", "Li paga in contanti?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "是的，给您三欧元。谢谢。",
+        "gender": "female",
+        "sentences": ["Sì, ecco tre euro.", "Grazie."]
+      },
+      {
+        "speaker": "Venditore",
+        "translation": "谢谢您。再见！",
+        "gender": "male",
+        "sentences": ["Grazie a lei.", "Arrivederci!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vedere",
+        "pronunciation": "/veˈdeːre/",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "Vedo la mela.",
+        "exampleTranslation": "我看见苹果。"
+      },
+      {
+        "word": "comprare",
+        "pronunciation": "/komˈpraːre/",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "Compro la frutta.",
+        "exampleTranslation": "我买水果。"
+      },
+      {
+        "word": "mela",
+        "pronunciation": "/ˈmeːla/",
+        "translation": "苹果",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mela è rossa.",
+        "exampleTranslation": "苹果是红色的。"
+      },
+      {
+        "word": "frutta",
+        "pronunciation": "/ˈfrutta/",
+        "translation": "水果",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La frutta è buona.",
+        "exampleTranslation": "水果很好吃。"
+      },
+      {
+        "word": "mercato",
+        "pronunciation": "/merˈkaːto/",
+        "translation": "市场",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Vado al mercato.",
+        "exampleTranslation": "我去市场。"
+      },
+      {
+        "word": "amico",
+        "pronunciation": "/aˈmiːko/",
+        "translation": "朋友（阳性）",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Lui è un amico.",
+        "exampleTranslation": "他是一个朋友。"
+      },
+      {
+        "word": "salutare",
+        "pronunciation": "/saluˈtaːre/",
+        "translation": "打招呼",
+        "partOfSpeech": "动词",
+        "example": "Saluto l'amico.",
+        "exampleTranslation": "我向朋友打招呼。"
+      },
+      {
+        "word": "chiedere",
+        "pronunciation": "/ˈkjeːdere/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "Chiedo il prezzo.",
+        "exampleTranslation": "我问价格。"
+      },
+      {
+        "word": "rispondere",
+        "pronunciation": "/riˈspondere/",
+        "translation": "回答",
+        "partOfSpeech": "动词",
+        "example": "Lui risponde alla domanda.",
+        "exampleTranslation": "他回答问题。"
+      },
+      {
+        "word": "soldi",
+        "pronunciation": "/ˈsoldi/",
+        "translation": "钱",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "Non ho soldi.",
+        "exampleTranslation": "我没有钱。"
+      },
+      {
+        "word": "ringraziare",
+        "pronunciation": "/rinɡratˈtsjaːre/",
+        "translation": "感谢",
+        "partOfSpeech": "动词",
+        "example": "Ti ringrazio.",
+        "exampleTranslation": "我感谢你。"
+      },
+      {
+        "word": "contento",
+        "pronunciation": "/konˈtɛnto/",
+        "translation": "高兴的",
+        "partOfSpeech": "形容词",
+        "example": "Sono contento.",
+        "exampleTranslation": "我很高兴。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 直接宾语代词（Pronomi diretti）\n\n直接宾语代词用于代替直接宾语（动词直接作用的对象），以避免重复。在意大利语中，直接宾语代词有弱读形式（forma atona），通常放在动词前面，或者附着在不定式后面。\n\n### 形式\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (我) | ci (我们) |\n| 第二人称 | ti (你) | vi (你们) |\n| 第三人称 | lo (他/它，阳性), la (她/它，阴性) | li (他们/它们，阳性), le (她们/它们，阴性) |\n\n注意：第三人称单数还有形式“l'”用于元音开头的动词前，如“l'ho visto”（我见过他/它）。\n\n### 位置规则\n\n1. **在变位动词前**：直接宾语代词通常放在变位动词之前。\n   - 例如：Vedo la mela. → La vedo. (我看见苹果。→ 我看见它。)\n   - 例如：Compro le mele. → Le compro. (我买苹果。→ 我买它们。)\n\n2. **附着在不定式后**：当动词是不定式时，代词可以附着在不定式后面，并去掉不定式末尾的“-e”。\n   - 例如：Voglio comprare la mela. → Voglio comprarla. (我想买苹果。→ 我想买它。)\n   - 例如：Puoi vedere i libri? → Puoi vederli? (你能看见书吗？→ 你能看见它们吗？)\n\n3. **在复合时态中**：代词放在助动词之前，过去分词需要与代词性数一致（仅限第三人称）。\n   - 例如：Ho comprato la mela. → L'ho comprata. (我买了苹果。→ 我买了它。)\n   - 例如：Ho comprato le mele. → Le ho comprate. (我买了苹果。→ 我买了它们。)\n\n### 例句对比\n\n| 原句 | 代词句 | 翻译 |\n|------|--------|------|\n| Vedo Maria. | La vedo. | 我看见玛丽亚。→ 我看见她。 |\n| Compro il libro. | Lo compro. | 我买书。→ 我买它。 |\n| Chiamo i ragazzi. | Li chiamo. | 我叫孩子们。→ 我叫他们。 |\n| Prendo le chiavi. | Le prendo. | 我拿钥匙。→ 我拿它们。 |\n| Vuoi vedere il film? | Vuoi vederlo? | 你想看电影吗？→ 你想看它吗？ |\n\n### 注意\n- 直接宾语代词不能用于介词之后，介词后需要使用重读形式（如me, te, lui, lei, noi, voi, loro）。\n- 在否定句中，代词放在动词前，否定词“non”放在代词前。例如：Non lo vedo. (我没看见它。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta per sostituire 'Vedo Maria.' con un pronome diretto.",
+        "options": ["La vedo.", "Lo vedo.", "Le vedo.", "Li vedo."],
+        "answer": 0,
+        "explanation": "Maria è femminile singolare, quindi si usa 'la'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Voglio comprarlo il libro.",
+          "Voglio lo comprare.",
+          "Lo voglio comprare.",
+          "Voglio comprare lo."
+        ],
+        "answer": 2,
+        "explanation": "Con i verbi modali, il pronome può stare prima del modale o attaccato all'infinito. 'Lo voglio comprare' è corretto."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Trasforma: 'Compro le mele.' usando un pronome diretto: _____ compro.",
+        "answer": "Le",
+        "explanation": "Le mele è femminile plurale, quindi 'le'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: 'Hai visto i ragazzi? Sì, _____ visti.'",
+        "answer": "li ho",
+        "explanation": "I ragazzi è maschile plurale, quindi 'li', e il participio passato 'visti' concorda."
+      }
+    ]
+  },
+  "title": "第1课：直接宾语代词（mi, ti, lo, la, ci, vi, li, le）"
+}

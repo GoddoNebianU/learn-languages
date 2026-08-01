@@ -1,0 +1,13 @@
+{
+  "name": "Learn Languages",
+  "short_name": "LearnLang",
+  "description": "AI-powered language learning platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#35786f",
+  "icons": [
+    { "src": "/icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

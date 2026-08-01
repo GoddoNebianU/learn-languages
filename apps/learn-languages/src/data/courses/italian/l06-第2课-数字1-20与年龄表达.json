@@ -1,0 +1,213 @@
+{
+  "article": {
+    "translation": "今天是马可的生日。他18岁。他的朋友露琪亚19岁。马可说：“祝我生日快乐！”露琪亚问：“你几岁？”马可回答：“我18岁。你呢？”露琪亚说：“我19岁。”然后其他朋友来了：乔瓦尼20岁，索菲亚17岁。大家一起庆祝。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è il compleanno di Marco.",
+        "Lui ha 18 anni.",
+        "La sua amica Lucia ha 19 anni.",
+        "Marco dice: \"Buon compleanno a me!\" Lucia chiede: \"Quanti anni hai?\" Marco risponde: \"Ho 18 anni. E tu?\" Lucia dice: \"Io ho 19 anni.\" Poi arrivano altri amici: Giovanni ha 20 anni, Sofia ha 17 anni.",
+        "Tutti festeggiano insieme."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好露琪亚！今天是我的生日。",
+        "gender": "male",
+        "sentences": ["Ciao Lucia!", "Oggi è il mio compleanno."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "恭喜马可！你几岁了？",
+        "gender": "female",
+        "sentences": ["Auguri Marco!", "Quanti anni hai?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢！我18岁。你呢？",
+        "gender": "male",
+        "sentences": ["Grazie!", "Ho 18 anni.", "E tu?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "我19岁。你比我年轻！",
+        "gender": "female",
+        "sentences": ["Io ho 19 anni.", "Sei più giovane di me!"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，但你更大。乔瓦尼几岁？",
+        "gender": "male",
+        "sentences": ["Sì, ma tu sei più grande.", "Quanti anni ha Giovanni?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "乔瓦尼20岁。他是最大的。",
+        "gender": "female",
+        "sentences": ["Giovanni ha 20 anni.", "È il più grande."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "那索菲亚呢？她几岁？",
+        "gender": "male",
+        "sentences": ["E Sofia?", "Quanti anni ha?"]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "索菲亚17岁。她是最年轻的。",
+        "gender": "female",
+        "sentences": ["Sofia ha 17 anni.", "È la più giovane."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "那么我们四个人：18、19、20和17岁。",
+        "gender": "male",
+        "sentences": ["Allora siamo in quattro: 18, 19, 20 e 17 anni."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "没错！再次祝你生日快乐！",
+        "gender": "female",
+        "sentences": ["Esatto!", "Buon compleanno ancora!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "compleanno",
+        "pronunciation": "/kompleˈanno/",
+        "translation": "生日",
+        "partOfSpeech": "名词",
+        "example": "Oggi è il mio compleanno.",
+        "exampleTranslation": "今天是我的生日。"
+      },
+      {
+        "word": "anno",
+        "pronunciation": "/ˈanno/",
+        "translation": "年；岁",
+        "partOfSpeech": "名词",
+        "example": "Ho 18 anni.",
+        "exampleTranslation": "我18岁。"
+      },
+      {
+        "word": "quanti",
+        "pronunciation": "/ˈkwanti/",
+        "translation": "多少（复数）",
+        "partOfSpeech": "疑问形容词",
+        "example": "Quanti anni hai?",
+        "exampleTranslation": "你几岁？"
+      },
+      {
+        "word": "avere",
+        "pronunciation": "/aˈvere/",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Io ho un libro.",
+        "exampleTranslation": "我有一本书。"
+      },
+      {
+        "word": "giovane",
+        "pronunciation": "/ˈdʒovane/",
+        "translation": "年轻的",
+        "partOfSpeech": "形容词",
+        "example": "Lei è giovane.",
+        "exampleTranslation": "她很年轻。"
+      },
+      {
+        "word": "grande",
+        "pronunciation": "/ˈɡrande/",
+        "translation": "大的；年长的",
+        "partOfSpeech": "形容词",
+        "example": "Lui è grande.",
+        "exampleTranslation": "他年纪大。"
+      },
+      {
+        "word": "più",
+        "pronunciation": "/pju/",
+        "translation": "更",
+        "partOfSpeech": "副词",
+        "example": "Marco è più giovane di Lucia.",
+        "exampleTranslation": "马可比露琪亚年轻。"
+      },
+      {
+        "word": "di",
+        "pronunciation": "/di/",
+        "translation": "的；比",
+        "partOfSpeech": "介词",
+        "example": "Il libro di Marco.",
+        "exampleTranslation": "马可的书。"
+      },
+      {
+        "word": "auguri",
+        "pronunciation": "/awˈɡuri/",
+        "translation": "祝贺",
+        "partOfSpeech": "名词",
+        "example": "Auguri per il compleanno!",
+        "exampleTranslation": "生日快乐！"
+      },
+      {
+        "word": "insieme",
+        "pronunciation": "/inˈsjɛme/",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "Festeggiamo insieme.",
+        "exampleTranslation": "我们一起庆祝。"
+      },
+      {
+        "word": "esatto",
+        "pronunciation": "/eˈzatto/",
+        "translation": "正确的",
+        "partOfSpeech": "形容词",
+        "example": "La risposta è esatta.",
+        "exampleTranslation": "答案是正确的。"
+      },
+      {
+        "word": "ancora",
+        "pronunciation": "/anˈkora/",
+        "translation": "还；再",
+        "partOfSpeech": "副词",
+        "example": "Ancora un caffè?",
+        "exampleTranslation": "再来一杯咖啡？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 数字1-20\n\n意大利语数字1-20需要记忆，注意11-16有规律（-dici结尾），17-19是10+7等。\n\n| 数字 | 意大利语 | 数字 | 意大利语 |\n|------|----------|------|----------|\n| 1 | uno | 11 | undici |\n| 2 | due | 12 | dodici |\n| 3 | tre | 13 | tredici |\n| 4 | quattro | 14 | quattordici |\n| 5 | cinque | 15 | quindici |\n| 6 | sei | 16 | sedici |\n| 7 | sette | 17 | diciassette |\n| 8 | otto | 18 | diciotto |\n| 9 | nove | 19 | diciannove |\n| 10 | dieci | 20 | venti |\n\n注意：uno在阳性名词前变为un，如un libro；在阴性名词前变为una，如una casa。\n\n## 用avere表达年龄\n\n在意大利语中，表达年龄使用动词avere（有），而不是essere（是）。结构是：\n\n**主语 + avere (变位) + 数字 + anni**\n\n例如：\n- Io ho 18 anni. （我18岁。）\n- Tu hai 20 anni. （你20岁。）\n- Lui/Lei ha 19 anni. （他/她19岁。）\n- Noi abbiamo 17 anni. （我们17岁。）\n- Voi avete 16 anni. （你们16岁。）\n- Loro hanno 15 anni. （他们15岁。）\n\n注意：avere的变位是不规则的，需要记忆。\n\n| 人称 | 变位 |\n|------|------|\n| io | ho |\n| tu | hai |\n| lui/lei/Lei | ha |\n| noi | abbiamo |\n| voi | avete |\n| loro | hanno |\n\n## 提问年龄\n\n问年龄用疑问词quanto（多少），注意要与名词anni保持性数一致（quanti是阳性复数）：\n\n- Quanti anni hai? （你几岁？）\n- Quanti anni ha lui/lei? （他/她几岁？）\n\n回答时用avere的相应变位。\n\n## 比较年龄\n\n使用più...di（比...更...）结构：\n\n- Marco è più giovane di Lucia. （马可比露琪亚年轻。）\n- Lucia è più grande di Marco. （露琪亚比马可年长。）\n\n注意：grande（大的）可以表示年长，giovane（年轻的）表示年轻。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice '我20岁' in italiano?",
+        "options": ["Io sono 20 anni.", "Io ho 20 anni.", "Io avere 20 anni.", "Io hai 20 anni."],
+        "answer": 1,
+        "explanation": "表达年龄用avere（有），不是essere。正确形式是'Io ho 20 anni.'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è il numero 17 in italiano?",
+        "options": ["diciassette", "diciannove", "diciotto", "sedici"],
+        "answer": 0,
+        "explanation": "17是diciassette，18是diciotto，19是diciannove，16是sedici。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Lei ______ 19 anni. (avere, terza persona singolare)",
+        "answer": "ha",
+        "explanation": "Lei是第三人称单数，avere变位为ha。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "______ anni hai? (domanda per età)",
+        "answer": "Quanti",
+        "explanation": "问年龄用Quanti anni hai?，注意quanti是复数阳性形式。"
+      }
+    ]
+  },
+  "title": "第2课：数字1-20与年龄表达"
+}

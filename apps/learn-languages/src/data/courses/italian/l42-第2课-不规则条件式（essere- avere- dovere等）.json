@@ -1,0 +1,216 @@
+{
+  "article": {
+    "translation": "如果我能，我会环游世界。但我首先应该完成学业。我想去日本和韩国。你愿意和我一起去吗？我和我哥哥明年会出发。他想学日语。我们需要存很多钱。你会做什么？",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Se potessi, viaggerei per il mondo.",
+        "Ma prima dovrei finire gli studi.",
+        "Vorrei visitare il Giappone e la Corea.",
+        "Saresti disposto a venire con me?",
+        "Io e mio fratello partiremmo l'anno prossimo.",
+        "Lui vorrebbe imparare il giapponese.",
+        "Noi dovremmo risparmiare molti soldi.",
+        "Tu che cosa faresti?"
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "早上好，罗西女士。您能帮我拿这个行李箱吗？",
+        "gender": "male",
+        "sentences": ["Buongiorno, signora Rossi.", "Potrebbe aiutarmi con questa valigia?"]
+      },
+      {
+        "speaker": "Signora Rossi",
+        "translation": "当然，马可。你想把它放在哪里？",
+        "gender": "female",
+        "sentences": ["Certo, Marco.", "Dove vorresti metterla?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "如果可能的话，我会把它放在我旁边的座位上。",
+        "gender": "male",
+        "sentences": ["La metterei sul sedile accanto a me, se fosse possibile."]
+      },
+      {
+        "speaker": "Signora Rossi",
+        "translation": "好的。但你应该问问列车员。他可能有规定。",
+        "gender": "female",
+        "sentences": [
+          "D'accordo.",
+          "Ma dovresti chiedere al controllore.",
+          "Lui potrebbe avere delle regole."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "您说得对。没有您我该怎么办？",
+        "gender": "male",
+        "sentences": ["Ha ragione.", "Che cosa farei senza di lei?"]
+      },
+      {
+        "speaker": "Signora Rossi",
+        "translation": "别客气。如果你还需要什么，我会在这里。",
+        "gender": "female",
+        "sentences": ["Figurati.", "Se avessi bisogno di altro, sarei qui."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "非常感谢。我还想要一杯咖啡，但我没有硬币。",
+        "gender": "male",
+        "sentences": ["Grazie mille.", "Vorrei anche un caffè, ma non ho monete."]
+      },
+      {
+        "speaker": "Signora Rossi",
+        "translation": "我会借给你钱，但我只有纸币。你可以请酒吧服务员换开。",
+        "gender": "female",
+        "sentences": [
+          "Ti presterei dei soldi, ma ho solo banconote.",
+          "Potresti chiedere al barista di cambiare."
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "potere",
+        "pronunciation": "/poˈteːre/",
+        "translation": "能够，可以",
+        "partOfSpeech": "动词",
+        "example": "Potrei entrare?",
+        "exampleTranslation": "我可以进来吗？"
+      },
+      {
+        "word": "volere",
+        "pronunciation": "/voˈleːre/",
+        "translation": "想要",
+        "partOfSpeech": "动词",
+        "example": "Vorrei un caffè, per favore.",
+        "exampleTranslation": "我想要一杯咖啡，谢谢。"
+      },
+      {
+        "word": "dovere",
+        "pronunciation": "/doˈveːre/",
+        "translation": "应该，必须",
+        "partOfSpeech": "动词",
+        "example": "Dovresti studiare di più.",
+        "exampleTranslation": "你应该更努力学习。"
+      },
+      {
+        "word": "essere",
+        "pronunciation": "/ˈɛssere/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Sarei felice di aiutarti.",
+        "exampleTranslation": "我会很高兴帮助你。"
+      },
+      {
+        "word": "avere",
+        "pronunciation": "/aˈveːre/",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Avrei bisogno di un consiglio.",
+        "exampleTranslation": "我需要一个建议。"
+      },
+      {
+        "word": "andare",
+        "pronunciation": "/anˈdaːre/",
+        "translation": "去",
+        "partOfSpeech": "动词",
+        "example": "Andrei al mare se facesse bel tempo.",
+        "exampleTranslation": "如果天气好，我会去海边。"
+      },
+      {
+        "word": "fare",
+        "pronunciation": "/ˈfaːre/",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "Che cosa faresti al mio posto?",
+        "exampleTranslation": "如果你是我，你会怎么做？"
+      },
+      {
+        "word": "dire",
+        "pronunciation": "/ˈdiːre/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "Direi di sì.",
+        "exampleTranslation": "我会说是。"
+      },
+      {
+        "word": "venire",
+        "pronunciation": "/veˈniːre/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "Verresti con me al cinema?",
+        "exampleTranslation": "你愿意和我一起去看电影吗？"
+      },
+      {
+        "word": "rimanere",
+        "pronunciation": "/rimaˈneːre/",
+        "translation": "留下",
+        "partOfSpeech": "动词",
+        "example": "Rimarrei a casa se piovesse.",
+        "exampleTranslation": "如果下雨，我会待在家里。"
+      },
+      {
+        "word": "sapere",
+        "pronunciation": "/saˈpeːre/",
+        "translation": "知道",
+        "partOfSpeech": "动词",
+        "example": "Sapresti dirmi l'ora?",
+        "exampleTranslation": "你能告诉我时间吗？"
+      },
+      {
+        "word": "dare",
+        "pronunciation": "/ˈdaːre/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "Ti darei un passaggio se avessi la macchina.",
+        "exampleTranslation": "如果我有车，我会载你一程。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 不规则条件式现在时\n\n条件式现在时（condizionale presente）用于表达礼貌请求、愿望或假设。规则动词的条件式词尾为：-ei, -esti, -ebbe, -emmo, -este, -ebbero。但许多常用动词的词干不规则。\n\n### 常见不规则动词的条件式变位\n\n| 动词 | 词干 | 变位示例（io） |\n|------|------|----------------|\n| essere | sar- | sarei |\n| avere | avr- | avrei |\n| dovere | dovr- | dovrei |\n| potere | potr- | potrei |\n| volere | vorr- | vorrei |\n| andare | andr- | andrei |\n| fare | far- | farei |\n| dire | dir- | direi |\n| venire | verr- | verrei |\n| rimanere | rimarr- | rimarrei |\n| sapere | sapr- | saprei |\n| dare | dar- | darei |\n\n这些动词的条件式词尾与规则动词相同，但词干发生变化。例如：\n\n- **essere**: io sarei, tu saresti, lui/lei sarebbe, noi saremmo, voi sareste, loro sarebbero\n- **avere**: io avrei, tu avresti, lui/lei avrebbe, noi avremmo, voi avreste, loro avrebbero\n- **dovere**: io dovrei, tu dovresti, lui/lei dovrebbe, noi dovremmo, voi dovreste, loro dovrebbero\n\n### 用法\n\n1. **礼貌请求**: 用条件式代替直陈式使请求更客气。\n   - *Potrebbe aiutarmi?* （您能帮我吗？）比 *Può aiutarmi?* 更礼貌。\n   - *Vorrei un caffè.* （我想要一杯咖啡。）\n\n2. **愿望**: 表达愿望或假设。\n   - *Viaggerei per il mondo.* （我会环游世界。）\n   - *Se potessi, partirei.* （如果我能，我会出发。）\n\n3. **建议**: 用 *dovresti* 给出建议。\n   - *Dovresti studiare di più.* （你应该更努力学习。）\n\n### 对比：直陈式现在时 vs 条件式现在时\n\n| 直陈式 | 条件式 | 语气差异 |\n|--------|--------|----------|\n| Posso entrare? | Potrei entrare? | 条件式更礼貌 |\n| Voglio un caffè. | Vorrei un caffè. | 条件式更委婉 |\n| Devi farlo. | Dovresti farlo. | 条件式是建议，非命令 |\n\n注意：条件式的词干通常与简单将来时的词干相同（如 essere → sar-）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: 'Se avessi tempo, ______ al mare.'",
+        "options": ["andrei", "andavo", "andrò", "vado"],
+        "answer": 0,
+        "explanation": "条件式现在时表示假设：'如果我有时间，我会去海边。'"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale forma è corretta per una richiesta educata?",
+        "options": [
+          "Potresti passarmi il sale?",
+          "Puoi passarmi il sale?",
+          "Passami il sale!",
+          "Hai passato il sale?"
+        ],
+        "answer": 0,
+        "explanation": "条件式 'potresti' 是礼貌请求的常见形式。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Io non ______ (sapere) rispondere a questa domanda. (condizionale presente)",
+        "answer": "saprei",
+        "explanation": "sapere 的条件式词干为 sapr-，加上词尾 -ei 得到 saprei。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Loro ______ (dovere) parlare con il professore. (condizionale presente)",
+        "answer": "dovrebbero",
+        "explanation": "dovere 的条件式词干为 dovr-，第三人称复数词尾 -ebbero 得到 dovrebbero。"
+      }
+    ]
+  },
+  "title": "第2课：不规则条件式（essere, avere, dovere等）"
+}

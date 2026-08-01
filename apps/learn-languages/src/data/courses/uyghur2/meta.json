@@ -1,0 +1,275 @@
+{
+  "id": "uyghur2",
+  "course": {
+    "title": "维吾尔语零基础入门（A1）",
+    "description": "基于教学研究档案编写的 16 周零基础维吾尔语课程，针对中文母语者。严格遵循阿拉伯字母多感官教学、元音和谐贯穿、SOV 词序持续纠正、领属双层标记等核心教学原则。目标：达到 CEFR A1 水平。",
+    "language": "Uyghur",
+    "learnerLanguage": "Chinese"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：阿拉伯字母第一组与问候",
+      "lessons": [
+        {
+          "id": "l01",
+          "file": "l01.json"
+        },
+        {
+          "id": "l02",
+          "file": "l02.json"
+        },
+        {
+          "id": "l03",
+          "file": "l03.json"
+        },
+        {
+          "id": "l04",
+          "file": "l04.json"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：元音和谐系统与基础对话",
+      "lessons": [
+        {
+          "id": "l05",
+          "file": "l05.json"
+        },
+        {
+          "id": "l06",
+          "file": "l06.json"
+        },
+        {
+          "id": "l07",
+          "file": "l07.json"
+        },
+        {
+          "id": "l08",
+          "file": "l08.json"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：数字、家庭与领属双层标记",
+      "lessons": [
+        {
+          "id": "l09",
+          "file": "l09.json"
+        },
+        {
+          "id": "l10",
+          "file": "l10.json"
+        },
+        {
+          "id": "l11",
+          "file": "l11.json"
+        },
+        {
+          "id": "l12",
+          "file": "l12.json"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：现在-将来时与否定疑问",
+      "lessons": [
+        {
+          "id": "l13",
+          "file": "l13.json"
+        },
+        {
+          "id": "l14",
+          "file": "l14.json"
+        },
+        {
+          "id": "l15",
+          "file": "l15.json"
+        },
+        {
+          "id": "l16",
+          "file": "l16.json"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：核心格系统——向、位、从",
+      "lessons": [
+        {
+          "id": "l17",
+          "file": "l17.json"
+        },
+        {
+          "id": "l18",
+          "file": "l18.json"
+        },
+        {
+          "id": "l19",
+          "file": "l19.json"
+        },
+        {
+          "id": "l20",
+          "file": "l20.json"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：宾格、复数与购物对话",
+      "lessons": [
+        {
+          "id": "l21",
+          "file": "l21.json"
+        },
+        {
+          "id": "l22",
+          "file": "l22.json"
+        },
+        {
+          "id": "l23",
+          "file": "l23.json"
+        },
+        {
+          "id": "l24",
+          "file": "l24.json"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：时间表达与简单过去时",
+      "lessons": [
+        {
+          "id": "l25",
+          "file": "l25.json"
+        },
+        {
+          "id": "l26",
+          "file": "l26.json"
+        },
+        {
+          "id": "l27",
+          "file": "l27.json"
+        },
+        {
+          "id": "l28",
+          "file": "l28.json"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：形容词、颜色与餐厅点餐",
+      "lessons": [
+        {
+          "id": "l29",
+          "file": "l29.json"
+        },
+        {
+          "id": "l30",
+          "file": "l30.json"
+        },
+        {
+          "id": "l31",
+          "file": "l31.json"
+        },
+        {
+          "id": "l32",
+          "file": "l32.json"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：现在进行时与日常作息",
+      "lessons": [
+        {
+          "id": "l33",
+          "file": "l33.json"
+        },
+        {
+          "id": "l34",
+          "file": "l34.json"
+        },
+        {
+          "id": "l35",
+          "file": "l35.json"
+        },
+        {
+          "id": "l36",
+          "file": "l36.json"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：意愿、命令与约时间",
+      "lessons": [
+        {
+          "id": "l37",
+          "file": "l37.json"
+        },
+        {
+          "id": "l38",
+          "file": "l38.json"
+        },
+        {
+          "id": "l39",
+          "file": "l39.json"
+        },
+        {
+          "id": "l40",
+          "file": "l40.json"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：后置词、年龄与工作",
+      "lessons": [
+        {
+          "id": "l41",
+          "file": "l41.json"
+        },
+        {
+          "id": "l42",
+          "file": "l42.json"
+        },
+        {
+          "id": "l43",
+          "file": "l43.json"
+        },
+        {
+          "id": "l44",
+          "file": "l44.json"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：A1 阶段综合评估与产出",
+      "lessons": [
+        {
+          "id": "l45",
+          "file": "l45.json"
+        },
+        {
+          "id": "l46",
+          "file": "l46.json"
+        },
+        {
+          "id": "l47",
+          "file": "l47.json"
+        },
+        {
+          "id": "l48",
+          "file": "l48.json"
+        }
+      ]
+    }
+  ]
+}
