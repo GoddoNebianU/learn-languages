@@ -19,8 +19,7 @@
     "test": "vitest run",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "postinstall": "prisma generate",
-    "prepare": "husky"
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@goddonebianu/design-system": "workspace:*",

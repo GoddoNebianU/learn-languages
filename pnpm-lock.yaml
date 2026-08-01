@@ -15,6 +15,15 @@ importers:
       husky:
         specifier: ^9.0.0
         version: 9.1.7
+      lint-staged:
+        specifier: ^17.2.0
+        version: 17.2.0
+      prettier:
+        specifier: ^3.8.3
+        version: 3.9.6
+      prettier-plugin-tailwindcss:
+        specifier: ^0.7.2
+        version: 0.7.4(prettier@3.9.6)
 
   apps/learn-everything:
     dependencies:

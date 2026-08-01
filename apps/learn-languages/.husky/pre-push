@@ -1,5 +1,0 @@
-# Guard against auth-schema drift before any push.
-# Blocks `git push` if the consumer's auth mirror (User/Session/Account/Verification)
-# has drifted from the actual auth schema in the dev DB — prevents a
-# `prisma db push` from silently dropping auth identity columns.
-pnpm tsx scripts/lint/check-auth-schema-drift.ts

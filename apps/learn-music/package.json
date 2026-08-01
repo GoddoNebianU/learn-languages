@@ -13,8 +13,7 @@
     "lint:max-lines": "tsx scripts/lint/check-file-length.ts",
     "lint:i18n": "tsx scripts/lint/find-unused-i18n-keys.ts --check",
     "format": "prettier --check .",
-    "format:fix": "prettier --write .",
-    "prepare": "husky"
+    "format:fix": "prettier --write ."
   },
   "dependencies": {
     "@goddonebianu/design-system": "workspace:*",

@@ -1,0 +1,6 @@
+# Auth-schema drift guard — runs host + 2 consumers.
+# Host owns auth DDL; consumers must mirror it exactly. This guard blocks push
+# if any auth schema drift is detected.
+pnpm --filter learn-everything lint:auth-schema-drift
+pnpm --filter learn-languages lint:auth-schema-drift
+pnpm --filter learn-together lint:auth-schema-drift
