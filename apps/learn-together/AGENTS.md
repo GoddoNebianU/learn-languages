@@ -19,17 +19,7 @@ lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房�
 
 > 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。删除/重命名文件时，必须同步更新引用该文件的测试和导入。`lint:auth-schema-drift` 也会被 `.husky/pre-push` 钩子 + `pnpm db:push-safe` 强制——任何 `git push` / `db push` 前都会拦截漂移的 auth 镜像。
 
-## 工程原则
-
-动手前先想清楚体系，再写代码。每段代码都要经得起复用、变更和审查——下面是底线纪律，硬约束与反模式是其具体落地。
-
-- **体系化思考**：改之前先理解全局，定位改动应落在哪一层（`src/lib/` 基础设施 / `src/modules/` 业务层 / `src/components/` / 调用点）。修根因，不修症状；涉及多模块时先理清数据与调用路径再动手
-- **高内聚低耦合**：一个模块只承担一个职责。依赖抽象而非实现，跨层只通过明确接口通信。业务模块严格遵循 action → service → repository 三层（见「模块架构」），跨切面逻辑沉淀到 `src/lib/`
-- **模块化思维**：按职责切分文件，每个文件小而独立、可单独测试。复杂流程拆成可组合的阶段（纯函数优先：可测、确定性、无副作用），编排层只负责串联，不掺业务
-- **优雅**：用问题最简单正确的表达。命名自解释，让代码讲清「在做什么」，注释只留代码无法表达的「为什么」与非显然约束
-- **可复用**：同一逻辑出现 3 次以上，抽成共享工具一次写好，调用点收成一行。禁止复制粘贴
-- **健壮**：所有外部数据（用户输入 / sync 轮询负载 / `JSON.parse` 非可信输入）经 Zod 校验后再用；错误显式处理，不留空 catch、不吞异常
-- **拒绝屎山**：不为省事写「先这样吧」的临时方案。宁可多花时间把抽象做对，也不靠删注释、压缩逻辑、合并行、`as any` 把问题塞进现有结构。文件超 400 行就拆模块
+> 通用工程原则与反模式见根 [AGENTS.md](../../AGENTS.md#通用代码纪律)。下文只列本项目特有的约束。
 
 ## 硬约束
 
@@ -43,23 +33,6 @@ lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房�
 - `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（`ROOM_LIST_TAKE` / `ROOM_SEARCH_TAKE`，见 `src/config/app.ts`）。禁止无限制 `findMany`
 - 实时 sync 行为常量集中在 `src/config/app.ts`（见「实时 sync 常量」），不在调用点硬编码。改常量是 deploy
 - 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`
-
-## 反模式（禁止）
-
-- `as any` / `@ts-ignore` / `@ts-expect-error`：绕过类型系统
-- `index.ts` barrel exports（例外：`logger/`, `db/`, `auth/`）：必须用显式导入路径
-- `"use server"` 文件只能 export async function；禁止 `export type` / `export *`（Turbopack 运行时报 ReferenceError，`import type` 进来用是安全的）
-- `console.log` 在服务端代码：用 Winston `createLogger("module")` 替代
-- 原生 `confirm()` / `prompt()` / `alert()`：用设计系统组件替代
-- 内联 SVG 图标：用 Lucide React
-- 用 API routes 做数据操作：用 Server Actions（`app/api/cron/sweep` 是唯一例外，定时任务入口）
-- 手动 `useMemo` / `useCallback` / `memo()`：React Compiler 已开启（`reactCompiler: true`），编译器自动处理所有 memoization
-- 渲染阶段调用 `setState` / 读写 `localStorage` / `window` / `document`：浏览器 API 只能在 `useEffect` 或事件处理函数中使用。SSR 安全的初始值用 `useState(default) + useEffect(update)` 模式
-- `.then()` 无 `.catch()`：用 `async/await` + try/catch，或链式 `.catch(() => {})`
-- 内联 `{ success: false, message: "Unauthorized" }`：用 `UNAUTHORIZED_RESULT` 常量或 `requireUserId()` 守卫函数
-- 手写 `try/catch` 处理 `ExpectedError` + 通用错误：用 `withActionErrorHandling(async () => { ... }, "log label")` HOF（`@/lib/action-result`）
-- **裸 `prisma db push`**：消费者必须 `pnpm db:push-safe`（守卫在前），否则 auth 镜像漂移会静默 drop 宿主的表
-- **上 WebSocket / Redis 做实时**：实时用 AJAX sync 轮询（Scope OUT），见「实时 sync」
 
 ## 模块架构
 

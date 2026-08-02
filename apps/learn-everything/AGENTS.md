@@ -112,21 +112,6 @@ scripts/lint/
 - **路径别名** `@/*` → `./src/*`（tsconfig paths）。
 - **Default exports** for page components, **named exports** for lib/component utilities。
 
-## 反模式（禁止）
-
-- `as any` / `@ts-ignore` / `@ts-expect-error`：绕过类型系统
-- Barrel 聚合导入 `@goddonebianu/design-system`（裸导入）：必须用 subpath（`@goddonebianu/design-system/button`）
-- 内联 SVG 图标：用 `lucide-react`
-- 原生 `confirm()` / `prompt()` / `alert()`
-- 手动 `useMemo` / `useCallback` / `memo()`：React Compiler 自动处理
-- 渲染阶段调用 `setState` / 读写 `localStorage` / `window` / `document`：浏览器 API 只能在 `useEffect` 或事件处理函数中用（跨子域回流在事件处理函数里读 `window.location.href` 是合法的）
-- `.then()` 无 `.catch()`：用 `async/await` + try/catch，或链式 `.catch()`
-- 复制粘贴 `@goddonebianu/design-system` 原语为本地组件：直接 import 原语
-- **改 auth schema 不跑 `pnpm db:push-safe`**：宿主推 auth DDL 必须先过 `lint:auth-schema-drift`，且要同时推 dev（`.env`）和 prod（`.env.production`）两库
-- **消费者镜像漂移**：若改了 auth schema 的 identity 列或新增 auth 表，**必须同步通知 learn-languages / learn-together 更新镜像**，否则消费者的 `db push` 会静默 drop 未镜像的表（如 AuthEvent）
-- 给某 locale 新增 i18n key 而不补全所有 `SUPPORTED_LOCALES`：`lint:i18n` 强制翻译完整性（缺失 / 空值占位符永远失败，不走 baseline）
-- 在认证流程里裸 try/catch 吞异常：`recordAuthEvent` 的 try/catch 是「审计失败不阻断 auth」的特例（带 log），其余认证路径错误必须显式处理
-
 ## 命令
 
 ```bash

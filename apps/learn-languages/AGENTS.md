@@ -19,17 +19,7 @@
 
 > 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。lint/build 失败说明改动有问题。改动后确认新功能的用法是否在本文档中体现。删除/重命名文件时，必须同步更新引用该文件的测试和导入。`lint:auth-schema-drift` 也会被 `.husky/pre-push` 钩子 + `pnpm db:push-safe` 强制——任何 `git push` / `db push` 前都会拦截漂移的 auth 镜像。
 
-## 工程原则
-
-动手前先想清楚体系，再写代码。每段代码都要经得起复用、变更和审查——下面是底线纪律，硬约束与反模式是其具体落地。
-
-- **体系化思考**：改之前先理解全局，定位改动应落在哪一层（`src/lib/` 基础设施 / `src/hooks/` / `src/modules/` 业务层 / 调用点）。修根因，不修症状；涉及多模块时先理清数据与调用路径再动手
-- **高内聚低耦合**：一个模块只承担一个职责。依赖抽象而非实现，跨层只通过明确接口通信。业务模块严格遵循 action → service → repository 三层（见「模块架构」），跨切面逻辑沉淀到 `src/lib/` 或 `src/hooks/`
-- **模块化思维**：按职责切分文件，每个文件小而独立、可单独测试。复杂流程拆成可组合的阶段（纯函数优先：可测、确定性、无副作用），编排层只负责串联，不掺业务
-- **优雅**：用问题最简单正确的表达——顺序依赖就用顺序循环，别硬套并行框架；条件分支膨胀就重构为策略表。命名自解释，让代码讲清「在做什么」，注释只留代码无法表达的「为什么」与非显然约束
-- **可复用**：同一逻辑出现 3 次以上，抽成共享工具/hook 一次写好，调用点收成一行（见「修改原则」的工具清单）。禁止复制粘贴
-- **健壮**：所有外部数据（LLM/API/缓存/`JSON.parse` 非可信输入）经 Zod 校验后再用；错误显式处理，不留空 catch、不吞异常；不偏离类型的 happy path 之外留死角
-- **拒绝屎山**：不为省事或嫌麻烦写「先这样吧」的临时方案——临时代码会变永久债。宁可多花时间把抽象做对，也不靠删注释、压缩逻辑、合并行、`as any` 把问题塞进现有结构。文件超 400 行就拆模块，别硬塞
+> 通用工程原则与反模式见根 [AGENTS.md](../../AGENTS.md#通用代码纪律)。下文只列本项目特有的约束。
 
 ## 硬约束
 
@@ -48,21 +38,6 @@
 - 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统
 - `?redirect=` 参数必须经 `getSafeRedirectPath()`（`src/lib/safe-redirect.ts`）校验后才能用于 `router.push()` / `redirect()`
 - 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`。高频查询（如每次 AI 调用的限流 count）必须有复合索引
-
-## 反模式（禁止）
-
-- `as any` / `@ts-ignore` / `@ts-expect-error`：绕过类型系统
-- `index.ts` barrel exports（例外：`logger/`, `db/`, `email/`, `capability/`, `auth/`）：必须用显式导入路径
-- `"use server"` 文件只能 export async function；禁止 `export type` / `export *`（Turbopack 运行时报 ReferenceError，`import type` 进来用是安全的）
-- `console.log` 在服务端代码：用 Winston `createLogger("module")` 替代
-- 原生 `confirm()` / `prompt()` / `alert()`：用设计系统组件替代
-- 内联 SVG 图标：用 Lucide React
-- 用 API routes 做数据操作：用 Server Actions
-- 手动 `useMemo` / `useCallback` / `memo()`：React Compiler 已开启（`reactCompiler: true`），编译器自动处理所有 memoization。不要手动添加。`react-hooks/exhaustive-deps` 规则已关闭
-- 渲染阶段调用 `setState` / 读写 `localStorage` / `window` / `document`：浏览器 API 只能在 `useEffect` 或事件处理函数中使用。SSR 安全的初始值用 `useState(default) + useEffect(update)` 模式
-- `.then()` 无 `.catch()`：用 `async/await` + try/catch，或链式 `.catch(() => {})`。拒绝未处理的 Promise rejection
-- 内联 `{ success: false, message: "Unauthorized" }`：用 `UNAUTHORIZED_RESULT` 常量或 `requireUserId()` 守卫函数
-- 手写 `try/catch` 处理 `ExpectedError` + 通用错误：用 `withActionErrorHandling(async () => { ... }, "log label")` HOF。`ExpectedError`（`@/lib/errors`）是"消息可安全透传给客户端"的基类，`ValidateError` / `LookUpError` / `AIGatewayError` 都继承它；HOF 自动透传其 message，其他异常日志化并返回兜底 message（防止内部细节泄露）
 
 ## 修改原则
 
