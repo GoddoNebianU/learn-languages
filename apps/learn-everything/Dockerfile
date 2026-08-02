@@ -19,22 +19,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# learn-everything env.ts zod requirements — placeholders so parse() succeeds during next build; real values injected via env_file at runtime
-ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
-ENV DATABASE_URL=$DATABASE_URL \
-    BETTER_AUTH_SECRET=REDACTED
-    BETTER_AUTH_URL="https://lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://lernu.cc" \
-    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
-    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
-    SMTP_USER=REDACTED
-    CRON_SECRET=REDACTED
-    ADMIN_PASSWORD="build-placeholder" \
-    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
-    NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
-    NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm -r run postinstall
 RUN pnpm --filter learn-everything build
 
@@ -45,6 +31,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/.next/static ./apps/learn-everything/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/public ./apps/learn-everything/public
+COPY --chown=nextjs:nodejs apps/learn-everything/.env.production ./apps/learn-everything/.env.production
 USER nextjs
 EXPOSE 3000
-CMD ["node", "apps/learn-everything/server.js"]
+CMD ["node", "--env-file=apps/learn-everything/.env.production", "apps/learn-everything/server.js"]

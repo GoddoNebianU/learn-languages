@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+. /app/.env.production
 # Reject shell-special chars in CRON_SECRET (envsubst writes it literally into a
 # single-quoted /bin/sh -c body inside double-quoted curl -H arg).
 case "$CRON_SECRET" in

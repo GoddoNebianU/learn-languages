@@ -19,22 +19,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# learn-sciences reads only NODE_ENV (in ServiceWorkerRegister.tsx:20); placeholder block retained for template alignment
-ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
-ENV DATABASE_URL=$DATABASE_URL \
-    BETTER_AUTH_SECRET=REDACTED
-    BETTER_AUTH_URL="https://sci.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://sci.lernu.cc" \
-    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
-    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
-    SMTP_USER=REDACTED
-    CRON_SECRET=REDACTED
-    ADMIN_PASSWORD="build-placeholder" \
-    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
-    NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
-    NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm -r run postinstall
 RUN pnpm --filter learn-sciences build
 
@@ -45,6 +31,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-sciences/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-sciences/.next/static ./apps/learn-sciences/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-sciences/public ./apps/learn-sciences/public
+COPY --chown=nextjs:nodejs apps/learn-sciences/.env.production ./apps/learn-sciences/.env.production
 USER nextjs
 EXPOSE 3000
-CMD ["node", "apps/learn-sciences/server.js"]
+CMD ["node", "--env-file=apps/learn-sciences/.env.production", "apps/learn-sciences/server.js"]

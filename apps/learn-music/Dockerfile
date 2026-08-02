@@ -19,22 +19,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# learn-music reads ZERO env vars in src (verified); this placeholder block exists for template alignment
-ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
-ENV DATABASE_URL=$DATABASE_URL \
-    BETTER_AUTH_SECRET=REDACTED
-    BETTER_AUTH_URL="https://music.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://music.lernu.cc" \
-    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
-    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
-    SMTP_USER=REDACTED
-    CRON_SECRET=REDACTED
-    ADMIN_PASSWORD="build-placeholder" \
-    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
-    NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
-    NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm -r run postinstall
 RUN pnpm --filter learn-music build
 
@@ -45,6 +31,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-music/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-music/.next/static ./apps/learn-music/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-music/public ./apps/learn-music/public
+COPY --chown=nextjs:nodejs apps/learn-music/.env.production ./apps/learn-music/.env.production
 USER nextjs
 EXPOSE 3000
-CMD ["node", "apps/learn-music/server.js"]
+CMD ["node", "--env-file=apps/learn-music/.env.production", "apps/learn-music/server.js"]

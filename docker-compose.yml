@@ -5,10 +5,6 @@ services:
       context: .
       dockerfile: apps/learn-everything/Dockerfile
       network: host
-      args:
-        NEXT_PUBLIC_BASE_URL: ${LEARN_EVERYTHING_NEXT_PUBLIC_BASE_URL:-https://lernu.cc}
-    env_file:
-      - apps/learn-everything/.env
     restart: unless-stopped
     networks:
       - edge
@@ -18,13 +14,6 @@ services:
       context: .
       dockerfile: apps/learn-languages/Dockerfile
       network: host
-      args:
-        NEXT_PUBLIC_BASE_URL: ${LEARN_LANGUAGES_NEXT_PUBLIC_BASE_URL:-https://lang.lernu.cc}
-        NEXT_PUBLIC_LERNU_ORIGIN: ${LEARN_LANGUAGES_NEXT_PUBLIC_LERNU_ORIGIN:-https://lernu.cc}
-        NEXT_PUBLIC_POSTHOG_KEY: ${LEARN_LANGUAGES_NEXT_PUBLIC_POSTHOG_KEY:-}
-        NEXT_PUBLIC_POSTHOG_HOST: ${LEARN_LANGUAGES_NEXT_PUBLIC_POSTHOG_HOST:-https://app.posthog.com}
-    env_file:
-      - apps/learn-languages/.env
     restart: unless-stopped
     networks:
       - edge
@@ -34,8 +23,6 @@ services:
       context: .
       dockerfile: apps/learn-music/Dockerfile
       network: host
-    env_file:
-      - apps/learn-music/.env
     restart: unless-stopped
     networks:
       - edge
@@ -45,8 +32,6 @@ services:
       context: .
       dockerfile: apps/learn-sciences/Dockerfile
       network: host
-    env_file:
-      - apps/learn-sciences/.env
     restart: unless-stopped
     networks:
       - edge
@@ -56,11 +41,6 @@ services:
       context: .
       dockerfile: apps/learn-together/Dockerfile
       network: host
-      args:
-        NEXT_PUBLIC_BASE_URL: ${LEARN_TOGETHER_NEXT_PUBLIC_BASE_URL:-https://room.lernu.cc}
-        NEXT_PUBLIC_LERNU_ORIGIN: ${LEARN_TOGETHER_NEXT_PUBLIC_LERNU_ORIGIN:-https://lernu.cc}
-    env_file:
-      - apps/learn-together/.env
     restart: unless-stopped
     networks:
       - edge
@@ -83,8 +63,6 @@ services:
     build:
       context: ./cron
       network: host
-    env_file:
-      - ./cron/.env
     depends_on:
       - learn-together
     restart: unless-stopped
