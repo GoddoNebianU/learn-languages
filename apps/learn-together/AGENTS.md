@@ -1,6 +1,6 @@
 # LEARN-TOGETHER · 学一起
 
-lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`（Docker compose，详见根 `AGENTS.md`「部署拓扑」与 `DEPLOY.md`）。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。
+lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`（Docker compose，详见根 `AGENTS.md`「部署拓扑」与 `AGENTS.md`）。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。
 
 ## 任务完成流程
 
@@ -218,4 +218,4 @@ Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --ch
 
 ## 部署
 
-Docker compose（service `learn-together`，子域名 `room.lernu.cc`）。构建经根 `docker-compose.yml` → `apps/learn-together/Dockerfile`（Next.js standalone），镜像推 TCR（`registry.example.com/lernu/learn-together:latest`），由 `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43224`。**必需环境变量**（见 `apps/learn-together/.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，与 `cron/.env` 同值——cron sidecar 每分钟 hit `/api/cron/sweep`）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `DEPLOY.md`。
+Docker compose（service `learn-together`，子域名 `room.lernu.cc`）。构建经根 `docker-compose.yml` → `apps/learn-together/Dockerfile`（Next.js standalone），镜像推 TCR（`registry.example.com/lernu/learn-together:latest`），由 `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43224`。**必需环境变量**（见 `apps/learn-together/.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，与 `cron/.env` 同值——cron sidecar 每分钟 hit `/api/cron/sweep`）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `AGENTS.md`。

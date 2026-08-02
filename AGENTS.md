@@ -44,6 +44,25 @@ packages/{design-system,shared-business,auth-tooling}
 2. schema 变了？dev + prod DB 已更新？
 3. 共享包变了？所有消费端都 rebuild 了？
 
+### smoke test
+
+```bash
+# VPS 上 curl 各端口（部署后必跑）
+for port in 43220 43221 43222 43223 43224; do
+  curl -so /dev/null -w "%{http_code}" http://localhost:$port/; echo
+done
+curl -so /dev/null -w "%{http_code}" http://localhost:43220/api/auth/get-session  # SSO
+docker compose logs cron --tail 5  # cron sweep
+```
+
+### rollback
+
+`git reset --hard <good-sha>` → 本机 rebuild → push → VPS pull + recreate。schema 变更不可自动回滚。
+
+### CF Tunnel
+
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，ingress 在 CF Dashboard）。仓库 `cloudflared/` 目录有备选的 locally-managed 容器配置。
+
 ## env 文件体系
 
 | 文件                         | 用途                                  | 何时加载                                |

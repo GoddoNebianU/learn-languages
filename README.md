@@ -68,7 +68,7 @@ Per-app chains (with their own `lint:auth`, `lint:i18n`, `lint:max-lines`, etc.)
 
 ## Deploy
 
-Deployment is **Docker compose + Cloudflare Tunnel** — see [`DEPLOY.md`](./DEPLOY.md) for the full runbook (one-time tunnel setup, secrets, external Postgres, smoke test, update, rollback).
+Deployment is **Docker compose + Cloudflare Tunnel** — see [`AGENTS.md`](./AGENTS.md) for the full runbook (one-time tunnel setup, secrets, external Postgres, smoke test, update, rollback).
 
 ```bash
 docker compose build && docker compose up -d
@@ -79,5 +79,5 @@ The stack runs 7 services on a shared `edge` bridge network (5 apps + cloudflare
 ## Learn more
 
 - [`AGENTS.md`](./AGENTS.md) — monorepo constitution: topology, cross-project contracts, SSO, deployment topology.
-- [`DEPLOY.md`](./DEPLOY.md) — operator deployment runbook.
+- [`AGENTS.md`](./AGENTS.md) — operator deployment runbook.
 - [`apps/<app>/AGENTS.md`](./apps/) — per-project rules (business logic, schema, i18n, anti-patterns).

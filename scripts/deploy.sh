@@ -52,7 +52,7 @@ sync_configs() {
 
 # ─── 跨 app 不变量校验（VPS 侧 .env 真值） ───
 # SCP 上传脚本 → SSH 在 VPS 上 --strict 执行（要求真实 .env 存在）。
-# 操作机本地 .env 与 VPS .env 可能漂移（DEPLOY.md §7：直接在 VPS 改），
+# 操作机本地 .env 与 VPS .env 可能漂移（AGENTS.md §7：直接在 VPS 改），
 # 因此必须以 VPS 上的真值为校验基准，而不是本地。
 check_invariants() {
   info "校验跨 app 不变量（VPS 侧 .env）..."

@@ -125,7 +125,7 @@ learn-music **不读取任何 `process.env.*`**（已验证）。无 `src/lib/en
 - `sonner` toast library mounted globally via `<Toaster position="top-center" />` in `app/layout.tsx`.
 - Audio synthesis uses multi-harmonic oscillators (triangle + sine overtones) with ADSR envelope.
 - No tests exist in this project (no framework installed, no test scripts).
-- Deployment is via Docker compose (root `docker-compose.yml`, service `learn-music`); see root `DEPLOY.md` for the full runbook. No `.github/workflows` CI pipeline.
+- Deployment is via Docker compose (root `docker-compose.yml`, service `learn-music`); see root `AGENTS.md` for the full runbook. No `.github/workflows` CI pipeline.
 - Locale is cookie-based (no URL segment). `proxy.ts` detects from Accept-Language on first visit (covering zh/fr/es/it/de/ug/eo families) and sets `locale` cookie. Switching via `LanguageSwitcher` dropdown updates cookie + `window.location.reload()`.
 - `app/globals.css` hardcodes `font-family: mono` on body (not using Tailwind font utility).
 - i18n lint (`pnpm lint:i18n`) uses AST-based analysis (`scripts/lint/i18n/ast-analyzer.ts`) — detects dead keys, missing translations, empty placeholders, dynamic key sites. Baseline for known-unused keys at `scripts/lint/i18n-unused-baseline.json`.
