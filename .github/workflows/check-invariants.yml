@@ -9,6 +9,11 @@ jobs:
   env-example-doc-parity:
     name: Cross-app env invariants (doc parity)
     runs-on: ubuntu-latest
+    env:
+      # prisma generate (postinstall) reads prisma.config.ts which needs
+      # DATABASE_URL to resolve. CI has no real DB — a dummy value lets
+      # prisma generate succeed (it only parses schema.prisma, no DB connection).
+      DATABASE_URL: postgres://dummy@localhost:5432/dummy
     steps:
       - uses: actions/checkout@v4
 
