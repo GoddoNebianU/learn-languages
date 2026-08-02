@@ -30,6 +30,7 @@ coverage
 logs
 **/logs
 secrets.txt
+secrets/
 certificates
 build.sh
 .codegraph
