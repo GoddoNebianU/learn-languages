@@ -22,12 +22,15 @@ import type { CardType } from "@/modules/card/card-action-dto";
 import { toast } from "sonner";
 import { TSharedTranslationResult } from "@/shared/types/translator-type";
 import { Plus } from "lucide-react";
-import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatIpaDisplay } from "@/utils/string";
 
-export function TranslatorClient() {
+interface TranslatorClientProps {
+  userId: string | null;
+}
+
+export function TranslatorClient({ userId }: TranslatorClientProps) {
   const t = useTranslations("translator");
 
   const taref = useRef<HTMLTextAreaElement>(null);
@@ -47,9 +50,8 @@ export function TranslatorClient() {
   const { speak, isLoading: isTtsLoading } = useAudioPlayer();
   const { handleResultMessage, showLoginToast, handleError } = useAuthToast();
 
-  const { data: session } = authClient.useSession();
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
-  const isLoggedIn = noSignup || !!session?.user?.id;
+  const isLoggedIn = noSignup || !!userId;
   const [decks, setDecks] = useState<ActionOutputDeck[]>([]);
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [isSaving, setIsSaving] = useState(false);

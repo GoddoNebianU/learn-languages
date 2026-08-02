@@ -1,6 +1,8 @@
 import { NavbarShell } from "@lernu/shared-business/navbar-shell";
 import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
-import { Settings, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
+import Link from "next/link";
+import { navLinkClassName } from "@goddonebianu/design-system/navbar";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/lib/auth";
@@ -17,9 +19,11 @@ export async function Navbar() {
   });
   const isLoggedIn = !!session;
 
+  // Note: /profile and /settings routes do not exist on the host yet. Until
+  // they are added, the logged-in cluster exposes only the /logout entry that
+  // the host owns (server-side signOut + cookie clear, see app/(auth)/logout).
   const loggedInMobileItems: NavigationItem[] = [
-    { label: t("settings"), href: "/settings", icon: <Settings size={18} /> },
-    { label: t("profile"), href: "/profile", icon: <User size={18} /> },
+    { label: t("sign_out"), href: "/logout", icon: <LogOut size={18} /> },
   ];
 
   const loggedOutMobileItems: NavigationItem[] = [
@@ -29,13 +33,20 @@ export async function Navbar() {
   return (
     <NavbarShell brandLabel={t("title")}>
       <LanguageSettings />
-      <UserLink
-        profileHref="/profile"
-        profileLabel={t("profile")}
-        signInLabel={t("sign_in")}
-        initialSession={isLoggedIn}
-        signInHrefBuilder={() => "/login"}
-      />
+      {isLoggedIn && (
+        <Link href="/logout" className={`${navLinkClassName} hidden! md:block!`}>
+          {t("sign_out")}
+        </Link>
+      )}
+      {!isLoggedIn && (
+        <UserLink
+          profileHref="/login"
+          profileLabel={t("sign_in")}
+          signInLabel={t("sign_in")}
+          initialSession={isLoggedIn}
+          signInHrefBuilder={() => "/login"}
+        />
+      )}
       <div className="md:hidden!">
         <MobileMenuSession
           loggedInItems={loggedInMobileItems}

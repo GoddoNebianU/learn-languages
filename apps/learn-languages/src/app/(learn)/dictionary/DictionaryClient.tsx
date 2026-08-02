@@ -14,16 +14,16 @@ import { HStack } from "@goddonebianu/design-system/stack";
 import { LanguageSelector } from "./LanguageSelector";
 import { ReadingMode } from "./ReadingMode";
 import { NormalMode } from "./NormalMode";
-import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { actionGetMyDecks } from "@/modules/deck/deck-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 
 interface DictionaryClientProps {
   initialDecks: ActionOutputDeck[];
+  userId: string | null;
 }
 
-function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
+function DictionaryClientInner({ initialDecks, userId }: DictionaryClientProps) {
   const t = useTranslations("dictionary");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -41,15 +41,14 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
   );
 
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
-  const { data: session } = authClient.useSession();
-  const isLoggedIn = noSignup || !!session;
+  const isLoggedIn = noSignup || !!userId;
   const [decks, setDecks] = useState<ActionOutputDeck[]>(initialDecks);
 
   useEffect(() => {
-    if (noSignup || session?.user?.id) {
+    if (noSignup || userId) {
       void safeActionLoad(actionGetMyDecks(), (data) => setDecks(data));
     }
-  }, [session?.user?.id, noSignup]);
+  }, [userId, noSignup]);
 
   useEffect(() => {
     setDictionaryToastMessages({
@@ -126,7 +125,7 @@ function DictionaryClientInner({ initialDecks }: DictionaryClientProps) {
   );
 }
 
-export function DictionaryClient({ initialDecks }: DictionaryClientProps) {
+export function DictionaryClient({ initialDecks, userId }: DictionaryClientProps) {
   return (
     <Suspense
       fallback={
@@ -135,7 +134,7 @@ export function DictionaryClient({ initialDecks }: DictionaryClientProps) {
         </div>
       }
     >
-      <DictionaryClientInner initialDecks={initialDecks} />
+      <DictionaryClientInner initialDecks={initialDecks} userId={userId} />
     </Suspense>
   );
 }

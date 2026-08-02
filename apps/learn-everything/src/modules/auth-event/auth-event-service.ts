@@ -48,6 +48,7 @@ export async function recordAuthEvent(params: RecordAuthEventParams): Promise<vo
         userId: params.userId,
         action: params.action,
         entityType: params.entityType ?? null,
+        entityId: params.entityId ?? null,
         ip,
         userAgent,
         metadata: params.metadata ? (params.metadata as Prisma.InputJsonValue) : Prisma.JsonNull,

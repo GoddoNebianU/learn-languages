@@ -50,8 +50,13 @@
     "loginFailed": "Ensaluto malsukcesis",
     "signUpFailed": "Registriĝo malsukcesis",
     "fillAllFields": "Bonvolu plenigi ĉiujn kampojn",
-    "forgotPassword": "Forgesis Pasvorton",
+    "forgotPasswordTitle": "Forgesis Pasvorton",
     "forgotPasswordHint": "Enigu vian retpoŝtadreson kaj ni sendos al vi ligilon por restarigi vian pasvorton.",
+    "forgotPassword": {
+      "invalidEmail": "Bonvolu enigi validan retpoŝtadreson",
+      "sendFailed": "Malsukcesis sendi rekomencan retpoŝton, bonvolu reprovi poste",
+      "successMessage": "Se ekzistas konto por tiu retpoŝto, rekomenc-ligo estis sendita. Bonvolu kontroli vian ricevujon."
+    },
     "sendResetEmail": "Sendi Restarigan Retleteron",
     "resetPasswordFailed": "Malsukcesis sendi restarigan retleteron",
     "resetPasswordEmailSentHint": "Ni sendis pasvort-restarigan ligilon al via retpoŝtadreso. Bonvolu kontroli vian enirkeston.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Lernu Ĉion",
     "sign_in": "Ensaluti",
-    "profile": "Profilo",
-    "settings": "Agordoj"
+    "sign_out": "Elsaluti"
   },
   "common": {},
   "shared": {

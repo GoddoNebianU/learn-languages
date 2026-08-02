@@ -21,7 +21,7 @@ export const serverEnv = createEnv({
     /** Shared secret for the cron sidecar sweep route. Required in production
      * (enforced by createFinalSchema below); optional in dev (no cron triggers). */
     CRON_SECRET: z.string().min(1).optional(),
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+    NODE_ENV: z.enum(["development", "production", "test"]),
   },
   client: {
     NEXT_PUBLIC_BASE_URL: z.string().default("https://room.lernu.cc"),

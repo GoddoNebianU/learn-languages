@@ -50,8 +50,13 @@
     "loginFailed": "Login failed",
     "signUpFailed": "Sign up failed",
     "fillAllFields": "Please fill in all fields",
-    "forgotPassword": "Forgot Password",
+    "forgotPasswordTitle": "Forgot Password",
     "forgotPasswordHint": "Enter your email address and we'll send you a link to reset your password.",
+    "forgotPassword": {
+      "invalidEmail": "Please enter a valid email address",
+      "sendFailed": "Failed to send reset email, please try again later",
+      "successMessage": "If an account exists for this email, a password reset link has been sent. Please check your inbox."
+    },
     "sendResetEmail": "Send Reset Email",
     "resetPasswordFailed": "Failed to send reset email",
     "resetPasswordEmailSentHint": "We've sent a password reset link to your email address. Please check your inbox.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Learn Everything",
     "sign_in": "Sign In",
-    "profile": "Profile",
-    "settings": "Settings"
+    "sign_out": "Sign Out"
   },
   "common": {},
   "shared": {

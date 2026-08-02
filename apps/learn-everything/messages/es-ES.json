@@ -50,8 +50,13 @@
     "loginFailed": "Error al iniciar sesión",
     "signUpFailed": "Error al registrarse",
     "fillAllFields": "Por favor, rellena todos los campos",
-    "forgotPassword": "Olvidé mi contraseña",
+    "forgotPasswordTitle": "Olvidé mi contraseña",
     "forgotPasswordHint": "Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+    "forgotPassword": {
+      "invalidEmail": "Introduce una dirección de correo válida",
+      "sendFailed": "Error al enviar el correo de restablecimiento, inténtalo más tarde",
+      "successMessage": "Si existe una cuenta para este correo, se ha enviado un enlace de restablecimiento. Revisa tu bandeja de entrada."
+    },
     "sendResetEmail": "Enviar correo de restablecimiento",
     "resetPasswordFailed": "Error al enviar el correo de restablecimiento",
     "resetPasswordEmailSentHint": "Hemos enviado un enlace de restablecimiento de contraseña a tu correo electrónico. Por favor, revisa tu bandeja de entrada.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Aprender Todo",
     "sign_in": "Iniciar sesión",
-    "profile": "Perfil",
-    "settings": "Ajustes"
+    "sign_out": "Cerrar sesión"
   },
   "common": {},
   "shared": {

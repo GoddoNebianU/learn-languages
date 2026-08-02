@@ -41,8 +41,7 @@
   "navbar": {
     "title": "Learn Together",
     "sign_in": "Anmelden",
-    "profile": "Profil",
-    "settings": "Einstellungen"
+    "sign_out": "Abmelden"
   },
   "room": {
     "tabs": {

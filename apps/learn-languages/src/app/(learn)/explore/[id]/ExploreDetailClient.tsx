@@ -15,14 +15,14 @@ import {
   actionCheckDeckFavorite,
 } from "@/modules/deck/deck-favorite-action";
 import type { ActionOutputPublicDeck } from "@/modules/deck/deck-action-dto";
-import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 
 interface ExploreDetailClientProps {
   deck: ActionOutputPublicDeck;
+  userId: string | null;
 }
 
-export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
+export function ExploreDetailClient({ deck, userId }: ExploreDetailClientProps) {
   const router = useRouter();
   const t = useTranslations("exploreDetail");
   const locale = useLocale();
@@ -31,8 +31,7 @@ export function ExploreDetailClient({ deck }: ExploreDetailClientProps) {
   const [favoriteCount, setFavoriteCount] = useState(deck.favoriteCount);
 
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
-  const { data: session } = authClient.useSession();
-  const currentUserId = noSignup ? undefined : session?.user?.id;
+  const currentUserId = noSignup ? undefined : (userId ?? undefined);
 
   useEffect(() => {
     if (currentUserId) {

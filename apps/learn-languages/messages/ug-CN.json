@@ -176,7 +176,8 @@
     "title": "تىل ئۆگىنىش",
     "sign_in": "كىرىش",
     "profile": "شەخسىي ئۇچۇر",
-    "settings": "تەڭشەكلەر"
+    "settings": "تەڭشەكلەر",
+    "sign_out": "چىكىنىش"
   },
   "settings": {
     "nav": {

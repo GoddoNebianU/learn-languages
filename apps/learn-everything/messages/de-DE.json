@@ -50,8 +50,13 @@
     "loginFailed": "Anmeldung fehlgeschlagen",
     "signUpFailed": "Registrierung fehlgeschlagen",
     "fillAllFields": "Bitte fülle alle Felder aus",
-    "forgotPassword": "Passwort vergessen",
+    "forgotPasswordTitle": "Passwort vergessen",
     "forgotPasswordHint": "Gib deine E-Mail-Adresse ein und wir senden dir einen Link zum Zurücksetzen deines Passworts.",
+    "forgotPassword": {
+      "invalidEmail": "Bitte gültige E-Mail-Adresse eingeben",
+      "sendFailed": "Senden der Reset-E-Mail fehlgeschlagen, bitte später erneut versuchen",
+      "successMessage": "Wenn ein Konto für diese E-Mail existiert, wurde ein Reset-Link gesendet. Bitte prüfe deinen Posteingang."
+    },
     "sendResetEmail": "Reset-E-Mail senden",
     "resetPasswordFailed": "Reset-E-Mail konnte nicht gesendet werden",
     "resetPasswordEmailSentHint": "Wir haben einen Link zum Zurücksetzen deines Passworts an deine E-Mail-Adresse gesendet. Bitte überprüfe deinen Posteingang.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Alles Lernen",
     "sign_in": "Anmelden",
-    "profile": "Profil",
-    "settings": "Einstellungen"
+    "sign_out": "Abmelden"
   },
   "common": {},
   "shared": {

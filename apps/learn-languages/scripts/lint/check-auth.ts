@@ -7,7 +7,6 @@ const PUBLIC_MARKER = "// @public";
 
 const AUTH_PATTERNS = [
   "getCurrentUserId",
-  "verifyAdminSession",
   "checkCourseOwnership",
   "checkChapterOwnership",
   "checkChapterItemOwnership",
@@ -16,7 +15,6 @@ const AUTH_PATTERNS = [
   "getApiUserId",
   "callAI",
   "requireUserId",
-  "requireAdmin",
 ];
 
 function walk(dir: string, out: string[]) {
@@ -63,7 +61,7 @@ if (findings.length > 0) {
   console.error(`FAIL: ${findings.length} server action(s) missing auth check:\n`);
   for (const f of findings) console.error(`  ${f.file}:${f.line}  ${f.fn}()`);
   console.error(`\nFix options:`);
-  console.error(`  1. Call getCurrentUserId() / callAI() / verifyAdminSession() in the function`);
+  console.error(`  1. Call getCurrentUserId() / callAI() / requireUserId() in the function`);
   console.error(
     `  2. Add '${PUBLIC_MARKER}' at top of file if ALL exports are intentionally public`
   );

@@ -16,7 +16,6 @@ import { SaveList } from "./SaveList";
 import { useTranslations } from "next-intl";
 import { getLocalStorageOperator } from "@/lib/browser/localStorageOperators";
 import { genIPA, genLanguage } from "@/modules/translator/translator-action";
-import { authClient } from "@/lib/auth/auth-client";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { formatIpaDisplay } from "@/utils/string";
 const TTS_LANGUAGES = [
@@ -33,7 +32,11 @@ const TTS_LANGUAGES = [
   { value: "Russian", label: "russian", key: "languages.russian" },
 ] as const;
 
-export function TextSpeakerClient() {
+interface TextSpeakerClientProps {
+  userId: string | null;
+}
+
+export function TextSpeakerClient({ userId }: TextSpeakerClientProps) {
   const t = useTranslations("text_speaker");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [showSpeedAdjust, setShowSpeedAdjust] = useState(false);
@@ -60,9 +63,8 @@ export function TextSpeakerClient() {
   } = useAudioPlayer();
   const { showLoginToast } = useAuthToast();
 
-  const { data: session } = authClient.useSession();
   const noSignup = !useCapabilityStore((s: CapabilityState) => s.has("signup"));
-  const isLoggedIn = noSignup || !!session?.user?.id;
+  const isLoggedIn = noSignup || !!userId;
 
   const { get: getFromLocalStorage, set: setIntoLocalStorage } = getLocalStorageOperator<
     typeof TextSpeakerArraySchema

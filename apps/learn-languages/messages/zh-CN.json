@@ -145,7 +145,8 @@
     "title": "学语言",
     "sign_in": "登录",
     "profile": "个人资料",
-    "settings": "设置"
+    "settings": "设置",
+    "sign_out": "退出登录"
   },
   "settings": {
     "nav": {

@@ -145,7 +145,8 @@
     "title": "Apprendre les Langues",
     "sign_in": "Connexion",
     "profile": "Profil",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "sign_out": "Déconnexion"
   },
   "settings": {
     "nav": {

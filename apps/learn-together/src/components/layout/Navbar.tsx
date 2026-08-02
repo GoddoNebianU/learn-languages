@@ -1,12 +1,11 @@
 import { NavbarShell } from "@lernu/shared-business/navbar-shell";
 import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
 import { navLinkClassName } from "@goddonebianu/design-system/navbar";
-import Link from "next/link";
-import { Settings, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "@lernu/shared-business/nav-session";
 import { auth } from "@/lib/auth";
-import { loginRedirectUrl } from "@/lib/auth-redirect";
+import { hostLogoutUrl, loginRedirectUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
@@ -20,29 +19,36 @@ export async function Navbar() {
   });
   const isLoggedIn = !!session;
 
+  // /profile and /settings routes do not exist on this consumer. Until they
+  // are added, the logged-in cluster exposes only the cross-subdomain sign-out
+  // entry — hostLogoutUrl() lands on the host's /logout page, which performs
+  // server-side signOut + clears the .lernu.cc cookie (the consumer cannot
+  // clear a parent-domain cookie per RFC 6265).
   const loggedInMobileItems: NavigationItem[] = [
-    { label: t("settings"), href: "/settings", icon: <Settings size={18} /> },
-    { label: t("profile"), href: "/profile", icon: <User size={18} /> },
+    { label: t("sign_out"), href: hostLogoutUrl(), icon: <LogOut size={18} />, external: true },
   ];
 
   const loggedOutMobileItems: NavigationItem[] = [
-    { label: t("settings"), href: "/settings", icon: <Settings size={18} /> },
     { label: t("sign_in"), href: "/login", icon: <User size={18} /> },
   ];
 
   return (
     <NavbarShell brandLabel={t("title")}>
       <LanguageSettings />
-      <Link href="/settings" className={`${navLinkClassName} hidden! md:block!`}>
-        {t("settings")}
-      </Link>
-      <UserLink
-        profileHref="/profile"
-        profileLabel={t("profile")}
-        signInLabel={t("sign_in")}
-        initialSession={isLoggedIn}
-        signInHrefBuilder={loginRedirectUrl}
-      />
+      {isLoggedIn && (
+        <a href={hostLogoutUrl()} className={`${navLinkClassName} hidden! md:block!`}>
+          {t("sign_out")}
+        </a>
+      )}
+      {!isLoggedIn && (
+        <UserLink
+          profileHref="/login"
+          profileLabel={t("sign_in")}
+          signInLabel={t("sign_in")}
+          initialSession={isLoggedIn}
+          signInHrefBuilder={loginRedirectUrl}
+        />
+      )}
       <div className="md:hidden!">
         <MobileMenuSession
           loggedInItems={loggedInMobileItems}

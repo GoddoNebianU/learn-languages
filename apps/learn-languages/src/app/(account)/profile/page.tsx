@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { auth } from "@/lib/auth";
 import { loginRedirectUrl } from "@/lib/auth-redirect";
+import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { headers } from "next/headers";
 
 export const metadata: Metadata = {
@@ -15,11 +16,13 @@ export default async function ProfilePage() {
     redirect("/settings");
   }
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const userId = await getCurrentUserId();
 
-  if (!session?.user?.id) {
+  if (!userId) {
     redirect(loginRedirectUrl("/profile"));
   }
 
-  redirect(session.user.username ? `/users/${session.user.username}` : "/decks");
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  redirect(session?.user?.username ? `/users/${session.user.username}` : "/decks");
 }

@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { Button } from "@goddonebianu/design-system/button";
 import { Input } from "@goddonebianu/design-system/input";
 import { Modal } from "@goddonebianu/design-system/modal";
-import { authClient } from "@/lib/auth/auth-client";
 import { actionDeleteAccount } from "@/modules/auth/auth-action";
+import { hostLogoutUrl } from "@/lib/auth-redirect";
 
 interface DeleteAccountButtonProps {
   username: string;
@@ -17,7 +16,6 @@ interface DeleteAccountButtonProps {
 
 export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
   const t = useTranslations("user_profile");
-  const router = useRouter();
   const { handleResultMessage } = useAuthToast();
   const [showModal, setShowModal] = useState(false);
   const [confirmUsername, setConfirmUsername] = useState("");
@@ -33,8 +31,12 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
     try {
       const result = await actionDeleteAccount();
       if (result.success) {
-        await authClient.signOut();
-        router.push("/");
+        // Account deleted + DB session revoked server-side. Now hand off to
+        // the host: a subdomain response cannot delete a parent-domain
+        // (.lernu.cc) cookie — only the host that set it can (RFC 6265).
+        // Full-page navigation (not router.push) so the browser hits the
+        // host origin and the host's /logout clears the cookie.
+        window.location.href = hostLogoutUrl();
       } else {
         handleResultMessage(result.message, t("deleteAccount.failed"));
       }

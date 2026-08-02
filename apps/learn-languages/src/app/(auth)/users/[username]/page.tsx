@@ -12,11 +12,11 @@ import {
 import { actionGetDecksByUserId } from "@/modules/deck/deck-action";
 import { actionGetFollowStatus } from "@/modules/follow/follow-action";
 import { formatDate } from "@/lib/format-date";
+import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { notFound } from "next/navigation";
 import { hasCapability } from "@/lib/capability";
 import { getTranslations, getLocale } from "next-intl/server";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { FollowStats } from "@/components/follow/FollowStats";
 import {
   BadgeCheck,
@@ -56,7 +56,7 @@ export default async function UserPage({ params }: UserPageProps) {
   const t = await getTranslations("user_profile");
   const locale = await getLocale();
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const currentUserId = await getCurrentUserId();
 
   const result = await actionGetUserProfileByUsername({ username });
 
@@ -133,7 +133,7 @@ export default async function UserPage({ params }: UserPageProps) {
     },
   ];
 
-  const isOwnProfile = session?.user?.username === username || session?.user?.email === username;
+  const isOwnProfile = currentUserId === user.id;
 
   const followersCount =
     followStatus.success && followStatus.data ? followStatus.data.followersCount : 0;
@@ -150,7 +150,7 @@ export default async function UserPage({ params }: UserPageProps) {
           <div className="flex items-center gap-3">
             {isOwnProfile && (
               <>
-                <Button variant="link" href="/logout">
+                <Button variant="link" href={hostLogoutUrl()}>
                   {t("logout")}
                 </Button>
                 <DeleteAccountButton username={username} />
@@ -200,7 +200,7 @@ export default async function UserPage({ params }: UserPageProps) {
                 initialFollowersCount={followersCount}
                 initialFollowingCount={followingCount}
                 initialIsFollowing={isFollowing}
-                currentUserId={session?.user?.id}
+                currentUserId={currentUserId ?? undefined}
                 isOwnProfile={isOwnProfile}
                 username={user.username || user.id}
               />

@@ -145,7 +145,8 @@
     "title": "Imparare le Lingue",
     "sign_in": "Accedi",
     "profile": "Profilo",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "sign_out": "Esci"
   },
   "settings": {
     "nav": {

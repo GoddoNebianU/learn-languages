@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ExploreDetailClient } from "./ExploreDetailClient";
 import { actionGetPublicDeckById } from "@/modules/deck/deck-action";
+import { getCurrentUserId } from "@/modules/shared/action-utils";
 
 export async function generateMetadata({
   params,
@@ -32,5 +33,7 @@ export default async function ExploreDeckPage({ params }: { params: Promise<{ id
     redirect("/explore");
   }
 
-  return <ExploreDetailClient deck={result.data} />;
+  const userId = await getCurrentUserId();
+
+  return <ExploreDetailClient deck={result.data} userId={userId} />;
 }

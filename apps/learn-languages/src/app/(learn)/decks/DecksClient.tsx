@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@goddonebianu/design-system/button";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { authClient } from "@/lib/auth/auth-client";
 import { LoginPrompt } from "./LoginPrompt";
 import { MyDecksTab } from "./MyDecksTab";
 import { ExploreTab } from "./ExploreTab";
@@ -18,8 +17,7 @@ export function DecksClient({ userId }: DecksClientProps) {
   const dt = useTranslations("decks");
 
   const [tab, setTab] = useState<"my" | "explore" | "favorites">(userId ? "my" : "explore");
-  const { data: session } = authClient.useSession();
-  const currentUserId = userId || session?.user?.id;
+  const currentUserId = userId;
 
   return (
     <>

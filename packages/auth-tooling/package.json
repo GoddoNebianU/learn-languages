@@ -1,0 +1,35 @@
+{
+  "name": "@lernu/auth-tooling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared auth infrastructure for lernu.cc: SSO origins, consumer auth factory, drift guard. Ships TypeScript source for transpilePackages + tsx.",
+  "license": "MIT",
+  "exports": {
+    "./sso-origins": {
+      "types": "./src/sso-origins.ts",
+      "import": "./src/sso-origins.ts"
+    },
+    "./create-consumer-auth": {
+      "types": "./src/create-consumer-auth.ts",
+      "import": "./src/create-consumer-auth.ts"
+    },
+    "./check-drift": {
+      "types": "./src/check-drift.ts",
+      "import": "./src/check-drift.ts"
+    }
+  },
+  "dependencies": {
+    "better-auth": "^1.6.5",
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0"
+  },
+  "peerDependencies": {
+    "next": ">=14"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/pg": "^8.20.0",
+    "typescript": "~5.9.3"
+  }
+}

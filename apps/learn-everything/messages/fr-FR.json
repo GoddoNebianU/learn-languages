@@ -50,8 +50,13 @@
     "loginFailed": "Échec de la connexion",
     "signUpFailed": "Échec de l'inscription",
     "fillAllFields": "Veuillez remplir tous les champs",
-    "forgotPassword": "Mot de passe oublié",
+    "forgotPasswordTitle": "Mot de passe oublié",
     "forgotPasswordHint": "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+    "forgotPassword": {
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide",
+      "sendFailed": "Échec de l'envoi de l'e-mail de réinitialisation, veuillez réessayer plus tard",
+      "successMessage": "Si un compte existe pour cet e-mail, un lien de réinitialisation a été envoyé. Veuillez vérifier votre boîte de réception."
+    },
     "sendResetEmail": "Envoyer l'e-mail de réinitialisation",
     "resetPasswordFailed": "Échec de l'envoi de l'e-mail de réinitialisation",
     "resetPasswordEmailSentHint": "Nous avons envoyé un lien de réinitialisation de mot de passe à votre adresse e-mail. Veuillez vérifier votre boîte de réception.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Apprendre Tout",
     "sign_in": "Connexion",
-    "profile": "Profil",
-    "settings": "Paramètres"
+    "sign_out": "Déconnexion"
   },
   "common": {},
   "shared": {

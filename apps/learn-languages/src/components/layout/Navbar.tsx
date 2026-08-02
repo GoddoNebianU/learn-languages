@@ -2,12 +2,12 @@ import { NavbarShell } from "@lernu/shared-business/navbar-shell";
 import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
 import { navLinkClassName } from "@goddonebianu/design-system/navbar";
 import Link from "next/link";
-import { Settings, User } from "lucide-react";
+import { LogOut, Settings, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/lib/auth";
 import { hasCapability } from "@/lib/capability";
-import { loginRedirectUrl } from "@/lib/auth-redirect";
+import { hostLogoutUrl, loginRedirectUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
@@ -33,6 +33,10 @@ export async function Navbar() {
     ...(hasUserProfile
       ? [{ label: t("profile"), href: "/profile", icon: <User size={18} /> }]
       : []),
+    // Cross-subdomain sign-out: hostLogoutUrl() lands on the host's /logout
+    // page, which performs server-side signOut + clears the .lernu.cc cookie
+    // (the consumer cannot clear a parent-domain cookie per RFC 6265).
+    { label: t("sign_out"), href: hostLogoutUrl(), icon: <LogOut size={18} />, external: true },
   ];
 
   const loggedOutMobileItems: NavigationItem[] = [
@@ -54,6 +58,11 @@ export async function Navbar() {
           initialSession={isLoggedIn}
           signInHrefBuilder={loginRedirectUrl}
         />
+      )}
+      {hasSignup && isLoggedIn && (
+        <a href={hostLogoutUrl()} className={`${navLinkClassName} hidden! md:block!`}>
+          {t("sign_out")}
+        </a>
       )}
       <div className="md:hidden!">
         <MobileMenuSession

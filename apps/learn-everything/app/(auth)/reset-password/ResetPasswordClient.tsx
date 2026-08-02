@@ -82,23 +82,30 @@ export function ResetPasswordClient() {
 
   return (
     <AuthFormShell title={t("resetPassword")}>
-      <VStack gap={2} align="stretch" justify="center" className="w-full">
-        <Input
-          type="password"
-          placeholder={t("newPassword")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder={t("confirmPassword")}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-        />
-      </VStack>
-      <Button variant="default" onClick={handleResetPassword} loading={loading} fullWidth>
-        {t("resetPassword")}
-      </Button>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleResetPassword();
+        }}
+      >
+        <VStack gap={2} align="stretch" justify="center" className="w-full">
+          <Input
+            type="password"
+            placeholder={t("newPassword")}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder={t("confirmPassword")}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+        </VStack>
+        <Button variant="default" type="submit" loading={loading} fullWidth>
+          {t("resetPassword")}
+        </Button>
+      </form>
       <Link href="/login" className="text-center text-primary-500 hover:underline">
         {t("backToLogin")}
       </Link>

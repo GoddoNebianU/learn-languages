@@ -145,7 +145,8 @@
     "title": "Sprachen Lernen",
     "sign_in": "Anmelden",
     "profile": "Profil",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "sign_out": "Abmelden"
   },
   "settings": {
     "nav": {

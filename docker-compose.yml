@@ -5,6 +5,8 @@ services:
       context: .
       dockerfile: apps/learn-everything/Dockerfile
       network: host
+      args:
+        NEXT_PUBLIC_BASE_URL: ${LEARN_EVERYTHING_NEXT_PUBLIC_BASE_URL:-https://lernu.cc}
     env_file:
       - apps/learn-everything/.env
     restart: unless-stopped
@@ -54,6 +56,9 @@ services:
       context: .
       dockerfile: apps/learn-together/Dockerfile
       network: host
+      args:
+        NEXT_PUBLIC_BASE_URL: ${LEARN_TOGETHER_NEXT_PUBLIC_BASE_URL:-https://room.lernu.cc}
+        NEXT_PUBLIC_LERNU_ORIGIN: ${LEARN_TOGETHER_NEXT_PUBLIC_LERNU_ORIGIN:-https://lernu.cc}
     env_file:
       - apps/learn-together/.env
     restart: unless-stopped

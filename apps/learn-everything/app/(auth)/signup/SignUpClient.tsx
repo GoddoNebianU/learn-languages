@@ -43,7 +43,7 @@ export function SignUpClient() {
     try {
       const { error } = await authClient.sendVerificationEmail({
         email: email,
-        callbackURL: DEFAULT_REDIRECT,
+        callbackURL: redirectTo ?? DEFAULT_REDIRECT,
       });
       if (error) {
         toast.error(t("resendFailed"));
@@ -88,6 +88,7 @@ export function SignUpClient() {
         name: username,
         username: username,
         password: password,
+        callbackURL: redirectTo ?? DEFAULT_REDIRECT,
       });
       if (error) {
         toast.error(t("signUpFailed"));
@@ -118,35 +119,42 @@ export function SignUpClient() {
 
   return (
     <AuthFormShell title={t("signUpTitle")}>
-      <VStack gap={2} align="stretch" justify="center" className="w-full">
-        <Input
-          placeholder={t("usernamePlaceholder")}
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-        <Input
-          type="email"
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder={t("passwordPlaceholder")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder={t("confirmPasswordPlaceholder")}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-        />
-      </VStack>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleSignUp();
+        }}
+      >
+        <VStack gap={2} align="stretch" justify="center" className="w-full">
+          <Input
+            placeholder={t("usernamePlaceholder")}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+          <Input
+            type="email"
+            placeholder={t("emailPlaceholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder={t("passwordPlaceholder")}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder={t("confirmPasswordPlaceholder")}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+        </VStack>
 
-      <Button variant="default" onClick={handleSignUp} loading={loading} fullWidth>
-        {t("confirm")}
-      </Button>
+        <Button variant="default" type="submit" loading={loading} fullWidth>
+          {t("confirm")}
+        </Button>
+      </form>
 
       <Link
         href={"/login" + (redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : "")}

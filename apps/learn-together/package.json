@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "lint:auth": "tsx scripts/lint/check-auth.ts",
     "lint:i18n": "tsx scripts/lint/find-unused-i18n-keys.ts --check",
     "lint:max-lines": "tsx scripts/lint/check-file-length.ts",
     "lint:auth-schema-drift": "tsx scripts/lint/check-auth-schema-drift.ts",
@@ -24,6 +25,7 @@
   "dependencies": {
     "@goddonebianu/design-system": "workspace:*",
     "@lernu/shared-business": "workspace:*",
+    "@lernu/auth-tooling": "workspace:*",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "bcryptjs": "^3.0.3",

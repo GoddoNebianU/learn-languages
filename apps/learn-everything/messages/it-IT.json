@@ -50,8 +50,13 @@
     "loginFailed": "Accesso fallito",
     "signUpFailed": "Registrazione fallita",
     "fillAllFields": "Compila tutti i campi",
-    "forgotPassword": "Password dimenticata",
+    "forgotPasswordTitle": "Password dimenticata",
     "forgotPasswordHint": "Inserisci il tuo indirizzo email e ti invieremo un link per reimpostare la password.",
+    "forgotPassword": {
+      "invalidEmail": "Inserisci un indirizzo email valido",
+      "sendFailed": "Invio dell'email di ripristino fallito, riprova più tardi",
+      "successMessage": "Se esiste un account per questa email, è stato inviato un link di ripristino. Controlla la tua casella di posta."
+    },
     "sendResetEmail": "Invia email di reimpostazione",
     "resetPasswordFailed": "Invio dell'email di reimpostazione fallito",
     "resetPasswordEmailSentHint": "Abbiamo inviato un link per reimpostare la password al tuo indirizzo email. Controlla la tua casella di posta.",
@@ -77,8 +82,7 @@
   "navbar": {
     "title": "Imparare Tutto",
     "sign_in": "Accedi",
-    "profile": "Profilo",
-    "settings": "Impostazioni"
+    "sign_out": "Esci"
   },
   "common": {},
   "shared": {

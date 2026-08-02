@@ -1,9 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
+import crypto from "node:crypto";
 import { serverEnv } from "@/lib/env";
 import { createLogger } from "@/lib/logger";
 import { cronSweepAllRooms } from "@/modules/sync/cron-service";
 
 const log = createLogger("cron-sweep-route");
+
+/**
+ * Constant-time string comparison to avoid leaking the secret via timing
+ * side-channels. Node's `crypto.timingSafeEqual` requires equal-length
+ * Buffers, so we gate on length first (length itself is not secret — the
+ * expected `Bearer <secret>` length is fixed per deployment).
+ */
+function isAuthHeaderValid(provided: string | null, secret: string): boolean {
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(provided ?? "");
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
 
 /**
  * Cron sweep endpoint. Triggered by the cron sidecar container every minute
@@ -24,7 +39,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     log.error("CRON_SECRET not configured — refusing to run sweep");
     return NextResponse.json({ error: "Cron secret not configured" }, { status: 503 });
   }
-  if (provided !== `Bearer ${secret}`) {
+  if (!isAuthHeaderValid(provided, secret)) {
     log.warn("Cron sweep unauthorized", { hasHeader: provided !== null });
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

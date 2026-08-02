@@ -14,6 +14,7 @@ import { sendEmail, generateVerificationEmailHtml, generateResetPasswordEmailHtm
 import type { EmailTemplateTranslations } from "../email";
 import { recordAuthEvent } from "@/modules/auth-event/auth-event-service";
 import { AUTH_EVENT_ACTIONS } from "@/modules/auth-event/auth-event-actions";
+import { resolveTrustedOrigins } from "@lernu/auth-tooling/sso-origins";
 
 const log = createLogger("auth");
 
@@ -59,23 +60,46 @@ export const auth = betterAuth({
       enabled: true,
       domain: "lernu.cc",
     },
+    // Resolve the client IP from Cloudflare's CF-Connecting-IP first (set by
+    // the tunnel), then fall back to X-Forwarded-For. Used by better-auth's
+    // built-in rate limiter and by getRequestIp() in the before/after hooks.
+    ipAddress: {
+      ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"],
+    },
   },
-  trustedOrigins: [
-    "https://lernu.cc",
-    "https://lang.lernu.cc",
-    "https://room.lernu.cc",
-    ...(process.env.NODE_ENV === "development"
-      ? [
-          "http://dev.lernu.cc:43220",
-          "http://lang.dev.lernu.cc:43221",
-          "http://room.dev.lernu.cc:43224",
-        ]
-      : []),
-  ],
+  trustedOrigins: resolveTrustedOrigins(),
+  // Built-in rate limiter (defense-in-depth alongside the custom ip-limiter.ts
+  // signup/login caps). Covers ALL auth endpoints — the custom limiter only
+  // handles /sign-up/email, /sign-in/email, /sign-in/username; this one also
+  // protects forgot-password, reset-password, email-verification, etc.
+  // customRules tighten the credential-guessing surface further.
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 10, max: 3 },
+      "/sign-in/username": { window: 10, max: 3 },
+      "/sign-up/email": { window: 60, max: 3 },
+    },
+  },
 
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
+
+  // Cookie cache: session data is HMAC-signed and embedded in the session
+  // cookie. getSession verifies the signature without a DB hit, then
+  // revalidates from DB after maxAge. This eliminates a DB query on every
+  // navbar render across all 3 auth apps. Sign-out propagation is unaffected
+  // — the cookie itself is cleared on logout, not just stale. Must be set
+  // identically on host + consumers (host issues the cached cookie).
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 60,
+    },
+  },
 
   emailAndPassword: {
     enabled: true,
@@ -89,6 +113,9 @@ export const auth = betterAuth({
       });
       if (!result.success) {
         log.error("Failed to send reset password email", { error: result.error });
+        throw new APIError("INTERNAL_SERVER_ERROR", {
+          message: "Failed to send email. Please try again later.",
+        });
       }
     },
   },
@@ -111,11 +138,14 @@ export const auth = betterAuth({
       });
       if (!result.success) {
         log.error("Failed to send verification email", { error: result.error });
+        throw new APIError("INTERNAL_SERVER_ERROR", {
+          message: "Failed to send email. Please try again later.",
+        });
       }
     },
   },
 
-  plugins: [nextCookies(), username()],
+  plugins: [nextCookies(), username({ minUsernameLength: 3, maxUsernameLength: 30 })],
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
@@ -161,7 +191,10 @@ export const auth = betterAuth({
           });
 
           if (user && !user.emailVerified) {
-            if (ip) recordFailedIp(`login:${ip}`, LOGIN_WINDOW_MS);
+            // Do NOT recordFailedIp here — the after-middleware already
+            // records any status>=400 response, so recording here too would
+            // double-count each unverified-email attempt against the 5-fail
+            // cap (lockout after ~2.5 attempts instead of 5).
             await recordAuthEvent({
               userId: null,
               action: AUTH_EVENT_ACTIONS.LOGIN_FAILED,

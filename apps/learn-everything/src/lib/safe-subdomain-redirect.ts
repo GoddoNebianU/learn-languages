@@ -19,17 +19,11 @@
  * `window.location.href = target` / `redirect(target)`).
  */
 
+import { SSO_ORIGINS, SSO_DEV_ORIGINS } from "@lernu/auth-tooling/sso-origins";
+
 const ALLOWED_SSO_ORIGINS = new Set<string>([
-  "https://lernu.cc",
-  "https://lang.lernu.cc",
-  "https://room.lernu.cc",
-  ...(process.env.NODE_ENV === "development"
-    ? [
-        "http://dev.lernu.cc:43220",
-        "http://lang.dev.lernu.cc:43221",
-        "http://room.dev.lernu.cc:43224",
-      ]
-    : []),
+  ...SSO_ORIGINS,
+  ...(process.env.NODE_ENV === "development" ? SSO_DEV_ORIGINS : []),
 ]);
 
 /**

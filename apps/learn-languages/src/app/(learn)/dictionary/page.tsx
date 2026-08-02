@@ -15,5 +15,5 @@ export default async function DictionaryPage() {
     }
   }
 
-  return <DictionaryClient initialDecks={decks} />;
+  return <DictionaryClient initialDecks={decks} userId={userId} />;
 }

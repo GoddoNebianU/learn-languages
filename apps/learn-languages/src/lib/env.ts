@@ -21,7 +21,7 @@ export const serverEnv = createEnv({
       .string()
       .url("BETTER_AUTH_URL must be a valid URL (e.g. https://lang.lernu.cc)")
       .optional(),
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+    NODE_ENV: z.enum(["development", "production", "test"]),
     ENABLE_SIGNUP: z.stringbool({ error: "ENABLE_SIGNUP must be 'true' or 'false'" }).default(true),
     ENABLE_USER_PROFILE: z
       .stringbool({ error: "ENABLE_USER_PROFILE must be 'true' or 'false'" })

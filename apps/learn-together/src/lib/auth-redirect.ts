@@ -19,14 +19,16 @@
 
 // Host origin (the lernu.cc portal). Defaulted to the production host so the
 // flow works without extra config; override per-environment for local dev
-// (NEXT_PUBLIC_LERNU_ORIGIN=http://localhost:3000 to target the local host).
-const LERNU_ORIGIN = process.env.NEXT_PUBLIC_LERNU_ORIGIN ?? "https://lernu.cc";
+// (NEXT_PUBLIC_LERNU_ORIGIN=http://dev.lernu.cc:43220 to target the local host).
+// `||` (not `??`) so an empty-string assignment also falls back — `??` would
+// pass `""` through and produce a broken `${""}/login?redirect=...` URL.
+const LERNU_ORIGIN = process.env.NEXT_PUBLIC_LERNU_ORIGIN || "https://lernu.cc";
 
 // This app's own public origin, e.g. https://room.lernu.cc. Reuses the SEO
 // base URL so the redirect target is an absolute `*.lernu.cc` URL the host
 // recognizes as a sibling subdomain. When unset, falls back to a relative
 // path — absolute is REQUIRED for cross-subdomain return after login.
-const APP_ORIGIN = process.env.NEXT_PUBLIC_BASE_URL ?? "";
+const APP_ORIGIN = process.env.NEXT_PUBLIC_BASE_URL || "";
 
 function absoluteRedirectTarget(currentPath: string): string {
   return APP_ORIGIN ? `${APP_ORIGIN}${currentPath}` : currentPath;

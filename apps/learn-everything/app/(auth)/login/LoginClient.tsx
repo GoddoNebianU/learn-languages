@@ -42,7 +42,7 @@ export function LoginClient() {
     try {
       const { error } = await authClient.sendVerificationEmail({
         email: unverifiedEmail,
-        callbackURL: DEFAULT_REDIRECT,
+        callbackURL: redirectTo ?? DEFAULT_REDIRECT,
       });
       if (error) {
         toast.error(t("resendFailed"));
@@ -105,44 +105,52 @@ export function LoginClient() {
 
   return (
     <AuthFormShell title={t("title")}>
-      <VStack gap={2} align="stretch" justify="center" className="w-full">
-        <Input
-          placeholder={t("usernameOrEmailPlaceholder")}
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-        <Input
-          type="password"
-          placeholder={t("passwordPlaceholder")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </VStack>
-
-      <Link
-        href="/forgot-password"
-        className="self-end text-sm text-muted-foreground hover:text-primary-500"
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleLogin();
+        }}
       >
-        {t("forgotPassword")}
-      </Link>
+        <VStack gap={2} align="stretch" justify="center" className="w-full">
+          <Input
+            placeholder={t("usernameOrEmailPlaceholder")}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+          <Input
+            type="password"
+            placeholder={t("passwordPlaceholder")}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </VStack>
 
-      {showResendOption && (
-        <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm">
-          <p className="mb-2 text-yellow-800">{t("emailNotVerifiedHint")}</p>
-          <Button
-            variant="link"
-            onClick={handleResendVerification}
-            loading={resendLoading}
-            className="text-sm"
-          >
-            {t("resendVerification")}
-          </Button>
-        </div>
-      )}
+        <Link
+          href="/forgot-password"
+          className="self-end text-sm text-muted-foreground hover:text-primary-500"
+        >
+          {t("forgotPasswordTitle")}
+        </Link>
 
-      <Button variant="default" onClick={handleLogin} loading={loading} fullWidth>
-        {t("confirm")}
-      </Button>
+        {showResendOption && (
+          <div className="w-full rounded-lg bg-yellow-50 p-3 text-sm">
+            <p className="mb-2 text-yellow-800">{t("emailNotVerifiedHint")}</p>
+            <Button
+              variant="link"
+              type="button"
+              onClick={handleResendVerification}
+              loading={resendLoading}
+              className="text-sm"
+            >
+              {t("resendVerification")}
+            </Button>
+          </div>
+        )}
+
+        <Button variant="default" type="submit" loading={loading} fullWidth>
+          {t("confirm")}
+        </Button>
+      </form>
 
       <Link
         href={"/signup" + (redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : "")}

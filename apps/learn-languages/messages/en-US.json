@@ -145,7 +145,8 @@
     "title": "Learn Languages",
     "sign_in": "Sign In",
     "profile": "Profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "sign_out": "Sign Out"
   },
   "settings": {
     "nav": {

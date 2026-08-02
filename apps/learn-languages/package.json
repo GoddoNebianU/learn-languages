@@ -29,6 +29,7 @@
     "@goddonebianu/design-system": "workspace:*",
     "@langchain/langgraph": "^1.4.7",
     "@lernu/shared-business": "workspace:*",
+    "@lernu/auth-tooling": "workspace:*",
     "@posthog/ai": "^8.4.0",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "7.7.0",

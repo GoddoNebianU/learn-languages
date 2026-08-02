@@ -3,13 +3,15 @@ import "./globals.css";
 import type { Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { headers } from "next/headers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Toaster } from "sonner";
 import { StrictMode } from "react";
 import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 import { getCapabilities } from "@/lib/capability";
 import { CapabilityHydrator } from "@/components/capability-hydrator";
-import { PostHogProvider } from "./posthog-provider";
+import { auth } from "@/lib/auth";
+import { PostHogProvider, type PostHogUser } from "./posthog-provider";
 import { ugFont } from "./fonts";
 
 export const viewport: Viewport = {
@@ -55,12 +57,21 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const capabilities = await getCapabilities();
+  const session = await auth.api.getSession({ headers: await headers() });
+  const posthogUser: PostHogUser | null = session?.user
+    ? {
+        id: session.user.id,
+        email: session.user.email,
+        username: session.user.username,
+        name: session.user.name,
+      }
+    : null;
 
   return (
     <html lang={locale} className={ugFont.variable} suppressHydrationWarning>
       <body className={`antialiased`}>
         <StrictMode>
-          <PostHogProvider>
+          <PostHogProvider user={posthogUser}>
             <ThemeProvider>
               <NextIntlClientProvider>
                 <CapabilityHydrator capabilities={capabilities}>

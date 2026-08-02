@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@goddonebianu/design-system",
     "@lernu/shared-business",
+    "@lernu/auth-tooling",
     "@t3-oss/env-nextjs",
   ],
 };

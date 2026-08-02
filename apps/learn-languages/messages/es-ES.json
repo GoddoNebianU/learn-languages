@@ -145,7 +145,8 @@
     "title": "Aprender Idiomas",
     "sign_in": "Iniciar sesión",
     "profile": "Perfil",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "sign_out": "Cerrar sesión"
   },
   "settings": {
     "nav": {

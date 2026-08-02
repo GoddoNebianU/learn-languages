@@ -3,6 +3,7 @@
 
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
+import { getTranslations } from "next-intl/server";
 import {
   schemaActionInputForgotPassword,
   type ActionInputForgotPassword,
@@ -33,9 +34,10 @@ export async function actionRequestPasswordReset(
     return result;
   } catch (e) {
     log.error("Password reset request failed", { error: errorMessage(e) });
+    const t = await getTranslations("auth.forgotPassword");
     return {
       success: false,
-      message: "发送重置邮件失败，请稍后重试",
+      message: t("sendFailed"),
     };
   }
 }

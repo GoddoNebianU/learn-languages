@@ -117,7 +117,7 @@ deploy_vps() {
     sleep 3
 
     # 冒烟测试
-    echo "=== smoke test ==="
+    echo "=== smoke test (HTTP 200) ==="
     for port in 43220 43221 43222 43223 43224; do
       app=$(echo "learn-everything learn-languages learn-music learn-sciences learn-together" | cut -d' ' -f$((port-43219)))
       printf "  %-18s :%d  HTTP " "$app" "$port"
@@ -125,8 +125,26 @@ deploy_vps() {
       echo ""
     done
 
-    echo "=== cron ==="
-    docker compose logs cron --tail 2 2>&1 | tail -2
+    # SSO endpoint checks — verify better-auth is alive + consumers redirect to host login
+    echo "=== SSO endpoint checks ==="
+    host_session=$(curl -so /dev/null -w "%{http_code}" "http://localhost:43220/api/auth/get-session" 2>/dev/null || echo "FAIL")
+    printf "  %-18s :%d  /api/auth/get-session  %s\n" "learn-everything" 43220 "$host_session"
+    for port in 43221 43224; do
+      app=$(echo "learn-languages learn-together" | cut -d' ' -f$((port-43220)))
+      consumer_status=$(curl -so /dev/null -o /dev/null -w "%{http_code}" -L --max-redirs 0 "http://localhost:$port/" 2>/dev/null || echo "???")
+      printf "  %-18s :%d  / (auth-protected)     %s\n" "$app" "$port" "$consumer_status"
+    done
+
+    # Cron log verification — grep for HTTP errors (401=secret mismatch, 503=secret unset)
+    echo "=== cron (last 5 lines + error scan) ==="
+    docker compose logs cron --tail 5 2>&1 | tail -5
+    cron_errors=$(docker compose logs cron --tail 20 2>&1 | grep -cE " 401| 503" || true)
+    if [ "$cron_errors" -gt 0 ]; then
+      echo "  ⚠️  Found $cron_errors cron error responses (401/503) in last 20 lines"
+      echo "     → CRON_SECRET mismatch between cron/.env and apps/learn-together/.env"
+    else
+      echo "  ✅ No 401/503 errors in recent cron logs"
+    fi
 
     echo "=== memory ==="
     free -h | head -2

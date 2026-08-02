@@ -21,6 +21,10 @@ export function ForgotPasswordClient() {
       toast.error(t("emailRequired"));
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error(t("forgotPassword.invalidEmail"));
+      return;
+    }
 
     setLoading(true);
     try {
@@ -48,19 +52,26 @@ export function ForgotPasswordClient() {
   }
 
   return (
-    <AuthFormShell title={t("forgotPassword")}>
+    <AuthFormShell title={t("forgotPasswordTitle")}>
       <p className="text-center text-sm text-muted-foreground">{t("forgotPasswordHint")}</p>
-      <VStack gap={2} align="stretch" justify="center" className="w-full">
-        <Input
-          type="email"
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </VStack>
-      <Button variant="default" onClick={handleResetRequest} loading={loading} fullWidth>
-        {t("sendResetEmail")}
-      </Button>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleResetRequest();
+        }}
+      >
+        <VStack gap={2} align="stretch" justify="center" className="w-full">
+          <Input
+            type="email"
+            placeholder={t("emailPlaceholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </VStack>
+        <Button variant="default" type="submit" loading={loading} fullWidth>
+          {t("sendResetEmail")}
+        </Button>
+      </form>
       <Link href="/login" className="text-center text-primary-500 hover:underline">
         {t("backToLogin")}
       </Link>

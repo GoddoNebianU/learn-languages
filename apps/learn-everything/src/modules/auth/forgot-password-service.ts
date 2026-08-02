@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { createLogger } from "@/lib/logger";
+import { getTranslations } from "next-intl/server";
 import { repoFindUserByEmail } from "./forgot-password-repository";
 import type {
   ServiceInputRequestPasswordReset,
@@ -24,8 +25,10 @@ export async function serviceRequestPasswordReset(
     });
   }
 
+  const t = await getTranslations("auth.forgotPassword");
+
   return {
     success: true,
-    message: "如果该邮箱已注册，重置密码邮件已发送，请检查您的邮箱",
+    message: t("successMessage"),
   };
 }

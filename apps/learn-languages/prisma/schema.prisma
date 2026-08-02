@@ -96,6 +96,7 @@ model AuthEvent {
   userId     String?
   action     String
   entityType String?
+  entityId   String?
   ip         String?
   userAgent  String?  @db.Text
   metadata   Json?
@@ -106,6 +107,7 @@ model AuthEvent {
   @@index([userId])
   @@index([action])
   @@index([createdAt])
+  @@index([entityId, entityType])
   @@schema("auth")
   @@map("authevent")
 }

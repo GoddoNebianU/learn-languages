@@ -18,18 +18,23 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
-# learn-together env.ts zod requirements — CRON_SECRET placeholder exists for build-time parse; operator MUST set it for production via env_file
+# learn-together env.ts zod requirements — placeholders so parse() succeeds during next build.
+# These ENV vars exist ONLY in this builder stage; the runner stage below starts from a fresh
+# image and does NOT inherit them. Server-side secrets (DATABASE_URL, BETTER_AUTH_SECRET,
+# CRON_SECRET) MUST be injected via env_file at runtime (docker-compose `env_file:`).
+# If env_file omits CRON_SECRET in production, t3-env's createFinalSchema fails boot loudly
+# (rather than silently running with a wrong secret that 401s every cron sweep).
+# SMTP_* / ADMIN_* are intentionally absent — learn-together's env.ts does not validate them
+# (they were copied from learn-everything's pattern but are unused here).
 ARG DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"
+ARG NEXT_PUBLIC_BASE_URL="https://room.lernu.cc"
+ARG NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc"
 ENV DATABASE_URL=$DATABASE_URL \
     BETTER_AUTH_SECRET=REDACTED
     BETTER_AUTH_URL="https://room.lernu.cc" \
-    NEXT_PUBLIC_BASE_URL="https://room.lernu.cc" \
-    NEXT_PUBLIC_LERNU_ORIGIN="https://lernu.cc" \
-    SMTP_HOST="localhost" SMTP_PORT="465" SMTP_SECURE="true" \
-    SMTP_USER=REDACTED
+    NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL \
+    NEXT_PUBLIC_LERNU_ORIGIN=$NEXT_PUBLIC_LERNU_ORIGIN \
     CRON_SECRET=REDACTED
-    ADMIN_PASSWORD="build-placeholder" \
-    ADMIN_JWT_SECRET="build-placeholder-jwt-secret" \
     NEXT_PUBLIC_POSTHOG_KEY="phc_placeholder" \
     NEXT_PUBLIC_POSTHOG_HOST="https://placeholder.posthog.com"
 RUN for d in apps/*/; do mkdir -p "${d}public"; done

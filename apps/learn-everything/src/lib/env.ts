@@ -29,7 +29,7 @@ export const serverEnv = createEnv({
     SMTP_USER: z.string().min(1, "SMTP_USER is required"),
     SMTP_PASS: z.string().min(1, "SMTP_PASS is required"),
     SMTP_FROM: z.string().min(1, "SMTP_FROM is required"),
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+    NODE_ENV: z.enum(["development", "production", "test"]),
   },
   client: {},
   // Strict mode: every key must be mapped literally to process.env.KEY.

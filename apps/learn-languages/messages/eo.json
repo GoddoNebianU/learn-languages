@@ -145,7 +145,8 @@
     "title": "Lernu Lingvojn",
     "sign_in": "Ensaluti",
     "profile": "Profilo",
-    "settings": "Agordoj"
+    "settings": "Agordoj",
+    "sign_out": "Elsaluti"
   },
   "settings": {
     "nav": {
