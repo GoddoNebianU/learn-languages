@@ -33,4 +33,4 @@ jobs:
       # the committed templates, NOT real secret parity. Real .env
       # parity is enforced VPS-side by scripts/deploy.sh::check_invariants
       # (which SSH-runs with --strict against the operator's actual .env).
-      - run: npx --yes tsx scripts/check-cross-app-invariants.ts
+      - run: pnpm exec tsx scripts/check-cross-app-invariants.ts
