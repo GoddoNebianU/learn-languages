@@ -62,15 +62,20 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const capabilities = await getCapabilities();
-  const session = await auth.api.getSession({ headers: await headers() });
-  const posthogUser: PostHogUser | null = session?.user
-    ? {
+  let posthogUser: PostHogUser | null = null;
+  try {
+    const session = await auth.api.getSession({ headers: await headers() });
+    if (session?.user) {
+      posthogUser = {
         id: session.user.id,
         email: session.user.email,
         username: session.user.username,
         name: session.user.name,
-      }
-    : null;
+      };
+    }
+  } catch {
+    // DB unavailable during build — PostHog identify skipped
+  }
 
   return (
     <html lang={locale} className={ugFont.variable} suppressHydrationWarning>
