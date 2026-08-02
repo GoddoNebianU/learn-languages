@@ -14,6 +14,11 @@ import { auth } from "@/lib/auth";
 import { PostHogProvider, type PostHogUser } from "./posthog-provider";
 import { ugFont } from "./fonts";
 
+// All pages in learn-languages require runtime data (session, DB, LLM config).
+// Force dynamic rendering to avoid build-time prerender failures when the DB
+// is unreachable during Docker build (DATABASE_URL points at localhost).
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
