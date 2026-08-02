@@ -17,6 +17,8 @@ import { Badge } from "@goddonebianu/design-system/badge";
 import { Card } from "@goddonebianu/design-system/card";
 import { GRAMMAR_LANGUAGES } from "./grammar-languages";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("grammar");
   return {
