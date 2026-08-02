@@ -21,6 +21,7 @@ import { GRAMMAR_LANGUAGES } from "../../grammar-languages";
 import { GrammarChapterView } from "../GrammarChapterView";
 
 export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   const params: { language: string; chapter: string }[] = [];

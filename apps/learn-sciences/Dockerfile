@@ -14,6 +14,7 @@ COPY apps/learn-sciences/package.json ./apps/learn-sciences/package.json
 COPY apps/learn-together/package.json ./apps/learn-together/package.json
 COPY packages/design-system/package.json ./packages/design-system/package.json
 COPY packages/shared-business/package.json ./packages/shared-business/package.json
+COPY packages/auth-tooling/package.json ./packages/auth-tooling/package.json
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --registry=https://mirrors.cloud.tencent.com/npm/ --ignore-scripts
 
 FROM deps AS builder
