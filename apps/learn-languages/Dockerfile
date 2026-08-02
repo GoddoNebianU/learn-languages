@@ -45,7 +45,7 @@ ENV DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev" \
     NEXT_PUBLIC_POSTHOG_KEY=$NEXT_PUBLIC_POSTHOG_KEY \
     NEXT_PUBLIC_POSTHOG_HOST=$NEXT_PUBLIC_POSTHOG_HOST
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --offline
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm -r run postinstall
 RUN pnpm --filter learn-languages build
 
