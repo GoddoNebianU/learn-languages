@@ -100,7 +100,7 @@ if (typeof auth !== "string") return auth; // returns UNAUTHORIZED_RESULT
 const userId = auth;
 ```
 
-`src/lib/auth/index.ts` 是薄实例（~46 行）：`prismaAdapter(同 DB)` + `secret(同值)` + `baseURL` + `crossSubDomainCookies(对称)` + `trustedOrigins` + `plugins:[nextCookies(), username()]`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。`getCurrentUserId`（`src/modules/shared/action-utils.ts`）是唯一身份读取入口，永不抛错（DB/auth 抖动返回 null，页面降级为「未登录」而非 500）。
+`src/lib/auth/index.ts` 用 `@lernu/auth-tooling/create-consumer-auth` 的 `createConsumerAuth()` 工厂创建薄实例。共享 SSO 配置（secret/useSecureCookies/crossSubDomainCookies/trustedOrigins/session.cookieCache/plugins）焊在工厂里——本仓库只传 `prisma` + `secret` + `baseURL` + `nodeEnv`，**结构上不可能漂移**。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。`getCurrentUserId`（`src/modules/shared/action-utils.ts`）是唯一身份读取入口，永不抛错（DB/auth 抖动返回 null，页面降级为「未登录」而非 500）。
 
 **关键约束（与 learn-languages 消费者一致）：**
 
@@ -196,7 +196,7 @@ src/
 │   └── i18n.ts                # SUPPORTED_LOCALES (8) + DEFAULT_LOCALE
 ├── i18n/request.ts            # getRequestConfig：读 locale cookie → import messages
 ├── lib/
-│   ├── auth/index.ts          # betterAuth({...}) 薄消费者实例
+│   ├── auth/index.ts          # createConsumerAuth() 薄消费者实例
 │   ├── auth-redirect.ts       # loginRedirectUrl + hostLogoutUrl（指向 lernu.cc）
 │   ├── action-result.ts       # ActionResult 类型 + UNAUTHORIZED_RESULT + withActionErrorHandling
 │   ├── db/                    # Prisma client（PrismaPg adapter，generated/prisma/）

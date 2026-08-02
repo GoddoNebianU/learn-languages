@@ -45,7 +45,7 @@ lernu.cc 是跨子域 cookie SSO 的**唯一宿主**。详细机制见根 `AGENT
 
 - **auth schema DDL 唯一由此仓库推**：`prisma/schema.prisma` 的 `datasource.schemas = ["auth"]`。包含 4 个 better-auth 身份模型（User/Session/Account/Verification）+ AuthEvent 审计表（宿主拥有）。learn-languages / learn-together 是消费者，只镜像只读，绝不推 auth DDL。
 - **SMTP 经 env，非 DB**：邮件凭证（host/port/secure/user/pass/from）是静态环境变量 `SMTP_*`，由 `src/lib/env.ts` zod 校验（`SMTP_PORT` coerce number、`SMTP_SECURE` string→boolean）。不存 SystemConfig 表，改 SMTP 需 redeploy。本仓库**无** learn-languages 的 `clearSmtpTransporter` 热改机制——env 运行时不可变，transporter 是 module 级单例懒加载。
-- **跨子域 cookie**：`src/lib/auth/index.ts` 配 `advanced.crossSubDomainCookies: { enabled: true, domain: "lernu.cc" }` + `trustedOrigins` 含 `lernu.cc` / `lang.lernu.cc` / `room.lernu.cc`（dev 模式 `NODE_ENV === "development"` 时追加 `dev.lernu.cc` / `lang.dev.lernu.cc` / `room.dev.lernu.cc` 三 origin）。session cookie 名两端必须一致——`useSecureCookies` 显式钉死为 `NODE_ENV === "production"`（不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位），相关细节见注释。
+- **跨子域 cookie**：`src/lib/auth/index.ts` 配 `advanced.crossSubDomainCookies: { enabled: true, domain: "lernu.cc" }` + `trustedOrigins` 调 `@lernu/auth-tooling/sso-origins` 的 `resolveTrustedOrigins()`（单一来源，含 prod + dev origin，NODE_ENV 守卫）。session cookie 名两端必须一致——`useSecureCookies` 显式钉死为 `NODE_ENV === "production"`（不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位），相关细节见注释。
 - **登录入口唯一在 `lernu.cc`**：消费者无登录页。子域跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，宿主 `src/lib/safe-subdomain-redirect.ts` 的 `getSafeSubdomainRedirectPath` 只放行三 origin（exact set，不 wildcard）。跨子域回流必须 `window.location.href`（不是 `router.push`），见 `src/lib/navigate-safe-redirect.ts`。
 - **登出在宿主执行**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie，消费者 `signOutAction` 先作废 DB session 再 `redirect(hostLogoutUrl())` 跳本仓库 `/logout` 清 cookie。本仓库 `/logout` 服务端 `auth.api.signOut` + 记录 AuthEvent + `redirect("/login?redirect=...")`。
 - **AuthEvent 审计**：`src/modules/auth-event/` 写宿主端审计（signup/login/logout/email-verify/forgot-pw 等）。better-auth `databaseHooks.user/session.create.after` 自动写；`recordAuthEvent` 是 plain async（非 `"use server"`），DB 失败只 log 不阻断 auth 流程。
@@ -78,7 +78,7 @@ src/
 ├── i18n/request.ts                # getRequestConfig：读 locale cookie → import messages
 ├── lib/
 │   ├── auth/
-│   │   ├── index.ts               # betterAuth({...}) 宿主实例（SSO triple + plugins + hooks）
+│   │   ├── index.ts               # betterAuth({...}) 宿主实例（SSO triple + plugins + hooks + trustedOrigins via @lernu/auth-tooling）
 │   │   └── auth-client.ts         # createAuthClient（react + usernameClient plugin）
 │   ├── db/                        # Prisma client（PrismaPg adapter，generated/prisma/）
 │   ├── email/                     # nodemailer transporter + sendEmail（SMTP_* env，无热改）
