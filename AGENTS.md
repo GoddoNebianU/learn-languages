@@ -92,6 +92,7 @@ lernu.cc/
 - **改动后必须本地验证通过再 commit/push**——各项目命令不同，见各自 AGENTS.md（learn-languages 有完整 lint 链；learn-music 与 learn-sciences 均有 Husky pre-commit + `pnpm build`；learn-sciences 由 CI 强制 push 前 build）。
 - **删除/重命名文件时，必须同步更新引用该文件的测试和导入**——跨项目改动尤甚。
 - **原生 `confirm()` / `prompt()` / `alert()` 禁用**——用项目内的组件化方案替代。
+- **schema 变更时 dev 和 prod 两库都必须先更新再部署**——改 `prisma/schema.prisma` 后，先 `pnpm db:push-safe` 推 dev DB（`.env`），再推 prod DB（`.env.production` / VPS 生产 Postgres），**然后**才能部署新代码。顺序反了会导致新代码读/写 DB 里尚不存在的列 → 运行时 500 或审计静默丢失。host 改 auth schema 时，消费者的 auth 镜像也必须同步更新（否则消费者 `db push` 静默 drop 未镜像的表）。VPS 生产 DB 可直接 `ssh root@vps.example.com` 后 `sudo -u postgres psql` 执行 DDL，或本地 `DATABASE_URL=<prod_url> pnpm --filter <app> db:push-safe`。
 
 ## 通用反模式（禁止）
 
