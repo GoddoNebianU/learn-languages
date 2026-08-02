@@ -93,6 +93,7 @@ lernu.cc/
 - **删除/重命名文件时，必须同步更新引用该文件的测试和导入**——跨项目改动尤甚。
 - **原生 `confirm()` / `prompt()` / `alert()` 禁用**——用项目内的组件化方案替代。
 - **schema 变更时 dev 和 prod 两库都必须先更新再部署**——改 `prisma/schema.prisma` 后，先 `pnpm db:push-safe` 推 dev DB（`.env`），再推 prod DB（`.env.production` / VPS 生产 Postgres），**然后**才能部署新代码。顺序反了会导致新代码读/写 DB 里尚不存在的列 → 运行时 500 或审计静默丢失。host 改 auth schema 时，消费者的 auth 镜像也必须同步更新（否则消费者 `db push` 静默 drop 未镜像的表）。VPS 生产 DB 可直接 `ssh root@vps.example.com` 后 `sudo -u postgres psql` 执行 DDL，或本地 `DATABASE_URL=<prod_url> pnpm --filter <app> db:push-safe`。
+- **Docker 镜像编译只在本机做，绝不在 VPS 上编译**——VPS 只有 2 core / 2G RAM，跑 `docker compose build` 会 OOM 或卡死导致 SSH 不可达。部署流程固定为：本机 `docker compose build` → `docker push` 到 TCR → VPS `docker compose pull` + `restart`。`scripts/deploy.sh --full` 或 `--push-only` 已遵循此流程；**禁止 `deploy.sh --vps-only` 之外的 VPS 侧 build 操作**（`--vps-only` 本身也只 pull 不 build）。
 
 ## 通用反模式（禁止）
 
