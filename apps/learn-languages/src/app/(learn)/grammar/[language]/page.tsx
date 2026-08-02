@@ -20,6 +20,7 @@ import type { GrammarManifestEntry } from "@/lib/grammar/grammar-schema";
 import { GRAMMAR_LANGUAGES } from "../grammar-languages";
 
 export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return GRAMMAR_LANGUAGES.filter((lang) => lang.available).map((lang) => ({
