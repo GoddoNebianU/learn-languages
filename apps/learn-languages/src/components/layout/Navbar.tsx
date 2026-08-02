@@ -7,7 +7,7 @@ import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "./NavSession";
 import { auth } from "@/lib/auth";
 import { hasCapability } from "@/lib/capability";
-import { hostLogoutUrl, loginRedirectUrl } from "@/lib/auth-redirect";
+import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
@@ -56,7 +56,8 @@ export async function Navbar() {
           profileLabel={hasUserProfile ? t("profile") : t("settings")}
           signInLabel={t("sign_in")}
           initialSession={isLoggedIn}
-          signInHrefBuilder={loginRedirectUrl}
+          signInHref={`${process.env.NEXT_PUBLIC_LERNU_ORIGIN || "https://lernu.cc"}/login`}
+          appOrigin={process.env.NEXT_PUBLIC_BASE_URL || ""}
         />
       )}
       {hasSignup && isLoggedIn && (
@@ -70,7 +71,8 @@ export async function Navbar() {
           loggedOutItems={loggedOutMobileItems}
           initialSession={isLoggedIn}
           variant="anchor"
-          resolveHref={loginRedirectUrl}
+          loginHref={`${process.env.NEXT_PUBLIC_LERNU_ORIGIN || "https://lernu.cc"}/login`}
+          appOrigin={process.env.NEXT_PUBLIC_BASE_URL || ""}
         />
       </div>
     </NavbarShell>

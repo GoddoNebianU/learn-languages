@@ -44,7 +44,7 @@ export async function Navbar() {
           profileLabel={t("sign_in")}
           signInLabel={t("sign_in")}
           initialSession={isLoggedIn}
-          signInHrefBuilder={() => "/login"}
+          signInHref="/login"
         />
       )}
       <div className="md:hidden!">

@@ -5,7 +5,7 @@ import { LogOut, User } from "lucide-react";
 import { LanguageSettings } from "./LanguageSettings";
 import { UserLink, MobileMenuSession } from "@lernu/shared-business/nav-session";
 import { auth } from "@/lib/auth";
-import { hostLogoutUrl, loginRedirectUrl } from "@/lib/auth-redirect";
+import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
@@ -46,7 +46,8 @@ export async function Navbar() {
           profileLabel={t("sign_in")}
           signInLabel={t("sign_in")}
           initialSession={isLoggedIn}
-          signInHrefBuilder={loginRedirectUrl}
+          signInHref={`${process.env.NEXT_PUBLIC_LERNU_ORIGIN || "https://lernu.cc"}/login`}
+          appOrigin={process.env.NEXT_PUBLIC_BASE_URL || ""}
         />
       )}
       <div className="md:hidden!">
@@ -55,7 +56,8 @@ export async function Navbar() {
           loggedOutItems={loggedOutMobileItems}
           initialSession={isLoggedIn}
           variant="anchor"
-          resolveHref={loginRedirectUrl}
+          loginHref={`${process.env.NEXT_PUBLIC_LERNU_ORIGIN || "https://lernu.cc"}/login`}
+          appOrigin={process.env.NEXT_PUBLIC_BASE_URL || ""}
         />
       </div>
     </NavbarShell>
