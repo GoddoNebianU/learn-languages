@@ -1,18 +1,18 @@
 /**
- * Shared CLI argument parsing for generation scripts.
+ * 生成脚本共享的 CLI 参数解析。
  *
- * Usage:
+ * 用法：
  *   const args = parseArgv(process.argv.slice(2));
  *   const lang = args.get("lang");                       // --lang <value>
- *   const count = parseInt(args.get("count", "10"), 10); // with default
- *   const force = args.has("force");                     // boolean flag
+ *   const count = parseInt(args.get("count", "10"), 10); // 带默认值
+ *   const force = args.has("force");                     // 布尔标志
  */
 export interface ParsedArgs {
-  /** Value of `--key` (next argv entry), or fallback if absent / no value. */
+  /** `--key` 的值（argv 中的下一项），若不存在 / 无值则用 fallback。 */
   get(key: string, fallback?: string): string;
-  /** True when `--flag` is present. */
+  /** 当 `--flag` 存在时为 true。 */
   has(flag: string): boolean;
-  /** The raw argv slice passed in. */
+  /** 传入的原始 argv 切片。 */
   raw: string[];
 }
 

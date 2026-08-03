@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { articleSchema, type Article } from "../../src/modules/library/article-schema";
 
 /**
- * Parse + validate a raw LLM string into an Article. Tolerates ```json fences.
- * Returns null on any parse/validation failure (never throws).
+ * 将原始 LLM 字符串解析 + 校验为 Article。兼容 ```json 围栏。
+ * 任何解析/校验失败均返回 null（永不抛错）。
  */
 export function parseArticle(content: string): Article | null {
   try {
@@ -19,7 +19,7 @@ export function parseArticle(content: string): Article | null {
   }
 }
 
-/** Idempotency check: does a valid article already exist at this path? */
+/** 幂等检查：该路径下是否已存在有效文章？ */
 export function isArticleValid(filePath: string): boolean {
   if (!existsSync(filePath)) return false;
   try {

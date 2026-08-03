@@ -1,12 +1,12 @@
 /**
- * Infer and backfill gender for all dialogue lines and articles.
+ * 推断并回填所有对话行和文章的性别。
  *
- * Phase 1: Collect unique speaker names across all courses.
- * Phase 2: Batch-infer speaker genders via DeepSeek (1 call, all names).
- * Phase 3: Batch-infer article narrator gender via DeepSeek (batches of 10).
- * Phase 4: Apply inferred genders to all lesson JSONs.
+ * 阶段 1：跨所有课程收集唯一的说话人名字。
+ * 阶段 2：通过 DeepSeek 批量推断说话人性别（1 次调用，全部名字）。
+ * 阶段 3：通过 DeepSeek 批量推断文章旁白性别（每批 10 条）。
+ * 阶段 4：将推断的性别应用到所有课时 JSON。
  *
- * Usage:
+ * 用法：
  *   DEEPSEEK_API_KEY=REDACTED
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
@@ -29,7 +29,7 @@ type LessonFile = {
 type LessonEntry = { path: string; data: LessonFile };
 
 // ============================================
-// Scan lessons
+// 扫描课时
 // ============================================
 
 function scanAllLessons(): LessonEntry[] {
@@ -52,7 +52,7 @@ function scanAllLessons(): LessonEntry[] {
 }
 
 // ============================================
-// Phase 1-2: Speaker gender inference
+// 阶段 1-2：说话人性别推断
 // ============================================
 
 function collectSpeakers(entries: LessonEntry[]): string[] {
@@ -93,7 +93,7 @@ ${list}`;
 }
 
 // ============================================
-// Phase 3: Article gender inference
+// 阶段 3：文章性别推断
 // ============================================
 
 async function inferArticleGenders(entries: LessonEntry[]): Promise<Map<string, Gender>> {
@@ -144,7 +144,7 @@ ${batchText}`;
 }
 
 // ============================================
-// Phase 4: Apply + write
+// 阶段 4：应用 + 写入
 // ============================================
 
 function applyGenders(
@@ -181,7 +181,7 @@ function applyGenders(
 }
 
 // ============================================
-// Main
+// 主入口
 // ============================================
 
 async function main() {

@@ -22,10 +22,10 @@ async function lemmatizeBatch(batch: string[], language: string): Promise<Lemmat
 
 只返回 JSON 数组，不要任何解释文字。`;
 
-  // deepseek-v4-pro reasons by default; on a batch task it burns the whole
-  // completion budget on reasoning_content and returns empty `content`
-  // (finish=length), which the client treats as an error and retries — seen as
-  // a multi-minute hang. thinking:false MUST stay; do not "upgrade" it.
+  // deepseek-v4-pro 默认会推理；在批量任务上它会把整个 completion 预算
+  // 烧在 reasoning_content 上并返回空的 `content`（finish=length），客户端
+  // 会当成错误并重试——表现为数分钟的卡死。thinking:false 必须保留；不要
+  // "升级"它。
   const { content } = await callDeepSeek(
     [
       { role: "system", content: `你是 ${language} 语言形态学专家，只返回 JSON。` },

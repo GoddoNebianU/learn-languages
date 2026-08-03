@@ -68,7 +68,7 @@ export async function enrichCards(
       ...c,
       translation: r.translation,
       pronunciation: r.pronunciation,
-      // keep the lesson's own dialogue translation where we have it; otherwise use the LLM's
+      // 优先保留课文自带的对话译文；没有时再用 LLM 生成的
       exampleTranslation: c.exampleTranslation ?? r.exampleTranslation,
     });
   }

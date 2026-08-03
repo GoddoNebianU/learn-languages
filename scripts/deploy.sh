@@ -124,7 +124,7 @@ deploy_vps() {
       echo ""
     done
 
-    # SSO endpoint checks — verify better-auth is alive + consumers redirect to host login
+    # SSO endpoint 检查 — 验证 better-auth 存活 + 消费者重定向到宿主登录
     echo "=== SSO endpoint checks ==="
     host_session=$(curl -so /dev/null -w "%{http_code}" "http://localhost:43220/api/auth/get-session" 2>/dev/null || echo "FAIL")
     printf "  %-18s :%d  /api/auth/get-session  %s\n" "learn-everything" 43220 "$host_session"
@@ -134,7 +134,7 @@ deploy_vps() {
       printf "  %-18s :%d  / (auth-protected)     %s\n" "$app" "$port" "$consumer_status"
     done
 
-    # Cron log verification — grep for HTTP errors (401=secret mismatch, 503=secret unset)
+    # Cron 日志验证 — grep HTTP 错误（401=secret 不匹配，503=secret 未设置）
     echo "=== cron (last 5 lines + error scan) ==="
     docker compose logs cron --tail 5 2>&1 | tail -5
     cron_errors=$(docker compose logs cron --tail 20 2>&1 | grep -cE " 401| 503" || true)

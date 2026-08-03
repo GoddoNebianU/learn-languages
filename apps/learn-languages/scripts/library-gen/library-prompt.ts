@@ -1,16 +1,16 @@
 /**
- * Prompt builders for library article generation.
+ * 图书馆文章生成的 prompt 构建器。
  *
- * SRP: builds prompts only — no API calls, no file I/O. Mirrors the
- * course-gen illustration-prompt.ts pattern (pure functions + a fixed art
- * direction constant for cover illustrations).
+ * SRP：只构建 prompt — 无 API 调用、无文件 I/O。镜像
+ * course-gen 的 illustration-prompt.ts 模式（纯函数 + 一个固定的封面
+ * 插图美术方向常量）。
  */
 import type { Article } from "../../src/modules/library/article-schema";
 import type { TopicSpec } from "./library-types";
 
 /**
- * Fixed art direction for library cover illustrations. Prepended to every
- * synthesized scene so covers stay visually consistent across the library.
+ * 图书馆封面插图的固定美术方向。拼接到每个合成场景之前，
+ * 使封面在整套图书馆中保持视觉一致。
  */
 export const LIBRARY_ILLUSTRATION_STYLE = [
   "Warm editorial illustration with a soft muted color palette",
@@ -21,7 +21,7 @@ export const LIBRARY_ILLUSTRATION_STYLE = [
   "Single central subject, well-composed, generous negative space.",
 ].join(" ");
 
-/** Phase A: ask DeepSeek for N article topic ideas in the target language. */
+/** 阶段 A：请 DeepSeek 给出 N 个目标语言的文章主题创意。 */
 export function buildTopicsPrompt(lang: string, count: number, hint: string): string {
   const hintLine = hint ? `\n- 附加主题方向：${hint}` : "";
   return `你是一位${lang}阅读材料编辑。请为${lang}学习者构思 ${count} 篇适合阅读练习的短篇文章主题。
@@ -41,7 +41,7 @@ export function buildTopicsPrompt(lang: string, count: number, hint: string): st
 ]`;
 }
 
-/** Phase B: ask DeepSeek to write one full article from a topic spec. */
+/** 阶段 B：请 DeepSeek 按一个主题规格写一篇完整文章。 */
 export function buildArticlePrompt(
   lang: string,
   spec: TopicSpec,
@@ -76,7 +76,7 @@ export function buildArticlePrompt(
 }`;
 }
 
-/** Phase C (optional): synthesize ONE English scene sentence for the cover illustration. */
+/** 阶段 C（可选）：为封面插图合成一句英文场景描述。 */
 export function buildCoverScenePrompt(article: Article): string {
   return `You are a visual art director for a language-learning library.
 Produce ONE concise English sentence (max 30 words) describing the ideal cover illustration for this article.
@@ -92,7 +92,7 @@ Culturally authentic to the ${article.language}-speaking community.
 Maximum 30 words. A single sentence. No preamble, no quotes.`;
 }
 
-/** Combine a synthesized scene with the fixed art direction. */
+/** 将合成的场景与固定美术方向组合。 */
 export function buildCoverImagePrompt(sceneDescription: string): string {
   return `${sceneDescription}. ${LIBRARY_ILLUSTRATION_STYLE}. Square composition.`;
 }

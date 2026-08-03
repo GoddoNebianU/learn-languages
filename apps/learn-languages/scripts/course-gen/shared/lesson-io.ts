@@ -1,8 +1,7 @@
 /**
- * Section-aware lesson IO. Every write is a merge that preserves every section
- * except the one being replaced, so a single section (e.g. vocabulary) can be
- * regenerated without touching the rest. This is the seam that lets
- * partial regeneration replace the historical all-or-nothing full-lesson write.
+ * 分 section 的课时 IO。每次写入都是一次合并，保留除被替换 section 外的所有
+ * section，这样单个 section（如 vocabulary）可以独立重新生成而不影响其余部分。
+ * 这正是让"部分重新生成"取代历史上"全有或全无"整课写入的接缝。
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { lessonFileSchema, type LessonFile } from "../course-types";

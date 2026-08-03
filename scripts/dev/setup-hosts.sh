@@ -1,19 +1,19 @@
 #!/bin/sh
-# One-time setup for local dev with cross-subdomain SSO.
-# Adds dev.lernu.cc pseudo-subdomains to /etc/hosts.
-# These are subdomains of the real lernu.cc → cookie domain "lernu.cc" works for SSO.
+# 本地 dev 跨子域 SSO 的一次性设置。
+# 将 dev.lernu.cc 伪子域名加入 /etc/hosts。
+# 这些是真实 lernu.cc 的子域名 → cookie domain "lernu.cc" 对 SSO 生效。
 #
-# Usage: sudo sh scripts/dev/setup-hosts.sh
+# 用法: sudo sh scripts/dev/setup-hosts.sh
 #
-# After running, access dev servers at:
+# 运行后，通过以下地址访问 dev 服务器：
 #   Portal:      http://dev.lernu.cc:43220
 #   Languages:   http://lang.dev.lernu.cc:43221
 #   Music:       http://music.dev.lernu.cc:43222
 #   Sciences:    http://sci.dev.lernu.cc:43223
 #   Together:    http://room.dev.lernu.cc:43224
 #
-# SSO flow: log in at dev.lernu.cc:43220 → navigate to lang.dev.lernu.cc:43221 → already logged in.
-# Cookie domain "lernu.cc" is the parent of all *.dev.lernu.cc subdomains.
+# SSO 流程: 在 dev.lernu.cc:43220 登录 → 导航到 lang.dev.lernu.cc:43221 → 已是登录状态。
+# Cookie domain "lernu.cc" 是所有 *.dev.lernu.cc 子域名的父域。
 
 set -eu
 

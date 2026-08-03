@@ -1,27 +1,26 @@
 /**
- * Per-course character roster — the visual "bible" that gives every named
- * speaker a stable, culturally authentic appearance across all lessons.
+ * 课程级角色名册——视觉"圣经"，为每个具名说话人赋予一个稳定的、
+ * 文化真实的外貌，贯穿所有课时。
  *
- * WHY THIS EXISTS
- *   FLUX cannot keep a character consistent across lessons on its own. If
- *   lesson 3 describes Ali as "a young Chinese man" and lesson 15 describes
- *   him as "a man in a shirt", the rendered Alis will look unrelated. By
- *   generating ONE appearance description per character up front and reusing
- *   the exact same string in every illustration prompt, the same character
- *   renders similarly wherever they appear — and the cast of a dialogue is
- *   always explicit (right genders, right headcount), which is the core
- *   "characters must match the content" requirement.
+ * 为什么需要这个
+ *   FLUX 自身无法跨课时保持角色一致性。如果第 3 课把 Ali 描述为
+ *   "a young Chinese man"，而第 15 课把他描述为 "a man in a shirt"，
+ *   渲染出来的两个 Ali 会毫无关联。通过预先为每个角色生成唯一一条
+ *   外貌描述，并在每个插图 prompt 中复用完全相同的字符串，同一角色
+ *   无论出现在哪里都会渲染得相似——同时对话的角色表始终是显式的
+ *   （正确的性别、正确的人数），这是"角色必须与内容匹配"这一核心
+ *   要求的保障。
  *
- * LIFECYCLE
- *   - Cached at `src/data/courses/{slug}/character-roster.json`.
- *   - Built once per course: scan every lesson's dialogue lines + article
- *     narrator, dedupe speakers by name, ask DeepSeek for one appearance
- *     sentence per character (a single batched JSON call).
- *   - Idempotent: existing file is loaded as-is. `--regen-roster` forces a
- *     rebuild, which is the only knob callers need.
+ * 生命周期
+ *   - 缓存在 `src/data/courses/{slug}/character-roster.json`。
+ *   - 每门课程构建一次：扫描每课的 dialogue 行 + article 旁白，按
+ *     名字去重说话人，向 DeepSeek 请求每个角色一句外貌描述（一次
+ *     批量 JSON 调用）。
+ *   - 幂等：已有文件原样加载。`--regen-roster` 强制重建，这是调用
+ *     方唯一需要的开关。
  *
- * SRP: knows about roster shape, roster discovery, and roster persistence.
- * Knows nothing about illustration prompts or image generation.
+ * SRP：只关心名册结构、名册发现和名册持久化。
+ * 不关心插图 prompt 或图片生成。
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,31 +30,30 @@ import { loadManifest } from "./manifest";
 import type { LessonFile } from "./course-types";
 
 // ============================================
-// Types
+// 类型
 // ============================================
 
 export type CharacterGender = "male" | "female";
 
 export interface RosterEntry {
-  /** Speaker name in the target language, e.g. "ئەلى". */
+  /** 目标语言中的说话人名字，如 "ئەلى"。 */
   name: string;
   gender: CharacterGender;
   /**
-   * One-sentence English visual description covering age band, hair, and
-   * distinctive clothing. Culturally authentic to the course's language
-   * community. This string is interpolated verbatim into image prompts.
+   * 一句英文视觉描述，涵盖年龄段、发型发色和标志性服饰。对课程的
+   * 语言社群具有文化真实性。此字符串被原样插入图片 prompt。
    */
   appearance: string;
 }
 
 /**
- * Map keyed by speaker name (target-language string). Iteration order is
- * insertion order — stable across runs given the same input lessons.
+ * 以说话人名字（目标语言字符串）为键的映射。迭代顺序为插入顺序——
+ * 给定相同输入课时，跨运行结果稳定。
  */
 export type CharacterRoster = Record<string, RosterEntry>;
 
 // ============================================
-// Persistence
+// 持久化
 // ============================================
 
 export function rosterPath(courseDir: string): string {
@@ -91,13 +89,12 @@ function isValidRoster(value: unknown): value is CharacterRoster {
 }
 
 // ============================================
-// Speaker discovery
+// 说话人发现
 // ============================================
 
 /**
- * Speaker with samples for the appearance-generation prompt. The samples are
- * deliberately NOT persisted in the roster — they're only needed at build
- * time to give DeepSeek personality/context for each character.
+ * 带样本台词的说话人，用于外貌生成 prompt。样本台词刻意不持久化到
+ * 名册——它们只在构建时需要，为 DeepSeek 提供每个角色的性格/上下文。
  */
 export interface SpeakerWithSamples {
   name: string;
@@ -114,15 +111,14 @@ function lessonFromPath(path: string): LessonFile | null {
 }
 
 /**
- * Walk every lesson in the course and collect unique speakers.
+ * 遍历课程中的每课并收集唯一的说话人。
  *
- * Named characters come from `dialogue.lines[].speaker` — that's the only
- * place a name is attached to a gender. The `article` narrator has a gender
- * but no name, so we don't register the narrator here; if the narrator is
- * also a dialogue speaker in some lesson, they'll be picked up via that line.
+ * 具名角色来自 `dialogue.lines[].speaker`——这是唯一把名字和性别关联
+ * 的地方。`article` 旁白有性别但没有名字，所以这里不注册旁白；如果
+ * 旁白在某课中也是对话说话人，会通过那行被收集到。
  *
- * Speakers are deduped by name. First-seen wins for the gender; sample lines
- * are capped so the DeepSeek prompt stays bounded.
+ * 说话人按名字去重。性别以首次出现为准；样本台词有上限，以保持
+ * DeepSeek prompt 有界。
  */
 export function collectSpeakers(courseDir: string): SpeakerWithSamples[] {
   const manifest = loadManifest(courseDir);
@@ -155,7 +151,7 @@ export function collectSpeakers(courseDir: string): SpeakerWithSamples[] {
 }
 
 // ============================================
-// Appearance generation
+// 外貌生成
 // ============================================
 
 function buildRosterPrompt(
@@ -186,8 +182,8 @@ Return a JSON object mapping each character's original name to an object: {"name
 }
 
 /**
- * Generate appearance descriptions for every speaker in one batched DeepSeek
- * call. Returns a complete roster keyed by speaker name.
+ * 在一次批量 DeepSeek 调用中为每个说话人生成外貌描述。返回按说话人
+ * 名字为键的完整名册。
  */
 export async function buildRoster(
   courseDir: string,
@@ -225,7 +221,7 @@ function parseRosterResponse(raw: string, known: SpeakerWithSamples[]): Characte
   try {
     obj = JSON.parse(raw);
   } catch {
-    // Fall back to an empty roster — illustration prompts degrade to gender-only.
+    // 回退到空名册——插图 prompt 降级为仅性别信息。
     return {};
   }
   if (typeof obj !== "object" || obj === null) return {};
@@ -238,12 +234,12 @@ function parseRosterResponse(raw: string, known: SpeakerWithSamples[]): Characte
     const v = val as Partial<RosterEntry>;
     const appearance = typeof v.appearance === "string" ? v.appearance.trim() : "";
     if (!appearance) continue;
-    // Trust the line-level gender from the lesson file over the LLM's guess.
+    // 信任课时文件中的行级性别，而非 LLM 的猜测。
     out[key] = { name: ref.name, gender: ref.gender, appearance };
   }
 
-  // Backfill any speakers DeepSeek skipped with a minimal gender-only stub so
-  // downstream prompt builders always find a roster hit.
+  // 为 DeepSeek 遗漏的说话人补一个最小的仅性别桩，确保下游 prompt
+  // 构建器总能命中名册。
   for (const s of known) {
     if (!out[s.name]) {
       out[s.name] = {
@@ -260,21 +256,20 @@ function parseRosterResponse(raw: string, known: SpeakerWithSamples[]): Characte
 }
 
 // ============================================
-// Public orchestration
+// 公共编排
 // ============================================
 
 export interface EnsureRosterOptions {
   courseDir: string;
   courseLanguage: string;
   learnerLanguage: string;
-  /** Force rebuild even if a cached roster file exists. */
+  /** 即使存在缓存名册文件也强制重建。 */
   regen?: boolean;
 }
 
 /**
- * Load the roster from cache, or build (and persist) it when missing / when
- * `regen` is true. Never throws — returns an empty roster on failure so the
- * illustration pipeline can proceed with gender-only fallbacks.
+ * 从缓存加载名册，或在缺失 / `regen` 为 true 时构建（并持久化）。
+ * 永不抛异常——失败时返回空名册，让插图管线可以用仅性别回退继续。
  */
 export async function ensureRoster(opts: EnsureRosterOptions): Promise<CharacterRoster> {
   const { courseDir, courseLanguage, learnerLanguage, regen } = opts;

@@ -1,25 +1,24 @@
 /**
- * Regenerate vocabulary for every lesson of a course in two phases.
+ * 为课程的所有课时重新生成词汇，分两个阶段。
  *
- * Phase 1 — tokenize (extract + LLM lemmatize) runs in PARALLEL across all
- * target lessons: it has no cross-lesson dependency, so all lessons are
- * fanned out at once and the DeepSeek client's concurrency valve throttles
- * the real API load.
+ * 阶段 1 — tokenize（提取 + LLM lemmatize）在所有目标课时中 PARALLEL
+ * 执行：它没有跨课时依赖，所以所有课时一次性扇出，DeepSeek 客户端的
+ * 并发阀门节流真正的 API 负载。
  *
- * Phase 2 — dedup + enrich + write runs STRICTLY SEQUENTIALLY in teaching
- * order: each lesson subtracts the accumulated lemma set of every earlier
- * lesson before enriching its new words, so it depends on all predecessors.
+ * 阶段 2 — 去重 + enrich + 写入严格按教学顺序 SEQUENTIALLY 执行：每课
+ * 在 enrich 新词之前会减去之前所有课累积的 lemma 集合，因此它依赖
+ * 所有前置课时。
  *
- * Article, dialogue, grammar and exercises are never touched — results merge
- * back via updateLessonSection, which preserves every other section.
+ * article、dialogue、grammar 和 exercises 永不被修改——结果通过
+ * updateLessonSection 合并回去，保留所有其他部分。
  *
- * Usage:
+ * 用法：
  *   npx tsx scripts/course-gen/generate-vocabulary.ts --course uyghur [--start l10] [--dry-run] [--max-attempts 3]
  *
- * --start: regenerate from this lesson id onward; earlier lessons are read
- *          from disk only (to seed the cumulative lemma set), so reruns are
- *          idempotent and resumable. Default: first lesson.
- * --dry-run: compute and report, write nothing.
+ * --start：从该课时 id 开始重新生成；更早的课时只从磁盘读取（用于
+ *          种子化累积 lemma 集合），所以重跑是幂等且可恢复的。默认：
+ *          第一课。
+ * --dry-run：只计算和报告，不写入任何内容。
  */
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";

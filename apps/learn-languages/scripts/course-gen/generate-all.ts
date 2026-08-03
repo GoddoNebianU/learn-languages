@@ -1,29 +1,27 @@
 /**
- * Default course generation pipeline.
+ * 默认课程生成管线。
  *
- * Chains steps 2→3→4 (and optionally 1→2→3→4 for new courses) so nobody
- * accidentally runs only lesson generation and ships a course without
- * vocabulary extraction or gender inference.
+ * 链式执行步骤 2→3→4（新课程则为 1→2→3→4），防止有人只跑了课时生成
+ * 就发布了没有词汇提取或性别推断的课程。
  *
- * Step architecture (see AGENTS.md "模块架构"):
- *   1. generate-syllabus.ts   — syllabus.json (one-time, human-reviewed)
- *   2. generate-course.ts     — lesson JSON: article/dialogue/grammar/exercises
- *   3. generate-vocabulary.ts — vocabulary: tokenize → lemmatize → dedup → enrich
- *   4. infer-genders.ts        — speaker/narrator gender inference (global)
- *   5. generate-illustrations  — PNG illustrations (opt-in, not in default)
+ * 步骤架构（见 AGENTS.md「模块架构」）：
+ *   1. generate-syllabus.ts   — syllabus.json（一次性，需人工审阅）
+ *   2. generate-course.ts     — 课时 JSON：article/dialogue/grammar/exercises
+ *   3. generate-vocabulary.ts — 词汇：tokenize → lemmatize → 去重 → enrich
+ *   4. infer-genders.ts        — 说话人/旁白性别推断（全局）
+ *   5. generate-illustrations  — PNG 插图（可选，不在默认流程中）
  *
- * Step 1 is OPT-IN (--lang flag): syllabus design is a one-time creative act
- * that should be human-reviewed before generating 48 lessons from it. Steps
- * 2-3-4 are mechanical and always safe to re-run (idempotent or overwrite).
+ * 步骤 1 是 OPT-IN（--lang 标志）：大纲设计是一次性创意行为，应该在
+ * 据此生成 48 课之前经人工审阅。步骤 2-3-4 是机械的，总是可以安全
+ * 重跑（幂等或覆盖）。
  *
- * Step 5 is excluded from the default: image generation costs money and is
- * not needed for content correctness.
+ * 步骤 5 不在默认流程中：生图要花钱，且不影响内容正确性。
  *
- * Usage:
- *   # Existing course (steps 2→3→4):
+ * 用法：
+ *   # 已有课程（步骤 2→3→4）：
  *   DEEPSEEK_API_KEY=REDACTED
  *
- *   # New course (steps 1→2→3→4):
+ *   # 新课程（步骤 1→2→3→4）：
  *   DEEPSEEK_API_KEY=REDACTED
  */
 import { spawnSync } from "node:child_process";

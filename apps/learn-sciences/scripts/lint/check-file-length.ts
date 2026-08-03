@@ -4,7 +4,7 @@ import * as path from "node:path";
 const MAX_LINES = 400;
 const ROOT = process.cwd();
 
-// symbols.json is the global symbol-lookup namespace, exempt from the 400-line cap (AGENTS.md §1).
+// symbols.json 是全局符号查表命名空间，豁免 400 行上限（AGENTS.md §1）。
 function isSymbolsJson(file: string): boolean {
   const normalized = path.normalize(file).split(path.sep).join("/");
   return /(^|\/)content\/[^/]+\/symbols\.json$/.test(normalized);

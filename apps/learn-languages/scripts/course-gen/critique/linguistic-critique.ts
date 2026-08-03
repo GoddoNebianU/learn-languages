@@ -8,9 +8,9 @@ A. 一致性：正文不得自相矛盾。
 B. 完整性：凡枚举一个封闭集合（如元音系统），必须穷尽全部成员，不得遗漏。
 C. 权威性：后缀范式、术语、用词必须符合${"目标语言"}的标准用法；翻译必须与原文语义对应（如把"地方"译成"食堂"属语义错配）。拉丁转写/罗马化必须逐音节准确。`;
 
-// Memoized per language so byte-identical system prompts flow into every
-// critique call. Any drift here silently breaks DeepSeek's prefix cache,
-// which only matches prefixes that are byte-identical across requests.
+// 按语言记忆化，使字节完全相同的 system prompt 流入每次审校调用。
+// 此处的任何漂移会静默破坏 DeepSeek 的前缀缓存——它只匹配跨请求
+// 字节完全相同的前缀。
 const _critiqueSystemCache = new Map<string, string>();
 const _reviseSystemCache = new Map<string, string>();
 
@@ -39,12 +39,12 @@ ${UNIVERSAL_CHECKS}
 }
 
 /**
- * Linguistic-accuracy critique + revise. Two-call flow on deepseek-v4-pro:
- * pro+thinking critiques → pro revises → revised JSON.
+ * 语言准确性审校 + 修正。在 deepseek-v4-pro 上的两步调用流程：
+ * pro+thinking 审校 → pro 修正 → 修正后的 JSON。
  *
- * System prompts are memoized per language so DeepSeek's prefix cache fully
- * reuses them across all lessons in a course. The user message carries only
- * the per-lesson variable payload (lesson JSON, critique output).
+ * system prompt 按语言记忆化，使 DeepSeek 的前缀缓存在课程的所有
+ * 课时中完整复用。user 消息只携带按课时变化的负载（课时 JSON、
+ * 审校输出）。
  */
 export async function linguisticCritiqueAndRevise(
   lessonJson: string,

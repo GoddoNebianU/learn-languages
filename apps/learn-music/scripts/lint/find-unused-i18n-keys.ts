@@ -1,22 +1,21 @@
 /**
- * i18n lint — dead keys + translation completeness for messages/*.json.
+ * i18n lint — 针对 messages/*.json 的死键 + 翻译完整性检查。
  *
- * A. Dead-key analysis (AST-based, CONSERVATIVE — never flags a live key
- *    as dead): flatten locale JSONs to dot-path keys; parse src/.ts/.tsx
- *    for useTranslations/getTranslations bindings; a key is "used" if any
- *    literal X("key") call matches ns+"."+key. Unused = defined − used.
- *    Dynamic-key sites (t(variable)) can't be resolved and are reported.
- * B. Completeness: every locale must define the union of keys with a
- *    non-empty value. Missing keys and empty placeholders (null/""/ws)
- *    fail under --check and are NEVER baselined.
+ * A. 死键分析（基于 AST，保守策略 — 绝不把活键误判为死键）：将各 locale
+ *    JSON 拍平成点分路径 key；解析 src/.ts/.tsx 中的 useTranslations/
+ *    getTranslations 绑定；若任一字面量 X("key") 调用匹配 ns+"."+key，
+ *    则该 key 视为「已使用」。未使用 = 已定义 − 已使用。动态 key 点位
+ *    （t(variable)）无法解析，会被上报。
+ * B. 完整性：每个 locale 都必须以非空值定义 key 的并集。缺失的 key 与空
+ *    占位符（null/""/ws）在 --check 下判定失败，且绝不纳入基线。
  *
- * Modes:
- *   --check            CI gate (exit 1 on any regression)
- *   --update-baseline  grow the unused-key baseline
- *   --delete-unused    remove unused keys from all locales + clear baseline
- * (run from project root)
+ * 模式：
+ *   --check            CI 门禁（任何回归即 exit 1）
+ *   --update-baseline  扩充未使用 key 的基线
+ *   --delete-unused    从所有 locale 删除未使用 key + 清空基线
+ * （从项目根目录运行）
  *
- * AST analysis lives in ./i18n/ast-analyzer, JSON helpers in ./i18n/json-utils.
+ * AST 分析位于 ./i18n/ast-analyzer，JSON 辅助函数位于 ./i18n/json-utils。
  */
 
 import * as fs from "node:fs";
@@ -44,11 +43,11 @@ const usedKeys = new Set<string>(codeRefs.flatMap((r) => [...r.usedKeys]));
 const dynamicKeySites = codeRefs.flatMap((r) => r.dynamicKeySites);
 const rootNamespaceSites = codeRefs.flatMap((r) => r.rootNamespaceSites);
 
-// ---------- results ----------
+// ---------- 结果 ----------
 const unused = [...allKeys].filter((k) => !usedKeys.has(k)).sort();
 const notInJson = [...usedKeys].filter((k) => !allKeys.has(k)).sort();
 
-// ---------- translation completeness ----------
+// ---------- 翻译完整性 ----------
 const missingByLocale = new Map<string, string[]>();
 const emptiesByLocale = new Map<string, string[]>();
 for (const loc of localeNames) {

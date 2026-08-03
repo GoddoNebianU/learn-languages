@@ -2,12 +2,11 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Course manifest resolution.
+ * 课程清单解析。
  *
- * meta.json is the single source of truth for which file holds which lesson.
- * Consumers (illustrations, few-shot, etc.) MUST resolve lesson paths through
- * here rather than reconstructing filenames — that coupling is what previously
- * let broken target-language text leak into filesystem identifiers.
+ * meta.json 是哪个文件持有哪个课时的唯一真相来源。消费方（插图、
+ * few-shot 等）必须通过此处解析课时路径，而不是自行重建文件名——
+ * 正是这种耦合曾经让损坏的目标语言文字泄漏进文件系统标识符。
  */
 
 interface MetaLesson {
@@ -36,7 +35,7 @@ export function loadManifest(courseDir: string): Map<string, string> {
   return map;
 }
 
-/** Resolve a single lesson's absolute path by id, or null if absent. */
+/** 按 id 解析单个课时的绝对路径，不存在则返回 null。 */
 export function resolveLessonPath(courseDir: string, lessonId: string): string | null {
   return loadManifest(courseDir).get(lessonId) ?? null;
 }

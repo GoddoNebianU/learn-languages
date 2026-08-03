@@ -1,20 +1,19 @@
 /**
- * DeepSeek LLM client (OpenAI-compatible).
+ * DeepSeek LLM 客户端（OpenAI 兼容）。
  *
- * Generic across generation pipelines — knows nothing about courses, library
- * articles, or any specific domain. Shared by scripts/course-gen and
- * scripts/library-gen.
+ * 对各生成流水线通用 — 不了解课程、图书馆文章或任何具体领域。
+ * 由 scripts/course-gen 和 scripts/library-gen 共享。
  *
- * Features:
- *   - Concurrency valve (DEEPSEEK_MAX_INFLIGHT) decouples structural fan-out
- *     from DeepSeek's real ~20-25 concurrent in-flight ceiling.
- *   - Thinking-mode support (pro+thinking burns budget on reasoning_content;
- *     callers opt in explicitly).
- *   - Cost tracking in CNY (separate hit/miss cache pricing for pro vs base).
- *   - critiqueAndRevise: generic 2-call pattern (critique with pro+thinking,
- *     then revise with jsonMode).
+ * 功能：
+ *   - 并发阀门（DEEPSEEK_MAX_INFLIGHT）将结构性的扇出与 DeepSeek
+ *     真实的 ~20-25 并发在途上限解耦。
+ *   - 思考模式支持（pro+thinking 会把预算消耗在 reasoning_content 上；
+ *     调用方需显式开启）。
+ *   - 以 CNY 计的成本追踪（pro 与 base 的缓存命中/未命中分别计价）。
+ *   - critiqueAndRevise：通用的 2 次调用模式（先用 pro+thinking 审查，
+ *     再用 jsonMode 修订）。
  *
- * Env: DEEPSEEK_API_KEY (required, throws at module load if absent).
+ * 环境变量：DEEPSEEK_API_KEY（必需，缺失时模块加载即抛错）。
  */
 import OpenAI from "openai";
 import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
@@ -35,13 +34,12 @@ const client = new OpenAI({
 });
 
 /**
- * Concurrency valve: caps the number of DeepSeek requests in flight at once.
+ * 并发阀门：限制同时在途的 DeepSeek 请求数量。
  *
- * DeepSeek's rate limit (500/min for pro) is a sustained-throughput limit, NOT
- * a concurrent-in-flight limit — empirically the endpoint drops queued
- * connections above ~20–25 simultaneous in-flight requests. This semaphore
- * decouples a script's structural parallelism from the API's real concurrency
- * ceiling, so callers can fan out freely while the client self-throttles.
+ * DeepSeek 的速率限制（pro 为 500/min）是持续吞吐量限制，而非性能
+ * 在途数限制 — 经验表明，同时在途请求超过 ~20–25 时端点会丢弃
+ * 排队的连接。此信号量将脚本的结构性并行度与 API 的真实并发
+ * 上限解耦，使调用方可自由扇出，而客户端自行限流。
  */
 const MAX_INFLIGHT = parseInt(process.env.DEEPSEEK_MAX_INFLIGHT ?? "15", 10);
 let inflight = 0;

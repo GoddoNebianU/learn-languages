@@ -1,9 +1,9 @@
 /**
- * Seed test cards for the goddonebianu user.
+ * 为 goddonebianu 用户播种测试卡片。
  *
- * Creates 4 decks × 100+ cards each.
+ * 创建 4 个牌组 × 每组 100+ 张卡片。
  *
- * Usage:
+ * 用法：
  *   DATABASE_URL=xxx npx tsx scripts/seed-test-cards.ts
  */
 

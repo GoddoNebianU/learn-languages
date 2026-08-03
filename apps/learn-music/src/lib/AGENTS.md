@@ -1,51 +1,51 @@
-# src/lib — Business Logic & Audio Pipeline
+# src/lib — 业务逻辑与音频流水线
 
-## OVERVIEW
+## 概览
 
-All non-UI logic: audio synthesis, pitch detection, piano key mapping, canvas drawing, math utilities, configuration. Hooks (`useMicPitch`, `useAudioFilePitch`) live here alongside pure utilities — no separate `hooks/` directory.
+所有非 UI 逻辑：音频合成、音高检测、钢琴键映射、canvas 绘图、数学工具、配置。Hook（`useMicPitch`、`useAudioFilePitch`）与纯工具函数同置于此——无单独的 `hooks/` 目录。
 
-## FILES
+## 文件
 
-| File                   | Purpose                                                                                                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `audio.ts`             | `playRandomKey` (multi-harmonic synthesis + ADSR), `findNearestKey`, `nearestFrameIndex`                                                                                                         |
-| `piano.ts`             | `PIANO_KEYS` array (88 keys A0–C8), `PianoKey` interface, `getKeyByFreq` (binary search), `getFreqOfKey`                                                                                         |
-| `canvas.ts`            | `mCanvasDraw` (mic falling blocks), `aCanvasDraw` (audio file falling blocks), key index helpers                                                                                                 |
-| `config.ts`            | All magic numbers — key range (C2–B6), canvas dims (1440×380), block sizes, FPS, thresholds                                                                                                      |
-| `recorderData.ts`      | Recorder fingering: `FN_INDEXES` (27 notes), `KEY_NAMES` (12 keys), `KEY_SOLFEGE` (12×27 mapping), sprite layout constants, `getNoteIndexForKey`, `getSolfegeForKey`, `getFrequencyForNoteIndex` |
-| `useMicPitch.ts`       | Hook — mic input → real-time pitch via `pitchy` library (RAF loop, dB threshold gating)                                                                                                          |
-| `useAudioFilePitch.ts` | Hook — audio file URL → offline pitch extraction via `pitchy`                                                                                                                                    |
-| `math.ts`              | `emaStep` — exponential moving average (accuracy smoothing, α=0.07)                                                                                                                              |
-| `utils.ts`             | `delay` — promise-based setTimeout                                                                                                                                                               |
+| 文件                   | 职责                                                                                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `audio.ts`             | `playRandomKey`（多谐波合成 + ADSR）、`findNearestKey`、`nearestFrameIndex`                                                                                               |
+| `piano.ts`             | `PIANO_KEYS` 数组（88 键 A0–C8）、`PianoKey` interface、`getKeyByFreq`（二分查找）、`getFreqOfKey`                                                                        |
+| `canvas.ts`            | `mCanvasDraw`（麦克风下落方块）、`aCanvasDraw`（音频文件下落方块）、键 index 辅助函数                                                                                     |
+| `config.ts`            | 所有魔数——键域（C2–B6）、canvas 尺寸（1440×380）、方块大小、FPS、阈值                                                                                                     |
+| `recorderData.ts`      | 竖琴指法：`FN_INDEXES`（27 音）、`KEY_NAMES`（12 键）、`KEY_SOLFEGE`（12×27 映射）、sprite 布局常量、`getNoteIndexForKey`、`getSolfegeForKey`、`getFrequencyForNoteIndex` |
+| `useMicPitch.ts`       | Hook——麦克风输入 → 经 `pitchy` 库实时音高（RAF 循环、dB 阈值门控）                                                                                                        |
+| `useAudioFilePitch.ts` | Hook——音频文件 URL → 经 `pitchy` 离线音高提取                                                                                                                             |
+| `math.ts`              | `emaStep`——指数移动平均（精度平滑，α=0.07）                                                                                                                               |
+| `utils.ts`             | `delay`——基于 Promise 的 setTimeout                                                                                                                                       |
 
-## DEPENDENCY GRAPH
+## 依赖图
 
 ```
-config.ts ← piano.ts (key count)
-config.ts ← canvas.ts (dimensions, block sizes, FPS)
-config.ts ← audio.ts (practice range)
-piano.ts  ← audio.ts (key lookup by frequency)
-audio.ts  ← PitchPracticePage (playRandomKey)
-canvas.ts ← PitchEchoPage (mCanvasDraw, aCanvasDraw)
+config.ts ← piano.ts（键数）
+config.ts ← canvas.ts（尺寸、方块大小、FPS）
+config.ts ← audio.ts（练习音域）
+piano.ts  ← audio.ts（按频率查键）
+audio.ts  ← PitchPracticePage（playRandomKey）
+canvas.ts ← PitchEchoPage（mCanvasDraw, aCanvasDraw）
 useMicPitch.ts    ← PitchEchoPage
 useAudioFilePitch ← PitchEchoPage
-recorderData.ts   ← RecorderFingering (sprite constants), RecorderPage (note/solfege lookup, frequency)
-globalStore.ts    ← useMicPitch (dbThreshold), PitchEchoPage (dbThreshold + setter)
+recorderData.ts   ← RecorderFingering（sprite 常量）、RecorderPage（音名/唱名查找、频率）
+globalStore.ts    ← useMicPitch（dbThreshold）、PitchEchoPage（dbThreshold + setter）
 ```
 
-## CONVENTIONS
+## 约定
 
-- `config.ts` is the single source of truth for all tunable parameters — no magic numbers elsewhere
-- Canvas drawing operates in fixed pixel coordinates (`CANVAS_WIDTH`×`CANVAS_HEIGHT`) — display scaling is CSS-only via `MyCanvas`
-- `findNearestKey` returns `0` for silence/no-match (not null) — key index 0 is unused sentinel
-- Block queue pattern: push new blocks, increment y each frame, splice when off-screen
-- `cn` comes from `@goddonebianu/design-system/cn` (clsx + tailwind-merge) — use that, not raw `clsx` or template literals
-- `recorderData.ts` sprite layout constants (`COL_X_OFFSET`, `COL_WIDTH`, `DIAGRAM_Y` etc.) map 1:1 to `public/recorder/zhifa.png` pixel positions — do not change independently
+- `config.ts` 是所有可调参数的唯一真源——别处不许出现魔数。
+- canvas 绘图在固定像素坐标系（`CANVAS_WIDTH`×`CANVAS_HEIGHT`）进行——显示缩放纯靠 `MyCanvas` 的 CSS。
+- `findNearestKey` 对静音/无匹配返回 `0`（不是 null）——键 index 0 是未用哨兵。
+- 方块队列模式：push 新方块、每帧自增 y、离屏时 splice。
+- `cn` 来自 `@goddonebianu/design-system/cn`（clsx + tailwind-merge）——用这个，不要裸 `clsx` 或模板字符串。
+- `recorderData.ts` 的 sprite 布局常量（`COL_X_OFFSET`、`COL_WIDTH`、`DIAGRAM_Y` 等）与 `public/recorder/zhifa.png` 像素位置 1:1 对应——不可独立改动。
 
-## NOTES
+## 备注
 
-- `PRACTICE_RANGE` in audio.ts is a self-executing IIFE that generates note names from C5 to C6
-- `playRandomKey` plays ALL notes in range first, then Root-Root-Target pattern — this is intentional ear training design (not a bug)
-- `WHITE_KEY_COUNT` and `BLACK_KEY_COUNT` are derived from `KEY_COUNT` (must be divisible by 12)
-- `pitchy` library does autocorrelation-based pitch detection — no ML, no WASM
-- `useMicPitch` uses requestAnimationFrame loop with configurable dB threshold from Zustand store
+- `audio.ts` 的 `PRACTICE_RANGE` 是一个自执行 IIFE，生成 C5 到 C6 的音名。
+- `playRandomKey` 先把音域内所有音播一遍，再走 Root-Root-Target 模式——这是有意为之的听练设计（不是 bug）。
+- `WHITE_KEY_COUNT` 与 `BLACK_KEY_COUNT` 由 `KEY_COUNT` 派生（必须能被 12 整除）。
+- `pitchy` 库做自相关音高检测——无 ML、无 WASM。
+- `useMicPitch` 用 requestAnimationFrame 循环，dB 阈值来自 Zustand store。

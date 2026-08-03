@@ -1,10 +1,10 @@
 /**
- * JSONL run logger for generation pipelines.
+ * 生成流水线的 JSONL 运行日志记录器。
  *
- * Generic across pipelines: each script calls initLogger(namespace, slug) to
- * open <repo>/logs/<namespace>-<slug>-<timestamp>.jsonl, then log(step, data)
- * to append structured entries. Module-level state — one log per process
- * (every generation script is its own process).
+ * 对各流水线通用：每个脚本调用 initLogger(namespace, slug) 打开
+ * <repo>/logs/<namespace>-<slug>-<timestamp>.jsonl，再调用 log(step, data)
+ * 追加结构化条目。模块级状态 — 每进程一个日志（每个生成脚本都是
+ * 独立进程）。
  */
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";

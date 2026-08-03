@@ -1,20 +1,19 @@
 /**
- * T4 smoke test — verify cross-schema reads/writes work after the
- * auth / learn-languages schema split (T1) + Prisma @@schema alignment (T2).
+ * T4 冒烟测试 — 验证 auth / learn-languages schema 拆分（T1）+
+ * Prisma @@schema 对齐（T2）后，跨 schema 的读写是否正常。
  *
- * Connects straight to the generated Prisma client (NOT @/lib/db) so the
- * result is unaffected by any lang application-layer code that T13 has not
- * fixed yet.
+ * 直接连生成的 Prisma client（不是 @/lib/db），因此结果不受
+ * T13 尚未修复的任何 lang 应用层代码影响。
  *
- * Four cross-schema operations (lang tables ↔ auth.user):
- *   1. read auth.user           — identity fields (id / username)
- *   2. decks include user       — learn-languages.decks → auth.user relation
+ * 四项跨 schema 操作（lang 表 ↔ auth.user）：
+ *   1. 读取 auth.user           — 身份字段（id / username）
+ *   2. decks include user       — learn-languages.decks → auth.user 关联
  *   3. follows include follower/following — learn-languages.follows → auth.user
- *   4. activity_logs write+read+delete     — cross-schema write (cleaned up)
+ *   4. activity_logs 写+读+删除     — 跨 schema 写入（会清理）
  *
- * Exit 0 if all pass, exit 1 on any failure.
+ * 全部通过则退出码 0，任一失败则退出码 1。
  *
- * Usage:
+ * 用法：
  *   pnpm tsx scripts/db/smoke-cross-schema.ts
  *   DATABASE_URL=xxx pnpm tsx scripts/db/smoke-cross-schema.ts
  */
@@ -23,13 +22,13 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// ----- env: load .env (skips `//` and `#` comments, won't override real env) --
+// ----- env：加载 .env（跳过 `//` 和 `#` 注释，不覆盖真实 env） --
 function loadEnvFile(filePath: string): void {
   let raw: string;
   try {
     raw = readFileSync(filePath, "utf8");
   } catch {
-    return; // file missing — rely on real process env
+    return; // 文件缺失 — 依赖真实进程 env
   }
   for (const line of raw.split("\n")) {
     const trimmed = line.trim();
@@ -59,7 +58,7 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-// Unique marker so write-cleanup is idempotent even across re-runs / crashes.
+// 唯一标记，使写入清理幂等，即使跨多次运行 / 崩溃也有效。
 const SMOKE_MARKER = "__t4_cross_schema_smoke__";
 
 type StepResult = { name: string; ok: boolean; detail: string };
@@ -73,7 +72,7 @@ function step(name: string, detail: string, ok: boolean): StepResult {
 async function run(): Promise<StepResult[]> {
   const results: StepResult[] = [];
 
-  // --- Step 1: read auth.user (identity fields) -----------------------------
+  // --- 步骤 1：读取 auth.user（身份字段）-----------------------------
   let userId: string | null = null;
   try {
     const user = await prisma.user.findFirst({
@@ -101,7 +100,7 @@ async function run(): Promise<StepResult[]> {
     results.push(step("1. read auth.user", String(e), false));
   }
 
-  // --- Step 2: decks include user (cross-schema relation) -------------------
+  // --- 步骤 2：decks include user（跨 schema 关联）-------------------
   try {
     const decks = await prisma.deck.findMany({
       take: 5,
@@ -119,7 +118,7 @@ async function run(): Promise<StepResult[]> {
     results.push(step("2. decks include user", String(e), false));
   }
 
-  // --- Step 3: follows include follower + following (cross-schema relation) -
+  // --- 步骤 3：follows include follower + following（跨 schema 关联）-
   try {
     const follows = await prisma.follow.findMany({
       take: 5,
@@ -140,15 +139,15 @@ async function run(): Promise<StepResult[]> {
     results.push(step("3. follows include follower/following", String(e), false));
   }
 
-  // --- Step 4: activity_logs write + read + delete (cross-schema write) -----
+  // --- 步骤 4：activity_logs 写 + 读 + 删除（跨 schema 写入）-----
   try {
-    // Clean any leftover from a previous crash first (idempotent).
+    // 先清理上次崩溃遗留的数据（幂等）。
     await prisma.activityLog.deleteMany({ where: { action: SMOKE_MARKER } });
 
     const created = await prisma.activityLog.create({
       data: {
         action: SMOKE_MARKER,
-        userId, // null if step 1 had no user; still tests cross-schema write path
+        userId, // 若步骤 1 无 user 则为 null；仍会测试跨 schema 写入路径
         metadata: { ts: new Date().toISOString(), source: "t4-smoke" },
       },
       select: { id: true, action: true, userId: true },
@@ -159,7 +158,7 @@ async function run(): Promise<StepResult[]> {
       select: { id: true, action: true, userId: true },
     });
 
-    // Always clean up — never leave test data behind.
+    // 始终清理 — 永不残留测试数据。
     const deleted = await prisma.activityLog.deleteMany({
       where: { action: SMOKE_MARKER },
     });
@@ -174,11 +173,11 @@ async function run(): Promise<StepResult[]> {
       )
     );
   } catch (e) {
-    // Last-resort cleanup attempt before reporting failure.
+    // 报告失败前的最后一次清理尝试。
     try {
       await prisma.activityLog.deleteMany({ where: { action: SMOKE_MARKER } });
     } catch {
-      // ignore
+      // 忽略
     }
     results.push(step("4. activity_logs write+read+delete", String(e), false));
   }

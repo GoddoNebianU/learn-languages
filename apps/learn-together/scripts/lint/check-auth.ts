@@ -5,9 +5,9 @@ const ROOT = process.cwd();
 const WINDOW_LINES = 20;
 const PUBLIC_MARKER = "// @public";
 
-// learn-together is a read-only SSO consumer. The only auth entry points are
-// getCurrentUserId (the read) and requireUserId (the guard). There is no
-// admin/LLM layer here (unlike learn-languages), so those patterns are absent.
+// learn-together 是只读 SSO 消费者。仅有的 auth 入口是 getCurrentUserId
+// （读取）和 requireUserId（守卫）。这里没有 admin/LLM 层（与
+// learn-languages 不同），因此不存在那些模式。
 const AUTH_PATTERNS = ["getCurrentUserId", "requireUserId"];
 
 function walk(dir: string, out: string[]) {

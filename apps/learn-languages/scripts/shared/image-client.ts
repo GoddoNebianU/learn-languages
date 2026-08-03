@@ -1,11 +1,11 @@
 /**
- * OpenRouter Image Generation API client.
+ * OpenRouter 图像生成 API 客户端。
  *
- * SRP: communicates with the OpenRouter `/api/v1/images` endpoint only.
- * Handles retries, timeouts, and cost tracking. Generic across generation
- * pipelines — callers supply the prompt string.
+ * SRP：仅与 OpenRouter `/api/v1/images` 端点通信。
+ * 负责重试、超时和成本追踪。对各生成流水线通用 —
+ * 调用方提供 prompt 字符串。
  *
- * Env: OPENROUTER_API_KEY (required, throws at module load if absent).
+ * 环境变量：OPENROUTER_API_KEY（必需，缺失时模块加载即抛错）。
  */
 import { Agent, fetch } from "undici";
 
@@ -33,7 +33,7 @@ if (!OPENROUTER_API_KEY) {
 }
 
 // ============================================
-// Types
+// 类型
 // ============================================
 
 export type ImageOptions = {
@@ -59,7 +59,7 @@ type OpenRouterImageResponse = {
 };
 
 // ============================================
-// Cost tracking
+// 成本追踪
 // ============================================
 
 let _cost = 0;
@@ -77,7 +77,7 @@ export function printImageCost(label: string) {
 }
 
 // ============================================
-// Core API call
+// 核心 API 调用
 // ============================================
 
 export async function generateImage(

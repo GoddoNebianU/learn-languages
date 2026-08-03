@@ -13,8 +13,8 @@ const ROLE_DESC: Record<string, string> = {
   review: "复习应用本章全部语法点，用真实场景固化",
 } as const;
 
-// Memoized per profile slug so byte-identical guidance flows into every
-// lesson prompt. Any drift here silently breaks DeepSeek's prefix cache.
+// 按 profile slug 记忆化，使字节完全相同的指导流入每个课时 prompt。
+// 此处的任何漂移会静默破坏 DeepSeek 的前缀缓存。
 const _lessonGuidanceCache = new Map<string, string>();
 
 function profileLessonGuidance(profile: LanguageProfile | null): string {
@@ -67,17 +67,14 @@ function buildPreviousContext(syllabus: Syllabus, chapterIdx: number, lessonIdx:
 }
 
 /**
- * Build a lesson generation prompt split into a fully cache-stable `system`
- * and a per-lesson `user`. The system contains every course-level constant
- * (role, language requirements, script enforcement, teaching principles,
- * profile guidance, notes, few-shot, generation rules, output format); the
- * user contains only the chapter/lesson/previous-context payload that
- * changes between calls.
+ * 构建课时生成 prompt，拆分为完全缓存稳定的 `system` 和按课时变化的
+ * `user`。system 包含所有课程级常量（角色、语言要求、文字强制规则、
+ * 教学原则、profile 指导、备注、few-shot、生成规则、输出格式）；
+ * user 只包含每次调用都会变化的章节/课时/前置上下文负载。
  *
- * DeepSeek's disk cache only persists prefixes that are byte-identical
- * across requests. Keeping `system` stable across all 48 lessons of a course
- * means lessons 3+ fully reuse the cached system prefix (~5k tokens),
- * cutting input cost by up to 92% on the cached portion.
+ * DeepSeek 的磁盘缓存只匹配跨请求字节完全相同的前缀。保持 `system`
+ * 在全部 48 课中稳定，意味着第 3 课起能完整复用缓存的 system 前缀
+ * （约 5k tokens），将缓存部分的输入成本最多降低 92%。
  */
 export function buildLessonPromptParts(
   syllabus: Syllabus,

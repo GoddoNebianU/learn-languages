@@ -1,21 +1,21 @@
 /**
- * Generate illustrations for course lessons — two per lesson.
+ * 为课程课时生成插图——每课两张。
  *
- * For each lesson in the selected chapters:
- *   0. (Once) Build or load the per-course character roster so every named
- *      speaker has a stable appearance across all lessons.
- *   1. Skip targets whose PNG already exists (idempotent, unless --force).
- *   2. Extract this lesson's cast from the roster.
- *   3. Call DeepSeek to synthesize a concise English scene description that
- *      names the cast explicitly (right headcount, right genders).
- *   4. Combine scene + cast appearances + fixed style → FLUX image prompt.
- *   5. Call OpenRouter image API → base64 PNG.
- *   6. Save PNG to public/courses/{slug}/illustrations/{lesson-id}-{target}.png.
+ * 对于所选章节中的每课：
+ *   0.（一次性）构建或加载课程级角色名册，让每个具名说话人在所有
+ *      课时中有稳定的外貌。
+ *   1. 跳过 PNG 已存在的目标（幂等，除非 --force）。
+ *   2. 从名册中提取本课的角色表。
+ *   3. 调用 DeepSeek 合成简洁的英文场景描述，显式列出角色（正确的
+ *      人数、正确的性别）。
+ *   4. 组合场景 + 角色外貌 + 固定风格 → FLUX 图片 prompt。
+ *   5. 调用 OpenRouter 图片 API → base64 PNG。
+ *   6. 保存 PNG 到 public/courses/{slug}/illustrations/{lesson-id}-{target}.png。
  *
- * Illustration paths are NOT stored in lesson JSON — the runtime loader
- * (course-data.ts) derives them from courseId + lessonId by convention.
+ * 插图路径不存储在课时 JSON 中——运行时加载器（course-data.ts）按
+ * 约定从 courseId + lessonId 推导路径。
  *
- * Usage:
+ * 用法：
  *   OPENROUTER_API_KEY=REDACTED
  *     npx tsx scripts/course-gen/generate-illustrations.ts \
  *     --course uyghur --chapters 2 --concurrency 3
@@ -45,7 +45,7 @@ const PUBLIC_DIR = join(__dirname, "..", "..", "public", "courses");
 const TARGETS: IllustrationTarget[] = ["dialogue", "article"];
 
 // ============================================
-// CLI
+// CLI 命令行参数
 // ============================================
 
 function parseArgs() {
@@ -74,7 +74,7 @@ function parseArgs() {
 }
 
 // ============================================
-// Types & helpers
+// 类型与辅助函数
 // ============================================
 
 type TargetWorkItem = {
@@ -149,7 +149,7 @@ async function runBatch<T>(
 }
 
 // ============================================
-// Per-target pipeline
+// 按目标的生成管线
 // ============================================
 
 async function generateOneIllustration(
@@ -196,7 +196,7 @@ async function generateOneIllustration(
 }
 
 // ============================================
-// Main
+// 主入口
 // ============================================
 
 async function main() {

@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 make g+
 WORKDIR /app
 
 FROM base AS deps
-# ALL workspace package.jsons required for pnpm frozen-lockfile (Oracle critical fix)
+# pnpm frozen-lockfile 需要所有 workspace 的 package.json（Oracle 关键修复）
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/learn-everything/package.json ./apps/learn-everything/package.json
 COPY apps/learn-languages/package.json ./apps/learn-languages/package.json

@@ -1,15 +1,13 @@
 /**
- * Language profile loader.
+ * 语言档案加载器。
  *
- * Loads a structured, research-derived language profile from
- * `scripts/course-gen/language-profiles/{slug}.json`. These profiles are
- * authored from the research docs in `docs/course-design/{slug}/` and are
- * treated as AUTHORITATIVE input to syllabus and lesson generation — they
- * replace the LLM's free-form `languageAnalysis` with hand-curated,
- * linguistically-accurate guidance.
+ * 从 `scripts/course-gen/language-profiles/{slug}.json` 加载结构化的、
+ * 研究得出的语言档案。这些档案基于 `docs/course-design/{slug}/` 中的
+ * 研究文档编写，被视为大纲和课时生成的权威输入——它们用人工策展的、
+ * 语言准确的内容替代了 LLM 自由生成的 `languageAnalysis`。
  *
- * Profile schema is intentionally permissive (extra fields allowed) so the
- * research base can grow without breaking the loader.
+ * 档案 schema 有意宽松（允许额外字段），使研究基础可以增长而不破坏
+ * 加载器。
  */
 
 import { readFileSync, existsSync } from "node:fs";
@@ -102,8 +100,8 @@ export const languageProfileSchema = z.object({
 export type LanguageProfile = z.infer<typeof languageProfileSchema>;
 
 /**
- * Resolve a profile by language name (case-insensitive) or slug.
- * Returns null if no profile exists — callers should fall back to LLM analysis.
+ * 按语言名（不区分大小写）或 slug 解析档案。
+ * 无档案时返回 null——调用方应回退到 LLM 分析。
  */
 export function loadProfile(byLangOrSlug: string): LanguageProfile | null {
   const candidates = [byLangOrSlug, byLangOrSlug.toLowerCase()];
@@ -115,7 +113,7 @@ export function loadProfile(byLangOrSlug: string): LanguageProfile | null {
     }
   }
 
-  // Match by `language` field inside the JSON (handles "Uyghur" → "uyghur.json").
+  // 通过 JSON 内部的 `language` 字段匹配（处理 "Uyghur" → "uyghur.json"）。
   return matchByLanguageField(byLangOrSlug);
 }
 
@@ -135,7 +133,7 @@ function matchByLanguageField(lang: string): LanguageProfile | null {
         return languageProfileSchema.parse(raw);
       }
     } catch {
-      // skip malformed profiles silently — loader is best-effort
+      // 静默跳过格式错误的档案——加载器是尽力而为
     }
   }
   return null;
@@ -143,7 +141,7 @@ function matchByLanguageField(lang: string): LanguageProfile | null {
 
 function listProfileFiles(): string[] {
   try {
-    // Avoid importing fs.promises to keep this synchronous & cheap.
+    // 避免导入 fs.promises 以保持同步且廉价。
     const fs = require("node:fs") as typeof import("node:fs");
     return fs
       .readdirSync(PROFILES_DIR)
@@ -155,14 +153,14 @@ function listProfileFiles(): string[] {
 }
 
 /**
- * Format the profile's most impactful fields into a prompt fragment for the
- * syllabus generator. Returns null if no profile — caller falls back to LLM.
+ * 将档案中最具影响力的字段格式化为大纲生成器的 prompt 片段。无档案
+ * 时返回 null——调用方回退到 LLM。
  *
- * The fragment intentionally covers the SAME ground the LLM was previously
- * asked to fill in via `languageAnalysis.scriptEnforcement` and
- * `languageAnalysis.teachingPrinciples`, but with research-curated content.
+ * 该片段有意覆盖与之前 LLM 通过 `languageAnalysis.scriptEnforcement`
+ * 和 `languageAnalysis.teachingPrinciples` 填充的相同领域，但用的是
+ * 研究策展的内容。
  */
-// Memoized: byte-stable output is load-bearing for DeepSeek's prefix cache.
+// 记忆化：字节稳定的输出对 DeepSeek 的前缀缓存是承重逻辑。
 const _guidanceCache = new Map<string, string>();
 
 export function buildProfileGuidance(profile: LanguageProfile): string {

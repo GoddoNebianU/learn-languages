@@ -1,8 +1,8 @@
 /**
- * Stage 1: Generate a course syllabus (syllabus.json) via DeepSeek.
- * Thinking mode ON — curriculum design requires deep reasoning.
+ * 阶段 1：通过 DeepSeek 生成课程大纲（syllabus.json）。
+ * 思考模式开启——课程设计需要深度推理。
  *
- * Usage:
+ * 用法：
  *   DEEPSEEK_API_KEY=REDACTED
  *     --lang "Japanese" --learner "Chinese" --chapters 12 --level "beginner to intermediate"
  */

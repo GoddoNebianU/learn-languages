@@ -1,33 +1,32 @@
 /**
- * Illustration prompt construction.
+ * 插图 prompt 构造。
  *
- * SRP: builds prompts only. Knows nothing about API calls, file I/O, or
- * orchestration. Two illustration targets per lesson:
+ * SRP：只构建 prompt。不关心 API 调用、文件 I/O 或编排。每课两个
+ * 插图目标：
  *
- * 1. Dialogue — captures the conversation scene (who, where, what's happening)
- * 2. Article  — captures the main event of the article/story
+ * 1. Dialogue — 捕捉对话场景（谁、在哪、在做什么）
+ * 2. Article  — 捕捉文章/故事的主要事件
  *
- * CHARACTER-AWARE PROMPTS
- *   Every scene prompt and every image prompt carries an explicit CAST list
- *   derived from the lesson content + the per-course character roster. The
- *   cast enforces "characters in the illustration must match the content":
- *     - The right headcount is rendered (2 dialogue speakers → 2 people).
- *     - Each character's gender and visual appearance come from the roster,
- *       so the same character looks consistent across lessons.
- *     - Article narrators get their roster appearance when their name is
- *       mentioned in the article body, or a gender-appropriate fallback.
+ * 角色感知的 PROMPT
+ *   每个场景 prompt 和每个图片 prompt 都携带一个显式的 CAST 列表，
+ *   该列表派生自课时内容 + 课程级角色名册。角色表强制"插图中的人物
+ *   必须与内容匹配"：
+ *     - 渲染正确的人数（2 个对话说话人 → 2 个人）。
+ *     - 每个角色的性别和视觉外貌来自名册，所以同一角色跨课时看起来
+ *       一致。
+ *     - 文章旁白在其名字出现在文章正文中时获得名册外貌，否则使用
+ *       与性别匹配的回退描述。
  *
- * `ILLUSTRATION_STYLE_BASE` is the fixed art direction (palette + technique)
- * prepended to every image prompt, guaranteeing visual consistency across
- * every illustration in every course. Composition guidance varies by cast
- * size — a single-subject shot vs. a multi-character scene.
+ * `ILLUSTRATION_STYLE_BASE` 是固定的美术方向（调色板 + 画法），前置
+ * 于每个图片 prompt，保证所有课程中每张插图的视觉一致性。构图指导
+ * 按角色表规模切换——单人镜头 vs. 多人场景。
  */
 import type { Syllabus, LessonFile } from "./course-types";
 import type { CharacterRoster } from "./character-roster";
 
 /**
- * Fixed art direction prepended to every image prompt. Palette and technique
- * ONLY — composition is decided per-target based on cast size.
+ * 前置于每个图片 prompt 的固定美术方向。仅调色板和画法——构图按
+ * 目标的角色表规模单独决定。
  */
 export const ILLUSTRATION_STYLE_BASE = [
   "Flat vector illustration with a warm earthy color palette",
@@ -51,15 +50,15 @@ export function fallbackAppearance(gender: "male" | "female"): string {
 export type IllustrationTarget = "dialogue" | "article";
 
 export interface CastMember {
-  /** Speaker name in the target language. Empty for an unnamed article narrator. */
+  /** 目标语言中的说话人名字。无具名文章旁白时为空。 */
   name: string;
   gender: "male" | "female";
-  /** One-sentence English visual description (from roster or fallback). */
+  /** 一句英文视觉描述（来自名册或回退）。 */
   appearance: string;
 }
 
 // ============================================
-// Cast extraction
+// 角色表提取
 // ============================================
 
 type SceneContext = {
@@ -84,9 +83,8 @@ function rosterLookup(roster: CharacterRoster, name: string): CastMember | null 
 }
 
 /**
- * Build the cast for a dialogue illustration: every unique speaker in this
- * lesson's dialogue, in order of first appearance, with appearance pulled
- * from the roster (or a gender-appropriate fallback when the roster misses).
+ * 构建对话插图的角色表：本课对话中的每个唯一说话人，按首次出现
+ * 排序，外貌从名册中获取（名册缺失时使用与性别匹配的回退）。
  */
 export function extractDialogueCast(lesson: LessonFile, roster: CharacterRoster): CastMember[] {
   const seen = new Set<string>();
@@ -102,11 +100,9 @@ export function extractDialogueCast(lesson: LessonFile, roster: CharacterRoster)
 }
 
 /**
- * Build the cast for an article illustration. The narrator comes from
- * `article.gender`; if their roster-registered name appears in the article
- * body or translation, we use the roster appearance. Any OTHER roster names
- * mentioned in the article body are added as secondary cast so multi-person
- * articles show everyone.
+ * 构建文章插图的角色表。旁白来自 `article.gender`；如果其名册注册
+ * 名字出现在文章正文或翻译中，我们使用名册外貌。文章正文中提及的
+ * 任何其他名册名字作为次要角色添加，使多人文章展示所有人。
  */
 export function extractArticleCast(lesson: LessonFile, roster: CharacterRoster): CastMember[] {
   if (!lesson.article) return [];
@@ -153,7 +149,7 @@ export function extractCast(
 }
 
 // ============================================
-// Cast formatting
+// 角色表格式化
 // ============================================
 
 function castLine(m: CastMember): string {
@@ -179,7 +175,7 @@ function castRequirement(cast: CastMember[]): string {
 }
 
 // ============================================
-// Scene synthesis prompts (DeepSeek)
+// 场景合成 prompt（DeepSeek）
 // ============================================
 
 function sceneRequirements(lang: string): string {
@@ -272,13 +268,13 @@ export function buildScenePrompt(
 }
 
 // ============================================
-// Image prompt assembly (FLUX)
+// 图片 prompt 组装（FLUX）
 // ============================================
 
 /**
- * Compose the final image prompt sent to FLUX. The scene description already
- * references the cast; we re-append concrete appearances so FLUX renders
- * each character with the right visual features (and the right headcount).
+ * 组合发送给 FLUX 的最终图片 prompt。场景描述已经引用了角色；我们
+ * 再次附加具体外貌，让 FLUX 用正确的视觉特征（和正确的人数）渲染
+ * 每个角色。
  */
 export function buildImagePrompt(sceneDescription: string, cast: CastMember[]): string {
   const composition = cast.length >= 2 ? COMPOSITION_MULTI : COMPOSITION_SINGLE;

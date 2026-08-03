@@ -38,10 +38,9 @@ function findExample(surfaces: string[], spans: ExampleSpan[]): ExampleSpan | nu
 }
 
 /**
- * Anchor each candidate to a real sentence from the lesson's own article or
- * dialogue. Dialogue lines come first so their authoritative translation is
- * kept; article sentences (no per-sentence translation) are translated later
- * during enrich. Runs before enrich so the example can be fed back as context.
+ * 把每个候选词锚定到课文自身 article 或 dialogue 中的真实句子。dialogue 行
+ * 优先，这样其权威译文得以保留；article 句子（无逐句译文）会在后续 enrich
+ * 阶段翻译。在 enrich 之前运行，以便例句能作为上下文回灌进去。
  */
 export function pickExamples(
   candidates: VocabularyCandidate[],

@@ -13,9 +13,8 @@ export interface VocabularyPipelineDeps {
 }
 
 /**
- * Phase 1 — extract surface tokens and lemmatize them. No dependency on other
- * lessons, so safe to run for many lessons in parallel (the DeepSeek client's
- * own concurrency valve throttles the actual API calls).
+ * 阶段 1 —— 提取表层 token 并做词干还原。不依赖其他课时，因此可以安全地
+ * 对多个课时并行运行（DeepSeek 客户端自带的并发阀会节流实际的 API 调用）。
  */
 export async function lemmatizeLesson(
   lesson: LessonFile,
@@ -26,9 +25,8 @@ export async function lemmatizeLesson(
 }
 
 /**
- * Phase 2 — must run sequentially in teaching order: subtract lemmas already
- * taught by earlier lessons, anchor each new lemma to a real lesson sentence,
- * then enrich with that sentence as disambiguating context.
+ * 阶段 2 —— 必须按教学顺序串行运行：减去更早课时已教过的 lemma，把每个新
+ * lemma 锚定到课文中一个真实句子，再用该句子作为消歧上下文做 enrich。
  */
 export async function assembleVocabulary(
   lesson: LessonFile,
@@ -42,7 +40,7 @@ export async function assembleVocabulary(
   return enriched.map(toVocabularyItem);
 }
 
-/** Run both phases for a single lesson. */
+/** 对单个课时运行两个阶段。 */
 export async function generateLessonVocabulary(
   lesson: LessonFile,
   priorLemmas: ReadonlySet<string>,

@@ -1,18 +1,16 @@
 /**
- * lint:auth — every "use server" export must perform an auth check.
+ * lint:auth — 每个 "use server" 导出都必须执行 auth 检查。
  *
- * Ported from learn-languages/scripts/lint/check-auth.ts. Scans `src/` for
- * files starting with a `"use server"` directive, walks each exported
- * function/const, and fails if the first WINDOW_LINES lines of its body
- * mention none of AUTH_PATTERNS. Public-by-design exports opt out with a
- * `// @public` line directly above their declaration.
+ * 移植自 learn-languages/scripts/lint/check-auth.ts。扫描 `src/` 中以
+ * `"use server"` 指令开头的文件，遍历每个导出的 function/const，若其
+ * 函数体的前 WINDOW_LINES 行未提及任何 AUTH_PATTERNS 则判定失败。设计上
+ * 公开的导出可在其声明正上方加一行 `// @public` 来豁免。
  *
- * learn-everything is an auth HOST (login/signup/forgot-password/reset are
- * inherently public), so most legitimate work here is `// @public`. The
- * guard exists to catch any NEW server action that touches private/scoped
- * data without first calling auth.api.getSession.
+ * learn-everything 是 auth 宿主（login/signup/forgot-password/reset 天然
+ * 公开），所以这里大多数合法逻辑都是 `// @public`。此守卫存在的目的是拦截
+ * 任何在调用 auth.api.getSession 之前就触碰私有/受限数据的新 server action。
  *
- * Run with `pnpm lint:auth` (exit 1 on any violation).
+ * 用 `pnpm lint:auth` 运行（任何违规即 exit 1）。
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -21,7 +19,7 @@ const ROOT = process.cwd();
 const WINDOW_LINES = 20;
 const PUBLIC_MARKER = "// @public";
 
-// Any of these in the function body counts as an auth check.
+// 函数体中出现以下任意一项即视为执行了 auth 检查。
 const AUTH_PATTERNS = [
   "auth.api.getSession",
   "getCurrentUserId",

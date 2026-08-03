@@ -28,7 +28,7 @@ function literalText(node: ts.Node | undefined): string | null {
   return null;
 }
 
-/** For a call expression, return the base identifier name (foo for both foo() and foo.bar()). */
+/** 对于调用表达式，返回基础标识符名称（foo() 和 foo.bar() 均返回 foo）。 */
 function baseCalleeName(call: ts.CallExpression): string | null {
   const e = call.expression;
   if (ts.isIdentifier(e)) return e.text;
@@ -36,7 +36,7 @@ function baseCalleeName(call: ts.CallExpression): string | null {
   return null;
 }
 
-/** Walk a method-call chain (a.slice().filter()…) down to its base identifier. */
+/** 沿方法调用链（a.slice().filter()…）向下追溯到其基础标识符。 */
 function arrayReceiverName(node: ts.Expression): string | null {
   if (ts.isIdentifier(node)) return node.text;
   if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {

@@ -38,7 +38,7 @@ export function loadSyllabus(courseSlug: string): Syllabus {
     process.exit(1);
   }
   const raw = JSON.parse(readFileSync(syllabusPath, "utf8"));
-  // Split-mode: large syllabi keep chapters in per-chapter files (400-line cap).
+  // 拆分模式：大型大纲把章节放在按章文件里（400 行上限）。
   if (Array.isArray(raw.chapterFiles) && !Array.isArray(raw.chapters)) {
     const courseDir = join(DATA_DIR, courseSlug);
     raw.chapters = raw.chapterFiles.map((rel: unknown) => {

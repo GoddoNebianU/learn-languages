@@ -1,25 +1,23 @@
 /**
- * Library article generation pipeline.
+ * 图书馆文章生成流水线。
  *
- * Three phases, each reusing the shared generation infrastructure
- * (scripts/shared/):
- *   A. Topic planning  — DeepSeek proposes N topic specs (slug/title/topic/brief)
- *   B. Article writing — DeepSeek writes one full single-language article per
- *                        spec; validates against the canonical articleSchema;
- *                        optional critique pass; idempotent (skip existing).
- *   C. Cover art       — (optional --illustrations) DeepSeek synthesizes a scene
- *                        sentence, FLUX renders a PNG cover.
+ * 三个阶段，各自复用共享的生成基础设施（scripts/shared/）：
+ *   A. 主题规划  — DeepSeek 提出 N 个主题规格（slug/title/topic/brief）
+ *   B. 文章撰写 — DeepSeek 按每个规格写一篇纯单语文章；
+ *                        按 articleSchema 校验；可选审查环节；幂等（跳过已存在）。
+ *   C. 封面图   — （可选 --illustrations）DeepSeek 合成场景
+ *                        句子，FLUX 渲染 PNG 封面。
  *
- * Articles are far simpler than courses (no chapters, vocabulary, exercises, or
- * dialogue), so this uses a plain batch loop instead of LangGraph.
+ * 文章远比课程简单（无章节、词汇、练习或对话），因此这里用
+ * 简单的批量循环而非 LangGraph。
  *
- * Usage:
+ * 用法：
  *   DEEPSEEK_API_KEY=REDACTED
  *     --lang "Uyghur" --count 10 [--paragraphs 4] [--concurrency 5] \
  *     [--max-attempts 3] [--hint "festivals, food, daily life"] \
  *     [--critique] [--illustrations] [--force]
  *
- * Illustrations additionally need OPENROUTER_API_KEY.
+ * 生成插图还需 OPENROUTER_API_KEY。
  */
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -94,7 +92,7 @@ function slugify(s: string): string {
 }
 
 // ============================================
-// Phase A — topic planning
+// 阶段 A — 主题规划
 // ============================================
 
 async function generateTopics(lang: string, count: number, hint: string): Promise<TopicSpec[]> {
@@ -110,7 +108,7 @@ async function generateTopics(lang: string, count: number, hint: string): Promis
       const raw = JSON.parse(stripMarkdownJson(content));
       const result = topicSpecSchema.array().safeParse(raw);
       if (result.success) {
-        // dedupe by slug, cap at count
+        // 按 slug 去重，截断到 count 条
         const seen = new Set<string>();
         return result.data
           .filter((t) => (seen.has(t.slug) ? false : seen.add(t.slug)))
@@ -129,7 +127,7 @@ async function generateTopics(lang: string, count: number, hint: string): Promis
 }
 
 // ============================================
-// Phase B — article writing
+// 阶段 B — 文章撰写
 // ============================================
 
 async function generateOneArticle(
@@ -156,7 +154,7 @@ async function generateOneArticle(
   }
   if (!article) return null;
 
-  // The planned slug is the source of truth for the filename (idempotency).
+  // 规划的 slug 是文件名的唯一真实来源（幂等性）。
   article.slug = spec.slug;
 
   let critiqued = false;
@@ -195,7 +193,7 @@ function writeArticle(article: Article): void {
 }
 
 // ============================================
-// Phase C — cover illustration (optional)
+// 阶段 C — 封面插图（可选）
 // ============================================
 
 function readWrittenArticle(slug: string): Article | null {
@@ -232,7 +230,7 @@ async function generateCover(article: Article): Promise<boolean> {
 }
 
 // ============================================
-// Orchestration
+// 编排
 // ============================================
 
 async function main() {
