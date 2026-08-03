@@ -7,19 +7,27 @@ set -euo pipefail
 # 用法:
 #   ./deploy.sh              # 全量 build + push + deploy
 #   ./deploy.sh --push-only  # 跳过 build,只 push 现有镜像 + deploy
-#   ./deploy.sh --vps-only   # 跳过 build + push,只在 VPS 上 pull + restart
+#   ./deploy.sh --vps-only   # 跳过 build + push,只在 VPS 上拉取 + restart
+#
+# 部署架构（详见根 AGENTS.md「部署铁律」）:
+#   - 镜像内不带任何 .env 文件（.dockerignore 挡 .env*）。
+#   - build 时只暴露 NEXT_PUBLIC_*（必须烘焙进 JS bundle），由 deploy.sh
+#     从 .env.production 抽取到 /tmp/lernu.cc_additional_contexts/<path>/.env，
+#     docker-compose.yml 的 additional_contexts: env: 喂给 build。
+#   - 运行时 secret 由 docker-compose env_file: 注入容器（VPS 上
+#     /opt/lernu.cc/<path>/.env，由本机 .env.production 重命名上传）。
 #
 # 前提:
-#   - 本地有 Docker + BuildKit
-#   - 本地已 docker login registry.example.com
+#   - 本机有 Docker + BuildKit
+#   - 本机已 docker login registry.example.com
 #   - VPS SSH 可达: root@vps.example.com
-#   - VPS 上 /opt/lernu.cc 有 docker-compose.yml + .env
 # ============================================================
 
 REGISTRY="registry.example.com"
 NAMESPACE="lernu"
 VPS="root@vps.example.com"
 VPS_PATH="/opt/lernu.cc"
+ADDITIONAL_CONTEXTS_DIR="/tmp/lernu.cc_additional_contexts"
 APPS=(learn-everything learn-languages learn-music learn-sciences learn-together cron)
 
 cd "$(dirname "$0")/.."
@@ -33,34 +41,35 @@ info()  { echo -e "${GREEN}▶${NC} $1"; }
 warn()  { echo -e "${YELLOW}⚠${NC} $1"; }
 err()   { echo -e "${RED}✗${NC} $1"; }
 
-# ─── 同步 compose + Dockerfile 到 VPS ───
-sync_configs() {
-  info "同步配置到 VPS..."
-  ssh "$VPS" "mkdir -p $VPS_PATH"
-  tar -czf - \
-    -C "$ROOT" \
-    docker-compose.yml \
-    apps/*/Dockerfile \
-    cron/Dockerfile \
-    cron/crontab \
-    cron/entrypoint.sh \
-    .dockerignore \
-    2>/dev/null | ssh "$VPS" "cd $VPS_PATH && tar -xzf -"
-  info "配置同步完成"
-}
+# ─── 提取 NEXT_PUBLIC_* 到 additional_contexts ───
+# 为每个 service 在 $ADDITIONAL_CONTEXTS_DIR/<path>/.env 写入 NEXT_PUBLIC_* 行。
+# 即使某 app 当前没有 NEXT_PUBLIC_* 也要创建空 .env，否则 docker compose build
+# 因 additional_contexts 路径不存在而失败。
+prepare-REDACTED() {
+  info "准备 additional_contexts（提取 NEXT_PUBLIC_*）..."
+  rm -rf "$ADDITIONAL_CONTEXTS_DIR"
+  mkdir -p "$ADDITIONAL_CONTEXTS_DIR"
 
-# ─── 跨 app 不变量校验（VPS 侧 .env 真值） ───
-# SCP 上传脚本 → SSH 在 VPS 上 --strict 执行（要求真实 .env 存在）。
-# 操作机本地 .env 与 VPS .env 可能漂移（AGENTS.md §7：直接在 VPS 改），
-# 因此必须以 VPS 上的真值为校验基准，而不是本地。
-check_invariants() {
-  info "校验跨 app 不变量（VPS 侧 .env）..."
-  scp "$ROOT/scripts/check-cross-app-invariants.ts" "$VPS:$VPS_PATH/scripts/" >/dev/null
-  if ! ssh "$VPS" "cd $VPS_PATH && npx --yes tsx scripts/check-cross-app-invariants.ts --strict"; then
-    err "Invariant check FAILED — deploy aborted"
-    exit 1
-  fi
-  info "不变量校验通过"
+  # 先为每个 service 建空 .env，确保 additional_contexts 路径恒存在
+  for app in learn-everything learn-languages learn-music learn-sciences learn-together; do
+    mkdir -p "$ADDITIONAL_CONTEXTS_DIR/apps/$app"
+    : > "$ADDITIONAL_CONTEXTS_DIR/apps/$app/.env"
+  done
+  mkdir -p "$ADDITIONAL_CONTEXTS_DIR/cron"
+  : > "$ADDITIONAL_CONTEXTS_DIR/cron/.env"
+
+  # 遍历每个 .env.production，抽取 NEXT_PUBLIC_* 覆盖写入
+  while IFS= read -r envfile; do
+    # envfile 形如 apps/learn-everything/.env.production 或 cron/.env.production
+    reldir="$(dirname "$envfile")"
+    out="$ADDITIONAL_CONTEXTS_DIR/$reldir/.env"
+    # 只取真正的 NEXT_PUBLIC_* 赋值行（不含注释、不含空行）
+    grep -E '^[[:space:]]*NEXT_PUBLIC_[A-Z0-9_]+[[:space:]]*=' "$ROOT/$envfile" > "$out" || true
+    count=$(wc -l < "$out" | tr -d ' ')
+    info "  $envfile → $out ($count NEXT_PUBLIC vars)"
+  done < <(find apps cron -name '.env.production' -type f | sort)
+
+  info "additional_contexts 准备完成"
 }
 
 # ─── 本地 build ───
@@ -88,6 +97,43 @@ push_images() {
     docker push "$REGISTRY/$NAMESPACE/$app:latest" 2>&1 | tail -1
   done
   info "全部 push 完成"
+}
+
+# ─── 同步 VPS 状态 + 不变量校验 ───
+# 顺序: 清空 VPS（保留 docker-compose.yml）→ 上传 docker-compose.yml
+#     → 上传所有 .env.production 重命名为 .env → 不变量校验（基于 VPS .env）
+sync_vps_state() {
+  info "清空 VPS $VPS_PATH（保留 docker-compose.yml）..."
+  # 只删第一层子项（含点文件），不动 docker-compose.yml 本身，不越界
+  ssh "$VPS" "mkdir -p $VPS_PATH && find $VPS_PATH -mindepth 1 -maxdepth 1 ! -name 'docker-compose.yml' -exec rm -rf {} +"
+  info "VPS 已清空"
+
+  info "上传 docker-compose.yml..."
+  ssh "$VPS" "mkdir -p $VPS_PATH"
+  scp "$ROOT/docker-compose.yml" "$VPS:$VPS_PATH/docker-compose.yml"
+
+  info "上传 .env.production → VPS .env（保持目录结构）..."
+  while IFS= read -r envfile; do
+    reldir="$(dirname "$envfile")"
+    ssh "$VPS" "mkdir -p $VPS_PATH/$reldir"
+    scp "$ROOT/$envfile" "$VPS:$VPS_PATH/$reldir/.env"
+    info "  $envfile → $VPS_PATH/$reldir/.env"
+  done < <(find apps cron -name '.env.production' -type f | sort)
+  info "所有 .env 上传完成"
+}
+
+# ─── 跨 app 不变量校验（VPS 侧 .env 真值） ───
+# SCP 上传脚本 → SSH 在 VPS 上 --strict 执行（要求真实 .env 存在）。
+# 必须在 sync_vps_state 之后、docker compose up 之前跑。
+check_invariants() {
+  info "校验跨 app 不变量（VPS 侧 .env）..."
+  ssh "$VPS" "mkdir -p $VPS_PATH/scripts"
+  scp "$ROOT/scripts/check-cross-app-invariants.ts" "$VPS:$VPS_PATH/scripts/" >/dev/null
+  if ! ssh "$VPS" "cd $VPS_PATH && npx --yes tsx scripts/check-cross-app-invariants.ts --strict"; then
+    err "Invariant check FAILED — deploy aborted"
+    exit 1
+  fi
+  info "不变量校验通过"
 }
 
 # ─── VPS 拉取 + 重启 ───
@@ -160,21 +206,22 @@ echo "=========================================="
 
 case "$MODE" in
   --push-only)
-    sync_configs
+    sync_vps_state
     check_invariants
     push_images
     deploy_vps
     ;;
   --vps-only)
-    sync_configs
+    sync_vps_state
     check_invariants
     deploy_vps
     ;;
   *)
-    sync_configs
-    check_invariants
+    prepare-REDACTED
     build_images
     push_images
+    sync_vps_state
+    check_invariants
     deploy_vps
     ;;
 esac
