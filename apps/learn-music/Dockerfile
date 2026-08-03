@@ -24,8 +24,13 @@ COPY . .
 COPY --from=env .env apps/learn-music/.env
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-RUN pnpm -r run postinstall
+# learn-music 无 postinstall script（无 prisma），跳过 prisma generate 步骤。
 RUN pnpm --filter learn-music build
+# Next.js standalone 把 builder 阶段的 .env 也 trace 进了输出（即使内容只是
+# NEXT_PUBLIC_*，也已烘焙进 JS bundle）。runner 不需要这个文件——runtime env 由
+# docker-compose env_file: 注入——所以 build 后立刻删，确保最终镜像零 .env 文件。
+RUN rm -f apps/learn-music/.next/standalone/apps/learn-music/.env \
+       apps/learn-music/.next/standalone/apps/learn-music/.env.production
 
 FROM docker.1ms.run/library/node:22-slim AS runner
 WORKDIR /app
