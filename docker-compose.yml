@@ -4,7 +4,11 @@ services:
     build:
       context: .
       dockerfile: apps/learn-everything/Dockerfile
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/apps/learn-everything
       network: host
+    env_file:
+      - apps/learn-everything/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43220:3000"
@@ -15,7 +19,11 @@ services:
     build:
       context: .
       dockerfile: apps/learn-languages/Dockerfile
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/apps/learn-languages
       network: host
+    env_file:
+      - apps/learn-languages/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43221:3000"
@@ -26,7 +34,11 @@ services:
     build:
       context: .
       dockerfile: apps/learn-music/Dockerfile
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/apps/learn-music
       network: host
+    env_file:
+      - apps/learn-music/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43222:3000"
@@ -37,7 +49,11 @@ services:
     build:
       context: .
       dockerfile: apps/learn-sciences/Dockerfile
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/apps/learn-sciences
       network: host
+    env_file:
+      - apps/learn-sciences/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43223:3000"
@@ -48,7 +64,11 @@ services:
     build:
       context: .
       dockerfile: apps/learn-together/Dockerfile
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/apps/learn-together
       network: host
+    env_file:
+      - apps/learn-together/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43224:3000"
@@ -58,7 +78,11 @@ services:
     image: registry.example.com/lernu/cron:latest
     build:
       context: ./cron
+      additional_contexts:
+        env: /tmp/lernu.cc_additional_contexts/cron
       network: host
+    env_file:
+      - cron/.env
     depends_on:
       - learn-together
     restart: unless-stopped
