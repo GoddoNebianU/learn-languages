@@ -11,7 +11,7 @@ dist
 .codegraph
 .husky/_
 **/.husky/_
-**/.env.local
+**/.env*
 **/generated
 **/*.tsbuildinfo
 **/coverage
