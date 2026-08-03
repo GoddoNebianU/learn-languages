@@ -75,9 +75,19 @@ prepare-REDACTED() {
 # ─── 本地 build ───
 build_images() {
   info "本地 build 所有镜像..."
-  DOCKER_BUILDKIT=1 docker compose build --progress=plain 2>&1 | grep -E 'naming to|ERROR|Built' || true
 
-  # 检查是否全部成功
+  # 全输出落到日志，docker 退出码直接判断成败。
+  # 之前用 `... | grep ... || true` 把退出码吞了，导致 build 失败也被旧缓存镜像冒充成功。
+  if ! DOCKER_BUILDKIT=1 docker compose build --progress=plain > /tmp/lernu-build.log 2>&1; then
+    err "docker compose build 失败 — 最后 100 行构建日志:"
+    tail -100 /tmp/lernu-build.log >&2
+    exit 1
+  fi
+
+  # 显示关键里程碑（naming = 该镜像 build 完成）
+  grep -E 'naming to' /tmp/lernu-build.log || true
+
+  # 二次保险：检查所有镜像都已 tag（防止 compose 配置漏 service）
   local missing=0
   for app in "${APPS[@]}"; do
     if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "$REGISTRY/$NAMESPACE/$app:latest"; then
