@@ -29,9 +29,9 @@ src/
 │   ├── recorderData.ts        # Recorder note/key/solfege mappings
 │   ├── useMicPitch.ts         # Hook: mic → real-time pitch via pitchy
 │   ├── useAudioFilePitch.ts   # Hook: audio URL → offline pitch extraction
+│   ├── recorderSolfege.ts     # recorder solfège mapping (used by RecorderFingering)
 │   ├── math.ts                # emaStep, smoothPitchBuffer and other math utils
-│   ├── utils.ts               # delay and other generic utils
-│   └── cn.ts                  # clsx + tailwind-merge (project-local fallback; design-system ships its own)
+│   └── utils.ts               # delay and other generic utils
 └── components/
     ├── Piano.tsx              # Responsive piano keyboard (flex layout) — specialized, NOT a design-system primitive
     ├── MyCanvas.tsx           # Canvas wrapper (fixed resolution, CSS scales display) — specialized
@@ -39,7 +39,7 @@ src/
     ├── RecorderFingering.tsx  # CSS sprite cropper for recorder fingering chart — specialized
     └── LanguageSwitcher.tsx   # Dropdown menu (all 8 locales, every page header) — sets locale cookie + window.location.reload
 messages/
-├── en-US.json                 # English — namespaces: home, common, pitchEcho, pitchPractice, recorder
+├── en-US.json                 # English — namespaces: navbar, home, common, pitchEcho, pitchPractice, recorder, shared
 ├── zh-CN.json                 # Chinese
 ├── ug-CN.json                 # Uyghur (RTL Arabic script; uses bundled Noto Naskh font via .font-ug)
 ├── eo.json                    # Esperanto
@@ -51,23 +51,23 @@ messages/
 
 ## WHERE TO LOOK
 
-| Task                              | Location                                        | Notes                                                                                                                                      |
-| --------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Change audio playback/sound       | `src/lib/audio.ts`                              | `playRandomKey` — harmonics + ADSR envelope                                                                                                |
-| Change piano key range            | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE`                                                                                         |
-| Change canvas drawing             | `src/lib/canvas.ts`                             | `mCanvasDraw` (mic), `aCanvasDraw` (audio file)                                                                                            |
-| Add new page                      | `app/<segment>/page.tsx`                        | Server page: `getTranslations`; client page: `"use client"` + `useTranslations`                                                            |
-| Add new locale                    | `src/config/i18n.ts` + `messages/<locale>.json` | Add code to `SUPPORTED_LOCALES`, create message file (all 5 namespaces), add native label to `LanguageSwitcher`'s static `languages` array |
-| Change global state               | `src/globalStore.ts`                            | Zustand — currently only `dbThreshold`                                                                                                     |
-| Change piano visualization        | `src/components/Piano.tsx`                      | Responsive flex layout, aligns with canvas                                                                                                 |
-| Change accuracy display           | `src/components/AccuracyForm.tsx`               | 7-column grid with progress bars                                                                                                           |
-| Change recorder fingering display | `src/components/RecorderFingering.tsx`          | CSS sprite cropping from `public/recorder/zhifa.png`                                                                                       |
-| Change recorder note/key data     | `src/lib/recorderData.ts`                       | Note indexes, solfege mappings, sprite constants                                                                                           |
-| Add/modify translations           | `messages/*.json`                               | Key structure: `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*`                                                        |
-| Change locale config              | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`, `DEFAULT_LOCALE`                                                                                                      |
-| Change language switcher          | `src/components/LanguageSwitcher.tsx`           | Dropdown menu; sets `locale` cookie + `window.location.reload()`                                                                           |
-| Change proxy matcher              | `proxy.ts` (root)                               | Custom cookie-based locale detection (Next.js 16 `proxy.ts`)                                                                               |
-| Run i18n lint                     | `pnpm lint:i18n`                                | AST-based dead-key + translation completeness check (scripts/lint/find-unused-i18n-keys.ts)                                                |
+| Task                              | Location                                        | Notes                                                                                                                                                             |
+| --------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Change audio playback/sound       | `src/lib/audio.ts`                              | `playRandomKey` — harmonics + ADSR envelope                                                                                                                       |
+| Change piano key range            | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`, `MAX_KEY_INDEX`, `PRACTICE_RANGE`                                                                                                                |
+| Change canvas drawing             | `src/lib/canvas.ts`                             | `mCanvasDraw` (mic), `aCanvasDraw` (audio file)                                                                                                                   |
+| Add new page                      | `app/<segment>/page.tsx`                        | Server page: `getTranslations`; client page: `"use client"` + `useTranslations`                                                                                   |
+| Add new locale                    | `src/config/i18n.ts` + `messages/<locale>.json` | Add code to `SUPPORTED_LOCALES`, create message file (mirror all namespaces from `en-US.json`), add native label to `LanguageSwitcher`'s static `languages` array |
+| Change global state               | `src/globalStore.ts`                            | Zustand — currently only `dbThreshold`                                                                                                                            |
+| Change piano visualization        | `src/components/Piano.tsx`                      | Responsive flex layout, aligns with canvas                                                                                                                        |
+| Change accuracy display           | `src/components/AccuracyForm.tsx`               | 7-column grid with progress bars                                                                                                                                  |
+| Change recorder fingering display | `src/components/RecorderFingering.tsx`          | CSS sprite cropping from `public/recorder/zhifa.png`                                                                                                              |
+| Change recorder note/key data     | `src/lib/recorderData.ts`                       | Note indexes, solfege mappings, sprite constants                                                                                                                  |
+| Add/modify translations           | `messages/*.json`                               | Key structure: `navbar.*`, `home.*`, `common.*`, `pitchEcho.*`, `pitchPractice.*`, `recorder.*`, `shared.*`                                                       |
+| Change locale config              | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`, `DEFAULT_LOCALE`                                                                                                                             |
+| Change language switcher          | `src/components/LanguageSwitcher.tsx`           | Dropdown menu; sets `locale` cookie + `window.location.reload()`                                                                                                  |
+| Change proxy matcher              | `proxy.ts` (root)                               | Custom cookie-based locale detection (Next.js 16 `proxy.ts`)                                                                                                      |
+| Run i18n lint                     | `pnpm lint:i18n`                                | AST-based dead-key + translation completeness check (scripts/lint/find-unused-i18n-keys.ts)                                                                       |
 
 ## CONVENTIONS
 
@@ -76,7 +76,7 @@ messages/
 - **专业化组件不动**: Piano / MyCanvas / AccuracyForm / RecorderFingering 是业务特化的布局/绘图，不替换为 design-system 原语；它们可作为 `<Card>` 的子元素。
 - **Button 用法**: 按钮统一用 `<Button variant=... size=...>`，variants: `default` / `secondary` / `outline` / `ghost` / `destructive` / `link`。需要链接用 `<Button asChild><Link>...</Link></Button>`（Button `asChild` 用 Radix Slot 合并 className 到 `<a>`）。`<Button leftIcon>` 仅在非 `asChild` 模式下生效。
 - **IconButton 用法**: 纯图标按钮（删除/清空等）用 `<IconButton icon={...} tone="muted|danger" />`。需链接导航时不能用 IconButton（无 `asChild`），改用 `<Button asChild variant="ghost" size="sm">` + Link。
-- **cn()** from `src/lib/cn.ts` — clsx + tailwind-merge。Use for all conditional classes.
+- **cn()** imported from `@goddonebianu/design-system/cn` — clsx + tailwind-merge。Use for all conditional classes.
 - **Default exports** for page components, **named exports** for lib utilities and small components.
 - **next-intl i18n (cookie-based, 8 locales)**: Locale resolved from `locale` cookie (set by `proxy.ts` from Accept-Language on first visit, covering zh/fr/es/it/de/ug/eo families). `useTranslations('Namespace')` in client components; `getTranslations('Namespace')` in server components. No URL locale segment — standard `next/link` for navigation. Locale switching via `LanguageSwitcher` dropdown sets cookie + `window.location.reload()`. Uyghur (ug-CN) uses bundled Noto Naskh Arabic font via `.font-ug` utility (mirrors learn-languages' setup).
 - **Container 用法**: 内容宽度约束用 `<Container size="2xl" padding="sm">`（工具页 + 首页统一宽度）。
@@ -112,11 +112,11 @@ pnpm format         # prettier --check .
 pnpm format:fix     # prettier --write .
 ```
 
-Husky `pre-commit` runs `lint-staged` (eslint on `*.{ts,tsx}`, prettier --check on `*.{ts,tsx,css,json,md}`).
+Husky `pre-commit` runs `lint-staged` (root `.lintstagedrc.json`: `prettier --write` on `*.{ts,tsx,css,json,md}`; eslint is NOT in pre-commit — run `pnpm lint` separately).
 
 ## 环境配置
 
-learn-music **不读取任何 `process.env.*`**（已验证）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-music/Dockerfile` 里 line 21 之后的 ENV placeholder 块存在仅为模板对齐（与其他 4 个 app 的 Dockerfile 结构一致），构建与运行均不消费这些值——`next build` 与 standalone server 不需要任何环境变量。
+learn-music **不读取任何 `process.env.*`**（已验证）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-music/Dockerfile` 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，构建与运行均不消费任何业务环境变量——`next build` 与 standalone server 不需要环境变量。
 
 ## NOTES
 

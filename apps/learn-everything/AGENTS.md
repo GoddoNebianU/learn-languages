@@ -41,7 +41,7 @@ Next.js 16 (App Router) · React 19 + Compiler · TypeScript · Tailwind CSS v4 
 
 ## 认证架构（中心 SSO 宿主）
 
-lernu.cc 是跨子域 cookie SSO 的**唯一宿主**。详细机制见根 `AGENTS.md`「共享资源 · 跨子域 SSO」。本仓库内的关键约束：
+lernu.cc 是跨子域 cookie SSO 的**唯一宿主**。详细机制见根 `AGENTS.md`「SSO 架构」。本仓库内的关键约束：
 
 - **auth schema DDL 唯一由此仓库推**：`prisma/schema.prisma` 的 `datasource.schemas = ["auth"]`。包含 4 个 better-auth 身份模型（User/Session/Account/Verification）+ AuthEvent 审计表（宿主拥有）。learn-languages / learn-together 是消费者，只镜像只读，绝不推 auth DDL。
 - **SMTP 经 env，非 DB**：邮件凭证（host/port/secure/user/pass/from）是静态环境变量 `SMTP_*`，由 `src/lib/env.ts` zod 校验（`SMTP_PORT` coerce number、`SMTP_SECURE` string→boolean）。不存 SystemConfig 表，改 SMTP 需 redeploy。本仓库**无** learn-languages 的 `clearSmtpTransporter` 热改机制——env 运行时不可变，transporter 是 module 级单例懒加载。
@@ -130,7 +130,7 @@ pnpm format               # prettier --check .
 pnpm format:fix           # prettier --write .
 ```
 
-Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。
+Husky `pre-commit` 运行 `lint-staged`（root `.lintstagedrc.json`：`prettier --write` on `*.{ts,tsx,css,json,md}`；eslint 不在 pre-commit 跑，用 `pnpm lint`/`pnpm lint:auth`）。
 
 ## i18n lint 维护
 

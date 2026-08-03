@@ -17,7 +17,6 @@ All non-UI logic: audio synthesis, pitch detection, piano key mapping, canvas dr
 | `useAudioFilePitch.ts` | Hook — audio file URL → offline pitch extraction via `pitchy`                                                                                                                                    |
 | `math.ts`              | `emaStep` — exponential moving average (accuracy smoothing, α=0.07)                                                                                                                              |
 | `utils.ts`             | `delay` — promise-based setTimeout                                                                                                                                                               |
-| `cn.ts`                | `cn()` — clsx + tailwind-merge (used project-wide for conditional classes)                                                                                                                       |
 
 ## DEPENDENCY GRAPH
 
@@ -40,7 +39,7 @@ globalStore.ts    ← useMicPitch (dbThreshold), PitchEchoPage (dbThreshold + se
 - Canvas drawing operates in fixed pixel coordinates (`CANVAS_WIDTH`×`CANVAS_HEIGHT`) — display scaling is CSS-only via `MyCanvas`
 - `findNearestKey` returns `0` for silence/no-match (not null) — key index 0 is unused sentinel
 - Block queue pattern: push new blocks, increment y each frame, splice when off-screen
-- `cn.ts` re-exports `clsx` + `tailwind-merge` — use this instead of raw `clsx` or template literals
+- `cn` comes from `@goddonebianu/design-system/cn` (clsx + tailwind-merge) — use that, not raw `clsx` or template literals
 - `recorderData.ts` sprite layout constants (`COL_X_OFFSET`, `COL_WIDTH`, `DIAGRAM_Y` etc.) map 1:1 to `public/recorder/zhifa.png` pixel positions — do not change independently
 
 ## NOTES

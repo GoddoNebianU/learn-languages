@@ -61,7 +61,7 @@ docker compose logs cron --tail 5  # cron sweep
 
 ### CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，ingress 在 CF Dashboard）。仓库 `cloudflared/` 目录有备选的 locally-managed 容器配置。
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务（曾有的容器版 + `cloudflared/` 目录已移除）。
 
 ## env 文件体系
 
@@ -79,7 +79,7 @@ docker compose logs cron --tail 5  # cron sweep
 - **禁内联 SVG**——用 [lucide-react](https://lucide.dev/)
 - **禁原生 `confirm()` / `prompt()` / `alert()`**
 - **禁手动 `useMemo` / `useCallback` / `memo()`**——React Compiler 已开启
-- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/citch
+- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch
 - **3 处以上同样逻辑抽共享工具**
 
 ### RSC 约束

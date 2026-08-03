@@ -24,7 +24,7 @@
 ## 硬约束
 
 - 所有 AI 调用必须经过 `callAI` 网关（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
-- 所有 server action 必须有认证检查（`getCurrentUserId` / `callAI` / `verifyAdminSession`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
+- 所有 server action 必须有认证检查（`getCurrentUserId` / `callAI`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
 - 所有 API 路由必须校验 ownership（GET 也不例外），请求体用 Zod 校验
 - schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则
 - `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
@@ -82,7 +82,7 @@ TTS：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定�
 
 ## 认证
 
-**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。详细机制见根 `AGENTS.md`「共享资源 · 跨子域 SSO」。
+**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。详细机制见根 `AGENTS.md`「SSO 架构」。
 
 ```typescript
 import { requireUserId } from "@/lib/action-guards";

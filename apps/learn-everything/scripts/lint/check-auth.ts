@@ -28,7 +28,6 @@ const AUTH_PATTERNS = [
   "requireUserId",
   "requireAdmin",
   "getApiUserId",
-  "verifyAdminSession",
 ];
 
 function walk(dir: string, out: string[]) {

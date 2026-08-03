@@ -44,7 +44,6 @@ sync_configs() {
     cron/Dockerfile \
     cron/crontab \
     cron/entrypoint.sh \
-    cloudflared/config.yml \
     .dockerignore \
     2>/dev/null | ssh "$VPS" "cd $VPS_PATH && tar -xzf -"
   info "配置同步完成"

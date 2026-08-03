@@ -1,6 +1,6 @@
 # LEARN-TOGETHER · 学一起
 
-lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`（Docker compose，详见根 `AGENTS.md`「部署拓扑」与 `AGENTS.md`）。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。
+lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。部署 `room.lernu.cc`（Docker compose，详见根 `AGENTS.md`「部署铁律」）。Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。
 
 ## 任务完成流程
 
@@ -64,7 +64,7 @@ src/modules/{name}/
 
 ## 认证（消费者）
 
-**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；本仓库只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。详细机制见根 `AGENTS.md`「共享资源 · 跨子域 SSO」。
+**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；本仓库只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。详细机制见根 `AGENTS.md`「SSO 架构」。
 
 ```typescript
 import { requireUserId } from "@/modules/shared/action-utils";
@@ -203,18 +203,18 @@ pnpm dev                   # next dev
 pnpm build                 # next build
 pnpm start                 # next start
 pnpm lint                  # eslint
+pnpm lint:auth             # server action 认证守卫扫描（// @public 豁免公开函数）
 pnpm lint:auth-schema-drift # auth 镜像漂移自检
-pnpm lint:max-lines        # 400 行文件上限
+pnpm lint:max-lines        # 400 行上限
 pnpm lint:i18n             # AST-based i18n 死键 + 翻译完整性（--check）
 pnpm typecheck             # tsc --noEmit
 pnpm test                  # vitest run
 pnpm db:push-safe          # lint:auth-schema-drift && prisma db push（守卫在前）
-pnpm db:push               # prisma db push（无守卫，慎用）
 pnpm format                # prettier --check .
 pnpm format:fix            # prettier --write .
 ```
 
-Husky `pre-commit` 运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。`.husky/pre-push` 运行 `lint:auth-schema-drift`。
+Husky `pre-commit` 运行 `lint-staged`（root `.lintstagedrc.json`：`prettier --write` on `*.{ts,tsx,css,json,md}`；eslint 不在 pre-commit 跑，用 `pnpm lint`/`pnpm lint:auth`）。`.husky/pre-push` 运行 `lint:auth-schema-drift`。
 
 ## 部署
 

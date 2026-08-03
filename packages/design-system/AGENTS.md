@@ -2,7 +2,7 @@
 
 Pure presentation-layer UI primitives for the lernu.cc monorepo. CVA + Radix-based components, `cn`, theme provider/presets, tokens.css. **Zero-business-coupling contract** — no `next/*`, `next-intl`, `better-auth`, `Prisma`, or any project business types allowed as imports. Consumed by all 5 apps via subpath exports (`@goddonebianu/design-system/<name>`); barrel aggregation imports are forbidden at the consumer side.
 
-See the root [`AGENTS.md`](../../AGENTS.md) section「共享资源 · `@goddonebianu/design-system`」for the full scope boundary, entry strategy, and consumer wiring.
+See the root [`AGENTS.md`](../../AGENTS.md) section「共享包分层」for the full scope boundary, entry strategy, and consumer wiring.
 
 ## Config contract
 

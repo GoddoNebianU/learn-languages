@@ -28,8 +28,6 @@ logs
 **/logs
 secrets.txt
 secrets/
-certificates
-build.sh
 .codegraph
 .omo
 !.env.example

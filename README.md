@@ -1,6 +1,6 @@
 # lernu.cc · 学一切
 
-Monorepo for the **lernu.cc** family of learning apps (brand「学一切」/「Learn Everything」). One git repo, one `docker compose up`, one Cloudflare Tunnel — 5 Next.js apps + 2 shared packages.
+Monorepo for the **lernu.cc** family of learning apps (brand「学一切」/「Learn Everything」). One git repo, one `docker compose up`, one Cloudflare Tunnel — 5 Next.js apps + 3 shared packages.
 
 ```
 lernu.cc/
@@ -12,7 +12,8 @@ lernu.cc/
 │   └── learn-together/     # room.lernu.cc — collaborative study rooms
 └── packages/
     ├── design-system/      # @goddonebianu/design-system — pure UI primitives
-    └── shared-business/    # @lernu/shared-business — i18n/auth-aware shared components
+    ├── shared-business/    # @lernu/shared-business — i18n/auth-aware shared components
+    └── auth-tooling/       # @lernu/auth-tooling — SSO factory + drift guard
 ```
 
 ## What is this
@@ -32,11 +33,11 @@ corepack enable
 pnpm install
 ```
 
-This is a pnpm workspace (`pnpm-workspace.yaml`); one install wires up all apps + both packages. Workspace packages (`@goddonebianu/design-system`, `@lernu/shared-business`) resolve via symlinks — no registry auth, no git URL.
+This is a pnpm workspace (`pnpm-workspace.yaml`); one install wires up all apps + all 3 packages. Workspace packages (`@goddonebianu/design-system`, `@lernu/shared-business`, `@lernu/auth-tooling`) resolve via symlinks — no registry auth, no git URL.
 
 ## Develop
 
-Each app runs its own Next.js dev server on `:3000`. From the repo root:
+Each app runs its own Next.js dev server on a dedicated port (43220–43224). From the repo root:
 
 ```bash
 pnpm dev:learn-everything   # lernu.cc portal + auth host
@@ -74,10 +75,9 @@ Deployment is **Docker compose + Cloudflare Tunnel** — see [`AGENTS.md`](./AGE
 docker compose build && docker compose up -d
 ```
 
-The stack runs 7 services on a shared `edge` bridge network (5 apps + cloudflared + cron sidecar). No host ports are exposed — the only external entry is the Cloudflare Tunnel.
+The compose stack runs 6 services on a shared `edge` bridge network (5 apps + cron sidecar). Each app publishes `127.0.0.1:4322N:3000` to the VPS loopback; the public entry is a **systemd `cloudflared`** running on the VPS (remotely-managed via `--token`, ingress configured in the Cloudflare Dashboard) that routes the public hostnames to those loopback ports. There is **no** cloudflared container in the compose file.
 
 ## Learn more
 
-- [`AGENTS.md`](./AGENTS.md) — monorepo constitution: topology, cross-project contracts, SSO, deployment topology.
-- [`AGENTS.md`](./AGENTS.md) — operator deployment runbook.
+- [`AGENTS.md`](./AGENTS.md) — monorepo constitution + deployment runbook (topology, cross-project contracts, SSO, CF Tunnel, update/rollback).
 - [`apps/<app>/AGENTS.md`](./apps/) — per-project rules (business logic, schema, i18n, anti-patterns).

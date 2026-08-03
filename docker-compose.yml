@@ -6,6 +6,8 @@ services:
       dockerfile: apps/learn-everything/Dockerfile
       network: host
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:43220:3000"
     networks:
       - edge
   learn-languages:
@@ -15,6 +17,8 @@ services:
       dockerfile: apps/learn-languages/Dockerfile
       network: host
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:43221:3000"
     networks:
       - edge
   learn-music:
@@ -24,6 +28,8 @@ services:
       dockerfile: apps/learn-music/Dockerfile
       network: host
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:43222:3000"
     networks:
       - edge
   learn-sciences:
@@ -33,6 +39,8 @@ services:
       dockerfile: apps/learn-sciences/Dockerfile
       network: host
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:43223:3000"
     networks:
       - edge
   learn-together:
@@ -42,20 +50,8 @@ services:
       dockerfile: apps/learn-together/Dockerfile
       network: host
     restart: unless-stopped
-    networks:
-      - edge
-  cloudflared:
-    image: docker.1ms.run/cloudflare/cloudflared:latest
-    restart: unless-stopped
-    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
-    volumes:
-      - ./cloudflared:/etc/cloudflared:ro
-    depends_on:
-      - learn-everything
-      - learn-languages
-      - learn-music
-      - learn-sciences
-      - learn-together
+    ports:
+      - "127.0.0.1:43224:3000"
     networks:
       - edge
   cron:

@@ -46,7 +46,8 @@ src/
 └── styles/                    # 分节 CSS（tokens、page、formula-card 等）
 content/                       # 纯 JSON 知识数据 + 章节 markdown
 ├── fields/{categories,symbols,formulas/*,examples/*}.json
-├── modian/{categories,symbols,formulas/*}.json
+├── zikong/{categories,symbols,formulas/*}.json
+├── syllabus/{dianci,zikong}.json
 └── chapters/<subject>/*.md
 ```
 
@@ -89,7 +90,7 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 ## 6. 构建与提交
 
 - 生产构建由 Docker 完成（`apps/learn-sciences/Dockerfile` 多阶段 build：`pnpm build` = `next build && serwist build` → standalone `.next/standalone/`），由根 `scripts/deploy.sh` 一键驱动（build → push TCR → VPS pull → restart → smoke test）。
-- Husky `pre-commit`（在 monorepo root）运行 `lint-staged`（eslint on `*.{ts,tsx}`，prettier --check on `*.{ts,tsx,css,json,md}`）。
+- Husky `pre-commit`（在 monorepo root）运行 `lint-staged`（root `.lintstagedrc.json`：`prettier --write` on `*.{ts,tsx,css,json,md}`；eslint 不在 pre-commit 跑，单独 `pnpm lint`）。
 
 ## 7. 通用约定
 
@@ -102,7 +103,7 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 
 ## 环境配置
 
-learn-sciences **不读取任何 `process.env.*`**（已验证），仅消费 Next.js 自带的 `NODE_ENV`（在 `src/components/ServiceWorkerRegister.tsx:20` 处用于区分 dev/prod SW 注册策略）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-sciences/Dockerfile` 里 line 21 之后的 ENV placeholder 块存在仅为模板对齐（与其他 4 个 app 的 Dockerfile 结构一致），构建与运行均不消费这些值——`next build && serwist build` 与 standalone server 不需要任何业务环境变量。
+learn-sciences **不读取任何 `process.env.*`**（已验证），仅消费 Next.js 自带的 `NODE_ENV`（在 `src/page-clients/ServiceWorkerRegister.tsx` 处用于区分 dev/prod SW 注册策略）。无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 等运行时依赖。`apps/learn-sciences/Dockerfile` 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，构建与运行均不消费任何业务环境变量——`next build && serwist build` 与 standalone server 不需要业务环境变量。
 
 ## 命令速查
 

@@ -24,5 +24,4 @@ dist
 .agents
 .sisyphus
 secrets.txt
-certificates
-build.sh
+secrets/

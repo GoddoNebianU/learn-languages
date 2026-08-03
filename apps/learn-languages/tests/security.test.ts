@@ -26,7 +26,6 @@ function allServerActionFiles(): string[] {
 
 const AUTH_PATTERNS = [
   "getCurrentUserId",
-  "verifyAdminSession",
   "checkCourseOwnership",
   "checkChapterOwnership",
   "checkChapterItemOwnership",
