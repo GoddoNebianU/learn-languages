@@ -49,22 +49,26 @@ pnpm lint:auth-schema-drift # auth 镜像漂移守卫（host + 2 消费者）
 
 ### 改了什么 → 要做什么
 
-| 改了什么                                                 | 要做什么                                                                                                               | 漏了会怎样                            |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| 任何 `apps/*/src/` 或 `packages/*/src/` 代码             | 本机 `docker compose build` 受影响的所有 app → push TCR → VPS pull + `up -d --force-recreate`                          | 部署了旧镜像，改动没上线              |
-| `prisma/schema.prisma`                                   | **先** `pnpm db:push-safe`（dev DB）→ **再** SSH VPS `sudo -u postgres psql` 推 prod DB → **然后**部署                 | 新代码读/写不存在的列 → 500           |
-| `.env.production`                                        | 重新 `docker compose build` 受影响的 app（`.env.production` 烘焙在镜像里）→ push → VPS pull + `up -d --force-recreate` | 容器用的是旧 env 值                   |
-| `env.ts`（加/删 zod 变量）                               | 更新所有环境的 `.env` + `.env.production` → rebuild                                                                    | boot 时 zod 校验失败 → 容器反复 crash |
-| 共享包（design-system / shared-business / auth-tooling） | **所有消费端**的 Docker 镜像都要重新 build                                                                             | 消费端用旧共享包，行为不一致          |
-| 新增 workspace 包                                        | **所有 Dockerfile** 的 deps 阶段加 `COPY packages/<new>/package.json`                                                  | `pnpm install --frozen-lockfile` 失败 |
-| `docker-compose.yml`                                     | `tar` 同步到 VPS `/opt/lernu.cc/`                                                                                      | VPS 用旧 compose 配置                 |
+| 改了什么                                                 | 要做什么                                                                                                                        | 漏了会怎样                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 任何 `apps/*/src/` 或 `packages/*/src/` 代码             | 本机 `docker compose build` 受影响的所有 app → push TCR → VPS pull + `up -d --force-recreate`                                   | 部署了旧镜像，改动没上线              |
+| `prisma/schema.prisma`                                   | **先** `pnpm db:push-safe`（dev DB）→ **再** SSH VPS `sudo -u postgres psql` 推 prod DB → **然后**部署                          | 新代码读/写不存在的列 → 500           |
+| `.env.production` 改运行时 secret（非 NEXT_PUBLIC）      | `./scripts/deploy.sh`（任意模式）—— 脚本自动 scp 上传 `.env.production` 到 VPS 重命名为 `.env` + restart，**无需 rebuild 镜像** | 容器用的是旧 env 值                   |
+| `.env.production` 改 `NEXT_PUBLIC_*`                     | **必须 rebuild 镜像**（值烘焙进 JS bundle）→ `./scripts/deploy.sh` 全量                                                         | bundle 里是旧 NEXT_PUBLIC 值          |
+| `env.ts`（加/删 zod 变量）                               | 更新所有环境的 `.env` + `.env.production` → `./scripts/deploy.sh` 全量                                                          | boot 时 zod 校验失败 → 容器反复 crash |
+| 共享包（design-system / shared-business / auth-tooling） | **所有消费端**的 Docker 镜像都要重新 build                                                                                      | 消费端用旧共享包，行为不一致          |
+| 新增 workspace 包                                        | **所有 Dockerfile** 的 deps 阶段加 `COPY packages/<new>/package.json`                                                           | `pnpm install --frozen-lockfile` 失败 |
+| `docker-compose.yml`                                     | `./scripts/deploy.sh` 自动 scp 覆盖 VPS `/opt/lernu.cc/docker-compose.yml`（每次 deploy 都覆盖）                                | VPS 用旧 compose 配置                 |
 
 ### Docker build 规则
 
 - **Docker build 时无 DB 连接**。layout.tsx 的 `auth.api.getSession` 必须 try/catch；需 DB 数据的页面加 `export const dynamic = "force-dynamic"`。
 - **`pnpm install --frozen-lockfile` 不要加 `--offline`**（Docker cache 可能不完整）。
-- **`.env.production` 在 build 时被 `COPY . .` 复制**，`next build` 自动加载（`NODE_ENV=production`）。不需要 Dockerfile 里写 placeholder ENV。
-- **runner 阶段 COPY `.env.production` + CMD `node --env-file=...`**（Node 22 原生 `.env` 加载）。镜像自带一切，VPS 不需要 `.env` 文件。
+- **镜像内不带任何 `.env` 文件**：`.env*` 在 `.dockerignore`，secret 只在 VPS 文件系统 + 容器运行时。镜像可外发不可泄密。
+- **build 时只暴露 `NEXT_PUBLIC_*`**（必须烘焙进 JS bundle）：`deploy.sh` 在 build 前从所有 `.env.production` 提取 `NEXT_PUBLIC_*` 行到 `/tmp/lernu.cc_additional_contexts/<path>/.env`，`docker-compose.yml` 的 `additional_contexts: env:` 把它喂给 build；Dockerfile builder 阶段 `COPY --from=env .env apps/<app>/.env`，`next build` 自动加载。其他 secret（DB URL / API key / `BETTER_AUTH_SECRET` / `CRON_SECRET` 等）build 时不可见。
+- **runner 阶段不 COPY `.env`，CMD 不带 `--env-file=`**。运行时 env 由 `docker-compose.yml` 的 `env_file:` 注入容器环境变量（`process.env.X` 直接可读，不需要 Node `--env-file`）。
+- **`additional_contexts` 是 BuildKit 特性**，需 `DOCKER_BUILDKIT=1`（`deploy.sh` 已设；本地手动 `docker compose build` 也要设）。
+- **cron sidecar**：不跑 `next build`，但 `docker-compose.yml` 同样配 `additional_contexts: env:`（为未来可能的 `NEXT_PUBLIC_*` 预留）；`cron/entrypoint.sh` 直接从容器环境变量读 `CRON_SECRET`（不再 `source .env.production`）。
 
 ### 部署前必检
 
@@ -93,13 +97,13 @@ docker compose logs cron --tail 5  # cron sweep
 
 ## env 文件体系
 
-| 文件                         | 用途                                  | 何时加载                                |
-| ---------------------------- | ------------------------------------- | --------------------------------------- |
-| `apps/<app>/.env`            | dev 环境值（`localhost` DB、dev URL） | `next dev` 自动加载                     |
-| `apps/<app>/.env.production` | prod 环境值（真实 DB/secret/URL）     | Docker build + runner `--env-file` 加载 |
-| `cron/.env.production`       | cron CRON_SECRET                      | cron entrypoint.sh `source`             |
+| 本机文件（git 内）           | VPS 路径（由 `deploy.sh` 自动 scp 同步） | 何时加载                                                                                                                            |
+| ---------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/<app>/.env`            | —（仅本机 dev）                          | `next dev` 自动加载                                                                                                                 |
+| `apps/<app>/.env.production` | `/opt/lernu.cc/apps/<app>/.env`          | (1) build 时：`deploy.sh` 提取 `NEXT_PUBLIC_*` 到 `additional_contexts` 喂给 `next build`；(2) 运行时：compose `env_file:` 注入容器 |
+| `cron/.env.production`       | `/opt/lernu.cc/cron/.env`                | compose `env_file:` 注入容器（`entrypoint.sh` 直接读 `$CRON_SECRET`）                                                               |
 
-两个文件都在 git 里（信任私有仓库）。改 `.env.production` 后必须重新 build 镜像。
+VPS `/opt/lernu.cc/` 由 `deploy.sh` 在每次 deploy 时清空（保留 `docker-compose.yml`）后重新同步——只保留 `docker-compose.yml` + 各 `.env`，结构与本机目录镜像一致。所有文件都在 git 里（信任私有仓库）。**运行时 secret 改值**：编辑本机 `.env.production` → `./scripts/deploy.sh`（自动 scp + restart，无需 rebuild）。**改 `NEXT_PUBLIC_*`**：必须 rebuild 镜像（值烘焙进 JS bundle）。
 
 ## 通用代码纪律
 
