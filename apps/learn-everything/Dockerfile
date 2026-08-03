@@ -24,8 +24,16 @@ COPY . .
 COPY --from=env .env apps/learn-everything/.env
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-RUN pnpm -r run postinstall
+# Prisma 7 在 prisma generate（postinstall）阶段也要 DATABASE_URL 才能加载 config，
+# 不连接 DB，用占位 URL 即可。runner 不继承 builder 的 ENV，runtime 由 env_file 注入真值。
+ENV DATABASE_URL=postgresql://prisma-generate:prisma-generate@localhost:5432/prisma-generate
+RUN pnpm --filter learn-everything run postinstall
 RUN pnpm --filter learn-everything build
+# Next.js standalone 把 builder 阶段的 .env 也 trace 进了输出（即使内容只是
+# NEXT_PUBLIC_*，也已烘焙进 JS bundle）。runner 不需要这个文件——runtime env 由
+# docker-compose env_file: 注入——所以 build 后立刻删，确保最终镜像零 .env 文件。
+RUN rm -f apps/learn-everything/.next/standalone/apps/learn-everything/.env \
+       apps/learn-everything/.next/standalone/apps/learn-everything/.env.production
 
 FROM docker.1ms.run/library/node:22-slim AS runner
 WORKDIR /app
