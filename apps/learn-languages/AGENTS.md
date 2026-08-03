@@ -152,6 +152,6 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 Next.js 16 (App Router) · React 19 + Compiler · TypeScript 6 · Tailwind CSS v4 · Zod v4 · Prisma 7（multiSchema：`learn-languages` 业务 + `auth` 只读镜像）· better-auth（**消费者**，薄实例只读 session）· next-intl (8 语言: en-US/zh-CN/ug-CN/eo/fr-FR/es-ES/it-IT/de-DE) · ESLint ^9
 
-## secrets.txt
+## secrets
 
-secrets.txt中存有openrouter.ai的apikey，用于scripts/。
+根 `secrets.txt` 已拆分到 `secrets/` 目录（VPS / TCR / Cloudflare / Postgres 拓扑 / 端口 / git / 镜像源，均被 gitignore）。本 app 的密钥（`BETTER_AUTH_SECRET`、`LLM_API_KEY`、`TTS_API_KEY` 等）以 `.env` / `.env.production` 为单一来源，不重复存放于 `secrets/`。无脚本 source secrets 文件。

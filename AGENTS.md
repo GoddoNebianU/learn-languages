@@ -7,6 +7,34 @@ apps/{learn-everything,learn-languages,learn-music,learn-sciences,learn-together
 packages/{design-system,shared-business,auth-tooling}
 ```
 
+## 快速开始（Quickstart）
+
+**要求**：Node.js 22 (LTS) · pnpm 11（corepack 自动锁定，见 `package.json#packageManager`）· Docker + compose 插件（仅部署需要，本地 dev 不需要）。
+
+**安装**：
+
+```bash
+corepack enable
+pnpm install
+```
+
+pnpm workspace 一次装好全部 5 个 app + 3 个共享包；`@goddonebianu/design-system` 等 workspace 包经 symlink 解析（`workspace:*`）——无 registry auth、无 git URL。
+
+**构建全部 / 单个**：
+
+```bash
+pnpm build                      # pnpm -r --filter='./apps/*' build
+pnpm --filter <app> build       # 单个 app
+```
+
+**Lint / typecheck**：
+
+```bash
+pnpm lint                  # 所有 app
+pnpm typecheck             # 所有 app
+pnpm lint:auth-schema-drift # auth 镜像漂移守卫（host + 2 消费者）
+```
+
 ## 部署铁律（最容易踩坑，放最前面）
 
 ### 唯一流程
@@ -61,7 +89,7 @@ docker compose logs cron --tail 5  # cron sweep
 
 ### CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务（曾有的容器版 + `cloudflared/` 目录已移除）。
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务（曾有的容器版 + `cloudflared/` 目录已移除）。整个 stack 共 6 个 service（5 app + cron sidecar）共享 `edge` bridge 网络。
 
 ## env 文件体系
 
@@ -122,6 +150,8 @@ pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
 ```
 
 端口：43220-43224（learn-everything → learn-together）。dev 用 HTTP。每个 app 的 `.env` 已配好 dev URL + dev secret。
+
+auth 消费者（learn-languages、learn-together）登录跳 learn-everything 宿主——本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。dev 细节见各 app 的 `AGENTS.md`。
 
 ## CI
 
