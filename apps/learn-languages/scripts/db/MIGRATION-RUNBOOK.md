@@ -63,7 +63,7 @@ without a backup).
 
 ```sh
 # Use the EXACT connection string of the DB you are about to migrate.
-DATABASE_URL="postgres://postgres@localhost:5432/learn_languages_dev"   # dev
+DATABASE_URL="postgres://postgres@localhost:5432/learn_languages"   # dev
 # DATABASE_URL="<production DSN>"                                       # prod
 
 pg_dump "$DATABASE_URL" -F p -f "$(date +%Y%m%dT%H%M%SZ)-pre-migration.sql"
@@ -85,20 +85,20 @@ see `.migration-evidence.txt` for the full capture.
 cd learn-languages/scripts/db
 
 # 1) backup (one-off snapshot for rollback during drill)
-pg_dump "postgres://postgres@localhost:5432/learn_languages_dev" \
+pg_dump "postgres://postgres@localhost:5432/learn_languages" \
   > dev-backup-pre-migration.sql
 
 # 2) capture BEFORE row counts
-psql "postgres://postgres@localhost:5432/learn_languages_dev" -At -F'|' \
+psql "postgres://postgres@localhost:5432/learn_languages" -At -F'|' \
   -c "SELECT 'user', count(*) FROM \"user\" UNION ALL SELECT 'session', count(*) FROM session UNION ALL SELECT 'account', count(*) FROM account UNION ALL SELECT 'verification', count(*) FROM verification UNION ALL SELECT 'system_config', count(*) FROM system_config UNION ALL SELECT 'decks', count(*) FROM decks UNION ALL SELECT 'cards', count(*) FROM cards UNION ALL SELECT 'card_meanings', count(*) FROM card_meanings UNION ALL SELECT 'card_examples', count(*) FROM card_examples UNION ALL SELECT 'deck_favorites', count(*) FROM deck_favorites UNION ALL SELECT 'follows', count(*) FROM follows UNION ALL SELECT 'api_keys', count(*) FROM api_keys UNION ALL SELECT 'activity_logs', count(*) FROM activity_logs UNION ALL SELECT 'lesson_progress', count(*) FROM lesson_progress UNION ALL SELECT 'course_comments', count(*) FROM course_comments UNION ALL SELECT 'course_ratings', count(*) FROM course_ratings UNION ALL SELECT 'course_enrollments', count(*) FROM course_enrollments UNION ALL SELECT 'ai_cache', count(*) FROM ai_cache ORDER BY 1;" \
   > dev-before-counts.txt
 
 # 3) run the migration (ON_ERROR_STOP=1 ⇒ any error aborts immediately)
 psql -v ON_ERROR_STOP=1 -f migrate-schemas.sql \
-  "postgres://postgres@localhost:5432/learn_languages_dev"
+  "postgres://postgres@localhost:5432/learn_languages"
 
 # 4) verify (Acceptance block — see §5 below)
-psql "postgres://postgres@localhost:5432/learn_languages_dev" \
+psql "postgres://postgres@localhost:5432/learn_languages" \
   -c '\dt auth.*' \
   -c '\dt "learn-languages".*' \
   -c '\dt public.*' \
@@ -107,7 +107,7 @@ psql "postgres://postgres@localhost:5432/learn_languages_dev" \
 
 # 5) idempotency: re-run, expect every step to SKIP with NOTICE and exit 0
 psql -v ON_ERROR_STOP=1 -f migrate-schemas.sql \
-  "postgres://postgres@localhost:5432/learn_languages_dev"
+  "postgres://postgres@localhost:5432/learn_languages"
 ```
 
 If anything in step 3 errors: the transaction rolled back, the DB is unchanged,
