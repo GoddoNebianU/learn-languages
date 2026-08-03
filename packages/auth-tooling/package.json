@@ -28,7 +28,7 @@
     "next": ">=14"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
+    "@types/node": "^22.0.0",
     "@types/pg": "^8.20.0",
     "typescript": "~5.9.3"
   }

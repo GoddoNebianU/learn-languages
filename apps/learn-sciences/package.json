@@ -2,7 +2,6 @@
   "name": "learn-sciences",
   "version": "2.0.0",
   "private": true,
-  "packageManager": "pnpm@10.12.1",
   "type": "module",
   "description": "工科考试大纲与公式手册 · 离线备考工具",
   "scripts": {
@@ -21,9 +20,9 @@
     "@serwist/cli": "^9.5.12",
     "@serwist/next": "^9.5.12",
     "katex": "^0.16.11",
-    "lucide-react": "^1.27.0",
+    "lucide-react": "^1.8.0",
     "marked": "^12.0.2",
-    "next": "^16.2.12",
+    "next": "16.2.4",
     "next-intl": "^4.13.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -33,13 +32,13 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/katex": "^0.16.7",
-    "@types/node": "^26.1.1",
+    "@types/node": "^22.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "esbuild": "^0.28.1",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "16.2.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.2.0",
     "postcss": "^8.4.45",
@@ -47,7 +46,7 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.22.4",
-    "typescript": "^5.5.4"
+    "typescript": "~5.9.3"
   },
   "lint-staged": {
     "*.{ts,tsx}": "eslint",
