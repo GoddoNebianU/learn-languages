@@ -1,6 +1,12 @@
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
+// Build 时跳过 zod 校验：env.ts 被 /login 等页面的 import 链拉进 Next.js page
+// data collection 阶段，eager 校验会把 build 绑死在运行时 secret 上（反容器化）。
+// runtime 校验由 instrumentation.ts 在 boot 时触发（fail fast）。
+// NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
+const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
+
 // Typed, validated environment variables for learn-everything (portal + SSO host).
 //
 // SMTP_SECURE deliberately uses `z.string().transform(...).pipe(z.boolean())`
@@ -48,4 +54,5 @@ export const serverEnv = createEnv({
     NODE_ENV: process.env.NODE_ENV,
   },
   emptyStringAsUndefined: true,
+  skipValidation: isServerBuild,
 });
