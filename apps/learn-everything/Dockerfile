@@ -19,6 +19,9 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM deps AS builder
 COPY . .
+# NEXT_PUBLIC_* 经 docker-compose additional_contexts（env:）注入；其余 .env* 被
+# .dockerignore 挡在镜像外。这里只把 NEXT_PUBLIC 暴露给 next build（必须烘焙进 JS bundle）。
+COPY --from=env .env apps/learn-everything/.env
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm -r run postinstall
@@ -31,7 +34,7 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/.next/static ./apps/learn-everything/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/learn-everything/public ./apps/learn-everything/public
-COPY --chown=nextjs:nodejs apps/learn-everything/.env.production ./apps/learn-everything/.env.production
+# runner 不带 .env：运行时 secret 由 docker-compose env_file: 注入容器环境
 USER nextjs
 EXPOSE 3000
-CMD ["node", "--env-file=apps/learn-everything/.env.production", "apps/learn-everything/server.js"]
+CMD ["node", "apps/learn-everything/server.js"]
