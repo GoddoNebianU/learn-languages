@@ -4,18 +4,6 @@
 @import "@goddonebianu/design-system/tokens.css";
 @import "@lernu/shared-business/globals.css";
 
-/* learn-music 专属 @theme — 老维文（阿拉伯字母）字体栈
- *
- * 优先使用 Uyghur-locale 系统/用户安装的字体（UKIJ / Alkatip），
- * 回落到通过 next/font/local 预加载的 Noto Naskh Arabic，再回落
- * 到其他常见 Arabic 字体。生成 `font-ug` utility。
- */
-@theme {
-  --font-ug:
-    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor", "Scheherazade New", "Amiri",
-    serif;
-}
-
 /* 老维文（Arabic script）显示 — 内联 Uyghur 片段由 `font-ug` 包裹时，
  * 统一字号与行高，避免阿拉伯字母在密集中文行内拥挤。
  */

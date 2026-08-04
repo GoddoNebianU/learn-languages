@@ -59,8 +59,8 @@
  * Selection text style.
  */
 ::selection {
-  background-color: var(--color-primary-200);
-  color: var(--color-primary-900);
+  background-color: var(--primary-200);
+  color: var(--primary-900);
 }
 
 /**
@@ -82,4 +82,17 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--foreground-secondary);
+}
+
+/* 老维文（阿拉伯字母）字体栈 — 从 learn-languages/learn-music 抽取统一
+ *
+ * 优先使用 Uyghur-locale 系统/用户安装的字体（UKIJ / Alkatip），
+ * 回落到通过 next/font/local 预加载的 Noto Naskh Arabic，再回落
+ * 到其他常见 Arabic 字体。生成 `font-ug` utility。
+ * @theme inline：条目引用 var(--font-ug-loaded)，inline 使 utility 直接内联 var 引用。
+ */
+@theme inline {
+  --font-ug:
+    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor",
+    "Scheherazade New", "Amiri", serif;
 }
