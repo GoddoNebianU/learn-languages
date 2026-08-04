@@ -6,7 +6,7 @@
 
 - **框架**：Next.js 16 App Router，`output: "standalone"` standalone server（Docker compose 部署，子域名 `sci.lernu.cc`）。
 - **React 19** + **TypeScript**（strict）+ **Tailwind CSS v4**（PostCSS `@tailwindcss/postcss`，CSS-first `@theme`）。
-- **Zustand v5**（双 store：theme / syllabus）。
+- **Zustand v5**（store：syllabus；theme 已废弃，改由 design-system ThemeProvider 提供）。
 - **Serwist** PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）。
 - **KaTeX** + **marked**（公式渲染 + 章节正文 markdown）。
 - **next-intl**（8 语言：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE；URL `[locale]` 段路由 + `generateStaticParams` 预渲染所有 locale 交叉积——历史选型，standalone server 模式下段路由作为预渲染提示保留）。
@@ -17,12 +17,12 @@
 app/
 ├── layout.tsx                 # 根布局（pass-through）：next-intl 标准模式，仅 return children
 ├── page.tsx                   # / → redirect 到 /zh-CN/（默认 locale）
-├── _app-shell.tsx             # client 壳：Sidebar 显隐 + store 初始化 + ServiceWorkerRegister
+├── _app-shell.tsx             # client 壳：Sidebar 显隐 + ServiceWorkerRegister
 ├── globals.css                # Tailwind v4 入口 + 全局样式
 ├── manifest.ts                # PWA manifest（Next.js Metadata API，locale 中立英文）
 ├── sw.ts                      # Serwist service worker 源
 └── [locale]/                  # 所有路由在 [locale] 段下（8 语言交叉积）
-    ├── layout.tsx             # locale 布局：<html lang={locale}> + anti-FUIT + AppShell + NextIntlClientProvider + generateStaticParams + generateMetadata
+    ├── layout.tsx             # locale 布局：<html lang={locale}> + ThemeProvider(design-system) + AppShell + NextIntlClientProvider + generateStaticParams + generateMetadata
     ├── page.tsx               # 首页
     ├── examples/page.tsx      # 例题
     ├── fields/{page,[catId]/page}.tsx       # 电磁场公式
@@ -85,7 +85,7 @@ content/                       # 纯 JSON 知识数据 + 章节 markdown
 - **`swDest` 指向 `public/sw.js`**：Next.js standalone 把 `public/` 拷到 `.next/standalone/apps/learn-sciences/public/`，由 standalone server 在 `/sw.js` 提供。
 - **KaTeX 字体必须覆盖**：`serwist.config.js` 的 `globPatterns` 显式加了字体扩展名（`woff`/`woff2`/`ttf`/`eot`/`otf`），否则 Serwist 默认扩展名列表会漏掉 `.next/static/media/` 下 60 个 KaTeX 字体文件，离线数学渲染会坏。
 - `manifest.webmanifest` 不再显式 precache：它由 Next.js Metadata API（`app/manifest.ts`）生成、运行时在 `/manifest.webmanifest` 提供，SW 的 runtime cache（`@serwist/next/worker` 的 `defaultCache`）会在首次访问时 fetch + cache。
-- **localStorage key 不可改动**：`ezt-theme`（主题）是用户偏好数据，改名即丢数据。`app/layout.tsx` 的 anti-FUIT 脚本同步读 `ezt-theme`。
+- **主题**：由 `@goddonebianu/design-system/theme-provider` 提供（默认 mist preset）；不再使用自研亮暗主题。旧 `ezt-theme` localStorage 值废弃不再读取，无害可留。
 
 ## 6. 构建与提交
 

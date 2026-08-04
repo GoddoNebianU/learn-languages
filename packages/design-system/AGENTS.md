@@ -35,7 +35,9 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 
 ```css
 @import "@goddonebianu/design-system/tokens.css";
-@source "@goddonebianu/design-system";
+/* 裸包名 @source 在 Next.js CSS 管线不解析（黑盒 bug）——必须用显式相对路径：
+   globals.css 在 app/ 用 ../node_modules/...，learn-languages 在 src/app/ 用 ../../ */
+@source "../node_modules/@goddonebianu/design-system/src";
 ```
 
 `next.config.ts` 加 `transpilePackages`：
