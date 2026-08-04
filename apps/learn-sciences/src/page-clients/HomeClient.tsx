@@ -57,7 +57,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
                     className="h-full"
                   >
                     <div className="flex flex-row items-center gap-3">
-                      <Icon size={20} className="shrink-0 text-accent" />
+                      <Icon size={20} className="shrink-0 text-primary" />
                       <div className="flex flex-col gap-0.5">
                         <Text weight="semibold">{s.name}</Text>
                         <Text size="sm" tone="muted">
@@ -81,7 +81,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
               <Link key={v.id} href={withLocale(locale, `/${v.routeName}`)} className="block">
                 <Card variant="bordered" clickable padding="sm" className="h-full">
                   <div className="flex flex-row items-center gap-3">
-                    <Calculator size={20} className="shrink-0 text-accent" />
+                    <Calculator size={20} className="shrink-0 text-primary" />
                     <div className="flex flex-col gap-0.5">
                       <Text weight="semibold">{tFV(`${v.id}.title`)}</Text>
                       <Text size="sm" tone="muted">
@@ -106,7 +106,7 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
             <Link href={withLocale(locale, "/examples")} className="block">
               <Card variant="bordered" clickable padding="sm" className="h-full">
                 <div className="flex flex-row items-center gap-3">
-                  <FileText size={20} className="shrink-0 text-accent" />
+                  <FileText size={20} className="shrink-0 text-primary" />
                   <div className="flex flex-col gap-0.5">
                     <Text weight="semibold">{t("examplesTitle")}</Text>
                     <Text size="sm" tone="muted">
