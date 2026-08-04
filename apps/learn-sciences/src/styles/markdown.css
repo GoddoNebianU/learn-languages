@@ -5,7 +5,7 @@
   .md-body {
     font-size: var(--fs-base);
     line-height: var(--lh-loose);
-    color: var(--text);
+    color: var(--foreground);
     word-wrap: break-word;
   }
   .md-body > :first-child {
@@ -23,7 +23,7 @@
     font-weight: 800;
     letter-spacing: -0.3px;
     line-height: var(--lh-tight);
-    color: var(--text);
+    color: var(--foreground);
     margin: 1.6em 0 0.6em;
   }
   .md-body h1 {
@@ -40,32 +40,32 @@
   }
   .md-body h4 {
     font-size: var(--fs-base);
-    color: var(--accent-strong);
+    color: var(--primary-700);
   }
   .md-body h5,
   .md-body h6 {
     font-size: var(--fs-sm);
-    color: var(--text-muted);
+    color: var(--muted-foreground);
   }
 
   .md-body p {
     margin: 0.75em 0;
   }
   .md-body a {
-    color: var(--accent);
+    color: var(--primary);
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
     transition:
       border-color var(--transition-fast),
       color var(--transition-fast);
   }
   .md-body a:hover {
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--primary);
   }
 
   .md-body strong {
     font-weight: 700;
-    color: var(--text);
+    color: var(--foreground);
   }
   .md-body em {
     font-style: italic;
@@ -83,20 +83,20 @@
     margin: 0.3em 0;
   }
   .md-body ul li::marker {
-    color: var(--accent);
+    color: var(--primary);
   }
   .md-body ol li::marker {
-    color: var(--text-muted);
+    color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
   .md-body blockquote {
     margin: 1em 0;
     padding: 0.5em 1em;
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--primary);
     background: var(--accent-soft);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    color: var(--text-muted);
+    color: var(--muted-foreground);
   }
   .md-body blockquote > :first-child {
     margin-top: 0;
@@ -149,16 +149,16 @@
     vertical-align: top;
   }
   .md-body thead th {
-    background: var(--surface-2);
+    background: var(--secondary);
     font-weight: 700;
-    color: var(--text);
+    color: var(--foreground);
     border-bottom: 2px solid var(--border-strong);
   }
   .md-body tbody tr:last-child td {
     border-bottom: none;
   }
   .md-body tbody tr:nth-child(even) {
-    background: var(--surface-2);
+    background: var(--secondary);
   }
 
   .md-body hr {
@@ -172,7 +172,7 @@
   }
   .md-body mark {
     background: var(--accent-soft);
-    color: var(--accent-strong);
+    color: var(--primary-700);
     border-radius: 2px;
     padding: 0 2px;
   }
@@ -192,13 +192,13 @@
     border-radius: var(--radius-sm);
     padding: 0 2px;
     margin: 0 -2px;
-    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 55%, transparent);
+    border-bottom: 1px dotted color-mix(in srgb, var(--primary) 55%, transparent);
     transition:
       background var(--transition-fast),
       border-color var(--transition-fast);
   }
   .formula-math .sym:hover {
     background: var(--accent-soft);
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--primary);
   }
 }
