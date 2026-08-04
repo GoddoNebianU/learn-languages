@@ -94,7 +94,7 @@ docker compose logs cron --tail 5  # cron sweep
 
 ### CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务（曾有的容器版 + `cloudflared/` 目录已移除）。整个 stack 共 6 个 service（5 app + cron sidecar）共享 `edge` bridge 网络。
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务。整个 stack 共 6 个 service（5 app + cron sidecar）共享 `edge` bridge 网络。
 
 ## env 文件体系
 
@@ -157,11 +157,6 @@ pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
 端口：43220-43224（learn-everything → learn-together）。dev 用 HTTP。每个 app 的 `.env` 已配好 dev URL + dev secret。
 
 auth 消费者（learn-languages、learn-together）登录跳 learn-everything 宿主——本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。dev 细节见各 app 的 `AGENTS.md`。
-
-## CI
-
-- `.github/workflows/check-invariants.yml` 跑跨 app `.env.example` 占位符一致性检查（doc parity）。
-- CI 需要 dummy `DATABASE_URL`（prisma generate）+ `pnpm check-invariants`（root script，tsx 在 root devDeps）。
 
 ## 跨项目原则
 
