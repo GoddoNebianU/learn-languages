@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "@goddonebianu/design-system";
+@source "../node_modules/@goddonebianu/design-system/src";
 @import "@goddonebianu/design-system/tokens.css";
 @import "@lernu/shared-business/globals.css";
 @import "katex/dist/katex.min.css" layer(utilities);
