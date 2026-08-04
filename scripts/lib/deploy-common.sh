@@ -33,10 +33,11 @@ upload_env_files() {
   info "上传 .env.production → VPS .env（保持目录结构）..."
   while IFS= read -r envfile; do
     local reldir; reldir="$(dirname "$envfile")"
-    ssh "$VPS" "mkdir -p $VPS_PATH/$reldir"
+    # -n: 防 loop body 的 ssh 吞掉 process-substitution stdin（否则只传 2/6 个 .env）
+    ssh -n "$VPS" "mkdir -p $VPS_PATH/$reldir"
     scp "$envfile" "$VPS:$VPS_PATH/$reldir/.env"
     info "  $envfile → $VPS_PATH/$reldir/.env"
-  done < <(find apps cron -name '.env.production' -type f | sort)
+  done < <(find apps cron -name '.env.production' -type f ! -path '*/.next/*' | sort)
   info "所有 .env 上传完成"
 }
 

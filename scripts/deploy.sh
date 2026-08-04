@@ -49,7 +49,7 @@ prepare-REDACTED() {
     grep -E '^[[:space:]]*NEXT_PUBLIC_[A-Z0-9_]+[[:space:]]*=' "$ROOT/$envfile" > "$out" || true
     local count; count=$(wc -l < "$out" | tr -d ' ')
     info "  $envfile → $out ($count NEXT_PUBLIC vars)"
-  done < <(find apps cron -name '.env.production' -type f | sort)
+  done < <(find apps cron -name '.env.production' -type f ! -path '*/.next/*' | sort)
 
   info "additional_contexts 准备完成"
 }
