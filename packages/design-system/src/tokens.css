@@ -29,7 +29,7 @@
  * Tailwind CSS v4 主题配置
  * 使用 @theme 指令定义主题变量
  */
-@theme {
+@theme inline {
   --color-primary-50: var(--primary-50);
   --color-primary-100: var(--primary-100);
   --color-primary-200: var(--primary-200);
@@ -68,7 +68,9 @@
   --color-border-secondary: var(--border-secondary);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
 
+@theme {
   /* 中性色 */
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
@@ -232,6 +234,17 @@
  */
 * {
   box-sizing: border-box;
+}
+
+/* 兜底 border-color（Tailwind v4 预检不再默认设置）；必须用源变量 --border，否则 sciences bridge 失效 */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
 }
 
 html {
