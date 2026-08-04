@@ -2,8 +2,9 @@
    设计令牌（Design Tokens）—— 迁移自 legacy/css/variables.css
    单套亮色：语义色（--background/--foreground/--card/--primary 等）由
    design-system 的 unlayered :root 提供，此处仅保留 sciences 私有令牌。
-   accent 衍生走 mist 色板（#8594a8 族），命名对齐 design-system。
-   科目主题色已废弃（data-subject 属性在运行时惰性保留，全科目统一 mist）。
+   accent 衍生走 mist 色板（#8594a8 族），命名对齐 design-system；链接文字
+   色 --accent-text 用 primary-700 以过 WCAG AA 对比度（白底 ≥4.5:1）。
+   科目主题色已废弃（data-subject 机制随旧桥接移除，全科目统一 mist）。
    无渐变、小圆角（3-4px）、细边框。
    ========================================================================== */
 :root {
@@ -70,16 +71,15 @@
   --accent-soft: rgba(133, 148, 168, 0.1); /* mist primary-500 @ 10% */
   --accent-line: #596474; /* mist primary-700 */
   --accent-glow: var(--glow);
-  --accent-text: #8594a8; /* mist primary-500，统一链接/按钮色 */
+  --accent-text: #596474; /* mist primary-700，AA 链接对比度（白底 6.0:1） */
 }
 
 /* 表面 / 边框 / 代码 / 辉光 —— sciences 私有（design-system 无对应） */
 :root {
   --surface-hover: #efeeec;
-  --border-strong: #d6d8db;
+  --border-strong: #c3c7ce; /* 深于 design-system --border(#d1d5db)，维持强边框层级 */
   --bg-grid: #ededeb;
   --kbd-bg: #ffffff;
-  --selection: rgba(75, 85, 99, 0.16);
   --glow: rgba(0, 0, 0, 0.08);
   --code-bg: #f5f5f4;
   --code-text: #1f2937;

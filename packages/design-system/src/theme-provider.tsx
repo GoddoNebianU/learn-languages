@@ -31,8 +31,15 @@ function getInitialTheme(): string {
 // var(--primary-foreground). The `--color-*` namespace no longer exists on
 // :root, so writing `--color-primary-${shade}` would be dead code. Write the
 // shade source variables (50-950) plus the semantic --primary/--ring (500
-// shade) and --primary-foreground (50 light shade for contrast) so every
-// primary utility follows the selected preset.
+// shade) so every primary utility follows the selected preset.
+//
+// --primary-foreground is deliberately NOT the preset's 50 tint: the 50
+// shade on a 500 background fails WCAG AA 4.5:1 in 11/14 presets (<3:1 in
+// 6/14, incl. default mist 2.91:1). Pure white is the design-system source
+// default (tokens.css `--primary-foreground: #ffffff`) and beats the tint on
+// contrast in all 14 presets — it also restores the pre-plan navbar
+// (text-primary-foreground on bg-primary-500 was `text-white`). The tint
+// write was a plan-spec error caught by the code-quality gate.
 function applyThemeColors(preset: ThemePreset): void {
   const root = document.documentElement;
   Object.entries(preset.colors).forEach(([shade, color]) => {
@@ -40,7 +47,9 @@ function applyThemeColors(preset: ThemePreset): void {
   });
   root.style.setProperty("--primary", preset.colors["500"]);
   root.style.setProperty("--ring", preset.colors["500"]);
-  root.style.setProperty("--primary-foreground", preset.colors["50"]);
+  // Fixed white for contrast (see comment above); do not swap back to the
+  // preset tint without a contrast guard across all 14 presets.
+  root.style.setProperty("--primary-foreground", "#ffffff");
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

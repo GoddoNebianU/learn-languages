@@ -52,9 +52,9 @@
     margin: 0.75em 0;
   }
   .md-body a {
-    color: var(--primary);
+    color: var(--accent-text);
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-text) 30%, transparent);
     transition:
       border-color var(--transition-fast),
       color var(--transition-fast);
