@@ -145,6 +145,58 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在每次 deploy 时清空（保留 `docker
 - `session.cookieCache` 已开启（maxAge: 60）。
 - 消费者 auth schema 只读镜像，`pnpm db:push-safe`（守卫在前）。
 
+消费者六条共性职责（登录入口/secure cookies/username plugin/signOut 两步/禁推 auth DDL/secret 同值）的**单一真源**在 [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)——两个消费者 app 的 `AGENTS.md` 只指向它，不复述。
+
+## i18n 共享约定
+
+**8 语言**：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE（`SUPPORTED_LOCALES` 每 app 在 `src/config/i18n.ts`）。
+
+- **默认 cookie-based，无 URL locale 段**：`proxy.ts`（根）首次访问按 `Accept-Language` 检测并写 `locale` cookie。Client 组件 `useTranslations('Namespace')`，Server 组件 `getTranslations('Namespace')`。切换语言经 `LanguageSwitcher` 写 cookie + `window.location.reload()`。
+- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`（历史选型，standalone 下作为预渲染提示保留）——那是该 app 自己的选择，不改变默认约定。
+- **新增/修改 i18n key 必须同时补全所有 8 个 locale**（缺失即失败，不走 baseline）。`lint:i18n`（AST 死键 + 翻译完整性）是各 app 的 CI gate。
+- 共享 messages 的跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`。
+
+## AGENTS.md 体系
+
+本仓库的 AGENTS.md 是**操作手册**（防止错误 / 省搜索 / 锚定决策），不是文档库。三层结构：
+
+| 层级 | 文件                                        | 职责                                                           |
+| ---- | ------------------------------------------- | -------------------------------------------------------------- |
+| L0   | 根 `AGENTS.md`（本文件）                    | 宪法：monorepo 形状、部署、纪律、分层、SSO、i18n、文档体系自身 |
+| L1   | `apps/*/AGENTS.md` + `packages/*/AGENTS.md` | 地方法：只写本层特有内容，跨切面规则一律链接不转述             |
+| L2   | 目录级（`src/lib`、`scripts/*`、`docs/*`）  | 局部不变量：依赖图、哨兵值、扩展步骤                           |
+
+### 阅读协议
+
+1. 根 `AGENTS.md` 对所有代理自动注入；L1/L2 按需就近读取（先目标 app，再所在目录的 L2）。
+2. **冲突时地方法优先**（L2 > L1 > L0）。
+3. 跨切面规则（SSO / i18n / design-system 接线 / 通用纪律）只在 L0 或所属包文档写一次，其余文件只留链接。
+
+### 写作规则
+
+- **准入**：只写 (a) 防止错误的硬约束（含理由 + 强制者）、(b) 省搜索的查找指引、(c) 锚定决策的 Scope 决定。目录树、静态清单、历史、纯历史决策、可推导事实一律不入。
+- **墓碑禁令**：永不写「已废弃 / 待清理 / 无害可留 / 暂未使用」。过时内容当场删除；底层代码债建 GitHub issue 追踪。
+- **行数**：L1 软上限 ~200 行。超了 → 下放到 L2 子文档或上提到 L0。
+- **更新触发器**：改动涉及架构 / 规则 / 流程时，同步更新受影响文档节；每个 L1 文档末尾有「维护」小表（你改了 → 必须同步哪一节）。
+- **文档链接由 `pnpm lint:docs` 校验**（`scripts/lint/check-doc-links.ts`）：所有指向 AGENTS.md 的 markdown 链接必须可解析。
+
+### 文档地图
+
+| 文件                                                                                                           | 层级 | 用途                                                   |
+| -------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------ |
+| [`AGENTS.md`](AGENTS.md)（根）                                                                                 | L0   | 宪法：部署铁律 / 纪律 / 分层 / SSO / i18n / 本文档体系 |
+| [`apps/learn-everything/AGENTS.md`](apps/learn-everything/AGENTS.md)                                           | L1   | SSO 宿主 + 门户（auth DDL 唯一推方）                   |
+| [`apps/learn-languages/AGENTS.md`](apps/learn-languages/AGENTS.md)                                             | L1   | 语言学习平台（auth 消费者，AI 网关）                   |
+| [`apps/learn-together/AGENTS.md`](apps/learn-together/AGENTS.md)                                               | L1   | 协作自习室（auth 消费者，实时 sync）                   |
+| [`apps/learn-music/AGENTS.md`](apps/learn-music/AGENTS.md)                                                     | L1   | 音乐工具（无 auth、无 env）                            |
+| [`apps/learn-sciences/AGENTS.md`](apps/learn-sciences/AGENTS.md)                                               | L1   | 科学学习（PWA 离线，`[locale]` 路由分歧）              |
+| [`packages/design-system/AGENTS.md`](packages/design-system/AGENTS.md)                                         | L1   | UI 原语 + 消费接线唯一真源                             |
+| [`packages/shared-business/AGENTS.md`](packages/shared-business/AGENTS.md)                                     | L1   | 业务共享组件（type passthrough）                       |
+| [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)                                           | L1   | auth 基础设施 + 消费者六条职责真源                     |
+| [`apps/learn-music/src/lib/AGENTS.md`](apps/learn-music/src/lib/AGENTS.md)                                     | L2   | 音频流水线文件表 + 依赖图                              |
+| [`apps/learn-languages/scripts/model-bakeoff/AGENTS.md`](apps/learn-languages/scripts/model-bakeoff/AGENTS.md) | L2   | 模型选型脚本用法                                       |
+| [`apps/learn-languages/docs/course-design/AGENTS.md`](apps/learn-languages/docs/course-design/AGENTS.md)       | L2   | 课程设计研究文档目录约定                               |
+
 ## 本地开发
 
 ```bash
@@ -160,6 +212,7 @@ auth 消费者（learn-languages、learn-together）登录跳 learn-everything �
 
 ## 跨项目原则
 
-1. **动手前先读目标 app 的 AGENTS.md。**
+1. **动手前先读目标 app 的 AGENTS.md**（就近读取协议见「AGENTS.md 体系」）。
 2. **改共享包后所有消费端 rebuild。**
 3. **`pnpm --filter <app> <cmd>` 驱动一切。**
+4. **改动涉及架构 / 规则 / 流程时，同步更新受影响 AGENTS.md**（见「AGENTS.md 体系」维护节）。

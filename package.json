@@ -12,6 +12,7 @@
     "dev:learn-together": "pnpm --filter learn-together exec next dev -p 43224 -H 0.0.0.0",
     "lint": "pnpm -r --filter='./apps/*' lint",
     "lint:auth-schema-drift": "pnpm --filter learn-everything lint:auth-schema-drift && pnpm --filter learn-languages lint:auth-schema-drift && pnpm --filter learn-together lint:auth-schema-drift",
+    "lint:docs": "tsx scripts/lint/check-doc-links.ts",
     "check-invariants": "tsx scripts/check-cross-app-invariants.ts",
     "typecheck": "pnpm -r --filter='./apps/*' typecheck",
     "format": "prettier --check .",

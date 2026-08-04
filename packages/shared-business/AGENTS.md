@@ -8,3 +8,10 @@ lernu.cc monorepo 中允许业务耦合的共享组件。跨 app 同构业务组
 
 - 本包**禁止直接读 `process.env`**（由 ESLint `no-restricted-syntax` 对 `process.env.*` MemberExpression 访问强制）。env 派生值（auth origin、locale、base URL）由消费 app 负责——作为 props 传入。
 - 所有运行时配置必须经 props 从消费 app 传入。本包可为 auth/session 形状声明 typed interface（type passthrough），但绝不自行实例化或读取这些值。
+
+## 维护
+
+| 你改了                    | 必须同步                                            |
+| ------------------------- | --------------------------------------------------- |
+| 新增/移除共享组件         | 本文件首段 + 消费端 `AGENTS.md` 链接                |
+| 改共享 next-intl messages | 根 `AGENTS.md`「i18n 共享约定」+ 所有消费端 rebuild |

@@ -67,3 +67,13 @@ import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 ### License
 
 MIT
+
+> **消费接线唯一真源**：本节是 5 个 app 接线的权威文档（`globals.css` 的 `@source` + `tokens.css` 导入、`transpilePackages`、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，**不得复述本接线**（历史上有 3 个 app 各抄一遍导致漂移）。
+
+## 维护
+
+| 你改了                                  | 必须同步                                         |
+| --------------------------------------- | ------------------------------------------------ |
+| 新增/移除 UI 原语                       | 「内容清单」                                     |
+| 改 tokens / theme                       | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild |
+| 改接线方式（@source/transpilePackages） | 本节 + 所有消费端 `AGENTS.md` 链接               |
