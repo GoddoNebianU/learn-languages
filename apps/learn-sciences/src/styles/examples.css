@@ -19,8 +19,8 @@
 .examples-chip {
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--text-muted);
-  background: var(--surface);
+  color: var(--muted-foreground);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 4px var(--space-2);
@@ -32,12 +32,12 @@
 }
 .examples-chip:hover {
   border-color: var(--border-strong);
-  color: var(--text);
+  color: var(--foreground);
 }
 .examples-chip[data-active="true"] {
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 /* ---------- 分组标题 ---------- */
@@ -49,7 +49,7 @@
   align-items: baseline;
   gap: var(--space-2);
   font-size: var(--fs-base);
-  color: var(--accent-strong);
+  color: var(--primary-700);
   padding-bottom: var(--space-2);
   margin-bottom: var(--space-3);
   border-bottom: 1px solid var(--border);
@@ -57,18 +57,18 @@
 .examples-section__title small {
   font-size: var(--fs-xs);
   font-weight: 400;
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 .examples-section__title em {
   margin-left: auto;
   font-style: normal;
   font-size: var(--fs-xs);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 
 /* ---------- 例题卡片 ---------- */
 .example {
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
@@ -97,25 +97,25 @@
   border: 1px solid var(--border-strong);
 }
 .example__type {
-  color: var(--accent-contrast);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 .example__cat {
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 
 .example__title {
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--accent-strong);
+  color: var(--primary-700);
   margin-bottom: var(--space-3);
 }
 
 .example__problem {
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
-  color: var(--text);
+  color: var(--foreground);
 }
 .example__problem .katex {
   font-size: 1em;
@@ -140,18 +140,18 @@
     color var(--transition-fast);
 }
 .example__toggle:hover {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .example__toggle-icon {
   font-size: 10px;
 }
 .example__toggle-count {
   font-weight: 400;
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 .example__toggle:hover .example__toggle-count {
-  color: var(--accent-contrast);
+  color: var(--primary-foreground);
   opacity: 0.85;
 }
 
@@ -180,7 +180,7 @@
 .example__step {
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
-  color: var(--text);
+  color: var(--foreground);
   margin-bottom: var(--space-2);
 }
 .example__step-text .katex,
@@ -206,14 +206,14 @@
   gap: var(--space-3);
   margin-top: var(--space-3);
   padding: var(--space-3);
-  background: var(--surface-2);
+  background: var(--secondary);
   border-radius: var(--radius-md);
 }
 .example__answer-label {
   flex: 0 0 auto;
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--accent-strong);
+  color: var(--primary-700);
 }
 .example__answer-math {
   overflow: hidden;
@@ -230,35 +230,35 @@
 .example__related {
   margin-top: var(--space-3);
   font-size: var(--fs-xs);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
 .example__related-label {
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
 }
 .example__related-link {
   padding: 2px var(--space-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--accent-text);
-  background: var(--surface);
+  background: var(--card);
 }
 .example__related-link:hover {
-  border-color: var(--accent);
+  border-color: var(--primary);
   background: var(--accent-soft);
 }
 .example__related-link.is-dangling {
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
 }
 
 /* ---------- 空态 / 提示 ---------- */
 .examples-empty {
   text-align: center;
   padding: var(--space-8);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 
 /* ---------- 公式弹窗 ---------- */
@@ -279,7 +279,7 @@
   width: min(90vw, 520px);
   max-height: 80vh;
   overflow-y: auto;
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
@@ -294,16 +294,16 @@
   height: 28px;
   padding: 0;
   border-radius: var(--radius-sm);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
 }
 .formula-popup__close:hover {
   background: var(--surface-hover);
-  color: var(--text);
+  color: var(--foreground);
 }
 .formula-popup__title {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--accent-strong);
+  color: var(--primary-700);
   margin-bottom: var(--space-3);
   padding-right: var(--space-5);
 }
@@ -321,7 +321,7 @@
 .formula-popup__note {
   margin-top: var(--space-3);
   font-size: var(--fs-sm);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
   line-height: var(--lh-normal);
 }
 @keyframes formula-popup-fade {
@@ -345,7 +345,7 @@
 .examples-hint {
   margin-top: var(--space-6);
   font-size: var(--fs-xs);
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   text-align: center;
 }
 

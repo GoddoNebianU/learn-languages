@@ -20,7 +20,7 @@
   left: 0;
   width: 300px;
   max-width: calc(100vw - 24px);
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -47,13 +47,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   font-size: var(--fs-sm);
   transition: all var(--transition-fast);
 }
 .fields-popover__close:hover {
   background: var(--surface-hover);
-  color: var(--text);
+  color: var(--foreground);
 }
 .fields-popover__sym {
   display: inline-flex;
@@ -61,19 +61,19 @@
   min-height: 36px;
   padding: var(--space-1) var(--space-3);
   margin-bottom: var(--space-3);
-  background: var(--surface-2);
+  background: var(--secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
 }
 .fields-popover__name {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--text);
+  color: var(--foreground);
   margin-bottom: var(--space-1);
 }
 .fields-popover__desc {
   font-size: var(--fs-sm);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
   line-height: var(--lh-normal);
 }
 .fields-popover__unit {
@@ -82,7 +82,7 @@
   border-top: 1px dashed var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--accent);
+  color: var(--primary);
   font-weight: 600;
   letter-spacing: 0.3px;
 }

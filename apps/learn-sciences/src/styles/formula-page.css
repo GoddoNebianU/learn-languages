@@ -17,19 +17,19 @@
 /* Input 原语自带 leftIcon 定位 + pl-10；这里只覆盖高度/配色以贴公式手册工具条 */
 .fields-search__input {
   height: 34px;
-  background: var(--surface-2);
+  background: var(--secondary);
   border-color: var(--border);
-  color: var(--text);
+  color: var(--foreground);
   font-size: var(--fs-sm);
   border-radius: var(--radius-md);
 }
 .fields-search__input::placeholder {
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
 }
 .fields-search__input:focus {
   outline: none;
-  background: var(--surface);
-  border-color: var(--accent);
+  background: var(--card);
+  border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
@@ -55,7 +55,7 @@
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   padding: 0 var(--space-3) var(--space-2);
 }
 .fields-nav__item {
@@ -77,22 +77,22 @@
 }
 .fields-nav__item.is-active {
   background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 .fields-nav__name {
   grid-area: name;
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--text);
+  color: var(--foreground);
   line-height: 1.25;
 }
 .fields-nav__item.is-active .fields-nav__name {
-  color: var(--accent-strong);
+  color: var(--primary-700);
 }
 .fields-nav__brief {
   grid-area: brief;
   font-size: var(--fs-xs);
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   line-height: 1.4;
   margin-top: 1px;
 }
@@ -102,8 +102,8 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--text-muted);
-  background: var(--surface-2);
+  color: var(--muted-foreground);
+  background: var(--secondary);
   border-radius: var(--radius-sm);
   padding: 1px 7px;
   min-width: 24px;
@@ -111,7 +111,7 @@
 }
 .fields-nav__item.is-active .fields-nav__count {
   background: var(--accent-line);
-  color: var(--accent-contrast);
+  color: var(--primary-foreground);
 }
 
 /* 公式主区 */
@@ -133,10 +133,10 @@
   font-size: var(--fs-lg);
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: var(--text);
+  color: var(--foreground);
 }
 .fields-section__brief {
   font-size: var(--fs-sm);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
   margin-top: var(--space-1);
 }

@@ -12,8 +12,8 @@
   border-radius: var(--radius-sm);
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--text-muted);
-  background: var(--surface-2);
+  color: var(--muted-foreground);
+  background: var(--secondary);
   border: 1px solid var(--border);
   transition:
     color var(--transition-fast),
@@ -21,24 +21,24 @@
     border-color var(--transition-fast);
 }
 .derivation__toggle:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent);
+  color: var(--primary-700);
+  border-color: var(--primary);
   background: var(--accent-soft);
 }
 .derivation__toggle-icon {
   font-size: 9px;
   line-height: 1;
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   transition: color var(--transition-fast);
 }
 .derivation__toggle:hover .derivation__toggle-icon {
-  color: var(--accent);
+  color: var(--primary);
 }
 .derivation__toggle-count {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   margin-left: 1px;
 }
 .derivation__list {
@@ -54,7 +54,7 @@
   counter-increment: der-step;
   font-size: var(--fs-xs);
   line-height: var(--lh-normal);
-  color: var(--text-muted);
+  color: var(--muted-foreground);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -70,7 +70,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--primary);
   background: var(--accent-soft);
   border-radius: var(--radius-sm);
   line-height: 1;
@@ -95,21 +95,21 @@
   border-radius: var(--radius-sm);
   padding: 0 2px;
   margin: 0 -2px;
-  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 55%, transparent);
+  border-bottom: 1px dotted color-mix(in srgb, var(--primary) 55%, transparent);
   transition:
     background var(--transition-fast),
     border-color var(--transition-fast);
 }
 .derivation__step-math .sym:hover {
   background: var(--accent-soft);
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--primary);
 }
 
 /* 公式页 mark 高亮（标题命中） */
 .fields-section__title mark,
 .formula__title mark {
   background: var(--accent-soft);
-  color: var(--accent-strong);
+  color: var(--primary-700);
   padding: 0 2px;
   border-radius: 2px;
   font-weight: 700;
@@ -124,11 +124,11 @@
   width: 22px;
   height: 22px;
   padding: 0;
-  color: var(--text-faint);
+  color: var(--foreground-tertiary);
   border-radius: var(--radius-sm);
 }
 .fields-search__clear:hover {
-  color: var(--text);
+  color: var(--foreground);
   background: var(--surface-hover);
 }
 .fields-search {
