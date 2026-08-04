@@ -9,18 +9,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { SUPPORTED_LOCALES, type Locale } from "@/config/i18n";
 import { isLocale } from "@/i18n/request";
-
-/**
- * 反 FUIT（Flash of Un-Inited Theme）脚本。
- *
- * 原 Vite index.html 内联 IIFE：读 localStorage `ezt-theme` → fallback
- * prefers-color-scheme → setAttribute data-theme + color-scheme。必须在
- * React 水合前同步执行，否则首屏会以错误主题闪烁。
- *
- * 这里通过 <script dangerouslySetInnerHTML> 注入到 <head>，Next.js 静态
- * 导出会把它原样渲染进各 locale 的 HTML 的 <head> 内（在 body 之前）。
- */
-const ANTI_FUIT_SCRIPT = `(function(){try{var t=localStorage.getItem('ezt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;}catch(e){}})();`;
+import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -88,14 +77,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const chaptersIndex = buildChaptersIndex();
 
   return (
-    <html lang={locale} data-theme="light" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: ANTI_FUIT_SCRIPT }} />
-      </head>
+    <html lang={locale} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider messages={messages}>
-          <AppShell chaptersIndex={chaptersIndex}>{children}</AppShell>
-        </NextIntlClientProvider>
+        <ThemeProvider>
+          <NextIntlClientProvider messages={messages}>
+            <AppShell chaptersIndex={chaptersIndex}>{children}</AppShell>
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
