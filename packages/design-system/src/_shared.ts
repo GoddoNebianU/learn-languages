@@ -24,9 +24,9 @@ export const fieldVariants = cva(
     variants: {
       variant: {
         default: "border-b-2 border-border bg-transparent rounded-t-md",
-        bordered: "border-border bg-white",
+        bordered: "border-border bg-background",
         filled: "border-transparent bg-muted",
-        search: "border-border-secondary bg-white pl-10 rounded-full",
+        search: "border-border-secondary bg-background pl-10 rounded-full",
         light:
           "border-transparent bg-muted shadow-sm hover:bg-background-tertiary font-semibold cursor-pointer",
       },
