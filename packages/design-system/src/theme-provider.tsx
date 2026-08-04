@@ -25,11 +25,22 @@ function getInitialTheme(): string {
   return saved && getThemePreset(saved) ? saved : DEFAULT_THEME;
 }
 
+// After tokens.css moved to `@theme inline` (T1), utilities reference source
+// variables directly: bg-primary-500 → var(--primary-500), bg-primary →
+// var(--primary), ring-ring → var(--ring), bg-primary-foreground →
+// var(--primary-foreground). The `--color-*` namespace no longer exists on
+// :root, so writing `--color-primary-${shade}` would be dead code. Write the
+// shade source variables (50-950) plus the semantic --primary/--ring (500
+// shade) and --primary-foreground (50 light shade for contrast) so every
+// primary utility follows the selected preset.
 function applyThemeColors(preset: ThemePreset): void {
   const root = document.documentElement;
   Object.entries(preset.colors).forEach(([shade, color]) => {
-    root.style.setProperty(`--color-primary-${shade}`, color);
+    root.style.setProperty(`--primary-${shade}`, color);
   });
+  root.style.setProperty("--primary", preset.colors["500"]);
+  root.style.setProperty("--ring", preset.colors["500"]);
+  root.style.setProperty("--primary-foreground", preset.colors["50"]);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
