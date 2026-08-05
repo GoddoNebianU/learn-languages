@@ -483,7 +483,8 @@
       "unexpectedRequest": "Bei der Verarbeitung deiner Anfrage ist ein unerwarteter Fehler aufgetreten.",
       "tryAgain": "Erneut versuchen"
     },
-    "loadFailed": "Laden fehlgeschlagen, bitte versuche es erneut"
+    "loadFailed": "Laden fehlgeschlagen, bitte versuche es erneut",
+    "loading": "Wird geladen..."
   },
   "courses": {
     "title": "Kurse",
@@ -554,83 +555,6 @@
     },
     "backTo": "Zurück zu {title}"
   },
-  "admin": {
-    "login": {
-      "title": "Admin-Anmeldung",
-      "subtitle": "Gib das Admin-Passwort ein, um auf die Systemeinstellungen zuzugreifen",
-      "password": "Passwort",
-      "enterPasswordPlaceholder": "Passwort eingeben",
-      "passwordMinLength": "Das Passwort muss mindestens 6 Zeichen lang sein",
-      "login": "Anmelden",
-      "pleaseWait": "Bitte warten...",
-      "hidePassword": "Passwort ausblenden",
-      "showPassword": "Passwort anzeigen"
-    },
-    "settings": {
-      "title": "Systemeinstellungen",
-      "subtitle": "Funktions-Flags und Servicekonfigurationen verwalten",
-      "userManagement": "Benutzerverwaltung",
-      "userManagementDesc": "Benutzer erstellen, löschen, E-Mail-Verifizierung verwalten",
-      "featureFlags": "Funktions-Flags",
-      "userProfiles": "Benutzerprofile",
-      "userProfilesDesc": "Benutzerprofilseiten aktivieren",
-      "socialFeatures": "Soziale Funktionen",
-      "socialFeaturesDesc": "Follow-System, öffentliche Stapel, Benutzererkundung",
-      "llmService": "LLM-Service",
-      "apiKey": "API-Schlüssel",
-      "apiUrl": "API-URL",
-      "modelName": "Modellname",
-      "ttsService": "TTS-Service",
-      "inferenceApiKey": "inference.sh API-Schlüssel",
-      "rateLimiting": "Ratenbegrenzung",
-      "dailyAiLimit": "Tägliches KI-Limit (pro Benutzer)",
-      "dailyAiLimitDesc": "Gesamtanzahl neuer KI-Aufrufe (Übersetzung, Wörterbuch, TTS, IPA, Sprache) pro Benutzer pro Tag. Zwischengespeicherte Ergebnisse sind unbegrenzt.",
-      "saving": "Wird gespeichert...",
-      "saveAllSettings": "Alle Einstellungen speichern",
-      "logout": "Abmelden",
-      "hidePassword": "Passwort ausblenden",
-      "showPassword": "Passwort anzeigen"
-    },
-    "users": {
-      "title": "Benutzerverwaltung",
-      "subtitle": "Benutzer erstellen, bearbeiten, löschen und E-Mail-Verifizierung verwalten",
-      "backToSettings": "Zurück zu den Einstellungen",
-      "createUser": "Benutzer erstellen",
-      "newUser": "Neuer Benutzer",
-      "name": "Name",
-      "namePlaceholder": "Vollständiger Name",
-      "username": "Benutzername",
-      "usernamePlaceholder": "Buchstaben, Zahlen, Unterstriche",
-      "email": "E-Mail",
-      "password": "Passwort",
-      "passwordPlaceholder": "min. 8 Zeichen",
-      "create": "Erstellen",
-      "cancel": "Abbrechen",
-      "search": "Suchen",
-      "searchPlaceholder": "Nach Benutzername oder E-Mail suchen",
-      "noUsers": "Keine Benutzer gefunden.",
-      "colUsername": "Benutzername",
-      "colEmail": "E-Mail",
-      "colVerified": "Verifiziert",
-      "colCreated": "Erstellt",
-      "colActions": "Aktionen",
-      "markUnverified": "Als nicht verifiziert markieren",
-      "markVerified": "Als verifiziert markieren",
-      "yes": "Ja",
-      "no": "Nein",
-      "deleting": "Wird gelöscht...",
-      "confirmDelete": "Löschen bestätigen?",
-      "editUser": "Benutzer bearbeiten",
-      "deleteUser": "Benutzer löschen",
-      "cannotDeleteSystemAdmin": "System-Admin: kann im Einzelbenutzermodus nicht gelöscht werden",
-      "systemAdminLocked": "Der System-Admin-Benutzername ist im Einzelbenutzermodus gesperrt.",
-      "newPassword": "Neues Passwort",
-      "newPasswordHint": "Min. 8 Zeichen. Leer lassen, um nicht zu ändern.",
-      "passwordKeepBlank": "Leer lassen, um das aktuelle Passwort beizubehalten",
-      "saveChanges": "Änderungen speichern",
-      "usersShown": "{count} Benutzer angezeigt (max. 200)."
-    }
-  },
   "grammar": {
     "title": "Grammatik",
     "subtitle": "Umfassende Grammatikreferenzen für verschiedene Sprachen",
@@ -668,12 +592,6 @@
     "regenerate": "Neu generieren"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Sprache wechseln"
-    },
-    "MobileMenu": {
-      "openMenu": "Menü öffnen"
-    },
     "Errors": {
       "title": "Etwas ist schiefgelaufen!",
       "unexpected": "Ein unerwarteter Fehler ist aufgetreten",

@@ -483,7 +483,8 @@
       "unexpectedRequest": "Se produjo un error inesperado al procesar tu solicitud.",
       "tryAgain": "Intentar de nuevo"
     },
-    "loadFailed": "Error al cargar, inténtalo de nuevo"
+    "loadFailed": "Error al cargar, inténtalo de nuevo",
+    "loading": "Cargando..."
   },
   "courses": {
     "title": "Cursos",
@@ -554,83 +555,6 @@
     },
     "backTo": "Volver a {title}"
   },
-  "admin": {
-    "login": {
-      "title": "Acceso de administrador",
-      "subtitle": "Introduce la contraseña de administrador para acceder a los ajustes del sistema",
-      "password": "Contraseña",
-      "enterPasswordPlaceholder": "Introduce la contraseña",
-      "passwordMinLength": "La contraseña debe tener al menos 6 caracteres",
-      "login": "Iniciar sesión",
-      "pleaseWait": "Por favor, espera...",
-      "hidePassword": "Ocultar contraseña",
-      "showPassword": "Mostrar contraseña"
-    },
-    "settings": {
-      "title": "Ajustes del sistema",
-      "subtitle": "Gestionar indicadores de función y configuraciones de servicios",
-      "userManagement": "Gestión de usuarios",
-      "userManagementDesc": "Crear, eliminar, gestionar la verificación de correo electrónico",
-      "featureFlags": "Indicadores de función",
-      "userProfiles": "Perfiles de usuario",
-      "userProfilesDesc": "Activar las páginas de perfil de usuario",
-      "socialFeatures": "Funciones sociales",
-      "socialFeaturesDesc": "Sistema de seguimiento, mazos públicos, exploración de usuarios",
-      "llmService": "Servicio LLM",
-      "apiKey": "Clave API",
-      "apiUrl": "URL de la API",
-      "modelName": "Nombre del modelo",
-      "ttsService": "Servicio TTS",
-      "inferenceApiKey": "Clave API de inference.sh",
-      "rateLimiting": "Limitación de tasa",
-      "dailyAiLimit": "Límite diario de IA (por usuario)",
-      "dailyAiLimitDesc": "Total de llamadas de IA nuevas (traducción, diccionario, TTS, AFI, idioma) por usuario y por día. Los resultados en caché son ilimitados.",
-      "saving": "Guardando...",
-      "saveAllSettings": "Guardar todos los ajustes",
-      "logout": "Cerrar sesión",
-      "hidePassword": "Ocultar contraseña",
-      "showPassword": "Mostrar contraseña"
-    },
-    "users": {
-      "title": "Gestión de usuarios",
-      "subtitle": "Crear, editar, eliminar usuarios y gestionar la verificación de correo electrónico",
-      "backToSettings": "Volver a ajustes",
-      "createUser": "Crear usuario",
-      "newUser": "Nuevo usuario",
-      "name": "Nombre",
-      "namePlaceholder": "Nombre completo",
-      "username": "Nombre de usuario",
-      "usernamePlaceholder": "letras, números, guiones bajos",
-      "email": "Correo electrónico",
-      "password": "Contraseña",
-      "passwordPlaceholder": "mín. 8 caracteres",
-      "create": "Crear",
-      "cancel": "Cancelar",
-      "search": "Buscar",
-      "searchPlaceholder": "Buscar por nombre de usuario o correo electrónico",
-      "noUsers": "No se encontraron usuarios.",
-      "colUsername": "Nombre de usuario",
-      "colEmail": "Correo electrónico",
-      "colVerified": "Verificado",
-      "colCreated": "Creado",
-      "colActions": "Acciones",
-      "markUnverified": "Marcar como no verificado",
-      "markVerified": "Marcar como verificado",
-      "yes": "Sí",
-      "no": "No",
-      "deleting": "Eliminando...",
-      "confirmDelete": "¿Confirmar eliminación?",
-      "editUser": "Editar usuario",
-      "deleteUser": "Eliminar usuario",
-      "cannotDeleteSystemAdmin": "Administrador del sistema: no se puede eliminar en modo de usuario único",
-      "systemAdminLocked": "El nombre de usuario del administrador del sistema está bloqueado en modo de usuario único.",
-      "newPassword": "Nueva contraseña",
-      "newPasswordHint": "Mín. 8 caracteres. Déjalo en blanco para no modificar.",
-      "passwordKeepBlank": "Dejar en blanco para conservar la contraseña actual",
-      "saveChanges": "Guardar cambios",
-      "usersShown": "{count} usuario(s) mostrado(s) (máx. 200)."
-    }
-  },
   "grammar": {
     "title": "Gramática",
     "subtitle": "Referencias gramaticales completas para varios idiomas",
@@ -668,12 +592,6 @@
     "regenerate": "Regenerar"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Cambiar idioma"
-    },
-    "MobileMenu": {
-      "openMenu": "Abrir menú"
-    },
     "Errors": {
       "title": "¡Algo salió mal!",
       "unexpected": "Se produjo un error inesperado",

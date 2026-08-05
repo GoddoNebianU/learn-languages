@@ -483,7 +483,8 @@
       "unexpectedRequest": "Si è verificato un errore imprevisto durante l'elaborazione della tua richiesta.",
       "tryAgain": "Riprova"
     },
-    "loadFailed": "Caricamento fallito, riprova"
+    "loadFailed": "Caricamento fallito, riprova",
+    "loading": "Caricamento..."
   },
   "courses": {
     "title": "Corsi",
@@ -554,83 +555,6 @@
     },
     "backTo": "Torna a {title}"
   },
-  "admin": {
-    "login": {
-      "title": "Accesso amministratore",
-      "subtitle": "Inserisci la password amministratore per accedere alle impostazioni di sistema",
-      "password": "Password",
-      "enterPasswordPlaceholder": "Inserisci la password",
-      "passwordMinLength": "La password deve contenere almeno 6 caratteri",
-      "login": "Accedi",
-      "pleaseWait": "Attendi...",
-      "hidePassword": "Nascondi password",
-      "showPassword": "Mostra password"
-    },
-    "settings": {
-      "title": "Impostazioni di sistema",
-      "subtitle": "Gestisci i flag delle funzionalità e le configurazioni dei servizi",
-      "userManagement": "Gestione utenti",
-      "userManagementDesc": "Crea, elimina, gestisci la verifica delle email",
-      "featureFlags": "Flag delle funzionalità",
-      "userProfiles": "Profili utente",
-      "userProfilesDesc": "Abilita le pagine del profilo utente",
-      "socialFeatures": "Funzionalità social",
-      "socialFeaturesDesc": "Sistema di follow, mazzi pubblici, esplorazione utenti",
-      "llmService": "Servizio LLM",
-      "apiKey": "Chiave API",
-      "apiUrl": "URL API",
-      "modelName": "Nome del modello",
-      "ttsService": "Servizio TTS",
-      "inferenceApiKey": "Chiave API inference.sh",
-      "rateLimiting": "Limitazione di frequenza",
-      "dailyAiLimit": "Limite AI giornaliero (per utente)",
-      "dailyAiLimitDesc": "Totale nuove chiamate AI (traduzione, dizionario, TTS, AFI, lingua) per utente al giorno. I risultati in cache sono illimitati.",
-      "saving": "Salvataggio...",
-      "saveAllSettings": "Salva tutte le impostazioni",
-      "logout": "Esci",
-      "hidePassword": "Nascondi password",
-      "showPassword": "Mostra password"
-    },
-    "users": {
-      "title": "Gestione utenti",
-      "subtitle": "Crea, modifica, elimina utenti e gestisci la verifica delle email",
-      "backToSettings": "Torna alle impostazioni",
-      "createUser": "Crea utente",
-      "newUser": "Nuovo utente",
-      "name": "Nome",
-      "namePlaceholder": "Nome completo",
-      "username": "Nome utente",
-      "usernamePlaceholder": "lettere, numeri, trattini bassi",
-      "email": "Email",
-      "password": "Password",
-      "passwordPlaceholder": "min 8 caratteri",
-      "create": "Crea",
-      "cancel": "Annulla",
-      "search": "Cerca",
-      "searchPlaceholder": "Cerca per nome utente o email",
-      "noUsers": "Nessun utente trovato.",
-      "colUsername": "Nome utente",
-      "colEmail": "Email",
-      "colVerified": "Verificato",
-      "colCreated": "Creato",
-      "colActions": "Azioni",
-      "markUnverified": "Segna come non verificato",
-      "markVerified": "Segna come verificato",
-      "yes": "Sì",
-      "no": "No",
-      "deleting": "Eliminazione...",
-      "confirmDelete": "Confermi l'eliminazione?",
-      "editUser": "Modifica utente",
-      "deleteUser": "Elimina utente",
-      "cannotDeleteSystemAdmin": "Amministratore di sistema: impossibile eliminare in modalità utente singolo",
-      "systemAdminLocked": "Il nome utente dell'amministratore di sistema è bloccato in modalità utente singolo.",
-      "newPassword": "Nuova password",
-      "newPasswordHint": "Min 8 caratteri. Lascia vuoto per non modificare.",
-      "passwordKeepBlank": "Lascia vuoto per mantenere la password attuale",
-      "saveChanges": "Salva modifiche",
-      "usersShown": "{count} utente(i) mostrato(i) (max 200)."
-    }
-  },
   "grammar": {
     "title": "Grammatica",
     "subtitle": "Riferimenti grammaticali completi per varie lingue",
@@ -668,12 +592,6 @@
     "regenerate": "Rigenera"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Cambia lingua"
-    },
-    "MobileMenu": {
-      "openMenu": "Apri menu"
-    },
     "Errors": {
       "title": "Si è verificato un errore!",
       "unexpected": "Si è verificato un errore imprevisto",

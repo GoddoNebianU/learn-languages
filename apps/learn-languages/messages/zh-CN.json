@@ -483,7 +483,8 @@
       "unexpectedRequest": "处理您的请求时发生了意外错误。",
       "tryAgain": "重试"
     },
-    "loadFailed": "加载失败，请重试"
+    "loadFailed": "加载失败，请重试",
+    "loading": "加载中..."
   },
   "courses": {
     "title": "课程",
@@ -554,83 +555,6 @@
     },
     "backTo": "返回 {title}"
   },
-  "admin": {
-    "login": {
-      "title": "管理员登录",
-      "subtitle": "输入管理员密码以访问系统设置",
-      "password": "密码",
-      "enterPasswordPlaceholder": "输入密码",
-      "passwordMinLength": "密码至少需要 6 个字符",
-      "login": "登录",
-      "pleaseWait": "请稍候...",
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码"
-    },
-    "settings": {
-      "title": "系统设置",
-      "subtitle": "管理功能开关和服务配置",
-      "userManagement": "用户管理",
-      "userManagementDesc": "创建、删除、管理邮箱验证",
-      "featureFlags": "功能开关",
-      "userProfiles": "用户资料",
-      "userProfilesDesc": "启用用户资料页面",
-      "socialFeatures": "社交功能",
-      "socialFeaturesDesc": "关注系统、公开牌组、用户探索",
-      "llmService": "LLM 服务",
-      "apiKey": "API 密钥",
-      "apiUrl": "API URL",
-      "modelName": "模型名称",
-      "ttsService": "TTS 服务",
-      "inferenceApiKey": "inference.sh API 密钥",
-      "rateLimiting": "速率限制",
-      "dailyAiLimit": "每日 AI 限制（每用户）",
-      "dailyAiLimitDesc": "每用户每天的新鲜 AI 调用总数（翻译、词典、TTS、IPA、语言）。缓存结果不受限。",
-      "saving": "保存中...",
-      "saveAllSettings": "保存所有设置",
-      "logout": "退出登录",
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码"
-    },
-    "users": {
-      "title": "用户管理",
-      "subtitle": "创建、编辑、删除用户并管理邮箱验证",
-      "backToSettings": "返回设置",
-      "createUser": "创建用户",
-      "newUser": "新用户",
-      "name": "姓名",
-      "namePlaceholder": "全名",
-      "username": "用户名",
-      "usernamePlaceholder": "字母、数字、下划线",
-      "email": "邮箱",
-      "password": "密码",
-      "passwordPlaceholder": "至少 8 个字符",
-      "create": "创建",
-      "cancel": "取消",
-      "search": "搜索",
-      "searchPlaceholder": "按用户名或邮箱搜索",
-      "noUsers": "未找到用户。",
-      "colUsername": "用户名",
-      "colEmail": "邮箱",
-      "colVerified": "已验证",
-      "colCreated": "创建时间",
-      "colActions": "操作",
-      "markUnverified": "标记为未验证",
-      "markVerified": "标记为已验证",
-      "yes": "是",
-      "no": "否",
-      "deleting": "删除中...",
-      "confirmDelete": "确认删除？",
-      "editUser": "编辑用户",
-      "deleteUser": "删除用户",
-      "cannotDeleteSystemAdmin": "系统管理员：在单用户模式下无法删除",
-      "systemAdminLocked": "系统管理员用户名在单用户模式下已锁定。",
-      "newPassword": "新密码",
-      "newPasswordHint": "至少 8 个字符。留空则保持不变。",
-      "passwordKeepBlank": "留空则保持当前密码不变",
-      "saveChanges": "保存更改",
-      "usersShown": "已显示 {count} 个用户（最多 200）。"
-    }
-  },
   "grammar": {
     "title": "语法",
     "subtitle": "多种语言的全面语法参考",
@@ -668,12 +592,6 @@
     "regenerate": "重新生成"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "切换语言"
-    },
-    "MobileMenu": {
-      "openMenu": "打开菜单"
-    },
     "Errors": {
       "title": "出错了！",
       "unexpected": "发生了意外错误",

@@ -109,7 +109,7 @@ export function CourseDetailClient({ course, chapters, currentUserId }: CourseDe
           <HStack gap={2} align="center">
             {currentUserId ? (
               enrollLoading ? (
-                <Spinner size={18} />
+                <Spinner size={18} aria-label={tCommon("loading")} />
               ) : (
                 <button
                   className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${

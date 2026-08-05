@@ -113,7 +113,7 @@ export function DictionaryPanel({
       <div className="flex-1 overflow-y-auto px-5 py-4">
         {loading && (
           <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-            <Spinner size={16} />
+            <Spinner size={16} aria-label={t("lookingUp")} />
             {t("lookingUp")}
           </div>
         )}

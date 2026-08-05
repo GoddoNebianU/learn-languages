@@ -163,7 +163,7 @@ export function ArticleClient({ article, isLoggedIn }: ArticleClientProps) {
 
       {isLoading && (
         <div className="flex items-center gap-2 text-sm text-gray-400">
-          <Spinner size={14} /> {t("generatingAudio")}
+          <Spinner size={14} aria-label={t("generatingAudio")} /> {t("generatingAudio")}
         </div>
       )}
 

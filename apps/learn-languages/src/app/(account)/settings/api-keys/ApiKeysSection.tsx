@@ -164,7 +164,7 @@ export function ApiKeysSection() {
 
       {loading ? (
         <div className="flex items-center gap-2 text-gray-500">
-          <Spinner size={16} /> {t("loading")}
+          <Spinner size={16} aria-label={t("loading")} /> {t("loading")}
         </div>
       ) : keys.length === 0 ? (
         <p className="text-sm text-gray-400">{t("noKeys")}</p>

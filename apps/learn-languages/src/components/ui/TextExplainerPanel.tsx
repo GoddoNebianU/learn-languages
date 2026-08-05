@@ -38,7 +38,7 @@ export function TextExplainerPanel({
         <>
           <GraduationCap size={16} className="text-primary-500" />
           <span className="text-sm font-bold text-foreground">{t("title")}</span>
-          {loading && <Spinner size={12} />}
+          {loading && <Spinner size={12} aria-label={t("loading")} />}
         </>
       }
       actions={
@@ -64,7 +64,7 @@ export function TextExplainerPanel({
       <div className="flex-1 overflow-y-auto px-5 py-4">
         {loading && !markdown && (
           <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-            <Spinner size={16} />
+            <Spinner size={16} aria-label={t("loading")} />
             {t("loading")}
           </div>
         )}

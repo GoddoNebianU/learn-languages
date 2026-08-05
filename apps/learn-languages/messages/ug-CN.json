@@ -483,7 +483,8 @@
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
       "tryAgain": "Try again"
     },
-    "loadFailed": "يۈكلەش مەغلۇب بولدى، قايتا سىناڭ"
+    "loadFailed": "يۈكلەش مەغلۇب بولدى، قايتا سىناڭ",
+    "loading": "يۈكلىنىۋاتىدۇ..."
   },
   "courses": {
     "title": "Courses",
@@ -554,83 +555,6 @@
     },
     "backTo": "{title} گە قايتىش"
   },
-  "admin": {
-    "login": {
-      "title": "Admin Login",
-      "subtitle": "Enter the admin password to access system settings",
-      "password": "Password",
-      "enterPasswordPlaceholder": "Enter password",
-      "passwordMinLength": "Password must be at least 6 characters",
-      "login": "Login",
-      "pleaseWait": "Please wait...",
-      "hidePassword": "Hide password",
-      "showPassword": "Show password"
-    },
-    "settings": {
-      "title": "System Settings",
-      "subtitle": "Manage feature flags and service configurations",
-      "userManagement": "User Management",
-      "userManagementDesc": "Create, delete, manage email verification",
-      "featureFlags": "Feature Flags",
-      "userProfiles": "User Profiles",
-      "userProfilesDesc": "Enable user profile pages",
-      "socialFeatures": "Social Features",
-      "socialFeaturesDesc": "Follow system, public decks, user exploration",
-      "llmService": "LLM Service",
-      "apiKey": "API Key",
-      "apiUrl": "API URL",
-      "modelName": "Model Name",
-      "ttsService": "TTS Service",
-      "inferenceApiKey": "inference.sh API Key",
-      "rateLimiting": "Rate Limiting",
-      "dailyAiLimit": "Daily AI Limit (per user)",
-      "dailyAiLimitDesc": "Total fresh AI calls (translate, dictionary, TTS, IPA, language) per user per day. Cached results are unlimited.",
-      "saving": "Saving...",
-      "saveAllSettings": "Save All Settings",
-      "logout": "Logout",
-      "hidePassword": "Hide password",
-      "showPassword": "Show password"
-    },
-    "users": {
-      "title": "User Management",
-      "subtitle": "Create, edit, delete users and manage email verification",
-      "backToSettings": "Back to Settings",
-      "createUser": "Create User",
-      "newUser": "New User",
-      "name": "Name",
-      "namePlaceholder": "Full name",
-      "username": "Username",
-      "usernamePlaceholder": "letters, numbers, underscores",
-      "email": "Email",
-      "password": "Password",
-      "passwordPlaceholder": "min 8 characters",
-      "create": "Create",
-      "cancel": "Cancel",
-      "search": "Search",
-      "searchPlaceholder": "Search by username or email",
-      "noUsers": "No users found.",
-      "colUsername": "Username",
-      "colEmail": "Email",
-      "colVerified": "Verified",
-      "colCreated": "Created",
-      "colActions": "Actions",
-      "markUnverified": "Mark as unverified",
-      "markVerified": "Mark as verified",
-      "yes": "Yes",
-      "no": "No",
-      "deleting": "Deleting...",
-      "confirmDelete": "Confirm delete?",
-      "editUser": "Edit User",
-      "deleteUser": "Delete user",
-      "cannotDeleteSystemAdmin": "System admin: cannot delete in single-user mode",
-      "systemAdminLocked": "System admin username is locked in single-user mode.",
-      "newPassword": "New Password",
-      "newPasswordHint": "Min 8 characters. Leave blank to keep unchanged.",
-      "passwordKeepBlank": "Leave blank to keep current password",
-      "saveChanges": "Save Changes",
-      "usersShown": "{count} user(s) shown (max 200)."
-    }
-  },
   "grammar": {
     "title": "گىرامماتىكا",
     "subtitle": "ھەر خىل تىللارنىڭ تولۇق گىرامماتىكا پايدىلانمىسى",
@@ -668,12 +592,6 @@
     "regenerate": "قايتا ھاسىللاش"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "تىل ئالماشتۇرۇش"
-    },
-    "MobileMenu": {
-      "openMenu": "تىزىملىكنى ئېچىش"
-    },
     "Errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

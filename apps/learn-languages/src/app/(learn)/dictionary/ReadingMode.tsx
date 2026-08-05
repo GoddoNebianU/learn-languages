@@ -84,9 +84,15 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
   function getStatusDisplay(state: ProcessingState): { icon: React.ReactNode; text: string } {
     switch (state) {
       case "looking-up":
-        return { icon: <Spinner size={20} className="text-primary-500" />, text: t("lookingUp") };
+        return {
+          icon: <Spinner size={20} className="text-primary-500" aria-label={t("lookingUp")} />,
+          text: t("lookingUp"),
+        };
       case "saving":
-        return { icon: <Spinner size={20} className="text-primary-500" />, text: t("saving") };
+        return {
+          icon: <Spinner size={20} className="text-primary-500" aria-label={t("saving")} />,
+          text: t("saving"),
+        };
       case "done":
         return {
           icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,

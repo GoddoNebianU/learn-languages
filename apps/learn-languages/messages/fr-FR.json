@@ -483,7 +483,8 @@
       "unexpectedRequest": "Une erreur inattendue s'est produite lors du traitement de votre demande.",
       "tryAgain": "Réessayer"
     },
-    "loadFailed": "Échec du chargement, veuillez réessayer"
+    "loadFailed": "Échec du chargement, veuillez réessayer",
+    "loading": "Chargement..."
   },
   "courses": {
     "title": "Cours",
@@ -554,83 +555,6 @@
     },
     "backTo": "Retour à {title}"
   },
-  "admin": {
-    "login": {
-      "title": "Connexion administrateur",
-      "subtitle": "Saisissez le mot de passe administrateur pour accéder aux paramètres système",
-      "password": "Mot de passe",
-      "enterPasswordPlaceholder": "Saisir le mot de passe",
-      "passwordMinLength": "Le mot de passe doit contenir au moins 6 caractères",
-      "login": "Connexion",
-      "pleaseWait": "Veuillez patienter...",
-      "hidePassword": "Masquer le mot de passe",
-      "showPassword": "Afficher le mot de passe"
-    },
-    "settings": {
-      "title": "Paramètres système",
-      "subtitle": "Gérer les indicateurs de fonctionnalité et les configurations de service",
-      "userManagement": "Gestion des utilisateurs",
-      "userManagementDesc": "Créer, supprimer, gérer la vérification des e-mails",
-      "featureFlags": "Indicateurs de fonctionnalité",
-      "userProfiles": "Profils utilisateurs",
-      "userProfilesDesc": "Activer les pages de profil utilisateur",
-      "socialFeatures": "Fonctionnalités sociales",
-      "socialFeaturesDesc": "Système de suivi, paquets publics, exploration des utilisateurs",
-      "llmService": "Service LLM",
-      "apiKey": "Clé API",
-      "apiUrl": "URL de l'API",
-      "modelName": "Nom du modèle",
-      "ttsService": "Service TTS",
-      "inferenceApiKey": "Clé API inference.sh",
-      "rateLimiting": "Limitation de débit",
-      "dailyAiLimit": "Limite IA quotidienne (par utilisateur)",
-      "dailyAiLimitDesc": "Total des appels IA frais (traduction, dictionnaire, TTS, API, langue) par utilisateur et par jour. Les résultats en cache sont illimités.",
-      "saving": "Enregistrement...",
-      "saveAllSettings": "Enregistrer tous les paramètres",
-      "logout": "Déconnexion",
-      "hidePassword": "Masquer le mot de passe",
-      "showPassword": "Afficher le mot de passe"
-    },
-    "users": {
-      "title": "Gestion des utilisateurs",
-      "subtitle": "Créer, modifier, supprimer des utilisateurs et gérer la vérification des e-mails",
-      "backToSettings": "Retour aux paramètres",
-      "createUser": "Créer un utilisateur",
-      "newUser": "Nouvel utilisateur",
-      "name": "Nom",
-      "namePlaceholder": "Nom complet",
-      "username": "Nom d'utilisateur",
-      "usernamePlaceholder": "lettres, chiffres, tirets bas",
-      "email": "E-mail",
-      "password": "Mot de passe",
-      "passwordPlaceholder": "min. 8 caractères",
-      "create": "Créer",
-      "cancel": "Annuler",
-      "search": "Rechercher",
-      "searchPlaceholder": "Rechercher par nom d'utilisateur ou e-mail",
-      "noUsers": "Aucun utilisateur trouvé.",
-      "colUsername": "Nom d'utilisateur",
-      "colEmail": "E-mail",
-      "colVerified": "Vérifié",
-      "colCreated": "Créé",
-      "colActions": "Actions",
-      "markUnverified": "Marquer comme non vérifié",
-      "markVerified": "Marquer comme vérifié",
-      "yes": "Oui",
-      "no": "Non",
-      "deleting": "Suppression...",
-      "confirmDelete": "Confirmer la suppression ?",
-      "editUser": "Modifier l'utilisateur",
-      "deleteUser": "Supprimer l'utilisateur",
-      "cannotDeleteSystemAdmin": "Administrateur système : impossible à supprimer en mode mono-utilisateur",
-      "systemAdminLocked": "Le nom d'utilisateur de l'administrateur système est verrouillé en mode mono-utilisateur.",
-      "newPassword": "Nouveau mot de passe",
-      "newPasswordHint": "Min. 8 caractères. Laisser vide pour ne pas modifier.",
-      "passwordKeepBlank": "Laisser vide pour conserver le mot de passe actuel",
-      "saveChanges": "Enregistrer les modifications",
-      "usersShown": "{count} utilisateur(s) affiché(s) (max. 200)."
-    }
-  },
   "grammar": {
     "title": "Grammaire",
     "subtitle": "Références grammaticales complètes pour diverses langues",
@@ -668,12 +592,6 @@
     "regenerate": "Régénérer"
   },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Changer de langue"
-    },
-    "MobileMenu": {
-      "openMenu": "Ouvrir le menu"
-    },
     "Errors": {
       "title": "Une erreur s'est produite !",
       "unexpected": "Une erreur inattendue s'est produite",

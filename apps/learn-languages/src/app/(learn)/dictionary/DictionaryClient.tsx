@@ -126,11 +126,12 @@ function DictionaryClientInner({ initialDecks, userId }: DictionaryClientProps) 
 }
 
 export function DictionaryClient({ initialDecks, userId }: DictionaryClientProps) {
+  const tCommon = useTranslations("common");
   return (
     <Suspense
       fallback={
         <div className="flex min-h-[50vh] items-center justify-center">
-          <Spinner />
+          <Spinner aria-label={tCommon("loading")} />
         </div>
       }
     >
