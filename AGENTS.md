@@ -43,23 +43,26 @@ pnpm lint:auth-schema-drift # auth 镜像漂移守卫（host + 2 消费者）
 
 ```bash
 ./scripts/deploy.sh              # 全量：build + push + VPS deploy
+./scripts/deploy.sh <app>        # 单 app：只 build/push/部署该 app（learn-everything | learn-languages | learn-music | learn-sciences | learn-together | cron）
 ./scripts/deploy.sh --push-only  # 跳过 build，只 push + deploy
 ./scripts/deploy.sh --vps-only   # 只 pull + restart
 ./scripts/update-env.sh          # 仅同步 .env + force recreate（~30s，改 runtime secret 用）
 ```
 
+> **单 app 部署约束**（`./scripts/deploy.sh <app>`，不影响其他项目）：不清 VPS 目录；`.env` 直接覆盖写入目标 app；`docker compose up -d --no-deps <svc>`；smoke 只测目标。**docker-compose.yml 本地与 VPS 不一致时会被拒绝**——compose 变了必须走全量 `./scripts/deploy.sh`。
+
 ### 改了什么 → 要做什么
 
-| 改了什么                                                 | 要做什么                                                                                                   | 漏了会怎样                            |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| 任何 `apps/*/src/` 或 `packages/*/src/` 代码             | 本机 `docker compose build` 受影响的所有 app → push TCR → VPS pull + `up -d --force-recreate`              | 部署了旧镜像，改动没上线              |
-| `prisma/schema.prisma`                                   | **先** `pnpm db:push-safe`（dev DB）→ **再** SSH VPS `sudo -u postgres psql` 推 prod DB → **然后**部署     | 新代码读/写不存在的列 → 500           |
-| `.env.production` 改运行时 secret（非 NEXT_PUBLIC）      | `./scripts/update-env.sh`（~30s，仅同步 .env + force recreate）。**不要用** `deploy.sh`——那是 ~3min 全量。 | 容器用的是旧 env 值                   |
-| `.env.production` 改 `NEXT_PUBLIC_*`                     | **必须 rebuild 镜像**（值烘焙进 JS bundle）→ `./scripts/deploy.sh` 全量                                    | bundle 里是旧 NEXT_PUBLIC 值          |
-| `env.ts`（加/删 zod 变量）                               | 更新所有环境的 `.env` + `.env.production` → `./scripts/deploy.sh` 全量                                     | boot 时 zod 校验失败 → 容器反复 crash |
-| 共享包（design-system / shared-business / auth-tooling） | **所有消费端**的 Docker 镜像都要重新 build                                                                 | 消费端用旧共享包，行为不一致          |
-| 新增 workspace 包                                        | **所有 Dockerfile** 的 deps 阶段加 `COPY packages/<new>/package.json`                                      | `pnpm install --frozen-lockfile` 失败 |
-| `docker-compose.yml`                                     | `./scripts/deploy.sh` 自动 scp 覆盖 VPS `/opt/lernu.cc/docker-compose.yml`（每次 deploy 都覆盖）           | VPS 用旧 compose 配置                 |
+| 改了什么                                                 | 要做什么                                                                                                                       | 漏了会怎样                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| 任何 `apps/*/src/` 或 `packages/*/src/` 代码             | 本机 `docker compose build` 受影响的所有 app → push TCR → VPS pull + `up -d --force-recreate`                                  | 部署了旧镜像，改动没上线              |
+| `prisma/schema.prisma`                                   | **先** `pnpm db:push-safe`（dev DB）→ **再** SSH VPS `sudo -u postgres psql` 推 prod DB → **然后**部署                         | 新代码读/写不存在的列 → 500           |
+| `.env.production` 改运行时 secret（非 NEXT_PUBLIC）      | `./scripts/update-env.sh`（~30s，仅同步 .env + force recreate）。**不要用** `deploy.sh`——那是 ~3min 全量。                     | 容器用的是旧 env 值                   |
+| `.env.production` 改 `NEXT_PUBLIC_*`                     | **必须 rebuild 镜像**（值烘焙进 JS bundle）→ `./scripts/deploy.sh` 全量                                                        | bundle 里是旧 NEXT_PUBLIC 值          |
+| `env.ts`（加/删 zod 变量）                               | 更新所有环境的 `.env` + `.env.production` → `./scripts/deploy.sh` 全量                                                         | boot 时 zod 校验失败 → 容器反复 crash |
+| 共享包（design-system / shared-business / auth-tooling） | **所有消费端**的 Docker 镜像都要重新 build                                                                                     | 消费端用旧共享包，行为不一致          |
+| 新增 workspace 包                                        | **所有 Dockerfile** 的 deps 阶段加 `COPY packages/<new>/package.json`                                                          | `pnpm install --frozen-lockfile` 失败 |
+| `docker-compose.yml`                                     | 全量 `./scripts/deploy.sh` 自动 scp 覆盖 VPS `/opt/lernu.cc/docker-compose.yml`；**单 app 部署会被拒绝**（见「唯一流程」守卫） | VPS 用旧 compose 配置                 |
 
 ### Docker build 规则
 
@@ -104,7 +107,7 @@ docker compose logs cron --tail 5  # cron sweep
 | `apps/<app>/.env.production` | `/opt/lernu.cc/apps/<app>/.env`          | (1) build 时：`deploy.sh` 提取 `NEXT_PUBLIC_*` 到 `additional_contexts` 喂给 `next build`；(2) 运行时：compose `env_file:` 注入容器 |
 | `cron/.env.production`       | `/opt/lernu.cc/cron/.env`                | compose `env_file:` 注入容器（`entrypoint.sh` 直接读 `$CRON_SECRET`）                                                               |
 
-VPS `/opt/lernu.cc/` 由 `deploy.sh` 在每次 deploy 时清空（保留 `docker-compose.yml`）后重新同步——只保留 `docker-compose.yml` + 各 `.env`，结构与本机目录镜像一致。所有文件都在 git 里（信任私有仓库）。**运行时 secret 改值**：编辑本机 `.env.production` → `./scripts/update-env.sh`（~30s，仅同步 .env + force recreate，无需 rebuild）。**改 `NEXT_PUBLIC_*`**：必须 rebuild 镜像（值烘焙进 JS bundle），用 `./scripts/deploy.sh`。
+VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `docker-compose.yml`）后重新同步——只保留 `docker-compose.yml` + 各 `.env`，结构与本机目录镜像一致。**单 app 部署**（`./scripts/deploy.sh <app>`）不清目录，只覆盖写入目标 app 的 `.env`。所有文件都在 git 里（信任私有仓库）。**运行时 secret 改值**：编辑本机 `.env.production` → `./scripts/update-env.sh`（~30s，仅同步 .env + force recreate，无需 rebuild）。**改 `NEXT_PUBLIC_*`**：必须 rebuild 镜像（值烘焙进 JS bundle），用 `./scripts/deploy.sh`。
 
 ## 通用代码纪律
 

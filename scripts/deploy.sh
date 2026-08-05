@@ -5,11 +5,17 @@ set -euo pipefail
 # deploy.sh — 一键编译、打包、上传、拉取、重新部署
 #
 # 用法:
-#   ./deploy.sh              # 全量 build + push + deploy
-#   ./deploy.sh --push-only  # 跳过 build,只 push 现有镜像 + deploy
-#   ./deploy.sh --vps-only   # 跳过 build + push,只在 VPS 上 pull + restart
+#   ./deploy.sh                    # 全量 build + push + deploy
+#   ./deploy.sh learn-languages    # 单 app：只 build/push/部署该 app（不影响其他项目）
+#   ./deploy.sh --push-only        # 跳过 build,只 push 现有镜像 + deploy
+#   ./deploy.sh --vps-only         # 跳过 build + push,只在 VPS 上 pull + restart
+#
+# 单 app 部署（<app>）约束:
+#   - .env 直接覆盖写入目标 app，不清 VPS 目录、不动其他 app 的 .env
+#   - docker-compose.yml 本地与 VPS 不一致时拒绝单 app 部署（先全量部署同步 compose）
 #
 # 共享 helper（颜色/上传/不变量/smoke test）见 scripts/lib/deploy-common.sh
+# 单 app 部署 helper（compose 守卫/单镜像操作）见 scripts/lib/deploy-app.sh
 # 改 runtime secret（非 NEXT_PUBLIC）用 ./scripts/update-env.sh 更快
 # ============================================================
 
@@ -22,6 +28,8 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 # shellcheck source=lib/deploy-common.sh
 source "$(dirname "$0")/lib/deploy-common.sh"
+# shellcheck source=lib/deploy-app.sh
+source "$(dirname "$0")/lib/deploy-app.sh"
 
 MODE="${1:---full}"
 
@@ -30,6 +38,8 @@ MODE="${1:---full}"
 # 即使某 app 当前没有 NEXT_PUBLIC_* 也要创建空 .env，否则 docker compose build
 # 因 additional_contexts 路径不存在而失败。
 prepare-REDACTED() {
+  # bash 动态作用域：循环变量必须 local，否则会覆盖调用方（如 deploy_one_app）的同名局部变量
+  local app
   info "准备 additional_contexts（提取 NEXT_PUBLIC_*）..."
   rm -rf "$ADDITIONAL_CONTEXTS_DIR"
   mkdir -p "$ADDITIONAL_CONTEXTS_DIR"
@@ -101,24 +111,14 @@ sync_vps_state() {
   upload_env_files
 }
 
-# ─── VPS 拉取镜像 + restart + smoke test ───
+# ─── VPS 拉取镜像 + restart + smoke test（全量） ───
 deploy_vps() {
   info "VPS 拉取镜像..."
-  ssh "$VPS" bash -s << 'REMOTE'
-    set -euo pipefail
-    cd /opt/lernu.cc
-
-    # TCR login（首次或 token 过期）
-    if ! docker pull registry.example.com/lernu/cron:latest >/dev/null 2>&1; then
-      echo "REDACTED_TCR_PASSWORD" | docker login registry.example.com -u REDACTED_TCR_USER --password-stdin 2>/dev/null
-    fi
-
-    # 逐个拉取（避免 OOM）
-    for app in learn-everything learn-languages learn-music learn-sciences learn-together cron; do
-      echo -n "  pull $app: "
-      docker pull "registry.example.com/lernu/$app:latest" 2>&1 | tail -1
-    done
-REMOTE
+  vps_ensure_login
+  # 逐个拉取（避免 OOM）
+  for app in "${APPS[@]}"; do
+    vps_pull "$app"
+  done
 
   compose_up
   sleep 3
@@ -127,6 +127,24 @@ REMOTE
 }
 
 # ─── 主流程 ───
+# 单 app 部署：第一个参数是合法 app 名时走单 app 流程
+if [[ " ${APPS[*]} " == *" $MODE "* ]]; then
+  deploy_one_app "$MODE"
+  echo ""
+  info "✅ 完成"
+  exit 0
+fi
+
+case "$MODE" in
+  --push-only|--vps-only|--full) ;;
+  *)
+    err "未知参数: $MODE"
+    err "用法: ./scripts/deploy.sh [app]  |  --push-only  |  --vps-only"
+    err "app 可选: ${APPS[*]}"
+    exit 1
+    ;;
+esac
+
 echo "=========================================="
 echo " lernu.cc 一键部署"
 echo " 模式: $MODE"

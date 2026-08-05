@@ -7,10 +7,11 @@
 #
 # 提供的函数：
 #   upload_env_files     — scp 所有 .env.production → VPS .env
+#   upload_env_file      — scp 单个 app 的 .env.production → VPS .env（覆盖写入，单 app 部署用）
 #   delete_vps_envs      — 删除 VPS 上所有 .env* 文件
 #   check_invariants     — VPS 侧 .env 跨 app 不变量校验
-#   compose_up [force]   — VPS docker compose up（force = --force-recreate）
-#   smoke_test           — 端口 + SSO + cron 错误扫描 + memory
+#   compose_up [force] [svc] — VPS docker compose up（force = --force-recreate；svc = 只操作该 service）
+#   smoke_test [app]     — 端口 + SSO + cron 错误扫描 + memory（app = 只测该 app）
 #
 # 提供/可被 caller 覆盖的常量：
 #   VPS、VPS_PATH
@@ -41,6 +42,21 @@ upload_env_files() {
   info "所有 .env 上传完成"
 }
 
+# ─── 上传单个 app 的 .env.production → VPS .env（直接覆盖写入） ───
+# 单 app 部署专用：只覆盖目标 app，不清 VPS 目录、不动其他 app 的 .env。
+upload_env_file() {
+  local app=$1
+  local reldir="apps/$app"; [ "$app" = "cron" ] && reldir="cron"
+  local src="$reldir/.env.production"
+  if [ ! -f "$src" ]; then
+    err "缺少 $src — 无法上传 .env"
+    return 1
+  fi
+  ssh -n "$VPS" "mkdir -p $VPS_PATH/$reldir"
+  scp "$src" "$VPS:$VPS_PATH/$reldir/.env"
+  info "  $app: $src → $VPS_PATH/$reldir/.env（覆盖写入）"
+}
+
 # ─── 删除 VPS 上所有 .env* 文件 ───
 delete_vps_envs() {
   info "删除 VPS 上所有 .env* 文件..."
@@ -64,44 +80,64 @@ check_invariants() {
 }
 
 # ─── VPS docker compose up ───
-# $1 == "force" 时加 --force-recreate；否则只在 config/env_file hash 变化时 recreate。
+# $1 == "force" 时加 --force-recreate（仅全量模式）；$2 为 service 名时只操作该 service：
+# --no-deps 防 cron 的 depends_on 连带拉起 learn-together；单 service 不加 --remove-orphans（绝不碰其他容器）。
+# update-env.sh 调 compose_up force → 全量 force-recreate，行为不变。
 compose_up() {
-  local flags="-d --remove-orphans"
-  [[ "${1:-}" == "force" ]] && flags="$flags --force-recreate"
+  local svc="${2:-}"
+  local flags="-d"
+  if [ -n "$svc" ]; then
+    flags="$flags --no-deps $svc"
+  else
+    flags="$flags --remove-orphans"
+    [[ "${1:-}" == "force" ]] && flags="$flags --force-recreate"
+  fi
   info "VPS docker compose up ($flags)..."
   # grep 过滤掉无关输出，只留容器生命周期事件；|| true 防止 grep 无匹配时 exit 1
   ssh "$VPS" "cd $VPS_PATH && docker compose up $flags 2>&1 | grep -E 'Recreat|Started|Stop' || true"
 }
 
 # ─── smoke test（HTTP 端口 + SSO + cron 错误扫描 + memory） ───
-# 整段在 VPS 上跑（heredoc 'REMOTE' 阻止本地变量展开）。
+# $1 为 app 名时只测该 app（单 app 部署）；缺省测全部（全量/update-env.sh 行为不变）。
+# TARGET_APP 经 ssh 命令前缀注入远端（heredoc 引号内变量在远端展开）。
 smoke_test() {
-  ssh "$VPS" bash -s << 'REMOTE'
+  ssh "$VPS" "TARGET_APP=${1:-all} bash -s" << 'REMOTE'
     set -euo pipefail
     cd /opt/lernu.cc
+
+    should_test() { [ "$TARGET_APP" = "all" ] || [ "$1" = "$TARGET_APP" ]; }
 
     echo "=== smoke test (HTTP) ==="
     for port in 43220 43221 43222 43223 43224; do
       app=$(echo "learn-everything learn-languages learn-music learn-sciences learn-together" | cut -d' ' -f$((port-43219)))
+      should_test "$app" || continue
       printf "  %-18s :%d  HTTP " "$app" "$port"
       curl -so /dev/null -w "%{http_code}" "http://localhost:$port/" 2>/dev/null || echo "FAIL"
       echo ""
     done
 
     echo "=== SSO + cron ==="
-    host=$(curl -so /dev/null -w "%{http_code}" "http://localhost:43220/api/auth/get-session" 2>/dev/null || echo "FAIL")
-    printf "  %-18s :43220  /api/auth/get-session  %s\n" "learn-everything" "$host"
+    if should_test learn-everything; then
+      host=$(curl -so /dev/null -w "%{http_code}" "http://localhost:43220/api/auth/get-session" 2>/dev/null || echo "FAIL")
+      printf "  %-18s :43220  /api/auth/get-session  %s\n" "learn-everything" "$host"
+    fi
     for port in 43221 43224; do
-      app=$(echo "learn-languages learn-together" | cut -d' ' -f$((port-43220)))
-      status=$(curl -so /dev/null -o /dev/null -w "%{http_code}" -L --max-redirs 0 "http://localhost:$port/" 2>/dev/null || echo "???")
+      app=$(case $port in 43221) echo learn-languages;; 43224) echo learn-together;; esac)
+      should_test "$app" || continue
+      # -L --max-redirs 0：auth 保护的 consumer 返回 307 且 curl 拒绝跟随（exit 47），
+      # 这正是预期行为——保留 stdout 的 307，仅完全无输出（连接失败）才标 FAIL
+      status=$(curl -so /dev/null -o /dev/null -w "%{http_code}" -L --max-redirs 0 "http://localhost:$port/" 2>/dev/null || true)
+      [ -n "$status" ] || status="FAIL"
       printf "  %-18s :%d  / (auth-protected)     %s\n" "$app" "$port" "$status"
     done
 
-    cron_errors=$(docker compose logs cron --tail 20 2>&1 | grep -cE " 401| 503" || true)
-    if [ "$cron_errors" -gt 0 ]; then
-      echo "  ⚠️  cron 401/503 errors: $cron_errors（CRON_SECRET 不匹配？）"
-    else
-      echo "  ✅ cron 无 401/503"
+    if should_test cron; then
+      cron_errors=$(docker compose logs cron --tail 20 2>&1 | grep -cE " 401| 503" || true)
+      if [ "$cron_errors" -gt 0 ]; then
+        echo "  ⚠️  cron 401/503 errors: $cron_errors（CRON_SECRET 不匹配？）"
+      else
+        echo "  ✅ cron 无 401/503"
+      fi
     fi
 
     echo "=== memory ==="
