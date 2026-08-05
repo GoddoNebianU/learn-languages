@@ -146,7 +146,7 @@ function ExampleCard({ ex, categories, formulaMap }: ExampleCardProps) {
       <Accordion
         type="single"
         collapsible
-        value={open ? "solution" : undefined}
+        value={open ? "solution" : ""}
         onValueChange={(v) => setOpen(v === "solution")}
         className="example__disclosure"
       >
