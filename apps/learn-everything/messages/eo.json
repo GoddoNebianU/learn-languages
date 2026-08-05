@@ -84,14 +84,10 @@
     "sign_in": "Ensaluti",
     "sign_out": "Elsaluti"
   },
-  "common": {},
+  "common": {
+    "loading": "Ŝargante"
+  },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Ŝanĝi lingvon"
-    },
-    "MobileMenu": {
-      "openMenu": "Malfermi menuon"
-    },
     "Errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

@@ -84,14 +84,10 @@
     "sign_in": "Connexion",
     "sign_out": "Déconnexion"
   },
-  "common": {},
+  "common": {
+    "loading": "Chargement"
+  },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Changer de langue"
-    },
-    "MobileMenu": {
-      "openMenu": "Ouvrir le menu"
-    },
     "Errors": {
       "title": "Une erreur s'est produite !",
       "unexpected": "Une erreur inattendue s'est produite",

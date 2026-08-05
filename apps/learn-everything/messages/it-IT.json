@@ -84,14 +84,10 @@
     "sign_in": "Accedi",
     "sign_out": "Esci"
   },
-  "common": {},
+  "common": {
+    "loading": "Caricamento"
+  },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Cambia lingua"
-    },
-    "MobileMenu": {
-      "openMenu": "Apri menu"
-    },
     "Errors": {
       "title": "Si è verificato un errore!",
       "unexpected": "Si è verificato un errore imprevisto",

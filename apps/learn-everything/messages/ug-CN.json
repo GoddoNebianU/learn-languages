@@ -84,14 +84,10 @@
     "sign_in": "كىرىش",
     "sign_out": "چىكىنىش"
   },
-  "common": {},
+  "common": {
+    "loading": "يۈكلىنىۋاتىدۇ"
+  },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "تىل ئالماشتۇرۇش"
-    },
-    "MobileMenu": {
-      "openMenu": "تىزىملىكنى ئېچىش"
-    },
     "Errors": {
       "title": "Something went wrong!",
       "unexpected": "An unexpected error occurred",

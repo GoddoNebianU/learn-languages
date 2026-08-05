@@ -84,14 +84,10 @@
     "sign_in": "Anmelden",
     "sign_out": "Abmelden"
   },
-  "common": {},
+  "common": {
+    "loading": "Wird geladen"
+  },
   "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Sprache wechseln"
-    },
-    "MobileMenu": {
-      "openMenu": "Menü öffnen"
-    },
     "Errors": {
       "title": "Etwas ist schiefgelaufen!",
       "unexpected": "Ein unerwarteter Fehler ist aufgetreten",
