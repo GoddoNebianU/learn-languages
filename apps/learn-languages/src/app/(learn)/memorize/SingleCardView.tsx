@@ -19,6 +19,7 @@ import { Range } from "@goddonebianu/design-system/range";
 import type { StudyMode } from "./useMemorizeCards";
 import type { useMemorizeCards } from "./useMemorizeCards";
 import { MemorizeCard } from "./MemorizeCard";
+import { getFrontText, getBackSpeakText } from "./card-text";
 
 type MemorizeController = ReturnType<typeof useMemorizeCards>;
 
@@ -28,6 +29,7 @@ interface SingleCardViewProps {
   isLoggedIn: boolean;
   onPlayText: (text: string, regenerate?: boolean) => void;
   onClearAudio: () => void;
+  onRegenerateLastAudio: () => void;
 }
 
 /**
@@ -42,6 +44,7 @@ export function SingleCardView({
   isLoggedIn,
   onPlayText,
   onClearAudio,
+  onRegenerateLastAudio,
 }: SingleCardViewProps) {
   const t = useTranslations("memorize.review");
 
@@ -86,6 +89,25 @@ export function SingleCardView({
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
         return;
       }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (isLoggedIn && currentCard) {
+        if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          onPlayText(getFrontText(currentCard, isReversed));
+          return;
+        }
+        if (e.key === "b" || e.key === "B") {
+          e.preventDefault();
+          onPlayText(getBackSpeakText(currentCard, isReversed));
+          return;
+        }
+        if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          onRegenerateLastAudio();
+          return;
+        }
+      }
 
       if (!showAnswer && !isCardMode) {
         if (e.key === " " || e.key === "Enter") {
@@ -105,7 +127,19 @@ export function SingleCardView({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showAnswer, isCardMode, studyMode, handleShowAnswer, handleNextCard, handlePrevCard]);
+  }, [
+    showAnswer,
+    isCardMode,
+    studyMode,
+    handleShowAnswer,
+    handleNextCard,
+    handlePrevCard,
+    isLoggedIn,
+    currentCard,
+    isReversed,
+    onPlayText,
+    onRegenerateLastAudio,
+  ]);
 
   useEffect(() => {
     if (!isDictation || !currentCard) return;

@@ -65,6 +65,11 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
     }
   };
 
+  const regenerateLastAudio = () => {
+    if (!loadedTextRef.current) return;
+    playTTS(loadedTextRef.current, true);
+  };
+
   if (isLoading) {
     return (
       <VStack align="center" gap={4} className="py-12">
@@ -143,6 +148,7 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
           isLoggedIn={!!currentUserId}
           onPlayText={playTTS}
           onClearAudio={clearAudio}
+          onRegenerateLastAudio={regenerateLastAudio}
         />
       ) : (
         <WordWall
