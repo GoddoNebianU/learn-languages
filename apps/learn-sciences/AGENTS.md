@@ -1,6 +1,6 @@
 # LEARN-SCIENCES · 学科学
 
-科学学科学习工具（考纲 + 公式 + 例题，PWA 离线）。技术栈：Next.js 16 App Router（`output: "standalone"`）+ React 19 + TypeScript（strict）+ Tailwind CSS v4（CSS-first `@theme`）+ Zustand v5（store：syllabus）+ Serwist PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）+ KaTeX + marked + next-intl（8 语言，**URL `[locale]` 段路由** + `generateStaticParams` 预渲染所有 locale 交叉积——历史选型，standalone server 模式下段路由作为预渲染提示保留；这是对根 `AGENTS.md`「i18n 共享约定」的**有意分歧**）。消费 `@goddonebianu/design-system`（theme-provider 提供主题，默认 mist preset）。部署 `sci.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。**不读取任何 `process.env.*`（已验证）**：仅消费 Next.js 自带的 `NODE_ENV`（在 `src/page-clients/ServiceWorkerRegister.tsx` 处区分 dev/prod SW 注册策略）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build && serwist build` 与 standalone server 不需要业务环境变量。
+科学学科学习工具（考纲 + 公式 + 例题，PWA 离线）。技术栈：Next.js 16 App Router（`output: "standalone"`）+ React 19 + TypeScript（strict）+ Tailwind CSS v4（CSS-first `@theme`）+ Zustand v5（store：syllabus）+ Serwist PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）+ KaTeX + marked + next-intl（8 语言，**URL `[locale]` 段路由** + `generateStaticParams` 预渲染所有 locale 交叉积——有意分歧，见根 `AGENTS.md`「i18n 共享约定」）。消费 `@goddonebianu/design-system`（theme-provider 提供主题，默认 mist preset）。部署 `sci.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。**不读取任何 `process.env.*`（已验证）**：仅消费 Next.js 自带的 `NODE_ENV`（在 `src/page-clients/ServiceWorkerRegister.tsx` 处区分 dev/prod SW 注册策略）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build && serwist build` 与 standalone server 不需要业务环境变量。
 
 ## 任务完成流程
 
@@ -23,7 +23,7 @@
   - **明确例外**：`content/*/symbols.json`（符号字典）是全局查表命名空间，被各处公式按 token 引用，不按分类拆分，不受 400 行限制约束
 - **数据与代码分离**：知识内容（公式 / 符号 / 例题 / 大纲 / 分类）一律放 `content/`（纯 JSON 或 markdown）；`src/` 下只写加载与渲染逻辑，不得内联内容
 - **`src/data/*` 是 server-only**：顶层使用 Node `fs`（`readdirSync`/`readFileSync`），只能在 server 代码（`app/` 下的 server component 或 server-only 模块）中被 import。client 组件请通过 props 接收已加载的数据，切勿直接 import 本模块——webpack 会拒绝把 `fs` 打进 client bundle
-- **数据加载在构建时一次性执行**（`next build`），取代了 Vite 时代的 `import.meta.glob`
+- **数据加载在构建时一次性执行**（`next build`）
 
 ## 架构不变量
 
@@ -32,17 +32,17 @@
 `next.config.ts` 用 `output: "standalone"`，产出 `.next/standalone/`（含最小 node server + 依赖），供 Docker 镜像直接运行（`node server.js`）。支持 Server Actions / middleware / ISR。
 
 - 部署形态：Docker compose（service `learn-sciences`），Next.js standalone server 在容器内监听 :3000，经 host port `127.0.0.1:43223` 映射，由 VPS 上 cloudflared systemd 服务路由
-- `[locale]` 段路由 + `generateStaticParams` 仍保留（历史选型，非硬约束），作为路由预渲染提示
+- `[locale]` 段路由 + `generateStaticParams` 保留（非硬约束），作为路由预渲染提示
 - 部署在根域名下，无 `basePath`——所有内部链接 / 资源路径用根路径
 
 ### PWA / Serwist 约定
 
-- **Serwist**（`@serwist/next` + `@serwist/cli`，injectManifest 模式）取代了 Vite 时代的 `vite-plugin-pwa`。原因：`next-pwa` / `@ducanh2912/next-pwa` 是 webpack-only，破坏 Turbopack（Next 16 默认）
+- **Serwist**（`@serwist/next` + `@serwist/cli`，injectManifest 模式）：`next-pwa` / `@ducanh2912/next-pwa` 是 webpack-only，破坏 Turbopack（Next 16 默认）
 - service worker 源在 `app/sw.ts`，由 `serwist build`（`serwist.config.js`）编译注入 precache manifest 到 `public/sw.js`
 - **`swDest` 指向 `public/sw.js`**：Next.js standalone 把 `public/` 拷到 `.next/standalone/apps/learn-sciences/public/`，由 standalone server 在 `/sw.js` 提供
 - **KaTeX 字体必须覆盖**：`serwist.config.js` 的 `globPatterns` 显式加了字体扩展名（`woff`/`woff2`/`ttf`/`eot`/`otf`），否则 Serwist 默认扩展名列表会漏掉 `.next/static/media/` 下 60 个 KaTeX 字体文件，离线数学渲染会坏
 - `manifest.webmanifest` 不再显式 precache：它由 Next.js Metadata API（`app/manifest.ts`）生成、运行时在 `/manifest.webmanifest` 提供，SW 的 runtime cache（`@serwist/next/worker` 的 `defaultCache`）会在首次访问时 fetch + cache
-- **主题**：由 `@goddonebianu/design-system/theme-provider` 提供（默认 mist preset），不再使用自研亮暗主题
+- **主题**：统一走 `@goddonebianu/design-system/theme-provider`（默认 mist preset），不维护自研主题体系
 
 ### 数据层
 
@@ -52,7 +52,7 @@
 ## 共享工具清单
 
 - **`PageHeader`**（`src/components/PageHeader.tsx`，样式在 `src/styles/page.css`）：全宽页页头（返回链接 + 标题 + 右侧控件槽）统一入口，不得在各页重复实现 toolbar
-- **`renderRichText`**（`src/lib/text.ts`）：渲染含 `$...$` 行内数学的纯文本；需要符号点击弹窗的仍用 `DerivationSteps` 自带版本
+- **`renderRichText`**（`src/lib/text.ts`）：渲染含 `$...$` 行内数学的纯文本；需要符号点击弹窗用 `DerivationSteps` 自带版本
 
 ## 查找指引
 

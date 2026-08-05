@@ -153,7 +153,7 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在每次 deploy 时清空（保留 `docker
 **8 语言**：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE（`SUPPORTED_LOCALES` 每 app 在 `src/config/i18n.ts`）。
 
 - **默认 cookie-based，无 URL locale 段**：`proxy.ts`（根）首次访问按 `Accept-Language` 检测并写 `locale` cookie。Client 组件 `useTranslations('Namespace')`，Server 组件 `getTranslations('Namespace')`。切换语言经 `LanguageSwitcher` 写 cookie + `window.location.reload()`。
-- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`（历史选型，standalone 下作为预渲染提示保留）——那是该 app 自己的选择，不改变默认约定。
+- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`（standalone 下作为预渲染提示保留）——那是该 app 自己的选择，不改变默认约定。
 - **新增/修改 i18n key 必须同时补全所有 8 个 locale**（缺失即失败，不走 baseline）。`lint:i18n`（AST 死键 + 翻译完整性）是各 app 的 CI gate。
 - 共享 messages 的跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`。
 

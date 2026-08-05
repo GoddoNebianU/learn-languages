@@ -59,7 +59,7 @@
 | 改 canvas 绘图    | `src/lib/canvas.ts`                             | `mCanvasDraw`（麦克风）、`aCanvasDraw`（音频文件）                                                                                           |
 | 加新页面          | `app/<segment>/page.tsx`                        | server page：`getTranslations`；client page：`"use client"` + `useTranslations`                                                              |
 | 加新 locale       | `src/config/i18n.ts` + `messages/<locale>.json` | 往 `SUPPORTED_LOCALES` 加 code、建 message 文件（镜像 `en-US.json` 的所有 namespace）、往 `LanguageSwitcher` 的静态 `languages` 数组加原生名 |
-| 改全局状态        | `src/globalStore.ts`                            | Zustand——当前只有 `dbThreshold`                                                                                                              |
+| 改全局状态        | `src/globalStore.ts`                            | Zustand——`dbThreshold`                                                                                                                       |
 | 改钢琴可视化      | `src/components/Piano.tsx`                      | 响应式 flex 布局，与 canvas 对齐                                                                                                             |
 | 改精度显示        | `src/components/AccuracyForm.tsx`               | 7 列网格 + 进度条                                                                                                                            |
 | 改竖笛指法显示    | `src/components/RecorderFingering.tsx`          | 从 `public/recorder/zhifa.png` 做 CSS sprite 裁剪                                                                                            |

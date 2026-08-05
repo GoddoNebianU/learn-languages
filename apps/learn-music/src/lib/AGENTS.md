@@ -47,5 +47,4 @@ globalStore.ts    ← useMicPitch（dbThreshold）、PitchEchoPage（dbThreshold
 - `audio.ts` 的 `PRACTICE_RANGE` 是一个自执行 IIFE，生成 C5 到 C6 的音名。
 - `playRandomKey` 先把音域内所有音播一遍，再走 Root-Root-Target 模式——这是有意为之的听练设计（不是 bug）。
 - `WHITE_KEY_COUNT` 与 `BLACK_KEY_COUNT` 由 `KEY_COUNT` 派生（必须能被 12 整除）。
-- `pitchy` 库做自相关音高检测——无 ML、无 WASM。
 - `useMicPitch` 用 requestAnimationFrame 循环，dB 阈值来自 Zustand store。
