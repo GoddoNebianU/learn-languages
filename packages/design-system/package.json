@@ -107,6 +107,10 @@
       "types": "./src/scroll-area.tsx",
       "import": "./src/scroll-area.tsx"
     },
+    "./segmented": {
+      "types": "./src/segmented.tsx",
+      "import": "./src/segmented.tsx"
+    },
     "./select": {
       "types": "./src/select.tsx",
       "import": "./src/select.tsx"

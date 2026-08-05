@@ -29,7 +29,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         ref={ref}
-        role="alert"
+        role={variant === "error" ? "alert" : undefined}
         className={cn(alertVariants({ variant }), className)}
         {...props}
       >

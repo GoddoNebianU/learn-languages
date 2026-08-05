@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 import { transition } from "./_shared";
@@ -80,7 +80,11 @@ export function Progress({
   "aria-label": ariaLabel,
   ...props
 }: ProgressProps) {
-  const clampedValue = Math.min(100, Math.max(0, value));
+  const clampedValue = Number.isFinite(value)
+    ? Math.min(100, Math.max(0, value))
+    : 0;
+
+  const labelId = useId();
 
   const formatLabel = () => {
     if (label !== undefined) return label;
@@ -94,10 +98,12 @@ export function Progress({
           <div
             className={cn(progressVariants({ size, variant }))}
             role="progressbar"
-            aria-valuenow={clampedValue}
             aria-valuemin={0}
             aria-valuemax={100}
+            aria-valuenow={indeterminate ? undefined : clampedValue}
+            aria-valuetext={indeterminate ? "indeterminate" : undefined}
             aria-label={ariaLabel}
+            aria-labelledby={showLabel ? labelId : undefined}
           >
             <div
               className={cn(
@@ -109,7 +115,10 @@ export function Progress({
           </div>
         </div>
         {showLabel && (
-          <div className="ml-3 min-w-12 text-right text-sm font-medium text-foreground">
+          <div
+            id={labelId}
+            className="ml-3 min-w-12 text-right text-sm font-medium text-foreground"
+          >
             {formatLabel()}
           </div>
         )}

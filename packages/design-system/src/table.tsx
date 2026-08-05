@@ -66,6 +66,9 @@ export const TH = React.forwardRef<
 >(function TH({ className, children, ...props }, ref) {
   return (
     <th
+      // Hardcoded scope="col": does not fit row-header scenarios (TH as first
+      // cell of each row); no such usage exists in the repo today.
+      scope="col"
       ref={ref}
       className={cn(
         "py-2 px-4 text-left font-semibold text-foreground",

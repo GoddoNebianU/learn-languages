@@ -38,11 +38,12 @@ export const Range = React.forwardRef<HTMLInputElement, RangeProps>(
     ref,
   ) => {
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      const newValue = parseInt(event.target.value, 10);
+      const newValue = Number(event.target.value);
       onChange(newValue);
     };
 
-    const progressPercentage = ((value - min) / (max - min)) * 100;
+    const progressPercentage =
+      max - min === 0 ? 0 : ((value - min) / (max - min)) * 100;
 
     return (
       <input

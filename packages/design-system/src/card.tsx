@@ -95,7 +95,7 @@ export function CardBody({
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { children: React.ReactNode }) {
   return (
-    <div className={cn("p-4", className)} {...props}>
+    <div className={cn(className)} {...props}>
       {children}
     </div>
   );

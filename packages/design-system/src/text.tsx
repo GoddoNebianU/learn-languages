@@ -54,9 +54,17 @@ export function Text({
   children,
   ...props
 }: TextProps) {
+  // D7: strong/em keep browser semantics despite preflight — class after
+  // className in cn() so tailwind-merge keeps the last (conflicting) utility.
+  const semanticClass =
+    Component === "strong" ? "font-bold" : Component === "em" ? "italic" : "";
   return (
     <Component
-      className={cn(textVariants({ size, weight, tone, align }), className)}
+      className={cn(
+        textVariants({ size, weight, tone, align }),
+        className,
+        semanticClass,
+      )}
       {...props}
     >
       {children}

@@ -156,10 +156,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
 
     if (href) {
+      // An <a> cannot use the disabled attribute — pointer-events + aria is the
+      // correct mechanism for disabled/loading anchors.
+      const isDisabled = disabled || loading;
       return (
         <a
           href={href}
-          className={computedClass}
+          className={cn(
+            computedClass,
+            isDisabled && "pointer-events-none opacity-50",
+          )}
+          aria-disabled={isDisabled || undefined}
           target={openInNewTab ? "_blank" : undefined}
           rel={openInNewTab ? "noopener noreferrer" : undefined}
         >
@@ -169,12 +176,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     if (asChild) {
+      // KNOWN LIMITATION: with asChild + an <a> child, `disabled` does not block
+      // clicks (browsers ignore it on anchors — e.g. learn-sciences
+      // PageHeader.tsx:43 uses this pattern); acceptance targets button children
+      // only. Recorded in AGENTS.md by another task.
+      const slotProps = {
+        ...props,
+        disabled: disabled || loading,
+        "aria-busy": loading || undefined,
+      } as React.HTMLAttributes<HTMLElement> & { disabled?: boolean };
       return (
-        <Slot
-          ref={ref}
-          className={computedClass}
-          {...(props as React.HTMLAttributes<HTMLElement>)}
-        >
+        <Slot ref={ref} className={computedClass} {...slotProps}>
           {children}
         </Slot>
       );

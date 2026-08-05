@@ -42,6 +42,7 @@ export function Field({
   const child = React.cloneElement(children, {
     id,
     "aria-invalid": errorText ? "true" : undefined,
+    "aria-required": required ? "true" : undefined,
     "aria-describedby": describedBy,
   });
 

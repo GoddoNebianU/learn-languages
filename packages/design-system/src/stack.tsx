@@ -92,20 +92,37 @@ function Stack({
   gap,
   inline = false,
   className,
+  style,
   children,
   ...props
 }: StackProps) {
+  // Mapped numeric gaps (GAP_MAP hit) render as static classes (JIT-safe).
+  // Non-map numeric gaps (e.g. gap={13}) and non-empty string gaps (e.g.
+  // gap="2rem") render via inline style because dynamic `gap-[...]` classes are
+  // invisible to Tailwind v4's JIT scanner (dead class → 0 gap). Inline style
+  // takes precedence over consumer className `gap-*` overrides; currently no
+  // consumer relies on that (only gap={6}/{8} in use repo-wide), documented in
+  // AGENTS.md by another task.
+  const gapClass =
+    typeof gap === "number" ? (GAP_MAP[gap] ?? undefined) : undefined;
+  const gapStyle =
+    typeof gap === "number"
+      ? GAP_MAP[gap] === undefined
+        ? ({ gap: `${gap * 0.25}rem` } as const)
+        : undefined
+      : typeof gap === "string" && gap !== ""
+        ? ({ gap } as const)
+        : undefined;
+
   return (
     <div
       className={cn(
         stackVariants({ direction, align, justify, wrap }),
-        gap &&
-          (typeof gap === "number"
-            ? (GAP_MAP[gap] ?? `gap-[${gap * 0.25}rem]`)
-            : `gap-[${gap}]`),
+        gapClass,
         inline && "inline-flex",
         className,
       )}
+      style={gapStyle ? { ...style, ...gapStyle } : style}
       {...props}
     >
       {children}

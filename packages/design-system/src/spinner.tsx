@@ -2,19 +2,18 @@ import React from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "./cn";
 
-interface SpinnerProps {
+interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: number;
-  className?: string;
 }
 
 export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
-  function Spinner({ size = 20, className }, ref) {
+  function Spinner({ size = 20, className, ...rest }, ref) {
     return (
       <span
         ref={ref}
         className={cn("inline-flex", className)}
         role="status"
-        aria-label="Loading"
+        {...rest}
       >
         <Loader2
           style={{ width: size, height: size }}

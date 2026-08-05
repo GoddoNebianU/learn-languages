@@ -30,7 +30,7 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <p className="text-sm font-medium text-foreground">{title}</p>
+      <h2 className="text-sm font-medium text-foreground">{title}</h2>
       {description && (
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       )}
