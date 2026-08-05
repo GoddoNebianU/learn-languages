@@ -128,6 +128,7 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在每次 deploy 时清空（保留 `docker
 | `shared-business` | i18n/auth-aware | next-intl    | better-auth（auth shape 经 props 透传） |
 | `auth-tooling`    | auth 基础设施   | better-auth  | —                                       |
 
+- **design-system 间距基准 = Tailwind 标准 4px**（`h-N = N×4px`）：**禁止覆盖 `--spacing`/`--text-*`**（理由：任何覆盖都会静默缩放全站 spacing/text utility，破坏数值类心智模型；强制者：`pnpm lint` 的 check-tokens-no-override）。
 - `createConsumerAuth(opts)`——消费者 better-auth 工厂。共享配置焊在工厂里，**结构上不可能漂移**。
 - `resolveTrustedOrigins()`——SSO origins 单一来源（prod + dev）。
 - `runDriftCheck({ mode })`——auth schema 漂移检测。
