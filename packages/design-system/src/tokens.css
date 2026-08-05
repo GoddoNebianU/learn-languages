@@ -1,29 +1,16 @@
 /**
- * 紧凑密度 — 全站默认设计 token
+ * Design System tokens — 层架构
  *
- * 非分层 CSS (unlayered),优先级高于 @layer theme 的 :root 默认值
- * 覆盖 --spacing 基准单位 → 全站间距类按比例收紧
- * 覆盖 --text- 及其 --line-height 对 → 字号整体下移一档
- * 覆盖 --radius- → 圆角更锐利 (更"数据表"感)
+ * @theme（含 @theme inline）= 主题 token 定义区,负责生成 Tailwind utility class
+ *   （--color-* → bg-/text-*、--radius-* → rounded-*、--shadow-* → shadow-*、--z-index-* → z-*）
+ * :root = 主题可切换的源变量,经 @theme inline 的 var() 引用,
+ *   主题切换时只重赋值 :root 变量即可全局生效
+ *
+ * 注意：
+ * - z-index 走 Tailwind v4.3.3 命名空间 --z-index-* → 生成 .z-* utility
+ *   （如 --z-index-modal: 50 → .z-modal）
+ * - --radius-full: 9999px 被 shared-business 消费,保留勿删
  */
-:root {
-  --spacing: 0.1875rem;
-
-  --text-xs: 0.6875rem;
-  --text-xs--line-height: calc(1 / 0.6875);
-  --text-sm: 0.8125rem;
-  --text-sm--line-height: calc(1.125 / 0.8125);
-  --text-base: 0.875rem;
-  --text-base--line-height: calc(1.375 / 0.875);
-  --text-lg: 1rem;
-  --text-lg--line-height: calc(1.5 / 1);
-  --text-xl: 1.125rem;
-  --text-xl--line-height: calc(1.375 / 1.125);
-  --text-2xl: 1.25rem;
-  --text-2xl--line-height: calc(1.375 / 1.25);
-  --text-3xl: 1.5rem;
-  --text-3xl--line-height: calc(1.5 / 1.5);
-}
 
 /**
  * Tailwind CSS v4 主题配置
@@ -148,6 +135,14 @@
 
   /* 阴影 - shadow-* 生成 shadow utility（shadow-primary 等） */
   --shadow-primary: 0 4px 14px 0 rgba(133, 148, 168, 0.39);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 
   /* 层级 */
   --z-index-modal: 50;
@@ -205,16 +200,6 @@
   --border-secondary: #e5e7eb;
   --border-focus: #8594a8;
 
-  /* 阴影 */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
   /* 间距 */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
@@ -249,7 +234,7 @@
 
 html {
   height: 100%;
-  background: #ffffff;
+  background: var(--background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -258,7 +243,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
-  background: #ffffff;
+  background: var(--background);
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-size: 1rem;
