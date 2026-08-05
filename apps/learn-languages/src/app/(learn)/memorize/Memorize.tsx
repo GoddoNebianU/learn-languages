@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Layers, Check, LayoutGrid, Square } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
+import { Segmented } from "@goddonebianu/design-system/segmented";
 import { Skeleton } from "@goddonebianu/design-system/skeleton";
 import { HStack, VStack } from "@goddonebianu/design-system/stack";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
@@ -109,10 +110,10 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
 
   return (
     <>
-      <HStack justify="between" className="mb-4">
+      <HStack justify="between" className="mb-6">
         <HStack gap={2} className="text-gray-600">
           <Layers className="h-5 w-5" />
-          <span className="font-medium">{deckName}</span>
+          <span className="text-lg font-medium">{deckName}</span>
         </HStack>
         <HStack gap={3}>
           {viewMode === "single" && (
@@ -120,29 +121,18 @@ const Memorize: React.FC<MemorizeProps> = ({ deckId, deckName, currentUserId, in
               {t("progress", { current: currentIndex + 1, total: cards.length })}
             </span>
           )}
-          <HStack gap={1}>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setViewMode("single")}
-              selected={viewMode === "single"}
-              leftIcon={<Square className="h-4 w-4" />}
-            >
-              {t("singleMode")}
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setViewMode("wall");
-                clearAudio();
-              }}
-              selected={viewMode === "wall"}
-              leftIcon={<LayoutGrid className="h-4 w-4" />}
-            >
-              {t("wallMode")}
-            </Button>
-          </HStack>
+          <Segmented<"single" | "wall">
+            size="lg"
+            options={[
+              { value: "single", label: t("singleMode"), icon: <Square className="h-5 w-5" /> },
+              { value: "wall", label: t("wallMode"), icon: <LayoutGrid className="h-5 w-5" /> },
+            ]}
+            value={viewMode}
+            onChange={(mode) => {
+              setViewMode(mode);
+              if (mode === "wall") clearAudio();
+            }}
+          />
         </HStack>
       </HStack>
 

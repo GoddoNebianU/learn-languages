@@ -43,9 +43,9 @@ function MemorizeCard({
         <div className="flex-1 overflow-visible">
           {isDictation ? (
             <>
-              <VStack align="center" justify="center" gap={4} className="min-h-[12dvh] p-8">
+              <VStack align="center" justify="center" gap={4} className="min-h-[12dvh] p-10">
                 {card.ipa && (
-                  <div className="text-center font-mono text-2xl text-gray-700">
+                  <div className="text-center font-mono text-3xl text-gray-700">
                     {formatIpaDisplay(card.ipa)}
                   </div>
                 )}
@@ -66,9 +66,9 @@ function MemorizeCard({
                     align="center"
                     justify="center"
                     gap={2}
-                    className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-8"
+                    className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-10"
                   >
-                    <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
+                    <div className="text-center text-3xl font-bold whitespace-pre-line text-gray-900 md:text-4xl">
                       {displayFront}
                     </div>
                     <CardBackFace
@@ -85,7 +85,7 @@ function MemorizeCard({
             </>
           ) : (
             <>
-              <VStack align="center" justify="center" className="min-h-[12dvh] p-8">
+              <VStack align="center" justify="center" className="min-h-[12dvh] p-10">
                 <CardFrontFace
                   card={card}
                   isReversed={isReversed}
@@ -102,7 +102,7 @@ function MemorizeCard({
                     align="center"
                     justify="center"
                     gap={2}
-                    className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-8"
+                    className="min-h-[12dvh] rounded-b-xl bg-gray-50 p-10"
                   >
                     <CardBackFace
                       card={card}

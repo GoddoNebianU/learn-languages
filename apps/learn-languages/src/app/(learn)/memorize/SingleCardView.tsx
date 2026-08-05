@@ -6,13 +6,14 @@ import {
   RotateCcw,
   Headphones,
   ChevronLeft,
-  ChevronRight,
   Repeat,
   Infinity,
   BookOpen,
   LayoutGrid,
 } from "lucide-react";
 import { Button } from "@goddonebianu/design-system/button";
+import { cn } from "@goddonebianu/design-system/cn";
+import { Segmented } from "@goddonebianu/design-system/segmented";
 import { HStack, VStack } from "@goddonebianu/design-system/stack";
 import { Range } from "@goddonebianu/design-system/range";
 import type { StudyMode } from "./useMemorizeCards";
@@ -117,21 +118,43 @@ export function SingleCardView({
   }, [currentIndex, isDictation]);
 
   const studyModeOptions: { value: StudyMode; label: string; icon: React.ReactNode }[] = [
-    { value: "order-infinite", label: t("orderInfinite"), icon: <Repeat className="h-4 w-4" /> },
+    { value: "order-infinite", label: t("orderInfinite"), icon: <Repeat className="h-5 w-5" /> },
     {
       value: "random-infinite",
       label: t("randomInfinite"),
-      icon: <Infinity className="h-4 w-4" />,
+      icon: <Infinity className="h-5 w-5" />,
     },
   ];
 
   return (
     <>
-      {!studyMode.startsWith("random") &&
-        (groupSize > 0 && totalGroups > 1 ? (
-          <VStack gap={2} className="mb-4">
-            <div>
-              <span className="mb-1 block text-center text-xs text-gray-500">
+      {!(groupSize > 0 && totalGroups > 1) && (
+        <Range
+          value={currentIndex}
+          min={groupStart}
+          max={Math.max(groupStart, groupEnd - 1)}
+          onChange={(value) => {
+            setCurrentIndex(value);
+            setShowAnswer(false);
+            onClearAudio();
+          }}
+          className="mb-6 h-[18px]"
+        />
+      )}
+
+      <div
+        aria-hidden={!(groupSize > 0 && totalGroups > 1)}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out",
+          groupSize > 0 && totalGroups > 1
+            ? "visible grid-rows-[1fr] opacity-100"
+            : "invisible grid-rows-[0fr] opacity-0"
+        )}
+      >
+        <div className="overflow-hidden">
+          <VStack gap={3} className="mb-6">
+            <div className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-right text-sm whitespace-nowrap text-gray-500">
                 {t("groupProgress", { current: currentGroup + 1, total: totalGroups })}
               </span>
               <Range
@@ -142,10 +165,11 @@ export function SingleCardView({
                   goToGroup(value);
                   onClearAudio();
                 }}
+                className="h-[18px] flex-1"
               />
             </div>
-            <div>
-              <span className="mb-1 block text-center text-xs text-gray-500">
+            <div className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-right text-sm whitespace-nowrap text-gray-500">
                 {t("progress", {
                   current: currentIndex - groupStart + 1,
                   total: groupEnd - groupStart,
@@ -160,36 +184,18 @@ export function SingleCardView({
                   setShowAnswer(false);
                   onClearAudio();
                 }}
+                className="h-[18px] flex-1"
               />
             </div>
           </VStack>
-        ) : (
-          <Range
-            value={currentIndex}
-            min={groupStart}
-            max={Math.max(groupStart, groupEnd - 1)}
-            onChange={(value) => {
-              setCurrentIndex(value);
-              setShowAnswer(false);
-              onClearAudio();
-            }}
-            className="mb-4"
-          />
-        ))}
+        </div>
+      </div>
 
-      <HStack justify="center" gap={2} className="mb-4 flex-wrap">
-        {studyModeOptions.map((option) => (
-          <Button
-            variant="secondary"
-            key={option.value}
-            onClick={() => setStudyMode(option.value)}
-            selected={studyMode === option.value}
-            leftIcon={option.icon}
-            size="sm"
-          >
-            {option.label}
-          </Button>
-        ))}
+      <div className="mb-3 flex justify-center">
+        <Segmented size="lg" options={studyModeOptions} value={studyMode} onChange={setStudyMode} />
+      </div>
+
+      <HStack justify="center" gap={3} className="mb-6 flex-wrap">
         <Button
           variant="secondary"
           onClick={() => {
@@ -197,8 +203,8 @@ export function SingleCardView({
             setShowAnswer(false);
           }}
           selected={isReversed}
-          leftIcon={<RotateCcw className="h-4 w-4" />}
-          size="sm"
+          leftIcon={<RotateCcw className="h-5 w-5" />}
+          size="lg"
         >
           {t("reverse")}
         </Button>
@@ -208,8 +214,8 @@ export function SingleCardView({
             setIsDictation(!isDictation);
           }}
           selected={isDictation}
-          leftIcon={<Headphones className="h-4 w-4" />}
-          size="sm"
+          leftIcon={<Headphones className="h-5 w-5" />}
+          size="lg"
         >
           {t("dictation")}
         </Button>
@@ -220,8 +226,8 @@ export function SingleCardView({
             setShowAnswer(false);
           }}
           selected={isCardMode}
-          leftIcon={<BookOpen className="h-4 w-4" />}
-          size="sm"
+          leftIcon={<BookOpen className="h-5 w-5" />}
+          size="lg"
         >
           {t("cardMode")}
         </Button>
@@ -229,8 +235,8 @@ export function SingleCardView({
           variant="secondary"
           onClick={() => setGroupSize(groupSize > 0 ? 0 : 10)}
           selected={groupSize > 0}
-          leftIcon={<LayoutGrid className="h-4 w-4" />}
-          size="sm"
+          leftIcon={<LayoutGrid className="h-5 w-5" />}
+          size="lg"
         >
           {t("group")}
         </Button>
@@ -241,11 +247,44 @@ export function SingleCardView({
               variant="secondary"
               onClick={() => setGroupSize(size)}
               selected={groupSize === size}
-              size="sm"
+              size="lg"
             >
               {size}
             </Button>
           ))}
+      </HStack>
+
+      <HStack justify="center" gap={3} className="mb-6">
+        {!showAnswer && !isCardMode ? (
+          <Button
+            variant="default"
+            size="lg"
+            pill
+            className="min-w-[10rem]"
+            onClick={handleShowAnswer}
+          >
+            {t("showAnswer")}
+            <span className="ml-2 text-xs opacity-60">Space</span>
+          </Button>
+        ) : (
+          <>
+            {!studyMode.startsWith("random") && (
+              <Button variant="secondary" size="lg" onClick={handlePrevCard}>
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+            )}
+            <Button
+              variant="default"
+              size="lg"
+              pill
+              className="min-w-[10rem]"
+              onClick={handleNextCard}
+            >
+              {t("nextCard")}
+              <span className="ml-2 text-xs opacity-60">Space</span>
+            </Button>
+          </>
+        )}
       </HStack>
 
       <MemorizeCard
@@ -258,34 +297,6 @@ export function SingleCardView({
         isLoggedIn={isLoggedIn}
         onPlayText={onPlayText}
       />
-
-      <HStack justify="center">
-        {!showAnswer && !isCardMode ? (
-          <Button
-            variant="secondary"
-            onClick={handleShowAnswer}
-            className="rounded-full px-8 text-lg"
-          >
-            {t("showAnswer")}
-            <span className="ml-2 text-xs opacity-60">Space</span>
-          </Button>
-        ) : (
-          <HStack gap={4}>
-            {!studyMode.startsWith("random") && (
-              <Button variant="secondary" onClick={handlePrevCard}>
-                <ChevronLeft className="h-5 w-5" />
-              </Button>
-            )}
-            <span className="text-sm text-gray-500">
-              {t("nextCard")}
-              <span className="ml-2 text-xs opacity-60">Space</span>
-            </span>
-            <Button variant="secondary" onClick={handleNextCard}>
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </HStack>
-        )}
-      </HStack>
     </>
   );
 }

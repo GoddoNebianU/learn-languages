@@ -38,11 +38,11 @@ export function CardFrontFace({
   const text = getFrontText(card, isReversed);
   return (
     <VStack align="center" justify="center" gap={2}>
-      <div className="text-center text-xl whitespace-pre-line text-gray-900 md:text-2xl">
+      <div className="text-center text-3xl font-bold whitespace-pre-line text-gray-900 md:text-4xl">
         {text}
       </div>
       {!isReversed && card.ipa && (
-        <div className="text-center font-mono text-lg text-gray-500">
+        <div className="text-center font-mono text-xl text-gray-500">
           {formatIpaDisplay(card.ipa)}
         </div>
       )}
@@ -72,9 +72,11 @@ export function CardBackFace({
   if (isReversed) {
     return (
       <VStack align="center" gap={1}>
-        <span className="text-center text-xl text-gray-900 md:text-2xl">{card.word}</span>
+        <span className="text-center text-3xl font-bold text-gray-900 md:text-4xl">
+          {card.word}
+        </span>
         {card.ipa && (
-          <span className="text-center font-mono text-lg text-gray-500">
+          <span className="text-center font-mono text-xl text-gray-500">
             {formatIpaDisplay(card.ipa)}
           </span>
         )}
@@ -87,10 +89,10 @@ export function CardBackFace({
       {card.meanings.map((m, idx) => (
         <div key={idx} className="flex flex-col gap-1 text-left">
           {m.partOfSpeech && (
-            <span className="text-sm font-medium text-primary-600">{m.partOfSpeech}</span>
+            <span className="text-base font-medium text-primary-600">{m.partOfSpeech}</span>
           )}
           <div className="flex flex-col gap-1">
-            <span className="text-gray-800">{m.definition}</span>
+            <span className="text-xl text-gray-800 md:text-2xl">{m.definition}</span>
             {m.examples.map((e, exIdx) => (
               <div
                 key={exIdx}
@@ -103,17 +105,19 @@ export function CardBackFace({
                     regenerate={async (t) => onPlayText(t, true)}
                     isLoading={isAudioLoading}
                     isLoggedIn={isLoggedIn}
-                    size={14}
+                    size={16}
                   />
                 </NoBubble>
-                <span className="text-sm text-gray-500 italic">
+                <span className="text-base text-gray-500 italic md:text-lg">
                   <NoBubble>
                     <ClickableWords onClick={(w, c) => onClickWord?.(w, c)}>
                       {e.example}
                     </ClickableWords>
                   </NoBubble>
                   {e.translation && (
-                    <span className="mt-0.5 block text-gray-400 not-italic">{e.translation}</span>
+                    <span className="mt-0.5 block text-base text-gray-400 not-italic">
+                      {e.translation}
+                    </span>
                   )}
                 </span>
               </div>
