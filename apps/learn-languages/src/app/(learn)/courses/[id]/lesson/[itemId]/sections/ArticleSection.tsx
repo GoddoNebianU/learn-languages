@@ -60,7 +60,7 @@ export function ArticleSection({
 
       <div dir={dir} className="space-y-4">
         {paragraphs.map((paragraph, i) => (
-          <p key={i}>
+          <p key={i} className="text-xl">
             {paragraph.map((sentence, j) => (
               <Fragment key={j}>
                 {j > 0 && " "}
@@ -78,7 +78,7 @@ export function ArticleSection({
           <Text size="xs" weight="semibold" className="mb-1 tracking-wide text-gray-400 uppercase">
             {t("translation")}
           </Text>
-          <MarkdownRenderer className="prose-sm text-gray-600">{translation}</MarkdownRenderer>
+          <MarkdownRenderer className="text-gray-600">{translation}</MarkdownRenderer>
         </div>
       )}
     </VStack>

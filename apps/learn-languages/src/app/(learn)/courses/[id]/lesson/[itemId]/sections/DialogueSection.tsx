@@ -73,7 +73,7 @@ export function DialogueSection({
                   onError={tts.onTtsError}
                 />
               </HStack>
-              <Text as="p" dir={dir}>
+              <Text as="p" dir={dir} className="text-xl">
                 {line.sentences.map((sentence, j) => (
                   <Fragment key={j}>
                     {j > 0 && " "}
@@ -84,7 +84,7 @@ export function DialogueSection({
                 ))}
               </Text>
               {line.translation && (
-                <Text as="p" size="sm" className="text-gray-400 italic">
+                <Text as="p" size="md" className="text-gray-400 italic">
                   {line.translation}
                 </Text>
               )}

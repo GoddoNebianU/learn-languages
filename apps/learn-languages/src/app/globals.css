@@ -8,34 +8,11 @@
 @import "@lernu/shared-business/globals.css";
 
 /**
- * Reading content — comfortable text sizes for course lessons and articles.
- *
- * Overrides the default text variables in :root for readability
- * of language-learning / long-form content.
- */
-.reading-content {
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: calc(1.125 / 0.8125);
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: calc(1.375 / 0.9375);
-  --text-base: 1.0625rem;
-  --text-base--line-height: calc(1.625 / 1.0625);
-  --text-lg: 1.1875rem;
-  --text-lg--line-height: calc(1.625 / 1.1875);
-  --text-xl: 1.375rem;
-  --text-xl--line-height: calc(1.5 / 1.375);
-  --text-2xl: 1.625rem;
-  --text-2xl--line-height: calc(1.5 / 1.625);
-  --text-3xl: 2rem;
-  --text-3xl--line-height: calc(1.5 / 2);
-}
-
-/**
  * Lesson content — single-knob universal scaling for the tabbed lesson reader.
  *
  * Two orthogonal concerns:
- *  1. TEXT HIERARCHY: reuse .reading-content-equivalent tokens (already
- *     calibrated for comfortable reading, vs :root's compact data-dense scale).
+ *  1. TEXT HIERARCHY: reuse the same comfortable token scale (calibrated
+ *     for comfortable reading, vs Tailwind's standard scale).
  *  2. UNIVERSAL MAGNIFICATION: `zoom` scales the element's rendered output
  *     after layout — text (any source: var(), hardcoded px, em), icons
  *     (SVG width/height), padding, line-height, .prose body, all at once.
@@ -48,9 +25,10 @@
  * Exposed as --lesson-zoom so a future user-facing "A- A+" reader-size
  * control can override it via inline style without touching CSS.
  *
- * Effective base = 17px × 1.3 = 22.1px. The wider canvas (max-w-4xl 896px
- * vs the previous max-w-2xl 672px) needs this extra magnification to keep
- * perceived text density constant.
+ * Dialogue/article main text now renders at text-xl (22px token) × 1.3 zoom
+ * = 28.6px effective; translations render one step below. The wider canvas
+ * (max-w-4xl 896px vs the previous max-w-2xl 672px) needs this extra
+ * magnification to keep perceived text density constant.
  *
  * Browser support: Chrome/Edge/Safari forever, Firefox ≥126 (May 2024).
  * Older browsers ignore `zoom` and render at the comfortable token scale,
