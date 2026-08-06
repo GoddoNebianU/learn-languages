@@ -25,9 +25,9 @@
  * Exposed as --lesson-zoom so a future user-facing "A- A+" reader-size
  * control can override it via inline style without touching CSS.
  *
- * Dialogue/article main text now renders at text-xl (22px token) × 1.3 zoom
- * = 28.6px effective; translations render one step below. The wider canvas
- * (max-w-4xl 896px vs the previous max-w-2xl 672px) needs this extra
+ * Dialogue/article main text now renders at text-xl (22px token) × 1.5 zoom
+ * = 33px effective; translations render one step below. The wider canvas
+ * (max-w-6xl 1152px vs the previous max-w-2xl 672px) needs this extra
  * magnification to keep perceived text density constant.
  *
  * Browser support: Chrome/Edge/Safari forever, Firefox ≥126 (May 2024).
@@ -35,7 +35,7 @@
  * which is still readable — graceful degradation.
  */
 .lesson-content {
-  --lesson-zoom: 1.3;
+  --lesson-zoom: 1.5;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: calc(1.125 / 0.8125);

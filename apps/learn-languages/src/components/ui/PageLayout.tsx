@@ -42,7 +42,7 @@ export function PageLayout({
           className
         )}
       >
-        <div className="w-full max-w-4xl">{children}</div>
+        <div className="w-full max-w-6xl">{children}</div>
       </div>
     );
   }
