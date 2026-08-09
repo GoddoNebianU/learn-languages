@@ -1,14 +1,13 @@
 /* ==========================================================================
- * navbar-shell.tsx — presentational navbar wrapper
+ * navbar-shell.tsx — 纯展示型导航栏外壳
  *
- * Composes NavbarBar (design-system) + brand link + right cluster slot.
- * Per-app server data fetching (auth session, translations, capability)
- * stays in each app's Navbar server component. This shell provides the
- * visual structure so the brand treatment and right-cluster layout are
- * identical across all 5 apps.
+ * 组合 NavbarBar（design-system）+ 品牌链接 + 右侧工具簇插槽。
+ * 各 app 的服务端数据获取（auth session、翻译、能力）保留在各 app 的
+ * Navbar 服务端组件中。本外壳提供视觉结构，使品牌处理与右侧工具簇布局
+ * 在全部 5 个 app 中保持一致。
  *
- * Pure server component (no hooks, no "use client"). The consumer passes
- * already-translated strings and rendered children.
+ * 纯服务端组件（无 hooks，无 "use client"）。消费端传入已翻译的字符串和
+ * 已渲染的子元素。
  * ========================================================================== */
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -19,11 +18,11 @@ import {
 } from "@goddonebianu/design-system/navbar";
 
 export interface NavbarShellProps {
-  /** Brand text shown on desktop (md+). */
+  /** 桌面端（md+）显示的品牌文本。 */
   brandLabel: string;
-  /** Right-side cluster: language switcher, session links, mobile menu. */
+  /** 右侧工具簇：语言切换、session 链接、移动菜单。 */
   children: ReactNode;
-  /** Optional home href (defaults to "/"). */
+  /** 可选的主页 href（默认为 "/"）。 */
   brandHref?: string;
 }
 

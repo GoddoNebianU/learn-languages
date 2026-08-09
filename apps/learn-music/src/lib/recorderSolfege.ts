@@ -1,13 +1,13 @@
 /**
- * Solfege mapping per key — 12 arrays, each with 27 entries.
- * Each entry is the solfege label that appears in that column for the given key.
- * Empty string means the column has no solfege label for that key.
+ * 每个调的唱名映射 —— 12 个数组，每个含 27 项。
+ * 每一项是该调对应列中出现的唱名标签。
+ * 空字符串表示该调在此列没有唱名标签。
  *
- * Derived from the sn.py `numbers` array. Consumed by recorderData.ts.
+ * 派生自 sn.py 的 `numbers` 数组。由 recorderData.ts 消费。
  */
 
 export const KEY_SOLFEGE: string[][] = [
-  // Key C (index 0)
+  // C 调（index 0）
   [
     "1",
     "s1",
@@ -37,7 +37,7 @@ export const KEY_SOLFEGE: string[][] = [
     "s1..",
     "2..",
   ],
-  // Key bD (index 1)
+  // bD 调（index 1）
   [
     ".7",
     "1",
@@ -67,7 +67,7 @@ export const KEY_SOLFEGE: string[][] = [
     "1..",
     "s1..",
   ],
-  // Key D (index 2)
+  // D 调（index 2）
   [
     ".s6",
     ".7",
@@ -97,7 +97,7 @@ export const KEY_SOLFEGE: string[][] = [
     "7.",
     "1..",
   ],
-  // Key bE (index 3)
+  // bE 调（index 3）
   [
     ".6",
     ".s6",
@@ -127,7 +127,7 @@ export const KEY_SOLFEGE: string[][] = [
     "s6.",
     "7.",
   ],
-  // Key E (index 4)
+  // E 调（index 4）
   [
     ".s5",
     ".6",
@@ -157,7 +157,7 @@ export const KEY_SOLFEGE: string[][] = [
     "6.",
     "",
   ],
-  // Key F (index 5)
+  // F 调（index 5）
   [
     ".5",
     ".s5",
@@ -187,7 +187,7 @@ export const KEY_SOLFEGE: string[][] = [
     "s5.",
     "6.",
   ],
-  // Key bG (index 6)
+  // bG 调（index 6）
   [
     ".s4",
     ".5",
@@ -217,7 +217,7 @@ export const KEY_SOLFEGE: string[][] = [
     "5.",
     "",
   ],
-  // Key G (index 7)
+  // G 调（index 7）
   [
     ".4",
     ".s4",
@@ -247,7 +247,7 @@ export const KEY_SOLFEGE: string[][] = [
     "s4.",
     "",
   ],
-  // Key bA (index 8)
+  // bA 调（index 8）
   [
     ".3",
     ".4",
@@ -277,7 +277,7 @@ export const KEY_SOLFEGE: string[][] = [
     "4.",
     "",
   ],
-  // Key A (index 9)
+  // A 调（index 9）
   [
     ".s2",
     ".3",
@@ -307,7 +307,7 @@ export const KEY_SOLFEGE: string[][] = [
     "3.",
     "",
   ],
-  // Key bB (index 10)
+  // bB 调（index 10）
   [
     ".2",
     ".s2",
@@ -337,7 +337,7 @@ export const KEY_SOLFEGE: string[][] = [
     "s2.",
     "",
   ],
-  // Key B (index 11)
+  // B 调（index 11）
   [
     "s1",
     "2",

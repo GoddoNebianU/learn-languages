@@ -8,24 +8,23 @@ import type { AiOperation } from "@/modules/ai-cache/ai-cache-schemas";
 const log = createLogger("ai-tracing");
 
 /**
- * AI Observability helpers built on top of `@posthog/ai`'s `captureAiGeneration`.
+ * 基于 `@posthog/ai` 的 `captureAiGeneration` 构建的 AI 可观测性辅助函数。
  *
- * Design:
- * - `callAI()` (or the explain stream route) starts a trace via `startAITrace()`
- *   and runs its executor inside the returned `AsyncLocalStorage` context.
- * - `getAnswer()` / `getAnswerStream()` / TTS callers pick the ambient traceId
- *   up via `getCurrentAITrace()` and emit one `$ai_generation` per LLM/TTS call.
- * - Multiple LLM calls under one logical operation share the same traceId and
- *   therefore appear as a single trace in PostHog's LLM Observability tab.
+ * 设计：
+ * - `callAI()`（或讲解流式路由）通过 `startAITrace()` 启动一次 trace，并在返回的
+ *   `AsyncLocalStorage` 上下文中执行其 executor。
+ * - `getAnswer()` / `getAnswerStream()` / TTS 调用方通过 `getCurrentAITrace()` 获取
+ *   环境上下文中的 traceId，并为每次 LLM/TTS 调用各发一个 `$ai_generation` 事件。
+ * - 同一个逻辑操作下的多次 LLM 调用共享同一个 traceId，因此在 PostHog 的 LLM
+ *   Observability 标签页中会显示为单条 trace。
  *
- * Observability never breaks the main flow: every capture call is wrapped in
- * try/catch and silently swallowed on failure.
+ * 可观测性绝不会打断主流程：每个 capture 调用都包在 try/catch 中，失败时静默吞掉。
  *
- * Latency units: PostHog's `$ai_latency` is in SECONDS (not ms). All helpers
- * here convert from the millisecond measurements we get from `performance.now()`.
+ * 延迟单位：PostHog 的 `$ai_latency` 单位是秒（而非 ms）。这里的所有辅助函数都会把
+ * 从 `performance.now()` 得到的毫秒级测量值换算成秒。
  */
 
-// ─── Trace context propagation ─────────────────────────────────
+// ─── Trace 上下文传播 ─────────────────────────────────
 
 interface AITraceContext {
   traceId: string;
@@ -37,12 +36,12 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 const traceStorage = new AsyncLocalStorage<AITraceContext>();
 
-/** Generate a fresh traceId (UUIDv4) and return the new context. */
+/** 生成新的 traceId（UUIDv4）并返回新的上下文。 */
 export function startAITrace(operation: AiOperation | string, userId: string): string {
   return randomUUID();
 }
 
-/** Run `fn` inside a trace context so nested AI calls can pick up the traceId. */
+/** 在 trace 上下文中执行 `fn`，使嵌套的 AI 调用能获取到 traceId。 */
 export function runInAITrace<T>(
   traceId: string,
   operation: AiOperation | string,
@@ -52,52 +51,52 @@ export function runInAITrace<T>(
   return traceStorage.run({ traceId, operation, userId }, fn);
 }
 
-/** Ambient trace context for the current async execution, or null if none. */
+/** 当前异步执行的环境 trace 上下文，没有则为 null。 */
 export function getCurrentAITrace(): AITraceContext | null {
   return traceStorage.getStore() ?? null;
 }
 
-// ─── Capture helpers ───────────────────────────────────────────
+// ─── Capture 辅助函数 ───────────────────────────────────────────
 
 export interface AIGenerationInput {
-  /** Provider ID, e.g. 'deepseek', 'inference-sh'. Drives cost auto-calc. */
+  /** Provider ID，如 'deepseek'、'inference-sh'。用于自动计算成本。 */
   provider: string;
-  /** Model ID, e.g. 'deepseek-v4-flash'. Pair with provider for pricing. */
+  /** 模型 ID，如 'deepseek-v4-flash'。与 provider 配合用于定价。 */
   model: string;
-  /** Input messages array (LLM) or input text/params (TTS). */
+  /** 输入消息数组（LLM）或输入文本/参数（TTS）。 */
   input: unknown;
-  /** Output choices array (LLM) or response payload (TTS). null on error. */
+  /** 输出 choices 数组（LLM）或响应 payload（TTS）。出错时为 null。 */
   output: unknown;
-  /** Wall-clock latency in SECONDS. */
+  /** 挂钟延迟，单位为秒。 */
   latencySec: number;
-  /** HTTP status from the upstream call, if known. */
+  /** 上游调用的 HTTP 状态码（若已知）。 */
   httpStatus?: number;
-  /** Token counts for cost auto-calc (LLM only). */
+  /** 用于自动计算成本的 token 数（仅 LLM）。 */
   inputTokens?: number;
   outputTokens?: number;
-  /** OpenAI-style finish_reason: 'stop' | 'length' | 'tool_calls' | ... */
+  /** OpenAI 风格的 finish_reason：'stop' | 'length' | 'tool_calls' | ... */
   stopReason?: string;
-  /** Provider response ID (e.g. DeepSeek chat completion id). */
+  /** Provider 响应 ID（如 DeepSeek chat completion id）。 */
   completionId?: string;
-  /** Model parameters (temperature, max_tokens, …) → $ai_model_parameters. */
+  /** 模型参数（temperature、max_tokens 等）→ $ai_model_parameters。 */
   modelParameters?: Record<string, unknown>;
-  /** Upstream baseURL. */
+  /** 上游 baseURL。 */
   baseURL?: string;
-  /** Streaming only: seconds from request start to first yielded token. */
+  /** 仅流式：从请求开始到产出第一个 token 的秒数。 */
   timeToFirstTokenSec?: number;
-  /** Streaming flag — set true on streamed generations. */
+  /** 流式标记——流式生成时设为 true。 */
   streamed?: boolean;
-  /** Set to capture an error event. Error | object | string accepted. */
+  /** 捕获错误事件时设置。接受 Error | object | string。 */
   error?: unknown;
-  /** Extra custom properties merged into the event. */
+  /** 合并到事件中的额外自定义属性。 */
   properties?: Record<string, unknown>;
 }
 
 /**
- * Emit one `$ai_generation` event to PostHog. Uses the ambient trace context
- * (operation, userId, traceId) when available; explicit args win over ambient.
+ * 向 PostHog 发送一个 `$ai_generation` 事件。可用时使用环境 trace 上下文
+ * （operation、userId、traceId）；显式传入的参数优先于环境上下文。
  *
- * Never throws — observability is best-effort.
+ * 永不抛出异常——可观测性是尽力而为的。
  */
 export async function captureAIGeneration(input: AIGenerationInput): Promise<void> {
   if (!posthogEnabled) return;
@@ -142,8 +141,8 @@ export async function captureAIGeneration(input: AIGenerationInput): Promise<voi
 }
 
 /**
- * Reduce arbitrary result payloads to a JSON-safe shape for $ai_output.
- * Avoids leaking non-serializable internals; truncates very long strings.
+ * 将任意结果 payload 规约为适合 $ai_output 的 JSON 安全形态。
+ * 避免泄露不可序列化的内部细节；对过长的字符串进行截断。
  */
 function serializeResult(result: unknown): unknown {
   if (result == null) return null;

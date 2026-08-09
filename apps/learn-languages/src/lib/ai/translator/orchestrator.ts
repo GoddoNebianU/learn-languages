@@ -159,13 +159,13 @@ export async function executeTranslation(
       detectedLanguage = detectionResult.sourceLanguage;
     }
 
-    // Stage 2 + 3: Parallelize translation with source IPA generation when possible
+    // 阶段 2 + 3：尽可能把翻译与源文本 IPA 生成并行化
     let translatedText: string;
     let sourceIpa: string | undefined;
     let targetIpa: string | undefined;
 
     if (needIpa) {
-      // Run translation and source IPA in parallel (source IPA doesn't depend on translation)
+      // 翻译与源文本 IPA 并行（源文本 IPA 不依赖翻译结果）
       log.debug("[Stage 2+3] Performing translation + source IPA in parallel");
       [translatedText, sourceIpa] = await Promise.all([
         performTranslation(sourceText, detectedLanguage, targetLanguage),
@@ -178,7 +178,7 @@ export async function executeTranslation(
         throw new Error("Translation result is empty");
       }
 
-      // Target IPA depends on translated text, run separately
+      // 目标 IPA 依赖译文，单独运行
       log.debug("[Stage 3] Generating target IPA");
       targetIpa = await generateIPA(translatedText, targetLanguage);
       log.debug("[Stage 3] Target IPA complete", { targetIpa });
@@ -192,7 +192,7 @@ export async function executeTranslation(
       }
     }
 
-    // Assemble final result
+    // 组装最终结果
     const finalResult: TranslationLLMResponse = {
       sourceText,
       translatedText,

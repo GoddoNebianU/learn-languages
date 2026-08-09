@@ -1,8 +1,8 @@
 /**
- * Safely extract a human-readable message from an unknown thrown value.
+ * 从未知的被抛出值中安全提取可读消息。
  *
- * Used in catch blocks where the thrown value is typed `unknown` (TS strict)
- * and we want to log or surface a string without leaking internal details.
+ * 用于 catch 块——此处被抛出的值类型为 `unknown`（TS strict），
+ * 而我们希望记录或对外暴露一个字符串，且不泄露内部细节。
  */
 export function errorMessage(e: unknown, fallback = "Unknown error"): string {
   if (e instanceof Error) return e.message;

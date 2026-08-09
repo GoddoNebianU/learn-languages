@@ -1,14 +1,12 @@
 import { z } from "zod";
 
 /**
- * Shared DTO shapes for the public REST API under `/api/v1/cards` and
- * `/api/v1/decks/[id]/cards`. Kept separate from `card-action-dto.ts`
- * (which uses stricter validators for server actions) because the REST
- * layer applies looser defaults for external integrators.
+ * `/api/v1/cards` 和 `/api/v1/decks/[id]/cards` 下公开 REST API 的共享 DTO 形状。
+ * 与 `card-action-dto.ts`（为 server action 使用更严格的校验器）分开维护，因为 REST
+ * 层为外部集成方应用更宽松的默认值。
  *
- * `examples` is required inside a meaning (matches the original PUT
- * validator); the POST wrapper adds an outer `.default([])` so a request
- * can omit the meanings array entirely.
+ * `examples` 在一个 meaning 内是必填的（与原 PUT 校验器一致）；POST 外层包加了
+ * `.default([])`，使请求可以完全省略 meanings 数组。
  */
 
 const restCardExampleSchema = z.object({

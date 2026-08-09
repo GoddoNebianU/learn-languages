@@ -22,12 +22,10 @@ import {
 
 const log = createLogger("checkin-service");
 
-/** True iff `slot` is one of the 30-min sub-windows of `schedule` (parsed).
- * Reuses sync's canonical slot enumerator (parseSchedule + enumerateSlots) so
- * "what is a valid slot?" has a single source of truth — does NOT modify the
- * sync module (only imports its pure helpers). Guards against fabricated
- * slotStart/slotEnd pairs that would otherwise pass the window + presence
- * checks. */
+/** 当且仅当 `slot` 是（解析后的）schedule 的 30 分钟子窗口之一时为 true。
+ * 复用 sync 的规范 slot 枚举器（parseSchedule + enumerateSlots），使"什么是
+ * 合法 slot？"有单一真源 —— 不改 sync 模块（只 import 它的纯 helper）。防范
+ * 伪造的 slotStart/slotEnd 对，否则它们会通过窗口 + presence 检查。 */
 function slotMatchesSchedule(slot: { start: Date; end: Date }, schedule: unknown): boolean {
   const parsed = parseSchedule(schedule);
   if (parsed.length === 0) return false;
@@ -38,44 +36,44 @@ function slotMatchesSchedule(slot: { start: Date; end: Date }, schedule: unknown
 }
 
 /**
- * Submit a user-posted check-in (T23). Server-authoritative on every time-based
- * check (Metis#6 — never trust the client clock):
+ * 提交用户填写的打卡（T23）。每个基于时间的检查都服务端权威（Metis#6 —— 永远
+ * 不信客户端时钟）：
  *
- *   1. rating range + note-required-when-rating>0 (pure helpers, tested)
- *   2. window: slotEnd in (now − CHECKIN_WINDOW_MS, now]  (server `now`)
- *   3. room exists + not dissolved
- *   4. caller is a current OPEN member
- *   5. caller was PRESENT during this slot (membership interval overlap)
- *   6. the slot is actually one of the room's schedule 30-min sub-windows
- *   7. idempotent create (P2002 catch handles concurrent auto-0 / double-submit)
+ *   1. rating 范围 + rating>0 时 note 必填（纯 helper，已测）
+ *   2. 窗口：slotEnd 在 (now − CHECKIN_WINDOW_MS, now]（服务端 `now`）
+ *   3. 房间存在 + 未解散
+ *   4. 调用者是当前 OPEN 成员
+ *   5. 调用者在该 slot 期间在场（成员区间重叠）
+ *   6. slot 确实是房间 schedule 的 30 分钟子窗口之一
+ *   7. 幂等创建（P2002 catch 处理并发 auto-0 / 双击提交）
  *
- * The rating/note/window guards are pure (checkin-service-dto, unit-tested);
- * the room/membership/schedule guards are stateful and live here.
+ * rating/note/window 守卫是纯的（checkin-service-dto，已单测）；
+ * room/membership/schedule 守卫是有状态的，在这里。
  */
 export async function serviceSubmitCheckIn(
   input: ServiceInputSubmitCheckIn
 ): Promise<ServiceOutputSubmitCheckIn> {
   const now = new Date();
 
-  // (1) Rating + note (pure).
+  // (1) Rating + note（纯）。
   if (!isValidRating(input.rating)) {
     throw new ExpectedError("Rating must be an integer between 0 and 5");
   }
   if (!isNoteFilled(input.rating, input.note)) {
     throw new ExpectedError("Please briefly describe what you learned");
   }
-  // (2) Window — server-authoritative.
+  // (2) 窗口 —— 服务端权威。
   if (!isWithinCheckInWindow(input.slotEnd, now, CHECKIN_WINDOW_MS)) {
     throw new ExpectedError("The check-in window has closed");
   }
 
-  // (3) Room exists + not dissolved.
+  // (3) 房间存在 + 未解散。
   const room = await repoGetRoomForCheckIn({ roomId: input.roomId });
   if (!room || room.dissolvedAt !== null) {
     throw new ExpectedError("Room not found or dissolved");
   }
 
-  // (4) Membership guard — caller MUST be a current open member.
+  // (4) 成员守卫 —— 调用者必须是当前 open 成员。
   const membership = await repoGetCallerOpenMembershipForCheckIn({
     roomId: input.roomId,
     userId: input.userId,
@@ -84,20 +82,19 @@ export async function serviceSubmitCheckIn(
     throw new ExpectedError("You are not a member of this room");
   }
 
-  // (5) Presence guard — caller was present during THIS slot (interval
-  // overlap). The client cannot forge this: it depends on the server-stored
-  // membership interval, not the client clock.
+  // (5) Presence 守卫 —— 调用者在本 slot 期间在场（区间重叠）。客户端无法伪造
+  // 这个：它依赖服务端存储的成员区间，而非客户端时钟。
   if (!isUserPresentDuringSlot(membership, { start: input.slotStart, end: input.slotEnd })) {
     throw new ExpectedError("You were not present during this slot");
   }
 
-  // (6) Schedule guard — the slot is a real 30-min sub-window of the room's
-  // schedule (prevents fabricated slotStart/slotEnd).
+  // (6) Schedule 守卫 —— slot 是房间 schedule 的真实 30 分钟子窗口
+  //（防范伪造的 slotStart/slotEnd）。
   if (!slotMatchesSchedule({ start: input.slotStart, end: input.slotEnd }, room.schedule)) {
     throw new ExpectedError("This slot is not part of the room schedule");
   }
 
-  // (7) Idempotent create.
+  // (7) 幂等创建。
   const note = normalizeNote(input.note);
   const { created } = await repoCreateCheckIn({
     roomId: input.roomId,

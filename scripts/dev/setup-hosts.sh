@@ -20,14 +20,14 @@ set -eu
 ENTRY="127.0.0.1 dev.lernu.cc lang.dev.lernu.cc music.dev.lernu.cc sci.dev.lernu.cc room.dev.lernu.cc"
 
 if grep -q "dev.lernu.cc" /etc/hosts 2>/dev/null; then
-  echo "dev.lernu.cc entries already exist in /etc/hosts. Remove them first if you need to update."
+  echo "dev.lernu.cc 条目已存在于 /etc/hosts。如需更新请先手动删除。"
   exit 0
 fi
 
 echo "$ENTRY" >> /etc/hosts
-echo "Added dev.lernu.cc subdomains to /etc/hosts."
+echo "已将 dev.lernu.cc 子域名写入 /etc/hosts。"
 echo ""
-echo "Dev URLs:"
+echo "Dev URL："
 echo "  Portal:      http://dev.lernu.cc:43220"
 echo "  Languages:   http://lang.dev.lernu.cc:43221"
 echo "  Music:       http://music.dev.lernu.cc:43222"

@@ -1,15 +1,14 @@
 "use client";
 /* ==========================================================================
- * auth-form-shell.tsx — centered column with translated heading
+ * auth-form-shell.tsx — 带已翻译标题的居中列
  *
- * Pure layout — no auth logic, no i18n (the title is passed in already
- * translated by the consuming auth page). Used by login / signup /
- * forgot-password / reset-password / logout pages.
+ * 纯布局——无 auth 逻辑、无 i18n（标题由消费端 auth 页面传入时已翻译好）。
+ * 供 login / signup / forgot-password / reset-password / logout 页面使用。
  *
- * Extracted from learn-everything's `src/components/AuthFormShell.tsx` and
- * learn-languages' `src/components/ui/AuthFormShell.tsx`, which were
- * near-identical (only the `w-full` class differed; the version below
- * includes it — harmless when the parent already constrains width).
+ * 从 learn-everything 的 `src/components/AuthFormShell.tsx` 与
+ * learn-languages 的 `src/components/ui/AuthFormShell.tsx` 抽取而来，两者
+ * 几乎相同（仅 `w-full` class 有差异；下方的版本包含它——当父级已约束宽度时
+ * 无副作用）。
  * ========================================================================== */
 import type { ReactNode } from "react";
 import { VStack } from "@goddonebianu/design-system/stack";

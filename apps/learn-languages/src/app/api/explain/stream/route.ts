@@ -72,8 +72,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let full = "";
-      // This route bypasses callAI() — start an explicit AI trace so the
-      // getAnswerStream() call inside streamExplainText() can attach to it.
+      // 本路由绕过 callAI() —— 显式启动一条 AI trace，让 streamExplainText()
+      // 内部的 getAnswerStream() 调用可以挂载到它上面。
       const traceId = startAITrace("explain", userId);
       await runInAITrace(traceId, "explain", userId, async () => {
         try {

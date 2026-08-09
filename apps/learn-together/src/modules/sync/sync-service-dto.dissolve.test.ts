@@ -63,19 +63,17 @@ describe("isUserPresentDuringSlot", () => {
 // ─────────────────────────────────────────────────────────────────────────────
 // shouldDissolve
 //
-// The check order is ALREADY_DISSOLVED → OWNER_NULL → OWNER_TIMEOUT → EMPTY →
-// ACTIVE. EMPTY is structurally unreachable in production: by the time the
-// owner-timeout check passes (owner is open + fresh), the owner IS one of the
-// online members, so onlineCount ≥ 1 and EMPTY cannot fire. The EMPTY branch
-// is defensive — covered here by an explicit construction that bypasses the
-// owner check via a synthetic membership shape.
+// 检查顺序是 ALREADY_DISSOLVED → OWNER_NULL → OWNER_TIMEOUT → EMPTY → ACTIVE。
+// EMPTY 在生产中结构上不可达：到房主超时检查通过时（房主 open + 新鲜），房主本身
+// 就是在线成员之一，所以 onlineCount ≥ 1，EMPTY 无法触发。EMPTY 分支是防御性的
+// —— 这里用一个经合成成员形状绕过房主检查的显式构造覆盖。
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("shouldDissolve", () => {
   const now = localDate(2025, 1, 15, 10, 0);
   const TIMEOUT_MS = 60_000;
-  const recent = new Date(now.getTime() - 10_000); // 10s ago — fresh
-  const stale = new Date(now.getTime() - 120_000); // 2 min ago — timed out
+  const recent = new Date(now.getTime() - 10_000); // 10s 前 —— 新鲜
+  const stale = new Date(now.getTime() - 120_000); // 2 分钟前 —— 已超时
 
   it("returns ALREADY_DISSOLVED when dissolvedAt is set", () => {
     const res = shouldDissolve({ id: "r1", ownerId: "u1", dissolvedAt: now }, [], now, TIMEOUT_MS);
@@ -109,7 +107,7 @@ describe("shouldDissolve", () => {
     const res = shouldDissolve(
       { id: "r1", ownerId: "owner1", dissolvedAt: null },
       [
-        // Owner was swept — leftAt now non-null.
+        // 房主被清理了 —— leftAt 现在非 null。
         { userId: "owner1", joinedAt: recent, lastSeenAt: stale, leftAt: now },
         { userId: "u2", joinedAt: recent, lastSeenAt: recent, leftAt: null },
       ],
@@ -120,8 +118,8 @@ describe("shouldDissolve", () => {
   });
 
   it("returns OWNER_TIMEOUT for a fully-stale room (everyone timed out)", () => {
-    // Note: this fires OWNER_TIMEOUT (owner is checked first), NOT EMPTY —
-    // EMPTY is structurally unreachable here.
+    // 注意：这里触发的是 OWNER_TIMEOUT（房主先被检查），不是 EMPTY ——
+    // EMPTY 在此结构上不可达。
     const res = shouldDissolve(
       { id: "r1", ownerId: "owner1", dissolvedAt: null },
       [
@@ -135,10 +133,9 @@ describe("shouldDissolve", () => {
   });
 
   it("returns EMPTY when owner is fresh+open but the online set is otherwise empty (synthetic)", () => {
-    // Construct: ownerId points to a fresh+open membership, but ALL other
-    // memberships are stale. The owner IS counted as online (onlineCount=1),
-    // so EMPTY does NOT fire — room stays ACTIVE. This documents that the
-    // EMPTY branch is unreachable whenever the owner themselves is online.
+    // 构造：ownerId 指向一条新鲜+open 的成员，但所有其他成员都过期。房主本身
+    // 被计为在线（onlineCount=1），所以 EMPTY 不触发 —— 房间保持 ACTIVE。这记录了
+    // 只要房主自己在线，EMPTY 分支就不可达。
     const res = shouldDissolve(
       { id: "r1", ownerId: "owner1", dissolvedAt: null },
       [
@@ -175,7 +172,7 @@ describe("shouldDissolve", () => {
   });
 
   it("honors a custom timeoutMs", () => {
-    // 10-min timeout: previously-stale (2 min ago) is now fresh.
+    // 10 分钟超时：之前过期的（2 分钟前）现在算新鲜。
     const res = shouldDissolve(
       { id: "r1", ownerId: "owner1", dissolvedAt: null },
       [{ userId: "owner1", joinedAt: recent, lastSeenAt: stale, leftAt: null }],
@@ -186,7 +183,7 @@ describe("shouldDissolve", () => {
   });
 
   it("uses the default PRESENCE_TIMEOUT_MS when timeoutMs omitted", () => {
-    // Default = 60_000ms; stale (2 min ago) → OWNER_TIMEOUT.
+    // 默认 = 60_000ms；过期（2 分钟前）→ OWNER_TIMEOUT。
     const res = shouldDissolve(
       { id: "r1", ownerId: "owner1", dissolvedAt: null },
       [{ userId: "owner1", joinedAt: recent, lastSeenAt: stale, leftAt: null }],
@@ -197,13 +194,11 @@ describe("shouldDissolve", () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Auto-0 trigger (sync lazy fallback) — composition of pure fns
+// auto-0 触发（sync 懒兜底）—— 纯函数组合
 //
-// Mirrors the sync auto-0 enumeration: given a membership interval + schedule
-// + now, list the slots that should be auto-0'd (ended past the grace window +
-// present + unfilled). "Unfilled" is modeled with a Set of already-recorded
-// slotStart timestamps. The repo layer is responsible for the actual CheckIn
-// create; this test validates the slot-selection logic the repo uses.
+// 镜像 sync auto-0 枚举：给定成员区间 + schedule + now，列出应被 auto-0 的
+// slot（过了宽限窗口 + 在场 + 未填）。"未填"用一个已记录 slotStart 时间戳的 Set
+// 建模。repo 层负责真正的 CheckIn create；此测试验证 repo 用的 slot 选择逻辑。
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () => {
@@ -217,9 +212,8 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
     alreadyFilledSlotStarts: Set<number>;
   }): { start: Date; end: Date }[] {
     const cutoff = opts.now.getTime() - CHECKIN_WINDOW_MS;
-    // Extend fromMs back one slot width so a slot that started just before
-    // the user joined (and overlaps their membership) is included; the
-    // isUserPresentDuringSlot filter drops the no-overlap case.
+    // 把 fromMs 往前扩一个 slot 宽度，使恰在用户加入前开始（且与成员区间重叠）
+    // 的 slot 被包含；isUserPresentDuringSlot 过滤掉无重叠的情况。
     return enumerateSlots(
       opts.schedule,
       opts.membership.joinedAt.getTime() - SLOT_MS,
@@ -233,7 +227,7 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
   }
 
   it("auto-zeros every expired unfilled slot covered by an open membership", () => {
-    // Schedule all day; user joined at 09:00; now = 10:35 (cutoff = 10:32).
+    // schedule 全天；用户 09:00 加入；now = 10:35（cutoff = 10:32）。
     const schedule = [{ startMin: 0, endMin: 1440 }];
     const now = localDate(2025, 1, 15, 10, 35);
     const membership = { joinedAt: localDate(2025, 1, 15, 9, 0), leftAt: null };
@@ -243,7 +237,7 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
       now,
       alreadyFilledSlotStarts: new Set(),
     });
-    // 09:00–09:30, 09:30–10:00, 10:00–10:30. All within the membership and unfilled.
+    // 09:00–09:30、09:30–10:00、10:00–10:30。都在成员区间内且未填。
     expect(due).toHaveLength(3);
     expect(due[0].start).toEqual(localDate(2025, 1, 15, 9, 0));
     expect(due[2].start).toEqual(localDate(2025, 1, 15, 10, 0));
@@ -251,8 +245,8 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
   });
 
   it("skips slots within the grace window (just-ended, user still has time)", () => {
-    // now = 10:31 → cutoff = 10:28. Slot 10:00–10:30 ended at 10:30 > cutoff
-    // (10:28), so it's NOT yet auto-0'd. Slots 09:00–09:30 and 09:30–10:00 are past.
+    // now = 10:31 → cutoff = 10:28。slot 10:00–10:30 结束于 10:30 > cutoff
+    //（10:28），所以尚未 auto-0。slot 09:00–09:30 和 09:30–10:00 已过期。
     const schedule = [{ startMin: 0, endMin: 1440 }];
     const now = localDate(2025, 1, 15, 10, 31);
     const membership = { joinedAt: localDate(2025, 1, 15, 9, 0), leftAt: null };
@@ -262,7 +256,7 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
       now,
       alreadyFilledSlotStarts: new Set(),
     });
-    expect(due).toHaveLength(2); // 09:00–09:30, 09:30–10:00.
+    expect(due).toHaveLength(2); // 09:00–09:30、09:30–10:00。
     const slot10Start = localDate(2025, 1, 15, 10, 0).getTime();
     expect(due.find((s) => s.start.getTime() === slot10Start)).toBeUndefined();
   });
@@ -278,7 +272,7 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
       now,
       alreadyFilledSlotStarts: filled,
     });
-    expect(due).toHaveLength(2); // 09:00–09:30, 09:30–10:00; 10:00–10:30 filled.
+    expect(due).toHaveLength(2); // 09:00–09:30、09:30–10:00；10:00–10:30 已填。
     const slot10Start = localDate(2025, 1, 15, 10, 0).getTime();
     expect(due.find((s) => s.start.getTime() === slot10Start)).toBeUndefined();
   });
@@ -293,8 +287,8 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
       now,
       alreadyFilledSlotStarts: new Set(),
     });
-    // Joined at 9:55 → first overlapping slot is 09:30–10:00 (overlap 09:55–10:00).
-    // Past-cutoff overlapping slots: 09:30–10:00, 10:00–10:30.
+    // 9:55 加入 → 第一个重叠 slot 是 09:30–10:00（重叠 09:55–10:00）。
+    // 过 cutoff 的重叠 slot：09:30–10:00、10:00–10:30。
     expect(due).toHaveLength(2);
     expect(due[0].start).toEqual(localDate(2025, 1, 15, 9, 30));
   });
@@ -312,7 +306,7 @@ describe("auto-0 trigger (sync lazy fallback) — composition of pure fns", () =
       now,
       alreadyFilledSlotStarts: new Set(),
     });
-    // Only 09:00–09:30 and 09:30–10:00 overlap [9:00, 10:00).
+    // 只有 09:00–09:30 和 09:30–10:00 与 [9:00, 10:00) 重叠。
     expect(due).toHaveLength(2);
     expect(due[0].start).toEqual(localDate(2025, 1, 15, 9, 0));
     expect(due[1].end).toEqual(localDate(2025, 1, 15, 10, 0));

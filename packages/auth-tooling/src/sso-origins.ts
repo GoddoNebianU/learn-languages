@@ -1,11 +1,11 @@
-/** Production SSO origins — the 3 auth apps on *.lernu.cc. */
+/** 生产环境 SSO origins——*.lernu.cc 上的 3 个 auth app。 */
 export const SSO_ORIGINS = [
   "https://lernu.cc",
   "https://lang.lernu.cc",
   "https://room.lernu.cc",
 ] as const;
 
-/** Dev-only SSO origins — pseudo-subdomains on 127.0.0.1. */
+/** 仅 dev 环境的 SSO origins——127.0.0.1 上的伪子域。 */
 export const SSO_DEV_ORIGINS = [
   "http://dev.lernu.cc:43220",
   "http://lang.dev.lernu.cc:43221",
@@ -13,9 +13,9 @@ export const SSO_DEV_ORIGINS = [
 ] as const;
 
 /**
- * Resolve trustedOrigins for the current environment.
- * Dev origins are included only when NODE_ENV === "development",
- * so production builds cannot accidentally include them.
+ * 为当前环境解析 trustedOrigins。
+ * 仅当 NODE_ENV === "development" 时才包含 dev origins，
+ * 因此生产构建不会意外包含它们。
  */
 export function resolveTrustedOrigins(): string[] {
   return [

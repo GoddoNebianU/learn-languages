@@ -41,7 +41,7 @@ export function ExploreTab({ tab, currentUserId }: ExploreTabProps) {
           favoritesMap = r.data;
         }
       } catch (error) {
-        // Non-critical: the favorite indicator simply won't show; don't surface to user.
+        // 非关键：收藏指示只是不显示，不向用户暴露错误。
         console.warn("Failed to check deck favorites", error);
       }
     }

@@ -15,7 +15,7 @@ function detectScript(text: string): ScriptFamily {
   for (const char of text) {
     const cp = char.codePointAt(0);
     if (cp === undefined) continue;
-    // Arabic + Arabic Extended + Arabic Presentation Forms
+    // Arabic + Arabic 扩展 + Arabic Presentation Forms
     if (
       (cp >= 0x0600 && cp <= 0x06ff) ||
       (cp >= 0x0750 && cp <= 0x077f) ||
@@ -23,15 +23,15 @@ function detectScript(text: string): ScriptFamily {
       (cp >= 0xfe70 && cp <= 0xfeff)
     )
       return "arabic";
-    // CJK Unified Ideographs + CJK Extension A/B
+    // CJK 统一表意文字 + CJK 扩展 A/B
     if ((cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf)) return "cjk";
-    // Hiragana + Katakana (treat as CJK since Japanese uses kanji too)
+    // 平假名 + 片假名（当作 CJK，因为日语也用汉字）
     if ((cp >= 0x3040 && cp <= 0x309f) || (cp >= 0x30a0 && cp <= 0x30ff)) return "cjk";
-    // Hangul
+    // 韩文谚文
     if ((cp >= 0xac00 && cp <= 0xd7af) || (cp >= 0x1100 && cp <= 0x11ff)) return "korean";
-    // Cyrillic
+    // 西里尔字母
     if ((cp >= 0x0400 && cp <= 0x04ff) || (cp >= 0x0500 && cp <= 0x052f)) return "cyrillic";
-    // Latin (basic + extended)
+    // 拉丁字母（基本 + 扩展）
     if ((cp >= 0x0041 && cp <= 0x007a) || (cp >= 0x00c0 && cp <= 0x024f)) return "latin";
   }
   return "unknown";
@@ -189,10 +189,9 @@ function normalizeInflectionNote(
 }
 
 /**
- * Guarantee the inflection-note chain runs base form → … → user input.
- * The LLM sometimes emits the reversed "restoration" direction; when the
- * reversal is unambiguous (chain starts with the input and ends with the
- * standardForm) the chain array is simply reversed.
+ * 保证词形变化注释的 chain 方向为：原形 → … → 用户输入。LLM 有时会输出反向的
+ * 「还原」方向；当反转无歧义时（chain 以输入开头、以 standardForm 结尾），直接把
+ * chain 数组反转。
  */
 function normalizeInflectionNoteDirection(
   result: PreprocessResult,

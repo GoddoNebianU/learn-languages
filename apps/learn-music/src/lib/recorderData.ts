@@ -1,16 +1,16 @@
 /**
- * Recorder fingering chart data — sprite sheet layout constants
- * and solfege-to-note mapping for all 12 keys.
+ * 竖笛指法表数据 —— sprite sheet 布局常量
+ * 与全部 12 个调的唱名到音符的映射。
  *
- * Sprite sheet: public/recorder/zhifa.png (1278×968px)
- * 27 columns = notes from low C to high D.
+ * Sprite sheet：public/recorder/zhifa.png (1278×968px)
+ * 27 列 = 从低音 C 到高音 D 的音符。
  */
 
 import { KEY_SOLFEGE } from "./recorderSolfege";
 
 export { KEY_SOLFEGE };
 
-/** 27 note names (fn_indexes in original Python) */
+/** 27 个音名（原 Python 中的 fn_indexes） */
 export const FN_INDEXES: string[] = [
   "c",
   "sc",
@@ -41,7 +41,7 @@ export const FN_INDEXES: string[] = [
   "d..",
 ];
 
-/** 12 key names (numbers_indexes in original Python) */
+/** 12 个调名（原 Python 中的 numbers_indexes） */
 export const KEY_NAMES: string[] = [
   "C",
   "bD",
@@ -57,29 +57,29 @@ export const KEY_NAMES: string[] = [
   "B",
 ];
 
-/** Solfege mapping per key (12×27) — see recorderSolfege.ts */
+/** 每个调的唱名映射（12×27）——见 recorderSolfege.ts */
 
-/** MIDI note number for FN_INDEXES[0] (C4 = middle C) */
+/** FN_INDEXES[0] 的 MIDI 音符号（C4 = 中央 C） */
 export const NOTE_BASE_MIDI = 60;
-/** Standard A4 = 440 Hz */
+/** 标准 A4 = 440 Hz */
 const A4_FREQ = 440;
 
-/** MIDI note number for A4 */
+/** A4 的 MIDI 音符号 */
 const A4_MIDI = 69;
 
 /**
- * Convert a note index (0–26) to its frequency in Hz.
- * Index 0 = C4 (261.63 Hz), index 12 = C5, index 24 = C6.
+ * 将音符 index（0–26）转换为以 Hz 为单位的频率。
+ * index 0 = C4（261.63 Hz），index 12 = C5，index 24 = C6。
  */
 export function getFrequencyForNoteIndex(index: number): number {
   return A4_FREQ * Math.pow(2, (NOTE_BASE_MIDI + index - A4_MIDI) / 12);
 }
 
-/** Sprite sheet dimensions */
+/** Sprite sheet 尺寸 */
 export const SPRITE_WIDTH = 1278;
 export const SPRITE_HEIGHT = 968;
 
-/** Column crop constants */
+/** 列裁剪常量 */
 export const COL_X_OFFSET = 122;
 export const COL_WIDTH = 42;
 export const DIAGRAM_Y = 56;
@@ -88,8 +88,8 @@ export const NUMBER_Y_START = 282;
 export const NUMBER_HEIGHT = 54;
 
 /**
- * Look up a solfege name in the given key's array and return the column index.
- * Returns null if not found.
+ * 在给定调的数组中查找唱名，返回对应的列 index。
+ * 未找到则返回 null。
  */
 export function getNoteIndexForKey(keyIndex: number, solfege: string): number | null {
   const row = KEY_SOLFEGE[keyIndex];
@@ -99,8 +99,8 @@ export function getNoteIndexForKey(keyIndex: number, solfege: string): number | 
 }
 
 /**
- * Get all unique solfege names for a given key.
- * Returns them grouped by octave: lower (leading dot), base, upper (trailing dot/dots).
+ * 获取给定调的所有去重唱名。
+ * 按八度分组返回：lower（前导点）、base、upper（末尾一个或多个点）。
  */
 export function getSolfegeForKey(keyIndex: number): {
   lower: string[];

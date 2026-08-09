@@ -6,7 +6,7 @@ import { lessonContentSchema } from "./course-content-schemas";
 export type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
 
 // ============================================
-// Shared input schemas
+// 共享输入 schema
 // ============================================
 
 const courseIdSchema = z.string().min(1).max(100);
@@ -14,7 +14,7 @@ const chapterIdSchema = z.string().min(1).max(100);
 const itemIdSchema = z.string().min(1).max(100);
 
 // ============================================
-// Community — input schemas
+// 社区——输入 schema
 // ============================================
 
 const schemaActionInputAddComment = z.object({
@@ -32,7 +32,7 @@ const schemaActionInputSubmitRating = z.object({
 export const validateActionInputSubmitRating = generateValidator(schemaActionInputSubmitRating);
 
 // ============================================
-// Enrollment — input schemas
+// 报名——输入 schema
 // ============================================
 
 const schemaActionInputEnrollCourse = z.object({
@@ -48,7 +48,7 @@ export type ActionInputUnenrollCourse = z.infer<typeof schemaActionInputUnenroll
 export const validateActionInputUnenrollCourse = generateValidator(schemaActionInputUnenrollCourse);
 
 // ============================================
-// Output types
+// 输出类型
 // ============================================
 
 export type ActionOutputCourse = {
@@ -90,7 +90,7 @@ export type {
 import type { LessonContent } from "./course-content-schemas";
 
 // ============================================
-// Action result types
+// Action 结果类型
 // ============================================
 
 export type ActionOutputGetCourseById = ActionResult<ActionOutputCourse>;

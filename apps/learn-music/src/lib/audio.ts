@@ -11,7 +11,7 @@ import {
   PRACTICE_RANGE_TOTAL_MS,
 } from "./config";
 
-// === Pitch Analysis Utils (pitch-echo) ===
+// === 音高分析工具（pitch-echo） ===
 
 /**
  * 给定时间 t，返回最近采样点的索引
@@ -69,7 +69,7 @@ export const findNearestKey = (pitch: number) => {
   }
 };
 
-// === Audio Playback Utils (pitch-practice) ===
+// === 音频回放工具（pitch-practice） ===
 
 const PRACTICE_RANGE = (([start, end]: [string, string]) => {
   const CDEFGAB = "CDEFGAB";
@@ -144,7 +144,7 @@ export const playRandomKey = async (ctx: AudioContext, callback: (key: PianoKey)
     master.gain.setValueAtTime(sustainLevel * 0.35, now + duration - release);
     master.gain.linearRampToValueAtTime(0.001, now + duration);
 
-    // Harmonics: [frequency multiplier, amplitude, waveform]
+    // 谐波：[频率倍数, 振幅, 波形]
     const harmonics: Array<{ ratio: number; amp: number; type: OscillatorType }> = [
       { ratio: 1, amp: 1, type: "triangle" },
       { ratio: 2, amp: 0.5, type: "sine" },

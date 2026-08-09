@@ -7,28 +7,25 @@ import type { TtsVoice } from "@/shared/constants/preferences";
 export type SequentialItem = { text: string; voice: TtsVoice };
 
 /**
- * Sequential audio player: plays a list of texts one after another, advancing
- * to the next item when the current one finishes naturally.
+ * 顺序播放器：把一组文本逐条播放，当前一条自然结束时自动前进到下一条。
  *
- * Built on top of useAudioPlayer (shares its single <audio> element) by
- * attaching an extra `ended` listener — useAudioPlayer itself is not modified,
- * so every other consumer is unaffected.
+ * 基于 useAudioPlayer 构建（共享其单个 <audio> 元素），做法是额外附加一个
+ * `ended` 监听器——useAudioPlayer 本身不做改动，因此其他所有消费方不受影响。
  *
- * Each item is synthesized on its own (via the per-item TTS cache in callAI /
- * AiCache), so full-text reading reuses the exact same cached audio as the
- * per-paragraph buttons — re-playing a sequence is cheap.
+ * 每条都各自独立合成（经 callAI / AiCache 的逐条 TTS 缓存），所以整段朗读与逐段
+ * 按钮复用的是完全相同的缓存音频——重放一个序列代价很低。
  *
- * Any single-item action (playSingle / regenerate) deactivates the sequence so
- * it does not keep auto-advancing after a user picks a specific paragraph.
+ * 任何单条操作（playSingle / regenerate）都会停用序列，这样用户选定某个段落后
+ * 就不会继续自动前进。
  *
- * Returned state:
- *  - playAll(items)           start sequential playback from item 0
- *  - playSingle(text, voice)  play one item (deactivates the sequence)
- *  - regenerate(text, voice)  force-regenerate one item (deactivates sequence)
- *  - stopAll()                stop playback and clear the sequence
- *  - pause()                  pause the current item
- *  - currentIndex             item currently playing in-sequence (-1 when idle)
- *  - sequentialActive         true while a sequence is in progress
+ * 返回的 state：
+ *  - playAll(items)           从第 0 条开始顺序播放
+ *  - playSingle(text, voice)  播放单条（停用序列）
+ *  - regenerate(text, voice)  强制重新生成单条（停用序列）
+ *  - stopAll()                停止播放并清空序列
+ *  - pause()                  暂停当前条
+ *  - currentIndex             序列中正在播放的条目（空闲时为 -1）
+ *  - sequentialActive         序列进行中为 true
  */
 export function useSequentialAudioPlayer() {
   const player = useAudioPlayer();
@@ -56,20 +53,19 @@ export function useSequentialAudioPlayer() {
     setCurrentIndex(next);
     const item = queueRef.current[next];
     try {
-      await player.speak(item.text, item.voice, false); // reuse cached per-item audio
+      await player.speak(item.text, item.voice, false); // 复用逐条缓存的音频
     } catch {
       deactivate();
     }
   };
 
-  // Sync latest advance into a ref so the mount-once `ended` listener never
-  // goes stale. The write must live in an effect — react-hooks/refs disallows
-  // ref writes during render.
+  // 把最新的 advance 同步到 ref，使挂载一次的 `ended` 监听器永不过时。写入必须
+  // 放在 effect 里——react-hooks/refs 禁止在渲染期间写 ref。
   useEffect(() => {
     advanceRef.current = advance;
   });
 
-  // Attach our own `ended` listener (useAudioPlayer already has its own; both fire).
+  // 附加自己的 `ended` 监听器（useAudioPlayer 已有自己的；两个都会触发）。
   useEffect(() => {
     const el = player.audioRef.current;
     if (!el) return;
@@ -78,8 +74,8 @@ export function useSequentialAudioPlayer() {
     };
     el.addEventListener("ended", onEnded);
     return () => el.removeEventListener("ended", onEnded);
-    // Mount once: audioRef.current is populated by useAudioPlayer's effect,
-    // which is registered before this one (hooks run in call order).
+    // 仅挂载一次：audioRef.current 由 useAudioPlayer 的 effect 填充，而该 effect
+    // 先于本 effect 注册（hook 按调用顺序执行）。
   }, []);
 
   const playAll = async (items: SequentialItem[]) => {

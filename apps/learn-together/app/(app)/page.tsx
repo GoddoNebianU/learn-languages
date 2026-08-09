@@ -5,14 +5,13 @@ import { getActiveRooms } from "@/modules/room/room-action";
 import { LobbyClient } from "@/components/lobby/LobbyClient";
 
 /**
- * Lobby — the app home (`/`). Lists active (live, ≥1 online) study rooms.
+ * 大厅 —— app 首页（`/`）。列出活跃（存活、≥1 在线）的学习房间。
  *
- * Route guard: an unauthenticated visitor is redirected to the lernu.cc host
- * login with `?redirect=<absolute together URL>` so they come back here after
- * signing in (see src/lib/auth-redirect.ts). getActiveRooms is `@public` (no
- * in-function auth) because the guard above already ensured login; it returns
- * only non-sensitive summary data. On any failure the lobby degrades to an
- * empty list rather than 500ing.
+ * 路由守卫：未登录访客被重定向到 lernu.cc 宿主登录，带
+ * `?redirect=<绝对 together URL>`，使其登录后回到这里（见
+ * src/lib/auth-redirect.ts）。getActiveRooms 是 `@public`（函数内无 auth），
+ * 因为上面的守卫已确保登录；它只返回非敏感摘要数据。任何失败时大厅降级为空列表
+ * 而非 500。
  */
 export default async function LobbyPage() {
   const userId = await getCurrentUserId();

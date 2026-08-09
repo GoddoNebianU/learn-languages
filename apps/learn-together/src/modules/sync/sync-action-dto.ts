@@ -16,20 +16,20 @@ export const validateActionInputSyncRoom = generateValidator(schemaActionInputSy
 export type ActionOutputSyncRoom = {
   success: boolean;
   message: string;
-  /** When true the client must exit to the lobby; other fields absent. */
+  /** 为 true 时客户端必须退出到大厅；其他字段缺省。 */
   roomDissolved: boolean;
   presence?: RepoPresenceUser[];
   messages?: RepoChatMessageSummary[];
   checkInDue?: CheckInDue;
-  /** Server wall-clock at sync time — the authoritative time reference for
-   * client countdowns (per Metis#6: never trust the client clock). */
+  /** sync 时的服务端墙上时钟 —— 客户端倒计时的权威时间参考
+   *（依 Metis#6：永远不信客户端时钟）。 */
   serverTime?: Date;
 };
 
 // ── sendMessage ──────────────────────────────────────────────────────────────
 const schemaActionInputSendMessage = z.object({
   roomId: roomIdSchema,
-  /** 1..MESSAGE_MAX_LEN characters. Empty/whitespace rejected by the service. */
+  /** 1..MESSAGE_MAX_LEN 字符。空/空白由 service 拒绝。 */
   content: z.string().min(1).max(MESSAGE_MAX_LEN),
 });
 export type ActionInputSendMessage = z.infer<typeof schemaActionInputSendMessage>;

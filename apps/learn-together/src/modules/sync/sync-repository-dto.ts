@@ -1,39 +1,34 @@
 /**
- * Repository-layer DTOs for the sync module.
+ * sync 模块的 repository 层 DTO。
  *
- * The sync module is the realtime heart of a room: every ~3s each online
- * member's client calls syncRoom, which (1) refreshes the caller's heartbeat,
- * (2) lazily sweeps stale memberships in the room, (3) auto-zeros the caller's
- * expired-but-unfilled check-in slots, (4) dissolves the room if it has no
- * owner / owner timed out / zero online members, and (5) returns presence,
- * new messages, and the next due check-in slot. The Cron sweep
- * (app/api/cron/sweep) replays (2)+(3)+(4) over the whole DB so offline users
- * and abandoned rooms still get cleaned up.
+ * sync 模块是一个房间的实时心脏：每个在线成员的客户端约每 3s 调一次 syncRoom，
+ * 它 (1) 刷新调用者心跳，(2) 懒清理房间内过期成员，(3) 给调用者过期未填的打卡
+ * slot 写 auto-0，(4) 在房间无房主 / 房主超时 / 零在线成员时解散房间，(5) 返回
+ * presence、新消息和下一个到期打卡 slot。Cron sweep（app/api/cron/sweep）对全
+ * 库重放 (2)+(3)+(4)，使离线用户和废弃房间仍被清理。
  *
- * All Date-typed values are UTC instants; we never store local time.
+ * 所有 Date 类型值都是 UTC 瞬时；我们从不存本地时间。
  */
 
-// Re-export so service/repository/cron call sites use a single LEFT_REASON
-// source. room-repository-dto owns the canonical constants; sync writes
-// TIMEOUT (lazy sweep + cron) and DISSOLVED (room dissolution) and so depends
-// on those values being identical to the ones room-repository writes.
+// 再导出，使 service/repository/cron 调用点用单一 LEFT_REASON 真源。
+// room-repository-dto 拥有规范常量；sync 写 TIMEOUT（懒清理 + cron）和
+// DISSOLVED（房间解散），因此依赖这些值与 room-repository 写的完全相同。
 export { LEFT_REASON, type LeftReason } from "../room/room-repository-dto";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Snapshot types passed into pure domain functions (no Prisma coupling)
+// 传入纯领域函数的快照类型（无 Prisma 耦合）
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Minimal room shape needed for the dissolve decision. */
+/** 解散决策所需的最小房间形状。 */
 export type RepoRoomForDissolve = {
   id: string;
   ownerId: string | null;
   dissolvedAt: Date | null;
 };
 
-/** Minimal membership shape needed for both presence-overlap and dissolve
- * checks. `userId` is nullable because User account deletion SetNulls the FK;
- * the dissolve check matches on `userId === room.ownerId` so null-user rows
- * simply never match an owner. */
+/** presence 重叠和解散检查都需要的最小成员形状。`userId` 可空，因为 User 账号
+ * 删除会把 FK SetNull；解散检查匹配 `userId === room.ownerId`，所以 null 用户行
+ * 永远不会匹配某个房主。 */
 export type RepoMembershipSnapshot = {
   userId: string | null;
   joinedAt: Date;
@@ -41,13 +36,13 @@ export type RepoMembershipSnapshot = {
   leftAt: Date | null;
 };
 
-/** Membership shape used by the presence-overlap test (slot coverage). */
+/** presence 重叠测试（slot 覆盖）使用的成员形状。 */
 export type RepoMembershipInterval = {
   joinedAt: Date;
   leftAt: Date | null;
 };
 
-/** A presence-list row returned to the client (denormalized User fields). */
+/** 返回给客户端的 presence 列表行（反规范化的 User 字段）。 */
 export type RepoPresenceUser = {
   userId: string;
   name: string;
@@ -55,12 +50,11 @@ export type RepoPresenceUser = {
   image: string | null;
 };
 
-/** A check-in slot the caller owes (returned as `checkInDue` in the sync
- * payload). Defined at the lowest DTO layer so service + action layers share
- * the same shape without import cycles. */
+/** 调用者欠的一个打卡 slot（在 sync 负载里以 `checkInDue` 返回）。定义在最
+ * 底层 DTO，使 service + action 层共享同一形状而无 import 环。 */
 export type CheckInDue = { slotStart: Date; slotEnd: Date };
 
-/** A chat-message row returned to the client (denormalized sender fields). */
+/** 返回给客户端的聊天消息行（反规范化的发送者字段）。 */
 export type RepoChatMessageSummary = {
   id: string;
   userId: string | null;
@@ -72,7 +66,7 @@ export type RepoChatMessageSummary = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Repo input types
+// Repo 输入类型
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoInputHeartbeat = {
@@ -90,9 +84,9 @@ export type RepoInputSweepStale = {
 export type RepoInputAutoZero = {
   roomId: string;
   userId: string;
-  /** Caller's CURRENT OPEN membership interval (joinedAt..null). */
+  /** 调用者当前 OPEN 成员的区间（joinedAt..null）。 */
   membership: RepoMembershipInterval;
-  /** Room.schedule — array of { startMin, endMin }. */
+  /** Room.schedule —— { startMin, endMin } 数组。 */
   schedule: unknown;
   now: Date;
 };
@@ -110,7 +104,7 @@ export type RepoInputGetPresence = {
 
 export type RepoInputGetMessagesAfter = {
   roomId: string;
-  /** Id of the last message the client has; null/empty → latest 50. */
+  /** 客户端有的最后一条消息 id；null/空 → 最新 50 条。 */
   lastMessageId: string | null;
   take: number;
 };
@@ -118,7 +112,7 @@ export type RepoInputGetMessagesAfter = {
 export type RepoInputFindCheckInDue = {
   roomId: string;
   userId: string;
-  /** Concrete Date bounds of the slot to check (from computeSlotBoundaries). */
+  /** 要检查的 slot 的具体 Date 边界（来自 computeSlotBoundaries）。 */
   slotStart: Date;
   slotEnd: Date;
 };
@@ -130,12 +124,12 @@ export type RepoInputCreateMessage = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Cron input
+// Cron 输入
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoInputCronSweepAllRooms = {
   now: Date;
   timeoutMs: number;
-  /** Bound for "recently modified membership" scan window (ms back from now). */
+  /** "近期修改的成员"扫描窗口的上界（距 now 往前的 ms）。 */
   membershipRecencyMs: number;
 };

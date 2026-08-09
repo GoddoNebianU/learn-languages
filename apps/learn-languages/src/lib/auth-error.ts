@@ -1,16 +1,16 @@
 /**
- * Shared auth-error detection utilities.
+ * 共享的认证错误检测工具。
  *
- * Server actions that use `callAI` or check `getCurrentUserId` return
- * `{ success: false, message: "Unauthorized" }` when unauthenticated.
- * This module provides the canonical way to detect that on the client.
+ * 使用 `callAI` 或检查 `getCurrentUserId` 的 server action 在未认证时返回
+ * `{ success: false, message: "Unauthorized" }`。本模块提供在客户端检测这种情况的
+ * 规范方法。
  */
 
 export const AUTH_ERROR_CODE = "UNAUTHORIZED" as const;
 
 /**
- * Check if a server action result message indicates an auth failure.
- * Works across the server/client boundary (no instanceof needed).
+ * 检查某 server action 结果消息是否表示认证失败。跨服务端 / 客户端边界可用
+ * （无需 instanceof）。
  */
 export function isUnauthorizedMessage(message: string | undefined | null): boolean {
   if (!message) return false;
@@ -18,8 +18,8 @@ export function isUnauthorizedMessage(message: string | undefined | null): boole
 }
 
 /**
- * Check if an Error object represents an auth failure.
- * Handles both AIGatewayError (from the gateway) and generic "Unauthorized" errors.
+ * 检查一个 Error 对象是否表示认证失败。同时处理 AIGatewayError（来自网关）和
+ * 通用的 "Unauthorized" 错误。
  */
 export function isAuthError(error: unknown): boolean {
   if (error instanceof Error) {
@@ -30,8 +30,7 @@ export function isAuthError(error: unknown): boolean {
 }
 
 /**
- * Check if a server action result (the { success, message } pattern)
- * indicates an auth failure.
+ * 检查某 server action 结果（{ success, message } 模式）是否表示认证失败。
  */
 export function isUnauthorizedResult(result: { success: boolean; message?: string }): boolean {
   return !result.success && isUnauthorizedMessage(result.message);

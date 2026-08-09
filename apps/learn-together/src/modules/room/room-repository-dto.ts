@@ -1,22 +1,22 @@
 /**
- * Repository-layer DTOs for the room module + the leftReason string constants.
+ * room 模块的 repository 层 DTO + leftReason 字符串常量。
  *
- * leftReason is a plain String? column (no Prisma enum) so the values are
- * centralized here to keep service/repository/agent callers consistent.
+ * leftReason 是普通 String? 列（无 Prisma enum），所以值集中在这里以保持
+ * service/repository/agent 调用者一致。
  */
 
-/** Why a RoomMembership row was closed. Stored on RoomMembership.leftReason. */
+/** 一条 RoomMembership 行为何被关闭。存在 RoomMembership.leftReason 上。 */
 export const LEFT_REASON = {
-  /** Member called leaveRoom voluntarily. */
+  /** 成员主动调用 leaveRoom。 */
   LEFT: "LEFT",
-  /** Presence timed out (lastSeenAt stale); set by sync lazy-sweep / Cron. */
+  /** presence 超时（lastSeenAt 过期）；由 sync 懒清理 / Cron 设置。 */
   TIMEOUT: "TIMEOUT",
-  /** Owner dissolved the room; all open memberships closed with this. */
+  /** 房主解散了房间；所有 open 成员以此原因关闭。 */
   DISSOLVED: "DISSOLVED",
 } as const;
 export type LeftReason = (typeof LEFT_REASON)[keyof typeof LEFT_REASON];
 
-/** Room shape returned to the service layer (plain, no Prisma coupling). */
+/** 返回给 service 层的房间形状（普通对象，无 Prisma 耦合）。 */
 export type RepoRoom = {
   id: string;
   name: string;
@@ -28,7 +28,7 @@ export type RepoRoom = {
   dissolvedAt: Date | null;
 };
 
-/** Active-room summary for the lobby (getActiveRooms / searchRooms). */
+/** 大厅用的活跃房间摘要（getActiveRooms / searchRooms）。 */
 export type RepoActiveRoom = {
   id: string;
   name: string;

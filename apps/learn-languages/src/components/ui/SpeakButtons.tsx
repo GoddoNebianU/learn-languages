@@ -18,13 +18,12 @@ interface SpeakButtonsProps {
   /** TTS 音色性别，课程对话行/文章按朗读者性别传入；默认 female。 */
   voice?: TtsVoice;
   /**
-   * Called when play/regenerate fails with a NON-auth error.
-   * Auth failures (not logged in / session expired) are handled centrally
-   * inside SpeakButtons via the login toast, so callers never need to wire up
-   * auth UX — and this callback is never invoked for auth errors.
+   * play/regenerate 因非 auth 错误失败时调用。
+   * auth 失败（未登录 / session 过期）由 SpeakButtons 内部通过 login toast 集中处理，
+   * 调用方无需自己接 auth UX —— 且 auth 错误永远不会触发此回调。
    */
   onError?: (error: unknown) => void;
-  /** When false, shows auth error immediately instead of attempting TTS. Default true. */
+  /** 为 false 时立即显示 auth 错误，而非尝试 TTS。默认 true。 */
   isLoggedIn?: boolean;
 }
 
@@ -48,7 +47,7 @@ export function SpeakButtons({
       return;
     }
     fn(text, voice).catch((err) => {
-      // isLoggedIn can be stale (session expired since render): re-check here.
+      // isLoggedIn 可能已过期（自渲染以来 session 过期）：在此重新检查。
       if (isAuthError(err)) {
         handleError(err, t("pleaseLogin"));
         return;

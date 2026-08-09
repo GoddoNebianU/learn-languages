@@ -34,7 +34,7 @@ import {
 
 const log = createLogger("room-service");
 
-/** Load a room or throw ExpectedError. A dissolved room is treated as gone. */
+/** 加载房间或抛 ExpectedError。已解散的房间视为已不存在。 */
 async function loadLiveRoom(roomId: string): Promise<RepoRoom> {
   const room = await repoGetRoomById({ id: roomId });
   if (!room) {

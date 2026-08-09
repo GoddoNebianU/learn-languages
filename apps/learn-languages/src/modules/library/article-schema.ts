@@ -1,44 +1,42 @@
 import { z } from "zod";
 
 /**
- * Canonical schema for a library article JSON file.
+ * 资源库文章 JSON 文件的规范 schema。
  *
- * Single source of truth — imported by both the runtime loader
- * (src/modules/library/library-data.ts) and the generation script
- * (scripts/library-gen/library-types.ts), so generated output always
- * matches what the loader validates (same pattern as course-content-schemas).
+ * 唯一真源——运行时加载器（src/modules/library/library-data.ts）和生成脚本
+ * （scripts/library-gen/library-types.ts）都 import 它，因此生成产物始终与加载器
+ * 校验的内容一致（与 course-content-schemas 相同的模式）。
  *
- * Each article is in ONE language only: no translation, IPA, gloss, or
- * explanation. `paragraphs` drives per-paragraph TTS; `gender` drives the
- * narrator voice for full-text + per-paragraph reading.
+ * 每篇文章只有一种语言：不含翻译、IPA、注释或讲解。`paragraphs` 驱动逐段 TTS；
+ * `gender` 决定整篇及逐段朗读的朗读者音色。
  */
 export const articleSchema = z.object({
-  /** URL-safe slug; also the JSON filename (e.g. "spring-festival"). */
+  /** URL 安全的 slug；同时也是 JSON 文件名（如 "spring-festival"）。 */
   slug: z.string(),
-  /** Article title, written in the article's own language. */
+  /** 文章标题，以文章自身语言书写。 */
   title: z.string(),
-  /** Display name of the article language, for listing/filtering (e.g. "Uyghur"). */
+  /** 文章语言的显示名，用于列表 / 筛选（如 "Uyghur"）。 */
   language: z.string(),
-  /** 1-2 sentence summary for the listing card, in the article's language. */
+  /** 1-2 句摘要，用于列表卡片，以文章自身语言书写。 */
   excerpt: z.string(),
-  /** Narrator voice for TTS. */
+  /** TTS 朗读者音色。 */
   gender: z.enum(["male", "female"]),
-  /** Body, one string per paragraph (drives per-paragraph TTS). */
+  /** 正文，每段一个字符串（驱动逐段 TTS）。 */
   paragraphs: z.array(z.string()).min(1),
-  /** Topic/category label for grouping in the listing (e.g. "Culture"). Optional. */
+  /** 主题 / 分类标签，用于列表分组（如 "Culture"）。可选。 */
   topic: z.string().optional(),
-  /** ISO date string for display ordering. Optional. */
+  /** ISO 日期字符串，用于展示排序。可选。 */
   createdAt: z.string().optional(),
 });
 
 export type Article = z.infer<typeof articleSchema>;
 
-/** Full article with a convention-derived cover illustration (if the PNG exists). */
+/** 完整文章，附带按约定推导的封面插图（若 PNG 存在）。 */
 export type ArticleDetail = Article & {
   illustration?: { path: string; alt: string };
 };
 
-/** Trimmed listing summary (no body) — what the listing page receives. */
+/** 裁剪后的列表摘要（无正文）——列表页接收的内容。 */
 export type ArticleSummary = {
   slug: string;
   title: string;
@@ -46,6 +44,6 @@ export type ArticleSummary = {
   excerpt: string;
   topic?: string;
   createdAt?: string;
-  /** True when a cover illustration PNG exists at public/library/{slug}.png. */
+  /** 当 public/library/{slug}.png 存在封面插图 PNG 时为 true。 */
   hasIllustration: boolean;
 };

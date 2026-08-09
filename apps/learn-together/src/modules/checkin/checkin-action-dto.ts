@@ -1,20 +1,18 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
 
-/** Hard cap on the optional note length (characters). The DB column is
- * @db.Text (effectively unlimited); this is an anti-abuse bound only, keeping
- * the check-in note a "brief description" rather than an essay. */
+/** 可选 note 长度的硬上限（字符）。DB 列是 @db.Text（实际上无限）；这只是
+ * 一个反滥用边界，使打卡 note 保持"简短描述"而非长文。 */
 const NOTE_MAX_LEN = 5_000;
 
 const roomIdSchema = z.string().min(1);
 
 // ── submitCheckIn ────────────────────────────────────────────────────────────
 //
-// `slotStart`/`slotEnd` arrive as ISO strings (RSC flight serialization of the
-// Date the client read from store.checkInDue). `z.coerce.date()` parses them
-// back into Date instances. `rating` is validated 0..5 here (action-layer
-// guard) AND re-validated in the service (defense-in-depth — never trust the
-// caller).
+// `slotStart`/`slotEnd` 以 ISO 字符串到达（客户端从 store.checkInDue 读取的
+// Date 经 RSC flight 序列化）。`z.coerce.date()` 把它们解析回 Date 实例。
+// `rating` 在这里校验 0..5（action 层守卫），并在 service 里再校验一次
+//（纵深防御 —— 永远不信调用者）。
 const schemaActionInputSubmitCheckIn = z.object({
   roomId: roomIdSchema,
   slotStart: z.coerce.date(),

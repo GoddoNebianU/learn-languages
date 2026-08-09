@@ -3,14 +3,12 @@
 import type { InflectionNoteData } from "@/shared/types/dictionary-type";
 
 /**
- * Renders a structured inflection note with each term and arrow in its own
- * isolated HTML element (<bdi dir="auto">). This prevents the browser's
- * bidirectional algorithm from reordering the word-arrow-word chain for RTL
- * scripts (Arabic/Uyghur).
+ * 渲染结构化的变形注释，每个词项和箭头各放在独立的隔离 HTML 元素
+ * （<bdi dir="auto">）中。这能阻止浏览器的双向算法对 RTL 文字
+ * （阿拉伯文/维文）的「词-箭头-词」链做重排。
  *
- * The data arrives pre-structured from the LLM (see stage1-preprocess prompt)
- * — no string parsing needed here. Each chain term and each arrow naturally
- * becomes a separate element.
+ * 数据从 LLM 到达时已结构化（见 stage1-preprocess prompt）—— 此处无需
+ * 字符串解析。链上的每个词项和每个箭头天然成为独立元素。
  */
 interface InflectionNoteProps {
   note: InflectionNoteData;

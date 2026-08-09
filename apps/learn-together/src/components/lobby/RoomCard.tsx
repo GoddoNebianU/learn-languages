@@ -10,20 +10,17 @@ import type { ActionRoomSummary } from "@/modules/room/room-action-dto";
 
 interface RoomCardProps {
   room: ActionRoomSummary;
-  /** Called when a password-protected room is clicked; opens the password gate. */
+  /** 点击受密码保护的房间时调用；打开密码门。 */
   onJoinPassword: (room: ActionRoomSummary) => void;
 }
 
 /**
- * One active room. An open room is a real anchor (Link) so it is crawlable and
- * middle-clickable; a password room is a clickable Card whose click opens the
- * password gate (the room page itself requires membership, so the join must
- * happen first). Both share the same card hover treatment (card/shadow aesthetic
- * mirrored from the learn-everything portal).
+ * 一个活跃房间。开放房间是真正的锚（Link），使其可爬、可中键点；密码房间是
+ * 可点击的 Card，其点击打开密码门（房间页本身要求成员关系，所以加入必须先发生）。
+ * 两者共享同样的卡片 hover 处理（card/shadow 美学镜像自 learn-everything 门户）。
  *
- * Owner is shown as an indicator badge only — ActionRoomSummary carries an
- * opaque ownerId, not a display name (resolving names would touch the room
- * module, out of scope here).
+ * 房主仅作为指示 badge 显示 —— ActionRoomSummary 带的是不透明的 ownerId，不是
+ * 显示名（解析名字会碰到 room 模块，超出此处范围）。
  */
 export function RoomCard({ room, onJoinPassword }: RoomCardProps) {
   const t = useTranslations("lobby");

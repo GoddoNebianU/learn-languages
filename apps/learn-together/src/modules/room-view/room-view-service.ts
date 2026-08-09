@@ -1,18 +1,17 @@
 /**
- * Service for room-view — thin orchestration over the repository. No domain
- * rules to enforce here (unlike room/sync): this module is pure read-through
- * for the room page. Kept as its own layer for parity with room/sync so the
- * page always calls actions, never the repo directly.
+ * room-view 的 service —— 在 repository 之上的薄编排。这里没有领域规则要执行
+ *（与 room/sync 不同）：本模块对房间页是纯透传读。作为独立层保留以与 room/sync
+ * 对齐，使页面始终调 action，绝不直接调 repo。
  *
- * Returns the full action-result envelope ({success, message, …}) so the
- * action wrapper (withActionErrorHandling) can short-circuit to a failure
- * result on ExpectedError without a shape mismatch (mirrors room-service).
+ * 返回完整 action-result 信封（{success, message, …}），使 action 包装器
+ *（withActionErrorHandling）能在 ExpectedError 时短路到失败结果而无形状不匹配
+ *（镜像 room-service）。
  */
 
 import { repoGetRoomStats, repoGetRoomView } from "./room-view-repository";
 import type { RoomStats, RoomView } from "./room-view-dto";
 
-/** Cap on CheckIns returned for the stats snapshot (newest first). */
+/** 统计快照返回的 CheckIn 上限（最新在前）。 */
 const STATS_TAKE = 100;
 
 export type ServiceOutputGetRoomView = {

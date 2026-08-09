@@ -5,9 +5,9 @@ import { createLogger } from "@/lib/logger";
 const log = createLogger("api-auth");
 
 /**
- * Verify a Bearer API key from a REST request. Returns userId if valid, null otherwise.
- * Updates lastUsedAt (fire-and-forget). Revoked/expired keys are logged as
- * security signals (someone is trying a known-but-invalid token).
+ * 校验 REST 请求中的 Bearer API 密钥。有效则返回 userId，否则返回 null。更新
+ * lastUsedAt（fire-and-forget）。已吊销 / 过期的密钥会被记为安全信号（有人在尝试
+ * 已知但无效的 token）。
  */
 export async function getApiUserId(request: Request): Promise<string | null> {
   const auth = request.headers.get("authorization");

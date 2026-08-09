@@ -14,7 +14,7 @@ export type ServiceOutputLookUp = {
   inflectionNote?: InflectionNoteData;
 };
 
-/** Schema for validating cached dictionary lookup results read from AiCache. */
+/** 校验从 AiCache 读取的缓存词典查询结果的 schema。 */
 export const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> = z.object({
   standardForm: z.string(),
   entries: z.array(

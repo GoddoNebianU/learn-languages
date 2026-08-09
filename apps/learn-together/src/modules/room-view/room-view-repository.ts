@@ -1,8 +1,8 @@
 /**
- * Repository for room-view — read-only Prisma queries that join Room +
- * RoomMembership + CheckIn + User for the room page. Mirrors the room/sync
- * repo discipline (plain async fns, no domain logic, Prisma-typed in / plain
- * DTO out) but is a separate module so T19/T21 repos stay untouched.
+ * room-view 的 repository —— 为房间页连接 Room + RoomMembership + CheckIn + User
+ * 的只读 Prisma 查询。镜像 room/sync 的 repository 纪律（普通 async 函数，无
+ * 领域逻辑，Prisma 类型进 / 普通 DTO 出），但是独立模块，使 T19/T21 的 repo
+ * 保持不动。
  */
 
 import { prisma } from "@/lib/db";
@@ -26,9 +26,8 @@ type RoomRow = {
 };
 
 /**
- * Load room metadata + the caller's membership/ownership flags in two queries.
- * Returns null when the room does not exist OR is dissolved — the page treats
- * both as "redirect to lobby" (a dissolved room is gone, not 404-worthy).
+ * 两次查询加载房间元信息 + 调用者的成员/所有权标志。房间不存在或已解散时返回
+ * null —— 页面把两者都当作"跳转大厅"处理（已解散的房间是没了，不值得 404）。
  */
 export async function repoGetRoomView(input: RepoInputGetRoomView): Promise<RoomView | null> {
   const room = (await prisma.room.findUnique({
@@ -69,9 +68,9 @@ const ANON_NAME = "";
 const ANON_USERNAME = "";
 
 /**
- * Recent CheckIns for the room with sender names. userId may be null (account
- * deleted, SetNull) — those rows keep their slot/rating for aggregate accuracy
- * but show an anonymous name. Capped by `take` (newest first).
+ * 房间最近带发送者名字的 CheckIn。userId 可能为 null（账号已删，SetNull）——
+ * 这些行保留 slot/rating 以保证聚合精度，但显示匿名名字。由 `take` 封顶
+ *（最新在前）。
  */
 export async function repoGetRoomStats(input: RepoInputGetRoomStats): Promise<{
   checkIns: RoomStatsCheckIn[];

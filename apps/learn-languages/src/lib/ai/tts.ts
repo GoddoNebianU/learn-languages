@@ -59,9 +59,8 @@ function authHeaders(apiKey: string): Record<string, string> {
   };
 }
 
-// OmniVoice `output` is observed as either a bare URL string or `{ uri }`.
-// `.passthrough()` keeps other keys; canonical shapes are validated explicitly,
-// anything else falls through to a recursive URL search.
+// OmniVoice 的 `output` 观察到的形态既可能是裸 URL 字符串，也可能是 `{ uri }`。
+// `.passthrough()` 保留其他键；规范形态会被显式校验，其余则回落到递归 URL 搜索。
 const audioOutputSchema = z.union([z.string(), z.object({ uri: z.string() }).passthrough()]);
 
 function findHttpUrl(value: unknown): string | null {
@@ -88,8 +87,8 @@ function extractAudioUri(output: unknown): string | null {
   return findHttpUrl(output);
 }
 
-// `.passthrough()` preserves unknown fields so error/metadata variations
-// across OmniVoice versions stay visible in logs without breaking the parse.
+// `.passthrough()` 保留未知字段，使 OmniVoice 各版本间的 error / metadata 变体在
+// 日志中仍可见，且不会破坏 parse。
 const omnivoiceTaskSchema = z
   .object({
     status: z.number(),
@@ -325,7 +324,7 @@ async function fetchPrimaryTtsAudio(
       output: { ok: true, audioBytes: buffer.byteLength, contentType },
       latencySec: (performance.now() - startedAt) / 1000,
       httpStatus: 200,
-      // TTS is not token-priced — intentionally omit usage fields; PostHog still tracks latency/success/volume.
+      // TTS 不按 token 计价——故意省略 usage 字段；PostHog 仍记录延迟/成功/音量。
     });
 
     return { ok: true, buffer, contentType };
@@ -371,8 +370,8 @@ export async function synthesizeTts(
       };
     });
   } catch (e) {
-    // Re-throw auth errors so callers can show a login prompt instead of
-    // silently returning null (which produces a confusing "TTS unavailable").
+    // 重新抛出认证错误，让调用方能显示登录提示，而不是静默返回 null（那会产生
+    // 令人困惑的「TTS 不可用」）。
     const { isAuthError } = await import("@/lib/auth-error");
     if (isAuthError(e)) throw e;
     return null;

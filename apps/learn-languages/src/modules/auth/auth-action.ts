@@ -44,11 +44,11 @@ export async function signOutAction() {
       entityType: "session",
     });
 
-    // Then hand off to the host: a subdomain response cannot delete a parent-
-    // domain (`.lernu.cc`) cookie — only the host that set it can (RFC 6265).
+    // 然后交由宿主处理：子域的响应无法删除父域（`.lernu.cc`）的 cookie——只有设置它的
+    // 宿主才能删（RFC 6265）。
     redirect(hostLogoutUrl());
   } catch (e) {
-    // redirect() throws NEXT_REDIRECT which must be re-thrown, not swallowed.
+    // redirect() 会抛出 NEXT_REDIRECT，必须重新抛出，不能吞掉。
     if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) {
       throw e;
     }
@@ -112,8 +112,7 @@ export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> 
         return UNAUTHORIZED_RESULT;
       }
 
-      // Sign out first while session still exists in DB. Soft-fail: even if
-      // signOut throws, we still want to delete the account.
+      // 先在 session 仍存在于 DB 时登出。软失败：即使 signOut 抛错，我们仍要删除账号。
       try {
         await auth.api.signOut({ headers: await headers() });
       } catch (e) {

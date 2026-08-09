@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/config/i18n";
 
-// Order matters: first prefix match in Accept-Language wins. Uyghur ("ug")
-// must be checked before any unrelated two-letter code that could shadow it.
+// 顺序重要：Accept-Language 里第一个前缀匹配胜出。维吾尔语（"ug"）必须在任何
+// 可能遮蔽它的不相关两字母代码之前检查。
 const LOCALE_PREFIXES: ReadonlyArray<{ prefix: string; locale: string }> = [
   { prefix: "ug", locale: "ug-CN" },
   { prefix: "zh", locale: "zh-CN" },

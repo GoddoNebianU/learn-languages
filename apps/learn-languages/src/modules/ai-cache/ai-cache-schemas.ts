@@ -5,17 +5,15 @@ import { serviceOutputLookUpSchema } from "@/modules/dictionary/dictionary-servi
 import { serviceOutputExplainSchema } from "@/modules/explain/explain-service-dto";
 
 /**
- * Every operation that can flow through the AI cache gateway.
- * Tightening callAI/getCached to this union means a typo'd or
- * unregistered operation is a compile error, not a silent cache miss.
+ * 可以流经 AI 缓存网关的每个 operation。把 callAI/getCached 收紧到这个联合类型，
+ * 意味着拼写错误或未注册的 operation 是编译错误，而非静默缓存未命中。
  */
 export type AiOperation = "translate" | "dictionary" | "ipa" | "language" | "tts" | "explain";
 
 /**
- * One Zod schema per operation. `satisfies Record<AiOperation, z.ZodType>`
- * makes the compiler flag any operation added to the union above but
- * missing a schema here — the "forgot to validate" failure mode is
- * structurally impossible.
+ * 每个 operation 对应一个 Zod schema。`satisfies Record<AiOperation, z.ZodType>`
+ * 使编译器对「加到了上面的联合却漏了 schema」报错——「忘记校验」这种失败模式在结构
+ * 上不可能发生。
  */
 const OPERATION_SCHEMAS = {
   translate: sharedTranslationResultSchema,
@@ -27,9 +25,8 @@ const OPERATION_SCHEMAS = {
 } satisfies Record<AiOperation, z.ZodType>;
 
 /**
- * Look up the validation schema for an operation.
- * Returns undefined for unknown operations (defensive — callers fall
- * back to an unvalidated read rather than crashing).
+ * 查找某 operation 的校验 schema。未知 operation 返回 undefined（防御性——调用方
+ * 回退到不校验的读取，而非崩溃）。
  */
 export function getOperationSchema(operation: string): z.ZodType | undefined {
   return OPERATION_SCHEMAS[operation as AiOperation];

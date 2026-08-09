@@ -1,18 +1,17 @@
 /* ==========================================================================
- * error-states.tsx — shared error boundary + 404 presentational components
+ * error-states.tsx — 共享的错误边界 + 404 纯展示组件
  *
- * Each app creates its own app/error.tsx and app/not-found.tsx (Next.js route
- * handlers) that delegate to these. The shared components read translations
- * from the `shared.Errors` namespace so the strings are centralized in the
- * shared-business message bundle.
+ * 各 app 创建自己的 app/error.tsx 和 app/not-found.tsx（Next.js 路由处理
+ * 文件），委托给这些组件。共享组件从 `shared.Errors` 命名空间读取翻译，
+ * 使字符串集中在 shared-business 的 message bundle 中。
  *
- * ErrorState is a client component (Next.js error.tsx must be "use client").
- * NotFoundState is a server component (Next.js not-found.tsx can be async).
+ * ErrorState 是客户端组件（Next.js 的 error.tsx 必须为 "use client"）。
+ * NotFoundState 是服务端组件（Next.js 的 not-found.tsx 可以是 async）。
  * ========================================================================== */
 import { Button } from "@goddonebianu/design-system/button";
 import { Container } from "@goddonebianu/design-system/container";
 
-/** Client-side error boundary body. Call from app/error.tsx. */
+/** 客户端错误边界主体。从 app/error.tsx 调用。 */
 export function ErrorState({
   title,
   message,
@@ -37,7 +36,7 @@ export function ErrorState({
   );
 }
 
-/** Server-side 404 body. Call from app/not-found.tsx. */
+/** 服务端 404 主体。从 app/not-found.tsx 调用。 */
 export function NotFoundState({
   title,
   description,

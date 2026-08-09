@@ -4,8 +4,8 @@ import { getUyghurManifest } from "@/lib/grammar/grammar-data";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://lang.lernu.cc";
 
 /**
- * Per-chapter routes under /grammar/uyghur/[chapter] — generated from
- * the manifest so new chapters automatically appear in the sitemap.
+ * /grammar/uyghur/[chapter] 下的逐章路由 —— 从 manifest 生成，
+ * 新章节会自动出现在 sitemap 中。
  */
 const GRAMMAR_CHAPTER_ROUTES = (() => {
   const manifest = getUyghurManifest();
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const route of STATIC_ROUTES) {
-    // Default locale (en-US) — no locale prefix
+    // 默认 locale（en-US）—— 无 locale 前缀
     entries.push({
       url: `${BASE_URL}${route.path}`,
       lastModified: new Date(),
@@ -49,8 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.priority,
     });
 
-    // Other locales — no URL prefix since locale is cookie-based,
-    // but declare alternate language versions
+    // 其他 locale —— 无 URL 前缀（locale 基于 cookie），
+    // 但声明 alternate 语言版本
     for (const locale of LOCALES) {
       if (locale === "en-US") continue;
       entries.push({

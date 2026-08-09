@@ -31,7 +31,7 @@ export async function repoFindUserStreak(userId: string): Promise<{
     where: { userId },
     select: { currentStreak: true, longestStreak: true, lastActiveDate: true },
   });
-  // No profile row yet → treat as zero streak (matches UserProfile @default(0)).
+  // 尚无 profile 行 → 视为零 streak（与 UserProfile @default(0) 一致）。
   return profile ?? { currentStreak: 0, longestStreak: 0, lastActiveDate: null };
 }
 

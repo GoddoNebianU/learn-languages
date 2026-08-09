@@ -1,22 +1,22 @@
 /**
- * Shared Zod schema fragments.
+ * 共享的 Zod schema 片段。
  *
- * Eliminates 8+ copies of visibility enum, 41+ copies of positiveId,
- * and 4+ copies of pagination schema across DTO files and API routes.
+ * 消除 DTO 文件和 API 路由中 8+ 份 visibility 枚举、41+ 份 positiveId、4+ 份分页
+ * schema 的副本。
  *
- * Note: visibility enum order is unified to ["PUBLIC", "PRIVATE"]
- * (previously some files used ["PRIVATE", "PUBLIC"]).
+ * 注意：visibility 枚举顺序统一为 ["PUBLIC", "PRIVATE"]（此前部分文件用的是
+ * ["PRIVATE", "PUBLIC"]）。
  */
 
 import z from "zod";
 
-/** Visibility enum — unified order across all DTOs and API routes. */
+/** visibility 枚举——所有 DTO 和 API 路由统一顺序。 */
 export const visibilitySchema = z.enum(["PUBLIC", "PRIVATE"]);
 
-/** Positive integer ID — used 41+ times across DTO files. */
+/** 正整数 ID——DTO 文件中用了 41+ 次。 */
 export const positiveId = z.number().int().positive();
 
-/** Pagination input schema — limit + offset. */
+/** 分页输入 schema——limit + offset。 */
 export const paginationSchema = z.object({
   limit: z.number().int().positive().optional(),
   offset: z.number().int().nonnegative().optional(),

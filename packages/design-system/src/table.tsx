@@ -66,8 +66,8 @@ export const TH = React.forwardRef<
 >(function TH({ className, children, ...props }, ref) {
   return (
     <th
-      // Hardcoded scope="col": does not fit row-header scenarios (TH as first
-      // cell of each row); no such usage exists in the repo today.
+      // 硬编码 scope="col"：不适用行表头场景（TH 作为每行第一个
+      // 单元格）；当前仓库中不存在该用法。
       scope="col"
       ref={ref}
       className={cn(

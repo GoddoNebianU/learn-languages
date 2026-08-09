@@ -54,8 +54,8 @@ export function Text({
   children,
   ...props
 }: TextProps) {
-  // D7: strong/em keep browser semantics despite preflight — class after
-  // className in cn() so tailwind-merge keeps the last (conflicting) utility.
+  // D7：strong/em 在 preflight 之后仍保留浏览器语义——在 cn() 中置于
+  // className 之后，使 tailwind-merge 保留最后一个（冲突的）utility。
   const semanticClass =
     Component === "strong" ? "font-bold" : Component === "em" ? "italic" : "";
   return (

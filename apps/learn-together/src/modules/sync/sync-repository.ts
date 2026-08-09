@@ -25,16 +25,16 @@ import {
 
 const log = createLogger("sync-repository");
 
-/** Prisma throws this error code on a unique-constraint violation. The auto-0
- * create + this guard together form the idempotent upsert pattern (Metis#2,
- * Metis#6): a sync and a Cron (or a sync and submitCheckIn) can race to write
- * the same (roomId, userId, slotStart); the loser hits P2002 and we no-op. */
+/** Prisma 在唯一约束冲突时抛此错误码。auto-0 写入 + 此守卫共同构成幂等 upsert
+ * 模式（Metis#2、Metis#6）：一个 sync 和一个 Cron（或一个 sync 和
+ * submitCheckIn）可能竞相写同一个 (roomId, userId, slotStart)；败方命中 P2002，
+ * 我们 no-op。 */
 function isUniqueViolation(e: unknown): boolean {
   return e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002";
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Room / membership reads
+// 房间 / 成员读取
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoRoomForSync = {
@@ -54,7 +54,7 @@ export async function repoGetRoomForSync(opts: {
   return room;
 }
 
-/** Caller's currently-open membership (leftAt null) or null. */
+/** 调用者当前的 open 成员（leftAt 为 null）或 null。 */
 export async function repoGetCallerOpenMembership(opts: {
   roomId: string;
   userId: string;
@@ -76,11 +76,11 @@ async function repoLoadMembershipSnapshots(roomId: string): Promise<RepoMembersh
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Heartbeat (caller refresh)
+// 心跳（调用者刷新）
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Refresh the caller's open-membership lastSeenAt. Returns false if the
- * caller had no open membership in this room (membership guard signal). */
+/** 刷新调用者 open 成员的 lastSeenAt。若调用者在本房间无 open 成员则返回 false
+ *（成员守卫信号）。 */
 export async function repoHeartbeat(input: RepoInputHeartbeat): Promise<boolean> {
   const result = await prisma.roomMembership.updateMany({
     where: { roomId: input.roomId, userId: input.userId, leftAt: null },
@@ -90,12 +90,11 @@ export async function repoHeartbeat(input: RepoInputHeartbeat): Promise<boolean>
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Lazy presence sweep (room-scoped)
+// 懒 presence 清理（房间作用域）
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Mark stale OPEN memberships in the room as TIMEOUT (leftAt=now). Returns
- * the number of rows closed. Idempotent: the `leftAt: null` filter means a
- * concurrent sweeper's writes are skipped. */
+/** 把房间内过期的 OPEN 成员标记为 TIMEOUT（leftAt=now）。返回关闭行数。幂等：
+ * `leftAt: null` 过滤使并发清理器的写入被跳过。 */
 export async function repoSweepStaleMemberships(input: RepoInputSweepStale): Promise<number> {
   const cutoff = new Date(input.now.getTime() - input.timeoutMs);
   const result = await prisma.roomMembership.updateMany({
@@ -109,22 +108,20 @@ export async function repoSweepStaleMemberships(input: RepoInputSweepStale): Pro
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Auto-0 (per-user expired-slot fallback)
+// Auto-0（每用户过期 slot 兜底）
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Auto-score 0 on every check-in slot in the user's membership interval that
- * ended before `now − CHECKIN_WINDOW_MS` and has no CheckIn row yet.
+/** 对用户成员区间内每个在 `now − CHECKIN_WINDOW_MS` 前结束且尚无 CheckIn 行的
+ * 打卡 slot 自动评 0。
  *
- * Idempotent via create + catch P2002 — races against submitCheckIn (T23) and
- * the Cron's own auto-0 are no-ops for the loser (Metis#2 / Metis#6). Returns
- * the number of new auto-0 rows written. */
+ * 经 create + catch P2002 实现幂等 —— 与 submitCheckIn（T23）和 Cron 自身的
+ * auto-0 的竞态对败方是 no-op（Metis#2 / Metis#6）。返回新写的 auto-0 行数。 */
 export async function repoAutoZeroExpiredSlots(input: RepoInputAutoZero): Promise<number> {
   const schedule = parseSchedule(input.schedule);
   if (schedule.length === 0) return 0;
   const cutoffMs = input.now.getTime() - CHECKIN_WINDOW_MS;
-  // Extend `fromMs` back one slot width so a slot that started just before
-  // the user joined (but still overlaps their membership) is enumerated;
-  // isUserPresentDuringSlot filters it back out when there's no real overlap.
+  // 把 `fromMs` 往前扩一个 slot 宽度，使恰在用户加入前开始（但仍在成员区间内
+  // 有重叠）的 slot 被枚举到；isUserPresentDuringSlot 在无真实重叠时把它过滤掉。
   const slotMs = SLOT_MINUTES * 60_000;
   const fromMs = input.membership.joinedAt.getTime() - slotMs;
   const slots = enumerateSlots(schedule, fromMs, cutoffMs);
@@ -160,15 +157,14 @@ export async function repoAutoZeroExpiredSlots(input: RepoInputAutoZero): Promis
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Dissolve-if-stale (single-room)
+// 过期即解散（单房间）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoDissolveResult = { dissolved: boolean; reason: string };
 
-/** Re-load the room + memberships (post-sweep) and dissolve if shouldDissolve
- * says so. The dissolve write is conditional on `dissolvedAt: null` so two
- * concurrent syncs can't double-dissolve; the loser's `updateMany` affects 0
- * rows and we treat it as already-dissolved. */
+/** 重新加载房间 + 成员（清理后），若 shouldDissolve 说该解散则解散。解散写入
+ * 以 `dissolvedAt: null` 为条件，使两个并发 sync 不会重复解散；败者的
+ * `updateMany` 影响 0 行，我们将其当作已解散处理。 */
 export async function repoDissolveIfStale(
   input: RepoInputDissolveIfStale
 ): Promise<RepoDissolveResult> {
@@ -203,7 +199,7 @@ export async function repoDissolveIfStale(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Presence / messages / check-in-due (read side)
+// presence / 消息 / check-in-due（读侧）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function repoGetPresence(input: RepoInputGetPresence): Promise<RepoPresenceUser[]> {
@@ -211,8 +207,8 @@ export async function repoGetPresence(input: RepoInputGetPresence): Promise<Repo
     where: { roomId: input.roomId, leftAt: null, lastSeenAt: { gte: input.cutoff } },
     select: { user: { select: { id: true, name: true, username: true, image: true } } },
   });
-  // user can be null if the account was deleted (SetNull on FK). Such rows
-  // have no displayable identity — drop them from the presence list.
+  // 账号被删时 user 可能为 null（FK 上 SetNull）。这些行没有可显示的身份 ——
+  // 从 presence 列表里丢弃。
   return rows
     .filter(
       (r): r is { user: { id: string; name: string; username: string; image: string | null } } =>
@@ -263,10 +259,9 @@ export async function repoGetMessagesAfter(
   }));
 }
 
-/** If the caller has NO CheckIn for the given slot, return the slot (the client
- * shows the dialog). Otherwise null. Per Metis#6 the caller must also be
- * "present" during the slot — that's the service's job to verify before
- * calling this. */
+/** 若调用者对给定 slot 没有 CheckIn，返回该 slot（客户端显示对话框）。否则
+ * null。依 Metis#6，调用者还必须在该 slot 期间"在场" —— 那由 service 在调用此
+ * 函数前验证。 */
 export async function repoFindCheckInDue(
   input: RepoInputFindCheckInDue
 ): Promise<{ slotStart: Date; slotEnd: Date } | null> {
@@ -285,7 +280,7 @@ export async function repoFindCheckInDue(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Create message
+// 创建消息
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function repoCreateMessage(input: RepoInputCreateMessage): Promise<string> {
@@ -297,5 +292,5 @@ export async function repoCreateMessage(input: RepoInputCreateMessage): Promise<
   return msg.id;
 }
 
-// Re-export for the service layer so callers don't need to know the default.
+// 为 service 层再导出，使调用者不必知道默认值。
 export { PRESENCE_TIMEOUT_MS };

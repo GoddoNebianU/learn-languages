@@ -9,13 +9,13 @@ import {
 } from "./checkin-action-dto";
 
 /**
- * Submit a user-posted check-in self-rating (T23). Member-only; window +
- * presence + schedule + rating/note guards live in the service. Idempotent via
- * @@unique[roomId, userId, slotStart] (P2002 catch) so a concurrent auto-0
- * (T21 sync/Cron) or client double-submit is a no-op for the loser (Metis#6).
+ * 提交用户填写的打卡自评（T23）。仅成员可用；窗口 + presence + schedule +
+ * rating/note 守卫在 service 里。经 @@unique[roomId, userId, slotStart]（P2002
+ * catch）实现幂等，使并发 auto-0（T21 sync/Cron）或客户端双击提交对败方是
+ * no-op（Metis#6）。
  *
- * The caller MUST be present during the slot (server-side membership interval
- * check) — the client clock is never trusted for eligibility.
+ * 调用者必须在该 slot 期间在场（服务端成员区间检查）—— 资格判定永远不信客户端
+ * 时钟。
  */
 export async function submitCheckIn(input: unknown): Promise<ActionOutputSubmitCheckIn> {
   const auth = await requireUserId();

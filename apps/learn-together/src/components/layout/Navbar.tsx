@@ -9,7 +9,7 @@ import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// Re-export so existing local imports of NavigationItem still work.
+// 再导出，使已有的 NavigationItem 本地 import 继续工作。
 export type { NavigationItem };
 
 export async function Navbar() {
@@ -19,11 +19,10 @@ export async function Navbar() {
   });
   const isLoggedIn = !!session;
 
-  // /profile and /settings routes do not exist on this consumer. Until they
-  // are added, the logged-in cluster exposes only the cross-subdomain sign-out
-  // entry — hostLogoutUrl() lands on the host's /logout page, which performs
-  // server-side signOut + clears the .lernu.cc cookie (the consumer cannot
-  // clear a parent-domain cookie per RFC 6265).
+  // /profile 和 /settings 路由在这个消费者上不存在。在它们被加上之前，已登录
+  // 集群只暴露跨子域登出入口 —— hostLogoutUrl() 落在宿主的 /logout 页面，它执行
+  // 服务端 signOut + 清除 .lernu.cc cookie（依 RFC 6265，消费者无法清除父域
+  // cookie）。
   const loggedInMobileItems: NavigationItem[] = [
     { label: t("sign_out"), href: hostLogoutUrl(), icon: <LogOut size={18} />, external: true },
   ];

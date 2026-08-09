@@ -1,7 +1,7 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
 
-/** A non-empty string id (cuid). Existence is enforced by the DB lookup. */
+/** 非空字符串 id（cuid）。存在性由 DB 查询强制。 */
 const roomIdSchema = z.string().min(1);
 const userIdSchema = z.string().min(1);
 

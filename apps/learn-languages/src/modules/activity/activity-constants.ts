@@ -1,10 +1,9 @@
 // @public
 /**
- * Centralized activity-action identifiers used by the audit log.
+ * 审计日志使用的集中化 activity-action 标识符。
  *
- * Format: `<namespace>.<verb>` so records stay greppable and filterable.
- * Keep this file free of runtime side-effects (no "use server") so it can be
- * imported from both server and client modules.
+ * 格式：`<namespace>.<verb>`，使记录易于 grep 和过滤。本文件保持无运行时副作用
+ * （不含 "use server"），以便能从服务端和客户端模块同时 import。
  */
 export const ACTIVITY_ACTIONS = {
   AUTH: {

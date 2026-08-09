@@ -2,7 +2,7 @@ import { randomBytes, createHash } from "crypto";
 
 const KEY_PREFIX = "ll_";
 
-/** Generate a new API key. Returns plaintext (shown ONCE to user) + hash + prefix for storage. */
+/** 生成新的 API 密钥。返回明文（仅向用户展示一次）+ hash + 用于存储的前缀。 */
 export function generateApiKey(): { plaintext: string; keyHash: string; keyPrefix: string } {
   const random = randomBytes(16).toString("hex");
   const plaintext = `${KEY_PREFIX}${random}`;

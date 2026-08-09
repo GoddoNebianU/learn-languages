@@ -10,7 +10,7 @@ import {
 import { smoothPitchBuffer } from "./math";
 
 interface UseAudioFilePitchOptions {
-  /** Called when fetch / decode / analyze fails. */
+  /** 拉取/解码/分析失败时调用。 */
   onError?: (e: unknown) => void;
 }
 
@@ -34,7 +34,7 @@ export function useAudioFilePitch(url: string, options?: UseAudioFilePitchOption
         const targetFPS = AUDIO_FILE_FPS;
         const hop = sampleRate / targetFPS; // 每帧间隔（采样点）
 
-        // pitchy detector
+        // pitchy 检测器
         const detector = PitchDetector.forFloat32Array(PITCH_DETECTOR_WINDOW);
         detector.minVolumeDecibels = MIN_VOLUME_DECIBELS_A;
         const input = new Float32Array(detector.inputLength);

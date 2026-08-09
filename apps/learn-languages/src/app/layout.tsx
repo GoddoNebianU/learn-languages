@@ -14,9 +14,9 @@ import { auth } from "@/lib/auth";
 import { PostHogProvider, type PostHogUser } from "./posthog-provider";
 import { ugFont } from "./fonts";
 
-// All pages in learn-languages require runtime data (session, DB, LLM config).
-// Force dynamic rendering to avoid build-time prerender failures when the DB
-// is unreachable during Docker build (DATABASE_URL points at localhost).
+// learn-languages 的所有页面都需要运行时数据（session、DB、LLM 配置）。
+// 强制动态渲染，避免 Docker build 期间 DB 不可达（DATABASE_URL 指向 localhost）
+// 时 build 时预渲染失败。
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
@@ -74,7 +74,7 @@ export default async function RootLayout({
       };
     }
   } catch {
-    // DB unavailable during build — PostHog identify skipped
+    // build 期间 DB 不可达 —— 跳过 PostHog identify
   }
 
   return (

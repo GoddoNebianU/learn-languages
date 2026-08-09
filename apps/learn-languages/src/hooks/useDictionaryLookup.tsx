@@ -5,22 +5,18 @@ import { DictionaryModal } from "@/components/ui/DictionaryModal";
 import { getDictDefLang } from "@/shared/constants/dictionary";
 
 /**
- * Word-lookup wiring shared by any page that renders clickable text and a
- * dictionary popup (course lessons, library articles, ...).
+ * 任何渲染可点击文本 + 词典弹窗的页面（课程课时、资源库文章等）共享的查词接线。
  *
- * Encapsulates the cross-cutting concern that was previously inlined in
- * LessonViewClient: the opened word + its context, the user's preferred
- * definition language (read from localStorage post-mount), and the modal
- * itself. `ClickableWords` is already a shared component — this hook wires it
- * to the shared `DictionaryModal` so consumers don't duplicate the glue.
+ * 封装了之前内联在 LessonViewClient 中的横切关注点：打开的词及其上下文、用户偏好的
+ * 释义语言（挂载后从 localStorage 读取）以及弹窗本身。`ClickableWords` 已经是共享
+ * 组件——本 hook 把它与共享的 `DictionaryModal` 接起来，使消费方不必重复粘合代码。
  *
- * `queryLang` is the language of the text being read (page-supplied, e.g. the
- * course language or the article language, lower-cased).
+ * `queryLang` 是所读文本的语言（页面提供，如课程语言或文章语言，小写）。
  *
- * Usage:
+ * 用法：
  *   const { onWordClick, dictionaryModal } = useDictionaryLookup(lang);
  *   <ClickableWords onClick={onWordClick}>{text}</ClickableWords>
- *   ...render tree...
+ *   ...渲染树...
  *   {dictionaryModal}
  */
 export function useDictionaryLookup(queryLang: string): {
@@ -32,7 +28,7 @@ export function useDictionaryLookup(queryLang: string): {
   const [defLang, setDefLang] = useState("english");
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only available post-mount
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage 仅挂载后可用
     setDefLang(getDictDefLang());
   }, []);
 

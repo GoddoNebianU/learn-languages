@@ -31,11 +31,9 @@ export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
     try {
       const result = await actionDeleteAccount();
       if (result.success) {
-        // Account deleted + DB session revoked server-side. Now hand off to
-        // the host: a subdomain response cannot delete a parent-domain
-        // (.lernu.cc) cookie — only the host that set it can (RFC 6265).
-        // Full-page navigation (not router.push) so the browser hits the
-        // host origin and the host's /logout clears the cookie.
+        // 账号已删除 + DB session 已在服务端吊销。现在移交给宿主：
+        // 子域响应无法删除父域（.lernu.cc）cookie —— 只有设置它的宿主能删（RFC 6265）。
+        // 整页跳转（非 router.push）让浏览器命中宿主 origin，由宿主的 /logout 清除 cookie。
         window.location.href = hostLogoutUrl();
       } else {
         handleResultMessage(result.message, t("deleteAccount.failed"));

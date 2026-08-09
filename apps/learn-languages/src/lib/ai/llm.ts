@@ -16,10 +16,9 @@ export type ChatMessage =
   | { role: "user"; content: string }
   | { role: "assistant"; content: string };
 
-// OpenAI-compatible chat completion transport schema. `passthrough` keeps
-// vendor-specific fields (reasoning, tool calls, logprobs) without breaking
-// validation. Same shape covers both non-stream (`message.content`) and
-// stream (`delta.content`) responses; the wrapper picks the right branch.
+// OpenAI 兼容的 chat completion 传输 schema。`passthrough` 保留厂商特有字段
+// （reasoning、tool calls、logprobs）而不破坏校验。同一形状同时覆盖非流式
+// （`message.content`）和流式（`delta.content`）响应；包裹层选择正确分支。
 const usageSchema = z
   .object({
     prompt_tokens: z.number().optional(),
@@ -48,7 +47,7 @@ const llmCompletionChunkSchema = z
   })
   .passthrough();
 
-/** Map the configured LLM endpoint to a PostHog provider ID for cost auto-calc. */
+/** 把配置的 LLM 端点映射为 PostHog provider ID，用于自动计算成本。 */
 function deriveProvider(apiUrl: string): string {
   if (apiUrl.includes("deepseek.com")) return "deepseek";
   if (apiUrl.includes("openrouter.ai")) return "openrouter";
@@ -167,7 +166,7 @@ async function getAnswer(
   }
 }
 
-/** Streaming variant of `getAnswer` — yields incremental content deltas from the DeepSeek SSE response (`data: [DONE]` terminates). No retry: a mid-stream retry would need to re-send the entire request. */
+/** `getAnswer` 的流式变体——从 DeepSeek SSE 响应中 yield 增量 content delta（`data: [DONE]` 终止）。无重试：流中途重试需要重发整个请求。 */
 async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string> {
   const { apiKey, apiUrl, modelName } = getLlmConfig();
 
@@ -181,7 +180,7 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
     temperature: LLM_TEMPERATURE,
     thinking: { type: "disabled" },
     stream: true,
-    // Required so DeepSeek emits a final chunk with token usage for cost tracking.
+    // 必需：让 DeepSeek 在最后一块里发出 token 用量，用于成本追踪。
     stream_options: { include_usage: true },
   };
 
@@ -249,7 +248,7 @@ async function* getAnswerStream(messages: ChatMessage[]): AsyncGenerator<string>
                 lastFinishReason = chunk.choices[0].finish_reason;
               }
             } catch {
-              // skip malformed/keep-alive chunks
+              // 跳过格式错误 / keep-alive 块
             }
           }
         }

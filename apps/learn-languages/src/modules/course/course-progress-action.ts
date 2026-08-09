@@ -15,8 +15,8 @@ const log = createLogger("course-progress-action");
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-// Diff in whole days between two dates, both floored to local midnight.
-// Returns null when `lastActive` is null (no prior activity).
+// 两个日期之间的整天差，两者都向下取到本地午夜。`lastActive` 为 null
+// （无先前活动）时返回 null。
 function daysSinceLastActive(today: Date, lastActive: Date | null): number | null {
   if (!lastActive) return null;
   const t = new Date(today);

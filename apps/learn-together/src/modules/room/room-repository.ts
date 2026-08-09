@@ -18,9 +18,8 @@ import {
 const log = createLogger("room-repository");
 
 /**
- * Prisma `where` fragment matching an "online" membership: leftAt is null and
- * lastSeenAt is within the presence window. A room is lobby-active iff it has
- * at least one such membership.
+ * 匹配"在线"成员的 Prisma `where` 片段：leftAt 为 null 且 lastSeenAt 在
+ * presence 窗口内。一个房间为大厅活跃当且仅当它至少有一条这样的成员。
  */
 function onlineMembershipWhere(cutoff: Date) {
   return { leftAt: null, lastSeenAt: { gte: cutoff } };
@@ -70,10 +69,9 @@ export async function repoGetRoomById(input: RepoInputGetRoomById): Promise<Repo
 }
 
 /**
- * Makes the user an open member of the room, idempotently. If they already have
- * an open membership → no-op. If they have a previously-left membership → reopen
- * it (clear leftAt/leftReason, refresh joinedAt/lastSeenAt). Otherwise create a
- * fresh membership row.
+ * 幂等地使用户成为房间的 open 成员。若已有 open 成员 → no-op。若有一条之前
+ * 离开的成员 → 重开它（清 leftAt/leftReason，刷新 joinedAt/lastSeenAt）。
+ * 否则创建一条新成员行。
  */
 export async function repoEnsureOpenMembership(
   input: RepoInputEnsureOpenMembership
@@ -103,8 +101,8 @@ export async function repoEnsureOpenMembership(
   log.info("Created membership", { roomId: input.roomId, userId: input.userId });
 }
 
-/** Closes the caller's open membership with reason LEFT. Returns rows affected
- * (0 = was not an open member). */
+/** 以原因 LEFT 关闭调用者的 open 成员。返回受影响行数
+ *（0 = 原本不是 open 成员）。 */
 export async function repoLeaveMembership(input: RepoInputLeaveMembership): Promise<number> {
   const result = await prisma.roomMembership.updateMany({
     where: { roomId: input.roomId, userId: input.userId, leftAt: null },

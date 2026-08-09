@@ -1,14 +1,12 @@
 "use client";
 
 /**
- * Chat tab — realtime message list + composer.
+ * 聊天 tab —— 实时消息列表 + 输入框。
  *
- * Messages come from the store (populated by useRoomSync's ~3s sync loop).
- * Sending calls the sendMessage action; on success the message is optimally
- * appended to the store for instant local echo (the next sync's cursor is the
- * new message id, so the server copy is not re-delivered). Content is capped
- * at MESSAGE_MAX_LEN (Metis#8 — anti-abuse) with an inline counter and a
- * defensive length guard before submit.
+ * 消息来自 store（由 useRoomSync 的 ~3s sync 循环填充）。发送调 sendMessage
+ * action；成功时把消息乐观追加到 store 以即时本地回显（下一次 sync 的游标是
+ * 新消息 id，所以服务端那份不会被重投）。内容上限 MESSAGE_MAX_LEN
+ *（Metis#8 —— 反滥用），带行内计数器和提交前的防御性长度守卫。
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -50,7 +48,7 @@ export function ChatPanel({ roomId, currentUserId }: ChatPanelProps) {
     minute: "2-digit",
   });
 
-  // Auto-scroll to the newest message whenever the list grows.
+  // 列表增长时自动滚动到最新消息。
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: "end" });
   }, [messages.length]);
@@ -92,7 +90,7 @@ export function ChatPanel({ roomId, currentUserId }: ChatPanelProps) {
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    // Enter sends; Shift+Enter inserts a newline.
+    // Enter 发送；Shift+Enter 插入换行。
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       void handleSend();

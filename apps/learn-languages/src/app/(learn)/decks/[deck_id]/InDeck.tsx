@@ -138,20 +138,20 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
     const newIndex = cards.findIndex((c) => c.id === over.id);
     if (oldIndex === -1 || newIndex === -1) return;
 
-    // Optimistic update
+    // 乐观更新
     const newCards = [...cards];
     const [moved] = newCards.splice(oldIndex, 1);
     newCards.splice(newIndex, 0, moved);
     setCards(newCards);
 
-    // Persist new order
+    // 持久化新顺序
     const result = await actionReorderCards({
       deckId,
       cardIds: newCards.map((c) => c.id),
     });
     if (!result.success) {
       handleResultMessage(result.message);
-      refreshCards(); // Revert on failure
+      refreshCards(); // 失败时回退
     }
   };
 

@@ -1,20 +1,18 @@
 /**
- * Auth schema drift guard. Prevents consumer `prisma db push` from silently
- * dropping auth tables or identity columns. The auth schema is owned by the
- * host (learn-everything); consumers mirror it in schema.prisma and must never
- * push auth DDL.
+ * Auth schema 漂移守卫。防止消费者 `prisma db push` 静默删除 auth 表或
+ * identity 列。auth schema 归宿主（learn-everything）所有；消费者在
+ * schema.prisma 中镜像它，且绝不推送 auth DDL。
  *
- * Two checks run each invocation; EITHER failing exits 1:
- *   1. Table-existence: every auth-schema table must be mirrored by a
- *      `@@schema("auth")` model — a db push DROPs any unmirrored table (this
- *      is how `auth.authevent` was silently lost).
- *   2. Identity-column: for the 4 identity models (User/Session/Account/
- *      Verification), compares scalar name/type/nullability/default/uniqueness.
- *      Relation fields are ignored (each consumer's back-relations diverge by
- *      design).
+ * 每次运行执行两项检查；任一失败即 exit 1：
+ *   1. 表存在性：每个 auth-schema 表必须被某个
+ *      `@@schema("auth")` 模型镜像——db push 会 DROP 任何未镜像的表（这正是
+ *      `auth.authevent` 当初被静默丢失的原因）。
+ *   2. identity 列：对 4 个 identity 模型（User/Session/Account/
+ *      Verification）逐一比较标量的 name/type/nullability/default/uniqueness。
+ *      relation 字段被忽略（各消费者的 back-relations 按设计存在差异）。
  *
- * DB: `pg_tables` (table set) + `information_schema.columns`/`pg_index` (cols).
- * Exit 0 = in sync; exit 1 = drift or error.
+ * DB：`pg_tables`（表集合）+ `information_schema.columns`/`pg_index`（列）。
+ * Exit 0 = 一致；exit 1 = 漂移或错误。
  */
 import "dotenv/config";
 import * as fs from "node:fs";
@@ -24,7 +22,7 @@ import { Client } from "pg";
 const SCHEMA_FILE = path.join(process.cwd(), "prisma/schema.prisma");
 const AUTH_SCHEMA = "auth";
 
-// Order is stable for diff output. Maps Prisma model name → DB table name.
+// 顺序固定，便于 diff 输出。映射 Prisma 模型名 → DB 表名。
 const AUTH_MODELS: ReadonlyArray<{ model: string; table: string }> = [
   { model: "User", table: "user" },
   { model: "Session", table: "session" },
@@ -32,8 +30,8 @@ const AUTH_MODELS: ReadonlyArray<{ model: string; table: string }> = [
   { model: "Verification", table: "verification" },
 ];
 
-// Prisma scalar type → canonical DB data_type token (matches
-// information_schema.columns.data_type for Postgres + Prisma 7 defaults).
+// Prisma 标量类型 → 规范化的 DB data_type token（与 Postgres + Prisma 7 默认值下的
+// information_schema.columns.data_type 匹配）。
 const SCALAR_TO_DB: Record<string, string> = {
   String: "text",
   Int: "integer",
@@ -46,8 +44,8 @@ const SCALAR_TO_DB: Record<string, string> = {
   Bytes: "bytea",
 };
 
-// Refine dbType when a @db.X modifier is present. Only the modifiers used in
-// this workspace are mapped; unknown modifiers leave the base mapping intact.
+// 当存在 @db.X 修饰符时细化 dbType。仅映射本工作区中使用的
+// 修饰符；未知修饰符保持基础映射不变。
 const DB_MODIFIER_OVERRIDES: Record<string, string> = {
   Text: "text",
   Int: "integer",
@@ -70,7 +68,7 @@ interface Column {
 }
 
 // -----------------------------------------------------------------------------
-// Schema side: parse prisma/schema.prisma
+// Schema 侧：解析 prisma/schema.prisma
 // -----------------------------------------------------------------------------
 
 function parseSchema(): Map<string, Column[]> {
@@ -91,8 +89,8 @@ function parseSchema(): Map<string, Column[]> {
       );
     }
 
-    // Collect single-column @@unique(...) entries. Composite @@unique is
-    // intentionally ignored — identity columns are scalar-uniqueness only.
+    // 收集单列 @@unique(...) 条目。组合 @@unique 被
+    // 有意忽略——identity 列仅涉及标量唯一性。
     const blockUniqueCols = new Set<string>();
     const blockUniqueRe = /@@unique\(\s*\[([^\]]+)\]\s*(?:,[^)]*)?\)/g;
     let bum: RegExpExecArray | null;
@@ -109,21 +107,21 @@ function parseSchema(): Map<string, Column[]> {
       const line = rawLine.trim();
       if (!line || line.startsWith("//") || line.startsWith("@@")) continue;
 
-      // Field line shape:  name Type?   @attr @attr ...
-      // Skip lines that don't look like a field declaration.
+      // 字段行形状：  name Type?   @attr @attr ...
+      // 跳过看起来不像字段声明的行。
       const fieldMatch = /^(\w+)\s+([\w.]+\??)(\s+|$)/.exec(line);
       if (!fieldMatch) continue;
       const [, name, typeRaw] = fieldMatch;
 
-      // List-typed (e.g. `Deck[]`) → relation, skip.
+      // 列表类型（如 `Deck[]`）→ relation，跳过。
       if (typeRaw.endsWith("[]")) continue;
-      // @relation → relation field, skip.
+      // @relation → relation 字段，跳过。
       if (line.includes("@relation")) continue;
 
       const isNullable = typeRaw.endsWith("?");
       const baseType = typeRaw.replace(/\?$/, "").replace(/^.*\.(\w+)$/, "$1");
-      // Only Prisma scalar types count as identity columns. Custom/Model
-      // types here would be relations without @relation (e.g. `User?`).
+      // 仅 Prisma 标量类型算作 identity 列。此处的 Custom/Model
+      // 类型会是缺少 @relation 的 relation（如 `User?`）。
       if (!(baseType in SCALAR_TO_DB)) continue;
 
       let dbType = SCALAR_TO_DB[baseType];
@@ -132,16 +130,16 @@ function parseSchema(): Map<string, Column[]> {
         dbType = DB_MODIFIER_OVERRIDES[dbAttrMatch[1]];
       }
 
-      // Default extraction. Allow one level of nested parens so `now()` and
-      // `autoincrement()` round-trip intact. @updatedAt alone carries no DB
-      // default (the Prisma client handles the write).
+      // 提取 default。允许一层嵌套括号，使 `now()` 和
+      // `autoincrement()` 完整往返。单独的 @updatedAt 不携带 DB
+      // default（由 Prisma client 处理写入）。
       let def = "";
       const defMatch = /@default\(\s*((?:[^()]|\([^)]*\))*)\s*\)/.exec(line);
       if (defMatch) {
         def = normalizeSchemaDefault(defMatch[1]);
       }
 
-      // Uniqueness: scalar @unique, single-col @@unique, or @id (PK is unique).
+      // 唯一性：标量 @unique、单列 @@unique，或 @id（PK 是唯一的）。
       const isUnique =
         /@unique\b/.test(line) ||
         blockUniqueCols.has(name) ||
@@ -164,18 +162,18 @@ function normalizeSchemaDefault(raw: string): string {
   const v = raw.trim();
   if (v === "now()") return "CURRENT_TIMESTAMP";
   if (v === "autoincrement()") return "__autoincrement__";
-  // Prisma string defaults are written as `"..."`; DB casts to `'<value>'::text`.
+  // Prisma 字符串 default 写为 `"..."`；DB 转换为 `'<value>'::text`。
   const strMatch = /^"(.*)"$/.exec(v);
   if (strMatch) return `'${strMatch[1]}'`;
-  // Boolean / numeric / enum-fallback are emitted verbatim by Postgres.
+  // Boolean / numeric / enum-fallback 由 Postgres 原样输出。
   return v;
 }
 
-// Dynamic scan (NOT the hardcoded AUTH_MODELS above): resolves every
-// `@@schema("auth")` model to its DB table name, so the table-existence check
-// catches any auth table the host adds that the consumer hasn't mirrored.
+// 动态扫描（而非上方硬编码的 AUTH_MODELS）：将每个
+// `@@schema("auth")` 模型解析为其 DB 表名，使表存在性检查能
+// 捕获宿主新增、消费者尚未镜像的任何 auth 表。
 function parseAuthTables(): Set<string> {
-  // Strip Prisma // comments first: a commented-out model counts as absent.
+  // 先剥离 Prisma // 注释：被注释掉的模型视为不存在。
   const stripped = fs
     .readFileSync(SCHEMA_FILE, "utf8")
     .replace(/^[ \t]*\/\/.*$/gm, "");
@@ -193,7 +191,7 @@ function parseAuthTables(): Set<string> {
 }
 
 // -----------------------------------------------------------------------------
-// DB side: pg_tables (table set) + information_schema.columns + pg_index
+// DB 侧：pg_tables（表集合）+ information_schema.columns + pg_index
 // -----------------------------------------------------------------------------
 
 interface DbState {
@@ -221,9 +219,9 @@ async function fetchDbState(): Promise<DbState> {
       [AUTH_SCHEMA],
     );
 
-    // Single-column UNIQUE indexes (covers both @unique and PK). We treat any
-    // single-column unique index as `unique=true` because the identity contract
-    // is "this column is unique in the auth host DB".
+    // 单列 UNIQUE 索引（覆盖 @unique 和 PK）。我们将任何
+    // 单列唯一索引视为 `unique=true`，因为 identity 契约
+    // 是「该列在 auth 宿主 DB 中唯一」。
     const uniq = await client.query(
       `SELECT c.relname AS table_name, a.attname AS column_name
          FROM pg_index i
@@ -270,7 +268,7 @@ async function fetchDbState(): Promise<DbState> {
 
 function normalizeDbDefault(raw: string | null): string {
   if (raw === null || raw === "") return "";
-  // Strip PG type casts: `'foo'::text`, `false::boolean`, `0::numeric`, etc.
+  // 剥离 PG 类型转换：`'foo'::text`、`false::boolean`、`0::numeric` 等。
   const stripped = raw.replace(/::[\w ]+(\([^)]*\))?/g, "").trim();
   if (/^now\(\)$/i.test(stripped) || /^current_timestamp$/i.test(stripped)) {
     return "CURRENT_TIMESTAMP";
@@ -280,7 +278,7 @@ function normalizeDbDefault(raw: string | null): string {
 }
 
 // -----------------------------------------------------------------------------
-// Diff
+// 差异比对
 // -----------------------------------------------------------------------------
 
 function diffModel(
@@ -376,9 +374,9 @@ export async function runDriftCheck(
   const db = await fetchDbState();
 
   const diffs: string[] = [];
-  // Check 1: table-existence drift (whole tables).
+  // 检查 1：表存在性漂移（整张表）。
   diffs.push(...diffTables(schemaTables, db.tables));
-  // Check 2: identity-column drift (scalar fields of the 4 identity models).
+  // 检查 2：identity 列漂移（4 个 identity 模型的标量字段）。
   for (const { model, table } of AUTH_MODELS) {
     const s = schemaCols.get(model);
     if (!s) {

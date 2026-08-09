@@ -1,21 +1,20 @@
 /**
- * Service-layer DTOs for the room module + the PURE, side-effect-free domain
- * functions that are unit-tested directly (validateSchedule, password hash/
- * verify, owner-leave eligibility).
+ * room 模块的 service 层 DTO + 纯的、无副作用的领域函数（被直接单测：
+ * validateSchedule、密码 hash/校验、房主退出资格）。
  *
- * Pure functions live here (not in room-service.ts) so vitest can exercise them
- * without touching the DB, auth, or env — they import only bcryptjs and the
- * pure constants from @/config/app. Nothing here may import db/auth/env.
+ * 纯函数放在这里（而非 room-service.ts），使 vitest 能在不碰 DB、auth 或 env
+ * 的情况下运行它们 —— 它们只 import bcryptjs 和 @/config/app 的纯常量。这里的
+ * 任何东西都不得 import db/auth/env。
  */
 import bcrypt from "bcryptjs";
 import { SLOT_MINUTES, ROOM_PASSWORD_ROUNDS } from "@/config/app";
 import type { RepoRoom } from "./room-repository-dto";
 
-/** Minutes in a day — upper bound for a slot's minute offset (inclusive). */
+/** 一天的分钟数 —— slot 分钟偏移的上界（含）。 */
 const MINUTES_PER_DAY = 1440;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Schedule validation (pure)
+// schedule 校验（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ScheduleSlot = { startMin: number; endMin: number };
@@ -23,14 +22,14 @@ export type ScheduleSlot = { startMin: number; endMin: number };
 export type ScheduleValidation = { valid: true } | { valid: false; reason: string };
 
 /**
- * Validate a room schedule: an array of `{ startMin, endMin }` slots expressed
- * as minute offsets from 00:00. Each slot must satisfy:
+ * 校验房间 schedule：一个 `{ startMin, endMin }` slot 数组，以距 00:00 的分钟
+ * 偏移表示。每个 slot 必须满足：
  *   - 0 ≤ startMin, endMin ≤ 1440
  *   - startMin < endMin
- *   - both endpoints aligned to a :00/:30 boundary (a multiple of SLOT_MINUTES)
+ *   - 两端都对齐到 :00/:30 边界（SLOT_MINUTES 的整数倍）
  *
- * Used by the Settings tab (T22, owner edits schedule). Kept pure so it can be
- * unit-tested and reused server-side without a DB round-trip.
+ * 由 Settings tab 使用（T22，房主编辑 schedule）。保持纯函数以便可单测并在
+ * 服务端无 DB 往返地复用。
  */
 export function validateSchedule(
   slots: unknown,
@@ -72,19 +71,18 @@ export function validateSchedule(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Password hashing (pure crypto)
+// 密码 hash（纯密码学）
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Hash a plaintext room password with bcrypt. Returns null for empty input. */
+/** 用 bcrypt hash 明文房间密码。空输入返回 null。 */
 export async function hashPassword(plaintext: string | null | undefined): Promise<string | null> {
   if (!plaintext) return null;
   return bcrypt.hash(plaintext, ROOM_PASSWORD_ROUNDS);
 }
 
 /**
- * Verify a plaintext password against a stored hash. Returns false for a room
- * with no password (passwordHash null) — a null hash means "no password gate",
- * handled by the caller, not here.
+ * 用存储的 hash 校验明文密码。无密码房间（passwordHash 为 null）返回 false ——
+ * null hash 意为"无密码门"，由调用者处理，不在这里。
  */
 export async function verifyPassword(
   plaintext: string | null | undefined,
@@ -96,14 +94,14 @@ export async function verifyPassword(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Lifecycle eligibility (pure)
+// 生命周期资格（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type LeaveEligibility = { allowed: true } | { allowed: false; reason: string };
 
 /**
- * A room owner cannot leave directly — they must first transfer ownership or
- * dissolve the room. This pure guard lets the rule be unit-tested without a DB.
+ * 房主不能直接退出 —— 必须先移交所有权或解散房间。这个纯守卫使该规则无需 DB
+ * 即可单测。
  */
 export function canCallerLeaveRoom(
   room: { ownerId: string | null },
@@ -119,7 +117,7 @@ export function canCallerLeaveRoom(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Service I/O types
+// Service I/O 类型
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ServiceRoom = RepoRoom;

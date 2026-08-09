@@ -27,10 +27,10 @@ interface MeaningsEditorProps {
 }
 
 /**
- * Shared meanings/examples editing UI for AddCardModal and EditCardModal.
- * Renders the header row (label + "add meaning") and the meanings list.
- * Each modal wraps this in its own outer div to control surrounding layout.
- * `cardType === "SENTENCE"` hides part-of-speech and example inputs.
+ * AddCardModal 和 EditCardModal 共享的释义/例句编辑 UI。
+ * 渲染头部行（标签 + 「添加释义」）和释义列表。
+ * 每个弹窗用各自的外层 div 包裹它以控制周围布局。
+ * `cardType === "SENTENCE"` 时隐藏词性和例句输入。
  */
 export function MeaningsEditor({
   meanings,

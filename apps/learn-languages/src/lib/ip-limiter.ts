@@ -1,15 +1,13 @@
 import { IP_LIMITER } from "@/config/app";
 
 /**
- * In-memory IP rate limiter.
+ * 内存型 IP 限流器。
  *
- * DESIGN NOTE: This is a memory-only implementation. All rate-limit state
- * is lost on server restart. For production multi-instance deployments,
- * consider migrating to Redis or another shared store.
+ * 设计说明：这是纯内存实现，所有限流状态在服务重启时丢失。对于生产多实例部署，
+ * 请考虑迁移到 Redis 或其他共享存储。
  *
- * The current design is adequate for single-instance deployments and low
- * to moderate traffic. The in-process Map has O(1) lookup and zero external
- * dependencies, which is a valid tradeoff at this scale.
+ * 当前设计对单实例部署、中低流量足够。进程内 Map 查找为 O(1) 且无外部依赖，在此
+ * 规模下是合理的权衡。
  */
 const attempts = new Map<string, { count: number; resetAt: number }>();
 

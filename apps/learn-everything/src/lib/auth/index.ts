@@ -43,15 +43,15 @@ async function getResetPasswordEmailTranslations(): Promise<EmailTemplateTransla
 }
 
 export const auth = betterAuth({
-  // ─── SSO triple (cross-subdomain session sharing) ────────────────────
-  // secret must match every consumer (learn-languages, learn-together).
-  // cookiePrefix stays at the default `better-auth` so the session cookie
-  // name is identical across hosts. useSecureCookies is explicitly pinned to
-  // NODE_ENV === "production" (root AGENTS.md SSO mandate) so the cookie
-  // name prefix is identical across host + consumers in BOTH dev (http → no
-  // __Secure- prefix) and prod (https → __Secure- prefix). Letting better-auth
-  // derive it from the baseURL protocol would let a dev/prod scheme mismatch
-  // silently break SSO with a __Secure- prefix asymmetry between apps.
+  // ─── SSO 三件套（跨子域 session 共享）────────────────────
+  // secret 必须与每个消费者（learn-languages、learn-together）一致。
+  // cookiePrefix 保持默认值 `better-auth`，使 session cookie
+  // 名跨宿主一致。useSecureCookies 显式钉死为
+  // NODE_ENV === "production"（根 AGENTS.md 的 SSO 强制要求），使 cookie
+  // 名前缀在宿主 + 消费者两端于 dev（http → 无
+  // __Secure- 前缀）和 prod（https → __Secure- 前缀）都完全一致。若让
+  // better-auth 从 baseURL 的协议推导，dev/prod 的 scheme 不对称会用
+  // __Secure- 前缀的不一致静默破坏各 app 间的 SSO。
   secret: serverEnv.BETTER_AUTH_SECRET,
   baseURL: serverEnv.BETTER_AUTH_URL,
   advanced: {
@@ -60,19 +60,19 @@ export const auth = betterAuth({
       enabled: true,
       domain: "lernu.cc",
     },
-    // Resolve the client IP from Cloudflare's CF-Connecting-IP first (set by
-    // the tunnel), then fall back to X-Forwarded-For. Used by better-auth's
-    // built-in rate limiter and by getRequestIp() in the before/after hooks.
+    // 优先从 Cloudflare 的 CF-Connecting-IP（由 tunnel 设置）解析客户端 IP，
+    // 再回退到 X-Forwarded-For。供 better-auth 内置限流器以及
+    // before/after 钩子里的 getRequestIp() 使用。
     ipAddress: {
       ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"],
     },
   },
   trustedOrigins: resolveTrustedOrigins(),
-  // Built-in rate limiter (defense-in-depth alongside the custom ip-limiter.ts
-  // signup/login caps). Covers ALL auth endpoints — the custom limiter only
-  // handles /sign-up/email, /sign-in/email, /sign-in/username; this one also
-  // protects forgot-password, reset-password, email-verification, etc.
-  // customRules tighten the credential-guessing surface further.
+  // 内置限流器（与自定义 ip-limiter.ts 的 signup/login 上限纵深防御）。
+  // 覆盖所有 auth 端点——自定义限流器只处理
+  // /sign-up/email、/sign-in/email、/sign-in/username；这一个还保护
+  // forgot-password、reset-password、email-verification 等。
+  // customRules 进一步收紧凭据猜测面。
   rateLimit: {
     enabled: true,
     window: 60,
@@ -88,12 +88,11 @@ export const auth = betterAuth({
     provider: "postgresql",
   }),
 
-  // Cookie cache: session data is HMAC-signed and embedded in the session
-  // cookie. getSession verifies the signature without a DB hit, then
-  // revalidates from DB after maxAge. This eliminates a DB query on every
-  // navbar render across all 3 auth apps. Sign-out propagation is unaffected
-  // — the cookie itself is cleared on logout, not just stale. Must be set
-  // identically on host + consumers (host issues the cached cookie).
+  // Cookie 缓存：session 数据经 HMAC 签名并嵌入 session
+  // cookie。getSession 校验签名无需访问 DB，maxAge 后再从 DB
+  // 重新校验。这消除了全部 3 个 auth app 每次渲染 navbar 时的 DB 查询。
+  // 登出传播不受影响——cookie 本身在登出时即被清除，不会过期残留。
+  // 宿主与消费者必须设置一致（缓存的 cookie 由宿主签发）。
   session: {
     cookieCache: {
       enabled: true,
@@ -191,10 +190,9 @@ export const auth = betterAuth({
           });
 
           if (user && !user.emailVerified) {
-            // Do NOT recordFailedIp here — the after-middleware already
-            // records any status>=400 response, so recording here too would
-            // double-count each unverified-email attempt against the 5-fail
-            // cap (lockout after ~2.5 attempts instead of 5).
+            // 不要在此处 recordFailedIp——after 中间件已记录
+            // 任何 status>=400 的响应，此处再记会对 5 次失败
+            // 上限重复计数每次未验证邮箱尝试（约 2.5 次尝试即锁定，而非 5 次）。
             await recordAuthEvent({
               userId: null,
               action: AUTH_EVENT_ACTIONS.LOGIN_FAILED,
@@ -224,9 +222,9 @@ export const auth = betterAuth({
     }),
   },
 
-  // ─── Audit: write AuthEvent rows (NOT lang's activity_logs).
-  // try/catch lives inside recordAuthEvent — a DB failure here can never
-  // break the auth flow that triggered it.
+  // ─── 审计：写入 AuthEvent 行（不是 lang 的 activity_logs）。
+  // try/catch 位于 recordAuthEvent 内部——此处的 DB 失败绝不会
+  // 破坏触发它的 auth 流程。
   databaseHooks: {
     user: {
       create: {

@@ -100,10 +100,9 @@ export async function searchRooms(input: unknown): Promise<ActionOutputSearchRoo
 }
 
 /**
- * Active rooms for the lobby, callable directly from a Server Component (no
- * client round-trip). @public: the lobby route itself enforces login (T18
- * guard); this returns only non-sensitive summary data (name/desc/online count)
- * and so skips the in-function auth check.
+ * 供大厅使用的活跃房间，可直接从 Server Component 调用（无客户端往返）。
+ * @public：大厅路由自身已强制登录（T18 守卫）；它只返回非敏感的摘要数据
+ * （名字/描述/在线人数），因此跳过函数内 auth 检查。
  */
 // @public
 export async function getActiveRooms(): Promise<ActionOutputGetActiveRooms> {

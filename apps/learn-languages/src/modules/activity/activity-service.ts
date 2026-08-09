@@ -10,8 +10,8 @@ import { repoCreateActivity } from "./activity-repository";
 const log = createLogger("activity-service");
 
 /**
- * Resolve the client IP from common proxy headers. Returns the leftmost
- * public-looking address from `x-forwarded-for`, falling back to `x-real-ip`.
+ * 从常见代理 header 中解析客户端 IP。从 `x-forwarded-for` 取最左侧那个看起来公开的
+ * 地址，回退到 `x-real-ip`。
  */
 function resolveIp(forwardedFor: string | null, realIp: string | null): string | null {
   if (forwardedFor) {
@@ -22,11 +22,10 @@ function resolveIp(forwardedFor: string | null, realIp: string | null): string |
 }
 
 /**
- * Record a user operation to the activity log.
+ * 把一条用户操作记录到活动日志。
  *
- * Captures request context (IP, user-agent) from the current request headers.
- * ALWAYS resolves successfully: any internal error is logged and swallowed so
- * that audit logging can never break the operation it is observing.
+ * 从当前请求 header 中捕获请求上下文（IP、user-agent）。永远成功 resolve：任何内部
+ * 错误都会被记录并吞掉，使审计日志永远不会破坏它所观察的操作。
  */
 // @public
 export async function logActivity(params: LogActivityParams): Promise<void> {

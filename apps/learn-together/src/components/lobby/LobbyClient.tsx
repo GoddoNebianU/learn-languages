@@ -17,11 +17,10 @@ interface LobbyClientProps {
 }
 
 /**
- * Interactive lobby: client-side search filter over the server-loaded active
- * rooms, a create-room dialog, and a password gate for protected rooms. Open
- * rooms link straight to their room page; password rooms open the gate, join
- * via the joinRoom action, then navigate. React Compiler is on, so no manual
- * memoization of the filtered list.
+ * 交互式大厅：在服务端加载的活跃房间之上做客户端搜索过滤、一个建房对话框、
+ * 以及受保护房间的密码门。开放房间直接链到其房间页；密码房间打开门、经
+ * joinRoom action 加入后导航。React Compiler 已开启，所以无需手动对过滤列表
+ * memoize。
  */
 export function LobbyClient({ rooms }: LobbyClientProps) {
   const t = useTranslations("lobby");

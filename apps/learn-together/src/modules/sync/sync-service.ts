@@ -26,14 +26,14 @@ const log = createLogger("sync-service");
 const MESSAGES_TAKE = 50;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Sync result types
+// sync 结果类型
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ServiceSyncRoomOutput = {
   success: boolean;
   message: string;
-  /** Set when the room was (or already had been) dissolved — the client must
-   * exit to the lobby. When true the other fields are absent. */
+  /** 房间已（或早已）被解散时设置 —— 客户端必须退出到大厅。为 true 时其他字段
+   * 缺省。 */
   roomDissolved: boolean;
   presence?: RepoPresenceUser[];
   messages?: RepoChatMessageSummary[];
@@ -52,21 +52,18 @@ export type ServiceSendMessageOutput = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Unified realtime sync. Called by every online member's client every
- * SYNC_INTERVAL_MS (~3s). One round-trip refreshes presence, fetches new
- * chat messages, advances the heartbeat, lazy-sweeps stale peers, auto-zeros
- * the caller's expired-but-unfilled check-in slots, and dissolves the room if
- * it has no owner / owner timed out / zero online. Returns:
+ * 统一实时 sync。由每个在线成员的客户端每 SYNC_INTERVAL_MS（~3s）调用。一次往返
+ * 刷新 presence、拉新聊天消息、推进心跳、懒清理过期同伴、给调用者过期未填的
+ * 打卡 slot 写 auto-0，并在房间无房主 / 房主超时 / 零在线时解散房间。返回：
  *
- *   - `{ roomDissolved: true }` if the room was already dissolved OR this
- *     sync dissolved it — the client must exit.
- *   - otherwise `{ presence, messages, checkInDue?, roomDissolved: false,
- *     serverTime }`.
+ *   - 若房间早已解散或本次 sync 解散了它 → `{ roomDissolved: true }` ——
+ *     客户端必须退出。
+ *   - 否则 `{ presence, messages, checkInDue?, roomDissolved: false,
+ *     serverTime }`。
  *
- * Guards (Metis#9): caller MUST be a current open member; the room MUST be
- * live (dissolvedAt null) — but a dissolved room returns roomDissolved rather
- * than throwing, so the client can exit gracefully on a sync that lost the
- * race with the dissolve.
+ * 守卫（Metis#9）：调用者必须是当前 open 成员；房间必须存活（dissolvedAt 为
+ * null）—— 但已解散的房间返回 roomDissolved 而非抛错，使客户端能在与解散竞态
+ * 失败的 sync 上优雅退出。
  */
 export async function serviceSyncRoom(input: {
   roomId: string;
@@ -76,8 +73,8 @@ export async function serviceSyncRoom(input: {
   const { roomId, userId } = input;
   const now = new Date();
 
-  // (1) Load room. A dissolved room returns roomDissolved so the client can
-  // exit — do NOT throw (race: sync in flight when owner dissolved).
+  // (1) 加载房间。已解散的房间返回 roomDissolved 使客户端可退出 ——
+  // 不要抛错（竞态：sync 进行中房主解散了房间）。
   const room = await repoGetRoomForSync({ roomId });
   if (!room) {
     log.info("Sync against missing room", { roomId, userId });
@@ -87,19 +84,19 @@ export async function serviceSyncRoom(input: {
     return { success: true, message: "Room dissolved", roomDissolved: true };
   }
 
-  // (2) Membership guard — caller MUST be a current open member.
+  // (2) 成员守卫 —— 调用者必须是当前 open 成员。
   const membership = await repoGetCallerOpenMembership({ roomId, userId });
   if (!membership) {
     throw new ExpectedError("You are not a member of this room");
   }
 
-  // (3) Heartbeat: refresh caller's lastSeenAt.
+  // (3) 心跳：刷新调用者的 lastSeenAt。
   await repoHeartbeat({ roomId, userId, now });
 
-  // (4) Lazy sweep: close stale OPEN memberships in this room.
+  // (4) 懒清理：关闭本房间内过期的 OPEN 成员。
   await repoSweepStaleMemberships({ roomId, now, timeoutMs: PRESENCE_TIMEOUT_MS });
 
-  // (5) Auto-0 fallback for THIS caller's expired-but-unfilled slots.
+  // (5) 本调用者过期未填 slot 的 auto-0 兜底。
   await repoAutoZeroExpiredSlots({
     roomId,
     userId,
@@ -108,9 +105,8 @@ export async function serviceSyncRoom(input: {
     now,
   });
 
-  // (6) Dissolve-if-stale. Re-reads room (post-sweep) + memberships, runs
-  // shouldDissolve (ownerId null / owner stale / 0 online). If we dissolve,
-  // short-circuit with roomDissolved.
+  // (6) 过期即解散。重读房间（清理后）+ 成员，跑 shouldDissolve（ownerId 为
+  // null / 房主过期 / 零在线）。若我们解散了，用 roomDissolved 短路。
   const dissolve = await repoDissolveIfStale({ roomId, now, timeoutMs: PRESENCE_TIMEOUT_MS });
   if (
     dissolve.dissolved ||
@@ -120,7 +116,7 @@ export async function serviceSyncRoom(input: {
     return { success: true, message: "Room dissolved", roomDissolved: true };
   }
 
-  // (7) Read side: presence, messages, checkInDue.
+  // (7) 读侧：presence、消息、checkInDue。
   const presenceCutoff = new Date(now.getTime() - PRESENCE_TIMEOUT_MS);
   const [presence, messages, checkInDue] = await Promise.all([
     repoGetPresence({ roomId, cutoff: presenceCutoff }),
@@ -147,8 +143,8 @@ export async function serviceSyncRoom(input: {
   };
 }
 
-/** Compute the checkInDue slot for the caller, if any: a slot that ended
- * within the grace window, that the caller was present for, with no CheckIn. */
+/** 为调用者计算 checkInDue slot（若有）：一个在宽限窗口内结束、调用者在场、
+ * 无 CheckIn 的 slot。 */
 async function computeCheckInDue(opts: {
   roomId: string;
   userId: string;
@@ -174,10 +170,9 @@ async function computeCheckInDue(opts: {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Send a chat message. Member-only. `content` is validated up to
- * MESSAGE_MAX_LEN at the action layer; this function re-checks the bound
- * defensively (defense-in-depth — never trust the caller) and guards on
- * membership + room-not-dissolved.
+ * 发送聊天消息。仅成员可用。`content` 在 action 层校验到 MESSAGE_MAX_LEN；本函数
+ * 防御性地再检查该边界（纵深防御 —— 永远不信调用者），并守卫成员关系 +
+ * 房间未解散。
  */
 export async function serviceSendMessage(input: {
   roomId: string;
@@ -213,5 +208,5 @@ export async function serviceSendMessage(input: {
   return { success: true, message: "Message sent", messageId };
 }
 
-// Re-export the pure helper for downstream T22/T23 callers + the action layer.
+// 为下游 T22/T23 调用者 + action 层再导出纯 helper。
 export { parseSchedule, type ScheduleSlot };

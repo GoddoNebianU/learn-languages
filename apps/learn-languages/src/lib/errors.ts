@@ -1,12 +1,10 @@
 /**
- * Base class for "expected" errors — failures that are part of normal domain
- * flow (bad input, lookup miss, rate limit, auth) and whose `message` is safe
- * to surface to the client.
+ * 「预期」错误的基类——属于正常领域流程的失败（错误输入、查询未命中、限流、认证），
+ * 其 `message` 可以安全地透出给客户端。
  *
- * `withActionErrorHandling` recognizes any subclass: it returns the error's
- * message directly instead of logging+masking. Unexpected errors (bugs, infra
- * failures) should NOT extend this — they get logged and replaced with a
- * generic message so internal details don't leak.
+ * `withActionErrorHandling` 识别任何子类：它直接返回错误的 message，而不是记录 +
+ * 掩盖。意外错误（bug、基础设施故障）不应继承本类——它们会被记录并替换为通用消息，
+ * 以免内部细节泄露。
  */
 export class ExpectedError extends Error {
   constructor(message: string, options?: { cause?: Error }) {

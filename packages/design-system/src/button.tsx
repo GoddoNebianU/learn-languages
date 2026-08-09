@@ -156,8 +156,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
 
     if (href) {
-      // An <a> cannot use the disabled attribute — pointer-events + aria is the
-      // correct mechanism for disabled/loading anchors.
+      // <a> 无法使用 disabled 属性——pointer-events + aria 才是
+      // 禁用/加载态锚点的正确机制。
       const isDisabled = disabled || loading;
       return (
         <a
@@ -176,10 +176,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     if (asChild) {
-      // KNOWN LIMITATION: with asChild + an <a> child, `disabled` does not block
-      // clicks (browsers ignore it on anchors — e.g. learn-sciences
-      // PageHeader.tsx:43 uses this pattern); acceptance targets button children
-      // only. Recorded in AGENTS.md by another task.
+      // 已知限制：asChild + <a> 子元素时，`disabled` 无法阻止
+      // 点击（浏览器在锚点上忽略它——例如 learn-sciences
+      // PageHeader.tsx:43 使用了该模式）；验收仅针对 button 子元素。
+      // 已记录于 AGENTS.md（另一任务）。
       const slotProps = {
         ...props,
         disabled: disabled || loading,

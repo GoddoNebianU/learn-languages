@@ -16,10 +16,9 @@ export interface PreprocessResult {
 }
 
 /**
- * Zod schemas for the structured inflection note.
+ * 结构化词形变化注释的 Zod schema。
  *
- * Exported so `dictionary-service-dto.ts` can reuse them for the cache-schema
- * registry without duplicating the shape.
+ * 导出以便 `dictionary-service-dto.ts` 在缓存 schema 注册表中复用，无需重复定义形状。
  */
 export const inflectionChainItemSchema: z.ZodType<InflectionChainItem> = z.object({
   term: z.string(),
@@ -32,12 +31,11 @@ export const inflectionNoteSchema: z.ZodType<InflectionNoteData> = z.object({
 });
 
 /**
- * Schema for validating LLM preprocess output.
+ * 校验 LLM 预处理输出的 schema。
  *
- * `inputType` and `confidence` use `.transform()` to normalize values the LLM
- * occasionally returns in Chinese ("高"/"中"/"低") or unexpected forms, keeping
- * the output type matching `PreprocessResult` while preserving the tolerance
- * `validatePreprocessResult` previously provided.
+ * `inputType` 和 `confidence` 用 `.transform()` 归一化 LLM 偶尔返回的中文
+ * （"高"/"中"/"低"）或意外形态，保持输出类型与 `PreprocessResult` 一致，同时保留
+ * `validatePreprocessResult` 此前提供的容错。
  */
 export const preprocessResultSchema: z.ZodType<PreprocessResult> = z.object({
   isValid: z.boolean(),

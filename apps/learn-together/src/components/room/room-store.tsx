@@ -1,14 +1,13 @@
 "use client";
 
 /**
- * Component-scoped Zustand store for a room session.
+ * 房间会话的组件作用域 Zustand store。
  *
- * The store is created per RoomClient mount (NOT a module-level singleton) via
- * the vanilla `createStore` + React Context pattern, so navigating between
- * rooms never bleeds stale presence/messages: each /rooms/[id] page mounts a
- * fresh provider with a fresh store. `useRoomSync` reads `lastMessageId`
- * through the vanilla API's `getState()` inside its interval (no stale
- * closure), and the panels subscribe via `useRoomStore(selector)`.
+ * store 在每次 RoomClient 挂载时创建（不是模块级单例），用 vanilla `createStore`
+ * + React Context 模式，使在房间间导航永不渗入过期 presence/message：每个
+ * /rooms/[id] 页挂载一个带新 store 的新 provider。`useRoomSync` 在其 interval
+ * 内经 vanilla API 的 `getState()` 读 `lastMessageId`（无闭包过期），面板经
+ * `useRoomStore(selector)` 订阅。
  */
 
 import { createContext, useContext, useState, type ReactNode } from "react";
@@ -22,36 +21,36 @@ import type {
 export type RoomTab = "chat" | "stats" | "settings";
 
 export interface RoomState {
-  /** Members currently online (refreshed each sync). */
+  /** 当前在线的成员（每次 sync 刷新）。 */
   presence: RepoPresenceUser[];
-  /** Chat messages, oldest-first. */
+  /** 聊天消息，最旧在前。 */
   messages: RepoChatMessageSummary[];
-  /** Id of the newest message we have — the sync cursor (null = latest 50). */
+  /** 我们有的最新消息 id —— sync 游标（null = 最新 50 条）。 */
   lastMessageId: string | null;
   activeTab: RoomTab;
-  /** The next due check-in slot for the caller (T23 renders the dialog). */
+  /** 调用者下一个到期的打卡 slot（T23 渲染对话框）。 */
   checkInDue: CheckInDue | null;
-  /** Set when a sync returned roomDissolved — the client stops + exits. */
+  /** sync 返回 roomDissolved 时设置 —— 客户端停止 + 退出。 */
   roomDissolved: boolean;
-  /** Authoritative server wall-clock from the last successful sync. */
+  /** 上次成功 sync 的权威服务端墙上时钟。 */
   serverTime: Date | null;
-  /** True when the last sync failed (network/server) — drives the offline bar. */
+  /** 上次 sync 失败（网络/server）时为 true —— 驱动离线条。 */
   syncError: boolean;
   setTab: (tab: RoomTab) => void;
-  /** Merge a successful sync payload: replace presence, append new messages,
-   * advance the cursor, refresh checkInDue/serverTime, clear syncError. */
+  /** 合并一次成功的 sync 负载：替换 presence、追加新消息、推进游标、刷新
+   * checkInDue/serverTime、清除 syncError。 */
   applySync: (payload: {
     presence: RepoPresenceUser[];
     messages: RepoChatMessageSummary[];
     checkInDue: CheckInDue | null;
     serverTime: Date | null;
   }) => void;
-  /** Optimistically append a message we just sent (instant local echo). */
+  /** 乐观追加我们刚发的消息（即时本地回显）。 */
   appendMessage: (message: RepoChatMessageSummary) => void;
   setRoomDissolved: () => void;
   setSyncError: (error: boolean) => void;
-  /** Clear checkInDue after a successful submit (T23) so the dialog closes
-   * instantly rather than waiting for the next sync to return null. */
+  /** 成功提交后清除 checkInDue（T23），使对话框即时关闭，而非等下一次 sync 返回
+   * null。 */
   clearCheckInDue: () => void;
 }
 
@@ -100,8 +99,8 @@ function createRoomStore() {
 const RoomStoreContext = createContext<StoreApi<RoomState> | null>(null);
 
 export function RoomStoreProvider({ children }: { children: ReactNode }) {
-  // useState (not useRef) so the store is created once without reading a ref
-  // during render (react-hooks/refs); the value stays stable across re-renders.
+  // useState（不是 useRef），使 store 只创建一次而无 render 期间读 ref
+  //（react-hooks/refs）；值在重渲染间保持稳定。
   const [store] = useState(createRoomStore);
   return <RoomStoreContext.Provider value={store}>{children}</RoomStoreContext.Provider>;
 }
@@ -118,7 +117,7 @@ export function useRoomStore<T>(selector: (state: RoomState) => T): T {
   return useStore(useRoomStoreApi(), selector);
 }
 
-/** Direct access to the vanilla API for the sync loop's getState()/setState(). */
+/** 直接访问 vanilla API，供 sync 循环的 getState()/setState() 使用。 */
 export function useRoomStoreApiPublic(): StoreApi<RoomState> {
   return useRoomStoreApi();
 }

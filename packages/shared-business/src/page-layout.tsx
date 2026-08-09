@@ -1,18 +1,18 @@
 /* ==========================================================================
- * page-layout.tsx — page shell variants shared across lernu.cc apps
+ * page-layout.tsx — lernu.cc 各 app 共享的页面外壳变体
  *
- * Extracted from learn-languages' src/components/ui/PageLayout.tsx.
- * The "lesson" variant (max-w-4xl) stays local to learn-languages because it
- * is domain-specific. This shared module exports the three general-purpose
- * variants that every app reuses: centered-card, full-width, fullscreen.
+ * 从 learn-languages 的 src/components/ui/PageLayout.tsx 抽取而来。
+ * "lesson" 变体（max-w-4xl）仍是 learn-languages 本地所有，因为它属于
+ * 领域特定逻辑。本共享模块导出每个 app 都复用的三个通用变体：
+ * centered-card、full-width、fullscreen。
  *
- * Each variant provides:
- *   - min-h-[var(--page-min-h)]  : fills the viewport below the navbar.
- *   - bg-white                   : opaque background so Cards float above
- *                                  via shadow-xl (the page-level bg is on
- *                                  the layout main wrapper, not here).
+ * 每个变体都提供：
+ *   - min-h-[var(--page-min-h)]  : 填满导航栏下方的视口。
+ *   - bg-white                   : 不透明背景，使 Card 通过
+ *                                  shadow-xl 浮起（页面级背景在
+ *                                  布局的 main 外壳上，不在此处）。
  *
- * Tokens --page-min-h comes from @lernu/shared-business/globals.css.
+ * token --page-min-h 来自 @lernu/shared-business/globals.css。
  * ========================================================================== */
 import type { ReactNode } from "react";
 import { Container } from "@goddonebianu/design-system/container";
@@ -66,7 +66,7 @@ export function PageLayout({
     );
   }
 
-  // fullscreen
+  // 全屏
   return (
     <div className={cn("min-h-[var(--page-min-h)] bg-white", className)}>
       {children}

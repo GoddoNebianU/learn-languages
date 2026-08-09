@@ -8,8 +8,8 @@ import type { RecordAuthEventParams } from "./auth-event-service-dto";
 const log = createLogger("auth-event-service");
 
 /**
- * Resolve the client IP from common proxy headers. Returns the leftmost
- * address from `x-forwarded-for`, falling back to `x-real-ip`.
+ * 从常见代理 header 解析客户端 IP。返回 `x-forwarded-for` 中
+ * 最左侧的地址，兜底回退到 `x-real-ip`。
  */
 function resolveIp(forwardedFor: string | null, realIp: string | null): string | null {
   if (forwardedFor) {
@@ -20,13 +20,12 @@ function resolveIp(forwardedFor: string | null, realIp: string | null): string |
 }
 
 /**
- * Record an auth-domain event to the auth.authevent audit table.
+ * 把一个 auth 领域事件写入 auth.authevent 审计表。
  *
- * Captures request context (IP, user-agent) from the current request headers.
- * ALWAYS resolves successfully: any internal error is logged and swallowed
- * so that audit logging can never break the auth flow it is observing
- * (called from inside better-auth databaseHooks and the forgot-password
- * server action).
+ * 从当前请求的 header 中捕获请求上下文（IP、user-agent）。
+ * 永远成功 resolve：任何内部错误都会被记录并吞掉，使审计日志
+ * 绝不会破坏它所观测的 auth 流程（从 better-auth databaseHooks
+ * 及 forgot-password server action 内部调用）。
  */
 export async function recordAuthEvent(params: RecordAuthEventParams): Promise<void> {
   let headerIp: string | null = null;

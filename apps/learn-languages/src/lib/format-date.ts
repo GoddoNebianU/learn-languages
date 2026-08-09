@@ -1,18 +1,17 @@
 /**
- * Shared date formatting utility.
+ * 共享的日期格式化工具。
  *
- * Eliminates 8+ instances of `new Date(x).toLocaleDateString()`
- * scattered across components with inconsistent locale handling.
+ * 消除散落在各组件中 8+ 处 locale 处理不一致的 `new Date(x).toLocaleDateString()`。
  */
 
-/** Format a date as a localized date string. */
+/** 把日期格式化为本地化的日期字符串。 */
 export function formatDate(date: Date | string | number, locale?: string): string {
   const d = typeof date === "object" ? date : new Date(date);
   if (locale) return d.toLocaleDateString(locale);
   return d.toLocaleDateString();
 }
 
-/** Format a date with time. */
+/** 格式化日期（含时间）。 */
 export function formatDateTime(date: Date | string | number, locale?: string): string {
   const d = typeof date === "object" ? date : new Date(date);
   if (locale) return d.toLocaleString(locale);

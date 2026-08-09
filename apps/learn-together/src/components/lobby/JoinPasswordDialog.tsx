@@ -21,19 +21,17 @@ import type { ActionRoomSummary } from "@/modules/room/room-action-dto";
 const PASSWORD_MAX = 100;
 
 interface JoinPasswordDialogProps {
-  /** The room awaiting a password, or null when the gate is closed. */
+  /** 等待密码的房间，或门关闭时为 null。 */
   room: ActionRoomSummary | null;
   onClose: () => void;
 }
 
 /**
- * Password gate for a protected room. Controlled by the parent (open iff
- * `room` is non-null): the form lives in a child mounted only while the dialog
- * is open, so Radix unmounts it on close and the password input resets itself
- * — no state-reset effect (which the React Hooks rule discourages). The child
- * binds its own `useTranslations("lobby")` (rather than receiving a translator
- * prop) so the i18n dead-key analyzer can statically link the `joinDialog.*`
- * calls to the lobby namespace.
+ * 受保护房间的密码门。由父组件控制（仅当 `room` 非 null 时打开）：表单住在
+ * 一个只在对话框打开时挂载的子组件里，所以 Radix 关闭时卸载它、密码输入自动
+ * 重置 —— 无需 state-reset effect（React Hooks 规则不鼓励）。子组件绑定自己的
+ * `useTranslations("lobby")`（而非接收 translator prop），使 i18n 死键分析器能
+ * 静态地把 `joinDialog.*` 调用关联到 lobby 命名空间。
  */
 export function JoinPasswordDialog({ room, onClose }: JoinPasswordDialogProps) {
   return (

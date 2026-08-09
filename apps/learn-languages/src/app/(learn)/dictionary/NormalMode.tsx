@@ -48,8 +48,8 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   const [isSaving, setIsSaving] = useState(false);
   const [selectedDeckId, setSelectedDeckId] = useState<number | undefined>(undefined);
 
-  // Mount-only hydration — localStorage access cannot live in useState's lazy
-  // initializer (project rule: browser API only inside effects/handlers).
+  // 仅挂载时做一次 hydrate —— localStorage 访问不能放在 useState 的惰性
+  // 初始化里（项目规则：浏览器 API 只能在 effect/handler 内使用）。
   useEffect(() => {
     const saved = localStorage.getItem("dictionary-deck-id");
     const parsed = saved ? Number(saved) : undefined;

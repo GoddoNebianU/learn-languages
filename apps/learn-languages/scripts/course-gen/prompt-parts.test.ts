@@ -47,7 +47,7 @@ describe("buildLessonPromptParts — cache-stability contract", () => {
       undefined
     );
 
-    // few-shot changes the system content but is itself stable across lessons
+    // few-shot 会改变 system content，但其本身在各课之间是稳定的
     const withFewShotAgain = buildLessonPromptParts(
       syllabus,
       3,

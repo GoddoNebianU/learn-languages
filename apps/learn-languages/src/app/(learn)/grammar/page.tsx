@@ -1,12 +1,10 @@
 /**
- * /grammar — language selection grid.
+ * /grammar —— 语言选择网格。
  *
- * Server component (per Plan Q1 recommendation). Renders one tile per
- * supported language. Available languages link to their detail page;
- * unavailable ones show a "coming soon" badge.
+ * 服务器组件（按 Plan Q1 建议）。为每种支持的语言渲染一个磁贴。
+ * 可用语言链接到其详情页；不可用语言显示「敬请期待」徽标。
  *
- * Replaces the old `"use client"` version — no client JS shipped for
- * navigation, hover handled via CSS only.
+ * 替换旧的 `"use client"` 版本 —— 导航不发客户端 JS，hover 完全由 CSS 处理。
  */
 
 import type { Metadata } from "next";

@@ -15,7 +15,7 @@ interface PitchResult {
 }
 
 interface UseMicPitchOptions {
-  /** Called when mic access / setup fails (permission denied, no device, hardware error). */
+  /** 麦克风访问/初始化失败时调用（权限被拒、无设备、硬件错误）。 */
   onError?: (e: unknown) => void;
 }
 
@@ -84,7 +84,7 @@ export function useMicPitch(options?: UseMicPitchOptions) {
         updatePitch();
       })
       .catch((e: unknown) => {
-        // Surface mic failures (permission denial / no-device / hardware) instead of swallowing.
+        // 暴露麦克风失败（权限被拒/无设备/硬件错误），而非静默吞掉。
         options?.onError?.(e);
       });
   };

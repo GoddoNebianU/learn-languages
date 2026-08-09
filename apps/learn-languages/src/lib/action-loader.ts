@@ -2,18 +2,16 @@ import type { ActionResult } from "@/lib/action-result";
 import { errorMessage } from "@/lib/errors";
 
 /**
- * Load data from a server action result promise and feed `onData` on success.
+ * 从 server action 结果 promise 加载数据，成功时喂给 `onData`。
  *
- * Replaces the `.then(res => { if (res.success && res.data) fn(res.data) }).catch(() => {})`
- * pattern that silently swallowed background-load errors across client
- * components. Errors are always logged to the console (the server-side
- * Winston logger is not available in client bundles); pass `opts.onError`
- * to also surface user-visible feedback (e.g. `toast.error(t("loadFailed"))`).
+ * 替代 `.then(res => { if (res.success && res.data) fn(res.data) }).catch(() => {})`
+ * 这种在各客户端组件中静默吞掉后台加载错误的模式。错误总是打到 console（服务端
+ * Winston logger 在 client bundle 中不可用）；传 `opts.onError` 可同时呈现用户可见
+ * 反馈（如 `toast.error(t("loadFailed"))`）。
  *
- * Unsuccessful results (`success: false` or no `data`) are NOT treated as
- * errors — they are normal domain outcomes (auth gate, validation, etc.)
- * handled by the caller elsewhere. Only thrown/rejected promises hit the
- * error path here.
+ * 不成功的结果（`success: false` 或无 `data`）不视为错误——它们是正常的领域结果
+ * （认证门控、校验等），由调用方在别处处理。只有抛出 / reject 的 promise 才会走到
+ * 这里的错误路径。
  */
 export async function safeActionLoad<T>(
   promise: Promise<ActionResult<T>>,

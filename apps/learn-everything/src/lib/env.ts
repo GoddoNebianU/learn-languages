@@ -7,17 +7,17 @@ import { z } from "zod";
 // NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
 const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
 
-// Typed, validated environment variables for learn-everything (portal + SSO host).
+// learn-everything（门户 + SSO 宿主）的类型化、经校验的环境变量。
 //
-// SMTP_SECURE deliberately uses `z.string().transform(...).pipe(z.boolean())`
-// instead of `z.stringbool()`: the transform accepts ONLY the exact string
-// "true" (everything else, including "1"/"yes"/"on", maps to false). This
-// preserves the exact truthy set of the previous raw-zod implementation —
-// switching to `stringbool()` would broaden acceptance and silently change
-// behavior for operators who set SMTP_SECURE=1 etc.
+// SMTP_SECURE 刻意使用 `z.string().transform(...).pipe(z.boolean())`
+// 而非 `z.stringbool()`：该 transform 只接受精确字符串
+// "true"（其余如 "1"/"yes"/"on" 一律映射为 false）。这
+// 保留了此前裸 zod 实现完全相同的真值集合——改用
+// `stringbool()` 会扩大接受范围，并对设置了 SMTP_SECURE=1 等的运维
+// 人员静默改变行为。
 //
-// `emptyStringAsUndefined` makes an empty assignment (`SMTP_SECURE=`) behave
-// as "unset" rather than passing `""` into the transform.
+// `emptyStringAsUndefined` 使空赋值（`SMTP_SECURE=`）表现为
+// "未设置"，而非把 `""` 传入 transform。
 export const serverEnv = createEnv({
   server: {
     DATABASE_URL: z.string().url("DATABASE_URL must be a valid PostgreSQL connection string"),
@@ -38,9 +38,9 @@ export const serverEnv = createEnv({
     NODE_ENV: z.enum(["development", "production", "test"]),
   },
   client: {},
-  // Strict mode: every key must be mapped literally to process.env.KEY.
-  // The Next.js variant of t3-env requires the explicit mapping so it can
-  // tree-shake server-only keys out of client bundles.
+  // 严格模式：每个 key 必须字面映射到 process.env.KEY。
+  // t3-env 的 Next.js 变体要求显式映射，以便把
+  // server-only 的 key 从 client bundle 中 tree-shake 掉。
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,

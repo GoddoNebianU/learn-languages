@@ -2,8 +2,8 @@ import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./cn";
 
-// Static gap lookup map for Tailwind v4 JIT compatibility
-// (complete literal class strings required — dynamic interpolation is invisible to JIT)
+// 静态 gap 查找表，用于兼容 Tailwind v4 JIT
+// （必须使用完整字面量 class 字符串——动态插值对 JIT 不可见）
 const GAP_MAP: Record<number, string> = {
   0: "gap-0",
   1: "gap-1",
@@ -96,13 +96,12 @@ function Stack({
   children,
   ...props
 }: StackProps) {
-  // Mapped numeric gaps (GAP_MAP hit) render as static classes (JIT-safe).
-  // Non-map numeric gaps (e.g. gap={13}) and non-empty string gaps (e.g.
-  // gap="2rem") render via inline style because dynamic `gap-[...]` classes are
-  // invisible to Tailwind v4's JIT scanner (dead class → 0 gap). Inline style
-  // takes precedence over consumer className `gap-*` overrides; currently no
-  // consumer relies on that (only gap={6}/{8} in use repo-wide), documented in
-  // AGENTS.md by another task.
+  // 命中 GAP_MAP 的数值 gap 渲染为静态 class（JIT 安全）。
+  // 不在表中的数值 gap（如 gap={13}）和非空字符串 gap（如
+  // gap="2rem"）通过内联 style 渲染，因为动态 `gap-[...]` class 对
+  // Tailwind v4 的 JIT 扫描器不可见（死 class → 0 间距）。内联 style
+  // 优先级高于消费端 className 的 `gap-*` 覆盖；当前没有消费端依赖该
+  // 覆盖（全仓库仅使用 gap={6}/{8}），详见 AGENTS.md（另一任务记录）。
   const gapClass =
     typeof gap === "number" ? (GAP_MAP[gap] ?? undefined) : undefined;
   const gapStyle =

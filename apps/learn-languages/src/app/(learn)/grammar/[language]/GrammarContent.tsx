@@ -1,24 +1,20 @@
 /**
- * GrammarContent — block dispatcher for grammar content.
+ * GrammarContent —— 语法内容的 block 分发器。
  *
- * Renders an array of blocks (the 5-type discriminated union from
- * `grammar-schema.ts`) inside a prose-styled container. The container
- * preserves the Tailwind prose styling so output matches the rest of
- * the site's long-form content.
+ * 在 prose 风格容器内渲染 block 数组（来自 `grammar-schema.ts` 的 5 类型
+ * 可辨识联合）。该容器保留 Tailwind prose 样式，使输出与站点其他长文内容一致。
  *
- * Server component — pure render of the blocks prop. React Compiler
- * memoizes the renderer lookup.
+ * 服务器组件 —— 对 blocks prop 的纯渲染。React Compiler 对渲染器查找做记忆化。
  *
- * Block type → element mapping (mirrors source `render.js`):
+ * Block 类型 → 元素映射（镜像源 `render.js`）：
  *   p     → <p>
- *   h     → <h4>           (sub-heading inside a section)
- *   note  → <p class="note">  (gray sidebar-style aside)
- *   list  → <ul class="bare"> (bullet-less, mirror source)
+ *   h     → <h4>           （段落内子标题）
+ *   note  → <p class="note">  （灰色侧栏式 aside）
+ *   list  → <ul class="bare"> （无圆点，镜像源）
  *   table → <GrammarTable/>
  *
- * Note: the source uses `<h3>` for the `h` block, but in our hierarchy
- * `<h3>` is already used for the section heading — so sub-headings drop
- * to `<h4>` to stay subordinate.
+ * 注意：源码中 `h` block 用 `<h3>`，但我们的层级中 `<h3>` 已用于分段标题 ——
+ * 故子标题降到 `<h4>` 以保持从属关系。
  */
 
 import { EnrichedText } from "./EnrichedText";
@@ -34,16 +30,16 @@ export function GrammarContent({ blocks }: GrammarContentProps) {
     <div
       className={
         "prose max-w-none leading-relaxed text-gray-700 prose-gray " +
-        // Paragraph
+        // 段落
         "[&_p]:my-1.5 " +
-        // Sub-heading (h4 — h3 is reserved for section heading)
+        // 子标题（h4 —— h3 留给分段标题）
         "[&_h4]:mt-3.5 [&_h4]:mb-1.5 [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-gray-800 " +
-        // Note (sidebar aside)
+        // 注释（侧栏 aside）
         "[&_.note]:border-l-[3px] [&_.note]:border-gray-300 [&_.note]:bg-gray-50 [&_.note]:py-1 [&_.note]:pr-2 [&_.note]:pl-2.5 [&_.note]:text-xs [&_.note]:text-gray-600 [_.note]:my-2 " +
-        // Lists — bare style (no bullets), mirror source ul.bare
+        // 列表 —— 无圆点样式，镜像源 ul.bare
         "[&_ul]:my-1 [&_ul]:list-none [&_ul]:space-y-0.5 [&_ul]:pl-0 " +
         "[&_li]:leading-relaxed " +
-        // RTL inline span from EnrichedText
+        // 来自 EnrichedText 的 RTL 内联 span
         "[&_span[dir=rtl]]:isolate " +
         "[&_span[dir=rtl]]:inline-block " +
         "[&_span[dir=rtl]]:align-baseline"
@@ -94,9 +90,8 @@ function BlockRenderer({ block }: { block: GrammarBlock }) {
       return <GrammarTable block={block as TableBlock} />;
 
     default:
-      // Exhaustiveness guard — compile error if a new block type is
-      // added without a renderer. `never` only narrows when the switch
-      // covers every variant of the discriminated union.
+      // 穷尽守卫 —— 若新增 block 类型却没有对应渲染器，则编译报错。
+      // `never` 只有在 switch 覆盖可辨识联合的每个变体时才会收窄。
       return null;
   }
 }

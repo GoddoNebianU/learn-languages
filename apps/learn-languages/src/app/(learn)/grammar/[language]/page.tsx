@@ -1,12 +1,10 @@
 /**
- * /grammar/[language] — chapter index for one language.
+ * /grammar/[language] —— 单语言的章节目录。
  *
- * Server component. Renders the manifest grouped by kind (outlines +
- * tables) with one <Link> per chapter. Each link points to
- * /grammar/[language]/[chapter] (the single-chapter route).
+ * 服务器组件。按 kind（outlines + tables）分组渲染 manifest，
+ * 每章一个 <Link>。每个链接指向 /grammar/[language]/[chapter]（单章路由）。
  *
- * Replaces the previous single-page-with-anchors approach — see
- * [chapter]/page.tsx for the per-chapter route.
+ * 替换之前的单页锚点方案 —— 单章路由见 [chapter]/page.tsx。
  */
 
 import type { Metadata } from "next";

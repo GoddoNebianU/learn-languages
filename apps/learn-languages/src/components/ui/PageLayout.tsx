@@ -1,16 +1,16 @@
 /**
  * PageLayout - 页面布局组件
  *
- * The three general-purpose variants (centered-card / full-width / fullscreen)
- * are re-exported from @lernu/shared-business/page-layout. The "lesson"
- * variant (max-w-4xl) is learn-languages-specific and defined locally.
+ * 三个通用变体（centered-card / full-width / fullscreen）从
+ * @lernu/shared-business/page-layout re-export。「lesson」变体
+ * （max-w-4xl）是 learn-languages 专属，在本地定义。
  */
 import { PageLayout as SharedPageLayout } from "@lernu/shared-business/page-layout";
 import { Container } from "@goddonebianu/design-system/container";
 import { cn } from "@goddonebianu/design-system/cn";
 
-// Re-export the shared variant type + base component so existing imports
-// (`import { PageLayout } from "@/components/ui/PageLayout"`) work unchanged.
+// re-export 共享变体类型 + 基础组件，使已有导入
+// （`import { PageLayout } from "@/components/ui/PageLayout"`）保持不变。
 export { SharedPageLayout };
 export type PageLayoutVariant = "centered-card" | "lesson" | "full-width" | "fullscreen";
 
@@ -47,7 +47,7 @@ export function PageLayout({
     );
   }
 
-  // Delegate the three standard variants to the shared component.
+  // 三个标准变体委托给共享组件。
   return (
     <SharedPageLayout variant={variant} align={align} className={className}>
       {children}

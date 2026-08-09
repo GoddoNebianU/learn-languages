@@ -1,6 +1,6 @@
-// Repository layer DTOs for auth module - User profile operations
+// auth 模块的 repository 层 DTO——用户资料操作
 
-// User profile data types
+// 用户资料数据类型
 export type RepoOutputUserProfile = {
   id: string;
   emailVerified: boolean;
@@ -26,7 +26,7 @@ export type RepoOutputUserProfileStats = {
   lookupsCount: number;
 };
 
-// Input types
+// 输入类型
 export type RepoInputFindUserByUsername = {
   username: string;
 };
@@ -39,7 +39,7 @@ export type RepoInputFindUserByEmail = {
   email: string;
 };
 
-// Delete user cascade types
+// 删除用户级联类型
 export type RepoInputDeleteUserCascade = {
   userId: string;
 };

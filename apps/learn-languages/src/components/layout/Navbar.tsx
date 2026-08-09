@@ -11,7 +11,7 @@ import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// Re-export so existing local imports of NavigationItem still work.
+// re-export，使已有的 NavigationItem 本地导入仍可用。
 export type { NavigationItem };
 
 export async function Navbar() {
@@ -33,9 +33,9 @@ export async function Navbar() {
     ...(hasUserProfile
       ? [{ label: t("profile"), href: "/profile", icon: <User size={18} /> }]
       : []),
-    // Cross-subdomain sign-out: hostLogoutUrl() lands on the host's /logout
-    // page, which performs server-side signOut + clears the .lernu.cc cookie
-    // (the consumer cannot clear a parent-domain cookie per RFC 6265).
+    // 跨子域登出：hostLogoutUrl() 落到宿主的 /logout 页，
+    // 在服务端执行 signOut + 清除 .lernu.cc cookie
+    // （消费者无法清除父域 cookie，见 RFC 6265）。
     { label: t("sign_out"), href: hostLogoutUrl(), icon: <LogOut size={18} />, external: true },
   ];
 

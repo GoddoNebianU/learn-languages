@@ -1,21 +1,20 @@
 "use client";
 /* ==========================================================================
- * language-switcher.tsx — 8-locale dropdown shared across lernu.cc apps
+ * language-switcher.tsx — lernu.cc 各 app 共享的 8 语言下拉选择器
  *
- * Two routing variants (the only structural axis along which the 5 apps'
- * original LanguageSettings differed):
+ * 两种路由变体（5 个 app 原始 LanguageSettings 唯一的结构性差异轴）：
  *   - "cookie"      : learn-everything / learn-languages / learn-music /
- *                     learn-together (cookie-based locale, no URL segment).
- *                     Switching = write `locale` cookie + reload.
- *   - "url-segment" : learn-sciences (URL [locale] segment, static export).
- *                     Switching = swap first URL segment + router.push.
+ *                     learn-together（基于 cookie 的 locale，无 URL 段）。
+ *                     切换 = 写入 `locale` cookie + reload。
+ *   - "url-segment" : learn-sciences（URL [locale] 段，静态导出）。
+ *                     切换 = 替换首个 URL 段 + router.push。
  *
- * Reads aria-label via `useTranslations("shared.LanguageSwitcher")` (D19 —
- * shared-business is allowed next-intl coupling, unlike design-system).
+ * 经 `useTranslations("shared.LanguageSwitcher")` 读取 aria-label（D19——
+ * 与 design-system 不同，shared-business 允许耦合 next-intl）。
  *
- * All 8 locales are baked into SUPPORTED_LOCALES + LOCALE_LABELS (this is the
- * invariant Metis + Oracle verified across all 5 apps; the per-app config/i18n
- * files describe the same set).
+ * 全部 8 个 locale 固化在 SUPPORTED_LOCALES + LOCALE_LABELS 中（这是 Metis
+ * 与 Oracle 在全部 5 个 app 上验证过的不变量；各 app 的 config/i18n 文件描述
+ * 的是同一集合）。
  * ========================================================================== */
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -29,8 +28,8 @@ import {
 } from "@goddonebianu/design-system/dropdown-menu";
 import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 
-/** The 8 locales every lernu.cc app serves. Kept as a readonly tuple so the
- * consumer can narrow but the type stays assignable to `string`. */
+/** 每个 lernu.cc app 都服务的 8 个 locale。保持为 readonly 元组，使消费端
+ * 可以收窄，但类型仍可赋给 `string`。 */
 export const SUPPORTED_LOCALES = [
   "en-US",
   "zh-CN",
@@ -42,8 +41,8 @@ export const SUPPORTED_LOCALES = [
   "de-DE",
 ] as const;
 
-/** Native-name labels. The dropdown always shows the native name regardless
- * of the active locale (standard language-picker convention). */
+/** 原生名称标签。无论当前 locale 为何，下拉菜单始终显示原生名称
+ * （语言选择器的标准约定）。 */
 export const LOCALE_LABELS: Record<(typeof SUPPORTED_LOCALES)[number], string> =
   {
     "en-US": "English",
@@ -56,18 +55,18 @@ export const LOCALE_LABELS: Record<(typeof SUPPORTED_LOCALES)[number], string> =
     "de-DE": "Deutsch",
   };
 
-/** Narrowing guard — useful when the consumer hands us a runtime string. */
+/** 收窄守卫——当消费端交给我们一个运行时 string 时很有用。 */
 export function isSupportedLocale(value: string): boolean {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value);
 }
 
 export interface LanguageSwitcherProps {
   /**
-   * "cookie"      — write `locale` cookie + window.location.reload()
-   *                 (cookie-based apps: learn-everything / -languages /
-   *                 -music / -together).
-   * "url-segment" — swap first URL segment ([locale]) + router.push
-   *                 (static-export apps: learn-sciences).
+   * "cookie"      — 写入 `locale` cookie + window.location.reload()
+   *                 （基于 cookie 的 app：learn-everything / -languages /
+   *                 -music / -together）。
+   * "url-segment" — 替换首个 URL 段（[locale]）+ router.push
+   *                 （静态导出的 app：learn-sciences）。
    */
   variant: "cookie" | "url-segment";
 }
@@ -80,15 +79,14 @@ export function LanguageSwitcher({ variant }: LanguageSwitcherProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* cookie variant                                                             */
+/* cookie 变体                                                                */
 /* -------------------------------------------------------------------------- */
 
 function CookieLanguageSwitcher() {
   const t = useTranslations("shared.LanguageSwitcher");
-  // pendingLocale holds the locale the user just picked; the actual cookie
-  // write + reload happens in useEffect so we honor SSR-safety (no document
-  // access during render). This matches the byte-identical original impl
-  // shared by 4 cookie-based apps.
+  // pendingLocale 保存用户刚选中的 locale；实际的 cookie 写入 + reload
+  // 发生在 useEffect 中，以遵守 SSR 安全（渲染期间不访问 document）。这与
+  // 4 个基于 cookie 的 app 共享的、字节级一致的原始实现保持一致。
   const [pendingLocale, setPendingLocale] = useState<string | null>(null);
 
   useEffect(() => {
@@ -122,7 +120,7 @@ function CookieLanguageSwitcher() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* url-segment variant                                                        */
+/* url-segment 变体                                                           */
 /* -------------------------------------------------------------------------- */
 
 function UrlSegmentLanguageSwitcher() {
@@ -134,7 +132,7 @@ function UrlSegmentLanguageSwitcher() {
   function switchTo(next: (typeof SUPPORTED_LOCALES)[number]) {
     if (next === locale) return;
     // pathname形如 "/zh-CN/zikong/01" → ["", "zh-CN", "zikong", "01"].
-    // Replace the [locale] segment (segments[1]) and router.push the result.
+    // 替换 [locale] 段（segments[1]）并 router.push 结果。
     const segments = pathname.split("/");
     if (segments.length > 1 && isSupportedLocale(segments[1])) {
       segments[1] = next;

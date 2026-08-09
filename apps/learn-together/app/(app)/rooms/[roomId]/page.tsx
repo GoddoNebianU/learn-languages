@@ -6,18 +6,17 @@ import { getRoomView, getRoomStats } from "@/modules/room-view/room-view-action"
 import { RoomClient } from "@/components/room/RoomClient";
 
 /**
- * Room page — the core interaction surface (chat / statistics / settings).
+ * 房间页 —— 核心交互面（聊天 / 统计 / 设置）。
  *
- * Route guard: an unauthenticated visitor is redirected to the lernu.cc host
- * login with `?redirect=<absolute room URL>` (cross-subdomain SSO return).
+ * 路由守卫：未登录访客被重定向到 lernu.cc 宿主登录，带
+ * `?redirect=<绝对房间 URL>`（跨子域 SSO 回跳）。
  *
- * Membership: the lobby links OPEN rooms straight here without a join step, so
- * the page ensures membership itself — an open room is joined (idempotently),
- * a password room whose caller isn't a member is bounced to the lobby (they
- * must use the password gate). A missing or dissolved room redirects to "/".
+ * 成员关系：大厅把开放房间直接链到这里而无加入步骤，所以房间页自己确保成员关系
+ * —— 开放房间被（幂等）加入，调用者不是成员的密码房间被弹回大厅（它们必须经密码
+ * 门进入）。缺失或已解散的房间重定向到 "/"。
  *
- * The page passes room metadata + an initial stats snapshot to RoomClient,
- * which runs the ~3s sync loop for realtime presence/chat.
+ * 页面把房间元信息 + 初始统计快照传给 RoomClient，后者跑 ~3s sync 循环以获得
+ * 实时 presence/聊天。
  */
 export default async function RoomPage({ params }: { params: Promise<{ roomId: string }> }) {
   const { roomId } = await params;
@@ -28,17 +27,17 @@ export default async function RoomPage({ params }: { params: Promise<{ roomId: s
 
   const viewResult = await getRoomView({ roomId, userId });
   const view = viewResult.success ? viewResult.view : undefined;
-  // Missing or dissolved → lobby. (A dissolved room is gone, not 404-worthy.)
+  // 缺失或已解散 → 大厅。（已解散的房间是没了，不值得 404。）
   if (!view) {
     redirect("/");
   }
 
   if (!view.isMember) {
     if (view.hasPassword) {
-      // Non-member hitting a protected room URL directly → must use the gate.
+      // 非成员直接访问受保护房间 URL → 必须走门。
       redirect("/");
     }
-    // Open room: ensure membership (idempotent — repoEnsureOpenMembership).
+    // 开放房间：确保成员关系（幂等 —— repoEnsureOpenMembership）。
     const joined = await joinRoom({ roomId });
     if (!joined.success) {
       redirect("/");

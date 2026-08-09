@@ -7,15 +7,15 @@ import { z } from "zod";
 // NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
 const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
 
-// Typed, validated environment variables for learn-together (auth consumer).
+// learn-together（auth 消费者）的带类型、经校验的环境变量。
 //
-// CRON_SECRET is `.optional()` at the schema level (so dev/test boot without
-// it), but `createFinalSchema` enforces it as required when NODE_ENV=production
-// — the cron sweep route refuses to run without it, and missing it in prod is
-// a deploy misconfiguration that should fail boot loudly.
+// CRON_SECRET 在 schema 层是 `.optional()`（使 dev/test 无它也能启动），
+// 但 `createFinalSchema` 在 NODE_ENV=production 时强制其为必填 ——
+// cron sweep 路由无它则拒绝运行，生产缺失是一个会让 boot 大声失败的部署
+// 配置错误。
 //
-// `emptyStringAsUndefined` makes an empty assignment (`CRON_SECRET=REDACTED
-// as "unset" so the conditional-required check triggers correctly.
+// `emptyStringAsUndefined` 使空赋值（`CRON_SECRET=REDACTED
+// 条件必填检查能正确触发。
 export const serverEnv = createEnv({
   server: {
     DATABASE_URL: z.string().url("DATABASE_URL must be a valid PostgreSQL connection string"),
@@ -24,17 +24,17 @@ export const serverEnv = createEnv({
       .string()
       .url("BETTER_AUTH_URL must be a valid URL (e.g. https://room.lernu.cc)")
       .optional(),
-    /** Shared secret for the cron sidecar sweep route. Required in production
-     * (enforced by createFinalSchema below); optional in dev (no cron triggers). */
+    /** cron sidecar sweep 路由的共享 secret。生产必填（由下面的
+     * createFinalSchema 强制）；dev 可选（无 cron 触发）。 */
     CRON_SECRET: z.string().min(1).optional(),
     NODE_ENV: z.enum(["development", "production", "test"]),
   },
   client: {
     NEXT_PUBLIC_BASE_URL: z.string().default("https://room.lernu.cc"),
   },
-  // Strict mode: every key must be mapped literally to process.env.KEY.
-  // The Next.js variant of t3-env requires the explicit mapping so it can
-  // tree-shake server-only keys out of client bundles.
+  // 严格模式：每个 key 必须逐字映射到 process.env.KEY。
+  // t3-env 的 Next.js 变体要求显式映射，这样它能把 server-only key 从
+  // 客户端 bundle 里 tree-shake 掉。
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
@@ -45,9 +45,9 @@ export const serverEnv = createEnv({
   },
   emptyStringAsUndefined: true,
   skipValidation: isServerBuild,
-  // Documented t3-env hook (env.t3.gg/docs/core#createfinalschema). Runs after
-  // the per-key schemas parse, so we can express cross-key rules: CRON_SECRET
-  // is conditionally required when running in production.
+  // t3-env 的文档化 hook（env.t3.gg/docs/core#createfinalschema）。在
+  // 逐 key schema 解析后运行，可表达跨 key 规则：CRON_SECRET 在生产运行时
+  // 条件必填。
   createFinalSchema: (shape, _isServer) =>
     z.object(shape).superRefine((data, ctx) => {
       if (data.NODE_ENV === "production" && !data.CRON_SECRET) {

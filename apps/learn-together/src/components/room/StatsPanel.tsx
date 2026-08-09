@@ -1,15 +1,12 @@
 "use client";
 
 /**
- * Statistics tab — realtime presence + a server-snapshot check-in table with a
- * basic per-member aggregate (T22 builds the framework; the full slot×user
- * presence matrix is detailed visualization left for later).
+ * 统计 tab —— 实时 presence + 服务端快照的打卡表格，带基础的每成员聚合（T22
+ * 搭起框架；完整的 slot×user presence 矩阵的详细可视化留待后续）。
  *
- * "Online now" is realtime (driven by the sync store). The check-in table is a
- * point-in-time snapshot captured at page load (RoomMembership + CheckIn
- * derived server-side via the room-view module); refresh the page for fresh
- * stats. Each row = one studied slot for one member: slot window, rating 0-5,
- * and the optional note.
+ * "当前在线"是实时的（由 sync store 驱动）。打卡表格是页面加载时捕获的某时刻
+ * 快照（RoomMembership + CheckIn 经 room-view 模块在服务端派生）；刷新页面获取新
+ * 统计。每行 = 一个成员学过的一个 slot：slot 窗口、rating 0-5、可选 note。
  */
 
 import { useLocale, useTranslations } from "next-intl";
@@ -54,7 +51,7 @@ export function StatsPanel({ stats }: StatsPanelProps) {
     minute: "2-digit",
   });
 
-  // Per-member basic aggregate derived from the snapshot.
+  // 从快照派生的每成员基础聚合。
   const byMember = new Map<string, MemberAggregate>();
   for (const c of stats.checkIns) {
     const key = c.userId ?? c.id;

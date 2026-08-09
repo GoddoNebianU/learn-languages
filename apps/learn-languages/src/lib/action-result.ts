@@ -1,8 +1,8 @@
 /**
- * Shared action result type and constants.
+ * 共享的 action 结果类型与常量。
  *
- * Replaces the 43+ inline `{ success: boolean; message: string; data?: T }`
- * type definitions scattered across action DTO files.
+ * 替代了散落在各 action DTO 文件里的 43+ 处内联 `{ success: boolean; message:
+ * string; data?: T }` 类型定义。
  */
 
 import { ExpectedError, errorMessage } from "@/lib/errors";
@@ -10,58 +10,56 @@ import { createLogger } from "@/lib/logger";
 
 const log = createLogger("action-error-handling");
 
-/** Generic server action result shape. */
+/** 通用的 server action 结果形状。 */
 export type ActionResult<T = undefined> = {
   success: boolean;
   message: string;
   data?: T;
 };
 
-/** Canonical "Unauthorized" message — checked by isUnauthorizedMessage(). */
+/** 规范的 "Unauthorized" 消息——由 isUnauthorizedMessage() 检查。 */
 export const UNAUTHORIZED_MESSAGE = "Unauthorized" as const;
 
-/** Canonical "Unknown error occurred" fallback. */
+/** 规范的 "Unknown error occurred" 兜底消息。 */
 export const UNKNOWN_ERROR_MESSAGE = "Unknown error occurred" as const;
 
-/** Pre-built unauthorized result for quick return from server actions. */
+/** 预构建的未授权结果，供 server action 快速返回。 */
 export const UNAUTHORIZED_RESULT = {
   success: false as const,
   message: UNAUTHORIZED_MESSAGE,
 } as const;
 
-/** Pre-built unknown-error result for catch blocks. */
+/** 预构建的未知错误结果，供 catch 块使用。 */
 export const UNKNOWN_ERROR_RESULT = {
   success: false as const,
   message: UNKNOWN_ERROR_MESSAGE,
 } as const;
 
 /**
- * Build a forbidden-result for ownership rejections. Centralizes the message
- * format so call sites don't hand-roll `{ success: false, message: "You do
- * not have permission to ..." }`. Pass the action suffix, e.g.
- * `forbiddenResult("update this card")`.
+ * 为所有权拒绝场景构建 forbidden-result。集中化消息格式，使调用方不必手写
+ * `{ success: false, message: "You do not have permission to ..." }`。传入 action
+ * 后缀即可，例如 `forbiddenResult("update this card")`。
  *
- * Returns a narrow `{ success: false; message: string }` (not the wider
- * `ActionResult`) so caller-side union narrowing on `success: true` branches
- * keeps working — e.g. actions that also return `{ success: true; cardId }`
- * stay accessible after the `if (!isOwner) return forbiddenResult(...)` guard.
+ * 返回窄类型 `{ success: false; message: string }`（而非更宽的 `ActionResult`），
+ * 这样调用方在 `success: true` 分支上的联合类型收窄仍能生效——例如同样返回
+ * `{ success: true; cardId }` 的 action 在 `if (!isOwner) return forbiddenResult(...)`
+ * 守卫之后依然可访问。
  */
 export function forbiddenResult(action: string): { success: false; message: string } {
   return { success: false, message: `You do not have permission to ${action}` };
 }
 
 /**
- * Wraps an action body in standard error handling: any ExpectedError
- * (ValidateError / LookUpError / AIGatewayError / auth) surfaces its message,
- * all other errors are logged and return a failure result with the fallback
- * message so internal details don't leak.
+ * 用标准错误处理包裹 action 函数体：任何 ExpectedError（ValidateError /
+ * LookUpError / AIGatewayError / auth）会透出其 message，其余错误都会被记录并
+ * 返回带兜底消息的失败结果，避免内部细节泄露。
  *
  *   export async function actionCreateCard(input: unknown) {
  *     const userId = await getCurrentUserId();
  *     if (!userId) return UNAUTHORIZED_RESULT;
  *     return withActionErrorHandling(async () => {
  *       const validated = validateActionInputCreateCard(input);
- *       // ... business logic ...
+ *       // ... 业务逻辑 ...
  *       return { success: true, message: "Card created", data: card };
  *     }, "Failed to create card");
  */

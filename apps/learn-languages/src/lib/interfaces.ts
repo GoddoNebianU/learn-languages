@@ -1,6 +1,6 @@
 import z from "zod";
 
-// Text Speaker types
+// Text Speaker 类型
 export const TextSpeakerItemSchema = z.object({
   text: z.string(),
   language: z.string(),
@@ -9,7 +9,7 @@ export const TextSpeakerItemSchema = z.object({
 
 export const TextSpeakerArraySchema = z.array(TextSpeakerItemSchema);
 
-// Alphabet types
+// 字母表类型
 export type SupportedAlphabets = "japanese" | "english" | "uyghur" | "esperanto";
 
 export interface Letter {

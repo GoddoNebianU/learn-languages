@@ -8,11 +8,11 @@ import {
 } from "./article-schema";
 
 // ============================================
-// Loader (server-side only — reads JSON from disk)
+// 加载器（仅服务端——从磁盘读取 JSON）
 //
-// Library articles live as flat self-contained JSON files:
+// 资源库文章以扁平的自包含 JSON 文件存放：
 //   src/data/library/{slug}.json
-// Cover illustrations are optional, derived by convention:
+// 封面插图可选，按约定推导：
 //   public/library/{slug}.png
 // ============================================
 
@@ -22,7 +22,7 @@ const PUBLIC_DIR = join(process.cwd(), "public");
 const _articleCache = new Map<string, Article>();
 let _slugs: string[] | null = null;
 
-/** Scans DATA_DIR once and returns the list of article slugs (= JSON filenames). */
+/** 扫描一次 DATA_DIR，返回文章 slug 列表（= JSON 文件名）。 */
 function getArticleSlugs(): string[] {
   if (_slugs) return _slugs;
   try {
@@ -35,7 +35,7 @@ function getArticleSlugs(): string[] {
   return _slugs;
 }
 
-/** Path-traversal guard: slug must be a plain allowlisted filename. */
+/** 路径穿越守卫：slug 必须是白名单内的纯文件名。 */
 function isSafeSlug(slug: string): boolean {
   return (
     getArticleSlugs().includes(slug) &&
@@ -76,7 +76,7 @@ function toSummary(article: Article): ArticleSummary {
   };
 }
 
-/** Returns summaries of all library articles (newest createdAt first, then title). */
+/** 返回所有资源库文章的摘要（createdAt 最新的在前，其次按标题）。 */
 export function getAllArticles(): ArticleSummary[] {
   return getArticleSlugs()
     .map((slug) => loadArticle(slug))
@@ -90,7 +90,7 @@ export function getAllArticles(): ArticleSummary[] {
     });
 }
 
-/** Returns the full article for a slug (with derived cover illustration), or null. */
+/** 返回某 slug 的完整文章（含推导出的封面插图），未找到则返回 null。 */
 export function getArticle(slug: string): ArticleDetail | null {
   const article = loadArticle(slug);
   if (!article) return null;
@@ -101,7 +101,7 @@ export function getArticle(slug: string): ArticleDetail | null {
   };
 }
 
-/** Distinct article languages present in the library (for listing filter tabs). */
+/** 资源库中出现的不同文章语言（用于列表筛选标签）。 */
 export function getArticleLanguages(): string[] {
   const langs = new Set<string>();
   for (const slug of getArticleSlugs()) {

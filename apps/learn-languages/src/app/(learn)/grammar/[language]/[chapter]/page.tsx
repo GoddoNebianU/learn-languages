@@ -1,16 +1,15 @@
 /**
- * /grammar/[language]/[chapter] — single-chapter grammar page.
+ * /grammar/[language]/[chapter] —— 单章语法页。
  *
- * Server component shell — handles:
- * - `generateStaticParams`: cross-product of available languages and
- *   their manifest entries (currently 1 language × 23 chapters = 23
- *   prerendered pages).
- * - `generateMetadata`: page title from the chapter's manifest entry.
- * - chapter lookup: find the entry in the manifest (for prev/next
- *   siblings), parse the page data, 404 if unknown.
+ * 服务器组件外壳 —— 负责：
+ * - `generateStaticParams`：可用语言与其 manifest 条目的笛卡尔积
+ *   （当前 1 语言 × 23 章 = 23 个预渲染页面）。
+ * - `generateMetadata`：从章节的 manifest 条目取页面标题。
+ * - 章节查找：在 manifest 中找条目（用于 prev/next 兄弟）、解析页面数据、
+ *   未知时 404。
  *
- * The actual rendering is delegated to `GrammarChapterView`, which
- * handles back button, print, prev/next navigation as <Link>s.
+ * 实际渲染委托给 `GrammarChapterView`，由它处理返回按钮、打印、
+ * prev/next 导航（渲染为 <Link>）。
  */
 
 import type { Metadata } from "next";

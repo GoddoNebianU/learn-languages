@@ -4,10 +4,10 @@ import { serverEnv } from "@/lib/env";
 
 const log = createLogger("smtp");
 
-// Module-level singleton: created lazily on first use. Env is static (read
-// from serverEnv at startup, not from DB), so there is no need for a
-// cache-invalidation hook like learn-languages' clearSmtpTransporter —
-// changing SMTP credentials requires a redeploy, by design.
+// 模块级单例：首次使用时懒加载。env 是静态的（启动时从
+// serverEnv 读取，而非从 DB 读取），因此无需类似 learn-languages 的
+// clearSmtpTransporter 那样的缓存失效钩子——按设计，
+// 更改 SMTP 凭证需要重新部署。
 let _transporter: nodemailer.Transporter | null = null;
 
 function getTransporter(): nodemailer.Transporter {

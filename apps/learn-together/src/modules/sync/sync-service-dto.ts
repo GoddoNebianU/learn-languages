@@ -1,21 +1,20 @@
 /**
- * Service-layer DTOs + PURE side-effect-free domain functions for the sync
- * module. Mirrors the room-module discipline: every testable rule lives here,
- * imports nothing but pure constants (`@/config/app` only), and can be unit-
- * tested by vitest without DATABASE_URL/BETTER_AUTH_SECRET (see learnings.md
- * T19 #2 — pure fns under test must have ZERO transitive env/db/auth imports).
+ * sync 模块的 service 层 DTO + 纯的无副作用领域函数。镜像 room 模块纪律：每个
+ * 可测规则在这里，只 import 纯常量（仅 `@/config/app`），可由 vitest 在无
+ * DATABASE_URL/BETTER_AUTH_SECRET 下单测（见 learnings.md T19 #2 —— 测试下的纯
+ * 函数必须对 env/db/auth 零传递依赖）。
  *
- * These functions encode the realtime semantics shared by syncRoom (per-caller
- * ~3s poll) and the Cron sweep (per-minute global):
- *   - computeSlotBoundaries : what slot is "now" in (or the most recent one)
- *   - enumerateSlots        : every 30-min slot within [from, to]
- *   - isUserPresentDuringSlot : overlap test (present during slot?)
- *   - shouldDissolve        : ownerId null / owner stale / 0 online → true
+ * 这些函数编码了 syncRoom（每调用者 ~3s 轮询）和 Cron sweep（每分钟全局）共享
+ * 的实时语义：
+ *   - computeSlotBoundaries : "现在"在哪个 slot 内（或最近一个）
+ *   - enumerateSlots        : [from, to] 内每个 30 分钟 slot
+ *   - isUserPresentDuringSlot : 重叠测试（slot 期间是否在场）
+ *   - shouldDissolve        : ownerId 为 null / 房主过期 / 0 在线 → true
  *
- * Schedule shape: Room.schedule is JSON `[{ startMin, endMin }]` — daily
- * windows in minute-of-day offsets (0..1440), aligned to :00/:30 (validated by
- * room-service-dto.validateSchedule at write time). Check-in slots are the
- * 30-minute sub-windows of these schedule slots.
+ * schedule 形状：Room.schedule 是 JSON `[{ startMin, endMin }]` —— 以分钟偏移
+ *（0..1440）表示的每日窗口，对齐到 :00/:30（写入时由
+ * room-service-dto.validateSchedule 校验）。打卡 slot 是这些 schedule slot 的
+ * 30 分钟子窗口。
  */
 import { PRESENCE_TIMEOUT_MS, SLOT_MINUTES } from "@/config/app";
 import type {
@@ -25,12 +24,12 @@ import type {
 } from "./sync-repository-dto";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Slot derivation (pure)
+// slot 推导（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ScheduleSlot = { startMin: number; endMin: number };
 
-/** Concrete datetime bounds of one 30-min check-in slot. */
+/** 一个 30 分钟打卡 slot 的具体日期时间边界。 */
 export type SlotBoundary = {
   start: Date;
   end: Date;
@@ -38,13 +37,12 @@ export type SlotBoundary = {
 
 const MS_PER_DAY = 86_400_000;
 const MS_PER_MIN = 60_000;
-/** JS Date max — used as the open-ended upper bound for an unclosed membership. */
+/** JS Date 上界 —— 用作未关闭成员的开区间上界。 */
 const MAX_MS = 8_640_000_000_000_000;
 
-/** Coerce a schedule-as-stored (unknown Json) into a typed array, dropping any
- * malformed entry rather than throwing — the cron must not abort on one bad
- * row. (Validation at write time, room-service-dto.validateSchedule, is the
- * strict guard; this is the defensive read-time parse.) */
+/** 把存储态 schedule（unknown Json）强转为类型化数组，丢弃任何畸形条目而非
+ * 抛错 —— cron 不能因一行坏数据而中止。（写入时的校验，
+ * room-service-dto.validateSchedule，是严格守卫；这是防御性的读取时解析。） */
 export function parseSchedule(input: unknown): ScheduleSlot[] {
   if (!Array.isArray(input)) return [];
   return input.filter(
@@ -56,8 +54,8 @@ export function parseSchedule(input: unknown): ScheduleSlot[] {
   );
 }
 
-/** Build a Date for `minuteOfDay` on the same local day as `dayBase`. Pure
- * given JS Date semantics (mutates a fresh Date, returns it). */
+/** 为 `dayBase` 同一个本地日内的 `minuteOfDay` 构造一个 Date。给定 JS Date
+ * 语义下是纯函数（修改一个新 Date，返回它）。 */
 function minuteOfDayToDate(dayBase: Date, minuteOfDay: number): Date {
   const d = new Date(dayBase);
   d.setHours(Math.floor(minuteOfDay / 60), minuteOfDay % 60, 0, 0);
@@ -65,18 +63,17 @@ function minuteOfDayToDate(dayBase: Date, minuteOfDay: number): Date {
 }
 
 /**
- * The "current" 30-min slot if `now` falls inside a schedule window; otherwise
- * the most-recently-ended 30-min slot (the slot whose check-in is now due or
- * past due). Returns null only when the schedule is empty.
+ * 若 `now` 落在某个 schedule 窗口内，返回"当前" 30 分钟 slot；否则返回最近结束
+ * 的 30 分钟 slot（即打卡现在到期或已过期的那个 slot）。仅当 schedule 为空时
+ * 返回 null。
  *
- * Sub-slot alignment: 30-min boundaries clamped to the schedule slot's own
- * [startMin, endMin] window (so a 22:00–22:15 schedule, though invalid by
- * validateSchedule, still yields a single 22:00–22:15 slot rather than
- * reaching past endMin).
+ * 子 slot 对齐：30 分钟边界被钳制到 schedule slot 自己的 [startMin, endMin]
+ * 窗口（所以一个 22:00–22:15 的 schedule，虽被 validateSchedule 判为非法，
+ * 仍产出一个 22:00–22:15 slot，而不会越过 endMin）。
  *
- * Yesterday wrap: if `now` is before the first schedule slot of the day
- * (e.g. now=03:00, schedule=[{1200,1320}]), the most-recent slot is
- * yesterday's last slot — we subtract one day from the day base.
+ * 跨昨日：若 `now` 在当天第一个 schedule slot 之前（如 now=03:00，
+ * schedule=[{1200,1320}]），最近的 slot 是昨天的最后一个 slot —— 我们从日基准
+ * 减去一天。
  */
 export function computeSlotBoundaries(
   schedule: ScheduleSlot[],
@@ -90,7 +87,7 @@ export function computeSlotBoundaries(
   const dayBase = new Date(now);
   dayBase.setHours(0, 0, 0, 0);
 
-  // Active schedule slot containing minuteOfDay.
+  // 包含 minuteOfDay 的活跃 schedule slot。
   const active = sorted.find((s) => s.startMin <= minuteOfDay && minuteOfDay < s.endMin);
   if (active) {
     const alignedStartMin = Math.max(
@@ -104,7 +101,7 @@ export function computeSlotBoundaries(
     };
   }
 
-  // Most-recently-ended schedule slot of today.
+  // 今天最近结束的 schedule slot。
   const pastToday = sorted.filter((s) => s.endMin <= minuteOfDay);
   if (pastToday.length > 0) {
     const recent = pastToday[pastToday.length - 1];
@@ -113,7 +110,7 @@ export function computeSlotBoundaries(
     return { start: minuteOfDayToDate(dayBase, startMin), end: minuteOfDayToDate(dayBase, endMin) };
   }
 
-  // No past slot today → wrap to yesterday's last schedule slot.
+  // 今天无过去的 slot → 回到昨天的最后一个 schedule slot。
   const last = sorted[sorted.length - 1];
   const yesterdayBase = new Date(dayBase);
   yesterdayBase.setDate(yesterdayBase.getDate() - 1);
@@ -126,19 +123,18 @@ export function computeSlotBoundaries(
 }
 
 /**
- * Enumerate every 30-min check-in slot whose [start, end] ⊂ [fromMs, toMs].
+ * 枚举每个 [start, end] ⊂ [fromMs, toMs] 的 30 分钟打卡 slot。
  *
- * Used by:
- *   - sync auto-0: `fromMs = membership.joinedAt − slotMs`, `toMs = now − CHECKIN_WINDOW_MS`
- *     (subtract one slot width so the slot that started just before the user
- *     joined but overlaps their membership is included; the caller then
- *     filters by `isUserPresentDuringSlot`)
- *   - cron auto-0: same shape, over each membership interval
+ * 使用方：
+ *   - sync auto-0：`fromMs = membership.joinedAt − slotMs`，
+ *     `toMs = now − CHECKIN_WINDOW_MS`（往前减一个 slot 宽度，使恰在用户加入前
+ *     开始但与成员区间重叠的 slot 被包含；调用者再用 `isUserPresentDuringSlot`
+ *     过滤）
+ *   - cron auto-0：同样形状，遍历每个成员区间
  *
- * Day boundaries are LOCAL midnights (Date setHours(0,0,0,0)), NOT UTC
- * midnights — schedule `startMin`/`endMin` are LOCAL minute-of-day offsets, so
- * aligning to UTC midnight would shift windows by the host TZ offset. Worst
- * case (24h × 48 slots/day) ≈ 48 slots.
+ * 日边界是本地午夜（Date setHours(0,0,0,0)），不是 UTC 午夜 —— schedule 的
+ * `startMin`/`endMin` 是本地分钟偏移，所以对齐到 UTC 午夜会按宿主时区偏移移动
+ * 窗口。最坏情况（24h × 48 slot/天）≈ 48 个 slot。
  */
 export function enumerateSlots(
   schedule: ScheduleSlot[],
@@ -158,17 +154,17 @@ export function enumerateSlots(
   const slotMs = slotMinutes * MS_PER_MIN;
   const out: SlotBoundary[] = [];
 
-  // Iterate LOCAL midnights (not UTC midnights — see doc above).
+  // 迭代本地午夜（不是 UTC 午夜 —— 见上文文档）。
   const startDay = new Date(fromMs);
   startDay.setHours(0, 0, 0, 0);
   let dayBase = startDay.getTime();
-  // Safety cap: never iterate past toMs + 1 day.
+  // 安全封顶：永不迭代越过 toMs + 1 天。
   const hardStop = toMs + MS_PER_DAY;
   while (dayBase < hardStop) {
     for (const slot of sorted) {
       const windowStart = dayBase + slot.startMin * MS_PER_MIN;
       const windowEnd = dayBase + slot.endMin * MS_PER_MIN;
-      // 30-min sub-slots within this schedule window, clamped to [windowStart, windowEnd].
+      // 此 schedule 窗口内的 30 分钟子 slot，钳制到 [windowStart, windowEnd]。
       for (let s = windowStart; s + slotMs <= windowEnd; s += slotMs) {
         const e = s + slotMs;
         if (s >= fromMs && e <= toMs) {
@@ -176,27 +172,25 @@ export function enumerateSlots(
         }
       }
     }
-    // Advance to next LOCAL midnight (handles DST: 23/25-hour days still
-    // iterate one local calendar day at a time).
+    // 推进到下一个本地午夜（处理 DST：23/25 小时天仍按一个本地日历日迭代）。
     const next = new Date(dayBase);
     next.setDate(next.getDate() + 1);
     next.setHours(0, 0, 0, 0);
     const nextMs = next.getTime();
-    if (nextMs <= dayBase) break; // safety: clock warped backwards
+    if (nextMs <= dayBase) break; // 安全：时钟倒拨
     dayBase = nextMs;
   }
   return out;
 }
 
 /**
- * Find the slot whose `end` is in `(now − checkInWindowMs, now]` — the slot
- * that just ended and whose check-in is now due (caller's check-in dialog
- * should appear). Returns null when no schedule slot ends in that window.
+ * 找出 `end` 落在 `(now − checkInWindowMs, now]` 内的 slot —— 即刚结束、打卡现在
+ * 到期的 slot（调用者的打卡对话框应出现）。无 schedule slot 在该窗口内结束时
+ * 返回 null。
  *
- * Used by the sync action to populate `checkInDue`. The caller additionally
- * filters by `isUserPresentDuringSlot` + absence of a CheckIn row (the
- * `present` and `unfilled` checks are stateful, so they stay in the service
- * layer; this function is the pure "what slot just ended?" half).
+ * 由 sync action 用来填充 `checkInDue`。调用者再用 `isUserPresentDuringSlot`
+ * + 无 CheckIn 行来过滤（"在场"和"未填"检查是有状态的，留在 service 层；本函数
+ * 是纯的"哪个 slot 刚结束？"那一半）。
  */
 export function findSlotEndingInWindow(
   schedule: ScheduleSlot[],
@@ -219,24 +213,23 @@ export function findSlotEndingInWindow(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Presence-overlap test (pure)
+// presence 重叠测试（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Does the membership interval overlap the slot interval?
+ * 成员区间是否与 slot 区间重叠？
  *
- * Standard half-open interval overlap: [joinedAt, leftAt) ∩ [slotStart, slotEnd) ≠ ∅.
- * A null `leftAt` means "still in the room" — treat the upper bound as +∞.
+ * 标准半开区间重叠：[joinedAt, leftAt) ∩ [slotStart, slotEnd) ≠ ∅。
+ * null `leftAt` 意为"仍在房间" —— 把上界当 +∞。
  *
- * Used for both:
- *   - checkInDue: caller is present during the current/recent slot → eligible
- *   - auto-0: caller was present during an expired slot → must auto-score 0
- *     if they don't submit (sync auto-0 fallback, Metis#6).
+ * 用于：
+ *   - checkInDue：调用者在当前/最近 slot 在场 → 合格
+ *   - auto-0：调用者在过期 slot 在场 → 若不提交则必须 auto-0（sync auto-0 兜底，
+ *     Metis#6）
  *
- * Note this is "any overlap", not "fully covers" — joining for 1 minute of a
- * 30-min slot still counts as present. The 3-minute CHECKIN_WINDOW_MS gives a
- * grace buffer around slot-end so that briefly-present users still get the
- * check-in prompt and can avoid the auto-0.
+ * 注意这是"任意重叠"，不是"完全覆盖" —— 在 30 分钟 slot 里只加入 1 分钟也算
+ * 在场。3 分钟的 CHECKIN_WINDOW_MS 在 slot 结束处给了宽限缓冲，使短暂在场的
+ * 用户仍能拿到打卡提示并避开 auto-0。
  */
 export function isUserPresentDuringSlot(
   membership: RepoMembershipInterval,
@@ -247,7 +240,7 @@ export function isUserPresentDuringSlot(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Dissolve decision (pure)
+// 解散决策（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type DissolveDecision = { dissolve: boolean; reason: DissolveReason };
@@ -255,24 +248,21 @@ export type DissolveReason =
   "ALREADY_DISSOLVED" | "OWNER_NULL" | "OWNER_TIMEOUT" | "EMPTY" | "ACTIVE";
 
 /**
- * Should the room be dissolved? Three conditions (any one → dissolve):
+ * 房间是否应解散？三个条件（任一 → 解散）：
  *
- *   1. `room.ownerId === null` — the owner's User account was deleted
- *      (SetNull on Room.ownerId FK). The room is ownerless and should not
- *      keep accepting new presence (Metis#5 — owner-deletion → next sweep
- *      dissolves the orphaned active room).
+ *   1. `room.ownerId === null` —— 房主的 User 账号被删（Room.ownerId FK 上
+ *      SetNull）。房间无主，不应再接受新 presence（Metis#5 —— 房主删除 → 下次
+ *      sweep 解散这个孤儿活跃房间）。
  *
- *   2. Owner's membership is gone or stale — `lastSeenAt < now − timeoutMs`
- *      or the owner has no OPEN membership (closed via TIMEOUT sweep or LEFT).
- *      This is "owner timed out" (the lazy sweep just marked them TIMEOUT, so
- *      we read them as no-open-membership).
+ *   2. 房主的成员已没或过期 —— `lastSeenAt < now − timeoutMs` 或房主无 OPEN
+ *      成员（经 TIMEOUT 清理或 LEFT 关闭）。这是"房主超时"（懒清理刚把他们标
+ *      为 TIMEOUT，所以我们读到的是无 open 成员）。
  *
- *   3. Zero online members — no membership with `leftAt === null` AND
- *      `lastSeenAt ≥ now − timeoutMs`.
+ *   3. 零在线成员 —— 无 `leftAt === null` 且 `lastSeenAt ≥ now − timeoutMs`
+ *      的成员。
  *
- * `memberships` MUST be the post-sweep snapshot (stale rows already marked
- * TIMEOUT). Returns `ALREADY_DISSOLVED` (dissolve:false) when the room is
- * already soft-deleted so callers can no-op.
+ * `memberships` 必须是清理后的快照（过期行已标 TIMEOUT）。房间已软删时返回
+ * `ALREADY_DISSOLVED`（dissolve:false），使调用者可 no-op。
  */
 export function shouldDissolve(
   room: RepoRoomForDissolve,
@@ -284,21 +274,20 @@ export function shouldDissolve(
     return { dissolve: false, reason: "ALREADY_DISSOLVED" };
   }
 
-  // (1) Owner account deleted (SetNull cascaded from host-side User delete).
+  // (1) 房主账号被删（宿主侧 User 删除级联 SetNull）。
   if (room.ownerId === null) {
     return { dissolve: true, reason: "OWNER_NULL" };
   }
 
   const cutoffMs = now.getTime() - timeoutMs;
 
-  // (2) Owner timed out — no open membership for the owner, OR their
-  // open membership's lastSeenAt is stale.
+  // (2) 房主超时 —— 房主无 open 成员，或其 open 成员的 lastSeenAt 已过期。
   const ownerOpen = memberships.find((m) => m.userId === room.ownerId && m.leftAt === null);
   if (!ownerOpen || ownerOpen.lastSeenAt.getTime() < cutoffMs) {
     return { dissolve: true, reason: "OWNER_TIMEOUT" };
   }
 
-  // (3) Zero online members.
+  // (3) 零在线成员。
   const onlineCount = memberships.filter(
     (m) => m.leftAt === null && m.lastSeenAt.getTime() >= cutoffMs
   ).length;

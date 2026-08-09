@@ -15,8 +15,8 @@ if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_POSTHOG_KEY) {
   });
 }
 
-// Minimal user shape consumed by posthog.identify(). Defined inline so this
-// client component does not need to import the server-side auth types.
+// posthog.identify() 消费的最小 user 形状。内联定义，使该客户端组件
+// 无需 import 服务端 auth 类型。
 export interface PostHogUser {
   id: string;
   email: string;

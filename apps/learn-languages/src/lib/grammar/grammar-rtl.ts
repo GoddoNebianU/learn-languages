@@ -1,19 +1,17 @@
 /**
- * Old Uyghur (Arabic-script) text segmentation utilities.
+ * 老维文（阿拉伯字母）文本切分工具。
  *
- * Verbatim port of the regex + heuristic from
- * `uyghur-grammar-chart/assets/js/render.js` — the RTL detection contract
- * for inline Uyghur text mixed with Chinese / Latin text.
+ * 逐字移植自 `uyghur-grammar-chart/assets/js/render.js` 中的正则 + 启发式——即
+ * 中文 / 拉丁文混排中内联维文的 RTL 检测契约。
  *
- * Why split into `segmentByScript` instead of returning HTML strings:
- * AGENTS.md forbids `dangerouslySetInnerHTML`. The original `enrich()`
- * returns HTML strings; this module returns structured segments that the
- * React `EnrichedText` component renders. Pure (deterministic, testable).
+ * 为什么拆成 `segmentByScript` 而不是返回 HTML 字符串：AGENTS.md 禁止
+ * `dangerouslySetInnerHTML`。原版 `enrich()` 返回 HTML 字符串；本模块返回结构化的
+ * segment，由 React `EnrichedText` 组件渲染。纯函数（确定性、可测试）。
  */
 
 /**
- * Arabic-script Unicode block ranges, used to detect inline Old Uyghur
- * text in mixed strings. DO NOT MODIFY — verbatim from source.
+ * 阿拉伯字母 Unicode 区段范围，用于检测混排字符串中的内联老维文。请勿修改——与
+ * 源文件逐字一致。
  *
  *   \u0600-\u06FF  Arabic
  *   \u0750-\u077F  Arabic Supplement
@@ -25,13 +23,11 @@
 export const UG_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u200C\u200D]+/g;
 
 /**
- * Returns true when Old Uyghur (Arabic-script) characters make up at
- * least half of the string (and there is at least one such character).
+ * 当老维文（阿拉伯字母）字符占字符串至少一半（且至少存在一个此类字符）时返回 true。
  *
- * Used by the table renderer to decide whether a cell should be
- * right-aligned (RTL-dominant) or left-aligned (LTR-dominant).
+ * 表格渲染器用它判断单元格应右对齐（RTL 主导）还是左对齐（LTR 主导）。
  *
- * Verbatim heuristic from source `render.js` — preserve the threshold.
+ * 启发式逻辑逐字取自源 `render.js`——请保留阈值。
  */
 export function isUgDominant(text: string): boolean {
   if (!text) return false;
@@ -41,7 +37,7 @@ export function isUgDominant(text: string): boolean {
 }
 
 /**
- * Returns true when the string contains at least one Old Uyghur character.
+ * 当字符串中至少含有一个老维文字符时返回 true。
  */
 export function containsUg(text: string): boolean {
   if (!text) return false;
@@ -55,12 +51,10 @@ export interface TextSegment {
 }
 
 /**
- * Split a mixed-script string into contiguous runs of Uyghur / non-Uyghur
- * text. Each run is tagged with `isUg` so the renderer can wrap Uyghur
- * segments in a `<span dir="rtl" className="font-ug">`.
+ * 把混排字符串切分为连续的维文 / 非维文片段。每段都带 `isUg` 标记，渲染器据此把
+ * 维文片段包进 `<span dir="rtl" className="font-ug">`。
  *
- * Deterministic — given the same input always returns the same segments.
- * Resets the stateful `UG_RE` regex before iterating.
+ * 确定性——相同输入总是返回相同 segment。迭代前会重置有状态的 `UG_RE` 正则。
  */
 export function segmentByScript(text: string): TextSegment[] {
   if (!text) return [];

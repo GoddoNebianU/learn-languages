@@ -1,24 +1,22 @@
 /**
- * Supported grammar languages.
+ * 支持的语法语言。
  *
- * The grammar section is a multi-language container (product decision):
- * Uyghur is the first language; the others are placeholders that 404
- * until their content lands. To add a language:
- *   1. Mark `available: true` here
- *   2. Create `src/data/grammar/{slug}/` with manifest + content JSON
- *   3. Add a `get{Lang}AllPages()` + `get{Lang}Manifest()` to
- *      `src/lib/grammar/`
- *   4. Dispatch in `[language]/page.tsx`
+ * 语法板块是多语言容器（产品决策）：维语是第一种语言，其余为占位，
+ * 内容上线前会 404。新增一种语言：
+ *   1. 在此把 `available: true`
+ *   2. 创建 `src/data/grammar/{slug}/`，含 manifest + 内容 JSON
+ *   3. 在 `src/lib/grammar/` 加 `get{Lang}AllPages()` + `get{Lang}Manifest()`
+ *   4. 在 `[language]/page.tsx` 中分派
  */
 
 export interface GrammarLanguageOption {
-  /** URL segment under `/grammar/`. */
+  /** `/grammar/` 下的 URL 段。 */
   value: string;
-  /** Display label (large, top of the tile). */
+  /** 展示标签（磁贴顶部大字）。 */
   label: string;
-  /** Accent color (matches the home-page LinkArea tile palette). */
+  /** 强调色（与首页 LinkArea 磁贴调色板一致）。 */
   color: string;
-  /** Whether this language has content shipped. */
+  /** 该语言是否已发布内容。 */
   available: boolean;
 }
 

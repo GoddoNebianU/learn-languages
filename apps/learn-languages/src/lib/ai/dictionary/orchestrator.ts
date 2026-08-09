@@ -30,7 +30,7 @@ export async function executeDictionaryLookup(
 
     const { standardForm } = preprocessed;
 
-    // Dual-key cache: reuse entries if the lemma was seen before under any inflection.
+    // 双键缓存：若该原形在此前任意词形变化下出现过，则复用其 entries。
     const lemmaParams = {
       text: normalizeText(standardForm),
       queryLang,
@@ -70,7 +70,7 @@ export async function executeDictionaryLookup(
       inflectionNote: preprocessed.inflectionNote,
     };
 
-    // Write lemma cache alias (without inflectionNote — lemma-specific).
+    // 写入原形缓存别名（不含 inflectionNote——原形特有）。
     await setCached("dictionary", lemmaParams, {
       standardForm,
       entries: entriesResult.entries,

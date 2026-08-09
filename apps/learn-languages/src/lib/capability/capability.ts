@@ -1,10 +1,10 @@
 import { serverEnv } from "@/lib/env";
 
-// Capabilities & services are read from process.env via @/lib/env (validated
-// at startup by Zod). No DB reads, no cache, no invalidation.
+// 能力与服务从 process.env 经 @/lib/env 读取（启动时由 Zod 校验）。无 DB 读取、无
+// 缓存、无失效。
 //
-// Public API stays async-shaped to keep callers stable (the previous impl was
-// async because it hit the DB; keep `await getCapabilities()` etc.).
+// 公开 API 保持 async 形态以保持调用方稳定（此前的实现是 async 的，因为它访问 DB；
+// 保留 `await getCapabilities()` 等）。
 
 const capabilities = {
   signup: serverEnv.ENABLE_SIGNUP,
@@ -21,7 +21,7 @@ export async function hasCapability(name: string): Promise<boolean> {
   return capabilities[name as keyof typeof capabilities] ?? false;
 }
 
-// ─── Service config accessors ──
+// ─── 服务配置访问器 ──
 
 export function getLlmConfig() {
   return {

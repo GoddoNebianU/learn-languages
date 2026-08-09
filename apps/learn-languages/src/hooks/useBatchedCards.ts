@@ -32,7 +32,7 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
     let ignore = false;
 
     async function loadAll() {
-      // Serve cached cards instantly (stale-while-revalidate)
+      // 立即提供缓存卡片（stale-while-revalidate）
       const cached = cacheGet(id, includeHidden);
       if (cached) {
         setCards(cached.cards);
@@ -47,7 +47,7 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
       setError(null);
 
       try {
-        // Fetch cheap hash from server
+        // 从服务端拉取轻量 hash
         const hashResult = await actionGetCardHash({ deckId: id, includeHidden });
         if (ignore) return;
         if (!hashResult.success || !hashResult.data) {
@@ -58,14 +58,14 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
 
         const serverHash = `${hashResult.data.total}:${hashResult.data.lastModified}`;
 
-        // Cache hit — hash matches, skip full fetch
+        // 缓存命中——hash 一致，跳过全量拉取
         if (cached && cached.hash === serverHash) {
           setTotal(hashResult.data.total);
           setIsLoading(false);
           return;
         }
 
-        // Cache miss — full batch fetch
+        // 缓存未命中——全量分批拉取
         setTotal(hashResult.data.total);
         if (!cached) {
           setCards([]);

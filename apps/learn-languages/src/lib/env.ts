@@ -7,18 +7,16 @@ import { z } from "zod";
 // NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
 const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
 
-// Typed, validated environment variables for learn-languages.
+// learn-languages 的类型化、已校验环境变量。
 //
-// Replaces the JSON-baked config (config.json + src/lib/config.ts) with
-// process-env-backed validation via @t3-oss/env-nextjs + Zod v4. Migrating
-// callers from `config` to `serverEnv` is incremental (tasks 3-5); config.ts
-// stays untouched until task 6.
+// 用 @t3-oss/env-nextjs + Zod v4 基于 process env 的校验替代了原先烘焙进 JSON 的
+// 配置（config.json + src/lib/config.ts）。把调用方从 `config` 迁到 `serverEnv`
+// 是增量进行的（任务 3-5）；config.ts 在任务 6 之前保持不动。
 //
-// Why emptyStringAsUndefined: an empty assignment (`ENABLE_SIGNUP=`) would
-// otherwise pass through as `""` and crash `z.stringbool("")`. Treating
-// empty-string-as-undefined lets `.default(true)` kick in for unset-or-empty
-// env vars. Note: `stringbool` is a `ZodCodec<ZodString, ZodBoolean>`, so its
-// `.default()` takes the OUTPUT type (boolean), not the input string.
+// 为什么用 emptyStringAsUndefined：空赋值（`ENABLE_SIGNUP=`）否则会以 `""` 放行
+// 并让 `z.stringbool("")` 崩溃。把空字符串当作 undefined 处理，就能让未设置或空的
+// 环境变量走 `.default(true)`。注意：`stringbool` 是 `ZodCodec<ZodString, ZodBoolean>`，
+// 因此它的 `.default()` 接收的是输出类型（boolean），而非输入字符串。
 export const serverEnv = createEnv({
   server: {
     DATABASE_URL: z.string().url("DATABASE_URL must be a valid PostgreSQL connection string"),
@@ -50,9 +48,8 @@ export const serverEnv = createEnv({
     NEXT_PUBLIC_POSTHOG_KEY: z.string().default(""),
     NEXT_PUBLIC_POSTHOG_HOST: z.string().default("https://app.posthog.com"),
   },
-  // Strict mode: every key must be mapped literally to process.env.KEY.
-  // No destructuring — the Next.js variant of t3-env requires the explicit
-  // mapping so it can tree-shake server-only keys out of client bundles.
+  // 严格模式：每个 key 都必须逐字映射到 process.env.KEY。禁止解构——t3-env 的
+  // Next.js 变体要求显式映射，以便把 server-only 的 key 从 client bundle 中摇掉。
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,

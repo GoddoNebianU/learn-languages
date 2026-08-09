@@ -2,11 +2,11 @@ import { prisma } from "../db";
 import { serverEnv } from "../env";
 import { createConsumerAuth } from "@lernu/auth-tooling/create-consumer-auth";
 
-// Thin consumer instance created via the shared factory.
-// The SSO config is baked into the factory — see packages/auth-tooling/src/
-// create-consumer-auth.ts. This consumer structurally CANNOT drift from the
-// host on secret, cookiePrefix, useSecureCookies, crossSubDomainCookies,
-// trustedOrigins, session.cookieCache, or plugins.
+// 经共享工厂创建的轻量消费者实例。
+// SSO 配置焊在工厂里 —— 见 packages/auth-tooling/src/create-consumer-auth.ts。
+// 这个消费者在结构上不可能在 secret、cookiePrefix、useSecureCookies、
+// crossSubDomainCookies、trustedOrigins、session.cookieCache 或 plugins 上
+// 与宿主漂移。
 export const auth = createConsumerAuth({
   prisma,
   secret: serverEnv.BETTER_AUTH_SECRET,

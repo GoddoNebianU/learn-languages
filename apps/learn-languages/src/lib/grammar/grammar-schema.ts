@@ -1,18 +1,17 @@
 /**
- * Zod schemas for grammar content.
+ * 语法内容的 Zod schema。
  *
- * Verbatim mirror of the JSON schema documented at the top of
- * `uyghur-grammar-chart/assets/js/render.js`. All 23 content files plus
- * the manifest from `src/data/grammar/uyghur/` must parse cleanly against
- * these schemas — see `grammar-data.ts` for the module-load validation.
+ * 与 `uyghur-grammar-chart/assets/js/render.js` 顶部记录的 JSON schema 逐字镜像。
+ * `src/data/grammar/uyghur/` 下全部 23 个内容文件加 manifest 都必须能通过这些
+ * schema 的 parse——模块加载时校验见 `grammar-data.ts`。
  *
- * Design notes:
- * - Discriminated union on `type` (Zod v4) — gives exhaustive switch
- *   narrowing in the renderer and ~50% faster parse than v3 unions.
- * - `rtl?: boolean[]` is kept for forward compatibility even though the
- *   current data set never uses it (0/114 tables). Costs nothing.
- * - `subtitle` is a plain string (not localized) — matches the source.
- * - `title` and `heading` are `{ zh, ug }` localized — matches the source.
+ * 设计说明：
+ * - 对 `type` 用可辨识联合（Zod v4）——渲染器中获得穷尽 switch 收窄，且 parse
+ *   比 v3 联合约快 50%。
+ * - `rtl?: boolean[]` 保留以备前向兼容，尽管当前数据集从不使用它（0/114 张表）。
+ *   零成本。
+ * - `subtitle` 是普通字符串（未本地化）——与源一致。
+ * - `title` 和 `heading` 是 `{ zh, ug }` 本地化——与源一致。
  */
 
 import { z } from "zod";
@@ -73,7 +72,7 @@ export const manifestSchema = z.object({
   tables: z.array(manifestEntrySchema),
 });
 
-// Types via inference — single source of truth.
+// 通过推断得到的类型——唯一真源。
 export type GrammarBlock = z.infer<typeof blockSchema>;
 export type GrammarSection = z.infer<typeof sectionSchema>;
 export type GrammarPage = z.infer<typeof grammarPageSchema>;
@@ -81,8 +80,8 @@ export type GrammarManifest = z.infer<typeof manifestSchema>;
 export type GrammarManifestEntry = z.infer<typeof manifestEntrySchema>;
 
 /**
- * Table block narrowed type — convenience for the renderer.
- * Kept in sync with the table variant of `blockSchema`.
+ * table block 收窄类型——渲染器用的便捷类型。
+ * 与 `blockSchema` 的 table 变体保持同步。
  */
 export interface TableBlock {
   type: "table";

@@ -63,9 +63,8 @@ export async function callAI<T>(
 
   let result: T;
   try {
-    // Wrap executor in an AI trace context so nested getAnswer()/TTS calls
-    // pick up the traceId via AsyncLocalStorage — avoids threading traceId
-    // through every call site's signature.
+    // 把 executor 包在 AI trace 上下文中，使嵌套的 getAnswer()/TTS 调用经
+    // AsyncLocalStorage 获取 traceId——避免在每个调用点的签名里穿透 traceId。
     const traceId = startAITrace(operation, resolvedUserId);
     result = await runInAITrace(traceId, operation, resolvedUserId, executor);
   } catch (e) {

@@ -15,22 +15,20 @@ export type CronSweepStats = {
 };
 
 /**
- * Global per-minute Cron sweep. Non-optional (Metis#2) — it is the only thing
- * that:
- *   - auto-zeros offline users' expired-but-unfilled check-in slots (sync
- *     auto-0 only fires for users who keep syncing), AND
- *   - dissolves rooms when nobody is syncing (an empty room has no caller to
- *     run the in-sync lazy dissolve).
+ * 全局每分钟 Cron sweep。不可缺（Metis#2）—— 它是唯一做以下两件事的：
+ *   - 为离线用户的过期未填打卡 slot 写 auto-0（sync auto-0 只为持续 sync 的
+ *     用户触发），且
+ *   - 在无人 sync 时解散房间（一个空房间没有调用者来跑 sync 内的懒解散）。
  *
- * For every non-dissolved room:
- *   1. Lazy-sweep stale memberships (same updateMany as sync).
- *   2. Re-check `shouldDissolve`; if true, soft-dissolve the room + close its
- *      open memberships (DISSOLVED).
- *   3. For each user with a recently-modified membership (open OR closed
- *      within AUTOZERO_LOOKBACK_MS), auto-zero their expired unfilled slots.
+ * 对每个未解散的房间：
+ *   1. 懒清理过期成员（与 sync 相同的 updateMany）。
+ *   2. 重新检查 `shouldDissolve`；若为 true，软解散房间 + 关闭其 open 成员
+ *      （DISSOLVED）。
+ *   3. 对每个近期修改过成员的用户（在 AUTOZERO_LOOKBACK_MS 内 open 或关闭），
+ *      auto-0 其过期未填 slot。
  *
- * Idempotent: all writes are either `updateMany where leftAt=null` (so a
- * concurrent sync's writes are skipped) or create + P2002 catch (auto-0).
+ * 幂等：所有写入要么是 `updateMany where leftAt=null`（使并发 sync 的写入被跳过），
+ * 要么是 create + P2002 catch（auto-0）。
  */
 export async function cronSweepAllRooms(): Promise<CronSweepStats> {
   const now = new Date();
@@ -54,14 +52,14 @@ export async function cronSweepAllRooms(): Promise<CronSweepStats> {
   const recentCutoff = new Date(now.getTime() - AUTOZERO_LOOKBACK_MS);
 
   for (const room of liveRooms) {
-    // (1) Lazy sweep.
+    // (1) 懒清理。
     stats.sweptMemberCount += await repoSweepStaleMemberships({
       roomId: room.id,
       now,
       timeoutMs: PRESENCE_TIMEOUT_MS,
     });
 
-    // (2) Dissolve-if-stale.
+    // (2) 过期即解散。
     const memberships = await prisma.roomMembership.findMany({
       where: { roomId: room.id },
       select: { userId: true, joinedAt: true, lastSeenAt: true, leftAt: true },
@@ -85,18 +83,16 @@ export async function cronSweepAllRooms(): Promise<CronSweepStats> {
       ]);
       stats.dissolvedCount++;
       log.info("Cron dissolved room", { roomId: room.id, reason: decision.reason });
-      // After dissolve, no auto-0 needed (memberships closed; future slots
-      // don't apply — the room is gone).
+      // 解散后无需 auto-0（成员已关闭；未来 slot 不适用 —— 房间已没了）。
       continue;
     }
 
-    // (3) Auto-0 for users who recently had a membership (open or just-closed)
-    // in this room. Cap joinedAt at recentCutoff so a single cron tick can't
-    // backfill months of slots.
+    // (3) 为本房间近期有过成员（open 或刚关闭）的用户 auto-0。把 joinedAt 盖在
+    // recentCutoff 上，使单次 cron tick 不能回填几个月的 slot。
     for (const m of memberships) {
       if (m.userId === null) continue;
-      // Skip memberships that closed > AUTOZERO_LOOKBACK_MS ago — they had
-      // ample cron ticks already to backfill.
+      // 跳过在 AUTOZERO_LOOKBACK_MS 之前关闭的成员 —— 他们已有过充足的 cron tick
+      // 来回填。
       if (m.leftAt !== null && m.leftAt < recentCutoff) continue;
       const effectiveJoinedAt = new Date(Math.max(m.joinedAt.getTime(), recentCutoff.getTime()));
       const written = await repoAutoZeroExpiredSlots({

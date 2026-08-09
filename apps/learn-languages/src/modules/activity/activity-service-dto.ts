@@ -1,12 +1,12 @@
-/** Parameters for {@link ../activity-service.logActivity}. */
+/** {@link ../activity-service.logActivity} 的参数。 */
 export interface LogActivityParams {
   userId: string | null;
   action: string;
   entityType?: string;
   entityId?: string | number;
   metadata?: Record<string, unknown>;
-  /** Override the request-derived IP (e.g. better-auth already captures it on sessions). */
+  /** 覆盖从请求推导出的 IP（如 better-auth 已在 session 上捕获）。 */
   ip?: string | null;
-  /** Override the request-derived user-agent. */
+  /** 覆盖从请求推导出的 user-agent。 */
   userAgent?: string | null;
 }

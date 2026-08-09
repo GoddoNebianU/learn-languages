@@ -1,19 +1,19 @@
 /**
- * Shared helpers for API route handlers (src/app/api/v1/).
+ * API 路由处理器（src/app/api/v1/）的共享辅助函数。
  *
- * Eliminates ~60 instances of repeated boilerplate:
- *   - getApiUserId + 401 check
- *   - parseInt param + 400 check
- *   - request.json + Zod safeParse + 400 check
- *   - 403 Forbidden response
- *   - 404 Not Found response
- *   - 500 Internal Error response from action result
+ * 消除约 60 处重复样板：
+ *   - getApiUserId + 401 检查
+ *   - parseInt 参数 + 400 检查
+ *   - request.json + Zod safeParse + 400 检查
+ *   - 403 Forbidden 响应
+ *   - 404 Not Found 响应
+ *   - 由 action 结果生成 500 Internal Error 响应
  *
- * All helpers log security/business events through the project logger:
- *   - 401/403 → warn (access-control events worth auditing)
- *   - 400/404 → debug (client errors, high volume)
- *   - 500     → error (service failures need investigation)
- * Use withApiRoute() to additionally catch unhandled exceptions in a handler.
+ * 所有辅助函数通过项目 logger 记录安全 / 业务事件：
+ *   - 401/403 → warn（值得审计的访问控制事件）
+ *   - 400/404 → debug（客户端错误，量大）
+ *   - 500     → error（需要排查的服务故障）
+ * 用 withApiRoute() 可额外捕获处理器中未处理的异常。
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -24,7 +24,7 @@ import { errorMessage } from "@/lib/errors";
 
 const log = createLogger("api");
 
-/** Extract API-key-authenticated userId or return 401. */
+/** 提取经 API 密钥认证的 userId，否则返回 401。 */
 export async function requireAuth(request: NextRequest): Promise<string | NextResponse> {
   const userId = await getApiUserId(request);
   if (!userId) {
@@ -34,7 +34,7 @@ export async function requireAuth(request: NextRequest): Promise<string | NextRe
   return userId;
 }
 
-/** Parse a numeric path param or return 400. */
+/** 解析数字路径参数，否则返回 400。 */
 export async function parseIdParam(
   params: Promise<{ id: string }>,
   label = "ID"
@@ -48,7 +48,7 @@ export async function parseIdParam(
   return numId;
 }
 
-/** Parse and validate the request body with a Zod schema or return 400. */
+/** 用 Zod schema 解析并校验请求体，否则返回 400。 */
 export async function parseBody<S extends z.ZodType>(
   request: NextRequest,
   schema: S
@@ -68,21 +68,20 @@ export async function parseBody<S extends z.ZodType>(
   return parsed.data;
 }
 
-/** Return a 403 Forbidden response. */
+/** 返回 403 Forbidden 响应。 */
 export function forbidden(message = "Forbidden"): NextResponse {
   log.warn("403 Forbidden", { message });
   return NextResponse.json({ error: message }, { status: 403 });
 }
 
-/** Return a 404 Not Found response. */
+/** 返回 404 Not Found 响应。 */
 export function notFound(message = "Not found"): NextResponse {
   log.debug("404 Not Found", { message });
   return NextResponse.json({ error: message }, { status: 404 });
 }
 
 /**
- * If the action result is unsuccessful, return a 500 response.
- * Otherwise returns null so the caller can continue.
+ * 若 action 结果不成功，则返回 500 响应；否则返回 null，让调用方继续。
  */
 export function actionError(result: { success: boolean; message: string }): NextResponse | null {
   if (!result.success) {
@@ -92,12 +91,12 @@ export function actionError(result: { success: boolean; message: string }): Next
   return null;
 }
 
-/** Route handler context carrying the dynamic params promise. */
+/** 携带动态 params promise 的路由处理器上下文。 */
 type RouteContext<T extends Record<string, string>> = { params: Promise<T> };
 
 /**
- * Wrap an API route handler so any unhandled exception is logged (with path
- * and error) and returned as a clean 500 instead of crashing the request.
+ * 包裹 API 路由处理器，使任何未处理的异常都被记录（含路径和错误）并以干净的 500
+ * 返回，而不是让请求崩溃。
  *
  *   export const GET = withApiRoute(async (request, { params }) => {
  *     ...

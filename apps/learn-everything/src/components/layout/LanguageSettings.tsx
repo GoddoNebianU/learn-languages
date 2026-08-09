@@ -3,9 +3,9 @@
 import { LanguageSwitcher } from "@lernu/shared-business/language-switcher";
 
 /**
- * Thin wrapper so the existing `import { LanguageSettings } from "./LanguageSettings"`
- * sites in this app keep working unchanged. All real logic lives in the shared
- * `LanguageSwitcher` (cookie variant — learn-everything is cookie-based).
+ * 薄封装，使本应用中现有的 `import { LanguageSettings } from "./LanguageSettings"`
+ * 引用点继续正常工作。全部真实逻辑位于共享的
+ * `LanguageSwitcher`（cookie 变体——learn-everything 基于 cookie）。
  */
 export function LanguageSettings() {
   return <LanguageSwitcher variant="cookie" />;

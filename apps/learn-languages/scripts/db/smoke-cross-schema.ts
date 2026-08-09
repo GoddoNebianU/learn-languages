@@ -8,7 +8,7 @@
  * 四项跨 schema 操作（lang 表 ↔ auth.user）：
  *   1. 读取 auth.user           — 身份字段（id / username）
  *   2. decks include user       — learn-languages.decks → auth.user 关联
- *   3. follows include follower/following — learn-languages.follows → auth.user
+ *   3. follows include follower/following — learn-languages.follows → auth.user 关联
  *   4. activity_logs 写+读+删除     — 跨 schema 写入（会清理）
  *
  * 全部通过则退出码 0，任一失败则退出码 1。

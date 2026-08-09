@@ -10,7 +10,7 @@ import {
   normalizeNote,
 } from "./checkin-service-dto";
 
-const WINDOW_MS = 180_000; // 3 min — mirrors CHECKIN_WINDOW_MS without importing config
+const WINDOW_MS = 180_000; // 3 分钟 —— 镜像 CHECKIN_WINDOW_MS 但不 import config
 
 function dateOffset(ms: number): Date {
   return new Date(Date.now() + ms);
@@ -107,12 +107,12 @@ describe("isNoteFilled", () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// isWithinCheckInWindow  — slotEnd in (now − window, now]
+// isWithinCheckInWindow  — slotEnd 在 (now − window, now]
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("isWithinCheckInWindow", () => {
   it("accepts a slotEnd inside the window (strictly after lower, ≤ now)", () => {
-    // now = T; slotEnd at T − 90s → inside (T−180s, T].
+    // now = T; slotEnd 在 T − 90s → 在 (T−180s, T] 内。
     const now = new Date();
     const slotEnd = dateOffset(-90_000);
     expect(isWithinCheckInWindow(slotEnd, now, WINDOW_MS)).toBe(true);
@@ -125,8 +125,8 @@ describe("isWithinCheckInWindow", () => {
   });
 
   it("rejects a slotEnd exactly at now − window (exclusive lower bound)", () => {
-    // Mirrors findSlotEndingInWindow's `> lower` (strict) so the slot that just
-    // expired is already outside — auto-0 territory.
+    // 镜像 findSlotEndingInWindow 的 `> lower`（严格），使刚过期的 slot 已经
+    // 在外面 —— auto-0 领域。
     const now = new Date();
     const slotEnd = new Date(now.getTime() - WINDOW_MS);
     expect(isWithinCheckInWindow(slotEnd, now, WINDOW_MS)).toBe(false);
@@ -152,7 +152,7 @@ describe("isWithinCheckInWindow", () => {
 
   it("respects a custom windowMs", () => {
     const now = new Date();
-    // 60s window: slotEnd 90s ago is outside, 30s ago is inside.
+    // 60s 窗口：90s 前的 slotEnd 在外面，30s 前的在里面。
     expect(isWithinCheckInWindow(dateOffset(-90_000), now, 60_000)).toBe(false);
     expect(isWithinCheckInWindow(dateOffset(-30_000), now, 60_000)).toBe(true);
   });

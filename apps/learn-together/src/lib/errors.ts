@@ -1,15 +1,13 @@
 /**
- * Base class for "expected" errors — failures that are part of normal domain
- * flow (bad input, lookup miss, auth, forbidden) and whose `message` is safe
- * to surface to the client.
+ * "预期"错误的基类 —— 属于正常领域流程的失败（坏输入、查不到、auth、
+ * 禁止），其 `message` 可安全透出给客户端。
  *
- * `withActionErrorHandling` recognizes any subclass: it returns the error's
- * message directly instead of logging+masking. Unexpected errors (bugs, infra
- * failures) should NOT extend this — they get logged and replaced with a
- * generic message so internal details don't leak.
+ * `withActionErrorHandling` 识别任何子类：它直接返回该错误的消息，而非记录+
+ * 遮蔽。非预期错误（bug、基础设施故障）不应继承它 —— 它们会被记录并替换成
+ * 通用消息，使内部细节不泄漏。
  *
- * Mirrors learn-languages src/lib/errors.ts so the action→service→repository
- * discipline and withActionErrorHandling HOF read identically across repos.
+ * 镜像 learn-languages src/lib/errors.ts，使 action→service→repository 纪律
+ * 与 withActionErrorHandling HOF 在两个仓库读起来完全一致。
  */
 export class ExpectedError extends Error {
   constructor(message: string, options?: { cause?: Error }) {

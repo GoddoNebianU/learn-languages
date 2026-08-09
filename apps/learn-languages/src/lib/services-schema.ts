@@ -14,13 +14,13 @@ export const ttsSchema = z.object({
 });
 export type TtsConfig = z.infer<typeof ttsSchema>;
 
-// ─── Rate Limit ──────────────────────────────────────────
+// ─── 限流 ──────────────────────────────────────────
 export const rateLimitSchema = z.object({
   dailyLimit: z.number(),
 });
 export type RateLimitConfig = z.infer<typeof rateLimitSchema>;
 
-// ─── Full Services ───────────────────────────────────────
+// ─── 完整服务 ───────────────────────────────────────
 export const servicesSchema = z.object({
   llm: llmSchema.optional().default({ apiKey: "", apiUrl: "", modelName: "" }),
   tts: ttsSchema.optional().default({ apiKey: "" }),
@@ -28,7 +28,7 @@ export const servicesSchema = z.object({
 });
 export type Services = z.infer<typeof servicesSchema>;
 
-// ─── Capabilities ────────────────────────────────────────
+// ─── 能力 ────────────────────────────────────────────
 export const CAPABILITY_KEYS = ["signup", "userProfile", "social", "email"] as const;
 export type CapabilityKey = (typeof CAPABILITY_KEYS)[number];
 
@@ -39,7 +39,7 @@ export const DEFAULT_CAPABILITIES: Record<CapabilityKey, boolean> = {
   email: true,
 };
 
-// ─── Services Defaults (canonical source - keep in sync with schema @default) ──
+// ─── 服务默认值（规范来源——与 schema @default 保持同步）──
 export const DEFAULT_SERVICES: Services = {
   llm: {
     apiKey: "",
@@ -50,7 +50,7 @@ export const DEFAULT_SERVICES: Services = {
   rateLimit: { dailyLimit: 30 },
 };
 
-// ─── Safe parser with graceful fallback ──────────────────
+// ─── 带优雅回退的安全 parser ──────────────────
 export function safeParseServices(raw: unknown): Services {
   const result = servicesSchema.safeParse(raw);
   if (result.success) return result.data;

@@ -1,16 +1,14 @@
 "use client";
 
 /**
- * GrammarChapterView — single-chapter renderer for /grammar/[language]/[chapter].
+ * GrammarChapterView —— /grammar/[language]/[chapter] 的单章渲染器。
  *
- * Renders one grammar page (title + subtitle + sections). Navigation is
- * route-based: prev/next are <Link> to sibling chapter routes, back is a
- * <Link> to /grammar/[language]. The print button calls window.print()
- * (which prints just this chapter — much cleaner than the previous
- * single-page-with-anchors approach).
+ * 渲染一个语法页面（标题 + 副标题 + 分段）。导航基于路由：prev/next 是指向
+ * 兄弟章节路由的 <Link>，返回是指向 /grammar/[language] 的 <Link>。
+ * 打印按钮调用 window.print()（只打印当前章节 —— 比之前的单页锚点方案干净得多）。
  *
- * Client component only because of the print button's window.print().
- * All navigation is server-rendered <Link>.
+ * 仅为打印按钮的 window.print() 而作为客户端组件。
+ * 所有导航都是服务端渲染的 <Link>。
  */
 
 import Link from "next/link";

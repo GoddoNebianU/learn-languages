@@ -7,9 +7,8 @@ import { isUnauthorizedMessage } from "@/lib/auth-error";
 import { loginRedirectUrl } from "@/lib/auth-redirect";
 
 /**
- * Hook that provides auth-aware error handling for server action results.
- * When a result indicates the user isn't logged in, shows a friendly
- * toast with a "Login" button that redirects to the lernu.cc host login.
+ * 为 server action 结果提供认证感知错误处理的 hook。当结果表示用户未登录时，显示
+ * 一个友好的 toast，带「登录」按钮，跳转到 lernu.cc 宿主登录页。
  */
 export function useAuthToast() {
   const router = useRouter();
@@ -28,9 +27,8 @@ export function useAuthToast() {
   };
 
   /**
-   * Handle a server action result's message.
-   * If it's an auth error, shows the login toast and returns true.
-   * Otherwise shows a generic error toast and returns false.
+   * 处理 server action 结果的消息。若是认证错误，显示登录 toast 并返回 true；
+   * 否则显示通用错误 toast 并返回 false。
    */
   const handleResultMessage = (message: string | undefined, fallback?: string): boolean => {
     if (isUnauthorizedMessage(message)) {
@@ -42,8 +40,7 @@ export function useAuthToast() {
   };
 
   /**
-   * Handle a caught error. Shows login toast for auth errors,
-   * fallback message for everything else.
+   * 处理捕获到的错误。认证错误显示登录 toast，其余显示兜底消息。
    */
   const handleError = (error: unknown, fallback: string): void => {
     const message =

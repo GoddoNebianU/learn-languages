@@ -1,13 +1,12 @@
 /**
- * EnrichedText — renders a mixed Chinese / Old Uyghur string.
+ * EnrichedText —— 渲染中维混排字符串。
  *
- * Old Uyghur runs (Arabic-script) detected by `segmentByScript` are
- * wrapped in `<span dir="rtl" className="font-ug">` to apply proper
- * Arabic-script font + RTL isolation — the React port of the source
- * `enrich()` helper that returned HTML strings.
+ * 由 `segmentByScript` 检测到的老维文（阿拉伯字母）片段被包进
+ * `<span dir="rtl" className="font-ug">`，以应用正确的阿拉伯字母字体
+ * + RTL 隔离 —— 即源代码中返回 HTML 字符串的 `enrich()` 辅助函数的 React 版。
  *
- * Server component — pure function of input text, deterministic, no
- * hydration concerns. React Compiler memoizes the segment map.
+ * 服务器组件 —— 输入文本的纯函数，确定性，无 hydrate 问题。
+ * React Compiler 对分段结果做记忆化。
  */
 
 import { Fragment, type ReactNode } from "react";
@@ -38,9 +37,8 @@ export function EnrichedText({ text }: EnrichedTextProps) {
 }
 
 /**
- * Render newlines as `<br>` for the non-UG segments. UG segments are
- * treated as a single run (newlines inside Arabic-script text are
- * vanishingly rare in this data set).
+ * 为非维文片段把换行渲染成 `<br>`。维文片段按整段处理
+ * （本数据集中阿拉伯字母文本里几乎不会出现换行）。
  */
 function renderWithLineBreaks(text: string): ReactNode {
   if (!text.includes("\n")) return text;

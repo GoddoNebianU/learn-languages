@@ -1,9 +1,8 @@
 /**
- * Delete expired AiCache rows (updatedAt older than AI_CACHE.TTL_MS).
- * Safe to re-run anytime — only removes entries the read path already
- * treats as misses, so this purely reclaims space.
+ * 删除过期的 AiCache 行（updatedAt 早于 AI_CACHE.TTL_MS）。随时可安全重跑——只
+ * 删除读取路径已视为未命中的条目，因此纯粹是回收空间。
  *
- * Usage:
+ * 用法：
  *   pnpm tsx scripts/cleanup-ai-cache.ts
  *   DATABASE_URL=xxx pnpm tsx scripts/cleanup-ai-cache.ts
  */

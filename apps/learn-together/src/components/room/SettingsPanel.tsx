@@ -1,13 +1,12 @@
 "use client";
 
 /**
- * Settings tab — read-only room info + schedule display + membership actions.
+ * 设置 tab —— 只读房间信息 + schedule 展示 + 成员操作。
  *
- * Name/description/password are always read-only (room rename/repassword is
- * out of T22 scope). The schedule is DISPLAYED read-only because room-module
- * has no updateSchedule action yet (the task's "否则展示 schedule" fallback).
- * Owner sees "Close room" (dissolveRoom); non-owner sees "Leave room"
- * (leaveRoom) — the owner cannot leave without dissolving (room-service guard).
+ * 名字/描述/密码始终只读（房间改名/改密不在 T22 范围内）。schedule 只读展示，因为
+ * room 模块还没有 updateSchedule action（任务的"否则展示 schedule"兜底）。房主看到
+ * "关闭房间"（dissolveRoom）；非房主看到"离开房间"（leaveRoom）—— 房主不能不解散就
+ * 离开（room-service 守卫）。
  */
 
 import { useState } from "react";
@@ -36,7 +35,7 @@ interface SettingsPanelProps {
   isOwner: boolean;
 }
 
-/** Minute-of-day (0..1440) → locale-aware HH:MM via a throwaway reference date. */
+/** 分钟偏移（0..1440）→ 经一次性参考日期转成 locale 感知的 HH:MM。 */
 function minuteToLabel(locale: string, minute: number): string {
   const ref = new Date(2000, 0, 1, Math.floor(minute / 60), minute % 60);
   return new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(ref);

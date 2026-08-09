@@ -8,7 +8,7 @@ import {
 } from "./course-content-schemas";
 
 // ============================================
-// Schemas
+// Schema
 // ============================================
 
 const lessonMetaSchema = z.object({
@@ -38,7 +38,7 @@ const lessonFileSchema = lessonContentSchema.extend({
 });
 
 // ============================================
-// Types
+// 类型
 // ============================================
 
 export type OfficialCourseSummary = {
@@ -71,7 +71,7 @@ export type OfficialChapterItem = OfficialChapterItemSummary & {
 };
 
 // ============================================
-// Loader (server-side only — reads JSON from disk)
+// 加载器（仅服务端——从磁盘读取 JSON）
 // ============================================
 
 const DATA_DIR = join(process.cwd(), "src", "data", "courses");
@@ -129,7 +129,7 @@ function getCourseSlugs(): string[] {
   return _courseSlugs;
 }
 
-/** Returns summaries of all official courses. */
+/** 返回所有官方课程的摘要。 */
 export function getAllCourses(): OfficialCourseSummary[] {
   return getCourseSlugs().flatMap((slug) => {
     const meta = loadCourseMeta(slug);
@@ -147,7 +147,7 @@ export function getAllCourses(): OfficialCourseSummary[] {
   });
 }
 
-/** Returns a single course summary, or null if not found. */
+/** 返回单个课程摘要，未找到则返回 null。 */
 export function getCourse(courseId: string): OfficialCourseSummary | null {
   const meta = loadCourseMeta(courseId);
   if (!meta) return null;
@@ -161,7 +161,7 @@ export function getCourse(courseId: string): OfficialCourseSummary | null {
   };
 }
 
-/** Returns all chapters for a course, ordered by their position in meta.json. */
+/** 返回某课程的所有章节，按其在 meta.json 中的顺序排列。 */
 export function getChapters(courseId: string): OfficialChapter[] {
   const meta = loadCourseMeta(courseId);
   if (!meta) return [];
@@ -173,7 +173,7 @@ export function getChapters(courseId: string): OfficialChapter[] {
   }));
 }
 
-/** Returns lightweight item summaries for a chapter (no content JSON). */
+/** 返回某章节的轻量条目摘要（不含内容 JSON）。 */
 export function getChapterItems(courseId: string, chapterId: string): OfficialChapterItemSummary[] {
   const meta = loadCourseMeta(courseId);
   if (!meta) return [];
@@ -213,7 +213,7 @@ function computeIllustration(
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
-/** Returns full chapter item detail including lesson content. */
+/** 返回完整的章节条目详情，包含课时内容。 */
 export function getChapterItem(courseId: string, itemId: string): OfficialChapterItem | null {
   const meta = loadCourseMeta(courseId);
   if (!meta) return null;
@@ -247,7 +247,7 @@ export function getChapterItem(courseId: string, itemId: string): OfficialChapte
   return null;
 }
 
-/** Searches official courses by title or description. */
+/** 按标题或描述搜索官方课程。 */
 export function searchCourses(query: string): OfficialCourseSummary[] {
   const q = query.toLowerCase();
   return getAllCourses().filter(
@@ -256,9 +256,8 @@ export function searchCourses(query: string): OfficialCourseSummary[] {
 }
 
 /**
- * Loads all vocabulary items from every lesson in a chapter, merged and
- * deduplicated by normalized word (trim + lowercase). First occurrence wins.
- * Returns an empty array if the course or chapter is not found.
+ * 从某章节的每节课加载全部词汇条目，按归一化后的词（trim + lowercase）合并去重。
+ * 首次出现的优先。课程或章节未找到时返回空数组。
  */
 export function getChapterVocabulary(courseId: string, chapterId: string): VocabularyItem[] {
   const meta = loadCourseMeta(courseId);

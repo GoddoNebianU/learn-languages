@@ -10,23 +10,20 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
 
 /**
- * Shared rendering for a dictionary-lookup result body: standard-form heading
- * (+ TTS), inflection note, and entry list.
+ * 词典查询结果主体的共享渲染：标准形态标题（+ TTS）、变形注释和词条列表。
  *
- * Consolidates the near-identical JSX that lived in NormalMode and ReadingMode.
- * The component owns its own audio player and auth-toast wiring so callers
- * don't repeat those hook calls — they only supply the result data, the word-
- * click handler, and an optional `actions` slot for header buttons (save to
- * deck, re-lookup, delete, etc.).
+ * 合并了原先在 NormalMode 和 ReadingMode 中近乎相同的 JSX。
+ * 本组件自己持有音频播放器和 auth-toast 接线，调用方不必重复这些 hook 调用 ——
+ * 只需提供结果数据、点词处理函数，以及可选的 `actions` 插槽（用于标题行右侧按钮：
+ * 加入卡组、重新查询、删除等）。
  *
- * The surrounding `<Card>` / page chrome stays at the call site; this component
- * renders only the inner content.
+ * 外层 `<Card>` / 页面外壳留在调用方；本组件只渲染内部内容。
  */
 interface DictionaryResultProps {
   result: TSharedItem;
   isLoggedIn?: boolean;
   onClickWord: (word: string, context?: string) => void;
-  /** Optional header actions rendered on the right side of the heading row. */
+  /** 可选的标题行右侧操作。 */
   actions?: ReactNode;
 }
 

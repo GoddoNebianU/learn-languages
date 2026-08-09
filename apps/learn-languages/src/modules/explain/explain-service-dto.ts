@@ -1,12 +1,11 @@
 import { z } from "zod";
 
 /**
- * Output of the text-explanation AI operation — a Markdown string containing
- * four sections (## 翻译 / ## 句型句式 / ## 逐词分析 / ## 补充讲解).
+ * 文本讲解 AI 操作的输出——一个 Markdown 字符串，含四个部分
+ * （## 翻译 / ## 句型句式 / ## 逐词分析 / ## 补充讲解）。
  *
- * Markdown (not structured JSON) so the result can stream incrementally to the
- * client and render progressively. Registered in OPERATION_SCHEMAS so cached
- * reads are validated.
+ * 用 Markdown（而非结构化 JSON），以便结果能增量流式到客户端并渐进渲染。已登记在
+ * OPERATION_SCHEMAS，使缓存读取经过校验。
  */
 export type ServiceOutputExplain = string;
 

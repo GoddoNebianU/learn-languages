@@ -35,7 +35,7 @@ describe("extractSurfaceTokens", () => {
     expect(tokens).toContain("نېمە");
     expect(tokens).not.toContain("باردىم.");
     expect(tokens).not.toContain("كۆردۈڭ؟");
-    // shared surface "ئالما" appears in both article and dialogue but is deduped
+    // 共同词形 "ئالما" 同时出现在 article 和 dialogue 中，但会被去重
     expect(tokens.filter((t) => t === "ئالما")).toHaveLength(1);
   });
 
@@ -90,7 +90,7 @@ describe("pickExamples", () => {
   });
 
   it("matches whole words only, not substrings", () => {
-    // "بار" must NOT match inside "بازارغا" (different whole word)
+    // "بار" 不得匹配到 "بازارغا" 内部（不同的整词）
     const candidates: VocabularyCandidate[] = [{ lemma: "بار", pos: "动词", surfaces: ["بار"] }];
     const anchored = pickExamples(candidates, lesson());
     expect(anchored[0].exampleText).toBeUndefined();

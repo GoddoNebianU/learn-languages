@@ -9,8 +9,8 @@ export interface ExplainStreamParams {
   definitionLang: string;
 }
 
-// Wire format for `/api/explain/stream` SSE events. Unknown fields are
-// ignored via `.passthrough()` so server-side additions don't break the client.
+// `/api/explain/stream` SSE 事件的传输格式。通过 `.passthrough()` 忽略未知字段，
+// 使服务端新增字段不会破坏客户端。
 const streamEventSchema = z
   .object({
     delta: z.string().optional(),
@@ -22,12 +22,11 @@ const streamEventSchema = z
 type StreamEvent = z.infer<typeof streamEventSchema>;
 
 /**
- * Consumes the `/api/explain/stream` SSE endpoint and exposes the explanation
- * Markdown as it arrives token-by-token. Imperative API: call `start()` to
- * begin streaming (aborts any in-flight stream first), pass `forceRefresh`
- * to bypass cache on regenerate. Abort-on-unmount is handled automatically.
+ * 消费 `/api/explain/stream` SSE 端点，并在讲解 Markdown 逐 token 到达时暴露它。
+ * 命令式 API：调用 `start()` 开始流式（会先中止任何进行中的流），传 `forceRefresh`
+ * 可在重新生成时绕过缓存。卸载时自动中止。
  *
- * SSE wire format: `data: {"delta":"…"|"done":true|"error":"…"}\n\n`.
+ * SSE 传输格式：`data: {"delta":"…"|"done":true|"error":"…"}\n\n`。
  */
 export function useExplainStream(): {
   markdown: string;

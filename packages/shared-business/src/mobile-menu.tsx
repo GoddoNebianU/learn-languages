@@ -1,23 +1,21 @@
 "use client";
 /* ==========================================================================
- * mobile-menu.tsx — mobile dropdown menu shared across lernu.cc apps
+ * mobile-menu.tsx — lernu.cc 各 app 共享的移动端下拉菜单
  *
- * Two rendering variants (the only structural axis along which the apps'
- * original MobileMenu differed):
- *   - "link"   : next/link. Host apps (learn-everything, learn-music) whose
- *                items point to local routes.
- *   - "anchor" : raw <a>. Auth consumers (learn-languages, learn-together)
- *                whose "/login" marker resolves to a cross-origin host URL
- *                (https://lernu.cc/login?redirect=...) — next/link renders
- *                external <a> anyway, but the anchor variant makes the
- *                intent explicit and avoids prefetching the host origin.
+ * 两种渲染变体（各 app 原始 MobileMenu 唯一的结构性差异轴）：
+ *   - "link"   : next/link。宿主 app（learn-everything、learn-music）的
+ *                条目指向本地路由。
+ *   - "anchor" : 原生 <a>。auth 消费者（learn-languages、learn-together）
+ *                的 "/login" 标记需解析为跨域宿主 URL
+ *                （https://lernu.cc/login?redirect=...）——next/link 反正也会
+ *                渲染成外部 <a>，但 anchor 变体让意图更明确，并避免预取
+ *                宿主 origin。
  *
- * resolveHref is an optional callback for auth-redirect resolution: the auth
- * consumer passes its loginRedirectUrl(pathname) so the "/login" marker
- * becomes an absolute host URL. Host apps leave it undefined (items already
- * carry final local routes).
+ * resolveHref 是可选回调，用于 auth 跳转解析：auth 消费者传入其
+ * loginRedirectUrl(pathname)，使 "/login" 标记变为绝对宿主 URL。宿主 app
+ * 留空 undefined（条目已是最终的本地路由）。
  *
- * Reads aria-label via useTranslations("shared.MobileMenu").
+ * 经 useTranslations("shared.MobileMenu") 读取 aria-label。
  * ========================================================================== */
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
@@ -31,7 +29,7 @@ import {
 } from "@goddonebianu/design-system/dropdown-menu";
 import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 
-/** A single navigation entry rendered inside the mobile dropdown. */
+/** 在移动端下拉菜单中渲染的单条导航条目。 */
 export interface NavigationItem {
   label: string;
   href: string;
@@ -41,9 +39,9 @@ export interface NavigationItem {
 
 export interface MobileMenuProps {
   items: NavigationItem[];
-  /** "link" → next/link (local routes); "anchor" → <a> (cross-origin). */
+  /** "link" → next/link（本地路由）；"anchor" → <a>（跨域）。 */
   variant: "link" | "anchor";
-  /** Optional href resolver (e.g. auth consumer's loginRedirectUrl). */
+  /** 可选的 href 解析器（如 auth 消费者的 loginRedirectUrl）。 */
   resolveHref?: (href: string) => string;
 }
 

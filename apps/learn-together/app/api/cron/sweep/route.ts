@@ -7,10 +7,9 @@ import { cronSweepAllRooms } from "@/modules/sync/cron-service";
 const log = createLogger("cron-sweep-route");
 
 /**
- * Constant-time string comparison to avoid leaking the secret via timing
- * side-channels. Node's `crypto.timingSafeEqual` requires equal-length
- * Buffers, so we gate on length first (length itself is not secret — the
- * expected `Bearer <secret>` length is fixed per deployment).
+ * 常数时间字符串比较，以避免经时序侧信道泄漏 secret。Node 的
+ * `crypto.timingSafeEqual` 要求等长 Buffer，所以先按长度把关（长度本身不是
+ * secret —— 预期的 `Bearer <secret>` 长度按部署固定）。
  */
 function isAuthHeaderValid(provided: string | null, secret: string): boolean {
   const expected = `Bearer ${secret}`;
@@ -21,13 +20,12 @@ function isAuthHeaderValid(provided: string | null, secret: string): boolean {
 }
 
 /**
- * Cron sweep endpoint. Triggered by the cron sidecar container every minute
- * (it sends `Authorization: Bearer $CRON_SECRET`). Without the secret anyone
- * could trigger costly full-DB sweeps.
+ * Cron sweep 端点。由 cron sidecar 容器每分钟触发（它发
+ * `Authorization: Bearer $CRON_SECRET`）。没有 secret 任何人都能触发昂贵的全库
+ * sweep。
  *
- * Non-optional (Metis#2): the only path that auto-zeros offline users' slots
- * and dissolves rooms when nobody is syncing. The sync action's lazy variants
- * only cover users who keep polling.
+ * 不可缺（Metis#2）：唯一为离线用户 slot 写 auto-0、并在无人 sync 时解散房间的
+ * 路径。sync action 的懒变体只覆盖持续轮询的用户。
  */
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;

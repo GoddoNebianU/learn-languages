@@ -9,7 +9,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// Re-export so existing local imports of NavigationItem still work.
+// 重新导出，使现有的 NavigationItem 本地导入仍可工作。
 export type { NavigationItem };
 
 export async function Navbar() {
@@ -19,9 +19,9 @@ export async function Navbar() {
   });
   const isLoggedIn = !!session;
 
-  // Note: /profile and /settings routes do not exist on the host yet. Until
-  // they are added, the logged-in cluster exposes only the /logout entry that
-  // the host owns (server-side signOut + cookie clear, see app/(auth)/logout).
+  // 注意：宿主上尚不存在 /profile 和 /settings 路由。在
+  // 它们被加入之前，已登录簇只暴露宿主独有的 /logout 入口
+  // （服务端 signOut + 清 cookie，见 app/(auth)/logout）。
   const loggedInMobileItems: NavigationItem[] = [
     { label: t("sign_out"), href: "/logout", icon: <LogOut size={18} /> },
   ];

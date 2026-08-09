@@ -15,8 +15,8 @@ import {
 
 const log = createLogger("auth-repository");
 
-// displayUsername/image are better-auth identity (auth.User); bio/streaks were
-// split to UserProfile in T1. Do NOT add bio back here — read it via the relation.
+// displayUsername/image 是 better-auth 的身份字段（auth.User）；bio/streaks 在
+// T1 中已拆分到 UserProfile。请勿在此加回 bio——通过关联读取。
 const USER_IDENTITY_SELECT = {
   id: true,
   emailVerified: true,
@@ -50,8 +50,8 @@ type SelectedUser = {
   } | null;
 };
 
-// Streaks default to 0 (not null) when the profile row doesn't exist yet — a
-// new user has a zero streak, matching the UserProfile @default(0) columns.
+// profile 行尚不存在的新用户，streak 默认为 0（不是 null）——新用户 streak 为零，
+// 与 UserProfile @default(0) 列语义一致。
 function flattenUserProfile(user: SelectedUser): NonNullable<RepoOutputUserProfile> {
   const { userProfile, ...rest } = user;
   return {
@@ -159,7 +159,7 @@ export async function repoDeleteUserCascade(
 }
 
 export async function repoUpdateOwnProfile(dto: RepoInputUpdateOwnProfile): Promise<void> {
-  // Profile row may not exist yet for a new user → upsert (not update).
+  // 新用户的 profile 行可能尚不存在 → 用 upsert（而非 update）。
   await prisma.$transaction([
     prisma.user.update({
       where: { id: dto.userId },

@@ -63,7 +63,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (isClickable && !disabled && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
-      // Native click fires a real React.MouseEvent into onClick — do not regress to synthesizing a fake event.
+      // 原生 click 会向 onClick 派发真实的 React.MouseEvent——不要回退为合成伪事件。
       e.currentTarget.click();
     }
     onKeyDown?.(e);

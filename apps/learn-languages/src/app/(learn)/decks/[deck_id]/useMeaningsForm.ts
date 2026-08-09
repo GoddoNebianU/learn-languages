@@ -18,12 +18,12 @@ function createExample(): ExampleWithId {
 }
 
 /**
- * Shared state + handlers for editing a card's meanings/examples list.
- * Used by both AddCardModal and EditCardModal to avoid duplicating the
- * ~6 manipulation functions and the MeaningWithId/ExampleWithId types.
+ * 编辑卡片释义/例句列表的共享 state + handlers。
+ * AddCardModal 和 EditCardModal 共用，避免重复约 6 个操作函数
+ * 及 MeaningWithId/ExampleWithId 类型。
  *
- * Index-based signatures match the original inline implementations so callers
- * (and the shared MeaningsEditor) can use the positions directly.
+ * 基于索引的签名与原本的内联实现一致，使调用方（以及共享的 MeaningsEditor）
+ * 可直接使用位置下标。
  */
 export function useMeaningsForm(initialMeanings?: MeaningWithId[]) {
   const [meanings, setMeanings] = useState<MeaningWithId[]>(initialMeanings ?? [createMeaning()]);

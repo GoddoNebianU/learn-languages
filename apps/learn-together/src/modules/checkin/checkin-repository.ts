@@ -4,16 +4,15 @@ import { Prisma } from "../../../generated/prisma/client";
 
 const log = createLogger("checkin-repository");
 
-/** Prisma throws P2002 on a unique-constraint violation. The auto-0 create
- * (T21 sync + Cron) + this submit create can race at the slotEnd/now boundary
- * (Metis#6); the @@unique[roomId, userId, slotStart] constraint makes the
- * loser hit P2002, which we treat as an idempotent no-op (first writer wins). */
+/** Prisma 在唯一约束冲突时抛 P2002。auto-0 写入（T21 sync + Cron）+ 本次提交
+ * 写入可在 slotEnd/now 边界竞态（Metis#6）；@@unique[roomId, userId, slotStart]
+ * 约束使败方命中 P2002，我们将其当作幂等 no-op（先写者胜）。 */
 function isUniqueViolation(e: unknown): boolean {
   return e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002";
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Room / membership reads (checkin-specific minimal shapes)
+// 房间 / 成员读取（checkin 专用的最小形状）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoRoomForCheckIn = {
@@ -31,8 +30,8 @@ export async function repoGetRoomForCheckIn(opts: {
   });
 }
 
-/** Caller's currently-open membership (leftAt null) or null. Used for the
- * presence-during-slot interval overlap test (Metis#6 — server-side). */
+/** 调用者当前的 open 成员（leftAt 为 null）或 null。用于 slot 期间的
+ * presence 区间重叠测试（Metis#6 —— 服务端）。 */
 export async function repoGetCallerOpenMembershipForCheckIn(opts: {
   roomId: string;
   userId: string;
@@ -46,7 +45,7 @@ export async function repoGetCallerOpenMembershipForCheckIn(opts: {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Create CheckIn (idempotent)
+// 创建 CheckIn（幂等）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type RepoCreateCheckInInput = {
@@ -58,12 +57,10 @@ export type RepoCreateCheckInInput = {
   note: string | null;
 };
 
-/** Create a CheckIn row. Idempotent via P2002 catch: if a row already exists
- * for (roomId, userId, slotStart) — a concurrent auto-0 (T21 sync/Cron) or a
- * client double-submit — the loser no-ops and we return `created: false`.
- * First writer wins, so a user's explicit self-rating is preserved over a
- * racing auto-0 (the user's submit timestamp typically precedes the
- * CHECKIN_WINDOW_MS expiry that would trigger auto-0). */
+/** 创建一条 CheckIn 行。经 P2002 catch 实现幂等：若 (roomId, userId, slotStart)
+ * 已存在行 —— 并发 auto-0（T21 sync/Cron）或客户端双击提交 —— 败方 no-op 并返回
+ * `created: false`。先写者胜，使用户的显式自评压过竞态的 auto-0（用户的提交
+ * 时间戳通常早于会触发 auto-0 的 CHECKIN_WINDOW_MS 过期）。 */
 export async function repoCreateCheckIn(
   input: RepoCreateCheckInInput
 ): Promise<{ created: boolean }> {

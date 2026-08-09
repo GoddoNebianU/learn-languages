@@ -1,8 +1,7 @@
 /**
- * Strip wrapping IPA boundary characters (`[`, `]`, `/`, `\` — any count,
- * either side) from a string. The single source of truth for "what counts
- * as an IPA bracket" — used both to clean LLM output before storage and by
- * `formatIpaDisplay` for rendering.
+ * 去除字符串两侧包裹的 IPA 边界字符（`[`、`]`、`/`、`\`——任意数量、两侧皆去）。
+ * 「什么算 IPA 括号」的唯一真源——既用于存储前清洗 LLM 输出，也供
+ * `formatIpaDisplay` 渲染使用。
  */
 export function stripIpaBrackets(ipa: string): string {
   return ipa
@@ -12,9 +11,8 @@ export function stripIpaBrackets(ipa: string): string {
 }
 
 /**
- * Normalize an IPA string for display: strip leading/trailing `[`, `]`,
- * `/`, `\` (any count) then wrap in a single pair of `[]`. Returns "" for
- * falsy input so callers' `{value && ...}` guards still work.
+ * 把 IPA 字符串归一化为展示形态：去掉首尾的 `[`、`]`、`/`、`\`（任意数量），
+ * 再包上一对 `[]`。假值输入返回 ""，使调用方的 `{value && ...}` 守卫仍然有效。
  */
 export function formatIpaDisplay(ipa: string | null | undefined): string {
   const cleaned = stripIpaBrackets(ipa ?? "");

@@ -1,41 +1,40 @@
 /**
- * Centralized application configuration constants.
+ * 集中化的应用配置常量。
  *
- * All "magic numbers" and tunable parameters that were previously
- * scattered across individual modules now live here.
- * Runtime/environment-dependent values live in src/lib/env.ts (process.env via zod).
+ * 之前散落在各个模块里的所有「魔法数字」和可调参数现在都集中在这里。
+ * 依赖运行时 / 环境的值在 src/lib/env.ts 中（经 zod 的 process.env）。
  */
 
-// ─── Auth: IP Rate Limiting ─────────────────────────────
+// ─── 认证：IP 限流 ─────────────────────────────
 export const AUTH = {
-  /** Max signups per IP address within SIGNUP_WINDOW_MS */
+  /** 在 SIGNUP_WINDOW_MS 内每个 IP 的最大注册次数 */
   SIGNUP_MAX_PER_IP: 3,
-  /** Signup rate-limit window in milliseconds (24 hours) */
+  /** 注册限流窗口（毫秒，24 小时） */
   SIGNUP_WINDOW_MS: 24 * 60 * 60 * 1000,
-  /** Max failed login attempts per IP within LOGIN_WINDOW_MS */
+  /** 在 LOGIN_WINDOW_MS 内每个 IP 的最大登录失败次数 */
   LOGIN_MAX_FAILS: 5,
-  /** Login rate-limit window in milliseconds (15 minutes) */
+  /** 登录限流窗口（毫秒，15 分钟） */
   LOGIN_WINDOW_MS: 15 * 60 * 1000,
 } as const;
 
-// ─── IP Limiter ─────────────────────────────────────────
+// ─── IP 限流器 ─────────────────────────────────────────
 export const IP_LIMITER = {
-  /** Trigger sweep (cleanup expired entries) when map exceeds this size */
+  /** map 超过此规模时触发清理（清除过期条目） */
   SWEEP_THRESHOLD: 500,
 } as const;
 
-// ─── Capability Cache ───────────────────────────────────
+// ─── 能力缓存 ───────────────────────────────────
 export const CAPABILITY = {
-  /** In-memory cache TTL for system_config (milliseconds) */
+  /** system_config 的内存缓存 TTL（毫秒） */
   CACHE_TTL_MS: 60_000,
 } as const;
 
-// ─── AI Result Cache ────────────────────────────────────
+// ─── AI 结果缓存 ────────────────────────────────────
 export const AI_CACHE = {
   /**
-   * TTL for cached AI results (translate / dictionary / ipa / language /
-   * tts / reading). Entries older than this are treated as a miss on read
-   * and periodically purged by scripts/cleanup-ai-cache.ts.
+   * AI 结果的缓存 TTL（translate / dictionary / ipa / language / tts /
+   * reading）。读取时超过此时长的条目视为 miss，并由
+   * scripts/cleanup-ai-cache.ts 定期清理。
    */
-  TTL_MS: 90 * 24 * 60 * 60 * 1000, // 90 days
+  TTL_MS: 90 * 24 * 60 * 60 * 1000, // 90 天
 } as const;

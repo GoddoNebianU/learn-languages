@@ -2,12 +2,11 @@ import type { CardType } from "@/modules/card/card-action-dto";
 import type { TSharedItem } from "@/shared/types/dictionary-type";
 
 /**
- * Convert a dictionary-lookup result into the card-creation payload fields
- * (cardType + ipa + meanings). Shared by every surface that saves a looked-up
- * word as a card — NormalMode, ReadingMode — so the card-type heuristics and
- * meaning-mapping stay in one place.
+ * 把词典查询结果转换成卡片创建的 payload 字段（cardType + ipa + meanings）。所有
+ * 把查到的词保存为卡片的入口（NormalMode、ReadingMode）都共享它，使卡片类型启发式
+ * 与释义映射集中在同一处。
  *
- * `deckId`, `word`, and `queryLang` are call-site specific and not included.
+ * `deckId`、`word`、`queryLang` 是调用方特有的，不在此包含。
  */
 export function buildCardPayloadFromLookup(data: TSharedItem): {
   cardType: CardType;
@@ -39,9 +38,8 @@ export function buildCardPayloadFromLookup(data: TSharedItem): {
 }
 
 /**
- * Build the `/dictionary?q=&ql=&dl=` search URL used to navigate from any
- * dictionary surface (NormalMode word-click, ReadingMode word-click,
- * DictionaryModal "open in dictionary" link) to the main dictionary page.
+ * 构造 `/dictionary?q=&ql=&dl=` 搜索 URL，用于从任意词典入口（NormalMode 点词、
+ * ReadingMode 点词、DictionaryModal 的「在词典中打开」链接）跳转到主词典页。
  */
 export function buildDictionaryUrl(
   word: string,

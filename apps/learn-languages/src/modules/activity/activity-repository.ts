@@ -29,7 +29,7 @@ export async function repoCreateActivity(input: RepoInputCreateActivity): Promis
       },
     });
   } catch (e) {
-    // Swallow repository errors: the audit log must never break the host operation.
+    // 吞掉 repository 错误：审计日志绝不能打断宿主操作。
     log.error("Failed to persist activity record", {
       error: errorMessage(e),
       action: input.action,

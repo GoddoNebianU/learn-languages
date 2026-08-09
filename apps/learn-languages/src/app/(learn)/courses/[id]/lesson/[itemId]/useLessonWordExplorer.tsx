@@ -6,15 +6,12 @@ import { getDictDefLang } from "@/shared/constants/dictionary";
 import { useExplainStream } from "@/hooks/useExplainStream";
 
 /**
- * Lesson-page word-explorer wiring: when a learner clicks a word, this opens
- * the `LessonExplorerOverlay` showing BOTH the dictionary lookup (for the
- * word) and the text explanation (for the sentence the word sits in).
+ * 课程页「点词探索」接线：学员点击某个词时，打开 `LessonExplorerOverlay`，
+ * 同时展示词典查询（针对该词）和文本讲解（针对该词所在的句子）。
  *
- * The explain stream lives HERE (not in `TextExplainerPanel`) so it survives
- * panel close/reopen: closing the overlay only hides it (`setWord(null)`),
- * while the SSE stream keeps running in the background and caches on the
- * server when done. Reopening the same sentence shows the accumulated
- * markdown without restarting.
+ * 讲解流放在这里（而非 `TextExplainerPanel`），使其能在面板关闭/重开时存续：
+ * 关闭浮层只是把它隐藏（`setWord(null)`），而 SSE 流在后台继续运行，
+ * 完成后在服务端缓存。重新打开同一句子会显示已累积的 markdown 而无需重启。
  */
 export function useLessonWordExplorer(queryLang: string): {
   onWordClick: (word: string, context?: string) => void;

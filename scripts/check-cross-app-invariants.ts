@@ -150,18 +150,18 @@ function parseArgs(argv: string[]): ParsedArgs {
   return res;
 }
 
-const HELP = `Usage: npx tsx scripts/check-cross-app-invariants.ts [flags]
+const HELP = `用法: npx tsx scripts/check-cross-app-invariants.ts [flags]
 
-Verifies cross-app invariant secrets:
-  * BETTER_AUTH_SECRET parity across learn-everything + learn-languages + learn-together
-  * CRON_SECRET parity across cron + learn-together
+校验跨 app 不变量 secret：
+  * BETTER_AUTH_SECRET 在 learn-everything + learn-languages + learn-together 之间一致
+  * CRON_SECRET 在 cron + learn-together 之间一致
 
 Flags:
-  --strict   Require real .env files; never fall back to .env.example.
-  --quiet    Suppress success output (failures and warnings still print).
-  --help     Show this help and exit.
+  --strict   强制要求真实 .env 文件，绝不回退到 .env.example。
+  --quiet    静默成功输出（失败和警告仍会打印）。
+  --help     显示此帮助并退出。
 
-Exit codes: 0 = OK, 1 = invariant violation, 2 = usage error.`;
+退出码：0 = OK，1 = 不变量违反，2 = 用法错误。`;
 
 function main(): void {
   const { strict, quiet, help, unknown } = parseArgs(process.argv.slice(2));

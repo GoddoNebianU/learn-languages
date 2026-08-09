@@ -4,27 +4,24 @@ import { DictionaryPanel } from "@/components/ui/DictionaryPanel";
 import { TextExplainerPanel } from "@/components/ui/TextExplainerPanel";
 
 /**
- * Lesson-page-only overlay that opens when a learner clicks a word in a
- * dialogue line or article paragraph. Renders the `DictionaryPanel` (word
- * lookup) and `TextExplainerPanel` (sentence/paragraph explanation)
- * side-by-side so both the word and its containing context are explained at
- * once — the core of the text-explainer teaching feature.
+ * 课程页专属浮层，在学员点击对话行或文章段落中的某个词时打开。
+ * 并排渲染 `DictionaryPanel`（查词）和 `TextExplainerPanel`（句子/段落讲解），
+ * 让单词及其所在上下文一次性都被讲解 —— 这是文本讲解教学功能的核心。
  *
- * Single shared backdrop: clicking outside either panel closes both.
- * Stacks vertically on narrow screens, sits side-by-side on wide screens.
+ * 单一共享遮罩：点击任一面板外部即关闭两者。
+ * 窄屏纵向堆叠，宽屏左右并排。
  *
- * (Other surfaces — library articles, memorize cards — keep using the
- * standalone `DictionaryModal`; this dual-panel overlay is course-only for
- * now and will generalize as the feature expands.)
+ * （其他页面 —— 图书馆文章、记忆卡片 —— 仍使用独立的 `DictionaryModal`；
+ * 此双面板浮层目前仅限课程使用，待功能扩展后再推广。）
  */
 export interface LessonExplorerOverlayProps {
   word: string;
-  /** The sentence containing the clicked word. */
+  /** 被点击单词所在的句子。 */
   sentenceText: string;
   queryLang: string;
   defLang: string;
   onClose: () => void;
-  /** Explain stream display state, owned by `useLessonWordExplorer` so it survives panel close. */
+  /** 讲解流的展示 state，由 `useLessonWordExplorer` 持有，使其在面板关闭后仍保留。 */
   explain: {
     markdown: string;
     loading: boolean;

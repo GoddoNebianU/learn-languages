@@ -23,7 +23,7 @@ const NAME_MAX = 100;
 const DESC_MAX = 2000;
 const PASSWORD_MAX = 100;
 
-/** Self-contained create-room dialog: trigger, form, action call, navigation. */
+/** 自包含的建房对话框：触发器、表单、action 调用、导航。 */
 export function CreateRoomDialog() {
   const t = useTranslations("lobby");
   const router = useRouter();

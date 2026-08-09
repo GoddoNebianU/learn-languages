@@ -1,17 +1,16 @@
 "use client";
 
 /**
- * useRoomSync — the realtime loop that drives presence/chat/heartbeat/check-in.
+ * useRoomSync —— 驱动 presence/聊天/心跳/打卡的实时循环。
  *
- * Polls syncRoom every SYNC_INTERVAL_MS (~3s). The loop:
- *   - reads `lastMessageId` from the store via getState() (no stale closure),
- *   - on roomDissolved: marks the store, toasts, redirects to the lobby,
- *   - on success: applies the payload (presence + new messages + checkInDue),
- *   - on failure: flags syncError so the UI shows the offline bar.
+ * 每 SYNC_INTERVAL_MS（~3s）轮询 syncRoom。该循环：
+ *   - 经 getState() 从 store 读 `lastMessageId`（无闭包过期），
+ *   - roomDissolved 时：标记 store、toast、重定向到大厅，
+ *   - 成功时：应用负载（presence + 新消息 + checkInDue），
+ *   - 失败时：标记 syncError 使 UI 显示离线条。
  *
- * Pauses while the tab is hidden (visibilitychange) to avoid burning QPS on a
- * backgrounded client, and resumes with an immediate sync on focus. All
- * timers/listeners are torn down on unmount.
+ * tab 隐藏时暂停（visibilitychange），避免在后台客户端上烧 QPS，并在回到前台时
+ * 以一次即时 sync 恢复。所有计时器/监听器在卸载时拆除。
  */
 
 import { useEffect } from "react";
@@ -37,7 +36,7 @@ export function useRoomSync(roomId: string) {
       try {
         result = await syncRoom({ roomId, lastMessageId });
       } catch {
-        // Network/transport failure — flag offline, keep the loop alive.
+        // 网络/传输失败 —— 标记离线，保持循环存活。
         if (active) store.getState().setSyncError(true);
         return;
       }
@@ -85,9 +84,8 @@ export function useRoomSync(roomId: string) {
       stop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-    // Deps intentionally reduced to [roomId, router]: `store` is stable for the
-    // provider's lifetime (useState in the provider) and `t` is captured at mount
-    // (a locale change reloads the page). Re-adding them would restart the loop
-    // every render; both are safe to read inside the effect.
+    // 依赖刻意减到 [roomId, router]：`store` 在 provider 生命周期内稳定
+    //（provider 里的 useState），`t` 在挂载时捕获（locale 变化会重载页面）。重新
+    // 加它们会每次渲染重启循环；两者在此 effect 内读取都是安全的。
   }, [roomId, router]);
 }

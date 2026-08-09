@@ -1,17 +1,15 @@
 /**
- * GrammarTable — RTL-aware table renderer for grammar paradigm tables.
+ * GrammarTable —— 语法范式表的 RTL 感知表格渲染器。
  *
- * Why not reuse `@goddonebianu/design-system/table`: that component is plain HTML
- * passthrough with hardcoded `text-left` and no per-cell/per-column
- * `dir` hook. Grammar tables need cell-level RTL switching based on
- * (a) the optional `rtl: boolean[]` column override from the schema,
- * or (b) the `isUgDominant()` heuristic from `grammar-rtl.ts`.
+ * 为何不复用 `@goddonebianu/design-system/table`：那个组件是纯 HTML 直通，
+ * 写死 `text-left` 且没有逐 cell/逐列的 `dir` 钩子。语法表需要 cell 级 RTL 切换，
+ * 依据 (a) 来自 schema 的可选 `rtl: boolean[]` 列覆盖，或
+ * (b) 来自 `grammar-rtl.ts` 的 `isUgDominant()` 启发式。
  *
- * Mirrors the visual density of the source `uyghur-grammar-chart`
- * stylesheet (1px borders, gray header, zebra rows) but expressed in
- * Tailwind v4 so it composes with the rest of the design system.
+ * 视觉密度镜像源 `uyghur-grammar-chart` 样式表（1px 边框、灰色表头、斑马行），
+ * 但用 Tailwind v4 表达，使其能与设计系统其余部分组合。
  *
- * Server component — pure render of the block prop.
+ * 服务器组件 —— 对 block prop 的纯渲染。
  */
 
 import { EnrichedText } from "./EnrichedText";

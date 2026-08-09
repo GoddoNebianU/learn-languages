@@ -1,20 +1,17 @@
 "use client";
 
 /**
- * CheckInDialog — the self-rating prompt that appears when a check-in slot
- * ends (T23). Driven by the room store's `checkInDue` (set by sync, T21/T22).
+ * CheckInDialog —— 打卡 slot 结束时出现的自评提示（T23）。由房间 store 的
+ * `checkInDue` 驱动（由 sync 设置，T21/T22）。
  *
- * Rating 0-5: 0 = "didn't study" (note optional); 1-5 = self-rating (note
- * REQUIRED — "briefly describe what you learned"). A 3-minute countdown
- * (CHECKIN_WINDOW_MS) shows the remaining grace time; when it hits 0 the
- * dialog closes locally. The actual auto-0 is server-side (T21 sync for online
- * users, Cron for offline) — this countdown is ONLY a client UX nudge, never
- * the source of truth (Metis#6).
+ * rating 0-5：0 = "没学"（note 可选）；1-5 = 自评（note 必填 —— "简述你学了
+ * 什么"）。3 分钟倒计时（CHECKIN_WINDOW_MS）显示剩余宽限时间；到 0 时对话框本地
+ * 关闭。真正的 auto-0 在服务端（T21 sync 为在线用户，Cron 为离线）—— 此倒计时
+ * 仅是客户端 UX 引导，绝非真源（Metis#6）。
  *
- * All time refs use the server's wall-clock (store.serverTime, refreshed every
- * sync) as the anchor and tick locally between syncs; the service re-checks
- * the window server-side on submit, so a skewed client clock just produces a
- * "window closed" error there rather than a wrong write.
+ * 所有时间引用用服务端墙上时钟（store.serverTime，每次 sync 刷新）作锚并在 sync
+ * 间本地计时；service 在提交时服务端重新校验窗口，所以偏斜的客户端时钟只会在
+ * 那里得到一个"窗口已关"错误，而非错误写入。
  */
 
 import { useEffect, useState } from "react";
@@ -64,9 +61,8 @@ export function CheckInDialog({ roomId }: CheckInDialogProps) {
   const [rating, setRating] = useState(0);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  // State (not a ref) because it directly drives the `open` prop — a change
-  // must trigger a re-render to close the dialog. Prevents auto-reopen for the
-  // same slot before the next sync clears checkInDue.
+  // 是 state（不是 ref），因为它直接驱动 `open` prop —— 变化必须触发重渲染以
+  // 关闭对话框。防止在下一个 sync 清除 checkInDue 前对同一 slot 自动重开。
   const [dismissedKey, setDismissedKey] = useState<string | null>(null);
   const [anchor, setAnchor] = useState<{ serverMs: number; localMs: number } | null>(
     serverTime ? buildAnchor(serverTime) : null
@@ -75,8 +71,8 @@ export function CheckInDialog({ roomId }: CheckInDialogProps) {
 
   const currentKey = checkInDue ? slotKey(checkInDue.slotStart) : null;
 
-  // React's "adjust state during render" pattern for derived state that tracks
-  // an external value — avoids setState-in-effect (react-hooks rule). See
+  // React 的"在 render 期间调整 state"模式，用于跟踪外部值的派生 state ——
+  // 避免 setState-in-effect（react-hooks 规则）。见
   // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
   const [trackedServerTime, setTrackedServerTime] = useState(serverTime);
   if (serverTime !== trackedServerTime) {
@@ -92,14 +88,14 @@ export function CheckInDialog({ roomId }: CheckInDialogProps) {
     }
   }
 
-  // 1s local countdown ticker (setState in the interval callback, not in the
-  // effect body — standard "subscribe to a clock" pattern).
+  // 1s 本地倒计时 ticker（setState 在 interval 回调里，不在 effect body 里 ——
+  // 标准的"订阅时钟"模式）。
   useEffect(() => {
     const id = setInterval(() => setLocalTick(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
 
-  // Extrapolate remaining window ms: deadline = slotEnd + CHECKIN_WINDOW_MS.
+  // 外推剩余窗口 ms：deadline = slotEnd + CHECKIN_WINDOW_MS。
   let remainingMs = CHECKIN_WINDOW_MS;
   if (checkInDue && anchor) {
     const deadline = checkInDue.slotEnd.getTime() + CHECKIN_WINDOW_MS;
@@ -108,11 +104,10 @@ export function CheckInDialog({ roomId }: CheckInDialogProps) {
   }
   const seconds = Math.ceil(remainingMs / 1000);
 
-  // Open iff a slot is due, the user hasn't dismissed THIS slot, and the
-  // countdown hasn't expired. `remainingMs > 0` is derived from a fixed
-  // deadline (slotEnd + CHECKIN_WINDOW_MS) — monotonically decreases to 0, so
-  // no effect/setState is needed to close on expiry; `open` simply flips
-  // false. The actual auto-0 write happens server-side (T21 sync/Cron).
+  // 仅当某 slot 到期、用户未 dismiss 此 slot、且倒计时未过期时打开。
+  // `remainingMs > 0` 从一个固定 deadline（slotEnd + CHECKIN_WINDOW_MS）派生 ——
+  // 单调递减到 0，所以到期关闭无需 effect/setState；`open` 直接翻转 false。真正的
+  // auto-0 写在服务端（T21 sync/Cron）。
   const open = checkInDue !== null && dismissedKey !== currentKey && remainingMs > 0;
 
   function handleOpenChange(next: boolean) {

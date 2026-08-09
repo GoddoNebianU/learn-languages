@@ -5,15 +5,13 @@ import { useEffect, useState } from "react";
 type TabLoaderResult<T> = { success: boolean; data?: T; message?: string };
 
 /**
- * Shared data-loading hook for the three /decks tabs ("my", "explore",
- * "favorites"). Replaces the three near-identical useEffect blocks that
- * previously lived in DecksClient.
+ * /decks 三个 tab（"my"、"explore"、"favorites"）的共享数据加载 hook。
+ * 替换原先散落在 DecksClient 里三段近乎相同的 useEffect。
  *
- * Loading is gated on `tab === expectedTab` so a tab component can stay
- * mounted (preserving its cached data across tab switches) and only fetch
- * when it becomes active. React Compiler auto-memoizes `loader`, keeping
- * its identity stable across renders as long as its closure deps don't
- * change, so callers can pass a plain function.
+ * 加载以 `tab === expectedTab` 为门控，使 tab 组件可常驻挂载
+ * （在 tab 切换间保留其缓存数据），只在它激活时才拉取。
+ * React Compiler 自动对 `loader` 做记忆化，只要闭包依赖不变就保持引用稳定，
+ * 因此调用方可以直接传普通函数。
  */
 export function useDecksTabData<T>(
   tab: string,

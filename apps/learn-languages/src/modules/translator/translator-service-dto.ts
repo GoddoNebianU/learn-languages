@@ -11,14 +11,14 @@ export type ServiceInputTranslateText = {
 
 export type ServiceOutputTranslateText = TSharedTranslationResult;
 
-// DTO types for deprecated genIPA function
+// 已弃用的 genIPA 函数的 DTO 类型
 export type ServiceInputGenIPA = {
   text: string;
 };
 
 export type ServiceOutputGenIPA = string;
 
-// DTO types for deprecated genLanguage function
+// 已弃用的 genLanguage 函数的 DTO 类型
 export type ServiceInputGenLanguage = {
   text: string;
 };

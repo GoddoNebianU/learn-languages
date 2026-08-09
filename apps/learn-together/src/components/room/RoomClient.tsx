@@ -1,12 +1,11 @@
 "use client";
 
 /**
- * RoomClient — the room page's interactive root.
+ * RoomClient —— 房间页的交互根。
  *
- * Owns the component-scoped Zustand store (via RoomStoreProvider) and the
- * realtime sync loop (useRoomSync). Renders the three tabs (Chat / Statistics
- * / Settings) plus presence + connection state. The sync loop lives here, not
- * in a tab, so it keeps running regardless of which tab is active.
+ * 拥有组件作用域的 Zustand store（经 RoomStoreProvider）和实时 sync 循环
+ *（useRoomSync）。渲染三个 tab（聊天 / 统计 / 设置）加 presence + 连接状态。
+ * sync 循环在这里而非某个 tab 里，使其无论哪个 tab 激活都持续运行。
  */
 
 import Link from "next/link";
@@ -39,8 +38,8 @@ export function RoomClient(props: RoomClientProps) {
 
 function RoomInner({ room, currentUserId, stats }: RoomClientProps) {
   const t = useTranslations("room");
-  // Drives the ~3s sync loop (presence/chat/check-in/dissolve). Must run at
-  // this level so it continues regardless of the active tab.
+  // 驱动 ~3s sync 循环（presence/聊天/打卡/解散）。必须在这一层运行，使其不论
+  // 哪个 tab 激活都继续。
   useRoomSync(room.id);
 
   const presence = useRoomStore((s) => s.presence);

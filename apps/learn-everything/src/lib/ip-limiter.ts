@@ -1,13 +1,12 @@
 import { IP_LIMITER } from "@/config/app";
 
 /**
- * In-memory IP rate limiter for the auth host.
+ * 认证宿主的内存型 IP 限流器。
  *
- * Single-instance limiter; multi-replica deployments need Redis. Each process
- * keeps its own Map, so an attacker hitting multiple replicas bypasses the
- * per-IP cap. On a single instance the limits hold normally. A real
- * shared-store limiter (Redis / Upstash) is a separate scope; for now we
- * accept the trade-off to avoid an external dependency.
+ * 单实例限流器；多副本部署需要 Redis。每个进程各自维护自己的 Map，
+ * 因此攻击者命中多个副本即可绕过 per-IP 上限。在单实例上限制正常
+ * 生效。真正的共享存储限流器（Redis / Upstash）属于另一个独立范畴；
+ * 目前我们接受此权衡以避免引入外部依赖。
  */
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
