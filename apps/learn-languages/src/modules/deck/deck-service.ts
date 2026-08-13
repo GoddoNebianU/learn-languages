@@ -26,20 +26,27 @@ import {
   repoGetPublicDecks,
   repoDeleteDeck,
   repoGetUserIdByDeckId,
+  repoIsDeckPublic,
+  repoGetPublicDeckById,
+  repoReorderDecks,
+} from "./deck-repository";
+import {
   repoToggleDeckFavorite,
   repoCheckDeckFavorite,
   repoCheckDeckFavorites,
   repoSearchPublicDecks,
-  repoGetPublicDeckById,
   repoGetUserFavoriteDecks,
-  repoReorderDecks,
-} from "./deck-repository";
+} from "./deck-favorite-repository";
 
 const log = createLogger("deck-service");
 
 export async function serviceCheckOwnership(input: ServiceInputCheckOwnership): Promise<boolean> {
   const ownerId = await repoGetUserIdByDeckId(input.deckId);
   return ownerId === input.userId;
+}
+
+export async function serviceIsDeckPublic(deckId: number): Promise<boolean> {
+  return repoIsDeckPublic(deckId);
 }
 
 export async function serviceCreateDeck(

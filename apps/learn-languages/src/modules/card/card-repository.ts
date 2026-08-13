@@ -13,36 +13,50 @@ import {
 } from "./card-repository-dto";
 import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
+import { Prisma } from "../../../generated/prisma/client";
+import { ValidateError } from "@lernu/infra-tooling/errors";
 
 const log = createLogger("card-repository");
+
+/** Prisma P2002 = unique constraint violation（@@unique([deckId, word]) 竞态兜底）。 */
+function isUniqueViolation(e: unknown): boolean {
+  return e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002";
+}
 
 export async function repoCreateCard(input: RepoInputCreateCard): Promise<number> {
   log.debug("Creating card", { deckId: input.deckId, word: input.word });
   const maxSortOrder = await prisma.card.count({ where: { deckId: input.deckId } });
-  const card = await prisma.card.create({
-    data: {
-      deckId: input.deckId,
-      word: input.word,
-      ipa: input.ipa,
-      queryLang: input.queryLang,
-      cardType: input.cardType,
-      sortOrder: maxSortOrder,
-      meanings: {
-        create: input.meanings.map((m: CardMeaning) => ({
-          partOfSpeech: m.partOfSpeech,
-          definition: m.definition,
-          examples: {
-            create: (m.examples ?? []).map((e) => ({
-              example: e.example,
-              translation: e.translation ?? null,
-            })),
-          },
-        })),
+  try {
+    const card = await prisma.card.create({
+      data: {
+        deckId: input.deckId,
+        word: input.word,
+        ipa: input.ipa,
+        queryLang: input.queryLang,
+        cardType: input.cardType,
+        sortOrder: maxSortOrder,
+        meanings: {
+          create: input.meanings.map((m: CardMeaning) => ({
+            partOfSpeech: m.partOfSpeech,
+            definition: m.definition,
+            examples: {
+              create: (m.examples ?? []).map((e) => ({
+                example: e.example,
+                translation: e.translation ?? null,
+              })),
+            },
+          })),
+        },
       },
-    },
-  });
-  log.info("Card created", { cardId: card.id });
-  return card.id;
+    });
+    log.info("Card created", { cardId: card.id });
+    return card.id;
+  } catch (e) {
+    if (isUniqueViolation(e)) {
+      throw new ValidateError(`Card with word "${input.word}" already exists in this deck`);
+    }
+    throw e;
+  }
 }
 
 export async function repoUpdateCard(input: RepoInputUpdateCard): Promise<void> {

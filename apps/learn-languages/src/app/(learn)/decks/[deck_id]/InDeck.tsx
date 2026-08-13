@@ -117,7 +117,7 @@ export function InDeck({ deckId, isReadOnly }: { deckId: number; isReadOnly: boo
 
   useEffect(() => {
     if (!isLoading) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync deck study state from props
       setCards(batchedCards);
     }
   }, [isLoading, batchedCards]);

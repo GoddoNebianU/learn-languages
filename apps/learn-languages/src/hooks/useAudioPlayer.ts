@@ -160,7 +160,10 @@ export function useAudioPlayer() {
     const audio = audioRef.current;
     if (!audio || !blobUrlRef.current) return;
     audio.currentTime = 0;
-    await audio.play().catch(() => {});
+    await audio.play().catch((e: unknown) => {
+      if (e instanceof DOMException && e.name === "AbortError") return;
+      console.warn("useAudioPlayer: audio.play() failed", e);
+    });
   };
 
   const playOrReplay = async (text: string, voice: TtsVoice = DEFAULT_TTS_VOICE): Promise<void> => {

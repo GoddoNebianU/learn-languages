@@ -2,7 +2,7 @@
 
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { repoGetCardHash } from "./card-repository";
-import { repoIsDeckPublic } from "@/modules/deck/deck-repository";
+import { serviceIsDeckPublic } from "@/modules/deck/deck-service";
 import { UNAUTHORIZED_RESULT, forbiddenResult, withActionErrorHandling } from "@/lib/action-result";
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
@@ -55,7 +55,7 @@ async function checkDeckAccess(deckId: number): Promise<boolean> {
     const isOwner = await serviceCheckDeckOwnership({ deckId, userId });
     if (isOwner) return true;
   }
-  return repoIsDeckPublic(deckId);
+  return serviceIsDeckPublic(deckId);
 }
 
 export async function actionCreateCard(input: unknown) {

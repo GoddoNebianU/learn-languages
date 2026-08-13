@@ -30,3 +30,12 @@ export async function repoUpsertAiCache(
     },
   });
 }
+
+export async function repoDeleteExpiredAiCache(
+  expiredBefore: Date,
+): Promise<number> {
+  const result = await prisma.aiCache.deleteMany({
+    where: { updatedAt: { lt: expiredBefore } },
+  });
+  return result.count;
+}

@@ -45,7 +45,7 @@ export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModa
 
   useEffect(() => {
     if (card) {
-      /* eslint-disable react-hooks/set-state-in-effect */
+      /* eslint-disable react-hooks/set-state-in-effect -- modal form state requires effect-driven sync */
       setWord(card.word);
       setIpa(card.ipa || "");
       setMeanings(

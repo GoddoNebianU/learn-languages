@@ -53,7 +53,7 @@ export function CourseDetailClient({ course, chapters, currentUserId }: CourseDe
 
   useEffect(() => {
     if (!currentUserId) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync course data from server props on mount
       setEnrollLoading(false);
       return;
     }

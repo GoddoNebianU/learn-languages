@@ -54,7 +54,7 @@ export function ApiKeysSection() {
 
   useEffect(() => {
     let ignore = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync API key list from server data
     loadKeys().catch(() => {
       if (!ignore) setLoading(false);
     });

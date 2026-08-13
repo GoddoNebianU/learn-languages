@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 export async function repoUpsertLessonProgress(
   userId: string,
   chapterItemId: string,
-  status: "in_progress" | "completed",
+  status: "IN_PROGRESS" | "COMPLETED",
   lastViewedAt: Date,
   completedAt: Date | null
 ): Promise<void> {

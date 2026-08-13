@@ -7,17 +7,17 @@ import {
   validateActionInputSubmitRating,
 } from "./course-action-dto";
 import {
-  repoGetCourseComments,
-  repoCreateComment,
-  repoFindCommentOwner,
-  repoDeleteComment,
-  repoGetCourseRatings,
-  repoUpsertRating,
-} from "./course-community-repository";
+  serviceGetCourseComments,
+  serviceCreateComment,
+  serviceFindCommentOwner,
+  serviceDeleteComment,
+  serviceGetCourseRatings,
+  serviceUpsertRating,
+} from "./course-community-service";
 
 // @public
 export async function actionGetCourseComments(courseId: string, chapterItemId?: string) {
-  const comments = await repoGetCourseComments(courseId, chapterItemId ?? null);
+  const comments = await serviceGetCourseComments(courseId, chapterItemId ?? null);
   return { success: true, message: "OK", data: comments };
 }
 
@@ -32,7 +32,7 @@ export async function actionAddComment(input: {
   return withActionErrorHandling(
     async () => {
       const validatedInput = validateActionInputAddComment(input);
-      const comment = await repoCreateComment(
+      const comment = await serviceCreateComment(
         userId,
         validatedInput.courseId,
         validatedInput.chapterItemId ?? null,
@@ -49,18 +49,18 @@ export async function actionDeleteComment(commentId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const comment = await repoFindCommentOwner(commentId);
+  const comment = await serviceFindCommentOwner(commentId);
   if (!comment || comment.userId !== userId) {
     return forbiddenResult("delete this comment");
   }
 
-  await repoDeleteComment(commentId);
+  await serviceDeleteComment(commentId);
   return { success: true, message: "OK" };
 }
 
 // @public
 export async function actionGetCourseRating(courseId: string) {
-  const ratings = await repoGetCourseRatings(courseId);
+  const ratings = await serviceGetCourseRatings(courseId);
 
   const avg =
     ratings.length > 0 ? ratings.reduce((acc, r) => acc + r.rating, 0) / ratings.length : 0;
@@ -86,7 +86,7 @@ export async function actionSubmitRating(input: {
   return withActionErrorHandling(
     async () => {
       const validatedInput = validateActionInputSubmitRating(input);
-      await repoUpsertRating(
+      await serviceUpsertRating(
         userId,
         validatedInput.courseId,
         validatedInput.rating,

@@ -96,7 +96,7 @@ export async function repoGetUserProfileStats(
 ): Promise<RepoOutputUserProfileStats> {
   const [enrolledCoursesCount, completedLessonsCount, activityGroups] = await Promise.all([
     prisma.courseEnrollment.count({ where: { userId: dto.userId } }),
-    prisma.lessonProgress.count({ where: { userId: dto.userId, status: "completed" } }),
+    prisma.lessonProgress.count({ where: { userId: dto.userId, status: "COMPLETED" } }),
     prisma.activityLog.groupBy({
       by: ["action"],
       where: { userId: dto.userId },

@@ -9,7 +9,7 @@ import type {
   RepoOutputCardStats,
 } from "./card-repository-dto";
 import type { ServiceInputCheckDeckOwnership } from "./card-service-dto";
-import { repoGetUserIdByDeckId } from "@/modules/deck/deck-repository";
+import { serviceCheckOwnership as serviceCheckDeckOwner } from "@/modules/deck/deck-service";
 import { createLogger } from "@/lib/logger";
 import {
   repoCreateCard,
@@ -91,8 +91,7 @@ export async function serviceCheckDeckOwnership(
   input: ServiceInputCheckDeckOwnership
 ): Promise<boolean> {
   log.debug("Checking deck ownership", { deckId: input.deckId });
-  const ownerId = await repoGetUserIdByDeckId(input.deckId);
-  return ownerId === input.userId;
+  return serviceCheckDeckOwner({ deckId: input.deckId, userId: input.userId });
 }
 
 export async function serviceCheckCardExistsByWord(

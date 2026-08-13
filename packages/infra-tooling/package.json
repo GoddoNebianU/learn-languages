@@ -29,6 +29,10 @@
     "./env": {
       "types": "./src/env.ts",
       "import": "./src/env.ts"
+    },
+    "./ai-contracts": {
+      "types": "./src/ai-contracts.ts",
+      "import": "./src/ai-contracts.ts"
     }
   },
   "dependencies": {

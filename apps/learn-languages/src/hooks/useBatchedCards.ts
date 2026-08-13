@@ -20,7 +20,7 @@ export function useBatchedCards(deckId: number | null, includeHidden: boolean = 
 
   useEffect(() => {
     if (deckId === null) {
-      /* eslint-disable react-hooks/set-state-in-effect */
+      /* eslint-disable react-hooks/set-state-in-effect -- batched card UI sync requires effect-driven state */
       setCards([]);
       setTotal(0);
       setLoaded(0);

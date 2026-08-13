@@ -1,13 +1,17 @@
 import { createLogger } from "@/lib/logger";
+import { errorMessage } from "@/lib/errors";
 import type { ZodType } from "zod";
 import {
   repoFindAiCache,
   repoUpsertAiCache,
+  repoDeleteExpiredAiCache,
 } from "@/modules/ai-cache/ai-cache-repository";
 import { getOperationSchema } from "@/modules/ai-cache/ai-cache-schemas";
 import { AI_CACHE } from "@/config/app";
 
 const log = createLogger("ai-cache");
+
+const CLEANUP_PROBABILITY = 0.05;
 
 export function normalizeText(text: string): string {
   return text.trim().toLowerCase().replace(/\s+/g, " ");
@@ -71,5 +75,19 @@ export async function setCached<T>(
         error: String(e),
       },
     );
+    return;
   }
+
+  if (Math.random() < CLEANUP_PROBABILITY) {
+    cleanupExpiredCache().catch((e) => {
+      log.warn("Cache cleanup failed", { error: errorMessage(e) });
+    });
+  }
+}
+
+export async function cleanupExpiredCache(): Promise<number> {
+  const expiredBefore = new Date(Date.now() - AI_CACHE.TTL_MS);
+  const deleted = await repoDeleteExpiredAiCache(expiredBefore);
+  log.debug("Cache cleanup swept expired rows", { deleted });
+  return deleted;
 }

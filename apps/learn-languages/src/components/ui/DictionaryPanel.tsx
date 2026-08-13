@@ -72,7 +72,7 @@ export function DictionaryPanel({
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync panel state from prop changes
     doLookup(false);
   }, [word, queryLang, defLang]);
 

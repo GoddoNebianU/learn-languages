@@ -4,14 +4,15 @@ lernu.cc monorepo 的**运行时基础设施**共享包：winston logger、预�
 
 ## 导出（subpath，禁 barrel）
 
-| 入口                              | 内容                                                                                                       |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `@lernu/infra-tooling/logger`     | `logger`（winston 单例）+ `createLogger(context)`；dev console 彩色 / prod JSON + 可选文件                 |
-| `@lernu/infra-tooling/errors`     | `ExpectedError` / `ValidateError` / `LookUpError` / `errorMessage()`                                       |
-| `@lernu/infra-tooling/rate-limit` | `checkIpLimit` / `recordFailedIp` / `clearIp` / `getRequestIp` / `configureIpLimiter`（内存 Map，单实例）  |
-| `@lernu/infra-tooling/locale`     | `detectLocale(acceptLanguage, {supportedLocales, defaultLocale})` + `handleLocaleProxy()`（Next proxy 用） |
-| `@lernu/infra-tooling/db`         | `createPrismaClient(ClientCtor, connectionString)`——adapter 构造 + beforeExit 断开工厂                     |
-| `@lernu/infra-tooling/env`        | `isServerBuildPhase()`——next build 阶段跳过 zod 校验的判定                                                 |
+| 入口                                | 内容                                                                                                       |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `@lernu/infra-tooling/logger`       | `logger`（winston 单例）+ `createLogger(context)`；dev console 彩色 / prod JSON + 可选文件                 |
+| `@lernu/infra-tooling/errors`       | `ExpectedError` / `ValidateError` / `LookUpError` / `errorMessage()`                                       |
+| `@lernu/infra-tooling/rate-limit`   | `checkIpLimit` / `recordFailedIp` / `clearIp` / `getRequestIp` / `configureIpLimiter`（内存 Map，单实例）  |
+| `@lernu/infra-tooling/locale`       | `detectLocale(acceptLanguage, {supportedLocales, defaultLocale})` + `handleLocaleProxy()`（Next proxy 用） |
+| `@lernu/infra-tooling/db`           | `createPrismaClient(ClientCtor, connectionString)`——adapter 构造 + beforeExit 断开工厂                     |
+| `@lernu/infra-tooling/env`          | `isServerBuildPhase()`——next build 阶段跳过 zod 校验的判定                                                 |
+| `@lernu/infra-tooling/ai-contracts` | `AiOperation` 类型 + `AIGatewayError` 类——learn-languages ↔ learn-ai HTTP 契约单一真源                     |
 
 ## 配置契约
 

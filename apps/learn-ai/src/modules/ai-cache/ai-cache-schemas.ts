@@ -4,12 +4,8 @@ import { ttsOutputSchema } from "@/lib/ai/tts-types";
 import { serviceOutputLookUpSchema } from "@/modules/dictionary-service-dto";
 import { serviceOutputExplainSchema } from "@/modules/explain/explain-service-dto";
 
-/**
- * 可以流经 AI 缓存网关的每个 operation。把 callAI/getCached 收紧到这个联合类型，
- * 意味着拼写错误或未注册的 operation 是编译错误，而非静默缓存未命中。
- */
-export type AiOperation =
-  "translate" | "dictionary" | "ipa" | "language" | "tts" | "explain";
+import type { AiOperation } from "@lernu/infra-tooling/ai-contracts";
+export type { AiOperation };
 
 /**
  * 每个 operation 对应一个 Zod schema。`satisfies Record<AiOperation, z.ZodType>`

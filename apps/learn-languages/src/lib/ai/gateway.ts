@@ -3,20 +3,12 @@ import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
 import { ExpectedError } from "@/lib/errors";
 import { serverEnv } from "@/lib/env";
+import { AIGatewayError, type AiOperation } from "@lernu/infra-tooling/ai-contracts";
+
+export type { AiOperation } from "@lernu/infra-tooling/ai-contracts";
+export { AIGatewayError } from "@lernu/infra-tooling/ai-contracts";
 
 const log = createLogger("ai-gateway");
-
-export type AiOperation = "translate" | "dictionary" | "ipa" | "language" | "tts" | "explain";
-
-export class AIGatewayError extends ExpectedError {
-  constructor(
-    message: string,
-    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED" | "SERVICE_UNAVAILABLE"
-  ) {
-    super(message);
-    this.name = "AIGatewayError";
-  }
-}
 
 /**
  * callAI —— AI 网关 HTTP 客户端（learn-ai 独立服务）。

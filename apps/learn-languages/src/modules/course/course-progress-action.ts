@@ -5,11 +5,11 @@ import { createLogger } from "@/lib/logger";
 import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { getChapters, getChapterItems } from "./course-data";
 import {
-  repoUpsertLessonProgress,
-  repoFindLessonProgress,
-  repoFindUserStreak,
-  repoUpdateUserStreak,
-} from "./course-progress-repository";
+  serviceUpsertLessonProgress,
+  serviceFindLessonProgress,
+  serviceFindUserStreak,
+  serviceUpdateUserStreak,
+} from "./course-progress-service";
 
 const log = createLogger("course-progress-action");
 
@@ -30,7 +30,7 @@ export async function actionMarkLessonViewed(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  await repoUpsertLessonProgress(userId, itemId, "in_progress", new Date(), null);
+  await serviceUpsertLessonProgress(userId, itemId, "IN_PROGRESS", new Date(), null);
 
   await updateStreak(userId);
   return { success: true, message: "OK" };
@@ -40,7 +40,7 @@ export async function actionMarkLessonCompleted(itemId: string) {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  await repoUpsertLessonProgress(userId, itemId, "completed", new Date(), new Date());
+  await serviceUpsertLessonProgress(userId, itemId, "COMPLETED", new Date(), new Date());
 
   await updateStreak(userId);
   return { success: true, message: "OK" };
@@ -53,7 +53,7 @@ export async function actionGetCourseProgress(courseId: string) {
   const chapters = getChapters(courseId);
   const allItems = chapters.flatMap((ch) => getChapterItems(courseId, ch.id));
 
-  const progress = await repoFindLessonProgress(
+  const progress = await serviceFindLessonProgress(
     userId,
     allItems.map((i) => i.id)
   );
@@ -65,12 +65,12 @@ export async function actionGetCourseProgress(courseId: string) {
     data: {
       items: allItems.map((item) => ({
         id: item.id,
-        status: progressMap.get(item.id)?.status ?? "not_started",
+        status: progressMap.get(item.id)?.status ?? "NOT_STARTED",
         completedAt: progressMap.get(item.id)?.completedAt ?? null,
         lastViewedAt: progressMap.get(item.id)?.lastViewedAt ?? null,
       })),
       totalItems: allItems.length,
-      completedItems: progress.filter((p) => p.status === "completed").length,
+      completedItems: progress.filter((p) => p.status === "COMPLETED").length,
     },
   };
 }
@@ -79,7 +79,7 @@ export async function actionGetStreak() {
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const user = await repoFindUserStreak(userId);
+  const user = await serviceFindUserStreak(userId);
 
   if (!user) return { success: false, message: "User not found" };
 
@@ -98,7 +98,7 @@ export async function actionGetStreak() {
 }
 
 async function updateStreak(userId: string) {
-  const user = await repoFindUserStreak(userId);
+  const user = await serviceFindUserStreak(userId);
   if (!user) return;
 
   const now = new Date();
@@ -112,6 +112,6 @@ async function updateStreak(userId: string) {
   let newStreak = 1;
   if (diffDays === 1) newStreak = user.currentStreak + 1;
 
-  await repoUpdateUserStreak(userId, newStreak, Math.max(newStreak, user.longestStreak), now);
+  await serviceUpdateUserStreak(userId, newStreak, Math.max(newStreak, user.longestStreak), now);
   log.info("Streak updated", { userId, streak: newStreak });
 }

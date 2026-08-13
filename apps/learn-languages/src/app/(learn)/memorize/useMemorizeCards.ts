@@ -82,7 +82,7 @@ export function useMemorizeCards(deckId?: number, initialCards?: ActionOutputCar
   useEffect(() => {
     if (initialCards) return;
     if (!batchedIsLoading) {
-      /* eslint-disable react-hooks/set-state-in-effect */
+      /* eslint-disable react-hooks/set-state-in-effect -- memorize card queue requires effect-driven state sync */
       setOriginalCards(loadedCards);
       setCards(loadedCards);
       if (groupSize > 0) {

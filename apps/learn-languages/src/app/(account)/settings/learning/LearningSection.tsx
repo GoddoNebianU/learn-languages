@@ -22,7 +22,7 @@ export function LearningSection() {
   const [srtAutoPause, setSrtAutoPauseState] = useState(true);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync settings from server data on mount
     setDictLang(getDictDefLang());
     setTtsSpeedState(getTtsSpeed());
     setSrtAutoPauseState(getSrtAutoPause());

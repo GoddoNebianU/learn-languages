@@ -11,10 +11,12 @@ import {
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
-import { AUTH_ERROR_CODE } from "@/lib/auth-error";
-import { ExpectedError, errorMessage } from "@/lib/errors";
+import { errorMessage } from "@/lib/errors";
+import { AIGatewayError } from "@lernu/infra-tooling/ai-contracts";
 import { startAITrace, runInAITrace } from "@/lib/observability/ai-tracing";
 import type { ZodType } from "zod";
+
+export { AIGatewayError } from "@lernu/infra-tooling/ai-contracts";
 
 const log = createLogger("ai-gateway");
 
@@ -26,16 +28,6 @@ const ACTIVITY_MAP: Record<string, string> = {
   language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
   explain: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
 };
-
-export class AIGatewayError extends ExpectedError {
-  constructor(
-    message: string,
-    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED",
-  ) {
-    super(message);
-    this.name = "AIGatewayError";
-  }
-}
 
 /**
  * AI 网关管线（服务端）：缓存命中 → 限流 → 执行 → 写缓存 → 审计。

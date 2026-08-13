@@ -54,7 +54,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
     const saved = localStorage.getItem("dictionary-deck-id");
     const parsed = saved ? Number(saved) : undefined;
     if (parsed !== undefined && !Number.isNaN(parsed)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore deck selection from localStorage on mount
       setSelectedDeckId(parsed);
     }
   }, []);
@@ -62,7 +62,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
   useEffect(() => {
     if (decks.length === 0) return;
     if (selectedDeckId === undefined || !decks.some((d) => d.id === selectedDeckId)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- fallback to first deck when selection invalid
       setSelectedDeckId(decks[0].id);
     }
   }, [decks, selectedDeckId]);

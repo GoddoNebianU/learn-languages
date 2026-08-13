@@ -151,6 +151,14 @@ enum CardType {
   @@schema("public")
 }
 
+enum LessonStatus {
+  NOT_STARTED @map("not_started")
+  IN_PROGRESS @map("in_progress")
+  COMPLETED   @map("completed")
+
+  @@schema("public")
+}
+
 model Deck {
   id         Int            @id @default(autoincrement())
   name       String
@@ -184,6 +192,7 @@ model Card {
   deck      Deck          @relation(fields: [deckId], references: [id], onDelete: Cascade)
   meanings  CardMeaning[]
 
+  @@unique([deckId, word])
   @@index([deckId])
   @@index([word])
   @@schema("learn-languages")
@@ -310,7 +319,7 @@ model LessonProgress {
   id            Int      @id @default(autoincrement())
   userId        String
   chapterItemId String
-  status        String   @default("not_started")
+  status        LessonStatus @default(NOT_STARTED)
   lastViewedAt  DateTime?
   completedAt   DateTime?
   createdAt     DateTime @default(now())

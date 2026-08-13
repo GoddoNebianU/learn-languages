@@ -271,8 +271,8 @@ async function* getAnswerStream(
               if (chunk.choices?.[0]?.finish_reason) {
                 lastFinishReason = chunk.choices[0].finish_reason;
               }
-            } catch {
-              // 跳过格式错误 / keep-alive 块
+            } catch (e) {
+              log.debug("Skipping malformed SSE chunk", { error: String(e) });
             }
           }
         }

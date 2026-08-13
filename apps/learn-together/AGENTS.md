@@ -23,7 +23,7 @@ lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房�
 
 - 所有 server action 必须有认证检查（`getCurrentUserId` / `requireUserId`）。消费者只读 session，登录跳 `lernu.cc`，无本地 signup/login 路由
 - 所有 API 路由必须校验 ownership（cron sweep 路由用 `CRON_SECRET` 守卫，不是 session），请求体用 Zod 校验
-- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则（房间硬删 Cascade、用户删 SetNull 保分析）
+- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则（房间硬删 Cascade；用户删除不在 schema 层——跨库无 FK，走宿主回调，见「关键业务规则 · 删除语义」）
 - `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞
 - **schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库**（消费者禁止推 auth DDL，守卫在前）
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES`（8 语言，见 `src/config/i18n.ts`；机制见根 `AGENTS.md`「i18n 共享约定」）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline
@@ -112,7 +112,7 @@ pnpm db:push-safe   # lint:auth-schema-drift（比对 identity.prisma ↔ 身份
 - **删除语义**（`prisma/schema.prisma` 注释里写明）：
   - **房间硬删（dissolve）** → Cascade 清 memberships / messages / checkins
   - **房间软删（设 `dissolvedAt`）** → Cascade 不触发，行保留供历史分析（CheckIn 统计等）
-  - **用户账号删除（宿主侧）** → 每个 `learn-together` 行的 `userId` FK `SetNull`，保留分析数据。房主拥有的房间由后续 sync 标记 dissolved；`Room.ownerId` 的 SetNull **不自身**解散房间
+  - **用户账号删除（宿主侧）** → 跨库无 FK，宿主回调 `POST /api/internal/user-deleted`（`CRON_SECRET` Bearer 守卫 + Zod body `{ userId }`，幂等）：`Room.ownerId` 置 null、删 `RoomMembership`、`ChatMessage.userId` 置 null（消息保留供历史）、删 `CheckIn`。房主拥有的房间由后续 sync/cron 解散；`Room.ownerId` 置 null **不自身**解散房间
 
 ### 打卡规则（CheckIn）
 
@@ -147,6 +147,7 @@ const userId = auth;
 | 大厅（active rooms + 搜索 + 建房） | `app/(app)/page.tsx`                                | 需登录                                                       |
 | 房间详情（聊天/统计/设置三 tab）   | `app/(app)/rooms/[roomId]/page.tsx`                 | 需登录                                                       |
 | cron sweep 入口                    | `app/api/cron/sweep/route.ts`                       | `CRON_SECRET` 守卫，每分钟                                   |
+| 用户删除回调                       | `app/api/internal/user-deleted/route.ts`            | `CRON_SECRET` 守卫，宿主删号后匿名化业务行（幂等）           |
 | 实时/房间/打卡常量                 | `src/config/app.ts`                                 | 改值是 deploy                                                |
 | 消费者 auth 实例                   | `src/lib/auth/index.ts`                             | `createConsumerAuth()` 薄实例                                |
 | 登录/登出跳转                      | `src/lib/auth-redirect.ts`                          | loginRedirectUrl + hostLogoutUrl                             |

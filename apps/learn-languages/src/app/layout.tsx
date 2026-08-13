@@ -73,8 +73,8 @@ export default async function RootLayout({
         name: session.user.name,
       };
     }
-  } catch {
-    // build 期间 DB 不可达 —— 跳过 PostHog identify
+  } catch (e) {
+    if (process.env.NODE_ENV !== "production") console.warn("PostHog identify skipped", e);
   }
 
   return (

@@ -128,12 +128,12 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `dock
 
 ## 共享包分层
 
-| 包                | 耦合度          | 可 import                    | 不可 import                                            |
-| ----------------- | --------------- | ---------------------------- | ------------------------------------------------------ |
-| `design-system`   | 零业务          | cn/CVA/Radix                 | next/better-auth/Prisma/next-intl                      |
-| `shared-business` | i18n/auth-aware | next-intl                    | better-auth（auth shape 经 props 透传）                |
-| `auth-tooling`    | auth 基础设施   | better-auth                  | —                                                      |
-| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg | next/better-auth/Prisma client（app 专属，用工厂注入） |
+| 包                | 耦合度          | 可 import                                                                     | 不可 import                                       |
+| ----------------- | --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------- |
+| `design-system`   | 零业务          | cn/CVA/Radix                                                                  | next/better-auth/Prisma/next-intl                 |
+| `shared-business` | i18n/auth-aware | next-intl                                                                     | better-auth（auth shape 经 props 透传）           |
+| `auth-tooling`    | auth 基础设施   | better-auth                                                                   | —                                                 |
+| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg / next/server（仅 `locale.ts` proxy 单一真源用） | better-auth/Prisma client（app 专属，用工厂注入） |
 
 - **design-system 间距基准 = Tailwind 标准 4px**（`h-N = N×4px`）：**禁止覆盖 `--spacing`/`--text-*`**（理由：任何覆盖都会静默缩放全站 spacing/text utility，破坏数值类心智模型；强制者：`pnpm lint` 的 check-tokens-no-override）。
 - `createConsumerAuth(opts)`——消费者 better-auth 工厂。共享配置焊在工厂里，**结构上不可能漂移**。
@@ -218,6 +218,8 @@ pnpm --filter learn-ai dev            # AI 网关服务（Hono，:43225；learn-
 ```
 
 端口：43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP。每个 app 的 `.env` 已配好 dev URL + dev secret。
+
+> **app/ 目录位置分歧**：learn-languages 用 `src/app/`（Next.js src 目录模式），其余 Next.js app（learn-everything/learn-music/learn-sciences/learn-together）用根 `app/`。这是历史分歧，非强制统一——新增 app 自行选择，但路径别名统一 `@/*` → `./src/*`。
 
 auth 消费者（learn-languages、learn-together）登录跳 learn-everything 宿主——本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。dev 细节见各 app 的 `AGENTS.md`。
 

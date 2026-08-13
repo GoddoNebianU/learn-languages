@@ -96,8 +96,8 @@ export function renderMathInElement(root: HTMLElement): void {
         node.parentNode?.replaceChild(span, node);
       }
     }
-  } catch {
-    /* 公式渲染失败不应阻塞正文阅读 */
+  } catch (e) {
+    console.warn("protect-math: KaTeX rendering failed, falling back to plain text", e);
   }
 }
 

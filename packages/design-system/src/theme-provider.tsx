@@ -60,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // 它会读取到过期的 localStorage 值（持久化 effect 在本 effect 之后运行），
   // 从而回退用户选择的颜色，导致无限闪烁。
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync theme from localStorage on mount
     setCurrentTheme(getInitialTheme());
     setHydrated(true);
   }, []);
