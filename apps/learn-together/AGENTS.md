@@ -86,7 +86,7 @@ src/modules/{name}/
 
 **`CRON_SECRET` parity**（与 `BETTER_AUTH_SECRET` 跨端同值同理）：`CRON_SECRET` 经 `src/lib/env.ts`（serverEnv zod schema）校验，必须与 monorepo 根 `cron/.env` 同值——cron sidecar 用它发 `Authorization: Bearer $CRON_SECRET` 请求 `/api/cron/sweep`，本 app 用同值校验（一致性由根 `pnpm check-invariants` 强制校验）。改一边不改另一边 → cron 调用 401、离线用户的 auto-0 与无人房间解散全部失效（在线用户仍由 sync 懒变体兜底，但离线用户的兜底路径彻底断掉）。dev 环境两端的 `.env` 也必须同值（dev server + cron sidecar 同时跑时）。
 
-### 数据库（2026-08 拆库：业务库 lernu_together + 身份库 lernu）
+### 数据库（业务库 lernu_together + 身份库 lernu）
 
 **双 Prisma client**：`prisma`（业务，连 `DATABASE_URL` = lernu_together）+ `identityPrisma`（auth 镜像，连 `IDENTITY_DATABASE_URL` = lernu）。业务表（rooms/memberships/messages/checkins）与用户身份**跨库**——业务表的 `userId`/`ownerId` 是普通字符串列（无 FK），展示用户信息用 `@/lib/db/user-identity` 的 `loadUserIdentityMap` 批量从身份库取（禁止 N+1 逐条查）。
 

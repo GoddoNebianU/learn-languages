@@ -58,7 +58,7 @@ src/modules/{name}/
 
 ### AI 网关：`callAI()`（HTTP 客户端 → learn-ai 服务）
 
-2026-08 拆出独立服务 [`apps/learn-ai`](../../apps/learn-ai/AGENTS.md)（Hono）：**本仓库不再有任何 LLM/TTS 代码**。`callAI()` 是 HTTP 客户端，签名不变（operation + params + forceRefresh），认证在本端（session cookie）完成后把 `userId` 随请求体传给服务；AI 执行 / 缓存 / 限流 / 审计全在 learn-ai：
+AI 执行在独立服务 [`apps/learn-ai`](../../apps/learn-ai/AGENTS.md)（Hono），**本仓库不含任何 LLM/TTS 代码**。`callAI()` 是 HTTP 客户端，签名不变（operation + params + forceRefresh），认证在本端（session cookie）完成后把 `userId` 随请求体传给服务；AI 执行 / 缓存 / 限流 / 审计全在 learn-ai：
 
 ```typescript
 const result = await callAI<ServiceOutputTranslateText>(

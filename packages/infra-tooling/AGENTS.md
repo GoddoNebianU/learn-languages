@@ -1,6 +1,6 @@
 # @lernu/infra-tooling
 
-lernu.cc monorepo 的**运行时基础设施**共享包：winston logger、预期错误体系、Prisma client 工厂、内存限流、locale 检测（proxy）。曾是 learn-everything / learn-languages / learn-together 各自复制的 `src/lib/{logger,errors,ip-limiter,db,env}` + 4 个 app 的 `proxy.ts`，此处收拢为单一真源。Ships TypeScript source（transpilePackages + tsx）。
+lernu.cc monorepo 的**运行时基础设施**共享包：winston logger、预期错误体系、Prisma client 工厂、内存限流、locale 检测（proxy）。多 app 共用的单一真源——消费端只保留指向本包的 re-export stub。Ships TypeScript source（transpilePackages + tsx）。
 
 ## 导出（subpath，禁 barrel）
 

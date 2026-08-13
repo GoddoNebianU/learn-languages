@@ -138,7 +138,7 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `dock
 - **design-system 间距基准 = Tailwind 标准 4px**（`h-N = N×4px`）：**禁止覆盖 `--spacing`/`--text-*`**（理由：任何覆盖都会静默缩放全站 spacing/text utility，破坏数值类心智模型；强制者：`pnpm lint` 的 check-tokens-no-override）。
 - `createConsumerAuth(opts)`——消费者 better-auth 工厂。共享配置焊在工厂里，**结构上不可能漂移**。
 - `resolveTrustedOrigins()`——SSO origins 单一来源（prod + dev）。
-- `runDriftCheck({ mode, databaseUrl?, schemaFile? })`——auth schema 漂移检测（learn-together 拆库后传 identity DB + `prisma/identity.prisma`）。
+- `runDriftCheck({ mode, databaseUrl?, schemaFile? })`——auth schema 漂移检测（learn-together 传 identity DB + `prisma/identity.prisma`）。
 - `@lernu/infra-tooling/*`——`createLogger`/`createPrismaClient`/`ExpectedError` 体系/`checkIpLimit` 限流/`handleLocaleProxy`（4 app 的 proxy 单一真源，禁复制）；subpath exports，禁 barrel 聚合导入。
 
 ## SSO 架构

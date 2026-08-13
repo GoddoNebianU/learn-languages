@@ -11,7 +11,7 @@ datasource db {
 // ============================================
 // auth 只读镜像（identity client，连共享身份库 lernu 的 auth schema）
 //
-// 2026-08 拆库后：learn-together 业务库（lernu_together）不再包含 auth 模型；
+// learn-together 业务库（lernu_together）不含 auth 模型；
 // 本文件仅用于生成 identity client，供 better-auth 的 session 校验
 // （auth.api.getSession 查询 auth.session）与 auth-tooling 漂移守卫比对。
 //

@@ -1,12 +1,12 @@
 # LEARN-AI · AI 网关服务（Hono）
 
-learn-languages 的 **AI 网关独立服务**（2026-08 拆出）。技术栈：Hono + @hono/node-server + tsx 运行时 + Prisma 7（`learn-ai` schema）+ zod + posthog-node/@posthog/ai。**不是 Next.js app**——无 React、无 RSC、无 next build；`build` = `tsc --noEmit`，`start` = `tsx src/index.ts`。部署为 compose service `learn-ai`（host 端口 43225 仅 dev 暴露，CF 不路由；learn-languages 经 `http://learn-ai:3000` 访问）。
+learn-languages 的 **AI 网关独立服务**。技术栈：Hono + @hono/node-server + tsx 运行时 + Prisma 7（`learn-ai` schema）+ zod + posthog-node/@posthog/ai。**不是 Next.js app**——无 React、无 RSC、无 next build；`build` = `tsc --noEmit`，`start` = `tsx src/index.ts`。部署为 compose service `learn-ai`（host 端口 43225 仅 dev 暴露，CF 不路由；learn-languages 经 `http://learn-ai:3000` 访问）。
 
 ## 职责边界（防止两头重复实现）
 
 本服务拥有 **AI 执行 + 缓存 + 限流 + AI 审计**：
 
-- **执行**：LLM/TTS 调用（`src/lib/ai/`：llm/tts/dictionary/explain/translator orchestrators）——learn-languages **不再有任何 LLM/TTS 代码**（结构上不可能绕过网关直连）。
+- **执行**：LLM/TTS 调用（`src/lib/ai/`：llm/tts/dictionary/explain/translator orchestrators）——learn-languages **不含任何 LLM/TTS 代码**（结构上不可能绕过网关直连）。
 - **缓存**：`learn-ai.ai_cache`（`modules/ai-cache/`）——operation+params 键，TTL 90 天。
 - **限流**：`learn-ai.ai_activity_log` 计数（`modules/rate-limit/` + `modules/activity/`）——daily 上限按 userId。
 - **可观测**：`lib/observability/`（PostHog $ai_generation/$ai_trace）。

@@ -11,15 +11,14 @@ datasource db {
 // ============================================
 // learn-together own models (learn-together schema, own database lernu_together)
 //
-// 2026-08 拆库：业务表迁到独立数据库 lernu_together（schema "learn-together"），
+// 业务表在独立数据库 lernu_together（schema "learn-together"），
 // 与共享身份库 lernu（auth schema）分离。auth 镜像模型移入 prisma/identity.prisma
 // （只读、仅用于 better-auth session 校验，绝不 db push）。
 //
-// 因此本文件的业务模型不再声明到 auth.user 的 Prisma relation / FK：
-//   - userId / ownerId 降级为普通字符串列 + 索引（Prisma 无法跨库建 relation）。
-//   - 宿主删除用户时的 ON DELETE SET NULL 由跨库 FK 承担不再可能——当前宿主
-//     尚无用户删除流程，实际影响为零；未来实现账户删除时，由宿主回调本服务
-//     （POST /api/internal/user-deleted）或 app 级 sweep 清理 userId 列。
+// 因此本文件的业务模型不声明到 auth.user 的 Prisma relation / FK：
+//   - userId / ownerId 是普通字符串列 + 索引（Prisma 无法跨库建 relation）。
+//   - 宿主删除用户时的 ON DELETE SET NULL 无法由跨库 FK 承担——宿主实现账户删除时，
+//     由宿主回调本服务（POST /api/internal/user-deleted）或 app 级 sweep 清理 userId 列。
 //
 // Deletion semantics（业务内部）:
 //   - Room hard-delete (dissolve) → Cascade clears memberships/messages/checkins.
