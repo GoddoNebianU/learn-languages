@@ -24,3 +24,4 @@ overrides:
   "@types/react-dom": 19.2.3
 
 sharedWorkspaceLockfile: true
+injectWorkspacePackages: true

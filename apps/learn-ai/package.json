@@ -8,7 +8,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc --noEmit",
     "start": "tsx src/index.ts",
-    "postinstall": "prisma generate",
+    
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

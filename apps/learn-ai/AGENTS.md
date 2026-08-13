@@ -50,12 +50,11 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 pnpm dev              # tsx watch src/index.ts（:3000；本机 dev 用 PORT=43225）
 pnpm build            # tsc --noEmit（= typecheck）
 pnpm start            # tsx src/index.ts
-pnpm postinstall      # prisma generate
 ```
 
 ## 部署
 
-独立 Dockerfile（`apps/learn-ai/Dockerfile`，context 仓库根）：`pnpm deploy --prod` 产出 + `tsx src/index.ts` 运行。必需 env（`.env.production`）：`DATABASE_URL`（lernu 库）、`AI_SERVICE_SECRET`（与 learn-languages 同值）、`LLM_API_KEY/LLM_API_URL/LLM_MODEL_NAME`、`TTS_API_KEY`。可选 `RATE_LIMIT_DAILY_LIMIT`（默认 3000）、`NEXT_PUBLIC_POSTHOG_*`。
+独立 Dockerfile（`apps/learn-ai/Dockerfile`，context 仓库根）：builder 里 `pnpm --filter learn-ai --prod deploy /out`（**非 legacy**，依赖 `injectWorkspacePackages: true`；postinstall 已从 package.json 移除，prisma generate 在 Dockerfile 显式执行）产出隔离 node_modules，runner 只 COPY `/out` + `tsx src/index.ts` 运行。必需 env（`.env.production`）：`DATABASE_URL`（lernu 库）、`AI_SERVICE_SECRET`（与 learn-languages 同值）、`LLM_API_KEY/LLM_API_URL/LLM_MODEL_NAME`、`TTS_API_KEY`。可选 `RATE_LIMIT_DAILY_LIMIT`（默认 3000）、`NEXT_PUBLIC_POSTHOG_*`。
 
 ## 维护
 

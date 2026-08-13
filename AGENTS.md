@@ -19,7 +19,7 @@ corepack enable
 pnpm install
 ```
 
-pnpm workspace 一次装好全部 6 个 app + 4 个共享包；`@goddonebianu/design-system` 等 workspace 包经 symlink 解析（`workspace:*`）——无 registry auth、无 git URL。
+pnpm workspace 一次装好全部 6 个 app + 4 个共享包；`@goddonebianu/design-system` 等 workspace 包经 symlink 解析（`workspace:*`）——无 registry auth、无 git URL。`pnpm-workspace.yaml` 开了 `injectWorkspacePackages: true`（learn-ai 的 `pnpm deploy` 官方要求：workspace 依赖以复制形式进入独立部署产物；对 Next app 的 transpilePackages 构建无影响，已全量验证）。
 
 **构建全部 / 单个**：
 
