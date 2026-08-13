@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { prisma } from "@/lib/db";
 import { z } from "zod";
 import { runAiOperation, AIGatewayError } from "@/lib/ai/gateway";
 import type { AiOperation } from "@/modules/ai-cache/ai-cache-schemas";
@@ -145,7 +146,14 @@ aiRoutes.get("/usage", async (c) => {
   const userId = c.req.query("userId");
   if (!userId) return c.json({ error: "userId query param required" }, 400);
   const rl = await checkRateLimit(userId);
-  return c.json({ used: rl.used, limit: rl.limit });
+  // per-action 计数（learn-languages profile 页统计用；ai_activity_log groupBy）
+  const groups = await prisma.activityLog.groupBy({
+    by: ["action"],
+    where: { userId },
+    _count: { _all: true },
+  });
+  const actions = Object.fromEntries(groups.map((g) => [g.action, g._count._all]));
+  return c.json({ used: rl.used, limit: rl.limit, actions });
 });
 
 // ─── POST /api/ai/:operation — JSON 操作（translate/dictionary/ipa/language/tts） ───

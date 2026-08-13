@@ -29,12 +29,3 @@ export const CAPABILITY = {
   CACHE_TTL_MS: 60_000,
 } as const;
 
-// ─── AI 结果缓存 ────────────────────────────────────
-export const AI_CACHE = {
-  /**
-   * AI 结果的缓存 TTL（translate / dictionary / ipa / language / tts /
-   * reading）。读取时超过此时长的条目视为 miss，并由
-   * scripts/cleanup-ai-cache.ts 定期清理。
-   */
-  TTL_MS: 90 * 24 * 60 * 60 * 1000, // 90 天
-} as const;

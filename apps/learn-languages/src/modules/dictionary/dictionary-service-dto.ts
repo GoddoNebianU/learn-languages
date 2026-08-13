@@ -14,7 +14,7 @@ export type ServiceOutputLookUp = {
   inflectionNote?: InflectionNoteData;
 };
 
-/** 校验从 AiCache 读取的缓存词典查询结果的 schema。 */
+/** 校验词典查询结果（learn-ai 服务缓存读取时用）的 schema。 */
 export const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> = z.object({
   standardForm: z.string(),
   entries: z.array(

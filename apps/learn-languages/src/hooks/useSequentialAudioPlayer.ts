@@ -12,7 +12,7 @@ export type SequentialItem = { text: string; voice: TtsVoice };
  * 基于 useAudioPlayer 构建（共享其单个 <audio> 元素），做法是额外附加一个
  * `ended` 监听器——useAudioPlayer 本身不做改动，因此其他所有消费方不受影响。
  *
- * 每条都各自独立合成（经 callAI / AiCache 的逐条 TTS 缓存），所以整段朗读与逐段
+ * 每条都各自独立合成（经 callAI / learn-ai 服务的逐条 TTS 缓存），所以整段朗读与逐段
  * 按钮复用的是完全相同的缓存音频——重放一个序列代价很低。
  *
  * 任何单条操作（playSingle / regenerate）都会停用序列，这样用户选定某个段落后

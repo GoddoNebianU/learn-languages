@@ -60,3 +60,23 @@ export async function callAI<T = unknown>(
   const data = await res.json().catch(() => null);
   return (data?.output ?? null) as T;
 }
+
+/**
+ * AI 用量 + per-action 统计（learn-ai 数据源；profile 页的翻译/查词计数用）。
+ * 服务不可用时抛错，调用方降级。
+ */
+export async function getAiUserStats(
+  userId: string
+): Promise<{ used: number; limit: number; actions: Record<string, number> }> {
+  const res = await fetch(
+    `${serverEnv.AI_SERVICE_URL}/api/ai/usage?userId=${encodeURIComponent(userId)}`,
+    { headers: { Authorization: `Bearer ${serverEnv.AI_SERVICE_SECRET}` } }
+  );
+  if (!res.ok) throw new Error("AI stats unavailable");
+  const data = await res.json().catch(() => null);
+  return {
+    used: data?.used ?? 0,
+    limit: data?.limit ?? 0,
+    actions: data?.actions ?? {},
+  };
+}

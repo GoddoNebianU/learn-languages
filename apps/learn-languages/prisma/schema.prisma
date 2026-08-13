@@ -368,16 +368,4 @@ model CourseEnrollment {
   @@map("course_enrollments")
 }
 
-model AiCache {
-  id        Int      @id @default(autoincrement())
-  operation String
-  cacheKey  String   @unique
-  input     Json
-  output    Json
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 
-  @@index([operation])
-  @@schema("learn-languages")
-  @@map("ai_cache")
-}
