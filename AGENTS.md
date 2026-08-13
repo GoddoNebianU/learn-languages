@@ -1,10 +1,11 @@
 # 学一切 · LERNU.CC
 
-单 git monorepo：5 个 Next.js app + 3 个共享包，Docker compose + Cloudflare Tunnel 部署。本文件是 **monorepo 宪法**。各 app 的 `AGENTS.md` 是地方法——冲突时地方法优先。
+单 git monorepo：5 个 Next.js app + 1 个 Hono AI 服务 + 4 个共享包，Docker compose + Cloudflare Tunnel 部署。本文件是 **monorepo 宪法**。各 app 的 `AGENTS.md` 是地方法——冲突时地方法优先。
 
 ```
-apps/{learn-everything,learn-languages,learn-music,learn-sciences,learn-together}
-packages/{design-system,shared-business,auth-tooling}
+apps/{learn-everything,learn-languages,learn-music,learn-sciences,learn-together}  # Next.js 16
+apps/learn-ai                                                                    # Hono（AI 网关，非 Next）
+packages/{design-system,shared-business,auth-tooling,infra-tooling}
 ```
 
 ## 快速开始（Quickstart）
@@ -18,7 +19,7 @@ corepack enable
 pnpm install
 ```
 
-pnpm workspace 一次装好全部 5 个 app + 3 个共享包；`@goddonebianu/design-system` 等 workspace 包经 symlink 解析（`workspace:*`）——无 registry auth、无 git URL。
+pnpm workspace 一次装好全部 6 个 app + 4 个共享包；`@goddonebianu/design-system` 等 workspace 包经 symlink 解析（`workspace:*`）——无 registry auth、无 git URL。
 
 **构建全部 / 单个**：
 
@@ -87,6 +88,7 @@ pnpm lint:auth-schema-drift # auth 镜像漂移守卫（host + 2 消费者）
 for port in 43220 43221 43222 43223 43224; do
   curl -so /dev/null -w "%{http_code}" http://localhost:$port/; echo
 done
+curl -so /dev/null -w "%{http_code}" http://localhost:43225/health       # learn-ai（Hono 服务）
 curl -so /dev/null -w "%{http_code}" http://localhost:43220/api/auth/get-session  # SSO
 docker compose logs cron --tail 5  # cron sweep
 ```
@@ -97,15 +99,16 @@ docker compose logs cron --tail 5  # cron sweep
 
 ### CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务。整个 stack 共 6 个 service（5 app + cron sidecar）共享 `edge` bridge 网络。
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务。整个 stack 共 7 个 service（5 app + learn-ai + cron sidecar）共享 `edge` bridge 网络。learn-ai 是内部服务，仅 learn-languages 经 `http://learn-ai:3000` 访问（host 端口 43225 仅为本地 dev 暴露，CF 不路由它）。
 
 ## env 文件体系
 
-| 本机文件（git 内）           | VPS 路径（由 `deploy.sh` 自动 scp 同步） | 何时加载                                                                                                                            |
-| ---------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/<app>/.env`            | —（仅本机 dev）                          | `next dev` 自动加载                                                                                                                 |
-| `apps/<app>/.env.production` | `/opt/lernu.cc/apps/<app>/.env`          | (1) build 时：`deploy.sh` 提取 `NEXT_PUBLIC_*` 到 `additional_contexts` 喂给 `next build`；(2) 运行时：compose `env_file:` 注入容器 |
-| `cron/.env.production`       | `/opt/lernu.cc/cron/.env`                | compose `env_file:` 注入容器（`entrypoint.sh` 直接读 `$CRON_SECRET`）                                                               |
+| 本机文件（git 内）              | VPS 路径（由 `deploy.sh` 自动 scp 同步） | 何时加载                                                                                                                            |
+| ------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/<app>/.env`               | —（仅本机 dev）                          | `next dev` 自动加载                                                                                                                 |
+| `apps/<app>/.env.production`    | `/opt/lernu.cc/apps/<app>/.env`          | (1) build 时：`deploy.sh` 提取 `NEXT_PUBLIC_*` 到 `additional_contexts` 喂给 `next build`；(2) 运行时：compose `env_file:` 注入容器 |
+| `cron/.env.production`          | `/opt/lernu.cc/cron/.env`                | compose `env_file:` 注入容器（`entrypoint.sh` 直接读 `$CRON_SECRET`）                                                               |
+| `apps/learn-ai/.env.production` | `/opt/lernu.cc/apps/learn-ai/.env`       | compose `env_file:` 注入容器（Hono 服务运行时 env；tsx 加载 `dotenv/config`）                                                       |
 
 VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `docker-compose.yml`）后重新同步——只保留 `docker-compose.yml` + 各 `.env`，结构与本机目录镜像一致。**单 app 部署**（`./scripts/deploy.sh <app>`）不清目录，只覆盖写入目标 app 的 `.env`。所有文件都在 git 里（信任私有仓库）。**运行时 secret 改值**：编辑本机 `.env.production` → `./scripts/update-env.sh`（~30s，仅同步 .env + force recreate，无需 rebuild）。**改 `NEXT_PUBLIC_*`**：必须 rebuild 镜像（值烘焙进 JS bundle），用 `./scripts/deploy.sh`。
 
@@ -125,17 +128,18 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `dock
 
 ## 共享包分层
 
-| 包                | 耦合度          | 可 import    | 不可 import                             |
-| ----------------- | --------------- | ------------ | --------------------------------------- |
-| `design-system`   | 零业务          | cn/CVA/Radix | next/better-auth/Prisma/next-intl       |
-| `shared-business` | i18n/auth-aware | next-intl    | better-auth（auth shape 经 props 透传） |
-| `auth-tooling`    | auth 基础设施   | better-auth  | —                                       |
+| 包                | 耦合度          | 可 import                    | 不可 import                                            |
+| ----------------- | --------------- | ---------------------------- | ------------------------------------------------------ |
+| `design-system`   | 零业务          | cn/CVA/Radix                 | next/better-auth/Prisma/next-intl                      |
+| `shared-business` | i18n/auth-aware | next-intl                    | better-auth（auth shape 经 props 透传）                |
+| `auth-tooling`    | auth 基础设施   | better-auth                  | —                                                      |
+| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg | next/better-auth/Prisma client（app 专属，用工厂注入） |
 
 - **design-system 间距基准 = Tailwind 标准 4px**（`h-N = N×4px`）：**禁止覆盖 `--spacing`/`--text-*`**（理由：任何覆盖都会静默缩放全站 spacing/text utility，破坏数值类心智模型；强制者：`pnpm lint` 的 check-tokens-no-override）。
 - `createConsumerAuth(opts)`——消费者 better-auth 工厂。共享配置焊在工厂里，**结构上不可能漂移**。
 - `resolveTrustedOrigins()`——SSO origins 单一来源（prod + dev）。
-- `runDriftCheck({ mode })`——auth schema 漂移检测。
-- subpath exports，禁 barrel 聚合导入。
+- `runDriftCheck({ mode, databaseUrl?, schemaFile? })`——auth schema 漂移检测（learn-together 拆库后传 identity DB + `prisma/identity.prisma`）。
+- `@lernu/infra-tooling/*`——`createLogger`/`createPrismaClient`/`ExpectedError` 体系/`checkIpLimit` 限流/`handleLocaleProxy`（4 app 的 proxy 单一真源，禁复制）；subpath exports，禁 barrel 聚合导入。
 
 ## SSO 架构
 
@@ -186,20 +190,22 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `dock
 
 ### 文档地图
 
-| 文件                                                                                                           | 层级 | 用途                                                   |
-| -------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------ |
-| [`AGENTS.md`](AGENTS.md)（根）                                                                                 | L0   | 宪法：部署铁律 / 纪律 / 分层 / SSO / i18n / 本文档体系 |
-| [`apps/learn-everything/AGENTS.md`](apps/learn-everything/AGENTS.md)                                           | L1   | SSO 宿主 + 门户（auth DDL 唯一推方）                   |
-| [`apps/learn-languages/AGENTS.md`](apps/learn-languages/AGENTS.md)                                             | L1   | 语言学习平台（auth 消费者，AI 网关）                   |
-| [`apps/learn-together/AGENTS.md`](apps/learn-together/AGENTS.md)                                               | L1   | 协作自习室（auth 消费者，实时 sync）                   |
-| [`apps/learn-music/AGENTS.md`](apps/learn-music/AGENTS.md)                                                     | L1   | 音乐工具（无 auth、无 env）                            |
-| [`apps/learn-sciences/AGENTS.md`](apps/learn-sciences/AGENTS.md)                                               | L1   | 科学学习（PWA 离线，`[locale]` 路由分歧）              |
-| [`packages/design-system/AGENTS.md`](packages/design-system/AGENTS.md)                                         | L1   | UI 原语 + 消费接线唯一真源                             |
-| [`packages/shared-business/AGENTS.md`](packages/shared-business/AGENTS.md)                                     | L1   | 业务共享组件（type passthrough）                       |
-| [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)                                           | L1   | auth 基础设施 + 消费者六条职责真源                     |
-| [`apps/learn-music/src/lib/AGENTS.md`](apps/learn-music/src/lib/AGENTS.md)                                     | L2   | 音频流水线文件表 + 依赖图                              |
-| [`apps/learn-languages/scripts/model-bakeoff/AGENTS.md`](apps/learn-languages/scripts/model-bakeoff/AGENTS.md) | L2   | 模型选型脚本用法                                       |
-| [`apps/learn-languages/docs/course-design/AGENTS.md`](apps/learn-languages/docs/course-design/AGENTS.md)       | L2   | 课程设计研究文档目录约定                               |
+| 文件                                                                                                           | 层级 | 用途                                                        |
+| -------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)（根）                                                                                 | L0   | 宪法：部署铁律 / 纪律 / 分层 / SSO / i18n / 本文档体系      |
+| [`apps/learn-everything/AGENTS.md`](apps/learn-everything/AGENTS.md)                                           | L1   | SSO 宿主 + 门户（auth DDL 唯一推方）                        |
+| [`apps/learn-languages/AGENTS.md`](apps/learn-languages/AGENTS.md)                                             | L1   | 语言学习平台（auth 消费者，AI 网关）                        |
+| [`apps/learn-together/AGENTS.md`](apps/learn-together/AGENTS.md)                                               | L1   | 协作自习室（auth 消费者，实时 sync，业务库 lernu_together） |
+| [`apps/learn-ai/AGENTS.md`](apps/learn-ai/AGENTS.md)                                                           | L1   | AI 网关独立服务（Hono，非 Next）                            |
+| [`apps/learn-music/AGENTS.md`](apps/learn-music/AGENTS.md)                                                     | L1   | 音乐工具（无 auth、无 env）                                 |
+| [`apps/learn-sciences/AGENTS.md`](apps/learn-sciences/AGENTS.md)                                               | L1   | 科学学习（PWA 离线，`[locale]` 路由分歧）                   |
+| [`packages/design-system/AGENTS.md`](packages/design-system/AGENTS.md)                                         | L1   | UI 原语 + 消费接线唯一真源                                  |
+| [`packages/shared-business/AGENTS.md`](packages/shared-business/AGENTS.md)                                     | L1   | 业务共享组件（type passthrough）                            |
+| [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)                                           | L1   | auth 基础设施 + 消费者六条职责真源                          |
+| [`packages/infra-tooling/AGENTS.md`](packages/infra-tooling/AGENTS.md)                                         | L1   | 运行时基础设施（logger/errors/db 工厂/限流/locale）         |
+| [`apps/learn-music/src/lib/AGENTS.md`](apps/learn-music/src/lib/AGENTS.md)                                     | L2   | 音频流水线文件表 + 依赖图                                   |
+| [`apps/learn-languages/scripts/model-bakeoff/AGENTS.md`](apps/learn-languages/scripts/model-bakeoff/AGENTS.md) | L2   | 模型选型脚本用法                                            |
+| [`apps/learn-languages/docs/course-design/AGENTS.md`](apps/learn-languages/docs/course-design/AGENTS.md)       | L2   | 课程设计研究文档目录约定                                    |
 
 ## 本地开发
 
@@ -208,9 +214,10 @@ sudo sh scripts/dev/setup-hosts.sh   # 一次性 /etc/hosts 设置
 pnpm dev:learn-everything             # http://dev.lernu.cc:43220
 pnpm dev:learn-languages              # http://lang.dev.lernu.cc:43221
 pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
+pnpm --filter learn-ai dev            # AI 网关服务（Hono，:43225；learn-languages dev 依赖它）
 ```
 
-端口：43220-43224（learn-everything → learn-together）。dev 用 HTTP。每个 app 的 `.env` 已配好 dev URL + dev secret。
+端口：43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP。每个 app 的 `.env` 已配好 dev URL + dev secret。
 
 auth 消费者（learn-languages、learn-together）登录跳 learn-everything 宿主——本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。dev 细节见各 app 的 `AGENTS.md`。
 

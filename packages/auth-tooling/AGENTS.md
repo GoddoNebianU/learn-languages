@@ -10,7 +10,7 @@ lernu.cc 的 auth 基础设施包：SSO origins 单一来源 + 消费者 auth �
 | ------------------------------------------ | -------------------------------------------------------------------------------------------- |
 | `@lernu/auth-tooling/sso-origins`          | `SSO_ORIGINS`（prod 3 origin）+ `SSO_DEV_ORIGINS`（dev 3 origin）+ `resolveTrustedOrigins()` |
 | `@lernu/auth-tooling/create-consumer-auth` | `CreateConsumerAuthOptions` + `createConsumerAuth()` 工厂                                    |
-| `@lernu/auth-tooling/check-drift`          | `runDriftCheck({ mode: "host" \| "consumer" })` 漂移守卫                                     |
+| `@lernu/auth-tooling/check-drift`          | `runDriftCheck({ mode, databaseUrl?, schemaFile? })` 漂移守卫                                |
 
 ## 配置契约
 
@@ -31,7 +31,7 @@ lernu.cc 的 auth 基础设施包：SSO origins 单一来源 + 消费者 auth �
 5. **消费者绝不推 auth DDL**：`datasource.schemas` 含 `auth` 只读镜像。用 `pnpm db:push-safe`（守卫在前）不用裸 `db push`。宿主新增 auth 表时消费者必须同步镜像，否则 `db push` 静默 drop。
 6. **`BETTER_AUTH_SECRET` 三端同值**（per-environment）：一致性由根 `pnpm check-invariants`（`scripts/check-cross-app-invariants.ts`）强制校验，不一致则 SSO token 跨 app 解析失败。
 
-## 漂移守卫：`runDriftCheck({ mode })`
+## 漂移守卫：`runDriftCheck({ mode, databaseUrl?, schemaFile? })`
 
 防消费者 `prisma db push` 静默 drop auth 表/identity 列（auth schema 归宿主所有）。每次运行做两种检查，任一失败 exit 1：
 

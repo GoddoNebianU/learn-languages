@@ -1,11 +1,12 @@
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
+import { isServerBuildPhase } from "@lernu/infra-tooling/env";
 
 // Build 时跳过 zod 校验：env.ts 被 import 链拉进 Next.js page data collection
 // 阶段，eager 校验会把 build 绑死在运行时 secret 上（反容器化）。
 // runtime 校验由 instrumentation.ts 在 boot 时触发（fail fast）。
 // NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
-const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
+// 构建阶段跳过校验的判定见 @lernu/infra-tooling/env 的 isServerBuildPhase()。
 
 // learn-together（auth 消费者）的带类型、经校验的环境变量。
 //
@@ -19,6 +20,10 @@ const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
 export const serverEnv = createEnv({
   server: {
     DATABASE_URL: z.string().url("DATABASE_URL must be a valid PostgreSQL connection string"),
+    /** 共享身份库（lernu，auth schema）——better-auth session 校验用。 */
+    IDENTITY_DATABASE_URL: z
+      .string()
+      .url("IDENTITY_DATABASE_URL must be a valid PostgreSQL connection string"),
     BETTER_AUTH_SECRET: z.string().min(1, "BETTER_AUTH_SECRET is required"),
     BETTER_AUTH_URL: z
       .string()
@@ -37,6 +42,7 @@ export const serverEnv = createEnv({
   // 客户端 bundle 里 tree-shake 掉。
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
+    IDENTITY_DATABASE_URL: process.env.IDENTITY_DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
     CRON_SECRET: process.env.CRON_SECRET,
@@ -44,7 +50,7 @@ export const serverEnv = createEnv({
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
   },
   emptyStringAsUndefined: true,
-  skipValidation: isServerBuild,
+  skipValidation: isServerBuildPhase(),
   // t3-env 的文档化 hook（env.t3.gg/docs/core#createfinalschema）。在
   // 逐 key schema 解析后运行，可表达跨 key 规则：CRON_SECRET 在生产运行时
   // 条件必填。

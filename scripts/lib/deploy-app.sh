@@ -52,8 +52,8 @@ build_one() {
   fi
   grep -E 'naming to' "/tmp/lernu-build-$app.log" || true
   # 二次保险：确认镜像已 tag（防止 compose 配置漏 service）
-  if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "$REGISTRY/$NAMESPACE/$app:latest"; then
-    err "镜像缺失: $app"
+  if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "$REGISTRY/$NAMESPACE/$app:$IMAGE_TAG"; then
+    err "镜像缺失: $app (tag $IMAGE_TAG)"
     return 1
   fi
   info "$app build 成功"
@@ -63,19 +63,19 @@ build_one() {
 push_one() {
   local app=$1
   echo -n "  push $app: "
-  docker push "$REGISTRY/$NAMESPACE/$app:latest" 2>&1 | tail -1
+  docker push "$REGISTRY/$NAMESPACE/$app:$IMAGE_TAG" 2>&1 | tail -1
 }
 
 # ─── TCR login 探测（首次或 token 过期时 pull 会失败，失败即 login） ───
 vps_ensure_login() {
-  ssh "$VPS" "cd $VPS_PATH && if ! docker pull $REGISTRY/$NAMESPACE/cron:latest >/dev/null 2>&1; then echo 'REDACTED_TCR_PASSWORD' | docker login $REGISTRY -u REDACTED_TCR_USER --password-stdin 2>/dev/null; fi"
+  ssh "$VPS" "cd $VPS_PATH && if ! docker pull $REGISTRY/$NAMESPACE/cron:$IMAGE_TAG >/dev/null 2>&1; then echo 'REDACTED_TCR_PASSWORD' | docker login $REGISTRY -u REDACTED_TCR_USER --password-stdin 2>/dev/null; fi"
 }
 
 # ─── VPS 拉取单个镜像（set -o pipefail：pull 失败必须暴露，不能靠 tail 吞掉） ───
 vps_pull() {
   local app=$1
   echo -n "  pull $app: "
-  ssh "$VPS" "set -o pipefail; cd $VPS_PATH && docker pull $REGISTRY/$NAMESPACE/$app:latest 2>&1 | tail -1"
+  ssh "$VPS" "set -o pipefail; cd $VPS_PATH && docker pull $REGISTRY/$NAMESPACE/$app:$IMAGE_TAG 2>&1 | tail -1"
 }
 
 # ─── 单 app 部署全流程 ───

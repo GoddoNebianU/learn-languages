@@ -8,7 +8,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../"),
   reactCompiler: true,
-  transpilePackages: ["@goddonebianu/design-system", "@lernu/shared-business"],
+  transpilePackages: [
+    "@goddonebianu/design-system",
+    "@lernu/shared-business",
+    "@lernu/infra-tooling",
+  ],
 };
 
 export default withNextIntl(nextConfig);

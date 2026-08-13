@@ -86,15 +86,21 @@ check_invariants() {
 compose_up() {
   local svc="${2:-}"
   local flags="-d"
+  local tag="${IMAGE_TAG:-}"
+  if [ -z "$tag" ]; then
+    # update-env.sh 等无 build 流程：取 VPS 当前在跑的镜像 tag（版本化部署后无 :latest）
+    tag=$(ssh "$VPS" "docker ps --format '{{.Image}}' | grep -m1 'lernu/' | sed 's|.*:||'" 2>/dev/null || true)
+    [ -n "$tag" ] || tag=latest
+  fi
   if [ -n "$svc" ]; then
     flags="$flags --no-deps $svc"
   else
     flags="$flags --remove-orphans"
     [[ "${1:-}" == "force" ]] && flags="$flags --force-recreate"
   fi
-  info "VPS docker compose up ($flags)..."
+  info "VPS docker compose up ($flags, IMAGE_TAG=$tag)..."
   # grep 过滤掉无关输出，只留容器生命周期事件；|| true 防止 grep 无匹配时 exit 1
-  ssh "$VPS" "cd $VPS_PATH && docker compose up $flags 2>&1 | grep -E 'Recreat|Started|Stop' || true"
+  ssh "$VPS" "cd $VPS_PATH && IMAGE_TAG=$tag docker compose up $flags 2>&1 | grep -E 'Recreat|Started|Stop' || true"
 }
 
 # ─── smoke test（HTTP 端口 + SSO + cron 错误扫描 + memory） ───
@@ -115,6 +121,12 @@ smoke_test() {
       curl -so /dev/null -w "%{http_code}" "http://localhost:$port/" 2>/dev/null || echo "FAIL"
       echo ""
     done
+
+    echo "=== learn-ai ==="
+    if should_test learn-ai; then
+      ai=$(curl -so /dev/null -w "%{http_code}" "http://localhost:43225/health" 2>/dev/null || echo "FAIL")
+      printf "  %-18s :43225  /health           %s\n" "learn-ai" "$ai"
+    fi
 
     echo "=== SSO + cron ==="
     if should_test learn-everything; then

@@ -65,6 +65,13 @@ const INVARIANTS: readonly Invariant[] = [
       { label: "learn-together", dir: "apps/learn-together" },
     ],
   },
+  {
+    key: "AI_SERVICE_SECRET",
+    targets: [
+      { label: "learn-languages", dir: "apps/learn-languages" },
+      { label: "learn-ai", dir: "apps/learn-ai" },
+    ],
+  },
 ];
 
 interface Loaded {

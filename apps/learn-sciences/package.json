@@ -9,7 +9,7 @@
     "build": "next build && serwist build",
     "start": "next start",
     "lint": "eslint",
-    "lint:max-lines": "tsx scripts/lint/check-file-length.ts",
+    "lint:max-lines": "tsx ../../scripts/lint/check-file-length.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --check .",
     "format:fix": "prettier --write ."
@@ -24,8 +24,8 @@
     "marked": "^12.0.2",
     "next": "16.2.4",
     "next-intl": "^4.13.4",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
     "serwist": "^9.5.12",
     "zustand": "^5.0.12"
   },

@@ -1,10 +1,10 @@
 "use server";
 
-import { serviceGenIPA, serviceGenLanguage, serviceTranslateText } from "./translator-service";
 import {
   ActionOutputTranslateText,
   validateActionInputTranslateText,
 } from "./translator-action-dto";
+import type { ServiceOutputTranslateText } from "./translator-service-dto";
 import { createLogger } from "@/lib/logger";
 import { callAI } from "@/lib/ai/gateway";
 import { withActionErrorHandling } from "@/lib/action-result";
@@ -16,15 +16,15 @@ export const actionTranslateText = async (input: unknown): Promise<ActionOutputT
   return withActionErrorHandling(
     async () => {
       const validated = validateActionInputTranslateText(input);
-      const result = await callAI(
+      const result = await callAI<ServiceOutputTranslateText>(
         "translate",
         {
           sourceText: validated.sourceText,
           sourceLanguage: validated.sourceLanguage || "auto",
           targetLanguage: validated.targetLanguage,
+          needIpa: validated.needIpa,
         },
-        validated.forceRetranslate,
-        () => serviceTranslateText(validated)
+        validated.forceRetranslate
       );
       return { success: true, message: "Translation completed", data: result };
     },
@@ -35,7 +35,7 @@ export const actionTranslateText = async (input: unknown): Promise<ActionOutputT
 
 export const genIPA = async (text: string, forceRefresh = false): Promise<string> => {
   try {
-    return await callAI("ipa", { text }, forceRefresh, () => serviceGenIPA({ text }));
+    return await callAI<string>("ipa", { text }, forceRefresh);
   } catch (e) {
     log.error("genIPA failed", { error: errorMessage(e) });
     return "";
@@ -44,7 +44,7 @@ export const genIPA = async (text: string, forceRefresh = false): Promise<string
 
 export const genLanguage = async (text: string, forceRefresh = false): Promise<string> => {
   try {
-    return await callAI("language", { text }, forceRefresh, () => serviceGenLanguage({ text }));
+    return await callAI<string>("language", { text }, forceRefresh);
   } catch (e) {
     log.error("genLanguage failed", { error: errorMessage(e) });
     return "";

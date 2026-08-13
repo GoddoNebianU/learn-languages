@@ -9,25 +9,26 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "lint:max-lines": "tsx scripts/lint/check-file-length.ts",
-    "lint:i18n": "tsx scripts/lint/find-unused-i18n-keys.ts --check",
+    "lint:max-lines": "tsx ../../scripts/lint/check-file-length.ts",
+    "lint:i18n": "tsx ../../scripts/lint/find-unused-i18n-keys.ts --check",
     "format": "prettier --check .",
     "format:fix": "prettier --write ."
   },
   "dependencies": {
     "@goddonebianu/design-system": "workspace:*",
     "@lernu/shared-business": "workspace:*",
+    "@lernu/infra-tooling": "workspace:*",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
     "next": "16.2.4",
-    "next-intl": "^4.4.0",
+    "next-intl": "^4.13.4",
     "pitchy": "^4.1.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.2",
-    "zustand": "^5.0.11"
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

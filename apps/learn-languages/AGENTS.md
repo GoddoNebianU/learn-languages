@@ -27,7 +27,6 @@
 - schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则
 - `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
 - schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库（消费者禁止推 auth DDL，守卫在前）
-- AI 相关代码统一在 `src/lib/ai/`（`gateway`、`llm`、`tts`、`orchestrators`）
 - 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（8 语言，见 `src/config/i18n.ts`；机制见根 `AGENTS.md`「i18n 共享约定」）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
 - 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
 - **Zod v4 `.optional()` 不接受 `null`**：Zod v4 的 `.optional()` 严格只允许 `T | undefined`，不含 `null`。外部 API 返回 `null` 的字段（如 DeepSeek 流式 chunk 的 `"usage": null`）必须用 `.nullish()`（`= .nullable().optional()`，接受 `T | null | undefined`）。`.optional()` 会导致 `safeParse()` 静默失败，流式场景下表现为「数据到达但零输出、`finish_reason` 为 `null` 也不报错」——极难排查。写 schema 时对每个可能为 null 的外部字段逐一检查
@@ -57,26 +56,24 @@ src/modules/{name}/
 
 `page.tsx` 是薄壳组件：如果页面需要客户端交互，提取 `*Client.tsx` 组件，`page.tsx` 只负责渲染壳和传递初始 props，不应超过 ~50 行。禁止在 `page.tsx` 中堆砌 10+ 个 state 和复杂业务逻辑。
 
-### AI 网关：`callAI()`
+### AI 网关：`callAI()`（HTTP 客户端 → learn-ai 服务）
 
-所有 AI 操作（translate / dictionary / ipa / language / tts / explain）通过 `callAI()` 统一入口：
+2026-08 拆出独立服务 [`apps/learn-ai`](../../apps/learn-ai/AGENTS.md)（Hono）：**本仓库不再有任何 LLM/TTS 代码**。`callAI()` 是 HTTP 客户端，签名不变（operation + params + forceRefresh），认证在本端（session cookie）完成后把 `userId` 随请求体传给服务；AI 执行 / 缓存 / 限流 / 审计全在 learn-ai：
 
 ```typescript
-const result = await callAI(
+const result = await callAI<ServiceOutputTranslateText>(
   "translate",
-  { sourceText, sourceLanguage, targetLanguage },
-  forceRefresh,
-  () => serviceTranslateText(validated)
+  { sourceText, sourceLanguage, targetLanguage, needIpa },
+  forceRefresh
 );
 ```
 
-`callAI` 自动处理：认证 → 缓存命中返回 → 限流 → 执行 → 写缓存 → 日志。加新 AI 功能只需调一次。
-
-- **缓存是强制的**：translate/dictionary/ipa/language/tts/explain 的结果必须走 `callAI` 缓存，不允许在 action 中绕过网关直接调用 LLM/TTS 并自己管理缓存
-- **缓存校验**：每个 operation 的输出 schema 集中登记在 `OPERATION_SCHEMAS`（`src/modules/ai-cache/ai-cache-schemas.ts`）。`getCached` 读取时自动按注册表校验，脏数据/旧 schema 数据不会流到前端。新增 operation 必须在此登记，`satisfies Record<AiOperation, ZodType>` 在编译期强制完整性——漏登记是编译错误而非静默缓存失效。`callAI` 的第一个参数类型为 `AiOperation` 联合，未注册的 operation 无法通过编译
-- **缓存 TTL**：AiCache 结果有效期 `AI_CACHE.TTL_MS`（`src/config/app.ts`，默认 90 天）。`getCached` 读取时检查 `updatedAt`，过期当 miss（不返回过期数据）。过期行的物理清理由 `scripts/cleanup-ai-cache.ts` 负责（幂等，建议 cron 定期执行）
-- **缓存容错**：getCached/setCached 失败永不阻断主操作。`forceRefresh=true` 跳过缓存读取（但仍写入覆盖）
-- **TTS**：`synthesizeTts(text, voice, forceRefresh)` server action，`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young adult）；课程对话行 / 文章的 `gender` 字段为必选项（`"male"` / `"female"`），标记朗读者性别传入。客户端 `useAudioPlayer` hook 仅持有当前一条音频 blob（同会话内复用，切换文本/刷新页面后依赖服务端 AiCache 重新走 base64 → blob）。ApiKey 服务端消费，永不暴露前端
+- **结构上不可能绕过网关**：LLM/TTS 代码不在本仓库。新增 operation 在 learn-ai 的 `AiOperation` + `OPERATION_SCHEMAS` + routes executors 三处登记，本端 `callAI` 泛型即用
+- **TTS**：`synthesizeTts(text, voice, forceRefresh)` server action 保持同名同路径（`@/lib/ai/tts`，`useAudioPlayer` 零改动），内部调服务
+- **讲解流**：`/api/explain/stream` 是 SSE 代理（本端认证 → 转发 learn-ai → 透传 stream），客户端 `useExplainStream` 零改动
+- **用量**：`actionGetUsage`（`@/modules/rate-limit/rate-limit-action`）读 learn-ai 的 `/api/ai/usage`
+- **env**：`AI_SERVICE_URL`（prod 默认 `http://learn-ai:3000`，dev `http://localhost:43225`）+ `AI_SERVICE_SECRET`（与 learn-ai 同值，`pnpm check-invariants` 强制）
+- **TTS 细节**：`voice` 决定音色（`"male"` / `"female"`，默认 female，一律 young adult）；课程对话行 / 文章的 `gender` 字段为必选项，标记朗读者性别传入。客户端 `useAudioPlayer` 仅持有当前一条音频 blob（同会话复用；切换文本/刷新后服务端 AiCache 重新走 base64 → blob）
 
 ### 数据库
 
@@ -89,7 +86,6 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 - 用 `prisma db push`，不用 migration；**消费者必须用 `pnpm db:push-safe`**（`lint:auth-schema-drift && prisma db push`），不用裸 `db push`
 - Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`；`datasource.schemas = ["auth", "learn-languages", "public"]`（auth 镜像只读 + enum 在 public）
 - `UserProfile`（`learn-languages.user_profile`）：`bio` / `currentStreak` / `longestStreak` / `lastActiveDate` 的家，与 `auth.User` 一对一（`userId` 关联，`onDelete: Cascade`）。repository 层 flatten/split-write 吸收 schema 变化，action/service 零感知。**build 依赖 UserProfile 关系**：schema 变更（加列/改关系）须先 `db:push-safe` 两库再 build，否则 typecheck 报 `userProfile` 字段缺失
-- `AiCache` 用 `cacheKey @unique` upsert，`@@index([operation])`；结果有效期见 `AI_CACHE.TTL_MS`，过期清理见 `scripts/cleanup-ai-cache.ts`
 - **auth schema 只读镜像**：4 身份模型（User/Session/Account/Verification）+ AuthEvent 必须镜像，identity 列与宿主一致；本仓库的 back-relations（decks/follows/...）按 consumer 设计 diverge，drift 守卫忽略 relation 字段只比 identity 列（守卫机制见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#漂移守卫runDriftCheck-mode))
 
 ## 关键业务规则

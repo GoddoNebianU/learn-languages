@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     "@goddonebianu/design-system",
     "@lernu/shared-business",
     "@lernu/auth-tooling",
+    "@lernu/infra-tooling",
     "@t3-oss/env-nextjs",
   ],
   allowedDevOrigins: ["127.0.0.1"],

@@ -1,11 +1,12 @@
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
+import { isServerBuildPhase } from "@lernu/infra-tooling/env";
 
 // Build 时跳过 zod 校验：env.ts 被 import 链拉进 Next.js page data collection
 // 阶段，eager 校验会把 build 绑死在运行时 secret 上（反容器化）。
 // runtime 校验由 instrumentation.ts 在 boot 时触发（fail fast）。
 // NEXT_PHASE 由 Next.js 注入：phase-production-build = next build 阶段。
-const isServerBuild = process.env.NEXT_PHASE === "phase-production-build";
+// 构建阶段跳过校验的判定见 @lernu/infra-tooling/env 的 isServerBuildPhase()。
 
 // learn-languages 的类型化、已校验环境变量。
 //
@@ -36,6 +37,13 @@ export const serverEnv = createEnv({
     LLM_API_URL: z.string().url("LLM_API_URL must be a valid URL"),
     LLM_MODEL_NAME: z.string().min(1, "LLM_MODEL_NAME is required"),
     TTS_API_KEY: z.string().min(1, "TTS_API_KEY is required"),
+    /** learn-ai 独立服务地址（docker 网络内 http://learn-ai:3000；dev 用 localhost:43225）。 */
+    AI_SERVICE_URL: z
+      .string()
+      .url("AI_SERVICE_URL must be a valid URL")
+      .default("http://learn-ai:3000"),
+    /** 调用 learn-ai 的共享密钥（与 learn-ai 的 AI_SERVICE_SECRET 同值）。 */
+    AI_SERVICE_SECRET: z.string().min(1, "AI_SERVICE_SECRET is required"),
     RATE_LIMIT_DAILY_LIMIT: z.coerce
       .number()
       .int()
@@ -63,6 +71,8 @@ export const serverEnv = createEnv({
     LLM_API_URL: process.env.LLM_API_URL,
     LLM_MODEL_NAME: process.env.LLM_MODEL_NAME,
     TTS_API_KEY: process.env.TTS_API_KEY,
+    AI_SERVICE_URL: process.env.AI_SERVICE_URL,
+    AI_SERVICE_SECRET: process.env.AI_SERVICE_SECRET,
     RATE_LIMIT_DAILY_LIMIT: process.env.RATE_LIMIT_DAILY_LIMIT,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
     NEXT_PUBLIC_LERNU_ORIGIN: process.env.NEXT_PUBLIC_LERNU_ORIGIN,
@@ -70,5 +80,5 @@ export const serverEnv = createEnv({
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   },
   emptyStringAsUndefined: true,
-  skipValidation: isServerBuild,
+  skipValidation: isServerBuildPhase(),
 });

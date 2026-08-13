@@ -1,88 +1,62 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { getCached, setCached, normalizeText } from "@/modules/ai-cache/ai-cache-service";
-import type { AiOperation } from "@/modules/ai-cache/ai-cache-schemas";
-import { checkRateLimit, rateLimitMessage } from "@/modules/rate-limit/rate-limit-service";
-import { logActivity } from "@/modules/activity/activity-service";
-import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
-import { ExpectedError, errorMessage } from "@/lib/errors";
-import { startAITrace, runInAITrace } from "@/lib/observability/ai-tracing";
-import type { ZodType } from "zod";
+import { ExpectedError } from "@/lib/errors";
+import { serverEnv } from "@/lib/env";
 
 const log = createLogger("ai-gateway");
 
-const ACTIVITY_MAP: Record<string, string> = {
-  translate: ACTIVITY_ACTIONS.TRANSLATOR.TRANSLATE,
-  dictionary: ACTIVITY_ACTIONS.DICTIONARY.LOOKUP,
-  tts: ACTIVITY_ACTIONS.TTS.SYNTHESIZE,
-  ipa: ACTIVITY_ACTIONS.TRANSLATOR.GEN_IPA,
-  language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
-  explain: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
-};
+export type AiOperation = "translate" | "dictionary" | "ipa" | "language" | "tts" | "explain";
 
 export class AIGatewayError extends ExpectedError {
   constructor(
     message: string,
-    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED"
+    public code: typeof AUTH_ERROR_CODE | "RATE_LIMITED" | "SERVICE_UNAVAILABLE"
   ) {
     super(message);
     this.name = "AIGatewayError";
   }
 }
 
-export async function callAI<T>(
+/**
+ * callAI —— AI 网关 HTTP 客户端（learn-ai 独立服务）。
+ *
+ * 认证在本端（session cookie）完成；AI 执行 / 缓存 / 限流 / 审计全部在
+ * learn-ai 服务端。签名保持 operation + params + forceRefresh，调用方零感知。
+ */
+export async function callAI<T = unknown>(
   operation: AiOperation,
-  rawParams: Record<string, string>,
-  forceRefresh: boolean,
-  executor: () => Promise<T>,
-  userId?: string,
-  schema?: ZodType<T>
+  rawParams: Record<string, unknown>,
+  forceRefresh: boolean
 ): Promise<T> {
-  const resolvedUserId = userId ?? (await getCurrentUserId());
-  if (!resolvedUserId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
+  const userId = await getCurrentUserId();
+  if (!userId) throw new AIGatewayError("Unauthorized", AUTH_ERROR_CODE);
 
-  const params: Record<string, string> = {};
-  for (const [k, v] of Object.entries(rawParams)) {
-    params[k] = k.includes("text") || k.includes("Text") ? normalizeText(v) : v;
-  }
-
-  if (!forceRefresh) {
-    const cached = await getCached<T>(operation, params, schema);
-    if (cached !== null) {
-      log.debug("Cache hit", { operation });
-      return cached;
-    }
-  }
-
-  const rl = await checkRateLimit(resolvedUserId);
-  if (!rl.allowed) {
-    log.warn("Rate limited", { userId: resolvedUserId, operation, used: rl.used, limit: rl.limit });
-    throw new AIGatewayError(rateLimitMessage(rl.used, rl.limit), "RATE_LIMITED");
-  }
-
-  let result: T;
+  let res: Response;
   try {
-    // 把 executor 包在 AI trace 上下文中，使嵌套的 getAnswer()/TTS 调用经
-    // AsyncLocalStorage 获取 traceId——避免在每个调用点的签名里穿透 traceId。
-    const traceId = startAITrace(operation, resolvedUserId);
-    result = await runInAITrace(traceId, operation, resolvedUserId, executor);
+    res = await fetch(`${serverEnv.AI_SERVICE_URL}/api/ai/${operation}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${serverEnv.AI_SERVICE_SECRET}`,
+      },
+      body: JSON.stringify({ input: rawParams, forceRefresh, userId }),
+    });
   } catch (e) {
-    log.error("AI executor failed", { operation, error: errorMessage(e) });
-    throw e;
+    log.error("AI service unreachable", { operation, error: String(e) });
+    throw new AIGatewayError("AI service unavailable", "SERVICE_UNAVAILABLE");
   }
 
-  await setCached(operation, params, result);
+  if (res.status === 429) {
+    const body = await res.json().catch(() => null);
+    throw new AIGatewayError(body?.error ?? "Daily AI limit reached", "RATE_LIMITED");
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    log.error("AI service error", { operation, status: res.status, error: body?.error });
+    throw new AIGatewayError(body?.error ?? "AI request failed", "SERVICE_UNAVAILABLE");
+  }
 
-  const activityAction = ACTIVITY_MAP[operation] ?? `ai.${operation}`;
-  await logActivity({
-    userId: resolvedUserId,
-    action: activityAction,
-    entityType: operation,
-    metadata: params,
-  }).catch((e) => {
-    log.warn("Failed to log AI activity", { operation, error: errorMessage(e) });
-  });
-
-  return result;
+  const data = await res.json().catch(() => null);
+  return (data?.output ?? null) as T;
 }

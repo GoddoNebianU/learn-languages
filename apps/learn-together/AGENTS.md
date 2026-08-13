@@ -1,6 +1,6 @@
 # LEARN-TOGETHER · 学一起
 
-lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。技术栈：Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（multiSchema：`learn-together` 业务 + `auth` 只读镜像）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。部署 `room.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。
+lernu.cc 协作自习室（品牌「学一起」/「Learn Together」）。房间 / 实时 presence / 时段打卡 / 统计。技术栈：Next.js 16 App Router + React 19 + Tailwind v4 + next-intl（8 语言，cookie-based）+ Prisma 7（业务库 lernu_together + 身份库 lernu 双 client）+ better-auth（**auth 消费者**，登录跳 `lernu.cc`）+ Zustand v5 + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。部署 `room.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。
 
 ## 任务完成流程
 
@@ -86,17 +86,18 @@ src/modules/{name}/
 
 **`CRON_SECRET` parity**（与 `BETTER_AUTH_SECRET` 跨端同值同理）：`CRON_SECRET` 经 `src/lib/env.ts`（serverEnv zod schema）校验，必须与 monorepo 根 `cron/.env` 同值——cron sidecar 用它发 `Authorization: Bearer $CRON_SECRET` 请求 `/api/cron/sweep`，本 app 用同值校验（一致性由根 `pnpm check-invariants` 强制校验）。改一边不改另一边 → cron 调用 401、离线用户的 auto-0 与无人房间解散全部失效（在线用户仍由 sync 懒变体兜底，但离线用户的兜底路径彻底断掉）。dev 环境两端的 `.env` 也必须同值（dev server + cron sidecar 同时跑时）。
 
-### 数据库
+### 数据库（2026-08 拆库：业务库 lernu_together + 身份库 lernu）
+
+**双 Prisma client**：`prisma`（业务，连 `DATABASE_URL` = lernu_together）+ `identityPrisma`（auth 镜像，连 `IDENTITY_DATABASE_URL` = lernu）。业务表（rooms/memberships/messages/checkins）与用户身份**跨库**——业务表的 `userId`/`ownerId` 是普通字符串列（无 FK），展示用户信息用 `@/lib/db/user-identity` 的 `loadUserIdentityMap` 批量从身份库取（禁止 N+1 逐条查）。
 
 ```bash
-# schema 变更（只推 learn-together schema；auth schema 由 learn-everything 宿主管）
-DATABASE_URL=dev_db_url  pnpm db:push-safe   # 守卫在前，auth 镜像 drift 则不执行
-DATABASE_URL=prod_db_url pnpm db:push-safe
+# schema 变更：只推业务库（lernu_together）；身份库 lernu 由宿主管，本端绝不 push
+pnpm db:push-safe   # lint:auth-schema-drift（比对 identity.prisma ↔ 身份库）&& prisma db push
 ```
 
-- 用 `prisma db push`，不用 migration；**消费者必须用 `pnpm db:push-safe`**，不用裸 `db push`
-- Prisma 7 `prisma-client` 生成器，PrismaPg adapter，输出到 `generated/prisma/`；`datasource.schemas = ["auth", "learn-together"]`
-- **auth schema 只读镜像**：4 身份模型 + AuthEvent，identity 列与宿主一致；back-relations（`ownedRooms` / `roomMemberships` / `chatMessages` / `checkIns`）按 consumer 设计 diverge（守卫机制见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#漂移守卫runDriftCheck-mode)）
+- 用 `prisma db push`，不用 migration；**必须用 `pnpm db:push-safe`**，不用裸 `db push`
+- Prisma 7 `prisma-client` 生成器，双 schema：`prisma/schema.prisma`（业务 → `generated/prisma`）+ `prisma/identity.prisma`（auth 镜像 → `generated/prisma-identity`）；postinstall 两个都 generate
+- **auth 镜像在 `prisma/identity.prisma`**（只读、仅生成 identity client 供 better-auth session 校验 + 漂移守卫比对，**绝不 push**）；守卫传 `databaseUrl: IDENTITY_DATABASE_URL` + `schemaFile: prisma/identity.prisma`（`runDriftCheck` 支持自定义路径，见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#漂移守卫runDriftCheck-mode)）
 - **learn-together 业务表**：`rooms` / `room_memberships` / `chat_messages` / `checkins`（均在 `learn-together` schema）
 - `Room.schedule` 用 `Json @default("[]")`（避 enum-@@schema 复杂度），时段数组 `[{startMin, endMin}, ...]`
 - `CheckIn` 复合唯一 `@@unique([roomId, userId, slotStart])` 防重复打卡
@@ -123,7 +124,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 ## 认证（auth 消费者）
 
-**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；本仓库只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。**消费者共性约束（登录入口 / secure cookies / username plugin / signOut 两步 / 禁推 auth DDL / secret 同值）见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)，下文只列本仓库特有点。** 详细机制见根 `AGENTS.md`「SSO 架构」。
+**本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；本仓库经 `identityPrisma` 连身份库（lernu）校验那个 cookie，业务数据在 lernu_together。**消费者共性约束（登录入口 / secure cookies / username plugin / signOut 两步 / 禁推 auth DDL / secret 同值）见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)，下文只列本仓库特有点。** 详细机制见根 `AGENTS.md`「SSO 架构」。
 
 ```typescript
 import { requireUserId } from "@/modules/shared/action-utils";
@@ -174,7 +175,7 @@ pnpm format:fix            # prettier --write .
 
 ## 部署
 
-Docker compose（service `learn-together`，子域名 `room.lernu.cc`）→ TCR 镜像 → `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43224`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，与 `cron/.env` 同值——cron sidecar 每分钟 hit `/api/cron/sweep`）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `AGENTS.md`。
+Docker compose（service `learn-together`，子域名 `room.lernu.cc`）→ TCR 镜像 → `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43224`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（业务库 lernu_together）、`IDENTITY_DATABASE_URL`（身份库 lernu，better-auth session 校验用）、`BETTER_AUTH_SECRET`（与宿主同值）、`BETTER_AUTH_URL`（`https://room.lernu.cc`）、`NEXT_PUBLIC_BASE_URL`（`https://room.lernu.cc`，回流子域必需）、`CRON_SECRET`（生产必设，与 `cron/.env` 同值——cron sidecar 每分钟 hit `/api/cron/sweep`）。可选 `NEXT_PUBLIC_LERNU_ORIGIN`（默认 `https://lernu.cc`，本地 dev 指向本地宿主）。改 `BETTER_AUTH_SECRET` 必须同步改宿主 + learn-languages，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `AGENTS.md`。
 
 ## 维护
 

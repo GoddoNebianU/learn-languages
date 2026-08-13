@@ -1,0 +1,45 @@
+{
+  "name": "@lernu/infra-tooling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared runtime infrastructure for lernu.cc apps: winston logger, expected-error hierarchy, in-memory IP rate limiter, locale detection (proxy), Prisma client factory, env build-phase helper. Ships TypeScript source for transpilePackages + tsx.",
+  "license": "MIT",
+  "exports": {
+    "./logger": {
+      "types": "./src/logger.ts",
+      "import": "./src/logger.ts"
+    },
+    "./errors": {
+      "types": "./src/errors.ts",
+      "import": "./src/errors.ts"
+    },
+    "./rate-limit": {
+      "types": "./src/rate-limit.ts",
+      "import": "./src/rate-limit.ts"
+    },
+    "./locale": {
+      "types": "./src/locale.ts",
+      "import": "./src/locale.ts"
+    },
+    "./db": {
+      "types": "./src/db.ts",
+      "import": "./src/db.ts"
+    },
+    "./env": {
+      "types": "./src/env.ts",
+      "import": "./src/env.ts"
+    }
+  },
+  "dependencies": {
+    "winston": "^3.19.0",
+    "@prisma/adapter-pg": "^7.7.0"
+  },
+  "peerDependencies": {
+    "next": ">=14"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}

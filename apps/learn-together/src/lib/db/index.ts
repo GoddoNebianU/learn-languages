@@ -1,1 +1,1 @@
-export { prisma } from "./db";
+export { prisma, identityPrisma } from "./db";

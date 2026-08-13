@@ -2,8 +2,11 @@
 
 import { UNAUTHORIZED_RESULT } from "@/lib/action-result";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
-import { checkRateLimit } from "@/modules/rate-limit/rate-limit-service";
+import { serverEnv } from "@/lib/env";
 
+/**
+ * daily AI 用量（learn-ai 服务数据源；settings/usage 页面）。
+ */
 export async function actionGetUsage(): Promise<{
   success: boolean;
   message: string;
@@ -12,10 +15,23 @@ export async function actionGetUsage(): Promise<{
   const userId = await getCurrentUserId();
   if (!userId) return UNAUTHORIZED_RESULT;
 
-  const rl = await checkRateLimit(userId);
+  const res = await fetch(
+    `${serverEnv.AI_SERVICE_URL}/api/ai/usage?userId=${encodeURIComponent(userId)}`,
+    { headers: { Authorization: `Bearer ${serverEnv.AI_SERVICE_SECRET}` } }
+  );
+  if (!res.ok) {
+    return {
+      success: false,
+      message: "Usage unavailable",
+      data: { used: 0, limit: 0, remaining: 0 },
+    };
+  }
+  const data = await res.json().catch(() => null);
+  const used = data?.used ?? 0;
+  const limit = data?.limit ?? 0;
   return {
     success: true,
     message: "OK",
-    data: { used: rl.used, limit: rl.limit, remaining: Math.max(0, rl.limit - rl.used) },
+    data: { used, limit, remaining: Math.max(0, limit - used) },
   };
 }

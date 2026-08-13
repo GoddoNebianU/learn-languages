@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     "@goddonebianu/design-system",
     "@lernu/shared-business",
     "@lernu/auth-tooling",
+    "@lernu/infra-tooling",
     "@t3-oss/env-nextjs",
   ],
 };

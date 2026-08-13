@@ -1,0 +1,32 @@
+{
+  "name": "learn-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 网关独立服务（Hono）：LLM/TTS 执行 + AI 结果缓存 + daily 限流。内部服务，仅经 docker 网络被 learn-languages 调用，Bearer 令牌鉴权。",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "@lernu/infra-tooling": "workspace:*",
+    "@posthog/ai": "^8.4.0",
+    "@prisma/adapter-pg": "^7.7.0",
+    "@prisma/client": "^7.7.0",
+    "dotenv": "^17.4.2",
+    "hono": "^4.8.0",
+    "pg": "^8.20.0",
+    "posthog-node": "^4.0.0",
+    "tsx": "^4.23.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prisma": "^7.7.0",
+    "typescript": "~5.9.3"
+  }
+}

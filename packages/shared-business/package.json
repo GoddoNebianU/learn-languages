@@ -49,7 +49,7 @@
   },
   "peerDependencies": {
     "next": ">=14",
-    "next-intl": "^4.9.1",
+    "next-intl": "^4.13.4",
     "react": ">=18",
     "react-dom": ">=18"
   },

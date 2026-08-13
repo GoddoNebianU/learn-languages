@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { loadUserIdentityMap } from "@/lib/db/user-identity";
 import { createLogger } from "@/lib/logger";
 import { CHECKIN_WINDOW_MS, PRESENCE_TIMEOUT_MS, SLOT_MINUTES } from "@/config/app";
 import { Prisma } from "../../../generated/prisma/client";
@@ -205,21 +206,25 @@ export async function repoDissolveIfStale(
 export async function repoGetPresence(input: RepoInputGetPresence): Promise<RepoPresenceUser[]> {
   const rows = await prisma.roomMembership.findMany({
     where: { roomId: input.roomId, leftAt: null, lastSeenAt: { gte: input.cutoff } },
-    select: { user: { select: { id: true, name: true, username: true, image: true } } },
+    select: { userId: true },
   });
-  // 账号被删时 user 可能为 null（FK 上 SetNull）。这些行没有可显示的身份 ——
-  // 从 presence 列表里丢弃。
+  // 账号已删的用户不在身份库（lernu/auth）里 —— 这些行没有可显示的身份，
+  // 从 presence 列表里丢弃（与拆库前 FK SetNull 后 user=null 的行为一致）。
+  const identityById = await loadUserIdentityMap(rows.map((r) => r.userId));
   return rows
     .filter(
-      (r): r is { user: { id: string; name: string; username: string; image: string | null } } =>
-        r.user !== null
+      (r): r is (typeof rows)[number] & { userId: string } =>
+        r.userId !== null && identityById.has(r.userId)
     )
-    .map((r) => ({
-      userId: r.user.id,
-      name: r.user.name,
-      username: r.user.username,
-      image: r.user.image,
-    }));
+    .map((r) => {
+      const identity = identityById.get(r.userId)!;
+      return {
+        userId: identity.id,
+        name: identity.name,
+        username: identity.username,
+        image: identity.image,
+      };
+    });
 }
 
 export async function repoGetMessagesAfter(
@@ -245,17 +250,18 @@ export async function repoGetMessagesAfter(
       userId: true,
       content: true,
       createdAt: true,
-      user: { select: { name: true, username: true, image: true } },
     },
   });
+  // 跨库身份：批量取发送者展示信息（账号已删的 userId 不在身份库 → 空回退）。
+  const identityById = await loadUserIdentityMap(rows.map((r) => r.userId));
   return rows.map((r) => ({
     id: r.id,
     userId: r.userId,
     content: r.content,
     createdAt: r.createdAt,
-    senderName: r.user?.name ?? "",
-    senderUsername: r.user?.username ?? "",
-    senderImage: r.user?.image ?? null,
+    senderName: identityById.get(r.userId ?? "")?.name ?? "",
+    senderUsername: identityById.get(r.userId ?? "")?.username ?? "",
+    senderImage: identityById.get(r.userId ?? "")?.image ?? null,
   }));
 }
 

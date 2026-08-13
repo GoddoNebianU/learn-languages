@@ -6,6 +6,7 @@
  */
 
 import { prisma } from "@/lib/db";
+import { loadUserIdentityMap } from "@/lib/db/user-identity";
 import { parseSchedule } from "@/modules/sync/sync-service-dto";
 import type {
   RepoInputGetRoomStats,
@@ -89,17 +90,18 @@ export async function repoGetRoomStats(input: RepoInputGetRoomStats): Promise<{
         rating: true,
         note: true,
         createdAt: true,
-        user: { select: { name: true, username: true } },
       },
     }),
     prisma.checkIn.count({ where: { roomId: input.roomId } }),
   ]);
 
+  // 跨库身份：业务库不存用户行，批量从身份库（lernu/auth）取展示信息。
+  const identityById = await loadUserIdentityMap(rows.map((r) => r.userId));
   const checkIns: RoomStatsCheckIn[] = rows.map((r) => ({
     id: r.id,
     userId: r.userId,
-    userName: r.user?.name ?? ANON_NAME,
-    userUsername: r.user?.username ?? ANON_USERNAME,
+    userName: identityById.get(r.userId ?? "")?.name ?? ANON_NAME,
+    userUsername: identityById.get(r.userId ?? "")?.username ?? ANON_USERNAME,
     slotStart: r.slotStart,
     slotEnd: r.slotEnd,
     rating: r.rating,

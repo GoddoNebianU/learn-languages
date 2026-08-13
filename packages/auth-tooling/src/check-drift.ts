@@ -19,7 +19,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { Client } from "pg";
 
-const SCHEMA_FILE = path.join(process.cwd(), "prisma/schema.prisma");
+const DEFAULT_SCHEMA_FILE = path.join(process.cwd(), "prisma/schema.prisma");
 const AUTH_SCHEMA = "auth";
 
 // 顺序固定，便于 diff 输出。映射 Prisma 模型名 → DB 表名。
@@ -71,15 +71,15 @@ interface Column {
 // Schema 侧：解析 prisma/schema.prisma
 // -----------------------------------------------------------------------------
 
-function parseSchema(): Map<string, Column[]> {
-  const src = fs.readFileSync(SCHEMA_FILE, "utf8");
+function parseSchema(schemaFile: string): Map<string, Column[]> {
+  const src = fs.readFileSync(schemaFile, "utf8");
   const out = new Map<string, Column[]>();
 
   for (const { model } of AUTH_MODELS) {
     const blockRe = new RegExp(`model\\s+${model}\\s*\\{([\\s\\S]*?)\\n\\}`);
     const m = blockRe.exec(src);
     if (!m) {
-      throw new Error(`Model ${model} not found in ${SCHEMA_FILE}`);
+      throw new Error(`Model ${model} not found in ${schemaFile}`);
     }
     const body = m[1];
 
@@ -172,10 +172,10 @@ function normalizeSchemaDefault(raw: string): string {
 // 动态扫描（而非上方硬编码的 AUTH_MODELS）：将每个
 // `@@schema("auth")` 模型解析为其 DB 表名，使表存在性检查能
 // 捕获宿主新增、消费者尚未镜像的任何 auth 表。
-function parseAuthTables(): Set<string> {
+function parseAuthTables(schemaFile: string): Set<string> {
   // 先剥离 Prisma // 注释：被注释掉的模型视为不存在。
   const stripped = fs
-    .readFileSync(SCHEMA_FILE, "utf8")
+    .readFileSync(schemaFile, "utf8")
     .replace(/^[ \t]*\/\/.*$/gm, "");
   const tables = new Set<string>();
 
@@ -199,8 +199,8 @@ interface DbState {
   tables: Set<string>;
 }
 
-async function fetchDbState(): Promise<DbState> {
-  const client = new Client({ connectionString: process.env.DATABASE_URL });
+async function fetchDbState(databaseUrl: string): Promise<DbState> {
+  const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {
     const tablesRes = await client.query(
@@ -354,24 +354,30 @@ function diffTables(
 
 export interface DriftCheckOptions {
   mode?: "host" | "consumer";
+  /** 直连的 DB URL；默认 process.env.DATABASE_URL。 */
+  databaseUrl?: string;
+  /** 消费者侧 auth 镜像 schema 文件；默认 prisma/schema.prisma。 */
+  schemaFile?: string;
 }
 
 export async function runDriftCheck(
   opts: DriftCheckOptions = {},
 ): Promise<void> {
   const mode = opts.mode ?? "consumer";
-  if (!process.env.DATABASE_URL) {
+  const databaseUrl = opts.databaseUrl ?? process.env.DATABASE_URL;
+  const schemaFile = opts.schemaFile ?? DEFAULT_SCHEMA_FILE;
+  if (!databaseUrl) {
     console.error("FAIL: DATABASE_URL is not set (expected dev DB).");
     process.exit(1);
   }
-  if (!fs.existsSync(SCHEMA_FILE)) {
-    console.error(`FAIL: schema file not found at ${SCHEMA_FILE}`);
+  if (!fs.existsSync(schemaFile)) {
+    console.error(`FAIL: schema file not found at ${schemaFile}`);
     process.exit(1);
   }
 
-  const schemaCols = parseSchema();
-  const schemaTables = parseAuthTables();
-  const db = await fetchDbState();
+  const schemaCols = parseSchema(schemaFile);
+  const schemaTables = parseAuthTables(schemaFile);
+  const db = await fetchDbState(databaseUrl);
 
   const diffs: string[] = [];
   // 检查 1：表存在性漂移（整张表）。
@@ -403,8 +409,8 @@ export async function runDriftCheck(
     console.error(
       "Checked: table existence (all auth tables) + identity columns (relations ignored).",
     );
-    console.error(`  schema: prisma/schema.prisma`);
-    console.error(`  db:     ${process.env.DATABASE_URL} (schema "auth")`);
+    console.error(`  schema: ${schemaFile}`);
+    console.error(`  db:     ${databaseUrl} (schema "auth")`);
     console.error("");
     console.error(
       "Consumer rule: never push auth DDL. Refresh the mirror with `prisma db pull` first, then push consumer-owned tables only.",

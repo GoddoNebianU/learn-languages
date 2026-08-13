@@ -1,4 +1,4 @@
-import { prisma } from "../db";
+import { identityPrisma } from "../db";
 import { serverEnv } from "../env";
 import { createConsumerAuth } from "@lernu/auth-tooling/create-consumer-auth";
 
@@ -8,7 +8,7 @@ import { createConsumerAuth } from "@lernu/auth-tooling/create-consumer-auth";
 // crossSubDomainCookies、trustedOrigins、session.cookieCache 或 plugins 上
 // 与宿主漂移。
 export const auth = createConsumerAuth({
-  prisma,
+  prisma: identityPrisma,
   secret: serverEnv.BETTER_AUTH_SECRET,
   baseURL: serverEnv.BETTER_AUTH_URL,
   nodeEnv: serverEnv.NODE_ENV,

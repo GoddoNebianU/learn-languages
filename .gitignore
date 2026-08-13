@@ -15,6 +15,7 @@ dist
 next-env.d.ts
 /generated
 **/generated/prisma
+**/generated/prisma-identity
 coverage
 **/coverage
 .husky/_
@@ -28,6 +29,9 @@ logs
 **/logs
 secrets.txt
 secrets/
+.pnpm-store
+.prisma-cache
+.docker-config
 .codegraph
 .omo
 !.env.example

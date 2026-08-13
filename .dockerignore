@@ -25,3 +25,6 @@ dist
 .sisyphus
 secrets.txt
 secrets/
+.pnpm-store
+.prisma-cache
+.docker-config

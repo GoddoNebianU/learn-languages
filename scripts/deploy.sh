@@ -22,7 +22,7 @@ set -euo pipefail
 REGISTRY="registry.example.com"
 NAMESPACE="lernu"
 ADDITIONAL_CONTEXTS_DIR="/tmp/lernu.cc_additional_contexts"
-APPS=(learn-everything learn-languages learn-music learn-sciences learn-together cron)
+APPS=(learn-everything learn-languages learn-music learn-sciences learn-together learn-ai cron)
 
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
@@ -32,6 +32,11 @@ source "$(dirname "$0")/lib/deploy-common.sh"
 source "$(dirname "$0")/lib/deploy-app.sh"
 
 MODE="${1:---full}"
+
+# ─── 版本化镜像 tag（不用 :latest，回滚有据可依） ───
+# 以 git commit 短 sha 为 tag：同一次提交的重复部署幂等；回滚 = checkout 旧 commit 重部署。
+export IMAGE_TAG="$(git rev-parse --short HEAD 2>/dev/null || echo latest)"
+info "镜像 tag: $IMAGE_TAG"
 
 # ─── 提取 NEXT_PUBLIC_* 到 additional_contexts ───
 # 为每个 service 在 $ADDITIONAL_CONTEXTS_DIR/<path>/.env 写入 NEXT_PUBLIC_* 行。
@@ -45,7 +50,7 @@ prepare-REDACTED() {
   mkdir -p "$ADDITIONAL_CONTEXTS_DIR"
 
   # 先为每个 service 建空 .env，确保 additional_contexts 路径恒存在
-  for app in learn-everything learn-languages learn-music learn-sciences learn-together; do
+  for app in learn-everything learn-languages learn-music learn-sciences learn-together learn-ai; do
     mkdir -p "$ADDITIONAL_CONTEXTS_DIR/apps/$app"
     : > "$ADDITIONAL_CONTEXTS_DIR/apps/$app/.env"
   done
@@ -79,8 +84,8 @@ build_images() {
   # 二次保险：检查所有镜像都已 tag（防止 compose 配置漏 service）
   local missing=0
   for app in "${APPS[@]}"; do
-    if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "$REGISTRY/$NAMESPACE/$app:latest"; then
-      err "镜像缺失: $app"
+    if ! docker images --format '{{.Repository}}:{{.Tag}}' | grep -q "$REGISTRY/$NAMESPACE/$app:$IMAGE_TAG"; then
+      err "镜像缺失: $app (tag $IMAGE_TAG)"
       missing=1
     fi
   done
@@ -93,7 +98,7 @@ push_images() {
   info "push 镜像到 TCR..."
   for app in "${APPS[@]}"; do
     echo -n "  $app: "
-    docker push "$REGISTRY/$NAMESPACE/$app:latest" 2>&1 | tail -1
+    docker push "$REGISTRY/$NAMESPACE/$app:$IMAGE_TAG" 2>&1 | tail -1
   done
   info "全部 push 完成"
 }
@@ -123,6 +128,8 @@ deploy_vps() {
   compose_up
   sleep 3
   smoke_test
+  # 旧版本化镜像堆积清理：保留 14 天内的（含回滚目标）
+  ssh "$VPS" "docker image prune -af --filter until=336h 2>/dev/null | tail -1 || true"
   info "部署完成"
 }
 

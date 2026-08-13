@@ -1,0 +1,5 @@
+Dockerfile
+**/Dockerfile
+*.sql
+**/*.sql
+pnpm-lock.yaml
