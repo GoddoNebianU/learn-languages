@@ -1,8 +1,8 @@
 /**
  * sync 模块的 service 层 DTO + 纯的无副作用领域函数。镜像 room 模块纪律：每个
  * 可测规则在这里，只 import 纯常量（仅 `@/config/app`），可由 vitest 在无
- * DATABASE_URL/BETTER_AUTH_SECRET 下单测（见 learnings.md T19 #2 —— 测试下的纯
- * 函数必须对 env/db/auth 零传递依赖）。
+ * DATABASE_URL/BETTER_AUTH_SECRET 下单测（见 AGENTS.md「架构不变量 · 测试纪律」
+ * ——测试下的纯函数必须对 env/db/auth 零传递依赖）。
  *
  * 这些函数编码了 syncRoom（每调用者 ~3s 轮询）和 Cron sweep（每分钟全局）共享
  * 的实时语义：

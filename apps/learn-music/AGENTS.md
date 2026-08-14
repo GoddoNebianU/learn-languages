@@ -1,6 +1,6 @@
 # LEARN-MUSIC · 学音乐
 
-音乐学习工具（听音训练 + 音高检测）。技术栈：React 19 + TypeScript + Next.js 16（App Router）+ Tailwind CSS v4 + next-intl（8 语言，cookie-based，机制见根 `AGENTS.md`「i18n 共享约定」）+ Zustand v5（单一全局 store）。消费 `@goddonebianu/design-system` 的 UI 原语（card/shadow 美学）。**无 auth、不读取任何 `process.env.*`（已验证）**：无 `src/lib/env.ts`、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 依赖；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build` 与 standalone server 都不需要业务环境变量。部署 `music.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。无测试（未装框架、无 test 脚本）、无 `.github/workflows` CI 流水线。
+音乐学习工具（听音训练 + 音高检测）。技术栈：React 19 + TypeScript + Next.js 16（App Router）+ Tailwind CSS v4 + next-intl（8 语言，cookie-based，机制见根 `AGENTS.md`「i18n 共享约定」）+ Zustand v5（单一全局 store）。消费 `@goddonebianu/design-system` 的 UI 原语（card/shadow 美学）。**无 auth、不读任何 process.env（已验证）**：无 env 校验文件、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 依赖——极简是设计不变量（见「硬约束」）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build` 与 standalone server 都不需要业务环境变量。部署 `music.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../docs/ops/DEPLOYMENT.md)）。无测试（未装框架、无 test 脚本）、无 `.github/workflows` CI 流水线。
 
 ## 任务完成流程
 
@@ -16,14 +16,16 @@
 
 > 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。删除/重命名文件时，必须同步更新引用该文件的导入。公共钩子（pre-commit lint-staged）在根 `.husky/`。
 
-## 硬约束 / 禁区
+## 硬约束
 
-- Piano/Canvas **不要用固定像素宽度**——必须响应式（flex-1 + CSS width:100%）
-- **不要**把 `@goddonebianu/design-system` 原语复制成本地组件——直接 import 原语（subpath 导入，禁 barrel）
-- **不要**把专业化组件（Piano / MyCanvas / AccuracyForm / RecorderFingering）替换成 design-system 原语——它们编码了业务特定的布局/绘图逻辑，可作为 `<Card>` 的子元素
-- **不要**把 `<Button leftIcon={...}>` 和 `asChild` 一起用——`asChild` 模式不渲染 `leftIcon` 包装；把图标放进子元素里（如 `<Button asChild><Link><Icon/>{text}</Link></Button>`）
-- **不要**硬编码用户可见字符串——所有用户可见文本必须用 `useTranslations()` / `getTranslations()` 的 `t()`，组件里不许硬编码中文/英文
-- **不要**只给一个 locale 加新 i18n key 而不同步所有 `SUPPORTED_LOCALES`——`lint:i18n` 强制翻译完整性（缺失 key 和空占位符永远失败，不走 baseline）
+- **无 auth 是设计不变量**——纯客户端听音训练工具，无用户数据、无服务端业务；不要引入 auth 依赖（⚠ 未强制）
+- **不要读取任何 process.env，也不要新增 env 校验文件**——`next build` 与 standalone server 都不需要业务环境变量，保持零 env 依赖（⚠ 未强制）
+- Piano/Canvas **不要用固定像素宽度**——必须响应式（flex-1 + CSS width:100%）（⚠ 未强制）
+- **不要**把 `@goddonebianu/design-system` 原语复制成本地组件——直接 import 原语（subpath 导入，禁 barrel）（⚠ 未强制）
+- **不要**把专业化组件（Piano / MyCanvas / AccuracyForm / RecorderFingering）替换成 design-system 原语——它们编码了业务特定的布局/绘图逻辑，可作为 `<Card>` 的子元素（⚠ 未强制）
+- **不要**把 `<Button leftIcon={...}>` 和 `asChild` 一起用——`asChild` 模式不渲染 `leftIcon` 包装；把图标放进子元素里（如 `<Button asChild><Link><Icon/>{text}</Link></Button>`）（⚠ 未强制）
+- **不要**硬编码用户可见字符串——所有用户可见文本必须用 `useTranslations()` / `getTranslations()` 的 `t()`，组件里不许硬编码中文/英文（⚠ 未强制）
+- **不要**只给一个 locale 加新 i18n key 而不同步所有 `SUPPORTED_LOCALES`——缺失 key 和空占位符永远失败，不走 baseline（强制者:`lint:i18n`）
 
 ## 架构不变量
 
@@ -38,7 +40,7 @@
 - **IconButton 用法**：纯图标按钮（删除/清空等）用 `<IconButton icon={...} tone="muted|danger" />`。需链接导航时不能用 IconButton（无 `asChild`），改用 `<Button asChild variant="ghost" size="sm">` + Link
 - **Card/shadow 布局**：每页内容区用 `<Card>` 包裹（`variant="default"` 默认带 `shadow-xl`）；首页工具入口用 `<Card>` 网格 + hover 上浮 + `hover:shadow-primary`；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`；内容宽度用 `<Container size="2xl" padding="sm">`
 - **page 组件 default export**，lib 工具与小组件用 named export
-- **Hook 放 lib/**——`useMicPitch`、`useAudioFilePitch` 与纯工具同置，无单独 `hooks/` 目录
+- **Hook 放 lib/**——`useMicPitch`、`useAudioFilePitch` 与纯工具同置，无单独 hooks 目录
 - **路径别名** `@/*` → `./src/*`
 - `app/globals.css` 在 body 上硬编码 `font-family: mono`（未用 Tailwind 字体 utility）
 - `sonner` toast 库经 `app/layout.tsx` 里的 `<Toaster position="top-center" />` 全局挂载
@@ -52,36 +54,42 @@
 
 ## 查找指引
 
-| 任务              | 位置                                            | 说明                                                                                                                                         |
-| ----------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 改音频回放/声音   | `src/lib/audio.ts`                              | `playRandomKey`——谐波 + ADSR 包络                                                                                                            |
-| 改钢琴键域        | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`、`MAX_KEY_INDEX`、`PRACTICE_RANGE`                                                                                           |
-| 改 canvas 绘图    | `src/lib/canvas.ts`                             | `mCanvasDraw`（麦克风）、`aCanvasDraw`（音频文件）                                                                                           |
-| 加新页面          | `app/<segment>/page.tsx`                        | server page：`getTranslations`；client page：`"use client"` + `useTranslations`                                                              |
-| 加新 locale       | `src/config/i18n.ts` + `messages/<locale>.json` | 往 `SUPPORTED_LOCALES` 加 code、建 message 文件（镜像 `en-US.json` 的所有 namespace）、往 `LanguageSwitcher` 的静态 `languages` 数组加原生名 |
-| 改全局状态        | `src/globalStore.ts`                            | Zustand——`dbThreshold`                                                                                                                       |
-| 改钢琴可视化      | `src/components/Piano.tsx`                      | 响应式 flex 布局，与 canvas 对齐                                                                                                             |
-| 改精度显示        | `src/components/AccuracyForm.tsx`               | 7 列网格 + 进度条                                                                                                                            |
-| 改竖笛指法显示    | `src/components/RecorderFingering.tsx`          | 从 `public/recorder/zhifa.png` 做 CSS sprite 裁剪                                                                                            |
-| 改竖笛音名/键数据 | `src/lib/recorderData.ts`                       | 音 index、唱名映射、sprite 常量                                                                                                              |
-| 加/改翻译         | `messages/*.json`                               | key 结构：`navbar.*`、`home.*`、`common.*`、`pitchEcho.*`、`pitchPractice.*`、`recorder.*`、`shared.*`                                       |
-| 改 locale 配置    | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`、`DEFAULT_LOCALE`                                                                                                        |
-| 改语言切换器      | `src/components/LanguageSwitcher.tsx`           | 下拉菜单；写 `locale` cookie + `window.location.reload()`                                                                                    |
-| 改 proxy matcher  | `proxy.ts`（根）                                | 自定义 cookie-based locale 检测（Next.js 16 `proxy.ts`）                                                                                     |
-| 跑 i18n lint      | `pnpm lint:i18n`                                | 基于 AST 的死键 + 翻译完整性检查（scripts/lint/find-unused-i18n-keys.ts）                                                                    |
+| 任务              | 位置                                            | 说明                                                                                                                                                                                                |
+| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 改音频回放/声音   | `src/lib/audio.ts`                              | `playRandomKey`——谐波 + ADSR 包络                                                                                                                                                                   |
+| 改钢琴键域        | `src/lib/config.ts` + `src/lib/audio.ts`        | `MIN_KEY_INDEX`、`MAX_KEY_INDEX`、`PRACTICE_RANGE`                                                                                                                                                  |
+| 改 canvas 绘图    | `src/lib/canvas.ts`                             | `mCanvasDraw`（麦克风）、`aCanvasDraw`（音频文件）                                                                                                                                                  |
+| 加新页面          | `app/<segment>/page.tsx`                        | server page：`getTranslations`；client page：`"use client"` + `useTranslations`                                                                                                                     |
+| 加新 locale       | `src/config/i18n.ts` + `messages/<locale>.json` | 往 `SUPPORTED_LOCALES` 加 code、建 message 文件（镜像 `en-US.json` 的所有 namespace）、往共享 `LanguageSwitcher` 的 `LOCALE_LABELS`（`packages/shared-business/src/language-switcher.tsx`）加原生名 |
+| 改全局状态        | `src/globalStore.ts`                            | Zustand——`dbThreshold`                                                                                                                                                                              |
+| 改钢琴可视化      | `src/components/Piano.tsx`                      | 响应式 flex 布局，与 canvas 对齐                                                                                                                                                                    |
+| 改精度显示        | `src/components/AccuracyForm.tsx`               | 7 列网格 + 进度条                                                                                                                                                                                   |
+| 改竖笛指法显示    | `src/components/RecorderFingering.tsx`          | 从 `public/recorder/zhifa.png` 做 CSS sprite 裁剪                                                                                                                                                   |
+| 改竖笛音名/键数据 | `src/lib/recorderData.ts`                       | 音 index、唱名映射、sprite 常量                                                                                                                                                                     |
+| 加/改翻译         | `messages/*.json`                               | key 结构：`navbar.*`、`home.*`、`common.*`、`pitchEcho.*`、`pitchPractice.*`、`recorder.*`、`shared.*`                                                                                              |
+| 改 locale 配置    | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`、`DEFAULT_LOCALE`                                                                                                                                                               |
+| 改语言切换器      | `src/components/layout/LanguageSettings.tsx`    | 本地薄封装（cookie 变体）；实现在 `packages/shared-business/src/language-switcher.tsx`——下拉菜单写 `locale` cookie + `window.location.reload()`                                                     |
+| 改 proxy matcher  | `proxy.ts`（根）                                | 自定义 cookie-based locale 检测（Next.js 16 `proxy.ts`）                                                                                                                                            |
+| 跑 i18n lint      | `pnpm lint:i18n`                                | 基于 AST 的死键 + 翻译完整性检查（scripts/lint/find-unused-i18n-keys.ts）                                                                                                                           |
 
 ## 命令
 
-```bash
-pnpm dev            # next dev——dev server
-pnpm build          # next build——生产构建
-pnpm start          # next start——服务生产构建
-pnpm lint           # eslint
-pnpm lint:max-lines # 文件行数上限检查（scripts/lint/check-file-length.ts）
-pnpm lint:i18n      # 基于 AST 的 i18n 死键 + 翻译完整性检查（--check 模式）
-pnpm format         # prettier --check .
-pnpm format:fix     # prettier --write .
-```
+<!-- generated:commands -->
+
+| 命令             | 执行                                                      |
+| ---------------- | --------------------------------------------------------- |
+| `dev`            | `next dev`                                                |
+| `build`          | `next build`                                              |
+| `start`          | `next start`                                              |
+| `lint`           | `eslint`                                                  |
+| `lint:max-lines` | `tsx ../../scripts/lint/check-file-length.ts`             |
+| `lint:i18n`      | `tsx ../../scripts/lint/find-unused-i18n-keys.ts --check` |
+| `format`         | `prettier --check .`                                      |
+| `format:fix`     | `prettier --write .`                                      |
+
+<!-- /generated:commands -->
+
+两个非显而易见的 lint：`pnpm lint:max-lines` 检查文件行数上限（根 `scripts/lint/check-file-length.ts`）；`pnpm lint:i18n` 以 `--check` 模式跑 AST 死键 + 翻译完整性（根 `scripts/lint/find-unused-i18n-keys.ts`）。改动后的完整执行顺序见「任务完成流程」。
 
 ## 维护
 

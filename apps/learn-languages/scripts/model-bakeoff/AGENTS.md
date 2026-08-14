@@ -1,5 +1,7 @@
 # Model Bake-off
 
+Scope: `scripts/model-bakeoff/**`（模型选型基准工具）。冲突时本文件优先于 app L1。
+
 Reusable tool to pick the best LLM for a target language, by probing candidate
 models on a small set of discriminative cases (derived from known systematic
 errors) and ranking them. Used once, at model-selection time — a benchmark, not

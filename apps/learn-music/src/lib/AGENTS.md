@@ -1,8 +1,10 @@
 # src/lib — 业务逻辑与音频流水线
 
+Scope: src/lib/**（音频合成、音高检测、钢琴键映射、canvas 绘图、数学工具、配置——全部非 UI 逻辑）。冲突时本文件优先于 app AGENTS.md（L1）。
+
 ## 概览
 
-所有非 UI 逻辑：音频合成、音高检测、钢琴键映射、canvas 绘图、数学工具、配置。Hook（`useMicPitch`、`useAudioFilePitch`）与纯工具函数同置于此——无单独的 `hooks/` 目录。
+所有非 UI 逻辑：音频合成、音高检测、钢琴键映射、canvas 绘图、数学工具、配置。Hook（`useMicPitch`、`useAudioFilePitch`）与纯工具函数同置于此——无单独 hooks 目录。
 
 ## 文件
 

@@ -1,5 +1,7 @@
 # 课程设计研究文档
 
+Scope: `docs/course-design/**`（研究文档与 course-gen 流水线的对接）。冲突时本文件优先于 app L1。
+
 本目录存放基于联网调研整理的语言课程设计研究文档，作为 `scripts/course-gen/` 课程生成脚本的**权威参考资料**。脚本会读取 `scripts/course-gen/language-profiles/{lang}.json`，后者是从这些研究文档提炼出的结构化教学档案。
 
 ## 目录

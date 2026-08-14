@@ -1,6 +1,6 @@
 # LEARN-EVERYTHING · 学一切
 
-lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**身兼两职**：(1) 入口索引站——四张卡片指向四个子域名学习项目；(2) **中心认证宿主（SSO host）**——唯一拥有 better-auth auth schema DDL 的一端，注册/登录/邮件验证/忘记密码/登出全在此。技术栈：Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + next-intl（8 语言，cookie-based）+ Prisma 7（仅 `auth` schema）+ better-auth + nodemailer + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。部署 `lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。
+lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**身兼两职**：(1) 入口索引站——四张卡片指向四个子域名学习项目；(2) **中心认证宿主（SSO host）**——唯一拥有 better-auth auth schema DDL 的一端，注册/登录/邮件验证/忘记密码/登出全在此。技术栈：Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + next-intl（8 语言，cookie-based）+ Prisma 7（仅 `auth` schema）+ better-auth + nodemailer + Zod v4。消费 `@goddonebianu/design-system` 与 `@lernu/shared-business`。部署 `lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../docs/ops/DEPLOYMENT.md)）。
 
 | 子站   | 子域名           | 项目仓库        |
 | ------ | ---------------- | --------------- |
@@ -30,12 +30,12 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 
 ## 硬约束
 
-- **auth schema DDL 唯一由此仓库推**：`prisma/schema.prisma` 的 `datasource.schemas = ["auth"]`，含 4 个 better-auth 身份模型（User/Session/Account/Verification）+ AuthEvent 审计表。learn-languages / learn-together 是消费者，只镜像只读，绝不推 auth DDL（漂移守卫见 [`@lernu/auth-tooling`](../../packages/auth-tooling/AGENTS.md)）
-- **SMTP 经 env，非 DB**：邮件凭证（host/port/secure/user/pass/from）是静态环境变量 `SMTP_*`，由 `src/lib/env.ts` zod 校验（`SMTP_PORT` coerce number、`SMTP_SECURE` string→boolean）。改 SMTP 需 redeploy。transporter 是 module 级单例懒加载，无热改机制
-- **登录入口唯一在 `lernu.cc`**：消费者无登录页。子域跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，宿主 `src/lib/safe-subdomain-redirect.ts` 的 `getSafeSubdomainRedirectPath` 只放行三 origin（exact set，不 wildcard）。跨子域回流必须 `window.location.href`（不是 `router.push`），见 `src/lib/navigate-safe-redirect.ts`
-- **`useSecureCookies` 显式钉死** `NODE_ENV === "production"`：不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位，消费者读不到宿主 cookie
-- **IP 限流是 best-effort**（`src/lib/ip-limiter.ts`）：单实例内存计数，多实例部署可被绕过。真共享存储限流（Redis/Upstash）是 separate scope。注释里写明此约束
-- **`BETTER_AUTH_SECRET` per-environment**：dev `.env` 一组、prod `.env.production` 一组，与两消费者同值（一致性由根 `pnpm check-invariants` 强制校验）。不一致则 HMAC token 跨 app 解析失败
+- **auth schema DDL 唯一由此仓库推**（强制者:`lint:auth-schema-drift`）：`prisma/schema.prisma` 的 `datasource.schemas = ["auth"]`，含 4 个 better-auth 身份模型（User/Session/Account/Verification）+ AuthEvent 审计表。learn-languages / learn-together 是消费者，只镜像只读，绝不推 auth DDL（漂移守卫见 [`@lernu/auth-tooling`](../../packages/auth-tooling/AGENTS.md)）
+- **SMTP 经 env，非 DB**（⚠ 未强制）：邮件凭证（host/port/secure/user/pass/from）是静态环境变量 `SMTP_*`，由 `src/lib/env.ts` zod 校验（`SMTP_PORT` coerce number、`SMTP_SECURE` string→boolean）。改 SMTP 需 redeploy。transporter 是 module 级单例懒加载，无热改机制
+- **登录入口唯一在 `lernu.cc`**（⚠ 未强制）：消费者无登录页。子域跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，宿主 `src/lib/safe-subdomain-redirect.ts` 的 `getSafeSubdomainRedirectPath` 只放行三 origin（exact set，不 wildcard）。跨子域回流必须 `window.location.href`（不是 `router.push`），见 `src/lib/navigate-safe-redirect.ts`
+- **`useSecureCookies` 显式钉死**（⚠ 未强制） `NODE_ENV === "production"`：不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位，消费者读不到宿主 cookie
+- **IP 限流是 best-effort**（⚠ 未强制，`src/lib/ip-limiter.ts`）：单实例内存计数，多实例部署可被绕过。真共享存储限流（Redis/Upstash）是 separate scope。注释里写明此约束
+- **`BETTER_AUTH_SECRET` per-environment**（强制者:根 `check-invariants`）：dev `.env` 一组、prod `.env.production` 一组，与两消费者同值。不一致则 HMAC token 跨 app 解析失败
 
 ## 架构不变量
 
@@ -80,21 +80,28 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 
 ## 命令
 
-```bash
-pnpm dev                  # next dev
-pnpm build                # next build
-pnpm start                # next start
-pnpm lint                 # eslint
-pnpm lint:auth            # server action 认证守卫扫描（// @public 豁免公开函数）
-pnpm lint:auth-schema-drift # auth schema 漂移自检
-pnpm lint:max-lines       # 400 行文件上限
-pnpm lint:i18n            # AST-based i18n 死键 + 翻译完整性（--check）
-pnpm typecheck            # tsc --noEmit
-pnpm db:push-safe         # lint:auth-schema-drift && prisma db push（守卫在前）
-pnpm db:push              # prisma db push（无守卫，慎用）
-pnpm format               # prettier --check .
-pnpm format:fix           # prettier --write .
-```
+<!-- generated:commands -->
+
+| 命令                     | 执行                                                            |
+| ------------------------ | --------------------------------------------------------------- |
+| `dev`                    | `next dev`                                                      |
+| `build`                  | `next build`                                                    |
+| `start`                  | `next start`                                                    |
+| `lint`                   | `eslint`                                                        |
+| `lint:auth`              | `tsx scripts/lint/check-auth.ts`                                |
+| `lint:max-lines`         | `tsx ../../scripts/lint/check-file-length.ts`                   |
+| `lint:i18n`              | `tsx ../../scripts/lint/find-unused-i18n-keys.ts --check`       |
+| `lint:auth-schema-drift` | `tsx scripts/lint/check-auth-schema-drift.ts`                   |
+| `typecheck`              | `tsc --noEmit`                                                  |
+| `format`                 | `prettier --check .`                                            |
+| `format:fix`             | `prettier --write .`                                            |
+| `postinstall`            | `prisma generate`                                               |
+| `db:push`                | `prisma db push`                                                |
+| `db:push-safe`           | `tsx scripts/lint/check-auth-schema-drift.ts && prisma db push` |
+
+<!-- /generated:commands -->
+
+非显然语义：`lint:auth` 扫描所有 server action 须有 getSession/requireUserId（`// @public` 豁免公开函数）；`lint:max-lines` 上限 400 行；schema 推送只用 `pnpm db:push-safe`（drift 守卫在前），`pnpm db:push` 无守卫慎用。
 
 ## 部署
 

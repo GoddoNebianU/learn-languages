@@ -1,6 +1,6 @@
 # LEARN-SCIENCES · 学科学
 
-科学学科学习工具（考纲 + 公式 + 例题，PWA 离线）。技术栈：Next.js 16 App Router（`output: "standalone"`）+ React 19 + TypeScript（strict）+ Tailwind CSS v4（CSS-first `@theme`）+ Zustand v5（store：syllabus）+ Serwist PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）+ KaTeX + marked + next-intl（8 语言，**URL `[locale]` 段路由** + `generateStaticParams` 预渲染所有 locale 交叉积——有意分歧，见根 `AGENTS.md`「i18n 共享约定」）。消费 `@goddonebianu/design-system`（theme-provider 提供主题，默认 mist preset）。部署 `sci.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../AGENTS.md#部署铁律)）。**不读取任何 `process.env.*`（已验证）**：仅消费 Next.js 自带的 `NODE_ENV`（在 `src/page-clients/ServiceWorkerRegister.tsx` 处区分 dev/prod SW 注册策略）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build && serwist build` 与 standalone server 不需要业务环境变量。
+科学学科学习工具（考纲 + 公式 + 例题，PWA 离线）。技术栈：Next.js 16 App Router（`output: "standalone"`）+ React 19 + TypeScript（strict）+ Tailwind CSS v4（CSS-first `@theme`）+ Zustand v5（store：syllabus）+ Serwist PWA（`@serwist/next` + `@serwist/cli`，injectManifest 模式）+ KaTeX + marked + next-intl（8 语言，**URL `[locale]` 段路由** + `generateStaticParams` 预渲染所有 locale 交叉积——有意分歧，见根 `AGENTS.md`「i18n 共享约定」）。消费 `@goddonebianu/design-system`（theme-provider 提供主题，默认 mist preset）。部署 `sci.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../docs/ops/DEPLOYMENT.md)）。**不读取任何 `process.env.*`（已验证）**：仅消费 Next.js 自带的 `NODE_ENV`（在 `src/page-clients/ServiceWorkerRegister.tsx` 处区分 dev/prod SW 注册策略）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build && serwist build` 与 standalone server 不需要业务环境变量。
 
 ## 任务完成流程
 
@@ -18,12 +18,12 @@
 
 ## 硬约束
 
-- **文件规模上限 400 行**：所有源文件（`.ts` / `.tsx` / `.css`）单文件不得超过 400 行（`pnpm lint:max-lines` 强制）。接近或超出时按职责拆分，而非塞进一个文件
+- **文件规模上限 400 行**（强制者:`lint:max-lines`）：所有源文件（`.ts` / `.tsx` / `.css`）单文件不得超过 400 行。接近或超出时按职责拆分，而非塞进一个文件
   - **内容数据文件（`content/**/*.json`）同样 400 行上限**：超出时按分类拆分（参照 `content/fields/formulas/*.json` 与 `content/fields/examples/*.json` 的「每分类一文件」约定），由 `src/data/content.ts` 用 Node `fs.readdirSync` 自动发现整个目录并按 `categories.json` 顺序拼装
   - **明确例外**：`content/*/symbols.json`（符号字典）是全局查表命名空间，被各处公式按 token 引用，不按分类拆分，不受 400 行限制约束
-- **数据与代码分离**：知识内容（公式 / 符号 / 例题 / 大纲 / 分类）一律放 `content/`（纯 JSON 或 markdown）；`src/` 下只写加载与渲染逻辑，不得内联内容
-- **`src/data/*` 是 server-only**：顶层使用 Node `fs`（`readdirSync`/`readFileSync`），只能在 server 代码（`app/` 下的 server component 或 server-only 模块）中被 import。client 组件请通过 props 接收已加载的数据，切勿直接 import 本模块——webpack 会拒绝把 `fs` 打进 client bundle
-- **数据加载在构建时一次性执行**（`next build`）
+- **数据与代码分离**（⚠ 未强制）：知识内容（公式 / 符号 / 例题 / 大纲 / 分类）一律放 `content/`（纯 JSON 或 markdown）；`src/` 下只写加载与渲染逻辑，不得内联内容
+- **`src/data/*` 是 server-only**（⚠ 未强制）：顶层使用 Node `fs`（`readdirSync`/`readFileSync`），只能在 server 代码（`app/` 下的 server component 或 server-only 模块）中被 import。client 组件请通过 props 接收已加载的数据，切勿直接 import 本模块——webpack 会拒绝把 `fs` 打进 client bundle
+- **数据加载在构建时一次性执行**（⚠ 未强制，`next build`）
 
 ## 架构不变量
 
@@ -74,16 +74,20 @@
 
 ## 命令
 
-```bash
-pnpm dev            # next dev
-pnpm build          # next build && serwist build → .next/standalone/
-pnpm start          # next start
-pnpm lint           # eslint
-pnpm lint:max-lines # 400 行文件上限检查
-pnpm typecheck      # tsc --noEmit
-pnpm format         # prettier --check .
-pnpm format:fix     # prettier --write .
-```
+<!-- generated:commands -->
+
+| 命令             | 执行                                          |
+| ---------------- | --------------------------------------------- |
+| `dev`            | `next dev`                                    |
+| `build`          | `next build && serwist build`                 |
+| `start`          | `next start`                                  |
+| `lint`           | `eslint`                                      |
+| `lint:max-lines` | `tsx ../../scripts/lint/check-file-length.ts` |
+| `typecheck`      | `tsc --noEmit`                                |
+| `format`         | `prettier --check .`                          |
+| `format:fix`     | `prettier --write .`                          |
+
+<!-- /generated:commands -->
 
 ## 维护
 

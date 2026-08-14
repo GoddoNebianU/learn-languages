@@ -7,9 +7,9 @@ learn-languages 的 **AI 网关独立服务**。技术栈：Hono + @hono/node-se
 本服务拥有 **AI 执行 + 缓存 + 限流 + AI 审计**：
 
 - **执行**：LLM/TTS 调用（`src/lib/ai/`：llm/tts/dictionary/explain/translator orchestrators）——learn-languages **不含任何 LLM/TTS 代码**（结构上不可能绕过网关直连）。
-- **缓存**：`learn-ai.ai_cache`（`modules/ai-cache/`）——operation+params 键，TTL 90 天。
-- **限流**：`learn-ai.ai_activity_log` 计数（`modules/rate-limit/` + `modules/activity/`）——daily 上限按 userId。
-- **可观测**：`lib/observability/`（PostHog $ai_generation/$ai_trace）。
+- **缓存**：`learn-ai.ai_cache`（`src/modules/ai-cache/`）——operation+params 键，TTL 90 天。
+- **限流**：`learn-ai.ai_activity_log` 计数（`src/modules/rate-limit/` + `src/modules/activity/`）——daily 上限按 userId。
+- **可观测**：`src/lib/observability/`（PostHog $ai_generation/$ai_trace）。
 
 learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端（同签名），user 经 session cookie 认证后随请求体传 `userId`。
 
@@ -24,12 +24,12 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 
 ## 硬约束
 
-- **禁新增路由不带 Bearer 鉴权**（`lib/auth.ts` middleware 已挂 `/api/ai/*`；新增 `/health` 外的公开路由要显式论证）。
-- **所有 AI 结果必须经 `runAiOperation` 管线**（缓存→限流→执行→写缓存→审计）；`runAiOperation` 在 `src/lib/ai/gateway.ts`。新增 operation：`AiOperation` 联合 + `OPERATION_SCHEMAS`（`modules/ai-cache/ai-cache-schemas.ts`）双登记。
-- **userId 必须来自请求体**——本服务不解析 cookie、不做用户认证（`getCurrentUserId` stub 会 throw，防误用）。
-- **AI_SERVICE_SECRET 与 learn-languages 同值**（一致性由根 `pnpm check-invariants` 强制）。
-- 业务表在 `learn-ai` schema（`ai_cache` / `ai_activity_log`）；schema 变更 `prisma db push` 只推本 schema。
-- `.ts` 不超过 400 行（继承 monorepo lint:max-lines 纪律，根 `scripts/lint/check-file-length.ts`）。
+- **禁新增路由不带 Bearer 鉴权**（`src/lib/auth.ts` middleware 已挂 `/api/ai/*`；新增 `/health` 外的公开路由要显式论证）（⚠ 未强制）。
+- **所有 AI 结果必须经 `runAiOperation` 管线**（缓存→限流→执行→写缓存→审计）；`runAiOperation` 在 `src/lib/ai/gateway.ts`。新增 operation：`AiOperation` 联合 + `OPERATION_SCHEMAS`（`src/modules/ai-cache/ai-cache-schemas.ts`）双登记（⚠ 未强制）。
+- **userId 必须来自请求体**——本服务不解析 cookie、不做用户认证（`getCurrentUserId` stub 会 throw，防误用）（⚠ 未强制）。
+- **AI_SERVICE_SECRET 与 learn-languages 同值**（强制者:根 `pnpm check-invariants`）。
+- 业务表在 `learn-ai` schema（`ai_cache` / `ai_activity_log`）；schema 变更 `prisma db push` 只推本 schema（⚠ 未强制）。
+- `.ts` 不超过 400 行（⚠ 未强制；同 monorepo lint:max-lines 纪律，根 `scripts/lint/check-file-length.ts`）。
 
 ## 查找指引
 
@@ -46,11 +46,19 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 
 ## 命令
 
-```bash
-pnpm dev              # tsx watch src/index.ts（:3000；本机 dev 用 PORT=43225）
-pnpm build            # tsc --noEmit（= typecheck）
-pnpm start            # tsx src/index.ts
-```
+本机 dev 用 `PORT=43225`（容器内监听 :3000，learn-languages 经 compose 网络 `http://learn-ai:3000` 访问）。
+
+<!-- generated:commands -->
+
+| 命令          | 执行                        |
+| ------------- | --------------------------- |
+| `dev`         | `tsx watch src/index.ts`    |
+| `build`       | `tsc --noEmit`              |
+| `postinstall` | `prisma generate \|\| true` |
+| `start`       | `tsx src/index.ts`          |
+| `typecheck`   | `tsc --noEmit`              |
+
+<!-- /generated:commands -->
 
 ## 部署
 

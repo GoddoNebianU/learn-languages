@@ -21,20 +21,20 @@
 
 ## 硬约束
 
-- 所有 AI 调用必须经过 `callAI` 网关（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts。`lint:ai-gateway` 强制检查
-- 所有 server action 必须有认证检查（`getCurrentUserId` / `callAI`）。`lint:auth` 强制检查；公开函数用 `// @public` 标记豁免
-- 所有 API 路由必须校验 ownership（GET 也不例外），请求体用 Zod 校验
-- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则
-- `.ts` / `.tsx` 不超过 400 行（`lint:max-lines` 强制）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
-- schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库（消费者禁止推 auth DDL，守卫在前）
-- 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（8 语言，见 `src/config/i18n.ts`；机制见根 `AGENTS.md`「i18n 共享约定」）。`lint:i18n` 校验跨语言 key 完整性 + 空值占位符（null / `""` / 纯空白），缺失即失败，不走 baseline（缺失翻译永远是 bug）
-- 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取（`getCached`/`callAI`）自动按 `OPERATION_SCHEMAS` 注册表（`src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）
-- **Zod v4 `.optional()` 不接受 `null`**：Zod v4 的 `.optional()` 严格只允许 `T | undefined`，不含 `null`。外部 API 返回 `null` 的字段（如 DeepSeek 流式 chunk 的 `"usage": null`）必须用 `.nullish()`（`= .nullable().optional()`，接受 `T | null | undefined`）。`.optional()` 会导致 `safeParse()` 静默失败，流式场景下表现为「数据到达但零输出、`finish_reason` 为 `null` 也不报错」——极难排查。写 schema 时对每个可能为 null 的外部字段逐一检查
-- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`
-- Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传
-- 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统
-- `?redirect=` 参数必须经 `getSafeRedirectPath()`（`src/lib/safe-redirect.ts`）校验后才能用于 `router.push()` / `redirect()`
-- 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`。高频查询（如每次 AI 调用的限流 count）必须有复合索引
+- 所有 AI 调用必须经过 `callAI` 网关（`src/lib/ai/gateway.ts`）。禁止在 action 中直接 import `src/lib/ai/` 下的 orchestrator/llm/tts（强制者:`lint:ai-gateway`）
+- 所有 server action 必须有认证检查（`getCurrentUserId` / `callAI`）。公开函数用 `// @public` 标记豁免（强制者:`lint:auth`）
+- 所有 API 路由必须校验 ownership（GET 也不例外），请求体用 Zod 校验（⚠ 未强制）
+- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则（⚠ 未强制）
+- `.ts` / `.tsx` 不超过 400 行（强制者:`lint:max-lines`）。超限时优先拆分为职责单一的多个模块/文件，不要靠删注释、压缩逻辑、合并行来硬塞进限制
+- schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库（消费者禁止推 auth DDL，守卫在前）（强制者:`lint:auth-schema-drift`——禁推 auth DDL 守卫部分；两库推送流程未强制）
+- 新增/修改 i18n key 时必须同时补全所有 `SUPPORTED_LOCALES` 的翻译（8 语言，见 `src/config/i18n.ts`；机制见根 `AGENTS.md`「i18n 共享约定」）。缺失即失败，不走 baseline（缺失翻译永远是 bug）（强制者:`lint:i18n`——跨语言 key 完整性 + 空值占位符 null/`""`/纯空白）
+- 所有外部数据（LLM 输出、第三方 API 响应、缓存读取、`JSON.parse` 非可信输入）必须用 Zod 校验后再使用。`parseAIGeneratedJSON<T>()` 显式传 schema 校验；AI 缓存读取在 learn-ai 服务端自动按 `OPERATION_SCHEMAS` 注册表（`apps/learn-ai/src/modules/ai-cache/ai-cache-schemas.ts`）校验，新增 operation 必须登记 schema（`satisfies Record<AiOperation, ZodType>` 编译期强制完整性）（⚠ 未强制）
+- **Zod v4 `.optional()` 不接受 `null`**：Zod v4 的 `.optional()` 严格只允许 `T | undefined`，不含 `null`。外部 API 返回 `null` 的字段（如 DeepSeek 流式 chunk 的 `"usage": null`）必须用 `.nullish()`（`= .nullable().optional()`，接受 `T | null | undefined`）。`.optional()` 会导致 `safeParse()` 静默失败，流式场景下表现为「数据到达但零输出、`finish_reason` 为 `null` 也不报错」——极难排查。写 schema 时对每个可能为 null 的外部字段逐一检查（⚠ 未强制）
+- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`（⚠ 未强制）
+- Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传（⚠ 未强制）
+- 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统（⚠ 未强制）
+- `?redirect=` 参数必须经 `getSafeRedirectPath()`（`src/lib/safe-redirect.ts`）校验后才能用于 `router.push()` / `redirect()`（⚠ 未强制）
+- 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`。高频查询（如每次 AI 调用的限流 count）必须有复合索引（⚠ 未强制）
 
 ## 架构不变量
 
@@ -101,28 +101,16 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 跨切面问题必须统一解决，禁止到处复制粘贴。3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
 
-- **错误处理**：`withActionErrorHandling()`（action try/catch HOF）、`errorMessage(e, fallback?)`（安全提取 unknown 错误消息）
-- **认证守卫**：`requireUserId()` / `requireAdmin()`（返回 userId/admin 或 `UNAUTHORIZED_RESULT`）
-- **结果常量**：`UNAUTHORIZED_RESULT` / `UNKNOWN_ERROR_RESULT`（`@/lib/action-result`）
-- **安全重定向**：`getSafeRedirectPath()`（`@/lib/safe-redirect`）
-- **TTS UI**：`SpeakButtons`（项目唯一 TTS 组件）
-- **页面标题**：`PageHeader`（统一页面头部）
-- **AI 网关**：`callAI()`（统一入口，含认证/缓存/限流/日志）
-
-> 例：未登录用户调用 AI 功能显示 "Unauthorized" — 不应在每个页面写 `if (message === "Unauthorized") toast.error(...)`。正确做法：`isUnauthorizedMessage()` 检测函数 + `useAuthToast()` hook + `handleResultMessage()` 工具，每处调用改成一行。
+- **错误处理与结果**：`withActionErrorHandling()`（action try/catch HOF）、`errorMessage(e, fallback?)`、`UNAUTHORIZED_RESULT` / `UNKNOWN_ERROR_RESULT`（`@/lib/action-result`）
+- **认证与重定向**：`requireUserId()` / `requireAdmin()`（`@/lib/action-guards`）、`getSafeRedirectPath()`（`@/lib/safe-redirect`）
+- **UI 组件**：`SpeakButtons`（项目唯一 TTS 组件）、`PageHeader`（统一页面头部）
+- **AI 网关**：`callAI()`（统一入口，含认证/缓存/限流/日志）；未登录报错统一用 `isUnauthorizedMessage()` + `useAuthToast()` 检测提示，不在每处手写 toast
 
 ## 认证（auth 消费者）
 
 **本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。**消费者共性约束（登录入口 / secure cookies / username plugin / signOut 两步 / 禁推 auth DDL / secret 同值）见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)，下文只列本仓库特有点。** 详细机制见根 `AGENTS.md`「SSO 架构」。
 
-```typescript
-import { requireUserId } from "@/lib/action-guards";
-const auth = await requireUserId();
-if (typeof auth !== "string") return auth; // returns UNAUTHORIZED_RESULT
-const userId = auth;
-```
-
-`requireUserId()` 自动适配单/多用户模式，返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 是薄实例（~45 行）：`prismaAdapter(同 DB)` + `secret(同值)` + `baseURL` + `crossSubDomainCookies(对称)` + `trustedOrigins` + `plugins:[nextCookies(), username()]`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
+`requireUserId()`（`@/lib/action-guards`）自动适配单/多用户模式：`const auth = await requireUserId(); if (typeof auth !== "string") return auth;`——返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 是薄实例（~45 行）：`prismaAdapter(同 DB)` + `secret(同值)` + `baseURL` + `crossSubDomainCookies(对称)` + `trustedOrigins` + `plugins:[nextCookies(), username()]`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
 
 **本仓库特有点：**
 
@@ -133,6 +121,30 @@ const userId = auth;
 ## secrets
 
 密钥存 `secrets/` 目录（VPS / TCR / Cloudflare / Postgres 拓扑 / 端口 / git / 镜像源，均被 gitignore）。本 app 的密钥（`BETTER_AUTH_SECRET`、`LLM_API_KEY`、`TTS_API_KEY` 等）以 `.env` / `.env.production` 为单一来源，不重复存放于 `secrets/`。无脚本 source secrets 文件。
+
+## 命令
+
+<!-- generated:commands -->
+
+| 命令                     | 执行                                                            |
+| ------------------------ | --------------------------------------------------------------- |
+| `dev`                    | `next dev --experimental-https`                                 |
+| `build`                  | `next build`                                                    |
+| `start`                  | `next start`                                                    |
+| `test`                   | `vitest run`                                                    |
+| `lint`                   | `eslint`                                                        |
+| `lint:i18n`              | `tsx ../../scripts/lint/find-unused-i18n-keys.ts --check`       |
+| `lint:max-lines`         | `tsx ../../scripts/lint/check-file-length.ts`                   |
+| `lint:auth`              | `tsx scripts/lint/check-auth.ts`                                |
+| `lint:ai-gateway`        | `tsx scripts/lint/check-ai-gateway.ts`                          |
+| `lint:auth-schema-drift` | `tsx scripts/lint/check-auth-schema-drift.ts`                   |
+| `db:push-safe`           | `tsx scripts/lint/check-auth-schema-drift.ts && prisma db push` |
+| `typecheck`              | `tsc --noEmit`                                                  |
+| `format`                 | `prettier --check .`                                            |
+| `format:fix`             | `prettier --write .`                                            |
+| `postinstall`            | `prisma generate`                                               |
+
+<!-- /generated:commands -->
 
 ## 维护
 

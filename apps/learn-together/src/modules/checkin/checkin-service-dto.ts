@@ -1,7 +1,8 @@
 /**
  * 打卡模块（T23）的 service 层 DTO + 纯的无副作用领域函数。镜像 sync/room 的
  * 三层纪律：每个可测规则在这里，不 import 任何东西（无 db/auth/env/config），
- * 由 vitest 在无 DATABASE_URL/BETTER_AUTH_SECRET 下单测（见 learnings.md T19 #2）。
+ * 由 vitest 在无 DATABASE_URL/BETTER_AUTH_SECRET 下单测（见 AGENTS.md
+ * 「架构不变量 · 测试纪律」）。
  *
  * 这些函数编码了 submitCheckIn（客户端提交的自评）共享的打卡校验规则，独立于
  * DB 测试：
