@@ -78,6 +78,19 @@ export async function runAiOperation<T>(
     throw e;
   }
 
+  // 校验失败的结果绝不入缓存（缓存会放大一次坏输出 90 天），也绝不返回给调用方。
+  if (schema) {
+    const parsed = schema.safeParse(result);
+    if (!parsed.success) {
+      log.error("AI output failed validation", {
+        operation,
+        issues: parsed.error.issues,
+      });
+      throw new AIGatewayError("AI output failed validation", "UPSTREAM_ERROR");
+    }
+    result = parsed.data;
+  }
+
   await setCached(operation, params, result);
 
   const activityAction = ACTIVITY_MAP[operation] ?? "ai." + operation;

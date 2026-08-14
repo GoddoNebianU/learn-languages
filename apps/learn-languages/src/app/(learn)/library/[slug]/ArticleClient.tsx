@@ -37,7 +37,6 @@ interface ArticleClientProps {
 export function ArticleClient({ article, isLoggedIn }: ArticleClientProps) {
   const t = useTranslations("library");
   const {
-    isPlaying,
     isLoading,
     playAll,
     playSingle,

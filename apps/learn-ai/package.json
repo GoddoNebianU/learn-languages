@@ -9,7 +9,7 @@
     "build": "tsc --noEmit",
     "postinstall": "prisma generate || true",
     "start": "tsx src/index.ts",
-    
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,6 +28,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "prisma": "^7.7.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.9"
   }
 }

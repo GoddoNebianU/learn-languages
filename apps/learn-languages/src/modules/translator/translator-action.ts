@@ -1,7 +1,7 @@
 "use server";
 
 import {
-  ActionOutputTranslateText,
+  type ActionOutputTranslateText,
   validateActionInputTranslateText,
 } from "./translator-action-dto";
 import type { ServiceOutputTranslateText } from "./translator-service-dto";

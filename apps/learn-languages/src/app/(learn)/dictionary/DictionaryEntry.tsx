@@ -1,4 +1,4 @@
-import { TSharedEntry } from "@/shared/types/dictionary-type";
+import type { TSharedEntry } from "@/shared/types/dictionary-type";
 import { useTranslations } from "next-intl";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";

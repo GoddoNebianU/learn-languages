@@ -481,7 +481,8 @@
     "errors": {
       "title": "Something went wrong!",
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "rateLimit": "Hodiaŭa limigo de AI-uzo atingita. Reprovu morgaŭ."
     },
     "loadFailed": "Ŝarĝado malsukcesis, bonvolu provi denove",
     "loading": "Ŝargado..."

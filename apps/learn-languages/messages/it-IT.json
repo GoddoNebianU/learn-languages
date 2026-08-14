@@ -481,7 +481,8 @@
     "errors": {
       "title": "Si è verificato un errore!",
       "unexpectedRequest": "Si è verificato un errore imprevisto durante l'elaborazione della tua richiesta.",
-      "tryAgain": "Riprova"
+      "tryAgain": "Riprova",
+      "rateLimit": "Limite giornaliero di utilizzo dell'IA raggiunto. Riprova domani."
     },
     "loadFailed": "Caricamento fallito, riprova",
     "loading": "Caricamento..."

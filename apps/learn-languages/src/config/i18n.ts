@@ -7,5 +7,5 @@ export const SUPPORTED_LOCALES = [
   "es-ES",
   "it-IT",
   "de-DE",
-];
+] as const;
 export const DEFAULT_LOCALE = "en-US";

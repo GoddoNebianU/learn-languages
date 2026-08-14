@@ -27,7 +27,7 @@ const customFormat = printf(({ level, message, timestamp, ...metadata }) => {
   return `${timestamp} [${level}]: ${message} ${metaStr}`;
 });
 
-export const devTransport = new transports.Console({
+const devTransport = new transports.Console({
   format: combine(
     colorize(),
     timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
@@ -35,7 +35,7 @@ export const devTransport = new transports.Console({
   ),
 });
 
-export const prodConsoleTransport = new transports.Console({
+const prodConsoleTransport = new transports.Console({
   format: combine(timestamp(), json()),
 });
 
@@ -56,7 +56,7 @@ function createFileTransport(): transports.FileTransportInstance | null {
 
 let _fileTransport: transports.FileTransportInstance | null | undefined;
 
-export function getFileTransport(): transports.FileTransportInstance | null {
+function getFileTransport(): transports.FileTransportInstance | null {
   if (_fileTransport === undefined) {
     _fileTransport = createFileTransport();
   }

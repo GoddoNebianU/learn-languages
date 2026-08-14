@@ -481,7 +481,8 @@
     "errors": {
       "title": "Something went wrong!",
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "rateLimit": "بۈگۈنلۈك AI ئىشلىتىش چېكىگە يەتتى، ئەتە قايتا سىناڭ."
     },
     "loadFailed": "يۈكلەش مەغلۇب بولدى، قايتا سىناڭ",
     "loading": "يۈكلىنىۋاتىدۇ..."

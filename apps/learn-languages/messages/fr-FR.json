@@ -481,7 +481,8 @@
     "errors": {
       "title": "Une erreur s'est produite !",
       "unexpectedRequest": "Une erreur inattendue s'est produite lors du traitement de votre demande.",
-      "tryAgain": "Réessayer"
+      "tryAgain": "Réessayer",
+      "rateLimit": "Limite quotidienne d'utilisation de l'IA atteinte. Réessayez demain."
     },
     "loadFailed": "Échec du chargement, veuillez réessayer",
     "loading": "Chargement..."

@@ -4,11 +4,7 @@ import { callAI } from "@/lib/ai/gateway";
 import { isAuthError } from "@/lib/auth-error";
 import type { TtsVoice } from "@/shared/constants/preferences";
 import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
-
-export interface TtsOutput {
-  audio: string;
-  contentType: string;
-}
+import type { TtsOutput } from "@lernu/infra-tooling/ai-dto";
 
 /**
  * TTS server action（客户端）。实际合成在 learn-ai 服务执行。

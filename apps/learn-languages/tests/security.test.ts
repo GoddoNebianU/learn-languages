@@ -97,12 +97,19 @@ describe("security invariants", () => {
     });
   });
 
-  describe("rate limiting counts all 5 AI operations", () => {
-    it("gateway ACTIVITY_MAP has 5 entries", () => {
-      const src = readSrc("src/lib/ai/gateway.ts");
-      const ops = ["translate", "dictionary", "tts", "ipa", "language"];
-      for (const op of ops) {
-        expect(src, `gateway missing operation: ${op}`).toContain(`${op}:`);
+  describe("rate limiting counts all 6 AI operations", () => {
+    it("learn-ai AI_ACTIONS covers every operation incl. explain", () => {
+      const src = readSrc("../../apps/learn-ai/src/modules/rate-limit/rate-limit-service.ts");
+      const actions = [
+        "translator.translate",
+        "dictionary.lookup",
+        "tts.synthesize",
+        "translator.gen_ipa",
+        "translator.gen_language",
+        "explain.text",
+      ];
+      for (const action of actions) {
+        expect(src, `rate limit missing action: ${action}`).toContain(`"${action}"`);
       }
     });
   });

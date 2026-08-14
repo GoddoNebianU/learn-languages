@@ -1,7 +1,7 @@
 "use server";
 
 import {
-  ActionOutputLookUpDictionary,
+  type ActionOutputLookUpDictionary,
   validateActionInputLookUpDictionary,
 } from "./dictionary-action-dto";
 import type { ServiceOutputLookUp } from "./dictionary-service-dto";

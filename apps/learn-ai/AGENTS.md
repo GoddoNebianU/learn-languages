@@ -56,13 +56,14 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 | `build`       | `tsc --noEmit`              |
 | `postinstall` | `prisma generate \|\| true` |
 | `start`       | `tsx src/index.ts`          |
+| `test`        | `vitest run`                |
 | `typecheck`   | `tsc --noEmit`              |
 
 <!-- /generated:commands -->
 
 ## 部署
 
-独立 Dockerfile（`apps/learn-ai/Dockerfile`，context 仓库根）：builder 里 `pnpm --filter learn-ai --prod deploy /out`（**非 legacy**，依赖 `injectWorkspacePackages: true`）产出隔离 node_modules，runner 只 COPY `/out` + `tsx src/index.ts` 运行。postinstall 是 `prisma generate || true`（本地 install 自动生成；deploy 场景 prisma CLI 不在 prod 依赖里，失败静默）。必需 env（`.env.production`）：`DATABASE_URL`（lernu 库）、`AI_SERVICE_SECRET`（与 learn-languages 同值）、`LLM_API_KEY/LLM_API_URL/LLM_MODEL_NAME`、`TTS_API_KEY`。可选 `RATE_LIMIT_DAILY_LIMIT`（默认 3000）、`NEXT_PUBLIC_POSTHOG_*`。
+独立 Dockerfile（`apps/learn-ai/Dockerfile`，context 仓库根）：builder 里 `pnpm --filter learn-ai --prod deploy /out`（**非 legacy**，依赖 `injectWorkspacePackages: true`）产出隔离 node_modules，runner 只 COPY `/out` + `tsx src/index.ts` 运行。postinstall 是 `prisma generate || true`（本地 install 自动生成；deploy 场景 prisma CLI 不在 prod 依赖里，失败静默）。必需 env（`.env.production`）：`DATABASE_URL`（lernu 库）、`AI_SERVICE_SECRET`（与 learn-languages 同值）、`LLM_API_KEY/LLM_API_URL/LLM_MODEL_NAME`、`TTS_API_KEY`。可选 `RATE_LIMIT_DAILY_LIMIT`（默认 3000）、`LLM_MAX_TOKENS`（默认 4096，所有 LLM 请求的输出上限）、`NEXT_PUBLIC_POSTHOG_*`。
 
 ## 维护
 

@@ -1,3 +1,4 @@
+import { LOCALE_COOKIE } from "@lernu/infra-tooling/locale-constants";
 import { DEFAULT_LOCALE } from "@/config/i18n";
 
 export const DICT_LANGUAGES = [
@@ -13,7 +14,6 @@ export const DICT_LANGUAGES = [
 ];
 
 const STORAGE_KEY = "dict-def-lang";
-const LOCALE_COOKIE = "locale";
 
 /**
  * 未设置偏好时的兜底释义语言。中文界面 → 中文释义，其他 → 英文。
@@ -25,7 +25,7 @@ export function defaultDefLangForLocale(locale: string): string {
 
 function readLocaleCookie(): string {
   if (typeof document === "undefined") return DEFAULT_LOCALE;
-  const match = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/);
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]+)`));
   return match ? decodeURIComponent(match[1]) : DEFAULT_LOCALE;
 }
 

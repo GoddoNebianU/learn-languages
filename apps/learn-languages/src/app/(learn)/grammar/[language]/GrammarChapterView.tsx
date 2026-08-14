@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import { Card } from "@goddonebianu/design-system/card";
 import { VStack } from "@goddonebianu/design-system/stack";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { ChevronLeft, ChevronRight, Printer, ArrowLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import type { GrammarManifestEntry, GrammarPage } from "@/lib/grammar/grammar-schema";
 import { GrammarContent } from "./GrammarContent";

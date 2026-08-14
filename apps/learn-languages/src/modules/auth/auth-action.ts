@@ -8,14 +8,14 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createLogger } from "@/lib/logger";
 import {
-  ActionInputGetUserProfileByUsername,
-  ActionInputGetUserProfileStats,
-  ActionInputUpdateOwnProfile,
-  ActionOutputDeleteAccount,
-  ActionOutputGetCurrentUserProfile,
-  ActionOutputUserProfile,
-  ActionOutputUserProfileStats,
-  ActionOutputUpdateOwnProfile,
+  type ActionInputGetUserProfileByUsername,
+  type ActionInputGetUserProfileStats,
+  type ActionInputUpdateOwnProfile,
+  type ActionOutputDeleteAccount,
+  type ActionOutputGetCurrentUserProfile,
+  type ActionOutputUserProfile,
+  type ActionOutputUserProfileStats,
+  type ActionOutputUpdateOwnProfile,
   validateActionInputGetUserProfileStats,
   validateActionInputUpdateOwnProfile,
 } from "./auth-action-dto";

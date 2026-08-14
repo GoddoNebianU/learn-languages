@@ -6,7 +6,6 @@
  * （max-w-4xl）是 learn-languages 专属，在本地定义。
  */
 import { PageLayout as SharedPageLayout } from "@lernu/shared-business/page-layout";
-import { Container } from "@goddonebianu/design-system/container";
 import { cn } from "@goddonebianu/design-system/cn";
 
 // re-export 共享变体类型 + 基础组件，使已有导入

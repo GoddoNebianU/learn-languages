@@ -5,7 +5,9 @@
  *    JSON 拍平成点分路径 key；解析 src/.ts/.tsx 中的 useTranslations/
  *    getTranslations 绑定；若任一字面量 X("key") 调用匹配 ns+"."+key，
  *    则该 key 视为「已使用」。未使用 = 已定义 − 已使用。动态 key 点位
- *    （t(variable)）无法解析，会被上报。
+ *    （t(variable)）无法解析，会被上报。shared.* 命名空间的调用点位于
+ *    @lernu/shared-business 包内，故额外扫描该包 src 并只计入 app messages
+ *    已定义的 key（不参与 notInJson typo 检测）。
  * B. 完整性：每个 locale 都必须以非空值定义 key 的并集。缺失的 key 与空
  *    占位符（null/""/ws）在 --check 下判定失败，且绝不纳入基线。
  *
@@ -44,7 +46,26 @@ if (SRC_DIRS.length === 0) {
 const { locales, keyToLocales, allKeys, localeNames } =
   loadLocales(MESSAGES_DIR);
 const codeRefs = SRC_DIRS.map((d) => analyzeCodeReferences(d));
-const usedKeys = new Set<string>(codeRefs.flatMap((r) => [...r.usedKeys]));
+// 中央化：shared.* 组件（error-page / not-found-page / language-switcher /
+// mobile-menu）的 t() 调用点在 @lernu/shared-business 包源码内，不在各 app
+// 的 src/app 下。把这些引用计入「已使用」，但只认可 app messages 已定义的
+// key——包引用不引入 notInJson（typo 检测仍由 app 自身代码承担），也不要求
+// 每个 app 携带全量 shared 命名空间副本。
+const SHARED_BUSINESS_SRC = path.join(
+  ROOT,
+  "../../packages",
+  "shared-business",
+  "src",
+);
+const sharedPkgUsedKeys = fs.existsSync(SHARED_BUSINESS_SRC)
+  ? [...analyzeCodeReferences(SHARED_BUSINESS_SRC).usedKeys].filter((k) =>
+      allKeys.has(k),
+    )
+  : [];
+const usedKeys = new Set<string>([
+  ...codeRefs.flatMap((r) => [...r.usedKeys]),
+  ...sharedPkgUsedKeys,
+]);
 const dynamicKeySites = codeRefs.flatMap((r) => r.dynamicKeySites);
 const rootNamespaceSites = codeRefs.flatMap((r) => r.rootNamespaceSites);
 

@@ -481,7 +481,8 @@
     "errors": {
       "title": "Etwas ist schiefgelaufen!",
       "unexpectedRequest": "Bei der Verarbeitung deiner Anfrage ist ein unerwarteter Fehler aufgetreten.",
-      "tryAgain": "Erneut versuchen"
+      "tryAgain": "Erneut versuchen",
+      "rateLimit": "Tägliches KI-Nutzungslimit erreicht. Bitte morgen erneut versuchen."
     },
     "loadFailed": "Laden fehlgeschlagen, bitte versuche es erneut",
     "loading": "Wird geladen..."

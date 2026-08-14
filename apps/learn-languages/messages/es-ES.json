@@ -481,7 +481,8 @@
     "errors": {
       "title": "¡Algo salió mal!",
       "unexpectedRequest": "Se produjo un error inesperado al procesar tu solicitud.",
-      "tryAgain": "Intentar de nuevo"
+      "tryAgain": "Intentar de nuevo",
+      "rateLimit": "Se ha alcanzado el límite diario de uso de la IA. Inténtalo de nuevo mañana."
     },
     "loadFailed": "Error al cargar, inténtalo de nuevo",
     "loading": "Cargando..."

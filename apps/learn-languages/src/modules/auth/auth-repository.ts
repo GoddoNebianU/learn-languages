@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
-import {
+import type {
   RepoInputFindUserByEmail,
   RepoInputFindUserById,
   RepoInputFindUserByUsername,

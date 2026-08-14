@@ -12,6 +12,7 @@ const envSchema = z.object({
   LLM_API_KEY: z.string().min(1, "LLM_API_KEY is required"),
   LLM_API_URL: z.string().url("LLM_API_URL must be a valid URL"),
   LLM_MODEL_NAME: z.string().min(1, "LLM_MODEL_NAME is required"),
+  LLM_MAX_TOKENS: z.coerce.number().int().positive().default(4096),
   TTS_API_KEY: z.string().min(1, "TTS_API_KEY is required"),
   RATE_LIMIT_DAILY_LIMIT: z.coerce.number().int().positive().default(3000),
   NODE_ENV: z

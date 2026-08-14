@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import { TSharedItem } from "@/shared/types/dictionary-type";
+import type { TSharedItem } from "@/shared/types/dictionary-type";
 import { actionLookUpDictionary } from "@/modules/dictionary/dictionary-action";
 import { toast } from "sonner";
 import { handleResultMessage } from "@/lib/auth-toast";

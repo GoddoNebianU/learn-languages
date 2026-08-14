@@ -33,11 +33,20 @@
     "./ai-contracts": {
       "types": "./src/ai-contracts.ts",
       "import": "./src/ai-contracts.ts"
+    },
+    "./ai-dto": {
+      "types": "./src/ai-dto.ts",
+      "import": "./src/ai-dto.ts"
+    },
+    "./locale-constants": {
+      "types": "./src/locale-constants.ts",
+      "import": "./src/locale-constants.ts"
     }
   },
   "dependencies": {
     "winston": "^3.19.0",
-    "@prisma/adapter-pg": "^7.7.0"
+    "@prisma/adapter-pg": "^7.7.0",
+    "zod": "^4.3.6"
   },
   "peerDependencies": {
     "next": ">=14"

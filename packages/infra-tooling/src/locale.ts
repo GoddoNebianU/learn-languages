@@ -1,4 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from "./locale-constants";
+
+// 单一真源在 ./locale-constants（零依赖、client-safe）；re-export 维持 `@lernu/infra-tooling/locale` 入口的既有公开面。
+export { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from "./locale-constants";
 
 /**
  * 跨 app 共享的 locale 检测 + proxy cookie 逻辑。
@@ -11,9 +15,6 @@ import { NextRequest, NextResponse } from "next/server";
  * 注意：前缀均为互不相同的两字母代码，任意 tag 最多匹配一个前缀，因此
  * supportedLocales 数组顺序即优先级顺序，与旧实现行为一致。
  */
-
-export const LOCALE_COOKIE = "locale";
-export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export interface LocaleOptions {
   supportedLocales: readonly string[];

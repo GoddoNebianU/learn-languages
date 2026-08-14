@@ -2,8 +2,6 @@ import { z } from "zod";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import { getTtsConfig } from "@/lib/capability";
-import { logActivity } from "@/modules/activity/activity-service";
-import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { captureAIGeneration } from "@/lib/observability/ai-tracing";
 import type { TtsVoice } from "@/lib/preferences";
 import { DEFAULT_TTS_VOICE } from "@/lib/preferences";

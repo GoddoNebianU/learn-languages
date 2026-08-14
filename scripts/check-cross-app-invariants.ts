@@ -9,6 +9,8 @@
  *      `Authorization: Bearer $CRON_SECRET`）与 learn-together 的
  *      /api/cron/sweep 路由（校验它）之间必须同值。不匹配 → sweep 静默
  *      返回 401，离线 auto-0 / 空房间解散将停止运行。
+ *   3. AI_SERVICE_SECRET — learn-languages（callAI 客户端）与 learn-ai
+ *      （Bearer 校验中间件）之间必须同值。不匹配 → 所有 AI 调用 401。
  *
  * 每个目标目录的文件解析顺序：
  *   - 若存在则读取 `<dir>/.env`。
@@ -162,6 +164,7 @@ const HELP = `用法: npx tsx scripts/check-cross-app-invariants.ts [flags]
 校验跨 app 不变量 secret：
   * BETTER_AUTH_SECRET 在 learn-everything + learn-languages + learn-together 之间一致
   * CRON_SECRET 在 cron + learn-together 之间一致
+  * AI_SERVICE_SECRET 在 learn-languages + learn-ai 之间一致
 
 Flags:
   --strict   强制要求真实 .env 文件，绝不回退到 .env.example。

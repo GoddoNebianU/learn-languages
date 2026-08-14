@@ -10,10 +10,11 @@ import { createLogger } from "@/lib/logger";
 
 const log = createLogger("action-error-handling");
 
-/** 通用的 server action 结果形状。 */
+/** 通用的 server action 结果形状。`code` 仅失败时出现（RSC 可序列化的字符串）。 */
 export type ActionResult<T = undefined> = {
   success: boolean;
   message: string;
+  code?: string;
   data?: T;
 };
 
@@ -72,6 +73,11 @@ export async function withActionErrorHandling<T>(
     return await fn();
   } catch (e) {
     if (e instanceof ExpectedError) {
+      // AIGatewayError 等带机器可读 code 的预期错误：code 随结果透传（仅字符串，
+      // RSC 可序列化），客户端据此分支（如限流 → 本地化 toast）而非匹配消息文案。
+      if ("code" in e && typeof e.code === "string") {
+        return { success: false, message: e.message, code: e.code } as T;
+      }
       return { success: false, message: e.message } as T;
     }
     log.error(logLabel, { error: errorMessage(e) });

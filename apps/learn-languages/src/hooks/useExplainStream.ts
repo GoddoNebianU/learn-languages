@@ -19,8 +19,6 @@ const streamEventSchema = z
   })
   .passthrough();
 
-type StreamEvent = z.infer<typeof streamEventSchema>;
-
 /**
  * 消费 `/api/explain/stream` SSE 端点，并在讲解 Markdown 逐 token 到达时暴露它。
  * 命令式 API：调用 `start()` 开始流式（会先中止任何进行中的流），传 `forceRefresh`

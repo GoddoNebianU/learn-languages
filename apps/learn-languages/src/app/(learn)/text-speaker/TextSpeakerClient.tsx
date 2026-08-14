@@ -9,7 +9,7 @@ import { IMAGES } from "@/config/images";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAuthToast } from "@/hooks/useAuthToast";
 import { TextSpeakerArraySchema, TextSpeakerItemSchema } from "@/lib/interfaces";
-import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import z from "zod";
 import { SaveList } from "./SaveList";
 

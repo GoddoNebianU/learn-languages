@@ -49,7 +49,6 @@ export function SingleCardView({
   const t = useTranslations("memorize.review");
 
   const {
-    cards,
     currentIndex,
     showAnswer,
     isReversed,

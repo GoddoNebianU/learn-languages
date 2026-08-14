@@ -17,6 +17,10 @@
     "./check-drift": {
       "types": "./src/check-drift.ts",
       "import": "./src/check-drift.ts"
+    },
+    "./check-auth": {
+      "types": "./src/check-auth.ts",
+      "import": "./src/check-auth.ts"
     }
   },
   "dependencies": {

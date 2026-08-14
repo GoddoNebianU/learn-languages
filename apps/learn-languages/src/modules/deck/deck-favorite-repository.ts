@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import {
+import type {
   RepoInputToggleDeckFavorite,
   RepoInputCheckDeckFavorite,
   RepoInputCheckDeckFavorites,

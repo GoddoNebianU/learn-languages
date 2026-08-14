@@ -1,4 +1,3 @@
-import { auth } from "@/lib/auth";
 import {
   repoFindUserByUsername,
   repoFindUserById,
@@ -6,7 +5,7 @@ import {
   repoGetUserProfileStats,
   repoUpdateOwnProfile,
 } from "./auth-repository";
-import {
+import type {
   ServiceInputGetUserProfileByUsername,
   ServiceInputGetUserProfileById,
   ServiceInputDeleteAccount,

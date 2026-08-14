@@ -35,7 +35,7 @@
     "dotenv": "^17.4.2",
     "lucide-react": "^1.8.0",
     "next": "16.2.4",
-    "next-intl": "^4.9.1",
+    "next-intl": "^4.13.4",
     "pg": "^8.20.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
@@ -47,27 +47,21 @@
   },
   "devDependencies": {
     "@t3-oss/env-nextjs": "^0.13.11",
-    "@tailwindcss/postcss": "^4.2.3",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.20.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^9.0.0",
+    "eslint": "^9.39.4",
     "eslint-config-next": "16.2.4",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.2.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "prisma": "^7.7.0",
-    "tailwindcss": "^4.2.3",
+    "tailwindcss": "^4.3.3",
     "tsx": "^4.22.4",
     "typescript": "~5.9.3",
     "vitest": "^4.1.9"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": "eslint",
-    "*.{ts,tsx,css,json,md}": "prettier --check"
   }
 }

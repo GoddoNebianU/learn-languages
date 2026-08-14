@@ -1,38 +1,20 @@
 // @public
 /**
- * 审计日志使用的集中化 activity-action 标识符。
+ * learn-ai 审计日志实际记录的 action 标识符（`ai_activity_log.action` 列的值域，
+ * 也是 daily 限流的计数口径——须与 rate-limit-service 的 AI_ACTIONS 保持一致）。
  *
- * 格式：`<namespace>.<verb>`，使记录易于 grep 和过滤。本文件保持无运行时副作用
- * （不含 "use server"），以便能从服务端和客户端模块同时 import。
+ * learn-languages 拥有自己更全的 activity 词汇表（auth/deck/course/...）；本服务
+ * 只记录下方 6 个 AI 操作，因此自持这份最小词汇表，不 import 对方的。
  */
+export type AiActivityAction =
+  | "translator.translate"
+  | "dictionary.lookup"
+  | "tts.synthesize"
+  | "translator.gen_ipa"
+  | "translator.gen_language"
+  | "explain.text";
+
 export const ACTIVITY_ACTIONS = {
-  AUTH: {
-    LOGIN: "auth.login",
-    LOGIN_FAILED: "auth.login_failed",
-    SIGNUP: "auth.signup",
-    LOGOUT: "auth.logout",
-    DELETE_ACCOUNT: "auth.delete_account",
-    PROFILE_UPDATE: "auth.profile_update",
-    PASSWORD_RESET_REQUEST: "auth.password_reset_request",
-    EMAIL_VERIFY_SEND: "auth.email_verify_send",
-  },
-  DECK: {
-    CREATE: "deck.create",
-    UPDATE: "deck.update",
-    DELETE: "deck.delete",
-    FAVORITE_TOGGLE: "deck.favorite_toggle",
-    REORDER: "deck.reorder",
-  },
-  COURSE: {
-    ENROLL: "course.enroll",
-    UNENROLL: "course.unenroll",
-  },
-  CARD: {
-    CREATE: "card.create",
-    UPDATE: "card.update",
-    DELETE: "card.delete",
-    REORDER: "card.reorder",
-  },
   DICTIONARY: {
     LOOKUP: "dictionary.lookup",
   },
@@ -44,23 +26,7 @@ export const ACTIVITY_ACTIONS = {
     GEN_IPA: "translator.gen_ipa",
     GEN_LANGUAGE: "translator.gen_language",
   },
-  READING: {
-    READ: "reading.read",
-  },
-  FOLLOW: {
-    CREATE: "follow.create",
-    DELETE: "follow.delete",
-  },
   TTS: {
     SYNTHESIZE: "tts.synthesize",
   },
-  ADMIN: {
-    LOGIN: "admin.login",
-    LOGIN_FAILED: "admin.login_failed",
-    LOGOUT: "admin.logout",
-    CONFIG_UPDATE: "admin.config_update",
-    USER_CREATE: "admin.user_create",
-    USER_UPDATE: "admin.user_update",
-    USER_DELETE: "admin.user_delete",
-  },
-} as const;
+} as const satisfies Record<string, Record<string, AiActivityAction>>;

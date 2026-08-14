@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import {
   useSrtPlayerStore,
-  getAutoPauseTimeout,
   setAutoPauseTimeout,
   clearAutoPauseTimeout,
   markAutoPaused,

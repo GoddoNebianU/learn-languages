@@ -77,4 +77,17 @@ docker compose logs cron --tail 5  # cron sweep
 
 ## CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务。整个 stack 共 7 个 service（5 app + learn-ai + cron sidecar）共享 `edge` bridge 网络。learn-ai 是内部服务，仅 learn-languages 经 `http://learn-ai:3000` 访问（host 端口 43225 仅为本地 dev 暴露，CF 不路由它）。
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，`cloudflared tunnel run --token <JWT>` 模式，ingress 在 CF Dashboard，路由到 VPS loopback）。`docker-compose.yml` 给每个 app 发布 `127.0.0.1:4322N:3000`，systemd cloudflared 打这些 loopback 端口。compose 里**没有** cloudflared 容器服务。整个 stack 共 7 个 service（5 app + learn-ai + cron sidecar）共享 `edge` bridge 网络。
+
+ingress 映射（真源在 CF Dashboard——本表是它的镜像记录，改 Dashboard 后必须同步本表）：
+
+| 域名             | → loopback 端口   | 服务             |
+| ---------------- | ----------------- | ---------------- |
+| `lernu.cc`       | `127.0.0.1:43220` | learn-everything |
+| `lang.lernu.cc`  | `127.0.0.1:43221` | learn-languages  |
+| `music.lernu.cc` | `127.0.0.1:43222` | learn-music      |
+| `sci.lernu.cc`   | `127.0.0.1:43223` | learn-sciences   |
+| `room.lernu.cc`  | `127.0.0.1:43224` | learn-together   |
+| —（不路由）      | `127.0.0.1:43225` | learn-ai（内部） |
+
+learn-ai 是内部服务，仅 learn-languages 经 `http://learn-ai:3000` 访问（host 端口 43225 仅为本地 dev 暴露，CF 不路由它）。

@@ -99,7 +99,7 @@ async function getAnswer(
   prompt: string | ChatMessage[],
   options?: { jsonMode?: boolean },
 ): Promise<string> {
-  const { apiKey, apiUrl, modelName } = getLlmConfig();
+  const { apiKey, apiUrl, modelName, maxTokens } = getLlmConfig();
 
   if (!apiKey) {
     throw new Error("LLM_API_KEY is not configured. Set it in your .env file.");
@@ -112,6 +112,7 @@ async function getAnswer(
     model: modelName,
     messages,
     temperature: LLM_TEMPERATURE,
+    max_tokens: maxTokens,
     thinking: { type: "disabled" },
   };
 
@@ -189,7 +190,7 @@ async function getAnswer(
 async function* getAnswerStream(
   messages: ChatMessage[],
 ): AsyncGenerator<string> {
-  const { apiKey, apiUrl, modelName } = getLlmConfig();
+  const { apiKey, apiUrl, modelName, maxTokens } = getLlmConfig();
 
   if (!apiKey) {
     throw new Error("LLM_API_KEY is not configured. Set it in your .env file.");
@@ -199,6 +200,7 @@ async function* getAnswerStream(
     model: modelName,
     messages,
     temperature: LLM_TEMPERATURE,
+    max_tokens: maxTokens,
     thinking: { type: "disabled" },
     stream: true,
     // 必需：让 DeepSeek 在最后一块里发出 token 用量，用于成本追踪。

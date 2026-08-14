@@ -1,8 +1,12 @@
 import { z } from "zod";
-import type {
-  InflectionChainItem,
-  InflectionNoteData,
-} from "@/lib/types-dictionary";
+import { inflectionNoteSchema } from "@lernu/infra-tooling/ai-dto";
+import type { InflectionNoteData } from "@lernu/infra-tooling/ai-dto";
+
+/**
+ * learn-ai 词典编排器内部专用的类型与 schema（LLM 预处理 / 词条生成）。
+ * 它们从不过线，因此不属于 `@lernu/infra-tooling/ai-dto` wire 契约；跨服务的
+ * 词形变化与查询输出 shape 见该包。
+ */
 
 export interface DictionaryContext {
   queryLang: string;
@@ -17,22 +21,6 @@ export interface PreprocessResult {
   reason: string;
   inflectionNote?: InflectionNoteData;
 }
-
-/**
- * 结构化词形变化注释的 Zod schema。
- *
- * 导出以便 `dictionary-service-dto.ts` 在缓存 schema 注册表中复用，无需重复定义形状。
- */
-export const inflectionChainItemSchema: z.ZodType<InflectionChainItem> =
-  z.object({
-    term: z.string(),
-    note: z.string().optional(),
-  });
-
-export const inflectionNoteSchema: z.ZodType<InflectionNoteData> = z.object({
-  leadIn: z.string(),
-  chain: z.array(inflectionChainItemSchema).min(1),
-});
 
 /**
  * 校验 LLM 预处理输出的 schema。

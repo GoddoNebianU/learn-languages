@@ -6,6 +6,7 @@ export function getLlmConfig() {
     apiKey: serverEnv.LLM_API_KEY,
     apiUrl: serverEnv.LLM_API_URL,
     modelName: serverEnv.LLM_MODEL_NAME,
+    maxTokens: serverEnv.LLM_MAX_TOKENS,
   };
 }
 

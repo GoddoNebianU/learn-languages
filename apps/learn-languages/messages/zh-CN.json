@@ -481,7 +481,8 @@
     "errors": {
       "title": "出错了！",
       "unexpectedRequest": "处理您的请求时发生了意外错误。",
-      "tryAgain": "重试"
+      "tryAgain": "重试",
+      "rateLimit": "今日 AI 用量已达上限，请明天再试。"
     },
     "loadFailed": "加载失败，请重试",
     "loading": "加载中..."

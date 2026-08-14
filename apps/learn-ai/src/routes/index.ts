@@ -56,17 +56,14 @@ aiRoutes.post("/explain/stream", async (c) => {
   }
   const { text, queryLang, definitionLang, forceRefresh, userId } = parsed.data;
 
-  const rl = await checkRateLimit(userId);
-  if (!rl.allowed) {
-    return c.json({ error: rateLimitMessage(rl.used, rl.limit) }, 429);
-  }
-
   const params: Record<string, string> = {
     text: normalizeText(text),
     queryLang,
     definitionLang,
   };
 
+  // 缓存命中先于限流（与 runAiOperation 管线同序）：已达上限的用户仍能取到
+  // 缓存讲解——rateLimitMessage 承诺的 "Cached results still available"。
   if (!forceRefresh) {
     const cached = await getCached<string>(
       "explain",
@@ -89,6 +86,11 @@ aiRoutes.post("/explain/stream", async (c) => {
         },
       });
     }
+  }
+
+  const rl = await checkRateLimit(userId);
+  if (!rl.allowed) {
+    return c.json({ error: rateLimitMessage(rl.used, rl.limit) }, 429);
   }
 
   const stream = new ReadableStream<Uint8Array>({
@@ -152,7 +154,9 @@ aiRoutes.get("/usage", async (c) => {
     where: { userId },
     _count: { _all: true },
   });
-  const actions = Object.fromEntries(groups.map((g) => [g.action, g._count._all]));
+  const actions = Object.fromEntries(
+    groups.map((g) => [g.action, g._count._all]),
+  );
   return c.json({ used: rl.used, limit: rl.limit, actions });
 });
 
@@ -229,10 +233,15 @@ aiRoutes.post("/:operation", async (c) => {
     return c.json({ output });
   } catch (e) {
     if (e instanceof AIGatewayError) {
-      return c.json(
-        { error: e.message },
-        e.code === "RATE_LIMITED" ? 429 : 400,
-      );
+      const status =
+        e.code === "RATE_LIMITED"
+          ? 429
+          : e.code === "BAD_REQUEST"
+            ? 400
+            : e.code === "UNAUTHORIZED"
+              ? 401
+              : 500;
+      return c.json({ error: e.message }, status);
     }
     log.error("AI operation failed", { operation, error: errorMessage(e) });
     return c.json({ error: "AI request failed" }, 500);

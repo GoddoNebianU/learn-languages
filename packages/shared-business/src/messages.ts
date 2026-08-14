@@ -20,19 +20,6 @@ import esES from "../messages/es-ES.json";
 import itIT from "../messages/it-IT.json";
 import deDE from "../messages/de-DE.json";
 
-/** locale 代码联合类型保持为开放的 `string`，这样有自己 locale 收窄逻辑的
- * 消费 app 就不必经过我们的类型做强制转换。 */
-export const SHARED_LOCALES = [
-  "en-US",
-  "zh-CN",
-  "ug-CN",
-  "eo",
-  "fr-FR",
-  "es-ES",
-  "it-IT",
-  "de-DE",
-] as const;
-
 /** 共享 messages 被消费 app 的 getRequestConfig 合并到其下的命名空间 key。
  * 组件经 `useTranslations("shared.X")` 读取。 */
 export const SHARED_NAMESPACE = "shared" as const;

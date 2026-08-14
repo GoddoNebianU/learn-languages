@@ -481,7 +481,8 @@
     "errors": {
       "title": "Something went wrong!",
       "unexpectedRequest": "An unexpected error occurred while processing your request.",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "rateLimit": "Daily AI usage limit reached. Please try again tomorrow."
     },
     "loadFailed": "Loading failed, please try again",
     "loading": "Loading..."

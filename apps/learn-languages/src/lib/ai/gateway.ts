@@ -1,7 +1,6 @@
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 import { createLogger } from "@/lib/logger";
 import { AUTH_ERROR_CODE } from "@/lib/auth-error";
-import { ExpectedError } from "@/lib/errors";
 import { serverEnv } from "@/lib/env";
 import { AIGatewayError, type AiOperation } from "@lernu/infra-tooling/ai-contracts";
 
@@ -43,10 +42,18 @@ export async function callAI<T = unknown>(
     const body = await res.json().catch(() => null);
     throw new AIGatewayError(body?.error ?? "Daily AI limit reached", "RATE_LIMITED");
   }
+  if (res.status === 401) {
+    const body = await res.json().catch(() => null);
+    throw new AIGatewayError(body?.error ?? "Unauthorized", "UNAUTHORIZED");
+  }
+  if (res.status === 400) {
+    const body = await res.json().catch(() => null);
+    throw new AIGatewayError(body?.error ?? "Bad request", "BAD_REQUEST");
+  }
   if (!res.ok) {
     const body = await res.json().catch(() => null);
     log.error("AI service error", { operation, status: res.status, error: body?.error });
-    throw new AIGatewayError(body?.error ?? "AI request failed", "SERVICE_UNAVAILABLE");
+    throw new AIGatewayError(body?.error ?? "AI request failed", "UPSTREAM_ERROR");
   }
 
   const data = await res.json().catch(() => null);

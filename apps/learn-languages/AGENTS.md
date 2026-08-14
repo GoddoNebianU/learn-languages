@@ -52,7 +52,7 @@ src/modules/{name}/
 └── {name}-repository-dto.ts
 ```
 
-组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（monorepo workspace 包 `workspace:*`，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn`、`ThemeProvider`/`useTheme` 从 `@goddonebianu/design-system/theme-provider`、主题预设从 `@goddonebianu/design-system/theme-presets` 消费），业务组件位于 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。接线细节见 [`packages/design-system/AGENTS.md`](../../packages/design-system/AGENTS.md)。
+组件分为两层：设计原语由 `@goddonebianu/design-system` 包提供（monorepo workspace 包 `workspace:*`，CVA + Radix 基础组件，导入路径 `@goddonebianu/design-system/{name}`；`cn` 从 `@goddonebianu/design-system/cn`、`ThemeProvider`/`useTheme` 从 `@goddonebianu/design-system/theme-provider` 消费），业务组件位于 `src/components/{ui,layout,follow}/`。页面专属组件随 page.tsx 放置，不放到 `src/components/`。接线细节见 [`packages/design-system/AGENTS.md`](../../packages/design-system/AGENTS.md)。
 
 `page.tsx` 是薄壳组件：如果页面需要客户端交互，提取 `*Client.tsx` 组件，`page.tsx` 只负责渲染壳和传递初始 props，不应超过 ~50 行。禁止在 `page.tsx` 中堆砌 10+ 个 state 和复杂业务逻辑。
 
@@ -110,7 +110,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 **本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。**消费者共性约束（登录入口 / secure cookies / username plugin / signOut 两步 / 禁推 auth DDL / secret 同值）见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)，下文只列本仓库特有点。** 详细机制见根 `AGENTS.md`「SSO 架构」。
 
-`requireUserId()`（`@/lib/action-guards`）自动适配单/多用户模式：`const auth = await requireUserId(); if (typeof auth !== "string") return auth;`——返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 是薄实例（~45 行）：`prismaAdapter(同 DB)` + `secret(同值)` + `baseURL` + `crossSubDomainCookies(对称)` + `trustedOrigins` + `plugins:[nextCookies(), username()]`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
+`requireUserId()`（`@/lib/action-guards`）自动适配单/多用户模式：`const auth = await requireUserId(); if (typeof auth !== "string") return auth;`——返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 用 `createConsumerAuth()` 工厂（`@lernu/auth-tooling`）创建薄实例——共享 SSO 配置（secure cookies / cookie 域 / trusted origins / plugins）焊在工厂里，只传 `prisma` + `secret` + `baseURL` + `nodeEnv`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
 
 **本仓库特有点：**
 

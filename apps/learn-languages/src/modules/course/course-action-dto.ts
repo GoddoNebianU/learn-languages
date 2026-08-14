@@ -1,7 +1,6 @@
 import { generateValidator } from "@/utils/validate";
 import z from "zod";
 import type { ActionResult } from "@/lib/action-result";
-import { lessonContentSchema } from "./course-content-schemas";
 
 export type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
 
@@ -10,7 +9,6 @@ export type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" |
 // ============================================
 
 const courseIdSchema = z.string().min(1).max(100);
-const chapterIdSchema = z.string().min(1).max(100);
 const itemIdSchema = z.string().min(1).max(100);
 
 // ============================================

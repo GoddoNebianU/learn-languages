@@ -1,12 +1,18 @@
 import { getRateLimitConfig } from "@/lib/capability";
 import { repoCountAiActionsSince } from "@/modules/rate-limit/rate-limit-repository";
 
-const AI_ACTIONS = [
+/**
+ * 计入 daily 限流的 AI 操作。必须与 gateway.ts 的 ACTIVITY_MAP + explain 路由
+ * 实际记录的 action 字符串一致——漏一个就是计费漏洞（explain.text 曾长期只记
+ * 审计不计数）。
+ */
+export const AI_ACTIONS = [
   "translator.translate",
   "dictionary.lookup",
   "tts.synthesize",
   "translator.gen_ipa",
   "translator.gen_language",
+  "explain.text",
 ] as const;
 
 export async function checkRateLimit(

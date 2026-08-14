@@ -1,7 +1,7 @@
 "use server";
 
 import { requireUserId } from "@/modules/shared/action-utils";
-import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
+import { withActionErrorHandling } from "@/lib/action-result";
 import {
   serviceCreateRoom,
   serviceJoinRoom,
@@ -18,13 +18,13 @@ import {
   validateActionInputTransferOwnership,
   validateActionInputDissolveRoom,
   validateActionInputSearchRooms,
-  ActionOutputCreateRoom,
-  ActionOutputJoinRoom,
-  ActionOutputLeaveRoom,
-  ActionOutputTransferOwnership,
-  ActionOutputDissolveRoom,
-  ActionOutputSearchRooms,
-  ActionOutputGetActiveRooms,
+  type ActionOutputCreateRoom,
+  type ActionOutputJoinRoom,
+  type ActionOutputLeaveRoom,
+  type ActionOutputTransferOwnership,
+  type ActionOutputDissolveRoom,
+  type ActionOutputSearchRooms,
+  type ActionOutputGetActiveRooms,
 } from "./room-action-dto";
 
 export async function createRoom(input: unknown): Promise<ActionOutputCreateRoom> {

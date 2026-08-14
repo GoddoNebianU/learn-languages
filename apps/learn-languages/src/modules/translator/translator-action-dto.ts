@@ -1,4 +1,4 @@
-import { TSharedTranslationResult } from "@/shared/types/translator-type";
+import type { TSharedTranslationResult } from "@/shared/types/translator-type";
 import {
   LENGTH_MAX_LANGUAGE,
   LENGTH_MIN_LANGUAGE,

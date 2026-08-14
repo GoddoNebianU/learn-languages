@@ -6,13 +6,13 @@ import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { mapVisibility } from "./deck-helpers";
 import {
-  ActionInputToggleDeckFavorite,
-  ActionInputCheckDeckFavorite,
-  ActionInputCheckDeckFavorites,
-  ActionOutputToggleDeckFavorite,
-  ActionOutputCheckDeckFavorite,
-  ActionOutputCheckDeckFavorites,
-  ActionOutputGetUserFavoriteDecks,
+  type ActionInputToggleDeckFavorite,
+  type ActionInputCheckDeckFavorite,
+  type ActionInputCheckDeckFavorites,
+  type ActionOutputToggleDeckFavorite,
+  type ActionOutputCheckDeckFavorite,
+  type ActionOutputCheckDeckFavorites,
+  type ActionOutputGetUserFavoriteDecks,
   validateActionInputToggleDeckFavorite,
   validateActionInputCheckDeckFavorite,
   validateActionInputCheckDeckFavorites,

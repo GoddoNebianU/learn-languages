@@ -31,12 +31,12 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 
 ## 共享包分层
 
-| 包                | 耦合度          | 可 import                                                                     | 不可 import                                       |
-| ----------------- | --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------- |
-| `design-system`   | 零业务          | cn/CVA/Radix                                                                  | next/better-auth/Prisma/next-intl                 |
-| `shared-business` | i18n/auth-aware | next-intl                                                                     | better-auth（auth shape 经 props 透传）           |
-| `auth-tooling`    | auth 基础设施   | better-auth                                                                   | —                                                 |
-| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg / next/server（仅 `locale.ts` proxy 单一真源用） | better-auth/Prisma client（app 专属，用工厂注入） |
+| 包                | 耦合度          | 可 import                                                                                                 | 不可 import                                       |
+| ----------------- | --------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `design-system`   | 零业务          | cn/CVA/Radix/lucide-react                                                                                 | next/better-auth/Prisma/next-intl                 |
+| `shared-business` | i18n/auth-aware | next-intl                                                                                                 | better-auth（auth shape 经 props 透传）           |
+| `auth-tooling`    | auth 基础设施   | better-auth                                                                                               | —                                                 |
+| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg / zod（仅 AI wire DTO 契约）/ next/server（仅 `locale.ts` proxy 单一真源用） | better-auth/Prisma client（app 专属，用工厂注入） |
 
 - design-system 间距基准 = Tailwind 标准 4px：**禁止覆盖 `--spacing`/`--text-*`**（强制者:`lint` 的 check-tokens-no-override）
 - `createConsumerAuth(opts)`——消费者 better-auth 工厂，共享配置焊在工厂里，结构上不可能漂移
@@ -53,6 +53,7 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 - 登录入口唯一：消费者跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`；登出跳宿主 `/logout`（RFC 6265：子域无法清父域 cookie）
 - 消费者客户端不用 `useSession()`——session 通过 RSC 传 prop；`session.cookieCache` 已开启（maxAge: 60）
 - 消费者 auth schema 只读镜像，`pnpm db:push-safe`（守卫在前）
+- **Prisma 集成策略三种有意分歧**：宿主单 auth schema / learn-languages multiSchema 单库 / learn-together 双库双 client（`identity.prisma` 绝不 push）——地方法优先，不强制统一；重新评估条件：出现第 4 种策略或跨库事务需求
 
 消费者六条共性职责（登录入口/secure cookies/username plugin/signOut 两步/禁推 auth DDL/secret 同值）的**单一真源**在 [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)——两个消费者 app 的 `AGENTS.md` 只指向它，不复述。
 
@@ -62,7 +63,7 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 
 - **默认 cookie-based，无 URL locale 段**：根 proxy 首访按 `Accept-Language` 检测写 `locale` cookie；`LanguageSwitcher` 写 cookie + reload
 - **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`——该 app 自己的选择，不改变默认约定
-- **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`，AST 死键 + 翻译完整性是 CI gate）
+- **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`——AST 死键 + 翻译完整性；各 app 任务完成流程本地执行，monorepo 无 CI）
 - 共享 messages 跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`
 
 ## 本地开发

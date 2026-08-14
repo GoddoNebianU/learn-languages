@@ -13,9 +13,9 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 
 ### 内容清单
 
-- **33 UI 原语**：`accordion`、`alert`、`avatar`、`badge`、`button`、`card`、`container`、`dialog`、`dropdown-menu`、`empty-state`、`field`、`heading`、`icon-button`、`input`、`label`、`modal`、`navbar`、`popover`、`progress`、`range`、`scroll-area`、`segmented`、`select`、`separator`、`skeleton`、`spinner`、`stack`、`switch`、`table`、`tabs`、`text`、`textarea`、`tooltip`
+- **32 UI 原语**：`accordion`、`alert`、`avatar`、`badge`、`button`、`card`、`container`、`dialog`、`dropdown-menu`、`empty-state`、`field`、`heading`、`icon-button`、`input`、`label`、`modal`、`navbar`、`popover`、`progress`、`range`、`scroll-area`、`segmented`、`select`、`separator`、`skeleton`、`spinner`、`stack`、`switch`、`table`、`tabs`、`text`、`textarea`
 - **工具**：`cn`（clsx + tailwind-merge）
-- **主题**：`theme-provider`、`theme-presets`、`themes.json`（14 presets）、`tokens.css`
+- **主题**：`theme-provider`（内部消费 `theme-presets`/`themes.json`，二者无公开 subpath 导出）、`tokens.css`
 
 ### 发布形态
 

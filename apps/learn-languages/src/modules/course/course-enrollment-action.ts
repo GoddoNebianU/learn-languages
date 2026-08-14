@@ -5,12 +5,12 @@ import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-resul
 import { logActivity } from "@/modules/activity/activity-service";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import {
-  ActionInputEnrollCourse,
-  ActionInputUnenrollCourse,
-  ActionOutputEnrollCourse,
-  ActionOutputUnenrollCourse,
-  ActionOutputGetEnrolledCourses,
-  ActionOutputCheckEnrollment,
+  type ActionInputEnrollCourse,
+  type ActionInputUnenrollCourse,
+  type ActionOutputEnrollCourse,
+  type ActionOutputUnenrollCourse,
+  type ActionOutputGetEnrolledCourses,
+  type ActionOutputCheckEnrollment,
   validateActionInputEnrollCourse,
   validateActionInputUnenrollCourse,
 } from "./course-action-dto";

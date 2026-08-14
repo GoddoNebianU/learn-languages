@@ -14,7 +14,6 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { getUyghurManifest, getUyghurPage } from "@/lib/grammar/grammar-data";
 import { GRAMMAR_LANGUAGES } from "../../grammar-languages";
 import { GrammarChapterView } from "../GrammarChapterView";

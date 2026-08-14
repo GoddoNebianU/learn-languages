@@ -1,63 +1,15 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
+/**
+ * lint:auth — 每个 "use server" 导出都必须执行 auth 检查（引擎见
+ * `@lernu/auth-tooling/check-auth`，`// @public` 豁免语义亦在该处定义）。
+ *
+ * learn-together 是只读 SSO 消费者。仅有的 auth 入口是 getCurrentUserId
+ * （读取）和 requireUserId（守卫）。没有 admin/LLM 层（与 learn-languages
+ * 不同），因此不存在那些模式。
+ */
+import { runAuthCheck } from "@lernu/auth-tooling/check-auth";
 
-const ROOT = process.cwd();
-const WINDOW_LINES = 20;
-const PUBLIC_MARKER = "// @public";
-
-// learn-together 是只读 SSO 消费者。仅有的 auth 入口是 getCurrentUserId
-// （读取）和 requireUserId（守卫）。这里没有 admin/LLM 层（与
-// learn-languages 不同），因此不存在那些模式。
-const AUTH_PATTERNS = ["getCurrentUserId", "requireUserId"];
-
-function walk(dir: string, out: string[]) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") || entry.name === "generated") continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full, out);
-    else if (/\.ts$/.test(entry.name)) out.push(full);
-  }
-}
-
-const files: string[] = [];
-walk("src", files);
-
-type Finding = { file: string; fn: string; line: number };
-const findings: Finding[] = [];
-
-for (const filePath of files) {
-  const src = fs.readFileSync(filePath, "utf8");
-  if (!src.startsWith('"use server"') && !src.startsWith("'use server'")) continue;
-
-  const lines = src.split("\n");
-  const fnRegex = /export\s+(?:async\s+)?(?:function|const)\s+(\w+)/g;
-  let match: RegExpExecArray | null;
-
-  while ((match = fnRegex.exec(src)) !== null) {
-    const fnName = match[1];
-    const charIdx = match.index;
-    let lineNum = 1;
-    for (let i = 0; i < charIdx; i++) if (src[i] === "\n") lineNum++;
-
-    const prevLine = lines[lineNum - 2]?.trim() ?? "";
-    if (prevLine === PUBLIC_MARKER) continue;
-
-    const bodyLines = lines.slice(lineNum - 1, lineNum + WINDOW_LINES).join("\n");
-    const hasAuth = AUTH_PATTERNS.some((p) => bodyLines.includes(p));
-    if (!hasAuth) {
-      findings.push({ file: path.relative(ROOT, filePath), fn: fnName, line: lineNum });
-    }
-  }
-}
-
-if (findings.length > 0) {
-  console.error(`FAIL: ${findings.length} server action(s) missing auth check:\n`);
-  for (const f of findings) console.error(`  ${f.file}:${f.line}  ${f.fn}()`);
-  console.error(`\nFix options:`);
-  console.error(`  1. Call getCurrentUserId() / requireUserId() in the function`);
-  console.error(
-    `  2. Add '${PUBLIC_MARKER}' at top of file if ALL exports are intentionally public`
-  );
-  process.exit(1);
-}
-console.log(`PASS: all server actions have auth checks.`);
+runAuthCheck({
+  appName: "learn-together",
+  patterns: ["getCurrentUserId", "requireUserId"],
+  fixHints: ["Call getCurrentUserId() / requireUserId() in the function"],
+});

@@ -20,7 +20,7 @@ import { actionGetMyDecks } from "@/modules/deck/deck-action";
 import type { ActionOutputDeck } from "@/modules/deck/deck-action-dto";
 import type { CardType } from "@/modules/card/card-action-dto";
 import { toast } from "sonner";
-import { TSharedTranslationResult } from "@/shared/types/translator-type";
+import type { TSharedTranslationResult } from "@/shared/types/translator-type";
 import { Plus } from "lucide-react";
 import { useCapabilityStore, type CapabilityState } from "@/lib/capability/capability-store";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -40,7 +40,7 @@ export function TranslatorClient({ userId }: TranslatorClientProps) {
   const [customSourceLanguage, setCustomSourceLanguage] = useState<string>("");
   const [customTargetLanguage, setCustomTargetLanguage] = useState<string>("");
   const [translationResult, setTranslationResult] = useState<TSharedTranslationResult | null>(null);
-  const [needIpa, setNeedIpa] = useState(true);
+  const [needIpa] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [lastTranslation, setLastTranslation] = useState<{
     sourceText: string;

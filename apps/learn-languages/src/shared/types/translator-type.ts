@@ -1,22 +1,2 @@
-import { z } from "zod";
-
-export type TSharedTranslationResult = {
-  sourceText: string;
-  translatedText: string;
-  sourceLanguage: string;
-  targetLanguage: string;
-  sourceIpa: string;
-  targetIpa: string;
-};
-
-/**
- * 校验翻译结果的 schema（learn-ai 服务缓存读取时用）。与类型放在一起，避免静默漂移。
- */
-export const sharedTranslationResultSchema: z.ZodType<TSharedTranslationResult> = z.object({
-  sourceText: z.string(),
-  translatedText: z.string(),
-  sourceLanguage: z.string(),
-  targetLanguage: z.string(),
-  sourceIpa: z.string(),
-  targetIpa: z.string(),
-});
+export { sharedTranslationResultSchema } from "@lernu/infra-tooling/ai-dto";
+export type { TSharedTranslationResult } from "@lernu/infra-tooling/ai-dto";

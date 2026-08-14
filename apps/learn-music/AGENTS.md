@@ -10,8 +10,9 @@
 1. pnpm lint            # eslint
 2. pnpm lint:i18n       # AST 死键 + 翻译完整性
 3. pnpm lint:max-lines  # 400 行上限
-4. pnpm build           # 构建验证
-5. git commit           # 提交改动
+4. pnpm typecheck       # tsc --noEmit
+5. pnpm build           # 构建验证
+6. git commit           # 提交改动
 ```
 
 > 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。删除/重命名文件时，必须同步更新引用该文件的导入。公共钩子（pre-commit lint-staged）在根 `.husky/`。
@@ -84,6 +85,7 @@
 | `lint`           | `eslint`                                                  |
 | `lint:max-lines` | `tsx ../../scripts/lint/check-file-length.ts`             |
 | `lint:i18n`      | `tsx ../../scripts/lint/find-unused-i18n-keys.ts --check` |
+| `typecheck`      | `tsc --noEmit`                                            |
 | `format`         | `prettier --check .`                                      |
 | `format:fix`     | `prettier --write .`                                      |
 

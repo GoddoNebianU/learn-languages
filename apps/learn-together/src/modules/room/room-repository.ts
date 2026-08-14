@@ -2,17 +2,17 @@ import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
 import {
   LEFT_REASON,
-  RepoInputCreateRoom,
-  RepoInputGetRoomById,
-  RepoInputEnsureOpenMembership,
-  RepoInputLeaveMembership,
-  RepoInputTransferOwnership,
-  RepoInputDissolveRoom,
-  RepoInputIsOpenMember,
-  RepoInputGetActiveRooms,
-  RepoInputSearchActiveRooms,
-  RepoRoom,
-  RepoActiveRoom,
+  type RepoInputCreateRoom,
+  type RepoInputGetRoomById,
+  type RepoInputEnsureOpenMembership,
+  type RepoInputLeaveMembership,
+  type RepoInputTransferOwnership,
+  type RepoInputDissolveRoom,
+  type RepoInputIsOpenMember,
+  type RepoInputGetActiveRooms,
+  type RepoInputSearchActiveRooms,
+  type RepoRoom,
+  type RepoActiveRoom,
 } from "./room-repository-dto";
 
 const log = createLogger("room-repository");

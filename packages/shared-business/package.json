@@ -33,6 +33,14 @@
       "types": "./src/error-states.tsx",
       "import": "./src/error-states.tsx"
     },
+    "./error-page": {
+      "types": "./src/error-page.tsx",
+      "import": "./src/error-page.tsx"
+    },
+    "./not-found-page": {
+      "types": "./src/not-found-page.tsx",
+      "import": "./src/not-found-page.tsx"
+    },
     "./navbar-shell": {
       "types": "./src/navbar-shell.tsx",
       "import": "./src/navbar-shell.tsx"

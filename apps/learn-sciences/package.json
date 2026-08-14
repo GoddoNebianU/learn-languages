@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:max-lines": "tsx ../../scripts/lint/check-file-length.ts",
+    "lint:i18n": "tsx ../../scripts/lint/find-unused-i18n-keys.ts --check",
     "typecheck": "tsc --noEmit",
     "format": "prettier --check .",
     "format:fix": "prettier --write ."
@@ -39,18 +40,12 @@
     "esbuild": "^0.28.1",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.2.4",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.2.0",
     "postcss": "^8.4.45",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.22.4",
     "typescript": "~5.9.3"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": "eslint",
-    "*.{ts,tsx,css,json,md}": "prettier --check"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
