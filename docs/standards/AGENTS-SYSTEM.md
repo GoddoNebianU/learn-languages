@@ -77,24 +77,24 @@ L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只�
 
 <!-- generated:agents-map -->
 
-| 文件                                                   | 层级 | 主题                                         |
-| ------------------------------------------------------ | ---- | -------------------------------------------- |
-| `AGENTS.md`                                            | L0   | 学一切 · LERNU.CC                            |
-| `apps/learn-ai/AGENTS.md`                              | L1   | LEARN-AI · AI 网关服务（Hono）               |
-| `apps/learn-everything/AGENTS.md`                      | L1   | LEARN-EVERYTHING · 学一切                    |
-| `apps/learn-languages/AGENTS.md`                       | L1   | LEARN-LANGUAGES                              |
-| `apps/learn-languages/docs/course-design/AGENTS.md`    | L2   | 课程设计研究文档                             |
-| `apps/learn-languages/scripts/model-bakeoff/AGENTS.md` | L2   | Model Bake-off                               |
-| `apps/learn-music/AGENTS.md`                           | L1   | LEARN-MUSIC · 学音乐                         |
-| `apps/learn-music/src/lib/AGENTS.md`                   | L2   | src/lib — 业务逻辑与音频流水线               |
-| `apps/learn-sciences/AGENTS.md`                        | L1   | LEARN-SCIENCES · 学科学                      |
-| `apps/learn-together/AGENTS.md`                        | L1   | LEARN-TOGETHER · 学一起                      |
-| `apps/learn-together/src/lib/AGENTS.md`                | L2   | src/lib — 底层机制与锋利边缘                 |
-| `apps/learn-together/src/modules/AGENTS.md`            | L2   | src/modules — 三层纪律、测试纪律与 sync 语义 |
-| `packages/auth-tooling/AGENTS.md`                      | L1   | @lernu/auth-tooling                          |
-| `packages/design-system/AGENTS.md`                     | L1   | @goddonebianu/design-system                  |
-| `packages/infra-tooling/AGENTS.md`                     | L1   | @lernu/infra-tooling                         |
-| `packages/shared-business/AGENTS.md`                   | L1   | @lernu/shared-business                       |
-| `secrets/AGENTS.md`                                    | L2   | secrets/ — 部署密钥与基础设施配置            |
+| 文件                                                | 层级 | 主题                                         |
+| --------------------------------------------------- | ---- | -------------------------------------------- |
+| `AGENTS.md`                                         | L0   | 学一切 · LERNU.CC                            |
+| `apps/learn-ai/AGENTS.md`                           | L1   | LEARN-AI · AI 网关服务（Hono）               |
+| `apps/learn-everything/AGENTS.md`                   | L1   | LEARN-EVERYTHING · 学一切                    |
+| `apps/learn-languages/AGENTS.md`                    | L1   | LEARN-LANGUAGES                              |
+| `apps/learn-languages/docs/course-design/AGENTS.md` | L2   | 课程设计研究文档                             |
+| `apps/learn-languages/scripts/AGENTS.md`            | L2   | scripts — 内容生成与工具管线                 |
+| `apps/learn-music/AGENTS.md`                        | L1   | LEARN-MUSIC · 学音乐                         |
+| `apps/learn-music/src/lib/AGENTS.md`                | L2   | src/lib — 业务逻辑与音频流水线               |
+| `apps/learn-sciences/AGENTS.md`                     | L1   | LEARN-SCIENCES · 学科学                      |
+| `apps/learn-together/AGENTS.md`                     | L1   | LEARN-TOGETHER · 学一起                      |
+| `apps/learn-together/src/lib/AGENTS.md`             | L2   | src/lib — 底层机制与锋利边缘                 |
+| `apps/learn-together/src/modules/AGENTS.md`         | L2   | src/modules — 三层纪律、测试纪律与 sync 语义 |
+| `packages/auth-tooling/AGENTS.md`                   | L1   | @lernu/auth-tooling                          |
+| `packages/design-system/AGENTS.md`                  | L1   | @goddonebianu/design-system                  |
+| `packages/infra-tooling/AGENTS.md`                  | L1   | @lernu/infra-tooling                         |
+| `packages/shared-business/AGENTS.md`                | L1   | @lernu/shared-business                       |
+| `secrets/AGENTS.md`                                 | L2   | secrets/ — 部署密钥与基础设施配置            |
 
 <!-- /generated:agents-map -->

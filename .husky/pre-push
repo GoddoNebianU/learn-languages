@@ -1,6 +1,4 @@
-# Auth-schema 漂移守卫 — 运行宿主 + 2 个消费者。
+# Auth-schema 漂移守卫 — 宿主 + 2 个消费者（根 lint:auth-schema-drift 串联三端）。
 # 宿主拥有 auth DDL；消费者必须精确镜像它。若检测到任何 auth schema 漂移，
 # 此守卫会阻止 push。
-pnpm --filter learn-everything lint:auth-schema-drift
-pnpm --filter learn-languages lint:auth-schema-drift
-pnpm --filter learn-together lint:auth-schema-drift
+pnpm lint:auth-schema-drift
