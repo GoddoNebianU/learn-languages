@@ -10,7 +10,9 @@
     "pitchPractice": "Pitch Practice",
     "pitchPracticeDesc": "Ear training",
     "recorder": "Recorder Fingering",
-    "recorderDesc": "Recorder fingering chart lookup"
+    "recorderDesc": "Recorder fingering chart lookup",
+    "tinWhistle": "Tin Whistle Fingering",
+    "tinWhistleDesc": "D tin whistle fingering chart with click-to-hear playback"
   },
   "common": {
     "start": "Start",
@@ -57,6 +59,14 @@
     "noNotes": "Tap notes above to add",
     "play": "Play",
     "stop": "Stop"
+  },
+  "tinWhistle": {
+    "title": "Tin Whistle Fingering",
+    "firstOctave": "First octave",
+    "secondOctave": "Second octave (overblown)",
+    "clickHint": "Click a fingering diagram to hear the note",
+    "overblown": "Overblown",
+    "crossFingering": "Cross-fingering"
   },
   "shared": {
     "LanguageSwitcher": {

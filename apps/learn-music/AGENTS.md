@@ -23,7 +23,7 @@
 - **不要读取任何 process.env，也不要新增 env 校验文件**——`next build` 与 standalone server 都不需要业务环境变量，保持零 env 依赖（⚠ 未强制）
 - Piano/Canvas **不要用固定像素宽度**——必须响应式（flex-1 + CSS width:100%）（⚠ 未强制）
 - **不要**把 `@goddonebianu/design-system` 原语复制成本地组件——直接 import 原语（subpath 导入，禁 barrel）（⚠ 未强制）
-- **不要**把专业化组件（Piano / MyCanvas / AccuracyForm / RecorderFingering）替换成 design-system 原语——它们编码了业务特定的布局/绘图逻辑，可作为 `<Card>` 的子元素（⚠ 未强制）
+- **不要**把专业化组件（Piano / MyCanvas / AccuracyForm / RecorderFingering / TinWhistleFingering）替换成 design-system 原语——它们编码了业务特定的布局/绘图逻辑，可作为 `<Card>` 的子元素（⚠ 未强制）
 - **不要**把 `<Button leftIcon={...}>` 和 `asChild` 一起用——`asChild` 模式不渲染 `leftIcon` 包装；把图标放进子元素里（如 `<Button asChild><Link><Icon/>{text}</Link></Button>`）（⚠ 未强制）
 - **不要**硬编码用户可见字符串——所有用户可见文本必须用 `useTranslations()` / `getTranslations()` 的 `t()`，组件里不许硬编码中文/英文（⚠ 未强制）
 - **不要**只给一个 locale 加新 i18n key 而不同步所有 `SUPPORTED_LOCALES`——缺失 key 和空占位符永远失败，不走 baseline（强制者:`lint:i18n`）
@@ -67,7 +67,9 @@
 | 改精度显示        | `src/components/AccuracyForm.tsx`               | 7 列网格 + 进度条                                                                                                                                                                                   |
 | 改竖笛指法显示    | `src/components/RecorderFingering.tsx`          | 从 `public/recorder/zhifa.png` 做 CSS sprite 裁剪                                                                                                                                                   |
 | 改竖笛音名/键数据 | `src/lib/recorderData.ts`                       | 音 index、唱名映射、sprite 常量                                                                                                                                                                     |
-| 加/改翻译         | `messages/*.json`                               | key 结构：`navbar.*`、`home.*`、`common.*`、`pitchEcho.*`、`pitchPractice.*`、`recorder.*`、`shared.*`                                                                                              |
+| 改哨笛指法显示    | `src/components/TinWhistleFingering.tsx`        | 纯 CSS 六孔指法图（非 sprite，双主题安全）                                                                                                                                                          |
+| 改哨笛指法数据    | `src/lib/tinWhistleData.ts`                     | D 调哨笛指法表（15 音 × 6 孔）、MIDI→频率                                                                                                                                                           |
+| 加/改翻译         | `messages/*.json`                               | key 结构：`navbar.*`、`home.*`、`common.*`、`pitchEcho.*`、`pitchPractice.*`、`recorder.*`、`tinWhistle.*`、`shared.*`                                                                              |
 | 改 locale 配置    | `src/config/i18n.ts`                            | `SUPPORTED_LOCALES`、`DEFAULT_LOCALE`                                                                                                                                                               |
 | 改语言切换器      | `src/components/layout/LanguageSettings.tsx`    | 本地薄封装（cookie 变体）；实现在 `packages/shared-business/src/language-switcher.tsx`——下拉菜单写 `locale` cookie + `window.location.reload()`                                                     |
 | 改 proxy matcher  | `proxy.ts`（根）                                | 自定义 cookie-based locale 检测（Next.js 16 `proxy.ts`）                                                                                                                                            |

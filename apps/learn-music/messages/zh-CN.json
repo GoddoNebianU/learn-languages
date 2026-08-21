@@ -10,7 +10,9 @@
     "pitchPractice": "听音练习",
     "pitchPracticeDesc": "音感训练",
     "recorder": "竖笛指法",
-    "recorderDesc": "竖笛指法查询"
+    "recorderDesc": "竖笛指法查询",
+    "tinWhistle": "哨笛指法",
+    "tinWhistleDesc": "D 调哨笛指法表，点击试听"
   },
   "common": {
     "start": "开始",
@@ -57,6 +59,14 @@
     "noNotes": "点击上方唱名添加",
     "play": "试听",
     "stop": "停止"
+  },
+  "tinWhistle": {
+    "title": "哨笛指法",
+    "firstOctave": "第一八度",
+    "secondOctave": "第二八度（超吹）",
+    "clickHint": "点击指法图即可试听该音",
+    "overblown": "超吹",
+    "crossFingering": "交叉指法"
   },
   "shared": {
     "LanguageSwitcher": {

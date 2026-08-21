@@ -3,13 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
 import { Heading } from "@goddonebianu/design-system/heading";
-import { AudioLines, Ear, Wind } from "lucide-react";
+import { AudioLines, Ear, Music4, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type ToolEntry = {
   href: string;
-  titleKey: "pitchEcho" | "pitchPractice" | "recorder";
-  descKey: "pitchEchoDesc" | "pitchPracticeDesc" | "recorderDesc";
+  titleKey: "pitchEcho" | "pitchPractice" | "recorder" | "tinWhistle";
+  descKey: "pitchEchoDesc" | "pitchPracticeDesc" | "recorderDesc" | "tinWhistleDesc";
   icon: LucideIcon;
 };
 
@@ -17,6 +17,7 @@ const TOOLS: ToolEntry[] = [
   { href: "/pitch-echo", titleKey: "pitchEcho", descKey: "pitchEchoDesc", icon: AudioLines },
   { href: "/pitch-practice", titleKey: "pitchPractice", descKey: "pitchPracticeDesc", icon: Ear },
   { href: "/recorder", titleKey: "recorder", descKey: "recorderDesc", icon: Wind },
+  { href: "/tin-whistle", titleKey: "tinWhistle", descKey: "tinWhistleDesc", icon: Music4 },
 ];
 
 export default async function HomePage() {
@@ -30,7 +31,7 @@ export default async function HomePage() {
             {t("title")}
           </Heading>
         </div>
-        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TOOLS.map(({ href, titleKey, descKey, icon: Icon }) => (
             <Link key={href} href={href} className="block h-full">
               <Card

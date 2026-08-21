@@ -10,7 +10,9 @@
     "pitchPractice": "Pratique de Hauteur",
     "pitchPracticeDesc": "Entraînement de l'oreille",
     "recorder": "Doigté de Flûte",
-    "recorderDesc": "Recherche de tableau de doigté pour flûte à bec"
+    "recorderDesc": "Recherche de tableau de doigté pour flûte à bec",
+    "tinWhistle": "Doigté de Tin Whistle",
+    "tinWhistleDesc": "Tableau des doigtés du tin whistle en ré, avec écoute"
   },
   "common": {
     "start": "Démarrer",
@@ -57,6 +59,14 @@
     "noNotes": "Touchez les notes ci-dessus pour les ajouter",
     "play": "Lire",
     "stop": "Arrêter"
+  },
+  "tinWhistle": {
+    "title": "Doigté de Tin Whistle",
+    "firstOctave": "Première octave",
+    "secondOctave": "Deuxième octave (surblow)",
+    "clickHint": "Cliquez sur un doigté pour écouter la note",
+    "overblown": "Surblow",
+    "crossFingering": "Doigté fourché"
   },
   "shared": {
     "LanguageSwitcher": {

@@ -10,7 +10,9 @@
     "pitchPractice": "Tonalta Ekzercado",
     "pitchPracticeDesc": "Trejnado de orelo",
     "recorder": "Fingrado de Bekfluto",
-    "recorderDesc": "Serĉo de fingradtabelo por bekfluto"
+    "recorderDesc": "Serĉo de fingradtabelo por bekfluto",
+    "tinWhistle": "Fingrado de Stanfluto",
+    "tinWhistleDesc": "Fingradtabelo por stanfluto en D, kun aŭdeblaj tonoj"
   },
   "common": {
     "start": "Komenci",
@@ -57,6 +59,14 @@
     "noNotes": "Klaku suprajn notojn por aldoni",
     "play": "Ludi",
     "stop": "Haltigi"
+  },
+  "tinWhistle": {
+    "title": "Fingrado de Stanfluto",
+    "firstOctave": "Unua oktavo",
+    "secondOctave": "Dua oktavo (transblovo)",
+    "clickHint": "Klaku fingradon por aŭdi la tonon",
+    "overblown": "Transblovo",
+    "crossFingering": "Krucfingrado"
   },
   "shared": {
     "LanguageSwitcher": {

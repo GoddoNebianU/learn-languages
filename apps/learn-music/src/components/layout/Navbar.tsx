@@ -1,7 +1,7 @@
 import { NavbarShell } from "@lernu/shared-business/navbar-shell";
 import type { NavigationItem } from "@lernu/shared-business/mobile-menu";
 import { MobileMenu } from "@lernu/shared-business/mobile-menu";
-import { Home, AudioLines, Ear, Wind } from "lucide-react";
+import { Home, AudioLines, Ear, Music4, Wind } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LanguageSettings } from "./LanguageSettings";
 
@@ -17,6 +17,7 @@ export async function Navbar() {
     { label: tHome("pitchEcho"), href: "/pitch-echo", icon: <AudioLines size={18} /> },
     { label: tHome("pitchPractice"), href: "/pitch-practice", icon: <Ear size={18} /> },
     { label: tHome("recorder"), href: "/recorder", icon: <Wind size={18} /> },
+    { label: tHome("tinWhistle"), href: "/tin-whistle", icon: <Music4 size={18} /> },
   ];
 
   return (

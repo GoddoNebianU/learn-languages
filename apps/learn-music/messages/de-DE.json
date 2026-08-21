@@ -10,7 +10,9 @@
     "pitchPractice": "Tonhöhen-Übung",
     "pitchPracticeDesc": "Gehörbildung",
     "recorder": "Blockflöten-Griff",
-    "recorderDesc": "Nachschlag der Griffbrettpausen für Blockflöte"
+    "recorderDesc": "Nachschlag der Griffbrettpausen für Blockflöte",
+    "tinWhistle": "Tin-Whistle-Griff",
+    "tinWhistleDesc": "Grifftabelle für die Tin Whistle in D, zum Anhören"
   },
   "common": {
     "start": "Starten",
@@ -57,6 +59,14 @@
     "noNotes": "Tippe oben auf Noten, um sie hinzuzufügen",
     "play": "Abspielen",
     "stop": "Stopp"
+  },
+  "tinWhistle": {
+    "title": "Tin-Whistle-Griff",
+    "firstOctave": "Erste Oktave",
+    "secondOctave": "Zweite Oktave (Überblasen)",
+    "clickHint": "Klicke auf eine Griffweise, um die Note zu hören",
+    "overblown": "Überblasen",
+    "crossFingering": "Gabelgriff"
   },
   "shared": {
     "LanguageSwitcher": {
