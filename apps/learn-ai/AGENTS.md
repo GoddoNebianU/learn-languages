@@ -57,6 +57,7 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 | `postinstall` | `prisma generate \|\| true` |
 | `start`       | `tsx src/index.ts`          |
 | `test`        | `vitest run`                |
+| `lint`        | `eslint src`                |
 | `typecheck`   | `tsc --noEmit`              |
 
 <!-- /generated:commands -->

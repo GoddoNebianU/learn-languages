@@ -298,7 +298,7 @@ async function callPreprocessLLM(
 ): Promise<PreprocessResult> {
   const prompt = buildPreprocessPrompt(text, queryLang, retryHint);
 
-  const result = await getAnswer(
+  const raw = await getAnswer(
     [
       {
         role: "system",
@@ -311,8 +311,10 @@ async function callPreprocessLLM(
       },
     ],
     { jsonMode: true },
-  ).then((s) =>
-    parseAIGeneratedJSON<PreprocessResult>(s, preprocessResultSchema),
+  );
+  const result = parseAIGeneratedJSON<PreprocessResult>(
+    raw,
+    preprocessResultSchema,
   );
 
   return validatePreprocessResult(result);

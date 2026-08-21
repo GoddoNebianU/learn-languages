@@ -21,11 +21,11 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 
 ## 通用代码纪律
 
-- **禁 `as any` / `@ts-ignore` / `@ts-expect-error`**（⚠ 未强制：eslint 未开对应规则，靠 review）
-- **禁内联 SVG**——用 [lucide-react](https://lucide.dev/)（⚠ 未强制）
-- **禁原生 `confirm()` / `prompt()` / `alert()`**（⚠ 未强制）
+- **禁 `as any` / `@ts-ignore` / `@ts-expect-error`**（强制者:各 app `lint`，`no-explicit-any` / `ban-ts-comment`）
+- **禁内联 SVG**——用 [lucide-react](https://lucide.dev/)（强制者:各 app `lint`，`forbid-elements`）
+- **禁原生 `confirm()` / `prompt()` / `alert()`**（强制者:各 app `lint`，`no-alert`）
 - **禁手动 `useMemo` / `useCallback` / `memo()`**——React Compiler 已开启（强制者:各 app `lint`，react-hooks 系列规则）
-- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch（⚠ 未强制）
+- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch（强制者:各 app `lint`，`catch-or-return`）
 - **3 处以上同样逻辑抽共享工具**（⚠ 未强制：约定，宁重复勿过早抽象）
 - **RSC 不能向 Client Component 传函数**——传字符串/数字/布尔/普通对象；共享包组件 props 必须可序列化（⚠ 未强制：运行时才暴露）
 

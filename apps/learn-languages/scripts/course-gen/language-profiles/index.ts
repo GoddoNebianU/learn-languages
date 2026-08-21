@@ -10,7 +10,7 @@
  * 加载器。
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -141,10 +141,7 @@ function matchByLanguageField(lang: string): LanguageProfile | null {
 
 function listProfileFiles(): string[] {
   try {
-    // 避免导入 fs.promises 以保持同步且廉价。
-    const fs = require("node:fs") as typeof import("node:fs");
-    return fs
-      .readdirSync(PROFILES_DIR)
+    return readdirSync(PROFILES_DIR)
       .filter((f) => f.endsWith(".json"))
       .map((f) => join(PROFILES_DIR, f));
   } catch {

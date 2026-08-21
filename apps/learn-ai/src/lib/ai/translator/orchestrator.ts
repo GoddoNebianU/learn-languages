@@ -30,7 +30,7 @@ async function detectLanguage(text: string): Promise<LanguageDetectionResult> {
 `.trim();
 
   try {
-    const result = await getAnswer(
+    const raw = await getAnswer(
       [
         {
           role: "system",
@@ -42,11 +42,10 @@ async function detectLanguage(text: string): Promise<LanguageDetectionResult> {
         },
       ],
       { jsonMode: true },
-    ).then((s) =>
-      parseAIGeneratedJSON<LanguageDetectionResult>(
-        s,
-        languageDetectionResultSchema,
-      ),
+    );
+    const result = parseAIGeneratedJSON<LanguageDetectionResult>(
+      raw,
+      languageDetectionResultSchema,
     );
 
     if (typeof result.sourceLanguage !== "string" || !result.sourceLanguage) {

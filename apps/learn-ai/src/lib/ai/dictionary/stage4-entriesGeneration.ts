@@ -53,17 +53,16 @@ ${
 `.trim();
 
   try {
-    const result = await getAnswer(
+    const raw = await getAnswer(
       [
         { role: "system", content: "专业词典编纂专家，返回完整JSON词典数据。" },
         { role: "user", content: prompt },
       ],
       { jsonMode: true },
-    ).then((s) =>
-      parseAIGeneratedJSON<EntriesGenerationResult>(
-        s,
-        entriesGenerationResultSchema,
-      ),
+    );
+    const result = parseAIGeneratedJSON<EntriesGenerationResult>(
+      raw,
+      entriesGenerationResultSchema,
     );
 
     if (!result.entries?.length) {
