@@ -14,7 +14,9 @@ import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
 import { Heading } from "@goddonebianu/design-system/heading";
 
-const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
+// 高音 D 调哨笛：D 大调 = 全开 1–7；G 大调从 4（G5）起，经 ♭7（C♮6 交叉指法）跨入第二八度
+const D_MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
+const G_MAJOR_SCALE = ["4", "5", "6", "♭7", "1.", "2.", "3."];
 const PENTATONIC = ["1", "2", "3", "5", "6"];
 const TWO_OCTAVE_SCALE = [
   "1",
@@ -55,7 +57,8 @@ export default function TinWhistlePage() {
   ];
 
   const presets: NotePreset[] = [
-    { label: t("majorScale"), notes: MAJOR_SCALE },
+    { label: t("dMajor"), notes: D_MAJOR_SCALE },
+    { label: t("gMajor"), notes: G_MAJOR_SCALE },
     { label: t("pentatonic"), notes: PENTATONIC },
     { label: t("twoOctaveScale"), notes: TWO_OCTAVE_SCALE },
   ];

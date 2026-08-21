@@ -1,5 +1,6 @@
 /**
- * D 调哨笛（tin whistle / penny whistle）指法表数据。
+ * D 调哨笛（tin whistle / penny whistle）指法表数据——假定高音（soprano）D 调，
+ * 音域 D5 起；低音 D 哨笛整体低一个八度、指法相同。
  *
  * 哨笛是六孔全音阶（diatonic）乐器：正面 6 个指孔（左手 3 + 右手 3），无背孔。
  * holes 数组从吹嘴端数起（index 0 = 最靠近吹嘴），true = 按住。
