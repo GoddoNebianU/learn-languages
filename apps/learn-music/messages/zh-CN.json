@@ -75,7 +75,8 @@
     "backspace": "退格",
     "noNotes": "点击上方唱名添加",
     "play": "试听",
-    "stop": "停止"
+    "stop": "停止",
+    "fingeringLegend": "指法图例：● 全按 · ◐ 半孔 · ○ 打开"
   },
   "shared": {
     "LanguageSwitcher": {

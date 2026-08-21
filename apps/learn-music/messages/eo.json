@@ -75,7 +75,8 @@
     "backspace": "Forigi",
     "noNotes": "Klaku suprajn notojn por aldoni",
     "play": "Ludi",
-    "stop": "Haltigi"
+    "stop": "Haltigi",
+    "fingeringLegend": "Fingrado: ● kovrita · ◐ duona truo · ○ malfermita"
   },
   "shared": {
     "LanguageSwitcher": {

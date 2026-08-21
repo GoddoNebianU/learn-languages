@@ -127,6 +127,7 @@ export default function TinWhistlePage() {
           ) : (
             <div className="py-8 text-center text-sm text-muted-foreground">{t("noNotes")}</div>
           )}
+          <p className="mt-3 text-xs text-muted-foreground">{t("fingeringLegend")}</p>
         </Card>
       </div>
     </Container>

@@ -75,7 +75,8 @@
     "backspace": "Back",
     "noNotes": "Tap notes above to add",
     "play": "Play",
-    "stop": "Stop"
+    "stop": "Stop",
+    "fingeringLegend": "Fingering: ● covered · ◐ half-hole · ○ open"
   },
   "shared": {
     "LanguageSwitcher": {

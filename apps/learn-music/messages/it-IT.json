@@ -75,7 +75,8 @@
     "backspace": "Backspace",
     "noNotes": "Tocca le note sopra per aggiungerle",
     "play": "Riproduci",
-    "stop": "Ferma"
+    "stop": "Ferma",
+    "fingeringLegend": "Diteggiatura: ● chiuso · ◐ mezzo foro · ○ aperto"
   },
   "shared": {
     "LanguageSwitcher": {

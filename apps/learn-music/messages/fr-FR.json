@@ -75,7 +75,8 @@
     "backspace": "Retour",
     "noNotes": "Touchez les notes ci-dessus pour les ajouter",
     "play": "Lire",
-    "stop": "Arrêter"
+    "stop": "Arrêter",
+    "fingeringLegend": "Doigté : ● bouché · ◐ demi-trou · ○ ouvert"
   },
   "shared": {
     "LanguageSwitcher": {

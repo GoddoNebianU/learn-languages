@@ -75,7 +75,8 @@
     "backspace": "Borrar",
     "noNotes": "Toca las notas de arriba para añadirlas",
     "play": "Reproducir",
-    "stop": "Detener"
+    "stop": "Detener",
+    "fingeringLegend": "Digitación: ● tapado · ◐ medio agujero · ○ abierto"
   },
   "shared": {
     "LanguageSwitcher": {

@@ -75,7 +75,8 @@
     "backspace": "Löschen",
     "noNotes": "Tippe oben auf Noten, um sie hinzuzufügen",
     "play": "Abspielen",
-    "stop": "Stopp"
+    "stop": "Stopp",
+    "fingeringLegend": "Griffweise: ● gedeckt · ◐ halb gedeckt · ○ offen"
   },
   "shared": {
     "LanguageSwitcher": {
