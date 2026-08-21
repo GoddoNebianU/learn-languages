@@ -12,7 +12,7 @@
     "recorder": "Digitación de Flauta",
     "recorderDesc": "Consulta de la tabla de digitación para flauta dulce",
     "tinWhistle": "Digitación de Tin Whistle",
-    "tinWhistleDesc": "Tabla de digitaciones del tin whistle en re, con escucha"
+    "tinWhistleDesc": "Digitaciones y reproducción de secuencias del tin whistle en re (con tercera octava)"
   },
   "common": {
     "start": "Iniciar",
@@ -64,9 +64,17 @@
     "title": "Digitación de Tin Whistle",
     "firstOctave": "Primera octava",
     "secondOctave": "Segunda octava (soplo reforzado)",
-    "clickHint": "Haz clic en una digitación para escuchar la nota",
-    "overblown": "Soplo reforzado",
-    "crossFingering": "Digitación cruzada"
+    "thirdOctave": "Tercera octava (soplo muy reforzado)",
+    "solfege": "Solfeo",
+    "presets": "Preajustes",
+    "majorScale": "Mayor",
+    "pentatonic": "Pentatónica",
+    "twoOctaveScale": "Escala de dos octavas",
+    "clear": "Limpiar",
+    "backspace": "Borrar",
+    "noNotes": "Toca las notas de arriba para añadirlas",
+    "play": "Reproducir",
+    "stop": "Detener"
   },
   "shared": {
     "LanguageSwitcher": {

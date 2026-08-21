@@ -12,7 +12,7 @@
     "recorder": "Doigté de Flûte",
     "recorderDesc": "Recherche de tableau de doigté pour flûte à bec",
     "tinWhistle": "Doigté de Tin Whistle",
-    "tinWhistleDesc": "Tableau des doigtés du tin whistle en ré, avec écoute"
+    "tinWhistleDesc": "Doigtés et lecture de séquences du tin whistle en ré (avec troisième octave)"
   },
   "common": {
     "start": "Démarrer",
@@ -64,9 +64,17 @@
     "title": "Doigté de Tin Whistle",
     "firstOctave": "Première octave",
     "secondOctave": "Deuxième octave (surblow)",
-    "clickHint": "Cliquez sur un doigté pour écouter la note",
-    "overblown": "Surblow",
-    "crossFingering": "Doigté fourché"
+    "thirdOctave": "Troisième octave (surblow appuyé)",
+    "solfege": "Solfège",
+    "presets": "Préréglages",
+    "majorScale": "Majeur",
+    "pentatonic": "Pentatonique",
+    "twoOctaveScale": "Gamme sur deux octaves",
+    "clear": "Effacer",
+    "backspace": "Retour",
+    "noNotes": "Touchez les notes ci-dessus pour les ajouter",
+    "play": "Lire",
+    "stop": "Arrêter"
   },
   "shared": {
     "LanguageSwitcher": {

@@ -12,7 +12,7 @@
     "recorder": "竖笛指法",
     "recorderDesc": "竖笛指法查询",
     "tinWhistle": "哨笛指法",
-    "tinWhistleDesc": "D 调哨笛指法表，点击试听"
+    "tinWhistleDesc": "D 调哨笛指法与音序试听（含第三八度）"
   },
   "common": {
     "start": "开始",
@@ -64,9 +64,17 @@
     "title": "哨笛指法",
     "firstOctave": "第一八度",
     "secondOctave": "第二八度（超吹）",
-    "clickHint": "点击指法图即可试听该音",
-    "overblown": "超吹",
-    "crossFingering": "交叉指法"
+    "thirdOctave": "第三八度（强超吹）",
+    "solfege": "唱名",
+    "presets": "预设",
+    "majorScale": "大调",
+    "pentatonic": "五声音阶",
+    "twoOctaveScale": "两个八度音阶",
+    "clear": "清除",
+    "backspace": "退格",
+    "noNotes": "点击上方唱名添加",
+    "play": "试听",
+    "stop": "停止"
   },
   "shared": {
     "LanguageSwitcher": {

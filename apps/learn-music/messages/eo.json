@@ -12,7 +12,7 @@
     "recorder": "Fingrado de Bekfluto",
     "recorderDesc": "Serĉo de fingradtabelo por bekfluto",
     "tinWhistle": "Fingrado de Stanfluto",
-    "tinWhistleDesc": "Fingradtabelo por stanfluto en D, kun aŭdeblaj tonoj"
+    "tinWhistleDesc": "Fingrado kaj sekvencoludado por stanfluto en D (kun tria oktavo)"
   },
   "common": {
     "start": "Komenci",
@@ -64,9 +64,17 @@
     "title": "Fingrado de Stanfluto",
     "firstOctave": "Unua oktavo",
     "secondOctave": "Dua oktavo (transblovo)",
-    "clickHint": "Klaku fingradon por aŭdi la tonon",
-    "overblown": "Transblovo",
-    "crossFingering": "Krucfingrado"
+    "thirdOctave": "Tria oktavo (forta transblovo)",
+    "solfege": "Solfeĝo",
+    "presets": "Antaŭagordoj",
+    "majorScale": "Maĵora",
+    "pentatonic": "Pentatona",
+    "twoOctaveScale": "Duoktava gamo",
+    "clear": "Vakigi",
+    "backspace": "Forigi",
+    "noNotes": "Klaku suprajn notojn por aldoni",
+    "play": "Ludi",
+    "stop": "Haltigi"
   },
   "shared": {
     "LanguageSwitcher": {

@@ -70,7 +70,7 @@ export const PRACTICE_RANGE_TOTAL_MS = 2500; // “播放音域内所有音符�
 export const PRACTICE_INTERVAL_MS = 250; // 根音/目标音之间的间隔
 export const PRACTICE_PLAY_MS = 400; // 每个根音/目标音的时长
 
-// === 竖笛回放 ===
+// === 音序回放（竖笛/哨笛共用，useSequencePlayer 消费） ===
 export const RECORDER_NOTE_DURATION_MS = 450;
 export const RECORDER_NOTE_GAP_MS = 80;
 export const RECORDER_PEAK_GAIN = 0.35;

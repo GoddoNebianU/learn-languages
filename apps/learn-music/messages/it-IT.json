@@ -12,7 +12,7 @@
     "recorder": "Diteggiatura del Flauto",
     "recorderDesc": "Consulta della tabella di diteggiatura per flauto dolce",
     "tinWhistle": "Diteggiatura del Tin Whistle",
-    "tinWhistleDesc": "Tabella delle diteggiature del tin whistle in re, con ascolto"
+    "tinWhistleDesc": "Diteggiature e riproduzione di sequenze del tin whistle in re (con terza ottava)"
   },
   "common": {
     "start": "Avvia",
@@ -64,9 +64,17 @@
     "title": "Diteggiatura del Tin Whistle",
     "firstOctave": "Prima ottava",
     "secondOctave": "Seconda ottava (soffio rinforzato)",
-    "clickHint": "Clicca su una diteggiatura per ascoltare la nota",
-    "overblown": "Soffio rinforzato",
-    "crossFingering": "Diteggiatura incrociata"
+    "thirdOctave": "Terza ottava (soffio molto rinforzato)",
+    "solfege": "Solfeggio",
+    "presets": "Preimpostazioni",
+    "majorScale": "Maggiore",
+    "pentatonic": "Pentatonica",
+    "twoOctaveScale": "Scala di due ottave",
+    "clear": "Cancella",
+    "backspace": "Backspace",
+    "noNotes": "Tocca le note sopra per aggiungerle",
+    "play": "Riproduci",
+    "stop": "Ferma"
   },
   "shared": {
     "LanguageSwitcher": {

@@ -1,8 +1,10 @@
 "use client";
 
-import { Delete, Trash2, Play, Square } from "lucide-react";
+import { Play, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, useRef } from "react";
+import { useState } from "react";
+import { NoteSequenceCard } from "@/components/NoteSequenceCard";
+import type { NoteGroup, NotePreset } from "@/components/NoteSequenceCard";
 import { RecorderFingering } from "@/components/RecorderFingering";
 import {
   KEY_NAMES,
@@ -10,19 +12,12 @@ import {
   getSolfegeForKey,
   getFrequencyForNoteIndex,
 } from "@/lib/recorderData";
-import {
-  RECORDER_ATTACK_S,
-  RECORDER_NOTE_DURATION_MS,
-  RECORDER_NOTE_GAP_MS,
-  RECORDER_PEAK_GAIN,
-  RECORDER_RELEASE_RAMP_S,
-} from "@/lib/config";
+import { useNoteSequence } from "@/lib/useNoteSequence";
+import { useSequencePlayer } from "@/lib/useSequencePlayer";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { Container } from "@goddonebianu/design-system/container";
 import { Heading } from "@goddonebianu/design-system/heading";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
 import { Text } from "@goddonebianu/design-system/text";
 
 const MAJOR_SCALE = ["1", "2", "3", "4", "5", "6", "7"];
@@ -32,82 +27,38 @@ const PENTATONIC = ["1", "2", "3", "5", "6"];
 export default function RecorderPage() {
   const t = useTranslations("recorder");
   const [keyIndex, setKeyIndex] = useState(0);
-  const [solfegeSeq, setSolfegeSeq] = useState<string[]>([]);
-  const [playing, setPlaying] = useState(false);
-  const playingRef = useRef(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
+  const { seq, addNote, removeLast, clearAll, loadPreset } = useNoteSequence();
+  const { playing, play, stop } = useSequencePlayer({
+    getFrequency: (s) => {
+      const idx = getNoteIndexForKey(keyIndex, s);
+      return idx === null ? null : getFrequencyForNoteIndex(idx);
+    },
+  });
 
-  const noteIndexes = solfegeSeq
+  const noteIndexes = seq
     .map((s) => getNoteIndexForKey(keyIndex, s))
     .filter((n): n is number => n !== null);
 
   const availableSolfege = getSolfegeForKey(keyIndex);
 
-  const addNote = (s: string) => {
-    setSolfegeSeq((prev) => [...prev, s]);
-  };
+  const groups: NoteGroup[] = [
+    { notes: availableSolfege.lower, compact: true },
+    { notes: availableSolfege.base },
+    { notes: availableSolfege.upper, compact: true },
+  ];
 
-  const removeLast = () => {
-    setSolfegeSeq((prev) => prev.slice(0, -1));
-  };
+  const presets: NotePreset[] = [
+    { label: t("majorScale"), notes: MAJOR_SCALE },
+    { label: t("minorScale"), notes: NATURAL_MINOR },
+    { label: t("pentatonic"), notes: PENTATONIC },
+  ];
 
-  const clearAll = () => {
-    setSolfegeSeq([]);
-  };
-
-  const loadPreset = (notes: string[]) => {
-    setSolfegeSeq(notes);
-  };
-
-  const stopPlaying = () => {
-    playingRef.current = false;
-    setPlaying(false);
-    if (audioCtxRef.current) {
-      audioCtxRef.current.close();
-      audioCtxRef.current = null;
+  const handleToggle = () => {
+    if (playing) {
+      stop();
+    } else {
+      play(seq);
     }
-  };
-
-  const playNotes = async () => {
-    if (noteIndexes.length === 0 || playingRef.current) return;
-
-    playingRef.current = true;
-    setPlaying(true);
-
-    const ctx = new AudioContext();
-    audioCtxRef.current = ctx;
-
-    const sequence = [...noteIndexes, ...noteIndexes.slice().reverse()];
-
-    for (let i = 0; i < sequence.length; i++) {
-      if (!playingRef.current) break;
-
-      const freq = getFrequencyForNoteIndex(sequence[i]);
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "triangle";
-      osc.frequency.value = freq;
-
-      const now = ctx.currentTime;
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(RECORDER_PEAK_GAIN, now + RECORDER_ATTACK_S);
-      gain.gain.setValueAtTime(
-        RECORDER_PEAK_GAIN,
-        now + RECORDER_NOTE_DURATION_MS / 1000 - RECORDER_RELEASE_RAMP_S
-      );
-      gain.gain.linearRampToValueAtTime(0, now + RECORDER_NOTE_DURATION_MS / 1000);
-
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + RECORDER_NOTE_DURATION_MS / 1000);
-
-      await new Promise<void>((r) =>
-        setTimeout(r, RECORDER_NOTE_DURATION_MS + RECORDER_NOTE_GAP_MS)
-      );
-    }
-
-    stopPlaying();
   };
 
   return (
@@ -128,7 +79,7 @@ export default function RecorderPage() {
                   selected={keyIndex === idx}
                   onClick={() => {
                     setKeyIndex(idx);
-                    setSolfegeSeq([]);
+                    clearAll();
                   }}
                 >
                   {name}
@@ -138,85 +89,28 @@ export default function RecorderPage() {
           </div>
         </Card>
 
-        <Card padding="md">
-          <div className="flex flex-col gap-3">
-            <Text as="label" size="sm" weight="medium" tone="muted">
-              {t("solfege")}
-            </Text>
-
-            <div className="flex flex-wrap gap-1.5">
-              {availableSolfege.lower.map((s) => (
-                <Button
-                  key={s}
-                  size="sm"
-                  variant="secondary"
-                  className="text-xs"
-                  onClick={() => addNote(s)}
-                >
-                  {s}
-                </Button>
-              ))}
-              {availableSolfege.base.map((s) => (
-                <Button key={s} size="sm" variant="secondary" onClick={() => addNote(s)}>
-                  {s}
-                </Button>
-              ))}
-              {availableSolfege.upper.map((s) => (
-                <Button
-                  key={s}
-                  size="sm"
-                  variant="secondary"
-                  className="text-xs"
-                  onClick={() => addNote(s)}
-                >
-                  {s}
-                </Button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Input
-                readOnly
-                value={solfegeSeq.join(" ")}
-                placeholder={t("noNotes")}
-                className="min-h-[2.5rem] flex-1"
-              />
-              <IconButton
-                icon={<Delete className="h-4 w-4" />}
-                tone="muted"
-                onClick={removeLast}
-                disabled={solfegeSeq.length === 0}
-                title={t("backspace")}
-              />
-              <IconButton
-                icon={<Trash2 className="h-4 w-4" />}
-                tone="danger"
-                onClick={clearAll}
-                disabled={solfegeSeq.length === 0}
-                title={t("clear")}
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted-foreground">{t("presets")}:</span>
-              <Button size="sm" variant="outline" onClick={() => loadPreset(MAJOR_SCALE)}>
-                {t("majorScale")}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => loadPreset(NATURAL_MINOR)}>
-                {t("minorScale")}
-              </Button>
-              <Button size="sm" variant="outline" onClick={() => loadPreset(PENTATONIC)}>
-                {t("pentatonic")}
-              </Button>
-            </div>
-          </div>
-        </Card>
+        <NoteSequenceCard
+          groups={groups}
+          presets={presets}
+          seq={seq}
+          labels={{
+            solfege: t("solfege"),
+            presets: t("presets"),
+            backspace: t("backspace"),
+            clear: t("clear"),
+            noNotes: t("noNotes"),
+          }}
+          onAdd={addNote}
+          onRemoveLast={removeLast}
+          onClear={clearAll}
+          onLoadPreset={loadPreset}
+        />
 
         <Card padding="md">
           <Button
             variant={playing ? "destructive" : "default"}
             disabled={!playing && noteIndexes.length === 0}
-            onClick={playing ? stopPlaying : playNotes}
+            onClick={handleToggle}
           >
             {playing ? (
               <>
