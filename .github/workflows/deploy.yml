@@ -109,11 +109,6 @@ jobs:
         run: pnpm lint
       - name: typecheck
         run: pnpm typecheck
-      # lint:docs 规则 #3 校验文档路径指针：learn-sciences AGENTS.md 引用
-      # public/sw.js（serwist 构建产物、gitignored，干净 checkout 不存在）——
-      # 先单跑 serwist build 生成（~2s，无 .next 也能写文件；precache 空列表不影响 docs lint）。
-      - name: Generate serwist sw.js (docs pointer)
-        run: pnpm --filter learn-sciences exec serwist build
       - name: lint:docs
         run: pnpm lint:docs
       # 注:lint:auth-schema-drift 需直连 DB，不进 CI——仍由本地 .husky/pre-push
