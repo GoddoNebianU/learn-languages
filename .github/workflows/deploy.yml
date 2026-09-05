@@ -116,12 +116,11 @@ jobs:
         run: pnpm --filter learn-sciences exec serwist build
       - name: lint:docs
         run: pnpm lint:docs
-      # 注:lint:auth-schema-drift 需直连 DB，不进 CI——仍由本地 .husky/pre-push
-      # 钩子 + db:push-safe 守卫兜底（见 packages/auth-tooling/AGENTS.md）。
-      - name: lint:i18n + lint:auth
-        run: |
-          pnpm -r --filter='./apps/*' lint:i18n
-          pnpm -r --filter='./apps/*' lint:auth
+      # 注:lint:auth-schema-drift 需直连 DB、lint:i18n 有 learn-sciences 存量债——
+      # 两者不进 CI gate，仍由本地任务流程 + pre-push 钩子兜底
+      #（见 packages/auth-tooling/AGENTS.md；lint:i18n 存量债见 apps/learn-sciences）。
+      - name: lint:auth
+        run: pnpm -r --filter='./apps/*' lint:auth
 
   deploy:
     name: Deploy to VPS

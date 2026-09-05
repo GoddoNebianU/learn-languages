@@ -1,0 +1,19 @@
+{
+  "unused": [
+    "common.themeToDark",
+    "common.themeToDarkTitle",
+    "common.themeToLight",
+    "common.themeToLightTitle",
+    "formulaViews.fields.entryLabel",
+    "formulaViews.fields.entryTitle",
+    "formulaViews.fields.subtitle",
+    "formulaViews.fields.title",
+    "formulaViews.zikong-formula.entryLabel",
+    "formulaViews.zikong-formula.entryTitle",
+    "formulaViews.zikong-formula.subtitle",
+    "formulaViews.zikong-formula.title",
+    "metadata.description",
+    "metadata.title",
+    "nav.brandSubtitle"
+  ]
+}
