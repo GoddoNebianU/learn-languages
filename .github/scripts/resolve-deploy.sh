@@ -73,8 +73,6 @@ for f in "${CHANGED[@]}"; do
       CRON_ANY=1; CRON_NONENV=1 ;;
     apps/*/.env)
       : ;;
-    *i18n-unused-baseline.json)
-      : ;; # i18n 工具基线（本地 lint 维护文件），非运行时产物
     apps/*)
       HIT=0
       for a in "${APPS[@]}"; do
