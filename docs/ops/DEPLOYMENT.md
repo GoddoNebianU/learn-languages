@@ -2,9 +2,32 @@
 
 生命周期: 长期
 
-唯一真源：本机 build → push TCR → VPS pull → restart。VPS 2c2g，**绝不在 VPS 上编译**（OOM → SSH 不可达）。
+唯一真源：build（本机 或 GitHub-hosted runner）→ push TCR → VPS pull → restart。VPS 2c2g，**绝不在 VPS 上编译**（OOM → SSH 不可达）。
 
 ## 唯一流程
+
+**默认走 GitHub-hosted CI（push main → 自动部署，带 lint/typecheck gate）；本机 `scripts/deploy.sh` 是同一逻辑的 manual 执行体（回退/本地验证用）。CI 与脚本等价——workflow 只是触发 + 决策，部署动作永远调下面的脚本，不写第二遍逻辑。**
+
+### CI（默认，`.github/workflows/deploy.yml`）
+
+push main（命中 `apps/**` `packages/**` `cron/**` Dockerfile*/compose/package.json/pnpm-lock/scripts 路径）→ resolve job 按 diff 自动判定 scope（决策规则唯一真源：`.github/scripts/resolve-deploy.sh`）：
+
+| push 内容                                                     | CI 动作                               |
+| ------------------------------------------------------------- | ------------------------------------- |
+| 共享包 / Dockerfile* / compose / pnpm-lock / scripts / 多 app | 全量 `./scripts/deploy.sh`            |
+| 单个 app 源码（含 prisma、该 app 的 Dockerfile）              | `./scripts/deploy.sh <app>`           |
+| 只改 `.env.production` 且 diff 无 `NEXT_PUBLIC_*`             | `./scripts/update-env.sh`（env-only） |
+| 只改 `apps/*/.env`（dev）/ docs / .github                     | 不部署                                |
+
+`workflow_dispatch`：手动选 app / env-only——远程发版、回滚后重推、env 修正的入口。并发串行化（concurrency group），同栈 compose 操作不会打架。
+
+**CI 前置 gate**（run 内）：全仓 `pnpm lint` / `typecheck` / `lint:docs` / 各 app `lint:i18n`+`lint:auth`。auth schema 漂移守卫需直连 dev DB → **不进 CI**，仍由本地 `.husky/pre-push` 兜底。
+
+**schema 变更顺序铁律（CI 时代新增责任）**：先推 dev + prod DB，**再** push 代码——CI 会立刻自动部署代码；CI 无法知道 DB 是否就绪，顺序只能由人保证（漏了 = 新代码读/写不存在的列 → 500）。
+
+**runner 网络差异**：海外 runner 拉 `docker.1ms.run`（国内镜像）不可靠 → base image 已参数化（见下「CI 构建差异」）。跨洋 push（美国 runner → 腾讯 TCR）慢/可能不稳：全量一次可能 20–40+ 分钟；常规单 app 改动只重建/推送一个镜像。
+
+### 本机脚本（manual / 回退）
 
 ```bash
 ./scripts/deploy.sh              # 全量：build + push + VPS deploy
@@ -53,11 +76,21 @@ VPS `/opt/lernu.cc/` 由 `deploy.sh` 在**全量**部署时清空（保留 `dock
 - **运行时 secret 改值**：编辑本机 `.env.production` → `./scripts/update-env.sh`（无需 rebuild）。
 - **改 `NEXT_PUBLIC_*`**：必须 rebuild 镜像（值烘焙进 JS bundle），用 `./scripts/deploy.sh`。
 
-## 部署前必检
+## GitHub-hosted CI 特有（接线 + 长期注意）
 
-1. 本机 `docker compose build` 全通过（不跳过！）
-2. schema 变了？dev + prod DB 已更新？
-3. 共享包变了？所有消费端都 rebuild 了？
+- **repo secrets**（Settings → Secrets and variables → Actions）：`TCR_USERNAME` / `TCR_PASSWORD`（runner push 镜像用）；`VPS_SSH_KEY`（专用 ed25519 私钥，公钥已在 VPS `~/.ssh/authorized_keys`；runner 每次写入 `~/.ssh/id_ed25519`）。缺 secret 时 workflow 显式报错，不静默失败。
+- **CI build 与本地差异（base image 参数化，真源 = `docker-compose.yml` build args 默认值）**：
+  - 本机默认 `docker.1ms.run/library/node:22-slim` / `alpine:3.20`（国内镜像，本地快）。
+  - CI 海外 runner export `NODE_BASE_IMAGE=node:22-slim`、`CRON_BASE_IMAGE=alpine:3.20`（Docker Hub 官方，runner 有镜像缓存）；`NPM_REGISTRY` 默认仍是腾讯镜像（海外可达），若变慢可加 export `NPM_REGISTRY=https://registry.npmjs.org`。Dockerfile 的 ARG 默认值与 compose 默认保持一致（standalone build 也能跑）。
+- **CI 与 env**：`.env.production` 在 git（信任私有仓库），CI checkout 后行为与本机一致（NEXT_PUBLIC 提取 → build；其余 scp → VPS）。`apps/*/.env`（dev）改动不触发部署。
+- **镜像 tag 仍是 git short sha**（`deploy.sh` 在 runner 的 checkout HEAD 处计算）——CI 部署与回滚记录有据可依。
+- **runner 是临时机器**：无本地 docker 层缓存，冷构建全量较慢；常规单 app 部署只重建一个镜像，是全 GH-hosted 下的推荐日常路径。
+
+## 部署前必检（CI 自动跑；本机 manual 时自查）
+
+1. CI gate（lint / typecheck / i18n / docs）绿；本机 manual 时本地 `docker compose build` 全通过（不跳过！）
+2. schema 变了？dev + prod DB 已更新——**先于 push**（CI 会立刻自动部署代码）
+3. 共享包变了？所有消费端都 rebuild 了（CI 判定为全量，覆盖此条）
 
 ## smoke test
 
@@ -73,7 +106,9 @@ docker compose logs cron --tail 5  # cron sweep
 
 ## rollback
 
-`git reset --hard <good-sha>` → 本机 rebuild → push → VPS pull + recreate。schema 变更不可自动回滚。
+- **CI（默认）**：`git revert <good-sha>` 推 main → workflow 自动全量重建部署（镜像 tag = 新 commit sha，代码回到旧行为）。schema 变更不可自动回滚。
+- **本机 manual**：`git reset --hard <good-sha>` → 本机 rebuild → push → VPS pull + recreate。
+- **点单回滚**：`workflow_dispatch` 手动选 app（部署当前 main HEAD 对应镜像），适合单个 app 紧急回退。
 
 ## CF Tunnel
 

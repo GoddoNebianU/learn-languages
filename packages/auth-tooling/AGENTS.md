@@ -39,7 +39,7 @@ lernu.cc 的 auth 基础设施包：SSO origins 单一来源 + 消费者 auth �
 1. **表存在性**：DB `pg_tables` 中每个 auth 表必须被 schema.prisma 的 `@@schema("auth")` 模型镜像——未镜像的表会被 db push DROP。
 2. **identity 列**：4 身份模型（User/Session/Account/Verification）的标量 name/type/nullability/default/单列 unique 逐一比对 `information_schema.columns` + `pg_index`。relation 字段忽略（各消费者 back-relations 按 design diverge）。
 
-**三层强制**：(1) `pnpm db:push-safe` 守卫在前（drift 则 push 不执行）(2) `.husky/pre-push` 钩子（任何 `git push` 前）(3) 根 `pnpm lint:auth-schema-drift` 链 + 各 app 任务完成流程（本地执行——monorepo 无 CI）。消费者与宿主的 lint 脚本都调本守卫；`mode` 仅影响输出标签。
+**三层强制**：(1) `pnpm db:push-safe` 守卫在前（drift 则 push 不执行）(2) `.husky/pre-push` 钩子（任何 `git push` 前）(3) 根 `pnpm lint:auth-schema-drift` 链 + 各 app 任务完成流程（本地执行——守卫需直连 DB，不进 CI gate）。消费者与宿主的 lint 脚本都调本守卫；`mode` 仅影响输出标签。
 
 ## 维护
 
