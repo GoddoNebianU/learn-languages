@@ -3,15 +3,10 @@
     "home": "باشبەت",
     "back": "دەرس پىلانىغا قايتىش",
     "close": "تاقاش",
-    "openMenu": "تىزىملىكنى ئېچىش",
-    "themeToLightTitle": "يورۇق ھالەتكە ئۆتۈش",
-    "themeToDarkTitle": "قاراڭغۇ ھالەتكە ئۆتۈش",
-    "themeToLight": "يورۇق ئۇسلۇبقا ئۆتۈش",
-    "themeToDark": "قاراڭغۇ ئۇسلۇبقا ئۆتۈش"
+    "openMenu": "تىزىملىكنى ئېچىش"
   },
   "nav": {
     "brand": "ئىلىم ئۆگىنىش",
-    "brandSubtitle": "دەرس پىلانى قوللانمىسى",
     "rootCrumb": "ئېلېكترون تېخنىكىسى ئاساسى",
     "pathAria": "يول",
     "sidebarAria": "باب يولباشلاش",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "ئېلېكتر ماگنىت مەيدانى ۋە دولقۇن",
-      "subtitle": "فورمۇلا قوللانمىسى · {formulaCount} فورمۇلا · {symbolCount} بەلگە",
-      "entryLabel": "ئېلېكتر مەيدانى فورمىلىلىرى",
-      "entryTitle": "ئېلېكتر ماگنىت مەيدانى ۋە دولقۇن · فورمۇلا قوللانمىسى"
+      "subtitle": "فورمۇلا قوللانمىسى · {formulaCount} فورمۇلا · {symbolCount} بەلگە"
     },
     "zikong-formula": {
       "title": "ئاپتوماتىك كونترول نەزەرىيىسى",
-      "subtitle": "فورمۇلا قوللانمىسى · {formulaCount} فورمۇلا · {symbolCount} بەلگە",
-      "entryLabel": "كونترول فورمىلىلىرى",
-      "entryTitle": "ئاپتوماتىك كونترول نەزەرىيىسى · فورمۇلا قوللانمىسى"
+      "subtitle": "فورمۇلا قوللانمىسى · {formulaCount} فورمۇلا · {symbolCount} بەلگە"
     }
   },
   "metadata": {

@@ -3,15 +3,10 @@
     "home": "主页",
     "back": "返回考纲",
     "close": "关闭",
-    "openMenu": "打开菜单",
-    "themeToLightTitle": "切换到亮色",
-    "themeToDarkTitle": "切换到暗色",
-    "themeToLight": "切换到亮色主题",
-    "themeToDark": "切换到暗色主题"
+    "openMenu": "打开菜单"
   },
   "nav": {
     "brand": "学科学",
-    "brandSubtitle": "考纲手册",
     "rootCrumb": "电子技术基础",
     "pathAria": "路径",
     "sidebarAria": "章节导航",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "电磁场与电磁波",
-      "subtitle": "公式手册 · {formulaCount} 式 · {symbolCount} 符号",
-      "entryLabel": "电磁场公式",
-      "entryTitle": "电磁场与电磁波 · 公式手册"
+      "subtitle": "公式手册 · {formulaCount} 式 · {symbolCount} 符号"
     },
     "zikong-formula": {
       "title": "自动控制原理",
-      "subtitle": "公式手册 · {formulaCount} 式 · {symbolCount} 符号",
-      "entryLabel": "自控公式",
-      "entryTitle": "自动控制原理 · 公式手册"
+      "subtitle": "公式手册 · {formulaCount} 式 · {symbolCount} 符号"
     }
   },
   "metadata": {

@@ -3,15 +3,10 @@
     "home": "Start",
     "back": "Zurück zum Lehrplan",
     "close": "Schließen",
-    "openMenu": "Menü öffnen",
-    "themeToLightTitle": "Zu Hell wechseln",
-    "themeToDarkTitle": "Zu Dunkel wechseln",
-    "themeToLight": "Zum hellen Design wechseln",
-    "themeToDark": "Zum dunklen Design wechseln"
+    "openMenu": "Menü öffnen"
   },
   "nav": {
     "brand": "Wissenschaft Lernen",
-    "brandSubtitle": "Lehrplan-Handbuch",
     "rootCrumb": "Grundlagen der Elektronik",
     "pathAria": "Pfad",
     "sidebarAria": "Kapitelnavigation",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "Elektromagnetische Felder und Wellen",
-      "subtitle": "Formelsammlung · {formulaCount} Formeln · {symbolCount} Symbole",
-      "entryLabel": "EM-Feld-Formeln",
-      "entryTitle": "Elektromagnetische Felder und Wellen · Formelsammlung"
+      "subtitle": "Formelsammlung · {formulaCount} Formeln · {symbolCount} Symbole"
     },
     "zikong-formula": {
       "title": "Theorie der automatischen Regelung",
-      "subtitle": "Formelsammlung · {formulaCount} Formeln · {symbolCount} Symbole",
-      "entryLabel": "Regelungs-Formeln",
-      "entryTitle": "Theorie der automatischen Regelung · Formelsammlung"
+      "subtitle": "Formelsammlung · {formulaCount} Formeln · {symbolCount} Symbole"
     }
   },
   "metadata": {

@@ -54,7 +54,7 @@ export const serverEnv = createEnv({
   // t3-env 的文档化 hook（env.t3.gg/docs/core#createfinalschema）。在
   // 逐 key schema 解析后运行，可表达跨 key 规则：CRON_SECRET 在生产运行时
   // 条件必填。
-  createFinalSchema: (shape, _isServer) =>
+  createFinalSchema: (shape) =>
     z.object(shape).superRefine((data, ctx) => {
       if (data.NODE_ENV === "production" && !data.CRON_SECRET) {
         ctx.addIssue({

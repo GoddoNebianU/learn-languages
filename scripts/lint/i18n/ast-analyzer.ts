@@ -28,6 +28,18 @@ function literalText(node: ts.Node | undefined): string | null {
   return null;
 }
 
+/** 从 next-intl v4 对象形态调用参数里取 namespace 字符串（无则 null）。 */
+function extractObjectNamespace(
+  node: ts.ObjectLiteralExpression,
+): string | null {
+  for (const prop of node.properties) {
+    if (!ts.isPropertyAssignment(prop) || !ts.isIdentifier(prop.name)) continue;
+    if (prop.name.text !== "namespace") continue;
+    return literalText(prop.initializer);
+  }
+  return null;
+}
+
 /** 对于一个调用表达式，返回其基础标识符名（foo() 与 foo.bar() 均返回 foo）。 */
 function baseCalleeName(call: ts.CallExpression): string | null {
   const e = call.expression;
@@ -170,7 +182,16 @@ function analyzeFile(
       )
         continue;
       const nsArg = init.arguments[0];
-      const ns = nsArg ? literalText(nsArg) : null;
+      // next-intl v4 支持对象形态：useTranslations({ namespace }) /
+      // getTranslations({ locale, namespace }) —— 从对象字面量里取 namespace
+      // 字符串，保证与位置参数形态等价（learn-sciences 静态 [locale] 预渲染
+      // 的 generateMetadata 依赖此形态取按 locale 的 title/description）。
+      const ns =
+        nsArg && ts.isObjectLiteralExpression(nsArg)
+          ? extractObjectNamespace(nsArg)
+          : nsArg
+            ? literalText(nsArg)
+            : null;
       if (ns === null) {
         rootNamespaceSites.push(
           `${filePath}:${sf.getLineAndCharacterOfPosition(decl.getStart()).line + 1}`,

@@ -34,7 +34,7 @@ export default function Alphabet() {
           const obj = await res.json();
           setAlphabetData(obj as Letter[]);
           setLoadingState("success");
-        } catch (error) {
+        } catch {
           setLoadingState("error");
         }
       }

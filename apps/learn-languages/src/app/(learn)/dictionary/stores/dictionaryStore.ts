@@ -80,7 +80,7 @@ export const useDictionaryStore = create<DictionaryStore>()(
             set({ searchResult: null });
             handleResultMessage(result.message, toastMessages.searchFailed);
           }
-        } catch (error) {
+        } catch {
           set({ searchResult: null });
           toast.error(toastMessages.searchFailed);
         } finally {
@@ -111,7 +111,7 @@ export const useDictionaryStore = create<DictionaryStore>()(
           } else {
             handleResultMessage(result.message, toastMessages.reLookupFailed);
           }
-        } catch (error) {
+        } catch {
           toast.error(toastMessages.reLookupFailed);
         } finally {
           set({ isSearching: false });

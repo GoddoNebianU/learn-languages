@@ -3,15 +3,10 @@
     "home": "Hejmo",
     "back": "Reen al programo",
     "close": "Fermi",
-    "openMenu": "Malfermi menuon",
-    "themeToLightTitle": "Ŝanĝi al hela",
-    "themeToDarkTitle": "Ŝanĝi al malhela",
-    "themeToLight": "Ŝanĝi al hela etoso",
-    "themeToDark": "Ŝanĝi al malhela etoso"
+    "openMenu": "Malfermi menuon"
   },
   "nav": {
     "brand": "Lernu Sciencojn",
-    "brandSubtitle": "Programa Manlibro",
     "rootCrumb": "Fundamentoj de Elektroniko",
     "pathAria": "Vojo",
     "sidebarAria": "Ĉapitra navigado",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "Elektromagnetaj Kampoj kaj Ondoj",
-      "subtitle": "Formulriaro · {formulaCount} formuloj · {symbolCount} simboloj",
-      "entryLabel": "Formuloj de elektromagneta kampo",
-      "entryTitle": "Elektromagnetaj Kampoj kaj Ondoj · Formulriaro"
+      "subtitle": "Formulriaro · {formulaCount} formuloj · {symbolCount} simboloj"
     },
     "zikong-formula": {
       "title": "Aŭtomata Rega Teorio",
-      "subtitle": "Formulriaro · {formulaCount} formuloj · {symbolCount} simboloj",
-      "entryLabel": "Regaj formuloj",
-      "entryTitle": "Aŭtomata Rega Teorio · Formulriaro"
+      "subtitle": "Formulriaro · {formulaCount} formuloj · {symbolCount} simboloj"
     }
   },
   "metadata": {

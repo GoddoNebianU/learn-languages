@@ -27,6 +27,18 @@ import { PageHeader } from "../components/PageHeader";
 import { SymbolPopover } from "../components/SymbolPopover";
 import { FormulaSectionList } from "../components/FormulaSections";
 
+// formulaViews 消息键的静态索引：view.id（registry 数据）→ messages 点分 key。
+// 不直接拼模板串，是为了让 i18n 死键检查（scripts/lint/find-unused-i18n-keys.ts
+// 的 constStrRecords 分支）能静态解析出全部可能的键；新增视图时需同步扩展。
+const VIEW_TITLE_KEYS: Record<string, string> = {
+  fields: "fields.title",
+  "zikong-formula": "zikong-formula.title",
+};
+const VIEW_SUBTITLE_KEYS: Record<string, string> = {
+  fields: "fields.subtitle",
+  "zikong-formula": "zikong-formula.subtitle",
+};
+
 interface FormulaClientProps {
   /** 当前路由对应的公式视图数据（server 端按 routeName 解析后传入） */
   view: FormulaView;
@@ -58,8 +70,8 @@ export function FormulaClient({ view }: FormulaClientProps) {
 
   const t = useTranslations("formula");
   const tFV = useTranslations("formulaViews");
-  const viewTitle = tFV(`${view.id}.title`);
-  const viewSubtitle = tFV(`${view.id}.subtitle`, {
+  const viewTitle = tFV(VIEW_TITLE_KEYS[view.id]);
+  const viewSubtitle = tFV(VIEW_SUBTITLE_KEYS[view.id], {
     formulaCount: formulas.length,
     symbolCount: Object.keys(symbols).length,
   });

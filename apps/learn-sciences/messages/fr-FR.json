@@ -3,15 +3,10 @@
     "home": "Accueil",
     "back": "Retour au programme",
     "close": "Fermer",
-    "openMenu": "Ouvrir le menu",
-    "themeToLightTitle": "Passer en clair",
-    "themeToDarkTitle": "Passer en sombre",
-    "themeToLight": "Passer au thème clair",
-    "themeToDark": "Passer au thème sombre"
+    "openMenu": "Ouvrir le menu"
   },
   "nav": {
     "brand": "Apprendre les Sciences",
-    "brandSubtitle": "Manuel du programme",
     "rootCrumb": "Fondamentaux de l'électronique",
     "pathAria": "Chemin",
     "sidebarAria": "Navigation des chapitres",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "Champs et ondes électromagnétiques",
-      "subtitle": "Formulaire · {formulaCount} formules · {symbolCount} symboles",
-      "entryLabel": "Formules de champ EM",
-      "entryTitle": "Champs et ondes électromagnétiques · Formulaire"
+      "subtitle": "Formulaire · {formulaCount} formules · {symbolCount} symboles"
     },
     "zikong-formula": {
       "title": "Théorie du contrôle automatique",
-      "subtitle": "Formulaire · {formulaCount} formules · {symbolCount} symboles",
-      "entryLabel": "Formules de contrôle",
-      "entryTitle": "Théorie du contrôle automatique · Formulaire"
+      "subtitle": "Formulaire · {formulaCount} formules · {symbolCount} symboles"
     }
   },
   "metadata": {

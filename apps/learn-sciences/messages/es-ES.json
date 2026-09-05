@@ -3,15 +3,10 @@
     "home": "Inicio",
     "back": "Volver al temario",
     "close": "Cerrar",
-    "openMenu": "Abrir menú",
-    "themeToLightTitle": "Cambiar a claro",
-    "themeToDarkTitle": "Cambiar a oscuro",
-    "themeToLight": "Cambiar a tema claro",
-    "themeToDark": "Cambiar a tema oscuro"
+    "openMenu": "Abrir menú"
   },
   "nav": {
     "brand": "Aprender Ciencias",
-    "brandSubtitle": "Manual del temario",
     "rootCrumb": "Fundamentos de electrónica",
     "pathAria": "Ruta",
     "sidebarAria": "Navegación de capítulos",
@@ -87,15 +82,11 @@
   "formulaViews": {
     "fields": {
       "title": "Campos y ondas electromagnéticas",
-      "subtitle": "Formulario · {formulaCount} fórmulas · {symbolCount} símbolos",
-      "entryLabel": "Fórmulas de campo EM",
-      "entryTitle": "Campos y ondas electromagnéticas · Formulario"
+      "subtitle": "Formulario · {formulaCount} fórmulas · {symbolCount} símbolos"
     },
     "zikong-formula": {
       "title": "Teoría de control automático",
-      "subtitle": "Formulario · {formulaCount} fórmulas · {symbolCount} símbolos",
-      "entryLabel": "Fórmulas de control",
-      "entryTitle": "Teoría de control automático · Formulario"
+      "subtitle": "Formulario · {formulaCount} fórmulas · {symbolCount} símbolos"
     }
   },
   "metadata": {

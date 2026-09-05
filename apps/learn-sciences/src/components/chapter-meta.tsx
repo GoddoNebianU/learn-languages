@@ -29,12 +29,12 @@ const TAG_VARIANT_MAP: Record<string, BadgeVariant> = {
 
 /** 章节重要度星标（共 5 颗，前 n 颗高亮，其余暗淡） */
 export function Stars({ n }: { n: number }) {
-  const t = useTranslations("outline");
+  const tOutline = useTranslations("outline");
   return (
     <span
       className="chapter__stars"
       style={{ display: "inline-flex", gap: 1 }}
-      aria-label={t("importanceAria", { n })}
+      aria-label={tOutline("importanceAria", { n })}
     >
       {Array.from({ length: 5 }, (_, i) => (
         <Star
@@ -52,7 +52,7 @@ export function Stars({ n }: { n: number }) {
 
 /** 章节题型徽标组（映射到 design-system Badge 语义变体；文案走 i18n） */
 export function Badges({ topics }: { topics: TopicRef[] }) {
-  const t = useTranslations("topicTypes");
+  const tTopicTypes = useTranslations("topicTypes");
   return (
     <>
       {topics.map((topic, i) => {
@@ -60,7 +60,7 @@ export function Badges({ topics }: { topics: TopicRef[] }) {
         const variant = TAG_VARIANT_MAP[meta?.type ?? "fill"] ?? "neutral";
         return (
           <Badge key={i} variant={variant} size="sm">
-            {t(topic.key)} {topic.range}
+            {tTopicTypes(topic.key)} {topic.range}
           </Badge>
         );
       })}

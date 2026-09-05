@@ -15,6 +15,17 @@ const SUBJECT_ICONS: Record<string, LucideIcon> = {
   zikong: SlidersHorizontal,
 };
 
+// formulaViews 消息键的静态索引（同 FormulaClient）：view.id → messages 点分 key。
+// 用静态记录而非模板串，便于 i18n 死键检查的 constStrRecords 分支解析。
+const VIEW_TITLE_KEYS: Record<string, string> = {
+  fields: "fields.title",
+  "zikong-formula": "zikong-formula.title",
+};
+const VIEW_SUBTITLE_KEYS: Record<string, string> = {
+  fields: "fields.subtitle",
+  "zikong-formula": "zikong-formula.subtitle",
+};
+
 interface HomeClientProps {
   syllabus: Subject[];
   formulaViews: FormulaView[];
@@ -83,9 +94,9 @@ export function HomeClient({ syllabus, formulaViews }: HomeClientProps) {
                   <div className="flex flex-row items-center gap-3">
                     <Calculator size={20} className="shrink-0 text-primary" />
                     <div className="flex flex-col gap-0.5">
-                      <Text weight="semibold">{tFV(`${v.id}.title`)}</Text>
+                      <Text weight="semibold">{tFV(VIEW_TITLE_KEYS[v.id])}</Text>
                       <Text size="sm" tone="muted">
-                        {tFV(`${v.id}.subtitle`, {
+                        {tFV(VIEW_SUBTITLE_KEYS[v.id], {
                           formulaCount: v.data.formulas.length,
                           symbolCount: Object.keys(v.data.symbols).length,
                         })}
