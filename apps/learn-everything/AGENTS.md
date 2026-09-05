@@ -46,7 +46,7 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 ## 关键业务规则
 
 - **i18n（cookie-based，8 语言，机制见根 `AGENTS.md`「i18n 共享约定」）**：Locale 从 `locale` cookie 解析（首次访问由 `proxy.ts` 按 Accept-Language 检测并设置）。Client 组件 `useTranslations('Namespace')`，Server 组件 `getTranslations('Namespace')`。切换语言经 `LanguageSwitcher` dropdown → 写 `document.cookie` + `window.location.reload()`
-- **i18n lint 维护**：`pnpm lint:i18n` 任务流程强制（任何回归 exit 1；本地 + push main CI gate，见根 `AGENTS.md`「i18n 共享约定」）。新增的合法未用键：`pnpm tsx scripts/lint/find-unused-i18n-keys.ts --update-baseline` 加入 `i18n-unused-baseline.json`；清理确认无用的键：`--delete-unused`（从所有 locale 删除 + 清空 baseline）；基线里的键若已重新被使用（stale），lint 会提示，跑 `--update-baseline` 收缩基线
+- **i18n lint 维护**：`pnpm lint:i18n` 本地任务流程强制（任何回归 exit 1；monorepo 无 CI）。新增的合法未用键：`pnpm tsx scripts/lint/find-unused-i18n-keys.ts --update-baseline` 加入 `i18n-unused-baseline.json`；清理确认无用的键：`--delete-unused`（从所有 locale 删除 + 清空 baseline）；基线里的键若已重新被使用（stale），lint 会提示，跑 `--update-baseline` 收缩基线
 - **Card/shadow 布局**：卡片用 `<Card variant="default" padding="lg">`（默认带 `shadow-xl`）+ hover 上浮 `hover:-translate-y-0.5 hover:shadow-primary`；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`（让 card 浮起来）；内容宽度用 `<Container size="2xl" padding="sm">`
 - **metadata 静态导出**：`app/layout.tsx` 的 `export const metadata` 是静态的（英文 SEO 基线，品牌名「Learn Everything」），`NEXT_PUBLIC_BASE_URL` 控制 `metadataBase`（默认 `https://lernu.cc`）。Locale 不影响 metadata——门户内容文案的本地化由 `page.tsx` 内的 `t()` 负责
 - **路径别名** `@/*` → `./src/*`；page 组件 **default export**，lib/组件工具 **named export**

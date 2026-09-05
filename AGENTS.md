@@ -63,7 +63,7 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 
 - **默认 cookie-based，无 URL locale 段**：根 proxy 首访按 `Accept-Language` 检测写 `locale` cookie；`LanguageSwitcher` 写 cookie + reload
 - **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`——该 app 自己的选择，不改变默认约定
-- **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`——AST 死键 + 翻译完整性；本地任务完成流程 + push main 的 CI gate 全仓强制，见 [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)）
+- **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`——AST 死键 + 翻译完整性；各 app 任务完成流程本地执行，monorepo 无 CI）
 - 共享 messages 跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`
 
 ## 本地开发

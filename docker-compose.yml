@@ -6,8 +6,6 @@ services:
       dockerfile: Dockerfile
       args:
         APP: learn-everything
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-everything
       network: host
@@ -25,8 +23,6 @@ services:
       dockerfile: Dockerfile
       args:
         APP: learn-languages
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-languages
       network: host
@@ -44,8 +40,6 @@ services:
       dockerfile: Dockerfile
       args:
         APP: learn-music
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-music
       network: host
@@ -63,8 +57,6 @@ services:
       dockerfile: Dockerfile
       args:
         APP: learn-sciences
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-sciences
       network: host
@@ -82,8 +74,6 @@ services:
       dockerfile: Dockerfile
       args:
         APP: learn-together
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-together
       network: host
@@ -99,9 +89,6 @@ services:
     build:
       context: .
       dockerfile: apps/learn-ai/Dockerfile
-      args:
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-docker.1ms.run/library/node:22-slim}
-        NPM_REGISTRY: ${NPM_REGISTRY:-https://mirrors.cloud.tencent.com/npm/}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/apps/learn-ai
       network: host
@@ -116,8 +103,6 @@ services:
     image: registry.example.com/lernu/cron:${IMAGE_TAG:-latest}
     build:
       context: ./cron
-      args:
-        BASE_IMAGE: ${CRON_BASE_IMAGE:-docker.1ms.run/library/alpine:3.20}
       additional_contexts:
         env: /tmp/lernu.cc_additional_contexts/cron
       network: host

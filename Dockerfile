@@ -4,16 +4,10 @@
 # （cron 是独立轻量镜像，见 cron/Dockerfile。）
 #
 # 注意：Dockerfile 源路径中的 ${APP} 由 BuildKit 展开（已验证）。
-#
-# NODE_BASE_IMAGE / NPM_REGISTRY 可被 compose build args 覆盖（见 docker-compose.yml
-# 的 ${NODE_BASE_IMAGE:-…} 默认值）：本机默认走 docker.1ms.run 国内镜像；
-# GitHub-hosted CI（海外 runner）export NODE_BASE_IMAGE=node:22-slim 走 Docker Hub
-# 官方镜像（Dockerfile 默认值保持与 compose 默认一致，standalone docker build 也能跑）。
 # ============================================================
 ARG APP=learn-everything
-ARG NODE_BASE_IMAGE=docker.1ms.run/library/node:22-slim
 
-FROM ${NODE_BASE_IMAGE} AS base
+FROM docker.1ms.run/library/node:22-slim AS base
 ENV PNPM_HOME="/pnpm" PATH="$PNPM_HOME/bin:$PATH" CI=1 DOCKER_BUILDKIT=1
 RUN corepack enable
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
@@ -21,7 +15,6 @@ WORKDIR /app
 
 FROM base AS deps
 # pnpm frozen-lockfile 需要所有 workspace 的 package.json（Oracle 关键修复）
-ARG NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/learn-everything/package.json ./apps/learn-everything/package.json
 COPY apps/learn-languages/package.json ./apps/learn-languages/package.json
@@ -33,7 +26,7 @@ COPY packages/design-system/package.json ./packages/design-system/package.json
 COPY packages/shared-business/package.json ./packages/shared-business/package.json
 COPY packages/auth-tooling/package.json ./packages/auth-tooling/package.json
 COPY packages/infra-tooling/package.json ./packages/infra-tooling/package.json
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --registry=${NPM_REGISTRY} --ignore-scripts
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --registry=https://mirrors.cloud.tencent.com/npm/ --ignore-scripts
 
 FROM deps AS builder
 ARG APP
