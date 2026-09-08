@@ -12,7 +12,6 @@ export const WHITE_KEY_COUNT = (KEY_COUNT / 12) * 7;
 export const BLACK_KEY_COUNT = (KEY_COUNT / 12) * 5;
 
 export const WHITE_KEY_WIDTH = 24;
-export const BLACK_KEY_WIDTH = 18;
 
 // === Canvas 尺寸 ===
 export const CANVAS_WIDTH = WHITE_KEY_COUNT * WHITE_KEY_WIDTH;

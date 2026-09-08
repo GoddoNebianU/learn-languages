@@ -5,9 +5,6 @@ import { Home, AudioLines, Ear, Music4, Wind } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LanguageSettings } from "./LanguageSettings";
 
-// 重新导出，使本 app 内现有的 `import { NavigationItem }` 导入点保持不变。
-export type { NavigationItem };
-
 export async function Navbar() {
   const t = await getTranslations("navbar");
   const tHome = await getTranslations("home");
