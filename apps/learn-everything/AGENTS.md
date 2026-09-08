@@ -41,7 +41,7 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 
 - **跨子域 cookie**：`src/lib/auth/index.ts` 配 `advanced.crossSubDomainCookies: { enabled: true, domain: "lernu.cc" }` + `trustedOrigins` 调 `@lernu/auth-tooling/sso-origins` 的 `resolveTrustedOrigins()`（单一来源，含 prod + dev origin，NODE_ENV 守卫）。session cookie 名两端必须一致
 - **AuthEvent 审计**：`src/modules/auth-event/` 写宿主端审计（signup/login/logout/email-verify/forgot-pw 等）。better-auth `databaseHooks.user/session.create.after` 自动写；`recordAuthEvent` 是 plain async（非 `"use server"`），DB 失败只 log 不阻断 auth 流程
-- **登出在宿主执行**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie，消费者 `signOutAction` 先作废 DB session 再跳本仓库 `/logout` 清 cookie。本仓库 `/logout` 服务端 `auth.api.signOut` + 记录 AuthEvent + `redirect("/login?redirect=...")`
+- **登出在宿主执行**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie，消费者 Navbar 直接跳本仓库 `/logout`。本仓库 `/logout` 服务端 `auth.api.signOut`（作废共享 DB 里的 session 行）+ 记录 AuthEvent + `redirect("/login?redirect=...")`
 
 ## 关键业务规则
 

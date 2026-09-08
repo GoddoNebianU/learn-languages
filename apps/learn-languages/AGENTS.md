@@ -33,7 +33,6 @@
 - `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（用户数据默认 200，decks 500）。禁止无限制 `findMany`（⚠ 未强制）
 - Server Component 禁止将原始密钥（API key、密码、token）作为 prop 传给 Client Component。必须经 service 层 `maskSecret()` 脱敏后再传（⚠ 未强制）
 - 用户输入拼入文件系统路径时必须先做白名单校验。禁止 `path.join(DIR, userInput, ...)` 未经校验直接访问文件系统（⚠ 未强制）
-- `?redirect=` 参数必须经 `getSafeRedirectPath()`（`src/lib/safe-redirect.ts`）校验后才能用于 `router.push()` / `redirect()`（⚠ 未强制）
 - 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应的 `@@index`。高频查询（如每次 AI 调用的限流 count）必须有复合索引（⚠ 未强制）
 
 ## 架构不变量
@@ -102,7 +101,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 跨切面问题必须统一解决，禁止到处复制粘贴。3 个及以上地方做同样的事 → 抽成共享工具/hook。先在正确的抽象层写好基础设施（`src/lib/` 或 `src/hooks/`），再把每个调用点改成一行调用。
 
 - **错误处理与结果**：`withActionErrorHandling()`（action try/catch HOF）、`errorMessage(e, fallback?)`、`UNAUTHORIZED_RESULT` / `UNKNOWN_ERROR_RESULT`（`@/lib/action-result`）
-- **认证与重定向**：`requireUserId()` / `requireAdmin()`（`@/lib/action-guards`）、`getSafeRedirectPath()`（`@/lib/safe-redirect`）
+- **认证与结果**：`getCurrentUserId()`（`@/modules/shared/action-utils`）、`withActionErrorHandling()` / `UNAUTHORIZED_RESULT`（`@/lib/action-result`）
 - **UI 组件**：`SpeakButtons`（项目唯一 TTS 组件）、`PageHeader`（统一页面头部）
 - **AI 网关**：`callAI()`（统一入口，含认证/缓存/限流/日志）；未登录报错统一用 `isUnauthorizedMessage()` + `useAuthToast()` 检测提示，不在每处手写 toast
 
@@ -110,7 +109,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 **本仓库是 better-auth 的消费者**（thin consumer）。auth 生命周期（signup、邮件验证、IP 限流、signup/login hooks、AuthEvent 审计）全在 learn-everything 宿主（`lernu.cc`）。Session 在宿主签发，经 `.lernu.cc` 跨子域 cookie 共享；lang 只需用同 DB + 同 `BETTER_AUTH_SECRET` 校验那个 cookie。**消费者共性约束（登录入口 / secure cookies / username plugin / signOut 两步 / 禁推 auth DDL / secret 同值）见 [`packages/auth-tooling/AGENTS.md`](../../packages/auth-tooling/AGENTS.md#消费者职责learn-languages--learn-together-共六条单一真源)，下文只列本仓库特有点。** 详细机制见根 `AGENTS.md`「SSO 架构」。
 
-`requireUserId()`（`@/lib/action-guards`）自动适配单/多用户模式：`const auth = await requireUserId(); if (typeof auth !== "string") return auth;`——返回 userId 或 `UNAUTHORIZED_RESULT`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 用 `createConsumerAuth()` 工厂（`@lernu/auth-tooling`）创建薄实例——共享 SSO 配置（secure cookies / cookie 域 / trusted origins / plugins）焊在工厂里，只传 `prisma` + `secret` + `baseURL` + `nodeEnv`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
+`getCurrentUserId()`（`@/modules/shared/action-utils`）永不抛错：`const userId = await getCurrentUserId(); if (!userId) return UNAUTHORIZED_RESULT;`。公开内容对未登录用户开放；AI 功能和个人内容需要登录。`src/lib/auth/index.ts` 用 `createConsumerAuth()` 工厂（`@lernu/auth-tooling`）创建薄实例——共享 SSO 配置（secure cookies / cookie 域 / trusted origins / plugins）焊在工厂里，只传 `prisma` + `secret` + `baseURL` + `nodeEnv`。**无** signup/emailVerification/hooks/databaseHooks——只 `auth.api.getSession` 读 session。
 
 **本仓库特有点：**
 

@@ -28,7 +28,7 @@ lernu.cc 的 auth 基础设施包：SSO origins 单一来源 + 消费者 auth �
 1. **登录入口在 `lernu.cc`，不在消费者**：消费者无 login/signup/logout 页。「请登录」跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`——redirect 必须是绝对 URL（相对 pathname 会丢子域）。
 2. **`useSecureCookies` 钉死** `NODE_ENV === "production"`：不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位，消费者读不到宿主 cookie。（工厂已焊死，消费者无需也不得改。）
 3. **`username()` plugin 必须保留**：session user 形状与宿主一致。（工厂已焊死。）
-4. **signOut 两步**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie。先 `auth.api.signOut({headers})` 作废共享 DB 的 session 记录，再跳宿主 `/logout` 清 cookie。删第二步 →「DB session 作废但浏览器 cookie 仍在」→ 登出无效。
+4. **signOut 只在宿主**（RFC 6265）：子域无法清父域 `.lernu.cc` cookie。消费者登出直接跳宿主 `/logout`（Navbar `hostLogoutUrl()`）——宿主服务端 `auth.api.signOut` 一步完成「作废共享 DB 的 session 行 + 清父域 cookie」。消费者自身不写登出 action（曾有的两步 `signOutAction` 已删：宿主作废 session 行后 cookie 指向的 session 已不存在，拆两步无增益）。
 5. **消费者绝不推 auth DDL**：`datasource.schemas` 含 `auth` 只读镜像。用 `pnpm db:push-safe`（守卫在前）不用裸 `db push`。宿主新增 auth 表时消费者必须同步镜像，否则 `db push` 静默 drop。
 6. **`BETTER_AUTH_SECRET` 三端同值**（per-environment）：一致性由根 `pnpm check-invariants`（`scripts/check-cross-app-invariants.ts`）强制校验，不一致则 SSO token 跨 app 解析失败。
 

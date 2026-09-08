@@ -29,7 +29,7 @@ lernu.cc 协作自习室（品牌「学一起」）。房间 / 实时 presence /
 - 新增/修改 i18n key 必须同时补全全部 8 个 `SUPPORTED_LOCALES`，空值占位即失败，不走 baseline（强制者:`lint:i18n`）
 - `lint:i18n` 的 AST 分析器只认组件内字面量 `t("key")` 调用：translator 不作为 prop 穿透、绑定名固定 `t`、禁动态 key `t(varName)`——否则整组 key 误报未使用，且 `tsc`/`eslint` 不查这个（强制者:`lint:i18n`）
 - 所有外部数据（用户输入 / cron 负载 / `JSON.parse` 非可信输入）必须 Zod 校验后再使用（⚠ 未强制）
-- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（`ROOM_LIST_TAKE` / `ROOM_SEARCH_TAKE`）（⚠ 未强制）
+- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（`ROOM_LIST_TAKE`）（⚠ 未强制）
 - 实时 sync 行为常量集中在 `src/config/app.ts`，不在调用点硬编码；改常量是 deploy（⚠ 未强制）
 - 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应 `@@index`（⚠ 未强制）
 
@@ -62,7 +62,6 @@ action → service → repository 三层，每模块六文件（`{name}-{action,
 | `MESSAGE_MAX_LEN`      | `5_000`               | 单条消息字符上限（写入强制）                                   |
 | `AUTOZERO_LOOKBACK_MS` | `24 * 60 * 60 * 1000` | 24h。auto-0 回看上限（最坏 48 slot），离线更久的旧 slot 失覆盖 |
 | `ROOM_LIST_TAKE`       | `100`                 | 大厅初始渲染返回上限                                           |
-| `ROOM_SEARCH_TAKE`     | `50`                  | 大厅搜索返回上限                                               |
 | `ROOM_PASSWORD_ROUNDS` | `10`                  | 房间密码 bcrypt cost（bcryptjs）                               |
 
 <!-- /generated:constants -->

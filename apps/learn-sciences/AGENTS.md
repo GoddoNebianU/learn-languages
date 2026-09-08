@@ -57,21 +57,21 @@
 
 ## 查找指引
 
-| 任务                          | 位置                                                    | 说明                                                                      |
-| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 根布局                        | `app/layout.tsx`                                        | pass-through（next-intl 标准模式，仅 return children）                    |
-| 客户端壳                      | `app/_app-shell.tsx`                                    | Sidebar 显隐 + ServiceWorkerRegister                                      |
-| 首页                          | `app/page.tsx`                                          | → redirect 到 `/zh-CN/`（默认 locale）                                    |
-| 例题 / 电磁场公式 / 自控公式  | `app/[locale]/examples/`、`fields/`、`zikong-formulas/` | 各含 `[catId]` 动态段                                                     |
-| 大纲章节正文                  | `app/[locale]/[subjectId]/[chapterId]/page.tsx`         | markdown 章节                                                             |
-| PWA manifest / service worker | `app/manifest.ts` / `app/sw.ts`                         | Metadata API + Serwist 源                                                 |
-| locale 配置                   | `src/config/i18n.ts`                                    | `SUPPORTED_LOCALES` + `DEFAULT_LOCALE` + `LOCALE_LABELS` + `withLocale()` |
-| 数据加载层                    | `src/data/`                                             | server-only，Node fs 读取 content/                                        |
-| 渲染工具                      | `src/lib/`                                              | katex、text、render、protect-math                                         |
-| 各页 client 组件              | `src/page-clients/`                                     | HomeClient、FormulaClient 等                                              |
-| Zustand stores                | `src/store/`                                            | 当前 syllabus                                                             |
-| 分节 CSS                      | `src/styles/`                                           | tokens、page、formula-card 等                                             |
-| 知识内容数据                  | `content/`                                              | 纯 JSON + 章节 markdown（源语言中文）                                     |
+| 任务                          | 位置                                                    | 说明                                                    |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| 根布局                        | `app/layout.tsx`                                        | pass-through（next-intl 标准模式，仅 return children）  |
+| 客户端壳                      | `app/_app-shell.tsx`                                    | Sidebar 显隐 + ServiceWorkerRegister                    |
+| 首页                          | `app/page.tsx`                                          | → redirect 到 `/zh-CN/`（默认 locale）                  |
+| 例题 / 电磁场公式 / 自控公式  | `app/[locale]/examples/`、`fields/`、`zikong-formulas/` | 各含 `[catId]` 动态段                                   |
+| 大纲章节正文                  | `app/[locale]/[subjectId]/[chapterId]/page.tsx`         | markdown 章节                                           |
+| PWA manifest / service worker | `app/manifest.ts` / `app/sw.ts`                         | Metadata API + Serwist 源                               |
+| locale 配置                   | `src/config/i18n.ts`                                    | `SUPPORTED_LOCALES` + `DEFAULT_LOCALE` + `withLocale()` |
+| 数据加载层                    | `src/data/`                                             | server-only，Node fs 读取 content/                      |
+| 渲染工具                      | `src/lib/`                                              | katex、text、render、protect-math                       |
+| 各页 client 组件              | `src/page-clients/`                                     | HomeClient、FormulaClient 等                            |
+| Zustand stores                | `src/store/`                                            | 当前 syllabus                                           |
+| 分节 CSS                      | `src/styles/`                                           | tokens、page、formula-card 等                           |
+| 知识内容数据                  | `content/`                                              | 纯 JSON + 章节 markdown（源语言中文）                   |
 
 ## 命令
 
