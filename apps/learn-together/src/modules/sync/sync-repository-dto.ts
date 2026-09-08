@@ -13,7 +13,7 @@
 // 再导出，使 service/repository/cron 调用点用单一 LEFT_REASON 真源。
 // room-repository-dto 拥有规范常量；sync 写 TIMEOUT（懒清理 + cron）和
 // DISSOLVED（房间解散），因此依赖这些值与 room-repository 写的完全相同。
-export { LEFT_REASON, type LeftReason } from "../room/room-repository-dto";
+export { LEFT_REASON } from "../room/room-repository-dto";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 传入纯领域函数的快照类型（无 Prisma 耦合）
@@ -126,10 +126,3 @@ export type RepoInputCreateMessage = {
 // ─────────────────────────────────────────────────────────────────────────────
 // Cron 输入
 // ─────────────────────────────────────────────────────────────────────────────
-
-export type RepoInputCronSweepAllRooms = {
-  now: Date;
-  timeoutMs: number;
-  /** "近期修改的成员"扫描窗口的上界（距 now 往前的 ms）。 */
-  membershipRecencyMs: number;
-};

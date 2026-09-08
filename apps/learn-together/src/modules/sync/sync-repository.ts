@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { loadUserIdentityMap } from "@/lib/db/user-identity";
 import { createLogger } from "@/lib/logger";
-import { CHECKIN_WINDOW_MS, PRESENCE_TIMEOUT_MS, SLOT_MINUTES } from "@/config/app";
+import { CHECKIN_WINDOW_MS, SLOT_MINUTES } from "@/config/app";
 import { Prisma } from "../../../generated/prisma/client";
 import {
   enumerateSlots,
@@ -297,6 +297,3 @@ export async function repoCreateMessage(input: RepoInputCreateMessage): Promise<
   log.debug("Message created", { roomId: input.roomId, userId: input.userId, messageId: msg.id });
   return msg.id;
 }
-
-// 为 service 层再导出，使调用者不必知道默认值。
-export { PRESENCE_TIMEOUT_MS };

@@ -1,12 +1,7 @@
 import { createLogger } from "@/lib/logger";
 import { ExpectedError } from "@/lib/errors";
 import { CHECKIN_WINDOW_MS, MESSAGE_MAX_LEN, PRESENCE_TIMEOUT_MS } from "@/config/app";
-import {
-  findSlotEndingInWindow,
-  isUserPresentDuringSlot,
-  parseSchedule,
-  type ScheduleSlot,
-} from "./sync-service-dto";
+import { findSlotEndingInWindow, isUserPresentDuringSlot, parseSchedule } from "./sync-service-dto";
 import {
   repoAutoZeroExpiredSlots,
   repoCreateMessage,
@@ -209,4 +204,4 @@ export async function serviceSendMessage(input: {
 }
 
 // 为下游 T22/T23 调用者 + action 层再导出纯 helper。
-export { parseSchedule, type ScheduleSlot };
+export { parseSchedule };

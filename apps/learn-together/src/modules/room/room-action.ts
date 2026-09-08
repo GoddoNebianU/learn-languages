@@ -6,24 +6,18 @@ import {
   serviceCreateRoom,
   serviceJoinRoom,
   serviceLeaveRoom,
-  serviceTransferOwnership,
   serviceDissolveRoom,
-  serviceSearchRooms,
   serviceGetActiveRooms,
 } from "./room-service";
 import {
   validateActionInputCreateRoom,
   validateActionInputJoinRoom,
   validateActionInputLeaveRoom,
-  validateActionInputTransferOwnership,
   validateActionInputDissolveRoom,
-  validateActionInputSearchRooms,
   type ActionOutputCreateRoom,
   type ActionOutputJoinRoom,
   type ActionOutputLeaveRoom,
-  type ActionOutputTransferOwnership,
   type ActionOutputDissolveRoom,
-  type ActionOutputSearchRooms,
   type ActionOutputGetActiveRooms,
 } from "./room-action-dto";
 
@@ -66,20 +60,6 @@ export async function leaveRoom(input: unknown): Promise<ActionOutputLeaveRoom> 
   }, "Failed to leave room");
 }
 
-export async function transferOwnership(input: unknown): Promise<ActionOutputTransferOwnership> {
-  const auth = await requireUserId();
-  if (typeof auth !== "string") return auth;
-  const userId = auth;
-  return withActionErrorHandling(async () => {
-    const validated = validateActionInputTransferOwnership(input);
-    return serviceTransferOwnership({
-      roomId: validated.roomId,
-      callerId: userId,
-      targetUserId: validated.targetUserId,
-    });
-  }, "Failed to transfer ownership");
-}
-
 export async function dissolveRoom(input: unknown): Promise<ActionOutputDissolveRoom> {
   const auth = await requireUserId();
   if (typeof auth !== "string") return auth;
@@ -88,15 +68,6 @@ export async function dissolveRoom(input: unknown): Promise<ActionOutputDissolve
     const validated = validateActionInputDissolveRoom(input);
     return serviceDissolveRoom({ roomId: validated.roomId, callerId: userId });
   }, "Failed to dissolve room");
-}
-
-export async function searchRooms(input: unknown): Promise<ActionOutputSearchRooms> {
-  const auth = await requireUserId();
-  if (typeof auth !== "string") return auth;
-  return withActionErrorHandling(async () => {
-    const validated = validateActionInputSearchRooms(input);
-    return serviceSearchRooms({ query: validated.query });
-  }, "Failed to search rooms");
 }
 
 /**

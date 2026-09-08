@@ -32,8 +32,5 @@ export const AUTOZERO_LOOKBACK_MS = 24 * 60 * 60 * 1000;
 /** getActiveRooms（大厅初始渲染）返回的最大房间数。 */
 export const ROOM_LIST_TAKE = 100;
 
-/** searchRooms（大厅搜索框）返回的最大房间数。 */
-export const ROOM_SEARCH_TAKE = 50;
-
 /** 房间密码 hash 的 bcrypt cost factor（bcryptjs）。 */
 export const ROOM_PASSWORD_ROUNDS = 10;

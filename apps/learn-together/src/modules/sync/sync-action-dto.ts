@@ -10,7 +10,6 @@ const schemaActionInputSyncRoom = z.object({
   roomId: roomIdSchema,
   lastMessageId: z.string().min(1).nullable().optional(),
 });
-export type ActionInputSyncRoom = z.infer<typeof schemaActionInputSyncRoom>;
 export const validateActionInputSyncRoom = generateValidator(schemaActionInputSyncRoom);
 
 export type ActionOutputSyncRoom = {
@@ -32,7 +31,6 @@ const schemaActionInputSendMessage = z.object({
   /** 1..MESSAGE_MAX_LEN 字符。空/空白由 service 拒绝。 */
   content: z.string().min(1).max(MESSAGE_MAX_LEN),
 });
-export type ActionInputSendMessage = z.infer<typeof schemaActionInputSendMessage>;
 export const validateActionInputSendMessage = generateValidator(schemaActionInputSendMessage);
 
 export type ActionOutputSendMessage = {

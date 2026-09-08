@@ -14,7 +14,6 @@ export const LEFT_REASON = {
   /** 房主解散了房间；所有 open 成员以此原因关闭。 */
   DISSOLVED: "DISSOLVED",
 } as const;
-export type LeftReason = (typeof LEFT_REASON)[keyof typeof LEFT_REASON];
 
 /** 返回给 service 层的房间形状（普通对象，无 Prisma 耦合）。 */
 export type RepoRoom = {
@@ -28,7 +27,7 @@ export type RepoRoom = {
   dissolvedAt: Date | null;
 };
 
-/** 大厅用的活跃房间摘要（getActiveRooms / searchRooms）。 */
+/** 大厅用的活跃房间摘要（getActiveRooms）。 */
 export type RepoActiveRoom = {
   id: string;
   name: string;
@@ -56,29 +55,12 @@ export type RepoInputLeaveMembership = {
   now: Date;
 };
 
-export type RepoInputTransferOwnership = {
-  roomId: string;
-  targetUserId: string;
-};
-
 export type RepoInputDissolveRoom = {
   roomId: string;
   now: Date;
 };
 
-export type RepoInputIsOpenMember = {
-  roomId: string;
-  userId: string;
-};
-
 export type RepoInputGetActiveRooms = {
-  now: Date;
-  presenceCutoff: Date;
-  take: number;
-};
-
-export type RepoInputSearchActiveRooms = {
-  query: string;
   now: Date;
   presenceCutoff: Date;
   take: number;

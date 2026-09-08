@@ -8,7 +8,6 @@
  */
 import bcrypt from "bcryptjs";
 import { SLOT_MINUTES, ROOM_PASSWORD_ROUNDS } from "@/config/app";
-import type { RepoRoom } from "./room-repository-dto";
 
 /** 一天的分钟数 —— slot 分钟偏移的上界（含）。 */
 const MINUTES_PER_DAY = 1440;
@@ -120,8 +119,6 @@ export function canCallerLeaveRoom(
 // Service I/O 类型
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ServiceRoom = RepoRoom;
-
 export type ServiceActiveRoom = {
   id: string;
   name: string;
@@ -153,25 +150,9 @@ export type ServiceInputLeaveRoom = { roomId: string; userId: string };
 
 export type ServiceOutputLeaveRoom = { success: boolean; message: string };
 
-export type ServiceInputTransferOwnership = {
-  roomId: string;
-  callerId: string;
-  targetUserId: string;
-};
-
-export type ServiceOutputTransferOwnership = { success: boolean; message: string };
-
 export type ServiceInputDissolveRoom = { roomId: string; callerId: string };
 
 export type ServiceOutputDissolveRoom = { success: boolean; message: string };
-
-export type ServiceInputSearchRooms = { query: string };
-
-export type ServiceOutputSearchRooms = {
-  success: boolean;
-  message: string;
-  rooms?: ServiceActiveRoom[];
-};
 
 export type ServiceOutputGetActiveRooms = {
   success: boolean;

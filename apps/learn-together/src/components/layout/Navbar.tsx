@@ -9,9 +9,6 @@ import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// 再导出，使已有的 NavigationItem 本地 import 继续工作。
-export type { NavigationItem };
-
 export async function Navbar() {
   const t = await getTranslations("navbar");
   const session = await auth.api.getSession({

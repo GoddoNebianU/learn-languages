@@ -1,16 +1,13 @@
 import { createLogger } from "@/lib/logger";
 import { ExpectedError } from "@/lib/errors";
-import { PRESENCE_TIMEOUT_MS, ROOM_LIST_TAKE, ROOM_SEARCH_TAKE } from "@/config/app";
+import { PRESENCE_TIMEOUT_MS, ROOM_LIST_TAKE } from "@/config/app";
 import {
   repoCreateRoomWithOwnerMembership,
   repoGetRoomById,
   repoEnsureOpenMembership,
   repoLeaveMembership,
-  repoTransferOwnership,
   repoDissolveRoom,
-  repoIsOpenMember,
   repoGetActiveRooms,
-  repoSearchActiveRooms,
 } from "./room-repository";
 import type { RepoRoom } from "./room-repository-dto";
 import {
@@ -23,12 +20,8 @@ import {
   type ServiceOutputJoinRoom,
   type ServiceInputLeaveRoom,
   type ServiceOutputLeaveRoom,
-  type ServiceInputTransferOwnership,
-  type ServiceOutputTransferOwnership,
   type ServiceInputDissolveRoom,
   type ServiceOutputDissolveRoom,
-  type ServiceInputSearchRooms,
-  type ServiceOutputSearchRooms,
   type ServiceOutputGetActiveRooms,
 } from "./room-service-dto";
 
@@ -94,32 +87,6 @@ export async function serviceLeaveRoom(
   return { success: true, message: "Left room" };
 }
 
-export async function serviceTransferOwnership(
-  input: ServiceInputTransferOwnership
-): Promise<ServiceOutputTransferOwnership> {
-  const room = await loadLiveRoom(input.roomId);
-  if (room.ownerId !== input.callerId) {
-    throw new ExpectedError("Only the owner can transfer ownership");
-  }
-  if (input.targetUserId === input.callerId) {
-    throw new ExpectedError("Cannot transfer ownership to yourself");
-  }
-  const isOpenMember = await repoIsOpenMember({
-    roomId: input.roomId,
-    userId: input.targetUserId,
-  });
-  if (!isOpenMember) {
-    throw new ExpectedError("Target user is not a current member of this room");
-  }
-  await repoTransferOwnership({ roomId: input.roomId, targetUserId: input.targetUserId });
-  log.info("Ownership transferred", {
-    roomId: input.roomId,
-    from: input.callerId,
-    to: input.targetUserId,
-  });
-  return { success: true, message: "Ownership transferred" };
-}
-
 export async function serviceDissolveRoom(
   input: ServiceInputDissolveRoom
 ): Promise<ServiceOutputDissolveRoom> {
@@ -130,20 +97,6 @@ export async function serviceDissolveRoom(
   await repoDissolveRoom({ roomId: input.roomId, now: new Date() });
   log.info("Room dissolved", { roomId: input.roomId, callerId: input.callerId });
   return { success: true, message: "Room dissolved" };
-}
-
-export async function serviceSearchRooms(
-  input: ServiceInputSearchRooms
-): Promise<ServiceOutputSearchRooms> {
-  const now = new Date();
-  const presenceCutoff = new Date(now.getTime() - PRESENCE_TIMEOUT_MS);
-  const rooms = await repoSearchActiveRooms({
-    query: input.query,
-    now,
-    presenceCutoff,
-    take: ROOM_SEARCH_TAKE,
-  });
-  return { success: true, message: "Search completed", rooms };
 }
 
 export async function serviceGetActiveRooms(): Promise<ServiceOutputGetActiveRooms> {

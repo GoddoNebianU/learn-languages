@@ -20,7 +20,6 @@ const schemaActionInputSubmitCheckIn = z.object({
   rating: z.number().int().min(0).max(5),
   note: z.string().max(NOTE_MAX_LEN).nullable().optional(),
 });
-export type ActionInputSubmitCheckIn = z.infer<typeof schemaActionInputSubmitCheckIn>;
 export const validateActionInputSubmitCheckIn = generateValidator(schemaActionInputSubmitCheckIn);
 
 export type ActionOutputSubmitCheckIn = {

@@ -6,11 +6,8 @@ import {
   type RepoInputGetRoomById,
   type RepoInputEnsureOpenMembership,
   type RepoInputLeaveMembership,
-  type RepoInputTransferOwnership,
   type RepoInputDissolveRoom,
-  type RepoInputIsOpenMember,
   type RepoInputGetActiveRooms,
-  type RepoInputSearchActiveRooms,
   type RepoRoom,
   type RepoActiveRoom,
 } from "./room-repository-dto";
@@ -116,14 +113,6 @@ export async function repoLeaveMembership(input: RepoInputLeaveMembership): Prom
   return result.count;
 }
 
-export async function repoTransferOwnership(input: RepoInputTransferOwnership): Promise<void> {
-  await prisma.room.update({
-    where: { id: input.roomId },
-    data: { ownerId: input.targetUserId },
-  });
-  log.info("Transferred ownership", { roomId: input.roomId, targetUserId: input.targetUserId });
-}
-
 export async function repoDissolveRoom(input: RepoInputDissolveRoom): Promise<void> {
   await prisma.$transaction([
     prisma.room.update({
@@ -138,47 +127,12 @@ export async function repoDissolveRoom(input: RepoInputDissolveRoom): Promise<vo
   log.info("Dissolved room", { roomId: input.roomId });
 }
 
-export async function repoIsOpenMember(input: RepoInputIsOpenMember): Promise<boolean> {
-  const count = await prisma.roomMembership.count({
-    where: { roomId: input.roomId, userId: input.userId, leftAt: null },
-  });
-  return count > 0;
-}
-
 export async function repoGetActiveRooms(
   input: RepoInputGetActiveRooms
 ): Promise<RepoActiveRoom[]> {
   const online = onlineMembershipWhere(input.presenceCutoff);
   const rooms = await prisma.room.findMany({
     where: { dissolvedAt: null, memberships: { some: online } },
-    include: { _count: { select: { memberships: { where: online } } } },
-    orderBy: { createdAt: "desc" },
-    take: input.take,
-  });
-  return rooms.map((r) => ({
-    id: r.id,
-    name: r.name,
-    description: r.description,
-    hasPassword: r.passwordHash !== null,
-    ownerId: r.ownerId,
-    onlineCount: r._count.memberships,
-    createdAt: r.createdAt,
-  }));
-}
-
-export async function repoSearchActiveRooms(
-  input: RepoInputSearchActiveRooms
-): Promise<RepoActiveRoom[]> {
-  const online = onlineMembershipWhere(input.presenceCutoff);
-  const rooms = await prisma.room.findMany({
-    where: {
-      dissolvedAt: null,
-      memberships: { some: online },
-      OR: [
-        { name: { contains: input.query, mode: "insensitive" } },
-        { description: { contains: input.query, mode: "insensitive" } },
-      ],
-    },
     include: { _count: { select: { memberships: { where: online } } } },
     orderBy: { createdAt: "desc" },
     take: input.take,
