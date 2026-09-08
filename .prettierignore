@@ -3,3 +3,9 @@ Dockerfile
 *.sql
 **/*.sql
 pnpm-lock.yaml
+
+# 构建产物（serwist build 生成，已 gitignore；prettier 不读 .gitignore）
+apps/learn-sciences/public/sw.js
+
+# 工具会话残留
+.playwright-mcp/

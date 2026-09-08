@@ -3,6 +3,7 @@
 out/
 build/
 dist/
+public/sw.js
 
 # Dependencies
 node_modules/

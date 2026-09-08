@@ -36,4 +36,7 @@ secrets/
 .docker-config
 .codegraph
 .omo
+
+# 工具会话残留（playwright MCP 页面快照）
+.playwright-mcp/
 !.env.example
