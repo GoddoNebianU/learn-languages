@@ -85,8 +85,6 @@ export const SYLLABUS: Subject[] = RAW.map((s) => ({
   }),
 }));
 
-export const TOTAL_CHAPTERS = SYLLABUS.reduce((n, s) => n + s.chapters.length, 0);
-
 export function getSubject(subjectId: string): Subject | null {
   return SYLLABUS.find((s) => s.id === subjectId) ?? null;
 }

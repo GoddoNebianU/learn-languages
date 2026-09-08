@@ -6,7 +6,6 @@
  * 渲染后再用 KaTeX 还原。
  * ========================================================================== */
 import katex from "katex";
-import { marked } from "marked";
 import { KATEX_OPTS, escapeHtml } from "./render";
 
 const MATH_PLACEHOLDER_RE = /@@MATH(\d+)@@/g;
@@ -25,21 +24,6 @@ export function protectMath(text: string): { text: string; store: string[] } {
   text = text.replace(/\\\(([\s\S]+?)\\\)/g, (m) => stash(m));
   text = text.replace(/\$([^\$\n]+?)\$/g, (m) => stash(m));
   return { text, store };
-}
-
-/** marked 配置（仅一次） */
-let markedReady = false;
-function ensureMarked(): void {
-  if (markedReady) return;
-  marked.setOptions({ gfm: true, breaks: false });
-  markedReady = true;
-}
-
-/** 渲染某段 markdown 为 HTML 字符串（公式已保护）。 */
-export function renderMarkdown(md: string): string {
-  ensureMarked();
-  const { text: safeMd } = protectMath(md);
-  return marked.parse(safeMd, { async: false }) as string;
 }
 
 /**

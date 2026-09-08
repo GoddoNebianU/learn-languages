@@ -22,18 +22,6 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
 /** 默认 locale（中文）——现有应用以中文为先，迁移破坏面最小。 */
 export const DEFAULT_LOCALE: Locale = "zh-CN";
 
-/** 各语言的自称（母语名）——语言切换器始终显示母语名，与当前 locale 无关。 */
-export const LOCALE_LABELS: Record<Locale, string> = {
-  "zh-CN": "中文",
-  "en-US": "English",
-  "ug-CN": "ئۇيغۇرچە",
-  eo: "Esperanto",
-  "fr-FR": "Français",
-  "es-ES": "Español",
-  "it-IT": "Italiano",
-  "de-DE": "Deutsch",
-};
-
 /** 值是否为受支持的 locale（窄化守卫）。 */
 export function isLocale(value: string): value is Locale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value);
