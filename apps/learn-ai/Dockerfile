@@ -24,8 +24,10 @@ COPY packages/auth-tooling/package.json ./packages/auth-tooling/package.json
 COPY packages/infra-tooling/package.json ./packages/infra-tooling/package.json
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --registry=https://mirrors.cloud.tencent.com/npm/ --ignore-scripts
 COPY . .
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+# 同根 Dockerfile：install 触发全 workspace postinstall（三个 Prisma app 的
+# prisma generate 硬失败），占位 DATABASE_URL 必须在 install 之前。
 ENV DATABASE_URL=postgresql://prisma-generate:prisma-generate@localhost:5432/prisma-generate
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm --filter learn-ai exec prisma generate
 RUN pnpm --filter learn-ai typecheck
 # 非 legacy deploy：生成隔离 node_modules（workspace 依赖注入复制，可独立运行）
