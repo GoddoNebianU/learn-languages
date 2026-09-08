@@ -9,9 +9,6 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// 重新导出，使现有的 NavigationItem 本地导入仍可工作。
-export type { NavigationItem };
-
 export async function Navbar() {
   const t = await getTranslations("navbar");
   const session = await auth.api.getSession({

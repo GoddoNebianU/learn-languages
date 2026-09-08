@@ -10,4 +10,3 @@
  * 继续正常工作。
  */
 export { AuthFormShell } from "@lernu/shared-business/auth-form-shell";
-export type { AuthFormShellProps } from "@lernu/shared-business/auth-form-shell";

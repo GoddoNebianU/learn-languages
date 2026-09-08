@@ -1,1 +1,1 @@
-export { logger, createLogger } from "@lernu/infra-tooling/logger";
+export { createLogger } from "@lernu/infra-tooling/logger";

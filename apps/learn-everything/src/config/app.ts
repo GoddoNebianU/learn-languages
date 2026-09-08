@@ -16,9 +16,3 @@ export const AUTH = {
   /** 登录限流窗口（毫秒，15 分钟） */
   LOGIN_WINDOW_MS: 15 * 60 * 1000,
 } as const;
-
-// ─── IP 限流器 ─────────────────────────────────────────
-export const IP_LIMITER = {
-  /** map 超过此大小时触发清扫（清理过期条目） */
-  SWEEP_THRESHOLD: 500,
-} as const;
