@@ -26,7 +26,6 @@
     "@lernu/shared-business": "workspace:*",
     "@lernu/auth-tooling": "workspace:*",
     "@lernu/infra-tooling": "workspace:*",
-    "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "better-auth": "^1.6.5",
     "dotenv": "^17.4.2",
@@ -38,11 +37,9 @@
     "react": "19.2.5",
     "react-dom": "19.2.5",
     "sonner": "^2.0.7",
-    "winston": "^3.19.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@better-auth/cli": "^1.4.21",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.0.0",
