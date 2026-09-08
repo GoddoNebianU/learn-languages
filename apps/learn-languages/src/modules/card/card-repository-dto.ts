@@ -9,7 +9,7 @@ export type CardMeaning = {
   examples: CardExample[];
 };
 
-export const CardTypeEnum = {
+const CardTypeEnum = {
   WORD: "WORD",
   PHRASE: "PHRASE",
   SENTENCE: "SENTENCE",

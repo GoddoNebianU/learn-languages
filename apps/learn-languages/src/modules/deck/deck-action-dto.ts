@@ -118,7 +118,7 @@ export const validateActionInputCheckDeckFavorites = generateValidator(
   schemaActionInputCheckDeckFavorites
 );
 
-export type ActionOutputDeckFavorite = {
+type ActionOutputDeckFavorite = {
   isFavorited: boolean;
   favoriteCount: number;
 };

@@ -10,8 +10,7 @@ import { cn } from "@goddonebianu/design-system/cn";
 
 // re-export 共享变体类型 + 基础组件，使已有导入
 // （`import { PageLayout } from "@/components/ui/PageLayout"`）保持不变。
-export { SharedPageLayout };
-export type PageLayoutVariant = "centered-card" | "lesson" | "full-width" | "fullscreen";
+type PageLayoutVariant = "centered-card" | "lesson" | "full-width" | "fullscreen";
 
 const alignClasses = {
   center: "items-center",

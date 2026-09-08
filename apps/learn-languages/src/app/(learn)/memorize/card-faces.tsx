@@ -23,7 +23,7 @@ export interface CardFaceProps {
 }
 
 /** 包裹朗读/查词等交互控件：阻止 click 冒泡到卡片祖先，避免误触发。 */
-export function NoBubble({ children }: { children: ReactNode }) {
+function NoBubble({ children }: { children: ReactNode }) {
   return <span onClick={(e) => e.stopPropagation()}>{children}</span>;
 }
 

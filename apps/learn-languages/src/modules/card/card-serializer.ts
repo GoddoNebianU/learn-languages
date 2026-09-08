@@ -14,7 +14,7 @@ const restCardExampleSchema = z.object({
   translation: z.string().nullable().optional(),
 });
 
-export const restCardMeaningSchema = z.object({
+const restCardMeaningSchema = z.object({
   partOfSpeech: z.string().nullable(),
   definition: z.string(),
   examples: z.array(restCardExampleSchema),

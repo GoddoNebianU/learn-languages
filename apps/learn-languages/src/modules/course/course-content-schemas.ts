@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const vocabularyItemSchema = z.object({
+const vocabularyItemSchema = z.object({
   word: z.string(),
   pronunciation: z.string().optional(),
   translation: z.string(),
@@ -9,7 +9,7 @@ export const vocabularyItemSchema = z.object({
   exampleTranslation: z.string().optional(),
 });
 
-export const dialogueLineSchema = z.object({
+const dialogueLineSchema = z.object({
   speaker: z.string(),
   /**
    * 一句一元素的句子数组。点词讲解时只发送被点击的那一句，而非整行。
@@ -20,7 +20,7 @@ export const dialogueLineSchema = z.object({
   gender: z.enum(["male", "female"]),
 });
 
-export const exerciseQuestionSchema = z.object({
+const exerciseQuestionSchema = z.object({
   type: z.enum(["MULTIPLE_CHOICE", "FILL_BLANK"]),
   question: z.string(),
   options: z.array(z.string()).optional(),

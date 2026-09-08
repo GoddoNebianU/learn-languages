@@ -2,7 +2,7 @@ import { generateValidator } from "@/utils/validate";
 import z from "zod";
 import type { ActionResult } from "@/lib/action-result";
 
-export type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
+type ChapterItemType = "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
 
 // ============================================
 // 共享输入 schema
@@ -77,8 +77,6 @@ export type ActionOutputChapterItem = {
   sortOrder: number;
   content: LessonContent | null;
 };
-
-export type { LessonContent } from "./course-content-schemas";
 
 import type { LessonContent } from "./course-content-schemas";
 

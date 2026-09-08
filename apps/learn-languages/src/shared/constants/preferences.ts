@@ -18,9 +18,9 @@ export type TtsVoice = "male" | "female";
 export const DEFAULT_TTS_VOICE: TtsVoice = "female";
 
 /** TTS 默认播放速度 */
-export const DEFAULT_TTS_SPEED = 1;
-export const MIN_TTS_SPEED = 0.5;
-export const MAX_TTS_SPEED = 2;
+const DEFAULT_TTS_SPEED = 1;
+const MIN_TTS_SPEED = 0.5;
+const MAX_TTS_SPEED = 2;
 
 /** TTS 速度预设档位（媒体播放标准档位） */
 export const TTS_SPEED_OPTIONS = [
@@ -49,7 +49,7 @@ export function setTtsSpeed(speed: number): void {
 }
 
 /** SRT 播放器自动暂停默认开关 */
-export const DEFAULT_SRT_AUTOPAUSE = true;
+const DEFAULT_SRT_AUTOPAUSE = true;
 
 export function getSrtAutoPause(): boolean {
   if (typeof window === "undefined") return DEFAULT_SRT_AUTOPAUSE;

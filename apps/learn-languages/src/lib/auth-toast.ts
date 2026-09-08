@@ -8,7 +8,7 @@ import { loginRedirectUrl } from "./auth-redirect";
  *
  * React 组件请优先用 "@/hooks/useAuthToast" 中的 useAuthToast()。
  */
-export function showLoginRequiredToast(): void {
+function showLoginRequiredToast(): void {
   const loginUrl = loginRedirectUrl(window.location.pathname);
   toast.error("Please log in first", {
     action: {

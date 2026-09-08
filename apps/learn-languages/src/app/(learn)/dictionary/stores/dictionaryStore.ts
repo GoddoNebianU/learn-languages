@@ -17,7 +17,7 @@ export function setDictionaryToastMessages(messages: Partial<typeof toastMessage
   toastMessages = { ...toastMessages, ...messages };
 }
 
-export interface DictionaryState {
+interface DictionaryState {
   query: string;
   queryLang: string;
   definitionLang: string;
@@ -25,7 +25,7 @@ export interface DictionaryState {
   isSearching: boolean;
 }
 
-export interface DictionaryActions {
+interface DictionaryActions {
   setQuery: (query: string) => void;
   setQueryLang: (lang: string) => void;
   setDefinitionLang: (lang: string) => void;

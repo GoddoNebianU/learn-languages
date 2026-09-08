@@ -20,7 +20,7 @@
  *   \u200C         ZERO WIDTH NON-JOINER
  *   \u200D         ZERO WIDTH JOINER
  */
-export const UG_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u200C\u200D]+/g;
+const UG_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u200C\u200D]+/g;
 
 /**
  * 当老维文（阿拉伯字母）字符占字符串至少一半（且至少存在一个此类字符）时返回 true。

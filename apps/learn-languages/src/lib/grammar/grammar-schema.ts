@@ -21,7 +21,7 @@ const localizedTitleSchema = z.object({
   ug: z.string(),
 });
 
-export const blockSchema = z.discriminatedUnion("type", [
+const blockSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("p"),
     text: z.string(),
@@ -47,7 +47,7 @@ export const blockSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
-export const sectionSchema = z.object({
+const sectionSchema = z.object({
   heading: localizedTitleSchema,
   blocks: z.array(blockSchema),
 });
@@ -60,7 +60,7 @@ export const grammarPageSchema = z.object({
   sections: z.array(sectionSchema),
 });
 
-export const manifestEntrySchema = z.object({
+const manifestEntrySchema = z.object({
   id: z.string(),
   zh: z.string(),
   ug: z.string(),

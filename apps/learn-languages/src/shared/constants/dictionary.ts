@@ -19,7 +19,7 @@ const STORAGE_KEY = "dict-def-lang";
  * 未设置偏好时的兜底释义语言。中文界面 → 中文释义，其他 → 英文。
  * 与 `src/proxy.ts` 的 detectLocale 语义一致：界面语言是用户母语的最强信号。
  */
-export function defaultDefLangForLocale(locale: string): string {
+function defaultDefLangForLocale(locale: string): string {
   return locale === "zh-CN" ? "chinese" : "english";
 }
 
