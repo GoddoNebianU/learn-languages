@@ -13,7 +13,7 @@ import type { SymbolDict } from "../data/types";
  *  '\nabla\times'→'nabla-times'  'E'→'E'
  *  '\varepsilon_0'→'varepsilon_0'  '\mathbf{S}'→'mathbfS'  'I_{CEO}'→'I_CEO'
  */
-export function toKid(token: string): string {
+function toKid(token: string): string {
   return token
     .replace(/\\/g, "-")
     .replace(/[{}\^]/g, "")

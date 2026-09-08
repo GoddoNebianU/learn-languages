@@ -97,7 +97,7 @@ export interface SymbolDef {
 export type SymbolDict = Record<string, SymbolDef>;
 
 /** 例题解答单步 */
-export interface ExampleStep {
+interface ExampleStep {
   /** 该步文字说明（用 $...$ 标记行内数学，前端自动 KaTeX 渲染） */
   text: string;
   /** 该步独立显示的数学式（KaTeX 源码，JS 字符串已转义）。可省略（纯文字步骤） */

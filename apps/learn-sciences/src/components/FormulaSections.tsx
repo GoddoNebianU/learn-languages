@@ -55,7 +55,7 @@ interface FormulaSectionProps {
 }
 
 /** 单个分类节（已过滤后的公式列表） */
-export function FormulaSection({ category, formulas, symbols, filterText }: FormulaSectionProps) {
+function FormulaSection({ category, formulas, symbols, filterText }: FormulaSectionProps) {
   return (
     <section
       key={category.id}

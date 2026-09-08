@@ -68,7 +68,7 @@ const INLINE_DELIMS: [string, string][] = [
  * 在 root 内查找公式定界符并用 KaTeX 渲染（就地替换文本节点为 katex html）。
  * 移植自 KaTeX auto-render 的核心思路，定制 delimiters。
  */
-export function renderMathInElement(root: HTMLElement): void {
+function renderMathInElement(root: HTMLElement): void {
   try {
     const textNodes = collectMathTextNodes(root);
     for (const node of textNodes) {
