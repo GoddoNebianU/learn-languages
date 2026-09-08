@@ -55,6 +55,3 @@ export const fieldVariants = cva(
     },
   },
 );
-
-export type FieldVariant = "default" | "bordered" | "filled";
-export type FieldSize = "sm" | "md" | "lg";
