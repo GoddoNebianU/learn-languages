@@ -18,7 +18,7 @@ import type {
   RepoPresenceUser,
 } from "@/modules/sync/sync-repository-dto";
 
-export type RoomTab = "chat" | "stats" | "settings";
+type RoomTab = "chat" | "stats" | "settings";
 
 export interface RoomState {
   /** 当前在线的成员（每次 sync 刷新）。 */

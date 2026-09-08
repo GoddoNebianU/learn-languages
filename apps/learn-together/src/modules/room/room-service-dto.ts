@@ -16,7 +16,7 @@ const MINUTES_PER_DAY = 1440;
 // schedule 校验（纯函数）
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ScheduleSlot = { startMin: number; endMin: number };
+type ScheduleSlot = { startMin: number; endMin: number };
 
 export type ScheduleValidation = { valid: true } | { valid: false; reason: string };
 
@@ -119,7 +119,7 @@ export function canCallerLeaveRoom(
 // Service I/O 类型
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type ServiceActiveRoom = {
+type ServiceActiveRoom = {
   id: string;
   name: string;
   description: string;

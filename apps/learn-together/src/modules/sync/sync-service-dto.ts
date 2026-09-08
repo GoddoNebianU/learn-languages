@@ -244,8 +244,7 @@ export function isUserPresentDuringSlot(
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type DissolveDecision = { dissolve: boolean; reason: DissolveReason };
-export type DissolveReason =
-  "ALREADY_DISSOLVED" | "OWNER_NULL" | "OWNER_TIMEOUT" | "EMPTY" | "ACTIVE";
+type DissolveReason = "ALREADY_DISSOLVED" | "OWNER_NULL" | "OWNER_TIMEOUT" | "EMPTY" | "ACTIVE";
 
 /**
  * 房间是否应解散？三个条件（任一 → 解散）：

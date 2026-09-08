@@ -1,7 +1,7 @@
 import { ValidateError } from "@/lib/errors";
 import z from "zod";
 
-export const validate = <T, U extends z.ZodType>(dto: T, schema: U) => {
+const validate = <T, U extends z.ZodType>(dto: T, schema: U) => {
   const result = schema.safeParse(dto);
   if (result.success) return result.data as z.infer<U>;
   const errorMessages = result.error.issues

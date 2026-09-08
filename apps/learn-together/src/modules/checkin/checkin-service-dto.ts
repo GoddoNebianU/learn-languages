@@ -89,7 +89,7 @@ export function isWithinCheckInWindow(slotEnd: Date, now: Date, windowMs: number
 
 /** 组合的"能否提交此打卡？"守卫。返回 {ok, reason}。由 service 层（服务端
  * 权威 now）使用，并由客户端对话框镜像以提供即时提交前反馈。 */
-export type CanSubmitReason = "rating" | "note" | "window";
+type CanSubmitReason = "rating" | "note" | "window";
 export type CanSubmitResult = { ok: true } | { ok: false; reason: CanSubmitReason };
 
 export function canSubmitCheckIn(opts: {

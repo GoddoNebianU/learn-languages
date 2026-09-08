@@ -10,10 +10,10 @@ import { createLogger } from "@/lib/logger";
 const log = createLogger("action-error-handling");
 
 /** 规范的 "Unauthorized" 消息 —— 由客户端 isUnauthorizedMessage() 检查。 */
-export const UNAUTHORIZED_MESSAGE = "Unauthorized" as const;
+const UNAUTHORIZED_MESSAGE = "Unauthorized" as const;
 
 /** 规范的 "Unknown error occurred" 兜底。 */
-export const UNKNOWN_ERROR_MESSAGE = "Unknown error occurred" as const;
+const UNKNOWN_ERROR_MESSAGE = "Unknown error occurred" as const;
 
 /** 预构建的未授权结果，供 server action 快速返回。 */
 export const UNAUTHORIZED_RESULT = {

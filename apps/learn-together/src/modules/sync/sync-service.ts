@@ -202,6 +202,3 @@ export async function serviceSendMessage(input: {
   log.info("Message sent", { roomId: input.roomId, userId: input.userId, messageId });
   return { success: true, message: "Message sent", messageId };
 }
-
-// 为下游 T22/T23 调用者 + action 层再导出纯 helper。
-export { parseSchedule };
