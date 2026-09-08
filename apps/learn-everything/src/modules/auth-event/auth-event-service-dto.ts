@@ -1,4 +1,4 @@
-export type AuthEventMetadata = Record<string, unknown> | undefined;
+type AuthEventMetadata = Record<string, unknown> | undefined;
 
 export interface RecordAuthEventParams {
   userId: string | null;
