@@ -8,11 +8,6 @@ import type { InflectionNoteData } from "@lernu/infra-tooling/ai-dto";
  * 词形变化与查询输出 shape 见该包。
  */
 
-export interface DictionaryContext {
-  queryLang: string;
-  definitionLang: string;
-}
-
 export interface PreprocessResult {
   isValid: boolean;
   inputType: "word" | "phrase";

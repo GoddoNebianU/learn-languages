@@ -378,32 +378,3 @@ export async function ttsExecutor(
     contentType: result.contentType,
   };
 }
-
-/**
- * 合成 TTS 音频（经网关管线：缓存 → 限流 → 执行 → 缓存 → 审计）。
- *
- * @returns null = 未配置或失败; { audio, contentType } = 成功
- */
-export async function synthesizeTts(
-  text: string,
-  voice: TtsVoice = DEFAULT_TTS_VOICE,
-  forceRefresh: boolean,
-  userId: string,
-): Promise<TtsOutput | null> {
-  const { runAiOperation } = await import("@/lib/ai/gateway");
-  return runAiOperation(
-    "tts",
-    { text, voice },
-    forceRefresh,
-    userId,
-    async () => {
-      const result = await fetchPrimaryTtsAudio(text, voice);
-      if (!result.ok) throw new Error("TTS synthesis failed");
-      return {
-        audio: Buffer.from(result.buffer).toString("base64"),
-        contentType: result.contentType,
-      };
-    },
-    undefined,
-  );
-}

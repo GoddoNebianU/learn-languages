@@ -57,9 +57,3 @@ export const posthogServer: PostHog = instance.client;
 
 /** 当配置了真实项目 token、capture 调用确实会发事件时为 true。 */
 export const posthogEnabled: boolean = instance.enabled;
-
-/** 在长驻进程退出 / SIGTERM 时调用，flush 尚未发送的事件。 */
-export async function shutdownPostHog(): Promise<void> {
-  if (!posthogEnabled) return;
-  await posthogServer.shutdown();
-}
