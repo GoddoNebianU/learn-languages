@@ -35,10 +35,13 @@ ARG APP
 COPY --from=env .env apps/${APP}/.env
 COPY . .
 RUN for d in apps/*/; do mkdir -p "${d}public"; done
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 # Prisma 7 在 prisma generate（postinstall）阶段也要 DATABASE_URL 才能加载 config，
 # 不连接 DB，用占位 URL 即可。learn-music / learn-sciences 无 postinstall（无 prisma）。
+# 注意：下方 pnpm install 会触发全 workspace 的 postinstall（learn-languages /
+# learn-everything / learn-together 的 prisma generate），占位 ENV 必须在 install
+# 之前设置——放在 install 之后会让冷缓存构建在 postinstall 阶段直接失败。
 ENV DATABASE_URL=postgresql://prisma-generate:prisma-generate@localhost:5432/prisma-generate
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN if grep -q '"postinstall"' "apps/${APP}/package.json"; then pnpm --filter "${APP}" run postinstall; fi
 RUN pnpm --filter "${APP}" build
 # Next.js standalone 把 builder 阶段的 .env 也 trace 进了输出（即使内容只是
