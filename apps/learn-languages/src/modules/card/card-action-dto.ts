@@ -51,13 +51,6 @@ export const validateActionInputGetCardsByDeckId = generateValidator(
   schemaActionInputGetCardsByDeckId
 );
 
-const schemaActionInputGetRandomCard = z.object({
-  deckId: positiveId,
-  excludeIds: z.array(positiveId).optional(),
-  includeHidden: z.boolean().optional(),
-});
-export const validateActionInputGetRandomCard = generateValidator(schemaActionInputGetRandomCard);
-
 const schemaActionInputCheckCardExistsByWord = z.object({
   deckId: positiveId,
   word: z.string().min(1),
@@ -73,8 +66,6 @@ const schemaActionInputGetCardCount = z.object({
   includeHidden: z.boolean().optional(),
 });
 export const validateActionInputGetCardCount = generateValidator(schemaActionInputGetCardCount);
-
-export type ActionOutputGetCardCount = ActionResult<{ total: number }>;
 
 const schemaActionInputReorderCards = z.object({
   deckId: positiveId,

@@ -41,9 +41,6 @@ export type RepoOutputPublicDeck = RepoOutputDeck & {
   userUsername: string | null;
   favoriteCount: number;
 };
-export type RepoOutputDeckOwnership = {
-  userId: string;
-};
 export interface RepoInputToggleDeckFavorite {
   deckId: number;
   userId: string;

@@ -36,15 +36,6 @@ export function isUgDominant(text: string): boolean {
   return ugLength > 0 && ugLength >= text.length / 2;
 }
 
-/**
- * 当字符串中至少含有一个老维文字符时返回 true。
- */
-export function containsUg(text: string): boolean {
-  if (!text) return false;
-  UG_RE.lastIndex = 0;
-  return UG_RE.test(text);
-}
-
 export interface TextSegment {
   text: string;
   isUg: boolean;

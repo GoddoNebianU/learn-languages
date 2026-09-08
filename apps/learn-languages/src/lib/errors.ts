@@ -1,6 +1,1 @@
-export {
-  ExpectedError,
-  ValidateError,
-  LookUpError,
-  errorMessage,
-} from "@lernu/infra-tooling/errors";
+export { ExpectedError, ValidateError, errorMessage } from "@lernu/infra-tooling/errors";

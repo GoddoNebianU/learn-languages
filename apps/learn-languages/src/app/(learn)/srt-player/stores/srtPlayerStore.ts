@@ -14,10 +14,6 @@ export function setVideoRef(ref: RefObject<HTMLVideoElement | null> | null) {
   videoRef = ref;
 }
 
-export function getAutoPauseTimeout() {
-  return autoPauseTimeoutId;
-}
-
 export function setAutoPauseTimeout(id: ReturnType<typeof setTimeout> | null) {
   if (autoPauseTimeoutId) {
     clearTimeout(autoPauseTimeoutId);

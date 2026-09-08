@@ -74,7 +74,6 @@ export const manifestSchema = z.object({
 
 // 通过推断得到的类型——唯一真源。
 export type GrammarBlock = z.infer<typeof blockSchema>;
-export type GrammarSection = z.infer<typeof sectionSchema>;
 export type GrammarPage = z.infer<typeof grammarPageSchema>;
 export type GrammarManifest = z.infer<typeof manifestSchema>;
 export type GrammarManifestEntry = z.infer<typeof manifestEntrySchema>;

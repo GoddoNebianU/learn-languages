@@ -317,5 +317,3 @@ export const openApiSpec = {
     },
   },
 } as const;
-
-export type OpenApiSpec = typeof openApiSpec;

@@ -35,10 +35,6 @@ export type RepoInputFindUserById = {
   id: string;
 };
 
-export type RepoInputFindUserByEmail = {
-  email: string;
-};
-
 // 删除用户级联类型
 export type RepoInputDeleteUserCascade = {
   userId: string;

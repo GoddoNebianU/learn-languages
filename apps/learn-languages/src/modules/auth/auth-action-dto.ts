@@ -1,24 +1,12 @@
 import z from "zod";
 import { generateValidator } from "@/utils/validate";
 import {
-  LENGTH_MAX_USERNAME,
-  LENGTH_MIN_USERNAME,
   LENGTH_MAX_DISPLAY_NAME,
   LENGTH_MAX_BIO,
   LENGTH_MAX_IMAGE_URL,
 } from "@/shared/constants/constant";
 
-const schemaActionInputGetUserProfileByUsername = z.object({
-  username: z.string().min(LENGTH_MIN_USERNAME).max(LENGTH_MAX_USERNAME),
-});
-
-export type ActionInputGetUserProfileByUsername = z.infer<
-  typeof schemaActionInputGetUserProfileByUsername
->;
-
-export const validateActionInputGetUserProfileByUsername = generateValidator(
-  schemaActionInputGetUserProfileByUsername
-);
+export type ActionInputGetUserProfileByUsername = { username: string };
 
 const schemaActionInputGetUserProfileStats = z.object({
   userId: z.string().min(1),

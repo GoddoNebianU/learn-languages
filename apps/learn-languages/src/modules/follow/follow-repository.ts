@@ -2,12 +2,9 @@ import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
 import type {
   RepoInputCheckFollow,
-  RepoInputCreateFollow,
-  RepoInputDeleteFollow,
   RepoInputGetFollowers,
   RepoInputGetFollowing,
   RepoOutputFollowerCount,
-  RepoOutputFollowUser,
   RepoOutputFollowWithUser,
   RepoOutputFollowingCount,
   RepoOutputIsFollowing,
@@ -15,35 +12,6 @@ import type {
 } from "./follow-repository-dto";
 
 const log = createLogger("follow-repository");
-
-export async function repoCreateFollow(dto: RepoInputCreateFollow): Promise<RepoOutputFollowUser> {
-  log.debug("Creating follow", { followerId: dto.followerId, followingId: dto.followingId });
-
-  const follow = await prisma.follow.create({
-    data: {
-      followerId: dto.followerId,
-      followingId: dto.followingId,
-    },
-  });
-
-  log.info("Follow created", { followId: follow.id });
-  return follow;
-}
-
-export async function repoDeleteFollow(dto: RepoInputDeleteFollow): Promise<void> {
-  log.debug("Deleting follow", { followerId: dto.followerId, followingId: dto.followingId });
-
-  await prisma.follow.delete({
-    where: {
-      followerId_followingId: {
-        followerId: dto.followerId,
-        followingId: dto.followingId,
-      },
-    },
-  });
-
-  log.info("Follow deleted");
-}
 
 export async function repoCheckFollow(dto: RepoInputCheckFollow): Promise<RepoOutputIsFollowing> {
   const follow = await prisma.follow.findUnique({

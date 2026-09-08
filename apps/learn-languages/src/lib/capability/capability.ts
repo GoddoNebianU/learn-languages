@@ -20,21 +20,3 @@ export async function getCapabilities(): Promise<Record<string, boolean>> {
 export async function hasCapability(name: string): Promise<boolean> {
   return capabilities[name as keyof typeof capabilities] ?? false;
 }
-
-// ─── 服务配置访问器 ──
-
-export function getLlmConfig() {
-  return {
-    apiKey: serverEnv.LLM_API_KEY,
-    apiUrl: serverEnv.LLM_API_URL,
-    modelName: serverEnv.LLM_MODEL_NAME,
-  };
-}
-
-export function getTtsConfig() {
-  return { apiKey: serverEnv.TTS_API_KEY };
-}
-
-export function getRateLimitConfig() {
-  return { dailyLimit: serverEnv.RATE_LIMIT_DAILY_LIMIT };
-}

@@ -45,17 +45,6 @@ export interface RepoInputGetCardsByDeckId {
   includeHidden?: boolean;
 }
 
-export interface RepoInputGetRandomCard {
-  deckId: number;
-  excludeIds?: number[];
-  includeHidden?: boolean;
-}
-
-export interface RepoInputCheckCardOwnership {
-  cardId: number;
-  userId: string;
-}
-
 export interface RepoInputCheckCardExistsByWord {
   deckId: number;
   word: string;
@@ -72,10 +61,6 @@ export type RepoOutputCard = {
   hidden: boolean;
   createdAt: Date;
   updatedAt: Date;
-};
-
-export type RepoOutputCardStats = {
-  total: number;
 };
 
 export interface RepoInputReorderCards {

@@ -28,10 +28,3 @@ export function isAuthError(error: unknown): boolean {
   }
   return false;
 }
-
-/**
- * 检查某 server action 结果（{ success, message } 模式）是否表示认证失败。
- */
-export function isUnauthorizedResult(result: { success: boolean; message?: string }): boolean {
-  return !result.success && isUnauthorizedMessage(result.message);
-}

@@ -2,7 +2,6 @@ import { prisma } from "@/lib/db";
 import { createLogger } from "@/lib/logger";
 import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import type {
-  RepoInputFindUserByEmail,
   RepoInputFindUserById,
   RepoInputFindUserByUsername,
   RepoInputDeleteUserCascade,
@@ -76,16 +75,6 @@ export async function repoFindUserByUsername(
 export async function repoFindUserById(dto: RepoInputFindUserById): Promise<RepoOutputUserProfile> {
   const user = await prisma.user.findUnique({
     where: { id: dto.id },
-    select: { ...USER_IDENTITY_SELECT, userProfile: { select: USER_PROFILE_SELECT } },
-  });
-  return user ? flattenUserProfile(user) : null;
-}
-
-export async function repoFindUserByEmail(
-  dto: RepoInputFindUserByEmail
-): Promise<RepoOutputUserProfile> {
-  const user = await prisma.user.findUnique({
-    where: { email: dto.email },
     select: { ...USER_IDENTITY_SELECT, userProfile: { select: USER_PROFILE_SELECT } },
   });
   return user ? flattenUserProfile(user) : null;

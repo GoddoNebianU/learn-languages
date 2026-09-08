@@ -3,10 +3,8 @@ import type {
   RepoInputUpdateCard,
   RepoInputDeleteCard,
   RepoInputGetCardsByDeckId,
-  RepoInputGetRandomCard,
   RepoInputCheckCardExistsByWord,
   RepoOutputCard,
-  RepoOutputCardStats,
 } from "./card-repository-dto";
 import type { ServiceInputCheckDeckOwnership } from "./card-service-dto";
 import { serviceCheckOwnership as serviceCheckDeckOwner } from "@/modules/deck/deck-service";
@@ -17,9 +15,6 @@ import {
   repoDeleteCard,
   repoGetCardById,
   repoGetCardsByDeckId,
-  repoGetRandomCard,
-  repoGetCardStats,
-  repoCheckCardExistsByWord,
   repoGetCardByWord,
   repoReorderCards,
 } from "./card-repository";
@@ -72,33 +67,11 @@ export async function serviceGetCardsByDeckId(
   return repoGetCardsByDeckId(input);
 }
 
-export async function serviceGetRandomCard(
-  input: RepoInputGetRandomCard
-): Promise<RepoOutputCard | null> {
-  log.debug("Getting random card", { deckId: input.deckId });
-  return repoGetRandomCard(input);
-}
-
-export async function serviceGetCardStats(
-  deckId: number,
-  includeHidden: boolean = false
-): Promise<RepoOutputCardStats> {
-  log.debug("Getting card stats", { deckId });
-  return repoGetCardStats(deckId, includeHidden);
-}
-
 export async function serviceCheckDeckOwnership(
   input: ServiceInputCheckDeckOwnership
 ): Promise<boolean> {
   log.debug("Checking deck ownership", { deckId: input.deckId });
   return serviceCheckDeckOwner({ deckId: input.deckId, userId: input.userId });
-}
-
-export async function serviceCheckCardExistsByWord(
-  input: RepoInputCheckCardExistsByWord
-): Promise<boolean> {
-  log.debug("Checking card exists by word", { deckId: input.deckId, word: input.word });
-  return repoCheckCardExistsByWord(input);
 }
 
 export async function serviceGetCardByWord(

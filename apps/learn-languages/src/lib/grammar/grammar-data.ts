@@ -110,22 +110,3 @@ export function getUyghurManifest(): GrammarManifest {
 export function getUyghurPage(id: string): GrammarPage | undefined {
   return pageMap[id];
 }
-
-/**
- * 按规范阅读顺序返回所有页面（8 篇 outlines，然后 15 张 tables）。供单页语法视图
- * 渲染整本书以及章节间上一页/下一页导航使用。
- */
-export function getUyghurAllPages(): GrammarPage[] {
-  return [
-    ...manifest.outlines.map((entry) => {
-      const page = pageMap[entry.id];
-      if (!page) throw new Error(`Grammar page missing: ${entry.id}`);
-      return page;
-    }),
-    ...manifest.tables.map((entry) => {
-      const page = pageMap[entry.id];
-      if (!page) throw new Error(`Grammar page missing: ${entry.id}`);
-      return page;
-    }),
-  ];
-}

@@ -1,13 +1,3 @@
-export type RepoInputCreateFollow = {
-  followerId: string;
-  followingId: string;
-};
-
-export type RepoInputDeleteFollow = {
-  followerId: string;
-  followingId: string;
-};
-
 export type RepoInputCheckFollow = {
   followerId: string;
   followingId: string;
@@ -23,13 +13,6 @@ export type RepoInputGetFollowing = {
   userId: string;
   page?: number;
   limit?: number;
-};
-
-export type RepoOutputFollowUser = {
-  id: string;
-  followerId: string;
-  followingId: string;
-  createdAt: Date;
 };
 
 export type RepoOutputFollowWithUser = {

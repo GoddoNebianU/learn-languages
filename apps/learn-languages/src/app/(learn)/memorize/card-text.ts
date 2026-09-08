@@ -43,11 +43,3 @@ export function getBackText(card: ActionOutputCard, isReversed: boolean): string
     .filter(Boolean)
     .join(" ");
 }
-
-/** 卡片背面在词墙小卡上显示的首条释义（无则回退到单词）。 */
-export function getPrimaryDefinition(card: ActionOutputCard, isReversed: boolean): string {
-  if (isReversed) {
-    return card.word;
-  }
-  return card.meanings[0]?.definition ?? card.word;
-}

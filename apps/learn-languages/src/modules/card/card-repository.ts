@@ -3,11 +3,8 @@ import type {
   RepoInputUpdateCard,
   RepoInputDeleteCard,
   RepoInputGetCardsByDeckId,
-  RepoInputGetRandomCard,
-  RepoInputCheckCardOwnership,
   RepoInputCheckCardExistsByWord,
   RepoOutputCard,
-  RepoOutputCardStats,
   CardMeaning,
   RepoInputReorderCards,
 } from "./card-repository-dto";
@@ -165,67 +162,6 @@ export async function repoGetCardsByDeckId(
   return cards as RepoOutputCard[];
 }
 
-export async function repoGetRandomCard(
-  input: RepoInputGetRandomCard
-): Promise<RepoOutputCard | null> {
-  const { deckId, excludeIds = [], includeHidden = false } = input;
-  const baseWhere = includeHidden ? { deckId } : { deckId, hidden: false };
-  const whereClause =
-    excludeIds.length > 0 ? { ...baseWhere, id: { notIn: excludeIds } } : baseWhere;
-  const count = await prisma.card.count({ where: whereClause });
-  if (count === 0) {
-    return null;
-  }
-  const skip = Math.floor(Math.random() * count);
-  const cards = await prisma.card.findMany({
-    where: whereClause,
-    include: {
-      meanings: {
-        select: {
-          partOfSpeech: true,
-          definition: true,
-          examples: { select: { example: true, translation: true }, orderBy: { createdAt: "asc" } },
-        },
-        orderBy: { createdAt: "asc" },
-      },
-    },
-    skip,
-    take: 1,
-  });
-  const card = cards[0];
-  if (!card) {
-    return null;
-  }
-  log.debug("Got random card", { cardId: card.id, deckId });
-  return card as RepoOutputCard;
-}
-
-export async function repoGetCardDeckOwnerId(cardId: number): Promise<string | null> {
-  const card = await prisma.card.findUnique({
-    where: { id: cardId },
-    include: {
-      deck: {
-        select: { userId: true },
-      },
-    },
-  });
-  return card?.deck.userId ?? null;
-}
-
-export async function repoCheckCardOwnership(input: RepoInputCheckCardOwnership): Promise<boolean> {
-  const ownerId = await repoGetCardDeckOwnerId(input.cardId);
-  return ownerId === input.userId;
-}
-
-export async function repoGetCardStats(
-  deckId: number,
-  includeHidden: boolean = false
-): Promise<RepoOutputCardStats> {
-  const where = includeHidden ? { deckId } : { deckId, hidden: false };
-  const total = await prisma.card.count({ where });
-  return { total };
-}
-
 export async function repoGetCardHash(
   deckId: number,
   includeHidden: boolean = false
@@ -240,15 +176,6 @@ export async function repoGetCardHash(
     }),
   ]);
   return { total, lastModified: latest?.updatedAt?.toISOString() ?? "" };
-}
-
-export async function repoCheckCardExistsByWord(
-  input: RepoInputCheckCardExistsByWord
-): Promise<boolean> {
-  const count = await prisma.card.count({
-    where: { deckId: input.deckId, word: input.word },
-  });
-  return count > 0;
 }
 
 export async function repoGetCardByWord(

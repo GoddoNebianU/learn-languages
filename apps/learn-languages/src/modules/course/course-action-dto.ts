@@ -78,12 +78,7 @@ export type ActionOutputChapterItem = {
   content: LessonContent | null;
 };
 
-export type {
-  LessonContent,
-  VocabularyItem,
-  DialogueLine,
-  ExerciseQuestion,
-} from "./course-content-schemas";
+export type { LessonContent } from "./course-content-schemas";
 
 import type { LessonContent } from "./course-content-schemas";
 
@@ -91,11 +86,8 @@ import type { LessonContent } from "./course-content-schemas";
 // Action 结果类型
 // ============================================
 
-export type ActionOutputGetCourseById = ActionResult<ActionOutputCourse>;
 export type ActionOutputGetPublicCourses = ActionResult<ActionOutputPublicCourse[]>;
 export type ActionOutputSearchPublicCourses = ActionResult<ActionOutputPublicCourse[]>;
-export type ActionOutputGetChaptersByCourseId = ActionResult<ActionOutputChapter[]>;
-export type ActionOutputGetChapterItems = ActionResult<ActionOutputChapterItem[]>;
 export type ActionOutputEnrollCourse = ActionResult;
 export type ActionOutputUnenrollCourse = ActionResult;
 export type ActionOutputGetEnrolledCourses = ActionResult<ActionOutputPublicCourse[]>;

@@ -3,9 +3,7 @@
 import { UNAUTHORIZED_RESULT, withActionErrorHandling } from "@/lib/action-result";
 import { errorMessage } from "@/lib/errors";
 import { auth } from "@/lib/auth";
-import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { createLogger } from "@/lib/logger";
 import {
   type ActionInputGetUserProfileByUsername,
@@ -31,31 +29,6 @@ import { ACTIVITY_ACTIONS } from "@/modules/activity/activity-constants";
 import { getCurrentUserId } from "@/modules/shared/action-utils";
 
 const log = createLogger("auth-action");
-
-export async function signOutAction() {
-  try {
-    const userId = await getCurrentUserId();
-    await auth.api.signOut({
-      headers: await headers(),
-    });
-    await logActivity({
-      userId,
-      action: ACTIVITY_ACTIONS.AUTH.LOGOUT,
-      entityType: "session",
-    });
-
-    // 然后交由宿主处理：子域的响应无法删除父域（`.lernu.cc`）的 cookie——只有设置它的
-    // 宿主才能删（RFC 6265）。
-    redirect(hostLogoutUrl());
-  } catch (e) {
-    // redirect() 会抛出 NEXT_REDIRECT，必须重新抛出，不能吞掉。
-    if (e instanceof Error && e.message.includes("NEXT_REDIRECT")) {
-      throw e;
-    }
-    log.error("Sign out failed", { error: e });
-    redirect(hostLogoutUrl());
-  }
-}
 
 // @public
 export async function actionGetUserProfileByUsername(

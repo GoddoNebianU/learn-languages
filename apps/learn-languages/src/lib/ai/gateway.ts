@@ -5,7 +5,6 @@ import { serverEnv } from "@/lib/env";
 import { AIGatewayError, type AiOperation } from "@lernu/infra-tooling/ai-contracts";
 
 export type { AiOperation } from "@lernu/infra-tooling/ai-contracts";
-export { AIGatewayError } from "@lernu/infra-tooling/ai-contracts";
 
 const log = createLogger("ai-gateway");
 

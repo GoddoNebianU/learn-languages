@@ -20,13 +20,6 @@ export type ServiceInputCheckFollow = {
   targetUserId: string;
 };
 
-export type ServiceOutputFollowUser = {
-  id: string;
-  followerId: string;
-  followingId: string;
-  createdAt: Date;
-};
-
 export type ServiceOutputFollowWithUser = {
   id: string;
   createdAt: Date;

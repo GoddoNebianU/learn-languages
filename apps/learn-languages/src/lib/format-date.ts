@@ -10,10 +10,3 @@ export function formatDate(date: Date | string | number, locale?: string): strin
   if (locale) return d.toLocaleDateString(locale);
   return d.toLocaleDateString();
 }
-
-/** 格式化日期（含时间）。 */
-export function formatDateTime(date: Date | string | number, locale?: string): string {
-  const d = typeof date === "object" ? date : new Date(date);
-  if (locale) return d.toLocaleString(locale);
-  return d.toLocaleString();
-}

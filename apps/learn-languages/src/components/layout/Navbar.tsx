@@ -11,9 +11,6 @@ import { hostLogoutUrl } from "@/lib/auth-redirect";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 
-// re-export，使已有的 NavigationItem 本地导入仍可用。
-export type { NavigationItem };
-
 export async function Navbar() {
   const t = await getTranslations("navbar");
   const hasSignup = await hasCapability("signup");

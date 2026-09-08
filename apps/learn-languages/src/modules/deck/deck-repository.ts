@@ -8,7 +8,6 @@ import type {
   RepoInputDeleteDeck,
   RepoOutputDeck,
   RepoOutputPublicDeck,
-  RepoOutputDeckOwnership,
   RepoInputGetPublicDeckById,
   RepoInputReorderDecks,
 } from "./deck-repository-dto";
@@ -169,16 +168,6 @@ export async function repoIsDeckPublic(deckId: number): Promise<boolean> {
     select: { visibility: true },
   });
   return deck?.visibility === Visibility.PUBLIC;
-}
-
-export async function repoGetDeckOwnership(
-  deckId: number
-): Promise<RepoOutputDeckOwnership | null> {
-  const deck = await prisma.deck.findUnique({
-    where: { id: deckId },
-    select: { userId: true },
-  });
-  return deck;
 }
 
 export async function repoGetPublicDeckById(
