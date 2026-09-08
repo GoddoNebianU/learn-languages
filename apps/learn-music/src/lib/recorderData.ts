@@ -8,8 +8,6 @@
 
 import { KEY_SOLFEGE } from "./recorderSolfege";
 
-export { KEY_SOLFEGE };
-
 /** 12 个调名（原 Python 中的 numbers_indexes） */
 export const KEY_NAMES: string[] = [
   "C",
@@ -29,7 +27,7 @@ export const KEY_NAMES: string[] = [
 /** 每个调的唱名映射（12×27）——见 recorderSolfege.ts */
 
 /** 最低音（低音 C4）的 MIDI 音符号（C4 = 中央 C） */
-export const NOTE_BASE_MIDI = 60;
+const NOTE_BASE_MIDI = 60;
 /** 标准 A4 = 440 Hz */
 const A4_FREQ = 440;
 

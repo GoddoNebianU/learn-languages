@@ -28,7 +28,7 @@ export const getBlackKeyIndex = (whiteKeyIndex: number) =>
     4: 3,
     5: 4,
   }[whiteKeyIndex % 7]!;
-export const getWhiteKeyIndex = (blackKeyIndex: number) =>
+const getWhiteKeyIndex = (blackKeyIndex: number) =>
   Math.floor(blackKeyIndex / 5) * 7 +
   {
     0: 0,

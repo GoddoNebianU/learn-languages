@@ -1,5 +1,5 @@
 // 钢琴键位频率数组 (索引0对应键位1)
-export const PIANO_FREQUENCIES: number[] = [
+const PIANO_FREQUENCIES: number[] = [
   27.5, // 键位1  A0
   29.1352, // 键位2  A♯0/B♭0
   30.8677, // 键位3  B0

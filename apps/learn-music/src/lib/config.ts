@@ -2,12 +2,12 @@ import { getFreqOfKey } from "./piano";
 
 // === 钢琴键域 ===
 export const MIN_KEY_INDEX = 15; // C2->B6 只支持Cn1到Bn2，n2>n1
-export const MAX_KEY_INDEX = 74;
+const MAX_KEY_INDEX = 74;
 
 export const MIN_FREQ = getFreqOfKey(MIN_KEY_INDEX - 1);
 export const MAX_FREQ = getFreqOfKey(MAX_KEY_INDEX + 1);
 
-export const KEY_COUNT = MAX_KEY_INDEX - MIN_KEY_INDEX + 1;
+const KEY_COUNT = MAX_KEY_INDEX - MIN_KEY_INDEX + 1;
 export const WHITE_KEY_COUNT = (KEY_COUNT / 12) * 7;
 export const BLACK_KEY_COUNT = (KEY_COUNT / 12) * 5;
 

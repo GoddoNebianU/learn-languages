@@ -59,7 +59,7 @@ function fingering(notation: string): HoleState[] {
 }
 
 /** D 调哨笛指法：第一/二八度各 12 半音（半音用半孔）+ 第三八度强超吹（5 音） */
-export const TIN_WHISTLE_NOTES: TinWhistleNote[] = [
+const TIN_WHISTLE_NOTES: TinWhistleNote[] = [
   // === 第一八度 ===
   {
     name: "D5",
