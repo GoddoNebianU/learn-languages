@@ -58,7 +58,7 @@ export function runInAITrace<T>(
 }
 
 /** 当前异步执行的环境 trace 上下文，没有则为 null。 */
-export function getCurrentAITrace(): AITraceContext | null {
+function getCurrentAITrace(): AITraceContext | null {
   return traceStorage.getStore() ?? null;
 }
 

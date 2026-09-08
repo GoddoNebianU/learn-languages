@@ -3,7 +3,7 @@ import type { ChatMessage } from "@/lib/ai/llm";
 import { escapeXml } from "@/lib/ai/utils";
 import { splitSentences } from "./split-sentences";
 
-export function buildExplainMessages(
+function buildExplainMessages(
   text: string,
   queryLang: string,
   definitionLang: string,

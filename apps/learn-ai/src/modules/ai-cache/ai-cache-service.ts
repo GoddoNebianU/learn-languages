@@ -85,7 +85,7 @@ export async function setCached<T>(
   }
 }
 
-export async function cleanupExpiredCache(): Promise<number> {
+async function cleanupExpiredCache(): Promise<number> {
   const expiredBefore = new Date(Date.now() - AI_CACHE.TTL_MS);
   const deleted = await repoDeleteExpiredAiCache(expiredBefore);
   log.debug("Cache cleanup swept expired rows", { deleted });
