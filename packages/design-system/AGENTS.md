@@ -85,6 +85,17 @@ MIT
 
 > 以下记录对应当前实现（D4/D7/D10/D11/D13 等决策已落地）。改组件行为前先对照本节；行为变更需同步本节。
 
+### 视觉默认（纸面风）
+
+- 全站视觉语言：暖白纸面（`--background` 系）+ whisper 边框（`--border: rgba(0,0,0,0.1)`）+ 低透明度多层阴影 + 单一强调色走 `--primary-*`（默认主题 `teal`，与 tokens.css `:root` 同源，`check-theme-default-sync` 强制）。
+- **Button**：`rounded-sm`（4px）、`font-medium`、无默认阴影；outline 为 1px 边框。
+- **Card**：`rounded-lg`（12px）；`default` = whisper 边 + `shadow-primary`（纸卡静止态），`bordered` = 仅边框，`elevated` = 深层软阴影，`flat` = 纯色面；clickable hover 升到 `shadow-lg`。
+- **Badge**：全圆角药丸。
+- **表单字段（Input/Select/Textarea）**：`rounded-sm`；`default` 变体为 1px 下划线。
+- **Navbar**：白底 + whisper 下边线 + 墨色前景（`text-foreground` / `hover:bg-muted`），无底色横幅。
+
+### 交互行为
+
 - **Button**：默认 `type="button"`。`href` 分支 disabled/loading 加 `pointer-events-none opacity-50` + `aria-disabled`（`<a>` 不能用 disabled 属性）；`asChild` 分支把 `disabled={disabled || loading}` + `aria-busy` 传给 Slot。**限制**：`asChild` + `<a>` 子元素时 disabled 不阻止点击（浏览器在 anchor 上忽略 disabled）。
 - **Text**：默认 `as="span"`；`as="strong"`/`as="em"` 强制 `font-bold`/`italic`，semantic class 在 `cn()` 中置于 className 之后，consumer 的 `font-normal`/`not-italic` 无法覆盖。
 - **Stack**：数值 gap 不在 GAP_MAP 时回退为内联 style（`gap: ${gap * 0.25}rem`）。动态 `gap-[...]` 类对 Tailwind v4 JIT 不可见；内联 style 优先级高于 consumer className 的 `gap-*` 覆盖（当前仓库只有 `gap={6}/{8}`，无此消费方）。
@@ -97,10 +108,11 @@ MIT
 
 ## 维护
 
-| 你改了                                                              | 必须同步                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------ |
-| 新增/移除 UI 原语                                                   | 「内容清单」                                     |
-| 改 tokens / theme                                                   | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild |
-| 改接线方式（@source/transpilePackages）                             | 本节 + 所有消费端 `AGENTS.md` 链接               |
-| 改数值类 token（`--spacing`/`--text-*`/`--z-index-*`/`--radius-*`） | 「间距与尺寸基准」+「Token 命名注意」            |
-| 改组件默认行为（type/as/animation/disabled 语义等）                 | 「组件默认行为记录」                             |
+| 你改了                                                              | 必须同步                                                       |
+| ------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 新增/移除 UI 原语                                                   | 「内容清单」                                                   |
+| 改 tokens / theme                                                   | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild               |
+| 改默认主题色阶（tokens.css `:root` 或 themes.json 对应预设）        | 双真源同步由 `check-theme-default-sync` 强制（根 `pnpm lint`） |
+| 改接线方式（@source/transpilePackages）                             | 本节 + 所有消费端 `AGENTS.md` 链接                             |
+| 改数值类 token（`--spacing`/`--text-*`/`--z-index-*`/`--radius-*`） | 「间距与尺寸基准」+「Token 命名注意」                          |
+| 改组件默认行为（type/as/animation/disabled 语义等）                 | 「组件默认行为记录」                                           |
