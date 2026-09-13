@@ -127,7 +127,7 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 | 命令                     | 执行                                                            |
 | ------------------------ | --------------------------------------------------------------- |
-| `dev`                    | `next dev --experimental-https`                                 |
+| `dev`                    | `next dev`                                                      |
 | `build`                  | `next build`                                                    |
 | `start`                  | `next start`                                                    |
 | `test`                   | `vitest run`                                                    |
