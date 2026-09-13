@@ -76,7 +76,7 @@ sudo sh scripts/dev/setup-hosts.sh   # 一次性 /etc/hosts 设置
 pnpm dev:learn-everything            # http://dev.lernu.cc:43220
 pnpm dev:learn-languages             # http://lang.dev.lernu.cc:43221
 pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
-pnpm --filter learn-ai dev           # AI 网关（Hono，:43225；learn-languages dev 依赖它）
+pnpm dev:learn-ai                  # AI 网关（Hono，:43225；learn-languages dev 依赖它）
 ```
 
 端口 43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP，每个 app 的 `.env` 已配好 dev URL + dev secret。auth 消费者本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。
