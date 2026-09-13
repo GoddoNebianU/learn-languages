@@ -97,7 +97,7 @@ export function LoginClient() {
           return;
         }
       }
-      navigateToSafeRedirect(redirectTo ?? DEFAULT_REDIRECT, router);
+      navigateToSafeRedirect(redirectTo ?? DEFAULT_REDIRECT);
     } finally {
       setLoading(false);
     }
