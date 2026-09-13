@@ -97,10 +97,6 @@
       "name": "记忆",
       "description": "语言A到语言B，语言B到语言A，支持听写"
     },
-    "library": {
-      "name": "图书馆",
-      "description": "阅读文章并收听朗读"
-    },
     "dictionary": {
       "name": "词典",
       "description": "查询单词和短语，提供详细的释义和例句"
@@ -272,16 +268,6 @@
     "saveFailed": "保存失败",
     "translationFailed": "翻译失败，请重试",
     "audioFailed": "音频播放失败"
-  },
-  "library": {
-    "title": "图书馆",
-    "description": "阅读文章并收听朗读",
-    "backToList": "返回图书馆",
-    "readFull": "朗读全文",
-    "generatingAudio": "正在生成音频…",
-    "empty": "暂无文章",
-    "allLanguages": "全部语言",
-    "paragraphs": "{count} 段"
   },
   "dictionary": {
     "title": "词典",

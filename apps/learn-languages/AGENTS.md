@@ -90,10 +90,10 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 ## 关键业务规则
 
 - SpeakButtons（`src/components/ui/SpeakButtons.tsx`）是项目唯一 TTS UI 组件，所有朗读场景必须用它，禁止内联按钮
-- 文本讲解（text explainer）：课程页对话/文章中点词时弹出双面板浮窗（`LessonExplorerOverlay`），左侧 `DictionaryPanel` 查词、右侧 `TextExplainerPanel` 讲解该词所在句子（对话行）或段落（文章段）。讲解输出为 Markdown（翻译/句型句式/逐词变形/补充讲解四部分），走流式接口 `/api/explain/stream`（SSE），客户端 `useExplainStream` hook 增量渲染——用户看到文字逐 token 出现。缓存命中时整条一次性返回。流式路由内联复刻 callAI 关注点（认证 `getCurrentUserId` → 限流 → 缓存 → DeepSeek `stream:true` → 累积 → 写缓存），因为 `callAI` 是同步的、不支持流式。讲解的文本单元 = 对话行 `line.text`（对话）或 markdown `<p>` 段落（文章），由 `ClickableWords` 的 `context` 参数自动携带。课程页用 `useLessonWordExplorer`；图书馆/背诵用 `useDictionaryLookup`（单词典浮窗）。`DictionaryPanel` 从 `DictionaryModal` 抽取，两者共享同一面板组件
+- 文本讲解（text explainer）：课程页对话/文章中点词时弹出双面板浮窗（`LessonExplorerOverlay`），左侧 `DictionaryPanel` 查词、右侧 `TextExplainerPanel` 讲解该词所在句子（对话行）或段落（文章段）。讲解输出为 Markdown（翻译/句型句式/逐词变形/补充讲解四部分），走流式接口 `/api/explain/stream`（SSE），客户端 `useExplainStream` hook 增量渲染——用户看到文字逐 token 出现。缓存命中时整条一次性返回。流式路由内联复刻 callAI 关注点（认证 `getCurrentUserId` → 限流 → 缓存 → DeepSeek `stream:true` → 累积 → 写缓存），因为 `callAI` 是同步的、不支持流式。讲解的文本单元 = 对话行 `line.text`（对话）或 markdown `<p>` 段落（文章），由 `ClickableWords` 的 `context` 参数自动携带。课程页用 `useLessonWordExplorer`；背诵用 `useDictionaryLookup`（单词典浮窗）。`DictionaryPanel` 从 `DictionaryModal` 抽取，两者共享同一面板组件
 - 能力系统：服务端用 `@/lib/capability`（`hasCapability(name)`, `getServices()`），客户端用 `@/lib/capability/capability-store`（`useCapabilityStore`）。不能混用。开关由 `src/lib/env.ts` 的 `ENABLE_*` env 变量控制，改值需 redeploy
 - Course-Chapter-ChapterItem 三级结构：官方课程以 JSON 文件存放在 `src/data/courses/{course-slug}/`（`meta.json` + 每课 JSON）。运行时通过 `src/modules/course/course-data.ts` 加载器读取，用 `lessonContentSchema` 校验。课程/章节/课时用稳定字符串 slug ID（如 `"uyghur"`、`"ch01"`、`"l01"`）。用户数据（报名/进度/评论/评分）经字符串 slug 引用，DB 无课程表。课程词汇运行时由 `getChapterItem`/`getChapterVocabulary` 直读 JSON，不持久化到 DB
-- 课程插图：每课 JSON 可有 `illustration: { path, alt }` 字段（可选）。插图 PNG 存放在 `public/courses/{slug}/illustrations/{lesson-id}.png`（512×512），由 `scripts/course-gen/generate-illustrations.ts` 生成。风格一致性由 `illustration-prompt.ts` 中的 `ILLUSTRATION_STYLE_BASE` 常量（调色板 + 画法）统一控制；构图按 cast 规模切换（单人 vs. 多人 side-by-side）。人物一致性由 `character-roster.ts` 维护的 per-course 角色名册保证：首次运行扫描所有课文的 dialogue speakers，DeepSeek 为每个角色生成一句外貌描述，缓存到 `src/data/courses/{slug}/character-roster.json`；后续每课的 dialogue/article 插图都从名册查表并显式写入 scene + image prompt（强制正确人数、正确性别、跨课一致）。生成流程：DeepSeek 合成英文场景描述（含 cast）→ FLUX 生图。已有插图的课程自动跳过（幂等），`--force` 强制重生图，`--regen-roster` 强制重建角色名册。全部内容生成工具（course-gen / library-gen / model-bakeoff / seed）的入口与产出映射见 [`scripts/AGENTS.md`](scripts/AGENTS.md)
+- 课程内容管线（外部仓库）：课程 JSON 与插图由独立仓库 course-generator（`~/Code/course-generator`，与 lernu.cc 平级）生成，产出课程包 zip 提交在本仓库 `course-packages/` 目录；`postinstall` 与 `dev`/`build` 前置步骤自动运行 `pnpm unpack:courses`（`scripts/courses/unpack-courses.ts`）——契约校验（Ajv + schemaVersion）+ sha256 校验和通过后解包到 `src/data/courses/{slug}/` 与 `public/courses/{slug}/illustrations/`（两目录已 gitignore，是编译期派生产物，勿手改；再生成/新课程一律走 course-generator）。解包时 zip 内 `lessons/` 拍平、`meta.json` 从包 manifest 派生，运行时加载器（`src/modules/course/course-data.ts`）零改动。两仓唯一耦合点是 `contracts/course-package.schema.json`（双仓字节一致的 vendored 副本，schemaVersion 不匹配即编译期失败）；`tests/course-packages.test.ts` 同时锁住「契约 ⇄ 运行时 zod schema」不漂移。插图约定：每课 JSON 可有 `illustration: { path, alt }` 字段（可选），PNG 为 `public/courses/{slug}/illustrations/{lesson-id}-{dialogue|article}.png`（512×512，FLUX 生成；风格统一与人物一致性由生成仓库的 ILLUSTRATION_STYLE_BASE 常量和 per-course 角色名册保证，名册随包分发为 roster.json）。本仓库其余内容生成工具（library-gen / model-bakeoff / seed）的入口与产出映射见 [`scripts/AGENTS.md`](scripts/AGENTS.md)
 - 语法板块（multi-language 容器）：内容以 JSON 存放在 `src/data/grammar/{lang}/`（`manifest.json` + `outlines/*.json` + `tables/*.json`），运行时通过 `src/lib/grammar/grammar-data.ts` 静态 import + `grammarPageSchema`（Zod，`src/lib/grammar/grammar-schema.ts`）模块加载时 parse。路由：`/grammar`（语言选择）+ `/grammar/[language]`（章节目录，manifest 索引）+ `/grammar/[language]/[chapter]`（单章详情，generateStaticParams 枚举所有 manifest 条目）。新增语言：(1) 在 `src/app/(learn)/grammar/grammar-languages.ts` 把 `available` 设 true，(2) 建 `src/data/grammar/{slug}/`，(3) 在 `src/lib/grammar/` 加 `get{Lang}AllPages()`/`get{Lang}Manifest()`，(4) 在 `[language]/page.tsx` 与 `[language]/[chapter]/page.tsx` 分派。内容固定中文 + 内联老维文（不随 UI locale 切换）；老维文（阿拉伯字母区段）自动 RTL 由 `src/lib/grammar/grammar-rtl.ts` 的 `UG_RE` + `segmentByScript()` 驱动，`EnrichedText` 包 `<span dir="rtl" class="font-ug">`。`font-ug` utility 由 `@lernu/shared-business/globals.css` 的 `--font-ug` 主题 token（`@theme inline`，链 UKIJ/Alkatip/Scheherazade/Amiri，回落到 `next/font/local` 预加载的 `public/fonts/NotoNaskhArabic-VariableFont_wght.ttf`，配置在 `src/app/fonts.ts`）生成；本仓库 globals.css 经 `@import "@lernu/shared-business/globals.css"` 引入该 token，`.font-ug` class 规则（字号/行高）仍在 `src/app/globals.css`。注意：课程模块内嵌的 `lesson.grammar`（课时 grammar markdown 字段，`course-content-schemas.ts`）与本板块完全无关，命名冲突但独立维护
 
 ## 共享工具清单（写新代码前先查）
@@ -127,8 +127,8 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 
 | 命令                     | 执行                                                            |
 | ------------------------ | --------------------------------------------------------------- |
-| `dev`                    | `next dev`                                                      |
-| `build`                  | `next build`                                                    |
+| `dev`                    | `tsx scripts/courses/unpack-courses.ts && next dev`             |
+| `build`                  | `tsx scripts/courses/unpack-courses.ts && next build`           |
 | `start`                  | `next start`                                                    |
 | `test`                   | `vitest run`                                                    |
 | `lint`                   | `eslint`                                                        |
@@ -141,7 +141,8 @@ DATABASE_URL=prod_db_url pnpm db:push-safe
 | `typecheck`              | `tsc --noEmit`                                                  |
 | `format`                 | `prettier --check .`                                            |
 | `format:fix`             | `prettier --write .`                                            |
-| `postinstall`            | `prisma generate`                                               |
+| `unpack:courses`         | `tsx scripts/courses/unpack-courses.ts`                         |
+| `postinstall`            | `prisma generate && tsx scripts/courses/unpack-courses.ts`      |
 
 <!-- /generated:commands -->
 

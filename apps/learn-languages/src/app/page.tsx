@@ -85,12 +85,6 @@ export default async function HomePage() {
           color="#cc9988"
         ></LinkArea>
         <LinkArea
-          href="/library"
-          name={t("library.name")}
-          description={t("library.description")}
-          color="#8a7aaa"
-        ></LinkArea>
-        <LinkArea
           href="/courses"
           name={t("courses.name")}
           description={t("courses.description")}

@@ -97,10 +97,6 @@
       "name": "Memorize",
       "description": "Language A to Language B, Language B to Language A, supports dictation"
     },
-    "library": {
-      "name": "Library",
-      "description": "Read articles with audio narration"
-    },
     "dictionary": {
       "name": "Dictionary",
       "description": "Look up words and phrases with detailed definitions and examples"
@@ -272,16 +268,6 @@
     "saveFailed": "Failed to save card",
     "translationFailed": "Translation failed, please try again",
     "audioFailed": "Audio playback failed"
-  },
-  "library": {
-    "title": "Library",
-    "description": "Read articles with audio narration",
-    "backToList": "Back to Library",
-    "readFull": "Read full article",
-    "generatingAudio": "Generating audio...",
-    "empty": "No articles yet",
-    "allLanguages": "All languages",
-    "paragraphs": "{count} paragraphs"
   },
   "dictionary": {
     "title": "Dictionary",

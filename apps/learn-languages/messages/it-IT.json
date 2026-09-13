@@ -97,10 +97,6 @@
       "name": "Memorizza",
       "description": "Lingua A a Lingua B, Lingua B a Lingua A, supporta il dettato"
     },
-    "library": {
-      "name": "Libreria",
-      "description": "Leggi articoli con narrazione audio"
-    },
     "dictionary": {
       "name": "Dizionario",
       "description": "Cerca parole e frasi con definizioni ed esempi dettagliati"
@@ -272,16 +268,6 @@
     "saveFailed": "Salvataggio della carta fallito",
     "translationFailed": "Traduzione fallita, riprova",
     "audioFailed": "Riproduzione audio fallita"
-  },
-  "library": {
-    "title": "Libreria",
-    "description": "Leggi articoli con narrazione audio",
-    "backToList": "Torna alla libreria",
-    "readFull": "Leggi l'articolo completo",
-    "generatingAudio": "Generazione audio...",
-    "empty": "Nessun articolo ancora",
-    "allLanguages": "Tutte le lingue",
-    "paragraphs": "{count} paragrafi"
   },
   "dictionary": {
     "title": "Dizionario",

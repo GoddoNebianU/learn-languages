@@ -97,10 +97,6 @@
       "name": "Auswendig lernen",
       "description": "Sprache A zu Sprache B, Sprache B zu Sprache A, unterstützt Diktat"
     },
-    "library": {
-      "name": "Bibliothek",
-      "description": "Artikel mit Audio-Erzählung lesen"
-    },
     "dictionary": {
       "name": "Wörterbuch",
       "description": "Wörter und Ausdrücke mit detaillierten Definitionen und Beispielen nachschlagen"
@@ -272,16 +268,6 @@
     "saveFailed": "Karte konnte nicht gespeichert werden",
     "translationFailed": "Übersetzung fehlgeschlagen, bitte versuche es erneut",
     "audioFailed": "Audiowiedergabe fehlgeschlagen"
-  },
-  "library": {
-    "title": "Bibliothek",
-    "description": "Artikel mit Audio-Erzählung lesen",
-    "backToList": "Zurück zur Bibliothek",
-    "readFull": "Vollen Artikel lesen",
-    "generatingAudio": "Audio wird generiert...",
-    "empty": "Noch keine Artikel",
-    "allLanguages": "Alle Sprachen",
-    "paragraphs": "{count} Absätze"
   },
   "dictionary": {
     "title": "Wörterbuch",

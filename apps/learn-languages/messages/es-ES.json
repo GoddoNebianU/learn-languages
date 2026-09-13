@@ -97,10 +97,6 @@
       "name": "Memorizar",
       "description": "Idioma A a Idioma B, Idioma B a Idioma A, admite dictado"
     },
-    "library": {
-      "name": "Biblioteca",
-      "description": "Leer artículos con narración de audio"
-    },
     "dictionary": {
       "name": "Diccionario",
       "description": "Buscar palabras y frases con definiciones y ejemplos detallados"
@@ -272,16 +268,6 @@
     "saveFailed": "Error al guardar la tarjeta",
     "translationFailed": "Error en la traducción, inténtalo de nuevo",
     "audioFailed": "Error en la reproducción de audio"
-  },
-  "library": {
-    "title": "Biblioteca",
-    "description": "Leer artículos con narración de audio",
-    "backToList": "Volver a la biblioteca",
-    "readFull": "Leer artículo completo",
-    "generatingAudio": "Generando audio...",
-    "empty": "Aún no hay artículos",
-    "allLanguages": "Todos los idiomas",
-    "paragraphs": "{count} párrafos"
   },
   "dictionary": {
     "title": "Diccionario",

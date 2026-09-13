@@ -97,10 +97,6 @@
       "name": "Memori",
       "description": "Lingvo A al Lingvo B, Lingvo B al Lingvo A, subtenas diktadon"
     },
-    "library": {
-      "name": "Biblioteko",
-      "description": "Legu artikolojn kaj aŭskultu"
-    },
     "dictionary": {
       "name": "Vortaro",
       "description": "Serĉi vortojn kaj frazojn kun detalaj difinoj kaj ekzemploj"
@@ -272,16 +268,6 @@
     "saveFailed": "Malsukcesis konservi karton",
     "translationFailed": "Tradukado malsukcesis, bonvolu reprovi",
     "audioFailed": "Aŭdludado malsukcesis"
-  },
-  "library": {
-    "title": "Biblioteko",
-    "description": "Legu artikolojn kaj aŭskultu",
-    "backToList": "Reen al Biblioteko",
-    "readFull": "Legi plenan artikolon",
-    "generatingAudio": "Generante aŭdion...",
-    "empty": "Ankoraŭ neniuj artikoloj",
-    "allLanguages": "Ĉiuj lingvoj",
-    "paragraphs": "{count} alineoj"
   },
   "dictionary": {
     "title": "Vortaro",

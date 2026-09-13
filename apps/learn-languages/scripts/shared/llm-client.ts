@@ -1,8 +1,9 @@
 /**
  * DeepSeek LLM 客户端（OpenAI 兼容）。
  *
- * 对各生成流水线通用 — 不了解课程、图书馆文章或任何具体领域。
- * 由 scripts/course-gen 和 scripts/library-gen 共享。
+ * 对各生成流水线通用 — 不了解课程或任何具体领域。
+ * 由 scripts/ 下各生成管线（library-gen、model-bakeoff 等）共享；
+ * 课程生成管线已迁出至独立仓库 course-generator（持有自己的副本，两处有意分叉）。
  *
  * 功能：
  *   - 并发阀门（DEEPSEEK_MAX_INFLIGHT）将结构性的扇出与 DeepSeek
