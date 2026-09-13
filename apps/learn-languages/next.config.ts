@@ -24,7 +24,8 @@ const nextConfig: NextConfig = {
     "@lernu/infra-tooling",
     "@t3-oss/env-nextjs",
   ],
-  allowedDevOrigins: ["127.0.0.1"],
+  // dev hostname（-H 0.0.0.0 启动不在默认白名单）；缺失会静默挂起 hydration
+  allowedDevOrigins: ["lang.dev.lernu.cc"],
 };
 
 const withNextIntl = createNextIntlPlugin();

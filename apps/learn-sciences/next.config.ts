@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, "../../"),
   reactCompiler: true,
   transpilePackages: ["@goddonebianu/design-system", "@lernu/shared-business"],
+  // dev hostname（-H 0.0.0.0 启动不在默认白名单）；缺失会静默挂起 hydration
+  allowedDevOrigins: ["sci.dev.lernu.cc"],
 };
 
 export default withNextIntl(nextConfig);

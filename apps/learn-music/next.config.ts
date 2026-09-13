@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     "@lernu/shared-business",
     "@lernu/infra-tooling",
   ],
+  // dev hostname（-H 0.0.0.0 启动不在默认白名单）；缺失会静默挂起 hydration
+  allowedDevOrigins: ["music.dev.lernu.cc"],
 };
 
 export default withNextIntl(nextConfig);
