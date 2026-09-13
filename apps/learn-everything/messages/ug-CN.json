@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "پارولنى جەزىملەڭ",
     "usernameOrEmailPlaceholder": "ئىشلەتكۈچى ئاتى ياكى ئېلخەت",
     "loginFailed": "كىرىش مەغلۇپ بولدى",
+    "errors": {
+      "tooManyAttempts": "سىناش قېتىم سانى بەك كۆپ، بىردەم ساقلاپ قايتا سىناڭ.",
+      "invalidCredentials": "ئىشلەتكۈچى نامى/ئېلخەت ياكى پارول خاتا.",
+      "usernameInvalidOrTaken": "بۇ ئىشلەتكۈچى نامى ئىناۋەتسىز ياكى ئىشلىتىلىپ بولغان.",
+      "emailAlreadyRegistered": "بۇ ئېلخەت ئاللىقاچان تىزىملىتىلغان."
+    },
     "signUpFailed": "تىزىملىتىش مەغلۇپ بولدى",
     "fillAllFields": "ھەممە بۆلەكلەرنى تولدۇرۇڭ",
     "forgotPasswordTitle": "پارولنى ئۇنتۇپ قالدىڭىزمۇ",

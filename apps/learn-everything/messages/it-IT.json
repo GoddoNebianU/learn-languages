@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "Conferma password",
     "usernameOrEmailPlaceholder": "Nome utente o email",
     "loginFailed": "Accesso fallito",
+    "errors": {
+      "tooManyAttempts": "Troppi tentativi. Attendi un momento e riprova.",
+      "invalidCredentials": "Nome utente/email o password non corretti.",
+      "usernameInvalidOrTaken": "Questo nome utente non è valido o è già in uso.",
+      "emailAlreadyRegistered": "Questa email è già registrata."
+    },
     "signUpFailed": "Registrazione fallita",
     "fillAllFields": "Compila tutti i campi",
     "forgotPasswordTitle": "Password dimenticata",

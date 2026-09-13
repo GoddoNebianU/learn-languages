@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "Passwort bestätigen",
     "usernameOrEmailPlaceholder": "Benutzername oder E-Mail",
     "loginFailed": "Anmeldung fehlgeschlagen",
+    "errors": {
+      "tooManyAttempts": "Zu viele Versuche. Bitte warte einen Moment und versuche es erneut.",
+      "invalidCredentials": "Falscher Benutzername/E-Mail oder falsches Passwort.",
+      "usernameInvalidOrTaken": "Dieser Benutzername ist ungültig oder bereits vergeben.",
+      "emailAlreadyRegistered": "Diese E-Mail-Adresse ist bereits registriert."
+    },
     "signUpFailed": "Registrierung fehlgeschlagen",
     "fillAllFields": "Bitte fülle alle Felder aus",
     "forgotPasswordTitle": "Passwort vergessen",

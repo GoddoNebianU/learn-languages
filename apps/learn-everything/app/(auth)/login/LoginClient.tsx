@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth/auth-client";
+import { isEmailNotVerifiedError, resolveAuthErrorMessageKey } from "@/lib/auth/auth-error-message";
 import { getSafeSubdomainRedirectPath } from "@/lib/safe-subdomain-redirect";
 import { navigateToSafeRedirect } from "@/lib/navigate-safe-redirect";
 import { Input } from "@goddonebianu/design-system/input";
@@ -45,7 +46,7 @@ export function LoginClient() {
         callbackURL: redirectTo ?? DEFAULT_REDIRECT,
       });
       if (error) {
-        toast.error(t("resendFailed"));
+        toast.error(t(resolveAuthErrorMessageKey(error, "verificationEmail") ?? "resendFailed"));
       } else {
         toast.success(t("resendSuccess"));
         setShowResendOption(false);
@@ -74,13 +75,11 @@ export function LoginClient() {
           password: password,
         });
         if (error) {
-          if (error.status === 403) {
+          if (isEmailNotVerifiedError(error)) {
             setUnverifiedEmail(username);
             setShowResendOption(true);
-            toast.error(t("emailNotVerified"));
-          } else {
-            toast.error(t("loginFailed"));
           }
+          toast.error(t(resolveAuthErrorMessageKey(error, "signIn") ?? "loginFailed"));
           return;
         }
       } else {
@@ -89,11 +88,7 @@ export function LoginClient() {
           password: password,
         });
         if (error) {
-          if (error.status === 403) {
-            toast.error(t("emailNotVerified"));
-          } else {
-            toast.error(t("loginFailed"));
-          }
+          toast.error(t(resolveAuthErrorMessageKey(error, "signIn") ?? "loginFailed"));
           return;
         }
       }

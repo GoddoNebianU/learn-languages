@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "Konfirmi Pasvorton",
     "usernameOrEmailPlaceholder": "Uzantnomo aŭ retpoŝto",
     "loginFailed": "Ensaluto malsukcesis",
+    "errors": {
+      "tooManyAttempts": "Tro da provoj. Bonvolu atendi momenton kaj reprovi.",
+      "invalidCredentials": "Malĝusta uzantnomo/retpoŝta adreso aŭ pasvorto.",
+      "usernameInvalidOrTaken": "Ĉi tiu uzantnomo estas nevalida aŭ jam okupita.",
+      "emailAlreadyRegistered": "Ĉi tiu retpoŝta adreso jam estas registrita."
+    },
     "signUpFailed": "Registriĝo malsukcesis",
     "fillAllFields": "Bonvolu plenigi ĉiujn kampojn",
     "forgotPasswordTitle": "Forgesis Pasvorton",

@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "Confirmer le mot de passe",
     "usernameOrEmailPlaceholder": "Nom d'utilisateur ou e-mail",
     "loginFailed": "Échec de la connexion",
+    "errors": {
+      "tooManyAttempts": "Trop de tentatives. Veuillez patienter avant de réessayer.",
+      "invalidCredentials": "Identifiant/e-mail ou mot de passe incorrect.",
+      "usernameInvalidOrTaken": "Ce nom d'utilisateur est invalide ou déjà pris.",
+      "emailAlreadyRegistered": "Cette adresse e-mail est déjà enregistrée."
+    },
     "signUpFailed": "Échec de l'inscription",
     "fillAllFields": "Veuillez remplir tous les champs",
     "forgotPasswordTitle": "Mot de passe oublié",

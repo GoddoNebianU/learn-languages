@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth/auth-client";
+import { resolveAuthErrorMessageKey } from "@/lib/auth/auth-error-message";
 import { Input } from "@goddonebianu/design-system/input";
 import { Button } from "@goddonebianu/design-system/button";
 import { VStack } from "@goddonebianu/design-system/stack";
@@ -47,7 +48,7 @@ export function ResetPasswordClient() {
     });
 
     if (error) {
-      toast.error(t("resetPasswordFailed"));
+      toast.error(t(resolveAuthErrorMessageKey(error, "resetPassword") ?? "resetPasswordFailed"));
     } else {
       setSuccess(true);
       toast.success(t("resetPasswordSuccess"));

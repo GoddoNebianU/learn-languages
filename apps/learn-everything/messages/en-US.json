@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "Confirm Password",
     "usernameOrEmailPlaceholder": "Username or email",
     "loginFailed": "Login failed",
+    "errors": {
+      "tooManyAttempts": "Too many attempts. Please wait a moment and try again.",
+      "invalidCredentials": "Incorrect username/email or password.",
+      "usernameInvalidOrTaken": "This username is invalid or already taken.",
+      "emailAlreadyRegistered": "This email is already registered."
+    },
     "signUpFailed": "Sign up failed",
     "fillAllFields": "Please fill in all fields",
     "forgotPasswordTitle": "Forgot Password",

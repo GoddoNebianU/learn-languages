@@ -48,6 +48,12 @@
     "confirmPasswordPlaceholder": "确认密码",
     "usernameOrEmailPlaceholder": "用户名或邮箱地址",
     "loginFailed": "登录失败",
+    "errors": {
+      "tooManyAttempts": "尝试次数过多，请稍后再试。",
+      "invalidCredentials": "用户名/邮箱或密码错误。",
+      "usernameInvalidOrTaken": "用户名无效或已被占用。",
+      "emailAlreadyRegistered": "该邮箱已被注册。"
+    },
     "signUpFailed": "注册失败",
     "fillAllFields": "请填写所有字段",
     "forgotPasswordTitle": "忘记密码",
