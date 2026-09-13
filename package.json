@@ -10,7 +10,7 @@
     "dev:learn-music": "pnpm --filter learn-music exec next dev -p 43222 -H 0.0.0.0",
     "dev:learn-sciences": "pnpm --filter learn-sciences exec next dev -p 43223 -H 0.0.0.0",
     "dev:learn-together": "pnpm --filter learn-together exec next dev -p 43224 -H 0.0.0.0",
-    "lint": "pnpm -r --filter='./apps/*' lint && tsx scripts/lint/check-tokens-no-override.ts",
+    "lint": "pnpm -r --filter='./apps/*' lint && tsx scripts/lint/check-tokens-no-override.ts && tsx scripts/lint/check-theme-default-sync.ts",
     "lint:auth-schema-drift": "pnpm --filter learn-everything lint:auth-schema-drift && pnpm --filter learn-languages lint:auth-schema-drift && pnpm --filter learn-together lint:auth-schema-drift",
     "lint:docs": "tsx scripts/lint/check-docs.ts && tsx scripts/docs-sync.ts --check",
     "docs:sync": "tsx scripts/docs-sync.ts",
