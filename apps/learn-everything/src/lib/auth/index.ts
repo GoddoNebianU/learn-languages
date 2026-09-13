@@ -20,6 +20,9 @@ const log = createLogger("auth");
 
 const { SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS } = AUTH;
 
+// 限流仅在 production 生效：dev 的全部请求共享 127.0.0.1，开启必自我锁死。
+const isProduction = serverEnv.NODE_ENV === "production";
+
 async function getVerificationEmailTranslations(): Promise<EmailTemplateTranslations> {
   const t = await getTranslations("email.verification");
   return {
@@ -55,7 +58,7 @@ export const auth = betterAuth({
   secret: serverEnv.BETTER_AUTH_SECRET,
   baseURL: serverEnv.BETTER_AUTH_URL,
   advanced: {
-    useSecureCookies: serverEnv.NODE_ENV === "production",
+    useSecureCookies: isProduction,
     crossSubDomainCookies: {
       enabled: true,
       domain: "lernu.cc",
@@ -68,13 +71,13 @@ export const auth = betterAuth({
     },
   },
   trustedOrigins: resolveTrustedOrigins(),
-  // 内置限流器（与自定义 ip-limiter.ts 的 signup/login 上限纵深防御）。
-  // 覆盖所有 auth 端点——自定义限流器只处理
+  // 内置限流器，仅 production 生效（与自定义 ip-limiter.ts 的 signup/login
+  // 上限纵深防御）。覆盖所有 auth 端点——自定义限流器只处理
   // /sign-up/email、/sign-in/email、/sign-in/username；这一个还保护
   // forgot-password、reset-password、email-verification 等。
   // customRules 进一步收紧凭据猜测面。
   rateLimit: {
-    enabled: true,
+    enabled: isProduction,
     window: 60,
     max: 100,
     customRules: {
@@ -149,7 +152,7 @@ export const auth = betterAuth({
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/sign-up/email" || ctx.path === "/update-user") {
-        if (ctx.path === "/sign-up/email") {
+        if (ctx.path === "/sign-up/email" && isProduction) {
           const ip = await getRequestIp();
           if (ip && !checkIpLimit(`signup:${ip}`, SIGNUP_MAX_PER_IP, SIGNUP_WINDOW_MS)) {
             throw new APIError("TOO_MANY_REQUESTS", {
@@ -172,11 +175,13 @@ export const auth = betterAuth({
       }
 
       if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
-        const ip = await getRequestIp();
-        if (ip && !checkIpLimit(`login:${ip}`, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS)) {
-          throw new APIError("TOO_MANY_REQUESTS", {
-            message: "Too many login attempts. Please try again in 15 minutes.",
-          });
+        if (isProduction) {
+          const ip = await getRequestIp();
+          if (ip && !checkIpLimit(`login:${ip}`, LOGIN_MAX_FAILS, LOGIN_WINDOW_MS)) {
+            throw new APIError("TOO_MANY_REQUESTS", {
+              message: "Too many login attempts. Please try again in 15 minutes.",
+            });
+          }
         }
 
         const body = ctx.body as { username?: string; email?: string };
@@ -207,6 +212,7 @@ export const auth = betterAuth({
       }
     }),
     after: createAuthMiddleware(async (ctx) => {
+      if (!isProduction) return;
       if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
         const ip = await getRequestIp();
         if (ip) {
