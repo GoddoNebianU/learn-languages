@@ -7,7 +7,7 @@ import { focusRing, disabledStyles, transition } from "./_shared";
 
 export const buttonVariants = cva(
   cn(
-    "inline-flex items-center justify-center gap-2 rounded-md font-semibold shadow leading-none",
+    "inline-flex items-center justify-center gap-2 rounded-sm font-medium leading-none",
     transition,
     focusRing,
     disabledStyles,
@@ -15,16 +15,15 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary-600 shadow-md",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-muted shadow-sm",
+        default: "bg-primary text-primary-foreground hover:bg-primary-600",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-error-600 shadow-md",
+          "bg-destructive text-destructive-foreground hover:bg-error-600",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-background-tertiary",
         outline:
-          "border-2 border-border bg-background hover:border-primary-500 hover:text-primary-600 shadow-none",
-        ghost: "bg-transparent text-foreground hover:bg-muted shadow-none",
-        link: "bg-transparent text-primary-500 hover:text-primary-600 hover:underline shadow-none font-medium",
+          "border border-border bg-background hover:border-primary-500 hover:text-primary-600",
+        ghost: "bg-transparent text-foreground hover:bg-muted",
+        link: "bg-transparent text-primary-500 hover:text-primary-600 hover:underline font-medium",
       },
       size: {
         default: "h-10 px-4 text-base",
