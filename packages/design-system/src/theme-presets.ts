@@ -20,7 +20,7 @@ export interface ThemePreset {
 
 export const THEME_PRESETS: ThemePreset[] = presetData;
 
-export const DEFAULT_THEME = "mist";
+export const DEFAULT_THEME = "teal";
 
 export function getThemePreset(id: string): ThemePreset | undefined {
   return THEME_PRESETS.find((preset) => preset.id === id);

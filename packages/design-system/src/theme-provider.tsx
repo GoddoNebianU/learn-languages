@@ -17,7 +17,9 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
-const STORAGE_KEY = "theme-preset";
+// 键名带版本：更换默认主题时 bump 一次，使存量 localStorage 选择失效，
+// 全体访客落到新默认。
+const STORAGE_KEY = "theme-preset-v2";
 
 function getInitialTheme(): string {
   if (typeof window === "undefined") return DEFAULT_THEME;
@@ -25,21 +27,13 @@ function getInitialTheme(): string {
   return saved && getThemePreset(saved) ? saved : DEFAULT_THEME;
 }
 
-// tokens.css 迁移到 `@theme inline`（T1）后，utility 直接引用源变量：
+// tokens.css 的 utility 经 `@theme inline` 直接引用源变量：
 // bg-primary-500 → var(--primary-500)、bg-primary → var(--primary)、
-// ring-ring → var(--ring)、bg-primary-foreground → var(--primary-foreground)。
-// `--color-*` 命名空间在 :root 上已不存在，因此写入
-// `--color-primary-${shade}` 会是死代码。这里写入各色阶源变量（50-950）
-// 以及语义化的 --primary/--ring（500 色阶），使每个 primary utility 都跟随
-// 选中的预设。
+// ring-ring → var(--ring)。切换主题 = 重写各色阶源变量（50-950）
+// 以及语义化的 --primary/--ring（500 色阶）。
 //
-// --primary-foreground 有意不使用预设的 50 色调：在 500 背景上，50 色阶
-// 在 14 个预设中有 11 个无法满足 WCAG AA 4.5:1（其中 6/14 低于 3:1，含默认
-// mist 仅 2.91:1）。纯白是 design-system 的源默认值
-// （tokens.css `--primary-foreground: #ffffff`），在全部 14 个预设中对比度
-// 均优于该色调——同时也恢复了改版前的导航栏样式
-// （bg-primary-500 上的 text-primary-foreground 原本就是 `text-white`）。写入
-// 该色调是一个计划规格错误，已被代码质量门禁拦截。
+// --primary-foreground 固定为纯白：500 色阶浅档在多数预设上无法满足
+// WCAG AA 4.5:1（mist 仅 2.91:1），纯白在全部 14 个预设中对比度均更优。
 function applyThemeColors(preset: ThemePreset): void {
   const root = document.documentElement;
   Object.entries(preset.colors).forEach(([shade, color]) => {
@@ -47,8 +41,7 @@ function applyThemeColors(preset: ThemePreset): void {
   });
   root.style.setProperty("--primary", preset.colors["500"]);
   root.style.setProperty("--ring", preset.colors["500"]);
-  // 为对比度固定为白色（见上方注释）；未经全部 14 个预设的对比度校验前，
-  // 不要改回预设色调。
+  // --primary-foreground 固定纯白，理由见文件头注释。
   root.style.setProperty("--primary-foreground", "#ffffff");
 }
 
