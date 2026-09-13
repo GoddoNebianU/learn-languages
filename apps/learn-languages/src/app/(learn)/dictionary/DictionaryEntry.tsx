@@ -1,5 +1,6 @@
 import type { TSharedEntry } from "@/shared/types/dictionary-type";
 import { useTranslations } from "next-intl";
+import { Badge } from "@goddonebianu/design-system/badge";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
 import { formatIpaDisplay } from "@/utils/string";
@@ -28,24 +29,26 @@ export function DictionaryEntry({
   return (
     <div>
       <div className="mb-3 flex items-center gap-3">
-        {entry.ipa && <span className="text-lg text-gray-600">{formatIpaDisplay(entry.ipa)}</span>}
+        {entry.ipa && (
+          <span className="text-lg text-foreground-secondary">{formatIpaDisplay(entry.ipa)}</span>
+        )}
         {entry.partOfSpeech && (
-          <span className="rounded-full bg-[#35786f] px-3 py-1 text-sm text-white">
+          <Badge variant="primary" size="lg">
             {entry.partOfSpeech}
-          </span>
+          </Badge>
         )}
       </div>
 
       <div className="mb-3">
-        <h3 className="mb-1 text-sm font-semibold text-gray-700">{t("definition")}</h3>
-        <p className="text-gray-800">{entry.definition}</p>
+        <h3 className="mb-1 text-sm font-semibold text-foreground-secondary">{t("definition")}</h3>
+        <p className="text-foreground">{entry.definition}</p>
       </div>
 
       {entry.example && (
         <div>
-          <h3 className="mb-1 text-sm font-semibold text-gray-700">{t("example")}</h3>
+          <h3 className="mb-1 text-sm font-semibold text-foreground-secondary">{t("example")}</h3>
           <div className="flex items-center gap-2">
-            <p className="border-l-4 border-[#35786f] pl-4 text-gray-700">
+            <p className="border-l-4 border-primary-500 pl-4 text-foreground-secondary">
               <ClickableWords onClick={onClickWord}>{entry.example}</ClickableWords>
             </p>
             <SpeakButtons

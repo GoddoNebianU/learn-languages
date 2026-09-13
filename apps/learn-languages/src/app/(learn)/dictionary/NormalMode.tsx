@@ -160,12 +160,7 @@ export function NormalMode({ queryLang, definitionLang, decks, isLoggedIn }: Nor
           required
           containerClassName="flex-1"
         />
-        <Button
-          variant="secondary"
-          type="submit"
-          className="rounded-full px-6 whitespace-nowrap"
-          loading={isSearching}
-        >
+        <Button type="submit" className="rounded-full px-6 whitespace-nowrap" loading={isSearching}>
           {t("search")}
         </Button>
       </form>
