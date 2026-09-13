@@ -8,10 +8,10 @@ import { focusRing, transition } from "./_shared";
 const cardVariants = cva(cn("rounded-lg bg-card", transition), {
   variants: {
     variant: {
-      default: "shadow-xl",
-      bordered: "border-2 border-border-secondary shadow-sm",
-      elevated: "shadow-2xl",
-      flat: "border border-border-secondary shadow-none",
+      default: "border border-border-secondary shadow-primary",
+      bordered: "border border-border",
+      elevated: "border border-border-secondary shadow-2xl",
+      flat: "",
     },
     padding: {
       none: "",
@@ -23,7 +23,7 @@ const cardVariants = cva(cn("rounded-lg bg-card", transition), {
     },
     clickable: {
       true: cn(
-        "cursor-pointer hover:shadow-primary hover:-translate-y-0.5 active:translate-y-0",
+        "cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0",
         focusRing,
       ),
       false: "",
