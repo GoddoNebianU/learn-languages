@@ -15,6 +15,7 @@ import { DEFAULT_TTS_VOICE } from "@/shared/constants/preferences";
  * - replay()        — 重播当前音频 (不重新请求)
  * - reset()         — 停止并清空音频 (文本/卡片切换时调用)
  * - setSpeed(rate)  — 设置播放速度 (立即应用到 playbackRate)
+ * - togglePlayPause() — 暂停/继续当前音频 (不触发重新合成)
  */
 export function useAudioPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -29,11 +30,15 @@ export function useAudioPlayer() {
   const [error, setError] = useState<Error | null>(null);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+  const [speed, setSpeedState] = useState(1);
 
   useEffect(() => {
     const audio = new Audio();
     audio.preload = "auto";
+    audio.playbackRate = speedRef.current;
     audioRef.current = audio;
+    // 同步 UI 速度档位到 localStorage 偏好（client-only，避免 hydration 不匹配）。
+    setSpeedState(speedRef.current);
 
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);
@@ -182,6 +187,19 @@ export function useAudioPlayer() {
     audioRef.current?.pause();
   };
 
+  const togglePlayPause = () => {
+    const audio = audioRef.current;
+    if (!audio || !blobUrlRef.current) return;
+    if (audio.paused) {
+      void audio.play().catch((e: unknown) => {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+        console.warn("useAudioPlayer: audio.play() failed", e);
+      });
+    } else {
+      audio.pause();
+    }
+  };
+
   const stop = () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -220,10 +238,11 @@ export function useAudioPlayer() {
     }
   };
 
-  const setSpeed = (speed: number) => {
-    speedRef.current = speed;
+  const setSpeed = (newSpeed: number) => {
+    speedRef.current = newSpeed;
+    setSpeedState(newSpeed);
     if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
+      audioRef.current.playbackRate = newSpeed;
     }
   };
 
@@ -234,11 +253,13 @@ export function useAudioPlayer() {
     error,
     duration,
     currentTime,
+    speed,
     speak,
     playOrReplay,
     playUrl,
     replay,
     pause,
+    togglePlayPause,
     stop,
     reset,
     seek,

@@ -19,7 +19,18 @@ export interface TtsControls {
   isLoading: boolean;
   isLoggedIn: boolean;
   onTtsError: (error: unknown) => void;
+  isPlaying: boolean;
+  hasAudio: boolean;
+  currentTime: number;
+  duration: number;
+  speed: number;
+  seek: (time: number) => void;
+  togglePlayPause: () => void;
+  setSpeed: (speed: number) => void;
 }
+
+/** 课程页朗读速度档位（含慢速 0.5× / 0.75×），页头与文章播放条共用。 */
+export const LESSON_SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5] as const;
 
 export const SECTION_ORDER: SectionMeta[] = [
   { id: "dialogue", labelKey: "dialogue" },
