@@ -28,7 +28,7 @@ import { generateExercises } from "@/lib/exercise-generator";
 import type { ActionOutputChapterItem } from "@/modules/course/course-action-dto";
 import type { LessonContent } from "@/modules/course/course-content-schemas";
 import { lessonContentSchema } from "@/modules/course/course-content-schemas";
-import { SECTION_ORDER } from "./types";
+import { SECTION_ORDER, LESSON_SPEED_OPTIONS } from "./types";
 import type { TabId, SectionMeta, TtsControls } from "./types";
 
 const RTL_LANGUAGES = [
@@ -65,7 +65,19 @@ export function LessonViewClient({
 }: LessonViewClientProps) {
   const t = useTranslations("courses.lesson");
   const te = useTranslations("courses.lesson.exerciseQuestions");
-  const { speak, playOrReplay, isLoading, setSpeed } = useAudioPlayer();
+  const {
+    speak,
+    playOrReplay,
+    isLoading,
+    setSpeed,
+    speed,
+    isPlaying,
+    hasAudio,
+    currentTime,
+    duration,
+    seek,
+    togglePlayPause,
+  } = useAudioPlayer();
   const { handleError } = useAuthToast();
   const onTtsError = (err: unknown) => handleError(err, t("generatingAudio"));
   const isLoggedIn = !!currentUserId;
@@ -77,7 +89,6 @@ export function LessonViewClient({
 
   const [completed, setCompleted] = useState(false);
   const [markingDone, setMarkingDone] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState(1);
 
   const generatedQuestions = generateExercises(
     content.vocabulary?.items ?? [],
@@ -116,7 +127,21 @@ export function LessonViewClient({
     () => new Set(sections[0] ? [sections[0].id] : [])
   );
 
-  const tts: TtsControls = { speak, playOrReplay, isLoading, isLoggedIn, onTtsError };
+  const tts: TtsControls = {
+    speak,
+    playOrReplay,
+    isLoading,
+    isLoggedIn,
+    onTtsError,
+    isPlaying,
+    hasAudio,
+    currentTime,
+    duration,
+    speed,
+    seek,
+    togglePlayPause,
+    setSpeed,
+  };
 
   const goToTab = (id: TabId) => {
     setActiveTab(id);
@@ -131,11 +156,6 @@ export function LessonViewClient({
     if (currentIndex >= 0 && currentIndex < sections.length - 1) {
       goToTab(sections[currentIndex + 1].id);
     }
-  };
-
-  const handleSpeedChange = (rate: number) => {
-    setPlaybackRate(rate);
-    setSpeed(rate);
   };
 
   useEffect(() => {
@@ -164,12 +184,12 @@ export function LessonViewClient({
             </Text>
           </div>
           <HStack gap={1} align="center" className="shrink-0">
-            {[0.5, 0.75, 1, 1.25, 1.5].map((rate) => (
+            {LESSON_SPEED_OPTIONS.map((rate) => (
               <button
                 key={rate}
-                onClick={() => handleSpeedChange(rate)}
+                onClick={() => setSpeed(rate)}
                 className={`rounded px-2 py-1 text-xs font-medium transition-colors ${
-                  playbackRate === rate
+                  speed === rate
                     ? "bg-primary-500 text-white"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
