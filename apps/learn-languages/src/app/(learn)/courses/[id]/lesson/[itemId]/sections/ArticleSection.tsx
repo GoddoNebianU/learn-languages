@@ -8,6 +8,7 @@ import { Text } from "@goddonebianu/design-system/text";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { SpeakButtons } from "@/components/ui/SpeakButtons";
 import { ClickableWords } from "@/components/ui/ClickableWords";
+import { ArticleAudioBar } from "./ArticleAudioBar";
 import type { TextDir, WordClickHandler, TtsControls } from "../types";
 
 interface ArticleSectionProps {
@@ -45,6 +46,8 @@ export function ArticleSection({
           onError={tts.onTtsError}
         />
       </HStack>
+
+      <ArticleAudioBar tts={tts} />
 
       {illustration?.path && (
         <div className="mx-auto max-w-xs">
