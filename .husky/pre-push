@@ -2,3 +2,7 @@
 # 宿主拥有 auth DDL；消费者必须精确镜像它。若检测到任何 auth schema 漂移，
 # 此守卫会阻止 push。
 pnpm lint:auth-schema-drift
+
+# 文档体系校验 — AGENTS.md 预算/死链/强制者标注/生成块新鲜度
+# （根 lint:docs 串联 check-docs + docs-sync --check）。
+pnpm lint:docs

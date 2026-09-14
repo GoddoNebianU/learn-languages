@@ -21,6 +21,7 @@ export async function loadUserIdentityMap(
 ): Promise<Map<string, UserIdentity>> {
   const ids = [...new Set(userIds.filter((id): id is string => id !== null && id !== undefined))];
   if (ids.length === 0) return new Map();
+  // findmany-no-take: 按显式 id 列表 IN 查询，行数 = ids.length，有界
   const rows = await identityPrisma.user.findMany({
     where: { id: { in: ids } },
     select: { id: true, name: true, username: true, image: true },

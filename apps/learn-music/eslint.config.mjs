@@ -22,6 +22,16 @@ const eslintConfig = defineConfig([
       "no-alert": "error",
       "react/forbid-elements": ["error", { forbid: ["svg"] }],
       "promise/catch-or-return": ["error", { allowFinally: true }],
+      // AGENTS.md 硬约束「不读取任何 process.env」的机器强制（零 env 依赖是设计不变量）
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "MemberExpression[object.name='process'][property.name='env']",
+          message:
+            "learn-music 不读取任何 process.env（AGENTS.md 硬约束：零 env 依赖，next build 与 standalone server 都不需要业务环境变量）",
+        },
+      ],
     },
   },
 ]);

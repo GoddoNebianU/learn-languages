@@ -28,7 +28,8 @@ coverage
 logs
 **/logs
 secrets.txt
-secrets/
+secrets/*
+!secrets/AGENTS.md
 .pnpm-store
 .prisma-cache
 .db-backups

@@ -39,6 +39,7 @@ export async function cronSweepAllRooms(): Promise<CronSweepStats> {
     autoZeroCount: 0,
   };
 
+  // findmany-no-take: cron 必须遍历全部活跃房间（无人房解散语义），加 take 会静默跳过
   const liveRooms = await prisma.room.findMany({
     where: { dissolvedAt: null },
     select: { id: true, ownerId: true, schedule: true },
@@ -60,6 +61,7 @@ export async function cronSweepAllRooms(): Promise<CronSweepStats> {
     });
 
     // (2) 过期即解散。
+    // findmany-no-take: 单房间全量成员——shouldDissolve 判定需要完整集合
     const memberships = await prisma.roomMembership.findMany({
       where: { roomId: room.id },
       select: { userId: true, joinedAt: true, lastSeenAt: true, leftAt: true },

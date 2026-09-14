@@ -15,6 +15,7 @@
     "lint:auth": "tsx scripts/lint/check-auth.ts",
     "lint:ai-gateway": "tsx scripts/lint/check-ai-gateway.ts",
     "lint:auth-schema-drift": "tsx scripts/lint/check-auth-schema-drift.ts",
+    "lint:db-hygiene": "tsx ../../scripts/lint/check-db-hygiene.ts",
     "db:push-safe": "tsx scripts/lint/check-auth-schema-drift.ts && prisma db push",
     "typecheck": "tsc --noEmit",
     "format": "prettier --check .",

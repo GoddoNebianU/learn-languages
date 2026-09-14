@@ -14,6 +14,7 @@
     "lint:i18n": "tsx ../../scripts/lint/find-unused-i18n-keys.ts --check",
     "lint:max-lines": "tsx ../../scripts/lint/check-file-length.ts",
     "lint:auth-schema-drift": "tsx scripts/lint/check-auth-schema-drift.ts",
+    "lint:db-hygiene": "tsx ../../scripts/lint/check-db-hygiene.ts",
     "db:push-safe": "tsx scripts/lint/check-auth-schema-drift.ts && prisma db push",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

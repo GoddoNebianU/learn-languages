@@ -11,6 +11,7 @@
     "start": "tsx src/index.ts",
     "test": "vitest run",
     "lint": "eslint src",
+    "lint:max-lines": "tsx ../../scripts/lint/check-file-length.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

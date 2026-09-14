@@ -22,6 +22,22 @@ const eslintConfig = defineConfig([
       "no-alert": "error",
       "react/forbid-elements": ["error", { forbid: ["svg"] }],
       "promise/catch-or-return": ["error", { allowFinally: true }],
+      // AGENTS.md「不读取业务 process.env（仅 NODE_ENV）」的机器强制
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "MemberExpression[object.object.name='process'][object.property.name='env'][computed=false][property.name!='NODE_ENV']",
+          message:
+            "learn-sciences 只允许读 process.env.NODE_ENV（AGENTS.md：无业务 env 依赖）",
+        },
+        {
+          selector:
+            "MemberExpression[object.object.name='process'][object.property.name='env'][computed=true]",
+          message:
+            "learn-sciences 只允许读 process.env.NODE_ENV——禁止计算式访问绕过（AGENTS.md：无业务 env 依赖）",
+        },
+      ],
     },
   },
 ]);

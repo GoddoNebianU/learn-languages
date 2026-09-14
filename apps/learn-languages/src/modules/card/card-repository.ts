@@ -82,6 +82,7 @@ export async function repoUpdateCard(input: RepoInputUpdateCard): Promise<void> 
           definition: m.definition,
         })),
       });
+      // findmany-no-take: 事务内回读本卡片的 meanings，行数 = 刚写入的 input.meanings 长度，有界
       const createdMeanings = await tx.cardMeaning.findMany({
         where: { cardId: input.cardId },
         orderBy: { createdAt: "asc" },
