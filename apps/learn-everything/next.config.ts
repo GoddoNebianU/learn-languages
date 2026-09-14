@@ -15,10 +15,10 @@ const nextConfig: NextConfig = {
     "@lernu/infra-tooling",
     "@t3-oss/env-nextjs",
   ],
-  // dev 经 /etc/hosts 的 dev.lernu.cc 访问（SSO cookie 域需要），而 dev server 以
-  // -H 0.0.0.0 启动 → 该 hostname 不在默认白名单。缺了它 HMR websocket 会被拒，
-  // 且页面 hydration 静默挂起（表单无 onSubmit，登录表现为"点了没反应"）。
-  allowedDevOrigins: ["dev.lernu.cc"],
+  // dev hostname 白名单（-H 0.0.0.0 不在 Next 默认白名单）。/etc/hosts 把 dev.lernu.cc
+  // 和所有 *.dev.lernu.cc 子域都指向本机，任意 hostname+port 组合都能到达本 app；
+  // 缺失的 hostname 会导致 HMR websocket 被拒、hydration 静默挂起（页面渲染但完全点不动）。
+  allowedDevOrigins: ["dev.lernu.cc", "*.dev.lernu.cc"],
 };
 
 export default withNextIntl(nextConfig);
