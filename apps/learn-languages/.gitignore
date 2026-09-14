@@ -60,3 +60,7 @@ certificates
 /.omo
 /.idea
 /secrets.txt
+
+# 课程数据(编译期从 course-packages/*.zip 解包,勿直接提交)
+/src/data/courses/
+/public/courses/
