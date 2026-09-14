@@ -71,6 +71,7 @@ export async function repoGetCallerOpenMembership(opts: {
 async function repoLoadMembershipSnapshots(roomId: string): Promise<RepoMembershipSnapshot[]> {
   // findmany-no-take: 单房间全量成员快照——sync/presence 语义需要完整集合
   const rows = await prisma.roomMembership.findMany({
+    where: { roomId },
     select: { userId: true, joinedAt: true, lastSeenAt: true, leftAt: true },
   });
   return rows;
