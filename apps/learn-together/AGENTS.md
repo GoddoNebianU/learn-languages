@@ -13,25 +13,22 @@ lernu.cc 协作自习室（品牌「学一起」）。房间 / 实时 presence /
 | 3   | `pnpm lint:auth-schema-drift` | auth schema 镜像漂移自检（消费者禁止推 auth DDL） |
 | 4   | `pnpm lint:i18n`              | i18n 死键 + 翻译完整性检查                        |
 | 5   | `pnpm lint:max-lines`         | 文件行数检查                                      |
-| 6   | `pnpm typecheck`              | 类型检查                                          |
-| 7   | `pnpm test`                   | vitest 单测                                       |
-| 8   | `pnpm build`                  | 构建验证（schema 变更须先 `pnpm db:push-safe`）   |
-| 9   | `git commit`                  | 提交改动                                          |
+| 6   | `pnpm lint:db-hygiene`        | DB 查询卫生（FK 侧 onDelete + findMany take）     |
+| 7   | `pnpm typecheck`              | 类型检查                                          |
+| 8   | `pnpm test`                   | vitest 单测                                       |
+| 9   | `pnpm build`                  | 构建验证（schema 变更须先 `pnpm db:push-safe`）   |
+| 10  | `git commit`                  | 提交改动                                          |
 
 改了 AGENTS.md / docs：加跑 `pnpm -w lint:docs`（根目录文档校验）。`lint:auth-schema-drift` 亦被 `.husky/pre-push` + `pnpm db:push-safe` 强制。
 
 ## 硬约束
 
 - 所有 server action 必须有认证检查（`getCurrentUserId` / `requireUserId`）；API 路由必须校验 ownership + Zod 请求体（cron sweep 用 `CRON_SECRET` 守卫，不是 session）（强制者:`lint:auth` 限 action 扫描；路由 ownership ⚠ 未强制）
-- schema 不允许裸 FK，必须用 Prisma relation + `onDelete` 规则（⚠ 未强制）
-- `.ts` / `.tsx` 不超过 400 行，超限拆分而非压缩硬塞（强制者:`lint:max-lines`）
 - **schema 变更时先 `pnpm db:push-safe` 到 `.env` 和 `.env.production` 两个库**，不用裸 `db push`（强制者:`lint:auth-schema-drift`，守卫在前）
 - 新增/修改 i18n key 必须同时补全全部 8 个 `SUPPORTED_LOCALES`，空值占位即失败，不走 baseline（强制者:`lint:i18n`）
 - `lint:i18n` 的 AST 分析器只认组件内字面量 `t("key")` 调用：translator 不作为 prop 穿透、绑定名固定 `t`、禁动态 key `t(varName)`——否则整组 key 误报未使用，且 `tsc`/`eslint` 不查这个（强制者:`lint:i18n`）
-- 所有外部数据（用户输入 / cron 负载 / `JSON.parse` 非可信输入）必须 Zod 校验后再使用（⚠ 未强制）
-- `prisma.*.findMany()` 在可增长表上必须有 `take` 限制（`ROOM_LIST_TAKE`）（⚠ 未强制）
+- `prisma.*.findMany()` 必须带 `take`（如 `ROOM_LIST_TAKE`），有界构造/必须全量时行内 `// findmany-no-take: 理由` 豁免（强制者:`lint:db-hygiene`，与根「DB 查询卫生」一致；外部数据 Zod 校验与 `@@index` 纪律亦见根「通用代码纪律」）
 - 实时 sync 行为常量集中在 `src/config/app.ts`，不在调用点硬编码；改常量是 deploy（⚠ 未强制）
-- 新增 `where` / `orderBy` 查询模式时，确认 `schema.prisma` 有对应 `@@index`（⚠ 未强制）
 
 ## 架构不变量
 
@@ -124,6 +121,7 @@ action → service → repository 三层，每模块六文件（`{name}-{action,
 | `lint:i18n`              | `tsx ../../scripts/lint/find-unused-i18n-keys.ts --check`            |
 | `lint:max-lines`         | `tsx ../../scripts/lint/check-file-length.ts`                        |
 | `lint:auth-schema-drift` | `tsx scripts/lint/check-auth-schema-drift.ts`                        |
+| `lint:db-hygiene`        | `tsx ../../scripts/lint/check-db-hygiene.ts`                         |
 | `db:push-safe`           | `tsx scripts/lint/check-auth-schema-drift.ts && prisma db push`      |
 | `typecheck`              | `tsc --noEmit`                                                       |
 | `test`                   | `vitest run`                                                         |

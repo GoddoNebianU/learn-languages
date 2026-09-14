@@ -79,11 +79,11 @@ MIT
 ## Token 命名注意
 
 - **z-index 走 Tailwind v4.3.3 命名空间 `--z-index-*`**：`tokens.css` 的 `--z-index-modal: 50`（`@theme` 内）生成 `.z-modal` utility，全部 overlay 组件依赖它。**不要改成 `--z-modal`**，那样不会生成 `.z-*` utility（有实测破坏风险）。新增层级 token 一律用 `--z-index-*` 前缀。
-- **`--radius-full: 9999px` 不可删除**：被 `packages/shared-business/src/globals.css:80` 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。shared-business 在 Must-NOT 修改范围内，删它需先改消费方。
+- **`--radius-full: 9999px` 不可删除**：被 `packages/shared-business/src/globals.css` 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。该文件属 shared-business，本包改不了它——删除需先改消费方。
 
 ## 组件默认行为记录
 
-> 以下记录对应当前实现（D4/D7/D10/D11/D13 等决策已落地）。改组件行为前先对照本节；行为变更需同步本节。
+> 以下记录对应当前实现。改组件行为前先对照本节；行为变更需同步本节。
 
 ### 视觉默认（纸面风）
 

@@ -26,7 +26,7 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 | 7   | `pnpm build`                  | 构建验证                                                                               |
 | 8   | `git commit`                  | 提交改动                                                                               |
 
-> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。删除/重命名文件时，必须同步更新引用该文件的测试和导入。公共钩子（pre-commit lint-staged、pre-push drift 守卫）在根 `.husky/`，见根 `AGENTS.md`「AGENTS.md 体系」。
+> 不要跳过 lint 直接 commit，也不要跳过 build 直接结束。删除/重命名文件时，必须同步更新引用该文件的测试和导入。公共钩子（pre-commit lint-staged、pre-push drift 守卫 + 文档校验）在根 `.husky/`，文档体系规范见 [`docs/standards/AGENTS-SYSTEM.md`](../../docs/standards/AGENTS-SYSTEM.md)。
 
 ## 硬约束
 
@@ -35,7 +35,7 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 - **登录入口唯一在 `lernu.cc`**（⚠ 未强制）：消费者无登录页。子域跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`，宿主 `src/lib/safe-subdomain-redirect.ts` 的 `getSafeSubdomainRedirectPath` 只放行三 origin（exact set，不 wildcard）。跨子域回流必须 `window.location.href`（不是 `router.push`），见 `src/lib/navigate-safe-redirect.ts`
 - **`useSecureCookies` 显式钉死**（⚠ 未强制） `NODE_ENV === "production"`：不让 better-auth 从 `BETTER_AUTH_URL` 协议推导，否则 dev http / prod https 不对称会让 cookie 名 `__Secure-` 前缀错位，消费者读不到宿主 cookie
 - **IP 限流是 best-effort**（⚠ 未强制，`src/lib/ip-limiter.ts`）：单实例内存计数，多实例部署可被绕过。真共享存储限流（Redis/Upstash）是 separate scope。注释里写明此约束
-- **`BETTER_AUTH_SECRET` per-environment**（强制者:根 `check-invariants`）：dev `.env` 一组、prod `.env.production` 一组，与两消费者同值。不一致则 HMAC token 跨 app 解析失败
+- **`BETTER_AUTH_SECRET` per-environment**（强制者:根 `check-invariants`）：dev `.env` 一组、prod `.env.production` 一组，与两消费者同值。不一致则 SSO token 跨 app 解析失败
 
 ## 架构不变量
 
@@ -47,7 +47,7 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 
 - **i18n（cookie-based，8 语言，机制见根 `AGENTS.md`「i18n 共享约定」）**：Locale 从 `locale` cookie 解析（首次访问由 `proxy.ts` 按 Accept-Language 检测并设置）。Client 组件 `useTranslations('Namespace')`，Server 组件 `getTranslations('Namespace')`。切换语言经 `LanguageSwitcher` dropdown → 写 `document.cookie` + `window.location.reload()`
 - **i18n lint 维护**：`pnpm lint:i18n` 本地任务流程强制（任何回归 exit 1；monorepo 无 CI）。新增的合法未用键：`pnpm tsx scripts/lint/find-unused-i18n-keys.ts --update-baseline` 加入 `i18n-unused-baseline.json`；清理确认无用的键：`--delete-unused`（从所有 locale 删除 + 清空 baseline）；基线里的键若已重新被使用（stale），lint 会提示，跑 `--update-baseline` 收缩基线
-- **Card/shadow 布局**：卡片用 `<Card variant="default" padding="lg">`（默认带 `shadow-xl`）+ hover 上浮 `hover:-translate-y-0.5 hover:shadow-primary`；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`（让 card 浮起来）；内容宽度用 `<Container size="2xl" padding="sm">`
+- **Card/shadow 布局**：卡片用 `<Card variant="default" padding="lg">`（whisper 边 + 静止态 `shadow-primary` 纸卡）+ clickable hover 升 `shadow-lg` 并上浮（`hover:-translate-y-0.5`）；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`（让 card 浮起来）；内容宽度用 `<Container size="2xl" padding="sm">`（Card 默认行为真源见 [`packages/design-system/AGENTS.md`](../../packages/design-system/AGENTS.md)「组件默认行为记录」）
 - **metadata 静态导出**：`app/layout.tsx` 的 `export const metadata` 是静态的（英文 SEO 基线，品牌名「Learn Everything」），`NEXT_PUBLIC_BASE_URL` 控制 `metadataBase`（默认 `https://lernu.cc`）。Locale 不影响 metadata——门户内容文案的本地化由 `page.tsx` 内的 `t()` 负责
 - **路径别名** `@/*` → `./src/*`；page 组件 **default export**，lib/组件工具 **named export**
 - **子站接入 checklist**（新增子站时）：
@@ -105,16 +105,16 @@ lernu.cc 根域名门户（品牌「学一切」/「Learn Everything」），**�
 
 ## 部署
 
-Docker compose（service `learn-everything`，根域名 `lernu.cc`）→ TCR 镜像（`registry.example.com/lernu/learn-everything:latest`）→ `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43220`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL`（`https://lernu.cc`）、`SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM`。`NEXT_PUBLIC_BASE_URL` 可选（默认 `https://lernu.cc`）。改 `BETTER_AUTH_SECRET` 必须同步改两消费者（learn-languages / learn-together）的同环境值，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见根 `AGENTS.md`。
+Docker compose（service `learn-everything`，根域名 `lernu.cc`）→ TCR 镜像（`registry.example.com/lernu/learn-everything:latest`）→ `scripts/deploy.sh` 一键部署。域名经 VPS 上的 cloudflared systemd 服务（remotely-managed 模式，ingress 在 CF Dashboard）路由到 `127.0.0.1:43220`。**必需环境变量**（见 `.env.example`）：`DATABASE_URL`（共享 Postgres）、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL`（`https://lernu.cc`）、`SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM`。`NEXT_PUBLIC_BASE_URL` 可选（默认 `https://lernu.cc`）。改 `BETTER_AUTH_SECRET` 必须同步改两消费者（learn-languages / learn-together）的同环境值，否则 SSO token 跨 app 解析失败。完整部署/更新/rollback runbook 见 [`docs/ops/DEPLOYMENT.md`](../../docs/ops/DEPLOYMENT.md)。
 
 ## 维护
 
-| 你改了                  | 必须同步                                              |
-| ----------------------- | ----------------------------------------------------- |
-| auth 实例 / SSO 配置    | 「硬约束」+「架构不变量」+ 根 `AGENTS.md`「SSO 架构」 |
-| 新增子站                | 「关键业务规则」checklist                             |
-| 新增/删除 lint          | 「任务完成流程」表                                    |
-| schema 变更（auth DDL） | 「硬约束」+ 两消费者的 auth 镜像 + 根「SSO 架构」     |
-| 环境变量增删            | 「部署」+ 根 `AGENTS.md`「env 文件体系」              |
+| 你改了                  | 必须同步                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| auth 实例 / SSO 配置    | 「硬约束」+「架构不变量」+ 根 `AGENTS.md`「SSO 架构」                              |
+| 新增子站                | 「关键业务规则」checklist                                                          |
+| 新增/删除 lint          | 「任务完成流程」表                                                                 |
+| schema 变更（auth DDL） | 「硬约束」+ 两消费者的 auth 镜像 + 根「SSO 架构」                                  |
+| 环境变量增删            | 「部署」+ [`docs/ops/DEPLOYMENT.md`](../../docs/ops/DEPLOYMENT.md)「env 文件体系」 |
 
 通用工程纪律（禁 as any / React Compiler / 内联 SVG 等）见根 `AGENTS.md`「通用代码纪律」；design-system 接线见 [`packages/design-system/AGENTS.md`](../../packages/design-system/AGENTS.md)。

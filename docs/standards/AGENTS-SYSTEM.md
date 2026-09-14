@@ -17,7 +17,7 @@ AGENTS.md 的唯一使命：**让任何 agent 或人，在不读代码的情况�
 | L2   | 更深的 `**/AGENTS.md`                      | 局部不变量：机制/锋利边缘/就地流程          | ≤250       |
 | ops  | `docs/ops/*.md`、`docs/standards/*.md`     | 特定时刻才读的完整 runbook/规范             | ≤250       |
 
-L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只在进入目录时读，可以容纳细节。超预算的逃生阀唯一：文件内 `<!-- docs-budget-exemption: 理由 -->`，lint 放行并**计数上报**——豁免必须被看见。
+L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只在进入目录时读，可以容纳细节。超预算的逃生阀唯一：文件内 `<!-- docs-budget-exemption: 理由 -->`，lint 放行并**计数上报**——豁免必须被看见。L2 ≤250 是有意的宽松头部空间（实际最大用量 57 行）——重新评估条件：单份 L2 撞到 200+ 行，或出现第三份超过 120 行的 L2。
 
 ## 内容六分类与安置协议
 
@@ -77,24 +77,26 @@ L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只�
 
 <!-- generated:agents-map -->
 
-| 文件                                                | 层级 | 主题                                         |
-| --------------------------------------------------- | ---- | -------------------------------------------- |
-| `AGENTS.md`                                         | L0   | 学一切 · LERNU.CC                            |
-| `apps/learn-ai/AGENTS.md`                           | L1   | LEARN-AI · AI 网关服务（Hono）               |
-| `apps/learn-everything/AGENTS.md`                   | L1   | LEARN-EVERYTHING · 学一切                    |
-| `apps/learn-languages/AGENTS.md`                    | L1   | LEARN-LANGUAGES                              |
-| `apps/learn-languages/docs/course-design/AGENTS.md` | L2   | 课程设计研究文档                             |
-| `apps/learn-languages/scripts/AGENTS.md`            | L2   | scripts — 内容生成与工具管线                 |
-| `apps/learn-music/AGENTS.md`                        | L1   | LEARN-MUSIC · 学音乐                         |
-| `apps/learn-music/src/lib/AGENTS.md`                | L2   | src/lib — 业务逻辑与音频流水线               |
-| `apps/learn-sciences/AGENTS.md`                     | L1   | LEARN-SCIENCES · 学科学                      |
-| `apps/learn-together/AGENTS.md`                     | L1   | LEARN-TOGETHER · 学一起                      |
-| `apps/learn-together/src/lib/AGENTS.md`             | L2   | src/lib — 底层机制与锋利边缘                 |
-| `apps/learn-together/src/modules/AGENTS.md`         | L2   | src/modules — 三层纪律、测试纪律与 sync 语义 |
-| `packages/auth-tooling/AGENTS.md`                   | L1   | @lernu/auth-tooling                          |
-| `packages/design-system/AGENTS.md`                  | L1   | @goddonebianu/design-system                  |
-| `packages/infra-tooling/AGENTS.md`                  | L1   | @lernu/infra-tooling                         |
-| `packages/shared-business/AGENTS.md`                | L1   | @lernu/shared-business                       |
-| `secrets/AGENTS.md`                                 | L2   | secrets/ — 部署密钥与基础设施配置            |
+| 文件                                                | 层级 | 主题                                          |
+| --------------------------------------------------- | ---- | --------------------------------------------- |
+| `AGENTS.md`                                         | L0   | 学一切 · LERNU.CC                             |
+| `apps/learn-ai/AGENTS.md`                           | L1   | LEARN-AI · AI 网关服务（Hono）                |
+| `apps/learn-everything/AGENTS.md`                   | L1   | LEARN-EVERYTHING · 学一切                     |
+| `apps/learn-languages/AGENTS.md`                    | L1   | LEARN-LANGUAGES                               |
+| `apps/learn-languages/docs/course-design/AGENTS.md` | L2   | 课程设计研究文档                              |
+| `apps/learn-languages/scripts/AGENTS.md`            | L2   | scripts — 内容生成与工具管线                  |
+| `apps/learn-languages/src/components/ui/AGENTS.md`  | L2   | src/components/ui — 查词与讲解交互体系        |
+| `apps/learn-languages/src/lib/grammar/AGENTS.md`    | L2   | src/lib/grammar — 语法板块内容结构与 RTL 机制 |
+| `apps/learn-music/AGENTS.md`                        | L1   | LEARN-MUSIC · 学音乐                          |
+| `apps/learn-music/src/lib/AGENTS.md`                | L2   | src/lib — 业务逻辑与音频流水线                |
+| `apps/learn-sciences/AGENTS.md`                     | L1   | LEARN-SCIENCES · 学科学                       |
+| `apps/learn-together/AGENTS.md`                     | L1   | LEARN-TOGETHER · 学一起                       |
+| `apps/learn-together/src/lib/AGENTS.md`             | L2   | src/lib — 底层机制与锋利边缘                  |
+| `apps/learn-together/src/modules/AGENTS.md`         | L2   | src/modules — 三层纪律、测试纪律与 sync 语义  |
+| `packages/auth-tooling/AGENTS.md`                   | L1   | @lernu/auth-tooling                           |
+| `packages/design-system/AGENTS.md`                  | L1   | @goddonebianu/design-system                   |
+| `packages/infra-tooling/AGENTS.md`                  | L1   | @lernu/infra-tooling                          |
+| `packages/shared-business/AGENTS.md`                | L1   | @lernu/shared-business                        |
+| `secrets/AGENTS.md`                                 | L2   | secrets/ — 部署密钥与基础设施配置             |
 
 <!-- /generated:agents-map -->

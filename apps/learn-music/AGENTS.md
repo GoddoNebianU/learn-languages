@@ -1,6 +1,6 @@
 # LEARN-MUSIC · 学音乐
 
-音乐学习工具（听音训练 + 音高检测）。技术栈：React 19 + TypeScript + Next.js 16（App Router）+ Tailwind CSS v4 + next-intl（8 语言，cookie-based，机制见根 `AGENTS.md`「i18n 共享约定」）+ Zustand v5（单一全局 store）。消费 `@goddonebianu/design-system` 的 UI 原语（card/shadow 美学）。**无 auth、不读任何 process.env（已验证）**：无 env 校验文件、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 依赖——极简是设计不变量（见「硬约束」）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build` 与 standalone server 都不需要业务环境变量。部署 `music.lernu.cc`（Docker compose，runbook 见根 [`AGENTS.md`](../../docs/ops/DEPLOYMENT.md)）。无测试（未装框架、无 test 脚本）、无 `.github/workflows` CI 流水线。
+音乐学习工具（听音训练 + 音高检测）。技术栈：React 19 + TypeScript + Next.js 16（App Router）+ Tailwind CSS v4 + next-intl（8 语言，cookie-based，机制见根 `AGENTS.md`「i18n 共享约定」）+ Zustand v5（单一全局 store）。消费 `@goddonebianu/design-system` 的 UI 原语（card/shadow 美学）。**无 auth、不读任何 process.env（强制者:`lint` 的 no-restricted-syntax）**：无 env 校验文件、无 zod 校验、无 `BETTER_AUTH_*` / `DATABASE_URL` / `CRON_SECRET` 依赖——极简是设计不变量（见「硬约束」）；Dockerfile 只有 `ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0`，`next build` 与 standalone server 都不需要业务环境变量。部署 `music.lernu.cc`（Docker compose，runbook 见 [`docs/ops/DEPLOYMENT.md`](../../docs/ops/DEPLOYMENT.md)）。无测试（未装框架、无 test 脚本）、无 `.github/workflows` CI 流水线。
 
 ## 任务完成流程
 
@@ -20,7 +20,7 @@
 ## 硬约束
 
 - **无 auth 是设计不变量**——纯客户端听音训练工具，无用户数据、无服务端业务；不要引入 auth 依赖（⚠ 未强制）
-- **不要读取任何 process.env，也不要新增 env 校验文件**——`next build` 与 standalone server 都不需要业务环境变量，保持零 env 依赖（⚠ 未强制）
+- **不要读取任何 process.env，也不要新增 env 校验文件**——`next build` 与 standalone server 都不需要业务环境变量，保持零 env 依赖（强制者:`lint` 的 no-restricted-syntax——process.env 读取禁令；env 校验文件禁令 ⚠ 未强制）
 - Piano/Canvas **不要用固定像素宽度**——必须响应式（flex-1 + CSS width:100%）（⚠ 未强制）
 - **不要**把 `@goddonebianu/design-system` 原语复制成本地组件——直接 import 原语（subpath 导入，禁 barrel）（⚠ 未强制）
 - **不要**把专业化组件（Piano / MyCanvas / AccuracyForm / RecorderFingering / TinWhistleFingering）替换成 design-system 原语——它们编码了业务特定的布局/绘图逻辑，可作为 `<Card>` 的子元素（⚠ 未强制）
@@ -39,7 +39,7 @@
 
 - **Button 用法**：`<Button variant=... size=...>`，variants：`default` / `secondary` / `outline` / `ghost` / `destructive` / `link`。需要链接用 `<Button asChild><Link>...</Link></Button>`（Button `asChild` 用 Radix Slot 合并 className 到 `<a>`）
 - **IconButton 用法**：纯图标按钮（删除/清空等）用 `<IconButton icon={...} tone="muted|danger" />`。需链接导航时不能用 IconButton（无 `asChild`），改用 `<Button asChild variant="ghost" size="sm">` + Link
-- **Card/shadow 布局**：每页内容区用 `<Card>` 包裹（`variant="default"` 默认带 `shadow-xl`）；首页工具入口用 `<Card>` 网格 + hover 上浮 + `hover:shadow-primary`；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`；内容宽度用 `<Container size="2xl" padding="sm">`
+- **Card/shadow 布局**：每页内容区用 `<Card>` 包裹（`variant="default"` = whisper 边 + `shadow-primary` 纸卡静止态）；首页工具入口用 `<Card>` 网格 + clickable hover 升 `shadow-lg` + 上浮；header 用 `<Container>` + `shadow-sm` + `bg-card`；页面外层背景用 `bg-background-secondary`；内容宽度用 `<Container size="2xl" padding="sm">`
 - **page 组件 default export**，lib 工具与小组件用 named export
 - **Hook 放 lib/**——`useMicPitch`、`useAudioFilePitch` 与纯工具同置，无单独 hooks 目录
 - **路径别名** `@/*` → `./src/*`

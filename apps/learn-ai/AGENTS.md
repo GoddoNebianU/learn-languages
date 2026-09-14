@@ -29,7 +29,7 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 - **userId 必须来自请求体**——本服务不解析 cookie、不做用户认证（`getCurrentUserId` stub 会 throw，防误用）（⚠ 未强制）。
 - **AI_SERVICE_SECRET 与 learn-languages 同值**（强制者:根 `pnpm check-invariants`）。
 - 业务表在 `learn-ai` schema（`ai_cache` / `ai_activity_log`）；schema 变更 `prisma db push` 只推本 schema（⚠ 未强制）。
-- `.ts` 不超过 400 行（⚠ 未强制；同 monorepo lint:max-lines 纪律，根 `scripts/lint/check-file-length.ts`）。
+- `.ts` 不超过 400 行，超限拆分而非压缩硬塞（强制者:`lint:max-lines`）。
 
 ## 查找指引
 
@@ -50,15 +50,16 @@ learn-languages 拥有 **认证 + 调用编排**：`callAI()` 是 HTTP 客户端
 
 <!-- generated:commands -->
 
-| 命令          | 执行                        |
-| ------------- | --------------------------- |
-| `dev`         | `tsx watch src/index.ts`    |
-| `build`       | `tsc --noEmit`              |
-| `postinstall` | `prisma generate \|\| true` |
-| `start`       | `tsx src/index.ts`          |
-| `test`        | `vitest run`                |
-| `lint`        | `eslint src`                |
-| `typecheck`   | `tsc --noEmit`              |
+| 命令             | 执行                                          |
+| ---------------- | --------------------------------------------- |
+| `dev`            | `tsx watch src/index.ts`                      |
+| `build`          | `tsc --noEmit`                                |
+| `postinstall`    | `prisma generate \|\| true`                   |
+| `start`          | `tsx src/index.ts`                            |
+| `test`           | `vitest run`                                  |
+| `lint`           | `eslint src`                                  |
+| `lint:max-lines` | `tsx ../../scripts/lint/check-file-length.ts` |
+| `typecheck`      | `tsc --noEmit`                                |
 
 <!-- /generated:commands -->
 

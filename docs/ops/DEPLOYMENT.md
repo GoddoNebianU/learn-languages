@@ -8,7 +8,7 @@
 
 ```bash
 ./scripts/deploy.sh              # 全量：build + push + VPS deploy
-./scripts/deploy.sh <app>        # 单 app：只 build/push/部署该 app（learn-everything | learn-languages | learn-music | learn-sciences | learn-together | cron）
+./scripts/deploy.sh <app>        # 单 app：只 build/push/部署该 app（learn-everything | learn-languages | learn-music | learn-sciences | learn-together | learn-ai | cron）
 ./scripts/deploy.sh --push-only  # 跳过 build，只 push + deploy
 ./scripts/deploy.sh --vps-only   # 只 pull + restart
 ./scripts/update-env.sh          # 仅同步 .env + force recreate（~30s，改 runtime secret 用）

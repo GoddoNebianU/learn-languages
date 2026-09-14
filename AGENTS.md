@@ -28,6 +28,9 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 - **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch（强制者:各 app `lint`，`catch-or-return`）
 - **3 处以上同样逻辑抽共享工具**（⚠ 未强制：约定，宁重复勿过早抽象）
 - **RSC 不能向 Client Component 传函数**——传字符串/数字/布尔/普通对象；共享包组件 props 必须可序列化（⚠ 未强制：运行时才暴露）
+- **文件 ≤400 行**（`.ts`/`.tsx`/`.css` 与 `content/**/*.json`；`content/*/symbols.json` 全局查表例外）——超限拆分而非压缩硬塞（强制者:各 app 与 learn-ai 的 `lint:max-lines`）
+- **DB 查询卫生**：schema 的 FK 侧 `@relation` 必须显式 `onDelete`；`findMany` 必须带 `take`，有界构造/必须全量时行内 `// findmany-no-take: 理由` 豁免（强制者:learn-languages / learn-together `lint:db-hygiene`）
+- **新增 `where`/`orderBy` 查询须确认 `@@index`；外部数据（用户输入/LLM 输出/`JSON.parse` 非可信输入）必须 Zod 校验后再使用**（⚠ 未强制）
 
 ## 共享包分层
 
@@ -55,14 +58,14 @@ packages/{design-system,shared-business,auth-tooling,infra-tooling}
 - 消费者 auth schema 只读镜像，`pnpm db:push-safe`（守卫在前）
 - **Prisma 集成策略三种有意分歧**：宿主单 auth schema / learn-languages multiSchema 单库 / learn-together 双库双 client（`identity.prisma` 绝不 push）——地方法优先，不强制统一；重新评估条件：出现第 4 种策略或跨库事务需求
 
-消费者六条共性职责（登录入口/secure cookies/username plugin/signOut 两步/禁推 auth DDL/secret 同值）的**单一真源**在 [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)——两个消费者 app 的 `AGENTS.md` 只指向它，不复述。
+消费者六条共性职责（登录入口/secure cookies/username plugin/signOut 宿主一步/禁推 auth DDL/secret 同值）的**单一真源**在 [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)——两个消费者 app 的 `AGENTS.md` 只指向它，不复述。
 
 ## i18n 共享约定
 
 **8 语言**：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE（`SUPPORTED_LOCALES` 每 app 自定义，见各 L1）。
 
 - **默认 cookie-based，无 URL locale 段**：根 proxy 首访按 `Accept-Language` 检测写 `locale` cookie；`LanguageSwitcher` 写 cookie + reload
-- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`——该 app 自己的选择，不改变默认约定
+- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`——该 app 自己的选择，不改变默认约定；重新评估条件：出现需要可分享/可收藏的 locale URL 的产品需求
 - **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`——AST 死键 + 翻译完整性；各 app 任务完成流程本地执行，monorepo 无 CI）
 - 共享 messages 跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`
 
@@ -75,12 +78,14 @@ pnpm lint / pnpm typecheck           # 所有 app；文档：pnpm lint:docs；�
 sudo sh scripts/dev/setup-hosts.sh   # 一次性 /etc/hosts 设置
 pnpm dev:learn-everything            # http://dev.lernu.cc:43220
 pnpm dev:learn-languages             # http://lang.dev.lernu.cc:43221
+pnpm dev:learn-music                 # http://music.dev.lernu.cc:43222
+pnpm dev:learn-sciences              # http://sci.dev.lernu.cc:43223
 pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
-pnpm dev:learn-ai                  # AI 网关（Hono，:43225；learn-languages dev 依赖它）
+pnpm dev:learn-ai                    # AI 网关（Hono，:43225；learn-languages dev 依赖它）
 ```
 
 端口 43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP，每个 app 的 `.env` 已配好 dev URL + dev secret。auth 消费者本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。
 
-> **dev hostname 白名单铁律**：`/etc/hosts` 把 `dev.lernu.cc` 与全部 `*.dev.lernu.cc` 子域都指向本机，任意 hostname+port 组合都能到达任意 app。每个 Next app 的 `allowedDevOrigins` 必须同时含 `dev.lernu.cc` 与 `*.dev.lernu.cc`——缺失的 hostname 会被 Next dev 拒绝 HMR websocket 并**静默挂起 hydration**（页面渲染正常但零交互，控制台仅有 WS 连接报错；新增 app 必须照抄这组白名单）。
+> **dev hostname 白名单铁律**：`/etc/hosts` 把 `dev.lernu.cc` 与全部 `*.dev.lernu.cc` 子域都指向本机，任意 hostname+port 组合都能到达任意 app。每个 Next app 的 `allowedDevOrigins` 必须同时含 `dev.lernu.cc` 与 `*.dev.lernu.cc`——缺失的 hostname 会被 Next dev 拒绝 HMR websocket 并**静默挂起 hydration**（页面渲染正常但零交互，控制台仅有 WS 连接报错；新增 app 必须照抄这组白名单）（强制者:根 `lint` 的 check-dev-origins）。
 
-> **app/ 目录位置分歧**：learn-languages 用 src 目录模式（路由住 src/app），其余 Next app 用根 app 目录。历史分歧，非强制统一——新增 app 自行选择，路径别名统一 `@/*` → `./src/*`。**跨项目原则**：动手前先读目标 L1；改共享包后所有消费端 rebuild；`pnpm --filter <app> <cmd>` 驱动一切。
+> **app/ 目录位置分歧**：learn-languages 用 src 目录模式（路由住 src/app），其余 Next app 用根 app 目录。历史分歧，非强制统一——新增 app 自行选择，路径别名统一 `@/*` → `./src/*`；重新评估条件：出现需要统一构建/路径配置的工具链需求。**跨项目原则**：动手前先读目标 L1；改共享包后所有消费端 rebuild；`pnpm --filter <app> <cmd>` 驱动一切。

@@ -12,6 +12,14 @@ Scope: `apps/learn-languages/scripts/**`（model-bakeoff / seed / lint / courses
 | model-bakeoff | `run-bakeoff.ts`                                                  | 模型选型对比报告（一次性工具，自包含 LLM 客户端）                                                                | 无（选型时人工消费）                         |
 | seed          | `seed-test-cards.ts`（配 `test-cards-data.json`）                 | dev DB 测试牌组播种（自包含 LLM 客户端）                                                                         | `DEEPSEEK_API_KEY` + `DATABASE_URL` 手动运行 |
 
+## 课程包管线细节（courses 工具的完整语义）
+
+- `postinstall` 与 `dev`/`build` 前置步骤自动运行 `pnpm unpack:courses`：契约校验（Ajv + schemaVersion）+ sha256 校验和通过后解包 zip 到 `src/data/courses/{slug}/` 与 `public/courses/{slug}/illustrations/`（两目录 gitignore，是编译期派生产物，勿手改；再生成/新课程一律走 course-generator 仓）
+- 解包时 zip 内 `lessons/` 拍平、`meta.json` 从包 manifest 派生，运行时加载器（`src/modules/course/course-data.ts`）零改动
+- 两仓唯一耦合点：`contracts/course-package.schema.json`（双仓字节一致的 vendored 副本，schemaVersion 不匹配即编译期失败）；`tests/course-packages.test.ts` 同时锁住「契约 ⇄ 运行时 zod schema」不漂移
+- 插图约定：每课 JSON 可有 `illustration: { path, alt }`（可选），PNG 为 `public/courses/{slug}/illustrations/{lesson-id}-{dialogue|article}.png`（512×512，FLUX 生成）；风格统一与人物一致性由生成仓库的 `ILLUSTRATION_STYLE_BASE` 常量和 per-course 角色名册（roster.json，随包分发）保证
+- 新增语言全流程见 [`docs/course-design/AGENTS.md`](../docs/course-design/AGENTS.md)
+
 课程设计研究参考资料见 [`docs/course-design/AGENTS.md`](../docs/course-design/AGENTS.md)。
 
 ## 管线纪律
