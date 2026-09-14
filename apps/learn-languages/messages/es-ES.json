@@ -518,6 +518,9 @@
       "sections": "Secciones de la lección",
       "prevSection": "Anterior",
       "nextSection": "Siguiente",
+      "pauseAudio": "Pausa",
+      "audioProgress": "Progreso del audio",
+      "playbackSpeed": "Velocidad de reproducción",
       "exerciseQuestions": {
         "whatDoesItMean": "¿Qué significa \"{word}\"?",
         "fillBlank": "Completa el espacio: {example}",

@@ -518,6 +518,9 @@
       "sections": "دەرس بۆلەكلىرى",
       "prevSection": "ئالدىنقى بۆلەك",
       "nextSection": "كېيىنكى بۆلەك",
+      "pauseAudio": "توختىتىش",
+      "audioProgress": "ئاۋاز ئىلگىرىلىشى",
+      "playbackSpeed": "قويۇش سۈرئىتى",
       "exerciseQuestions": {
         "whatDoesItMean": "\"{word}\" نىڭ مەنىسى نېمە؟",
         "fillBlank": "بوش ئورۇننى تولدۇرۇڭ: {example}",

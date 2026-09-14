@@ -518,6 +518,9 @@
       "sections": "Lecionaj sekcioj",
       "prevSection": "Antaŭa",
       "nextSection": "Sekva",
+      "pauseAudio": "Paŭzigi",
+      "audioProgress": "Progreso de la aŭdio",
+      "playbackSpeed": "Ludrapido",
       "exerciseQuestions": {
         "whatDoesItMean": "Kion signifas \"{word}\"?",
         "fillBlank": "Plenigu la spacon: {example}",

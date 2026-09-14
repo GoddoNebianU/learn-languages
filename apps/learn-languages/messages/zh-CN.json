@@ -518,6 +518,9 @@
       "sections": "课程小节",
       "prevSection": "上一节",
       "nextSection": "下一节",
+      "pauseAudio": "暂停",
+      "audioProgress": "朗读进度",
+      "playbackSpeed": "播放速度",
       "exerciseQuestions": {
         "whatDoesItMean": "\"{word}\" 是什么意思？",
         "fillBlank": "填空：{example}",
