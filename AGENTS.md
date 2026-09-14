@@ -81,4 +81,6 @@ pnpm dev:learn-ai                  # AI 网关（Hono，:43225；learn-languages
 
 端口 43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP，每个 app 的 `.env` 已配好 dev URL + dev secret。auth 消费者本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。
 
+> **dev hostname 白名单铁律**：`/etc/hosts` 把 `dev.lernu.cc` 与全部 `*.dev.lernu.cc` 子域都指向本机，任意 hostname+port 组合都能到达任意 app。每个 Next app 的 `allowedDevOrigins` 必须同时含 `dev.lernu.cc` 与 `*.dev.lernu.cc`——缺失的 hostname 会被 Next dev 拒绝 HMR websocket 并**静默挂起 hydration**（页面渲染正常但零交互，控制台仅有 WS 连接报错；新增 app 必须照抄这组白名单）。
+
 > **app/ 目录位置分歧**：learn-languages 用 src 目录模式（路由住 src/app），其余 Next app 用根 app 目录。历史分歧，非强制统一——新增 app 自行选择，路径别名统一 `@/*` → `./src/*`。**跨项目原则**：动手前先读目标 L1；改共享包后所有消费端 rebuild；`pnpm --filter <app> <cmd>` 驱动一切。
