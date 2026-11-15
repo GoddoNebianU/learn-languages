@@ -44,15 +44,15 @@
     }
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
     "winston": "^3.19.0",
-    "@prisma/adapter-pg": "^7.7.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "next": ">=14"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.5",
     "typescript": "~5.9.3"
   }
 }
