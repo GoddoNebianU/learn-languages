@@ -10,7 +10,11 @@ ARG APP=learn-everything
 FROM docker.1ms.run/library/node:22-slim AS base
 ENV PNPM_HOME="/pnpm" PATH="$PNPM_HOME/bin:$PATH" CI=1 DOCKER_BUILDKIT=1
 RUN corepack enable
-RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
+# 实测 deb.debian.org 从国内仅 ~18KB/s：buildkit 缓存被 GC 后本层 apt 1h 未完成。
+# 与 base 镜像 (docker.1ms.run) / npm registry (腾讯云) 的选择一致，改走阿里云；
+# security 源是 deb.debian.org/debian-security，同一 sed 顺带重写为阿里云对应路径。
+RUN sed -i 's|http://deb.debian.org|http://mirrors.aliyun.com|' /etc/apt/sources.list.d/debian.sources \
+ && apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 FROM base AS deps
