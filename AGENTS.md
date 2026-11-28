@@ -108,7 +108,7 @@ monorepo 无 CI，上述命令在本地任务完成前执行。
 
 ## 部署
 
-单 Docker 镜像（`oven/bun:1.4.5-slim`）：builder 生成 Prisma client、构建三个 Vite 产物；runner 运行 `bun apps/server/src/index.ts`，由 `WEB_ROOT` 提供静态文件。Cloudflare Tunnel 把三个子域都路由到 `127.0.0.1:43220`。VPS 绝不编译；本地 `./scripts/deploy.sh` 构建、推送、拉取、重启。细节见 [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)。
+单 Docker 镜像（`oven/bun:1.4.5-slim`）：builder 生成 Prisma client、构建三个 Vite 产物；runner 运行 `bun apps/server/src/index.ts`，由 `WEB_ROOT` 提供静态文件。Cloudflare Tunnel 按 host 路由：`lernu.cc`→`127.0.0.1:43220`、`lang`→`43221`、`music`→`43222`（compose 必须保留这三个 loopback 映射）。VPS 绝不编译；本地 `./scripts/deploy.sh` 构建、推送、拉取、重启。细节见 [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)。
 
 ## 文档维护
 

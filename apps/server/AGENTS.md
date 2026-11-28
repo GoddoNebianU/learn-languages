@@ -85,7 +85,7 @@ bun run build          # bun build → dist/（保留 pg/prisma external）
 
 ## 部署
 
-单镜像运行本服务：`WEB_ROOT=/app/web` 指向三个 Vite `dist`；`docker-compose.yml` 只暴露 `127.0.0.1:43220`。env 见 `apps/server/.env.example`。
+单镜像运行本服务：`WEB_ROOT=/app/web` 指向三个 Vite `dist`；`docker-compose.yml` 暴露 `127.0.0.1:43220/43221/43222`（cloudflared ingress 依赖，勿删）。env 见 `apps/server/.env.example`。
 
 ## 维护
 

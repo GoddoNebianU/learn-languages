@@ -59,13 +59,13 @@ curl -so /dev/null -w "%{http_code}\n" -H "Host: lernu.cc"      http://localhost
 
 ## CF Tunnel
 
-生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，ingress 在 CF Dashboard）。三个子域都路由到同一个 loopback 端口：
+生产 cloudflared 是 VPS 上的 systemd 服务（remotely-managed，ingress 在 CF Dashboard）。三个子域按 host 路由到三个 loopback 端口（同一容器，靠 Host 分流）：
 
 | 域名             | → loopback 端口   | 服务                 |
 | ---------------- | ----------------- | -------------------- |
 | `lernu.cc`       | `127.0.0.1:43220` | server（lernu host） |
-| `lang.lernu.cc`  | `127.0.0.1:43220` | server（lang host）  |
-| `music.lernu.cc` | `127.0.0.1:43220` | server（music host） |
+| `lang.lernu.cc`  | `127.0.0.1:43221` | server（lang host）  |
+| `music.lernu.cc` | `127.0.0.1:43222` | server（music host） |
 
 compose 里没有 cloudflared 容器；stack 只有 `server` 一个 service。
 
