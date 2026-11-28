@@ -36,6 +36,8 @@ export const serverEnv = createEnv({
   },
   client: {
     NEXT_PUBLIC_BASE_URL: z.string().default("https://room.lernu.cc"),
+    /** SSO 宿主 origin（登录入口）；Navbar 与 auth-redirect 消费。 */
+    NEXT_PUBLIC_LERNU_ORIGIN: z.string().default("https://lernu.cc"),
   },
   // 严格模式：每个 key 必须逐字映射到 process.env.KEY。
   // t3-env 的 Next.js 变体要求显式映射，这样它能把 server-only key 从
@@ -48,6 +50,7 @@ export const serverEnv = createEnv({
     CRON_SECRET: process.env.CRON_SECRET,
     NODE_ENV: process.env.NODE_ENV,
     NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
+    NEXT_PUBLIC_LERNU_ORIGIN: process.env.NEXT_PUBLIC_LERNU_ORIGIN,
   },
   emptyStringAsUndefined: true,
   skipValidation: isServerBuildPhase(),

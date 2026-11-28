@@ -15,6 +15,7 @@ const envSchema = z.object({
   LLM_MAX_TOKENS: z.coerce.number().int().positive().default(4096),
   TTS_API_KEY: z.string().min(1, "TTS_API_KEY is required"),
   RATE_LIMIT_DAILY_LIMIT: z.coerce.number().int().positive().default(3000),
+  PORT: z.coerce.number().int().positive().default(3000),
   NODE_ENV: z
     .enum(["development", "production", "test"])
     .default("development"),

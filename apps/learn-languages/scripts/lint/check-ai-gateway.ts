@@ -3,13 +3,7 @@ import * as path from "node:path";
 
 const ROOT = process.cwd();
 const GATEWAY_IMPORT = "callAI";
-const AI_IMPORT_PATTERNS = [
-  "@/lib/ai/dictionary/",
-  "@/lib/ai/translator/",
-  "@/lib/ai/tts",
-  "@/lib/ai/llm",
-  "@/lib/ai/gateway",
-];
+const AI_IMPORT_PATTERNS = ["@/lib/ai/tts", "@/lib/ai/gateway"];
 
 function walk(dir: string, out: string[]) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

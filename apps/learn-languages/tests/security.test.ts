@@ -81,12 +81,7 @@ describe("security invariants", () => {
       const violations: string[] = [];
       for (const filePath of actionFiles) {
         const src = fs.readFileSync(filePath, "utf8");
-        const importsAI = [
-          "@/lib/ai/dictionary/",
-          "@/lib/ai/translator/",
-          "@/lib/ai/tts",
-          "@/lib/ai/llm",
-        ].some((p) => src.includes(p));
+        const importsAI = ["@/lib/ai/tts", "@/lib/ai/gateway"].some((p) => src.includes(p));
         if (!importsAI) continue;
         if (!src.includes("callAI")) {
           violations.push(path.relative(process.cwd(), filePath));

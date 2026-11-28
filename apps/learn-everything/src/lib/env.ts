@@ -38,7 +38,10 @@ export const serverEnv = createEnv({
     SMTP_FROM: z.string().min(1, "SMTP_FROM is required"),
     NODE_ENV: z.enum(["development", "production", "test"]),
   },
-  client: {},
+  client: {
+    /** 门户公开 origin；`app/layout.tsx` 的 metadataBase 使用（默认 https://lernu.cc）。 */
+    NEXT_PUBLIC_BASE_URL: z.string().default("https://lernu.cc"),
+  },
   // 严格模式：每个 key 必须字面映射到 process.env.KEY。
   // t3-env 的 Next.js 变体要求显式映射，以便把
   // server-only 的 key 从 client bundle 中 tree-shake 掉。
@@ -53,6 +56,7 @@ export const serverEnv = createEnv({
     SMTP_PASS: process.env.SMTP_PASS,
     SMTP_FROM: process.env.SMTP_FROM,
     NODE_ENV: process.env.NODE_ENV,
+    NEXT_PUBLIC_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL,
   },
   emptyStringAsUndefined: true,
   skipValidation: isServerBuildPhase(),
