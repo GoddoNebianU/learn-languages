@@ -1,0 +1,221 @@
+{
+  "article": {
+    "translation": "今天是马可的生日。他的朋友露西亚送给他一本书。马可对她说：\"谢谢，我很喜欢！\"然后马可送给露西亚一束花。她对他微笑并说：\"真漂亮！我喜欢花。\"之后，他们一起去吃晚餐。服务员给他们拿来两份菜单。马可点了披萨，露西亚点了意大利面。最后，马可付了账单并说：\"我请你们！\"露西亚回答：\"谢谢，你真好。\"",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Oggi è il compleanno di Marco.",
+        "La sua amica Lucia gli regala un libro.",
+        "Marco le dice: \"Grazie, mi piace molto!\" Poi Marco regala a Lucia un mazzo di fiori.",
+        "Lei gli sorride e dice: \"Che bello! Mi piacciono i fiori.\" Dopo, vanno a cena insieme.",
+        "Il cameriere gli porta due menu.",
+        "Marco ordina la pizza e Lucia ordina la pasta.",
+        "Alla fine, Marco paga il conto e dice: \"Vi invito io!\" Lucia risponde: \"Grazie, sei molto gentile.\""
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "translation": "生日快乐，马可！我送你这本书。",
+        "gender": "female",
+        "sentences": ["Buon compleanno, Marco!", "Ti regalo questo libro."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢，露西亚！我很喜欢。你呢，你想要什么？",
+        "gender": "male",
+        "sentences": [
+          "Grazie, Lucia!",
+          "Mi piace molto.",
+          "E tu, cosa desideri?"
+        ]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "我不知道...也许一些花？",
+        "gender": "female",
+        "sentences": ["Non lo so...", "forse dei fiori?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "那么我送你一束玫瑰。",
+        "gender": "male",
+        "sentences": ["Allora ti regalo un mazzo di rose."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "真漂亮！我非常喜欢玫瑰。谢谢！",
+        "gender": "female",
+        "sentences": ["Che bello!", "Mi piacciono molto le rose.", "Grazie!"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "不客气。我们去吃晚餐吧？我请你。",
+        "gender": "male",
+        "sentences": ["Prego.", "Andiamo a cena?", "Ti invito io."]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "很乐意！但首先我得给我妹妹一份礼物。我给她发条信息。",
+        "gender": "female",
+        "sentences": [
+          "Volentieri!",
+          "Ma prima devo dare un regalo a mia sorella.",
+          "Le mando un messaggio."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "好的。同时我叫一辆出租车。我在外面等你们？",
+        "gender": "male",
+        "sentences": [
+          "Va bene.",
+          "Intanto io ordino un taxi.",
+          "Vi aspetto fuori?"
+        ]
+      },
+      {
+        "speaker": "Lucia",
+        "translation": "好的，谢谢。我们五分钟后见。",
+        "gender": "female",
+        "sentences": ["Sì, grazie.", "Ci vediamo tra cinque minuti."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "regalare",
+        "pronunciation": "/reɡaˈlare/",
+        "translation": "赠送",
+        "partOfSpeech": "动词",
+        "example": "Ti regalo un libro.",
+        "exampleTranslation": "我送你一本书。"
+      },
+      {
+        "word": "piacere",
+        "pronunciation": "/pjaˈtʃere/",
+        "translation": "使喜欢",
+        "partOfSpeech": "动词",
+        "example": "Mi piace la musica.",
+        "exampleTranslation": "我喜欢音乐。"
+      },
+      {
+        "word": "mazzo",
+        "pronunciation": "/ˈmattsso/",
+        "translation": "束，把",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Un mazzo di fiori.",
+        "exampleTranslation": "一束花。"
+      },
+      {
+        "word": "sorridere",
+        "pronunciation": "/sorˈridere/",
+        "translation": "微笑",
+        "partOfSpeech": "动词",
+        "example": "Lei gli sorride.",
+        "exampleTranslation": "她对他微笑。"
+      },
+      {
+        "word": "cameriere",
+        "pronunciation": "/kameˈrjɛre/",
+        "translation": "服务员",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il cameriere porta il menu.",
+        "exampleTranslation": "服务员拿来菜单。"
+      },
+      {
+        "word": "ordinare",
+        "pronunciation": "/ordiˈnare/",
+        "translation": "点（菜）",
+        "partOfSpeech": "动词",
+        "example": "Ordino la pizza.",
+        "exampleTranslation": "我点披萨。"
+      },
+      {
+        "word": "conto",
+        "pronunciation": "/ˈkonto/",
+        "translation": "账单",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Pago il conto.",
+        "exampleTranslation": "我付账单。"
+      },
+      {
+        "word": "invitare",
+        "pronunciation": "/inviˈtare/",
+        "translation": "邀请",
+        "partOfSpeech": "动词",
+        "example": "Vi invito a cena.",
+        "exampleTranslation": "我邀请你们吃晚餐。"
+      },
+      {
+        "word": "gentile",
+        "pronunciation": "/dʒenˈtile/",
+        "translation": "亲切的，有礼貌的",
+        "partOfSpeech": "形容词",
+        "example": "Sei molto gentile.",
+        "exampleTranslation": "你真好。"
+      },
+      {
+        "word": "messaggio",
+        "pronunciation": "/mesˈsaddʒo/",
+        "translation": "信息",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Le mando un messaggio.",
+        "exampleTranslation": "我给她发一条信息。"
+      },
+      {
+        "word": "taxi",
+        "pronunciation": "/ˈtaksi/",
+        "translation": "出租车",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Ordino un taxi.",
+        "exampleTranslation": "我叫一辆出租车。"
+      },
+      {
+        "word": "volentieri",
+        "pronunciation": "/volenˈtjɛri/",
+        "translation": "乐意地",
+        "partOfSpeech": "副词",
+        "example": "Vengo volentieri.",
+        "exampleTranslation": "我很乐意来。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 间接宾语代词（Pronomi indiretti）\n\n间接宾语代词用来代替间接宾语（即动作的接受者，通常前面有介词a）。弱读形式如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mi (a me) | ci (a noi) |\n| 第二人称 | ti (a te) | vi (a voi) |\n| 第三人称 | gli (a lui), le (a lei) | loro (a loro), gli (非正式) |\n\n注意：\n- 第三人称单数有性别区分：gli用于阳性，le用于阴性。\n- 第三人称复数正式形式为loro，但口语中常用gli代替。\n\n### 位置规则\n间接宾语代词通常放在动词之前（与直接宾语代词相同）。例如：\n- **Mi** dai un libro? (你给我一本书吗？)\n- **Le** mando un messaggio. (我给她发一条信息。)\n- **Gli** regalo un fiore. (我送他一朵花。)\n\n在动词不定式后，代词可以附着在不定式末尾，并去掉最后一个字母e。例如：\n- Voglio **darti** un regalo. (我想给你一份礼物。)\n- Puoi **mandarle** una lettera? (你能给她寄一封信吗？)\n\n### 与直接宾语代词的区别\n直接宾语代词代替直接宾语（动作的直接承受者），而间接宾语代词代替间接宾语（动作的间接接受者）。比较：\n- **Lo** vedo. (我看见他。) — lo是直接宾语代词\n- **Gli** parlo. (我跟他说话。) — gli是间接宾语代词\n\n### 动词piacere的特殊用法\n动词piacere（使喜欢）的间接宾语代词表示“对某人来说”。例如：\n- **Mi** piace il libro. (我喜欢这本书。字面：这本书使我喜欢。)\n- **Ti** piacciono i fiori? (你喜欢花吗？)\n注意：piacere的变位根据主语（喜欢的事物）的单复数而变化。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la frase corretta: \"Io ___ regalo un fiore.\" (我送她一枝花。)",
+        "options": ["la", "le", "gli", "lo"],
+        "answer": 1,
+        "explanation": "Le è il pronome indiretto femminile singolare (a lei)."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: \"Lui ___ dice la verità.\" (他对我说实话。)",
+        "options": ["mi", "ti", "gli", "ci"],
+        "answer": 0,
+        "explanation": "Mi è il pronome indiretto di prima persona singolare (a me)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con il pronome indiretto: \"Noi ___ mandiamo una cartolina.\" (我们给你们寄一张明信片。)",
+        "answer": "vi",
+        "explanation": "Vi è il pronome indiretto di seconda persona plurale (a voi)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Riscrivi la frase usando il pronome indiretto: \"Dò un libro a Maria.\" → \"___ dò un libro.\"",
+        "answer": "Le",
+        "explanation": "Le sostituisce 'a Maria' (terza persona femminile singolare)."
+      }
+    ]
+  },
+  "title": "第2课：间接宾语代词（mi, ti, gli, le, ci, vi, loro）"
+}

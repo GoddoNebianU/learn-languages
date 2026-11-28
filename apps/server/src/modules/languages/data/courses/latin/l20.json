@@ -1,0 +1,339 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Heri cum amico Marco ad urbem Romam iter feci.",
+        "Mane e villa discessimus et viam Appiam ingressi sumus.",
+        "Caelum serenum erat et sol clare lucebat."
+      ],
+      [
+        "In via multos viatores vidimus qui ad urbem properabant.",
+        "Ego et Marcus de antiquis temporibus loquebamur.",
+        "Subito currum fractum conspeximus in latere viae."
+      ],
+      [
+        "Auriga auxilium rogabat, sed nemo aderat.",
+        "Nos ei adfuimus et rotam refecimus.",
+        "Ille nobis gratias egit et donum parvum dedit."
+      ],
+      [
+        "Tandem ad portam urbis pervenimus et templa magna aspeximus.",
+        "Ego numquam tam pulchra aedificia videram.",
+        "Marcus dixit se quoque mirari."
+      ]
+    ],
+    "translation": "昨天我和朋友马可一起去罗马城旅行。清晨我们离开别墅，走上了阿皮亚大道。天空晴朗，阳光灿烂。在路上我们看见许多赶往城市的旅人。我和马可谈论着古代的事情。突然我们看见一辆坏掉的马车停在路边。车夫正在求助，但周围没有人。我们帮助了他，修好了车轮。他向我们道谢并给了一件小礼物。最后我们到达城门，看见了宏伟的神庙。我从未见过如此美丽的建筑。马可说他也感到惊叹。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce! Quid heri fecisti?"],
+        "translation": "你好，马可！你昨天做了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Lucia! Iter ad Romam feci cum amico."],
+        "translation": "你好，露琪亚！我和一个朋友去了罗马旅行。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quam iucundum! Quid in via vidistis?"],
+        "translation": "真有趣！你们在路上看见了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Multos viatores vidimus et currum fractum conspeximus."],
+        "translation": "我们看见许多旅人，还看见一辆坏掉的马车。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Aurigae auxilium dedistisne?"],
+        "translation": "你们帮助车夫了吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita vero. Nos ei adfuimus et rotam refecimus."],
+        "translation": "是的。我们帮助了他，修好了车轮。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vos estis amici boni. Quid postea fecistis?"],
+        "translation": "你们真是好朋友。后来你们做了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Tandem ad urbem pervenimus et templa pulchra aspeximus."
+        ],
+        "translation": "最后我们到达城市，看见了美丽的神庙。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego quoque Romam videre cupio. Narra mihi omnia!"],
+        "translation": "我也想看罗马。给我讲讲所有的事吧！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：未完成时、完成时、人称代词主格\n\n### 一、未完成时（Imperfectum）\n\n未完成时表示过去持续、反复或习惯性的动作，或描述过去的状态和背景。其构成是在现在时词干后加时态标志 **-ba-**，再加人称词尾。\n\n#### 第一变位（如 amāre）\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābam | amābāmus |\n| 第二人称 | amābās | amābātis |\n| 第三人称 | amābat | amābant |\n\n#### 第二变位（如 vidēre）\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | vidēbam | vidēbāmus |\n| 第二人称 | vidēbās | vidēbātis |\n| 第三人称 | vidēbat | vidēbant |\n\n**例句：**\n- *Caelum serenum erat.* 天空晴朗。（描述状态）\n- *Marcus et ego de antiquis temporibus loquebamur.* 我和马可谈论着古代的事情。（持续动作）\n\n### 二、完成时（Perfectum）\n\n完成时表示过去已经完成的动作，强调结果。其构成通常使用完成时词干（第三主要部分去掉 -ī）加完成时人称词尾。\n\n#### 完成时人称词尾\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | -ī | -imus |\n| 第二人称 | -istī | -istis |\n| 第三人称 | -it | -ērunt / -ēre |\n\n#### 常见动词完成时形式\n- *facere*（做）→ fēcī, fēcistī, fēcit, fēcimus, fēcistis, fēcērunt\n- *vidēre*（看见）→ vīdī, vīdistī, vīdit, vīdimus, vīdistis, vīdērunt\n- *venīre*（来）→ vēnī, vēnistī, vēnit, vēnimus, vēnistis, vēnērunt\n\n**例句：**\n- *Iter ad Romam fēcī.* 我去了罗马旅行。（已完成）\n- *Currum fractum conspeximus.* 我们看见了一辆坏掉的马车。（已完成）\n\n### 三、人称代词主格（Pronomina personalia, casus nominativus）\n\n人称代词主格在句中作主语，通常省略，因为动词词尾已表明人称。强调或对比时才使用。\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ego | nōs |\n| 第二人称 | tū | vōs |\n| 第三人称 | is / ea / id | eī / eae / ea |\n\n**例句：**\n- *Ego numquam tam pulchra aedificia videram.* 我从未见过如此美丽的建筑。（强调）\n- *Nōs ei adfuimus.* 我们帮助了他。（强调）\n- *Tū es amicus bonus.* 你是个好朋友。\n\n### 四、综合运用\n\n在叙述过去事件时，未完成时用于背景描写和持续动作，完成时用于推进情节、表示先后完成的动作。人称代词主格在需要强调或对比时出现。\n\n**对比：**\n- *Caelum serenum erat.* （未完成时，背景）\n- *Subito currum fractum conspeximus.* （完成时，情节推进）\n- *Ego et Marcus loquebamur.* （未完成时，持续动作）\n- *Tandem ad portam pervenimus.* （完成时，结果）\n\n通过本课旅行见闻的叙述，我们可以自然地在真实场景中巩固这些语法点。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个形式是动词“vidēre”的未完成时第一人称单数？",
+        "options": ["vidēbam", "vīdī", "vidēbās", "vidēbat"],
+        "answer": 0,
+        "explanation": "未完成时第一人称单数由现在时词干 vidē- 加 -ba- 再加词尾 -m，构成 vidēbam。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Ego et Marcus de antiquis temporibus loquebamur.”中，loquebamur 的时态和人称是？",
+        "options": [
+          "完成时，第一人称复数",
+          "未完成时，第一人称复数",
+          "未完成时，第三人称复数",
+          "完成时，第三人称复数"
+        ],
+        "answer": 1,
+        "explanation": "loquebamur 是未完成时，词尾 -mur 表示第一人称复数（被动形式，但此处为异态动词 loquī）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请用完成时填空：Heri cum amico Marco ad urbem Romam iter ______ (facere)。",
+        "answer": "fēcī",
+        "explanation": "主语是 ego（省略），完成时第一人称单数形式为 fēcī。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请用未完成时填空：Caelum serenum ______ (esse) et sol clare lucebat。",
+        "answer": "erat",
+        "explanation": "esse 的未完成时第三人称单数是 erat，描述过去背景。"
+      }
+    ]
+  },
+  "title": "第20课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "iter",
+        "pronunciation": "ˈɪtɛr",
+        "translation": "旅程",
+        "partOfSpeech": "名词",
+        "example": "Salve, Lucia! Iter ad Romam feci cum amico.",
+        "exampleTranslation": "你好，露琪亚！我和一个朋友去了罗马旅行。"
+      },
+      {
+        "word": "mane",
+        "pronunciation": "ˈmanɛ",
+        "translation": "清晨",
+        "partOfSpeech": "副词",
+        "example": "Mane e villa discessimus et viam Appiam ingressi sumus.",
+        "exampleTranslation": "清晨我们离开了别墅，走上了阿皮亚大道。"
+      },
+      {
+        "word": "Appia",
+        "pronunciation": "ˈappia",
+        "translation": "阿皮亚的",
+        "partOfSpeech": "形容词",
+        "example": "Mane e villa discessimus et viam Appiam ingressi sumus.",
+        "exampleTranslation": "清晨我们离开了别墅，走上了阿皮亚大道。"
+      },
+      {
+        "word": "ingredior",
+        "pronunciation": "ɪŋˈɡrɛdɪɔr",
+        "translation": "进入",
+        "partOfSpeech": "动词",
+        "example": "Mane e villa discessimus et viam Appiam ingressi sumus.",
+        "exampleTranslation": "清晨我们离开了别墅，走上了阿皮亚大道。"
+      },
+      {
+        "word": "serenus",
+        "pronunciation": "sɛˈreːnʊs",
+        "translation": "晴朗的",
+        "partOfSpeech": "形容词",
+        "example": "Caelum serenum erat et sol clare lucebat.",
+        "exampleTranslation": "天空晴朗，阳光灿烂。"
+      },
+      {
+        "word": "sol",
+        "pronunciation": "soːl",
+        "translation": "太阳",
+        "partOfSpeech": "名词",
+        "example": "Caelum serenum erat et sol clare lucebat.",
+        "exampleTranslation": "天空晴朗，阳光灿烂。"
+      },
+      {
+        "word": "luceo",
+        "pronunciation": "ˈluːkɛoː",
+        "translation": "照耀",
+        "partOfSpeech": "动词",
+        "example": "Caelum serenum erat et sol clare lucebat.",
+        "exampleTranslation": "天空晴朗，阳光灿烂。"
+      },
+      {
+        "word": "viator",
+        "pronunciation": "wɪˈaːtɔr",
+        "translation": "旅行者",
+        "partOfSpeech": "名词",
+        "example": "Multos viatores vidimus et currum fractum conspeximus.",
+        "exampleTranslation": "我们看见许多旅人，还看见一辆坏掉的马车。"
+      },
+      {
+        "word": "tempus",
+        "pronunciation": "ˈtɛmpʊs",
+        "translation": "时代",
+        "partOfSpeech": "名词",
+        "example": "Ego et Marcus de antiquis temporibus loquebamur.",
+        "exampleTranslation": "我和马库斯谈论古代。"
+      },
+      {
+        "word": "currus",
+        "pronunciation": "ˈkʊrːʊs",
+        "translation": "马车",
+        "partOfSpeech": "名词",
+        "example": "Multos viatores vidimus et currum fractum conspeximus.",
+        "exampleTranslation": "我们看见许多旅人，还看见一辆坏掉的马车。"
+      },
+      {
+        "word": "frango",
+        "pronunciation": "ˈfraŋɡoː",
+        "translation": "打破",
+        "partOfSpeech": "动词",
+        "example": "Multos viatores vidimus et currum fractum conspeximus.",
+        "exampleTranslation": "我们看见许多旅人，还看见一辆坏掉的马车。"
+      },
+      {
+        "word": "conspicio",
+        "pronunciation": "kɔnˈspɪkɪoː",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "Multos viatores vidimus et currum fractum conspeximus.",
+        "exampleTranslation": "我们看见许多旅人，还看见一辆坏掉的马车。"
+      },
+      {
+        "word": "latus",
+        "pronunciation": "/ˈla.tus/",
+        "translation": "边，侧",
+        "partOfSpeech": "名词",
+        "example": "Subito currum fractum conspeximus in latere viae.",
+        "exampleTranslation": "我们突然看见一辆损坏的马车在路边。"
+      },
+      {
+        "word": "auriga",
+        "pronunciation": "/auˈri.ɡa/",
+        "translation": "车夫",
+        "partOfSpeech": "名词",
+        "example": "Aurigae auxilium dedistisne?",
+        "exampleTranslation": "你们帮助车夫了吗？"
+      },
+      {
+        "word": "auxilium",
+        "pronunciation": "/au̯kˈsi.li.um/",
+        "translation": "帮助",
+        "partOfSpeech": "名词",
+        "example": "Aurigae auxilium dedistisne?",
+        "exampleTranslation": "你们帮助车夫了吗？"
+      },
+      {
+        "word": "nemo",
+        "pronunciation": "/ˈneː.moː/",
+        "translation": "没有人",
+        "partOfSpeech": "代词",
+        "example": "Auriga auxilium rogabat, sed nemo aderat.",
+        "exampleTranslation": "车夫在请求帮助，但没有人来。"
+      },
+      {
+        "word": "rota",
+        "pronunciation": "/ˈro.ta/",
+        "translation": "轮子",
+        "partOfSpeech": "名词",
+        "example": "Ita vero. Nos ei adfuimus et rotam refecimus.",
+        "exampleTranslation": "是的。我们帮助了他，修好了车轮。"
+      },
+      {
+        "word": "reficio",
+        "pronunciation": "/reˈfi.ki.oː/",
+        "translation": "修理，修复",
+        "partOfSpeech": "动词",
+        "example": "Ita vero. Nos ei adfuimus et rotam refecimus.",
+        "exampleTranslation": "是的。我们帮助了他，修好了车轮。"
+      },
+      {
+        "word": "porta",
+        "pronunciation": "/ˈpor.ta/",
+        "translation": "城门，大门",
+        "partOfSpeech": "名词",
+        "example": "Tandem ad portam urbis pervenimus et templa magna aspeximus.",
+        "exampleTranslation": "最后我们到达了城门，看见了宏伟的神庙。"
+      },
+      {
+        "word": "aspicio",
+        "pronunciation": "/asˈpi.ki.oː/",
+        "translation": "看见，注视",
+        "partOfSpeech": "动词",
+        "example": "Tandem ad urbem pervenimus et templa pulchra aspeximus.",
+        "exampleTranslation": "最后我们到达城市，看见了美丽的神庙。"
+      },
+      {
+        "word": "numquam",
+        "pronunciation": "/ˈnum.kʷam/",
+        "translation": "从未，从不",
+        "partOfSpeech": "副词",
+        "example": "Ego numquam tam pulchra aedificia videram.",
+        "exampleTranslation": "我从未见过如此美丽的建筑。"
+      },
+      {
+        "word": "tam",
+        "pronunciation": "/tam/",
+        "translation": "如此，这么",
+        "partOfSpeech": "副词",
+        "example": "Ego numquam tam pulchra aedificia videram.",
+        "exampleTranslation": "我从未见过如此美丽的建筑。"
+      },
+      {
+        "word": "se",
+        "pronunciation": "/seː/",
+        "translation": "他自己（反身代词）",
+        "partOfSpeech": "代词",
+        "example": "Marcus dixit se quoque mirari.",
+        "exampleTranslation": "马库斯说他自己也感到惊奇。"
+      },
+      {
+        "word": "miror",
+        "pronunciation": "/ˈmiː.ror/",
+        "translation": "惊奇，赞叹",
+        "partOfSpeech": "动词",
+        "example": "Marcus dixit se quoque mirari.",
+        "exampleTranslation": "马库斯说他自己也感到惊奇。"
+      },
+      {
+        "word": "quam",
+        "pronunciation": "/kʷam/",
+        "translation": "多么",
+        "partOfSpeech": "副词",
+        "example": "Quam iucundum! Quid in via vidistis?",
+        "exampleTranslation": "真有趣！你们在路上看见了什么？"
+      },
+      {
+        "word": "cupio",
+        "pronunciation": "/ˈku.pi.oː/",
+        "translation": "渴望，想要",
+        "partOfSpeech": "动词",
+        "example": "Ego quoque Romam videre cupio. Narra mihi omnia!",
+        "exampleTranslation": "我也想看罗马。给我讲讲所有的事吧！"
+      }
+    ]
+  }
+}

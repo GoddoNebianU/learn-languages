@@ -1,0 +1,239 @@
+{
+  "article": {
+    "translation": "今天我们准备做培根蛋酱意面。首先，把猪脸肉切成小块。把它放进平底锅，让它煎至金黄。当猪脸肉在煮的时候，在碗里打鸡蛋。加入磨碎的佩科里诺奶酪，搅拌均匀。当意面煮好后，沥干并保留一些煮面水。把意面倒入有猪脸肉的平底锅，搅拌均匀。把锅从火上移开，加入鸡蛋。快速搅拌，必要时加一点煮面水。立即上桌，撒上黑胡椒。祝你好胃口！",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Oggi prepariamo la pasta alla carbonara.",
+        "Per prima cosa, taglia il guanciale a pezzetti.",
+        "Mettilo nella padella e fallo rosolare.",
+        "Mentre il guanciale cuoce, sbatti le uova in una ciotola.",
+        "Aggiungi il pecorino grattugiato e mescola bene.",
+        "Quando la pasta è cotta, scolala e conserva un po' di acqua di cottura.",
+        "Versa la pasta nella padella con il guanciale e mescola.",
+        "Togli la padella dal fuoco e aggiungi le uova.",
+        "Mescola velocemente, aggiungendo un po' di acqua di cottura se necessario.",
+        "Servi subito con pepe nero.",
+        "Buon appetito!"
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好安娜，今天我们一起来做培根蛋酱意面吗？",
+        "gender": "male",
+        "sentences": ["Ciao Anna, oggi cuciniamo insieme la carbonara?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "当然！告诉我该做什么。",
+        "gender": "female",
+        "sentences": ["Certo!", "Dimmi cosa devo fare."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "首先，把猪脸肉切成小块，放进平底锅。",
+        "gender": "male",
+        "sentences": [
+          "Per prima cosa, taglia il guanciale a pezzetti e mettilo nella padella."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "好的。我马上做。然后呢？",
+        "gender": "female",
+        "sentences": ["Va bene.", "Lo faccio subito.", "E poi?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "然后，在碗里打鸡蛋，加入佩科里诺奶酪。搅拌均匀。",
+        "gender": "male",
+        "sentences": [
+          "Poi, sbatti le uova in una ciotola e aggiungi il pecorino.",
+          "Mescola bene."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "做好了。那意面呢？什么时候放？",
+        "gender": "female",
+        "sentences": ["Fatto.", "E la pasta?", "Quando la mettiamo?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "把意面放进沸水里，煮到有嚼劲。然后沥干，保留一些水。",
+        "gender": "male",
+        "sentences": [
+          "Metti la pasta nell'acqua bollente e cuocila al dente.",
+          "Poi scolala e conserva un po' d'acqua."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "好的。煮好后，我把意面倒进有猪脸肉的平底锅吗？",
+        "gender": "female",
+        "sentences": [
+          "Ok.",
+          "Una volta cotta, la verso nella padella con il guanciale?"
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，倒进去搅拌。然后离火，加入鸡蛋。快速搅拌，立即上桌。",
+        "gender": "male",
+        "sentences": [
+          "Sì, versala e mescola.",
+          "Poi togli dal fuoco e aggiungi le uova.",
+          "Mescola velocemente e servila subito."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "完美！现在我知道怎么做了。谢谢马可！",
+        "gender": "female",
+        "sentences": ["Perfetto!", "Ora so come fare.", "Grazie Marco!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "tagliare",
+        "pronunciation": "/taʎˈʎaːre/",
+        "translation": "切",
+        "partOfSpeech": "动词",
+        "example": "Taglia la cipolla a fette.",
+        "exampleTranslation": "把洋葱切成片。"
+      },
+      {
+        "word": "guanciale",
+        "pronunciation": "/ɡwanˈtʃaːle/",
+        "translation": "猪脸肉",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il guanciale è un ingrediente tipico della carbonara.",
+        "exampleTranslation": "猪脸肉是培根蛋酱意面的典型原料。"
+      },
+      {
+        "word": "padella",
+        "pronunciation": "/paˈdɛlla/",
+        "translation": "平底锅",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Metti l'olio nella padella.",
+        "exampleTranslation": "把油放进平底锅。"
+      },
+      {
+        "word": "rosolare",
+        "pronunciation": "/rozoˈlaːre/",
+        "translation": "煎至金黄",
+        "partOfSpeech": "动词",
+        "example": "Fai rosolare la carne per cinque minuti.",
+        "exampleTranslation": "把肉煎五分钟至金黄。"
+      },
+      {
+        "word": "sbattere",
+        "pronunciation": "/ˈzbattere/",
+        "translation": "打（蛋）",
+        "partOfSpeech": "动词",
+        "example": "Sbatti le uova con una forchetta.",
+        "exampleTranslation": "用叉子打鸡蛋。"
+      },
+      {
+        "word": "ciotola",
+        "pronunciation": "/ˈtʃɔːtola/",
+        "translation": "碗",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Versa la farina nella ciotola.",
+        "exampleTranslation": "把面粉倒进碗里。"
+      },
+      {
+        "word": "pecorino",
+        "pronunciation": "/pekoˈriːno/",
+        "translation": "佩科里诺奶酪",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il pecorino è un formaggio di pecora.",
+        "exampleTranslation": "佩科里诺是一种羊奶奶酪。"
+      },
+      {
+        "word": "scolare",
+        "pronunciation": "/skoˈlaːre/",
+        "translation": "沥干",
+        "partOfSpeech": "动词",
+        "example": "Scola la pasta e conserva l'acqua.",
+        "exampleTranslation": "沥干意面并保留煮面水。"
+      },
+      {
+        "word": "versare",
+        "pronunciation": "/verˈsaːre/",
+        "translation": "倒",
+        "partOfSpeech": "动词",
+        "example": "Versa il vino nel bicchiere.",
+        "exampleTranslation": "把酒倒进杯子里。"
+      },
+      {
+        "word": "mescolare",
+        "pronunciation": "/meskoˈlaːre/",
+        "translation": "搅拌",
+        "partOfSpeech": "动词",
+        "example": "Mescola gli ingredienti con un cucchiaio.",
+        "exampleTranslation": "用勺子搅拌原料。"
+      },
+      {
+        "word": "togliere",
+        "pronunciation": "/ˈtɔʎʎere/",
+        "translation": "移开",
+        "partOfSpeech": "动词",
+        "example": "Togli la pentola dal fuoco.",
+        "exampleTranslation": "把锅从火上移开。"
+      },
+      {
+        "word": "servire",
+        "pronunciation": "/serˈviːre/",
+        "translation": "上菜",
+        "partOfSpeech": "动词",
+        "example": "Servi la pasta calda.",
+        "exampleTranslation": "把意面趁热上桌。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 命令式与代词附着\n\n在命令式中，直接宾语代词、间接宾语代词和代词组合（如 me lo, te la）通常附着在动词后面，形成一个单词。这适用于第二人称单数（tu）和复数（voi）的肯定命令式，以及尊称（Lei）的肯定命令式（但Lei命令式代词放在动词前，与陈述句相同）。\n\n### 规则\n- **肯定命令式（tu, voi）**：代词直接附着在动词后，并重读。例如：\n  - Prendi il libro. → Prendilo. （拿起书。）\n  - Prendete il libro. → Prendetelo. （你们拿起书。）\n- **否定命令式（tu）**：代词可以放在动词前或后，但更常见的是放在动词前。例如：\n  - Non prendere il libro. → Non lo prendere. 或 Non prenderlo. （不要拿书。）\n- **尊称（Lei）命令式**：代词放在动词前，与陈述句相同。例如：\n  - Prenda il libro. → Lo prenda. （请您拿书。）\n\n### 代词组合\n当直接宾语代词和间接宾语代词同时出现时，使用组合形式（如 me lo, te la, glielo, ce lo, ve lo, glielo）。在命令式中，组合代词也附着在动词后。\n\n| 组合 | 含义 | 示例 |\n|------|------|------|\n| me lo | 把它给我 | Dammelo. （把它给我。） |\n| te la | 把它给你 | Te la do. （我把它给你。）但命令式：Dalla a te? 不，正确：Dalla a te? 不，命令式：Dalla a te? 实际上，命令式：Dammela. （把它给我）注意：me la 是“把它给我”，te la 是“把它给你”，但命令式中常用 gliela（给他/她/您）。 |\n| glielo | 把它给他/她/您 | Daglielo. （把它给他/她/您。） |\n| ce lo | 把它给我们 | Daccelo. （把它给我们。） |\n| ve lo | 把它给你们 | Datevelo. （你们把它给你们自己？不，ve lo 是“把它给你们”，命令式：Datevelo. 但更常见：Datemelo? 等等） |\n\n注意：在命令式中，代词组合的动词形式有时会发生变化，例如“dare”的命令式“da'”加上代词时变成“da'”加代词，但书写时需注意：da' + mi + lo → dammelo（给我它）。\n\n### 示例\n- Compra il pane. → Compralo. （买面包。）\n- Compra il pane per me. → Compramelo. （给我买面包。）\n- Non comprare il pane. → Non comprarlo. 或 Non lo comprare. （不要买面包。）\n- Signora, prenda il caffè. → Signora, lo prenda. （女士，请喝咖啡。）\n\n### 练习\n将下列句子改为命令式，并正确附着代词。\n1. (tu) Dare il libro a me. → Dammelo. （把它给我。）\n2. (voi) Comprare i fiori per loro. → Comprateglieli. （你们给他们买花。）\n3. (Lei) Portare la lettera a lui. → Gliela porti. （请您把信带给他。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Come si dice 'Dammelo' in cinese?",
+        "options": ["把它给我", "把它给你", "把它给他", "把它给我们"],
+        "answer": 0,
+        "explanation": "'Dammelo' è composto da 'da' (imperativo di dare) + 'mi' (a me) + 'lo' (lo), quindi significa 'dallo a me'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale forma è corretta per l'imperativo negativo di 'Prendere il libro' (tu)?",
+        "options": [
+          "Non prendilo",
+          "Non lo prendere",
+          "Non prenderlo",
+          "Non prendere lo"
+        ],
+        "answer": 2,
+        "explanation": "Nell'imperativo negativo di 'tu', il pronome può essere attaccato all'infinito: 'Non prenderlo' è corretto. 'Non lo prendere' è anche possibile ma meno comune."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: (tu) Comprare il pane per me. → ________.",
+        "answer": "Compramelo",
+        "explanation": "L'imperativo di 'comprare' per 'tu' è 'compra', poi si aggiunge 'mi' (a me) e 'lo' (il pane), formando 'compramelo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: (Lei) Portare la lettera a lui. → ________.",
+        "answer": "Gliela porti",
+        "explanation": "Per l'imperativo di 'Lei', il pronome va prima del verbo: 'gliela' (a lui + la lettera) + 'porti'."
+      }
+    ]
+  },
+  "title": "第3课：命令式与代词（直接/间接宾语代词）"
+}

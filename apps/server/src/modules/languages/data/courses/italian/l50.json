@@ -1,0 +1,227 @@
+{
+  "article": {
+    "translation": "许多评论家认为《美丽人生》是意大利电影的一部杰作。重要的是观众要理解电影的深刻信息。我希望你至少看一次这部电影。我相信罗伯托·贝尼尼做了出色的工作。我不认为用幽默讲述大屠杀是容易的。观众有必要了解意大利历史。我怀疑是否所有人都欣赏结局。然而，可以肯定的是这部电影赢得了三项奥斯卡奖。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Molti critici ritengono che 'La vita è bella' sia un capolavoro del cinema italiano.",
+        "È importante che il pubblico comprenda il messaggio profondo del film.",
+        "Spero che tu veda questo film almeno una volta.",
+        "Credo che Roberto Benigni abbia fatto un lavoro eccezionale.",
+        "Non penso che sia facile raccontare l'Olocausto con umorismo.",
+        "È necessario che gli spettatori conoscano la storia italiana.",
+        "Dubito che tutti apprezzino il finale.",
+        "Tuttavia, è certo che il film abbia vinto tre premi Oscar."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你看过《美丽人生》吗？我认为它是一部很棒的电影。",
+        "gender": "male",
+        "sentences": [
+          "Hai visto 'La vita è bella'?",
+          "Penso che sia un film fantastico."
+        ]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "是的，我看过。我相信贝尼尼做出了令人难忘的表演。",
+        "gender": "female",
+        "sentences": [
+          "Sì, l'ho visto.",
+          "Credo che Benigni abbia fatto una performance indimenticabile."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "重要的是电影展示了一位父亲对儿子的爱。",
+        "gender": "male",
+        "sentences": [
+          "È importante che il film mostri l'amore di un padre per suo figlio."
+        ]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "我同意。我希望所有人都能看到这部电影。",
+        "gender": "female",
+        "sentences": [
+          "Sono d'accordo.",
+          "Spero che tutti possano vedere questo film."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我怀疑有些人是否理解这个信息，但它是杰作。",
+        "gender": "male",
+        "sentences": [
+          "Dubito che alcuni capiscano il messaggio, ma è un capolavoro."
+        ]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "也许不容易，但有必要在学校学习它。",
+        "gender": "female",
+        "sentences": [
+          "Forse non è facile, ma è necessario che lo studino a scuola."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，我认为它是一部有教育意义的电影。你觉得呢？",
+        "gender": "male",
+        "sentences": ["Sì, credo che sia un film educativo.", "Che ne pensi?"]
+      },
+      {
+        "speaker": "Sofia",
+        "translation": "我认为你是对的。我们应该多谈谈它。",
+        "gender": "female",
+        "sentences": [
+          "Penso che tu abbia ragione.",
+          "Dovremmo parlarne di più."
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ritenere",
+        "pronunciation": "/riteˈneːre/",
+        "translation": "认为，相信",
+        "partOfSpeech": "动词",
+        "example": "Ritengo che tu abbia ragione.",
+        "exampleTranslation": "我认为你是对的。"
+      },
+      {
+        "word": "capolavoro",
+        "pronunciation": "/kapolaˈvoːro/",
+        "translation": "杰作",
+        "partOfSpeech": "名词",
+        "example": "Questo dipinto è un capolavoro.",
+        "exampleTranslation": "这幅画是杰作。"
+      },
+      {
+        "word": "pubblico",
+        "pronunciation": "/ˈpubbliko/",
+        "translation": "公众，观众",
+        "partOfSpeech": "名词",
+        "example": "Il pubblico ha applaudito il film.",
+        "exampleTranslation": "观众为电影鼓掌。"
+      },
+      {
+        "word": "comprendere",
+        "pronunciation": "/komˈprendere/",
+        "translation": "理解，包括",
+        "partOfSpeech": "动词",
+        "example": "È importante comprendere il contesto.",
+        "exampleTranslation": "理解背景很重要。"
+      },
+      {
+        "word": "messaggio",
+        "pronunciation": "/mesˈsaddʒo/",
+        "translation": "信息，消息",
+        "partOfSpeech": "名词",
+        "example": "Il messaggio del film è molto profondo.",
+        "exampleTranslation": "电影的信息非常深刻。"
+      },
+      {
+        "word": "eccezionale",
+        "pronunciation": "/ettʃettsjoˈnaːle/",
+        "translation": "杰出的，非凡的",
+        "partOfSpeech": "形容词",
+        "example": "Ha fatto un lavoro eccezionale.",
+        "exampleTranslation": "他做了杰出的工作。"
+      },
+      {
+        "word": "raccontare",
+        "pronunciation": "/rakkonˈtaːre/",
+        "translation": "讲述，叙述",
+        "partOfSpeech": "动词",
+        "example": "Il nonno racconta storie ai nipoti.",
+        "exampleTranslation": "爷爷给孙子们讲故事。"
+      },
+      {
+        "word": "umorismo",
+        "pronunciation": "/umoˈrizmo/",
+        "translation": "幽默",
+        "partOfSpeech": "名词",
+        "example": "Il film mescola umorismo e dramma.",
+        "exampleTranslation": "电影混合了幽默和戏剧。"
+      },
+      {
+        "word": "spettatore",
+        "pronunciation": "/spettaˈtoːre/",
+        "translation": "观众（男性）",
+        "partOfSpeech": "名词",
+        "example": "Lo spettatore è rimasto commosso.",
+        "exampleTranslation": "观众被感动了。"
+      },
+      {
+        "word": "finale",
+        "pronunciation": "/fiˈnaːle/",
+        "translation": "结局，决赛",
+        "partOfSpeech": "名词",
+        "example": "Il finale del film è sorprendente.",
+        "exampleTranslation": "电影的结局令人惊讶。"
+      },
+      {
+        "word": "premio",
+        "pronunciation": "/ˈprɛːmjo/",
+        "translation": "奖，奖品",
+        "partOfSpeech": "名词",
+        "example": "Ha vinto un premio importante.",
+        "exampleTranslation": "他赢得了一个重要奖项。"
+      },
+      {
+        "word": "Oscar",
+        "pronunciation": "/ˈɔskar/",
+        "translation": "奥斯卡奖",
+        "partOfSpeech": "名词",
+        "example": "Il film ha ricevuto tre Oscar.",
+        "exampleTranslation": "这部电影获得了三项奥斯卡奖。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 不规则动词的虚拟式现在时\n\n虚拟式现在时（congiuntivo presente）常用于表达主观性，如观点、希望、怀疑、必要性等。上一课我们学习了规则动词的虚拟式变位，本课重点掌握几个常见不规则动词：essere、avere、fare、andare、dare、stare、dire、potere、volere、dovere。\n\n### 变位表\n\n| 人称 | essere | avere | fare | andare | dare | stare | dire | potere | volere | dovere |\n|------|--------|-------|------|--------|------|-------|------|--------|--------|--------|\n| che io | sia | abbia | faccia | vada | dia | stia | dica | possa | voglia | debba |\n| che tu | sia | abbia | faccia | vada | dia | stia | dica | possa | voglia | debba |\n| che lui/lei | sia | abbia | faccia | vada | dia | stia | dica | possa | voglia | debba |\n| che noi | siamo | abbiamo | facciamo | andiamo | diamo | stiamo | diciamo | possiamo | vogliamo | dobbiamo |\n| che voi | siate | abbiate | facciate | andiate | diate | stiate | diciate | possiate | vogliate | dobbiate |\n| che loro | siano | abbiano | facciano | vadano | diano | stiano | dicano | possano | vogliano | debbano |\n\n### 用法要点\n\n1. **主句动词表达主观性**：如 pensare（认为）、credere（相信）、sperare（希望）、dubitare（怀疑）、essere importante（重要）、essere necessario（必要）等，后接che引导的从句用虚拟式。\n   - Penso che **sia** un bravo attore. （我认为他是个好演员。）\n   - È necessario che **facciano** attenzione. （他们必须注意。）\n\n2. **否定主句**：Non penso che... 等否定形式也要求虚拟式。\n   - Non credo che **abbia** ragione. （我不认为他是对的。）\n\n3. **与直陈式的对比**：\n   - 直陈式陈述事实：So che **è** qui. （我知道他在这里。）\n   - 虚拟式表达主观：Penso che **sia** qui. （我认为他在这里。）\n\n### 不规则动词的虚拟式特点\n\n- **essere**：完全不规则，词根为si-，但第一人称复数siamo等与直陈式相同。\n- **avere**：词根abb-，但第一人称复数abbiamo等。\n- **fare**：词根facc-，但第一人称复数facciamo等。\n- **andare**：词根vad-，但第一人称复数andiamo等。\n- **dare**：词根di-，但第一人称复数diamo等。\n- **stare**：词根sti-，但第一人称复数stiamo等。\n- **dire**：词根dic-，但第一人称复数diciamo等。\n- **potere**：词根poss-，但第一人称复数possiamo等。\n- **volere**：词根vogl-，但第一人称复数vogliamo等。\n- **dovere**：词根debb-，但第一人称复数dobbiamo等。\n\n注意：第一人称复数（noi）和第二人称复数（voi）的变位与直陈式现在时相同，但其他形式不同。\n\n### 例句\n\n- Spero che tu **venga** alla festa. （我希望你来参加聚会。）\n- Dubito che loro **sappiano** la verità. （我怀疑他们知道真相。）\n- È meglio che noi **andiamo** subito. （我们最好马上去。）\n- Non credo che voi **abbiate** capito. （我不认为你们明白了。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Penso che lui _____ un bravo attore.",
+        "options": ["è", "sia", "sii", "siamo"],
+        "answer": 1,
+        "explanation": "Dopo 'penso che' si usa il congiuntivo presente: 'sia' (terza persona singolare di essere)."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "È importante che tu fai attenzione.",
+          "È importante che tu faccia attenzione.",
+          "È importante che tu fa attenzione.",
+          "È importante che tu fai attenzione."
+        ],
+        "answer": 1,
+        "explanation": "Dopo 'è importante che' si usa il congiuntivo: 'faccia' (congiuntivo di fare)."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Spero che voi _____ (avere) tempo per il film.",
+        "answer": "abbiate",
+        "explanation": "Il congiuntivo presente di 'avere' per la seconda persona plurale è 'abbiate'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Non credo che loro _____ (venire) alla festa.",
+        "answer": "vengano",
+        "explanation": "Il congiuntivo presente di 'venire' (irregolare) per la terza persona plurale è 'vengano'."
+      }
+    ]
+  },
+  "title": "第2课：不规则动词的虚拟式（essere, avere, fare等）"
+}

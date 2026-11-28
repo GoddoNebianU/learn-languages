@@ -1,0 +1,314 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē in amphitheātrō spectāculum maximum vidēmus.",
+        "Gladiātōrēs duo pugnant: alter fortis, alter fortior.",
+        "Populus clāmat et plausum dat."
+      ],
+      [
+        "Rētiārius celeriter movet et tridentem iacit.",
+        "Secūtor scūtō sē dēfendit et gladium vibrat.",
+        "Rētiārius paulō celerior est quam secūtor."
+      ],
+      [
+        "Tandem rētiārius victor est et populus eum laudat.",
+        "Hic gladiātor fortissimus omnium est.",
+        "Nōs spectāculum libenter spectāmus et domum laetī redimus."
+      ]
+    ],
+    "translation": "今天我们在圆形剧场观看一场最盛大的表演。两名角斗士在搏斗：一个勇敢，另一个更勇敢。人群欢呼并鼓掌。\n\n网斗士快速移动并投掷三叉戟。追击者用盾牌自卫并挥舞短剑。网斗士比追击者稍快一些。\n\n最终网斗士获胜，人群称赞他。这位角斗士是所有人中最勇敢的。我们愉快地观看表演，开心地回家。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ecce, gladiātōrēs pugnant!", "Quis est fortior?"],
+        "translation": "看，角斗士们在搏斗！谁更勇敢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Rētiārius fortior est quam secūtor.",
+          "Celeriter movet et tridentem iacit."
+        ],
+        "translation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita, sed secūtor scūtō sē dēfendit.",
+          "Scūtum eius maximum est."
+        ],
+        "translation": "是的，但追击者用盾牌自卫。他的盾牌非常大。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Vērum, rētiārius paulō celerior est.",
+          "Nōnne vidēs? Tridentem iacit!"
+        ],
+        "translation": "确实，网斗士稍快一些。你没看见吗？他投掷三叉戟！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Videō! Rētiārius victor est!", "Populus eum laudat."],
+        "translation": "我看见了！网斗士获胜了！人群在称赞他。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Hic gladiātor fortissimus omnium est.",
+          "Nōnne tibi placet?"
+        ],
+        "translation": "这位角斗士是所有人中最勇敢的。你不喜欢他吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Placet! Spectāculum maximum est.",
+          "Domum laetī redīmus."
+        ],
+        "translation": "喜欢！这场表演非常盛大。我们开心地回家。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：比较级、最高级与副词\n\n本章我们学习了形容词的比较级、最高级以及副词及其比较级。本课通过角斗比赛场景进行综合复习，巩固这些语法点的实际运用。\n\n### 一、形容词比较级\n\n形容词比较级表示“更……”，其构成规则如下：\n\n1. **规则构成**：在形容词词干后加 **-ior**（阳性和阴性单数主格）或 **-ius**（中性单数主格）。例如：\n   - *fortis*（勇敢的）→ *fortior*（更勇敢的，阳/阴性）、*fortius*（更勇敢的，中性）\n   - *celer*（快的）→ *celerior*（更快的，阳/阴性）、*celerius*（更快的中性）\n\n2. **比较级变格**：比较级属于第三变格法形容词，但变格略有不同。其单数主格为 *-ior*（阳/阴）或 *-ius*（中），属格为 *-iōris*。复数主格阳/阴性为 *-iōrēs*，中性为 *-iōra*。\n\n3. **比较级的用法**：\n   - 比较对象用 **quam**（比）连接，两者同格。例如：\n     - *Rētiārius fortior est quam secūtor.*（网斗士比追击者更勇敢。）\n   - 也可用 **夺格表示比较**（省略 quam），比较对象用夺格。例如：\n     - *Rētiārius fortior secūtōre est.*（网斗士比追击者更勇敢。）\n\n### 二、形容词最高级\n\n形容词最高级表示“最……”，其构成规则如下：\n\n1. **规则构成**：在形容词词干后加 **-issimus, -issima, -issimum**（阳性、阴性、中性）。例如：\n   - *fortis* → *fortissimus, -a, -um*（最勇敢的）\n   - *celer* → *celerrimus, -a, -um*（最快的，以 *-er* 结尾的形容词最高级用 *-rimus*）\n\n2. **最高级变格**：最高级属于第一/第二变格法形容词，与普通形容词变格相同。\n\n3. **最高级的用法**：\n   - 表示“最……”或“非常……”。例如：\n     - *Hic gladiātor fortissimus omnium est.*（这位角斗士是所有人中最勇敢的。）\n   - 可用 **omnium**（所有人的）或 **ex + 夺格** 表示范围。\n\n### 三、副词及其比较级\n\n副词修饰动词、形容词或其他副词，表示方式、程度等。\n\n1. **副词构成**：\n   - 第一/第二变格法形容词：词干加 **-ē**。例如：*laetus*（开心的）→ *laetē*（开心地）\n   - 第三变格法形容词：词干加 **-iter**。例如：*fortis* → *fortiter*（勇敢地）；*celer* → *celeriter*（快速地）\n\n2. **副词比较级**：使用形容词比较级的中性单数宾格形式（即 *-ius*）。例如：\n   - *fortiter* → *fortius*（更勇敢地）\n   - *celeriter* → *celerius*（更快地）\n\n3. **副词最高级**：使用形容词最高级的副词形式，通常为 *-issimē*。例如：\n   - *fortiter* → *fortissimē*（最勇敢地）\n   - *celeriter* → *celerrimē*（最快地）\n\n### 四、本课重点例句分析\n\n| 拉丁语 | 中文翻译 | 语法点 |\n|--------|----------|--------|\n| *Rētiārius fortior est quam secūtor.* | 网斗士比追击者更勇敢。 | 比较级 + quam |\n| *Rētiārius paulō celerior est.* | 网斗士稍快一些。 | 比较级 + 程度夺格 *paulō* |\n| *Hic gladiātor fortissimus omnium est.* | 这位角斗士是所有人中最勇敢的。 | 最高级 + *omnium* |\n| *Rētiārius celeriter movet.* | 网斗士快速移动。 | 副词 *celeriter* |\n| *Nōs spectāculum libenter spectāmus.* | 我们愉快地观看表演。 | 副词 *libenter* |\n\n### 五、注意事项\n\n1. 以 *-er* 结尾的形容词最高级用 *-rimus*，如 *celer* 的最高级为 *celerrimus*（注意双写 r）。\n2. 副词比较级与形容词比较级中性单数形式相同，注意区分词性。\n3. 在比较句中，*quam* 前后的比较对象必须同格。\n4. 副词最高级形式较为少见，阅读中遇到时可根据上下文判断。\n\n通过本课复习，应能熟练运用比较级、最高级和副词来描述和评价人物、动作及场景。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个词是形容词 *fortis*（勇敢的）的比较级形式（阳性单数主格）？",
+        "options": ["fortissimus", "fortior", "fortius", "fortiter"],
+        "answer": 1,
+        "explanation": "*fortior* 是 *fortis* 的比较级阳性/阴性单数主格形式；*fortissimus* 是最高级；*fortius* 是比较级中性单数主格；*fortiter* 是副词。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 *Rētiārius celerior est quam secūtor.* 中，*celerior* 的正确翻译是？",
+        "options": ["最快", "更快", "快速地", "速度"],
+        "answer": 1,
+        "explanation": "*celerior* 是 *celer*（快的）的比较级，表示“更快”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 *fortis* 的最高级形式填空：Hic gladiātor ______ omnium est.（这位角斗士是所有人中最勇敢的。）",
+        "answer": "fortissimus",
+        "explanation": "*fortis* 的最高级阳性单数主格为 *fortissimus*，与主语 *gladiātor* 一致。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将副词 *celeriter*（快速地）变为比较级：______",
+        "answer": "celerius",
+        "explanation": "副词比较级使用形容词比较级的中性单数宾格形式，即 *celerius*。"
+      }
+    ]
+  },
+  "title": "第36课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "amphitheātrum",
+        "pronunciation": "/am.pʰi.tʰeˈaː.trum/",
+        "translation": "圆形剧场，竞技场",
+        "partOfSpeech": "名词",
+        "example": "Hodiē in amphitheātrō spectāculum maximum vidēmus.",
+        "exampleTranslation": "今天我们在圆形剧场里观看一场盛大的表演。"
+      },
+      {
+        "word": "spectāculum",
+        "pronunciation": "/spekˈtaː.ku.lum/",
+        "translation": "表演，场面",
+        "partOfSpeech": "名词",
+        "example": "Placet! Spectāculum maximum est. Domum laetī redīmus.",
+        "exampleTranslation": "喜欢！这场表演非常盛大。我们开心地回家。"
+      },
+      {
+        "word": "maximus",
+        "pronunciation": "/ˈmak.si.mus/",
+        "translation": "最大的，盛大的",
+        "partOfSpeech": "形容词",
+        "example": "Ita, sed secūtor scūtō sē dēfendit. Scūtum eius maximum est.",
+        "exampleTranslation": "是的，但追击者用盾牌自卫。他的盾牌非常大。"
+      },
+      {
+        "word": "gladiātor",
+        "pronunciation": "/ɡla.diˈaː.tor/",
+        "translation": "角斗士",
+        "partOfSpeech": "名词",
+        "example": "Ecce, gladiātōrēs pugnant! Quis est fortior?",
+        "exampleTranslation": "看，角斗士们在搏斗！谁更勇敢？"
+      },
+      {
+        "word": "alter",
+        "pronunciation": "/ˈal.ter/",
+        "translation": "一个（两者中的另一个）",
+        "partOfSpeech": "代词",
+        "example": "Gladiātōrēs duo pugnant: alter fortis, alter fortior.",
+        "exampleTranslation": "两个角斗士在搏斗：一个勇猛，另一个更勇猛。"
+      },
+      {
+        "word": "plausus",
+        "pronunciation": "/ˈplau̯.sus/",
+        "translation": "鼓掌，掌声",
+        "partOfSpeech": "名词",
+        "example": "Populus clāmat et plausum dat.",
+        "exampleTranslation": "人群欢呼并鼓掌。"
+      },
+      {
+        "word": "retiarius",
+        "pronunciation": "/reː.tiˈaː.ri.us/",
+        "translation": "网斗士（使用网和三叉戟的角斗士）",
+        "partOfSpeech": "名词",
+        "example": "Rētiārius fortior est quam secūtor. Celeriter movet et tridentem iacit.",
+        "exampleTranslation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。"
+      },
+      {
+        "word": "moveo",
+        "pronunciation": "/ˈmo.we.oː/",
+        "translation": "移动，行动",
+        "partOfSpeech": "动词",
+        "example": "Rētiārius fortior est quam secūtor. Celeriter movet et tridentem iacit.",
+        "exampleTranslation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。"
+      },
+      {
+        "word": "tridens",
+        "pronunciation": "/ˈtri.dens/",
+        "translation": "三叉戟",
+        "partOfSpeech": "名词",
+        "example": "Rētiārius fortior est quam secūtor. Celeriter movet et tridentem iacit.",
+        "exampleTranslation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。"
+      },
+      {
+        "word": "iacio",
+        "pronunciation": "/ˈja.ki.oː/",
+        "translation": "投掷，扔",
+        "partOfSpeech": "动词",
+        "example": "Rētiārius fortior est quam secūtor. Celeriter movet et tridentem iacit.",
+        "exampleTranslation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。"
+      },
+      {
+        "word": "secutor",
+        "pronunciation": "/seˈkuː.tor/",
+        "translation": "追击者（一种角斗士，装备盾牌和剑）",
+        "partOfSpeech": "名词",
+        "example": "Secūtor scūtō sē dēfendit et gladium vibrat.",
+        "exampleTranslation": "追击者用盾牌自卫并挥舞剑。"
+      },
+      {
+        "word": "scutum",
+        "pronunciation": "/ˈskuː.tum/",
+        "translation": "盾牌",
+        "partOfSpeech": "名词",
+        "example": "Ita, sed secūtor scūtō sē dēfendit. Scūtum eius maximum est.",
+        "exampleTranslation": "是的，但追击者用盾牌自卫。他的盾牌非常大。"
+      },
+      {
+        "word": "sē",
+        "pronunciation": "/seː/",
+        "translation": "自己",
+        "partOfSpeech": "代词",
+        "example": "Ita, sed secūtor scūtō sē dēfendit. Scūtum eius maximum est.",
+        "exampleTranslation": "是的，但追击者用盾牌自卫。他的盾牌非常大。"
+      },
+      {
+        "word": "gladius",
+        "pronunciation": "/ˈɡla.di.us/",
+        "translation": "剑",
+        "partOfSpeech": "名词",
+        "example": "Secūtor scūtō sē dēfendit et gladium vibrat.",
+        "exampleTranslation": "追击者用盾牌保护自己并挥舞着剑。"
+      },
+      {
+        "word": "vibrō",
+        "pronunciation": "/ˈwi.broː/",
+        "translation": "挥舞",
+        "partOfSpeech": "动词",
+        "example": "Secūtor scūtō sē dēfendit et gladium vibrat.",
+        "exampleTranslation": "追击者用盾牌保护自己并挥舞着剑。"
+      },
+      {
+        "word": "secūtor",
+        "pronunciation": "/seˈkuː.tor/",
+        "translation": "追击者（角斗士类型）",
+        "partOfSpeech": "名词",
+        "example": "Rētiārius fortior est quam secūtor. Celeriter movet et tridentem iacit.",
+        "exampleTranslation": "网斗士比追击者更勇敢。他快速移动并投掷三叉戟。"
+      },
+      {
+        "word": "rētiārius",
+        "pronunciation": "/reː.tiˈaː.ri.us/",
+        "translation": "网斗士（角斗士类型）",
+        "partOfSpeech": "名词",
+        "example": "Vērum, rētiārius paulō celerior est. Nōnne vidēs? Tridentem iacit!",
+        "exampleTranslation": "确实，网斗士稍快一些。你没看见吗？他投掷三叉戟！"
+      },
+      {
+        "word": "victor",
+        "pronunciation": "/ˈwik.tor/",
+        "translation": "胜利者",
+        "partOfSpeech": "名词",
+        "example": "Videō! Rētiārius victor est! Populus eum laudat.",
+        "exampleTranslation": "我看见了！网斗士获胜了！人群在称赞他。"
+      },
+      {
+        "word": "gladiator",
+        "pronunciation": "/ɡla.diˈaː.tor/",
+        "translation": "角斗士",
+        "partOfSpeech": "名词",
+        "example": "Hic gladiātor fortissimus omnium est. Nōnne tibi placet?",
+        "exampleTranslation": "这位角斗士是所有人中最勇敢的。你不喜欢他吗？"
+      },
+      {
+        "word": "scūtum",
+        "pronunciation": "/ˈskuː.tum/",
+        "translation": "盾牌",
+        "partOfSpeech": "名词",
+        "example": "Ita, sed secūtor scūtō sē dēfendit. Scūtum eius maximum est.",
+        "exampleTranslation": "是的，但追击者用盾牌自卫。他的盾牌非常大。"
+      },
+      {
+        "word": "vērum",
+        "pronunciation": "/ˈweː.rum/",
+        "translation": "确实",
+        "partOfSpeech": "副词",
+        "example": "Vērum, rētiārius paulō celerior est. Nōnne vidēs? Tridentem iacit!",
+        "exampleTranslation": "确实，网斗士稍快一些。你没看见吗？他投掷三叉戟！"
+      },
+      {
+        "word": "nōnne",
+        "pronunciation": "/ˈnoːn.ne/",
+        "translation": "难道不",
+        "partOfSpeech": "副词",
+        "example": "Vērum, rētiārius paulō celerior est. Nōnne vidēs? Tridentem iacit!",
+        "exampleTranslation": "确实，网斗士稍快一些。你没看见吗？他投掷三叉戟！"
+      },
+      {
+        "word": "Tridens",
+        "pronunciation": "/ˈtri.dens/",
+        "translation": "三叉戟",
+        "partOfSpeech": "名词",
+        "example": "Vērum, rētiārius paulō celerior est. Nōnne vidēs? Tridentem iacit!",
+        "exampleTranslation": "确实，网斗士稍快一些。你没看见吗？他投掷三叉戟！"
+      },
+      {
+        "word": "redeō",
+        "pronunciation": "/ˈre.de.oː/",
+        "translation": "返回",
+        "partOfSpeech": "动词",
+        "example": "Placet! Spectāculum maximum est. Domum laetī redīmus.",
+        "exampleTranslation": "喜欢！这场表演非常盛大。我们开心地回家。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "latin",
+  "course": {
+    "title": "拉丁语入门到中级",
+    "description": "从基础语法到中级阅读的系统课程，覆盖核心语法、高频词汇与真实场景应用，帮助学习者逐步掌握拉丁语。",
+    "language": "Latin",
+    "learnerLanguage": "Chinese",
+    "id": "latin"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：基础问候与名词第一变格法",
+      "lessons": [
+        {
+          "id": "l01",
+          "file": "l01.json"
+        },
+        {
+          "id": "l02",
+          "file": "l02.json"
+        },
+        {
+          "id": "l03",
+          "file": "l03.json"
+        },
+        {
+          "id": "l04",
+          "file": "l04.json"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：名词第二变格法与动词第一变位",
+      "lessons": [
+        {
+          "id": "l05",
+          "file": "l05.json"
+        },
+        {
+          "id": "l06",
+          "file": "l06.json"
+        },
+        {
+          "id": "l07",
+          "file": "l07.json"
+        },
+        {
+          "id": "l08",
+          "file": "l08.json"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：形容词变格与动词第二变位",
+      "lessons": [
+        {
+          "id": "l09",
+          "file": "l09.json"
+        },
+        {
+          "id": "l10",
+          "file": "l10.json"
+        },
+        {
+          "id": "l11",
+          "file": "l11.json"
+        },
+        {
+          "id": "l12",
+          "file": "l12.json"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：第三变格法与介词短语",
+      "lessons": [
+        {
+          "id": "l13",
+          "file": "l13.json"
+        },
+        {
+          "id": "l14",
+          "file": "l14.json"
+        },
+        {
+          "id": "l15",
+          "file": "l15.json"
+        },
+        {
+          "id": "l16",
+          "file": "l16.json"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：过去时态与人称代词",
+      "lessons": [
+        {
+          "id": "l17",
+          "file": "l17.json"
+        },
+        {
+          "id": "l18",
+          "file": "l18.json"
+        },
+        {
+          "id": "l19",
+          "file": "l19.json"
+        },
+        {
+          "id": "l20",
+          "file": "l20.json"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：第四、第五变格法与指示代词",
+      "lessons": [
+        {
+          "id": "l21",
+          "file": "l21.json"
+        },
+        {
+          "id": "l22",
+          "file": "l22.json"
+        },
+        {
+          "id": "l23",
+          "file": "l23.json"
+        },
+        {
+          "id": "l24",
+          "file": "l24.json"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：动词第三变位与被动语态",
+      "lessons": [
+        {
+          "id": "l25",
+          "file": "l25.json"
+        },
+        {
+          "id": "l26",
+          "file": "l26.json"
+        },
+        {
+          "id": "l27",
+          "file": "l27.json"
+        },
+        {
+          "id": "l28",
+          "file": "l28.json"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：将来时与不定式",
+      "lessons": [
+        {
+          "id": "l29",
+          "file": "l29.json"
+        },
+        {
+          "id": "l30",
+          "file": "l30.json"
+        },
+        {
+          "id": "l31",
+          "file": "l31.json"
+        },
+        {
+          "id": "l32",
+          "file": "l32.json"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：比较级、最高级与副词",
+      "lessons": [
+        {
+          "id": "l33",
+          "file": "l33.json"
+        },
+        {
+          "id": "l34",
+          "file": "l34.json"
+        },
+        {
+          "id": "l35",
+          "file": "l35.json"
+        },
+        {
+          "id": "l36",
+          "file": "l36.json"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：分词与独立夺格",
+      "lessons": [
+        {
+          "id": "l37",
+          "file": "l37.json"
+        },
+        {
+          "id": "l38",
+          "file": "l38.json"
+        },
+        {
+          "id": "l39",
+          "file": "l39.json"
+        },
+        {
+          "id": "l40",
+          "file": "l40.json"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：动词第四变位与虚拟式",
+      "lessons": [
+        {
+          "id": "l41",
+          "file": "l41.json"
+        },
+        {
+          "id": "l42",
+          "file": "l42.json"
+        },
+        {
+          "id": "l43",
+          "file": "l43.json"
+        },
+        {
+          "id": "l44",
+          "file": "l44.json"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：复杂句综合与条件句",
+      "lessons": [
+        {
+          "id": "l45",
+          "file": "l45.json"
+        },
+        {
+          "id": "l46",
+          "file": "l46.json"
+        },
+        {
+          "id": "l47",
+          "file": "l47.json"
+        },
+        {
+          "id": "l48",
+          "file": "l48.json"
+        }
+      ]
+    }
+  ]
+}

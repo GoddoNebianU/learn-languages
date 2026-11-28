@@ -1,11 +1,11 @@
 /**
- * AGENTS.md 体系 v2 校验器（pnpm lint:docs，规范见 docs/standards/AGENTS-SYSTEM.md）。
+ * AGENTS.md 体系 v2 校验器（bun run lint:docs，规范见 docs/standards/AGENTS-SYSTEM.md）。
  *
  * 8 项检查（第 8 项由 docs-sync --check 承担，经 package.json 链接在本命令之后）：
  *   1. 链接：markdown 相对链接目标存在 + #锚点 命中目标标题（归一化前缀匹配）
  *   2. 预算：L0≤120 / L1≤160 / L2≤250 / docs/*.md≤250，豁免须注释且被计数上报
  *   3. 路径指针：prose 反引号内的路径样式 token 必须在磁盘上存在（相对文件逐级向上解析）
- *   4. 命令存在：文中 pnpm <script> 必须存在于任一 package.json scripts 或二进制白名单
+ *   4. 命令存在：文中 bun run <script> 必须存在于任一 package.json scripts 或二进制白名单
  *   5. 强制者：反引号内带冒号的脚本名必须真实存在；L1「硬约束」每条顶层 bullet
  *      必须带「强制者:`x`」或「⚠ 未强制」标注（⚠ 计数上报）
  *   6. 结构：apps 各 AGENTS.md 须有 硬约束+维护+generated:commands；L2 须有 Scope:；
@@ -13,7 +13,7 @@
  *   7. 墓碑：prose 中出现 已废弃/待清理/TODO 等短语即失败（代码块与行内代码豁免）
  *   8. 生成块新鲜度：scripts/docs-sync.ts --check
  *
- * 用法：tsx scripts/lint/check-docs.ts [文件...]（无参 = 全仓库；传文件 = 单文件模式，
+ * 用法：bun scripts/lint/check-docs.ts [文件...]（无参 = 全仓库；传文件 = 单文件模式，
  * 供改造中快速迭代，脚本名并集仍取全仓库）。
  */
 import * as fs from "node:fs";
@@ -41,7 +41,6 @@ const STRONG_PATH_ROOTS = new Set([
   "packages",
   "scripts",
   "docs",
-  "cron",
   "prisma",
   "src",
   "app",
@@ -385,7 +384,7 @@ function checkStructure(
     if (!/<!--\s*generated:commands\s*-->/.test(text))
       fails.push({
         file,
-        msg: "结构缺失：apps L1 须有 `<!-- generated:commands -->` 块（pnpm docs:sync 生成）",
+        msg: "结构缺失：apps L1 须有 `<!-- generated:commands -->` 块（bun run docs:sync 生成）",
       });
   }
   if (level === "L2") {

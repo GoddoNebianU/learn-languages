@@ -2,7 +2,7 @@
 
 生命周期: 长期
 
-改任何 AGENTS.md / docs 文档前，先读完本文件。规范由 `pnpm lint:docs` + `pnpm docs:sync --check` 机器强制（校验器：`scripts/lint/check-docs.ts`，同步器：`scripts/docs-sync.ts`）。
+改任何 AGENTS.md / docs 文档前，先读完本文件。规范由 `bun run lint:docs` + `bun run docs:sync --check` 机器强制（校验器：`scripts/lint/check-docs.ts`，同步器：`scripts/docs-sync.ts`）。
 
 ## 使命与阅读协议
 
@@ -50,16 +50,16 @@ L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只�
 <!-- generated:agents-map -->      ← 全仓 AGENTS.md 清单（本文件末尾）
 ```
 
-契约：命令/值列人工改动会被 `pnpm docs:sync` 覆盖；`constants` 的含义列重新生成时保留，新常量含义留空（提示补全）。`pnpm docs:sync` 写入，`pnpm lint:docs` 内含 `--check` 防脱节。
+契约：命令/值列人工改动会被 `bun run docs:sync` 覆盖；`constants` 的含义列重新生成时保留，新常量含义留空（提示补全）。`bun run docs:sync` 写入，`bun run lint:docs` 内含 `--check` 防脱节。
 
-## 八项校验（`pnpm lint:docs`）
+## 八项校验（`bun run lint:docs`）
 
 | #   | 检查                                                                            | 消灭的腐烂           |
 | --- | ------------------------------------------------------------------------------- | -------------------- |
 | 1   | markdown 相对链接目标存在 + 锚点命中标题（归一化前缀匹配）                      | 死链                 |
 | 2   | 层级预算（L0≤120 / L1≤160 / L2≤250 / ops≤250），豁免计数上报                    | 超限靠自觉           |
 | 3   | prose 反引号路径指针磁盘存在（相对文件逐级向上解析；`file.ts:80` 行号后缀豁免） | 改了文件名没人改文档 |
-| 4   | `pnpm <script>` 存在于 package.json scripts 或白名单                            | 命令幻觉             |
+| 4   | `bun run <script>` 存在于 package.json scripts 或白名单                         | 命令幻觉             |
 | 5   | 冒号脚本名（`lint:*` / `db:*`…）真实存在；L1 硬约束逐条强制者/⚠ 标注            | 文档承诺不存在的守卫 |
 | 6   | 结构完整（L1 三件套 / L2 Scope / ops 生命周期）                                 | 模板漂移             |
 | 7   | 墓碑短语（`已废弃`/`待清理`/`TODO` 等，行内代码豁免）                           | 过时内容滞留         |
@@ -77,26 +77,16 @@ L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只�
 
 <!-- generated:agents-map -->
 
-| 文件                                                | 层级 | 主题                                          |
-| --------------------------------------------------- | ---- | --------------------------------------------- |
-| `AGENTS.md`                                         | L0   | 学一切 · LERNU.CC                             |
-| `apps/learn-ai/AGENTS.md`                           | L1   | LEARN-AI · AI 网关服务（Hono）                |
-| `apps/learn-everything/AGENTS.md`                   | L1   | LEARN-EVERYTHING · 学一切                     |
-| `apps/learn-languages/AGENTS.md`                    | L1   | LEARN-LANGUAGES                               |
-| `apps/learn-languages/docs/course-design/AGENTS.md` | L2   | 课程设计研究文档                              |
-| `apps/learn-languages/scripts/AGENTS.md`            | L2   | scripts — 内容生成与工具管线                  |
-| `apps/learn-languages/src/components/ui/AGENTS.md`  | L2   | src/components/ui — 查词与讲解交互体系        |
-| `apps/learn-languages/src/lib/grammar/AGENTS.md`    | L2   | src/lib/grammar — 语法板块内容结构与 RTL 机制 |
-| `apps/learn-music/AGENTS.md`                        | L1   | LEARN-MUSIC · 学音乐                          |
-| `apps/learn-music/src/lib/AGENTS.md`                | L2   | src/lib — 业务逻辑与音频流水线                |
-| `apps/learn-sciences/AGENTS.md`                     | L1   | LEARN-SCIENCES · 学科学                       |
-| `apps/learn-together/AGENTS.md`                     | L1   | LEARN-TOGETHER · 学一起                       |
-| `apps/learn-together/src/lib/AGENTS.md`             | L2   | src/lib — 底层机制与锋利边缘                  |
-| `apps/learn-together/src/modules/AGENTS.md`         | L2   | src/modules — 三层纪律、测试纪律与 sync 语义  |
-| `packages/auth-tooling/AGENTS.md`                   | L1   | @lernu/auth-tooling                           |
-| `packages/design-system/AGENTS.md`                  | L1   | @goddonebianu/design-system                   |
-| `packages/infra-tooling/AGENTS.md`                  | L1   | @lernu/infra-tooling                          |
-| `packages/shared-business/AGENTS.md`                | L1   | @lernu/shared-business                        |
-| `secrets/AGENTS.md`                                 | L2   | secrets/ — 部署密钥与基础设施配置             |
+| 文件                               | 层级 | 主题                              |
+| ---------------------------------- | ---- | --------------------------------- |
+| `AGENTS.md`                        | L0   | 学一切 · LERNU.CC                 |
+| `apps/server/AGENTS.md`            | L1   | @lernu/server · Bun + Hono 单后端 |
+| `apps/web-lang/AGENTS.md`          | L1   | @lernu/web-lang · 语言学习        |
+| `apps/web-lernu/AGENTS.md`         | L1   | @lernu/web-lernu · 登录网关       |
+| `apps/web-music/AGENTS.md`         | L1   | @lernu/web-music · 音乐工具       |
+| `packages/config/AGENTS.md`        | L1   | @lernu/config                     |
+| `packages/design-system/AGENTS.md` | L1   | @goddonebianu/design-system       |
+| `packages/i18n/AGENTS.md`          | L1   | @lernu/i18n                       |
+| `secrets/AGENTS.md`                | L2   | secrets/ — 部署密钥与基础设施配置 |
 
 <!-- /generated:agents-map -->

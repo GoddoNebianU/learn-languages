@@ -1,0 +1,231 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "C'est vendredi soir. Sophie est à la maison et elle est un peu fatiguée.",
+        "Elle veut faire quelque chose d'intéressant ce week-end."
+      ],
+      [
+        "Elle prend son téléphone et elle appelle son ami Marc.",
+        "Marc est libre samedi et dimanche.",
+        "Il dit : « Je veux aller au cinéma samedi après-midi. »"
+      ],
+      [
+        "Sophie répond : « Bonne idée ! Mais je dois finir mes devoirs samedi matin. »",
+        "Alors ils vont se retrouver à deux heures devant le cinéma.",
+        "Après le film, ils peuvent aller au café pour parler."
+      ],
+      [
+        "Dimanche, Sophie va faire du sport avec sa sœur.",
+        "Marc va rester chez lui et il va lire un livre.",
+        "Le week-end va être très agréable."
+      ]
+    ],
+    "translation": "现在是周五晚上。索菲在家，她有点累。她想在这个周末做些有趣的事情。她拿起电话，打给她的朋友马克。马克周六和周日都有空。他说：“我周六下午想去看电影。”索菲回答：“好主意！但我周六早上必须完成作业。”于是他们打算两点在电影院前见面。看完电影后，他们可以去咖啡馆聊天。周日，索菲要和她的姐妹一起做运动。马克要待在家里读一本书。这个周末将会非常愉快。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Allô, Marc ? C'est Sophie."],
+        "translation": "喂，马克？我是索菲。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Salut, Sophie ! Ça va ?"],
+        "translation": "嗨，索菲！你好吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Ça va bien, merci. Tu es libre ce week-end ?"],
+        "translation": "我很好，谢谢。你这个周末有空吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Oui, je suis libre samedi et dimanche. Pourquoi ?"],
+        "translation": "是的，我周六和周日都有空。怎么了？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Je veux faire quelque chose d'amusant. Tu veux aller au cinéma ?"
+        ],
+        "translation": "我想做些有趣的事。你想去看电影吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Bonne idée ! Je peux venir samedi après-midi."],
+        "translation": "好主意！我周六下午能来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Parfait. Mais je dois finir mes devoirs le matin. On peut se retrouver à deux heures ?"
+        ],
+        "translation": "太好了。但我早上必须完成作业。我们可以两点见面吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "D'accord. On va se retrouver devant le cinéma à deux heures."
+        ],
+        "translation": "好的。我们两点在电影院前见面。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Super ! Après le film, on peut aller au café."],
+        "translation": "太棒了！看完电影后，我们可以去咖啡馆。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Oui, avec plaisir. À samedi !"],
+        "translation": "好的，非常乐意。周六见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vendredi",
+        "pronunciation": "vɑ̃dʁədi",
+        "translation": "星期五",
+        "partOfSpeech": "名词",
+        "example": "C'est vendredi soir. Sophie est à la maison et elle est un peu fatiguée.",
+        "exampleTranslation": "现在是星期五晚上。Sophie在家，她有点累。"
+      },
+      {
+        "word": "peu",
+        "pronunciation": "pø",
+        "translation": "一点，稍微",
+        "partOfSpeech": "副词",
+        "example": "C'est vendredi soir. Sophie est à la maison et elle est un peu fatiguée.",
+        "exampleTranslation": "现在是星期五晚上。Sophie在家，她有点累。"
+      },
+      {
+        "word": "fatigué",
+        "pronunciation": "fatiɡe",
+        "translation": "累的，疲倦的",
+        "partOfSpeech": "形容词",
+        "example": "C'est vendredi soir. Sophie est à la maison et elle est un peu fatiguée.",
+        "exampleTranslation": "现在是星期五晚上。Sophie在家，她有点累。"
+      },
+      {
+        "word": "intéressant",
+        "pronunciation": "ɛ̃teʁɛsɑ̃",
+        "translation": "有趣的，有意思的",
+        "partOfSpeech": "形容词",
+        "example": "Elle veut faire quelque chose d'intéressant ce week-end.",
+        "exampleTranslation": "这个周末她想做点有意思的事。"
+      },
+      {
+        "word": "libre",
+        "pronunciation": "libʁ",
+        "translation": "有空的，空闲的",
+        "partOfSpeech": "形容词",
+        "example": "Ça va bien, merci. Tu es libre ce week-end ?",
+        "exampleTranslation": "我很好，谢谢。你这个周末有空吗？"
+      },
+      {
+        "word": "retrouver",
+        "pronunciation": "ʁətʁuve",
+        "translation": "（se retrouver）碰面，会合",
+        "partOfSpeech": "动词",
+        "example": "Parfait. Mais je dois finir mes devoirs le matin. On peut se retrouver à deux heures ?",
+        "exampleTranslation": "太好了。但我早上必须完成作业。我们可以两点见面吗？"
+      },
+      {
+        "word": "devant",
+        "pronunciation": "dəvɑ̃",
+        "translation": "在……前面",
+        "partOfSpeech": "后置词",
+        "example": "D'accord. On va se retrouver devant le cinéma à deux heures.",
+        "exampleTranslation": "好的。我们两点在电影院前见面。"
+      },
+      {
+        "word": "agréable",
+        "pronunciation": "aɡʁeabl",
+        "translation": "愉快的，惬意的",
+        "partOfSpeech": "形容词",
+        "example": "Le week-end va être très agréable.",
+        "exampleTranslation": "这个周末会非常愉快。"
+      },
+      {
+        "word": "allô",
+        "pronunciation": "alo",
+        "translation": "喂（打电话时的招呼语）",
+        "partOfSpeech": "感叹词",
+        "example": "Allô, Marc ? C'est Sophie.",
+        "exampleTranslation": "喂，马克？我是索菲。"
+      },
+      {
+        "word": "amusant",
+        "pronunciation": "amyzɑ̃",
+        "translation": "好玩的，有趣的",
+        "partOfSpeech": "形容词",
+        "example": "Je veux faire quelque chose d'amusant. Tu veux aller au cinéma ?",
+        "exampleTranslation": "我想做些有趣的事。你想去看电影吗？"
+      },
+      {
+        "word": "parfait",
+        "pronunciation": "paʁfɛ",
+        "translation": "太好了，完美的",
+        "partOfSpeech": "形容词",
+        "example": "Parfait. Mais je dois finir mes devoirs le matin. On peut se retrouver à deux heures ?",
+        "exampleTranslation": "太好了。但我早上必须完成作业。我们可以两点见面吗？"
+      },
+      {
+        "word": "accord",
+        "pronunciation": "akɔʁ",
+        "translation": "同意（d'accord：好的，同意）",
+        "partOfSpeech": "名词",
+        "example": "D'accord. On va se retrouver devant le cinéma à deux heures.",
+        "exampleTranslation": "好的。我们两点在电影院前见面。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：常用不规则动词、最近将来时与情态动词\n\n本课综合运用第三章的核心语法点，帮助你在真实场景中巩固。\n\n### 1. 常用不规则动词现在时变位\n\n法语中一些最常用的动词是不规则的，需要单独记忆。以下是本章重点动词的现在时变位：\n\n| 动词 |  je |  tu |  il/elle |  nous |  vous |  ils/elles |\n|------|-----|-----|----------|-------|-------|------------|\n| être（是） | suis | es | est | sommes | êtes | sont |\n| avoir（有） | j'ai | as | a | avons | avez | ont |\n| aller（去） | vais | vas | va | allons | allez | vont |\n| faire（做） | fais | fais | fait | faisons | faites | font |\n| prendre（拿/乘坐） | prends | prends | prend | prenons | prenez | prennent |\n| venir（来） | viens | viens | vient | venons | venez | viennent |\n\n例句：\n- Je **suis** libre samedi. （我周六有空。）\n- Tu **as** un vélo ? （你有自行车吗？）\n- Nous **allons** au cinéma. （我们去电影院。）\n- Ils **font** du sport. （他们做运动。）\n- Elle **prend** le bus. （她乘公交车。）\n- Vous **venez** avec nous ? （您和我们一起来吗？）\n\n### 2. 最近将来时（futur proche）\n\n表示即将发生的动作或近期的计划，构成是：**aller 的现在时变位 + 动词原形**。\n\n| 主语 | aller 变位 | + 动词原形 | 含义 |\n|------|-----------|-----------|------|\n| je | vais | lire | 我将要读书 |\n| tu | vas | partir | 你将要出发 |\n| il/elle | va | travailler | 他/她将要工作 |\n| nous | allons | manger | 我们将要吃饭 |\n| vous | allez | voyager | 您/你们将要旅行 |\n| ils/elles | vont | arriver | 他们/她们将要到达 |\n\n例句：\n- Je **vais faire** du sport dimanche. （我周日要去做运动。）\n- Nous **allons nous retrouver** à deux heures. （我们打算两点见面。）\n- Il **va pleuvoir** demain. （明天要下雨。）\n\n注意：最近将来时中的 aller 是助动词，本身不表示“去”的意思，而是表示“将要”。\n\n### 3. 情态动词\n\n情态动词后面直接跟动词原形，用来表达意愿、能力或义务。\n\n| 情态动词 | 变位（je/tu/il/nous/vous/ils） | 含义 |\n|----------|-------------------------------|------|\n| vouloir | veux / veux / veut / voulons / voulez / veulent | 想要 |\n| pouvoir | peux / peux / peut / pouvons / pouvez / peuvent | 能够 |\n| devoir | dois / dois / doit / devons / devez / doivent | 应该/必须 |\n\n例句：\n- Je **veux** aller au cinéma. （我想去看电影。）\n- Tu **peux** venir samedi ? （你周六能来吗？）\n- Nous **devons** finir nos devoirs. （我们必须完成作业。）\n\n### 4. 综合运用\n\n在实际对话中，情态动词和最近将来时常结合使用：\n- Je **vais pouvoir** venir. （我将能够来。）\n- Il **veut faire** un voyage. （他想去旅行。）\n- Vous **allez devoir** attendre. （您将不得不等待。）\n\n### 5. 否定与疑问复习\n\n- 否定：ne ... pas 包围变位动词。\n  - Je **ne** veux **pas** sortir. （我不想出去。）\n  - Il **ne** peut **pas** venir. （他不能来。）\n- 疑问：语调、est-ce que 或倒装。\n  - Tu es libre ? / Est-ce que tu es libre ? / Es-tu libre ? （你有空吗？）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Je ______ aller au cinéma samedi.",
+        "options": ["vais", "vas", "va", "allons"],
+        "answer": 0,
+        "explanation": "主语是 je，aller 的变位是 vais。最近将来时用 aller 的现在时 + 动词原形。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Nous ______ finir nos devoirs.",
+        "options": ["dois", "doit", "devons", "devez"],
+        "answer": 2,
+        "explanation": "主语是 nous，情态动词 devoir 的变位是 devons。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 venir 的正确形式填空：Tu ______ avec nous samedi ?",
+        "answer": "viens",
+        "explanation": "主语是 tu，venir 的变位是 viens。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 pouvoir 的正确形式填空：Ils ______ venir dimanche.",
+        "answer": "peuvent",
+        "explanation": "主语是 ils，pouvoir 的变位是 peuvent。"
+      }
+    ]
+  },
+  "title": "第12课：综合应用：制定周末计划"
+}

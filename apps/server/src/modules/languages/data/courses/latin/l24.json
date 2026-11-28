@@ -1,0 +1,310 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē Mārcus et Lūcia ad forum Rōmānum veniunt.",
+        "Forum plēnum est mercātōrum et ēmptōrum.",
+        "Mārcus dīcit: \"Hic diēs mihi grātus est.\""
+      ],
+      [
+        "Lūcia respondet: \"Ita, hodiē multae rēs vēnduntur.\"",
+        "Illī mercātōrēs frūctūs et holera offerunt.",
+        "Mārcus prōnōmine \"hunc\" ūtitur: \"Hunc pānem emere volō.\""
+      ],
+      [
+        "Lūcia autem illam statuam spectat et dīcit: \"Illa rēs pulchra est.\"",
+        "Postrēmō, hāc diē multās rēs emunt et laetī domum redeunt."
+      ]
+    ],
+    "translation": "今天马库斯和露西亚来到罗马广场。广场上满是商人和买家。马库斯说：“这一天让我高兴。”\n露西亚回答：“是的，今天很多东西在出售。”那些商人在提供水果和蔬菜。马库斯使用指示代词“这个”：“我想买这个面包。”\n露西亚却看着那个雕像说：“那个东西很漂亮。”最后，在这一天他们买了很多东西，高兴地回家。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Hodiē ad forum īmus, Lūcia."],
+        "translation": "露西亚，我们今天去市场。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Libenter, Mārcē.", "Quid emere vīs?"],
+        "translation": "马库斯，我很乐意。你想买什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Hunc pānem et illōs frūctūs emere volō."],
+        "translation": "我想买这个面包和那些水果。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Hic pānis bonus vidētur.",
+          "Illī frūctūs quoque pulchrī sunt."
+        ],
+        "translation": "这个面包看起来很好。那些水果也很漂亮。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mercātor",
+        "sentences": [
+          "Salvēte, amīcī!",
+          "Hic pānis hodiē coctus est.",
+          "Illī frūctūs ā fundō meō veniunt."
+        ],
+        "translation": "朋友们，你们好！这个面包是今天烤的。那些水果来自我的农场。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Quantum cōnstat hic pānis?"],
+        "translation": "这个面包多少钱？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mercātor",
+        "sentences": [
+          "Hic pānis duōbus assibus cōnstat.",
+          "Illī frūctūs tribus assibus."
+        ],
+        "translation": "这个面包两个阿斯。那些水果三个阿斯。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Nōn nimium est.", "Hās rēs emāmus."],
+        "translation": "不算太贵。我们买这些东西吧。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Ita vērō, hāc pecūniā solvō."],
+        "translation": "好的，我用这些钱付款。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Grātiās tibi agō, Mārcē.", "Hic diēs mihi placet."],
+        "translation": "马库斯，谢谢你。这一天让我很开心。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第四变格法名词复习\n\n第四变格法名词以 **-us**（阳性/阴性）或 **-ū**（中性）结尾。其属格单数以 **-ūs** 结尾。常见词如 **manus, manūs**（手，阴性）、**frūctus, frūctūs**（果实，阳性）、**cornū, cornūs**（角，中性）。\n\n### 阳性/阴性名词变格（以 manus 为例）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | manus | manūs |\n| 属格 | manūs | manuum |\n| 与格 | manuī | manibus |\n| 宾格 | manum | manūs |\n| 夺格 | manū | manibus |\n| 呼格 | manus | manūs |\n\n### 中性名词变格（以 cornū 为例）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | cornū | cornua |\n| 属格 | cornūs | cornuum |\n| 与格 | cornū | cornibus |\n| 宾格 | cornū | cornua |\n| 夺格 | cornū | cornibus |\n| 呼格 | cornū | cornua |\n\n注意：第四变格法名词的与格和夺格复数都是 **-ibus**，与第三变格法相同，但属格单数 **-ūs** 和主格复数 **-ūs** 是其特征。\n\n## 第五变格法名词复习\n\n第五变格法名词以 **-ēs** 结尾，属格单数以 **-ēī** 或 **-eī** 结尾。几乎所有第五变格法名词都是阴性，除了 **diēs**（日子）可以是阳性或阴性。常见词如 **rēs, reī**（事物，阴性）、**diēs, diēī**（日子，阳性/阴性）、**fidēs, fideī**（信仰，阴性）。\n\n### 变格（以 rēs 为例）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | rēs | rēs |\n| 属格 | reī | rērum |\n| 与格 | reī | rēbus |\n| 宾格 | rem | rēs |\n| 夺格 | rē | rēbus |\n| 呼格 | rēs | rēs |\n\n注意：第五变格法名词的复数主格和宾格相同，单数主格和宾格不同。与格和夺格复数都是 **-ēbus**。\n\n## 指示代词“这个”和“那个”复习\n\n指示代词 **hic, haec, hoc**（这个）和 **ille, illa, illud**（那个）需要与所修饰的名词在性、数、格上保持一致。\n\n### hic, haec, hoc 变格\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 主格 | hic | haec | hoc | hī | hae | haec |\n| 属格 | huius | huius | huius | hōrum | hārum | hōrum |\n| 与格 | huic | huic | huic | hīs | hīs | hīs |\n| 宾格 | hunc | hanc | hoc | hōs | hās | haec |\n| 夺格 | hōc | hāc | hōc | hīs | hīs | hīs |\n| 呼格 | hic | haec | hoc | hī | hae | haec |\n\n### ille, illa, illud 变格\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 主格 | ille | illa | illud | illī | illae | illa |\n| 属格 | illīus | illīus | illīus | illōrum | illārum | illōrum |\n| 与格 | illī | illī | illī | illīs | illīs | illīs |\n| 宾格 | illum | illam | illud | illōs | illās | illa |\n| 夺格 | illō | illā | illō | illīs | illīs | illīs |\n| 呼格 | ille | illa | illud | illī | illae | illa |\n\n注意：指示代词在句中通常位于名词之前，如 **hic pānis**（这个面包）、**illa rēs**（那个事物）。它们也可以单独使用，作为代词，如 **Hunc emō**（我买这个）。\n\n## 综合应用\n\n在市场购物场景中，我们经常使用指示代词来指代具体商品，同时会用到第四、第五变格法的名词，如 **frūctus**（果实，第四变格法）、**rēs**（事物，第五变格法）、**diēs**（日子，第五变格法）。注意形容词和指示代词都要与名词保持一致。例如：\n\n- **Hic frūctus dulcis est.**（这个水果是甜的。）—— hic 阳性单数主格，frūctus 阳性单数主格，dulcis 阳性单数主格。\n- **Illam rem videō.**（我看见那个东西。）—— illam 阴性单数宾格，rem 阴性单数宾格。\n- **Hāc diē multās rēs emimus.**（在这一天我们买了很多东西。）—— hāc 阴性单数夺格，diē 阴性单数夺格；multās 阴性复数宾格，rēs 阴性复数宾格。\n\n通过反复练习这些形式，可以更熟练地掌握拉丁语的屈折变化。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是第四变格法名词 frūctus 的属格单数形式？",
+        "options": ["frūctī", "frūctūs", "frūctum", "frūctuum"],
+        "answer": 1,
+        "explanation": "第四变格法名词的属格单数以 -ūs 结尾，frūctus 的属格单数是 frūctūs。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "指示代词 hic 的阴性单数宾格形式是什么？",
+        "options": ["hunc", "hanc", "hoc", "hāc"],
+        "answer": 1,
+        "explanation": "hic 的阴性单数宾格是 hanc，例如 hanc rem（这个东西）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的指示代词形式填空：______ diēs mihi grātus est.（这个日子让我高兴。）",
+        "answer": "Hic",
+        "explanation": "diēs 是阳性单数主格，所以用指示代词 hic 的阳性单数主格形式 Hic。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的指示代词形式填空：______ rēs pulchra est.（那个事物很漂亮。）",
+        "answer": "Illa",
+        "explanation": "rēs 是阴性单数主格，所以用指示代词 ille 的阴性单数主格形式 Illa。"
+      }
+    ]
+  },
+  "title": "第24课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "plēnus",
+        "pronunciation": "/ˈpleː.nus/",
+        "translation": "充满的",
+        "partOfSpeech": "形容词",
+        "example": "Forum plēnum est mercātōrum et ēmptōrum.",
+        "exampleTranslation": "广场上挤满了商人和买家。"
+      },
+      {
+        "word": "ēmptor",
+        "pronunciation": "/ˈeːmp.tor/",
+        "translation": "买家",
+        "partOfSpeech": "名词",
+        "example": "Forum plēnum est mercātōrum et ēmptōrum.",
+        "exampleTranslation": "广场上挤满了商人和买家。"
+      },
+      {
+        "word": "grātus",
+        "pronunciation": "/ˈɡraː.tus/",
+        "translation": "令人愉快的",
+        "partOfSpeech": "形容词",
+        "example": "Mārcus dīcit: \"Hic diēs mihi grātus est.\"",
+        "exampleTranslation": "马库斯说：“这一天对我来说是愉快的。”"
+      },
+      {
+        "word": "vēndō",
+        "pronunciation": "/ˈweːn.doː/",
+        "translation": "出售",
+        "partOfSpeech": "动词",
+        "example": "Lūcia respondet: \"Ita, hodiē multae rēs vēnduntur.\"",
+        "exampleTranslation": "露西亚回答：“是的，今天很多东西被出售。”"
+      },
+      {
+        "word": "frūctus",
+        "pronunciation": "/ˈfruːk.tus/",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "Hunc pānem et illōs frūctūs emere volō.",
+        "exampleTranslation": "我想买这个面包和那些水果。"
+      },
+      {
+        "word": "holus",
+        "pronunciation": "/ˈho.lus/",
+        "translation": "蔬菜",
+        "partOfSpeech": "名词",
+        "example": "Illī mercātōrēs frūctūs et holera offerunt.",
+        "exampleTranslation": "那些商人提供水果和蔬菜。"
+      },
+      {
+        "word": "offero",
+        "pronunciation": "/ˈof.fe.roː/",
+        "translation": "提供",
+        "partOfSpeech": "动词",
+        "example": "Illī mercātōrēs frūctūs et holera offerunt.",
+        "exampleTranslation": "那些商人提供水果和蔬菜。"
+      },
+      {
+        "word": "prōnōmen",
+        "pronunciation": "/proːˈnoː.men/",
+        "translation": "代词",
+        "partOfSpeech": "名词",
+        "example": "Mārcus prōnōmine \"hunc\" ūtitur: \"Hunc pānem emere volō.\"",
+        "exampleTranslation": "马库斯使用代词“hunc”：“我想买这个面包。”"
+      },
+      {
+        "word": "ūtor",
+        "pronunciation": "/ˈuː.tor/",
+        "translation": "使用",
+        "partOfSpeech": "动词",
+        "example": "Mārcus prōnōmine \"hunc\" ūtitur: \"Hunc pānem emere volō.\"",
+        "exampleTranslation": "马库斯使用代词“hunc”：“我想买这个面包。”"
+      },
+      {
+        "word": "pānis",
+        "pronunciation": "/ˈpaː.nis/",
+        "translation": "面包",
+        "partOfSpeech": "名词",
+        "example": "Hunc pānem et illōs frūctūs emere volō.",
+        "exampleTranslation": "我想买这个面包和那些水果。"
+      },
+      {
+        "word": "autem",
+        "pronunciation": "/ˈau̯.tem/",
+        "translation": "然而",
+        "partOfSpeech": "连词",
+        "example": "Lūcia autem illam statuam spectat et dīcit: \"Illa rēs pulchra est.\"",
+        "exampleTranslation": "然而露西亚看着那座雕像说：“那个东西很漂亮。”"
+      },
+      {
+        "word": "postremus",
+        "pronunciation": "/posˈtreː.mus/",
+        "translation": "最后的",
+        "partOfSpeech": "形容词",
+        "example": "Postrēmō, hāc diē multās rēs emunt et laetī domum redeunt.",
+        "exampleTranslation": "最后，这一天他们买了很多东西，高兴地回家了。"
+      },
+      {
+        "word": "dies",
+        "pronunciation": "/ˈdi.eːs/",
+        "translation": "天，日",
+        "partOfSpeech": "名词",
+        "example": "Postrēmō, hāc diē multās rēs emunt et laetī domum redeunt.",
+        "exampleTranslation": "最后，在这一天他们买了很多东西，高兴地回家。"
+      },
+      {
+        "word": "redeo",
+        "pronunciation": "/ˈre.de.oː/",
+        "translation": "返回，回去",
+        "partOfSpeech": "动词",
+        "example": "Postrēmō, hāc diē multās rēs emunt et laetī domum redeunt.",
+        "exampleTranslation": "最后，在这一天他们买了很多东西，高兴地回家。"
+      },
+      {
+        "word": "salvēte",
+        "pronunciation": "/salˈweː.te/",
+        "translation": "你们好（问候语）",
+        "partOfSpeech": "感叹词",
+        "example": "Salvēte, amīcī! Hic pānis hodiē coctus est. Illī frūctūs ā fundō meō veniunt.",
+        "exampleTranslation": "朋友们，你们好！这个面包是今天烤的。那些水果来自我的农场。"
+      },
+      {
+        "word": "coquō",
+        "pronunciation": "/ˈko.kʷoː/",
+        "translation": "烤，煮",
+        "partOfSpeech": "动词",
+        "example": "Salvēte, amīcī! Hic pānis hodiē coctus est. Illī frūctūs ā fundō meō veniunt.",
+        "exampleTranslation": "朋友们，你们好！这个面包是今天烤的。那些水果来自我的农场。"
+      },
+      {
+        "word": "ā",
+        "pronunciation": "/aː/",
+        "translation": "从，来自",
+        "partOfSpeech": "介词",
+        "example": "Salvēte, amīcī! Hic pānis hodiē coctus est. Illī frūctūs ā fundō meō veniunt.",
+        "exampleTranslation": "朋友们，你们好！这个面包是今天烤的。那些水果来自我的农场。"
+      },
+      {
+        "word": "fundus",
+        "pronunciation": "/ˈfun.dus/",
+        "translation": "农场，庄园",
+        "partOfSpeech": "名词",
+        "example": "Salvēte, amīcī! Hic pānis hodiē coctus est. Illī frūctūs ā fundō meō veniunt.",
+        "exampleTranslation": "朋友们，你们好！这个面包是今天烤的。那些水果来自我的农场。"
+      },
+      {
+        "word": "as",
+        "pronunciation": "/as/",
+        "translation": "阿斯（古罗马铜币单位）",
+        "partOfSpeech": "名词",
+        "example": "Hic pānis duōbus assibus cōnstat. Illī frūctūs tribus assibus.",
+        "exampleTranslation": "这个面包两个阿斯。那些水果三个阿斯。"
+      },
+      {
+        "word": "tribus",
+        "pronunciation": "/ˈtri.bus/",
+        "translation": "三（此处为夺格复数，意为“三个”）",
+        "partOfSpeech": "名词",
+        "example": "Hic pānis duōbus assibus cōnstat. Illī frūctūs tribus assibus.",
+        "exampleTranslation": "这个面包两个阿斯。那些水果三个阿斯。"
+      },
+      {
+        "word": "nimium",
+        "pronunciation": "/ˈni.mi.um/",
+        "translation": "太多，过分",
+        "partOfSpeech": "副词",
+        "example": "Nōn nimium est. Hās rēs emāmus.",
+        "exampleTranslation": "不算太贵。我们买这些东西吧。"
+      },
+      {
+        "word": "solvo",
+        "pronunciation": "/ˈsol.woː/",
+        "translation": "支付，付款",
+        "partOfSpeech": "动词",
+        "example": "Ita vērō, hāc pecūniā solvō.",
+        "exampleTranslation": "好的，我用这些钱付款。"
+      }
+    ]
+  }
+}

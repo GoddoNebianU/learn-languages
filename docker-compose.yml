@@ -1,118 +1,20 @@
 services:
-  learn-everything:
-    image: registry.example.com/lernu/learn-everything:${IMAGE_TAG:-latest}
+  server:
+    image: registry.example.com/lernu/server:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        APP: learn-everything
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-everything
       network: host
     env_file:
-      - apps/learn-everything/.env
+      - apps/server/.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:43220:3000"
-    networks:
-      - edge
-  learn-languages:
-    image: registry.example.com/lernu/learn-languages:${IMAGE_TAG:-latest}
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP: learn-languages
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-languages
-      network: host
-    env_file:
-      - apps/learn-languages/.env
-    restart: unless-stopped
-    ports:
       - "127.0.0.1:43221:3000"
-    networks:
-      - edge
-  learn-music:
-    image: registry.example.com/lernu/learn-music:${IMAGE_TAG:-latest}
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP: learn-music
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-music
-      network: host
-    env_file:
-      - apps/learn-music/.env
-    restart: unless-stopped
-    ports:
       - "127.0.0.1:43222:3000"
     networks:
       - edge
-  learn-sciences:
-    image: registry.example.com/lernu/learn-sciences:${IMAGE_TAG:-latest}
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP: learn-sciences
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-sciences
-      network: host
-    env_file:
-      - apps/learn-sciences/.env
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:43223:3000"
-    networks:
-      - edge
-  learn-together:
-    image: registry.example.com/lernu/learn-together:${IMAGE_TAG:-latest}
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP: learn-together
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-together
-      network: host
-    env_file:
-      - apps/learn-together/.env
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:43224:3000"
-    networks:
-      - edge
-  learn-ai:
-    image: registry.example.com/lernu/learn-ai:${IMAGE_TAG:-latest}
-    build:
-      context: .
-      dockerfile: apps/learn-ai/Dockerfile
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/apps/learn-ai
-      network: host
-    env_file:
-      - apps/learn-ai/.env
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:43225:3000"
-    networks:
-      - edge
-  cron:
-    image: registry.example.com/lernu/cron:${IMAGE_TAG:-latest}
-    build:
-      context: ./cron
-      additional_contexts:
-        env: /tmp/lernu.cc_additional_contexts/cron
-      network: host
-    env_file:
-      - cron/.env
-    depends_on:
-      - learn-together
-    restart: unless-stopped
-    networks:
-      - edge
+
 networks:
   edge:
     driver: bridge

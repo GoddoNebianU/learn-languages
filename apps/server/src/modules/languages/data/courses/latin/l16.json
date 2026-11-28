@@ -1,0 +1,347 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē Rōmae cum amīcō meō in Forō Rōmānō ambulō.",
+        "Forum magnum et pulchrum est, sed multī hominēs per viās currunt.",
+        "Amīcus meus, Mārcus, mē exspectat prope templum Vestae."
+      ],
+      [
+        "Subitō Mārcus clāmat: 'Salvē, amīce! Ubi es?'",
+        "Ego respondeō: 'Hīc sum, ante basilicam Iūliam.'",
+        "Mārcus ad mē venit et dīcit: 'Nōn bene locum sciō. Quō īre dēbēmus?'"
+      ],
+      [
+        "Ego dīcō: 'Dēbēmus īre ad Curiam, quae est in parte septentriōnālī Forī.'",
+        "Per viam Sacram ambulāmus et multa monumenta vidēmus.",
+        "Tandem ad Curiam pervenīmus et intrāmus."
+      ]
+    ],
+    "translation": "今天我在罗马，和我的朋友在罗马广场散步。广场又大又美，但许多人沿着街道奔跑。我的朋友马库斯在维斯塔神庙附近等我。突然马库斯喊道：“你好，朋友！你在哪里？”我回答：“我在这里，在尤利乌斯会堂前面。”马库斯走到我身边说：“我不太熟悉这个地方。我们应该去哪里？”我说：“我们应该去元老院，它在广场的北边。”我们沿着圣道行走，看到了许多纪念碑。最后我们到达元老院并走了进去。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Salvē, amīce!"],
+        "translation": "你好，朋友！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Salvē, Mārce!", "Tē exspectābam prope templum."],
+        "translation": "你好，马库斯！我在神庙附近等你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Ignōsce mihi, quod tardus sum.",
+          "Multī hominēs in viā erant."
+        ],
+        "translation": "请原谅我迟到了。街上有很多人。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Nōn est prōblema.", "Sed nunc dēbēmus ad Curiam īre."],
+        "translation": "没关系。但现在我们应该去元老院。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Quō modō ad Curiam īmus?"],
+        "translation": "我们怎么去元老院？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": [
+          "Per viam Sacram ambulāmus.",
+          "Deinde ad dextram flectimus."
+        ],
+        "translation": "我们沿着圣道走，然后向右转。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Estne Curia prope basilicam Iūliam?"],
+        "translation": "元老院在尤利乌斯会堂附近吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Ita, sed in parte septentriōnālī Forī est."],
+        "translation": "是的，但它在广场的北边。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Bene, eāmus!", "Nōn volō tardus esse iterum."],
+        "translation": "好，我们走吧！我不想再迟到了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Optimē!", "Sequere mē."],
+        "translation": "太好了！跟我来。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第三变格法名词与形容词复习\n\n### 一、第三变格法名词\n\n第三变格法名词的属格单数通常以 **-is** 结尾，词干通过属格单数去掉 **-is** 获得。主格单数形式多样，需逐个记忆。\n\n**常见第三变格法名词变格示例：**\n\n| 格 | 阳性/阴性：rēx, rēgis (m.) 国王 | 中性：nōmen, nōminis (n.) 名字 |\n|----|--------------------------------|--------------------------------|\n| 主格单数 | rēx | nōmen |\n| 属格单数 | rēgis | nōminis |\n| 与格单数 | rēgī | nōminī |\n| 宾格单数 | rēgem | nōmen |\n| 夺格单数 | rēge | nōmine |\n| 主格复数 | rēgēs | nōmina |\n| 属格复数 | rēgum | nōminum |\n| 与格复数 | rēgibus | nōminibus |\n| 宾格复数 | rēgēs | nōmina |\n| 夺格复数 | rēgibus | nōminibus |\n\n**注意：**\n- 第三变格法名词的性必须逐个记忆，不能根据主格形式判断。\n- 中性名词的主格和宾格单复数形式相同，复数以 **-a** 结尾。\n- 复数属格通常以 **-um** 结尾，但有些名词以 **-ium** 结尾（如 i-词干名词）。\n\n### 二、第三变格法形容词\n\n第三变格法形容词分为三类：三尾、二尾和一尾形容词。\n\n**三尾形容词（如 ācer, ācris, ācre 尖锐的）：**\n\n| 格 | 阳性 | 阴性 | 中性 |\n|----|------|------|------|\n| 主格单数 | ācer | ācris | ācre |\n| 属格单数 | ācris | ācris | ācris |\n| 与格单数 | ācrī | ācrī | ācrī |\n| 宾格单数 | ācrem | ācrem | ācre |\n| 夺格单数 | ācrī | ācrī | ācrī |\n| 主格复数 | ācrēs | ācrēs | ācria |\n| 属格复数 | ācrium | ācrium | ācrium |\n| 与格复数 | ācribus | ācribus | ācribus |\n| 宾格复数 | ācrēs | ācrēs | ācria |\n| 夺格复数 | ācribus | ācribus | ācribus |\n\n**二尾形容词（如 fortis, forte 勇敢的）：**\n\n| 格 | 阳性/阴性 | 中性 |\n|----|-----------|------|\n| 主格单数 | fortis | forte |\n| 属格单数 | fortis | fortis |\n| 与格单数 | fortī | fortī |\n| 宾格单数 | fortem | forte |\n| 夺格单数 | fortī | fortī |\n| 主格复数 | fortēs | fortia |\n| 属格复数 | fortium | fortium |\n| 与格复数 | fortibus | fortibus |\n| 宾格复数 | fortēs | fortia |\n| 夺格复数 | fortibus | fortibus |\n\n**一尾形容词（如 fēlīx, fēlīcis 幸运的）：**\n\n| 格 | 阳性/阴性 | 中性 |\n|----|-----------|------|\n| 主格单数 | fēlīx | fēlīx |\n| 属格单数 | fēlīcis | fēlīcis |\n| 与格单数 | fēlīcī | fēlīcī |\n| 宾格单数 | fēlīcem | fēlīx |\n| 夺格单数 | fēlīcī | fēlīcī |\n| 主格复数 | fēlīcēs | fēlīcia |\n| 属格复数 | fēlīcium | fēlīcium |\n| 与格复数 | fēlīcibus | fēlīcibus |\n| 宾格复数 | fēlīcēs | fēlīcia |\n| 夺格复数 | fēlīcibus | fēlīcibus |\n\n### 三、介词与宾格/夺格\n\n拉丁语介词支配特定的格。\n\n**支配宾格的常用介词：**\n- **ad** + 宾格：到……，向……（如 ad Curiam 到元老院）\n- **per** + 宾格：穿过，沿着（如 per viam 沿着街道）\n- **in** + 宾格：进入……（表示运动方向）\n- **ante** + 宾格：在……前面\n- **post** + 宾格：在……后面\n\n**支配夺格的常用介词：**\n- **in** + 夺格：在……里面（表示静态位置）\n- **cum** + 夺格：和……一起（如 cum amīcō 和朋友一起）\n- **ē/ex** + 夺格：从……出来\n- **dē** + 夺格：关于……，从……下来\n- **prō** + 夺格：为了……，在……前面\n\n**注意：**\n- **in** 和 **sub** 既可以支配宾格（表示运动）也可以支配夺格（表示位置）。\n- 介词短语中，名词的格必须与介词要求一致。\n\n### 四、综合应用示例\n\n1. **第三变格法名词与形容词一致：**\n   - rēx fortis（勇敢的国王）——阳性主格单数\n   - rēgem fortem（勇敢的国王，宾格）\n   - nōmen fēlīx（幸运的名字）——中性主格单数\n\n2. **介词短语：**\n   - ad templum Vestae（到维斯塔神庙）——ad + 宾格\n   - in Forō Rōmānō（在罗马广场）——in + 夺格\n   - cum amīcō meō（和我的朋友一起）——cum + 夺格\n\n3. **句子示例：**\n   - Mārcus cum amīcō in Forō ambulat.（马库斯和朋友在广场散步。）\n   - Per viam Sacram ad Curiam īmus.（我们沿着圣道去元老院。）\n   - Rēx fortis in templō est.（勇敢的国王在神庙里。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是第三变格法名词“rēx, rēgis”的复数属格形式？",
+        "options": ["rēgēs", "rēgum", "rēgibus", "rēgis"],
+        "answer": 1,
+        "explanation": "第三变格法名词复数属格通常以 -um 结尾，rēx 的复数属格是 rēgum。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "介词“in”在表示“进入……”时支配什么格？",
+        "options": ["主格", "属格", "宾格", "夺格"],
+        "answer": 2,
+        "explanation": "in 表示运动方向“进入”时支配宾格；表示静态位置“在……里面”时支配夺格。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请将括号中的词变为正确的形式：Mārcus cum amīcō suō in Forō (ambulāre) ______.",
+        "answer": "ambulat",
+        "explanation": "主语 Mārcus 是第三人称单数，动词 ambulāre 第一变位现在时第三人称单数是 ambulat。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请将括号中的词变为正确的形式：Rēx (fortis) ______ in templō est.",
+        "answer": "fortis",
+        "explanation": "形容词 fortis 修饰阳性主格单数名词 rēx，第三变格法二尾形容词阳性主格单数是 fortis。"
+      }
+    ]
+  },
+  "title": "第16课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "curro",
+        "pronunciation": "/ˈkur.roː/",
+        "translation": "跑，奔跑",
+        "partOfSpeech": "动词",
+        "example": "Forum magnum et pulchrum est, sed multī hominēs per viās currunt.",
+        "exampleTranslation": "广场又大又美，但许多人沿着街道奔跑。"
+      },
+      {
+        "word": "exspecto",
+        "pronunciation": "/ekˈspek.toː/",
+        "translation": "等待，等候",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Mārce! Tē exspectābam prope templum.",
+        "exampleTranslation": "你好，马库斯！我在神庙附近等你。"
+      },
+      {
+        "word": "Vesta",
+        "pronunciation": "/ˈwes.ta/",
+        "translation": "维斯塔（罗马灶神）",
+        "partOfSpeech": "名词",
+        "example": "Amīcus meus, Mārcus, mē exspectat prope templum Vestae.",
+        "exampleTranslation": "我的朋友马库斯在维斯塔神庙附近等我。"
+      },
+      {
+        "word": "subito",
+        "pronunciation": "/ˈsu.bi.toː/",
+        "translation": "突然，忽然",
+        "partOfSpeech": "副词",
+        "example": "Subitō Mārcus clāmat: 'Salvē, amīce! Ubi es?'",
+        "exampleTranslation": "突然马库斯喊道：“你好，朋友！你在哪里？”"
+      },
+      {
+        "word": "clamo",
+        "pronunciation": "/ˈklaː.moː/",
+        "translation": "喊叫，呼喊",
+        "partOfSpeech": "动词",
+        "example": "Subitō Mārcus clāmat: 'Salvē, amīce! Ubi es?'",
+        "exampleTranslation": "突然马库斯喊道：“你好，朋友！你在哪里？”"
+      },
+      {
+        "word": "hīc",
+        "pronunciation": "/hiːk/",
+        "translation": "这里，在这里",
+        "partOfSpeech": "副词",
+        "example": "Ego respondeō: 'Hīc sum, ante basilicam Iūliam.'",
+        "exampleTranslation": "我回答说：“我在这里，在尤利乌斯会堂前面。”"
+      },
+      {
+        "word": "ante",
+        "pronunciation": "/ˈan.te/",
+        "translation": "在……前面（介词，后接宾格）",
+        "partOfSpeech": "介词",
+        "example": "Ego respondeō: 'Hīc sum, ante basilicam Iūliam.'",
+        "exampleTranslation": "我回答说：“我在这里，在尤利乌斯会堂前面。”"
+      },
+      {
+        "word": "basilica",
+        "pronunciation": "/baˈsi.li.ka/",
+        "translation": "会堂，长方形廊柱大厅",
+        "partOfSpeech": "名词",
+        "example": "Estne Curia prope basilicam Iūliam?",
+        "exampleTranslation": "元老院在尤利乌斯会堂附近吗？"
+      },
+      {
+        "word": "Iūlius",
+        "pronunciation": "/ˈjuː.li.us/",
+        "translation": "尤利乌斯（人名，尤利乌斯家族）",
+        "partOfSpeech": "名词",
+        "example": "Estne Curia prope basilicam Iūliam?",
+        "exampleTranslation": "元老院在尤利乌斯会堂附近吗？"
+      },
+      {
+        "word": "sciō",
+        "pronunciation": "/ˈski.oː/",
+        "translation": "知道，了解",
+        "partOfSpeech": "动词",
+        "example": "Mārcus ad mē venit et dīcit: 'Nōn bene locum sciō. Quō īre dēbēmus?'",
+        "exampleTranslation": "马库斯走到我身边说：“我不太熟悉这个地方。我们应该去哪里？”"
+      },
+      {
+        "word": "quō",
+        "pronunciation": "/kʷoː/",
+        "translation": "（疑问副词）到哪里，往何处；以何种方式",
+        "partOfSpeech": "副词",
+        "example": "Quō modō ad Curiam īmus?",
+        "exampleTranslation": "我们怎么去元老院？"
+      },
+      {
+        "word": "dēbeō",
+        "pronunciation": "/ˈdeː.be.oː/",
+        "translation": "应该，必须",
+        "partOfSpeech": "动词",
+        "example": "Nōn est prōblema. Sed nunc dēbēmus ad Curiam īre.",
+        "exampleTranslation": "没关系。但现在我们应该去元老院。"
+      },
+      {
+        "word": "cūria",
+        "pronunciation": "ˈkuː.ri.a",
+        "translation": "元老院",
+        "partOfSpeech": "名词",
+        "example": "Nōn est prōblema. Sed nunc dēbēmus ad Curiam īre.",
+        "exampleTranslation": "没关系。但现在我们应该去元老院。"
+      },
+      {
+        "word": "quī",
+        "pronunciation": "kwiː",
+        "translation": "它（关系代词，指代Curia）",
+        "partOfSpeech": "代词",
+        "example": "Ego dīcō: 'Dēbēmus īre ad Curiam, quae est in parte septentriōnālī Forī.'",
+        "exampleTranslation": "我说：‘我们必须去元老院，它在广场的北边。’"
+      },
+      {
+        "word": "septentriōnālis",
+        "pronunciation": "sep.ten.tri.oːˈnaː.lis",
+        "translation": "北方的",
+        "partOfSpeech": "形容词",
+        "example": "Ita, sed in parte septentriōnālī Forī est.",
+        "exampleTranslation": "是的，但它在广场的北边。"
+      },
+      {
+        "word": "monumentum",
+        "pronunciation": "mo.nuˈmen.tum",
+        "translation": "纪念物，纪念碑",
+        "partOfSpeech": "名词",
+        "example": "Per viam Sacram ambulāmus et multa monumenta vidēmus.",
+        "exampleTranslation": "我们沿着圣道行走，看到许多纪念碑。"
+      },
+      {
+        "word": "tandem",
+        "pronunciation": "ˈtan.dem",
+        "translation": "终于",
+        "partOfSpeech": "副词",
+        "example": "Tandem ad Curiam pervenīmus et intrāmus.",
+        "exampleTranslation": "我们终于到达元老院并进入。"
+      },
+      {
+        "word": "pervenio",
+        "pronunciation": "perˈwe.ni.oː",
+        "translation": "到达",
+        "partOfSpeech": "动词",
+        "example": "Tandem ad Curiam pervenīmus et intrāmus.",
+        "exampleTranslation": "我们终于到达元老院并进入。"
+      },
+      {
+        "word": "ignosco",
+        "pronunciation": "iŋˈnoːs.koː",
+        "translation": "原谅",
+        "partOfSpeech": "动词",
+        "example": "Ignōsce mihi, quod tardus sum. Multī hominēs in viā erant.",
+        "exampleTranslation": "请原谅我迟到了。街上有很多人。"
+      },
+      {
+        "word": "tardus",
+        "pronunciation": "ˈtar.dus",
+        "translation": "迟的，慢的",
+        "partOfSpeech": "形容词",
+        "example": "Ignōsce mihi, quod tardus sum. Multī hominēs in viā erant.",
+        "exampleTranslation": "请原谅我迟到了。街上有很多人。"
+      },
+      {
+        "word": "problema",
+        "pronunciation": "proˈbleː.ma",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "Nōn est prōblema. Sed nunc dēbēmus ad Curiam īre.",
+        "exampleTranslation": "没关系。但现在我们应该去元老院。"
+      },
+      {
+        "word": "modo",
+        "pronunciation": "ˈmo.doː",
+        "translation": "方式，方法",
+        "partOfSpeech": "副词",
+        "example": "Quō modō ad Curiam īmus?",
+        "exampleTranslation": "我们怎么去元老院？"
+      },
+      {
+        "word": "dexter",
+        "pronunciation": "ˈdek.ster",
+        "translation": "右边的",
+        "partOfSpeech": "形容词",
+        "example": "Per viam Sacram ambulāmus. Deinde ad dextram flectimus.",
+        "exampleTranslation": "我们沿着圣道走，然后向右转。"
+      },
+      {
+        "word": "flecto",
+        "pronunciation": "ˈflek.toː",
+        "translation": "转向",
+        "partOfSpeech": "动词",
+        "example": "Per viam Sacram ambulāmus. Deinde ad dextram flectimus.",
+        "exampleTranslation": "我们沿着圣道走，然后向右转。"
+      },
+      {
+        "word": "curia",
+        "pronunciation": "ˈku.ri.a",
+        "translation": "元老院",
+        "partOfSpeech": "名词",
+        "example": "Estne Curia prope basilicam Iūliam?",
+        "exampleTranslation": "元老院在尤利乌斯会堂附近吗？"
+      },
+      {
+        "word": "optime",
+        "pronunciation": "ˈop.ti.meː",
+        "translation": "很好",
+        "partOfSpeech": "副词",
+        "example": "Optimē! Sequere mē.",
+        "exampleTranslation": "太好了！跟我来。"
+      },
+      {
+        "word": "sequor",
+        "pronunciation": "ˈse.kʷor",
+        "translation": "跟随",
+        "partOfSpeech": "动词",
+        "example": "Optimē! Sequere mē.",
+        "exampleTranslation": "太好了！跟我来。"
+      }
+    ]
+  }
+}

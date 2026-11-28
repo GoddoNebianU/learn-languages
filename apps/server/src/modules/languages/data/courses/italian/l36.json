@@ -1,0 +1,227 @@
+{
+  "article": {
+    "translation": "当我小时候，我住在一个靠近海边的小城市。每年夏天我都和家人去海边。我记得太阳总是照耀着，水是温暖的。有一天，当我游泳时，我看到了一只海豚。它非常美丽！它跳出水面然后又跳入水中。我和我哥哥高兴地喊叫。那个夏天令人难忘。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Quando ero piccolo, vivevo in una piccola citta vicino al mare.",
+        "Ogni estate andavo al mare con la mia famiglia.",
+        "Ricordo che il sole splendeva sempre e l'acqua era calda.",
+        "Un giorno, mentre nuotavo, ho visto un delfino.",
+        "Era bellissimo!",
+        "Saltava fuori dall'acqua e poi si tuffava di nuovo.",
+        "Io e mio fratello abbiamo gridato dalla gioia.",
+        "Quella estate e stata indimenticabile."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好安娜，昨天我给你打电话时你在做什么？",
+        "gender": "male",
+        "sentences": ["Ciao Anna, cosa facevi ieri quando ti ho chiamato?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你好马可，我正在读一本书。怎么了？",
+        "gender": "female",
+        "sentences": ["Ciao Marco, stavo leggendo un libro.", "Perche?"]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我想问你昨晚是否去卢卡的派对。",
+        "gender": "male",
+        "sentences": [
+          "Volevo chiederti se andavi alla festa di Luca ieri sera."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "不，我没去。当我准备的时候，开始下大雨，所以我待在家里了。",
+        "gender": "female",
+        "sentences": [
+          "No, non ci sono andata.",
+          "Mentre mi preparavo, ha iniziato a piovere forte, quindi sono rimasta a casa."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "真可惜！派对很有趣。有很多人，大家都在跳舞。",
+        "gender": "male",
+        "sentences": [
+          "Peccato!",
+          "La festa era divertente.",
+          "C'erano molte persone e si ballava."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "你吃了什么？我准备了一个蛋糕，但我没带去。",
+        "gender": "female",
+        "sentences": [
+          "Che cosa hai mangiato?",
+          "Io avevo preparato una torta, ma non l'ho portata."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "我们吃了披萨，喝了酒。卢卡还做了烧烤。",
+        "gender": "male",
+        "sentences": [
+          "Abbiamo mangiato pizza e bevuto vino.",
+          "Luca aveva fatto anche una grigliata."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "听起来不错。下次我也想去。",
+        "gender": "female",
+        "sentences": [
+          "Sembra bello.",
+          "La prossima volta voglio venire anch'io."
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "quando",
+        "pronunciation": "/ˈkwando/",
+        "translation": "当...的时候",
+        "partOfSpeech": "连词",
+        "example": "Quando ero piccolo, giocavo sempre in giardino.",
+        "exampleTranslation": "当我小时候，我总是在花园里玩。"
+      },
+      {
+        "word": "vivevo",
+        "pronunciation": "/viˈvevo/",
+        "translation": "我住（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Vivevo a Roma per cinque anni.",
+        "exampleTranslation": "我在罗马住了五年。"
+      },
+      {
+        "word": "andavo",
+        "pronunciation": "/anˈdavo/",
+        "translation": "我去（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Ogni estate andavo al mare.",
+        "exampleTranslation": "每年夏天我都去海边。"
+      },
+      {
+        "word": "mentre",
+        "pronunciation": "/ˈmentre/",
+        "translation": "当...的时候",
+        "partOfSpeech": "连词",
+        "example": "Mentre mangiavo, ho sentito un rumore.",
+        "exampleTranslation": "当我吃饭时，我听到一个声音。"
+      },
+      {
+        "word": "nuotavo",
+        "pronunciation": "/nwoˈtavo/",
+        "translation": "我游泳（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Nuotavo ogni giorno in piscina.",
+        "exampleTranslation": "我每天在游泳池游泳。"
+      },
+      {
+        "word": "delfino",
+        "pronunciation": "/delˈfino/",
+        "translation": "海豚",
+        "partOfSpeech": "名词",
+        "example": "Il delfino e un animale intelligente.",
+        "exampleTranslation": "海豚是一种聪明的动物。"
+      },
+      {
+        "word": "saltava",
+        "pronunciation": "/salˈtava/",
+        "translation": "它跳（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Il cane saltava sul divano.",
+        "exampleTranslation": "狗在沙发上跳。"
+      },
+      {
+        "word": "gridato",
+        "pronunciation": "/ɡriˈdato/",
+        "translation": "喊叫（过去分词）",
+        "partOfSpeech": "动词",
+        "example": "Abbiamo gridato per la paura.",
+        "exampleTranslation": "我们害怕地喊叫。"
+      },
+      {
+        "word": "indimenticabile",
+        "pronunciation": "/indimentikaˈbile/",
+        "translation": "难忘的",
+        "partOfSpeech": "形容词",
+        "example": "Quella vacanza e stata indimenticabile.",
+        "exampleTranslation": "那次假期令人难忘。"
+      },
+      {
+        "word": "festa",
+        "pronunciation": "/ˈfesta/",
+        "translation": "派对",
+        "partOfSpeech": "名词",
+        "example": "La festa di compleanno era molto bella.",
+        "exampleTranslation": "生日派对非常漂亮。"
+      },
+      {
+        "word": "grigliata",
+        "pronunciation": "/ɡriʎˈʎata/",
+        "translation": "烧烤",
+        "partOfSpeech": "名词",
+        "example": "Abbiamo fatto una grigliata in giardino.",
+        "exampleTranslation": "我们在花园里做了烧烤。"
+      },
+      {
+        "word": "prossima",
+        "pronunciation": "/ˈprɔssima/",
+        "translation": "下一个（阴性）",
+        "partOfSpeech": "形容词",
+        "example": "La prossima settimana andro in vacanza.",
+        "exampleTranslation": "下周我去度假。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 未完成过去时（Imperfetto）的用法\n\n未完成过去时用于描述过去持续或习惯性的动作、背景情况或同时发生的动作。它与近过去时（Passato Prossimo）形成对比：近过去时强调完成的、一次性的动作。\n\n### 未完成时的常见用法\n1. **描述背景或状态**：\n   - Esempio: *Il sole splendeva e l'acqua era calda.*（太阳照耀着，水是温暖的。）\n2. **表示习惯性动作**：\n   - Esempio: *Ogni estate andavo al mare.*（每年夏天我都去海边。）\n3. **同时发生的动作**：\n   - Esempio: *Mentre nuotavo, ho visto un delfino.*（当我游泳时，我看到了一只海豚。）\n4. **描述年龄、时间、天气等**：\n   - Esempio: *Quando ero piccolo...*（当我小时候...）\n\n### 未完成时与近过去时的对比\n| 时态 | 用法 | 例句 |\n|------|------|------|\n| 未完成时 | 背景、习惯、持续 | *Mentre mangiavo, ha telefonato.*（我正在吃饭时，他打了电话。） |\n| 近过去时 | 完成的、一次性动作 | *Ieri ho mangiato pizza.*（昨天我吃了披萨。） |\n\n### 不规则动词的未完成时\n- **essere**: ero, eri, era, eravamo, eravate, erano\n- **fare**: facevo, facevi, faceva, facevamo, facevate, facevano\n- **dire**: dicevo, dicevi, diceva, dicevamo, dicevate, dicevano\n\n### 混合使用示例\n在叙述中，通常用未完成时设置背景，用近过去时叙述主要事件：\n- *Era una bella giornata. Il sole splendeva. Io e i miei amici abbiamo deciso di andare al parco.*（那是一个美好的日子。太阳照耀着。我和朋友们决定去公园。）\n\n注意：当两个动作同时进行时，两者都可以用未完成时：\n- *Mentre leggevo, ascoltavo musica.*（我一边读书，一边听音乐。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Quando (io) _______ piccolo, giocavo sempre in giardino.",
+        "options": ["ero", "sono", "fui", "stavo"],
+        "answer": 0,
+        "explanation": "Per descrivere uno stato passato e continuo si usa l'imperfetto di essere: ero."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente l'imperfetto per un'abitudine?",
+        "options": [
+          "Ieri ho mangiato pizza.",
+          "Ogni estate andavo al mare.",
+          "Mentre mangiavo, ha telefonato.",
+          "Sono andato al cinema."
+        ],
+        "answer": 1,
+        "explanation": "L'imperfetto si usa per azioni abituali nel passato: 'Ogni estate andavo al mare.'"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: Mentre (io) _______ (leggere), mio fratello guardava la TV.",
+        "answer": "leggevo",
+        "explanation": "Il verbo leggere all'imperfetto per la prima persona singolare e 'leggevo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con l'imperfetto: Da bambino, (tu) _______ (avere) un cane?",
+        "answer": "avevi",
+        "explanation": "Il verbo avere all'imperfetto per la seconda persona singolare e 'avevi'."
+      }
+    ]
+  },
+  "title": "第4课：综合复习——讲述过去的经历"
+}

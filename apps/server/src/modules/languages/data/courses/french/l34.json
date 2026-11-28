@@ -1,0 +1,246 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Marie va au marché pour acheter des fruits.",
+        "Elle a besoin de pommes et d'oranges pour faire une tarte."
+      ],
+      [
+        "Au marché, il y a beaucoup de fruits frais.",
+        "Marie demande au vendeur : « Vous avez des pommes ? »",
+        "Le vendeur répond : « Oui, j'en ai. Combien en voulez-vous ? »"
+      ],
+      [
+        "Marie dit : « J'en veux trois kilos, s'il vous plaît. »",
+        "Le vendeur pèse les pommes et dit : « Voilà, ça fait six euros. »",
+        "Marie paie et met les pommes dans son sac."
+      ],
+      [
+        "Ensuite, elle va à la boulangerie pour acheter du pain.",
+        "Elle achète une baguette et deux croissants.",
+        "Elle est contente de ses achats."
+      ]
+    ],
+    "translation": "今天，玛丽去市场买水果。她需要苹果和橙子来做馅饼。市场上有很多新鲜水果。玛丽问卖家：“您有苹果吗？”卖家回答：“是的，我有一些。您要多少？”玛丽说：“我要三公斤，请。”卖家称了苹果说：“好了，一共六欧元。”玛丽付了钱，把苹果放进包里。然后，她去面包店买面包。她买了一根长棍面包和两个羊角面包。她对买的东西很满意。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Client",
+        "sentences": ["Bonjour, je voudrais des fraises, s'il vous plaît."],
+        "translation": "您好，我想要一些草莓，请。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Vendeur",
+        "sentences": [
+          "Oui, j'en ai de très bonnes.",
+          "Combien en voulez-vous ?"
+        ],
+        "translation": "是的，我有一些非常好的。您要多少？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": ["J'en veux une livre.", "Et vous avez des pommes ?"],
+        "translation": "我要一磅。您有苹果吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Vendeur",
+        "sentences": [
+          "Oui, j'en ai aussi.",
+          "Elles sont à deux euros le kilo."
+        ],
+        "translation": "是的，我也有。两欧元一公斤。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Alors, j'en prends deux kilos.",
+          "Ça fait combien en tout ?"
+        ],
+        "translation": "那么，我要两公斤。一共多少钱？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Vendeur",
+        "sentences": ["Ça fait huit euros.", "Vous voulez autre chose ?"],
+        "translation": "一共八欧元。您还要别的吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": ["Non, merci.", "Je vais payer par carte."],
+        "translation": "不用了，谢谢。我刷卡支付。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Vendeur",
+        "sentences": ["Très bien.", "Voilà votre reçu.", "Bonne journée !"],
+        "translation": "好的。这是您的收据。祝您有美好的一天！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "besoin",
+        "pronunciation": "bəzwɛ̃",
+        "translation": "需要（avoir besoin de 表示“需要”）",
+        "partOfSpeech": "名词",
+        "example": "Elle a besoin de pommes et d'oranges pour faire une tarte.",
+        "exampleTranslation": "她需要苹果和橙子来做馅饼。"
+      },
+      {
+        "word": "pomme",
+        "pronunciation": "pɔm",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "J'en veux une livre. Et vous avez des pommes ?",
+        "exampleTranslation": "我要一磅。您有苹果吗？"
+      },
+      {
+        "word": "tarte",
+        "pronunciation": "taʁt",
+        "translation": "馅饼；果馅饼",
+        "partOfSpeech": "名词",
+        "example": "Elle a besoin de pommes et d'oranges pour faire une tarte.",
+        "exampleTranslation": "她需要苹果和橙子来做馅饼。"
+      },
+      {
+        "word": "vendeur",
+        "pronunciation": "vɑ̃dœʁ",
+        "translation": "售货员；卖家",
+        "partOfSpeech": "名词",
+        "example": "Marie demande au vendeur : « Vous avez des pommes ? »",
+        "exampleTranslation": "玛丽问售货员：“您有苹果吗？”"
+      },
+      {
+        "word": "kilo",
+        "pronunciation": "kilo",
+        "translation": "千克；公斤",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'en ai aussi. Elles sont à deux euros le kilo.",
+        "exampleTranslation": "是的，我也有。两欧元一公斤。"
+      },
+      {
+        "word": "peser",
+        "pronunciation": "pəze",
+        "translation": "称重；称",
+        "partOfSpeech": "动词",
+        "example": "Le vendeur pèse les pommes et dit : « Voilà, ça fait six euros. »",
+        "exampleTranslation": "售货员称了苹果，说：“好了，一共六欧元。”"
+      },
+      {
+        "word": "euro",
+        "pronunciation": "øʁo",
+        "translation": "欧元",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'en ai aussi. Elles sont à deux euros le kilo.",
+        "exampleTranslation": "是的，我也有。两欧元一公斤。"
+      },
+      {
+        "word": "payer",
+        "pronunciation": "peje",
+        "translation": "支付；付款",
+        "partOfSpeech": "动词",
+        "example": "Non, merci. Je vais payer par carte.",
+        "exampleTranslation": "不用了，谢谢。我刷卡支付。"
+      },
+      {
+        "word": "sac",
+        "pronunciation": "sak",
+        "translation": "包；袋子",
+        "partOfSpeech": "名词",
+        "example": "Marie paie et met les pommes dans son sac.",
+        "exampleTranslation": "玛丽付了钱，把苹果放进她的包里。"
+      },
+      {
+        "word": "boulangerie",
+        "pronunciation": "bulɑ̃ʒʁi",
+        "translation": "面包店",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, elle va à la boulangerie pour acheter du pain.",
+        "exampleTranslation": "接着，她去面包店买面包。"
+      },
+      {
+        "word": "pain",
+        "pronunciation": "pɛ̃",
+        "translation": "面包",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, elle va à la boulangerie pour acheter du pain.",
+        "exampleTranslation": "接着，她去面包店买面包。"
+      },
+      {
+        "word": "baguette",
+        "pronunciation": "baɡɛt",
+        "translation": "法棍面包",
+        "partOfSpeech": "名词",
+        "example": "Elle achète une baguette et deux croissants.",
+        "exampleTranslation": "她买了一根法棍面包和两个羊角面包。"
+      },
+      {
+        "word": "croissant",
+        "pronunciation": "/kʁwasɑ̃/",
+        "translation": "羊角面包，牛角包",
+        "partOfSpeech": "名词",
+        "example": "Elle achète une baguette et deux croissants.",
+        "exampleTranslation": "她买了一根法棍面包和两个羊角面包。"
+      },
+      {
+        "word": "fraise",
+        "pronunciation": "/fʁɛz/",
+        "translation": "草莓",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, je voudrais des fraises, s'il vous plaît.",
+        "exampleTranslation": "您好，我想要一些草莓，请。"
+      },
+      {
+        "word": "recevoir",
+        "pronunciation": "/ʁəsəvwaʁ/",
+        "translation": "收到，接到",
+        "partOfSpeech": "动词",
+        "example": "Très bien. Voilà votre reçu. Bonne journée !",
+        "exampleTranslation": "好的。这是您的收据。祝您有美好的一天！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 代词 en 和 y 的用法\n\n在本课中，我们将学习两个重要的代词：**en** 和 **y**。它们可以代替地点或数量，使句子更简洁。\n\n### 1. 代词 en：代替数量或部分冠词引导的名词\n\n**en** 用来代替“数量 + 名词”或“部分冠词 + 名词”，通常翻译为“一些”或省略不译。\n\n- 结构：主语 + en + 动词 + 数量词（如 un, deux, beaucoup 等）\n- 例句：\n  - Vous avez des pommes ? — Oui, j'**en** ai. （您有苹果吗？——是的，我有一些。）\n  - Combien d'oranges voulez-vous ? — J'**en** veux trois. （您要多少橙子？——我要三个。）\n  - Il y a du pain ? — Oui, il y **en** a. （有面包吗？——是的，有一些。）\n\n**注意**：在陈述句和否定句中，en 放在动词前面；在肯定命令式中放在动词后（如 Prends-en !）。在否定句中，en 放在 ne 和动词之间：Je n'**en** veux pas. （我不要。）\n\n### 2. 代词 y：代替地点\n\n**y** 用来代替一个地点，通常翻译为“那里”。\n\n- 结构：主语 + y + 动词\n- 例句：\n  - Tu vas au marché ? — Oui, j'**y** vais. （你去市场吗？——是的，我去那里。）\n  - Elle est à la boulangerie ? — Oui, elle **y** est. （她在面包店吗？——是的，她在那里。）\n\n**注意**：y 也可以代替“à + 事物名词/抽象概念”表示间接对象（指人时通常用 lui/leur），但本课主要学习地点用法。\n\n### 3. 部分冠词与数量表达\n\n部分冠词用于表示不确定的数量，如 du, de la, de l', des。\n\n- 阳性单数：du pain （一些面包）\n- 阴性单数：de la confiture （一些果酱）\n- 元音开头：de l'eau （一些水）\n- 复数：des fruits （一些水果）\n\n当使用代词 en 时，部分冠词通常省略：\n- Je mange du pain. → J'**en** mange. （我吃一些面包。）\n\n### 4. 代词 en 和 y 的位置\n\n- 在陈述句中，en 和 y 放在动词前：J'**en** veux. / J'**y** vais.\n- 在否定句中，放在 ne 和动词之间：Je n'**en** veux pas. / Je n'**y** vais pas.\n- 在肯定命令式中，放在动词后，并用连字符连接：Vas-**y** ! （去吧！） / Prends-**en** ! （拿一些吧！）；否定命令式中仍放在动词前，如 N'y va pas ! / N'en prends pas !\n\n### 5. 对比表格\n\n| 代词 | 代替内容 | 例句 | 翻译 |\n|------|----------|------|------|\n| en | 数量或部分冠词+名词 | J'en veux deux. | 我要两个。 |\n| y | 地点 | J'y vais. | 我去那里。 |\n\n### 6. 常见错误\n\n- 不要混淆 en 和 y：en 代替数量，y 代替地点。\n- 在回答“Combien...?”时，若只以数量作答，通常使用 en：Combien de livres as-tu ? — J'en ai trois. （你有多少本书？——我有三本。）\n\n通过本课的学习，你将能够更自然地表达数量和地点，使对话更加流畅。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的代词填空：Tu vas à la piscine ? — Oui, j'___ vais.",
+        "options": ["en", "y", "le", "la"],
+        "answer": 1,
+        "explanation": "y 代替地点“à la piscine”，表示“去那里”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的代词填空：Combien de frères as-tu ? — J'___ ai deux.",
+        "options": ["en", "y", "les", "leur"],
+        "answer": 0,
+        "explanation": "en 代替数量“deux frères”，表示“有两个”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用正确的代词填空：Il y a du fromage ? — Oui, il y ___ a.",
+        "answer": "en",
+        "explanation": "en 代替部分冠词引导的名词“du fromage”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用正确的代词填空：Elle est à la maison ? — Oui, elle ___ est.",
+        "answer": "y",
+        "explanation": "y 代替地点“à la maison”，表示“在那里”。"
+      }
+    ]
+  },
+  "title": "第34课：代词（代替地点和数量）"
+}

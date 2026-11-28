@@ -1,0 +1,251 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, j'ai fait les courses dans un grand magasin.",
+        "J'ai vu une belle robe rouge et je l'ai essayée tout de suite."
+      ],
+      [
+        "La robe était un peu chère, mais je l'ai achetée parce qu'elle me plaisait beaucoup.",
+        "Ensuite, j'ai cherché des chaussures noires.",
+        "Je les ai trouvées en solde, alors je les ai prises."
+      ],
+      [
+        "Mon ami Paul a acheté une chemise bleue.",
+        "Il l'a mise et il a dit qu'elle était très confortable.",
+        "Nous avons aussi regardé des pantalons, mais nous ne les avons pas achetés."
+      ],
+      [
+        "Après les courses, nous avons bu un café et nous avons parlé de nos achats.",
+        "J'ai montré mes nouvelles chaussures à Paul et il les a aimées.",
+        "Cette journée de shopping était vraiment agréable."
+      ]
+    ],
+    "translation": "昨天，我去一家大商场购物了。我看到一条漂亮的红色连衣裙，立刻就试穿了它。这条连衣裙有点贵，但我还是买了它，因为它让我很喜欢。接着，我找了一些黑色的鞋子。我发现它们在打折，于是就买下了它们。我的朋友保罗买了一件蓝色的衬衫。他穿上了它，说它非常舒服。我们还看了一些裤子，但我们没有买它们。购物之后，我们喝了杯咖啡，聊了聊我们的收获。我把新鞋子给保罗看，他很喜欢它们。这个购物日真的很愉快。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Salut Paul ! Tu as fait les soldes hier ?"],
+        "translation": "你好，保罗！你昨天去打折购物了吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, j'ai acheté une chemise bleue. Je l'ai mise tout de suite."
+        ],
+        "translation": "是的，我买了一件蓝色衬衫。我立刻就穿上了它。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Elle te va bien ! Et moi, j'ai vu une robe rouge. Je l'ai essayée, mais elle était trop chère."
+        ],
+        "translation": "它很适合你！我呢，我看到一条红色连衣裙。我试穿了它，但太贵了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu ne l'as pas achetée ?"],
+        "translation": "你没有买它吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Non, je ne l'ai pas achetée. Mais j'ai trouvé des chaussures noires en solde. Je les ai prises."
+        ],
+        "translation": "没有，我没有买它。但我发现了一些打折的黑色鞋子。我买下了它们。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Génial ! Tu les as montrées à ta sœur ?"],
+        "translation": "太棒了！你把它们给你姐姐看了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, je les lui ai montrées. Elle les a adorées."],
+        "translation": "是的，我把它们给她看了。她非常喜欢它们。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Et les pantalons ? Tu les as achetés ?"],
+        "translation": "那裤子呢？你买了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Non, je ne les ai pas achetés. Ils étaient trop grands."
+        ],
+        "translation": "没有，我没有买它们。它们太大了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Dommage ! On y retournera une autre fois."],
+        "translation": "真遗憾！我们下次再去吧。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "course",
+        "pronunciation": "kuʁs",
+        "translation": "购物（复数 les courses 指采购日常用品）",
+        "partOfSpeech": "名词",
+        "example": "Hier, j'ai fait les courses dans un grand magasin.",
+        "exampleTranslation": "昨天，我在一家大商场里购物了。"
+      },
+      {
+        "word": "essayer",
+        "pronunciation": "esɛje",
+        "translation": "试穿",
+        "partOfSpeech": "动词",
+        "example": "Elle te va bien ! Et moi, j'ai vu une robe rouge. Je l'ai essayée, mais elle était trop chère.",
+        "exampleTranslation": "它很适合你！我呢，我看到一条红色连衣裙。我试穿了它，但太贵了。"
+      },
+      {
+        "word": "suite",
+        "pronunciation": "sɥit",
+        "translation": "立刻（tout de suite 意为马上、立刻）",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'ai acheté une chemise bleue. Je l'ai mise tout de suite.",
+        "exampleTranslation": "是的，我买了一件蓝色衬衫。我立刻就穿上了它。"
+      },
+      {
+        "word": "chaussure",
+        "pronunciation": "ʃosyʁ",
+        "translation": "鞋",
+        "partOfSpeech": "名词",
+        "example": "Non, je ne l'ai pas achetée. Mais j'ai trouvé des chaussures noires en solde. Je les ai prises.",
+        "exampleTranslation": "没有，我没有买它。但我发现了一些打折的黑色鞋子。我买下了它们。"
+      },
+      {
+        "word": "solde",
+        "pronunciation": "sɔld",
+        "translation": "打折（les soldes 指促销、打折季）",
+        "partOfSpeech": "名词",
+        "example": "Salut Paul ! Tu as fait les soldes hier ?",
+        "exampleTranslation": "你好，保罗！你昨天去打折购物了吗？"
+      },
+      {
+        "word": "mettre",
+        "pronunciation": "mɛtʁ",
+        "translation": "穿上",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'ai acheté une chemise bleue. Je l'ai mise tout de suite.",
+        "exampleTranslation": "是的，我买了一件蓝色衬衫。我立刻就穿上了它。"
+      },
+      {
+        "word": "pantalon",
+        "pronunciation": "pɑ̃talɔ̃",
+        "translation": "裤子",
+        "partOfSpeech": "名词",
+        "example": "Et les pantalons ? Tu les as achetés ?",
+        "exampleTranslation": "那裤子呢？你买了吗？"
+      },
+      {
+        "word": "boire",
+        "pronunciation": "bwaʁ",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "Après les courses, nous avons bu un café et nous avons parlé de nos achats.",
+        "exampleTranslation": "购物之后，我们喝了杯咖啡，还聊了聊各自买的东西。"
+      },
+      {
+        "word": "achat",
+        "pronunciation": "aʃa",
+        "translation": "购买的东西、购物",
+        "partOfSpeech": "名词",
+        "example": "Après les courses, nous avons bu un café et nous avons parlé de nos achats.",
+        "exampleTranslation": "购物之后，我们喝了杯咖啡，还聊了聊各自买的东西。"
+      },
+      {
+        "word": "shopping",
+        "pronunciation": "ʃɔpiŋ",
+        "translation": "购物",
+        "partOfSpeech": "名词",
+        "example": "Cette journée de shopping était vraiment agréable.",
+        "exampleTranslation": "这一天的购物真的很愉快。"
+      },
+      {
+        "word": "génial",
+        "pronunciation": "ʒenjal",
+        "translation": "太棒了",
+        "partOfSpeech": "形容词",
+        "example": "Génial ! Tu les as montrées à ta sœur ?",
+        "exampleTranslation": "太棒了！你把它们给你姐姐看了吗？"
+      },
+      {
+        "word": "dommage",
+        "pronunciation": "dɔmaʒ",
+        "translation": "可惜（c'est dommage 意为真遗憾）",
+        "partOfSpeech": "名词",
+        "example": "Dommage ! On y retournera une autre fois.",
+        "exampleTranslation": "真遗憾！我们下次再去吧。"
+      },
+      {
+        "word": "retourner",
+        "pronunciation": "ʁətuʁne",
+        "translation": "返回，再去（某地）",
+        "partOfSpeech": "动词",
+        "example": "Dommage ! On y retournera une autre fois.",
+        "exampleTranslation": "真遗憾！我们下次再去吧。"
+      },
+      {
+        "word": "fois",
+        "pronunciation": "fwa",
+        "translation": "次，回",
+        "partOfSpeech": "名词",
+        "example": "Dommage ! On y retournera une autre fois.",
+        "exampleTranslation": "真遗憾！我们下次再去吧。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 直接宾语代词与过去分词配合\n\n在复合过去时中，当直接宾语代词（le, la, les）位于助动词之前时，过去分词必须与这个直接宾语代词进行性数配合。这是法语语法中的一个重要规则。\n\n### 1. 直接宾语代词的形式\n\n| 人称 | 阳性单数 | 阴性单数 | 复数（阳/阴） |\n|------|----------|----------|----------------|\n| 第一人称 | me | me | nous |\n| 第二人称 | te | te | vous |\n| 第三人称 | le | la | les |\n\n注意：me, te, nous, vous 既是直接宾语也是间接宾语，而 le, la, les 通常作直接宾语。\n\n### 2. 配合规则\n\n当直接宾语代词位于动词前，过去分词要与其性数一致：\n- 阳性单数：不加词尾\n- 阴性单数：加 -e\n- 阳性复数：加 -s\n- 阴性复数：加 -es\n\n**例句：**\n- J'ai vu la robe. → Je l'ai vue. （我看见了那条连衣裙。）\n- J'ai acheté les chaussures. → Je les ai achetées. （我买了那些鞋子。）\n- Il a mis la chemise. → Il l'a mise. （他穿上了那件衬衫。）\n- Nous avons pris les pantalons. → Nous les avons pris. （我们拿了那些裤子。）\n\n### 3. 否定句中的配合\n\n在否定句中，直接宾语代词仍然位于助动词前，配合规则不变：\n- Je ne l'ai pas achetée. （我没有买它。）\n- Ils ne les ont pas vus. （他们没有看见他们。）\n\n### 4. 注意事项\n\n- 当直接宾语代词是 me, te, nous, vous 时，过去分词也需要配合。例如：\n  - Il m'a vue. （他看见了我。——“我”是阴性）\n  - Je vous ai attendus. （我等了你们。——“你们”是阳性复数）\n- 如果直接宾语在动词后，则过去分词不配合。例如：\n  - J'ai vu la robe. （没有配合，因为宾语在动词后）\n\n### 5. 常见错误\n\n- 忘记配合：Je l'ai acheté. （错误，应为 achetée）\n- 配合错误：Je les ai acheté. （错误，应为 achetés 或 achetées）\n\n### 6. 练习建议\n\n多读例句，注意直接宾语代词的位置和过去分词的词尾变化。尝试自己造句，并检查配合是否正确。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：J'ai vu la robe, je ___ ai achetée.",
+        "options": ["l'", "la", "les", "le"],
+        "answer": 0,
+        "explanation": "直接宾语代词 la 在元音前省音为 l'，且过去分词已配合为 achetée。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Il a pris les chaussures, il ___ a prises.",
+        "options": ["l'", "la", "les", "le"],
+        "answer": 2,
+        "explanation": "直接宾语代词 les 代替 les chaussures（阴性复数），过去分词配合为 prises。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用正确的过去分词形式填空：J'ai acheté une chemise. Je l'ai ___.",
+        "options": [],
+        "answer": "achetée",
+        "explanation": "直接宾语代词 l' 代替 une chemise（阴性单数），过去分词 acheté 需加 -e 变为 achetée。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用正确的过去分词形式填空：Nous avons vu les films. Nous les avons ___.",
+        "options": [],
+        "answer": "vus",
+        "explanation": "直接宾语代词 les 代替 les films（阳性复数），过去分词 vu 需加 -s 变为 vus。"
+      }
+    ]
+  },
+  "title": "第23课：直接宾语代词与过去分词配合"
+}

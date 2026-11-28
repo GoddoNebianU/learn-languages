@@ -1,0 +1,358 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Ma famille et moi, nous habitons dans une petite maison à la campagne.",
+        "Notre maison est vieille mais très belle.",
+        "Elle a un grand jardin devant et un petit garage à côté."
+      ],
+      [
+        "Au rez-de-chaussée, il y a un salon lumineux et une cuisine moderne.",
+        "Dans le salon, il y a un canapé confortable et une table basse.",
+        "La cuisine est propre et bien équipée."
+      ],
+      [
+        "À l'étage, il y a trois chambres et une salle de bains.",
+        "Ma chambre est petite mais chaleureuse.",
+        "Mes parents ont une grande chambre avec un balcon."
+      ],
+      [
+        "J'aime beaucoup notre maison.",
+        "C'est un endroit calme et agréable.",
+        "Mes amis disent que notre jardin est magnifique."
+      ]
+    ],
+    "translation": "我和家人住在乡下的一栋小房子里。我们的房子很旧但非常漂亮。它前面有一个大花园，旁边有一个小车库。一楼有一个明亮的客厅和一个现代化的厨房。客厅里有一张舒适的沙发和一张茶几。厨房干净且设备齐全。楼上，有三间卧室和一间浴室。我的卧室很小但很温馨。我的父母有一间带阳台的大卧室。我非常喜欢我们的房子。这是一个安静而宜人的地方。我的朋友们说我们的花园很漂亮。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Bienvenue chez moi !", "Voici notre maison."],
+        "translation": "欢迎来我家！这是我们的房子。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Merci !",
+          "Elle est très jolie, ta maison.",
+          "Le jardin est grand ?"
+        ],
+        "translation": "谢谢！你的房子很漂亮。花园大吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, il est assez grand.",
+          "Il y a beaucoup de fleurs.",
+          "Et derrière, il y a un petit potager."
+        ],
+        "translation": "是的，挺大的。有很多花。后面还有一个小菜园。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Super !",
+          "Et à l'intérieur, combien de pièces il y a ?"
+        ],
+        "translation": "太棒了！那里面有几个房间？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Il y a un salon, une cuisine, trois chambres et une salle de bains.",
+          "Mon salon est clair et confortable."
+        ],
+        "translation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Ta cuisine est moderne ?",
+          "J'aime beaucoup les cuisines modernes."
+        ],
+        "translation": "你的厨房是现代化的吗？我很喜欢现代化的厨房。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, elle est moderne et propre.",
+          "Ma chambre est petite mais chaleureuse.",
+          "Tu veux voir ?"
+        ],
+        "translation": "是的，它既现代又干净。我的卧室很小但很温馨。你想看看吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, avec plaisir !",
+          "Ta maison est vraiment agréable."
+        ],
+        "translation": "好的，非常乐意！你的房子真的很宜人。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "campagne",
+        "pronunciation": "/kɑ̃.paɲ/",
+        "translation": "乡下，农村",
+        "partOfSpeech": "名词",
+        "example": "Ma famille et moi, nous habitons dans une petite maison à la campagne.",
+        "exampleTranslation": "我和我的家人住在乡下的一栋小房子里。"
+      },
+      {
+        "word": "garage",
+        "pronunciation": "/ɡa.ʁaʒ/",
+        "translation": "车库",
+        "partOfSpeech": "名词",
+        "example": "Elle a un grand jardin devant et un petit garage à côté.",
+        "exampleTranslation": "她前面有一个大花园，旁边有一个小车库。"
+      },
+      {
+        "word": "rez-de-chaussée",
+        "pronunciation": "/ʁe.də.ʃo.se/",
+        "translation": "一楼，底层",
+        "partOfSpeech": "名词",
+        "example": "Au rez-de-chaussée, il y a un salon lumineux et une cuisine moderne.",
+        "exampleTranslation": "在一楼，有一个明亮的客厅和一个现代化的厨房。"
+      },
+      {
+        "word": "salon",
+        "pronunciation": "/sa.lɔ̃/",
+        "translation": "客厅",
+        "partOfSpeech": "名词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "lumineux",
+        "pronunciation": "/ly.mi.nø/",
+        "translation": "明亮的",
+        "partOfSpeech": "形容词",
+        "example": "Au rez-de-chaussée, il y a un salon lumineux et une cuisine moderne.",
+        "exampleTranslation": "在一楼，有一个明亮的客厅和一个现代化的厨房。"
+      },
+      {
+        "word": "cuisine",
+        "pronunciation": "/kɥi.zin/",
+        "translation": "厨房",
+        "partOfSpeech": "名词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "moderne",
+        "pronunciation": "/mɔ.dɛʁn/",
+        "translation": "现代化的，现代的",
+        "partOfSpeech": "形容词",
+        "example": "Ta cuisine est moderne ? J'aime beaucoup les cuisines modernes.",
+        "exampleTranslation": "你的厨房是现代化的吗？我很喜欢现代化的厨房。"
+      },
+      {
+        "word": "canapé",
+        "pronunciation": "/ka.na.pe/",
+        "translation": "沙发",
+        "partOfSpeech": "名词",
+        "example": "Dans le salon, il y a un canapé confortable et une table basse.",
+        "exampleTranslation": "客厅里有一个舒适的沙发和一张茶几。"
+      },
+      {
+        "word": "confortable",
+        "pronunciation": "/kɔ̃.fɔʁ.tabl/",
+        "translation": "舒适的",
+        "partOfSpeech": "形容词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "bas",
+        "pronunciation": "/bɑ/",
+        "translation": "低的（table basse：茶几）",
+        "partOfSpeech": "形容词",
+        "example": "Dans le salon, il y a un canapé confortable et une table basse.",
+        "exampleTranslation": "客厅里有一个舒适的沙发和一张茶几。"
+      },
+      {
+        "word": "propre",
+        "pronunciation": "/pʁɔpʁ/",
+        "translation": "干净的，整洁的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, elle est moderne et propre. Ma chambre est petite mais chaleureuse. Tu veux voir ?",
+        "exampleTranslation": "是的，它既现代又干净。我的卧室很小但很温馨。你想看看吗？"
+      },
+      {
+        "word": "équiper",
+        "pronunciation": "/e.ki.pe/",
+        "translation": "配备，装备（bien équipée：设备齐全的）",
+        "partOfSpeech": "动词",
+        "example": "La cuisine est propre et bien équipée.",
+        "exampleTranslation": "厨房很干净，设备也很齐全。"
+      },
+      {
+        "word": "étage",
+        "pronunciation": "e.taʒ",
+        "translation": "楼层",
+        "partOfSpeech": "名词",
+        "example": "À l'étage, il y a trois chambres et une salle de bains.",
+        "exampleTranslation": "楼上（这一层）有三间卧室和一间浴室。"
+      },
+      {
+        "word": "trois",
+        "pronunciation": "tʁwa",
+        "translation": "三",
+        "partOfSpeech": "数词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "salle",
+        "pronunciation": "sal",
+        "translation": "室，房间",
+        "partOfSpeech": "名词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "bain",
+        "pronunciation": "bɛ̃",
+        "translation": "沐浴，洗澡（用于“salle de bains”浴室）",
+        "partOfSpeech": "名词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "chaleureux",
+        "pronunciation": "ʃa.lœ.ʁø",
+        "translation": "温馨的，温暖的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, elle est moderne et propre. Ma chambre est petite mais chaleureuse. Tu veux voir ?",
+        "exampleTranslation": "是的，它既现代又干净。我的卧室很小但很温馨。你想看看吗？"
+      },
+      {
+        "word": "balcon",
+        "pronunciation": "bal.kɔ̃",
+        "translation": "阳台",
+        "partOfSpeech": "名词",
+        "example": "Mes parents ont une grande chambre avec un balcon.",
+        "exampleTranslation": "我父母有一间带阳台的大卧室。"
+      },
+      {
+        "word": "endroit",
+        "pronunciation": "ɑ̃.dʁwa",
+        "translation": "地方",
+        "partOfSpeech": "名词",
+        "example": "C'est un endroit calme et agréable.",
+        "exampleTranslation": "这是一个安静又宜人的地方。"
+      },
+      {
+        "word": "bienvenue",
+        "pronunciation": "bjɛ̃.və.ny",
+        "translation": "欢迎",
+        "partOfSpeech": "名词",
+        "example": "Bienvenue chez moi ! Voici notre maison.",
+        "exampleTranslation": "欢迎来我家！这是我们的房子。"
+      },
+      {
+        "word": "assez",
+        "pronunciation": "a.se",
+        "translation": "相当，足够",
+        "partOfSpeech": "副词",
+        "example": "Oui, il est assez grand. Il y a beaucoup de fleurs. Et derrière, il y a un petit potager.",
+        "exampleTranslation": "是的，挺大的。有很多花。后面还有一个小菜园。"
+      },
+      {
+        "word": "derrière",
+        "pronunciation": "dɛ.ʁjɛʁ",
+        "translation": "在……后面",
+        "partOfSpeech": "后置词",
+        "example": "Oui, il est assez grand. Il y a beaucoup de fleurs. Et derrière, il y a un petit potager.",
+        "exampleTranslation": "是的，挺大的。有很多花。后面还有一个小菜园。"
+      },
+      {
+        "word": "potager",
+        "pronunciation": "pɔ.ta.ʒe",
+        "translation": "菜园",
+        "partOfSpeech": "名词",
+        "example": "Oui, il est assez grand. Il y a beaucoup de fleurs. Et derrière, il y a un petit potager.",
+        "exampleTranslation": "是的，挺大的。有很多花。后面还有一个小菜园。"
+      },
+      {
+        "word": "intérieur",
+        "pronunciation": "ɛ̃.te.ʁjœʁ",
+        "translation": "内部，里面",
+        "partOfSpeech": "名词",
+        "example": "Super ! Et à l'intérieur, combien de pièces il y a ?",
+        "exampleTranslation": "太棒了！那里面有几个房间？"
+      },
+      {
+        "word": "pièce",
+        "pronunciation": "/pjɛs/",
+        "translation": "房间",
+        "partOfSpeech": "名词",
+        "example": "Super ! Et à l'intérieur, combien de pièces il y a ?",
+        "exampleTranslation": "太棒了！那里面有几个房间？"
+      },
+      {
+        "word": "clair",
+        "pronunciation": "/klɛʁ/",
+        "translation": "明亮的",
+        "partOfSpeech": "形容词",
+        "example": "Il y a un salon, une cuisine, trois chambres et une salle de bains. Mon salon est clair et confortable.",
+        "exampleTranslation": "有一个客厅、一个厨房、三间卧室和一间浴室。我的客厅明亮又舒适。"
+      },
+      {
+        "word": "vraiment",
+        "pronunciation": "/vʁɛmɑ̃/",
+        "translation": "真的，确实",
+        "partOfSpeech": "副词",
+        "example": "Oui, avec plaisir ! Ta maison est vraiment agréable.",
+        "exampleTranslation": "好的，非常乐意！你的房子真的很宜人。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：形容词的性数配合、位置与指示/所属形容词\n\n在本课中，我们综合运用第四章所学的形容词知识，描述家居环境。\n\n### 1. 形容词的性数配合\n法语形容词必须与所修饰的名词在**性和数**上保持一致。\n\n- **阳性单数**：阳性单数形式多样，无统一后缀，如 *petit*、*grand*。\n- **阴性单数**：通常在阳性形式后加 -e，如 *petite*（小的，阴），*grande*（大的，阴）。\n- **阳性复数**：通常在阳性单数后加 -s，如 *petits*，*grands*。\n- **阴性复数**：在阴性单数后加 -s，如 *petites*，*grandes*。\n\n**注意**：如果形容词本身以 -e 结尾（如 *moderne*），阴性形式不变；以 -s 结尾的形容词（如 *gris*），阳性单数和阳性复数同形。\n\n| 名词 | 形容词（阳性单数） | 形容词（阴性单数） | 形容词（阳性复数） | 形容词（阴性复数） |\n|------|-------------------|-------------------|-------------------|-------------------|\n| garçon (m) | petit | — | petits | — |\n| fille (f) | — | petite | — | petites |\n| livre (m) | intéressant | — | intéressants | — |\n| maison (f) | — | intéressante | — | intéressantes |\n\n### 2. 形容词的位置\n- **通常位于名词后**：如 *une maison blanche*（一座白色的房子），*un jardin magnifique*（一个美丽的花园）。\n- **少数常用形容词位于名词前**：如 *grand*（大的），*petit*（小的），*beau*（漂亮的），*joli*（漂亮的），*jeune*（年轻的），*vieux*（老的），*nouveau*（新的），*bon*（好的），*mauvais*（坏的）。例如：*une petite maison*（一座小房子），*un grand jardin*（一个大花园）。\n- **注意**：*beau*, *nouveau*, *vieux* 在元音或哑音 h 开头的阳性名词前有特殊形式：*un bel homme*，*un nouvel appartement*，*un vieil ami*。\n\n### 3. 指示形容词\n指示形容词（这个/那个）放在名词前，表示特指。\n\n| 性数 | 形式 | 例子 |\n|------|------|------|\n| 阳性单数 | ce | ce salon |\n| 阴性单数 | cette | cette cuisine |\n| 阳性单数（元音或哑音h前） | cet | cet appartement |\n| 复数（阳/阴） | ces | ces chambres |\n\n### 4. 所属形容词\n所属形容词（我的/你的/他的等）放在名词前，与名词的性数一致。\n\n| 人称 | 阳性单数 | 阴性单数 | 复数 |\n|------|----------|----------|------|\n| 我的 | mon | ma | mes |\n| 你的 | ton | ta | tes |\n| 他/她的 | son | sa | ses |\n| 我们的 | notre | notre | nos |\n| 你们的 | votre | votre | vos |\n| 他/她们的 | leur | leur | leurs |\n\n**注意**：*mon*, *ton*, *son* 也用于以元音或哑音 h 开头的阴性名词前，如 *mon amie*（我的女性朋友）。\n\n### 5. 综合运用\n在描述家居时，常常需要同时使用多个形容词和限定词。例如：\n- *Ma petite maison est très belle.*（我的小房子非常漂亮。）\n- *Ces grandes chambres sont claires.*（这些大卧室很明亮。）\n- *Ton nouveau salon est moderne.*（你的新客厅很现代。）\n\n记住：形容词要与名词保持性数一致，位置要符合规则，指示/所属形容词也要与名词配合。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式：Ma maison est très ______.",
+        "options": ["grand", "grande", "grands", "grandes"],
+        "answer": 1,
+        "explanation": "maison 是阴性单数名词，形容词 grand 需要变成阴性单数形式 grande。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的指示形容词：______ cuisine est moderne.",
+        "options": ["Ce", "Cet", "Cette", "Ces"],
+        "answer": 2,
+        "explanation": "cuisine 是阴性单数名词，所以用指示形容词 cette。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的所属形容词填空：J'aime beaucoup ______ jardin. (我的)",
+        "answer": "mon",
+        "explanation": "jardin 是阳性单数名词，所以“我的”用 mon。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的形容词形式填空：Les chambres sont ______. (petit)",
+        "answer": "petites",
+        "explanation": "chambres 是阴性复数名词，形容词 petit 需要变成阴性复数 petites。"
+      }
+    ]
+  },
+  "title": "第16课：综合应用：描述我的家"
+}

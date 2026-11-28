@@ -1,0 +1,296 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus est vir fortis et prudens.",
+        "In oppido nostro multi homines eum laudant.",
+        "Sed non omnes amici eius sunt fortes."
+      ],
+      [
+        "Lucius, amicus Marci, est piger et timidus.",
+        "Tamen Lucius habet animum bonum.",
+        "Hodie Marcus et Lucius ad forum ambulant."
+      ],
+      [
+        "In foro vident multos homines et multas res.",
+        "Marcus dicit: \"Vita est brevis, sed virtus est longa.\"",
+        "Lucius respondet: \"Verum dicis, amice.\""
+      ]
+    ],
+    "translation": "马库斯是一个勇敢而审慎的人。在我们镇上，许多人称赞他。但他的朋友并非都勇敢。卢修斯，马库斯的朋友，懒惰而胆怯。然而卢修斯心地善良。今天马库斯和卢修斯步行去广场。在广场上他们看到许多人和许多事物。马库斯说：“生命短暂，但美德长久。”卢修斯回答：“你说得对，朋友。”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce!", "Quomodo te habes hodie?"],
+        "translation": "你好，马库斯！你今天好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Lucia.", "Bene me habeo, gratias ago.", "Et tu?"],
+        "translation": "你好，露西亚。我很好，谢谢。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Non optime.", "Hodie sum tristis."],
+        "translation": "不是很好。今天我很伤心。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Cur tristis es?", "Quid accidit?"],
+        "translation": "你为什么伤心？发生了什么事？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Amicus meus est piger et non fidelis.",
+          "Non iam ei credo."
+        ],
+        "translation": "我的朋友懒惰而且不忠诚。我不再相信他了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Intellegimus.",
+          "Sed non omnes homines sunt mali.",
+          "Sunt multi viri boni et fideles."
+        ],
+        "translation": "我们理解。但并非所有人都是坏人。有许多善良而忠诚的人。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Verum dicis.", "Fortasse inveniam amicum bonum."],
+        "translation": "你说得对。也许我会找到一个好朋友。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Certe.", "Virtus et fides magni momenti sunt."],
+        "translation": "当然。美德和忠诚非常重要。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第三变格法形容词\n\n第三变格法形容词与第一/第二变格法形容词不同，它们使用第三变格法的词尾。第三变格法形容词分为三类：三尾形容词、双尾形容词和单尾形容词。本课重点介绍双尾形容词和单尾形容词，因为它们在古典拉丁语中最为常见。\n\n### 双尾形容词\n\n双尾形容词在阳性/阴性主格单数使用 -is，中性主格单数使用 -e。例如：\n\n- fortis, forte（勇敢的）\n- brevis, breve（短的）\n- gravis, grave（重的）\n\n以 fortis, forte 为例，其变格如下：\n\n| 格 | 阳性/阴性单数 | 中性单数 | 阳性/阴性复数 | 中性复数 |\n|---|---|---|---|---|\n| 主格 | fortis | forte | fortēs | fortia |\n| 属格 | fortis | fortis | fortium | fortium |\n| 与格 | fortī | fortī | fortibus | fortibus |\n| 宾格 | fortem | forte | fortēs | fortia |\n| 夺格 | fortī | fortī | fortibus | fortibus |\n| 呼格 | fortis | forte | fortēs | fortia |\n\n注意：\n- 阳性/阴性单数主格与属格形式相同（fortis）。\n- 中性单数主格、宾格、呼格均为 forte。\n- 复数属格为 -ium（而不是 -um）。\n- 复数中性主格、宾格为 -ia。\n\n### 单尾形容词\n\n单尾形容词在阳性、阴性、中性主格单数使用相同形式，通常以 -x, -ns, -r 等结尾。例如：\n\n- prudens, prudentis（审慎的）\n- felix, felicis（幸运的）\n- audax, audacis（大胆的）\n\n以 prudens, prudentis 为例，其变格如下：\n\n| 格 | 阳性/阴性单数 | 中性单数 | 阳性/阴性复数 | 中性复数 |\n|---|---|---|---|---|\n| 主格 | prudens | prudens | prudentēs | prudentia |\n| 属格 | prudentis | prudentis | prudentium | prudentium |\n| 与格 | prudentī | prudentī | prudentibus | prudentibus |\n| 宾格 | prudentem | prudens | prudentēs | prudentia |\n| 夺格 | prudentī | prudentī | prudentibus | prudentibus |\n| 呼格 | prudens | prudens | prudentēs | prudentia |\n\n注意：\n- 单尾形容词的属格单数形式（如 prudentis）对于确定词干至关重要。\n- 复数属格同样为 -ium。\n- 中性复数主格、宾格为 -ia。\n\n### 形容词与名词的一致性\n\n第三变格法形容词必须与所修饰的名词在性、数、格上保持一致。例如：\n\n- vir fortis（勇敢的男人）——阳性单数主格\n- femina fortis（勇敢的女人）——阴性单数主格\n- bellum forte（勇敢的战争？）——中性单数主格（注意：forte 是中性形式）\n- homines fortes（勇敢的人们）——阳性复数主格\n- corpora fortia（勇敢的身体？）——中性复数主格\n\n### 常见第三变格法形容词\n\n- fortis, forte（勇敢的）\n- brevis, breve（短的）\n- gravis, grave（重的，严肃的）\n- levis, leve（轻的）\n- dulcis, dulce（甜的）\n- fidelis, fidele（忠诚的）\n- prudens, prudentis（审慎的）\n- felix, felicis（幸运的）\n- audax, audacis（大胆的）\n\n### 比较：第一/第二变格法形容词与第三变格法形容词\n\n| 特征 | 第一/第二变格法 | 第三变格法 |\n|---|---|---|\n| 主格单数阳性 | -us / -er | -is / -x / -ns 等 |\n| 主格单数阴性 | -a | 同阳性或 -is |\n| 主格单数中性 | -um | -e 或同阳性 |\n| 复数属格 | -orum / -arum / -orum | -ium |\n| 中性复数主格 | -a | -ia |\n\n### 例句\n\n1. Marcus est vir fortis.（马库斯是勇敢的人。）\n2. Lucia amicam fidelem habet.（露西亚有一个忠诚的朋友。）\n3. Omnes homines prudentes sunt.（所有人都是审慎的。）\n4. Vita brevis est, sed ars longa.（生命短暂，但艺术长久。）\n5. Milites fortes pro patria pugnant.（勇敢的士兵为祖国而战。）\n\n### 注意\n\n第三变格法形容词的复数属格 -ium 是一个重要标志，与许多第三变格法辅音词干名词的复数属格 -um 不同；但第三变格法 i-stem 名词的复数属格同样为 -ium。此外，中性复数主格和宾格以 -ia 结尾，这也是第三变格法形容词的特征之一。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 fortis, forte 的中性复数主格形式？",
+        "options": ["fortes", "fortia", "fortium", "fortibus"],
+        "answer": 1,
+        "explanation": "第三变格法形容词中性复数主格以 -ia 结尾，所以 fortia 正确。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "prudens, prudentis 的复数属格形式是什么？",
+        "options": ["prudentum", "prudentium", "prudentibus", "prudentia"],
+        "answer": 1,
+        "explanation": "第三变格法形容词复数属格以 -ium 结尾，所以 prudentium 正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 fortis 的正确形式填空：Milites sunt ______.（士兵们是勇敢的。）",
+        "answer": "fortes",
+        "explanation": "Milites 是阳性复数主格，形容词需用阳性复数主格 fortes。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 prudens 的正确形式填空：Consilium ______ est.（这个计划是审慎的。）",
+        "answer": "prudens",
+        "explanation": "Consilium 是中性单数主格，单尾形容词 prudens 的中性单数主格与阳性相同，为 prudens。"
+      }
+    ]
+  },
+  "title": "第14课：第三变格法形容词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "prudens",
+        "pronunciation": "/ˈpruː.dens/",
+        "translation": "明智的，谨慎的",
+        "partOfSpeech": "形容词",
+        "example": "Marcus est vir fortis et prudens.",
+        "exampleTranslation": "马库斯是一个勇敢而明智的人。"
+      },
+      {
+        "word": "oppidum",
+        "pronunciation": "/ˈop.pi.dum/",
+        "translation": "城镇",
+        "partOfSpeech": "名词",
+        "example": "In oppido nostro multi homines eum laudant.",
+        "exampleTranslation": "在我们的城镇里，许多人称赞他。"
+      },
+      {
+        "word": "noster",
+        "pronunciation": "/ˈnos.ter/",
+        "translation": "我们的",
+        "partOfSpeech": "代词",
+        "example": "In oppido nostro multi homines eum laudant.",
+        "exampleTranslation": "在我们的城镇里，许多人称赞他。"
+      },
+      {
+        "word": "homo",
+        "pronunciation": "/ˈho.moː/",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "Intellegimus. Sed non omnes homines sunt mali. Sunt multi viri boni et fideles.",
+        "exampleTranslation": "我们理解。但并非所有人都是坏人。有许多善良而忠诚的人。"
+      },
+      {
+        "word": "piger",
+        "pronunciation": "/ˈpi.ɡer/",
+        "translation": "懒惰的",
+        "partOfSpeech": "形容词",
+        "example": "Amicus meus est piger et non fidelis. Non iam ei credo.",
+        "exampleTranslation": "我的朋友懒惰而且不忠诚。我不再相信他了。"
+      },
+      {
+        "word": "timidus",
+        "pronunciation": "/ˈti.mi.dus/",
+        "translation": "胆小的",
+        "partOfSpeech": "形容词",
+        "example": "Lucius, amicus Marci, est piger et timidus.",
+        "exampleTranslation": "卢修斯，马库斯的朋友，懒惰而胆小。"
+      },
+      {
+        "word": "tamen",
+        "pronunciation": "/ˈta.men/",
+        "translation": "然而，但是",
+        "partOfSpeech": "副词",
+        "example": "Tamen Lucius habet animum bonum.",
+        "exampleTranslation": "然而卢修斯有一颗善良的心。"
+      },
+      {
+        "word": "animus",
+        "pronunciation": "/ˈa.ni.mus/",
+        "translation": "心灵，精神",
+        "partOfSpeech": "名词",
+        "example": "Tamen Lucius habet animum bonum.",
+        "exampleTranslation": "然而卢修斯有一颗善良的心。"
+      },
+      {
+        "word": "hodie",
+        "pronunciation": "/ˈho.di.eː/",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "Salve, Marce! Quomodo te habes hodie?",
+        "exampleTranslation": "你好，马库斯！你今天好吗？"
+      },
+      {
+        "word": "vita",
+        "pronunciation": "/ˈwiː.ta/",
+        "translation": "生命",
+        "partOfSpeech": "名词",
+        "example": "Marcus dicit: \"Vita est brevis, sed virtus est longa.\"",
+        "exampleTranslation": "马库斯说：“生命是短暂的，但美德是长久的。”"
+      },
+      {
+        "word": "virtus",
+        "pronunciation": "/ˈwir.tuːs/",
+        "translation": "美德，勇气",
+        "partOfSpeech": "名词",
+        "example": "Certe. Virtus et fides magni momenti sunt.",
+        "exampleTranslation": "当然。美德和忠诚非常重要。"
+      },
+      {
+        "word": "verus",
+        "pronunciation": "/ˈweː.rus/",
+        "translation": "真实的，正确的",
+        "partOfSpeech": "形容词",
+        "example": "Verum dicis. Fortasse inveniam amicum bonum.",
+        "exampleTranslation": "你说得对。也许我会找到一个好朋友。"
+      },
+      {
+        "word": "tristis",
+        "pronunciation": "/ˈtriːs.tis/",
+        "translation": "悲伤的，难过的",
+        "partOfSpeech": "形容词",
+        "example": "Non optime. Hodie sum tristis.",
+        "exampleTranslation": "不是很好。今天我很伤心。"
+      },
+      {
+        "word": "cur",
+        "pronunciation": "/kur/",
+        "translation": "为什么",
+        "partOfSpeech": "副词",
+        "example": "Cur tristis es? Quid accidit?",
+        "exampleTranslation": "你为什么伤心？发生了什么事？"
+      },
+      {
+        "word": "accido",
+        "pronunciation": "/akˈkiː.doː/",
+        "translation": "发生",
+        "partOfSpeech": "动词",
+        "example": "Cur tristis es? Quid accidit?",
+        "exampleTranslation": "你为什么伤心？发生了什么事？"
+      },
+      {
+        "word": "fidelis",
+        "pronunciation": "/fiˈdeː.lis/",
+        "translation": "忠诚的，忠实的",
+        "partOfSpeech": "形容词",
+        "example": "Amicus meus est piger et non fidelis. Non iam ei credo.",
+        "exampleTranslation": "我的朋友懒惰而且不忠诚。我不再相信他了。"
+      },
+      {
+        "word": "iam",
+        "pronunciation": "/jam/",
+        "translation": "已经，现在",
+        "partOfSpeech": "副词",
+        "example": "Amicus meus est piger et non fidelis. Non iam ei credo.",
+        "exampleTranslation": "我的朋友懒惰而且不忠诚。我不再相信他了。"
+      },
+      {
+        "word": "credo",
+        "pronunciation": "/ˈkreː.doː/",
+        "translation": "相信，信任",
+        "partOfSpeech": "动词",
+        "example": "Amicus meus est piger et non fidelis. Non iam ei credo.",
+        "exampleTranslation": "我的朋友懒惰而且不忠诚。我不再相信他了。"
+      },
+      {
+        "word": "intellego",
+        "pronunciation": "/inˈtel.le.ɡoː/",
+        "translation": "理解，明白",
+        "partOfSpeech": "动词",
+        "example": "Intellegimus. Sed non omnes homines sunt mali. Sunt multi viri boni et fideles.",
+        "exampleTranslation": "我们理解。但并非所有人都是坏人。有许多善良而忠诚的人。"
+      },
+      {
+        "word": "invenio",
+        "pronunciation": "/inˈwe.ni.oː/",
+        "translation": "找到，发现",
+        "partOfSpeech": "动词",
+        "example": "Verum dicis. Fortasse inveniam amicum bonum.",
+        "exampleTranslation": "你说得对。也许我会找到一个好朋友。"
+      },
+      {
+        "word": "fides",
+        "pronunciation": "/ˈfi.deːs/",
+        "translation": "信任，忠诚",
+        "partOfSpeech": "名词",
+        "example": "Certe. Virtus et fides magni momenti sunt.",
+        "exampleTranslation": "当然。美德和忠诚非常重要。"
+      },
+      {
+        "word": "momentum",
+        "pronunciation": "/moːˈmen.tum/",
+        "translation": "重要性，意义",
+        "partOfSpeech": "名词",
+        "example": "Certe. Virtus et fides magni momenti sunt.",
+        "exampleTranslation": "当然。美德和忠诚非常重要。"
+      }
+    ]
+  }
+}

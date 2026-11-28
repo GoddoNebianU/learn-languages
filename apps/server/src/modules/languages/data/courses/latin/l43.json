@@ -1,0 +1,251 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus ad forum ambulat ut cibum emat.",
+        "Amicus eius Lucius cum eo venit ut forum spectet.",
+        "Multae tabernae in foro sunt, et multi homines ibi laborant."
+      ],
+      [
+        "Marcus panem et caseum emit ut cenam bonam paret.",
+        "Tanta est multitudo ut vix transire possint.",
+        "Lucius tam defessus est ut in taberna considat."
+      ],
+      [
+        "Marcus dicit: 'Festinemus ut ante noctem domum redeamus.'",
+        "Itaque celeriter omnia parant et domum ambulant.",
+        "Tam laeti sunt ut totam viam rideant."
+      ]
+    ],
+    "translation": "马库斯走到广场去，以便买食物。他的朋友卢修斯和他一起来，以便看看广场。广场上有很多店铺，许多人在那里工作。马库斯买了面包和奶酪，以便准备一顿丰盛的晚餐。人群如此之多，以至于他们几乎无法通过。卢修斯如此疲惫，以至于他在一家店铺里坐下。马库斯说：“我们快点吧，以便在夜晚之前回到家。”于是他们迅速准备好一切，走回家去。他们如此高兴，以至于一路上都在笑。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Cur in forum venisti?"],
+        "translation": "你为什么来广场？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["In forum veni ut libros emerem."],
+        "translation": "我来广场是为了买书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Tantus est numerus librorum ut eligere non possim."],
+        "translation": "书如此之多，以至于我无法选择。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ego quoque saepe haesito, sed hodie certum consilium habeo."
+        ],
+        "translation": "我也常常犹豫，但今天我有明确的计划。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quem librum emere vis?"],
+        "translation": "你想买哪本书？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Librum de historia Romanorum emere volo ut melius intellegam."
+        ],
+        "translation": "我想买一本关于罗马人历史的书，以便更好地理解。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Tam multos libros habes ut domus tua bibliotheca sit."],
+        "translation": "你有如此多的书，以至于你的家就像一座图书馆。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Verum est, sed hic liber mihi necessarius est."],
+        "translation": "确实如此，但这本书对我来说是必需的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego te adiuvabo ut celerius invenias."],
+        "translation": "我会帮你，以便你更快找到。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Gratias tibi ago. Tam benigna es ut semper tibi confidam."
+        ],
+        "translation": "谢谢你。你如此善良，以至于我总是信任你。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 目的从句与结果从句\n\n### 一、目的从句（ut/ne + 虚拟式）\n目的从句表示主句动作的目的或意图，由连词 **ut**（以便）或 **ne**（以免）引导，动词使用**虚拟式**。时态通常与主句时态相呼应：\n- 主句为现在时或将来时 → 目的从句用**虚拟式现在时**\n- 主句为过去时 → 目的从句用**虚拟式未完成时**\n\n**例句：**\n- *Marcus ad forum ambulat **ut cibum emat**.* 马库斯走到广场去，**以便买食物**。\n- *Festinemus **ut ante noctem domum redeamus**.* 我们快点吧，**以便在夜晚之前回到家**。\n- *Claude fenestram **ne frigus intret**.* 关上窗户，**以免寒冷进来**。\n\n**注意：** 目的从句中，如果主句主语与从句主语相同，拉丁语常省略从句主语；若不同，动词应使用相应的人称形式；通常不必另加代词。例如可说 *Marcum rogat ut veniat*，不必写作 *Marcum rogat ut is veniat*。\n\n### 二、结果从句（ut + 虚拟式）\n结果从句表示主句动作导致的结果，也由 **ut** 引导，动词用**虚拟式**。与目的从句不同，结果从句通常在主句中有**指示词**（如 *tam* 如此、*tantus* 如此大的、*ita* 这样、*sic* 如此、*adeo* 到如此程度）与之呼应。\n\n**例句：**\n- *Tanta est multitudo **ut vix transire possint**.* 人群如此之多，**以至于他们几乎无法通过**。\n- *Lucius tam defessus est **ut in taberna considat**.* 卢修斯如此疲惫，**以至于他在一家店铺里坐下**。\n- *Tam laeti sunt **ut totam viam rideant**.* 他们如此高兴，**以至于一路上都在笑**。\n\n**结果从句的否定**用 *ut non*（以至于不），而目的从句的否定用 *ne*（以免）。\n\n### 三、目的从句与结果从句的区别\n| 特征 | 目的从句 | 结果从句 |\n|------|----------|----------|\n| 连词 | ut / ne | ut / ut non |\n| 动词语气 | 虚拟式 | 虚拟式 |\n| 主句指示词 | 通常无 | 常有 tam, tantus, ita, sic, adeo |\n| 语义 | 意图、目的 | 实际结果 |\n| 时态呼应 | 严格遵循时态序列 | 仍受时态序列约束：主句为 primary 序列（现在时/将来时）时，用现在或完成时虚拟式；主句为 secondary 序列（过去时）时，用未完成或过去完成时虚拟式；可表达相对时间。 |\n\n### 四、虚拟式现在时回顾（第四变位）\n以 *audio, audire*（听）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | audiam | audiamus |\n| 第二人称 | audias | audiatis |\n| 第三人称 | audiat | audiant |\n\n**注意：** 第四变位虚拟式现在时以 *-a-* 为标志，与直陈式现在时（audio, audis, audit...）不同。\n\n### 五、常见错误提醒\n1. 目的从句中误用直陈式：必须用虚拟式。\n2. 结果从句缺少指示词：虽然指示词有时可省略，但初学者应保留以明确逻辑。\n3. 混淆 *ne* 和 *ut non*：目的否定用 *ne*，结果否定用 *ut non*。\n\n**练习建议：** 翻译句子时，先判断主句是否有指示词，再判断从句是目的还是结果。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的目的从句：Marcus ad forum ambulat ______ cibum emat.",
+        "options": ["ut", "ne", "quod", "cum"],
+        "answer": 0,
+        "explanation": "目的从句用 ut + 虚拟式，表示“以便买食物”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的否定目的从句：Claude fenestram ______ frigus intret.",
+        "options": ["ut", "ne", "ut non", "non"],
+        "answer": 1,
+        "explanation": "否定目的从句用 ne + 虚拟式，表示“以免寒冷进来”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的连词填空：Tanta est multitudo ______ vix transire possint.",
+        "answer": "ut",
+        "explanation": "结果从句用 ut + 虚拟式，主句有指示词 tanta，表示“如此多以至于”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将动词变为虚拟式现在时：Festinemus ut ante noctem domum ______ (redeo).",
+        "answer": "redeamus",
+        "explanation": "目的从句中，主句为现在时虚拟式（劝告），从句用虚拟式现在时，第一人称复数 redeamus。"
+      }
+    ]
+  },
+  "title": "第43课：目的与结果从句",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "caseus",
+        "pronunciation": "/ˈka.se.us/",
+        "translation": "奶酪",
+        "partOfSpeech": "名词",
+        "example": "Marcus panem et caseum emit ut cenam bonam paret.",
+        "exampleTranslation": "马库斯买了面包和奶酪，以便准备一顿丰盛的晚餐。"
+      },
+      {
+        "word": "pareo",
+        "pronunciation": "/ˈpa.re.oː/",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "Marcus panem et caseum emit ut cenam bonam paret.",
+        "exampleTranslation": "马库斯买了面包和奶酪，以便准备一顿丰盛的晚餐。"
+      },
+      {
+        "word": "tantus",
+        "pronunciation": "/ˈtan.tus/",
+        "translation": "如此大的",
+        "partOfSpeech": "形容词",
+        "example": "Tantus est numerus librorum ut eligere non possim.",
+        "exampleTranslation": "书如此之多，以至于我无法选择。"
+      },
+      {
+        "word": "multitudo",
+        "pronunciation": "/mul.tiˈtuː.doː/",
+        "translation": "人群",
+        "partOfSpeech": "名词",
+        "example": "Tanta est multitudo ut vix transire possint.",
+        "exampleTranslation": "人群如此之大，以至于他们几乎无法通过。"
+      },
+      {
+        "word": "vix",
+        "pronunciation": "/wiks/",
+        "translation": "几乎不",
+        "partOfSpeech": "副词",
+        "example": "Tanta est multitudo ut vix transire possint.",
+        "exampleTranslation": "人群如此之大，以至于他们几乎无法通过。"
+      },
+      {
+        "word": "transeo",
+        "pronunciation": "/ˈtrans.e.oː/",
+        "translation": "通过",
+        "partOfSpeech": "动词",
+        "example": "Tanta est multitudo ut vix transire possint.",
+        "exampleTranslation": "人群如此之大，以至于他们几乎无法通过。"
+      },
+      {
+        "word": "defessus",
+        "pronunciation": "/deːˈfes.sus/",
+        "translation": "疲惫的",
+        "partOfSpeech": "形容词",
+        "example": "Lucius tam defessus est ut in taberna considat.",
+        "exampleTranslation": "卢修斯如此疲惫，以至于他在小酒馆里坐了下来。"
+      },
+      {
+        "word": "consido",
+        "pronunciation": "/konˈsiː.doː/",
+        "translation": "坐下",
+        "partOfSpeech": "动词",
+        "example": "Lucius tam defessus est ut in taberna considat.",
+        "exampleTranslation": "卢修斯如此疲惫，以至于他在小酒馆里坐了下来。"
+      },
+      {
+        "word": "festino",
+        "pronunciation": "/fesˈtiː.noː/",
+        "translation": "赶快",
+        "partOfSpeech": "动词",
+        "example": "Marcus dicit: 'Festinemus ut ante noctem domum redeamus.'",
+        "exampleTranslation": "马库斯说：“让我们赶快，以便在夜晚之前回家。”"
+      },
+      {
+        "word": "nox",
+        "pronunciation": "/noks/",
+        "translation": "夜晚",
+        "partOfSpeech": "名词",
+        "example": "Marcus dicit: 'Festinemus ut ante noctem domum redeamus.'",
+        "exampleTranslation": "马库斯说：“让我们赶快，以便在夜晚之前回家。”"
+      },
+      {
+        "word": "rideo",
+        "pronunciation": "/ˈriː.de.oː/",
+        "translation": "笑",
+        "partOfSpeech": "动词",
+        "example": "Tam laeti sunt ut totam viam rideant.",
+        "exampleTranslation": "他们如此高兴，以至于一路上都在笑。"
+      },
+      {
+        "word": "numerus",
+        "pronunciation": "/ˈnu.me.rus/",
+        "translation": "数量",
+        "partOfSpeech": "名词",
+        "example": "Tantus est numerus librorum ut eligere non possim.",
+        "exampleTranslation": "书如此之多，以至于我无法选择。"
+      },
+      {
+        "word": "haesito",
+        "pronunciation": "/ˈhae̯.si.toː/",
+        "translation": "犹豫，踌躇",
+        "partOfSpeech": "动词",
+        "example": "Ego quoque saepe haesito, sed hodie certum consilium habeo.",
+        "exampleTranslation": "我也常常犹豫，但今天我有明确的计划。"
+      },
+      {
+        "word": "benignus",
+        "pronunciation": "/beˈniŋ.nus/",
+        "translation": "仁慈的，和蔼的",
+        "partOfSpeech": "形容词",
+        "example": "Gratias tibi ago. Tam benigna es ut semper tibi confidam.",
+        "exampleTranslation": "谢谢你。你如此善良，以至于我总是信任你。"
+      },
+      {
+        "word": "confido",
+        "pronunciation": "/konˈfiː.doː/",
+        "translation": "信任，信赖",
+        "partOfSpeech": "动词",
+        "example": "Gratias tibi ago. Tam benigna es ut semper tibi confidam.",
+        "exampleTranslation": "谢谢你。你如此善良，以至于我总是信任你。"
+      }
+    ]
+  }
+}

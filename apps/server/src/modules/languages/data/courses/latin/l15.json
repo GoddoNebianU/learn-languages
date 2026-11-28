@@ -1,0 +1,237 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōmae sumus, in urbe antīquā.",
+        "Via Sacra est longa et clāra.",
+        "Multī hominēs in viā ambulant."
+      ],
+      [
+        "Ad Forum Rōmānum īmus.",
+        "Ibi templa et statuae pulchrae sunt.",
+        "Ex Forō ad Colossēum ambulāmus."
+      ],
+      [
+        "Sub caelō apertō stāmus.",
+        "Dē glōriā Rōmae antīquae audīmus.",
+        "In urbe multa vidēmus."
+      ]
+    ],
+    "translation": "我们在罗马，在这座古老的城市里。圣道又长又著名。许多人在街上行走。我们前往罗马广场。那里有美丽的神庙和雕像。我们从广场走向斗兽场。我们站在开阔的天空下。我们听说古罗马的荣耀。在这座城市里我们看到许多东西。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lūcius",
+        "sentences": [
+          "Salvē! Ego sum Lūcius.",
+          "Ad Forum Rōmānum īre volō.",
+          "Ubi est Forum?"
+        ],
+        "translation": "你好！我是卢修斯。我想去罗马广场。广场在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Salvē, Lūcī!",
+          "Forum est prope.",
+          "Per viam Sacram ambulā."
+        ],
+        "translation": "你好，卢修斯！广场很近。沿着圣道走。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Grātiās tibi agō!", "Et ubi est Colossēum?"],
+        "translation": "谢谢你！那斗兽场在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Colossēum est post Forum.",
+          "Ex Forō ad Colossēum ambulā.",
+          "Id magnum est."
+        ],
+        "translation": "斗兽场在广场后面。从广场走向斗兽场。它很大。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Bene!", "Dē monte Palātīnō quoque audīre volō."],
+        "translation": "好的！我也想听听关于帕拉蒂尼山的事。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Mōns Palātīnus est prope Colossēum.",
+          "In monte multae domūs antīquae sunt.",
+          "Ī ad montem!"
+        ],
+        "translation": "帕拉蒂尼山在斗兽场附近。山上有许多古老的房屋。去山上吧！",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 介词与宾格、夺格的搭配\n\n拉丁语介词要求其宾语使用特定的格，最常见的搭配是宾格（accūsātīvus）和夺格（ablātīvus）。掌握介词的格支配是正确理解和表达空间关系、方向、来源、伴随等意义的关键。\n\n### 1. 支配宾格的介词\n\n这类介词通常表示方向、朝向、进入、经过等动态含义。\n\n| 介词 | 含义 | 例句 | 翻译 |\n|------|------|------|------|\n| ad | 向、到、接近 | Ad Forum ambulāmus. | 我们走向广场。 |\n| in | 进入、到……里（表方向） | In urbem intrant. | 他们进入城市。 |\n| per | 穿过、沿着 | Per viam Sacram ambulā. | 沿着圣道走。 |\n| post | 在……后面（表方向或位置） | Post Forum est Colossēum. | 斗兽场在广场后面。 |\n| prope | 在……附近（也可支配宾格） | Prope Forum sumus. | 我们在广场附近。 |\n\n注意：介词 `in` 既可以支配宾格（表示进入、朝向），也可以支配夺格（表示在……内部、在……上），需要根据语境区分。\n\n### 2. 支配夺格的介词\n\n这类介词通常表示位置、来源、离开、伴随、工具、方式等静态或分离含义。\n\n| 介词 | 含义 | 例句 | 翻译 |\n|------|------|------|------|\n| in | 在……里、在……上（表位置） | In urbe sumus. | 我们在城市里。 |\n| ex / ē | 从……出来、出自 | Ex Forō ambulāmus. | 我们从广场走出来。 |\n| dē | 关于、从……下来 | Dē glōriā Rōmae audīmus. | 我们听到关于罗马荣耀的事。 |\n| sub | 在……下面（表位置） | Sub caelō stāmus. | 我们站在天空下。 |\n| cum | 和……一起 | Cum amīcīs ambulō. | 我和朋友们一起走。 |\n| sine | 没有、无 | Sine timōre vīvimus. | 我们无所畏惧地生活。 |\n| ā / ab | 被、从、离开 | Ā magistrō docēmur. | 我们被老师教导。 |\n\n### 3. 介词 `in` 的双重格支配\n\n`in` 是最常见的介词之一，其格支配取决于动词表达的是静态位置还是动态方向：\n\n- 支配夺格：表示位置（在哪里）\n  - In urbe sumus. （我们在城市里。）\n  - In viā stant. （他们站在街上。）\n- 支配宾格：表示方向（进入哪里）\n  - In urbem intrant. （他们进入城市。）\n  - In viam currunt. （他们跑向街道。）\n\n### 4. 介词短语在句中的位置\n\n拉丁语语序灵活，但介词短语通常紧跟在它所修饰的动词或名词之后，或置于句首以强调地点或方向。初学者可遵循“主语 + 宾语 + 动词 + 介词短语”的常见顺序。\n\n### 5. 常见错误提醒\n\n- 不要混淆 `ad` 和 `in`：`ad` 表示“到……附近、朝向”，不强调进入内部；`in` + 宾格强调进入内部。\n- `ex` 和 `dē` 都表示“从……”，但 `ex` 更强调从内部出来，`dē` 更强调从表面下来或关于某话题。\n- 介词短语中的名词必须使用正确的格，形容词修饰该名词时也要保持格、数、性一致。\n\n### 6. 本课词汇与短语总结\n\n- ad Forum Rōmānum：到罗马广场\n- in urbe：在城市里\n- per viam Sacram：沿着圣道\n- ex Forō：从广场\n- post Forum：在广场后面\n- dē glōriā：关于荣耀\n- sub caelō：在天空下\n- prope Colossēum：在斗兽场附近\n- in monte：在山上"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的介词短语完成句子：Puerī ______ ambulant.（男孩们在街上行走。）",
+        "options": ["in viā", "in viam", "ad viā", "ex viā"],
+        "answer": 0,
+        "explanation": "表示“在街上”这一静态位置，介词 in 支配夺格，via 的夺格单数是 viā，因此选 in viā。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的介词短语完成句子：Fēminae ______ intrant.（女人们进入神庙。）",
+        "options": ["in templō", "in templum", "ad templō", "ex templō"],
+        "answer": 1,
+        "explanation": "表示“进入神庙”这一动态方向，介词 in 支配宾格，templum 的宾格单数是 templum，因此选 in templum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的介词填空：Discipulī ______ scholā exeunt.（学生们从学校出来。）",
+        "answer": "ex",
+        "explanation": "表示“从……出来”，介词 ex 支配夺格，scholā 是 schola 的夺格单数，因此填 ex。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的介词填空：Amīcī ______ Forum ambulant.（朋友们走向广场。）",
+        "answer": "ad",
+        "explanation": "表示“走向、朝向”，介词 ad 支配宾格，Forum 是 Forum 的宾格单数，因此填 ad。"
+      }
+    ]
+  },
+  "title": "第15课：介词与宾格、夺格",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "sacer",
+        "pronunciation": "/ˈsa.ker/",
+        "translation": "神圣的",
+        "partOfSpeech": "形容词",
+        "example": "Salvē, Lūcī! Forum est prope. Per viam Sacram ambulā.",
+        "exampleTranslation": "你好，卢修斯！广场很近。沿着圣道走。"
+      },
+      {
+        "word": "homō",
+        "pronunciation": "/ˈho.moː/",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "Multī hominēs in viā ambulant.",
+        "exampleTranslation": "许多人在路上行走。"
+      },
+      {
+        "word": "eō",
+        "pronunciation": "/ˈe.oː/",
+        "translation": "去，走",
+        "partOfSpeech": "动词",
+        "example": "Salvē! Ego sum Lūcius. Ad Forum Rōmānum īre volō. Ubi est Forum?",
+        "exampleTranslation": "你好！我是卢修斯。我想去罗马广场。广场在哪里？"
+      },
+      {
+        "word": "Colosseum",
+        "pronunciation": "/ko.losˈseː.um/",
+        "translation": "罗马斗兽场",
+        "partOfSpeech": "名词",
+        "example": "Grātiās tibi agō! Et ubi est Colossēum?",
+        "exampleTranslation": "谢谢你！那斗兽场在哪里？"
+      },
+      {
+        "word": "sub",
+        "pronunciation": "/sub/",
+        "translation": "在……下面",
+        "partOfSpeech": "介词",
+        "example": "Sub caelō apertō stāmus.",
+        "exampleTranslation": "我们站在开阔的天空下。"
+      },
+      {
+        "word": "caelum",
+        "pronunciation": "/ˈkae̯.lum/",
+        "translation": "天空",
+        "partOfSpeech": "名词",
+        "example": "Sub caelō apertō stāmus.",
+        "exampleTranslation": "我们站在开阔的天空下。"
+      },
+      {
+        "word": "apertus",
+        "pronunciation": "/aˈper.tus/",
+        "translation": "开阔的，敞开的",
+        "partOfSpeech": "形容词",
+        "example": "Sub caelō apertō stāmus.",
+        "exampleTranslation": "我们站在开阔的天空下。"
+      },
+      {
+        "word": "gloria",
+        "pronunciation": "/ˈɡloː.ri.a/",
+        "translation": "荣耀，光荣",
+        "partOfSpeech": "名词",
+        "example": "Dē glōriā Rōmae antīquae audīmus.",
+        "exampleTranslation": "我们听到关于古罗马的荣耀。"
+      },
+      {
+        "word": "antiquus",
+        "pronunciation": "/anˈtiː.kʷus/",
+        "translation": "古老的，古代的",
+        "partOfSpeech": "形容词",
+        "example": "Mōns Palātīnus est prope Colossēum. In monte multae domūs antīquae sunt. Ī ad montem!",
+        "exampleTranslation": "帕拉蒂尼山在斗兽场附近。山上有许多古老的房屋。去山上吧！"
+      },
+      {
+        "word": "volō",
+        "pronunciation": "/ˈwo.loː/",
+        "translation": "想要，愿意",
+        "partOfSpeech": "动词",
+        "example": "Salvē! Ego sum Lūcius. Ad Forum Rōmānum īre volō. Ubi est Forum?",
+        "exampleTranslation": "你好！我是卢修斯。我想去罗马广场。广场在哪里？"
+      },
+      {
+        "word": "prope",
+        "pronunciation": "/ˈpro.pe/",
+        "translation": "附近",
+        "partOfSpeech": "副词",
+        "example": "Salvē, Lūcī! Forum est prope. Per viam Sacram ambulā.",
+        "exampleTranslation": "你好，卢修斯！广场很近。沿着圣道走。"
+      },
+      {
+        "word": "per",
+        "pronunciation": "/per/",
+        "translation": "通过，沿着",
+        "partOfSpeech": "介词",
+        "example": "Salvē, Lūcī! Forum est prope. Per viam Sacram ambulā.",
+        "exampleTranslation": "你好，卢修斯！广场很近。沿着圣道走。"
+      },
+      {
+        "word": "mons",
+        "pronunciation": "/mons/",
+        "translation": "山",
+        "partOfSpeech": "名词",
+        "example": "Bene! Dē monte Palātīnō quoque audīre volō.",
+        "exampleTranslation": "好的！我也想听听关于帕拉蒂尼山的事。"
+      },
+      {
+        "word": "Palātīnus",
+        "pronunciation": "/pa.laːˈtiː.nus/",
+        "translation": "帕拉蒂尼的",
+        "partOfSpeech": "形容词",
+        "example": "Bene! Dē monte Palātīnō quoque audīre volō.",
+        "exampleTranslation": "好的！我也想听听关于帕拉蒂尼山的事。"
+      },
+      {
+        "word": "mōns",
+        "pronunciation": "/moːns/",
+        "translation": "山",
+        "partOfSpeech": "名词",
+        "example": "Mōns Palātīnus est prope Colossēum. In monte multae domūs antīquae sunt. Ī ad montem!",
+        "exampleTranslation": "帕拉蒂尼山在斗兽场附近。山上有许多古老的房屋。去山上吧！"
+      }
+    ]
+  }
+}

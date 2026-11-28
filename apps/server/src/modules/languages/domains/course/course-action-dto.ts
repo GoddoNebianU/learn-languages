@@ -1,0 +1,111 @@
+import { generateValidator } from "@/modules/languages/validate";
+import z from "zod";
+import type { ActionResult } from "@/modules/languages/action-result";
+
+type ChapterItemType =
+  "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
+
+// ============================================
+// 共享输入 schema
+// ============================================
+
+const courseIdSchema = z.string().min(1).max(100);
+const itemIdSchema = z.string().min(1).max(100);
+
+// ============================================
+// 社区——输入 schema
+// ============================================
+
+const schemaActionInputAddComment = z.object({
+  courseId: courseIdSchema,
+  content: z.string().min(1).max(2000),
+  chapterItemId: itemIdSchema.optional(),
+});
+export const validateActionInputAddComment = generateValidator(
+  schemaActionInputAddComment,
+);
+
+const schemaActionInputSubmitRating = z.object({
+  courseId: courseIdSchema,
+  rating: z.number().int().min(1).max(5),
+  review: z.string().max(1000).optional(),
+});
+export const validateActionInputSubmitRating = generateValidator(
+  schemaActionInputSubmitRating,
+);
+
+// ============================================
+// 报名——输入 schema
+// ============================================
+
+const schemaActionInputEnrollCourse = z.object({
+  courseId: courseIdSchema,
+});
+export type ActionInputEnrollCourse = z.infer<
+  typeof schemaActionInputEnrollCourse
+>;
+export const validateActionInputEnrollCourse = generateValidator(
+  schemaActionInputEnrollCourse,
+);
+
+const schemaActionInputUnenrollCourse = z.object({
+  courseId: courseIdSchema,
+});
+export type ActionInputUnenrollCourse = z.infer<
+  typeof schemaActionInputUnenrollCourse
+>;
+export const validateActionInputUnenrollCourse = generateValidator(
+  schemaActionInputUnenrollCourse,
+);
+
+// ============================================
+// 输出类型
+// ============================================
+
+export type ActionOutputCourse = {
+  id: string;
+  title: string;
+  description: string;
+  language: string;
+  learnerLanguage: string;
+};
+
+export type ActionOutputPublicCourse = ActionOutputCourse & {
+  chapterCount: number;
+};
+
+export type ActionOutputChapter = {
+  id: string;
+  courseId: string;
+  title: string;
+  sortOrder: number;
+};
+
+export type ActionOutputChapterItem = {
+  id: string;
+  chapterId: string;
+  courseId: string;
+  type: ChapterItemType;
+  title: string;
+  sortOrder: number;
+  content: LessonContent | null;
+};
+
+import type { LessonContent } from "./course-content-schemas";
+
+// ============================================
+// Action 结果类型
+// ============================================
+
+export type ActionOutputGetPublicCourses = ActionResult<
+  ActionOutputPublicCourse[]
+>;
+export type ActionOutputSearchPublicCourses = ActionResult<
+  ActionOutputPublicCourse[]
+>;
+export type ActionOutputEnrollCourse = ActionResult;
+export type ActionOutputUnenrollCourse = ActionResult;
+export type ActionOutputGetEnrolledCourses = ActionResult<
+  ActionOutputPublicCourse[]
+>;
+export type ActionOutputCheckEnrollment = ActionResult<{ enrolled: boolean }>;

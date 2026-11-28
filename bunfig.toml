@@ -1,0 +1,7 @@
+[install]
+# 与 pnpm 迁移前的行为一致：不自动生成 exact 版本。
+exact = false
+
+[test]
+# 测试发现从仓库根开始；node_modules 由 Bun 默认忽略。
+root = "."

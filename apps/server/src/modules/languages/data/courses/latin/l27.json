@@ -1,0 +1,250 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōmae multa aedificia magna aedificantur.",
+        "Templum ā fabrīs perītīs aedificātur.",
+        "Columnae ā servīs portantur."
+      ],
+      [
+        "Mūrī altī ā mīlitibus pōnuntur.",
+        "Via nova ab incolīs cōnstruitur.",
+        "Pontēs firmī ā magistrīs fīunt."
+      ],
+      [
+        "Opus ā cīvibus laudātur.",
+        "Urbs ā rēge dēfenditur.",
+        "Aedificia ā virīs et fēminīs cūrantur."
+      ]
+    ],
+    "translation": "在罗马，许多大型建筑正在被建造。神庙由熟练的工匠建造。柱子由奴隶搬运。高墙由士兵筑起。新路由居民修建。坚固的桥梁由工头建造。这项工程受到公民的赞扬。城市由国王保卫。建筑由男人和女人们照料。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quis hoc templum aedificat?"],
+        "translation": "谁在建造这座神庙？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Templum ā fabrīs perītīs aedificātur."],
+        "translation": "神庙由熟练的工匠建造。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ā quibus columnae portantur?"],
+        "translation": "柱子由谁搬运？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Columnae ā servīs portantur."],
+        "translation": "柱子由奴隶搬运。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Mūrī ā quibus pōnuntur?"],
+        "translation": "墙由谁筑起？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Mūrī ā mīlitibus pōnuntur."],
+        "translation": "墙由士兵筑起。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Via nova ab incolīs cōnstruitur."],
+        "translation": "新路由居民修建。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Pontēs firmī ā magistrīs fīunt."],
+        "translation": "坚固的桥梁由工头建造。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Opus ā cīvibus laudātur."],
+        "translation": "这项工程受到公民的赞扬。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Urbs ā rēge dēfenditur."],
+        "translation": "城市由国王保卫。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 被动语态中的夺格施动者\n\n在拉丁语中，被动语态的句子中，动作的执行者（施动者）通常用夺格（Ablative）表示。如果施动者是人，通常使用介词 ā/ab（在元音或 h 前用 ab，在辅音前用 ā）加上夺格名词。如果施动者是非人的事物或抽象概念，则通常直接使用夺格，不加介词。\n\n### 基本结构\n\n被动语态 + 夺格施动者（ā/ab + 夺格）\n\n例如：\n- Templum ā fabrīs aedificātur. （神庙由工匠们建造。）\n- Columnae ā servīs portantur. （柱子由奴隶们搬运。）\n- Mūrī ā mīlitibus pōnuntur. （墙由士兵们筑起。）\n\n### 介词 ā/ab 的用法\n\n- ā 用于辅音前：ā fabrīs, ā servīs, ā mīlitibus\n- ab 用于元音或 h 前：ab incolīs, ab amīcīs, ab hostibus\n\n注意：如果施动者是代词或形容词，也可能使用夺格，但介词的使用规则相同。\n\n### 与主动语态的对比\n\n主动语态：主语（主格） + 动词主动形式 + 宾语（宾格）\n被动语态：主语（主格，受动者） + 动词被动形式 + 施动者（夺格，通常带 ā/ab）\n\n例如：\n- 主动：Fabrī templum aedificant. （工匠们建造神庙。）\n- 被动：Templum ā fabrīs aedificātur. （神庙由工匠们建造。）\n\n### 夺格施动者的其他例子\n\n- Via ab incolīs cōnstruitur. （道路由居民修建。）\n- Pontēs ā magistrīs fīunt. （桥梁由工头建造。）\n- Opus ā cīvibus laudātur. （工程受到公民的赞扬。）\n- Urbs ā rēge dēfenditur. （城市由国王保卫。）\n\n### 注意\n\n1. 如果施动者不是人，而是工具、手段或原因，通常使用夺格而不加介词，称为“工具夺格”或“原因夺格”。例如：\n   - Mīles gladiō pugnat. （士兵用剑战斗。）\n   - Urbs flammīs dēlētur. （城市被火焰摧毁。）\n\n2. 在被动语态中，如果施动者是人，必须使用 ā/ab + 夺格；如果施动者是物，则通常不加介词。\n\n3. 夺格施动者的位置比较灵活，可以放在句首、句中或句末，但通常紧跟在动词之后或之前。\n\n### 练习提示\n\n在翻译被动语态的句子时，先找出主语（受动者），再找出动词的被动形式，最后确定施动者（夺格）。注意区分 ā/ab 的用法。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子正确表达了“神庙由工匠们建造”？",
+        "options": [
+          "Templum ā fabrīs aedificātur.",
+          "Templum ā fabrōs aedificātur.",
+          "Templum ā fabrī aedificātur.",
+          "Templum ā fabrīs aedificant."
+        ],
+        "answer": 0,
+        "explanation": "被动语态中，施动者用 ā + 夺格，fabrīs 是 faber（工匠）的复数夺格，动词 aedificātur 是被动形式。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在句子“Columnae ā servīs portantur”中，“ā servīs”表示什么？",
+        "options": ["柱子被搬运", "由奴隶们", "奴隶们搬运", "柱子是奴隶"],
+        "answer": 1,
+        "explanation": "ā servīs 是夺格施动者，表示动作的执行者“由奴隶们”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成句子：Mūrī ā mīlitibus ______ (pōnō) .",
+        "answer": "pōnuntur",
+        "explanation": "被动语态现在时，主语 mūrī 是复数，动词 pōnō 的第三人称复数被动形式是 pōnuntur。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将主动句“Fabrī templum aedificant”改为被动句：Templum ______ fabrīs aedificātur.",
+        "answer": "ā",
+        "explanation": "被动语态中，施动者用人时需加介词 ā（在辅音前）。"
+      }
+    ]
+  },
+  "title": "第27课：夺格施动者",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "aedificō",
+        "pronunciation": "ae̯ˈdi.fi.koː",
+        "translation": "建造",
+        "partOfSpeech": "动词",
+        "example": "Quis hoc templum aedificat?",
+        "exampleTranslation": "谁在建造这座神庙？"
+      },
+      {
+        "word": "faber",
+        "pronunciation": "ˈfa.ber",
+        "translation": "工匠",
+        "partOfSpeech": "名词",
+        "example": "Templum ā fabrīs perītīs aedificātur.",
+        "exampleTranslation": "神庙由熟练的工匠建造。"
+      },
+      {
+        "word": "perītus",
+        "pronunciation": "peˈriː.tus",
+        "translation": "熟练的",
+        "partOfSpeech": "形容词",
+        "example": "Templum ā fabrīs perītīs aedificātur.",
+        "exampleTranslation": "神庙由熟练的工匠建造。"
+      },
+      {
+        "word": "columna",
+        "pronunciation": "koˈlum.na",
+        "translation": "柱子",
+        "partOfSpeech": "名词",
+        "example": "Ā quibus columnae portantur?",
+        "exampleTranslation": "柱子由谁搬运？"
+      },
+      {
+        "word": "murus",
+        "pronunciation": "ˈmu.rus",
+        "translation": "城墙",
+        "partOfSpeech": "名词",
+        "example": "Mūrī ā quibus pōnuntur?",
+        "exampleTranslation": "墙由谁筑起？"
+      },
+      {
+        "word": "incola",
+        "pronunciation": "ˈin.ko.la",
+        "translation": "居民",
+        "partOfSpeech": "名词",
+        "example": "Via nova ab incolīs cōnstruitur.",
+        "exampleTranslation": "新路由居民修建。"
+      },
+      {
+        "word": "construo",
+        "pronunciation": "ˈkon.stru.oː",
+        "translation": "修建",
+        "partOfSpeech": "动词",
+        "example": "Via nova ab incolīs cōnstruitur.",
+        "exampleTranslation": "新路由居民修建。"
+      },
+      {
+        "word": "pons",
+        "pronunciation": "pons",
+        "translation": "桥梁",
+        "partOfSpeech": "名词",
+        "example": "Pontēs firmī ā magistrīs fīunt.",
+        "exampleTranslation": "坚固的桥梁由工头建造。"
+      },
+      {
+        "word": "firmus",
+        "pronunciation": "ˈfir.mus",
+        "translation": "坚固的",
+        "partOfSpeech": "形容词",
+        "example": "Pontēs firmī ā magistrīs fīunt.",
+        "exampleTranslation": "坚固的桥梁由工头建造。"
+      },
+      {
+        "word": "fīō",
+        "pronunciation": "ˈfiː.oː",
+        "translation": "被建造",
+        "partOfSpeech": "动词",
+        "example": "Pontēs firmī ā magistrīs fīunt.",
+        "exampleTranslation": "坚固的桥梁由工头建造。"
+      },
+      {
+        "word": "opus",
+        "pronunciation": "ˈo.pus",
+        "translation": "工程",
+        "partOfSpeech": "名词",
+        "example": "Opus ā cīvibus laudātur.",
+        "exampleTranslation": "这项工程受到公民的赞扬。"
+      },
+      {
+        "word": "cīvis",
+        "pronunciation": "ˈkiː.wis",
+        "translation": "公民",
+        "partOfSpeech": "名词",
+        "example": "Opus ā cīvibus laudātur.",
+        "exampleTranslation": "这项工程受到公民的赞扬。"
+      },
+      {
+        "word": "rēx",
+        "pronunciation": "/reːks/",
+        "translation": "国王",
+        "partOfSpeech": "名词",
+        "example": "Urbs ā rēge dēfenditur.",
+        "exampleTranslation": "城市由国王保卫。"
+      },
+      {
+        "word": "dēfendō",
+        "pronunciation": "/deːˈfen.doː/",
+        "translation": "保卫",
+        "partOfSpeech": "动词",
+        "example": "Urbs ā rēge dēfenditur.",
+        "exampleTranslation": "城市由国王保卫。"
+      },
+      {
+        "word": "cūrō",
+        "pronunciation": "/ˈkuː.roː/",
+        "translation": "照料",
+        "partOfSpeech": "动词",
+        "example": "Aedificia ā virīs et fēminīs cūrantur.",
+        "exampleTranslation": "建筑物由男人们和女人们照料。"
+      }
+    ]
+  }
+}

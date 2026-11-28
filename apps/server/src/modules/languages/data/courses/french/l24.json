@@ -1,0 +1,241 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Samedi dernier, je suis allé au marché avec ma sœur.",
+        "Nous avons acheté des fruits et des légumes frais.",
+        "Ensuite, nous avons pris un café à la terrasse d'un petit restaurant."
+      ],
+      [
+        "L'après-midi, j'ai fait du sport au parc.",
+        "J'ai joué au football avec mes amis pendant deux heures.",
+        "Après le match, nous avons bu un jus d'orange."
+      ],
+      [
+        "Le soir, je suis resté à la maison.",
+        "J'ai regardé un film français et j'ai lu un peu.",
+        "Je me suis couché tôt parce que j'étais fatigué."
+      ],
+      [
+        "Dimanche, ma sœur et moi, nous sommes allés au cinéma.",
+        "Nous avons vu une comédie très drôle.",
+        "Nous avons adoré ce week-end ensemble."
+      ]
+    ],
+    "translation": "上周六，我和姐姐去了市场。我们买了新鲜的水果和蔬菜。然后，我们在一家小餐馆的露台上喝了咖啡。\n\n下午，我在公园做了运动。我和朋友们踢了两个小时的足球。比赛后，我们喝了橙汁。\n\n晚上，我待在家里。我看了一部法国电影，还看了一会儿书。我很早就睡了，因为我累了。\n\n星期天，我和姐姐去了电影院。我们看了一部非常搞笑的喜剧。我们非常喜欢这个一起度过的周末。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Salut Paul ! Comment était ton week-end ?"],
+        "translation": "你好，保罗！你的周末怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Salut Marie ! Il était super, merci.",
+          "Samedi, je suis allé au marché avec ma sœur."
+        ],
+        "translation": "你好，玛丽！很棒，谢谢。周六，我和姐姐去了市场。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Qu'est-ce que vous avez acheté ?"],
+        "translation": "你们买了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Nous avons acheté des fruits et des légumes.",
+          "Ensuite, nous avons pris un café."
+        ],
+        "translation": "我们买了水果和蔬菜。然后，我们喝了咖啡。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et l'après-midi ?"],
+        "translation": "那下午呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "J'ai fait du sport au parc.",
+          "J'ai joué au football avec mes amis."
+        ],
+        "translation": "我在公园做了运动。我和朋友们踢了足球。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu as vu le match ?"],
+        "translation": "你看了比赛吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je l'ai vu et j'ai adoré !",
+          "Et toi, qu'est-ce que tu as fait ?"
+        ],
+        "translation": "是的，我看了，而且我很喜欢！你呢，你做了什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je suis allée au cinéma avec des amies.",
+          "Nous avons vu une comédie."
+        ],
+        "translation": "我和朋友们去了电影院。我们看了一部喜剧。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Génial ! On a passé un bon week-end tous les deux."],
+        "translation": "太棒了！我们俩都度过了一个愉快的周末。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "dernier",
+        "pronunciation": "/dɛʁ.nje/",
+        "translation": "上一个的，最近的",
+        "partOfSpeech": "形容词",
+        "example": "Samedi dernier, je suis allé au marché avec ma sœur.",
+        "exampleTranslation": "上周六，我和我姐姐（妹妹）一起去了市场。"
+      },
+      {
+        "word": "marché",
+        "pronunciation": "/maʁ.ʃe/",
+        "translation": "市场，集市",
+        "partOfSpeech": "名词",
+        "example": "Salut Marie ! Il était super, merci. Samedi, je suis allé au marché avec ma sœur.",
+        "exampleTranslation": "你好，玛丽！很棒，谢谢。周六，我和姐姐去了市场。"
+      },
+      {
+        "word": "fruit",
+        "pronunciation": "/fʁɥi/",
+        "translation": "水果",
+        "partOfSpeech": "名词",
+        "example": "Nous avons acheté des fruits et des légumes. Ensuite, nous avons pris un café.",
+        "exampleTranslation": "我们买了水果和蔬菜。然后，我们喝了咖啡。"
+      },
+      {
+        "word": "légume",
+        "pronunciation": "/le.ɡym/",
+        "translation": "蔬菜",
+        "partOfSpeech": "名词",
+        "example": "Nous avons acheté des fruits et des légumes. Ensuite, nous avons pris un café.",
+        "exampleTranslation": "我们买了水果和蔬菜。然后，我们喝了咖啡。"
+      },
+      {
+        "word": "frais",
+        "pronunciation": "/fʁɛ/",
+        "translation": "新鲜的",
+        "partOfSpeech": "形容词",
+        "example": "Nous avons acheté des fruits et des légumes frais.",
+        "exampleTranslation": "我们买了新鲜的水果和蔬菜。"
+      },
+      {
+        "word": "de un",
+        "pronunciation": "/də œ̃/",
+        "translation": "……的（de + un 缩合为 d'un）",
+        "partOfSpeech": "介词",
+        "example": "Ensuite, nous avons pris un café à la terrasse d'un petit restaurant.",
+        "exampleTranslation": "然后，我们在一家小餐馆的露天座位上喝了杯咖啡。"
+      },
+      {
+        "word": "de le",
+        "pronunciation": "/də lə/",
+        "translation": "……的（de + le 缩合为 du）",
+        "partOfSpeech": "介词",
+        "example": "J'ai fait du sport au parc. J'ai joué au football avec mes amis.",
+        "exampleTranslation": "我在公园做了运动。我和朋友们踢了足球。"
+      },
+      {
+        "word": "match",
+        "pronunciation": "/matʃ/",
+        "translation": "比赛",
+        "partOfSpeech": "名词",
+        "example": "Tu as vu le match ?",
+        "exampleTranslation": "你看了比赛吗？"
+      },
+      {
+        "word": "jus",
+        "pronunciation": "/ʒy/",
+        "translation": "果汁",
+        "partOfSpeech": "名词",
+        "example": "Après le match, nous avons bu un jus d'orange.",
+        "exampleTranslation": "比赛之后，我们喝了一杯橙汁。"
+      },
+      {
+        "word": "orange",
+        "pronunciation": "/ɔ.ʁɑ̃ʒ/",
+        "translation": "橙子的，橙味的",
+        "partOfSpeech": "形容词",
+        "example": "Après le match, nous avons bu un jus d'orange.",
+        "exampleTranslation": "比赛之后，我们喝了一杯橙汁。"
+      },
+      {
+        "word": "fatiguer",
+        "pronunciation": "/fa.ti.ɡe/",
+        "translation": "使疲劳（此处为过去分词作形容词：fatigué，疲倦的）",
+        "partOfSpeech": "动词",
+        "example": "Je me suis couché tôt parce que j'étais fatigué.",
+        "exampleTranslation": "我很早就睡了，因为我累了。"
+      },
+      {
+        "word": "comédie",
+        "pronunciation": "/kɔ.me.di/",
+        "translation": "喜剧（电影）",
+        "partOfSpeech": "名词",
+        "example": "Je suis allée au cinéma avec des amies. Nous avons vu une comédie.",
+        "exampleTranslation": "我和朋友们去了电影院。我们看了一部喜剧。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复合过去时（Le passé composé）综合复习\n\n复合过去时用于描述过去发生的、已经完成的动作。它由**助动词（avoir 或 être）的现在时 + 过去分词**构成。\n\n### 1. 助动词的选择\n\n- **大多数动词**用助动词 **avoir**（有）：\n  - J'**ai** acheté des fruits. （我买了水果。）\n  - Nous **avons** pris un café. （我们喝了咖啡。）\n- **常用助动词 être 的不及物动词（如 aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir 等）及代词式动词**用助动词 **être**（是）：\n  - Je **suis** allé au marché. （我去了市场。）\n  - Elle **est** restée à la maison. （她待在家里。）\n\n**常用助动词 être 的动词**：aller（去）、venir（来）、arriver（到达）、partir（出发）、entrer（进入）、sortir（出去）、monter（上去）、descendre（下去）、rester（停留）、tomber（摔倒）、naître（出生）、mourir（死亡）等。\n\n### 2. 过去分词的构成\n\n| 动词类型 | 原形 | 过去分词 | 规则 |\n| --- | --- | --- | --- |\n| 第一组 | parler | parlé | -er → -é |\n| 第二组 | finir | fini | -ir → -i |\n| 第三组 | prendre | pris | 不规则 |\n| 第三组 | voir | vu | 不规则 |\n| 第三组 | faire | fait | 不规则 |\n| 第三组 | lire | lu | 不规则 |\n| 第三组 | boire | bu | 不规则 |\n\n### 3. 过去分词的性数配合\n\n- **用 avoir 作助动词时**，过去分词通常不变，但**如果直接宾语代词（me, te, le, la, nous, vous, les 等）位于动词前**，则要与该宾语进行性数配合：\n  - J'ai vu la comédie. → Je **l'**ai **vue**. （我看了这部喜剧。）\n  - Nous avons acheté les fruits. → Nous **les** avons **achetés**. （我们买了这些水果。）\n- **用 être 作助动词的非代词式动词**，过去分词必须与**主语**进行性数配合；代词式动词中，若自反代词是间接宾语，则过去分词不配合（如 Elle s'est lavé les mains）：\n  - Il est allé. / Elle est allée. / Ils sont allés. / Elles sont allées.\n\n### 4. 否定与疑问\n\n- 否定：ne + 助动词 + pas + 过去分词\n  - Je **n'**ai **pas** vu ce film. （我没看过这部电影。）\n- 疑问：助动词 + 主语 + 过去分词？\n  - **As**-tu vu le match ? （你看了比赛吗？）\n\n### 5. 时间状语\n\n常与复合过去时连用：hier（昨天）、samedi dernier（上周六）、la semaine dernière（上周）、déjà（已经）、ne... jamais（从未）。\n\n### 6. 例句对比\n\n- J'ai fait du sport. （我做了运动。）\n- Je suis allé au parc. （我去了公园。）\n- Elle a pris le café. （她喝了咖啡。）\n- Elles sont parties tôt. （她们很早就出发了。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的助动词：Hier, je ______ allé au cinéma.",
+        "options": ["ai", "suis", "es", "est"],
+        "answer": 1,
+        "explanation": "动词 aller 在复合过去时中用助动词 être，且主语 je 对应 suis，所以选 suis。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的过去分词形式：Elle a ______ une comédie.",
+        "options": ["vu", "vue", "vus", "vues"],
+        "answer": 0,
+        "explanation": "助动词是 avoir，且直接宾语 une comédie 位于动词后，过去分词不配合，用 vu。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的复合过去时填空：Nous ______ (prendre) un café hier matin.",
+        "answer": "avons pris",
+        "explanation": "prendre 用助动词 avoir，主语 nous 对应 avons，过去分词为 pris。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的复合过去时填空：Elles ______ (partir) très tôt.",
+        "answer": "sont parties",
+        "explanation": "partir 用助动词 être，主语 Elles 是阴性复数，过去分词要配合，加 -es。"
+      }
+    ]
+  },
+  "title": "第24课：综合应用：讲述上周末"
+}

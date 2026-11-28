@@ -41,3 +41,8 @@ secrets/*
 # 工具会话残留（playwright MCP 页面快照）
 .playwright-mcp/
 !.env.example
+
+# server runtime secrets
+apps/server/.env
+apps/server/.env.production
+apps/server/generated/

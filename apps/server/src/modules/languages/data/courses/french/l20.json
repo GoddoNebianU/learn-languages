@@ -1,0 +1,222 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Paul et Marie visitent la ville. Ils veulent voir les monuments les plus célèbres.",
+        "Paul dit : « Le musée d'art est plus intéressant que le parc, mais la cathédrale est le plus beau monument de la ville. »"
+      ],
+      [
+        "Marie demande : « Comment aller à la cathédrale ? » Paul répond : « Va tout droit, puis tourne à gauche. La cathédrale est en face de la banque. »",
+        "Ils marchent ensemble dans la rue principale. La ville est plus grande que leur village."
+      ],
+      [
+        "Après la visite, ils prennent le métro pour aller au restaurant. Le restaurant est moins cher que le café près de la gare.",
+        "Marie dit : « Ce restaurant est le meilleur de la ville ! » Paul est d'accord."
+      ],
+      [
+        "Le soir, ils rentrent à l'hôtel. Ils sont fatigués mais heureux. La journée est la plus belle de leurs vacances."
+      ]
+    ],
+    "translation": "今天，保罗和玛丽参观城市。他们想看最著名的纪念碑。保罗说：“艺术博物馆比公园更有趣，但大教堂是城市里最美的纪念碑。”玛丽问：“怎么去大教堂？”保罗回答：“一直走，然后左转。大教堂在银行对面。”他们一起走在主街上。城市比他们的村庄大。参观之后，他们乘地铁去餐厅。餐厅比火车站附近的咖啡馆便宜。玛丽说：“这家餐厅是城里最好的！”保罗同意。晚上，他们回到酒店。他们很累但很开心。这一天是他们假期中最美好的一天。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Marie, regarde la carte !",
+          "Le musée est plus loin que la cathédrale."
+        ],
+        "translation": "玛丽，看地图！博物馆比大教堂更远。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, mais la cathédrale est le plus beau monument.",
+          "Allons-y d'abord !"
+        ],
+        "translation": "是的，但大教堂是最美的纪念碑。我们先去那里吧！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "D'accord.",
+          "Pour aller à la cathédrale, prends le bus numéro 5."
+        ],
+        "translation": "好的。去大教堂，坐5路公交车。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Où est l'arrêt de bus ?",
+          "Il est devant la pharmacie ?"
+        ],
+        "translation": "公交车站在哪里？在药店前面吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Non, il est derrière la banque.",
+          "Tourne à droite après le feu."
+        ],
+        "translation": "不，在银行后面。过了红绿灯右转。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Merci !",
+          "Et pour le déjeuner, quel restaurant est le meilleur ?"
+        ],
+        "translation": "谢谢！那午餐呢，哪家餐厅最好？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Le petit restaurant près de la gare est moins cher et meilleur que le grand.",
+          "Prenons le métro !"
+        ],
+        "translation": "火车站附近的小餐厅比大餐厅更便宜也更好吃。我们坐地铁吧！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Bonne idée !",
+          "La station de métro est à côté du musée."
+        ],
+        "translation": "好主意！地铁站就在博物馆旁边。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "cathédrale",
+        "pronunciation": "/ka.te.dʁal/",
+        "translation": "大教堂",
+        "partOfSpeech": "名词",
+        "example": "Marie, regarde la carte ! Le musée est plus loin que la cathédrale.",
+        "exampleTranslation": "玛丽，看地图！博物馆比大教堂更远。"
+      },
+      {
+        "word": "marcher",
+        "pronunciation": "/maʁ.ʃe/",
+        "translation": "走，步行",
+        "partOfSpeech": "动词",
+        "example": "Ils marchent ensemble dans la rue principale. La ville est plus grande que leur village.",
+        "exampleTranslation": "他们一起走在主街上。这座城市比他们的村庄更大。"
+      },
+      {
+        "word": "principal",
+        "pronunciation": "/pʁɛ̃.si.pal/",
+        "translation": "主要的",
+        "partOfSpeech": "形容词",
+        "example": "Ils marchent ensemble dans la rue principale. La ville est plus grande que leur village.",
+        "exampleTranslation": "他们一起走在主街上。这座城市比他们的村庄更大。"
+      },
+      {
+        "word": "village",
+        "pronunciation": "/vi.laʒ/",
+        "translation": "村庄",
+        "partOfSpeech": "名词",
+        "example": "Ils marchent ensemble dans la rue principale. La ville est plus grande que leur village.",
+        "exampleTranslation": "他们一起走在主街上。这座城市比他们的村庄更大。"
+      },
+      {
+        "word": "visite",
+        "pronunciation": "/vi.zit/",
+        "translation": "参观，游览",
+        "partOfSpeech": "名词",
+        "example": "Après la visite, ils prennent le métro pour aller au restaurant. Le restaurant est moins cher que le café près de la gare.",
+        "exampleTranslation": "参观之后，他们乘地铁去餐馆。这家餐馆比火车站附近的咖啡馆更便宜。"
+      },
+      {
+        "word": "vacance",
+        "pronunciation": "/va.kɑ̃s/",
+        "translation": "假期",
+        "partOfSpeech": "名词",
+        "example": "Le soir, ils rentrent à l'hôtel. Ils sont fatigués mais heureux. La journée est la plus belle de leurs vacances.",
+        "exampleTranslation": "晚上，他们回到酒店。他们很累但很开心。这一天是他们假期中最美好的一天。"
+      },
+      {
+        "word": "carte",
+        "pronunciation": "/kaʁt/",
+        "translation": "地图",
+        "partOfSpeech": "名词",
+        "example": "Marie, regarde la carte ! Le musée est plus loin que la cathédrale.",
+        "exampleTranslation": "玛丽，看地图！博物馆比大教堂更远。"
+      },
+      {
+        "word": "arrêt",
+        "pronunciation": "/a.ʁɛ/",
+        "translation": "车站（公交站）",
+        "partOfSpeech": "名词",
+        "example": "Où est l'arrêt de bus ? Il est devant la pharmacie ?",
+        "exampleTranslation": "公交车站在哪里？在药店前面吗？"
+      },
+      {
+        "word": "pharmacie",
+        "pronunciation": "/faʁ.ma.si/",
+        "translation": "药店",
+        "partOfSpeech": "名词",
+        "example": "Où est l'arrêt de bus ? Il est devant la pharmacie ?",
+        "exampleTranslation": "公交车站在哪里？在药店前面吗？"
+      },
+      {
+        "word": "station",
+        "pronunciation": "/sta.sjɔ̃/",
+        "translation": "车站（地铁站）",
+        "partOfSpeech": "名词",
+        "example": "Bonne idée ! La station de métro est à côté du musée.",
+        "exampleTranslation": "好主意！地铁站就在博物馆旁边。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：比较级、最高级、命令式与方位介词\n\n### 1. 比较级 (Comparatif)\n\n比较级用于比较两个事物的性质、程度。\n\n- **更…… (plus ... que)**：Paul est **plus** grand **que** Marie. (保罗比玛丽高。)\n- **不那么…… (moins ... que)**：Ce livre est **moins** intéressant **que** l'autre. (这本书不如那本有趣。)\n- **和……一样 (aussi ... que)**：Elle est **aussi** intelligente **que** son frère. (她和她的兄弟一样聪明。)\n\n**注意**：形容词需与主语性数配合。例如：\n- Il est plus **grand** qu'elle. (他比她高。)\n- Elle est plus **grande** que lui. (她比他高。)\n\n### 2. 最高级 (Superlatif)\n\n最高级表示“最……”，形式为：**le/la/les plus/moins + 形容词**。\n\n- C'est **le plus beau** monument de la ville. (这是城里最美的纪念碑。)\n- Marie est **la plus jeune** de la classe. (玛丽是班上最年轻的。)\n\n**特殊形式**：\n- bon → **meilleur** (更好) → **le meilleur** (最好)\n- mauvais → **pire** (更坏) → **le pire** (最坏)\n\n例句：Ce restaurant est **le meilleur** de la ville. (这家餐厅是城里最好的。)\n\n### 3. 命令式 (Impératif)\n\n命令式用于发出指令、建议，只有三个人称：tu, nous, vous。\n\n**构成**：直接使用现在时变位，但去掉主语代词。\n\n| 动词 | tu | nous | vous |\n|------|-----|------|------|\n| aller (去) | va | allons | allez |\n| tourner (转) | tourne | tournons | tournez |\n| prendre (乘) | prends | prenons | prenez |\n\n**例句**：\n- **Va** tout droit ! (一直走！)\n- **Tournez** à gauche ! (左转！)\n- **Prenons** le métro ! (我们坐地铁吧！)\n\n**注意**：第一组规则动词在 tu 形式中要去掉词尾 -s：\n- tu tournes → **Tourne** ! (而不是 Tournes !)\n\n### 4. 方位介词 (Prépositions de lieu)\n\n| 介词 | 含义 | 例句 |\n|------|------|------|\n| à côté de | 在……旁边 | La banque est **à côté du** musée. |\n| en face de | 在……对面 | La cathédrale est **en face de** la banque. |\n| devant | 在……前面 | L'arrêt est **devant** la pharmacie. |\n| derrière | 在……后面 | Le bus est **derrière** la banque. |\n| près de | 在……附近 | Le restaurant est **près de** la gare. |\n| loin de | 离……远 | Le musée est **loin de** l'hôtel. |\n\n**注意**：介词后接名词时，需与定冠词缩合：\n- à côté **du** musée (阳性单数)\n- à côté **de la** banque (阴性单数)\n- à côté **des** magasins (复数)\n\n### 5. 综合运用\n\n在问路和指路时，常结合命令式与方位介词：\n- **Va** tout droit, puis **tourne** à gauche. La cathédrale est **en face de** la banque.\n- **Prenez** le bus numéro 5. L'arrêt est **devant** la pharmacie.\n\n比较级和最高级用于评价地点：\n- Ce musée est **plus intéressant que** le parc.\n- C'est **le plus beau** monument de la ville."
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez la forme correcte : La cathédrale est ______ monument de la ville.",
+        "options": ["plus beau", "le plus beau", "aussi beau", "moins beau"],
+        "answer": 1,
+        "explanation": "最高级表示“最……”，形式为 le/la/les plus + 形容词。此处 monument 为阳性单数，故用 le plus beau。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle phrase est correcte pour donner un ordre à une personne (tu) ?",
+        "options": [
+          "Tu tournes à gauche.",
+          "Tourne à gauche !",
+          "Tournes à gauche !",
+          "Tourner à gauche."
+        ],
+        "answer": 1,
+        "explanation": "命令式 tu 形式去掉主语代词，且第一组规则动词要去掉词尾 -s，故为 Tourne à gauche !"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec la préposition correcte : La banque est ______ face de la cathédrale.",
+        "answer": "en",
+        "explanation": "固定搭配 en face de 表示“在……对面”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec la forme correcte du verbe aller (impératif, tu) : ______ tout droit, puis tourne à gauche.",
+        "answer": "Va",
+        "explanation": "动词 aller 的命令式 tu 形式为 Va。"
+      }
+    ]
+  },
+  "title": "第20课：综合应用：城市导览"
+}

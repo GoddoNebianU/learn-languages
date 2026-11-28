@@ -1,0 +1,285 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In urbe nostra multi viri clari sunt.",
+        "Marcus autem inter omnes viros clarissimus est.",
+        "Nemo enim in dicendo aut in scribendo ei par est."
+      ],
+      [
+        "Senatores eum saepe laudant, quod consilio optimo utitur.",
+        "Populus quoque eum amat, quia semper pro civibus laborat.",
+        "Multi dicunt eum esse ducem fortissimum totius rei publicae."
+      ],
+      [
+        "Ipse tamen modestus est et honores non quaerit.",
+        "Amici eius putant eum dignum esse summo honore.",
+        "Itaque statuam ei in foro ponere constituunt."
+      ]
+    ],
+    "translation": "在我们的城市里有许多著名的人。然而，马库斯在所有人中是最著名的。因为无论在演讲还是写作方面，没有人能与他匹敌。元老们经常称赞他，因为他运用最卓越的智慧。人民也爱戴他，因为他总是为公民们工作。许多人说他是整个共和国最勇敢的领袖。然而他自己却很谦逊，不追求荣誉。他的朋友们认为他配得上最高的荣誉。因此，他们决定在广场上为他立一座雕像。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quem virum optimum esse iudicas?"],
+        "translation": "你认为谁是最优秀的人？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Sine dubio Gaium optimum esse puto."],
+        "translation": "我毫无疑问地认为盖乌斯是最优秀的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Cur eum optimum esse credis?"],
+        "translation": "你为什么相信他是最优秀的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quia et sapientissimus et iustissimus est."],
+        "translation": "因为他既是最有智慧的，也是最公正的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Nonne Titus quoque vir bonus est?"],
+        "translation": "难道提图斯不也是一个好人吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Bonus est, sed Gaius melior est."],
+        "translation": "他是好人，但盖乌斯更好。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quis igitur inter omnes fortissimus est?"],
+        "translation": "那么在所有人中谁是最勇敢的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Gaius certe fortissimus est."],
+        "translation": "盖乌斯肯定是最勇敢的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Video te Gaium maxime admirari."],
+        "translation": "我看你非常钦佩盖乌斯。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita est; nemo enim virtute eum superat."],
+        "translation": "是的；因为没有人能在美德上超过他。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词最高级\n\n拉丁语形容词最高级表示“最……的”，通常由形容词词干加后缀 **-issimus, -issima, -issimum** 构成，并按第一/第二变格法变格。例如：\n\n- **clarus**（著名的）→ **clarissimus, -a, -um**（最著名的）\n- **fortis**（勇敢的）→ **fortissimus, -a, -um**（最勇敢的）\n- **sapiens**（智慧的）→ **sapientissimus, -a, -um**（最有智慧的）\n\n### 构成规则\n\n1. 对于第一/第二变格法形容词（如 **bonus, -a, -um**），去掉属格单数词尾 **-i**，得到词干，再加 **-issimus, -issima, -issimum**。\n   - **bonus** 的最高级是不规则形式 **optimus, -a, -um**，不按 **-issimus** 规则构成；标准拉丁语中不存在 **bonissimus**。\n   - **longus** → **longissimus**\n   - **pulcher** → **pulcherrimus**（注意：以 **-er** 结尾的形容词直接加 **-rimus**）\n\n2. 对于第三变格法形容词（如 **fortis, -e**），去掉属格单数词尾 **-is**，得到词干，再加 **-issimus, -issima, -issimum**。\n   - **fortis** → 词干 **fort-** → **fortissimus**\n   - **sapiens** → 词干 **sapient-** → **sapientissimus**\n   - **felix** → 词干 **felic-** → **felicissimus**\n\n3. 以 **-er** 结尾的形容词，最高级直接在阳性主格单数形式后加 **-rimus, -rima, -rimum**。\n   - **pulcher** → **pulcherrimus**\n   - **acer** → **acerrimus**\n   - **miser** → **miserrimus**\n\n4. 一些以 **-ilis** 结尾的形容词，最高级加 **-limus, -lima, -limum**。\n   - **facilis** → **facillimus**\n   - **difficilis** → **difficillimus**\n   - **similis** → **simillimus**\n   - **dissimilis** → **dissimillimus**\n\n### 不规则最高级\n\n一些常用形容词的最高级形式不规则，需要单独记忆：\n\n| 原级 | 比较级 | 最高级 |\n|------|--------|--------|\n| **bonus, -a, -um**（好的） | **melior, -ius** | **optimus, -a, -um** |\n| **malus, -a, -um**（坏的） | **peior, -ius** | **pessimus, -a, -um** |\n| **magnus, -a, -um**（大的） | **maior, -ius** | **maximus, -a, -um** |\n| **parvus, -a, -um**（小的） | **minor, -us** | **minimus, -a, -um** |\n| **multus, -a, -um**（多的） | **plūrēs, plūra** | **plurimus, -a, -um** |\n\n### 最高级的用法\n\n最高级通常与属格或 **inter** + 宾格连用，表示“在……之中最……”。\n\n- **Marcus est clarissimus omnium.**（马库斯是所有人中最著名的。）\n- **Gaius est fortissimus inter omnes.**（盖乌斯是所有人中最勇敢的。）\n\n最高级也可以单独使用，表示“非常……的”，即绝对最高级。\n\n- **Vir sapientissimus**（一个非常有智慧的人）\n- **Femina pulcherrima**（一个非常美丽的女人）\n\n### 与比较级的对比\n\n| 级别 | 形式 | 含义 | 例句 |\n|------|------|------|------|\n| 原级 | **clarus** | 著名的 | **Marcus clarus est.**（马库斯是著名的。） |\n| 比较级 | **clarior** | 更著名的 | **Marcus clarior est quam Gaius.**（马库斯比盖乌斯更著名。） |\n| 最高级 | **clarissimus** | 最著名的 | **Marcus clarissimus omnium est.**（马库斯是所有人中最著名的。） |\n\n### 副词的最高级\n\n副词的最高级通常由形容词最高级词干（如 **clarissim-**）加 **-ē** 构成，词尾为 **-issimē**；不能说由中性宾格单数构成（中性宾格单数是 **clarissimum**）。\n\n- **clarus** → **clarissime**（最著名地）\n- **fortis** → **fortissime**（最勇敢地）\n- **sapiens** → **sapientissime**（最有智慧地）\n\n不规则副词最高级：\n\n- **bene**（好）→ **optime**（最好地）\n- **male**（坏）→ **pessime**（最坏地）\n- **magnopere**（非常）→ **maxime**（最，尤其）\n- **parum**（少）→ **minime**（最少，完全不）\n\n### 注意事项\n\n1. 最高级形容词必须与所修饰的名词保持性、数、格一致。\n2. 比较级和最高级不能混淆：比较级用于两者之间的比较，最高级用于三者或以上。\n3. 拉丁语中最高级常与 **quam** 连用，表示“尽可能……”，如 **quam clarissimus**（尽可能著名的）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是形容词“fortis”（勇敢的）的最高级形式？",
+        "options": ["fortior", "fortissimus", "fortis", "fortiter"],
+        "answer": 1,
+        "explanation": "第三变格法形容词 fortis 的最高级由词干 fort- 加 -issimus 构成，即 fortissimus。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“Marcus est clarissimus omnium.” 这句话中 clarissimus 的意思是？",
+        "options": ["更著名的", "著名的", "最著名的", "非常著名地"],
+        "answer": 2,
+        "explanation": "clarissimus 是 clarus 的最高级，表示“最著名的”，与属格 omnium 连用表示“所有人中最著名的”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用形容词 bonus 的最高级填空：Gaius est vir ______ (最优秀的).",
+        "answer": "optimus",
+        "explanation": "bonus 的最高级是不规则形式 optimus。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用形容词 pulcher 的最高级填空：Haec femina est ______ (最美丽的).",
+        "answer": "pulcherrima",
+        "explanation": "以 -er 结尾的形容词 pulcher 的最高级为 pulcherrimus，阴性形式为 pulcherrima。"
+      }
+    ]
+  },
+  "title": "第34课：形容词最高级",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "inter",
+        "pronunciation": "/ˈɪn.tɛr/",
+        "translation": "在……之间",
+        "partOfSpeech": "介词",
+        "example": "Quis igitur inter omnes fortissimus est?",
+        "exampleTranslation": "那么在所有人中谁是最勇敢的？"
+      },
+      {
+        "word": "enim",
+        "pronunciation": "/ˈɛ.nɪm/",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "Ita est; nemo enim virtute eum superat.",
+        "exampleTranslation": "是的；因为没有人能在美德上超过他。"
+      },
+      {
+        "word": "aut",
+        "pronunciation": "/aʊt/",
+        "translation": "或者",
+        "partOfSpeech": "连词",
+        "example": "Nemo enim in dicendo aut in scribendo ei par est.",
+        "exampleTranslation": "因为无论是在演讲还是写作上，没有人能与他匹敌。"
+      },
+      {
+        "word": "par",
+        "pronunciation": "/paːr/",
+        "translation": "相等的，匹敌的",
+        "partOfSpeech": "形容词",
+        "example": "Nemo enim in dicendo aut in scribendo ei par est.",
+        "exampleTranslation": "因为无论是在演讲还是写作上，没有人能与他匹敌。"
+      },
+      {
+        "word": "quia",
+        "pronunciation": "/ˈkʷi.a/",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "Quia et sapientissimus et iustissimus est.",
+        "exampleTranslation": "因为他既是最有智慧的，也是最公正的。"
+      },
+      {
+        "word": "pro",
+        "pronunciation": "/proː/",
+        "translation": "为了",
+        "partOfSpeech": "介词",
+        "example": "Populus quoque eum amat, quia semper pro civibus laborat.",
+        "exampleTranslation": "人民也爱戴他，因为他总是为公民们操劳。"
+      },
+      {
+        "word": "totus",
+        "pronunciation": "/ˈtoː.tʊs/",
+        "translation": "整个的，全部的",
+        "partOfSpeech": "形容词",
+        "example": "Multi dicunt eum esse ducem fortissimum totius rei publicae.",
+        "exampleTranslation": "许多人说他是整个国家最勇敢的领袖。"
+      },
+      {
+        "word": "modestus",
+        "pronunciation": "/mɔˈdɛs.tʊs/",
+        "translation": "谦逊的，有节制的",
+        "partOfSpeech": "形容词",
+        "example": "Ipse tamen modestus est et honores non quaerit.",
+        "exampleTranslation": "然而他自己却很谦逊，不追求荣誉。"
+      },
+      {
+        "word": "dignus",
+        "pronunciation": "/ˈdɪŋ.nʊs/",
+        "translation": "值得的，应得的",
+        "partOfSpeech": "形容词",
+        "example": "Amici eius putant eum dignum esse summo honore.",
+        "exampleTranslation": "他的朋友们认为他配得上最高的荣誉。"
+      },
+      {
+        "word": "summus",
+        "pronunciation": "/ˈsʊm.mʊs/",
+        "translation": "最高的，至上的",
+        "partOfSpeech": "形容词",
+        "example": "Amici eius putant eum dignum esse summo honore.",
+        "exampleTranslation": "他的朋友们认为他配得上最高的荣誉。"
+      },
+      {
+        "word": "constituo",
+        "pronunciation": "/kɔnˈstɪ.tu.oː/",
+        "translation": "决定，安排",
+        "partOfSpeech": "动词",
+        "example": "Itaque statuam ei in foro ponere constituunt.",
+        "exampleTranslation": "因此他们决定在广场上为他树立一座雕像。"
+      },
+      {
+        "word": "iudico",
+        "pronunciation": "/ˈjuː.dɪ.koː/",
+        "translation": "判断，认为",
+        "partOfSpeech": "动词",
+        "example": "Quem virum optimum esse iudicas?",
+        "exampleTranslation": "你认为谁是最优秀的人？"
+      },
+      {
+        "word": "dubium",
+        "pronunciation": "ˈdu.bi.um",
+        "translation": "疑问",
+        "partOfSpeech": "名词",
+        "example": "Sine dubio Gaium optimum esse puto.",
+        "exampleTranslation": "我毫无疑问地认为盖乌斯是最优秀的。"
+      },
+      {
+        "word": "sapiens",
+        "pronunciation": "ˈsa.pi.ens",
+        "translation": "智慧的",
+        "partOfSpeech": "形容词",
+        "example": "Quia et sapientissimus et iustissimus est.",
+        "exampleTranslation": "因为他既是最有智慧的，也是最公正的。"
+      },
+      {
+        "word": "iustus",
+        "pronunciation": "ˈjus.tus",
+        "translation": "公正的",
+        "partOfSpeech": "形容词",
+        "example": "Quia et sapientissimus et iustissimus est.",
+        "exampleTranslation": "因为他既是最有智慧的，也是最公正的。"
+      },
+      {
+        "word": "Titus",
+        "pronunciation": "ˈti.tus",
+        "translation": "提图斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Nonne Titus quoque vir bonus est?",
+        "exampleTranslation": "难道提图斯不也是一个好人吗？"
+      },
+      {
+        "word": "igitur",
+        "pronunciation": "ˈi.ɡi.tur",
+        "translation": "因此，那么",
+        "partOfSpeech": "连词",
+        "example": "Quis igitur inter omnes fortissimus est?",
+        "exampleTranslation": "那么在所有人中谁是最勇敢的？"
+      },
+      {
+        "word": "maxime",
+        "pronunciation": "ˈmak.si.me",
+        "translation": "最，非常",
+        "partOfSpeech": "副词",
+        "example": "Video te Gaium maxime admirari.",
+        "exampleTranslation": "我看你非常钦佩盖乌斯。"
+      },
+      {
+        "word": "admiror",
+        "pronunciation": "adˈmi.ror",
+        "translation": "钦佩，赞赏",
+        "partOfSpeech": "动词",
+        "example": "Video te Gaium maxime admirari.",
+        "exampleTranslation": "我看你非常钦佩盖乌斯。"
+      },
+      {
+        "word": "supero",
+        "pronunciation": "ˈsu.pe.ro",
+        "translation": "超过，胜过",
+        "partOfSpeech": "动词",
+        "example": "Ita est; nemo enim virtute eum superat.",
+        "exampleTranslation": "是的；因为没有人能在美德上超过他。"
+      }
+    ]
+  }
+}

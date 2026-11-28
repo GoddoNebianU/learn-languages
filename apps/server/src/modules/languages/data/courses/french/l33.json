@@ -1,0 +1,233 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Sophie aide son ami Paul à déménager.",
+        "Elle porte les cartons et elle les pose dans le camion.",
+        "Paul la remercie beaucoup."
+      ],
+      [
+        "« Tu peux m'aider avec cette armoire ? » demande Paul.",
+        "Sophie le regarde et elle lui répond : « Oui, bien sûr ! »",
+        "Ils la soulèvent ensemble."
+      ],
+      [
+        "Ensuite, Paul téléphone à sa sœur.",
+        "Il lui demande de venir avec des pizzas.",
+        "Elle lui apporte aussi des boissons."
+      ],
+      [
+        "Après le travail, Sophie dit : « Je te remercie pour cette journée. »",
+        "Paul sourit et il lui offre un cadeau.",
+        "Sophie l'ouvre et elle est très contente."
+      ]
+    ],
+    "translation": "今天，索菲帮助她的朋友保罗搬家。她搬箱子，并把它们放在卡车里。保罗非常感谢她。\n\n“你能帮我搬这个衣柜吗？”保罗问。索菲看着他，回答他：“好的，当然！”他们一起把它抬起来。\n\n然后，保罗给他的姐妹打电话。他请她带披萨来。她也给他带来了饮料。\n\n工作结束后，索菲说：“我感谢你今天（这一天）。”保罗微笑，并送给她一份礼物。索菲打开它，她非常开心。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Sophie, tu peux m'aider ?"],
+        "translation": "索菲，你能帮我吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Oui, je t'aide avec plaisir."],
+        "translation": "好的，我很乐意帮你。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Merci ! Tu vois cette valise ?", "Tu peux la porter ?"],
+        "translation": "谢谢！你看到这个行李箱了吗？你能搬它吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Oui, je la porte.", "Et ces cartons ?"],
+        "translation": "好的，我搬它。那这些箱子呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Peux-tu les mettre dans le camion ?"],
+        "translation": "你能把它们放到卡车里吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Bien sûr, je les mets dans le camion."],
+        "translation": "当然，我把它们放到卡车里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Tu es très gentille.",
+          "Je vais téléphoner à ma sœur.",
+          "Je lui demande de venir."
+        ],
+        "translation": "你真好。我要给我的姐妹打电话。我请她来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["D'accord.", "Tu lui demandes de nous aider ?"],
+        "translation": "好的。你请她来帮我们吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je lui demande de nous aider.",
+          "Elle nous apporte des pizzas."
+        ],
+        "translation": "是的，我请她来帮我们。她给我们带披萨。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Super ! Je te remercie pour ton aide."],
+        "translation": "太好了！我感谢你的帮助。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "déménager",
+        "pronunciation": "demenaʒe",
+        "translation": "搬家；搬走",
+        "partOfSpeech": "动词",
+        "example": "Aujourd'hui, Sophie aide son ami Paul à déménager.",
+        "exampleTranslation": "今天，Sophie帮她的朋友Paul搬家。"
+      },
+      {
+        "word": "porter",
+        "pronunciation": "pɔʁte",
+        "translation": "搬运；提；拿",
+        "partOfSpeech": "动词",
+        "example": "Merci ! Tu vois cette valise ? Tu peux la porter ?",
+        "exampleTranslation": "谢谢！你看到这个行李箱了吗？你能搬它吗？"
+      },
+      {
+        "word": "carton",
+        "pronunciation": "kaʁtɔ̃",
+        "translation": "纸箱；箱子",
+        "partOfSpeech": "名词",
+        "example": "Oui, je la porte. Et ces cartons ?",
+        "exampleTranslation": "好的，我搬它。那这些箱子呢？"
+      },
+      {
+        "word": "poser",
+        "pronunciation": "poze",
+        "translation": "放下；放置",
+        "partOfSpeech": "动词",
+        "example": "Elle porte les cartons et elle les pose dans le camion.",
+        "exampleTranslation": "她搬着纸箱，把它们放在卡车里。"
+      },
+      {
+        "word": "camion",
+        "pronunciation": "kamjɔ̃",
+        "translation": "卡车；货车",
+        "partOfSpeech": "名词",
+        "example": "Peux-tu les mettre dans le camion ?",
+        "exampleTranslation": "你能把它们放到卡车里吗？"
+      },
+      {
+        "word": "armoire",
+        "pronunciation": "aʁmwaʁ",
+        "translation": "衣柜；橱柜",
+        "partOfSpeech": "名词",
+        "example": "« Tu peux m'aider avec cette armoire ? » demande Paul.",
+        "exampleTranslation": "“你能帮我搬这个衣柜吗？”Paul问道。"
+      },
+      {
+        "word": "soulever",
+        "pronunciation": "suləve",
+        "translation": "抬起；举起",
+        "partOfSpeech": "动词",
+        "example": "Ils la soulèvent ensemble.",
+        "exampleTranslation": "他们一起把它抬起来。"
+      },
+      {
+        "word": "pizza",
+        "pronunciation": "pidza",
+        "translation": "披萨；比萨饼",
+        "partOfSpeech": "名词",
+        "example": "Oui, je lui demande de nous aider. Elle nous apporte des pizzas.",
+        "exampleTranslation": "是的，我请她来帮我们。她给我们带披萨。"
+      },
+      {
+        "word": "offrir",
+        "pronunciation": "ɔfʁiʁ",
+        "translation": "赠送；送给",
+        "partOfSpeech": "动词",
+        "example": "Paul sourit et il lui offre un cadeau.",
+        "exampleTranslation": "Paul微笑着，送给她一份礼物。"
+      },
+      {
+        "word": "cadeau",
+        "pronunciation": "kado",
+        "translation": "礼物",
+        "partOfSpeech": "名词",
+        "example": "Paul sourit et il lui offre un cadeau.",
+        "exampleTranslation": "Paul微笑着，送给她一份礼物。"
+      },
+      {
+        "word": "ouvrir",
+        "pronunciation": "uvʁiʁ",
+        "translation": "打开",
+        "partOfSpeech": "动词",
+        "example": "Sophie l'ouvre et elle est très contente.",
+        "exampleTranslation": "Sophie把它打开，她非常高兴。"
+      },
+      {
+        "word": "valise",
+        "pronunciation": "valiz",
+        "translation": "行李箱；手提箱",
+        "partOfSpeech": "名词",
+        "example": "Merci ! Tu vois cette valise ? Tu peux la porter ?",
+        "exampleTranslation": "谢谢！你看到这个行李箱了吗？你能搬它吗？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 直接宾语代词和间接宾语代词\n\n在法语中，为了避免重复，我们使用代词来代替已经提到的名词。直接宾语代词代替直接宾语（没有介词引导），间接宾语代词代替间接宾语（通常由介词 à 引导）。\n\n### 1. 直接宾语代词\n\n| 人称 | 代词 | 例句 | 翻译 |\n|------|------|------|------|\n| 第一人称单数 | me (m') | Il me voit. | 他看见我。 |\n| 第二人称单数 | te (t') | Je te connais. | 我认识你。 |\n| 第三人称单数（阳） | le (l') | Je le regarde. | 我看着他。 |\n| 第三人称单数（阴） | la (l') | Je la vois. | 我看见她。 |\n| 第一人称复数 | nous | Il nous aide. | 他帮助我们。 |\n| 第二人称复数 | vous | Je vous invite. | 我邀请你们。 |\n| 第三人称复数 | les | Je les aime. | 我喜欢他们/她们。 |\n\n**注意**：me, te, le, la 在元音或哑音h开头的动词前要省音：m', t', l'。\n\n### 2. 间接宾语代词\n\n间接宾语代词代替由介词 à 引导的名词或代词。\n\n| 人称 | 代词 | 例句 | 翻译 |\n|------|------|------|------|\n| 第一人称单数 | me (m') | Il me parle. | 他跟我说话。 |\n| 第二人称单数 | te (t') | Je te téléphone. | 我给你打电话。 |\n| 第三人称单数 | lui | Je lui parle. | 我跟他/她说话。 |\n| 第一人称复数 | nous | Il nous parle. | 他跟我们说话。 |\n| 第二人称复数 | vous | Je vous parle. | 我跟你们说话。 |\n| 第三人称复数 | leur | Je leur parle. | 我跟他们/她们说话。 |\n\n**注意**：lui 和 leur 不分阴阳性，都表示“他/她”或“他们/她们”。\n\n### 3. 代词的位置\n\n在现在时中，宾语代词放在动词前面：\n- Je **le** vois. （我看见他。）\n- Il **me** parle. （他跟我说话。）\n\n在否定句中，否定词 ne...pas 放在动词两边，代词放在 ne 和动词之间：\n- Je **ne le** vois **pas**. （我没看见他。）\n- Il **ne me** parle **pas**. （他没跟我说话。）\n\n在复合过去时中，代词放在助动词前面：\n- Je **l'**ai vu. （我看见了他。）\n- Il **m'**a parlé. （他跟我说了话。）\n\n### 4. 直接宾语代词与过去分词配合\n\n在复合过去时中，如果直接宾语代词在动词前，过去分词要与该代词性数配合：\n- Je **la** vois → Je **l'**ai **vue**. （我看见了她。）\n- Je **les** vois → Je **les** ai **vus**. （我看见了他们。）\n\n注意：间接宾语代词不影响过去分词配合。\n\n### 5. 常见动词\n\n- 直接宾语动词：voir（看见）, aimer（喜欢）, connaître（认识）, aider（帮助）, regarder（看）, écouter（听）\n- 间接宾语动词：parler à（对...说话）, téléphoner à（给...打电话）, demander à（请求...）, offrir à（送给...）, répondre à（回答...）\n\n### 6. 例句对比\n\n- Je vois Paul. → Je **le** vois. （我看见保罗。→ 我看见他。）\n- Je parle à Paul. → Je **lui** parle. （我跟保罗说话。→ 我跟他说话。）\n- J'aide Marie. → Je **l'**aide. （我帮助玛丽。→ 我帮助她。）\n- Je téléphone à Marie. → Je **lui** téléphone. （我给玛丽打电话。→ 我给她打电话。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的代词：Je vois Marie. → Je ___ vois.",
+        "options": ["la", "lui", "le", "les"],
+        "answer": 0,
+        "explanation": "Marie 是女性单数，直接宾语代词用 la。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的代词：Je parle à Paul. → Je ___ parle.",
+        "options": ["le", "lui", "la", "les"],
+        "answer": 1,
+        "explanation": "parler à 是间接宾语动词，Paul 是单数第三人称，间接宾语代词用 lui。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Il aide ses amis. → Il ___ aide.",
+        "answer": "les",
+        "explanation": "ses amis 是复数直接宾语，用 les 代替。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je téléphone à mes parents. → Je ___ téléphone.",
+        "answer": "leur",
+        "explanation": "téléphoner à 是间接宾语动词，mes parents 是复数第三人称，间接宾语代词用 leur。"
+      }
+    ]
+  },
+  "title": "第33课：直接宾语代词和间接宾语代词"
+}

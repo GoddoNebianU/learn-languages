@@ -1,0 +1,340 @@
+{
+  "article": {
+    "paragraphs": [
+      ["Ego sum discipula.", "Tu es magister.", "Ille est medicus."],
+      ["Nos sumus agricolae.", "Vos estis poetae.", "Illi sunt nautae."],
+      ["Ego sum femina Romana.", "Tu es vir Graecus.", "Ille est puer bonus."]
+    ],
+    "translation": "我是女学生。你是老师。他是医生。我们是农夫。你们是诗人。他们是水手。我是罗马女人。你是希腊男人。他是好男孩。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce!", "Quis es tu?"],
+        "translation": "你好，马库斯！你是谁？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Salve, Lucia!",
+          "Ego sum discipulus.",
+          "Et tu, quis es?"
+        ],
+        "translation": "你好，露西亚！我是学生。你呢，你是谁？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego sum medica.", "Ubi habitas?"],
+        "translation": "我是医生。你住在哪里？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Habito Romae.", "Estne pater tuus medicus quoque?"],
+        "translation": "我住在罗马。你父亲也是医生吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ita, pater meus est medicus.",
+          "Mater mea est magistra."
+        ],
+        "translation": "是的，我父亲是医生。我母亲是老师。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ego sum filius agricolae.", "Pater meus est agricola."],
+        "translation": "我是农夫的儿子。我父亲是农夫。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vale, Marce!", "Cras te videbo."],
+        "translation": "再见，马库斯！明天见。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Vale, Lucia!", "Cura ut valeas."],
+        "translation": "再见，露西亚！保重。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词“是”的现在时\n\n拉丁语中，动词“是”的不定式为 **esse**。它的现在时变化不规则，需要单独记忆。\n\n### 现在时变位表\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | sum (我是) | sumus (我们是) |\n| 第二人称 | es (你是) | estis (你们是) |\n| 第三人称 | est (他/她/它是) | sunt (他们/她们/它们是) |\n\n### 用法说明\n\n1. **主语省略**：拉丁语中，动词词尾已经表明人称，因此主语代词（ego, tu, nos, vos）通常省略，除非需要强调。例如：\n   - *Sum discipula.* = 我是女学生。（省略了 ego）\n   - *Es magister.* = 你是老师。（省略了 tu）\n\n2. **表语与主语的一致性**：动词“是”连接主语和表语。表语形容词须与主语在性、数、格上保持一致；表语名词须与主语同格，数通常与主语一致，但其性由名词自身的语法性别决定，不强制与主语的自然性别一致。表语通常用主格。例如：\n   - *Ego sum discipula.* （discipula 为阴性单数主格，与 ego 一致）\n   - *Nos sumus agricolae.* （agricolae 为阳性复数主格，与 nos 一致）\n\n3. **职业与身份的表达**：拉丁语中表示职业的名词通常有阳性和阴性形式。例如：\n   - 男学生：discipulus；女学生：discipula\n   - 男老师：magister；女老师：magistra\n   - 男医生：medicus；女医生：medica\n   - 农夫：agricola（阳性，但属第一变格法）\n   - 诗人：poeta（阳性，但属第一变格法）\n   - 水手：nauta（阳性，但属第一变格法）\n\n   注意：agricola, poeta, nauta 虽然以 -a 结尾，但它们是阳性名词，属于第一变格法。\n\n4. **疑问句**：拉丁语中疑问句可以通过在句首加疑问词（如 quis 谁）或使用疑问小品词 -ne 构成。例如：\n   - *Quis es?* = 你是谁？\n   - *Estne pater tuus medicus?* = 你父亲是医生吗？（-ne 附在动词 est 后）\n\n### 与第一变格法名词的配合\n\n第一变格法名词的主格单数以 -a 结尾，主格复数以 -ae 结尾。当它们用作表语时，需与主语保持数的一致。例如：\n\n- *Femina est medica.* = 这个女人是医生。\n- *Feminae sunt medicae.* = 这些女人是医生。\n\n### 常见错误提醒\n\n- 不要混淆 es（你是）和 est（他/她/它是）。\n- 表语形容词须与主语在性、数、格上一致；表语名词须与主语同格，数通常一致，但性由名词自身决定。例如，不能说 *Ego sum discipulus* 如果说话者是女性。\n- 注意 agricola 等词的阳性属性，修饰它们的形容词要用阳性形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式填空：Tu ___ poeta.",
+        "options": ["sum", "es", "est", "sunt"],
+        "answer": 1,
+        "explanation": "主语是 Tu（你），动词“是”的第二人称单数形式是 es。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式填空：Nos ___ agricolae.",
+        "options": ["sumus", "estis", "sunt", "sum"],
+        "answer": 0,
+        "explanation": "主语是 Nos（我们），动词“是”的第一人称复数形式是 sumus。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词“是”的正确形式填空：Ego ___ discipula.",
+        "answer": "sum",
+        "explanation": "主语是 Ego（我），动词“是”的第一人称单数形式是 sum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词“是”的正确形式填空：Illi ___ nautae.",
+        "answer": "sunt",
+        "explanation": "主语是 Illi（他们），动词“是”的第三人称复数形式是 sunt。"
+      }
+    ]
+  },
+  "title": "第2课：动词“是”的现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "discipula",
+        "pronunciation": "/disˈki.pu.la/",
+        "translation": "女学生",
+        "partOfSpeech": "名词",
+        "example": "Ego sum discipula.",
+        "exampleTranslation": "我是女学生。"
+      },
+      {
+        "word": "tu",
+        "pronunciation": "/tuː/",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "Salve, Marce! Quis es tu?",
+        "exampleTranslation": "你好，马库斯！你是谁？"
+      },
+      {
+        "word": "magister",
+        "pronunciation": "/maˈɡis.ter/",
+        "translation": "老师",
+        "partOfSpeech": "名词",
+        "example": "Tu es magister.",
+        "exampleTranslation": "你是老师。"
+      },
+      {
+        "word": "medicus",
+        "pronunciation": "/ˈme.di.kus/",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "Habito Romae. Estne pater tuus medicus quoque?",
+        "exampleTranslation": "我住在罗马。你父亲也是医生吗？"
+      },
+      {
+        "word": "nos",
+        "pronunciation": "/noːs/",
+        "translation": "我们",
+        "partOfSpeech": "代词",
+        "example": "Nos sumus agricolae.",
+        "exampleTranslation": "我们是农民。"
+      },
+      {
+        "word": "agricola",
+        "pronunciation": "/aˈɡri.ko.la/",
+        "translation": "农民",
+        "partOfSpeech": "名词",
+        "example": "Ego sum filius agricolae. Pater meus est agricola.",
+        "exampleTranslation": "我是农夫的儿子。我父亲是农夫。"
+      },
+      {
+        "word": "vos",
+        "pronunciation": "/woːs/",
+        "translation": "你们",
+        "partOfSpeech": "代词",
+        "example": "Vos estis poetae.",
+        "exampleTranslation": "你们是诗人。"
+      },
+      {
+        "word": "poeta",
+        "pronunciation": "/poˈeː.ta/",
+        "translation": "诗人",
+        "partOfSpeech": "名词",
+        "example": "Vos estis poetae.",
+        "exampleTranslation": "你们是诗人。"
+      },
+      {
+        "word": "nauta",
+        "pronunciation": "/ˈnau̯.ta/",
+        "translation": "水手",
+        "partOfSpeech": "名词",
+        "example": "Illi sunt nautae.",
+        "exampleTranslation": "他们是水手。"
+      },
+      {
+        "word": "Romanus",
+        "pronunciation": "/roːˈmaː.nus/",
+        "translation": "罗马的",
+        "partOfSpeech": "形容词",
+        "example": "Ego sum femina Romana.",
+        "exampleTranslation": "我是罗马女人。"
+      },
+      {
+        "word": "vir",
+        "pronunciation": "/wir/",
+        "translation": "男人",
+        "partOfSpeech": "名词",
+        "example": "Tu es vir Graecus.",
+        "exampleTranslation": "你是希腊男人。"
+      },
+      {
+        "word": "Graecus",
+        "pronunciation": "/ˈɡrae̯.kus/",
+        "translation": "希腊的",
+        "partOfSpeech": "形容词",
+        "example": "Tu es vir Graecus.",
+        "exampleTranslation": "你是希腊男人。"
+      },
+      {
+        "word": "puer",
+        "pronunciation": "/ˈpu.er/",
+        "translation": "男孩",
+        "partOfSpeech": "名词",
+        "example": "Ille est puer bonus.",
+        "exampleTranslation": "他是一个好男孩。"
+      },
+      {
+        "word": "bonus",
+        "pronunciation": "/ˈbo.nus/",
+        "translation": "好的",
+        "partOfSpeech": "形容词",
+        "example": "Ille est puer bonus.",
+        "exampleTranslation": "他是一个好男孩。"
+      },
+      {
+        "word": "salveo",
+        "pronunciation": "/ˈsal.we.oː/",
+        "translation": "你好",
+        "partOfSpeech": "动词",
+        "example": "Salve, Marce! Quis es tu?",
+        "exampleTranslation": "你好，马库斯！你是谁？"
+      },
+      {
+        "word": "Marcus",
+        "pronunciation": "/ˈmar.kus/",
+        "translation": "马库斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salve, Marce! Quis es tu?",
+        "exampleTranslation": "你好，马库斯！你是谁？"
+      },
+      {
+        "word": "Lucia",
+        "pronunciation": "/ˈlu.ki.a/",
+        "translation": "露西亚（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salve, Lucia! Ego sum discipulus. Et tu, quis es?",
+        "exampleTranslation": "你好，露西亚！我是学生。你呢，你是谁？"
+      },
+      {
+        "word": "discipulus",
+        "pronunciation": "/disˈki.pu.lus/",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "Salve, Lucia! Ego sum discipulus. Et tu, quis es?",
+        "exampleTranslation": "你好，露西亚！我是学生。你呢，你是谁？"
+      },
+      {
+        "word": "medica",
+        "pronunciation": "/ˈme.di.ka/",
+        "translation": "女医生",
+        "partOfSpeech": "名词",
+        "example": "Ego sum medica. Ubi habitas?",
+        "exampleTranslation": "我是医生。你住在哪里？"
+      },
+      {
+        "word": "ubi",
+        "pronunciation": "/ˈu.bi/",
+        "translation": "哪里",
+        "partOfSpeech": "副词",
+        "example": "Ego sum medica. Ubi habitas?",
+        "exampleTranslation": "我是医生。你住在哪里？"
+      },
+      {
+        "word": "habito",
+        "pronunciation": "/ˈha.bi.toː/",
+        "translation": "居住",
+        "partOfSpeech": "动词",
+        "example": "Ego sum medica. Ubi habitas?",
+        "exampleTranslation": "我是医生。你住在哪里？"
+      },
+      {
+        "word": "Roma",
+        "pronunciation": "/ˈroː.ma/",
+        "translation": "罗马",
+        "partOfSpeech": "名词",
+        "example": "Habito Romae. Estne pater tuus medicus quoque?",
+        "exampleTranslation": "我住在罗马。你父亲也是医生吗？"
+      },
+      {
+        "word": "quoque",
+        "pronunciation": "/ˈkʷo.kʷe/",
+        "translation": "也",
+        "partOfSpeech": "副词",
+        "example": "Habito Romae. Estne pater tuus medicus quoque?",
+        "exampleTranslation": "我住在罗马。你父亲也是医生吗？"
+      },
+      {
+        "word": "magistra",
+        "pronunciation": "/maˈɡis.tra/",
+        "translation": "女教师",
+        "partOfSpeech": "名词",
+        "example": "Ita, pater meus est medicus. Mater mea est magistra.",
+        "exampleTranslation": "是的，我父亲是医生。我母亲是老师。"
+      },
+      {
+        "word": "filius",
+        "pronunciation": "/ˈfiː.li.us/",
+        "translation": "儿子",
+        "partOfSpeech": "名词",
+        "example": "Ego sum filius agricolae. Pater meus est agricola.",
+        "exampleTranslation": "我是农夫的儿子。我父亲是农夫。"
+      },
+      {
+        "word": "cras",
+        "pronunciation": "/kraːs/",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "Vale, Marce! Cras te videbo.",
+        "exampleTranslation": "再见，马库斯！明天见。"
+      },
+      {
+        "word": "video",
+        "pronunciation": "/ˈwi.de.oː/",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "Vale, Marce! Cras te videbo.",
+        "exampleTranslation": "再见，马库斯！明天见。"
+      },
+      {
+        "word": "cura",
+        "pronunciation": "/ˈkuː.ra/",
+        "translation": "注意，留心",
+        "partOfSpeech": "名词",
+        "example": "Vale, Lucia! Cura ut valeas.",
+        "exampleTranslation": "再见，露西亚！保重。"
+      },
+      {
+        "word": "ut",
+        "pronunciation": "/ut/",
+        "translation": "以便，为了",
+        "partOfSpeech": "连词",
+        "example": "Vale, Lucia! Cura ut valeas.",
+        "exampleTranslation": "再见，露西亚！保重。"
+      }
+    ]
+  }
+}

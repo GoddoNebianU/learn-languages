@@ -1,0 +1,562 @@
+{
+  "id": "italian",
+  "course": {
+    "title": "意大利语入门到中级",
+    "description": "从零基础到中级水平的意大利语课程，系统覆盖基础语法与日常交际场景。",
+    "language": "Italian",
+    "learnerLanguage": "Chinese"
+  },
+  "languageAnalysis": {
+    "script": "Latin",
+    "scriptEnforcement": "所有课文必须使用拉丁字母（意大利语字母表），包括带重音符号的字母如 à, è, é, ì, ò, ù。禁止使用其他文字（如中文、英文）。示例字符：a, b, c, à, è, ì, ò, ù。",
+    "teachingPrinciples": "意大利语为曲折语，名词有阴阳性和单复数，动词变位丰富。建议先教授名词性和数、冠词，再引入动词现在时变位（先essere/avere等不规则动词，后规则动词），然后形容词一致，再逐步介绍过去时、将来时等。元音和谐不明显但重音位置重要，需在基础阶段强化发音。"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：字母、发音与基础问候",
+      "goal": "掌握意大利语字母表、基本发音规则、常用问候语及名词的性数概念。",
+      "lessons": [
+        {
+          "id": "l01",
+          "title": "第1课：字母与发音",
+          "role": "intro",
+          "grammarPoints": ["字母表与拼读", "元音与辅音的发音"],
+          "vocabularyDomain": "问候语（ciao, buongiorno）",
+          "dialogueScene": "两人初次见面打招呼"
+        },
+        {
+          "id": "l02",
+          "title": "第2课：名词的性别与定冠词",
+          "role": "expand",
+          "grammarPoints": ["名词的阴阳性", "定冠词il/la/l'/gli/le"],
+          "vocabularyDomain": "家庭与人物（padre, madre, fratello）",
+          "dialogueScene": "介绍家庭成员"
+        },
+        {
+          "id": "l03",
+          "title": "第3课：名词复数与不定冠词",
+          "role": "synthesis",
+          "grammarPoints": ["名词复数形式", "不定冠词un/una/un'/uno"],
+          "vocabularyDomain": "食物（pane, acqua, mela）",
+          "dialogueScene": "在咖啡馆点单"
+        },
+        {
+          "id": "l04",
+          "title": "第4课：综合复习——自我介绍与简单交流",
+          "role": "review",
+          "grammarPoints": [
+            "定冠词与不定冠词",
+            "名词性数",
+            "问候语",
+            "性数配合规则（名词、冠词、复数的一致性）"
+          ],
+          "vocabularyDomain": "自我介绍（mi chiamo, sono）",
+          "dialogueScene": "在聚会上自我介绍并询问他人"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：动词essere与数字",
+      "goal": "学会动词essere的变位、数字1-20及国籍表达。",
+      "lessons": [
+        {
+          "id": "l05",
+          "title": "第1课：动词essere（是）的现在时变位",
+          "role": "intro",
+          "grammarPoints": ["essere的六个人称变位"],
+          "vocabularyDomain": "国籍、职业（italiano, studente）",
+          "dialogueScene": "询问国籍和职业"
+        },
+        {
+          "id": "l06",
+          "title": "第2课：数字1-20与年龄表达",
+          "role": "expand",
+          "grammarPoints": [
+            "数字1-20",
+            "用essere表达年龄（提前感知avere，非正式语法点）"
+          ],
+          "vocabularyDomain": "数字、年龄（anni）",
+          "dialogueScene": "互相询问年龄"
+        },
+        {
+          "id": "l07",
+          "title": "第3课：形容词与essere的搭配",
+          "role": "synthesis",
+          "grammarPoints": [
+            "形容词与名词性数一致（回顾第1章性数规则）",
+            "essere+形容词"
+          ],
+          "vocabularyDomain": "描述性形容词（alto, bello）",
+          "dialogueScene": "描述一个人的外貌"
+        },
+        {
+          "id": "l08",
+          "title": "第4课：综合复习——介绍自己与家人",
+          "role": "review",
+          "grammarPoints": ["essere变位", "名词性数", "形容词一致"],
+          "vocabularyDomain": "家人、职业、年龄",
+          "dialogueScene": "向朋友介紹家庭照片"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：动词avere与常见规则动词",
+      "goal": "掌握avere的变位，以及第一组规则动词（-are）的现在时变位。",
+      "lessons": [
+        {
+          "id": "l09",
+          "title": "第1课：动词avere（有）的现在时变位",
+          "role": "intro",
+          "grammarPoints": [
+            "avere的六个人称变位",
+            "用avere表达年龄（正式语法点）"
+          ],
+          "vocabularyDomain": "物品、颜色（rosso, blu）",
+          "dialogueScene": "描述自己拥有的物品并询问年龄"
+        },
+        {
+          "id": "l10",
+          "title": "第2课：-are规则动词现在时（parlare, mangiare）",
+          "role": "expand",
+          "grammarPoints": ["-are动词变位规则", "否定句"],
+          "vocabularyDomain": "日常活动（mangiare, parlare）",
+          "dialogueScene": "谈论日常习惯"
+        },
+        {
+          "id": "l11",
+          "title": "第3课：常用不规则动词fare与andare",
+          "role": "synthesis",
+          "grammarPoints": ["fare和andare的现在时变位", "动词+名词搭配"],
+          "vocabularyDomain": "交通工具、活动（lezione）",
+          "dialogueScene": "谈论周末计划"
+        },
+        {
+          "id": "l12",
+          "title": "第4课：综合复习——描述一日常规",
+          "role": "review",
+          "grammarPoints": ["avere", "-are动词", "fare/andare"],
+          "vocabularyDomain": "时间、动作",
+          "dialogueScene": "叙述一天的生活"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：物主形容词与所有格",
+      "goal": "使用物主形容词表达所属关系，并掌握所有格结构。",
+      "lessons": [
+        {
+          "id": "l13",
+          "title": "第1课：物主形容词（mio, tuo, suo等）",
+          "role": "intro",
+          "grammarPoints": ["物主形容词与名词性数一致（回顾第1章性数规则）"],
+          "vocabularyDomain": "个人物品（libro, penna）",
+          "dialogueScene": "询问物品归属"
+        },
+        {
+          "id": "l14",
+          "title": "第2课：物主形容词与定冠词的搭配",
+          "role": "expand",
+          "grammarPoints": [
+            "物主形容词通常前加定冠词",
+            "例外：亲属关系（单数）"
+          ],
+          "vocabularyDomain": "亲属词汇（nonno, nonna）",
+          "dialogueScene": "介绍家人并说明关系"
+        },
+        {
+          "id": "l15",
+          "title": "第3课：所有格结构（di + 名词）",
+          "role": "synthesis",
+          "grammarPoints": ["用di表示所有", "物主形容词与di结构的转换"],
+          "vocabularyDomain": "房间、家具",
+          "dialogueScene": "描述物品的位置"
+        },
+        {
+          "id": "l16",
+          "title": "第4课：综合复习——描述房间及物品",
+          "role": "review",
+          "grammarPoints": ["物主形容词", "所有格di"],
+          "vocabularyDomain": "家居物品",
+          "dialogueScene": "向朋友介绍自己的房间"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：规则动词现在时（-ere/-ire）与情态动词",
+      "goal": "掌握第二组和第三组规则动词的现在时变位，并引入情态动词。",
+      "lessons": [
+        {
+          "id": "l17",
+          "title": "第1课：-ere规则动词现在时（leggere, scrivere）",
+          "role": "intro",
+          "grammarPoints": ["-ere动词变位规则"],
+          "vocabularyDomain": "学校活动（leggere, scrivere）",
+          "dialogueScene": "在意大利大学自习室谈论学习"
+        },
+        {
+          "id": "l18",
+          "title": "第2课：-ire规则动词现在时（dormire, partire）及-isco后缀",
+          "role": "expand",
+          "grammarPoints": ["-ire动词变位规则", "部分-ire动词加-isco"],
+          "vocabularyDomain": "旅行动作（partire, dormire）",
+          "dialogueScene": "计划旅行"
+        },
+        {
+          "id": "l19",
+          "title": "第3课：情态动词（potere, volere, dovere）",
+          "role": "synthesis",
+          "grammarPoints": ["情态动词变位", "情态动词+不定式"],
+          "vocabularyDomain": "意愿、能力、义务",
+          "dialogueScene": "表达请求与许可"
+        },
+        {
+          "id": "l20",
+          "title": "第4课：综合复习——描述技能与喜好",
+          "role": "review",
+          "grammarPoints": ["规则动词现在时", "情态动词"],
+          "vocabularyDomain": "爱好（cantare, ballare）",
+          "dialogueScene": "谈论自己的才能"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：反身动词与日常生活",
+      "goal": "掌握反身动词的现在时变位，并用于日常活动描述。",
+      "lessons": [
+        {
+          "id": "l21",
+          "title": "第1课：反身动词（svegliarsi, alzarsi）",
+          "role": "intro",
+          "grammarPoints": ["反身代词mi/ti/si/ci/vi/si", "反身动词变位"],
+          "vocabularyDomain": "日常起居（svegliarsi, lavarsi）",
+          "dialogueScene": "描述早晨routine"
+        },
+        {
+          "id": "l22",
+          "title": "第2课：反身动词与时间表达",
+          "role": "expand",
+          "grammarPoints": ["时间表达（che ora è?）", "反身动词与时间状语"],
+          "vocabularyDomain": "时间词汇（ora, minuto）",
+          "dialogueScene": "询问并告知时间"
+        },
+        {
+          "id": "l23",
+          "title": "第3课：互相反身与代词位置",
+          "role": "synthesis",
+          "grammarPoints": ["互相反身（vedersi）", "代词在动词前后的位置"],
+          "vocabularyDomain": "社交活动（incontrarsi）",
+          "dialogueScene": "安排约会"
+        },
+        {
+          "id": "l24",
+          "title": "第4课：综合复习——描述一天活动",
+          "role": "review",
+          "grammarPoints": ["反身动词", "时间表达", "代词位置"],
+          "vocabularyDomain": "日常活动",
+          "dialogueScene": "用日记形式叙述一天"
+        }
+      ]
+    },
+    {
+      "id": "ch06bis",
+      "title": "第六章附加：直接与间接宾语代词",
+      "goal": "掌握直接宾语代词和间接宾语代词的弱读形式及位置规则。",
+      "lessons": [
+        {
+          "id": "l25",
+          "title": "第1课：直接宾语代词（mi, ti, lo, la, ci, vi, li, le）",
+          "role": "intro",
+          "grammarPoints": [
+            "直接宾语代词的弱读形式",
+            "位置规则（动词前或附着于不定式）"
+          ],
+          "vocabularyDomain": "常见动词（vedere, comprare）",
+          "dialogueScene": "在商店购物"
+        },
+        {
+          "id": "l26",
+          "title": "第2课：间接宾语代词（mi, ti, gli, le, ci, vi, loro）",
+          "role": "expand",
+          "grammarPoints": ["间接宾语代词的弱读形式", "与直接宾语代词的区别"],
+          "vocabularyDomain": "给予动词（dare, mandare）",
+          "dialogueScene": "送礼物"
+        },
+        {
+          "id": "l27",
+          "title": "第3课：代词组合（me lo, te la等）",
+          "role": "synthesis",
+          "grammarPoints": ["双宾语代词组合形式", "位置规则"],
+          "vocabularyDomain": "请求与提供",
+          "dialogueScene": "在餐厅点餐并请求服务"
+        },
+        {
+          "id": "l28",
+          "title": "第4课：综合复习——代词综合运用",
+          "role": "review",
+          "grammarPoints": ["直接/间接宾语代词", "代词组合"],
+          "vocabularyDomain": "日常交流",
+          "dialogueScene": "在邮局寄信"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：近过去时（passato prossimo）",
+      "goal": "学会用近过去时描述已完成的过去动作。",
+      "lessons": [
+        {
+          "id": "l29",
+          "title": "第1课：助动词avere的过去分词",
+          "role": "intro",
+          "grammarPoints": [
+            "规则过去分词（-ato, -uto, -ito）",
+            "avere+过去分词"
+          ],
+          "vocabularyDomain": "购物相关（comprare, pagare）",
+          "dialogueScene": "讲述昨天买的东西"
+        },
+        {
+          "id": "l30",
+          "title": "第2课：助动词essere的过去分词与一致",
+          "role": "expand",
+          "grammarPoints": [
+            "essere作助动词",
+            "过去分词与主语的性数一致（回顾第1章性数规则）"
+          ],
+          "vocabularyDomain": "移动动词（andare, venire）",
+          "dialogueScene": "描述去哪里了"
+        },
+        {
+          "id": "l31",
+          "title": "第3课：不规则过去分词",
+          "role": "synthesis",
+          "grammarPoints": ["常见不规则分词（fare→fatto, dire→detto）"],
+          "vocabularyDomain": "烹饪、写作",
+          "dialogueScene": "讲述做饭经历"
+        },
+        {
+          "id": "l32",
+          "title": "第4课：综合复习——回忆假期经历",
+          "role": "review",
+          "grammarPoints": ["近过去时的两种助动词", "过去分词一致性"],
+          "vocabularyDomain": "旅行活动",
+          "dialogueScene": "分享假期故事"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：未完成过去时（imperfetto）",
+      "goal": "掌握未完成过去时，用于描述过去持续或习惯性动作。",
+      "lessons": [
+        {
+          "id": "l33",
+          "title": "第1课：未完成过去时的规则变位",
+          "role": "intro",
+          "grammarPoints": ["-are/-ere/-ire的未完成时变位"],
+          "vocabularyDomain": "童年活动（giocare, studiare）",
+          "dialogueScene": "描述小时候常做的事"
+        },
+        {
+          "id": "l34",
+          "title": "第2课：未完成时的用法（背景描述、习惯）",
+          "role": "expand",
+          "grammarPoints": ["用于背景描述", "与近过去时的对比"],
+          "vocabularyDomain": "天气、环境（faceva caldo）",
+          "dialogueScene": "描述一个过去的场景"
+        },
+        {
+          "id": "l35",
+          "title": "第3课：三个不规则动词的未完成时（essere, fare, dire）",
+          "role": "synthesis",
+          "grammarPoints": ["essere（ero）, fare（facevo）, dire（dicevo）"],
+          "vocabularyDomain": "感受、叙述",
+          "dialogueScene": "回忆旧时光"
+        },
+        {
+          "id": "l36",
+          "title": "第4课：综合复习——讲述过去的经历",
+          "role": "review",
+          "grammarPoints": ["未完成时用法", "与近过去时混合使用"],
+          "vocabularyDomain": "往事",
+          "dialogueScene": "用两个时态叙述一段故事"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：简单将来时（futuro semplice）",
+      "goal": "学会简单将来时表示未来事件。",
+      "lessons": [
+        {
+          "id": "l37",
+          "title": "第1课：简单将来时的规则变位",
+          "role": "intro",
+          "grammarPoints": ["-are/-ere/-ire的将来时词尾"],
+          "vocabularyDomain": "未来计划（viaggiare, lavorare）",
+          "dialogueScene": "讨论下周计划"
+        },
+        {
+          "id": "l38",
+          "title": "第2课：不规则将来时（essere, avere, fare等）",
+          "role": "expand",
+          "grammarPoints": ["常见不规则动词将来时"],
+          "vocabularyDomain": "预言、承诺",
+          "dialogueScene": "做出承诺"
+        },
+        {
+          "id": "l39",
+          "title": "第3课：将来时与时间从句",
+          "role": "synthesis",
+          "grammarPoints": ["时间状语从句用将来时（quando + futuro）"],
+          "vocabularyDomain": "节假日",
+          "dialogueScene": "安排假期行程"
+        },
+        {
+          "id": "l40",
+          "title": "第4课：综合复习——未来梦想与规划",
+          "role": "review",
+          "grammarPoints": ["将来时变位与用法", "时间从句"],
+          "vocabularyDomain": "梦想职业",
+          "dialogueScene": "谈论未来的职业与生活"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：条件式（condizionale presente）",
+      "goal": "掌握条件式现在时，用于礼貌请求和假设。",
+      "lessons": [
+        {
+          "id": "l41",
+          "title": "第1课：条件式的规则变位",
+          "role": "intro",
+          "grammarPoints": ["条件式词尾（-ei, -esti等）"],
+          "vocabularyDomain": "礼貌用语（potrebbe, vorrei）",
+          "dialogueScene": "在餐厅点餐"
+        },
+        {
+          "id": "l42",
+          "title": "第2课：不规则条件式（essere, avere, dovere等）",
+          "role": "expand",
+          "grammarPoints": ["常见不规则条件式变位"],
+          "vocabularyDomain": "请求与建议",
+          "dialogueScene": "向人求助"
+        },
+        {
+          "id": "l43",
+          "title": "第3课：条件式用于假设句（se + imperfetto）",
+          "role": "synthesis",
+          "grammarPoints": ["条件式与未完成时构成假设", "se从句"],
+          "vocabularyDomain": "愿望、可能性",
+          "dialogueScene": "谈论如果中彩票会做什么"
+        },
+        {
+          "id": "l44",
+          "title": "第4课：综合复习——礼貌交流与假设",
+          "role": "review",
+          "grammarPoints": ["条件式变位与用法", "假设句"],
+          "vocabularyDomain": "社交礼仪",
+          "dialogueScene": "在正式场合提出请求"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：命令式（imperativo）",
+      "goal": "学会命令式的肯定与否定形式，用于指令和邀请。",
+      "lessons": [
+        {
+          "id": "l45",
+          "title": "第1课：第二人称单数命令式（tu）",
+          "role": "intro",
+          "grammarPoints": [
+            "规则动词命令式（-a, -i, -isci）",
+            "不规则动词（fa', di')"
+          ],
+          "vocabularyDomain": "方向与动作（gira, cammina）",
+          "dialogueScene": "问路与指路"
+        },
+        {
+          "id": "l46",
+          "title": "第2课：尊称形式（Lei）与复数形式（voi, Loro）",
+          "role": "expand",
+          "grammarPoints": [
+            "Lei命令式（与第三人称相似）",
+            "voi命令式",
+            "否定命令式"
+          ],
+          "vocabularyDomain": "正式指令",
+          "dialogueScene": "医生给病人指示"
+        },
+        {
+          "id": "l47",
+          "title": "第3课：命令式与代词（直接/间接宾语代词）",
+          "role": "synthesis",
+          "grammarPoints": [
+            "代词附着于命令式",
+            "me lo, te la等（回顾第六章附加代词）"
+          ],
+          "vocabularyDomain": "厨房动作",
+          "dialogueScene": "烹饪菜谱"
+        },
+        {
+          "id": "l48",
+          "title": "第4课：综合复习——给予建议与指令",
+          "role": "review",
+          "grammarPoints": ["命令式各种形式", "代词位置"],
+          "vocabularyDomain": "日常生活指令",
+          "dialogueScene": "教朋友做一道菜"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：虚拟式现在时（congiuntivo presente）",
+      "goal": "了解虚拟式现在时的变位及在从句中的基本用法。",
+      "lessons": [
+        {
+          "id": "l49",
+          "title": "第1课：虚拟式现在时的规则变位",
+          "role": "intro",
+          "grammarPoints": ["-are/-ere/-ire的虚拟式词尾"],
+          "vocabularyDomain": "情感表达（sperare, temere）",
+          "dialogueScene": "表达希望与担忧"
+        },
+        {
+          "id": "l50",
+          "title": "第2课：不规则动词的虚拟式（essere, avere, fare等）",
+          "role": "expand",
+          "grammarPoints": ["常见不规则虚拟式变位"],
+          "vocabularyDomain": "主观判断、观点",
+          "dialogueScene": "讨论意大利经典电影（如《美丽人生》）"
+        },
+        {
+          "id": "l51",
+          "title": "第3课：虚拟式在从句中的使用（che引导）",
+          "role": "synthesis",
+          "grammarPoints": [
+            "虚拟式用于意见、情感、可能性的从句",
+            "与直陈式的区别"
+          ],
+          "vocabularyDomain": "政治、社会话题",
+          "dialogueScene": "辩论观点"
+        },
+        {
+          "id": "l52",
+          "title": "第4课：综合复习——综合运用各种时态语态",
+          "role": "review",
+          "grammarPoints": ["虚拟式、条件式、直陈式混合", "复合句"],
+          "vocabularyDomain": "综合场景",
+          "dialogueScene": "模拟一次正式讨论或面试"
+        }
+      ]
+    }
+  ]
+}

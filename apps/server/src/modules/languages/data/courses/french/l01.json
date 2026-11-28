@@ -1,0 +1,515 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Bonjour ! Je m'appelle Marie.",
+        "Je suis française et j'habite à Paris."
+      ],
+      [
+        "Voici mon ami. Il s'appelle Paul.",
+        "Il est anglais, mais il parle français."
+      ],
+      [
+        "Nous sommes dans un café.",
+        "Paul commande un café et moi, je prends un thé."
+      ],
+      [
+        "Le serveur arrive et dit : « Bonjour, messieurs-dames ! »",
+        "Nous répondons : « Bonjour, monsieur ! »",
+        "Ensuite, nous parlons de nos voyages."
+      ]
+    ],
+    "translation": "你好！我叫玛丽。我是法国人，我住在巴黎。这是我的朋友。他叫保罗。他是英国人，但他会说法语。我们在一家咖啡馆里。保罗点了一杯咖啡，而我点了一杯茶。服务员来了，说：“先生女士们，你们好！”我们回答：“先生，您好！”然后，我们谈论我们的旅行。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Bonjour ! Je m'appelle Marie. Et toi ?"],
+        "translation": "你好！我叫玛丽。你呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Salut ! Moi, c'est Paul. Enchanté."],
+        "translation": "嗨！我是保罗。很高兴认识你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Enchantée. Tu es français ?"],
+        "translation": "很高兴认识你。你是法国人吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Non, je suis anglais. Et toi, tu es française ?"],
+        "translation": "不，我是英国人。你呢，你是法国人吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, je suis française. Tu parles bien français !"],
+        "translation": "是的，我是法国人。你法语说得很好！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Merci. J'apprends le français à l'école."],
+        "translation": "谢谢。我在学校学法语。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'est bien. Au revoir, Paul !"],
+        "translation": "很好。再见，保罗！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Au revoir, Marie ! À bientôt !"],
+        "translation": "再见，玛丽！回头见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "bonjour",
+        "pronunciation": "bɔ̃ʒuʁ",
+        "translation": "你好",
+        "partOfSpeech": "感叹词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "je",
+        "pronunciation": "ʒə",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "appeler",
+        "pronunciation": "aple",
+        "translation": "叫，称为（s'appeler：名叫）",
+        "partOfSpeech": "动词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "Marie",
+        "pronunciation": "maʁi",
+        "translation": "玛丽（人名）",
+        "partOfSpeech": "名词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "être",
+        "pronunciation": "ɛtʁ",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Salut ! Moi, c'est Paul. Enchanté.",
+        "exampleTranslation": "嗨！我是保罗。很高兴认识你。"
+      },
+      {
+        "word": "français",
+        "pronunciation": "fʁɑ̃sɛ",
+        "translation": "法国的；法国人",
+        "partOfSpeech": "形容词",
+        "example": "Enchantée. Tu es français ?",
+        "exampleTranslation": "很高兴认识你。你是法国人吗？"
+      },
+      {
+        "word": "et",
+        "pronunciation": "e",
+        "translation": "和，与；那么（用于引出对比或补充）",
+        "partOfSpeech": "连词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "habiter",
+        "pronunciation": "abite",
+        "translation": "居住",
+        "partOfSpeech": "动词",
+        "example": "Je suis française et j'habite à Paris.",
+        "exampleTranslation": "我是法国人，我住在巴黎。"
+      },
+      {
+        "word": "à",
+        "pronunciation": "a",
+        "translation": "在（表示地点）",
+        "partOfSpeech": "后置词",
+        "example": "Merci. J'apprends le français à l'école.",
+        "exampleTranslation": "谢谢。我在学校学法语。"
+      },
+      {
+        "word": "Paris",
+        "pronunciation": "paʁi",
+        "translation": "巴黎",
+        "partOfSpeech": "名词",
+        "example": "Je suis française et j'habite à Paris.",
+        "exampleTranslation": "我是法国人，我住在巴黎。"
+      },
+      {
+        "word": "voici",
+        "pronunciation": "vwasi",
+        "translation": "这是，这就是",
+        "partOfSpeech": "感叹词",
+        "example": "Voici mon ami. Il s'appelle Paul.",
+        "exampleTranslation": "这是我的朋友。他叫保罗。"
+      },
+      {
+        "word": "mon",
+        "pronunciation": "mɔ̃",
+        "translation": "我的",
+        "partOfSpeech": "代词",
+        "example": "Voici mon ami. Il s'appelle Paul.",
+        "exampleTranslation": "这是我的朋友。他叫保罗。"
+      },
+      {
+        "word": "ami",
+        "pronunciation": "a.mi",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "Voici mon ami. Il s'appelle Paul.",
+        "exampleTranslation": "这是我的朋友。他叫保罗。"
+      },
+      {
+        "word": "il",
+        "pronunciation": "il",
+        "translation": "他",
+        "partOfSpeech": "代词",
+        "example": "Voici mon ami. Il s'appelle Paul.",
+        "exampleTranslation": "这是我的朋友。他叫保罗。"
+      },
+      {
+        "word": "s'appeler",
+        "pronunciation": "sa.p(ə).le",
+        "translation": "名叫，叫做",
+        "partOfSpeech": "动词",
+        "example": "Voici mon ami. Il s'appelle Paul.",
+        "exampleTranslation": "这是我的朋友。他叫保罗。"
+      },
+      {
+        "word": "Paul",
+        "pronunciation": "pɔl",
+        "translation": "保罗（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salut ! Moi, c'est Paul. Enchanté.",
+        "exampleTranslation": "嗨！我是保罗。很高兴认识你。"
+      },
+      {
+        "word": "anglais",
+        "pronunciation": "ɑ̃.ɡlɛ",
+        "translation": "英国的；英国人",
+        "partOfSpeech": "形容词",
+        "example": "Non, je suis anglais. Et toi, tu es française ?",
+        "exampleTranslation": "不，我是英国人。你呢，你是法国人吗？"
+      },
+      {
+        "word": "mais",
+        "pronunciation": "mɛ",
+        "translation": "但是，可是",
+        "partOfSpeech": "连词",
+        "example": "Il est anglais, mais il parle français.",
+        "exampleTranslation": "他是英国人，但他会说法语。"
+      },
+      {
+        "word": "parler",
+        "pronunciation": "paʁ.le",
+        "translation": "说，讲（语言）",
+        "partOfSpeech": "动词",
+        "example": "Oui, je suis française. Tu parles bien français !",
+        "exampleTranslation": "是的，我是法国人。你法语说得很好！"
+      },
+      {
+        "word": "nous",
+        "pronunciation": "nu",
+        "translation": "我们",
+        "partOfSpeech": "代词",
+        "example": "Nous sommes dans un café.",
+        "exampleTranslation": "我们在一家咖啡馆里。"
+      },
+      {
+        "word": "dans",
+        "pronunciation": "dɑ̃",
+        "translation": "在……里，在……中",
+        "partOfSpeech": "后置词",
+        "example": "Nous sommes dans un café.",
+        "exampleTranslation": "我们在一家咖啡馆里。"
+      },
+      {
+        "word": "un",
+        "pronunciation": "œ̃",
+        "translation": "一个（阳性不定冠词）",
+        "partOfSpeech": "数词",
+        "example": "Nous sommes dans un café.",
+        "exampleTranslation": "我们在一家咖啡馆里。"
+      },
+      {
+        "word": "café",
+        "pronunciation": "ka.fe",
+        "translation": "咖啡馆；咖啡",
+        "partOfSpeech": "名词",
+        "example": "Nous sommes dans un café.",
+        "exampleTranslation": "我们在一家咖啡馆里。"
+      },
+      {
+        "word": "commander",
+        "pronunciation": "kɔ.mɑ̃.de",
+        "translation": "点（餐、饮料），订购",
+        "partOfSpeech": "动词",
+        "example": "Paul commande un café et moi, je prends un thé.",
+        "exampleTranslation": "保罗点了一杯咖啡，而我点了一杯茶。"
+      },
+      {
+        "word": "moi",
+        "pronunciation": "mwa",
+        "translation": "我（主格强调形式，用于自我介绍）",
+        "partOfSpeech": "代词",
+        "example": "Salut ! Moi, c'est Paul. Enchanté.",
+        "exampleTranslation": "嗨！我是保罗。很高兴认识你。"
+      },
+      {
+        "word": "prendre",
+        "pronunciation": "pʁɑ̃dʁ",
+        "translation": "喝，点（饮料）",
+        "partOfSpeech": "动词",
+        "example": "Paul commande un café et moi, je prends un thé.",
+        "exampleTranslation": "保罗点了一杯咖啡，而我点了一杯茶。"
+      },
+      {
+        "word": "thé",
+        "pronunciation": "te",
+        "translation": "茶",
+        "partOfSpeech": "名词",
+        "example": "Paul commande un café et moi, je prends un thé.",
+        "exampleTranslation": "保罗点了一杯咖啡，而我点了一杯茶。"
+      },
+      {
+        "word": "le",
+        "pronunciation": "lə",
+        "translation": "定冠词（阳性单数）",
+        "partOfSpeech": "冠词",
+        "example": "Merci. J'apprends le français à l'école.",
+        "exampleTranslation": "谢谢。我在学校学法语。"
+      },
+      {
+        "word": "serveur",
+        "pronunciation": "sɛʁvœʁ",
+        "translation": "服务员",
+        "partOfSpeech": "名词",
+        "example": "Le serveur arrive et dit : « Bonjour, messieurs-dames ! »",
+        "exampleTranslation": "服务员走过来，说：“先生们女士们，你们好！”"
+      },
+      {
+        "word": "arriver",
+        "pronunciation": "aʁive",
+        "translation": "到达，走过来",
+        "partOfSpeech": "动词",
+        "example": "Le serveur arrive et dit : « Bonjour, messieurs-dames ! »",
+        "exampleTranslation": "服务员走过来，说：“先生们女士们，你们好！”"
+      },
+      {
+        "word": "dire",
+        "pronunciation": "diʁ",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "Le serveur arrive et dit : « Bonjour, messieurs-dames ! »",
+        "exampleTranslation": "服务员走过来，说：“先生们女士们，你们好！”"
+      },
+      {
+        "word": "messieurs-dames",
+        "pronunciation": "mesjø dam",
+        "translation": "先生们女士们（对男女顾客的称呼）",
+        "partOfSpeech": "名词",
+        "example": "Le serveur arrive et dit : « Bonjour, messieurs-dames ! »",
+        "exampleTranslation": "服务员走过来，说：“先生们女士们，你们好！”"
+      },
+      {
+        "word": "répondre",
+        "pronunciation": "ʁepɔ̃dʁ",
+        "translation": "回答，回应",
+        "partOfSpeech": "动词",
+        "example": "Nous répondons : « Bonjour, monsieur ! »",
+        "exampleTranslation": "我们回答：“先生，您好！”"
+      },
+      {
+        "word": "monsieur",
+        "pronunciation": "məsjø",
+        "translation": "先生",
+        "partOfSpeech": "名词",
+        "example": "Nous répondons : « Bonjour, monsieur ! »",
+        "exampleTranslation": "我们回答：“先生，您好！”"
+      },
+      {
+        "word": "ensuite",
+        "pronunciation": "ɑ̃sɥit",
+        "translation": "然后，接着",
+        "partOfSpeech": "副词",
+        "example": "Ensuite, nous parlons de nos voyages.",
+        "exampleTranslation": "然后，我们谈论我们的旅行。"
+      },
+      {
+        "word": "de",
+        "pronunciation": "də",
+        "translation": "关于（引出话题）",
+        "partOfSpeech": "后置词",
+        "example": "Ensuite, nous parlons de nos voyages.",
+        "exampleTranslation": "然后，我们谈论我们的旅行。"
+      },
+      {
+        "word": "notre",
+        "pronunciation": "/nɔtʁ/",
+        "translation": "我们的",
+        "partOfSpeech": "形容词",
+        "example": "Ensuite, nous parlons de nos voyages.",
+        "exampleTranslation": "然后，我们谈论我们的旅行。"
+      },
+      {
+        "word": "voyage",
+        "pronunciation": "/vwajaʒ/",
+        "translation": "旅行",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, nous parlons de nos voyages.",
+        "exampleTranslation": "然后，我们谈论我们的旅行。"
+      },
+      {
+        "word": "toi",
+        "pronunciation": "/twa/",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "Bonjour ! Je m'appelle Marie. Et toi ?",
+        "exampleTranslation": "你好！我叫玛丽。你呢？"
+      },
+      {
+        "word": "salut",
+        "pronunciation": "/saly/",
+        "translation": "你好；嗨",
+        "partOfSpeech": "感叹词",
+        "example": "Salut ! Moi, c'est Paul. Enchanté.",
+        "exampleTranslation": "嗨！我是保罗。很高兴认识你。"
+      },
+      {
+        "word": "enchanté",
+        "pronunciation": "/ɑ̃ʃɑ̃te/",
+        "translation": "很高兴认识你",
+        "partOfSpeech": "形容词",
+        "example": "Salut ! Moi, c'est Paul. Enchanté.",
+        "exampleTranslation": "嗨！我是保罗。很高兴认识你。"
+      },
+      {
+        "word": "tu",
+        "pronunciation": "/ty/",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "Enchantée. Tu es français ?",
+        "exampleTranslation": "很高兴认识你。你是法国人吗？"
+      },
+      {
+        "word": "non",
+        "pronunciation": "/nɔ̃/",
+        "translation": "不",
+        "partOfSpeech": "副词",
+        "example": "Non, je suis anglais. Et toi, tu es française ?",
+        "exampleTranslation": "不，我是英国人。你呢，你是法国人吗？"
+      },
+      {
+        "word": "oui",
+        "pronunciation": "/wi/",
+        "translation": "是；对",
+        "partOfSpeech": "副词",
+        "example": "Oui, je suis française. Tu parles bien français !",
+        "exampleTranslation": "是的，我是法国人。你法语说得很好！"
+      },
+      {
+        "word": "bien",
+        "pronunciation": "/bjɛ̃/",
+        "translation": "好地；很好地",
+        "partOfSpeech": "副词",
+        "example": "Oui, je suis française. Tu parles bien français !",
+        "exampleTranslation": "是的，我是法国人。你法语说得很好！"
+      },
+      {
+        "word": "merci",
+        "pronunciation": "/mɛʁsi/",
+        "translation": "谢谢",
+        "partOfSpeech": "名词",
+        "example": "Merci. J'apprends le français à l'école.",
+        "exampleTranslation": "谢谢。我在学校学法语。"
+      },
+      {
+        "word": "apprendre",
+        "pronunciation": "/apʁɑ̃dʁ/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Merci. J'apprends le français à l'école.",
+        "exampleTranslation": "谢谢。我在学校学法语。"
+      },
+      {
+        "word": "école",
+        "pronunciation": "/ekɔl/",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "Merci. J'apprends le français à l'école.",
+        "exampleTranslation": "谢谢。我在学校学法语。"
+      },
+      {
+        "word": "revoir",
+        "pronunciation": "ʁə.vwaʁ",
+        "translation": "再见（用于告别语 au revoir 中）",
+        "partOfSpeech": "名词",
+        "example": "C'est bien. Au revoir, Paul !",
+        "exampleTranslation": "很好。再见，保罗！"
+      },
+      {
+        "word": "bientôt",
+        "pronunciation": "bjɛ̃.to",
+        "translation": "不久，很快（用于 à bientôt 表示回头见）",
+        "partOfSpeech": "副词",
+        "example": "Au revoir, Marie ! À bientôt !",
+        "exampleTranslation": "再见，玛丽！回头见！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 法语字母与发音基础\n\n法语使用拉丁字母，共26个字母，与英语相同。但发音有很大区别。法语有六个元音字母 a, e, i, o, u, y；其中 y 有时发半元音 [j]。辅音字母发音也各有特点。\n\n### 1. 元音字母的发音\n\n- **a**：发音类似汉语“啊”，如 **Paris** [paʁi]（巴黎）。\n- **e**：在词末通常不发音，如 **madame** [madam]（女士）；在词中可发[ə]或[ɛ]，如 **petit** [pəti]（小的）、**merci** [mɛʁsi]（谢谢）。\n- **i**：发音类似汉语“衣”，如 **ami** [ami]（朋友）。\n- **o**：发音类似汉语“哦”，如 **moto** [mɔto]（摩托车）。\n- **u**：发音类似汉语“鱼”，但嘴唇更圆，如 **tu** [ty]（你）。\n\n### 2. 辅音字母的发音\n\n- **c**：在a, o, u前发[k]，如 **café** [kafe]（咖啡）；在 e, i, y 前通常发 [s]，如 **ce** [sə]、**cycle** [sikl]。\n- **g**：在a, o, u前发[g]，如 **gare** [gaʁ]（火车站）；在 e, i, y 前通常发 [ʒ]，如 **gilet** [ʒilɛ]、**gymnastique** [ʒimnastik]。\n- **h**：永远不发音，如 **homme** [ɔm]（男人）。\n- **s**：在两个元音之间发[z]，如 **maison** [mɛzɔ̃]（房子）；在词首或音节开头通常发 [s]，如 **salut** [saly]；词末通常不发音，如 **les** [le]、**vous** [vu]。\n- **t**：通常发[t]，如 **table** [tabl]（桌子）。\n\n### 3. 鼻化元音\n\n法语有四个鼻化元音：\n- **an/am/en/em**：发[ɑ̃]，如 **enfant** [ɑ̃fɑ̃]（孩子）。\n- **in/im/ain/ein**：发[ɛ̃]，如 **pain** [pɛ̃]（面包）。\n- **on/om**：发[ɔ̃]，如 **bonjour** [bɔ̃ʒuʁ]（你好）。\n- **un/um**：发[œ̃]，如 **un** [œ̃]（一个）。\n\n### 4. 连音和联诵\n\n法语中，前一词末尾的辅音与后一词开头的元音可以连读，称为联诵（liaison）。例如：**vous avez** [vuzave]（你们有）。\n\n### 5. 基本问候语\n\n- **Bonjour**：你好（白天用）。\n- **Bonsoir**：晚上好。\n- **Salut**：嗨/再见（非正式）。\n- **Au revoir**：再见。\n- **Merci**：谢谢。\n- **S'il vous plaît**：请（正式）。\n\n### 6. 名词的阴阳性和冠词\n\n法语名词有阴阳性之分。阳性名词用 **un** 或 **le**，阴性名词用 **une** 或 **la**。例如：\n- un livre（一本书，阳性）\n- une table（一张桌子，阴性）\n\n定冠词：le（阳性单数），la（阴性单数），les（复数）。\n\n### 7. 主语人称代词\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | je | nous |\n| 第二人称 | tu | vous |\n| 第三人称 | il/elle/on | ils/elles |\n\n### 8. 动词être（是）的现在时变位\n\n| 人称 | 变位 |\n|------|------|\n| je | suis |\n| tu | es |\n| il/elle | est |\n| on | est |\n| nous | sommes |\n| vous | êtes |\n| ils/elles | sont |\n\n例句：Je suis français.（我是法国人。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "法语中，字母“h”通常怎么发音？",
+        "options": ["发[h]音", "不发音", "发[ʃ]音", "发[g]音"],
+        "answer": 1,
+        "explanation": "法语中字母h永远不发音，例如homme [ɔm]。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是阴性名词的定冠词？",
+        "options": ["le", "la", "les", "un"],
+        "answer": 1,
+        "explanation": "阴性单数名词前用定冠词la，如la table。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用être的正确形式填空：Je ______ français.",
+        "answer": "suis",
+        "explanation": "第一人称单数je后être变位为suis。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的冠词填空：______ livre est sur la table.（填定冠词）",
+        "answer": "Le",
+        "explanation": "livre是阳性单数名词，定冠词用le，句首大写为Le。"
+      }
+    ]
+  },
+  "title": "第1课：法语字母与发音基础"
+}

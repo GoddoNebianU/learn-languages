@@ -1,0 +1,393 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Exercitus Romanus magnus et fortis est.",
+        "Legatus exercitum in proelium ducit.",
+        "Milites in castris manent et arma parant."
+      ],
+      [
+        "Cornu dextrum et cornu sinistrum aciem firmant.",
+        "Impetus equitum magnus est, sed hostes resistunt.",
+        "Dux cum exercitu ad flumen properat."
+      ],
+      [
+        "Senatus populo Romano imperat.",
+        "Consules rem publicam administrant.",
+        "Exercitus victoriam magnam reportat."
+      ]
+    ],
+    "translation": "罗马军队庞大而强大。指挥官率领军队投入战斗。士兵们留在营地里准备武器。右翼和左翼巩固战线。骑兵的冲锋很猛烈，但敌人进行抵抗。首领与军队一起向河流急行军。元老院统治罗马人民。执政官们管理国家。军队取得了巨大的胜利。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Luci! Vidistine exercitum Romanum hodie?"],
+        "translation": "你好，卢修斯！你今天看到罗马军队了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Salve, Marce! Ita, exercitum vidi. Magnus et bene instructus est."
+        ],
+        "translation": "你好，马库斯！是的，我看到军队了。它很庞大，而且装备精良。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quis exercitui imperat?"],
+        "translation": "谁指挥这支军队？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Legatus exercitui imperat. Nomen eius Gaius Iulius Caesar est."
+        ],
+        "translation": "指挥官指挥这支军队。他的名字是盖乌斯·尤利乌斯·凯撒。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid de equitatu? Equites quoque adsunt?"],
+        "translation": "骑兵呢？骑兵也在场吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Certe. Equitatus magnus est et impetum in hostes facit."
+        ],
+        "translation": "当然。骑兵很强大，正向敌人发起冲锋。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ubi castra ponunt?"],
+        "translation": "他们在哪里扎营？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo."
+        ],
+        "translation": "他们在河边扎营。右翼在山丘上，左翼在平原上。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Senatus haec videt et gaudet."],
+        "translation": "元老院看到这些，感到高兴。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Ita vero. Exercitus victoriam reportat et populus Romanus pacem habet."
+        ],
+        "translation": "确实如此。军队取得胜利，罗马人民享有和平。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第四变格法名词\n\n阳性和阴性第四变格法名词以 **-us** 结尾（主格单数），中性以 **-ū** 结尾。属格单数以 **-ūs** 结尾。大多数第四变格法名词是阳性，但少数是阴性（如 manus, -ūs f. 手；domus, -ūs f. 房子）。中性名词以 **-ū** 结尾（主格单数），属格单数也是 **-ūs**，如 cornū, -ūs n. 角；genū, -ūs n. 膝盖。\n\n### 变格表：阳性/阴性名词（以 exercitus, -ūs m. 军队 为例）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | exercitus | exercitūs |\n| 属格 | exercitūs | exercituum |\n| 与格 | exercituī | exercitibus |\n| 宾格 | exercitum | exercitūs |\n| 夺格 | exercitū | exercitibus |\n\n### 变格表：中性名词（以 cornū, -ūs n. 角 为例）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | cornū | cornua |\n| 属格 | cornūs | cornuum |\n| 与格 | cornū | cornibus |\n| 宾格 | cornū | cornua |\n| 夺格 | cornū | cornibus |\n\n注意：中性名词的主格、宾格、夺格、与格单数形式相同，均为 **-ū**。\n\n### 常见第四变格法名词\n\n- exercitus, -ūs m. 军队\n- impetus, -ūs m. 攻击，冲锋\n- senatus, -ūs m. 元老院\n- magistratus, -ūs m. 官员，行政长官\n- cursus, -ūs m. 奔跑，路线\n- portus, -ūs m. 港口\n- manus, -ūs f. 手；一队人\n- domus, -ūs f. 房子，家（注意：domus 有混合变格，部分格形式来自第二变格法）\n- cornū, -ūs n. 角；翼（军队）\n- genū, -ūs n. 膝盖\n\n### 用法说明\n\n第四变格法名词在句中充当各种成分，与第一、第二变格法名词一样。例如：\n\n- **Exercitus in proelium procedit.** 军队进入战斗。（主格）\n- **Legatus exercitum ducit.** 指挥官率领军队。（宾格）\n- **Milites exercituī parent.** 士兵们服从军队。（与格）\n- **Dux cum exercitū venit.** 首领与军队一起来。（夺格）\n\n### 与第二变格法的区别\n\n第二变格法阳性名词主格单数以 **-us** 结尾，但属格单数以 **-ī** 结尾；第四变格法阳性名词主格单数也以 **-us** 结尾，但属格单数以 **-ūs** 结尾。比较：\n\n| 名词 | 变格法 | 主格单数 | 属格单数 |\n| --- | --- | --- | --- |\n| servus, -ī m. 奴隶 | 第二变格法 | servus | servī |\n| exercitus, -ūs m. 军队 | 第四变格法 | exercitus | exercitūs |\n\n因此，在记忆名词时必须同时记住主格和属格形式，以确定其变格法。\n\n### 本课词汇\n\n- exercitus, -ūs m. 军队\n- legatus, -ī m. 指挥官，副将\n- proelium, -ī n. 战斗\n- castra, -ōrum n. pl. 营地\n- cornū, -ūs n. 角；翼\n- impetus, -ūs m. 攻击，冲锋\n- equitatus, -ūs m. 骑兵\n- hostis, -is m./f. 敌人\n- dux, ducis m. 首领，领袖\n- flumen, -inis n. 河流\n- senatus, -ūs m. 元老院\n- populus, -ī m. 人民\n- consul, -is m. 执政官\n- res publica, reī publicae f. 国家，共和国\n- victoria, -ae f. 胜利\n- administrō, -āre, -āvī, -ātum 管理\n- reportō, -āre, -āvī, -ātum 带回，取得\n- imperō, -āre, -āvī, -ātum (+ 与格) 命令，统治\n- pōnō, -ere, posuī, positum 放置，扎营\n- resistō, -ere, restitī, — (+ 与格) 抵抗\n- properō, -āre, -āvī, -ātum 赶快，急行\n- magnus, -a, -um 大的，伟大的\n- fortis, -e 勇敢的，强壮的\n- dexter, -tra, -trum 右的\n- sinister, -tra, -trum 左的"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个名词属于第四变格法？",
+        "options": [
+          "servus, -ī m.",
+          "exercitus, -ūs m.",
+          "puer, -ī m.",
+          "ager, agrī m."
+        ],
+        "answer": 1,
+        "explanation": "第四变格法名词的属格单数以 -ūs 结尾，exercitus 的属格是 exercitūs，因此属于第四变格法。其余选项均为第二变格法。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“军队的指挥官”用拉丁语怎么说？",
+        "options": [
+          "legatus exercitum",
+          "legatus exercitūs",
+          "legatus exercituī",
+          "legatus exercitū"
+        ],
+        "answer": 1,
+        "explanation": "“军队的”需要属格，exercitus 的属格单数是 exercitūs，所以 legatus exercitūs 表示“军队的指挥官”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填写正确的形式：Legatus cum ______ (exercitus) ad flumen properat.",
+        "answer": "exercitū",
+        "explanation": "介词 cum 要求夺格，exercitus 的夺格单数是 exercitū，因此填 exercitū。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填写正确的形式：Milites ______ (cornu) dextrum tenent.",
+        "answer": "cornū",
+        "explanation": "动词 tenent 需要宾格，cornu 是中性名词，宾格单数与主格相同，为 cornū。"
+      }
+    ]
+  },
+  "title": "第21课：第四变格法名词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "legatus",
+        "pronunciation": "/leˈɡaː.tus/",
+        "translation": "副将，使节",
+        "partOfSpeech": "名词",
+        "example": "Legatus exercitui imperat. Nomen eius Gaius Iulius Caesar est.",
+        "exampleTranslation": "指挥官指挥这支军队。他的名字是盖乌斯·尤利乌斯·凯撒。"
+      },
+      {
+        "word": "proelium",
+        "pronunciation": "/ˈproe̯.li.um/",
+        "translation": "战斗，战役",
+        "partOfSpeech": "名词",
+        "example": "Legatus exercitum in proelium ducit.",
+        "exampleTranslation": "副将率领军队投入战斗。"
+      },
+      {
+        "word": "miles",
+        "pronunciation": "/ˈmiː.les/",
+        "translation": "士兵",
+        "partOfSpeech": "名词",
+        "example": "Milites in castris manent et arma parant.",
+        "exampleTranslation": "士兵们留在营地里准备武器。"
+      },
+      {
+        "word": "castrum",
+        "pronunciation": "/ˈkas.trum/",
+        "translation": "营地，堡垒",
+        "partOfSpeech": "名词",
+        "example": "Ubi castra ponunt?",
+        "exampleTranslation": "他们在哪里扎营？"
+      },
+      {
+        "word": "arma",
+        "pronunciation": "/ˈar.ma/",
+        "translation": "武器，装备",
+        "partOfSpeech": "名词",
+        "example": "Milites in castris manent et arma parant.",
+        "exampleTranslation": "士兵们留在营地里准备武器。"
+      },
+      {
+        "word": "cornu",
+        "pronunciation": "/ˈkor.nuː/",
+        "translation": "角，翼（军队侧翼）",
+        "partOfSpeech": "名词",
+        "example": "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo.",
+        "exampleTranslation": "他们在河边扎营。右翼在山丘上，左翼在平原上。"
+      },
+      {
+        "word": "sinister",
+        "pronunciation": "/siˈnis.ter/",
+        "translation": "左边的，左的",
+        "partOfSpeech": "形容词",
+        "example": "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo.",
+        "exampleTranslation": "他们在河边扎营。右翼在山丘上，左翼在平原上。"
+      },
+      {
+        "word": "acies",
+        "pronunciation": "/ˈa.ki.eːs/",
+        "translation": "战线，阵列",
+        "partOfSpeech": "名词",
+        "example": "Cornu dextrum et cornu sinistrum aciem firmant.",
+        "exampleTranslation": "右翼和左翼加强了战线。"
+      },
+      {
+        "word": "firmo",
+        "pronunciation": "/ˈfir.moː/",
+        "translation": "加强，巩固",
+        "partOfSpeech": "动词",
+        "example": "Cornu dextrum et cornu sinistrum aciem firmant.",
+        "exampleTranslation": "右翼和左翼加强了战线。"
+      },
+      {
+        "word": "impetus",
+        "pronunciation": "/ˈim.pe.tus/",
+        "translation": "攻击，冲锋",
+        "partOfSpeech": "名词",
+        "example": "Certe. Equitatus magnus est et impetum in hostes facit.",
+        "exampleTranslation": "当然。骑兵很强大，正向敌人发起冲锋。"
+      },
+      {
+        "word": "eques",
+        "pronunciation": "/ˈe.kʷes/",
+        "translation": "骑兵",
+        "partOfSpeech": "名词",
+        "example": "Quid de equitatu? Equites quoque adsunt?",
+        "exampleTranslation": "骑兵呢？骑兵也在场吗？"
+      },
+      {
+        "word": "hostis",
+        "pronunciation": "/ˈhos.tis/",
+        "translation": "敌人",
+        "partOfSpeech": "名词",
+        "example": "Certe. Equitatus magnus est et impetum in hostes facit.",
+        "exampleTranslation": "当然。骑兵很强大，正向敌人发起冲锋。"
+      },
+      {
+        "word": "resisto",
+        "pronunciation": "/reˈsistoː/",
+        "translation": "抵抗",
+        "partOfSpeech": "动词",
+        "example": "Impetus equitum magnus est, sed hostes resistunt.",
+        "exampleTranslation": "骑兵的冲击很大，但敌人进行抵抗。"
+      },
+      {
+        "word": "dux",
+        "pronunciation": "/duks/",
+        "translation": "领袖，指挥官",
+        "partOfSpeech": "名词",
+        "example": "Dux cum exercitu ad flumen properat.",
+        "exampleTranslation": "指挥官与军队一起赶往河边。"
+      },
+      {
+        "word": "flumen",
+        "pronunciation": "/ˈfluːmen/",
+        "translation": "河流",
+        "partOfSpeech": "名词",
+        "example": "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo.",
+        "exampleTranslation": "他们在河边扎营。右翼在山丘上，左翼在平原上。"
+      },
+      {
+        "word": "senatus",
+        "pronunciation": "/seˈnaːtus/",
+        "translation": "元老院",
+        "partOfSpeech": "名词",
+        "example": "Senatus haec videt et gaudet.",
+        "exampleTranslation": "元老院看到这些，感到高兴。"
+      },
+      {
+        "word": "impero",
+        "pronunciation": "/imˈperoː/",
+        "translation": "指挥，统率",
+        "partOfSpeech": "动词",
+        "example": "Quis exercitui imperat?",
+        "exampleTranslation": "谁指挥这支军队？"
+      },
+      {
+        "word": "consul",
+        "pronunciation": "/ˈkonsul/",
+        "translation": "执政官",
+        "partOfSpeech": "名词",
+        "example": "Consules rem publicam administrant.",
+        "exampleTranslation": "执政官们管理国家。"
+      },
+      {
+        "word": "publicus",
+        "pronunciation": "/ˈpuːblikus/",
+        "translation": "公共的，国家的",
+        "partOfSpeech": "形容词",
+        "example": "Consules rem publicam administrant.",
+        "exampleTranslation": "执政官们管理国家。"
+      },
+      {
+        "word": "administro",
+        "pronunciation": "/admiˈnistroː/",
+        "translation": "管理，治理",
+        "partOfSpeech": "动词",
+        "example": "Consules rem publicam administrant.",
+        "exampleTranslation": "执政官们管理国家。"
+      },
+      {
+        "word": "victoria",
+        "pronunciation": "/wikˈtoːria/",
+        "translation": "胜利",
+        "partOfSpeech": "名词",
+        "example": "Ita vero. Exercitus victoriam reportat et populus Romanus pacem habet.",
+        "exampleTranslation": "确实如此。军队取得胜利，罗马人民享有和平。"
+      },
+      {
+        "word": "reporto",
+        "pronunciation": "/reˈportoː/",
+        "translation": "带回，获得",
+        "partOfSpeech": "动词",
+        "example": "Ita vero. Exercitus victoriam reportat et populus Romanus pacem habet.",
+        "exampleTranslation": "确实如此。军队取得胜利，罗马人民享有和平。"
+      },
+      {
+        "word": "instruo",
+        "pronunciation": "/inˈstruoː/",
+        "translation": "部署，装备",
+        "partOfSpeech": "动词",
+        "example": "Salve, Marce! Ita, exercitum vidi. Magnus et bene instructus est.",
+        "exampleTranslation": "你好，马库斯！是的，我看到军队了。它很庞大，而且装备精良。"
+      },
+      {
+        "word": "Gaius",
+        "pronunciation": "/ˈɡaːius/",
+        "translation": "盖乌斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Legatus exercitui imperat. Nomen eius Gaius Iulius Caesar est.",
+        "exampleTranslation": "指挥官指挥这支军队。他的名字是盖乌斯·尤利乌斯·凯撒。"
+      },
+      {
+        "word": "Iulius",
+        "pronunciation": "/ˈjuː.li.us/",
+        "translation": "尤利乌斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Legatus exercitui imperat. Nomen eius Gaius Iulius Caesar est.",
+        "exampleTranslation": "指挥官指挥这支军队。他的名字是盖乌斯·尤利乌斯·凯撒。"
+      },
+      {
+        "word": "equitatus",
+        "pronunciation": "/eˈkʷi.taː.tus/",
+        "translation": "骑兵",
+        "partOfSpeech": "名词",
+        "example": "Quid de equitatu? Equites quoque adsunt?",
+        "exampleTranslation": "骑兵呢？骑兵也在场吗？"
+      },
+      {
+        "word": "pono",
+        "pronunciation": "/ˈpoː.noː/",
+        "translation": "放置，设立（此处指扎营）",
+        "partOfSpeech": "动词",
+        "example": "Ubi castra ponunt?",
+        "exampleTranslation": "他们在哪里扎营？"
+      },
+      {
+        "word": "collis",
+        "pronunciation": "/ˈkol.lis/",
+        "translation": "山丘",
+        "partOfSpeech": "名词",
+        "example": "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo.",
+        "exampleTranslation": "他们在河边扎营。右翼在山丘上，左翼在平原上。"
+      },
+      {
+        "word": "campus",
+        "pronunciation": "/ˈkam.pus/",
+        "translation": "平原，旷野",
+        "partOfSpeech": "名词",
+        "example": "Castra prope flumen ponunt. Cornu dextrum in colle est, cornu sinistrum in campo.",
+        "exampleTranslation": "他们在河边扎营。右翼在山丘上，左翼在平原上。"
+      },
+      {
+        "word": "gaudeo",
+        "pronunciation": "/ˈɡau̯.de.oː/",
+        "translation": "高兴，欣喜",
+        "partOfSpeech": "动词",
+        "example": "Senatus haec videt et gaudet.",
+        "exampleTranslation": "元老院看到这些，感到高兴。"
+      },
+      {
+        "word": "pax",
+        "pronunciation": "/paːks/",
+        "translation": "和平",
+        "partOfSpeech": "名词",
+        "example": "Ita vero. Exercitus victoriam reportat et populus Romanus pacem habet.",
+        "exampleTranslation": "确实如此。军队取得胜利，罗马人民享有和平。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@goddonebianu/design-system/tokens.css";
+
+/* Design-system components ship TypeScript source; Tailwind must scan them
+   (path is relative to this file: src -> web-lang -> apps -> repo root). */
+@source "../../../packages/design-system/src";
+
+/* Old Uyghur (Arabic script) font; served from public/. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/NotoNaskhArabic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-ug-loaded: "Noto Naskh Arabic";
+  --navbar-h: 4rem;
+  --page-min-h: calc(100dvh - var(--navbar-h));
+}
+
+@theme inline {
+  --font-ug:
+    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor", "Scheherazade New", "Amiri",
+    serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+}
+
+/* Shared lernu.cc globals. */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--primary-200);
+  color: var(--primary-900);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--foreground-tertiary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-secondary);
+}
+
+/**
+ * 老维文（Arabic script）显示
+ *
+ * 内联 Uyghur 片段由 `EnrichedText` 包裹成 `<span dir="rtl" class="font-ug">`。
+ * 字号 / 行高与源 uyghur-grammar-chart 一致：略大于正文 + 1.7 行高。
+ */
+.font-ug {
+  font-size: 1.18em;
+  line-height: 1.7;
+}
+
+/**
+ * 课程阅读器密度 — 与 learn-languages `(learn)` 布局保持一致。
+ *
+ * 旧阅读器在 max-w-6xl（1152px）容器内把字号 / 行高整体放大到 1.5×，
+ * 使 6xl 宽版心的文本密度与旧 max-w-2xl 页面观感一致。该覆盖仅作用于
+ * `.lesson-content` 局部作用域，不影响全局 `--text-*` token。
+ * Firefox < 126 忽略 `zoom`，回退到 token 字号仍可读。
+ */
+.lesson-content {
+  --lesson-zoom: 1.5;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: calc(1.125 / 0.8125);
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: calc(1.375 / 0.9375);
+  --text-base: 1.0625rem;
+  --text-base--line-height: calc(1.625 / 1.0625);
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: calc(1.625 / 1.1875);
+  --text-xl: 1.375rem;
+  --text-xl--line-height: calc(1.5 / 1.375);
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: calc(1.5 / 1.625);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: calc(1.5 / 2);
+
+  zoom: var(--lesson-zoom);
+}
+
+/** Tab switch animation; SectionShell remounts per tab to replay it. */
+@keyframes lesson-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lesson-section-in {
+  animation: lesson-section-in 200ms ease-out;
+}
+
+/* SectionShell focuses its panel for screen readers; the app-wide
+   :focus-visible ring must not draw a border around the whole section. */
+.lesson-section-panel:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-section-in {
+    animation: none;
+  }
+}
+
+/**
+ * 打印 — A4 单章语法页
+ *
+ * 镜像 learn-languages 的 @media print 块：隐藏 SPA chrome，收紧字号，
+ * 表格行不跨页，重复 thead，保留 RTL。
+ */
+@page {
+  size: A4;
+  margin: 14mm 13mm 14mm 13mm;
+}
+
+@media print {
+  body {
+    font-size: 11.5pt;
+  }
+
+  nav,
+  [data-no-print],
+  button {
+    display: none !important;
+  }
+
+  h1 {
+    font-size: 17pt;
+  }
+  h2 {
+    font-size: 15.5pt;
+    page-break-after: avoid;
+  }
+  h3,
+  h4 {
+    page-break-after: avoid;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th {
+    background: #eaeaea !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [dir="rtl"] {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  .scroll-mt-20 {
+    scroll-margin-top: 0 !important;
+  }
+
+  a[href]:after {
+    content: "";
+  }
+}

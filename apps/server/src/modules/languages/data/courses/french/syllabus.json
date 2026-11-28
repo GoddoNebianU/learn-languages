@@ -1,0 +1,532 @@
+{
+  "id": "french",
+  "course": {
+    "title": "法语入门到中级",
+    "description": "本课程从零基础开始，系统学习法语语音、语法和词汇，逐步提升至中级水平，涵盖日常交流、旅行、工作等场景。",
+    "language": "French",
+    "learnerLanguage": "Chinese"
+  },
+  "languageAnalysis": {
+    "script": "Latin",
+    "scriptEnforcement": "使用拉丁字母书写法语，包含带变音符号的字母如é, è, ê, à, ç, ô等。禁止使用汉字、西里尔字母或其他文字系统。课文中的法语文本必须完全采用拉丁字母，不得夹杂其他文字。",
+    "teachingPrinciples": "法语为屈折语，名词有阴阳性和单复数，动词变位复杂。教学顺序建议：先语音和冠词、名词性别，再引入动词现在时变位（从规则动词到不规则动词），然后逐步学习过去时、将来时、条件式、虚拟式等。重视性数配合和代词位置。"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：法语语音与基本问候",
+      "goal": "掌握法语字母和发音规则，学会基本问候和自我介绍，理解名词阴阳性和冠词。",
+      "lessons": [
+        {
+          "id": "l01",
+          "title": "第1课：法语字母与发音基础",
+          "role": "intro",
+          "grammarPoints": ["法语字母与发音基础", "基本元音和辅音的发音规则"],
+          "vocabularyDomain": "问候与告别",
+          "dialogueScene": "初次见面问候"
+        },
+        {
+          "id": "l02",
+          "title": "第2课：名词的阴阳性与不定冠词",
+          "role": "expand",
+          "grammarPoints": ["名词的阴阳性", "不定冠词（一个/一些）的用法"],
+          "vocabularyDomain": "常见物品",
+          "dialogueScene": "介绍物品"
+        },
+        {
+          "id": "l03",
+          "title": "第3课：定冠词与主语人称代词",
+          "role": "synthesis",
+          "grammarPoints": [
+            "定冠词（这个/那个）的用法",
+            "主语人称代词（我、你、他、她等）"
+          ],
+          "vocabularyDomain": "人物称呼",
+          "dialogueScene": "介绍他人"
+        },
+        {
+          "id": "l04",
+          "title": "第4课：综合应用：自我介绍与简单对话",
+          "role": "review",
+          "grammarPoints": ["复习字母、发音、冠词、主语代词"],
+          "vocabularyDomain": "个人信息",
+          "dialogueScene": "在聚会上自我介绍"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：现在时与日常活动",
+      "goal": "掌握第一组规则动词的现在时变位，学会否定和提问，谈论日常活动。",
+      "lessons": [
+        {
+          "id": "l05",
+          "title": "第5课：第一组规则动词的现在时",
+          "role": "intro",
+          "grammarPoints": [
+            "第一组规则动词的现在时变位",
+            "主语人称代词与动词的配合"
+          ],
+          "vocabularyDomain": "日常活动",
+          "dialogueScene": "一天的活动"
+        },
+        {
+          "id": "l06",
+          "title": "第6课：否定句与疑问句",
+          "role": "expand",
+          "grammarPoints": [
+            "否定句的构成（不/没有）",
+            "疑问句的构成（语调、疑问短语）"
+          ],
+          "vocabularyDomain": "喜好与厌恶",
+          "dialogueScene": "询问喜好"
+        },
+        {
+          "id": "l07",
+          "title": "第7课：第二组规则动词与常用不规则动词",
+          "role": "synthesis",
+          "grammarPoints": [
+            "第二组规则动词的现在时变位",
+            "常用不规则动词'是'和'有'的现在时变位"
+          ],
+          "vocabularyDomain": "描述状态与拥有",
+          "dialogueScene": "描述家庭"
+        },
+        {
+          "id": "l08",
+          "title": "第8课：综合应用：描述日常作息",
+          "role": "review",
+          "grammarPoints": ["复习现在时变位、否定句、疑问句", "时间表达法"],
+          "vocabularyDomain": "时间表达",
+          "dialogueScene": "讨论日程安排"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：常用不规则动词与最近将来时",
+      "goal": "掌握常用不规则动词和最近将来时，谈论计划和出行。",
+      "lessons": [
+        {
+          "id": "l09",
+          "title": "第9课：动词'去'与最近将来时",
+          "role": "intro",
+          "grammarPoints": [
+            "动词'去'的现在时变位",
+            "最近将来时（去+动词原形）"
+          ],
+          "vocabularyDomain": "交通与地点",
+          "dialogueScene": "计划出行"
+        },
+        {
+          "id": "l10",
+          "title": "第10课：动词'做/制作'、'拿/取'、'来'",
+          "role": "expand",
+          "grammarPoints": [
+            "动词'做/制作'、'拿/取'、'来'的现在时变位",
+            "天气表达法"
+          ],
+          "vocabularyDomain": "休闲活动与天气",
+          "dialogueScene": "谈论天气与活动"
+        },
+        {
+          "id": "l11",
+          "title": "第11课：情态动词",
+          "role": "synthesis",
+          "grammarPoints": [
+            "情态动词'想要'、'能够'、'应该'的现在时变位",
+            "礼貌请求与建议"
+          ],
+          "vocabularyDomain": "意愿与义务",
+          "dialogueScene": "提出请求与建议"
+        },
+        {
+          "id": "l12",
+          "title": "第12课：综合应用：制定周末计划",
+          "role": "review",
+          "grammarPoints": ["复习常用不规则动词、最近将来时、情态动词"],
+          "vocabularyDomain": "周末活动",
+          "dialogueScene": "电话邀约"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：名词、形容词与描述",
+      "goal": "掌握形容词的性数配合、位置，以及常见描述性表达。",
+      "lessons": [
+        {
+          "id": "l13",
+          "title": "第13课：形容词的性数配合",
+          "role": "intro",
+          "grammarPoints": ["形容词的阴阳性变化", "形容词的复数变化"],
+          "vocabularyDomain": "外貌与性格",
+          "dialogueScene": "描述人物"
+        },
+        {
+          "id": "l14",
+          "title": "第14课：形容词的位置与特殊形式",
+          "role": "expand",
+          "grammarPoints": [
+            "形容词的位置（名词前/后）",
+            "特殊形式的形容词（漂亮、新、老等）"
+          ],
+          "vocabularyDomain": "颜色与形状",
+          "dialogueScene": "描述物品"
+        },
+        {
+          "id": "l15",
+          "title": "第15课：指示形容词与所属形容词",
+          "role": "synthesis",
+          "grammarPoints": [
+            "指示形容词（这个/那个）",
+            "所属形容词（我的/你的/他的等）"
+          ],
+          "vocabularyDomain": "家庭与朋友",
+          "dialogueScene": "介绍家庭成员"
+        },
+        {
+          "id": "l16",
+          "title": "第16课：综合应用：描述我的家",
+          "role": "review",
+          "grammarPoints": ["复习形容词性数配合、位置、指示/所属形容词"],
+          "vocabularyDomain": "家居与房间",
+          "dialogueScene": "房屋参观"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：比较与问路",
+      "goal": "掌握比较级、最高级，学会问路和指路。",
+      "lessons": [
+        {
+          "id": "l17",
+          "title": "第17课：比较级",
+          "role": "intro",
+          "grammarPoints": ["比较级（更.../ 不那么.../ 和...一样）"],
+          "vocabularyDomain": "城市设施",
+          "dialogueScene": "比较两个城市"
+        },
+        {
+          "id": "l18",
+          "title": "第18课：最高级与特殊比较级",
+          "role": "expand",
+          "grammarPoints": ["最高级（最...）", "特殊比较级（更好/最好）"],
+          "vocabularyDomain": "旅游景点",
+          "dialogueScene": "推荐景点"
+        },
+        {
+          "id": "l19",
+          "title": "第19课：问路与指路",
+          "role": "synthesis",
+          "grammarPoints": ["命令式（您/你）", "方位介词（在...里/上/下等）"],
+          "vocabularyDomain": "方向与位置",
+          "dialogueScene": "问路"
+        },
+        {
+          "id": "l20",
+          "title": "第20课：综合应用：城市导览",
+          "role": "review",
+          "grammarPoints": ["复习比较级、最高级、命令式、方位介词"],
+          "vocabularyDomain": "城市交通",
+          "dialogueScene": "规划一日游"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：复合过去时",
+      "goal": "掌握复合过去时的构成与用法，讲述过去事件。",
+      "lessons": [
+        {
+          "id": "l21",
+          "title": "第21课：复合过去时与助动词'有'",
+          "role": "intro",
+          "grammarPoints": [
+            "复合过去时的构成（助动词'有'+过去分词）",
+            "规则过去分词的构成"
+          ],
+          "vocabularyDomain": "日常事件",
+          "dialogueScene": "昨天做了什么"
+        },
+        {
+          "id": "l22",
+          "title": "第22课：复合过去时与助动词'是'",
+          "role": "expand",
+          "grammarPoints": ["复合过去时与助动词'是'", "常用移动动词的过去分词"],
+          "vocabularyDomain": "出行与移动",
+          "dialogueScene": "讲述一次旅行"
+        },
+        {
+          "id": "l23",
+          "title": "第23课：直接宾语代词与过去分词配合",
+          "role": "synthesis",
+          "grammarPoints": [
+            "直接宾语代词（他/她/它/他们/她们）",
+            "过去分词的性数配合"
+          ],
+          "vocabularyDomain": "购物与物品",
+          "dialogueScene": "购物经历"
+        },
+        {
+          "id": "l24",
+          "title": "第24课：综合应用：讲述上周末",
+          "role": "review",
+          "grammarPoints": ["复习复合过去时、助动词选择、过去分词配合"],
+          "vocabularyDomain": "周末活动",
+          "dialogueScene": "分享周末经历"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：未完成过去时与过去时态对比",
+      "goal": "掌握未完成过去时，区分复合过去时与未完成过去时的用法。",
+      "lessons": [
+        {
+          "id": "l25",
+          "title": "第25课：未完成过去时的构成与用法",
+          "role": "intro",
+          "grammarPoints": [
+            "未完成过去时的构成",
+            "未完成过去时的用法（描述背景、习惯）"
+          ],
+          "vocabularyDomain": "童年与回忆",
+          "dialogueScene": "童年回忆"
+        },
+        {
+          "id": "l26",
+          "title": "第26课：复合过去时与未完成过去时对比",
+          "role": "expand",
+          "grammarPoints": [
+            "复合过去时与未完成过去时的区别",
+            "两种过去时的配合使用"
+          ],
+          "vocabularyDomain": "故事叙述",
+          "dialogueScene": "讲述一个故事"
+        },
+        {
+          "id": "l27",
+          "title": "第27课：过去时中的时间标记",
+          "role": "synthesis",
+          "grammarPoints": ["过去时中的时间标记与副词", "强调表达"],
+          "vocabularyDomain": "时间表达",
+          "dialogueScene": "描述一次意外"
+        },
+        {
+          "id": "l28",
+          "title": "第28课：综合应用：讲述个人经历",
+          "role": "review",
+          "grammarPoints": ["复习两种过去时、时间标记"],
+          "vocabularyDomain": "人生重要事件",
+          "dialogueScene": "面试中谈经历"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：简单将来时与条件式",
+      "goal": "掌握简单将来时和条件式现在时，表达未来和假设。",
+      "lessons": [
+        {
+          "id": "l29",
+          "title": "第29课：简单将来时",
+          "role": "intro",
+          "grammarPoints": ["简单将来时的构成", "不规则动词的将来时词根"],
+          "vocabularyDomain": "未来计划",
+          "dialogueScene": "谈论未来"
+        },
+        {
+          "id": "l30",
+          "title": "第30课：条件式现在时",
+          "role": "expand",
+          "grammarPoints": ["条件式现在时的构成", "条件式的礼貌用法"],
+          "vocabularyDomain": "愿望与建议",
+          "dialogueScene": "提出礼貌请求"
+        },
+        {
+          "id": "l31",
+          "title": "第31课：条件句",
+          "role": "synthesis",
+          "grammarPoints": [
+            "条件句（如果+现在时，将来时/条件式）",
+            "表达可能性"
+          ],
+          "vocabularyDomain": "可能性",
+          "dialogueScene": "讨论假设情况"
+        },
+        {
+          "id": "l32",
+          "title": "第32课：综合应用：规划未来与梦想",
+          "role": "review",
+          "grammarPoints": ["复习简单将来时、条件式、条件句"],
+          "vocabularyDomain": "职业与梦想",
+          "dialogueScene": "职业规划"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：代词",
+      "goal": "掌握直接宾语代词、间接宾语代词、以及代替地点和数量的代词的用法。",
+      "lessons": [
+        {
+          "id": "l33",
+          "title": "第33课：直接宾语代词和间接宾语代词",
+          "role": "intro",
+          "grammarPoints": ["直接宾语代词和间接宾语代词", "代词的位置"],
+          "vocabularyDomain": "人际关系",
+          "dialogueScene": "帮助他人"
+        },
+        {
+          "id": "l34",
+          "title": "第34课：代词（代替地点和数量）",
+          "role": "expand",
+          "grammarPoints": [
+            "代词（代替地点和代替数量/名词）的用法",
+            "部分冠词与数量表达"
+          ],
+          "vocabularyDomain": "数量与部分冠词",
+          "dialogueScene": "购物与点餐"
+        },
+        {
+          "id": "l35",
+          "title": "第35课：代词的位置与顺序",
+          "role": "synthesis",
+          "grammarPoints": ["双代词顺序", "命令式中的代词位置"],
+          "vocabularyDomain": "日常事务",
+          "dialogueScene": "处理琐事"
+        },
+        {
+          "id": "l36",
+          "title": "第36课：综合应用：使用代词简化对话",
+          "role": "review",
+          "grammarPoints": ["复习所有代词"],
+          "vocabularyDomain": "综合场景",
+          "dialogueScene": "在餐厅点餐"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：关系代词与虚拟式",
+      "goal": "掌握关系代词和虚拟式现在时。",
+      "lessons": [
+        {
+          "id": "l37",
+          "title": "第37课：主语关系代词与宾语关系代词",
+          "role": "intro",
+          "grammarPoints": [
+            "主语关系代词和宾语关系代词的用法",
+            "关系从句的构成"
+          ],
+          "vocabularyDomain": "人物与事物描述",
+          "dialogueScene": "描述朋友"
+        },
+        {
+          "id": "l38",
+          "title": "第38课：关系代词（所属与地点）",
+          "role": "expand",
+          "grammarPoints": ["关系代词（表示所属和地点）", "关系从句的扩展"],
+          "vocabularyDomain": "地点与所属",
+          "dialogueScene": "谈论居住地"
+        },
+        {
+          "id": "l39",
+          "title": "第39课：虚拟式现在时",
+          "role": "synthesis",
+          "grammarPoints": ["虚拟式现在时的构成", "虚拟式的常见触发词"],
+          "vocabularyDomain": "情感与必要性",
+          "dialogueScene": "表达情感"
+        },
+        {
+          "id": "l40",
+          "title": "第40课：综合应用：复杂描述与表达愿望",
+          "role": "review",
+          "grammarPoints": ["复习关系代词、虚拟式现在时"],
+          "vocabularyDomain": "愿望与要求",
+          "dialogueScene": "表达建议"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：高级时态与语态",
+      "goal": "掌握愈过去时、虚拟式过去时、被动语态。",
+      "lessons": [
+        {
+          "id": "l41",
+          "title": "第41课：愈过去时",
+          "role": "intro",
+          "grammarPoints": ["愈过去时的构成", "愈过去时的用法"],
+          "vocabularyDomain": "过去之前的事件",
+          "dialogueScene": "回忆更早的往事"
+        },
+        {
+          "id": "l42",
+          "title": "第42课：虚拟式过去时",
+          "role": "expand",
+          "grammarPoints": ["虚拟式过去时的构成", "虚拟式过去时的用法"],
+          "vocabularyDomain": "遗憾与情感",
+          "dialogueScene": "表达遗憾"
+        },
+        {
+          "id": "l43",
+          "title": "第43课：被动语态",
+          "role": "synthesis",
+          "grammarPoints": ["被动语态的构成", "施动者补语"],
+          "vocabularyDomain": "新闻与事件",
+          "dialogueScene": "新闻报道"
+        },
+        {
+          "id": "l44",
+          "title": "第44课：综合应用：讲述复杂故事",
+          "role": "review",
+          "grammarPoints": ["复习愈过去时、虚拟式过去时、被动语态"],
+          "vocabularyDomain": "故事叙述",
+          "dialogueScene": "讲述一个完整故事"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：综合应用与真实场景",
+      "goal": "综合运用所有语法知识，在真实场景中流利交流。",
+      "lessons": [
+        {
+          "id": "l45",
+          "title": "第45课：正式与非正式语体",
+          "role": "intro",
+          "grammarPoints": ["正式与非正式语体（您/你）", "正式书信格式"],
+          "vocabularyDomain": "职场与社交",
+          "dialogueScene": "职场沟通"
+        },
+        {
+          "id": "l46",
+          "title": "第46课：辩论与观点表达",
+          "role": "expand",
+          "grammarPoints": ["连接词与观点表达", "辩论结构"],
+          "vocabularyDomain": "社会话题",
+          "dialogueScene": "小组讨论"
+        },
+        {
+          "id": "l47",
+          "title": "第47课：文化对比与跨文化交际",
+          "role": "synthesis",
+          "grammarPoints": ["法语文化中的礼貌策略", "跨文化交际对比"],
+          "vocabularyDomain": "文化习俗",
+          "dialogueScene": "文化差异讨论"
+        },
+        {
+          "id": "l48",
+          "title": "第48课：综合应用：模拟法语环境",
+          "role": "review",
+          "grammarPoints": ["总复习"],
+          "vocabularyDomain": "综合",
+          "dialogueScene": "模拟面试或旅行"
+        }
+      ]
+    }
+  ]
+}

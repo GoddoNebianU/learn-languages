@@ -1,6 +1,6 @@
 # @goddonebianu/design-system
 
-lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + tokens.css。**零业务耦合契约**——禁止 import `next/*`、`next-intl`、`better-auth`、`Prisma` 或任何项目业务类型。5 个 app 均通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
+lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + tokens.css。**零业务耦合契约**——禁止 import 任何路由 / auth / i18n 运行时、`Prisma` 或项目业务类型。3 个 app 均通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
 
 完整 scope 边界、入口策略、消费端接线见根 [`AGENTS.md`](../../AGENTS.md)「共享包分层」一节。
 
@@ -19,11 +19,11 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 
 ### 发布形态
 
-发 **TypeScript 源码**（`.tsx` / `.ts`）而非预打包 ESM/CJS——Tailwind v4 可经 `@source` 扫描组件 class，Next.js / Vite 直接从 `node_modules` 编译 TSX。
+发 **TypeScript 源码**（`.tsx` / `.ts`）而非预打包 ESM/CJS——Tailwind v4 可经 `@source` 扫描组件 class，Vite 直接从 `node_modules` 编译 TSX。
 
 ### Monorepo 消费
 
-作为 pnpm workspace 包（`workspace:*`）被 5 个 app 消费——无 git URL、无 registry auth、无 preinstall hook。改 `packages/design-system/src/` 源码即生效（无需 bump 版本、无需 `pnpm update`）：
+作为 Bun workspace 包（`workspace:*`）被 3 个 app 消费——无 git URL、无 registry auth、无 preinstall hook。改 `packages/design-system/src/` 源码即生效（无需 bump 版本、无需 `bun update`）：
 
 ```json
 "dependencies": {
@@ -35,18 +35,11 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 
 ```css
 @import "@goddonebianu/design-system/tokens.css";
-/* 裸包名 @source 在 Next.js CSS 管线不解析（黑盒 bug）——必须用显式相对路径：
-   globals.css 在 app/ 用 ../node_modules/...，learn-languages 在 src/app/ 用 ../../ */
-@source "../node_modules/@goddonebianu/design-system/src";
+/* 用显式相对路径扫描 workspace 源码（Vite app 的 src/styles.css 深度为 ../../../packages/...） */
+@source "../../../packages/design-system/src";
 ```
 
-`next.config.ts` 加 `transpilePackages`：
-
-```ts
-const nextConfig: NextConfig = {
-  transpilePackages: ["@goddonebianu/design-system"],
-};
-```
+Vite 直接编译 workspace 的 TS 源码，无需额外 transpile 配置。
 
 ### 用法
 
@@ -68,18 +61,18 @@ import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 
 MIT
 
-> **消费接线唯一真源**：本节是 5 个 app 接线的权威文档（`globals.css` 的 `@source` + `tokens.css` 导入、`transpilePackages`、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，**不得复述本接线**（历史上有 3 个 app 各抄一遍导致漂移）。
+> **消费接线唯一真源**：本节是 3 个 app 接线的权威文档（`@source` + `tokens.css` 导入、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，不得复述本接线。
 
 ## 间距与尺寸基准（硬约束）
 
 - **全站 Tailwind 标准 4px 基准**：`h-N = N×4px`、`gap-2 = 8px` 等数值类心智模型固定为官方默认，不做任何缩放。
-- **禁止覆盖 `--spacing` / `--text-*` 全局变量**。理由：`--spacing` 是全部间距 utility 的基数、`--text-*` 是字号体系基数，覆盖任一会静默缩放全站间距或字号。历史事故：曾把 `--spacing` 改为 `0.1875rem`（3px 基准），全站间距与字号静默 ×0.75，肉眼难察觉。强制者：根 `pnpm lint` 的 `check-tokens-no-override` 脚本。
+- **禁止覆盖 `--spacing` / `--text-*` 全局变量**。理由：`--spacing` 是全部间距 utility 的基数、`--text-*` 是字号体系基数，覆盖任一会静默缩放全站间距或字号。强制者：`bun scripts/lint/check-tokens-no-override.ts`。
 - 具名间距 token（`--spacing-xs..2xl`）与过渡 token（`--transition-*`）不是 Tailwind 基数变量，不受此约束，可在 `:root` 正常维护。
 
 ## Token 命名注意
 
 - **z-index 走 Tailwind v4.3.3 命名空间 `--z-index-*`**：`tokens.css` 的 `--z-index-modal: 50`（`@theme` 内）生成 `.z-modal` utility，全部 overlay 组件依赖它。**不要改成 `--z-modal`**，那样不会生成 `.z-*` utility（有实测破坏风险）。新增层级 token 一律用 `--z-index-*` 前缀。
-- **`--radius-full: 9999px` 不可删除**：被 `packages/shared-business/src/globals.css` 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。该文件属 shared-business，本包改不了它——删除需先改消费方。
+- **`--radius-full: 9999px` 不可删除**：被共享 globals 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。删除前先改消费方。
 
 ## 组件默认行为记录
 
@@ -108,11 +101,11 @@ MIT
 
 ## 维护
 
-| 你改了                                                              | 必须同步                                                       |
-| ------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 新增/移除 UI 原语                                                   | 「内容清单」                                                   |
-| 改 tokens / theme                                                   | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild               |
-| 改默认主题色阶（tokens.css `:root` 或 themes.json 对应预设）        | 双真源同步由 `check-theme-default-sync` 强制（根 `pnpm lint`） |
-| 改接线方式（@source/transpilePackages）                             | 本节 + 所有消费端 `AGENTS.md` 链接                             |
-| 改数值类 token（`--spacing`/`--text-*`/`--z-index-*`/`--radius-*`） | 「间距与尺寸基准」+「Token 命名注意」                          |
-| 改组件默认行为（type/as/animation/disabled 语义等）                 | 「组件默认行为记录」                                           |
+| 你改了                                                              | 必须同步                                                          |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 新增/移除 UI 原语                                                   | 「内容清单」                                                      |
+| 改 tokens / theme                                                   | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild                  |
+| 改默认主题色阶（tokens.css `:root` 或 themes.json 对应预设）        | 双真源同步由 `check-theme-default-sync` 强制（根 `bun run lint`） |
+| 改接线方式（@source / tokens 导入）                                 | 本节 + 所有消费端 `AGENTS.md` 链接                                |
+| 改数值类 token（`--spacing`/`--text-*`/`--z-index-*`/`--radius-*`） | 「间距与尺寸基准」+「Token 命名注意」                             |
+| 改组件默认行为（type/as/animation/disabled 语义等）                 | 「组件默认行为记录」                                              |

@@ -1,0 +1,223 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Roma in futuro pulchrior erit.",
+        "Viae latae et aedificia alta erunt.",
+        "Homines in viis non ambulabunt, sed vehicula volantia habebunt."
+      ],
+      [
+        "Pueri in schola linguam Latinam discent.",
+        "Magistri libros electronicos legere poterunt.",
+        "Omnes cives pacem et iustitiam amabunt."
+      ],
+      [
+        "Senatores leges novas facere debebunt.",
+        "Milites urbem ab hostibus defendere poterunt.",
+        "Cives in foro de futuris consiliis dicere volent."
+      ],
+      [
+        "Haec omnia fieri possunt, si populus laborare vult.",
+        "Fortuna Romae semper magna erit."
+      ]
+    ],
+    "translation": "未来的罗马将会更加美丽。街道将会宽阔，建筑将会高大。人们将不会在街上行走，而是会拥有飞行交通工具。\n\n孩子们将在学校里学习拉丁语。老师们将能够阅读电子书。所有公民都将热爱和平与正义。\n\n元老们将必须制定新法律。士兵们将能够保卫城市免受敌人侵害。公民们将想要在广场上讨论未来的计划。\n\n如果人民愿意努力工作，这一切都可能发生。罗马的命运将永远伟大。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Lucia! Quid de Roma futura cogitas?"],
+        "translation": "你好，露琪亚！你对未来的罗马有什么想法？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Salve, Marce! Puto Romam pulchriorem futuram esse.",
+          "Viae latae et aedificia alta erunt."
+        ],
+        "translation": "你好，马库斯！我认为罗马将会更加美丽。街道将会宽阔，建筑将会高大。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita vero! Homines vehiculis volantibus uti poterunt.",
+          "Nonne hoc mirabile erit?"
+        ],
+        "translation": "确实如此！人们将能够使用飞行交通工具。这难道不奇妙吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Mirabile erit, sed etiam laboriosum.",
+          "Cives multa facere debebunt."
+        ],
+        "translation": "会是奇妙的，但也会是辛苦的。公民们将必须做很多事情。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid facere debebunt?"],
+        "translation": "他们将必须做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Leges novas facere et pacem servare debebunt.",
+          "Etiam pueri linguam Latinam discere debebunt."
+        ],
+        "translation": "他们将必须制定新法律并维护和平。孩子们也将必须学习拉丁语。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ego quoque linguam Latinam discere volo.",
+          "Magister noster libros electronicos legere potest."
+        ],
+        "translation": "我也想要学习拉丁语。我们的老师能够阅读电子书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Bene! Nos ambo linguam Latinam bene sciemus.",
+          "Roma in futuro clara erit."
+        ],
+        "translation": "很好！我们俩都将精通拉丁语。未来的罗马将会辉煌。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：将来时、不定式与补语动词\n\n本课我们将综合复习第八章学过的三个核心语法点：动词将来时、动词不定式以及常见补语动词的用法。这些语法点共同构成了表达未来事件、意愿和能力的基础。\n\n### 一、动词将来时（Futurum）\n\n拉丁语动词将来时表示将要发生的动作或状态。第一、第二变位动词的将来时由现在时词干加上将来时标志 **-bō, -bis, -bit, -bimus, -bitis, -bunt** 构成；第三、第四变位动词则使用 **-am, -ēs, -et, -ēmus, -ētis, -ent**（第一人称单数 -am；第二人称单数及第一、第二人称复数用长 -ē-；第三人称单数 -et、第三人称复数 -ent 用短 -e-）。\n\n#### 第一变位动词将来时示例：amō（爱）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābō | amābimus |\n| 第二人称 | amābis | amābitis |\n| 第三人称 | amābit | amābunt |\n\n#### 第二变位动词将来时示例：videō（看见）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | vidēbō | vidēbimus |\n| 第二人称 | vidēbis | vidēbitis |\n| 第三人称 | vidēbit | vidēbunt |\n\n#### 第三变位动词将来时示例：dūcō（带领）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | dūcam | dūcēmus |\n| 第二人称 | dūcēs | dūcētis |\n| 第三人称 | dūcet | dūcent |\n\n#### 第四变位动词将来时示例：audiō（听）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | audiam | audiēmus |\n| 第二人称 | audiēs | audiētis |\n| 第三人称 | audiet | audient |\n\n注意：不规则动词 sum（是）的将来时为 erō, eris, erit, erimus, eritis, erunt。\n\n### 二、动词不定式（Infinitivus）\n\n不定式是动词的非限定形式，表示动作本身，不随人称和数变化。拉丁语中，不定式常作为宾语与某些动词连用，构成“补语不定式”结构。\n\n- 第一变位：amāre（爱）\n- 第二变位：vidēre（看见）\n- 第三变位：dūcere（带领）\n- 第四变位：audīre（听）\n- 不规则：esse（是）\n\n不定式可以作主语或宾语，例如：\n- **Errāre est hūmānum.**（犯错是人之常情。）\n- **Amāre est vīvere.**（爱就是生活。）\n\n### 三、补语动词（Verba complēmentī）\n\n某些动词需要不定式作为补语来完成意义，常见的有：\n\n- **possum, posse**（能够）\n- **volō, velle**（想要）\n- **dēbeō, dēbēre**（应该，必须）\n- **cupiō, cupere**（渴望）\n- **incipiō, incipere**（开始）\n\n这些动词后面直接跟不定式，不定式的主语与主句主语一致。\n\n#### 例句：\n\n- **Librum legere possum.**（我能读书。）\n- **Domum īre volumus.**（我们想回家。）\n- **Puerī studēre dēbent.**（孩子们应该学习。）\n- **Cīvēs pācem servāre cupiunt.**（公民们渴望维护和平。）\n\n### 四、综合运用\n\n在描述未来场景时，我们常将将来时与补语动词结合使用。例如：\n\n- **Roma in futūrō pulchrior erit.**（未来的罗马将会更美丽。）\n- **Cīvēs multa facere dēbēbunt.**（公民们将必须做很多事情。）\n- **Puerī linguam Latīnam discere poterunt.**（孩子们将能够学习拉丁语。）\n\n注意：补语动词本身也可以变为将来时，表达“将能够”“将想要”等含义。\n\n### 五、小结\n\n- 将来时表示未来动作，第一、二变位用 -bō 系列，第三、四变位用 -am/-ē- 系列。\n- 不定式是动词原形，常作补语。\n- 补语动词如 possum, volō, dēbeō 等后接不定式，表达能力、意愿、义务等。\n- 综合运用这些结构可以丰富地表达对未来的设想和计划。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词“爱”的第一人称单数将来时形式？",
+        "options": ["amō", "amābō", "amābam", "amāvī"],
+        "answer": 1,
+        "explanation": "amābō 是第一变位动词 amō 的第一人称单数将来时，由词干 amā- 加将来时标志 -bō 构成。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Puerī linguam Latīnam discere poterunt.”中，poterunt 的主语是？",
+        "options": ["linguam Latīnam", "discere", "puerī", "magistrī"],
+        "answer": 2,
+        "explanation": "poterunt 是 possum 的第三人称复数将来时，主语是 puerī（孩子们）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将括号中的动词变为适当的将来时形式填入：Cīvēs pācem et iūstitiam ______ (amō).",
+        "answer": "amābunt",
+        "explanation": "主语 cīvēs 是第三人称复数，amō 的将来时第三人称复数为 amābunt。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将括号中的动词变为适当的现在时形式填入：Magister librōs electronicōs legere ______ (possum).",
+        "answer": "potest",
+        "explanation": "主语 magister 是第三人称单数，possum 的现在时第三人称单数为 potest，后接不定式 legere。"
+      }
+    ]
+  },
+  "title": "第32课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vehiculum",
+        "pronunciation": "/weˈhi.ku.lum/",
+        "translation": "交通工具，车辆",
+        "partOfSpeech": "名词",
+        "example": "Ita vero! Homines vehiculis volantibus uti poterunt. Nonne hoc mirabile erit?",
+        "exampleTranslation": "确实如此！人们将能够使用飞行交通工具。这难道不奇妙吗？"
+      },
+      {
+        "word": "Latinus",
+        "pronunciation": "/laˈtiː.nus/",
+        "translation": "拉丁的，拉丁语的",
+        "partOfSpeech": "形容词",
+        "example": "Leges novas facere et pacem servare debebunt. Etiam pueri linguam Latinam discere debebunt.",
+        "exampleTranslation": "他们将必须制定新法律并维护和平。孩子们也将必须学习拉丁语。"
+      },
+      {
+        "word": "electronicus",
+        "pronunciation": "/eː.lekˈtro.ni.kus/",
+        "translation": "电子的",
+        "partOfSpeech": "形容词",
+        "example": "Ego quoque linguam Latinam discere volo. Magister noster libros electronicos legere potest.",
+        "exampleTranslation": "我也想要学习拉丁语。我们的老师能够阅读电子书。"
+      },
+      {
+        "word": "defendo",
+        "pronunciation": "/deːˈfen.doː/",
+        "translation": "保卫，防御",
+        "partOfSpeech": "动词",
+        "example": "Milites urbem ab hostibus defendere poterunt.",
+        "exampleTranslation": "士兵们将能够保卫城市免受敌人攻击。"
+      },
+      {
+        "word": "fio",
+        "pronunciation": "/ˈfiː.oː/",
+        "translation": "发生，成为",
+        "partOfSpeech": "动词",
+        "example": "Haec omnia fieri possunt, si populus laborare vult.",
+        "exampleTranslation": "如果人民愿意劳动，这一切都能发生。"
+      },
+      {
+        "word": "fortuna",
+        "pronunciation": "/forˈtuː.na/",
+        "translation": "命运，好运",
+        "partOfSpeech": "名词",
+        "example": "Fortuna Romae semper magna erit.",
+        "exampleTranslation": "罗马的命运将永远是伟大的。"
+      },
+      {
+        "word": "puto",
+        "pronunciation": "/ˈpu.toː/",
+        "translation": "认为，想",
+        "partOfSpeech": "动词",
+        "example": "Salve, Marce! Puto Romam pulchriorem futuram esse. Viae latae et aedificia alta erunt.",
+        "exampleTranslation": "你好，马库斯！我认为罗马将会更加美丽。街道将会宽阔，建筑将会高大。"
+      },
+      {
+        "word": "utor",
+        "pronunciation": "/ˈuː.tor/",
+        "translation": "使用，利用",
+        "partOfSpeech": "动词",
+        "example": "Ita vero! Homines vehiculis volantibus uti poterunt. Nonne hoc mirabile erit?",
+        "exampleTranslation": "确实如此！人们将能够使用飞行交通工具。这难道不奇妙吗？"
+      },
+      {
+        "word": "nonne",
+        "pronunciation": "/ˈnoːn.ne/",
+        "translation": "难道不（用于期待肯定回答的疑问句）",
+        "partOfSpeech": "副词",
+        "example": "Ita vero! Homines vehiculis volantibus uti poterunt. Nonne hoc mirabile erit?",
+        "exampleTranslation": "确实如此！人们将能够使用飞行交通工具。这难道不奇妙吗？"
+      },
+      {
+        "word": "mirabilis",
+        "pronunciation": "/miːˈraː.bi.lis/",
+        "translation": "奇妙的，令人惊奇的",
+        "partOfSpeech": "形容词",
+        "example": "Ita vero! Homines vehiculis volantibus uti poterunt. Nonne hoc mirabile erit?",
+        "exampleTranslation": "确实如此！人们将能够使用飞行交通工具。这难道不奇妙吗？"
+      },
+      {
+        "word": "laboriosus",
+        "pronunciation": "/la.boː.riˈoː.sus/",
+        "translation": "费力的，辛苦的",
+        "partOfSpeech": "形容词",
+        "example": "Mirabile erit, sed etiam laboriosum. Cives multa facere debebunt.",
+        "exampleTranslation": "会是奇妙的，但也会是辛苦的。公民们将必须做很多事情。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōmae antīquae multae lēgēs erant.",
+        "Sī cīvis lēgem violābat, poenam dabat.",
+        "Iūdex lēgem diligenter legēbat et poenam statuēbat."
+      ],
+      [
+        "Sī quis fūrtum faciēbat, in iūdicium veniēbat.",
+        "Sī testēs eum accūsābant, reus damnābātur.",
+        "Sī nūllī testēs aderant, reus absolvēbātur."
+      ],
+      [
+        "Sī lēx clāra erat, cīvēs eam intellegēbant.",
+        "Sī lēx obscūra erat, cīvēs dubitābant.",
+        "Itaque lēgēs clārae et iūstae esse dēbēbant."
+      ]
+    ],
+    "translation": "古罗马有许多法律。如果公民违反法律，他就要受罚。法官仔细阅读法律并确定刑罚。如果有人盗窃，他就要上法庭。如果证人指控他，被告就被定罪。如果没有证人在场，被告就被无罪释放。如果法律明确，公民就能理解它。如果法律模糊，公民就会疑惑。因此，法律应当明确而公正。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Salvē, Lucia.",
+          "Hodiē dē lēgibus Rōmānīs loquimur.",
+          "Scīsne lēgem dē fūrtō?"
+        ],
+        "translation": "你好，露西亚。今天我们讨论罗马法律。你知道关于盗窃的法律吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Salvē, Marce.",
+          "Ita, sī quis fūrtum facit, poenam dat.",
+          "Sed poena nōn semper eadem est."
+        ],
+        "translation": "你好，马库斯。是的，如果有人盗窃，他就要受罚。但刑罚并不总是相同的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Rēctē dīcis.",
+          "Sī fūrtum parvum est, poena levis est.",
+          "Sī fūrtum magnum est, poena gravis est."
+        ],
+        "translation": "你说得对。如果盗窃轻微，刑罚就轻。如果盗窃严重，刑罚就重。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quid sī testēs dēsunt?", "Potestne reus absolvī?"],
+        "translation": "如果没有证人呢？被告能被无罪释放吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita, sī nūllī testēs adsunt, reus absolvitur.",
+          "Sed sī testēs adsunt et eum accūsant, damnātur."
+        ],
+        "translation": "是的，如果没有证人在场，被告就被无罪释放。但如果证人在场并指控他，他就会被定罪。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Intellegō.",
+          "Lēgēs clārae esse dēbent, ut cīvēs eās intellegant.",
+          "Sī lēx obscūra est, cīvēs dubitant."
+        ],
+        "translation": "我明白了。法律应当明确，以便公民理解它们。如果法律模糊，公民就会疑惑。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Bene dīcis.",
+          "Itaque lēgēs clārae et iūstae sunt necessāriae.",
+          "Sī lēx iūsta est, cīvēs eam servant."
+        ],
+        "translation": "你说得好。因此，明确而公正的法律是必要的。如果法律公正，公民就会遵守它。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 真实条件句（Condiciōnālēs reālēs）\n\n真实条件句表示条件在现实中有可能实现或普遍成立。拉丁语中，真实条件句使用直陈式（indicative）动词，时态根据语境选择。基本结构为：\n\n- **条件从句**：由 **sī**（如果）或 **nisi**（除非，如果不）引导\n- **主句**：陈述结果\n\n### 1. 现在时真实条件句\n表示现在或一般情况下的真实条件。从句和主句都用现在时直陈式。\n\n**例句：**\n- **Sī hodiē pluit, domī maneō.** 如果今天下雨，我就待在家里。\n- **Sī lēx clāra est, cīvēs eam intellegunt.** 如果法律明确，公民就能理解它。\n\n### 2. 过去时真实条件句\n表示过去发生的真实条件。从句和主句都用过去时（未完成时或完成时）直陈式。\n\n**例句：**\n- **Sī herī pluit, domī mānsī.** 如果昨天下雨，我就待在家里了。\n- **Sī quis fūrtum fēcit, poenam dedit.** 如果有人盗窃了，他就受了罚。\n\n### 3. 将来时真实条件句\n表示将来可能发生的条件。拉丁语中，将来条件句有两种常见结构：\n\n- **将来时直陈式**：从句和主句都用将来时。\n  - **Sī crās pluet, domī manēbō.** 如果明天下雨，我就待在家里。\n- **将来完成时 + 将来时**：强调条件先于结果完成。\n  - **Sī crās pluerit, domī manēbō.** 如果明天下了雨（先下雨），我就待在家里。\n\n### 4. 否定条件\n使用 **nisi**（除非，如果不）引导否定条件。\n\n**例句：**\n- **Nisi labōrābis, nōn discēs.** 除非你努力，否则你不会学到东西。\n- **Nisi testēs adsunt, reus absolvitur.** 除非有证人在场，否则被告被无罪释放。\n\n### 5. 真实条件句与虚拟条件句的区别\n真实条件句使用直陈式，表示条件可能实现；而非真实条件句使用虚拟式，表示条件与事实相反或不可能实现。本课只涉及真实条件句。\n\n| 类型 | 从句动词 | 主句动词 | 含义 |\n|------|----------|----------|------|\n| 真实条件句（现在） | 现在时直陈式 | 现在时直陈式 | 条件可能实现 |\n| 真实条件句（过去） | 过去时直陈式 | 过去时直陈式 | 条件在过去可能实现 |\n| 真实条件句（将来） | 将来时/将来完成时直陈式 | 将来时直陈式 | 条件在将来可能实现 |\n\n### 6. 常见连词\n- **sī**：如果\n- **nisi**：除非，如果不\n- **sīn**：但如果，然而如果（用于对比）\n\n**例句：**\n- **Sī valēs, bene est.** 如果你健康，那就好。\n- **Nisi mē amās, nōn tē amō.** 除非你爱我，否则我不爱你。\n\n### 7. 法律与规则场景中的真实条件句\n在法律文本中，真实条件句常用于规定行为及其后果。\n\n**例句：**\n- **Sī quis lēgem violat, poenam dat.** 如果有人违反法律，他就要受罚。\n- **Sī testēs eum accūsant, reus damnātur.** 如果证人指控他，被告就被定罪。\n- **Sī nūllī testēs adsunt, reus absolvitur.** 如果没有证人在场，被告就被无罪释放。\n\n### 8. 注意事项\n- 拉丁语条件句的时态搭配比英语更灵活，但初学者应遵循上述基本模式。\n- 条件从句通常位于主句之前，但也可以后置。\n- 真实条件句中的动词必须用直陈式，不要与虚拟式混淆。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子是真实条件句？",
+        "options": [
+          "Sī lēx clāra est, cīvēs eam intellegunt.",
+          "Utinam lēx clāra esset!",
+          "Nesciō an lēx clāra sit.",
+          "Cīvēs lēgem intellegere dēbent."
+        ],
+        "answer": 0,
+        "explanation": "选项A使用直陈式现在时（est, intellegunt），表示真实条件。选项B是愿望句（虚拟式），选项C是间接疑问句（虚拟式），选项D是义务表达，均非条件句。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "将句子“如果明天下雨，我就待在家里”翻译成拉丁语，正确的将来时真实条件句是：",
+        "options": [
+          "Sī crās pluit, domī maneō.",
+          "Sī crās pluet, domī manēbō.",
+          "Sī crās pluerit, domī manēbō.",
+          "Sī crās pluēbat, domī manēbam."
+        ],
+        "answer": 1,
+        "explanation": "将来时真实条件句用将来时直陈式：从句pluet（将来时），主句manēbō（将来时）。选项A是现在时，选项C是将来完成时+将来时（强调条件先完成），选项D是过去时。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的动词形式填空：Sī quis lēgem violat, poenam ______ (dare)。",
+        "answer": "dat",
+        "explanation": "真实条件句现在时，主句动词用现在时直陈式第三人称单数，dare的第三人称单数现在时为dat。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的连词填空：______ testēs adsunt, reus absolvitur.（除非有证人在场，否则被告被无罪释放。）",
+        "answer": "Nisi",
+        "explanation": "表示“除非，如果不”用连词nisi，引导否定条件从句。"
+      }
+    ]
+  },
+  "title": "第46课：真实条件句",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "lēx",
+        "pronunciation": "/leːks/",
+        "translation": "法律",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lucia. Hodiē dē lēgibus Rōmānīs loquimur. Scīsne lēgem dē fūrtō?",
+        "exampleTranslation": "你好，露西亚。今天我们讨论罗马法律。你知道关于盗窃的法律吗？"
+      },
+      {
+        "word": "sī",
+        "pronunciation": "/siː/",
+        "translation": "如果",
+        "partOfSpeech": "连词",
+        "example": "Salvē, Marce. Ita, sī quis fūrtum facit, poenam dat. Sed poena nōn semper eadem est.",
+        "exampleTranslation": "你好，马库斯。是的，如果有人盗窃，他就要受罚。但刑罚并不总是相同的。"
+      },
+      {
+        "word": "violō",
+        "pronunciation": "/ˈwi.o.loː/",
+        "translation": "违反",
+        "partOfSpeech": "动词",
+        "example": "Sī cīvis lēgem violābat, poenam dabat.",
+        "exampleTranslation": "如果公民违反法律，就会受到惩罚。"
+      },
+      {
+        "word": "iūdex",
+        "pronunciation": "/ˈjuː.deks/",
+        "translation": "法官",
+        "partOfSpeech": "名词",
+        "example": "Iūdex lēgem diligenter legēbat et poenam statuēbat.",
+        "exampleTranslation": "法官仔细阅读法律并确定刑罚。"
+      },
+      {
+        "word": "statuo",
+        "pronunciation": "/ˈsta.tu.oː/",
+        "translation": "确定",
+        "partOfSpeech": "动词",
+        "example": "Iūdex lēgem diligenter legēbat et poenam statuēbat.",
+        "exampleTranslation": "法官仔细阅读法律并确定刑罚。"
+      },
+      {
+        "word": "furtum",
+        "pronunciation": "/ˈfur.tum/",
+        "translation": "盗窃",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Marce. Ita, sī quis fūrtum facit, poenam dat. Sed poena nōn semper eadem est.",
+        "exampleTranslation": "你好，马库斯。是的，如果有人盗窃，他就要受罚。但刑罚并不总是相同的。"
+      },
+      {
+        "word": "testis",
+        "pronunciation": "/ˈtes.tis/",
+        "translation": "证人",
+        "partOfSpeech": "名词",
+        "example": "Quid sī testēs dēsunt? Potestne reus absolvī?",
+        "exampleTranslation": "如果没有证人呢？被告能被无罪释放吗？"
+      },
+      {
+        "word": "accūsō",
+        "pronunciation": "/akˈkuː.soː/",
+        "translation": "指控",
+        "partOfSpeech": "动词",
+        "example": "Ita, sī nūllī testēs adsunt, reus absolvitur. Sed sī testēs adsunt et eum accūsant, damnātur.",
+        "exampleTranslation": "是的，如果没有证人在场，被告就被无罪释放。但如果证人在场并指控他，他就会被定罪。"
+      },
+      {
+        "word": "reus",
+        "pronunciation": "/ˈre.us/",
+        "translation": "被告",
+        "partOfSpeech": "名词",
+        "example": "Quid sī testēs dēsunt? Potestne reus absolvī?",
+        "exampleTranslation": "如果没有证人呢？被告能被无罪释放吗？"
+      },
+      {
+        "word": "damnō",
+        "pronunciation": "/ˈdam.noː/",
+        "translation": "定罪",
+        "partOfSpeech": "动词",
+        "example": "Ita, sī nūllī testēs adsunt, reus absolvitur. Sed sī testēs adsunt et eum accūsant, damnātur.",
+        "exampleTranslation": "是的，如果没有证人在场，被告就被无罪释放。但如果证人在场并指控他，他就会被定罪。"
+      },
+      {
+        "word": "nūllus",
+        "pronunciation": "/ˈnuːl.lus/",
+        "translation": "没有",
+        "partOfSpeech": "形容词",
+        "example": "Ita, sī nūllī testēs adsunt, reus absolvitur. Sed sī testēs adsunt et eum accūsant, damnātur.",
+        "exampleTranslation": "是的，如果没有证人在场，被告就被无罪释放。但如果证人在场并指控他，他就会被定罪。"
+      },
+      {
+        "word": "absolvō",
+        "pronunciation": "/abˈsol.woː/",
+        "translation": "无罪释放",
+        "partOfSpeech": "动词",
+        "example": "Quid sī testēs dēsunt? Potestne reus absolvī?",
+        "exampleTranslation": "如果没有证人呢？被告能被无罪释放吗？"
+      },
+      {
+        "word": "intellegō",
+        "pronunciation": "/inˈtel.le.ɡoː/",
+        "translation": "理解，明白",
+        "partOfSpeech": "动词",
+        "example": "Intellegō. Lēgēs clārae esse dēbent, ut cīvēs eās intellegant. Sī lēx obscūra est, cīvēs dubitant.",
+        "exampleTranslation": "我明白了。法律应当明确，以便公民理解它们。如果法律模糊，公民就会疑惑。"
+      },
+      {
+        "word": "obscūrus",
+        "pronunciation": "/obˈskuː.rus/",
+        "translation": "晦涩的，不清楚的",
+        "partOfSpeech": "形容词",
+        "example": "Intellegō. Lēgēs clārae esse dēbent, ut cīvēs eās intellegant. Sī lēx obscūra est, cīvēs dubitant.",
+        "exampleTranslation": "我明白了。法律应当明确，以便公民理解它们。如果法律模糊，公民就会疑惑。"
+      },
+      {
+        "word": "dubitō",
+        "pronunciation": "/ˈdu.bi.toː/",
+        "translation": "犹豫，怀疑",
+        "partOfSpeech": "动词",
+        "example": "Intellegō. Lēgēs clārae esse dēbent, ut cīvēs eās intellegant. Sī lēx obscūra est, cīvēs dubitant.",
+        "exampleTranslation": "我明白了。法律应当明确，以便公民理解它们。如果法律模糊，公民就会疑惑。"
+      },
+      {
+        "word": "iūstus",
+        "pronunciation": "/ˈjuːs.tus/",
+        "translation": "公正的，正义的",
+        "partOfSpeech": "形容词",
+        "example": "Bene dīcis. Itaque lēgēs clārae et iūstae sunt necessāriae. Sī lēx iūsta est, cīvēs eam servant.",
+        "exampleTranslation": "你说得好。因此，明确而公正的法律是必要的。如果法律公正，公民就会遵守它。"
+      },
+      {
+        "word": "fūrtum",
+        "pronunciation": "/ˈfuːr.tum/",
+        "translation": "盗窃，偷窃",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lucia. Hodiē dē lēgibus Rōmānīs loquimur. Scīsne lēgem dē fūrtō?",
+        "exampleTranslation": "你好，露西亚。今天我们讨论罗马法律。你知道关于盗窃的法律吗？"
+      },
+      {
+        "word": "idem",
+        "pronunciation": "/ˈi.dem/",
+        "translation": "相同的，同样的",
+        "partOfSpeech": "代词",
+        "example": "Salvē, Marce. Ita, sī quis fūrtum facit, poenam dat. Sed poena nōn semper eadem est.",
+        "exampleTranslation": "你好，马库斯。是的，如果有人盗窃，他就要受罚。但刑罚并不总是相同的。"
+      },
+      {
+        "word": "levis",
+        "pronunciation": "/ˈle.wis/",
+        "translation": "轻的，轻微的",
+        "partOfSpeech": "形容词",
+        "example": "Rēctē dīcis. Sī fūrtum parvum est, poena levis est. Sī fūrtum magnum est, poena gravis est.",
+        "exampleTranslation": "你说得对。如果盗窃轻微，刑罚就轻。如果盗窃严重，刑罚就重。"
+      },
+      {
+        "word": "gravis",
+        "pronunciation": "/ˈɡra.wis/",
+        "translation": "重的，严厉的",
+        "partOfSpeech": "形容词",
+        "example": "Rēctē dīcis. Sī fūrtum parvum est, poena levis est. Sī fūrtum magnum est, poena gravis est.",
+        "exampleTranslation": "你说得对。如果盗窃轻微，刑罚就轻。如果盗窃严重，刑罚就重。"
+      },
+      {
+        "word": "desum",
+        "pronunciation": "/ˈdeː.sum/",
+        "translation": "缺席，缺少",
+        "partOfSpeech": "动词",
+        "example": "Quid sī testēs dēsunt? Potestne reus absolvī?",
+        "exampleTranslation": "如果没有证人呢？被告能被无罪释放吗？"
+      }
+    ]
+  }
+}

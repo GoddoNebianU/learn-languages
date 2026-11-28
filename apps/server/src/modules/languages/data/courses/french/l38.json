@@ -1,0 +1,198 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "J'habite dans un quartier dont je suis très fier.",
+        "C'est un endroit où il fait bon vivre."
+      ],
+      [
+        "Ma maison, dont les fenêtres donnent sur un parc, est calme et lumineuse.",
+        "Le parc, où les enfants jouent souvent, est juste en face."
+      ],
+      [
+        "J'ai un voisin dont le chien aboie parfois la nuit.",
+        "Mais la rue où nous habitons reste agréable."
+      ],
+      [
+        "La ville d'où je viens est plus petite, mais elle me manque.",
+        "C'est pourquoi je retourne souvent dans le village où j'ai grandi."
+      ]
+    ],
+    "translation": "我住在一个我引以为豪的街区。这是一个宜居的地方。我的房子，窗户朝向公园，安静又明亮。公园，孩子们经常在那里玩耍，就在对面。我有一个邻居，他的狗有时夜里叫。但我们住的街道仍然很舒适。我来自的城市更小，但我很想念它。因此我经常回到我长大的村庄。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Tu habites toujours dans le quartier dont tu me parlais ?"
+        ],
+        "translation": "你还住在我之前跟你说的那个街区吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, j'y suis très attaché.",
+          "C'est un endroit où tout le monde se connaît."
+        ],
+        "translation": "是的，我对那里很有感情。那是一个大家都互相认识的地方。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et la maison dont tu étais si fier, elle est comment ?"],
+        "translation": "那你曾经那么引以为豪的房子，它怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Elle est grande, avec un jardin où je cultive des légumes."
+        ],
+        "translation": "它很大，有一个我种蔬菜的花园。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Tu as de la chance.",
+          "Moi, la ville d'où je viens est très bruyante."
+        ],
+        "translation": "你真幸运。而我来自的城市非常吵闹。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Mais tu t'y plais quand même ?"],
+        "translation": "但你还是喜欢那里吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, surtout le parc où je cours le matin."],
+        "translation": "是的，尤其是那个我早上跑步的公园。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Le lieu dont on se souvient, c'est souvent celui où on a été heureux."
+        ],
+        "translation": "我们记得的地方，往往是我们曾经快乐的地方。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "dont",
+        "pronunciation": "dɔ̃",
+        "translation": "关系代词，引导关系从句，相当于“你跟我谈起过的（那个街区）”",
+        "partOfSpeech": "代词",
+        "example": "Tu habites toujours dans le quartier dont tu me parlais ?",
+        "exampleTranslation": "你还住在我之前跟你说的那个街区吗？"
+      },
+      {
+        "word": "fenêtre",
+        "pronunciation": "fənɛtʁ",
+        "translation": "窗户",
+        "partOfSpeech": "名词",
+        "example": "Ma maison, dont les fenêtres donnent sur un parc, est calme et lumineuse.",
+        "exampleTranslation": "我的房子，窗户朝向公园，安静又明亮。"
+      },
+      {
+        "word": "juste",
+        "pronunciation": "ʒyst",
+        "translation": "正好，恰好",
+        "partOfSpeech": "形容词",
+        "example": "Le parc, où les enfants jouent souvent, est juste en face.",
+        "exampleTranslation": "孩子们常在那儿玩的公园，正好就在对面。"
+      },
+      {
+        "word": "grandir",
+        "pronunciation": "ɡʁɑ̃diʁ",
+        "translation": "长大，成长",
+        "partOfSpeech": "动词",
+        "example": "C'est pourquoi je retourne souvent dans le village où j'ai grandi.",
+        "exampleTranslation": "所以我才常常回到我长大的那个村子。"
+      },
+      {
+        "word": "attacher",
+        "pronunciation": "ataʃe",
+        "translation": "依恋，对……有感情（être attaché à）",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'y suis très attaché. C'est un endroit où tout le monde se connaît.",
+        "exampleTranslation": "是的，我对那里很有感情。那是一个大家都互相认识的地方。"
+      },
+      {
+        "word": "chance",
+        "pronunciation": "ʃɑ̃s",
+        "translation": "运气（avoir de la chance：运气好）",
+        "partOfSpeech": "名词",
+        "example": "Tu as de la chance. Moi, la ville d'où je viens est très bruyante.",
+        "exampleTranslation": "你真幸运。而我来自的城市非常吵闹。"
+      },
+      {
+        "word": "bruyant",
+        "pronunciation": "bʁɥijɑ̃",
+        "translation": "吵闹的，嘈杂的",
+        "partOfSpeech": "形容词",
+        "example": "Tu as de la chance. Moi, la ville d'où je viens est très bruyante.",
+        "exampleTranslation": "你真幸运。而我来自的城市非常吵闹。"
+      },
+      {
+        "word": "surtout",
+        "pronunciation": "syʁtu",
+        "translation": "尤其，特别是",
+        "partOfSpeech": "副词",
+        "example": "Oui, surtout le parc où je cours le matin.",
+        "exampleTranslation": "是的，尤其是那个我早上跑步的公园。"
+      },
+      {
+        "word": "lieu",
+        "pronunciation": "ljø",
+        "translation": "地方，场所",
+        "partOfSpeech": "名词",
+        "example": "Le lieu dont on se souvient, c'est souvent celui où on a été heureux.",
+        "exampleTranslation": "我们记得的地方，往往是我们曾经快乐的地方。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 关系代词 dont 和 où\n\n关系代词用于连接主句和关系从句，避免重复名词。本课学习表示**所属、相关、来源、方式**的 dont 和表示**地点/时间**的 où。\n\n### 1. 关系代词 dont（所属、相关、来源、方式）\n\ndont 代替 de + 先行词，可表示所属、相关、来源、方式等；不限于“其……的”。先行词可以是人也可以是物。\n\n- 结构：先行词 + dont + 从句（从句中缺少 de 引导的成分）\n\n例句：\n- J'ai un ami **dont** le père est médecin. （我有一个朋友，他的父亲是医生。）\n- Voici la maison **dont** je t'ai parlé. （这就是我跟你提过的房子。）\n- C'est un écrivain **dont** les livres sont célèbres. （这是一位作家，他的书很有名。）\n\n注意：dont 不能与重复同一先行词的 de + 名词/代词同时出现。例如不能说 *l'ami dont je parle de lui*。\n\n### 2. 关系代词 où（地点/时间）\n\noù 相当于“介词 + lequel”，在从句中作地点/时间状语；其先行词为地点或时间名词。\n\n- 地点：La ville **où** j'habite est belle. （我住的城市很美。）\n- 时间：Le jour **où** nous nous sommes rencontrés était pluvieux. （我们相遇的那天下着雨。）\n\n注意：où 前面可以加介词，如 de + où = d'où、par + où = par où。\n\n- Le pays **d'où** je viens est lointain. （我来自的国家很遥远。）\n\n### 3. 对比表格\n\n| 关系代词 | 代替 | 例句 |\n|--------|------|------|\n| dont | de + 先行词 | L'ami dont je parle. |\n| où | 地点/时间 | La maison où j'habite. |\n| de + où | de + 地点 | Le village d'où il vient. |\n\n### 4. 使用要点\n\n- dont 和 où 都不能省略，必须紧跟先行词。\n- dont 在从句中充当动词、形容词或名词的间接补语；où 充当地点/时间状语。\n- 区分 dont 和 que：que 代替直接宾语，dont 代替 de + 先行词。\n\n练习：用 dont 或 où 填空。\n1. C'est la raison pour laquelle je suis parti. (pour laquelle)\n2. La plage ___ nous allons est propre. (où)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez le bon pronom relatif : Voici l'ami ___ je t'ai parlé.",
+        "options": ["que", "dont", "où", "qui"],
+        "answer": 1,
+        "explanation": "动词 parler de 需要 de，因此用关系代词 dont 代替 de + 名词。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez le bon pronom relatif : La maison ___ je vis est grande.",
+        "options": ["dont", "que", "où", "qui"],
+        "answer": 2,
+        "explanation": "先行词 maison 表示地点，从句中表示“住在那里”，用关系代词 où。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le pronom relatif qui convient : C'est le village ___ je viens.",
+        "answer": "d'où",
+        "explanation": "venir de + 地点，表示“来自”，用 d'où。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec dont ou où : J'ai un voisin ___ le chien est très gentil.",
+        "answer": "dont",
+        "explanation": "表示所属关系“邻居的狗”，用关系代词 dont。"
+      }
+    ]
+  },
+  "title": "第38课：关系代词（所属与地点）"
+}

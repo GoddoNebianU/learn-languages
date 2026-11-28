@@ -1,0 +1,242 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, j'ai rencontré un vieil ami dans la rue.",
+        "Il m'a raconté qu'il avait déménagé à Lyon l'année précédente.",
+        "Avant de partir, il avait travaillé dans une banque pendant dix ans."
+      ],
+      [
+        "Je lui ai demandé pourquoi il était parti.",
+        "Il a expliqué qu'il avait toujours rêvé de vivre près de la mer.",
+        "Mais sa femme avait trouvé un bon emploi à Lyon, donc ils avaient choisi cette ville."
+      ],
+      [
+        "Il m'a aussi dit que ses enfants avaient déjà commencé l'école là-bas.",
+        "Quand je l'ai vu, il semblait très heureux.",
+        "Il m'a invité à lui rendre visite quand j'aurais le temps."
+      ]
+    ],
+    "translation": "昨天，我在街上遇到了一位老朋友。他告诉我他前一年已经搬到了里昂。在离开之前，他在一家银行工作了十年。我问他为什么离开。他解释说，他一直梦想住在海边。但他的妻子在里昂找到了一份好工作，所以他们选择了那座城市。他还告诉我，他的孩子们已经在那里开始上学了。当我见到他时，他看起来非常开心。他邀请我有时间去看望他。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Tu te souviens de notre voyage à Nice ?"],
+        "translation": "你还记得我们去尼斯的旅行吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Bien sûr !",
+          "Avant ce voyage, je n'avais jamais vu la mer."
+        ],
+        "translation": "当然！在那次旅行之前，我从未见过大海。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Moi non plus.",
+          "Mais quand nous sommes arrivés, il avait déjà fait nuit."
+        ],
+        "translation": "我也没有。但是当我们到达时，天已经黑了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, et nous n'avions pas réservé d'hôtel.",
+          "Heureusement, tu avais trouvé une petite auberge avant le départ."
+        ],
+        "translation": "是的，而且我们没有预订酒店。幸运的是，你在出发前找到了一家小旅馆。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Exact.",
+          "Le lendemain, nous avons visité le vieux port.",
+          "Je n'y étais jamais allée non plus."
+        ],
+        "translation": "没错。第二天，我们参观了老港。我也从未去过那里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Quel bon souvenir !",
+          "J'avais oublié que nous avions pris tant de photos."
+        ],
+        "translation": "多么美好的回忆！我忘了我们拍了那么多照片。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "précédent",
+        "pronunciation": "pʁesedɑ̃",
+        "translation": "上一个的，前一年的",
+        "partOfSpeech": "形容词",
+        "example": "Il m'a raconté qu'il avait déménagé à Lyon l'année précédente.",
+        "exampleTranslation": "他告诉我他前一年搬到了里昂。"
+      },
+      {
+        "word": "expliquer",
+        "pronunciation": "ɛksplike",
+        "translation": "解释，说明",
+        "partOfSpeech": "动词",
+        "example": "Il a expliqué qu'il avait toujours rêvé de vivre près de la mer.",
+        "exampleTranslation": "他解释说，他一直梦想住在海边。"
+      },
+      {
+        "word": "rêver",
+        "pronunciation": "ʁeve",
+        "translation": "梦想，渴望",
+        "partOfSpeech": "动词",
+        "example": "Il a expliqué qu'il avait toujours rêvé de vivre près de la mer.",
+        "exampleTranslation": "他解释说，他一直梦想住在海边。"
+      },
+      {
+        "word": "emploi",
+        "pronunciation": "ɑ̃plwa",
+        "translation": "工作，职位",
+        "partOfSpeech": "名词",
+        "example": "Mais sa femme avait trouvé un bon emploi à Lyon, donc ils avaient choisi cette ville.",
+        "exampleTranslation": "但他的妻子在里昂找到了一份好工作，所以他们选择了这座城市。"
+      },
+      {
+        "word": "donc",
+        "pronunciation": "dɔ̃k",
+        "translation": "因此，所以",
+        "partOfSpeech": "连词",
+        "example": "Mais sa femme avait trouvé un bon emploi à Lyon, donc ils avaient choisi cette ville.",
+        "exampleTranslation": "但他的妻子在里昂找到了一份好工作，所以他们选择了这座城市。"
+      },
+      {
+        "word": "là-bas",
+        "pronunciation": "la ba",
+        "translation": "在那里",
+        "partOfSpeech": "副词",
+        "example": "Il m'a aussi dit que ses enfants avaient déjà commencé l'école là-bas.",
+        "exampleTranslation": "他还告诉我，他的孩子们已经在那里开始上学了。"
+      },
+      {
+        "word": "sembler",
+        "pronunciation": "sɑ̃ble",
+        "translation": "看起来，似乎",
+        "partOfSpeech": "动词",
+        "example": "Quand je l'ai vu, il semblait très heureux.",
+        "exampleTranslation": "当我见到他时，他看起来非常开心。"
+      },
+      {
+        "word": "rendre",
+        "pronunciation": "ʁɑ̃dʁ",
+        "translation": "（rendre visite à）拜访，看望",
+        "partOfSpeech": "动词",
+        "example": "Il m'a invité à lui rendre visite quand j'aurais le temps.",
+        "exampleTranslation": "他邀请我有时间时去看望他。"
+      },
+      {
+        "word": "Nice",
+        "pronunciation": "nis",
+        "translation": "尼斯（法国城市）",
+        "partOfSpeech": "名词",
+        "example": "Tu te souviens de notre voyage à Nice ?",
+        "exampleTranslation": "你还记得我们去尼斯的旅行吗？"
+      },
+      {
+        "word": "jamais",
+        "pronunciation": "ʒamɛ",
+        "translation": "从未，从不",
+        "partOfSpeech": "副词",
+        "example": "Bien sûr ! Avant ce voyage, je n'avais jamais vu la mer.",
+        "exampleTranslation": "当然！在那次旅行之前，我从未见过大海。"
+      },
+      {
+        "word": "heureusement",
+        "pronunciation": "øʁøzmɑ̃",
+        "translation": "幸运的是，幸好",
+        "partOfSpeech": "副词",
+        "example": "Oui, et nous n'avions pas réservé d'hôtel. Heureusement, tu avais trouvé une petite auberge avant le départ.",
+        "exampleTranslation": "是的，而且我们没有预订酒店。幸运的是，你在出发前找到了一家小旅馆。"
+      },
+      {
+        "word": "auberge",
+        "pronunciation": "obɛʁʒ",
+        "translation": "旅馆，客栈",
+        "partOfSpeech": "名词",
+        "example": "Oui, et nous n'avions pas réservé d'hôtel. Heureusement, tu avais trouvé une petite auberge avant le départ.",
+        "exampleTranslation": "是的，而且我们没有预订酒店。幸运的是，你在出发前找到了一家小旅馆。"
+      },
+      {
+        "word": "départ",
+        "pronunciation": "depaʁ",
+        "translation": "出发，启程",
+        "partOfSpeech": "名词",
+        "example": "Oui, et nous n'avions pas réservé d'hôtel. Heureusement, tu avais trouvé une petite auberge avant le départ.",
+        "exampleTranslation": "是的，而且我们没有预订酒店。幸运的是，你在出发前找到了一家小旅馆。"
+      },
+      {
+        "word": "exact",
+        "pronunciation": "ɛɡzakt",
+        "translation": "确实，没错",
+        "partOfSpeech": "形容词",
+        "example": "Exact. Le lendemain, nous avons visité le vieux port. Je n'y étais jamais allée non plus.",
+        "exampleTranslation": "没错。第二天，我们参观了老港。我也从未去过那里。"
+      },
+      {
+        "word": "port",
+        "pronunciation": "pɔʁ",
+        "translation": "港口",
+        "partOfSpeech": "名词",
+        "example": "Exact. Le lendemain, nous avons visité le vieux port. Je n'y étais jamais allée non plus.",
+        "exampleTranslation": "没错。第二天，我们参观了老港。我也从未去过那里。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 愈过去时（Le plus-que-parfait）\n\n愈过去时用于表示**在过去某个时间点之前已经发生或完成的动作**。它相当于英语的过去完成时。\n\n### 构成\n\n愈过去时由助动词（avoir 或 être）的**未完成过去时** + **过去分词**构成。\n\n| 主语 | 助动词 avoir (未完成过去时) | 过去分词 | 完整形式 |\n|------|---------------------------|----------|----------|\n| j' | avais | parlé | j'avais parlé |\n| tu | avais | parlé | tu avais parlé |\n| il/elle | avait | parlé | il avait parlé |\n| nous | avions | parlé | nous avions parlé |\n| vous | aviez | parlé | vous aviez parlé |\n| ils/elles | avaient | parlé | ils avaient parlé |\n\n### 助动词 être 的愈过去时\n\n| 主语 | 助动词 être (未完成过去时) | 过去分词 | 完整形式 |\n|------|--------------------------|----------|----------|\n| j' | étais | allé(e) | j'étais allé(e) |\n| tu | étais | allé(e) | tu étais allé(e) |\n| il/elle | était | allé(e) | il était allé / elle était allée |\n| nous | étions | allé(e)s | nous étions allé(e)s |\n| vous | étiez | allé(e)(s) | vous étiez allé(e)(s) |\n| ils/elles | étaient | allé(e)s | ils étaient allés / elles étaient allées |\n\n**注意**：与复合过去时一样，使用 être 作助动词时，过去分词要与主语进行性数配合。\n\n### 用法\n\n1. **表示在过去某个动作之前完成的动作**：\n   - Quand je suis arrivé, il **avait déjà mangé**. (当我到达时，他已经吃过了。)\n   - Elle a dit qu'elle **avait fini** son travail. (她说她已经完成了工作。)\n\n2. **与复合过去时或未完成过去时配合使用**：\n   - 愈过去时表示更早的动作，复合过去时表示较晚的动作。\n   - Hier, j'ai rencontré Paul. Il m'a dit qu'il **avait déménagé** à Lyon. (昨天我遇到保罗。他告诉我他已经搬到了里昂。)\n\n3. **在时间状语从句中**：\n   - Après que nous **étions partis**, il a commencé à pleuvoir. (在我们离开之后，开始下雨了。)\n\n### 与复合过去时的对比\n\n| 时态 | 用法 | 例句 |\n|------|------|------|\n| 复合过去时 | 过去发生的动作 | J'ai mangé. (我吃了。) |\n| 愈过去时 | 在过去某动作之前发生 | J'avais mangé avant qu'il arrive. (在他来之前我已经吃了。) |\n\n### 常见时间标记\n\n- déjà (已经)\n- avant (之前)\n- jamais (从未)\n- quand (当...时)\n- après que (在...之后)\n\n### 例句\n\n- Je n'avais jamais vu la mer avant ce voyage. (在这次旅行之前我从未见过大海。)\n- Elle avait déjà fini ses devoirs quand je suis rentré. (当我回家时她已经完成了作业。)\n- Nous étions partis avant son appel. (在他打电话之前我们已经离开了。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez la forme correcte : Quand je suis arrivé, il ______ déjà parti.",
+        "options": ["est", "était", "avait", "a"],
+        "answer": 1,
+        "explanation": "正确答案是'était'。'partir'使用助动词'être'，愈过去时由'être'的未完成过去时（était）加过去分词（parti）构成，即'il était déjà parti'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle phrase utilise correctement le plus-que-parfait ?",
+        "options": [
+          "Hier, je mangeais quand il est arrivé.",
+          "Hier, j'ai mangé quand il est arrivé.",
+          "Hier, j'avais mangé quand il est arrivé.",
+          "Hier, je mange quand il est arrivé."
+        ],
+        "answer": 2,
+        "explanation": "愈过去时（j'avais mangé）表示在另一个过去动作（il est arrivé）之前已经完成的动作。选项A是未完成过去时，表示正在吃；选项B是复合过去时，表示吃了；选项D是现在时，时态错误。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le plus-que-parfait : Elle a dit qu'elle ______ (finir) son travail avant midi.",
+        "answer": "avait fini",
+        "explanation": "愈过去时由助动词'avoir'的未完成过去时（avait）加过去分词（fini）构成。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le plus-que-parfait : Nous ______ (partir) avant son appel.",
+        "answer": "étions partis",
+        "explanation": "动词'partir'使用助动词'être'，愈过去时为'étions partis'，过去分词与主语'nous'进行性数配合（加-s）。"
+      }
+    ]
+  },
+  "title": "第41课：愈过去时"
+}

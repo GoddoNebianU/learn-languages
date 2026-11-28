@@ -1,0 +1,240 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Si j'ai le temps demain, j'irai à la bibliothèque.",
+        "Je pourrai emprunter des livres et étudier le français."
+      ],
+      [
+        "Si tu venais avec moi, nous serions plus efficaces.",
+        "Mais tu as beaucoup de travail en ce moment."
+      ],
+      [
+        "Si nous finissons tôt, nous irons au café près de la gare.",
+        "Nous parlerons de nos projets pour l'été."
+      ],
+      [
+        "Si j'avais plus d'argent, je voyagerais en France.",
+        "Ce serait un rêve merveilleux."
+      ]
+    ],
+    "translation": "如果我明天有时间，我会去图书馆。我可以借书并学习法语。如果你和我一起来，我们会更有效率。但你现在工作很多。如果我们结束得早，我们会去火车站附近的咖啡馆。我们会谈论夏天的计划。如果我有更多的钱，我会去法国旅行。那将是一个美妙的梦想。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Qu'est-ce que tu feras si tu gagnes à la loterie ?"],
+        "translation": "如果你中了彩票，你会做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Si je gagnais à la loterie, j'achèterais une maison en Provence.",
+          "Et toi ?"
+        ],
+        "translation": "如果我中了彩票，我会在普罗旺斯买一栋房子。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Moi, si j'avais beaucoup d'argent, je ferais le tour du monde."
+        ],
+        "translation": "我嘛，如果我有很多钱，我会环游世界。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Ce serait fantastique !",
+          "Mais si tu partais, tu me manquerais."
+        ],
+        "translation": "那太棒了！但如果你走了，我会想你的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Ne t'inquiète pas, je t'enverrai des cartes postales."],
+        "translation": "别担心，我会给你寄明信片的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Si tu m'envoies une carte, je serai très content."],
+        "translation": "如果你给我寄明信片，我会非常高兴。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Promis !",
+          "Et si nous allions boire un verre pour en parler ?"
+        ],
+        "translation": "说定了！如果我们去喝一杯聊聊这个怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Bonne idée !",
+          "Si tu veux, on se retrouve à dix-huit heures."
+        ],
+        "translation": "好主意！如果你愿意，我们六点见。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "la",
+        "pronunciation": "la",
+        "translation": "定冠词（阴性单数），此处用于“la loterie”（彩票）",
+        "partOfSpeech": "冠词",
+        "example": "Qu'est-ce que tu feras si tu gagnes à la loterie ?",
+        "exampleTranslation": "如果你中了彩票，你会做什么？"
+      },
+      {
+        "word": "emprunter",
+        "pronunciation": "ɑ̃.pʁœ̃.te",
+        "translation": "借入，借（书等）",
+        "partOfSpeech": "动词",
+        "example": "Je pourrai emprunter des livres et étudier le français.",
+        "exampleTranslation": "我可以借书并学习法语。"
+      },
+      {
+        "word": "été",
+        "pronunciation": "e.te",
+        "translation": "夏天，夏季",
+        "partOfSpeech": "名词",
+        "example": "Nous parlerons de nos projets pour l'été.",
+        "exampleTranslation": "我们将谈论我们夏天的计划。"
+      },
+      {
+        "word": "argent",
+        "pronunciation": "aʁ.ʒɑ̃",
+        "translation": "钱，金钱",
+        "partOfSpeech": "名词",
+        "example": "Moi, si j'avais beaucoup d'argent, je ferais le tour du monde.",
+        "exampleTranslation": "我嘛，如果我有很多钱，我会环游世界。"
+      },
+      {
+        "word": "rêve",
+        "pronunciation": "ʁɛv",
+        "translation": "梦，梦想",
+        "partOfSpeech": "名词",
+        "example": "Ce serait un rêve merveilleux.",
+        "exampleTranslation": "那会是一个美妙的梦想。"
+      },
+      {
+        "word": "merveilleux",
+        "pronunciation": "mɛʁ.vɛ.jø",
+        "translation": "美妙的，极好的",
+        "partOfSpeech": "形容词",
+        "example": "Ce serait un rêve merveilleux.",
+        "exampleTranslation": "那会是一个美妙的梦想。"
+      },
+      {
+        "word": "gagner",
+        "pronunciation": "ɡa.ɲe",
+        "translation": "赢，中（奖）",
+        "partOfSpeech": "动词",
+        "example": "Qu'est-ce que tu feras si tu gagnes à la loterie ?",
+        "exampleTranslation": "如果你中了彩票，你会做什么？"
+      },
+      {
+        "word": "loterie",
+        "pronunciation": "lɔt.ʁi",
+        "translation": "彩票，抽奖",
+        "partOfSpeech": "名词",
+        "example": "Qu'est-ce que tu feras si tu gagnes à la loterie ?",
+        "exampleTranslation": "如果你中了彩票，你会做什么？"
+      },
+      {
+        "word": "fantastique",
+        "pronunciation": "fɑ̃.tas.tik",
+        "translation": "极好的，了不起的",
+        "partOfSpeech": "形容词",
+        "example": "Ce serait fantastique ! Mais si tu partais, tu me manquerais.",
+        "exampleTranslation": "那太棒了！但如果你走了，我会想你的。"
+      },
+      {
+        "word": "manquer",
+        "pronunciation": "mɑ̃.ke",
+        "translation": "使想念；想念（此处“tu me manquerais”意为“我会想你”）",
+        "partOfSpeech": "动词",
+        "example": "Ce serait fantastique ! Mais si tu partais, tu me manquerais.",
+        "exampleTranslation": "那太棒了！但如果你走了，我会想你的。"
+      },
+      {
+        "word": "inquiéter",
+        "pronunciation": "ɛ̃.kje.te",
+        "translation": "使担心；s'inquiéter 担心",
+        "partOfSpeech": "动词",
+        "example": "Ne t'inquiète pas, je t'enverrai des cartes postales.",
+        "exampleTranslation": "别担心，我会给你寄明信片的。"
+      },
+      {
+        "word": "postal",
+        "pronunciation": "pɔs.tal",
+        "translation": "邮政的（此处 carte postale 意为“明信片”）",
+        "partOfSpeech": "形容词",
+        "example": "Ne t'inquiète pas, je t'enverrai des cartes postales.",
+        "exampleTranslation": "别担心，我会给你寄明信片的。"
+      },
+      {
+        "word": "promettre",
+        "pronunciation": "pʁɔmɛtʁ",
+        "translation": "答应，承诺",
+        "partOfSpeech": "动词",
+        "example": "Promis ! Et si nous allions boire un verre pour en parler ?",
+        "exampleTranslation": "说定了！如果我们去喝一杯聊聊这个怎么样？"
+      },
+      {
+        "word": "verre",
+        "pronunciation": "vɛʁ",
+        "translation": "一杯（饮料）；玻璃杯",
+        "partOfSpeech": "名词",
+        "example": "Promis ! Et si nous allions boire un verre pour en parler ?",
+        "exampleTranslation": "说定了！如果我们去喝一杯聊聊这个怎么样？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 条件句（Les phrases conditionnelles）\n\n条件句用来表达“如果……就……”的假设关系。法语中主要有三种条件句，本课重点学习前两种。\n\n### 1. 真实条件句（第一类条件句）\n表示可能实现的假设，结构为：**Si + 现在时，主句用简单将来时**。\n\n- Si j'ai le temps, j'irai au cinéma. （如果我有时间，我就去看电影。）\n- Si tu viens, nous serons contents. （如果你来，我们会很高兴。）\n- S'il pleut demain, nous resterons à la maison. （如果明天下雨，我们就待在家里。）\n\n注意：si 引导的从句中不能用将来时，必须用现在时代替将来时。\n\n### 2. 非真实条件句（第二类条件句）\n表示与现在事实相反的假设或实现可能性很小的假设，结构为：**Si + 未完成过去时，主句用条件式现在时**。\n\n- Si j'avais de l'argent, je voyagerais. （如果我有钱，我就去旅行了。[事实上没有钱]）\n- Si tu venais, nous serions plus efficaces. （如果你来，我们会更有效率。[但你没来]）\n- S'il faisait beau, nous irions à la plage. （如果天气好，我们就去海滩了。[但天气不好]）\n\n### 3. 时态配合总结\n\n| 假设类型 | si 从句 | 主句 |\n|---------|---------|------|\n| 真实条件（可能实现） | 现在时 | 简单将来时 |\n| 非真实条件（与现在相反） | 未完成过去时 | 条件式现在时 |\n\n### 4. 表达可能性\n常用词汇：peut-être（也许）、probablement（可能）、sans doute（大概）、il est possible que（有可能……）。\n\n- Il viendra peut-être demain. （他也许明天来。）\n- Si tout va bien, nous arriverons à midi. （如果一切顺利，我们中午到。）\n\n### 5. 注意事项\n- si 后永远不用将来时或条件式。\n- 主句和从句的主语可以不同。\n- 条件式现在时也用于礼貌请求：Je voudrais un café.（我想要一杯咖啡。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Si j'______ le temps, j'irai à la bibliothèque.",
+        "options": ["ai", "aurai", "avais", "aurais"],
+        "answer": 0,
+        "explanation": "真实条件句中，si 从句用现在时，主句用简单将来时。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Si tu venais avec moi, nous ______ plus efficaces.",
+        "options": ["serons", "serions", "étions", "sommes"],
+        "answer": 1,
+        "explanation": "非真实条件句中，si 从句用未完成过去时，主句用条件式现在时。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Si nous finissons tôt, nous ______ (aller) au café.",
+        "answer": "irons",
+        "explanation": "主句用简单将来时，aller 的将来时形式为 irons。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Si j'avais plus d'argent, je ______ (voyager) en France.",
+        "answer": "voyagerais",
+        "explanation": "主句用条件式现在时，voyager 的条件式形式为 voyagerais。"
+      }
+    ]
+  },
+  "title": "第31课：条件句"
+}

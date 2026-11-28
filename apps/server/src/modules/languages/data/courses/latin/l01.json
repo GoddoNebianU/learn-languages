@@ -1,0 +1,489 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōma est urbs magna.",
+        "In viā Rōmānā, Cornēlia et Flāvia ambulant.",
+        "Cornēlia fīlia Iūliae est."
+      ],
+      [
+        "Flāvia amīca Cornēliae est.",
+        "Fēminae fābulam dē fīliā narrant.",
+        "Cornēlia fābulam Flāviae laudat."
+      ],
+      [
+        "Iūlia māter Cornēliae est.",
+        "Fīlia Iūliae est Cornēlia.",
+        "Fēminae Rōmae habitant."
+      ]
+    ],
+    "translation": "罗马是一座伟大的城市。在罗马的街道上，科涅莉亚和弗拉维娅正在散步。科涅莉亚是尤利娅的女儿。弗拉维娅是科涅莉亚的朋友。女人们正在讲述关于女儿的故事。科涅莉亚称赞弗拉维娅的故事。尤利娅是科涅莉亚的母亲。尤利娅的女儿是科涅莉亚。女人们住在罗马。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Cornēlia",
+        "sentences": ["Salvē, Flāvia!"],
+        "translation": "你好，弗拉维娅！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Flāvia",
+        "sentences": ["Salvē, Cornēlia!", "Quid agis?"],
+        "translation": "你好，科涅莉亚！你好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Cornēlia",
+        "sentences": ["Bene mē habeō.", "Grātiās tibi agō."],
+        "translation": "我很好。谢谢你。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Flāvia",
+        "sentences": ["Quis est fēmina illa?"],
+        "translation": "那位女士是谁？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Cornēlia",
+        "sentences": ["Fēmina est Iūlia, māter mea."],
+        "translation": "那位女士是尤利娅，我的母亲。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Flāvia",
+        "sentences": ["Nōmen mātris tuae est Iūlia?", "Pulchrum nōmen est."],
+        "translation": "你母亲的名字是尤利娅？是个美丽的名字。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Cornēlia",
+        "sentences": [
+          "Ita, nōmen mātris meae est Iūlia.",
+          "Et nōmen patris meī est Mārcus."
+        ],
+        "translation": "是的，我母亲的名字是尤利娅。我父亲的名字是马库斯。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Flāvia",
+        "sentences": [
+          "Nōmen meum est Flāvia.",
+          "Nōmen familiae meae est Cornēlia."
+        ],
+        "translation": "我的名字是弗拉维娅。我家族的名字是科涅莉亚。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Cornēlia",
+        "sentences": [
+          "Nōmen familiae tuae est Cornēlia?",
+          "Fortasse cognātae sumus."
+        ],
+        "translation": "你家族的名字是科涅莉亚？也许我们是亲戚。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Flāvia",
+        "sentences": ["Fortasse.", "Valē, Cornēlia!"],
+        "translation": "也许吧。再见，科涅莉亚！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Cornēlia",
+        "sentences": ["Valē, Flāvia!"],
+        "translation": "再见，弗拉维娅！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第一变格法名词的主格和属格\n\n拉丁语名词有格、数、性的变化。格表示名词在句子中的语法功能，数表示单数或复数，性分为阳性、阴性和中性。第一变格法名词绝大多数是阴性，以 -a 结尾。\n\n### 主格（Nominativus）\n主格是名词的“主语格”，表示动作的执行者或状态的主体。\n- 单数主格以 -a 结尾，如 **fēmina**（女人）。\n- 复数主格以 -ae 结尾，如 **fēminae**（女人们）。\n\n例句：\n- **Fēmina** in viā ambulat. （女人在街上走。）\n- **Fēminae** in viā ambulant. （女人们在街上走。）\n\n### 属格（Genetivus）\n属格表示所属关系，相当于汉语的“的”。\n- 单数属格以 -ae 结尾，如 **fēminae**（女人的）。\n- 复数属格以 -ārum 结尾，如 **fēminārum**（女人们的）。\n\n例句：\n- Fīlia **fēminae** est Cornēlia. （女人的女儿是科涅莉亚。）\n- Fīliae **fēminārum** sunt Cornēlia et Flāvia. （女人们的女儿是科涅莉亚和弗拉维娅。）\n\n### 第一变格法变格表（以 fēmina 为例）\n\n| 格 | 单数 | 复数 |\n|----|------|------|\n| 主格 | fēmina | fēminae |\n| 属格 | fēminae | fēminārum |\n\n### 名词的性、数、格\n- **性**：第一变格法名词通常为阴性，但少数表示男性职业的名词为阳性，如 **poēta**（诗人）、**agricola**（农夫）。\n- **数**：单数表示一个，复数表示多个。\n- **格**：拉丁语有六个格：主格、属格、与格、宾格、夺格、呼格。本课学习主格和属格。\n\n### 拉丁语长音与重音规则\n拉丁语元音有长短之分，长音用长音符号（macron）表示，如 ā, ē, ī, ō, ū。长音影响发音和重音位置。\n\n**重音规则**：\n1. 双音节词重音在倒数第二个音节上，如 **Rōma**（罗马）。\n2. 多音节词，如果倒数第二个音节是长音节（含长元音或双元音，或元音后跟两个辅音——但爆破音＋流音组合，如 pr, tr, cr, gr, br, dr, pl, cl，通常不使前一音节变为长音节），重音在该音节；否则重音在倒数第三个音节。\n   - **fēmina**：倒数第二音节 mi 是短音节，重音在倒数第三音节 fe，读作 FÉ-mi-na。\n   - **fēminārum**：倒数第二音节 nā 是长音节，重音在该音节，读作 fe-mi-NĀ-rum。\n\n### 动词“是”的现在时\n拉丁语动词 sum（是）是不规则动词，现在时变位如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | sum（我是） | sumus（我们是） |\n| 第二人称 | es（你是） | estis（你们是） |\n| 第三人称 | est（他/她/它是） | sunt（他们/她们/它们是） |\n\n例句：\n- Ego **sum** discipula. （我是女学生。）\n- Tū **es** discipula. （你是女学生。）\n- Ea **est** discipula. （她是女学生。）\n- Nōs **sumus** discipulae. （我们是女学生。）\n- Vōs **estis** discipulae. （你们是女学生。）\n- Eae **sunt** discipulae. （她们是女学生。）\n\n### 本课词汇的性数格示例\n- **fīlia**（女儿）：主格单数 fīlia，属格单数 fīliae，主格复数 fīliae，属格复数 fīliārum。\n- **amīca**（女性朋友）：主格单数 amīca，属格单数 amīcae，主格复数 amīcae，属格复数 amīcārum。\n- **via**（道路）：主格单数 via，属格单数 viae，主格复数 viae，属格复数 viārum。\n\n注意：主格复数和属格单数形式相同（都是 -ae），需要根据上下文判断。例如 **fēminae** 可能是主格复数“女人们”或属格单数“女人的”。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“女儿的名字”用拉丁语怎么说？",
+        "options": [
+          "nōmen fīliae",
+          "nōmen fīlia",
+          "nōmen fīliārum",
+          "nōmen fīliam"
+        ],
+        "answer": 0,
+        "explanation": "“女儿的名字”中“名字”是主格，“女儿的”是属格单数，fīlia 的属格单数是 fīliae，所以是 nōmen fīliae。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 fēmina 的复数属格？",
+        "options": ["fēmina", "fēminae", "fēminārum", "fēminam"],
+        "answer": 2,
+        "explanation": "第一变格法复数属格以 -ārum 结尾，所以 fēminārum 是“女人们的”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Fīlia ______ est Cornēlia.（尤利娅的女儿是科涅莉亚。）",
+        "answer": "Iūliae",
+        "explanation": "“尤利娅的”是属格单数，Iūlia 的属格是 Iūliae。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：______ in viā ambulant.（女人们在街上走。）",
+        "answer": "Fēminae",
+        "explanation": "主语是复数“女人们”，主格复数形式是 fēminae。"
+      }
+    ]
+  },
+  "title": "第1课：第一变格法的主格和属格",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "Rōma",
+        "pronunciation": "/ˈroː.ma/",
+        "translation": "罗马",
+        "partOfSpeech": "名词",
+        "example": "Rōma est urbs magna.",
+        "exampleTranslation": "罗马是一座大城市。"
+      },
+      {
+        "word": "sum",
+        "pronunciation": "/sum/",
+        "translation": "是",
+        "partOfSpeech": "动词",
+        "example": "Quis est fēmina illa?",
+        "exampleTranslation": "那位女士是谁？"
+      },
+      {
+        "word": "urbs",
+        "pronunciation": "/urbs/",
+        "translation": "城市",
+        "partOfSpeech": "名词",
+        "example": "Rōma est urbs magna.",
+        "exampleTranslation": "罗马是一座大城市。"
+      },
+      {
+        "word": "magnus",
+        "pronunciation": "/ˈmaŋ.nus/",
+        "translation": "大的",
+        "partOfSpeech": "形容词",
+        "example": "Rōma est urbs magna.",
+        "exampleTranslation": "罗马是一座大城市。"
+      },
+      {
+        "word": "in",
+        "pronunciation": "/in/",
+        "translation": "在……里",
+        "partOfSpeech": "介词",
+        "example": "In viā Rōmānā, Cornēlia et Flāvia ambulant.",
+        "exampleTranslation": "在罗马大道上，科内莉亚和弗拉维亚在散步。"
+      },
+      {
+        "word": "via",
+        "pronunciation": "/ˈwi.a/",
+        "translation": "道路",
+        "partOfSpeech": "名词",
+        "example": "In viā Rōmānā, Cornēlia et Flāvia ambulant.",
+        "exampleTranslation": "在罗马大道上，科内莉亚和弗拉维亚在散步。"
+      },
+      {
+        "word": "Rōmānus",
+        "pronunciation": "/roːˈmaː.nus/",
+        "translation": "罗马的",
+        "partOfSpeech": "形容词",
+        "example": "In viā Rōmānā, Cornēlia et Flāvia ambulant.",
+        "exampleTranslation": "在罗马大道上，科内莉亚和弗拉维亚在散步。"
+      },
+      {
+        "word": "Cornēlia",
+        "pronunciation": "/korˈneː.li.a/",
+        "translation": "科内莉亚",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Cornēlia! Quid agis?",
+        "exampleTranslation": "你好，科涅莉亚！你好吗？"
+      },
+      {
+        "word": "et",
+        "pronunciation": "/et/",
+        "translation": "和",
+        "partOfSpeech": "连词",
+        "example": "Ita, nōmen mātris meae est Iūlia. Et nōmen patris meī est Mārcus.",
+        "exampleTranslation": "是的，我母亲的名字是尤利娅。我父亲的名字是马库斯。"
+      },
+      {
+        "word": "Flāvia",
+        "pronunciation": "/ˈflaː.wi.a/",
+        "translation": "弗拉维亚",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Flāvia!",
+        "exampleTranslation": "你好，弗拉维娅！"
+      },
+      {
+        "word": "ambulō",
+        "pronunciation": "/ˈam.bu.loː/",
+        "translation": "散步",
+        "partOfSpeech": "动词",
+        "example": "In viā Rōmānā, Cornēlia et Flāvia ambulant.",
+        "exampleTranslation": "在罗马大道上，科内莉亚和弗拉维亚在散步。"
+      },
+      {
+        "word": "fīlia",
+        "pronunciation": "/ˈfiː.li.a/",
+        "translation": "女儿",
+        "partOfSpeech": "名词",
+        "example": "Cornēlia fīlia Iūliae est.",
+        "exampleTranslation": "科内莉亚是尤利娅的女儿。"
+      },
+      {
+        "word": "Iūlia",
+        "pronunciation": "/ˈjuː.li.a/",
+        "translation": "尤利娅（女子名）",
+        "partOfSpeech": "名词",
+        "example": "Fēmina est Iūlia, māter mea.",
+        "exampleTranslation": "那位女士是尤利娅，我的母亲。"
+      },
+      {
+        "word": "amīca",
+        "pronunciation": "/aˈmiː.ka/",
+        "translation": "朋友（女性）",
+        "partOfSpeech": "名词",
+        "example": "Flāvia amīca Cornēliae est.",
+        "exampleTranslation": "弗拉维娅是科涅莉亚的朋友。"
+      },
+      {
+        "word": "fēmina",
+        "pronunciation": "/ˈfeː.mi.na/",
+        "translation": "女人",
+        "partOfSpeech": "名词",
+        "example": "Fēminae fābulam dē fīliā narrant.",
+        "exampleTranslation": "女人们讲述关于女儿的故事。"
+      },
+      {
+        "word": "fābula",
+        "pronunciation": "/ˈfaː.bu.la/",
+        "translation": "故事",
+        "partOfSpeech": "名词",
+        "example": "Fēminae fābulam dē fīliā narrant.",
+        "exampleTranslation": "女人们讲述关于女儿的故事。"
+      },
+      {
+        "word": "dē",
+        "pronunciation": "/deː/",
+        "translation": "关于",
+        "partOfSpeech": "介词",
+        "example": "Fēminae fābulam dē fīliā narrant.",
+        "exampleTranslation": "女人们讲述关于女儿的故事。"
+      },
+      {
+        "word": "narrō",
+        "pronunciation": "/ˈnar.roː/",
+        "translation": "讲述",
+        "partOfSpeech": "动词",
+        "example": "Fēminae fābulam dē fīliā narrant.",
+        "exampleTranslation": "女人们讲述关于女儿的故事。"
+      },
+      {
+        "word": "laudō",
+        "pronunciation": "/ˈlau̯.doː/",
+        "translation": "称赞",
+        "partOfSpeech": "动词",
+        "example": "Cornēlia fābulam Flāviae laudat.",
+        "exampleTranslation": "科涅莉亚称赞弗拉维娅的故事。"
+      },
+      {
+        "word": "māter",
+        "pronunciation": "/ˈmaː.ter/",
+        "translation": "母亲",
+        "partOfSpeech": "名词",
+        "example": "Fēmina est Iūlia, māter mea.",
+        "exampleTranslation": "那位女士是尤利娅，我的母亲。"
+      },
+      {
+        "word": "habitō",
+        "pronunciation": "/ˈha.bi.toː/",
+        "translation": "居住",
+        "partOfSpeech": "动词",
+        "example": "Fēminae Rōmae habitant.",
+        "exampleTranslation": "女人们住在罗马。"
+      },
+      {
+        "word": "salveō",
+        "pronunciation": "/ˈsal.we.oː/",
+        "translation": "你好",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Flāvia!",
+        "exampleTranslation": "你好，弗拉维娅！"
+      },
+      {
+        "word": "quis",
+        "pronunciation": "/kwis/",
+        "translation": "什么",
+        "partOfSpeech": "代词",
+        "example": "Salvē, Cornēlia! Quid agis?",
+        "exampleTranslation": "你好，科涅莉亚！你好吗？"
+      },
+      {
+        "word": "agō",
+        "pronunciation": "/ˈa.ɡoː/",
+        "translation": "做",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Cornēlia! Quid agis?",
+        "exampleTranslation": "你好，科涅莉亚！你好吗？"
+      },
+      {
+        "word": "bene",
+        "pronunciation": "ˈbɛ.nɛ",
+        "translation": "好，良好地",
+        "partOfSpeech": "副词",
+        "example": "Bene mē habeō. Grātiās tibi agō.",
+        "exampleTranslation": "我很好。谢谢你。"
+      },
+      {
+        "word": "ego",
+        "pronunciation": "ˈɛ.ɡoː",
+        "translation": "我",
+        "partOfSpeech": "代词",
+        "example": "Bene mē habeō. Grātiās tibi agō.",
+        "exampleTranslation": "我很好。谢谢你。"
+      },
+      {
+        "word": "habeō",
+        "pronunciation": "ˈha.bɛ.oː",
+        "translation": "有；感觉；处于（某种状态）",
+        "partOfSpeech": "动词",
+        "example": "Bene mē habeō. Grātiās tibi agō.",
+        "exampleTranslation": "我很好。谢谢你。"
+      },
+      {
+        "word": "grātia",
+        "pronunciation": "ˈɡraː.ti.a",
+        "translation": "感谢；恩惠",
+        "partOfSpeech": "名词",
+        "example": "Bene mē habeō. Grātiās tibi agō.",
+        "exampleTranslation": "我很好。谢谢你。"
+      },
+      {
+        "word": "tū",
+        "pronunciation": "tuː",
+        "translation": "你",
+        "partOfSpeech": "代词",
+        "example": "Bene mē habeō. Grātiās tibi agō.",
+        "exampleTranslation": "我很好。谢谢你。"
+      },
+      {
+        "word": "femina",
+        "pronunciation": "ˈfeː.mi.na",
+        "translation": "女人；女士",
+        "partOfSpeech": "名词",
+        "example": "Quis est fēmina illa?",
+        "exampleTranslation": "那位女士是谁？"
+      },
+      {
+        "word": "ille",
+        "pronunciation": "ˈɪl.lɛ",
+        "translation": "那个；他/她/它（远指）",
+        "partOfSpeech": "代词",
+        "example": "Quis est fēmina illa?",
+        "exampleTranslation": "那位女士是谁？"
+      },
+      {
+        "word": "meus",
+        "pronunciation": "ˈmɛ.ʊs",
+        "translation": "我的",
+        "partOfSpeech": "代词",
+        "example": "Fēmina est Iūlia, māter mea.",
+        "exampleTranslation": "那位女士是尤利娅，我的母亲。"
+      },
+      {
+        "word": "nomen",
+        "pronunciation": "ˈnoː.mɛn",
+        "translation": "名字",
+        "partOfSpeech": "名词",
+        "example": "Nōmen mātris tuae est Iūlia? Pulchrum nōmen est.",
+        "exampleTranslation": "你母亲的名字是尤利娅？是个美丽的名字。"
+      },
+      {
+        "word": "mater",
+        "pronunciation": "ˈmaː.tɛr",
+        "translation": "母亲",
+        "partOfSpeech": "名词",
+        "example": "Nōmen mātris tuae est Iūlia? Pulchrum nōmen est.",
+        "exampleTranslation": "你母亲的名字是尤利娅？是个美丽的名字。"
+      },
+      {
+        "word": "tuus",
+        "pronunciation": "ˈtʊ.ʊs",
+        "translation": "你的",
+        "partOfSpeech": "代词",
+        "example": "Nōmen mātris tuae est Iūlia? Pulchrum nōmen est.",
+        "exampleTranslation": "你母亲的名字是尤利娅？是个美丽的名字。"
+      },
+      {
+        "word": "pulcher",
+        "pronunciation": "ˈpʊl.kʰɛr",
+        "translation": "美丽的，漂亮的",
+        "partOfSpeech": "形容词",
+        "example": "Nōmen mātris tuae est Iūlia? Pulchrum nōmen est.",
+        "exampleTranslation": "你母亲的名字是尤利娅？是个美丽的名字。"
+      },
+      {
+        "word": "ita",
+        "pronunciation": "ˈɪ.ta",
+        "translation": "是的，如此",
+        "partOfSpeech": "副词",
+        "example": "Ita, nōmen mātris meae est Iūlia. Et nōmen patris meī est Mārcus.",
+        "exampleTranslation": "是的，我母亲的名字是尤利娅。我父亲的名字是马库斯。"
+      },
+      {
+        "word": "pater",
+        "pronunciation": "ˈpa.ter",
+        "translation": "父亲",
+        "partOfSpeech": "名词",
+        "example": "Ita, nōmen mātris meae est Iūlia. Et nōmen patris meī est Mārcus.",
+        "exampleTranslation": "是的，我母亲的名字是尤利娅。我父亲的名字是马库斯。"
+      },
+      {
+        "word": "Mārcus",
+        "pronunciation": "ˈmaːr.kus",
+        "translation": "马库斯（男性名字）",
+        "partOfSpeech": "名词",
+        "example": "Ita, nōmen mātris meae est Iūlia. Et nōmen patris meī est Mārcus.",
+        "exampleTranslation": "是的，我母亲的名字是尤利娅。我父亲的名字是马库斯。"
+      },
+      {
+        "word": "familia",
+        "pronunciation": "faˈmɪ.li.a",
+        "translation": "家庭，家族",
+        "partOfSpeech": "名词",
+        "example": "Nōmen meum est Flāvia. Nōmen familiae meae est Cornēlia.",
+        "exampleTranslation": "我的名字是弗拉维娅。我家族的名字是科涅莉亚。"
+      },
+      {
+        "word": "fortasse",
+        "pronunciation": "fɔrˈtas.se",
+        "translation": "也许，可能",
+        "partOfSpeech": "副词",
+        "example": "Nōmen familiae tuae est Cornēlia? Fortasse cognātae sumus.",
+        "exampleTranslation": "你家族的名字是科涅莉亚？也许我们是亲戚。"
+      },
+      {
+        "word": "cognata",
+        "pronunciation": "kɔŋˈnaː.ta",
+        "translation": "女亲戚",
+        "partOfSpeech": "名词",
+        "example": "Nōmen familiae tuae est Cornēlia? Fortasse cognātae sumus.",
+        "exampleTranslation": "你家族的名字是科涅莉亚？也许我们是亲戚。"
+      },
+      {
+        "word": "valeo",
+        "pronunciation": "ˈwa.le.oː",
+        "translation": "再见，保重（告别语）",
+        "partOfSpeech": "动词",
+        "example": "Fortasse. Valē, Cornēlia!",
+        "exampleTranslation": "也许吧。再见，科涅莉亚！"
+      }
+    ]
+  }
+}

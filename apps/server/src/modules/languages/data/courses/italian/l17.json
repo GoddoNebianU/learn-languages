@@ -1,0 +1,210 @@
+{
+  "article": {
+    "translation": "今天在大学里是平静的一天。玛丽亚和卢卡在图书馆。玛丽亚读一本历史书。卢卡给家人写信。他们每天一起学习。图书馆很安静。玛丽亚喜欢读小说。卢卡更喜欢写诗。学习之后，他们谈论他们的计划。和朋友一起学习很好。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Oggi è una giornata tranquilla all'università.",
+        "Maria e Luca sono nella biblioteca.",
+        "Maria legge un libro di storia.",
+        "Luca scrive una lettera alla sua famiglia.",
+        "Loro studiano insieme ogni giorno.",
+        "La biblioteca è silenziosa.",
+        "Maria ama leggere romanzi.",
+        "Luca preferisce scrivere poesie.",
+        "Dopo lo studio, loro parlano dei loro progetti.",
+        "È bello studiare con gli amici."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "translation": "你好卢卡，你在读什么？",
+        "gender": "female",
+        "sentences": ["Ciao Luca, cosa leggi?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我在读我妈妈的一封信。非常美。",
+        "gender": "male",
+        "sentences": ["Leggo una lettera di mia madre.", "È molto bella."]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "真棒！我在读一本历史书。很有趣。",
+        "gender": "female",
+        "sentences": [
+          "Che bello!",
+          "Io leggo un libro di storia.",
+          "È interessante."
+        ]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "你也经常写吗？",
+        "gender": "male",
+        "sentences": ["Anche tu scrivi spesso?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "是的，我每天写日记。",
+        "gender": "female",
+        "sentences": ["Sì, scrivo ogni giorno nel mio diario."]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我写诗。你想读一首吗？",
+        "gender": "male",
+        "sentences": ["Io scrivo poesie.", "Vuoi leggere una?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "当然！我很乐意读。",
+        "gender": "female",
+        "sentences": ["Certo!", "Leggo volentieri."]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "给你。希望你喜欢。",
+        "gender": "male",
+        "sentences": ["Ecco.", "Spero che ti piaccia."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "leggere",
+        "pronunciation": "/ˈleddʒere/",
+        "translation": "读",
+        "partOfSpeech": "动词",
+        "example": "Maria legge un libro ogni sera.",
+        "exampleTranslation": "玛丽亚每晚读一本书。"
+      },
+      {
+        "word": "scrivere",
+        "pronunciation": "/ˈskrivere/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Luca scrive una lettera alla sua amica.",
+        "exampleTranslation": "卢卡给他的朋友写信。"
+      },
+      {
+        "word": "biblioteca",
+        "pronunciation": "/biblioˈtɛka/",
+        "translation": "图书馆",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La biblioteca è molto grande.",
+        "exampleTranslation": "图书馆很大。"
+      },
+      {
+        "word": "libro",
+        "pronunciation": "/ˈlibro/",
+        "translation": "书",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il libro di storia è interessante.",
+        "exampleTranslation": "历史书很有趣。"
+      },
+      {
+        "word": "lettera",
+        "pronunciation": "/ˈlettera/",
+        "translation": "信",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La lettera di Maria è lunga.",
+        "exampleTranslation": "玛丽亚的信很长。"
+      },
+      {
+        "word": "storia",
+        "pronunciation": "/ˈstɔrja/",
+        "translation": "历史",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La storia italiana è affascinante.",
+        "exampleTranslation": "意大利历史很迷人。"
+      },
+      {
+        "word": "poesia",
+        "pronunciation": "/poeˈzia/",
+        "translation": "诗",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Luca scrive una poesia per Maria.",
+        "exampleTranslation": "卢卡为玛丽亚写了一首诗。"
+      },
+      {
+        "word": "diario",
+        "pronunciation": "/diˈarjo/",
+        "translation": "日记",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Il diario di Maria è sul tavolo.",
+        "exampleTranslation": "玛丽亚的日记在桌子上。"
+      },
+      {
+        "word": "studiare",
+        "pronunciation": "/stuˈdjaːre/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Loro studiano italiano ogni giorno.",
+        "exampleTranslation": "他们每天学习意大利语。"
+      },
+      {
+        "word": "silenzioso",
+        "pronunciation": "/silenˈtsjozo/",
+        "translation": "安静的",
+        "partOfSpeech": "形容词",
+        "example": "La biblioteca è silenziosa.",
+        "exampleTranslation": "图书馆很安静。"
+      },
+      {
+        "word": "interessante",
+        "pronunciation": "/interesˈsante/",
+        "translation": "有趣的",
+        "partOfSpeech": "形容词",
+        "example": "Il libro è molto interessante.",
+        "exampleTranslation": "这本书非常有趣。"
+      },
+      {
+        "word": "volentieri",
+        "pronunciation": "/volenˈtjɛri/",
+        "translation": "乐意地",
+        "partOfSpeech": "副词",
+        "example": "Leggo volentieri le tue poesie.",
+        "exampleTranslation": "我很乐意读你的诗。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## -ere规则动词现在时变位\n\n第二组动词（以-ere结尾）的现在时变位规则如下：\n\n| 人称 | 词尾 | 例：leggere | 例：scrivere |\n|------|------|-------------|--------------|\n| io   | -o   | leggo       | scrivo       |\n| tu   | -i   | leggi       | scrivi       |\n| lui/lei/Lei | -e | legge | scrive |\n| noi  | -iamo | leggiamo | scriviamo |\n| voi  | -ete | leggete | scrivete |\n| loro | -ono | leggono | scrivono |\n\n注意：-ere动词的变位词干通常去掉-ere后加上相应词尾。例如：leggere → legg- + -o = leggo。\n\n### 例句\n- Io leggo un libro. (我读一本书。)\n- Tu scrivi una lettera. (你写一封信。)\n- Lui legge il giornale. (他读报纸。)\n- Noi leggiamo insieme. (我们一起读。)\n- Voi scrivete bene. (你们写得好。)\n- Loro leggono poesie. (他们读诗。)\n\n### 与-are动词对比\n| 动词类型 | 例词 | io | tu | lui/lei | noi | voi | loro |\n|----------|------|----|----|---------|-----|-----|------|\n| -are     | parlare | parlo | parli | parla | parliamo | parlate | parlano |\n| -ere     | leggere | leggo | leggi | legge | leggiamo | leggete | leggono |\n\n注意：-ere动词的noi和voi词尾与-are动词不同（-iamo vs -iamo相同，但-ete vs -ate）。\n\n### 否定句\n否定句只需在动词前加non：\n- Io non leggo. (我不读。)\n- Loro non scrivono. (他们不写。)\n\n### 重要提示\n有些-ere动词是不规则的，如essere, avere, fare等，但本课只学习规则动词。规则-ere动词的变位是意大利语中最常见的之一，掌握后可以类推到许多其他动词。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Qual è la forma corretta di 'leggere' per 'noi'?",
+        "options": ["leggiamo", "leggiamo", "leggiamo", "leggiamo"],
+        "answer": 0,
+        "explanation": "La forma corretta per 'noi' è 'leggiamo'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa: Loro _______ (scrivere) una lettera.",
+        "options": ["scrive", "scrivono", "scrivete", "scrivo"],
+        "answer": 1,
+        "explanation": "Loro richiede la terza persona plurale: 'scrivono'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Io _______ (leggere) un libro interessante.",
+        "answer": "leggo",
+        "explanation": "Io richiede la forma 'leggo'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Voi _______ (scrivere) poesie bellissime.",
+        "answer": "scrivete",
+        "explanation": "Voi richiede la forma 'scrivete'."
+      }
+    ]
+  },
+  "title": "第1课：-ere规则动词现在时（leggere, scrivere）"
+}

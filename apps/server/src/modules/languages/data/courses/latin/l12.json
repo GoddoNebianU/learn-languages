@@ -1,0 +1,331 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In taberna vestiaria sumus.",
+        "Multae tunicae et pallia in mensis iacent.",
+        "Mercator vestes pulchras ostendit."
+      ],
+      [
+        "Femina tunicam albam videt et eam temptat.",
+        "Tunica est longa et pulchra, sed nimis magna est.",
+        "Alia tunica, parva et rubra, feminae placet."
+      ],
+      [
+        "Vir pallium nigrum petit, quod breve et bonum est.",
+        "Mercator pretium dicit: 'Pallium decem denariis constat.'",
+        "Vir et femina vestes emunt et laeti ex taberna discedunt."
+      ]
+    ],
+    "translation": "我们在服装店里。许多内衣和披风摆在桌子上。商人展示漂亮的衣服。一位女士看见一件白色的内衣并试穿它。内衣又长又漂亮，但太大了。另一件内衣，又小又红，让女士满意。一位男士要一件黑色的披风，它又短又好。商人说价格：“披风值十个银币。”男士和女士买了衣服，高兴地离开了商店。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, mercator!", "Tunicam albam videre volo."],
+        "translation": "你好，商人！我想看看那件白色的内衣。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mercator",
+        "sentences": [
+          "Salve, domina!",
+          "Ecce tunica alba.",
+          "Est pulchra et longa."
+        ],
+        "translation": "你好，女士！这就是白色内衣。它又漂亮又长。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ea mihi placet, sed nimis magna est.",
+          "Habesne tunicam parvam?"
+        ],
+        "translation": "我喜欢它，但它太大了。你有小的内衣吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mercator",
+        "sentences": [
+          "Certe!",
+          "Haec tunica rubra parva est.",
+          "Ea tibi placet?"
+        ],
+        "translation": "当然！这件红色内衣是小的。你喜欢它吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ita, haec tunica mihi valde placet.", "Quanti constat?"],
+        "translation": "是的，我非常喜欢这件内衣。它多少钱？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mercator",
+        "sentences": ["Tunica quinque denariis constat."],
+        "translation": "这件内衣值五个银币。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ego pallium nigrum quaero.", "Habesne pallium breve?"],
+        "translation": "我在找一件黑色的披风。你有短的披风吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mercator",
+        "sentences": [
+          "Hoc pallium nigrum breve et bonum est.",
+          "Decem denariis constat."
+        ],
+        "translation": "这件黑色披风又短又好。它值十个银币。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Pallium mihi placet.", "Id emo."],
+        "translation": "我喜欢这件披风。我买它。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Et ego tunicam emo.", "Gratias tibi agimus, mercator!"],
+        "translation": "我也买这件内衣。我们感谢你，商人！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：形容词变格与动词第二变位\n\n本课为复习课，我们将综合运用第三章所学的形容词第一/第二变格法、名词变格以及动词第二变位的现在时。\n\n### 一、形容词第一/第二变格法回顾\n\n形容词必须与它所修饰的名词在**性、数、格**上保持一致。形容词第一/第二变格法有三种形式：阳性（-us 或 -er）、阴性（-a）、中性（-um）。\n\n以 **magnus, magna, magnum**（大的）为例：\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n|---|---|---|---|---|---|---|\n| 主格 | magnus | magna | magnum | magnī | magnae | magna |\n| 属格 | magnī | magnae | magnī | magnōrum | magnārum | magnōrum |\n| 与格 | magnō | magnae | magnō | magnīs | magnīs | magnīs |\n| 宾格 | magnum | magnam | magnum | magnōs | magnās | magna |\n| 夺格 | magnō | magnā | magnō | magnīs | magnīs | magnīs |\n\n注意：形容词的变格词尾与名词第一、第二变格法的词尾相同，但形容词必须根据名词的性、数、格来选择相应的形式。例如：\n- **tunica alba**（白色的内衣）：tunica 是阴性单数主格，所以形容词用 **alba**。\n- **pallium nigrum**（黑色的披风）：pallium 是中性单数主格，所以形容词用 **nigrum**。\n- **vir laetus**（快乐的男人）：vir 是阳性单数主格，所以形容词用 **laetus**。\n\n### 二、动词第二变位现在时回顾\n\n第二变位动词以 **-eō** 结尾（不定式以 **-ēre** 结尾）。现在时词干以 **-ē-** 为特征；在第三人称复数 **-nt** 前词干元音短化为 **-e-**（如 **vident**）。\n\n以 **videō, vidēre, vīdī, vīsum**（看见）为例：\n\n| 人称 | 单数 | 复数 |\n|---|---|---|\n| 第一人称 | videō（我看见） | vidēmus（我们看见） |\n| 第二人称 | vidēs（你看见） | vidētis（你们看见） |\n| 第三人称 | videt（他/她/它看见） | vident（他们看见） |\n\n其他常见第二变位动词：\n- **habeō, habēre**（有）：habeō, habēs, habet, habēmus, habētis, habent\n- **teneō, tenēre**（持有）：teneō, tenēs, tenet, tenēmus, tenētis, tenent\n- **moneō, monēre**（警告）：moneō, monēs, monet, monēmus, monētis, monent\n\n### 三、本课重点句型\n\n1. **形容词与名词一致**：\n   - Tunica est **alba**.（内衣是白色的。）—— 形容词作表语，与主语 tunica 保持阴性单数主格。\n   - Pallium est **nigrum**.（披风是黑色的。）—— 形容词作表语，与主语 pallium 保持中性单数主格。\n\n2. **动词第二变位在句中的使用**：\n   - Femina tunicam **videt**.（女士看见内衣。）—— videt 是第三人称单数现在时。\n   - Mercator vestes **ostendit**.（商人展示衣服。）—— ostendit 是第三变位动词，但此处用于展示；注意第二变位动词如 **videt** 与第三变位动词如 **ostendit** 的区别。\n\n3. **与格表示兴趣或受益者**：\n   - Tunica **mihi** placet.（内衣让我满意/我喜欢内衣。）—— mihi 是与格，表示“对我来说”。\n   - Pallium **feminae** placet.（披风让女士满意。）—— feminae 是与格单数。\n\n### 四、复习要点\n\n- 形容词必须与名词在性、数、格上完全一致，不能只看词尾相似。\n- 第二变位动词的现在时词尾与第一变位相似，但词干元音为 -ē-。\n- 注意区分形容词的阳性、阴性和中性形式，以及它们在不同格中的变化。\n- 在购物场景中，常用与格表达“对某人来说”或“某人喜欢”。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式填空：Tunica est ______ (白色的)。",
+        "options": ["albus", "alba", "album", "albae"],
+        "answer": 1,
+        "explanation": "tunica 是阴性单数主格，形容词应用阴性单数主格 alba。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的动词形式填空：Mercator vestes ______ (展示)。",
+        "options": ["ostendit", "ostendunt", "ostendimus", "ostendis"],
+        "answer": 0,
+        "explanation": "主语 mercator 是第三人称单数，动词应用第三人称单数 ostendit。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中形容词的正确形式填空：Pallium ______ (niger) est.",
+        "answer": "nigrum",
+        "explanation": "pallium 是中性单数主格，形容词应用中性单数主格 nigrum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的正确形式填空：Ego tunicam ______ (vidēre).",
+        "answer": "videō",
+        "explanation": "主语 ego 是第一人称单数，动词 vidēre 的现在时第一人称单数是 videō（标准拼写为 videō，长音标记可省略）。"
+      }
+    ]
+  },
+  "title": "第12课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "taberna",
+        "pronunciation": "/taˈber.na/",
+        "translation": "商店，店铺",
+        "partOfSpeech": "名词",
+        "example": "In taberna vestiaria sumus.",
+        "exampleTranslation": "我们在服装店里。"
+      },
+      {
+        "word": "vestiarius",
+        "pronunciation": "/wes.tiˈaː.ri.us/",
+        "translation": "服装的，衣物的",
+        "partOfSpeech": "形容词",
+        "example": "In taberna vestiaria sumus.",
+        "exampleTranslation": "我们在服装店里。"
+      },
+      {
+        "word": "pallium",
+        "pronunciation": "/ˈpal.li.um/",
+        "translation": "披风，斗篷",
+        "partOfSpeech": "名词",
+        "example": "Ego pallium nigrum quaero. Habesne pallium breve?",
+        "exampleTranslation": "我在找一件黑色的披风。你有短的披风吗？"
+      },
+      {
+        "word": "iaceo",
+        "pronunciation": "/ˈja.ke.oː/",
+        "translation": "平放，躺着",
+        "partOfSpeech": "动词",
+        "example": "Multae tunicae et pallia in mensis iacent.",
+        "exampleTranslation": "许多短袍和披风平放在桌子上。"
+      },
+      {
+        "word": "mercator",
+        "pronunciation": "/merˈkaː.tor/",
+        "translation": "商人，店主",
+        "partOfSpeech": "名词",
+        "example": "Salve, mercator! Tunicam albam videre volo.",
+        "exampleTranslation": "你好，商人！我想看看那件白色的内衣。"
+      },
+      {
+        "word": "vestis",
+        "pronunciation": "/ˈwes.tis/",
+        "translation": "衣服，服装",
+        "partOfSpeech": "名词",
+        "example": "Mercator vestes pulchras ostendit.",
+        "exampleTranslation": "商人展示漂亮的衣服。"
+      },
+      {
+        "word": "ostendo",
+        "pronunciation": "/osˈten.doː/",
+        "translation": "展示，出示",
+        "partOfSpeech": "动词",
+        "example": "Mercator vestes pulchras ostendit.",
+        "exampleTranslation": "商人展示漂亮的衣服。"
+      },
+      {
+        "word": "tempto",
+        "pronunciation": "/ˈtemp.toː/",
+        "translation": "试穿，尝试",
+        "partOfSpeech": "动词",
+        "example": "Femina tunicam albam videt et eam temptat.",
+        "exampleTranslation": "女士看到白色的短袍并试穿它。"
+      },
+      {
+        "word": "nimis",
+        "pronunciation": "/ˈni.mis/",
+        "translation": "太，过于",
+        "partOfSpeech": "副词",
+        "example": "Ea mihi placet, sed nimis magna est. Habesne tunicam parvam?",
+        "exampleTranslation": "我喜欢它，但它太大了。你有小的内衣吗？"
+      },
+      {
+        "word": "alius",
+        "pronunciation": "/ˈa.li.us/",
+        "translation": "另一个，别的",
+        "partOfSpeech": "形容词",
+        "example": "Alia tunica, parva et rubra, feminae placet.",
+        "exampleTranslation": "另一件短袍，又小又红，让女士满意。"
+      },
+      {
+        "word": "peto",
+        "pronunciation": "/ˈpe.toː/",
+        "translation": "寻找，寻求",
+        "partOfSpeech": "动词",
+        "example": "Vir pallium nigrum petit, quod breve et bonum est.",
+        "exampleTranslation": "男人寻找黑色的披风，因为它是短而好的。"
+      },
+      {
+        "word": "qui",
+        "pronunciation": "/kʷiː/",
+        "translation": "那个，它（关系代词）",
+        "partOfSpeech": "代词",
+        "example": "Vir pallium nigrum petit, quod breve et bonum est.",
+        "exampleTranslation": "男人寻找黑色的披风，因为它是短而好的。"
+      },
+      {
+        "word": "brevis",
+        "pronunciation": "/ˈbre.wis/",
+        "translation": "短的",
+        "partOfSpeech": "形容词",
+        "example": "Ego pallium nigrum quaero. Habesne pallium breve?",
+        "exampleTranslation": "我在找一件黑色的披风。你有短的披风吗？"
+      },
+      {
+        "word": "pretium",
+        "pronunciation": "/ˈpre.ti.um/",
+        "translation": "价格",
+        "partOfSpeech": "名词",
+        "example": "Mercator pretium dicit: 'Pallium decem denariis constat.'",
+        "exampleTranslation": "商人说价格：“这件斗篷值十个第纳尔。”"
+      },
+      {
+        "word": "decem",
+        "pronunciation": "/ˈde.kem/",
+        "translation": "十",
+        "partOfSpeech": "数词",
+        "example": "Hoc pallium nigrum breve et bonum est. Decem denariis constat.",
+        "exampleTranslation": "这件黑色披风又短又好。它值十个银币。"
+      },
+      {
+        "word": "denarius",
+        "pronunciation": "/deːˈnaː.ri.us/",
+        "translation": "第纳尔（古罗马银币）",
+        "partOfSpeech": "名词",
+        "example": "Tunica quinque denariis constat.",
+        "exampleTranslation": "这件内衣值五个银币。"
+      },
+      {
+        "word": "consto",
+        "pronunciation": "/ˈkon.stoː/",
+        "translation": "价值，花费",
+        "partOfSpeech": "动词",
+        "example": "Ita, haec tunica mihi valde placet. Quanti constat?",
+        "exampleTranslation": "是的，我非常喜欢这件内衣。它多少钱？"
+      },
+      {
+        "word": "emo",
+        "pronunciation": "/ˈe.moː/",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "Pallium mihi placet. Id emo.",
+        "exampleTranslation": "我喜欢这件披风。我买它。"
+      },
+      {
+        "word": "ex",
+        "pronunciation": "/eks/",
+        "translation": "从……出来",
+        "partOfSpeech": "介词",
+        "example": "Vir et femina vestes emunt et laeti ex taberna discedunt.",
+        "exampleTranslation": "男人和女人买了衣服，高兴地离开了商店。"
+      },
+      {
+        "word": "certe",
+        "pronunciation": "/ˈker.teː/",
+        "translation": "当然",
+        "partOfSpeech": "副词",
+        "example": "Certe! Haec tunica rubra parva est. Ea tibi placet?",
+        "exampleTranslation": "当然！这件红色内衣是小的。你喜欢它吗？"
+      },
+      {
+        "word": "valde",
+        "pronunciation": "/ˈwal.deː/",
+        "translation": "非常",
+        "partOfSpeech": "副词",
+        "example": "Ita, haec tunica mihi valde placet. Quanti constat?",
+        "exampleTranslation": "是的，我非常喜欢这件内衣。它多少钱？"
+      },
+      {
+        "word": "quantus",
+        "pronunciation": "/ˈkʷan.tus/",
+        "translation": "多少（价格）",
+        "partOfSpeech": "形容词",
+        "example": "Ita, haec tunica mihi valde placet. Quanti constat?",
+        "exampleTranslation": "是的，我非常喜欢这件内衣。它多少钱？"
+      },
+      {
+        "word": "quinque",
+        "pronunciation": "/ˈkʷin.kʷe/",
+        "translation": "五",
+        "partOfSpeech": "数词",
+        "example": "Tunica quinque denariis constat.",
+        "exampleTranslation": "这件内衣值五个银币。"
+      },
+      {
+        "word": "quaero",
+        "pronunciation": "/ˈkʷae̯.roː/",
+        "translation": "寻找",
+        "partOfSpeech": "动词",
+        "example": "Ego pallium nigrum quaero. Habesne pallium breve?",
+        "exampleTranslation": "我在找一件黑色的披风。你有短的披风吗？"
+      }
+    ]
+  }
+}

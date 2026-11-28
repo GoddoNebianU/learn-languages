@@ -1,0 +1,199 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus et Lucia in foro ambulant.",
+        "Hodie de futuris consiliis colloquuntur.",
+        "Marcus dicit: \"Cras ad ludos ibo.\""
+      ],
+      [
+        "Lucia respondet: \"Ego domi manebo et libros legam.\"",
+        "Marcus rogat: \"Cur non venies?\"",
+        "Lucia dicit: \"Quod multa studia habeo.\""
+      ],
+      [
+        "Marcus promittit: \"Post ludos ad te veniam.\"",
+        "Lucia laeta est et dicit: \"Gratias tibi ago!\"",
+        "Amici consilia sua futura parant."
+      ]
+    ],
+    "translation": "马库斯和露西亚在广场散步。今天他们谈论未来的计划。马库斯说：“明天我将去看比赛。”露西亚回答：“我将待在家里读书。”马库斯问：“你为什么不来？”露西亚说：“因为我有很多功课。”马库斯承诺：“比赛之后我会来找你。”露西亚很高兴，说：“谢谢你！”朋友们准备着他们未来的计划。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Lucia!", "Quid cras facies?"],
+        "translation": "你好，露西亚！你明天将做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Salve, Marce!",
+          "Cras ad bibliothecam ibo.",
+          "Multos libros legam."
+        ],
+        "translation": "你好，马库斯！明天我将去图书馆。我将读很多书。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ego ad forum ibo.",
+          "Ibi amicos videbo.",
+          "Deinde ad ludos spectandos veniam."
+        ],
+        "translation": "我将去广场。在那里我将见朋友。然后我将去看比赛。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ludine tibi placent?", "Ego numquam ludos specto."],
+        "translation": "你喜欢比赛吗？我从不看比赛。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ludi mihi valde placent.", "Cras cum amicis gaudebo."],
+        "translation": "我非常喜欢比赛。明天我将和朋友们一起开心。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Bene!",
+          "Ego domi manebo et studebo.",
+          "Vesperi ad te veniam."
+        ],
+        "translation": "好吧！我将待在家里学习。晚上我将去你那里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Optime!", "Te exspectabo."],
+        "translation": "太好了！我将等你。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词将来时\n\n拉丁语动词将来时表示将要发生的动作或状态。第一和第二变位动词的将来时构成规则如下：\n\n### 第一变位（-āre）\n\n第一变位动词的将来时在现在时词干后加 -bō, -bis, -bit, -bimus, -bitis, -bunt。\n\n以 amō（爱）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābō 我将爱 | amābimus 我们将爱 |\n| 第二人称 | amābis 你将爱 | amābitis 你们将爱 |\n| 第三人称 | amābit 他/她/它将爱 | amābunt 他们将爱 |\n\n### 第二变位（-ēre）\n\n第二变位动词的将来时同样在现在时词干后加 -bō, -bis, -bit, -bimus, -bitis, -bunt。\n\n以 moneō（警告）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | monēbō 我将警告 | monēbimus 我们将警告 |\n| 第二人称 | monēbis 你将警告 | monēbitis 你们将警告 |\n| 第三人称 | monēbit 他/她/它将警告 | monēbunt 他们将警告 |\n\n### 注意\n\n- 第一和第二变位的将来时词尾相同，但词干元音不同（第一变位为 -ā-，第二变位为 -ē-）。\n- 将来时词尾中的 -b- 是标志，类似于未完成时的 -bā-，但元音不同。\n- 动词“是”（sum）的将来时不规则：erō, eris, erit, erimus, eritis, erunt。\n\n### 常见动词将来时示例\n\n- portō（搬运）：portābō, portābis, portābit, portābimus, portābitis, portābunt\n- videō（看见）：vidēbō, vidēbis, vidēbit, vidēbimus, vidēbitis, vidēbunt\n- habeō（拥有）：habēbō, habēbis, habēbit, habēbimus, habēbitis, habēbunt\n\n### 用法\n\n将来时常与表示将来时间的副词或短语连用，如 crās（明天）、mox（很快）、posteā（之后）等。\n\n例句：\n- Crās ad forum ībō. 明天我将去广场。\n- Amīcī meī mox venient. 我的朋友们很快会来。\n- Multōs librōs legēmus. 我们将读很多书。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "动词 amō 的将来时第一人称单数形式是？",
+        "options": ["amō", "amābō", "amābam", "amāvī"],
+        "answer": 1,
+        "explanation": "第一变位动词将来时第一人称单数在词干后加 -bō，即 amābō。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词 moneō 的将来时第三人称复数形式？",
+        "options": ["monent", "monēbunt", "monēbant", "monuērunt"],
+        "answer": 1,
+        "explanation": "第二变位动词将来时第三人称复数在词干后加 -bunt，即 monēbunt。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Cras Marcus ad ludōs ______ (īre 的将来时第三人称单数)。",
+        "answer": "ībit",
+        "explanation": "īre 是不规则动词，将来时第三人称单数为 ībit。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Nōs multōs librōs ______ (legere 的将来时第一人称复数)。",
+        "answer": "legēmus",
+        "explanation": "第三变位动词将来时第一人称复数在词干后加 -ēmus，即 legēmus。"
+      }
+    ]
+  },
+  "title": "第29课：动词将来时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "futurus",
+        "pronunciation": "/fuˈtuː.rus/",
+        "translation": "未来的",
+        "partOfSpeech": "形容词",
+        "example": "Hodie de futuris consiliis colloquuntur.",
+        "exampleTranslation": "今天他们讨论未来的计划。"
+      },
+      {
+        "word": "ludus",
+        "pronunciation": "/ˈluː.dus/",
+        "translation": "游戏，比赛",
+        "partOfSpeech": "名词",
+        "example": "Ego ad forum ibo. Ibi amicos videbo. Deinde ad ludos spectandos veniam.",
+        "exampleTranslation": "我将去广场。在那里我将见朋友。然后我将去看比赛。"
+      },
+      {
+        "word": "studium",
+        "pronunciation": "/ˈstu.di.um/",
+        "translation": "兴趣，爱好",
+        "partOfSpeech": "名词",
+        "example": "Lucia dicit: \"Quod multa studia habeo.\"",
+        "exampleTranslation": "露西亚说：“因为我有许多爱好。”"
+      },
+      {
+        "word": "promitto",
+        "pronunciation": "/proːˈmit.toː/",
+        "translation": "承诺",
+        "partOfSpeech": "动词",
+        "example": "Marcus promittit: \"Post ludos ad te veniam.\"",
+        "exampleTranslation": "马库斯承诺：“比赛后我会来找你。”"
+      },
+      {
+        "word": "venia",
+        "pronunciation": "/ˈwe.ni.a/",
+        "translation": "恩惠，宽恕",
+        "partOfSpeech": "名词",
+        "example": "Ego ad forum ibo. Ibi amicos videbo. Deinde ad ludos spectandos veniam.",
+        "exampleTranslation": "我将去广场。在那里我将见朋友。然后我将去看比赛。"
+      },
+      {
+        "word": "agere",
+        "pronunciation": "/ˈa.ɡe.re/",
+        "translation": "做，进行",
+        "partOfSpeech": "动词",
+        "example": "Lucia laeta est et dicit: \"Gratias tibi ago!\"",
+        "exampleTranslation": "露西亚很高兴，说：“谢谢你！”"
+      },
+      {
+        "word": "parare",
+        "pronunciation": "/paˈraː.re/",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "Amici consilia sua futura parant.",
+        "exampleTranslation": "朋友们准备他们未来的计划。"
+      },
+      {
+        "word": "salvere",
+        "pronunciation": "/salˈweː.re/",
+        "translation": "你好，健康",
+        "partOfSpeech": "动词",
+        "example": "Salve, Lucia! Quid cras facies?",
+        "exampleTranslation": "你好，露西亚！你明天将做什么？"
+      },
+      {
+        "word": "facere",
+        "pronunciation": "/ˈfa.ke.re/",
+        "translation": "做，制作",
+        "partOfSpeech": "动词",
+        "example": "Salve, Lucia! Quid cras facies?",
+        "exampleTranslation": "你好，露西亚！你明天将做什么？"
+      },
+      {
+        "word": "studeo",
+        "pronunciation": "/ˈstu.de.oː/",
+        "translation": "学习，致力于",
+        "partOfSpeech": "动词",
+        "example": "Bene! Ego domi manebo et studebo. Vesperi ad te veniam.",
+        "exampleTranslation": "好吧！我将待在家里学习。晚上我将去你那里。"
+      }
+    ]
+  }
+}

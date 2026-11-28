@@ -7,10 +7,10 @@ set -euo pipefail
 # 用法:
 #   ./scripts/update-env.sh
 #
-# 适用场景: 改了 .env.production 的运行时 secret（非 NEXT_PUBLIC_*）
+# 适用场景: 改了 .env.production 的运行时 secret
 # → 跑此脚本即可生效，无需 rebuild / push 镜像。
 #
-# 改 NEXT_PUBLIC_* 必须用 ./scripts/deploy.sh（值烘焙进 JS bundle，需 rebuild）
+# 改 VITE_*（构建期写入 bundle）必须用 ./scripts/deploy.sh（需 rebuild）
 # 改 docker-compose.yml 也必须用 ./scripts/deploy.sh（compose 配置变更需重传）
 #
 # 共享 helper（颜色/上传/不变量/smoke test）见 scripts/lib/deploy-common.sh

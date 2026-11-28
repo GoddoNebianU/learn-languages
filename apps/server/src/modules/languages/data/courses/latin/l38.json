@@ -1,0 +1,168 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus epistulam scriptam ad amicum mittit.",
+        "Epistula ab amico lecta est.",
+        "Amicus, epistula accepta, gaudet."
+      ],
+      [
+        "Servus, a domino vocatus, celeriter venit.",
+        "Cena a coquo parata in mensa posita est.",
+        "Omnes cibum paratum laudant."
+      ],
+      [
+        "Post cenam, Marcus libros a se lectos in armario ponit.",
+        "Libri in armario positi sunt.",
+        "Marcus, his rebus factis, dormitum it."
+      ]
+    ],
+    "translation": "马库斯把写好的信寄给朋友。信被朋友读了。朋友收到信后很高兴。\n奴隶被主人召唤后迅速赶来。厨师准备的晚餐被放在桌上。所有人都称赞准备好的食物。\n晚餐后，马库斯把他读过的书放在柜子里。书被放在柜子里。做完这些事后，马库斯去睡觉了。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce!", "Epistulam ad te missam legistine?"],
+        "translation": "你好，马库斯！你读了我寄给你的信吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Salve, Lucia.",
+          "Epistulam a te missam legi.",
+          "Gratias tibi ago."
+        ],
+        "translation": "你好，露琪亚。我读了你寄来的信。谢谢你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Libenter.", "Quid de consilio a me proposito cogitas?"],
+        "translation": "不客气。你对我提出的计划有什么想法？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Consilium a te propositum optimum est.",
+          "Omnia a nobis parata sunt."
+        ],
+        "translation": "你提出的计划非常好。我们一切都准备好了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Bene!", "Opere perfecto, laeti erimus."],
+        "translation": "太好了！工作完成后，我们会很高兴。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 完成分词（被动）\n\n完成分词（participium perfectum）是拉丁语中一种非常重要的分词形式。它表示动作已经完成，并且通常具有被动意义。对于及物动词，完成分词表示“被……的”或“已经……的”。例如：\n\n- **epistula scripta** 被写的信（即“写好的信”）\n- **liber lectus** 被读的书（即“读过的书”）\n- **cena parata** 被准备的晚餐（即“准备好的晚餐”）\n\n### 完成分词的构成\n\n完成分词通常由动词的第四主要部分（目的动名词词干）加上第一/第二变格法形容词的词尾构成。例如：\n\n| 动词 | 完成分词（阳性单数主格） | 含义 |\n|------|------------------------|------|\n| **scribo, scribere, scripsi, scriptum** | **scriptus, -a, -um** | 被写的 |\n| **lego, legere, legi, lectum** | **lectus, -a, -um** | 被读的 |\n| **paro, parare, paravi, paratum** | **paratus, -a, -um** | 被准备的 |\n| **mitto, mittere, misi, missum** | **missus, -a, -um** | 被寄的 |\n| **capio, capere, cepi, captum** | **captus, -a, -um** | 被抓住的 |\n\n完成分词按照第一/第二变格法形容词变格，即阳性以 **-us**、阴性以 **-a**、中性以 **-um** 结尾，并且与所修饰的名词保持性、数、格的一致。\n\n### 完成分词的用法\n\n1. **作定语**：修饰名词，表示被动完成的意义。\n   - **epistula scripta** 写好的信\n   - **liber lectus** 读过的书\n   - **cena parata** 准备好的晚餐\n\n2. **作表语**：与 **esse** 连用，构成被动完成时态（如被动完成时、被动过去完成时、被动将来完成时）。\n   - **Epistula scripta est.** 信被写了。（被动完成时）\n   - **Epistula scripta erat.** 信已经被写了。（被动过去完成时）\n   - **Epistula scripta erit.** 信将会已经写完。（被动将来完成时）\n\n3. **作状语（独立夺格）**：完成分词与名词或代词构成独立夺格结构，表示时间、原因、条件等。\n   - **Epistula accepta, amicus gaudet.** 信被收到后，朋友很高兴。（时间）\n   - **His rebus factis, Marcus dormitum it.** 做完这些事后，马库斯去睡觉。（时间）\n   - **Opere perfecto, laeti erimus.** 工作完成后，我们会很高兴。（时间）\n\n### 独立夺格（Ablativus absolutus）\n\n独立夺格是拉丁语中一种非常常见的结构，由一个名词或代词（夺格）和一个分词（夺格）组成，在句中作状语，表示时间、原因、条件、让步等。独立夺格的主语与主句的主语不同。\n\n结构：**名词/代词（夺格） + 分词（夺格）**\n\n例如：\n- **Epistula accepta** 信被收到后（字面：信被收到）\n- **His rebus factis** 这些事情做完后（字面：这些事情被做完）\n- **Opere perfecto** 工作完成后（字面：工作被完成）\n\n翻译时，可以根据上下文添加适当的连词，如“当……时”、“在……之后”、“因为”、“如果”等。\n\n### 完成分词与现在分词的区别\n\n| 分词类型 | 语态 | 时间 | 示例 | 含义 |\n|----------|------|------|------|------|\n| 现在分词 | 主动 | 同时 | **scribens** | 正在写的 |\n| 完成分词 | 被动 | 先于 | **scriptus** | 被写的 |\n\n注意：现在分词表示主动和同时，完成分词表示被动和先于。\n\n### 练习提示\n\n在阅读和翻译拉丁语时，遇到完成分词，首先要判断它是作定语、表语还是独立夺格。作定语时，注意与名词的性、数、格一致；作表语时，注意与 **esse** 的时态配合；作独立夺格时，注意翻译成适当的状语从句。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个短语中，完成分词用作定语？",
+        "options": [
+          "Epistula scripta est.",
+          "Epistula scripta a Marco est.",
+          "Epistula scripta in mensa est.",
+          "Epistulam scriptam legi."
+        ],
+        "answer": 2,
+        "explanation": "选项 C 中，scripta 修饰 epistula，表示“写好的信在桌上”，是定语用法。选项 A 和 B 是表语（被动完成时），选项 D 是“我读了那封写好的信”，其中 scriptam 是定语修饰 epistulam，不是独立夺格结构。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "独立夺格结构“His rebus factis”最合适的翻译是：",
+        "options": [
+          "这些事情正在被做",
+          "这些事情做完后",
+          "这些事情将被做",
+          "这些事情被做"
+        ],
+        "answer": 1,
+        "explanation": "独立夺格通常表示时间、原因等，这里 factis 是完成分词，表示动作已完成，故翻译为“这些事情做完后”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成分词“被读的”（阳性单数主格）是 ______。",
+        "answer": "lectus",
+        "explanation": "lego 的完成分词是 lectus, -a, -um，阳性单数主格为 lectus。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "在句子“Epistula accepta, amicus gaudet.”中，独立夺格结构是 ______。",
+        "answer": "Epistula accepta",
+        "explanation": "Epistula accepta 是独立夺格，表示“信被收到后”。"
+      }
+    ]
+  },
+  "title": "第38课：完成分词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "scriptus",
+        "pronunciation": "/ˈskriːp.tus/",
+        "translation": "写好的，书写的",
+        "partOfSpeech": "形容词",
+        "example": "Marcus epistulam scriptam ad amicum mittit.",
+        "exampleTranslation": "马库斯把写好的信寄给朋友。"
+      },
+      {
+        "word": "lectus",
+        "pronunciation": "/ˈlek.tus/",
+        "translation": "被读过的，读过的",
+        "partOfSpeech": "形容词",
+        "example": "Epistula ab amico lecta est.",
+        "exampleTranslation": "信被朋友读过了。"
+      },
+      {
+        "word": "acceptus",
+        "pronunciation": "/akˈkep.tus/",
+        "translation": "被接受的，收到的",
+        "partOfSpeech": "形容词",
+        "example": "Amicus, epistula accepta, gaudet.",
+        "exampleTranslation": "朋友收到信后很高兴。"
+      },
+      {
+        "word": "coquus",
+        "pronunciation": "/ˈko.kʷus/",
+        "translation": "厨师",
+        "partOfSpeech": "名词",
+        "example": "Cena a coquo parata in mensa posita est.",
+        "exampleTranslation": "厨师准备的晚餐被摆放在桌子上。"
+      },
+      {
+        "word": "armarium",
+        "pronunciation": "/arˈma.ri.um/",
+        "translation": "柜子，橱柜",
+        "partOfSpeech": "名词",
+        "example": "Post cenam, Marcus libros a se lectos in armario ponit.",
+        "exampleTranslation": "晚餐后，马库斯把他读过的书放进柜子里。"
+      },
+      {
+        "word": "propositum",
+        "pronunciation": "/proːˈpo.si.tum/",
+        "translation": "提出的，建议的",
+        "partOfSpeech": "名词",
+        "example": "Libenter. Quid de consilio a me proposito cogitas?",
+        "exampleTranslation": "不客气。你对我提出的计划有什么想法？"
+      },
+      {
+        "word": "perficio",
+        "pronunciation": "/perˈfi.ki.oː/",
+        "translation": "完成，做完",
+        "partOfSpeech": "动词",
+        "example": "Bene! Opere perfecto, laeti erimus.",
+        "exampleTranslation": "太好了！工作完成后，我们会很高兴。"
+      }
+    ]
+  }
+}

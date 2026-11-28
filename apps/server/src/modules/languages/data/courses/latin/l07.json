@@ -1,0 +1,357 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Mārcus in vīllā labōrat.",
+        "Servus in hortō ambulat.",
+        "Domina cēnam parat."
+      ],
+      [
+        "Mārcus et servus aquam portant.",
+        "Domina et fīlia rosās spectant.",
+        "Puella fābulam nārrat."
+      ],
+      [
+        "Servus equum vocat.",
+        "Mārcus amīcum salūtat.",
+        "Amīcus in viā properat."
+      ],
+      ["Domina cibum gustat.", "Fīlia cum amīcā cantat.", "Omnēs laetī cēnant."]
+    ],
+    "translation": "马库斯在别墅里工作。仆人在花园里散步。女主人准备晚餐。马库斯和仆人抬水。女主人和女儿观赏玫瑰。女孩讲故事。仆人呼唤马。马库斯向朋友问候。朋友在路上匆忙行走。女主人品尝食物。女儿和朋友一起唱歌。所有人都愉快地吃晚餐。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Salvē, Lūcia!", "Quid agis hodiē?"],
+        "translation": "你好，露琪亚！你今天做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Salvē, Mārce!", "Hodiē labōrō et cantō."],
+        "translation": "你好，马库斯！今天我工作和唱歌。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Ego in hortō ambulō.", "Deinde aquam portō."],
+        "translation": "我在花园里散步。然后我抬水。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Bene!", "Servus cēnam parat.", "Tū cēnam gustās?"],
+        "translation": "很好！仆人准备晚餐。你品尝晚餐吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Ita, cēnam gustō.", "Cibus est bonus."],
+        "translation": "是的，我品尝晚餐。食物很好。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Fīlia mea fābulam nārrat.", "Audīsne fābulam?"],
+        "translation": "我的女儿讲故事。你听故事吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Audiō libenter.", "Fābulae sunt pulchrae."],
+        "translation": "我很乐意听。故事很美。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Nunc properō ad vīllam.", "Valē, Mārce!"],
+        "translation": "现在我匆忙去别墅。再见，马库斯！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Valē, Lūcia!", "Crās iterum ambulābimus."],
+        "translation": "再见，露琪亚！明天我们再散步。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词第一变位现在时\n\n拉丁语动词分为四个变位法，第一变位法以 -āre 结尾（不定式）。本课学习第一变位动词的现在时主动语态直陈式。\n\n### 现在时词尾\n第一变位动词的现在时由词干加以下人称词尾构成：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | -ō | -āmus |\n| 第二人称 | -ās | -ātis |\n| 第三人称 | -at | -ant |\n\n### 变位示例：amō, amāre（爱）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amō（我爱） | amāmus（我们爱） |\n| 第二人称 | amās（你爱） | amātis（你们爱） |\n| 第三人称 | amat（他/她/它爱） | amant（他们爱） |\n\n### 其他常用第一变位动词\n- labōrō, labōrāre（工作）\n- ambulō, ambulāre（散步）\n- parō, parāre（准备）\n- portō, portāre（搬运）\n- spectō, spectāre（观看）\n- nārrō, nārrāre（讲述）\n- vocō, vocāre（呼唤）\n- salūtō, salūtāre（问候）\n- properō, properāre（匆忙）\n- gustō, gustāre（品尝）\n- cantō, cantāre（唱歌）\n\n### 用法说明\n1. 拉丁语动词变位已包含人称，因此主语代词（ego, tū 等）通常省略，除非强调。\n2. 现在时表示正在进行的动作或一般性动作。\n3. 第一变位动词词干以 -ā 结尾，加词尾时注意：第一人称单数由词干尾 -ā- 与 -ō 缩合为 -ō；第二人称单数 amās、复数 amātis 保留长 ā；第三人称单数 amat、复数 amant 中长 ā 在 -t/-nt 前缩短为短 a。\n\n### 与名词格（夺格/宾格）的配合\n本课动词常与名词的夺格或宾格搭配使用，例如：\n- Servus in hortō ambulat.（仆人在花园里散步。）\n- Domina cēnam parat.（女主人准备晚餐。）\n- Mārcus et servus aquam portant.（马库斯和仆人抬水。）\n\n注意：主语为单数时动词用单数形式，主语为复数时动词用复数形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "动词“labōrāre”的第一人称复数现在时形式是？",
+        "options": ["labōrō", "labōrās", "labōrāmus", "labōrant"],
+        "answer": 2,
+        "explanation": "第一人称复数词尾是 -āmus，所以 labōrāmus（我们工作）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Puella fābulam nārrat.”中动词“nārrat”的主语是？",
+        "options": [
+          "Puella（单数）",
+          "Puellae（复数）",
+          "Fābulam（单数）",
+          "Fābulae（复数）"
+        ],
+        "answer": 0,
+        "explanation": "nārrat 是第三人称单数，主语应为单数名词 puella（女孩）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词“portō, portāre”的正确形式填空：Servī aquam ______.（仆人们抬水。）",
+        "answer": "portant",
+        "explanation": "主语 servī 是复数，动词用第三人称复数 portant。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词“amō, amāre”的正确形式填空：Ego rosās ______.（我爱玫瑰。）",
+        "answer": "amō",
+        "explanation": "主语 ego 是第一人称单数，动词用 amō。"
+      }
+    ]
+  },
+  "title": "第7课：动词第一变位现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vīlla",
+        "pronunciation": "/ˈwiːl.la/",
+        "translation": "庄园，别墅",
+        "partOfSpeech": "名词",
+        "example": "Mārcus in vīllā labōrat.",
+        "exampleTranslation": "马库斯在庄园里劳作。"
+      },
+      {
+        "word": "labōrō",
+        "pronunciation": "/laˈboː.roː/",
+        "translation": "工作，劳动",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Mārce! Hodiē labōrō et cantō.",
+        "exampleTranslation": "你好，马库斯！今天我工作和唱歌。"
+      },
+      {
+        "word": "hortus",
+        "pronunciation": "/ˈhor.tus/",
+        "translation": "花园",
+        "partOfSpeech": "名词",
+        "example": "Ego in hortō ambulō. Deinde aquam portō.",
+        "exampleTranslation": "我在花园里散步。然后我抬水。"
+      },
+      {
+        "word": "domina",
+        "pronunciation": "/ˈdo.mi.na/",
+        "translation": "女主人",
+        "partOfSpeech": "名词",
+        "example": "Domina cēnam parat.",
+        "exampleTranslation": "女主人准备晚餐。"
+      },
+      {
+        "word": "cēna",
+        "pronunciation": "/ˈkeː.na/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词",
+        "example": "Bene! Servus cēnam parat. Tū cēnam gustās?",
+        "exampleTranslation": "很好！仆人准备晚餐。你品尝晚餐吗？"
+      },
+      {
+        "word": "parō",
+        "pronunciation": "/ˈpa.roː/",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "Bene! Servus cēnam parat. Tū cēnam gustās?",
+        "exampleTranslation": "很好！仆人准备晚餐。你品尝晚餐吗？"
+      },
+      {
+        "word": "aqua",
+        "pronunciation": "/ˈa.kʷa/",
+        "translation": "水",
+        "partOfSpeech": "名词",
+        "example": "Ego in hortō ambulō. Deinde aquam portō.",
+        "exampleTranslation": "我在花园里散步。然后我抬水。"
+      },
+      {
+        "word": "porto",
+        "pronunciation": "/ˈpor.toː/",
+        "translation": "搬运，携带",
+        "partOfSpeech": "动词",
+        "example": "Mārcus et servus aquam portant.",
+        "exampleTranslation": "马库斯和奴隶搬运水。"
+      },
+      {
+        "word": "nārro",
+        "pronunciation": "/ˈnaːr.roː/",
+        "translation": "讲述，叙述",
+        "partOfSpeech": "动词",
+        "example": "Fīlia mea fābulam nārrat. Audīsne fābulam?",
+        "exampleTranslation": "我的女儿讲故事。你听故事吗？"
+      },
+      {
+        "word": "equus",
+        "pronunciation": "/ˈe.kʷus/",
+        "translation": "马",
+        "partOfSpeech": "名词",
+        "example": "Servus equum vocat.",
+        "exampleTranslation": "奴隶呼唤马。"
+      },
+      {
+        "word": "voco",
+        "pronunciation": "/ˈwo.koː/",
+        "translation": "呼唤，叫",
+        "partOfSpeech": "动词",
+        "example": "Servus equum vocat.",
+        "exampleTranslation": "奴隶呼唤马。"
+      },
+      {
+        "word": "salūto",
+        "pronunciation": "/saˈluː.toː/",
+        "translation": "问候，致敬",
+        "partOfSpeech": "动词",
+        "example": "Mārcus amīcum salūtat.",
+        "exampleTranslation": "马库斯问候朋友。"
+      },
+      {
+        "word": "properō",
+        "pronunciation": "ˈprɔ.pɛ.roː",
+        "translation": "急忙，赶快",
+        "partOfSpeech": "动词",
+        "example": "Amīcus in viā properat.",
+        "exampleTranslation": "朋友在街上急忙赶路。"
+      },
+      {
+        "word": "cibus",
+        "pronunciation": "ˈkɪ.bʊs",
+        "translation": "食物",
+        "partOfSpeech": "名词",
+        "example": "Ita, cēnam gustō. Cibus est bonus.",
+        "exampleTranslation": "是的，我品尝晚餐。食物很好。"
+      },
+      {
+        "word": "gustō",
+        "pronunciation": "ˈɡʊs.toː",
+        "translation": "品尝",
+        "partOfSpeech": "动词",
+        "example": "Bene! Servus cēnam parat. Tū cēnam gustās?",
+        "exampleTranslation": "很好！仆人准备晚餐。你品尝晚餐吗？"
+      },
+      {
+        "word": "cantō",
+        "pronunciation": "ˈkan.toː",
+        "translation": "唱歌",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Mārce! Hodiē labōrō et cantō.",
+        "exampleTranslation": "你好，马库斯！今天我工作和唱歌。"
+      },
+      {
+        "word": "omnis",
+        "pronunciation": "ˈɔm.nɪs",
+        "translation": "所有的，每一个",
+        "partOfSpeech": "形容词",
+        "example": "Omnēs laetī cēnant.",
+        "exampleTranslation": "所有人都开心地吃晚餐。"
+      },
+      {
+        "word": "laetus",
+        "pronunciation": "ˈlae̯.tʊs",
+        "translation": "快乐的，高兴的",
+        "partOfSpeech": "形容词",
+        "example": "Omnēs laetī cēnant.",
+        "exampleTranslation": "所有人都开心地吃晚餐。"
+      },
+      {
+        "word": "cēnō",
+        "pronunciation": "ˈkeː.noː",
+        "translation": "吃晚餐",
+        "partOfSpeech": "动词",
+        "example": "Omnēs laetī cēnant.",
+        "exampleTranslation": "所有人都开心地吃晚餐。"
+      },
+      {
+        "word": "Lūcius",
+        "pronunciation": "ˈluː.ki.us",
+        "translation": "卢修斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcia! Quid agis hodiē?",
+        "exampleTranslation": "你好，露琪亚！你今天做什么？"
+      },
+      {
+        "word": "hodiē",
+        "pronunciation": "ˈhɔ.di.eː",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "Salvē, Lūcia! Quid agis hodiē?",
+        "exampleTranslation": "你好，露琪亚！你今天做什么？"
+      },
+      {
+        "word": "deinde",
+        "pronunciation": "ˈdeɪn.de",
+        "translation": "然后，接着",
+        "partOfSpeech": "副词",
+        "example": "Ego in hortō ambulō. Deinde aquam portō.",
+        "exampleTranslation": "我在花园里散步。然后我抬水。"
+      },
+      {
+        "word": "portō",
+        "pronunciation": "ˈpɔr.toː",
+        "translation": "搬运，携带",
+        "partOfSpeech": "动词",
+        "example": "Ego in hortō ambulō. Deinde aquam portō.",
+        "exampleTranslation": "我在花园里散步。然后我抬水。"
+      },
+      {
+        "word": "audiō",
+        "pronunciation": "ˈau̯.di.oː",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "Fīlia mea fābulam nārrat. Audīsne fābulam?",
+        "exampleTranslation": "我的女儿讲故事。你听故事吗？"
+      },
+      {
+        "word": "libenter",
+        "pronunciation": "/lɪˈbɛn.tɛr/",
+        "translation": "乐意地，高兴地",
+        "partOfSpeech": "副词",
+        "example": "Audiō libenter. Fābulae sunt pulchrae.",
+        "exampleTranslation": "我很乐意听。故事很美。"
+      },
+      {
+        "word": "propero",
+        "pronunciation": "/ˈprɔ.pɛ.roː/",
+        "translation": "赶紧，匆忙",
+        "partOfSpeech": "动词",
+        "example": "Nunc properō ad vīllam. Valē, Mārce!",
+        "exampleTranslation": "现在我匆忙去别墅。再见，马库斯！"
+      },
+      {
+        "word": "villa",
+        "pronunciation": "/ˈwɪl.la/",
+        "translation": "别墅，庄园",
+        "partOfSpeech": "名词",
+        "example": "Nunc properō ad vīllam. Valē, Mārce!",
+        "exampleTranslation": "现在我匆忙去别墅。再见，马库斯！"
+      },
+      {
+        "word": "iterum",
+        "pronunciation": "/ˈɪ.tɛ.rʊm/",
+        "translation": "再次，又",
+        "partOfSpeech": "副词",
+        "example": "Valē, Lūcia! Crās iterum ambulābimus.",
+        "exampleTranslation": "再见，露琪亚！明天我们再散步。"
+      },
+      {
+        "word": "ambulo",
+        "pronunciation": "/ˈam.bʊ.loː/",
+        "translation": "散步，行走",
+        "partOfSpeech": "动词",
+        "example": "Valē, Lūcia! Crās iterum ambulābimus.",
+        "exampleTranslation": "再见，露琪亚！明天我们再散步。"
+      }
+    ]
+  }
+}

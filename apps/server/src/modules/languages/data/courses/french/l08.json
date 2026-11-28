@@ -1,0 +1,322 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Bonjour, je m'appelle Sophie. Je suis étudiante à Paris.",
+        "Chaque matin, je me lève à sept heures. Je prends mon petit-déjeuner à sept heures et demie."
+      ],
+      [
+        "Ensuite, je vais à l'université en métro. J'arrive à huit heures et je commence mes cours à huit heures et quart.",
+        "L'après-midi, je rentre à la maison vers cinq heures. Je fais mes devoirs et je regarde la télévision."
+      ],
+      [
+        "Le soir, je dîne avec ma famille à sept heures. Nous parlons de notre journée.",
+        "Je ne me couche pas tard. Je me couche à dix heures et demie."
+      ]
+    ],
+    "translation": "你好，我叫苏菲。我是巴黎的学生。每天早上，我七点起床。我七点半吃早餐。然后，我坐地铁去大学。我八点到达，八点一刻开始上课。下午，我大约五点回家。我做作业，看电视。晚上，我和家人七点吃晚饭。我们谈论我们的一天。我不晚睡。我十点半睡觉。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Salut, Paul ! Tu es déjà levé ?"],
+        "translation": "嗨，保罗！你已经起床了？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je me lève toujours à six heures. Et toi, à quelle heure tu te lèves ?"
+        ],
+        "translation": "是的，我总是六点起床。你呢，你几点起床？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Moi, je me lève à sept heures. Je ne me lève pas tôt."],
+        "translation": "我嘛，我七点起床。我不早起。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Qu'est-ce que tu fais le matin ?"],
+        "translation": "你早上做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je prends mon petit-déjeuner et je vais à l'école à huit heures."
+        ],
+        "translation": "我吃早餐，然后八点去学校。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu déjeunes à midi ?"],
+        "translation": "你中午吃午饭吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, je déjeune à midi et quart. Et toi ?"],
+        "translation": "是的，我十二点一刻吃午饭。你呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je déjeune à midi et demi. L'après-midi, je travaille et je rentre à six heures."
+        ],
+        "translation": "我十二点半吃午饭。下午，我工作，然后六点回家。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu dînes à quelle heure ?"],
+        "translation": "你几点吃晚饭？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je dîne à huit heures. Après, je lis un livre et je me couche à onze heures."
+        ],
+        "translation": "我八点吃晚饭。之后，我看书，十一点睡觉。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "me",
+        "pronunciation": "mə",
+        "translation": "我（反身代词，用于第一人称单数代词式动词）",
+        "partOfSpeech": "代词",
+        "example": "Oui, je me lève toujours à six heures. Et toi, à quelle heure tu te lèves ?",
+        "exampleTranslation": "是的，我总是六点起床。你呢，你几点起床？"
+      },
+      {
+        "word": "lever",
+        "pronunciation": "ləve",
+        "translation": "起床；起身（此处为代词式动词 se lever 的过去分词，表示“起床的”）",
+        "partOfSpeech": "动词",
+        "example": "Salut, Paul ! Tu es déjà levé ?",
+        "exampleTranslation": "嗨，保罗！你已经起床了？"
+      },
+      {
+        "word": "petit-déjeuner",
+        "pronunciation": "pəti deʒøne",
+        "translation": "早餐",
+        "partOfSpeech": "名词",
+        "example": "Je prends mon petit-déjeuner et je vais à l'école à huit heures.",
+        "exampleTranslation": "我吃早餐，然后八点去学校。"
+      },
+      {
+        "word": "demi",
+        "pronunciation": "dəmi",
+        "translation": "半（用于表示钟点，如 midi et demi 表示十二点半）",
+        "partOfSpeech": "形容词",
+        "example": "Je déjeune à midi et demi. L'après-midi, je travaille et je rentre à six heures.",
+        "exampleTranslation": "我十二点半吃午饭。下午，我工作，然后六点回家。"
+      },
+      {
+        "word": "aller",
+        "pronunciation": "ale",
+        "translation": "去；前往",
+        "partOfSpeech": "动词",
+        "example": "Je prends mon petit-déjeuner et je vais à l'école à huit heures.",
+        "exampleTranslation": "我吃早餐，然后八点去学校。"
+      },
+      {
+        "word": "université",
+        "pronunciation": "ynivɛʁsite",
+        "translation": "大学",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, je vais à l'université en métro. J'arrive à huit heures et je commence mes cours à huit heures et quart.",
+        "exampleTranslation": "然后，我坐地铁去大学。我八点到，八点一刻开始上课。"
+      },
+      {
+        "word": "métro",
+        "pronunciation": "metʁo",
+        "translation": "地铁",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, je vais à l'université en métro. J'arrive à huit heures et je commence mes cours à huit heures et quart.",
+        "exampleTranslation": "然后，我坐地铁去大学。我八点到，八点一刻开始上课。"
+      },
+      {
+        "word": "huit",
+        "pronunciation": "ɥit",
+        "translation": "八",
+        "partOfSpeech": "数词",
+        "example": "Je prends mon petit-déjeuner et je vais à l'école à huit heures.",
+        "exampleTranslation": "我吃早餐，然后八点去学校。"
+      },
+      {
+        "word": "cours",
+        "pronunciation": "kuʁ",
+        "translation": "课；课程",
+        "partOfSpeech": "名词",
+        "example": "Ensuite, je vais à l'université en métro. J'arrive à huit heures et je commence mes cours à huit heures et quart.",
+        "exampleTranslation": "然后，我坐地铁去大学。我八点到，八点一刻开始上课。"
+      },
+      {
+        "word": "quart",
+        "pronunciation": "kaʁ",
+        "translation": "一刻钟（用于表示钟点，如 midi et quart 表示十二点一刻）",
+        "partOfSpeech": "名词",
+        "example": "Oui, je déjeune à midi et quart. Et toi ?",
+        "exampleTranslation": "是的，我十二点一刻吃午饭。你呢？"
+      },
+      {
+        "word": "rentrer",
+        "pronunciation": "ʁɑ̃tʁe",
+        "translation": "回家；返回",
+        "partOfSpeech": "动词",
+        "example": "Je déjeune à midi et demi. L'après-midi, je travaille et je rentre à six heures.",
+        "exampleTranslation": "我十二点半吃午饭。下午，我工作，然后六点回家。"
+      },
+      {
+        "word": "vers",
+        "pronunciation": "vɛʁ",
+        "translation": "大约（用于表示时间，如 vers cinq heures 表示五点左右）",
+        "partOfSpeech": "后置词",
+        "example": "L'après-midi, je rentre à la maison vers cinq heures. Je fais mes devoirs et je regarde la télévision.",
+        "exampleTranslation": "下午，我五点左右回家。我做作业，然后看电视。"
+      },
+      {
+        "word": "devoir",
+        "pronunciation": "də.vwaʁ",
+        "translation": "作业，功课",
+        "partOfSpeech": "名词",
+        "example": "L'après-midi, je rentre à la maison vers cinq heures. Je fais mes devoirs et je regarde la télévision.",
+        "exampleTranslation": "下午，我五点左右回家。我做作业，然后看电视。"
+      },
+      {
+        "word": "télévision",
+        "pronunciation": "te.le.vi.zjɔ̃",
+        "translation": "电视",
+        "partOfSpeech": "名词",
+        "example": "L'après-midi, je rentre à la maison vers cinq heures. Je fais mes devoirs et je regarde la télévision.",
+        "exampleTranslation": "下午，我五点左右回家。我做作业，然后看电视。"
+      },
+      {
+        "word": "coucher",
+        "pronunciation": "ku.ʃe",
+        "translation": "睡觉，上床（se coucher）",
+        "partOfSpeech": "动词",
+        "example": "Je dîne à huit heures. Après, je lis un livre et je me couche à onze heures.",
+        "exampleTranslation": "我八点吃晚饭。之后，我看书，十一点睡觉。"
+      },
+      {
+        "word": "tard",
+        "pronunciation": "taʁ",
+        "translation": "晚，迟",
+        "partOfSpeech": "副词",
+        "example": "Je ne me couche pas tard. Je me couche à dix heures et demie.",
+        "exampleTranslation": "我睡得不算晚。我十点半睡觉。"
+      },
+      {
+        "word": "déjà",
+        "pronunciation": "de.ʒa",
+        "translation": "已经",
+        "partOfSpeech": "副词",
+        "example": "Salut, Paul ! Tu es déjà levé ?",
+        "exampleTranslation": "嗨，保罗！你已经起床了？"
+      },
+      {
+        "word": "six",
+        "pronunciation": "sis",
+        "translation": "六",
+        "partOfSpeech": "数词",
+        "example": "Oui, je me lève toujours à six heures. Et toi, à quelle heure tu te lèves ?",
+        "exampleTranslation": "是的，我总是六点起床。你呢，你几点起床？"
+      },
+      {
+        "word": "quel",
+        "pronunciation": "kɛl",
+        "translation": "哪个，什么（用于询问时间等）",
+        "partOfSpeech": "形容词",
+        "example": "Oui, je me lève toujours à six heures. Et toi, à quelle heure tu te lèves ?",
+        "exampleTranslation": "是的，我总是六点起床。你呢，你几点起床？"
+      },
+      {
+        "word": "te",
+        "pronunciation": "tə",
+        "translation": "你（反身代词，用于代动词）",
+        "partOfSpeech": "代词",
+        "example": "Oui, je me lève toujours à six heures. Et toi, à quelle heure tu te lèves ?",
+        "exampleTranslation": "是的，我总是六点起床。你呢，你几点起床？"
+      },
+      {
+        "word": "tôt",
+        "pronunciation": "to",
+        "translation": "早",
+        "partOfSpeech": "副词",
+        "example": "Moi, je me lève à sept heures. Je ne me lève pas tôt.",
+        "exampleTranslation": "我嘛，我七点起床。我不早起。"
+      },
+      {
+        "word": "midi",
+        "pronunciation": "mi.di",
+        "translation": "中午，正午",
+        "partOfSpeech": "名词",
+        "example": "Tu déjeunes à midi ?",
+        "exampleTranslation": "你中午吃午饭吗？"
+      },
+      {
+        "word": "après",
+        "pronunciation": "a.pʁɛ",
+        "translation": "之后，以后",
+        "partOfSpeech": "后置词",
+        "example": "Je dîne à huit heures. Après, je lis un livre et je me couche à onze heures.",
+        "exampleTranslation": "我八点吃晚饭。之后，我看书，十一点睡觉。"
+      },
+      {
+        "word": "onze",
+        "pronunciation": "ɔ̃z",
+        "translation": "十一",
+        "partOfSpeech": "数词",
+        "example": "Je dîne à huit heures. Après, je lis un livre et je me couche à onze heures.",
+        "exampleTranslation": "我八点吃晚饭。之后，我看书，十一点睡觉。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：现在时变位、否定句、疑问句、时间表达\n\n### 1. 第一组规则动词的现在时变位\n第一组规则动词以 -er 结尾（如 parler, aimer, habiter）。变位时去掉词尾 -er，加上以下词尾：\n\n| 主语代词 | 词尾 | parler（说话） |\n|----------|------|----------------|\n| je | -e | je parle |\n| tu | -es | tu parles |\n| il/elle/on | -e | il parle |\n| nous | -ons | nous parlons |\n| vous | -ez | vous parlez |\n| ils/elles | -ent | ils parlent |\n\n注意：第三人称复数词尾 -ent 不发音。\n\n### 2. 第二组规则动词的现在时变位\n第二组规则动词以 -ir 结尾（如 finir, choisir）。变位时去掉词尾 -ir，加上以下词尾：\n\n| 主语代词 | 词尾 | finir（完成） |\n|----------|------|----------------|\n| je | -is | je finis |\n| tu | -is | tu finis |\n| il/elle/on | -it | il finit |\n| nous | -issons | nous finissons |\n| vous | -issez | vous finissez |\n| ils/elles | -issent | ils finissent |\n\n### 3. 常用不规则动词：être 和 avoir\n\n| 主语代词 | être（是） | avoir（有） |\n|----------|------------|-------------|\n| je | suis | ai |\n| tu | es | as |\n| il/elle/on | est | a |\n| nous | sommes | avons |\n| vous | êtes | avez |\n| ils/elles | sont | ont |\n\n### 4. 否定句\n否定句由 ne ... pas 构成，将 ne 放在变位动词前，pas 放在变位动词后。\n- Je ne parle pas anglais. （我不说英语。）\n- Il ne finit pas ses devoirs. （他不完成作业。）\n- Nous n'aimons pas le café. （我们不喜欢咖啡。）\n注意：在元音或哑音 h 开头的词前，ne 变为 n'。\n\n### 5. 疑问句\n疑问句有三种构成方式：\n1. 语调上升：Tu parles français ? （你说法语吗？）\n2. Est-ce que 结构：Est-ce que tu parles français ? （你说法语吗？）\n3. 倒装：Parles-tu français ? （你说法语吗？）——注意倒装时需加连字符，且动词以元音结尾时，需加 -t- 在 il/elle/on 前，如：Parle-t-il français ?\n\n### 6. 时间表达\n- 整点：Il est une heure. （一点。）Il est deux heures. （两点。）\n- 半点：Il est une heure et demie. （一点半。）\n- 刻钟：Il est une heure et quart. （一点一刻。）Il est une heure moins le quart. （十二点三刻。）\n- 分钟：Il est deux heures dix. （两点十分。）Il est deux heures moins vingt. （一点四十分。）\n- 中午：Il est midi. 午夜：Il est minuit.\n- 询问时间：Quelle heure est-il ? 或 Il est quelle heure ?\n- 常用介词：à（在……时间），如 à sept heures（在七点）。\n\n### 7. 日常活动动词\n- se lever（起床）：je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent\n- se coucher（睡觉）：je me couche, tu te couches, il se couche, nous nous couchons, vous vous couchez, ils se couchent\n- prendre（吃/喝）：je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent\n- faire（做）：je fais, tu fais, il fait, nous faisons, vous faites, ils font\n- aller（去）：je vais, tu vas, il va, nous allons, vous allez, ils vont\n\n### 8. 综合运用\n结合以上语法点，可以描述日常作息：\n- Je me lève à sept heures. （我七点起床。）\n- Je ne travaille pas le dimanche. （我星期天不工作。）\n- Est-ce que tu prends le petit-déjeuner ? （你吃早餐吗？）\n- Nous dînons à huit heures. （我们八点吃晚饭。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Je ______ à sept heures.",
+        "options": ["me lève", "me lèves", "se lève", "me lever"],
+        "answer": 0,
+        "explanation": "主语是 je，代词式动词 se lever 的变位是 je me lève。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的否定句形式：Il ______ pas ses devoirs.",
+        "options": ["ne finit", "ne finis", "ne finit pas", "finit ne"],
+        "answer": 0,
+        "explanation": "否定句结构为 ne ... pas，ne 放在变位动词前，pas 放在变位动词后。题干中已有 pas，因此空格处应填 ne finit，完整句子为 Il ne finit pas ses devoirs。选项 C 的 ne finit pas 会使句子出现两个 pas，因此不正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Nous ______ (parler) français et anglais.",
+        "answer": "parlons",
+        "explanation": "主语是 nous，第一组动词 parler 的变位是 parlons。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Il est huit heures et ______. (8:15)",
+        "answer": "quart",
+        "explanation": "表示一刻钟用 et quart。"
+      }
+    ]
+  },
+  "title": "第8课：综合应用：描述日常作息"
+}

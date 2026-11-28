@@ -1,0 +1,207 @@
+{
+  "article": {
+    "translation": "我希望玛丽亚早点到。我担心他们不理解情况。我们学习虚拟式很重要。我相信你说的是实话。我希望你们明天出发。我不认为他会来参加聚会。我最好完成工作。我想让她写一封信。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Spero che Maria arrivi presto.",
+        "Temo che loro non capiscano la situazione.",
+        "È importante che noi studiamo il congiuntivo.",
+        "Credo che tu dica la verità.",
+        "Desidero che voi partiate domani.",
+        "Non penso che lui venga alla festa.",
+        "È meglio che io finisca il lavoro.",
+        "Voglio che lei scriva una lettera."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Anna",
+        "translation": "我希望你今晚来参加聚会。",
+        "gender": "female",
+        "sentences": ["Spero che tu venga alla festa stasera."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢，但我恐怕不能。我有很多工作。",
+        "gender": "male",
+        "sentences": ["Grazie, ma temo che io non possa.", "Ho molto lavoro."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "真遗憾。我相信大家都会玩得开心。",
+        "gender": "female",
+        "sentences": ["È un peccato.", "Credo che tutti si divertano."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "也许吧。我希望你明天告诉我一切。",
+        "gender": "male",
+        "sentences": ["Forse.", "Desidero che tu mi racconti tutto domani."]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "当然。希望你不要太累。",
+        "gender": "female",
+        "sentences": ["Certo.", "Spero che non ti stanchi troppo."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "别担心。我完成这个项目很重要。",
+        "gender": "male",
+        "sentences": [
+          "Non preoccuparti.",
+          "È importante che io finisca questo progetto."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "那么，祝工作顺利！希望你能成功。",
+        "gender": "female",
+        "sentences": ["Allora, buon lavoro!", "Spero che tu riesca."]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "谢谢。我担心很难，但我会试试。",
+        "gender": "male",
+        "sentences": ["Grazie.", "Temo che sia difficile, ma ci proverò."]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "sperare",
+        "pronunciation": "/speˈraːre/",
+        "translation": "希望",
+        "partOfSpeech": "动词",
+        "example": "Spero che tu stia bene.",
+        "exampleTranslation": "我希望你一切都好。"
+      },
+      {
+        "word": "temere",
+        "pronunciation": "/teˈmeːre/",
+        "translation": "害怕，担心",
+        "partOfSpeech": "动词",
+        "example": "Temo che lui non arrivi in tempo.",
+        "exampleTranslation": "我担心他不能准时到达。"
+      },
+      {
+        "word": "credere",
+        "pronunciation": "/ˈkreːdere/",
+        "translation": "相信",
+        "partOfSpeech": "动词",
+        "example": "Credo che lei dica la verità.",
+        "exampleTranslation": "我相信她说的是实话。"
+      },
+      {
+        "word": "desiderare",
+        "pronunciation": "/desideˈraːre/",
+        "translation": "希望，渴望",
+        "partOfSpeech": "动词",
+        "example": "Desidero che voi partiate presto.",
+        "exampleTranslation": "我希望你们早点出发。"
+      },
+      {
+        "word": "importante",
+        "pronunciation": "/imporˈtante/",
+        "translation": "重要的",
+        "partOfSpeech": "形容词",
+        "example": "È importante che tu studi.",
+        "exampleTranslation": "你学习很重要。"
+      },
+      {
+        "word": "arrivare",
+        "pronunciation": "/arriˈvaːre/",
+        "translation": "到达",
+        "partOfSpeech": "动词",
+        "example": "Spero che lui arrivi domani.",
+        "exampleTranslation": "我希望他明天到达。"
+      },
+      {
+        "word": "capire",
+        "pronunciation": "/kaˈpiːre/",
+        "translation": "理解",
+        "partOfSpeech": "动词",
+        "example": "Temo che loro non capiscano.",
+        "exampleTranslation": "我担心他们不理解。"
+      },
+      {
+        "word": "finire",
+        "pronunciation": "/fiˈniːre/",
+        "translation": "完成",
+        "partOfSpeech": "动词",
+        "example": "È meglio che io finisca il lavoro.",
+        "exampleTranslation": "我最好完成工作。"
+      },
+      {
+        "word": "partire",
+        "pronunciation": "/parˈtiːre/",
+        "translation": "出发",
+        "partOfSpeech": "动词",
+        "example": "Desidero che voi partiate presto.",
+        "exampleTranslation": "我希望你们早点出发。"
+      },
+      {
+        "word": "scrivere",
+        "pronunciation": "/ˈskriːvere/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Voglio che lei scriva una lettera.",
+        "exampleTranslation": "我想让她写一封信。"
+      },
+      {
+        "word": "venire",
+        "pronunciation": "/veˈniːre/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "Non penso che lui venga alla festa.",
+        "exampleTranslation": "我不认为他会来参加聚会。"
+      },
+      {
+        "word": "dire",
+        "pronunciation": "/ˈdiːre/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "Credo che tu dica la verità.",
+        "exampleTranslation": "我相信你说的是实话。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 虚拟式现在时（Congiuntivo Presente）\n\n虚拟式用于表达主观性、不确定性、愿望、情感、怀疑等。在从句中，当主句表示希望、恐惧、相信、怀疑等时，从句动词要用虚拟式。\n\n### 规则动词变位\n\n虚拟式现在时的词尾与直陈式不同。以 -are, -ere, -ire 结尾的动词变位如下：\n\n| 人称 | -are (parlare) | -ere (credere) | -ire (partire) | -ire (finire, 加 -isc-) |\n|------|----------------|----------------|----------------|--------------------------|\n| io   | parli          | creda          | parta          | finisca                  |\n| tu   | parli          | creda          | parta          | finisca                  |\n| lui/lei/Lei | parli | creda          | parta          | finisca                  |\n| noi  | parliamo       | crediamo       | partiamo       | finiamo                  |\n| voi  | parliate       | crediate       | partiate       | finiate                  |\n| loro | parlino        | credano        | partano        | finiscano                |\n\n注意：-ire 动词中，部分动词（如 finire）在单数和第三人称复数中加 -isc-。\n\n### 用法\n\n虚拟式常用于以下情况：\n- 表达希望：Spero che tu **arrivi** presto. (我希望你早点到。)\n- 表达恐惧：Temo che loro non **capiscano**. (我担心他们不理解。)\n- 表达观点：Credo che lui **dica** la verità. (我相信他说的是实话。)\n- 表达愿望：Desidero che voi **partiate** domani. (我希望你们明天出发。)\n- 表达重要性：È importante che noi **studiamo** il congiuntivo. (我们学习虚拟式很重要。)\n\n注意：主句动词如 sperare, temere, credere, desiderare 等后接 che 从句，从句动词用虚拟式。\n\n### 不规则动词\n\nessere 和 avere 的虚拟式现在时不规则：\n- essere: io sia, tu sia, lui/lei/Lei sia, noi siamo, voi siate, loro siano\n- avere: io abbia, tu abbia, lui/lei/Lei abbia, noi abbiamo, voi abbiate, loro abbiano\n\n例如：Spero che tu **sia** felice. (我希望你快乐。) È importante che lui **abbia** tempo. (他有时间很重要。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Spero che tu _____ presto. (arrivare)",
+        "options": ["arrivi", "arriva", "arrivano", "arriviamo"],
+        "answer": 0,
+        "explanation": "虚拟式现在时，tu 的变位是 arrivi。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Temo che loro non _____ la situazione. (capire)",
+        "options": ["capiscano", "capiscono", "capisca", "capiamo"],
+        "answer": 0,
+        "explanation": "loro 的虚拟式变位是 capiscano。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Credo che lui _____ la verità. (dire)",
+        "answer": "dica",
+        "explanation": "dire 的虚拟式现在时第三人称单数是 dica。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "È importante che noi _____ il lavoro. (finire)",
+        "answer": "finiamo",
+        "explanation": "finire 的虚拟式现在时 noi 变位是 finiamo（注意不加 -isc-）。"
+      }
+    ]
+  },
+  "title": "第1课：虚拟式现在时的规则变位"
+}

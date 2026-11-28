@@ -1,0 +1,255 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Sophie a un problème. Elle voudrait inviter son ami Paul au restaurant, mais elle ne sait pas comment lui demander.",
+        "Elle aimerait choisir un bon restaurant, pourtant elle hésite encore."
+      ],
+      [
+        "Sophie téléphone à Paul. Elle dit : « Bonjour Paul, est-ce que tu serais libre samedi soir ? »",
+        "Paul répond : « Oui, je serais ravi de te voir. Qu'est-ce que tu voudrais faire ? »",
+        "Sophie propose : « On pourrait aller au restaurant italien près de la gare. »"
+      ],
+      [
+        "Paul accepte avec plaisir. Il dit : « Ce serait une excellente idée ! J'aimerais aussi goûter leur dessert. »",
+        "Sophie est contente. Elle pense : « Si nous partions à dix-neuf heures, nous aurions le temps de discuter. »"
+      ],
+      [
+        "Finalement, ils décident de se retrouver devant le restaurant. Sophie dirait plus tard que cette soirée serait inoubliable.",
+        "Paul, de son côté, apporterait volontiers une bouteille de vin."
+      ]
+    ],
+    "translation": "今天，索菲有个问题。她想邀请她的朋友保罗去餐厅，但她不知道如何向他提出请求。她想选一家好餐厅，然而她还在犹豫。索菲给保罗打电话。她说：“你好保罗，你周六晚上有空吗？”保罗回答：“是的，我会很高兴见到你。你想做什么呢？”索菲提议：“我们可以去火车站附近的那家意大利餐厅。”保罗愉快地接受了。他说：“那会是个绝妙的主意！我也想尝尝他们的甜点。”索菲很高兴。她想：“如果我们七点出发，我们就有时间聊天。”最后，他们决定在餐厅门口碰面。索菲后来会说这个夜晚将令人难忘。而保罗则乐意带一瓶葡萄酒。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Bonjour Paul, est-ce que tu serais libre samedi soir ?"],
+        "translation": "你好保罗，你周六晚上有空吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je serais ravi de te voir. Qu'est-ce que tu voudrais faire ?"
+        ],
+        "translation": "是的，我会很高兴见到你。你想做什么呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "On pourrait aller au restaurant italien près de la gare. Tu aimerais essayer ?"
+        ],
+        "translation": "我们可以去火车站附近的那家意大利餐厅。你想试试吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Ce serait une excellente idée ! J'aimerais aussi goûter leur dessert."
+        ],
+        "translation": "那会是个绝妙的主意！我也想尝尝他们的甜点。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Parfait. Si nous partions à dix-neuf heures, nous aurions le temps de discuter."
+        ],
+        "translation": "太好了。如果我们七点出发，我们就有时间聊天。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "D'accord. Je pourrais apporter une bouteille de vin, si tu veux."
+        ],
+        "translation": "好的。如果你愿意，我可以带一瓶葡萄酒。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Ce serait gentil. On se retrouverait devant le restaurant à dix-neuf heures ?"
+        ],
+        "translation": "那太好了。我们七点在餐厅门口碰面好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, ça me conviendrait parfaitement. À samedi !"],
+        "translation": "好的，这对我来说非常合适。周六见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "savoir",
+        "pronunciation": "savwaʁ",
+        "translation": "知道，懂得",
+        "partOfSpeech": "动词",
+        "example": "Aujourd'hui, Sophie a un problème. Elle voudrait inviter son ami Paul au restaurant, mais elle ne sait pas comment lui demander.",
+        "exampleTranslation": "今天，Sophie遇到了一个问题。她想邀请她的朋友Paul去餐厅，但她不知道该怎么问他。"
+      },
+      {
+        "word": "pourtant",
+        "pronunciation": "puʁtɑ̃",
+        "translation": "然而，可是",
+        "partOfSpeech": "副词",
+        "example": "Elle aimerait choisir un bon restaurant, pourtant elle hésite encore.",
+        "exampleTranslation": "她想选一家好餐厅，然而她还在犹豫。"
+      },
+      {
+        "word": "hésiter",
+        "pronunciation": "ezite",
+        "translation": "犹豫，迟疑",
+        "partOfSpeech": "动词",
+        "example": "Elle aimerait choisir un bon restaurant, pourtant elle hésite encore.",
+        "exampleTranslation": "她想选一家好餐厅，然而她还在犹豫。"
+      },
+      {
+        "word": "ravi",
+        "pronunciation": "ʁavi",
+        "translation": "高兴的，欣喜的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, je serais ravi de te voir. Qu'est-ce que tu voudrais faire ?",
+        "exampleTranslation": "是的，我会很高兴见到你。你想做什么呢？"
+      },
+      {
+        "word": "proposer",
+        "pronunciation": "pʁopoze",
+        "translation": "提议，建议",
+        "partOfSpeech": "动词",
+        "example": "Sophie propose : « On pourrait aller au restaurant italien près de la gare. »",
+        "exampleTranslation": "Sophie提议：“我们可以去火车站附近的那家意大利餐厅。”"
+      },
+      {
+        "word": "italien",
+        "pronunciation": "italjɛ̃",
+        "translation": "意大利的",
+        "partOfSpeech": "形容词",
+        "example": "On pourrait aller au restaurant italien près de la gare. Tu aimerais essayer ?",
+        "exampleTranslation": "我们可以去火车站附近的那家意大利餐厅。你想试试吗？"
+      },
+      {
+        "word": "accepter",
+        "pronunciation": "aksɛpte",
+        "translation": "接受，同意",
+        "partOfSpeech": "动词",
+        "example": "Paul accepte avec plaisir. Il dit : « Ce serait une excellente idée ! J'aimerais aussi goûter leur dessert. »",
+        "exampleTranslation": "Paul愉快地接受了。他说：“这会是个绝妙的主意！我也想尝尝他们的甜点。”"
+      },
+      {
+        "word": "excellent",
+        "pronunciation": "ɛksɛlɑ̃",
+        "translation": "极好的，绝妙的",
+        "partOfSpeech": "形容词",
+        "example": "Ce serait une excellente idée ! J'aimerais aussi goûter leur dessert.",
+        "exampleTranslation": "那会是个绝妙的主意！我也想尝尝他们的甜点。"
+      },
+      {
+        "word": "dessert",
+        "pronunciation": "desɛʁ",
+        "translation": "甜点",
+        "partOfSpeech": "名词",
+        "example": "Ce serait une excellente idée ! J'aimerais aussi goûter leur dessert.",
+        "exampleTranslation": "那会是个绝妙的主意！我也想尝尝他们的甜点。"
+      },
+      {
+        "word": "dix-neuf",
+        "pronunciation": "diznœf",
+        "translation": "十九",
+        "partOfSpeech": "数词",
+        "example": "Parfait. Si nous partions à dix-neuf heures, nous aurions le temps de discuter.",
+        "exampleTranslation": "太好了。如果我们七点出发，我们就有时间聊天。"
+      },
+      {
+        "word": "inoubliable",
+        "pronunciation": "inubliabl",
+        "translation": "难忘的",
+        "partOfSpeech": "形容词",
+        "example": "Finalement, ils décident de se retrouver devant le restaurant. Sophie dirait plus tard que cette soirée serait inoubliable.",
+        "exampleTranslation": "最后，他们决定在餐厅门前见面。Sophie后来说这个夜晚将会令人难忘。"
+      },
+      {
+        "word": "volontiers",
+        "pronunciation": "vɔlɔ̃tje",
+        "translation": "乐意地，情愿地",
+        "partOfSpeech": "副词",
+        "example": "Paul, de son côté, apporterait volontiers une bouteille de vin.",
+        "exampleTranslation": "而Paul这边，他乐意带一瓶葡萄酒。"
+      },
+      {
+        "word": "bouteille",
+        "pronunciation": "/butɛj/",
+        "translation": "瓶",
+        "partOfSpeech": "名词",
+        "example": "D'accord. Je pourrais apporter une bouteille de vin, si tu veux.",
+        "exampleTranslation": "好的。如果你愿意，我可以带一瓶葡萄酒。"
+      },
+      {
+        "word": "vin",
+        "pronunciation": "/vɛ̃/",
+        "translation": "葡萄酒",
+        "partOfSpeech": "名词",
+        "example": "D'accord. Je pourrais apporter une bouteille de vin, si tu veux.",
+        "exampleTranslation": "好的。如果你愿意，我可以带一瓶葡萄酒。"
+      },
+      {
+        "word": "convenir",
+        "pronunciation": "/kɔ̃vniʁ/",
+        "translation": "适合；对……合适",
+        "partOfSpeech": "动词",
+        "example": "Oui, ça me conviendrait parfaitement. À samedi !",
+        "exampleTranslation": "好的，这对我来说非常合适。周六见！"
+      },
+      {
+        "word": "parfaitement",
+        "pronunciation": "/paʁfɛtmɑ̃/",
+        "translation": "完全地；十分",
+        "partOfSpeech": "副词",
+        "example": "Oui, ça me conviendrait parfaitement. À samedi !",
+        "exampleTranslation": "好的，这对我来说非常合适。周六见！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 条件式现在时（Le conditionnel présent）\n\n条件式现在时用于表达**礼貌请求**、**愿望**、**假设**或**建议**。它相当于英语的“would + 动词”。\n\n### 一、构成\n\n条件式现在时的词根与**简单将来时**相同，词尾则与**未完成过去时**相同。\n\n**词尾（所有动词通用）：**\n\n| 人称 | 词尾 |\n|------|------|\n| je | -ais |\n| tu | -ais |\n| il/elle | -ait |\n| nous | -ions |\n| vous | -iez |\n| ils/elles | -aient |\n\n**以 parler（第一组动词）为例：**\n\n| 人称 | 将来时词根 | 条件式现在时 |\n|------|------------|--------------|\n| je | parler- | je parlerais |\n| tu | parler- | tu parlerais |\n| il/elle | parler- | il/elle parlerait |\n| nous | parler- | nous parlerions |\n| vous | parler- | vous parleriez |\n| ils/elles | parler- | ils/elles parleraient |\n\n**以 finir（第二组动词）为例：**\n\n| 人称 | 条件式现在时 |\n|------|--------------|\n| je | je finirais |\n| tu | tu finirais |\n| il/elle | il/elle finirait |\n| nous | nous finirions |\n| vous | vous finiriez |\n| ils/elles | ils/elles finiraient |\n\n### 二、不规则动词\n\n许多常用动词的条件式词根不规则，但与简单将来时相同：\n\n| 动词 | 条件式词根 | 示例（je） |\n|------|------------|------------|\n| être | ser- | je serais |\n| avoir | aur- | j'aurais |\n| aller | ir- | j'irais |\n| faire | fer- | je ferais |\n| pouvoir | pourr- | je pourrais |\n| vouloir | voudr- | je voudrais |\n| venir | viendr- | je viendrais |\n| voir | verr- | je verrais |\n| savoir | saur- | je saurais |\n| devoir | devr- | je devrais |\n\n### 三、主要用法\n\n#### 1. 礼貌请求（最常用）\n\n用条件式代替现在时，使语气更委婉、更有礼貌：\n\n- **Je voudrais** un café, s'il vous plaît. （我想要一杯咖啡，谢谢。）\n- **Pourriez-vous** m'aider ? （您能帮我一下吗？）\n- **J'aimerais** réserver une table. （我想预订一张桌子。）\n\n#### 2. 表达愿望\n\n- **J'aimerais** voyager en France. （我想去法国旅行。）\n- Il **aimerait** devenir médecin. （他想成为医生。）\n\n#### 3. 提出建议\n\n- On **pourrait** aller au cinéma. （我们可以去看电影。）\n- Tu **devrais** te reposer. （你应该休息一下。）\n\n#### 4. 表示假设（与 si 连用）\n\n- Si j'avais de l'argent, je **ferais** le tour du monde. （如果我有钱，我会环游世界。）\n- Si nous partions tôt, nous **arriverions** à l'heure. （如果我们早点出发，我们就能准时到达。）\n\n### 四、条件式与简单将来时的区别\n\n| 时态 | 用法 | 例句 |\n|------|------|------|\n| 简单将来时 | 表达将来发生的动作 | Je **partirai** demain. （我明天出发。） |\n| 条件式现在时 | 表达礼貌、愿望、假设 | Je **partirais** si j'avais le temps. （如果我有时间，我会出发。） |\n\n### 五、注意事项\n\n- 条件式现在时的词尾与未完成过去时相同，但词根不同：未完成过去时用现在时第一人称复数去掉 -ons 的词根，条件式用将来时词根。\n- 注意区分：je **serais**（条件式，我会是）和 j'**étais**（未完成过去时，我那时是）。\n- 在礼貌用语中，**je voudrais** 比 **je veux** 更委婉，**pourriez-vous** 比 **pouvez-vous** 更客气。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的条件式现在时形式：Je ______ un café, s'il vous plaît.",
+        "options": ["voudrais", "voulais", "voudrai", "veux"],
+        "answer": 0,
+        "explanation": "“Je voudrais”是条件式现在时，用于礼貌请求。voudrais 是 vouloir 的条件式第一人称单数形式。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的条件式现在时形式：Nous ______ aller au cinéma ce soir.",
+        "options": ["pourrions", "pouvions", "pourrons", "pouvons"],
+        "answer": 0,
+        "explanation": "“Nous pourrions”是 pouvoir 的条件式现在时第一人称复数形式，表示建议。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的条件式现在时填空：Tu ______ (être) libre demain ?",
+        "answer": "serais",
+        "explanation": "être 的条件式词根是 ser-，第二人称单数词尾是 -ais，所以是 serais。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的条件式现在时填空：Ils ______ (aimer) visiter le musée.",
+        "answer": "aimeraient",
+        "explanation": "aimer 是规则动词，条件式词根为 aimer-，第三人称复数词尾是 -aient，所以是 aimeraient。"
+      }
+    ]
+  },
+  "title": "第30课：条件式现在时"
+}

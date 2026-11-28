@@ -1,0 +1,329 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Dans la vitrine, il y a une belle robe rouge.",
+        "C'est une nouvelle collection pour le printemps."
+      ],
+      [
+        "À côté, on voit un vieux manteau gris et une petite écharpe jaune.",
+        "Le manteau est grand, mais l'écharpe est petite."
+      ],
+      [
+        "Devant le magasin, un jeune homme regarde une montre ronde.",
+        "Il aime aussi une chemise blanche et un chapeau noir."
+      ],
+      [
+        "Il trouve que les prix sont trop chers.",
+        "Alors, il décide d'acheter seulement la belle robe rouge pour sa sœur."
+      ]
+    ],
+    "translation": "在橱窗里，有一条漂亮的红色连衣裙。这是一个新的春季系列。\n旁边，我们看到一件旧的灰色大衣和一条黄色的小围巾。大衣很大，但围巾很小。\n商店前，一个年轻男子在看一块圆形手表。他也喜欢一件白衬衫和一顶黑帽子。\n他觉得价格太贵了。于是，他决定只给妹妹买那条漂亮的红色连衣裙。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Regarde cette jolie robe bleue !"],
+        "translation": "看这条漂亮的蓝色连衣裙！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, elle est très belle.",
+          "Mais moi, je préfère ce grand manteau noir."
+        ],
+        "translation": "是的，它非常漂亮。但我更喜欢这件宽大的黑色大衣。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Ce manteau est vieux, non ?",
+          "Il y a aussi une nouvelle veste blanche."
+        ],
+        "translation": "这件大衣旧了，不是吗？还有一件新的白色夹克。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Tu as raison.",
+          "La veste blanche est plus jolie que le manteau."
+        ],
+        "translation": "你说得对。白色夹克比大衣更漂亮。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et ce petit chapeau rond ?", "Il est mignon !"],
+        "translation": "还有这顶圆形的小帽子？它很可爱！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, mais il est un peu cher.", "Tu veux l'acheter ?"],
+        "translation": "是的，但有点贵。你想买吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Non, je préfère la robe bleue.",
+          "Elle est magnifique !"
+        ],
+        "translation": "不，我更喜欢那条蓝色连衣裙。它太美了！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Alors, prends la robe bleue.",
+          "Moi, j'achète la veste blanche."
+        ],
+        "translation": "那么，你买蓝色连衣裙吧。我买白色夹克。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vitrine",
+        "pronunciation": "[vitʁin]",
+        "translation": "橱窗",
+        "partOfSpeech": "名词",
+        "example": "Dans la vitrine, il y a une belle robe rouge.",
+        "exampleTranslation": "橱窗里有一条漂亮的红色连衣裙。"
+      },
+      {
+        "word": "robe",
+        "pronunciation": "[ʁɔb]",
+        "translation": "连衣裙",
+        "partOfSpeech": "名词",
+        "example": "Regarde cette jolie robe bleue !",
+        "exampleTranslation": "看这条漂亮的蓝色连衣裙！"
+      },
+      {
+        "word": "collection",
+        "pronunciation": "[kɔlɛksjɔ̃]",
+        "translation": "系列（时装系列）",
+        "partOfSpeech": "名词",
+        "example": "C'est une nouvelle collection pour le printemps.",
+        "exampleTranslation": "这是春季的新系列。"
+      },
+      {
+        "word": "printemps",
+        "pronunciation": "[pʁɛ̃tɑ̃]",
+        "translation": "春天",
+        "partOfSpeech": "名词",
+        "example": "C'est une nouvelle collection pour le printemps.",
+        "exampleTranslation": "这是春季的新系列。"
+      },
+      {
+        "word": "côté",
+        "pronunciation": "[kote]",
+        "translation": "旁边（à côté 意为“在旁边”）",
+        "partOfSpeech": "名词",
+        "example": "À côté, on voit un vieux manteau gris et une petite écharpe jaune.",
+        "exampleTranslation": "旁边，我们看到一件旧的灰色大衣和一条黄色的小围巾。"
+      },
+      {
+        "word": "vieux",
+        "pronunciation": "[vjø]",
+        "translation": "旧的",
+        "partOfSpeech": "形容词",
+        "example": "Ce manteau est vieux, non ? Il y a aussi une nouvelle veste blanche.",
+        "exampleTranslation": "这件大衣旧了，不是吗？还有一件新的白色夹克。"
+      },
+      {
+        "word": "manteau",
+        "pronunciation": "[mɑ̃to]",
+        "translation": "大衣",
+        "partOfSpeech": "名词",
+        "example": "Oui, elle est très belle. Mais moi, je préfère ce grand manteau noir.",
+        "exampleTranslation": "是的，它非常漂亮。但我更喜欢这件宽大的黑色大衣。"
+      },
+      {
+        "word": "gris",
+        "pronunciation": "[ɡʁi]",
+        "translation": "灰色的",
+        "partOfSpeech": "形容词",
+        "example": "À côté, on voit un vieux manteau gris et une petite écharpe jaune.",
+        "exampleTranslation": "旁边，我们看到一件旧的灰色大衣和一条黄色的小围巾。"
+      },
+      {
+        "word": "écharpe",
+        "pronunciation": "[eʃaʁp]",
+        "translation": "围巾",
+        "partOfSpeech": "名词",
+        "example": "À côté, on voit un vieux manteau gris et une petite écharpe jaune.",
+        "exampleTranslation": "旁边，我们看到一件旧的灰色大衣和一条黄色的小围巾。"
+      },
+      {
+        "word": "jaune",
+        "pronunciation": "[ʒon]",
+        "translation": "黄色的",
+        "partOfSpeech": "形容词",
+        "example": "À côté, on voit un vieux manteau gris et une petite écharpe jaune.",
+        "exampleTranslation": "旁边，我们看到一件旧的灰色大衣和一条黄色的小围巾。"
+      },
+      {
+        "word": "magasin",
+        "pronunciation": "[maɡazɛ̃]",
+        "translation": "商店",
+        "partOfSpeech": "名词",
+        "example": "Devant le magasin, un jeune homme regarde une montre ronde.",
+        "exampleTranslation": "在商店前面，一个年轻男子在看一块圆形手表。"
+      },
+      {
+        "word": "montrer",
+        "pronunciation": "[mɔ̃tʁe]",
+        "translation": "展示；给……看",
+        "partOfSpeech": "动词",
+        "example": "Devant le magasin, un jeune homme regarde une montre ronde.",
+        "exampleTranslation": "在商店前面，一个年轻男子在看一块圆形手表。"
+      },
+      {
+        "word": "rond",
+        "pronunciation": "ʁɔ̃",
+        "translation": "圆的",
+        "partOfSpeech": "形容词",
+        "example": "Et ce petit chapeau rond ? Il est mignon !",
+        "exampleTranslation": "还有这顶圆形的小帽子？它很可爱！"
+      },
+      {
+        "word": "chemise",
+        "pronunciation": "ʃə.miz",
+        "translation": "衬衫",
+        "partOfSpeech": "名词",
+        "example": "Il aime aussi une chemise blanche et un chapeau noir.",
+        "exampleTranslation": "他也喜欢一件白衬衫和一顶黑帽子。"
+      },
+      {
+        "word": "chapeau",
+        "pronunciation": "ʃa.po",
+        "translation": "帽子",
+        "partOfSpeech": "名词",
+        "example": "Et ce petit chapeau rond ? Il est mignon !",
+        "exampleTranslation": "还有这顶圆形的小帽子？它很可爱！"
+      },
+      {
+        "word": "trouver",
+        "pronunciation": "tʁu.ve",
+        "translation": "认为，觉得",
+        "partOfSpeech": "动词",
+        "example": "Il trouve que les prix sont trop chers.",
+        "exampleTranslation": "他觉得价格太贵了。"
+      },
+      {
+        "word": "prix",
+        "pronunciation": "pʁi",
+        "translation": "价格",
+        "partOfSpeech": "名词",
+        "example": "Il trouve que les prix sont trop chers.",
+        "exampleTranslation": "他觉得价格太贵了。"
+      },
+      {
+        "word": "trop",
+        "pronunciation": "tʁo",
+        "translation": "太，过于",
+        "partOfSpeech": "副词",
+        "example": "Il trouve que les prix sont trop chers.",
+        "exampleTranslation": "他觉得价格太贵了。"
+      },
+      {
+        "word": "cher",
+        "pronunciation": "ʃɛʁ",
+        "translation": "贵的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, mais il est un peu cher. Tu veux l'acheter ?",
+        "exampleTranslation": "是的，但有点贵。你想买吗？"
+      },
+      {
+        "word": "acheter",
+        "pronunciation": "aʃ.te",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "Oui, mais il est un peu cher. Tu veux l'acheter ?",
+        "exampleTranslation": "是的，但有点贵。你想买吗？"
+      },
+      {
+        "word": "seulement",
+        "pronunciation": "sœl.mɑ̃",
+        "translation": "只，仅仅",
+        "partOfSpeech": "副词",
+        "example": "Alors, il décide d'acheter seulement la belle robe rouge pour sa sœur.",
+        "exampleTranslation": "于是，他决定只给妹妹买那条漂亮的红色连衣裙。"
+      },
+      {
+        "word": "joli",
+        "pronunciation": "ʒɔ.li",
+        "translation": "漂亮的，好看的",
+        "partOfSpeech": "形容词",
+        "example": "Regarde cette jolie robe bleue !",
+        "exampleTranslation": "看这条漂亮的蓝色连衣裙！"
+      },
+      {
+        "word": "veste",
+        "pronunciation": "vɛst",
+        "translation": "外套，夹克",
+        "partOfSpeech": "名词",
+        "example": "Ce manteau est vieux, non ? Il y a aussi une nouvelle veste blanche.",
+        "exampleTranslation": "这件大衣旧了，不是吗？还有一件新的白色夹克。"
+      },
+      {
+        "word": "raison",
+        "pronunciation": "ʁɛ.zɔ̃",
+        "translation": "道理，正确（avoir raison：说得对）",
+        "partOfSpeech": "名词",
+        "example": "Tu as raison. La veste blanche est plus jolie que le manteau.",
+        "exampleTranslation": "你说得对。白色夹克比大衣更漂亮。"
+      },
+      {
+        "word": "magnifique",
+        "pronunciation": "ma.ɲi.fik",
+        "translation": "极美的，华丽的",
+        "partOfSpeech": "形容词",
+        "example": "Non, je préfère la robe bleue. Elle est magnifique !",
+        "exampleTranslation": "不，我更喜欢那条蓝色连衣裙。它太美了！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词的位置与特殊形式\n\n### 1. 形容词的位置\n法语形容词通常放在名词**后面**，尤其是表示颜色、形状、国籍、宗教等的形容词。\n\n- une robe **rouge** (一条红裙子)\n- un chapeau **rond** (一顶圆帽子)\n- une voiture **française** (一辆法国车)\n\n但有一小部分常用形容词放在名词**前面**，例如：\n**beau, joli, nouveau, vieux, jeune, grand, petit, bon, mauvais, gros, long, court** 等。\n\n- une **belle** robe (一条漂亮的裙子)\n- un **jeune** homme (一个年轻男子)\n- une **petite** écharpe (一条小围巾)\n\n**注意**：当形容词放在名词前时，不定冠词 des 要变成 de：\n- des robes → de **belles** robes\n\n### 2. 特殊形式的形容词\n有些形容词在名词前有特殊的变化形式（阴阳性、单复数），且位置固定。\n\n| 阳性单数 | 阴性单数 | 阳性复数 | 阴性复数 | 含义 |\n|---------|---------|---------|---------|------|\n| beau | belle | beaux | belles | 漂亮的 |\n| nouveau | nouvelle | nouveaux | nouvelles | 新的 |\n| vieux | vieille | vieux | vieilles | 旧的/老的 |\n| joli | jolie | jolis | jolies | 好看的 |\n\n**例句**：\n- un **beau** manteau → une **belle** robe → de **beaux** manteaux → de **belles** robes\n- un **nouveau** livre → une **nouvelle** chemise → de **nouveaux** livres → de **nouvelles** chemises\n- un **vieux** chapeau → une **vieille** veste → de **vieux** chapeaux → de **vieilles** vestes\n\n### 3. 颜色形容词的性数配合\n颜色形容词要与名词的性数一致：\n- un pull **vert** → une chemise **verte** → des pulls **verts** → des chemises **vertes**\n\n但有些颜色形容词（如 orange, marron, rose）来自名词，**不变化**：\n- des robes **orange** (不是 oranges)\n\n### 4. 形容词的位置与意义\n少数形容词放在名词前后意义不同：\n- un **grand** homme (一个伟人) vs un homme **grand** (一个高个子男人)\n- une **ancienne** école (一所从前的学校) vs une école **ancienne** (一所古老的学校)\n\n### 5. 综合练习\n将下列形容词放在正确位置并配合：\n1. (beau) une ______ robe → une **belle** robe\n2. (rouge) une robe ______ → une robe **rouge**\n3. (vieux) un ______ manteau → un **vieux** manteau\n4. (petit) une ______ écharpe → une **petite** écharpe\n\n记住：大多数形容词后置，少数常用形容词前置，特殊形式要牢记！"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：J'ai acheté ______ robe rouge.",
+        "options": ["une belle", "une beau", "un belle", "une bel"],
+        "answer": 0,
+        "explanation": "robe 是阴性单数名词，形容词 beau 的阴性单数是 belle，且放在名词前。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Il porte un ______ manteau.",
+        "options": ["vieux", "vieille", "vieil"],
+        "answer": 0,
+        "explanation": "manteau 是阳性单数名词，形容词 vieux 的阳性单数是 vieux，且放在名词前。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中形容词的正确形式填空：C'est une ______ (nouveau) chemise.",
+        "answer": "nouvelle",
+        "explanation": "chemise 是阴性单数名词，形容词 nouveau 的阴性单数是 nouvelle。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中形容词的正确形式填空：J'aime ces ______ (joli) fleurs.",
+        "answer": "jolies",
+        "explanation": "fleurs 是阴性复数名词，形容词 joli 的阴性复数是 jolies。"
+      }
+    ]
+  },
+  "title": "第14课：形容词的位置与特殊形式"
+}

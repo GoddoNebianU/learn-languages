@@ -1,0 +1,559 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Dans notre société, les débats sont partout : à la télévision, sur Internet, et même entre amis.",
+        "Mais comment exprimer son opinion de manière claire et convaincante ?"
+      ],
+      [
+        "D'abord, il faut utiliser des connecteurs logiques pour organiser ses idées.",
+        "Par exemple, on peut commencer par « premièrement » ou « d'une part » pour introduire un premier argument.",
+        "Ensuite, on ajoute « de plus » ou « par ailleurs » pour renforcer son point de vue."
+      ],
+      [
+        "Cependant, un bon débatteur doit aussi écouter les arguments opposés.",
+        "Il peut concéder : « Certes, tu as raison sur ce point, mais... »",
+        "Cette technique s'appelle la concession, et elle rend le discours plus nuancé."
+      ],
+      [
+        "Enfin, pour conclure, on utilise « en conclusion » ou « pour résumer ».",
+        "Ainsi, avec une structure claire et des connecteurs appropriés, on peut convaincre son public."
+      ]
+    ],
+    "translation": "在我们的社会中，辩论无处不在：电视上、互联网上，甚至朋友之间。但是，如何清晰而有说服力地表达自己的观点呢？首先，需要使用逻辑连接词来组织思路。例如，可以用“首先”或“一方面”来引入第一个论点。然后，加上“此外”或“另外”来加强自己的观点。然而，一个好的辩论者还必须倾听对方的论点。他可以做出让步：“诚然，你在这一点上说得对，但是……”这种技巧叫做让步，它使论述更加细致。最后，为了总结，我们使用“总之”或“概括来说”。因此，有了清晰的结构和恰当的连接词，就能说服听众。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Alors, pour notre projet de société, je pense que le télétravail est une bonne chose."
+        ],
+        "translation": "那么，关于我们的社会愿景，我认为远程办公是件好事。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je suis d'accord sur le principe, mais il y a des inconvénients.",
+          "D'une part, cela isole les employés."
+        ],
+        "translation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Certes, tu as raison sur ce point.",
+          "Cependant, on peut organiser des réunions en ligne régulières."
+        ],
+        "translation": "诚然，你在这一点上说得对。然而，我们可以定期组织线上会议。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "De plus, tous les métiers ne peuvent pas être exercés à distance.",
+          "Par exemple, les infirmiers doivent être présents à l'hôpital."
+        ],
+        "translation": "此外，并非所有职业都能远程完成。例如，护士必须到医院上班。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Je voudrais ajouter un argument.",
+          "Selon moi, le télétravail permet de réduire la pollution liée aux transports."
+        ],
+        "translation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux.",
+          "En conclusion, je pense qu'il faut trouver un équilibre."
+        ],
+        "translation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Tout à fait d'accord.",
+          "Pour résumer, le télétravail a des avantages et des inconvénients, mais il est utile si on l'organise bien."
+        ],
+        "translation": "完全同意。概括来说，远程办公有利有弊，但如果组织得当，它是很有用的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Et si on proposait cette conclusion dans notre rapport ?"
+        ],
+        "translation": "如果我们把这个结论在报告里提出，怎么样？",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "débat",
+        "pronunciation": "de.ba",
+        "translation": "辩论；讨论",
+        "partOfSpeech": "名词",
+        "example": "Dans notre société, les débats sont partout : à la télévision, sur Internet, et même entre amis.",
+        "exampleTranslation": "在我们的社会中，辩论无处不在：电视上、互联网上，甚至朋友之间。"
+      },
+      {
+        "word": "partout",
+        "pronunciation": "paʁ.tu",
+        "translation": "到处；处处",
+        "partOfSpeech": "副词",
+        "example": "Dans notre société, les débats sont partout : à la télévision, sur Internet, et même entre amis.",
+        "exampleTranslation": "在我们的社会中，辩论无处不在：电视上、互联网上，甚至朋友之间。"
+      },
+      {
+        "word": "Internet",
+        "pronunciation": "ɛ̃.tɛʁ.nɛt",
+        "translation": "互联网；因特网",
+        "partOfSpeech": "名词",
+        "example": "Dans notre société, les débats sont partout : à la télévision, sur Internet, et même entre amis.",
+        "exampleTranslation": "在我们的社会中，辩论无处不在：电视上、互联网上，甚至朋友之间。"
+      },
+      {
+        "word": "entre",
+        "pronunciation": "ɑ̃tʁ",
+        "translation": "在……之间",
+        "partOfSpeech": "后置词",
+        "example": "Dans notre société, les débats sont partout : à la télévision, sur Internet, et même entre amis.",
+        "exampleTranslation": "在我们的社会中，辩论无处不在：电视上、互联网上，甚至朋友之间。"
+      },
+      {
+        "word": "exprimer",
+        "pronunciation": "ɛks.pʁi.me",
+        "translation": "表达；表示",
+        "partOfSpeech": "动词",
+        "example": "Mais comment exprimer son opinion de manière claire et convaincante ?",
+        "exampleTranslation": "但是，如何清晰而有说服力地表达自己的观点呢？"
+      },
+      {
+        "word": "opinion",
+        "pronunciation": "ɔ.pi.njɔ̃",
+        "translation": "观点；意见",
+        "partOfSpeech": "名词",
+        "example": "Mais comment exprimer son opinion de manière claire et convaincante ?",
+        "exampleTranslation": "但是，如何清晰而有说服力地表达自己的观点呢？"
+      },
+      {
+        "word": "manière",
+        "pronunciation": "ma.njɛʁ",
+        "translation": "方式；方法",
+        "partOfSpeech": "名词",
+        "example": "Mais comment exprimer son opinion de manière claire et convaincante ?",
+        "exampleTranslation": "但是，如何清晰而有说服力地表达自己的观点呢？"
+      },
+      {
+        "word": "convaincant",
+        "pronunciation": "kɔ̃.vɛ̃.kɑ̃",
+        "translation": "有说服力的；令人信服的",
+        "partOfSpeech": "形容词",
+        "example": "Mais comment exprimer son opinion de manière claire et convaincante ?",
+        "exampleTranslation": "但是，如何清晰而有说服力地表达自己的观点呢？"
+      },
+      {
+        "word": "connecteur",
+        "pronunciation": "kɔ.nɛk.tœʁ",
+        "translation": "连接词；连接成分",
+        "partOfSpeech": "名词",
+        "example": "D'abord, il faut utiliser des connecteurs logiques pour organiser ses idées.",
+        "exampleTranslation": "首先，需要使用逻辑连接词来组织自己的观点。"
+      },
+      {
+        "word": "logique",
+        "pronunciation": "lɔ.ʒik",
+        "translation": "逻辑的；合乎逻辑的",
+        "partOfSpeech": "形容词",
+        "example": "D'abord, il faut utiliser des connecteurs logiques pour organiser ses idées.",
+        "exampleTranslation": "首先，需要使用逻辑连接词来组织自己的观点。"
+      },
+      {
+        "word": "premièrement",
+        "pronunciation": "pʁə.mjɛʁ.mɑ̃",
+        "translation": "首先；第一",
+        "partOfSpeech": "副词",
+        "example": "Par exemple, on peut commencer par « premièrement » ou « d'une part » pour introduire un premier argument.",
+        "exampleTranslation": "例如，可以先用“首先”或“一方面”来引入第一个论点。"
+      },
+      {
+        "word": "part",
+        "pronunciation": "paʁ",
+        "translation": "方面（用于“d'une part”表示一方面）",
+        "partOfSpeech": "名词",
+        "example": "Je suis d'accord sur le principe, mais il y a des inconvénients. D'une part, cela isole les employés.",
+        "exampleTranslation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。"
+      },
+      {
+        "word": "introduire",
+        "pronunciation": "ɛ̃tʁɔdɥiʁ",
+        "translation": "引入，提出（第一个论点）",
+        "partOfSpeech": "动词",
+        "example": "Par exemple, on peut commencer par « premièrement » ou « d'une part » pour introduire un premier argument.",
+        "exampleTranslation": "例如，我们可以用“首先”或“一方面”来引入第一个论点。"
+      },
+      {
+        "word": "argument",
+        "pronunciation": "aʁɡymɑ̃",
+        "translation": "论点，论据",
+        "partOfSpeech": "名词",
+        "example": "Je voudrais ajouter un argument. Selon moi, le télétravail permet de réduire la pollution liée aux transports.",
+        "exampleTranslation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。"
+      },
+      {
+        "word": "ailleurs",
+        "pronunciation": "ajœʁ",
+        "translation": "此外（用于“par ailleurs”中，表示补充）",
+        "partOfSpeech": "副词",
+        "example": "Ensuite, on ajoute « de plus » ou « par ailleurs » pour renforcer son point de vue.",
+        "exampleTranslation": "接着，我们加上“而且”或“此外”来加强自己的观点。"
+      },
+      {
+        "word": "renforcer",
+        "pronunciation": "ʁɑ̃fɔʁse",
+        "translation": "加强，强化",
+        "partOfSpeech": "动词",
+        "example": "Ensuite, on ajoute « de plus » ou « par ailleurs » pour renforcer son point de vue.",
+        "exampleTranslation": "接着，我们加上“而且”或“此外”来加强自己的观点。"
+      },
+      {
+        "word": "débatteur",
+        "pronunciation": "debatœʁ",
+        "translation": "辩论者，辩手",
+        "partOfSpeech": "名词",
+        "example": "Cependant, un bon débatteur doit aussi écouter les arguments opposés.",
+        "exampleTranslation": "然而，一个好的辩手也必须倾听对方的论点。"
+      },
+      {
+        "word": "opposé",
+        "pronunciation": "ɔpoze",
+        "translation": "对立的，相反的",
+        "partOfSpeech": "形容词",
+        "example": "Cependant, un bon débatteur doit aussi écouter les arguments opposés.",
+        "exampleTranslation": "然而，一个好的辩手也必须倾听对方的论点。"
+      },
+      {
+        "word": "concéder",
+        "pronunciation": "kɔ̃sede",
+        "translation": "承认，让步（承认对方某点有理）",
+        "partOfSpeech": "动词",
+        "example": "Il peut concéder : « Certes, tu as raison sur ce point, mais... »",
+        "exampleTranslation": "他可以承认说：“诚然，在这一点上你说得对，但是……”"
+      },
+      {
+        "word": "certes",
+        "pronunciation": "sɛʁt",
+        "translation": "诚然，固然（表示让步）",
+        "partOfSpeech": "副词",
+        "example": "Certes, tu as raison sur ce point. Cependant, on peut organiser des réunions en ligne régulières.",
+        "exampleTranslation": "诚然，你在这一点上说得对。然而，我们可以定期组织线上会议。"
+      },
+      {
+        "word": "technique",
+        "pronunciation": "tɛknik",
+        "translation": "技巧，方法",
+        "partOfSpeech": "名词",
+        "example": "Cette technique s'appelle la concession, et elle rend le discours plus nuancé.",
+        "exampleTranslation": "这种技巧叫做让步，它使论述更加细致入微。"
+      },
+      {
+        "word": "concession",
+        "pronunciation": "kɔ̃sɛsjɔ̃",
+        "translation": "让步（修辞手法）",
+        "partOfSpeech": "名词",
+        "example": "Cette technique s'appelle la concession, et elle rend le discours plus nuancé.",
+        "exampleTranslation": "这种技巧叫做让步，它使论述更加细致入微。"
+      },
+      {
+        "word": "discours",
+        "pronunciation": "diskuʁ",
+        "translation": "论述，讲话，言辞",
+        "partOfSpeech": "名词",
+        "example": "Cette technique s'appelle la concession, et elle rend le discours plus nuancé.",
+        "exampleTranslation": "这种技巧叫做让步，它使论述更加细致入微。"
+      },
+      {
+        "word": "nuancer",
+        "pronunciation": "nɥɑ̃se",
+        "translation": "使有细微差别，使更细致",
+        "partOfSpeech": "动词",
+        "example": "Cette technique s'appelle la concession, et elle rend le discours plus nuancé.",
+        "exampleTranslation": "这种技巧叫做让步，它使论述更加细致入微。"
+      },
+      {
+        "word": "conclure",
+        "pronunciation": "/kɔ̃klyʁ/",
+        "translation": "总结；得出结论",
+        "partOfSpeech": "动词",
+        "example": "Enfin, pour conclure, on utilise « en conclusion » ou « pour résumer ».",
+        "exampleTranslation": "最后，为了总结，我们使用“en conclusion”或“pour résumer”。"
+      },
+      {
+        "word": "conclusion",
+        "pronunciation": "/kɔ̃klyzjɔ̃/",
+        "translation": "结论；总结",
+        "partOfSpeech": "名词",
+        "example": "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux. En conclusion, je pense qu'il faut trouver un équilibre.",
+        "exampleTranslation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。"
+      },
+      {
+        "word": "résumer",
+        "pronunciation": "/ʁezyme/",
+        "translation": "概括；总结",
+        "partOfSpeech": "动词",
+        "example": "Tout à fait d'accord. Pour résumer, le télétravail a des avantages et des inconvénients, mais il est utile si on l'organise bien.",
+        "exampleTranslation": "完全同意。概括来说，远程办公有利有弊，但如果组织得当，它是很有用的。"
+      },
+      {
+        "word": "ainsi",
+        "pronunciation": "/ɛ̃si/",
+        "translation": "因此；这样",
+        "partOfSpeech": "副词",
+        "example": "Ainsi, avec une structure claire et des connecteurs appropriés, on peut convaincre son public.",
+        "exampleTranslation": "因此，有了清晰的结构和恰当的连接词，就能说服听众。"
+      },
+      {
+        "word": "structure",
+        "pronunciation": "/stʁyktyʁ/",
+        "translation": "结构",
+        "partOfSpeech": "名词",
+        "example": "Ainsi, avec une structure claire et des connecteurs appropriés, on peut convaincre son public.",
+        "exampleTranslation": "因此，有了清晰的结构和恰当的连接词，就能说服听众。"
+      },
+      {
+        "word": "approprié",
+        "pronunciation": "/apʁɔpʁije/",
+        "translation": "恰当的；合适的",
+        "partOfSpeech": "形容词",
+        "example": "Ainsi, avec une structure claire et des connecteurs appropriés, on peut convaincre son public.",
+        "exampleTranslation": "因此，有了清晰的结构和恰当的连接词，就能说服听众。"
+      },
+      {
+        "word": "convaincre",
+        "pronunciation": "/kɔ̃vɛ̃kʁ/",
+        "translation": "说服",
+        "partOfSpeech": "动词",
+        "example": "Ainsi, avec une structure claire et des connecteurs appropriés, on peut convaincre son public.",
+        "exampleTranslation": "因此，有了清晰的结构和恰当的连接词，就能说服听众。"
+      },
+      {
+        "word": "télétravail",
+        "pronunciation": "/teletʁavaj/",
+        "translation": "远程办公",
+        "partOfSpeech": "名词",
+        "example": "Alors, pour notre projet de société, je pense que le télétravail est une bonne chose.",
+        "exampleTranslation": "那么，关于我们的社会愿景，我认为远程办公是件好事。"
+      },
+      {
+        "word": "principe",
+        "pronunciation": "/pʁɛ̃sip/",
+        "translation": "原则；原则上",
+        "partOfSpeech": "名词",
+        "example": "Je suis d'accord sur le principe, mais il y a des inconvénients. D'une part, cela isole les employés.",
+        "exampleTranslation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。"
+      },
+      {
+        "word": "inconvénient",
+        "pronunciation": "/ɛ̃kɔ̃venjɑ̃/",
+        "translation": "弊端；缺点",
+        "partOfSpeech": "名词",
+        "example": "Je suis d'accord sur le principe, mais il y a des inconvénients. D'une part, cela isole les employés.",
+        "exampleTranslation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。"
+      },
+      {
+        "word": "isoler",
+        "pronunciation": "/izɔle/",
+        "translation": "使孤立；使隔绝",
+        "partOfSpeech": "动词",
+        "example": "Je suis d'accord sur le principe, mais il y a des inconvénients. D'une part, cela isole les employés.",
+        "exampleTranslation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。"
+      },
+      {
+        "word": "employé",
+        "pronunciation": "/ɑ̃plwaje/",
+        "translation": "员工；雇员",
+        "partOfSpeech": "名词",
+        "example": "Je suis d'accord sur le principe, mais il y a des inconvénients. D'une part, cela isole les employés.",
+        "exampleTranslation": "原则上我同意，但也有一些缺点。一方面，这会让员工孤立。"
+      },
+      {
+        "word": "régulier",
+        "pronunciation": "/ʁeɡylje/",
+        "translation": "定期的，规律的",
+        "partOfSpeech": "形容词",
+        "example": "Certes, tu as raison sur ce point. Cependant, on peut organiser des réunions en ligne régulières.",
+        "exampleTranslation": "诚然，你在这一点上说得对。然而，我们可以定期组织线上会议。"
+      },
+      {
+        "word": "métier",
+        "pronunciation": "/metje/",
+        "translation": "职业，行业",
+        "partOfSpeech": "名词",
+        "example": "De plus, tous les métiers ne peuvent pas être exercés à distance. Par exemple, les infirmiers doivent être présents à l'hôpital.",
+        "exampleTranslation": "此外，并非所有职业都能远程完成。例如，护士必须到医院上班。"
+      },
+      {
+        "word": "exercer",
+        "pronunciation": "/ɛɡzɛʁse/",
+        "translation": "从事，进行（职业、活动）",
+        "partOfSpeech": "动词",
+        "example": "De plus, tous les métiers ne peuvent pas être exercés à distance. Par exemple, les infirmiers doivent être présents à l'hôpital.",
+        "exampleTranslation": "此外，并非所有职业都能远程完成。例如，护士必须到医院上班。"
+      },
+      {
+        "word": "distance",
+        "pronunciation": "/distɑ̃s/",
+        "translation": "距离；à distance：远程地",
+        "partOfSpeech": "名词",
+        "example": "De plus, tous les métiers ne peuvent pas être exercés à distance. Par exemple, les infirmiers doivent être présents à l'hôpital.",
+        "exampleTranslation": "此外，并非所有职业都能远程完成。例如，护士必须到医院上班。"
+      },
+      {
+        "word": "présent",
+        "pronunciation": "/pʁezɑ̃/",
+        "translation": "在场的，出席的",
+        "partOfSpeech": "形容词",
+        "example": "De plus, tous les métiers ne peuvent pas être exercés à distance. Par exemple, les infirmiers doivent être présents à l'hôpital.",
+        "exampleTranslation": "此外，并非所有职业都能远程完成。例如，护士必须到医院上班。"
+      },
+      {
+        "word": "selon",
+        "pronunciation": "/səlɔ̃/",
+        "translation": "根据，按照（selon moi：依我看）",
+        "partOfSpeech": "后置词",
+        "example": "Je voudrais ajouter un argument. Selon moi, le télétravail permet de réduire la pollution liée aux transports.",
+        "exampleTranslation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。"
+      },
+      {
+        "word": "réduire",
+        "pronunciation": "/ʁedɥiʁ/",
+        "translation": "减少，降低",
+        "partOfSpeech": "动词",
+        "example": "Je voudrais ajouter un argument. Selon moi, le télétravail permet de réduire la pollution liée aux transports.",
+        "exampleTranslation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。"
+      },
+      {
+        "word": "pollution",
+        "pronunciation": "/pɔlysjɔ̃/",
+        "translation": "污染",
+        "partOfSpeech": "名词",
+        "example": "Je voudrais ajouter un argument. Selon moi, le télétravail permet de réduire la pollution liée aux transports.",
+        "exampleTranslation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。"
+      },
+      {
+        "word": "lié",
+        "pronunciation": "/lje/",
+        "translation": "相关的，有联系的",
+        "partOfSpeech": "形容词",
+        "example": "Je voudrais ajouter un argument. Selon moi, le télétravail permet de réduire la pollution liée aux transports.",
+        "exampleTranslation": "我想补充一个论点。在我看来，远程办公可以减少与交通相关的污染。"
+      },
+      {
+        "word": "vrai",
+        "pronunciation": "/vʁɛ/",
+        "translation": "真的，确实的",
+        "partOfSpeech": "形容词",
+        "example": "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux. En conclusion, je pense qu'il faut trouver un équilibre.",
+        "exampleTranslation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。"
+      },
+      {
+        "word": "économie",
+        "pronunciation": "/ekɔnɔmi/",
+        "translation": "节约，节省",
+        "partOfSpeech": "名词",
+        "example": "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux. En conclusion, je pense qu'il faut trouver un équilibre.",
+        "exampleTranslation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。"
+      },
+      {
+        "word": "énergie",
+        "pronunciation": "/enɛʁʒi/",
+        "translation": "能源，能量",
+        "partOfSpeech": "名词",
+        "example": "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux. En conclusion, je pense qu'il faut trouver un équilibre.",
+        "exampleTranslation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。"
+      },
+      {
+        "word": "équilibre",
+        "pronunciation": "ekilibʁ",
+        "translation": "平衡，均衡",
+        "partOfSpeech": "名词",
+        "example": "C'est vrai, mais il faut aussi penser à l'économie d'énergie des bureaux. En conclusion, je pense qu'il faut trouver un équilibre.",
+        "exampleTranslation": "没错，但也要考虑办公室的节能。总之，我认为需要找到平衡。"
+      },
+      {
+        "word": "avantage",
+        "pronunciation": "avɑ̃taʒ",
+        "translation": "优点，好处",
+        "partOfSpeech": "名词",
+        "example": "Tout à fait d'accord. Pour résumer, le télétravail a des avantages et des inconvénients, mais il est utile si on l'organise bien.",
+        "exampleTranslation": "完全同意。概括来说，远程办公有利有弊，但如果组织得当，它是很有用的。"
+      },
+      {
+        "word": "utile",
+        "pronunciation": "ytil",
+        "translation": "有用的，有益的",
+        "partOfSpeech": "形容词",
+        "example": "Tout à fait d'accord. Pour résumer, le télétravail a des avantages et des inconvénients, mais il est utile si on l'organise bien.",
+        "exampleTranslation": "完全同意。概括来说，远程办公有利有弊，但如果组织得当，它是很有用的。"
+      },
+      {
+        "word": "rapport",
+        "pronunciation": "ʁapɔʁ",
+        "translation": "报告",
+        "partOfSpeech": "名词",
+        "example": "Et si on proposait cette conclusion dans notre rapport ?",
+        "exampleTranslation": "如果我们把这个结论在报告里提出，怎么样？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 连接词与观点表达\n\n在法语辩论中，连接词（les connecteurs logiques）是组织观点、使论述清晰有力的关键。它们可以表示**添加**、**对比**、**因果**、**举例**、**总结**等逻辑关系。\n\n### 1. 表示添加（Addition）\n- **de plus**（此外）: *De plus, le télétravail réduit les déplacements.*\n- **par ailleurs**（另外）: *Par ailleurs, il faut considérer le coût.*\n- **en outre**（而且）: *En outre, cela améliore la productivité.*\n- **également**（同样地）: *Les employés sont également plus heureux.*\n\n### 2. 表示对比或让步（Opposition / Concession）\n- **cependant**（然而）: *Cependant, tous les métiers ne sont pas adaptés.*\n- **pourtant**（可是）: *Pourtant, il y a des inconvénients.*\n- **en revanche**（相反）: *En revanche, le lien social diminue.*\n- **certes... mais**（诚然……但是）: *Certes, c'est pratique, mais cela isole.*\n- **bien que + 虚拟式**（尽管）: *Bien que ce soit utile, cela pose problème.*\n\n### 3. 表示因果（Cause / Conséquence）\n- **car**（因为）: *Il reste à la maison car il travaille à distance.*\n- **donc**（因此）: *Il est malade, donc il ne vient pas.*\n- **c'est pourquoi**（这就是为什么）: *C'est pourquoi nous proposons une solution.*\n- **par conséquent**（因此）: *Par conséquent, la pollution diminue.*\n\n### 4. 表示举例（Exemple）\n- **par exemple**（例如）: *Par exemple, les infirmiers doivent être présents.*\n- **notamment**（尤其）: *Certains métiers, notamment dans la santé, exigent une présence.*\n\n### 5. 表示总结（Conclusion）\n- **en conclusion**（总之）: *En conclusion, il faut trouver un équilibre.*\n- **pour résumer**（概括来说）: *Pour résumer, le télétravail a des avantages.*\n- **finalement**（最终）: *Finalement, tout le monde est d'accord.*\n\n### 6. 表达个人观点\n- **Je pense que / Je crois que** + 直陈式: *Je pense que c'est une bonne idée.*\n- **Selon moi / À mon avis**（在我看来）: *Selon moi, c'est nécessaire.*\n- **Je suis d'accord / Je ne suis pas d'accord**（我同意/不同意）: *Je ne suis pas d'accord avec cette idée.*\n- **Il me semble que** + 直陈式: *Il me semble que tu as raison.*\n\n### 7. 辩论结构\n一个完整的辩论通常包含：\n1. **引言**（introduction）: 提出话题。\n2. **论点**（arguments）: 用连接词组织，如 d'une part... d'autre part...\n3. **让步与反驳**（concession et réfutation）: 承认对方部分观点，再反驳。\n4. **结论**（conclusion）: 总结并重申立场。\n\n### 8. 注意虚拟式的使用\n某些连接词后必须使用虚拟式：\n- **bien que**（尽管）: *Bien qu'il soit tard, il continue.*\n- **quoique**（虽然）: *Quoique ce soit difficile, il essaie.*\n- **pour que**（为了）: *Je parle fort pour que tout le monde entende.*\n\n### 9. 常用表达对比表\n\n| 功能 | 连接词 | 例句 |\n|------|--------|------|\n| 添加 | de plus | De plus, c'est économique. |\n| 对比 | cependant | Cependant, cela isole. |\n| 让步 | certes... mais | Certes, c'est vrai, mais... |\n| 因果 | donc | Il pleut, donc je reste. |\n| 举例 | par exemple | Par exemple, les infirmiers. |\n| 总结 | en conclusion | En conclusion, il faut un équilibre. |\n\n掌握这些连接词和结构，你就能在法语辩论中清晰、有逻辑地表达自己的观点。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quel connecteur logique exprime une concession ?",
+        "options": ["de plus", "cependant", "donc", "par exemple"],
+        "answer": 1,
+        "explanation": "« cependant » 表示转折/让步，相当于“然而”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle phrase est correcte pour exprimer une opinion personnelle ?",
+        "options": [
+          "Je pense que c'est une bonne idée.",
+          "Je pense c'est une bonne idée.",
+          "Je pense que soit une bonne idée.",
+          "Je pense qu'est une bonne idée."
+        ],
+        "answer": 0,
+        "explanation": "« Je pense que » 后接直陈式完整句子，主语和动词不能省略。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec un connecteur de conclusion : « ______, le télétravail a des avantages et des inconvénients. »",
+        "answer": "En conclusion",
+        "explanation": "« En conclusion » 用于总结，意为“总之”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec un connecteur d'opposition : « Il est fatigué, ______ il continue à travailler. »",
+        "answer": "cependant",
+        "explanation": "« cependant » 表示转折，意为“然而”。"
+      }
+    ]
+  },
+  "title": "第46课：辩论与观点表达"
+}

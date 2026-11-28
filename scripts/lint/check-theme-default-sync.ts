@@ -1,5 +1,5 @@
 /**
- * 默认主题双真源同步校验器（pnpm lint）。
+ * 默认主题双真源同步校验器（bun run lint）。
  *
  * 默认主题的色阶存在两份真源：
  *   1. packages/design-system/src/tokens.css 的 :root —— ThemeProvider
@@ -11,7 +11,7 @@
  * --primary / --ring / --border-focus 等于 500 色阶。
  *
  * 退出码：0 = 一致；1 = 存在漂移或结构缺失。
- * 用法：pnpm lint（仓库根目录运行）。
+ * 用法：bun run lint（仓库根目录运行）。
  */
 import * as fs from "node:fs";
 import * as path from "node:path";

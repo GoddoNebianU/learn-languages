@@ -1,0 +1,420 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Je m'appelle Marie et j'habite à Paris.",
+        "Chaque matin, je parle avec ma mère au téléphone.",
+        "Nous aimons beaucoup discuter."
+      ],
+      [
+        "Mon frère Paul travaille dans un bureau.",
+        "Il commence à neuf heures et il termine à dix-huit heures.",
+        "Il aime son travail."
+      ],
+      [
+        "Le soir, nous dînons ensemble.",
+        "Nous regardons souvent un film ou nous écoutons de la musique.",
+        "Paul et moi, nous adorons la musique française."
+      ],
+      [
+        "Et vous, qu'est-ce que vous faites le week-end ?",
+        "Vous chantez, vous dansez ou vous voyagez ?",
+        "Moi, je préfère rester à la maison et lire."
+      ]
+    ],
+    "translation": "我叫玛丽，我住在巴黎。每天早上，我和妈妈打电话。我们很喜欢聊天。\n\n我的兄弟保罗在一间办公室工作。他九点开始工作，十八点结束。他喜欢他的工作。\n\n晚上，我们一起吃晚饭。我们经常看电影或者听音乐。保罗和我，我们热爱法国音乐。\n\n那么你们呢，你们周末做什么？你们唱歌、跳舞还是旅行？我嘛，我更喜欢待在家里看书。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Salut Marie ! Tu travailles aujourd'hui ?"],
+        "translation": "你好，玛丽！你今天工作吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Non, je ne travaille pas aujourd'hui. Je reste à la maison."
+        ],
+        "translation": "不，我今天不工作。我待在家里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Qu'est-ce que tu fais alors ?"],
+        "translation": "那你做什么呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "J'écoute de la musique et je prépare le déjeuner. Et toi, tu travailles ?"
+        ],
+        "translation": "我听音乐，准备午饭。你呢，你工作吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je travaille l'après-midi. Je commence à quatorze heures."
+        ],
+        "translation": "是的，我下午工作。我十四点开始。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu aimes ton travail ?"],
+        "translation": "你喜欢你的工作吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, j'adore ! Et nous dînons ensemble ce soir ?"],
+        "translation": "是的，我非常喜欢！我们今晚一起吃饭吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["D'accord ! Nous mangeons à vingt heures."],
+        "translation": "好的！我们二十点吃饭。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "chaque",
+        "pronunciation": "/ʃak/",
+        "translation": "每个，每一",
+        "partOfSpeech": "形容词",
+        "example": "Chaque matin, je parle avec ma mère au téléphone.",
+        "exampleTranslation": "每天早上，我都和妈妈通电话。"
+      },
+      {
+        "word": "matin",
+        "pronunciation": "/matɛ̃/",
+        "translation": "早晨，上午",
+        "partOfSpeech": "名词",
+        "example": "Chaque matin, je parle avec ma mère au téléphone.",
+        "exampleTranslation": "每天早上，我都和妈妈通电话。"
+      },
+      {
+        "word": "téléphone",
+        "pronunciation": "/telefɔn/",
+        "translation": "电话",
+        "partOfSpeech": "名词",
+        "example": "Chaque matin, je parle avec ma mère au téléphone.",
+        "exampleTranslation": "每天早上，我都和妈妈通电话。"
+      },
+      {
+        "word": "discuter",
+        "pronunciation": "/diskytе/",
+        "translation": "交谈，聊天",
+        "partOfSpeech": "动词",
+        "example": "Nous aimons beaucoup discuter.",
+        "exampleTranslation": "我们很喜欢聊天。"
+      },
+      {
+        "word": "travailler",
+        "pronunciation": "/travaje/",
+        "translation": "工作，上班",
+        "partOfSpeech": "动词",
+        "example": "Salut Marie ! Tu travailles aujourd'hui ?",
+        "exampleTranslation": "你好，玛丽！你今天工作吗？"
+      },
+      {
+        "word": "bureau",
+        "pronunciation": "/byʁo/",
+        "translation": "办公室",
+        "partOfSpeech": "名词",
+        "example": "Mon frère Paul travaille dans un bureau.",
+        "exampleTranslation": "我哥哥保罗在一间办公室工作。"
+      },
+      {
+        "word": "commencer",
+        "pronunciation": "/kɔmɑ̃se/",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "Oui, je travaille l'après-midi. Je commence à quatorze heures.",
+        "exampleTranslation": "是的，我下午工作。我十四点开始。"
+      },
+      {
+        "word": "neuf",
+        "pronunciation": "/nœf/",
+        "translation": "九",
+        "partOfSpeech": "数词",
+        "example": "Il commence à neuf heures et il termine à dix-huit heures.",
+        "exampleTranslation": "他九点开始，十八点结束。"
+      },
+      {
+        "word": "heure",
+        "pronunciation": "/œʁ/",
+        "translation": "小时；点钟",
+        "partOfSpeech": "名词",
+        "example": "Oui, je travaille l'après-midi. Je commence à quatorze heures.",
+        "exampleTranslation": "是的，我下午工作。我十四点开始。"
+      },
+      {
+        "word": "terminer",
+        "pronunciation": "/tɛʁmine/",
+        "translation": "结束，完成",
+        "partOfSpeech": "动词",
+        "example": "Il commence à neuf heures et il termine à dix-huit heures.",
+        "exampleTranslation": "他九点开始，十八点结束。"
+      },
+      {
+        "word": "dix-huit",
+        "pronunciation": "/dizɥit/",
+        "translation": "十八",
+        "partOfSpeech": "数词",
+        "example": "Il commence à neuf heures et il termine à dix-huit heures.",
+        "exampleTranslation": "他九点开始，十八点结束。"
+      },
+      {
+        "word": "travail",
+        "pronunciation": "/tʁavaj/",
+        "translation": "工作",
+        "partOfSpeech": "名词",
+        "example": "Tu aimes ton travail ?",
+        "exampleTranslation": "你喜欢你的工作吗？"
+      },
+      {
+        "word": "soir",
+        "pronunciation": "swaʁ",
+        "translation": "晚上",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'adore ! Et nous dînons ensemble ce soir ?",
+        "exampleTranslation": "是的，我非常喜欢！我们今晚一起吃饭吗？"
+      },
+      {
+        "word": "dîner",
+        "pronunciation": "dine",
+        "translation": "吃晚饭",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'adore ! Et nous dînons ensemble ce soir ?",
+        "exampleTranslation": "是的，我非常喜欢！我们今晚一起吃饭吗？"
+      },
+      {
+        "word": "souvent",
+        "pronunciation": "suvɑ̃",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "Nous regardons souvent un film ou nous écoutons de la musique.",
+        "exampleTranslation": "我们经常看电影或者听音乐。"
+      },
+      {
+        "word": "film",
+        "pronunciation": "film",
+        "translation": "电影",
+        "partOfSpeech": "名词",
+        "example": "Nous regardons souvent un film ou nous écoutons de la musique.",
+        "exampleTranslation": "我们经常看电影或者听音乐。"
+      },
+      {
+        "word": "ou",
+        "pronunciation": "u",
+        "translation": "或者",
+        "partOfSpeech": "连词",
+        "example": "Nous regardons souvent un film ou nous écoutons de la musique.",
+        "exampleTranslation": "我们经常看电影或者听音乐。"
+      },
+      {
+        "word": "écouter",
+        "pronunciation": "ekute",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "J'écoute de la musique et je prépare le déjeuner. Et toi, tu travailles ?",
+        "exampleTranslation": "我听音乐，准备午饭。你呢，你工作吗？"
+      },
+      {
+        "word": "week-end",
+        "pronunciation": "wikɛnd",
+        "translation": "周末",
+        "partOfSpeech": "名词",
+        "example": "Et vous, qu'est-ce que vous faites le week-end ?",
+        "exampleTranslation": "那你们呢，你们周末做什么？"
+      },
+      {
+        "word": "chanter",
+        "pronunciation": "ʃɑ̃te",
+        "translation": "唱歌",
+        "partOfSpeech": "动词",
+        "example": "Vous chantez, vous dansez ou vous voyagez ?",
+        "exampleTranslation": "你们唱歌、跳舞还是旅行？"
+      },
+      {
+        "word": "danser",
+        "pronunciation": "dɑ̃se",
+        "translation": "跳舞",
+        "partOfSpeech": "动词",
+        "example": "Vous chantez, vous dansez ou vous voyagez ?",
+        "exampleTranslation": "你们唱歌、跳舞还是旅行？"
+      },
+      {
+        "word": "voyager",
+        "pronunciation": "vwajaʒe",
+        "translation": "旅行",
+        "partOfSpeech": "动词",
+        "example": "Vous chantez, vous dansez ou vous voyagez ?",
+        "exampleTranslation": "你们唱歌、跳舞还是旅行？"
+      },
+      {
+        "word": "préférer",
+        "pronunciation": "pʁefeʁe",
+        "translation": "更喜欢，宁愿",
+        "partOfSpeech": "动词",
+        "example": "Moi, je préfère rester à la maison et lire.",
+        "exampleTranslation": "我嘛，我更喜欢待在家里看书。"
+      },
+      {
+        "word": "rester",
+        "pronunciation": "ʁɛste",
+        "translation": "待，留下",
+        "partOfSpeech": "动词",
+        "example": "Non, je ne travaille pas aujourd'hui. Je reste à la maison.",
+        "exampleTranslation": "不，我今天不工作。我待在家里。"
+      },
+      {
+        "word": "maison",
+        "pronunciation": "mɛzɔ̃",
+        "translation": "家，住所",
+        "partOfSpeech": "名词",
+        "example": "Non, je ne travaille pas aujourd'hui. Je reste à la maison.",
+        "exampleTranslation": "不，我今天不工作。我待在家里。"
+      },
+      {
+        "word": "aujourd'hui",
+        "pronunciation": "oʒuʁdɥi",
+        "translation": "今天",
+        "partOfSpeech": "副词",
+        "example": "Salut Marie ! Tu travailles aujourd'hui ?",
+        "exampleTranslation": "你好，玛丽！你今天工作吗？"
+      },
+      {
+        "word": "ne",
+        "pronunciation": "nə",
+        "translation": "不（用于否定句中，与pas连用）",
+        "partOfSpeech": "副词",
+        "example": "Non, je ne travaille pas aujourd'hui. Je reste à la maison.",
+        "exampleTranslation": "不，我今天不工作。我待在家里。"
+      },
+      {
+        "word": "pas",
+        "pronunciation": "pɑ",
+        "translation": "不（用于否定句中，与ne连用）",
+        "partOfSpeech": "副词",
+        "example": "Non, je ne travaille pas aujourd'hui. Je reste à la maison.",
+        "exampleTranslation": "不，我今天不工作。我待在家里。"
+      },
+      {
+        "word": "alors",
+        "pronunciation": "alɔʁ",
+        "translation": "那么，那",
+        "partOfSpeech": "副词",
+        "example": "Qu'est-ce que tu fais alors ?",
+        "exampleTranslation": "那你做什么呢？"
+      },
+      {
+        "word": "préparer",
+        "pronunciation": "pʁepaʁe",
+        "translation": "准备，做（饭）",
+        "partOfSpeech": "动词",
+        "example": "J'écoute de la musique et je prépare le déjeuner. Et toi, tu travailles ?",
+        "exampleTranslation": "我听音乐，准备午饭。你呢，你工作吗？"
+      },
+      {
+        "word": "déjeuner",
+        "pronunciation": "deʒøne",
+        "translation": "午餐，午饭",
+        "partOfSpeech": "动词",
+        "example": "J'écoute de la musique et je prépare le déjeuner. Et toi, tu travailles ?",
+        "exampleTranslation": "我听音乐，准备午饭。你呢，你工作吗？"
+      },
+      {
+        "word": "après-midi",
+        "pronunciation": "apʁɛmidi",
+        "translation": "下午",
+        "partOfSpeech": "名词",
+        "example": "Oui, je travaille l'après-midi. Je commence à quatorze heures.",
+        "exampleTranslation": "是的，我下午工作。我十四点开始。"
+      },
+      {
+        "word": "quatorze",
+        "pronunciation": "katɔʁz",
+        "translation": "十四",
+        "partOfSpeech": "数词",
+        "example": "Oui, je travaille l'après-midi. Je commence à quatorze heures.",
+        "exampleTranslation": "是的，我下午工作。我十四点开始。"
+      },
+      {
+        "word": "ton",
+        "pronunciation": "tɔ̃",
+        "translation": "你的",
+        "partOfSpeech": "形容词",
+        "example": "Tu aimes ton travail ?",
+        "exampleTranslation": "你喜欢你的工作吗？"
+      },
+      {
+        "word": "d'accord",
+        "pronunciation": "dakɔʁ",
+        "translation": "好的，同意",
+        "partOfSpeech": "副词",
+        "example": "D'accord ! Nous mangeons à vingt heures.",
+        "exampleTranslation": "好的！我们二十点吃饭。"
+      },
+      {
+        "word": "manger",
+        "pronunciation": "mɑ̃ʒe",
+        "translation": "吃，吃饭",
+        "partOfSpeech": "动词",
+        "example": "D'accord ! Nous mangeons à vingt heures.",
+        "exampleTranslation": "好的！我们二十点吃饭。"
+      },
+      {
+        "word": "vingt",
+        "pronunciation": "vɛ̃",
+        "translation": "二十",
+        "partOfSpeech": "数词",
+        "example": "D'accord ! Nous mangeons à vingt heures.",
+        "exampleTranslation": "好的！我们二十点吃饭。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第一组规则动词的现在时变位\n\n法语动词按不定式词尾分为三组。第一组动词以 **-er** 结尾（如 parler, aimer, travailler），是规则动词，变位有固定规律。\n\n### 变位规则\n\n去掉不定式词尾 **-er**，加上以下词尾：\n\n| 人称 | 词尾 | parler（说话） |\n|------|------|----------------|\n| je | -e | je parle |\n| tu | -es | tu parles |\n| il/elle/on | -e | il parle |\n| nous | -ons | nous parlons |\n| vous | -ez | vous parlez |\n| ils/elles | -ent | ils parlent |\n\n**注意**：第三人称复数词尾 **-ent** 不发音，因此 il parle 和 ils parlent 发音相同。\n\n### 其他第一组动词示例\n\n- aimer（喜欢）：j'aime, tu aimes, il aime, nous aimons, vous aimez, ils aiment\n- travailler（工作）：je travaille, tu travailles, il travaille, nous travaillons, vous travaillez, ils travaillent\n- écouter（听）：j'écoute, tu écoutes, il écoute, nous écoutons, vous écoutez, ils écoutent\n- regarder（看）：je regarde, tu regardes, il regarde, nous regardons, vous regardez, ils regardent\n\n### 主语人称代词与动词的配合\n\n主语人称代词必须与动词变位一致：\n\n- **je** 后动词用 -e 词尾：je parle\n- **tu** 后动词用 -es 词尾：tu parles\n- **il/elle/on** 后用 -e 词尾：elle parle\n- **nous** 后用 -ons 词尾：nous parlons\n- **vous** 后用 -ez 词尾：vous parlez\n- **ils/elles** 后用 -ent 词尾：elles parlent\n\n### 否定形式\n\n否定由 **ne ... pas** 构成，将 ne 放在动词前，pas 放在动词后：\n\n- Je ne parle pas. （我不说话。）\n- Il ne travaille pas. （他不工作。）\n- Nous n'aimons pas. （我们不喜欢。）—— 元音前 ne 变为 n'。\n\n### 疑问形式\n\n三种常用提问方式：\n\n1. **语调提问**：Tu parles français ? （你说法语吗？）\n2. **Est-ce que 提问**：Est-ce que tu parles français ?\n3. **倒装提问**：Parles-tu français ? （较正式）\n\n### 常见错误提醒\n\n- 不要忘记词尾：je parle（不是 je parl）。\n- 否定句中 ne 和 pas 缺一不可。\n- 第三人称复数词尾 -ent 不发音，但书写必须保留。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Nous ______ (parler) français.",
+        "options": ["parle", "parles", "parlons", "parlez"],
+        "answer": 2,
+        "explanation": "主语是 nous，第一组动词 parler 的变位词尾是 -ons，因此是 parlons。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的否定形式：Il ______ travaille pas.",
+        "options": ["ne", "pas", "non", "n'"],
+        "answer": 0,
+        "explanation": "否定结构是 ne ... pas，这里动词 travaille 以辅音开头，所以用 ne。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Tu ______ (aimer) la musique ?",
+        "answer": "aimes",
+        "explanation": "主语是 tu，第一组动词 aimer 的变位词尾是 -es，因此是 aimes。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Elles ______ (regarder) un film.",
+        "answer": "regardent",
+        "explanation": "主语是 elles，第一组动词 regarder 的变位词尾是 -ent，因此是 regardent。"
+      }
+    ]
+  },
+  "title": "第5课：第一组规则动词的现在时"
+}

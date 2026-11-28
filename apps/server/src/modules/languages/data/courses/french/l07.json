@@ -1,0 +1,426 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Je m'appelle Sophie et j'ai une famille très sympathique.",
+        "Nous sommes cinq à la maison : mes parents, mes deux frères et moi.",
+        "Ma mère s'appelle Claire et elle est médecin."
+      ],
+      [
+        "Mon père, Paul, est professeur de musique.",
+        "Il a quarante-cinq ans et il aime beaucoup son travail.",
+        "Mes frères s'appellent Lucas et Hugo."
+      ],
+      [
+        "Lucas a dix-huit ans et il finit ses études cette année.",
+        "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "Nous avons aussi un chat qui s'appelle Minou."
+      ],
+      [
+        "Le soir, nous sommes tous ensemble et nous parlons de notre journée.",
+        "J'aime ma famille et je suis très heureuse."
+      ]
+    ],
+    "translation": "我叫苏菲，我有一个非常亲切的家庭。我们家有五口人：我的父母、我的两个兄弟和我。我的母亲叫克莱尔，她是一名医生。我的父亲保罗是一名音乐老师。他四十五岁，非常喜欢他的工作。我的兄弟们叫卢卡和雨果。卢卡十八岁，今年完成学业。雨果十五岁，他总是选择电子游戏。我们还有一只猫，叫米努。晚上，我们都聚在一起，谈论我们的一天。我爱我的家人，我非常幸福。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Tu as des frères et sœurs ?"],
+        "translation": "你有兄弟姐妹吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Oui, j'ai un frère et une sœur.",
+          "Ils sont plus jeunes que moi."
+        ],
+        "translation": "是的，我有一个弟弟和一个妹妹。他们比我小。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Ils s'appellent comment ?"],
+        "translation": "他们叫什么名字？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Mon frère s'appelle Léo et ma sœur s'appelle Emma.",
+          "Léo a dix ans et Emma a sept ans."
+        ],
+        "translation": "我弟弟叫莱奥，我妹妹叫艾玛。莱奥十岁，艾玛七岁。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Tu es proche d'eux ?"],
+        "translation": "你和他们关系好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Oui, nous sommes très proches.",
+          "Nous jouons souvent ensemble."
+        ],
+        "translation": "是的，我们非常亲近。我们经常一起玩。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Et tes parents, ils sont comment ?"],
+        "translation": "你的父母呢，他们怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Ils sont gentils et patients.",
+          "Ma mère est infirmière et mon père est ingénieur."
+        ],
+        "translation": "他们很和蔼，很有耐心。我妈妈是护士，我爸爸是工程师。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Vous avez un animal ?"],
+        "translation": "你们有宠物吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Oui, nous avons un chien.",
+          "Il s'appelle Rex et il est très drôle."
+        ],
+        "translation": "是的，我们有一只狗。它叫雷克斯，非常有趣。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "cinq",
+        "pronunciation": "sɛ̃k",
+        "translation": "五",
+        "partOfSpeech": "数词",
+        "example": "Nous sommes cinq à la maison : mes parents, mes deux frères et moi.",
+        "exampleTranslation": "我们家里有五口人：我的父母、我的两个兄弟和我。"
+      },
+      {
+        "word": "parent",
+        "pronunciation": "paʁɑ̃",
+        "translation": "父母（复数）",
+        "partOfSpeech": "名词",
+        "example": "Et tes parents, ils sont comment ?",
+        "exampleTranslation": "你的父母呢，他们怎么样？"
+      },
+      {
+        "word": "deux",
+        "pronunciation": "dø",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "Nous sommes cinq à la maison : mes parents, mes deux frères et moi.",
+        "exampleTranslation": "我们家里有五口人：我的父母、我的两个兄弟和我。"
+      },
+      {
+        "word": "Claire",
+        "pronunciation": "klɛʁ",
+        "translation": "克莱尔（人名）",
+        "partOfSpeech": "名词",
+        "example": "Ma mère s'appelle Claire et elle est médecin.",
+        "exampleTranslation": "我母亲叫克莱尔，她是医生。"
+      },
+      {
+        "word": "médecin",
+        "pronunciation": "medsɛ̃",
+        "translation": "医生",
+        "partOfSpeech": "名词",
+        "example": "Ma mère s'appelle Claire et elle est médecin.",
+        "exampleTranslation": "我母亲叫克莱尔，她是医生。"
+      },
+      {
+        "word": "professeur",
+        "pronunciation": "pʁɔfɛsœʁ",
+        "translation": "教师",
+        "partOfSpeech": "名词",
+        "example": "Mon père, Paul, est professeur de musique.",
+        "exampleTranslation": "我父亲保罗是音乐教师。"
+      },
+      {
+        "word": "quarante-cinq",
+        "pronunciation": "kaʁɑ̃t.sɛ̃k",
+        "translation": "四十五",
+        "partOfSpeech": "数词",
+        "example": "Il a quarante-cinq ans et il aime beaucoup son travail.",
+        "exampleTranslation": "他四十五岁，非常喜欢他的工作。"
+      },
+      {
+        "word": "an",
+        "pronunciation": "ɑ̃",
+        "translation": "年；岁",
+        "partOfSpeech": "名词",
+        "example": "Mon frère s'appelle Léo et ma sœur s'appelle Emma. Léo a dix ans et Emma a sept ans.",
+        "exampleTranslation": "我弟弟叫莱奥，我妹妹叫艾玛。莱奥十岁，艾玛七岁。"
+      },
+      {
+        "word": "Hugo",
+        "pronunciation": "yɡo",
+        "translation": "雨果（人名）",
+        "partOfSpeech": "名词",
+        "example": "Mes frères s'appellent Lucas et Hugo.",
+        "exampleTranslation": "我的兄弟们叫卢卡斯和雨果。"
+      },
+      {
+        "word": "finir",
+        "pronunciation": "finiʁ",
+        "translation": "完成；结束",
+        "partOfSpeech": "动词",
+        "example": "Lucas a dix-huit ans et il finit ses études cette année.",
+        "exampleTranslation": "卢卡斯十八岁，他今年完成学业。"
+      },
+      {
+        "word": "année",
+        "pronunciation": "ane",
+        "translation": "年",
+        "partOfSpeech": "名词",
+        "example": "Lucas a dix-huit ans et il finit ses études cette année.",
+        "exampleTranslation": "卢卡斯十八岁，他今年完成学业。"
+      },
+      {
+        "word": "quinze",
+        "pronunciation": "kɛ̃z",
+        "translation": "十五",
+        "partOfSpeech": "数词",
+        "example": "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "exampleTranslation": "雨果呢，他十五岁，总是挑选电子游戏。"
+      },
+      {
+        "word": "choisir",
+        "pronunciation": "/ʃwaziʁ/",
+        "translation": "选择",
+        "partOfSpeech": "动词",
+        "example": "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "exampleTranslation": "雨果，他十五岁，他总是选择电子游戏。"
+      },
+      {
+        "word": "toujours",
+        "pronunciation": "/tuʒuʁ/",
+        "translation": "总是",
+        "partOfSpeech": "副词",
+        "example": "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "exampleTranslation": "雨果，他十五岁，他总是选择电子游戏。"
+      },
+      {
+        "word": "jeu",
+        "pronunciation": "/ʒø/",
+        "translation": "游戏",
+        "partOfSpeech": "名词",
+        "example": "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "exampleTranslation": "雨果，他十五岁，他总是选择电子游戏。"
+      },
+      {
+        "word": "vidéo",
+        "pronunciation": "/video/",
+        "translation": "视频的；电子（用于“电子游戏”）",
+        "partOfSpeech": "名词",
+        "example": "Hugo, lui, a quinze ans et il choisit toujours des jeux vidéo.",
+        "exampleTranslation": "雨果，他十五岁，他总是选择电子游戏。"
+      },
+      {
+        "word": "Minou",
+        "pronunciation": "/minu/",
+        "translation": "米努（猫的名字）",
+        "partOfSpeech": "名词",
+        "example": "Nous avons aussi un chat qui s'appelle Minou.",
+        "exampleTranslation": "我们还有一只猫，它叫米努。"
+      },
+      {
+        "word": "tout",
+        "pronunciation": "/tu/",
+        "translation": "所有人；大家",
+        "partOfSpeech": "代词",
+        "example": "Le soir, nous sommes tous ensemble et nous parlons de notre journée.",
+        "exampleTranslation": "晚上，我们大家在一起，谈论我们的一天。"
+      },
+      {
+        "word": "journée",
+        "pronunciation": "/ʒuʁne/",
+        "translation": "一天；白天",
+        "partOfSpeech": "名词",
+        "example": "Le soir, nous sommes tous ensemble et nous parlons de notre journée.",
+        "exampleTranslation": "晚上，我们大家在一起，谈论我们的一天。"
+      },
+      {
+        "word": "heureux",
+        "pronunciation": "/øʁø/",
+        "translation": "幸福的；快乐的",
+        "partOfSpeech": "形容词",
+        "example": "J'aime ma famille et je suis très heureuse.",
+        "exampleTranslation": "我爱我的家人，我非常幸福。"
+      },
+      {
+        "word": "plus",
+        "pronunciation": "/ply/",
+        "translation": "更（用于构成比较级）",
+        "partOfSpeech": "副词",
+        "example": "Oui, j'ai un frère et une sœur. Ils sont plus jeunes que moi.",
+        "exampleTranslation": "是的，我有一个弟弟和一个妹妹。他们比我小。"
+      },
+      {
+        "word": "comment",
+        "pronunciation": "/kɔmɑ̃/",
+        "translation": "怎么；如何（用于询问名字）",
+        "partOfSpeech": "副词",
+        "example": "Ils s'appellent comment ?",
+        "exampleTranslation": "他们叫什么名字？"
+      },
+      {
+        "word": "Léo",
+        "pronunciation": "/leo/",
+        "translation": "莱奥（人名）",
+        "partOfSpeech": "名词",
+        "example": "Mon frère s'appelle Léo et ma sœur s'appelle Emma. Léo a dix ans et Emma a sept ans.",
+        "exampleTranslation": "我弟弟叫莱奥，我妹妹叫艾玛。莱奥十岁，艾玛七岁。"
+      },
+      {
+        "word": "dix",
+        "pronunciation": "/dis/",
+        "translation": "十",
+        "partOfSpeech": "数词",
+        "example": "Mon frère s'appelle Léo et ma sœur s'appelle Emma. Léo a dix ans et Emma a sept ans.",
+        "exampleTranslation": "我弟弟叫莱奥，我妹妹叫艾玛。莱奥十岁，艾玛七岁。"
+      },
+      {
+        "word": "sept",
+        "pronunciation": "sɛt",
+        "translation": "七",
+        "partOfSpeech": "数词",
+        "example": "Mon frère s'appelle Léo et ma sœur s'appelle Emma. Léo a dix ans et Emma a sept ans.",
+        "exampleTranslation": "我弟弟叫莱奥，我妹妹叫艾玛。莱奥十岁，艾玛七岁。"
+      },
+      {
+        "word": "proche",
+        "pronunciation": "pʁɔʃ",
+        "translation": "亲近的，关系好的",
+        "partOfSpeech": "形容词",
+        "example": "Tu es proche d'eux ?",
+        "exampleTranslation": "你和他们关系好吗？"
+      },
+      {
+        "word": "eux",
+        "pronunciation": "ø",
+        "translation": "他们（重读人称代词）",
+        "partOfSpeech": "代词",
+        "example": "Tu es proche d'eux ?",
+        "exampleTranslation": "你和他们关系好吗？"
+      },
+      {
+        "word": "jouer",
+        "pronunciation": "ʒwe",
+        "translation": "玩耍",
+        "partOfSpeech": "动词",
+        "example": "Oui, nous sommes très proches. Nous jouons souvent ensemble.",
+        "exampleTranslation": "是的，我们非常亲近。我们经常一起玩。"
+      },
+      {
+        "word": "patient",
+        "pronunciation": "pasjɑ̃",
+        "translation": "有耐心的",
+        "partOfSpeech": "形容词",
+        "example": "Ils sont gentils et patients. Ma mère est infirmière et mon père est ingénieur.",
+        "exampleTranslation": "他们很和蔼，很有耐心。我妈妈是护士，我爸爸是工程师。"
+      },
+      {
+        "word": "infirmier",
+        "pronunciation": "ɛ̃fiʁmje",
+        "translation": "护士",
+        "partOfSpeech": "名词",
+        "example": "Ils sont gentils et patients. Ma mère est infirmière et mon père est ingénieur.",
+        "exampleTranslation": "他们很和蔼，很有耐心。我妈妈是护士，我爸爸是工程师。"
+      },
+      {
+        "word": "ingénieur",
+        "pronunciation": "ɛ̃ʒenjœʁ",
+        "translation": "工程师",
+        "partOfSpeech": "名词",
+        "example": "Ils sont gentils et patients. Ma mère est infirmière et mon père est ingénieur.",
+        "exampleTranslation": "他们很和蔼，很有耐心。我妈妈是护士，我爸爸是工程师。"
+      },
+      {
+        "word": "animal",
+        "pronunciation": "animal",
+        "translation": "动物",
+        "partOfSpeech": "名词",
+        "example": "Vous avez un animal ?",
+        "exampleTranslation": "你们有宠物吗？"
+      },
+      {
+        "word": "chien",
+        "pronunciation": "ʃjɛ̃",
+        "translation": "狗",
+        "partOfSpeech": "名词",
+        "example": "Oui, nous avons un chien. Il s'appelle Rex et il est très drôle.",
+        "exampleTranslation": "是的，我们有一只狗。它叫雷克斯，非常有趣。"
+      },
+      {
+        "word": "Rex",
+        "pronunciation": "ʁɛks",
+        "translation": "雷克斯（狗的名字）",
+        "partOfSpeech": "名词",
+        "example": "Oui, nous avons un chien. Il s'appelle Rex et il est très drôle.",
+        "exampleTranslation": "是的，我们有一只狗。它叫雷克斯，非常有趣。"
+      },
+      {
+        "word": "drôle",
+        "pronunciation": "dʁol",
+        "translation": "有趣的，好玩的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, nous avons un chien. Il s'appelle Rex et il est très drôle.",
+        "exampleTranslation": "是的，我们有一只狗。它叫雷克斯，非常有趣。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第二组规则动词的现在时变位\n\n法语动词分为三组：第一组动词除 aller 外以 -er 结尾（如 parler），第二组规则动词以 -ir 结尾（如 finir），但并非所有以 -ir 结尾的动词都属于第二组（如 partir、venir、dormir 属于第三组），第三组是其余动词（包括许多不规则动词）。本课重点学习第二组规则动词和两个常用不规则动词。\n\n### 第二组规则动词（-ir 结尾）\n\n第二组动词的变位规则是：去掉词尾 -ir，加上以下词尾：\n\n| 主语 | 词尾 | finir（完成） | choisir（选择） |\n|------|------|---------------|-----------------|\n| je | -is | je finis | je choisis |\n| tu | -is | tu finis | tu choisis |\n| il/elle | -it | il finit | il choisit |\n| nous | -issons | nous finissons | nous choisissons |\n| vous | -issez | vous finissez | vous choisissez |\n| ils/elles | -issent | ils finissent | ils choisissent |\n\n注意：复数形式（nous, vous, ils/elles）的词尾中有 -iss-，这是第二组动词的标志。\n\n### 常用不规则动词：être（是）和 avoir（有）\n\n这两个动词非常常用，但变位不规则，需要单独记忆。\n\n#### être（是）\n\n| 主语 | 变位 |\n|------|------|\n| je | suis |\n| tu | es |\n| il/elle | est |\n| nous | sommes |\n| vous | êtes |\n| ils/elles | sont |\n\n例句：Je suis étudiant.（我是学生。）Elle est médecin.（她是医生。）Nous sommes amis.（我们是朋友。）\n\n#### avoir（有）\n\n| 主语 | 变位 |\n|------|------|\n| j' | ai |\n| tu | as |\n| il/elle | a |\n| nous | avons |\n| vous | avez |\n| ils/elles | ont |\n\n注意：je 和 avoir 搭配时要缩写成 j'ai。\n\n例句：J'ai un frère.（我有一个兄弟。）Tu as raison.（你说得对。）Il a dix ans.（他十岁。）\n\n### 否定与疑问\n\n否定：在动词前加 ne，动词后加 pas。例如：Je ne suis pas professeur.（我不是老师。）Il n'a pas de sœur.（他没有姐妹。）\n\n疑问：语调疑问句（句末升调）或倒装。例如：Tu es français ?（你是法国人吗？）As-tu un chat ?（你有猫吗？）\n\n### 小结\n\n- 第二组动词以 -ir 结尾，变位时复数加 -iss-。\n- être 和 avoir 是不规则动词，必须熟记变位。\n- 否定用 ne... pas，疑问可用语调或倒装。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位：Nous ______ nos devoirs. (finir)",
+        "options": ["finissons", "finissez", "finissent", "finis"],
+        "answer": 0,
+        "explanation": "Nous 对应第二组动词的词尾是 -issons，所以 finir 变为 finissons。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位：Ils ______ une grande maison. (avoir)",
+        "options": ["ont", "sont", "avez", "as"],
+        "answer": 0,
+        "explanation": "Ils 对应 avoir 的变位是 ont。sont 是 être 的变位。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je ______ étudiant. (être)",
+        "options": [],
+        "answer": "suis",
+        "explanation": "Je 对应 être 的变位是 suis。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Elle ______ un chat. (avoir)",
+        "options": [],
+        "answer": "a",
+        "explanation": "Elle 对应 avoir 的变位是 a。"
+      }
+    ]
+  },
+  "title": "第7课：第二组规则动词与常用不规则动词"
+}

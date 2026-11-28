@@ -1,0 +1,325 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, un touriste cherche la gare.",
+        "Il ne connaît pas la ville.",
+        "Il demande à une passante : « Excusez-moi, où est la gare, s'il vous plaît ? »"
+      ],
+      [
+        "La passante répond : « Allez tout droit, puis tournez à gauche au feu. »",
+        "Le touriste remercie et suit les indications.",
+        "Il marche pendant cinq minutes."
+      ],
+      [
+        "Il voit un parc sur sa droite.",
+        "Il traverse la rue et continue.",
+        "Enfin, il arrive devant la gare."
+      ],
+      [
+        "Il est content et dit : « Merci beaucoup ! »",
+        "La gare est plus grande que son hôtel.",
+        "Il prend son train à 15 heures."
+      ]
+    ],
+    "translation": "今天，一位游客在找火车站。他不认识这个城市。他向一位路人询问：“打扰一下，请问火车站在哪里？”路人回答：“一直往前走，然后在红绿灯处左转。”游客道谢并按照指示走。他走了五分钟。他看到右边有一个公园。他穿过马路继续走。最后，他来到了火车站前面。他很高兴地说：“非常感谢！”火车站比他的旅馆大。他乘坐下午3点的火车。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Touriste",
+        "sentences": [
+          "Excusez-moi, madame.",
+          "Je cherche la gare.",
+          "Où est-elle, s'il vous plaît ?"
+        ],
+        "translation": "打扰一下，女士。我在找火车站。请问它在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Passante",
+        "sentences": [
+          "La gare ?",
+          "Allez tout droit jusqu'au feu.",
+          "Ensuite, tournez à gauche."
+        ],
+        "translation": "火车站？一直走到红绿灯。然后左转。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Touriste",
+        "sentences": ["D'accord.", "C'est loin d'ici ?"],
+        "translation": "好的。离这里远吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Passante",
+        "sentences": [
+          "Non, c'est à dix minutes à pied.",
+          "La gare est en face du parc."
+        ],
+        "translation": "不，步行十分钟。火车站在公园对面。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Touriste",
+        "sentences": ["Merci beaucoup !", "Vous êtes très aimable."],
+        "translation": "非常感谢！您真热心。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Passante",
+        "sentences": ["Je vous en prie.", "Bon voyage !"],
+        "translation": "不客气。旅途愉快！",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "passant",
+        "pronunciation": "pasɑ̃",
+        "translation": "路人，过路人",
+        "partOfSpeech": "名词",
+        "example": "Il demande à une passante : « Excusez-moi, où est la gare, s'il vous plaît ? »",
+        "exampleTranslation": "他问一位路人：“打扰一下，请问火车站在哪里？”"
+      },
+      {
+        "word": "excuser",
+        "pronunciation": "ɛkskyze",
+        "translation": "原谅，宽恕（用于Excusez-moi表示“打扰一下/对不起”）",
+        "partOfSpeech": "动词",
+        "example": "Excusez-moi, madame. Je cherche la gare. Où est-elle, s'il vous plaît ?",
+        "exampleTranslation": "打扰一下，女士。我在找火车站。请问它在哪里？"
+      },
+      {
+        "word": "droit",
+        "pronunciation": "dʁwa",
+        "translation": "直（tout droit：一直向前）",
+        "partOfSpeech": "名词",
+        "example": "La gare ? Allez tout droit jusqu'au feu. Ensuite, tournez à gauche.",
+        "exampleTranslation": "火车站？一直走到红绿灯。然后左转。"
+      },
+      {
+        "word": "puis",
+        "pronunciation": "pɥi",
+        "translation": "然后，接着",
+        "partOfSpeech": "副词",
+        "example": "La passante répond : « Allez tout droit, puis tournez à gauche au feu. »",
+        "exampleTranslation": "那位路人回答说：“一直往前走，然后在红绿灯处向左转。”"
+      },
+      {
+        "word": "tourner",
+        "pronunciation": "tuʁne",
+        "translation": "转，转弯",
+        "partOfSpeech": "动词",
+        "example": "La gare ? Allez tout droit jusqu'au feu. Ensuite, tournez à gauche.",
+        "exampleTranslation": "火车站？一直走到红绿灯。然后左转。"
+      },
+      {
+        "word": "gauche",
+        "pronunciation": "ɡoʃ",
+        "translation": "左边（à gauche：向左）",
+        "partOfSpeech": "名词",
+        "example": "La gare ? Allez tout droit jusqu'au feu. Ensuite, tournez à gauche.",
+        "exampleTranslation": "火车站？一直走到红绿灯。然后左转。"
+      },
+      {
+        "word": "feu",
+        "pronunciation": "fø",
+        "translation": "红绿灯，交通信号灯",
+        "partOfSpeech": "名词",
+        "example": "La gare ? Allez tout droit jusqu'au feu. Ensuite, tournez à gauche.",
+        "exampleTranslation": "火车站？一直走到红绿灯。然后左转。"
+      },
+      {
+        "word": "remercier",
+        "pronunciation": "ʁəmɛʁsje",
+        "translation": "感谢，道谢",
+        "partOfSpeech": "动词",
+        "example": "Le touriste remercie et suit les indications.",
+        "exampleTranslation": "那位游客道了谢，并按照指示走。"
+      },
+      {
+        "word": "suivre",
+        "pronunciation": "sɥivʁ",
+        "translation": "跟随，按照（指示）走",
+        "partOfSpeech": "动词",
+        "example": "Le touriste remercie et suit les indications.",
+        "exampleTranslation": "那位游客道了谢，并按照指示走。"
+      },
+      {
+        "word": "indication",
+        "pronunciation": "ɛ̃dikasjɔ̃",
+        "translation": "指示，指引",
+        "partOfSpeech": "名词",
+        "example": "Le touriste remercie et suit les indications.",
+        "exampleTranslation": "那位游客道了谢，并按照指示走。"
+      },
+      {
+        "word": "marche",
+        "pronunciation": "maʁʃ",
+        "translation": "行走，步行（此处为动词marcher的名词化用法，指走路这一动作）",
+        "partOfSpeech": "名词",
+        "example": "Il marche pendant cinq minutes.",
+        "exampleTranslation": "他步行了五分钟。"
+      },
+      {
+        "word": "pendant",
+        "pronunciation": "pɑ̃dɑ̃",
+        "translation": "在……期间，持续（时间）",
+        "partOfSpeech": "后置词",
+        "example": "Il marche pendant cinq minutes.",
+        "exampleTranslation": "他步行了五分钟。"
+      },
+      {
+        "word": "minute",
+        "pronunciation": "/minyt/",
+        "translation": "分钟",
+        "partOfSpeech": "名词",
+        "example": "Non, c'est à dix minutes à pied. La gare est en face du parc.",
+        "exampleTranslation": "不，步行十分钟。火车站在公园对面。"
+      },
+      {
+        "word": "droite",
+        "pronunciation": "/dʁwat/",
+        "translation": "右边",
+        "partOfSpeech": "名词",
+        "example": "Il voit un parc sur sa droite.",
+        "exampleTranslation": "他看到右边有一个公园。"
+      },
+      {
+        "word": "traverser",
+        "pronunciation": "/tʁavɛʁse/",
+        "translation": "穿过，横穿",
+        "partOfSpeech": "动词",
+        "example": "Il traverse la rue et continue.",
+        "exampleTranslation": "他穿过马路，继续往前走。"
+      },
+      {
+        "word": "rue",
+        "pronunciation": "/ʁy/",
+        "translation": "街道，马路",
+        "partOfSpeech": "名词",
+        "example": "Il traverse la rue et continue.",
+        "exampleTranslation": "他穿过马路，继续往前走。"
+      },
+      {
+        "word": "continuer",
+        "pronunciation": "/kɔ̃tinɥe/",
+        "translation": "继续",
+        "partOfSpeech": "动词",
+        "example": "Il traverse la rue et continue.",
+        "exampleTranslation": "他穿过马路，继续往前走。"
+      },
+      {
+        "word": "content",
+        "pronunciation": "/kɔ̃tɑ̃/",
+        "translation": "高兴的，满意的",
+        "partOfSpeech": "形容词",
+        "example": "Il est content et dit : « Merci beaucoup ! »",
+        "exampleTranslation": "他很高兴，说道：“非常感谢！”"
+      },
+      {
+        "word": "hôtel",
+        "pronunciation": "/otɛl/",
+        "translation": "旅馆，酒店",
+        "partOfSpeech": "名词",
+        "example": "La gare est plus grande que son hôtel.",
+        "exampleTranslation": "火车站比他的旅馆大。"
+      },
+      {
+        "word": "train",
+        "pronunciation": "/tʁɛ̃/",
+        "translation": "火车",
+        "partOfSpeech": "名词",
+        "example": "Il prend son train à 15 heures.",
+        "exampleTranslation": "他坐15点的火车。"
+      },
+      {
+        "word": "madame",
+        "pronunciation": "/madam/",
+        "translation": "女士，夫人",
+        "partOfSpeech": "名词",
+        "example": "Excusez-moi, madame. Je cherche la gare. Où est-elle, s'il vous plaît ?",
+        "exampleTranslation": "打扰一下，女士。我在找火车站。请问它在哪里？"
+      },
+      {
+        "word": "jusque",
+        "pronunciation": "/ʒysk/",
+        "translation": "直到，到……为止",
+        "partOfSpeech": "后置词",
+        "example": "La gare ? Allez tout droit jusqu'au feu. Ensuite, tournez à gauche.",
+        "exampleTranslation": "火车站？一直走到红绿灯。然后左转。"
+      },
+      {
+        "word": "pied",
+        "pronunciation": "/pje/",
+        "translation": "脚（à pied：步行）",
+        "partOfSpeech": "名词",
+        "example": "Non, c'est à dix minutes à pied. La gare est en face du parc.",
+        "exampleTranslation": "不，步行十分钟。火车站在公园对面。"
+      },
+      {
+        "word": "face",
+        "pronunciation": "/fas/",
+        "translation": "面，正面（en face de：在……对面）",
+        "partOfSpeech": "名词",
+        "example": "Non, c'est à dix minutes à pied. La gare est en face du parc.",
+        "exampleTranslation": "不，步行十分钟。火车站在公园对面。"
+      },
+      {
+        "word": "aimable",
+        "pronunciation": "/ɛ.mabl/",
+        "translation": "亲切的，和蔼可亲的，热情的",
+        "partOfSpeech": "形容词",
+        "example": "Merci beaucoup ! Vous êtes très aimable.",
+        "exampleTranslation": "非常感谢！您真热心。"
+      },
+      {
+        "word": "prier",
+        "pronunciation": "/pʁi.je/",
+        "translation": "（Je vous en prie）不客气，请别客气",
+        "partOfSpeech": "动词",
+        "example": "Je vous en prie. Bon voyage !",
+        "exampleTranslation": "不客气。旅途愉快！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 命令式（您/你）\n\n法语命令式用于发出指令、建议或请求。本课重点学习对**您**（vous）和对**你**（tu）的命令式。\n\n### 构成\n\n命令式使用现在时变位，但**省略主语代词**。\n\n- 对 **vous**（您/你们）：使用现在时第二人称复数形式。\n  - *aller* → **allez**（您走吧）\n  - *tourner* → **tournez**（您转弯吧）\n  - *continuer* → **continuez**（您继续吧）\n  - *être* → **soyez**（请您…）\n  - *avoir* → **ayez**（请您有…）\n\n- 对 **tu**（你）：使用现在时第二人称单数形式，但**第一组动词（-er）去掉词尾 -s**。\n  - *aller* → **va**（你走吧）\n  - *tourner* → **tourne**（你转弯吧）\n  - *continuer* → **continue**（你继续吧）\n  - *être* → **sois**（你…吧）\n  - *avoir* → **aie**（你…吧）\n\n### 例句\n\n- **Allez** tout droit !（您一直往前走！）\n- **Tournez** à gauche !（您左转！）\n- **Va** tout droit !（你一直往前走！）\n- **Tourne** à droite !（你右转！）\n\n### 礼貌请求\n\n在问路时，常用 **Excusez-moi**（打扰一下）和 **s'il vous plaît**（请）。\n\n- **Excusez-moi**, où est la gare ?（打扰一下，火车站在哪里？）\n- **Pouvez-vous** m'aider ?（您能帮我吗？）\n\n## 方位介词（在…里/上/下等）\n\n方位介词用于描述位置。\n\n| 法语 | 中文 | 例句 |\n|------|------|------|\n| **dans** | 在…里 | La gare est **dans** la ville. |\n| **sur** | 在…上 | Le livre est **sur** la table. |\n| **sous** | 在…下 | Le chat est **sous** la chaise. |\n| **devant** | 在…前面 | Il est **devant** la gare. |\n| **derrière** | 在…后面 | Le parc est **derrière** l'hôtel. |\n| **à côté de** | 在…旁边 | La banque est **à côté de** la poste. |\n| **en face de** | 在…对面 | La gare est **en face du** parc. |\n| **à droite de** | 在…右边 | Le café est **à droite de** la rue. |\n| **à gauche de** | 在…左边 | La pharmacie est **à gauche de** l'école. |\n| **près de** | 在…附近 | J'habite **près de** la gare. |\n| **loin de** | 离…远 | C'est **loin d'**ici. |\n\n### 注意\n\n- **de** 与定冠词缩合：**de + le = du**，**de + les = des**。\n  - *en face du parc*（在公园对面）\n  - *à côté des magasins*（在商店旁边）\n\n- **à** 与定冠词缩合：**à + le = au**，**à + les = aux**。\n  - *au feu*（在红绿灯处）\n  - *aux feux*（在红绿灯处，复数）\n\n### 常用问路句型\n\n- Où est la gare, s'il vous plaît ?（请问火车站在哪里？）\n- C'est loin d'ici ?（离这里远吗？）\n- Comment aller à la gare ?（怎么去火车站？）\n- Est-ce qu'il y a une banque près d'ici ?（这附近有银行吗？）\n\n### 指路常用表达\n\n- Allez tout droit.（一直往前走。）\n- Tournez à gauche / à droite.（左转/右转。）\n- Traversez la rue.（穿过马路。）\n- Continuez jusqu'au feu.（一直走到红绿灯。）\n- C'est à dix minutes à pied.（步行十分钟。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的命令式形式（对vous）：______ tout droit, s'il vous plaît.",
+        "options": ["Allez", "Va", "Aller", "Allez-vous"],
+        "answer": 0,
+        "explanation": "对vous的命令式使用现在时第二人称复数形式，aller的vous形式是allez。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的方位介词：La gare est ______ du parc.（火车站在公园对面。）",
+        "options": ["dans", "sur", "en face", "sous"],
+        "answer": 2,
+        "explanation": "en face de 表示“在…对面”，de与le缩合为du，所以是en face du parc。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用命令式填空（对tu）：______ à gauche !（你左转！）",
+        "answer": "Tourne",
+        "explanation": "对tu的命令式，第一组动词tourner去掉词尾-s，变为tourne。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用方位介词填空：Le chat est ______ la table.（猫在桌子下面。）",
+        "answer": "sous",
+        "explanation": "sous表示“在…下面”。"
+      }
+    ]
+  },
+  "title": "第19课：问路与指路"
+}

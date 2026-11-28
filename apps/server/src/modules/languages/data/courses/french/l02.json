@@ -1,0 +1,397 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marie est dans sa chambre.",
+        "Elle a un livre et une revue sur la table."
+      ],
+      [
+        "Sur la table, il y a aussi un stylo et une montre.",
+        "Marie prend le livre et lit une page."
+      ],
+      [
+        "Soudain, elle voit un chat sous la chaise.",
+        "Le chat a un petit collier rouge."
+      ],
+      [
+        "Marie sourit et dit : « C'est un chat mignon ! »",
+        "Elle cherche une assiette pour le lait du chat."
+      ]
+    ],
+    "translation": "玛丽在她的房间里。她有一本书和一本杂志在桌子上。桌子上还有一个钢笔和一块手表。玛丽拿起书读了一页。突然，她看到椅子下有一只猫。这只猫有一个红色的小项圈。玛丽笑了，说：“这是一只可爱的猫！”她找一个盘子给猫喝牛奶。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Bonjour, Marie ! Qu'est-ce que c'est ?"],
+        "translation": "你好，玛丽！这是什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Bonjour, Paul ! C'est un livre."],
+        "translation": "你好，保罗！这是一本书。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Et ça, c'est une revue ?"],
+        "translation": "那这个是一本杂志吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, c'est une revue.", "Et voilà un stylo."],
+        "translation": "是的，这是一本杂志。这是一支钢笔。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu as une montre aussi ?"],
+        "translation": "你还有一块手表吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, j'ai une montre.",
+          "Regarde, c'est une belle montre."
+        ],
+        "translation": "是的，我有一块手表。看，这是一块漂亮的手表。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Et qu'est-ce qu'il y a sous la chaise ?"],
+        "translation": "那椅子下面有什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'est un chat !", "Il a un collier rouge."],
+        "translation": "是一只猫！它有一个红色的项圈。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 名词的阴阳性\n\n法语中，所有名词都有性别：**阳性（masculin）** 或 **阴性（féminin）**。这与中文不同，中文名词没有语法性别，所以需要特别记忆。\n\n### 如何判断名词的阴阳性？\n\n虽然没有绝对规则，但有一些常见规律：\n\n| 词尾 | 通常性别 | 例子 |\n|------|----------|------|\n| -age, -ment, -eau | 阳性 | un fromage (奶酪), un appartement (公寓), un bateau (船) |\n| -tion, -té, -ette | 阴性 | une nation (国家), une liberté (自由), une assiette (盘子) |\n| -e | 常为阴性 | une chaise (椅子), une table (桌子) |\n\n**注意**：这些规律有例外，最好在学习每个名词时记住它的冠词。\n\n### 不定冠词\n\n不定冠词表示“一个/一些”，用于不特指的名词。\n\n| 性别/数 | 不定冠词 | 例子 |\n|---------|----------|------|\n| 阳性单数 | un | un livre (一本书) |\n| 阴性单数 | une | une revue (一本杂志) |\n| 复数 | des | des livres (一些书) |\n\n### 用法\n\n- 首次提到某物时用不定冠词：J'ai **un** chat. (我有一只猫。)\n- 泛指一类事物：**Un** chat est un animal. (猫是一种动物。)\n- 复数表示不确定的数量：Il y a **des** livres sur la table. (桌上有一些书。)\n\n### 否定句中的不定冠词\n\n在否定句中，不定冠词 un/une/des 通常变为 **de**：\n\n- J'ai un chat. → Je n'ai **pas de** chat. (我没有猫。)\n- Il y a des livres. → Il n'y a **pas de** livres. (没有书。)\n\n### 与英语对比\n\n英语中 a/an 不分性别，而法语中 un 用于阳性，une 用于阴性。例如：\n\n- a book → un livre (阳性)\n- a table → une table (阴性)\n\n记住名词的性别是学习法语的重要基础。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的不定冠词：___ livre",
+        "options": ["un", "une", "des", "de"],
+        "answer": 0,
+        "explanation": "livre（书）是阳性单数名词，所以用 un。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的不定冠词：___ montre",
+        "options": ["un", "une", "des", "de"],
+        "answer": 1,
+        "explanation": "montre（手表）是阴性单数名词，所以用 une。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的不定冠词填空：J'ai ___ chat. (我有一只猫。)",
+        "answer": "un",
+        "explanation": "chat（猫）是阳性单数名词，所以用 un。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的不定冠词填空：Il y a ___ assiettes sur la table. (桌上有一些盘子。)",
+        "answer": "des",
+        "explanation": "assiettes 是复数名词，所以用 des。"
+      }
+    ]
+  },
+  "title": "第2课：名词的阴阳性与不定冠词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "son",
+        "pronunciation": "sɔ̃",
+        "translation": "她的（形容词性物主代词，修饰阴性名词）",
+        "partOfSpeech": "形容词",
+        "example": "Marie est dans sa chambre.",
+        "exampleTranslation": "玛丽在她的房间里。"
+      },
+      {
+        "word": "chambre",
+        "pronunciation": "ʃɑ̃bʁ",
+        "translation": "房间，卧室",
+        "partOfSpeech": "名词",
+        "example": "Marie est dans sa chambre.",
+        "exampleTranslation": "玛丽在她的房间里。"
+      },
+      {
+        "word": "elle",
+        "pronunciation": "ɛl",
+        "translation": "她（主语人称代词）",
+        "partOfSpeech": "代词",
+        "example": "Elle a un livre et une revue sur la table.",
+        "exampleTranslation": "她有一本书和一本杂志在桌子上。"
+      },
+      {
+        "word": "avoir",
+        "pronunciation": "avwaʁ",
+        "translation": "有（表示拥有）",
+        "partOfSpeech": "动词",
+        "example": "Tu as une montre aussi ?",
+        "exampleTranslation": "你还有一块手表吗？"
+      },
+      {
+        "word": "livre",
+        "pronunciation": "livʁ",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, Paul ! C'est un livre.",
+        "exampleTranslation": "你好，保罗！这是一本书。"
+      },
+      {
+        "word": "revue",
+        "pronunciation": "ʁəvy",
+        "translation": "杂志",
+        "partOfSpeech": "名词",
+        "example": "Et ça, c'est une revue ?",
+        "exampleTranslation": "那这个是一本杂志吗？"
+      },
+      {
+        "word": "sur",
+        "pronunciation": "syʁ",
+        "translation": "在……上面",
+        "partOfSpeech": "后置词",
+        "example": "Elle a un livre et une revue sur la table.",
+        "exampleTranslation": "她有一本书和一本杂志在桌子上。"
+      },
+      {
+        "word": "table",
+        "pronunciation": "tabl",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "Elle a un livre et une revue sur la table.",
+        "exampleTranslation": "她有一本书和一本杂志在桌子上。"
+      },
+      {
+        "word": "y",
+        "pronunciation": "i",
+        "translation": "那里（副词性代词，指代地点）",
+        "partOfSpeech": "代词",
+        "example": "Et qu'est-ce qu'il y a sous la chaise ?",
+        "exampleTranslation": "那椅子下面有什么？"
+      },
+      {
+        "word": "aussi",
+        "pronunciation": "osi",
+        "translation": "也，同样",
+        "partOfSpeech": "副词",
+        "example": "Tu as une montre aussi ?",
+        "exampleTranslation": "你还有一块手表吗？"
+      },
+      {
+        "word": "stylo",
+        "pronunciation": "stilo",
+        "translation": "钢笔，圆珠笔",
+        "partOfSpeech": "名词",
+        "example": "Oui, c'est une revue. Et voilà un stylo.",
+        "exampleTranslation": "是的，这是一本杂志。这是一支钢笔。"
+      },
+      {
+        "word": "montre",
+        "pronunciation": "mɔ̃tʁ",
+        "translation": "手表",
+        "partOfSpeech": "名词",
+        "example": "Tu as une montre aussi ?",
+        "exampleTranslation": "你还有一块手表吗？"
+      },
+      {
+        "word": "lire",
+        "pronunciation": "/liʁ/",
+        "translation": "读，阅读",
+        "partOfSpeech": "动词",
+        "example": "Marie prend le livre et lit une page.",
+        "exampleTranslation": "玛丽拿起书，读了一页。"
+      },
+      {
+        "word": "page",
+        "pronunciation": "/paʒ/",
+        "translation": "页，页面",
+        "partOfSpeech": "名词",
+        "example": "Marie prend le livre et lit une page.",
+        "exampleTranslation": "玛丽拿起书，读了一页。"
+      },
+      {
+        "word": "soudain",
+        "pronunciation": "/sudɛ̃/",
+        "translation": "突然，忽然",
+        "partOfSpeech": "副词",
+        "example": "Soudain, elle voit un chat sous la chaise.",
+        "exampleTranslation": "突然，她看见椅子下面有一只猫。"
+      },
+      {
+        "word": "voir",
+        "pronunciation": "/vwaʁ/",
+        "translation": "看见，看到",
+        "partOfSpeech": "动词",
+        "example": "Soudain, elle voit un chat sous la chaise.",
+        "exampleTranslation": "突然，她看见椅子下面有一只猫。"
+      },
+      {
+        "word": "chat",
+        "pronunciation": "/ʃa/",
+        "translation": "猫",
+        "partOfSpeech": "名词",
+        "example": "C'est un chat ! Il a un collier rouge.",
+        "exampleTranslation": "是一只猫！它有一个红色的项圈。"
+      },
+      {
+        "word": "sous",
+        "pronunciation": "/su/",
+        "translation": "在……下面",
+        "partOfSpeech": "后置词",
+        "example": "Et qu'est-ce qu'il y a sous la chaise ?",
+        "exampleTranslation": "那椅子下面有什么？"
+      },
+      {
+        "word": "chaise",
+        "pronunciation": "/ʃɛz/",
+        "translation": "椅子",
+        "partOfSpeech": "名词",
+        "example": "Et qu'est-ce qu'il y a sous la chaise ?",
+        "exampleTranslation": "那椅子下面有什么？"
+      },
+      {
+        "word": "petit",
+        "pronunciation": "/pəti/",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "Le chat a un petit collier rouge.",
+        "exampleTranslation": "这只猫有一个红色的小项圈。"
+      },
+      {
+        "word": "collier",
+        "pronunciation": "/kɔlje/",
+        "translation": "项圈",
+        "partOfSpeech": "名词",
+        "example": "C'est un chat ! Il a un collier rouge.",
+        "exampleTranslation": "是一只猫！它有一个红色的项圈。"
+      },
+      {
+        "word": "rouge",
+        "pronunciation": "/ʁuʒ/",
+        "translation": "红色的",
+        "partOfSpeech": "形容词",
+        "example": "C'est un chat ! Il a un collier rouge.",
+        "exampleTranslation": "是一只猫！它有一个红色的项圈。"
+      },
+      {
+        "word": "sourire",
+        "pronunciation": "/suʁiʁ/",
+        "translation": "微笑",
+        "partOfSpeech": "动词",
+        "example": "Marie sourit et dit : « C'est un chat mignon ! »",
+        "exampleTranslation": "玛丽微笑着说道：“是一只可爱的猫！”"
+      },
+      {
+        "word": "mignon",
+        "pronunciation": "/miɲɔ̃/",
+        "translation": "可爱的",
+        "partOfSpeech": "形容词",
+        "example": "Marie sourit et dit : « C'est un chat mignon ! »",
+        "exampleTranslation": "玛丽微笑着说道：“是一只可爱的猫！”"
+      },
+      {
+        "word": "chercher",
+        "pronunciation": "/ʃɛʁʃe/",
+        "translation": "寻找",
+        "partOfSpeech": "动词",
+        "example": "Elle cherche une assiette pour le lait du chat.",
+        "exampleTranslation": "她在找一个盘子来装猫的牛奶。"
+      },
+      {
+        "word": "assiette",
+        "pronunciation": "/asjɛt/",
+        "translation": "盘子",
+        "partOfSpeech": "名词",
+        "example": "Elle cherche une assiette pour le lait du chat.",
+        "exampleTranslation": "她在找一个盘子来装猫的牛奶。"
+      },
+      {
+        "word": "pour",
+        "pronunciation": "/puʁ/",
+        "translation": "为了；用于",
+        "partOfSpeech": "后置词",
+        "example": "Elle cherche une assiette pour le lait du chat.",
+        "exampleTranslation": "她在找一个盘子来装猫的牛奶。"
+      },
+      {
+        "word": "lait",
+        "pronunciation": "/lɛ/",
+        "translation": "牛奶",
+        "partOfSpeech": "名词",
+        "example": "Elle cherche une assiette pour le lait du chat.",
+        "exampleTranslation": "她在找一个盘子来装猫的牛奶。"
+      },
+      {
+        "word": "que",
+        "pronunciation": "/kə/",
+        "translation": "什么（疑问代词，用于 qu'est-ce que 结构）",
+        "partOfSpeech": "代词",
+        "example": "Bonjour, Marie ! Qu'est-ce que c'est ?",
+        "exampleTranslation": "你好，玛丽！这是什么？"
+      },
+      {
+        "word": "ça",
+        "pronunciation": "/sa/",
+        "translation": "这个；那个",
+        "partOfSpeech": "代词",
+        "example": "Et ça, c'est une revue ?",
+        "exampleTranslation": "那这个是一本杂志吗？"
+      },
+      {
+        "word": "voilà",
+        "pronunciation": "/vwala/",
+        "translation": "这就是；在那儿（用于引出或指出某物）",
+        "partOfSpeech": "感叹词",
+        "example": "Oui, c'est une revue. Et voilà un stylo.",
+        "exampleTranslation": "是的，这是一本杂志。这是一支钢笔。"
+      },
+      {
+        "word": "regarder",
+        "pronunciation": "/ʁəɡaʁde/",
+        "translation": "看",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'ai une montre. Regarde, c'est une belle montre.",
+        "exampleTranslation": "是的，我有一块手表。看，这是一块漂亮的手表。"
+      },
+      {
+        "word": "beau",
+        "pronunciation": "/bo/",
+        "translation": "漂亮的（阴性形式 belle）",
+        "partOfSpeech": "形容词",
+        "example": "Oui, j'ai une montre. Regarde, c'est une belle montre.",
+        "exampleTranslation": "是的，我有一块手表。看，这是一块漂亮的手表。"
+      },
+      {
+        "word": "qu'est-ce",
+        "pronunciation": "/kɛs/",
+        "translation": "什么（疑问代词，用于 qu'est-ce qu'il y a 结构）",
+        "partOfSpeech": "代词",
+        "example": "Et qu'est-ce qu'il y a sous la chaise ?",
+        "exampleTranslation": "那椅子下面有什么？"
+      },
+      {
+        "word": "qu'il",
+        "pronunciation": "/kil/",
+        "translation": "（连词 que + 代词 il 的缩合，用于 qu'est-ce qu'il y a 结构）",
+        "partOfSpeech": "连词",
+        "example": "Et qu'est-ce qu'il y a sous la chaise ?",
+        "exampleTranslation": "那椅子下面有什么？"
+      }
+    ]
+  }
+}

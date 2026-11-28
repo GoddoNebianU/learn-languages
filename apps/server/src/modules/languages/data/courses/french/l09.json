@@ -1,0 +1,244 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, c'est samedi. Marie et Paul parlent de leurs projets pour le week-end.",
+        "Paul demande : « Qu'est-ce que tu vas faire ce week-end ? »"
+      ],
+      [
+        "Marie répond : « Je vais aller à la bibliothèque samedi matin. Ensuite, je vais déjeuner avec ma sœur. »",
+        "Paul dit : « Moi, je vais aller au parc avec mes amis. Nous allons jouer au football. »"
+      ],
+      [
+        "Marie demande : « Est-ce que tu vas prendre le bus ? »",
+        "Paul répond : « Non, je vais y aller à vélo. Le parc n'est pas loin. »"
+      ],
+      [
+        "Marie dit : « Je vais aussi aller au cinéma dimanche soir. Tu veux venir ? »",
+        "Paul répond : « Oui, avec plaisir ! Je vais appeler Lucie. Elle va venir aussi. »"
+      ]
+    ],
+    "translation": "今天是星期六。玛丽和保罗谈论他们的周末计划。保罗问：“你这个周末打算做什么？”玛丽回答：“我打算星期六早上去图书馆。然后，我要和我的姐妹一起吃午饭。”保罗说：“我呢，我打算和朋友们去公园。我们要踢足球。”玛丽问：“你打算坐公交车去吗？”保罗回答：“不，我打算骑自行车去。公园不远。”玛丽说：“我星期日晚上还打算去电影院。你想来吗？”保罗回答：“好啊，乐意之至！我打算给露西打电话。她也会来的。”",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Salut, Marie ! Qu'est-ce que tu vas faire ce week-end ?"
+        ],
+        "translation": "你好，玛丽！你这个周末打算做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je vais aller à la bibliothèque samedi matin.",
+          "Et toi, Paul ?"
+        ],
+        "translation": "我打算星期六早上去图书馆。你呢，保罗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Moi, je vais aller au parc avec mes amis.",
+          "Nous allons jouer au football."
+        ],
+        "translation": "我呢，我打算和朋友们去公园。我们要踢足球。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu vas prendre le bus ?"],
+        "translation": "你打算坐公交车去吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Non, je vais y aller à vélo.",
+          "Le parc n'est pas loin."
+        ],
+        "translation": "不，我打算骑自行车去。公园不远。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je vais aussi aller au cinéma dimanche soir.",
+          "Tu veux venir ?"
+        ],
+        "translation": "我星期日晚上还打算去电影院。你想来吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, avec plaisir !",
+          "Je vais appeler Lucie.",
+          "Elle va venir aussi."
+        ],
+        "translation": "好啊，乐意之至！我打算给露西打电话。她也会来的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Super !", "Nous allons passer une bonne soirée."],
+        "translation": "太好了！我们会度过一个愉快的夜晚。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "samedi",
+        "pronunciation": "/samdi/",
+        "translation": "星期六",
+        "partOfSpeech": "名词",
+        "example": "Je vais aller à la bibliothèque samedi matin. Et toi, Paul ?",
+        "exampleTranslation": "我打算星期六早上去图书馆。你呢，保罗？"
+      },
+      {
+        "word": "projet",
+        "pronunciation": "/pʁɔʒɛ/",
+        "translation": "计划，打算",
+        "partOfSpeech": "名词",
+        "example": "Aujourd'hui, c'est samedi. Marie et Paul parlent de leurs projets pour le week-end.",
+        "exampleTranslation": "今天是星期六。玛丽和保罗在谈论他们周末的计划。"
+      },
+      {
+        "word": "bibliothèque",
+        "pronunciation": "/biblijɔtɛk/",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "Je vais aller à la bibliothèque samedi matin. Et toi, Paul ?",
+        "exampleTranslation": "我打算星期六早上去图书馆。你呢，保罗？"
+      },
+      {
+        "word": "au",
+        "pronunciation": "/o/",
+        "translation": "到……，在……（à+le 的缩合冠词）",
+        "partOfSpeech": "后置词",
+        "example": "Moi, je vais aller au parc avec mes amis. Nous allons jouer au football.",
+        "exampleTranslation": "我呢，我打算和朋友们去公园。我们要踢足球。"
+      },
+      {
+        "word": "parc",
+        "pronunciation": "/paʁk/",
+        "translation": "公园",
+        "partOfSpeech": "名词",
+        "example": "Moi, je vais aller au parc avec mes amis. Nous allons jouer au football.",
+        "exampleTranslation": "我呢，我打算和朋友们去公园。我们要踢足球。"
+      },
+      {
+        "word": "football",
+        "pronunciation": "/futbol/",
+        "translation": "足球",
+        "partOfSpeech": "名词",
+        "example": "Moi, je vais aller au parc avec mes amis. Nous allons jouer au football.",
+        "exampleTranslation": "我呢，我打算和朋友们去公园。我们要踢足球。"
+      },
+      {
+        "word": "bus",
+        "pronunciation": "/bys/",
+        "translation": "公共汽车",
+        "partOfSpeech": "名词",
+        "example": "Tu vas prendre le bus ?",
+        "exampleTranslation": "你打算坐公交车去吗？"
+      },
+      {
+        "word": "vélo",
+        "pronunciation": "/velo/",
+        "translation": "自行车",
+        "partOfSpeech": "名词",
+        "example": "Non, je vais y aller à vélo. Le parc n'est pas loin.",
+        "exampleTranslation": "不，我打算骑自行车去。公园不远。"
+      },
+      {
+        "word": "loin",
+        "pronunciation": "/lwɛ̃/",
+        "translation": "远",
+        "partOfSpeech": "副词",
+        "example": "Non, je vais y aller à vélo. Le parc n'est pas loin.",
+        "exampleTranslation": "不，我打算骑自行车去。公园不远。"
+      },
+      {
+        "word": "dimanche",
+        "pronunciation": "/dimɑ̃ʃ/",
+        "translation": "星期日",
+        "partOfSpeech": "名词",
+        "example": "Je vais aussi aller au cinéma dimanche soir. Tu veux venir ?",
+        "exampleTranslation": "我星期日晚上还打算去电影院。你想来吗？"
+      },
+      {
+        "word": "vouloir",
+        "pronunciation": "/vulwaʁ/",
+        "translation": "想，愿意",
+        "partOfSpeech": "动词",
+        "example": "Je vais aussi aller au cinéma dimanche soir. Tu veux venir ?",
+        "exampleTranslation": "我星期日晚上还打算去电影院。你想来吗？"
+      },
+      {
+        "word": "Lucie",
+        "pronunciation": "/lysi/",
+        "translation": "露西（人名）",
+        "partOfSpeech": "名词",
+        "example": "Oui, avec plaisir ! Je vais appeler Lucie. Elle va venir aussi.",
+        "exampleTranslation": "好啊，乐意之至！我打算给露西打电话。她也会来的。"
+      },
+      {
+        "word": "passer",
+        "pronunciation": "pɑ.se",
+        "translation": "度过，度过（时光）",
+        "partOfSpeech": "动词",
+        "example": "Super ! Nous allons passer une bonne soirée.",
+        "exampleTranslation": "太好了！我们会度过一个愉快的夜晚。"
+      },
+      {
+        "word": "bon",
+        "pronunciation": "bɔ̃",
+        "translation": "美好的，愉快的",
+        "partOfSpeech": "形容词",
+        "example": "Super ! Nous allons passer une bonne soirée.",
+        "exampleTranslation": "太好了！我们会度过一个愉快的夜晚。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词 aller（去）的现在时变位\n\n动词 **aller** 是法语中最常用的不规则动词之一，意思是“去”。它的现在时变位如下：\n\n| 主语代词 | 变位 | 读音 | 中文 |\n|---------|------|------|------|\n| je | vais | /vɛ/ | 我去 |\n| tu | vas | /va/ | 你去 |\n| il/elle/on | va | /va/ | 他/她/on（人们/有人/我们）去 |\n| nous | allons | /alɔ̃/ | 我们去 |\n| vous | allez | /ale/ | 你们/您去 |\n| ils/elles | vont | /vɔ̃/ | 他们/她们去 |\n\n**例句：**\n- Je vais à l'école. 我去学校。\n- Tu vas au parc. 你去公园。\n- Nous allons à la bibliothèque. 我们去图书馆。\n\n注意：aller 后面常接介词 à，与定冠词结合/缩合，并注意省音：\n- à + le = au（例如：au parc）\n- à + les = aux（例如：aux toilettes）\n- à + la = à la（例如：à la bibliothèque）\n- à + l' = à l'（例如：à l'école）\n\n## 最近将来时（futur proche）\n\n最近将来时用来表达即将发生的动作或近期的计划，构成方式是：**aller 的现在时变位 + 动词原形**。\n\n| 主语 | aller 变位 | + 动词原形 | 中文 |\n|------|-----------|-----------|------|\n| je | vais | manger | 我将要吃 |\n| tu | vas | partir | 你将出发 |\n| il/elle | va | venir | 他/她将要来 |\n| on | va | + 动词原形 | 人们/有人/我们将要… |\n| nous | allons | jouer | 我们将玩 |\n| vous | allez | prendre | 你们/您将拿/取；乘坐（交通工具） |\n| ils/elles | vont | arriver | 他们/她们将到达 |\n\n**例句：**\n- Je vais aller au cinéma. 我打算去电影院。\n- Tu vas prendre le bus. 你打算坐公交车。\n- Elle va appeler Lucie. 她打算给露西打电话。\n- Nous allons jouer au football. 我们打算踢足球。\n\n**否定形式：**\n将 ne...pas 放在 aller 变位两侧：\n- Je ne vais pas aller au parc. 我不打算去公园。\n- Ils ne vont pas venir. 他们不打算来。\n\n**疑问形式：**\n- Est-ce que tu vas venir ? 你打算来吗？\n- Vas-tu venir ? 你打算来吗？（倒装）\n\n## 常用地点介词\n\n- à：去某地（城市）\n- au：去（阳性单数地点）\n- à la：去（阴性单数地点）\n- à l'：去（元音或哑音 h 开头地点）\n- aux：去（复数地点）\n- chez：去某人家\n\n**例句：**\n- Je vais à Paris. 我去巴黎。\n- Il va au bureau. 他去办公室。\n- Nous allons à la plage. 我们去海滩。\n- Elles vont aux États-Unis. 她们去美国。\n- Tu vas chez Marie. 你去玛丽家。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Je ______ à la bibliothèque.",
+        "options": ["vais", "vas", "va", "allons"],
+        "answer": 0,
+        "explanation": "主语是 je，aller 的变位是 vais。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的最近将来时形式：Nous ______ jouer au football.",
+        "options": ["allons", "allez", "vont", "vais"],
+        "answer": 0,
+        "explanation": "主语是 nous，aller 的变位是 allons，构成最近将来时 allons jouer。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 aller 的适当形式填空：Tu ______ au parc avec tes amis.",
+        "answer": "vas",
+        "explanation": "主语是 tu，aller 的变位是 vas。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 aller 的适当形式填空：Ils ______ venir ce soir.",
+        "answer": "vont",
+        "explanation": "主语是 ils，aller 的变位是 vont，构成最近将来时 vont venir。"
+      }
+    ]
+  },
+  "title": "第9课：动词'去'与最近将来时"
+}

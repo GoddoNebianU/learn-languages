@@ -1,0 +1,75 @@
+{
+  "auth": {
+    "title": "Sign In",
+    "signUpTitle": "Sign Up",
+    "confirmPassword": "Confirm Password",
+    "invalidEmail": "Please enter a valid email address",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "passwordsNotMatch": "Passwords do not match",
+    "usernameTooShort": "Username must be at least 3 characters",
+    "usernameInvalid": "Username can only contain letters, numbers, and underscores",
+    "emailRequired": "Please enter your email",
+    "identifierRequired": "Please enter your email or username",
+    "passwordRequired": "Please enter your password",
+    "confirm": "Confirm",
+    "noAccountLink": "Don't have an account? Sign up",
+    "hasAccountLink": "Already have an account? Sign in",
+    "usernamePlaceholder": "Username",
+    "emailPlaceholder": "Email address",
+    "passwordPlaceholder": "Password",
+    "confirmPasswordPlaceholder": "Confirm Password",
+    "usernameOrEmailPlaceholder": "Username or email",
+    "loginFailed": "Login failed",
+    "errors": {
+      "tooManyAttempts": "Too many attempts. Please wait a moment and try again.",
+      "invalidCredentials": "Incorrect username/email or password.",
+      "usernameInvalidOrTaken": "This username is invalid or already taken.",
+      "emailAlreadyRegistered": "This email is already registered."
+    },
+    "signUpFailed": "Sign up failed",
+    "fillAllFields": "Please fill in all fields",
+    "forgotPasswordTitle": "Forgot Password",
+    "forgotPasswordHint": "Enter your email address and we'll send you a link to reset your password.",
+    "forgotPassword": {
+      "invalidEmail": "Please enter a valid email address",
+      "sendFailed": "Failed to send reset email, please try again later",
+      "successMessage": "If an account exists for this email, a password reset link has been sent. Please check your inbox."
+    },
+    "sendResetEmail": "Send Reset Email",
+    "resetPasswordFailed": "Failed to send reset email",
+    "resetPasswordEmailSentHint": "We've sent a password reset link to your email address. Please check your inbox.",
+    "verifyYourEmail": "Verify Your Email",
+    "verificationEmailSent": "Verification email sent",
+    "verificationEmailSentHint": "We've sent a verification email to {email}. Please click the link in the email to verify your account.",
+    "checkYourEmail": "Check Your Email",
+    "backToLogin": "Back to Login",
+    "resetPassword": "Reset Password",
+    "newPassword": "New Password",
+    "invalidToken": "Invalid or Expired Link",
+    "invalidTokenHint": "This password reset link is invalid or has expired. Please request a new one.",
+    "requestNewToken": "Request New Reset Link",
+    "resetPasswordSuccess": "Password reset successfully",
+    "resetPasswordSuccessTitle": "Password Reset Complete",
+    "resetPasswordSuccessHint": "Your password has been reset successfully. You can now log in with your new password.",
+    "emailNotVerified": "Please verify your email address",
+    "emailNotVerifiedHint": "Your email has not been verified. Please check your inbox or request a new verification email.",
+    "resendVerification": "Resend Verification Email",
+    "resendSuccess": "Verification email sent! Please check your inbox.",
+    "resendFailed": "Failed to send verification email",
+    "usernameTooLong": "Username must be 30 characters or fewer",
+    "namePlaceholder": "Your name",
+    "nameRequired": "Please enter your name",
+    "signingOut": "Signing you out…",
+    "signedInTitle": "You're signed in",
+    "signedInHint": "Your session is active. You can close this tab or sign out.",
+    "signOut": "Sign out"
+  },
+  "common": {
+    "loading": "Loading"
+  },
+  "shared": {
+    "LanguageSwitcher": {
+      "switchLanguage": "Switch language"
+    }
+  }
+}

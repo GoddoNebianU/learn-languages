@@ -1,0 +1,136 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Puella in horto sedens librum legit.",
+        "Mater eam vocans cibum parat.",
+        "Frater per viam currens clamat."
+      ],
+      [
+        "Pueri in agro ludentes gaudent.",
+        "Pater laborans in villa non audit.",
+        "Aves in caelo volantes canunt."
+      ],
+      [
+        "Servus aquam portans ad culinam venit.",
+        "Domina cenam exspectans in atrio stat.",
+        "Omnes in villa laborantes laeti sunt."
+      ]
+    ],
+    "translation": "女孩坐在花园里读书。母亲一边叫她一边准备食物。兄弟沿着路跑着喊叫。男孩们在田野里玩耍，很开心。父亲在房子里工作，没有听见。鸟儿在天空中飞翔歌唱。奴隶提着水来到厨房。女主人站在中庭等待晚餐。所有在房子里工作的人都很高兴。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid agis, Lucia?", "Cur in horto sedes?"],
+        "translation": "你在做什么，露西亚？你为什么坐在花园里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Librum lego.", "Et tu? Quid facis?"],
+        "translation": "我在读书。你呢？你在做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ad forum ambulans amicos quaero.",
+          "Visne mecum venire?"
+        ],
+        "translation": "我一边走向广场一边找朋友。你想和我一起来吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Nunc non possum, sed postea possum.",
+          "Mater mea me vocat."
+        ],
+        "translation": "现在不行，但过会儿可以。我妈妈在叫我。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Bene, postea te exspectabo.", "Vale!"],
+        "translation": "好的，我过会儿等你。再见！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vale, Marce!"],
+        "translation": "再见，马库斯！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 现在分词\n\n拉丁语的现在分词（participium praesentis）是一种动词性形容词，表示与主句动词同时发生的主动动作，相当于汉语的“正在……的”或“一边……一边……”。现在分词由动词的现在时词干加上后缀 **-ns**（属格为 **-ntis**）构成，属于第三变格法形容词，具有性、数、格的变化。\n\n### 构成\n\n现在分词从动词的现在时词干构成：\n- 第一变位：amā- → amāns, amantis（爱着的）\n- 第二变位：habē- → habēns, habentis（拥有的）\n- 第三变位：leg- → legēns, legentis（读着的）\n- 第四变位：audī- → audiēns, audientis（听着的）\n\n注意：第三、第四变位动词在现在分词中插入 -ē-。\n\n### 变格\n\n现在分词按第三变格法形容词变格，但单数夺格通常以 **-e** 结尾（作分词，尤其用于独立夺格等具有动词性质时）或 **-ī**（作定语 / 纯形容词时），复数属格以 **-ium** 结尾。以 amāns 为例：\n\n| 格 | 单数阳性/阴性 | 单数中性 | 复数阳性/阴性 | 复数中性 |\n|---|---|---|---|---|\n| 主格 | amāns | amāns | amantēs | amantia |\n| 属格 | amantis | amantis | amantium | amantium |\n| 与格 | amantī | amantī | amantibus | amantibus |\n| 宾格 | amantem | amāns | amantēs | amantia |\n| 夺格 | amante/amantī | amante/amantī | amantibus | amantibus |\n\n### 用法\n\n现在分词可以作定语修饰名词，也可以作状语表示伴随情况、时间、原因等。\n\n1. **作定语**：分词与所修饰名词在性、数、格上一致。\n   - Puella **legēns** librum laeta est. （正在读书的女孩很高兴。）\n   - Puerī **ludentēs** in hortō clamant. （在花园里玩耍的男孩们喊叫。）\n\n2. **作状语**：分词短语通常位于句首或主句之前，表示伴随动作。\n   - **Ambulāns** ad forum, Marcum vīdī. （走向广场时，我看见了马库斯。）\n   - Mater **vocāns** fīlium cēnam parat. （母亲一边叫儿子一边准备晚餐。）\n\n### 与汉语的对应\n\n拉丁语现在分词常译为“正在……的”或“一边……一边……”，但汉语中更常用动词短语或从句来表达。翻译时需根据上下文灵活处理。\n\n### 常见错误\n\n- 分词必须与所修饰名词保持性、数、格一致，不能只用主格形式。\n- 现在分词表示主动和同时，不要与完成分词（表示被动和先前）混淆。\n- 注意第三变格法形容词的复数属格 -ium 和中性复数主格/宾格 -ia。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词 amō（爱）的现在分词主格单数形式？",
+        "options": ["amāns", "amāre", "amātus", "amāvī"],
+        "answer": 0,
+        "explanation": "现在分词由现在时词干 amā- 加 -ns 构成，主格单数为 amāns。amāre 是不定式，amātus 是完成分词，amāvī 是完成时。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在句子 “Puella in hortō sedēns librum legit” 中，sedēns 的性、数、格是？",
+        "options": [
+          "阴性、单数、主格",
+          "阴性、单数、宾格",
+          "中性、单数、主格",
+          "阳性、单数、主格"
+        ],
+        "answer": 0,
+        "explanation": "sedēns 修饰 puella（阴性、单数、主格），因此也是阴性、单数、主格。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词 legō（读）的现在分词填空：Puella ______ librum laeta est.",
+        "answer": "legēns",
+        "explanation": "现在分词修饰 puella，主格单数，legō 的现在分词是 legēns。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词 audiō（听）的现在分词填空：Puerī ______ magistrum tacent.",
+        "answer": "audientēs",
+        "explanation": "现在分词修饰 puerī，主格复数，audiō 的现在分词是 audiēns，复数主格为 audientēs。"
+      }
+    ]
+  },
+  "title": "第37课：现在分词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ager",
+        "pronunciation": "/ˈa.ɡer/",
+        "translation": "田野，田地",
+        "partOfSpeech": "名词",
+        "example": "Pueri in agro ludentes gaudent.",
+        "exampleTranslation": "男孩们在田野里玩耍，感到高兴。"
+      },
+      {
+        "word": "cano",
+        "pronunciation": "/ˈka.noː/",
+        "translation": "歌唱，鸣叫",
+        "partOfSpeech": "动词",
+        "example": "Aves in caelo volantes canunt.",
+        "exampleTranslation": "在天空中飞翔的鸟儿在歌唱。"
+      },
+      {
+        "word": "sedes",
+        "pronunciation": "/ˈse.deːs/",
+        "translation": "坐，就座",
+        "partOfSpeech": "名词",
+        "example": "Quid agis, Lucia? Cur in horto sedes?",
+        "exampleTranslation": "你在做什么，露西亚？你为什么坐在花园里？"
+      }
+    ]
+  }
+}

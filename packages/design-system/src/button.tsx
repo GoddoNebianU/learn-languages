@@ -176,8 +176,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     if (asChild) {
       // 已知限制：asChild + <a> 子元素时，`disabled` 无法阻止
-      // 点击（浏览器在锚点上忽略它——例如 learn-sciences
-      // PageHeader.tsx:43 使用了该模式）；验收仅针对 button 子元素。
+      // 点击（浏览器在锚点上忽略它——例如 PageHeader 通过 asChild
+      // 渲染锚点的场景）；验收仅针对 button 子元素。
       // 已记录于 AGENTS.md（另一任务）。
       const slotProps = {
         ...props,

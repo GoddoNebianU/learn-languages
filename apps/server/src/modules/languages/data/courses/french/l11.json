@@ -1,0 +1,242 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, c'est samedi. Marie et Paul veulent sortir ce soir.",
+        "Ils peuvent aller au cinéma ou au restaurant."
+      ],
+      [
+        "Marie dit : « Je veux voir un film français. »",
+        "Paul répond : « Je peux réserver les billets en ligne. »",
+        "Mais Marie doit finir ses devoirs d'abord."
+      ],
+      [
+        "Paul demande : « Tu dois travailler combien de temps ? »",
+        "Marie répond : « Je dois travailler une heure. »",
+        "Paul dit : « Alors, nous pouvons partir à sept heures. »"
+      ],
+      [
+        "Marie veut aussi inviter leur amie Sophie.",
+        "Paul dit : « Sophie doit demander à ses parents. »",
+        "Finalement, ils peuvent tous sortir ensemble."
+      ]
+    ],
+    "translation": "今天是星期六。玛丽和保罗今晚想出去。他们可以去电影院或餐馆。玛丽说：“我想看一部法国电影。”保罗回答：“我可以在网上订票。”但玛丽必须先完成作业。保罗问：“你必须学习多长时间？”玛丽回答：“我必须学习一小时。”保罗说：“那么，我们可以七点出发。”玛丽还想邀请他们的朋友索菲。保罗说：“索菲必须问她的父母。”最后，他们都可以一起出去了。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Paul, tu veux aller au cinéma ce soir ?"],
+        "translation": "保罗，你今晚想去电影院吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, je veux bien.",
+          "Mais je dois finir mon travail d'abord."
+        ],
+        "translation": "是的，我很想去。但我必须先完成工作。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu peux finir à quelle heure ?"],
+        "translation": "你能几点完成？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je peux finir à six heures.",
+          "On peut partir à sept heures ?"
+        ],
+        "translation": "我能在六点完成。我们可以七点出发吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, on peut.",
+          "Tu dois réserver les billets, s'il te plaît."
+        ],
+        "translation": "是的，我们可以。你必须订票，请。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "D'accord.",
+          "Je veux aussi inviter Sophie.",
+          "Elle doit demander à ses parents."
+        ],
+        "translation": "好的。我还想邀请索菲。她必须问她的父母。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Bonne idée !", "Tu peux lui téléphoner ?"],
+        "translation": "好主意！你能给她打电话吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, je peux.", "À ce soir !"],
+        "translation": "是的，我能。今晚见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "sortir",
+        "pronunciation": "sɔʁtiʁ",
+        "translation": "外出；出去（娱乐）",
+        "partOfSpeech": "动词",
+        "example": "Aujourd'hui, c'est samedi. Marie et Paul veulent sortir ce soir.",
+        "exampleTranslation": "今天是星期六。玛丽和保罗今晚想出去。"
+      },
+      {
+        "word": "restaurant",
+        "pronunciation": "ʁɛstɔʁɑ̃",
+        "translation": "餐馆；饭店",
+        "partOfSpeech": "名词",
+        "example": "Ils peuvent aller au cinéma ou au restaurant.",
+        "exampleTranslation": "他们可以去电影院或餐馆。"
+      },
+      {
+        "word": "réserver",
+        "pronunciation": "ʁezeʁve",
+        "translation": "预订；预定",
+        "partOfSpeech": "动词",
+        "example": "Oui, on peut. Tu dois réserver les billets, s'il te plaît.",
+        "exampleTranslation": "是的，我们可以。你必须订票，请。"
+      },
+      {
+        "word": "billet",
+        "pronunciation": "bijɛ",
+        "translation": "票；入场券",
+        "partOfSpeech": "名词",
+        "example": "Oui, on peut. Tu dois réserver les billets, s'il te plaît.",
+        "exampleTranslation": "是的，我们可以。你必须订票，请。"
+      },
+      {
+        "word": "ligne",
+        "pronunciation": "liɲ",
+        "translation": "网络；线上（en ligne：在线）",
+        "partOfSpeech": "名词",
+        "example": "Paul répond : « Je peux réserver les billets en ligne. »",
+        "exampleTranslation": "保罗回答：“我可以在网上预订票。”"
+      },
+      {
+        "word": "d'abord",
+        "pronunciation": "dabɔʁ",
+        "translation": "首先；先",
+        "partOfSpeech": "副词",
+        "example": "Oui, je veux bien. Mais je dois finir mon travail d'abord.",
+        "exampleTranslation": "是的，我很想去。但我必须先完成工作。"
+      },
+      {
+        "word": "combien",
+        "pronunciation": "kɔ̃bjɛ̃",
+        "translation": "多少（combien de temps：多长时间）",
+        "partOfSpeech": "副词",
+        "example": "Paul demande : « Tu dois travailler combien de temps ? »",
+        "exampleTranslation": "保罗问：“你得工作多长时间？”"
+      },
+      {
+        "word": "partir",
+        "pronunciation": "paʁtiʁ",
+        "translation": "出发；动身",
+        "partOfSpeech": "动词",
+        "example": "Je peux finir à six heures. On peut partir à sept heures ?",
+        "exampleTranslation": "我能在六点完成。我们可以七点出发吗？"
+      },
+      {
+        "word": "inviter",
+        "pronunciation": "ɛ̃vite",
+        "translation": "邀请",
+        "partOfSpeech": "动词",
+        "example": "D'accord. Je veux aussi inviter Sophie. Elle doit demander à ses parents.",
+        "exampleTranslation": "好的。我还想邀请索菲。她必须问她的父母。"
+      },
+      {
+        "word": "finalement",
+        "pronunciation": "finalmɑ̃",
+        "translation": "最终；最后",
+        "partOfSpeech": "副词",
+        "example": "Finalement, ils peuvent tous sortir ensemble.",
+        "exampleTranslation": "最终，他们可以一起出去。"
+      },
+      {
+        "word": "si",
+        "pronunciation": "si",
+        "translation": "如果（s'il te plaît：请）",
+        "partOfSpeech": "连词",
+        "example": "Oui, on peut. Tu dois réserver les billets, s'il te plaît.",
+        "exampleTranslation": "是的，我们可以。你必须订票，请。"
+      },
+      {
+        "word": "plaire",
+        "pronunciation": "plɛʁ",
+        "translation": "使喜欢；使满意（s'il te plaît：请）",
+        "partOfSpeech": "动词",
+        "example": "Oui, on peut. Tu dois réserver les billets, s'il te plaît.",
+        "exampleTranslation": "是的，我们可以。你必须订票，请。"
+      },
+      {
+        "word": "idée",
+        "pronunciation": "i.de",
+        "translation": "主意，想法",
+        "partOfSpeech": "名词",
+        "example": "Bonne idée ! Tu peux lui téléphoner ?",
+        "exampleTranslation": "好主意！你能给她打电话吗？"
+      },
+      {
+        "word": "téléphoner",
+        "pronunciation": "te.le.fɔ.ne",
+        "translation": "打电话",
+        "partOfSpeech": "动词",
+        "example": "Bonne idée ! Tu peux lui téléphoner ?",
+        "exampleTranslation": "好主意！你能给她打电话吗？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 情态动词：vouloir（想要）、pouvoir（能够）、devoir（应该/必须）\n\n情态动词用于表达意愿、能力、义务或建议。它们后面直接跟动词原形。\n\n### 1. vouloir（想要）\n\n| 主语 | 变位 | 例句 | 翻译 |\n|------|------|------|------|\n| je | veux | Je veux sortir. | 我想出去。 |\n| tu | veux | Tu veux un café ? | 你想要咖啡吗？ |\n| il/elle | veut | Il veut partir. | 他想离开。 |\n| nous | voulons | Nous voulons manger. | 我们想吃东西。 |\n| vous | voulez | Vous voulez danser ? | 你们想跳舞吗？ |\n| ils/elles | veulent | Elles veulent venir. | 她们想来。 |\n\n**礼貌请求**：Je voudrais...（我想要……，更礼貌）\n- Je voudrais un thé, s'il vous plaît. 我想要一杯茶，请。\n\n### 2. pouvoir（能够/可以）\n\n| 主语 | 变位 | 例句 | 翻译 |\n|------|------|------|------|\n| je | peux | Je peux aider. | 我能帮忙。 |\n| tu | peux | Tu peux répéter ? | 你能重复一下吗？ |\n| il/elle | peut | Elle peut venir. | 她能来。 |\n| nous | pouvons | Nous pouvons partir. | 我们可以出发。 |\n| vous | pouvez | Vous pouvez entrer. | 您可以进来。 |\n| ils/elles | peuvent | Ils peuvent nager. | 他们能游泳。 |\n\n**礼貌请求**：Pouvez-vous...? / Peux-tu...?\n- Pouvez-vous m'aider ? 您能帮我吗？\n- Tu peux fermer la porte ? 你能关上门吗？\n\n### 3. devoir（应该/必须）\n\n| 主语 | 变位 | 例句 | 翻译 |\n|------|------|------|------|\n| je | dois | Je dois travailler. | 我必须工作。 |\n| tu | dois | Tu dois écouter. | 你应该听。 |\n| il/elle | doit | Il doit étudier. | 他必须学习。 |\n| nous | devons | Nous devons partir. | 我们必须出发。 |\n| vous | devez | Vous devez attendre. | 您必须等待。 |\n| ils/elles | doivent | Elles doivent finir. | 她们必须完成。 |\n\n**建议**：Tu dois... / Vous devez...\n- Tu dois voir ce film. 你应该看这部电影。\n- Vous devez vous reposer. 您应该休息。\n\n### 4. 否定句\n\n否定形式：ne + 变位动词 + pas + 动词原形\n- Je ne veux pas sortir. 我不想出去。\n- Il ne peut pas venir. 他不能来。\n- Nous ne devons pas oublier. 我们不应该忘记。\n\n### 5. 最近将来时与情态动词\n\n最近将来时：aller + 动词原形。情态动词也可用于最近将来时：\n- Je vais devoir travailler. 我将必须工作。\n- Nous allons pouvoir partir. 我们将能够出发。\n\n### 6. 常见搭配\n\n| 法语 | 中文 |\n|------|------|\n| vouloir + 名词 | 想要某物（Je veux un café.） |\n| vouloir + 动词原形 | 想做某事（Je veux danser.） |\n| pouvoir + 动词原形 | 能够做某事（Je peux nager.） |\n| devoir + 动词原形 | 必须做某事（Je dois partir.） |\n\n### 7. 礼貌程度\n\n- Je veux... 我想要……（直接）\n- Je voudrais... 我想要……（礼貌）\n- Pouvez-vous...? 您能……吗？（礼貌请求）\n- Pourriez-vous...? 您能否……？（非常礼貌）\n\n### 8. 注意事项\n\n- 情态动词变位不规则，需牢记。\n- 后面动词用原形，不随主语变化。\n- 否定句中 ne 放在变位动词前，pas 放在变位动词后。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位：Je ______ aller au cinéma ce soir.",
+        "options": ["veux", "veut", "voulons", "voulez"],
+        "answer": 0,
+        "explanation": "主语是 je，vouloir 的变位是 veux。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位：Nous ______ partir à sept heures.",
+        "options": ["peux", "peut", "pouvons", "pouvez"],
+        "answer": 2,
+        "explanation": "主语是 nous，pouvoir 的变位是 pouvons。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Tu ______ finir tes devoirs d'abord.（你应该先完成作业。）",
+        "answer": "dois",
+        "explanation": "主语是 tu，devoir 的变位是 dois。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Ils ______ inviter leurs amis.（他们想邀请他们的朋友。）",
+        "answer": "veulent",
+        "explanation": "主语是 ils，vouloir 的变位是 veulent。"
+      }
+    ]
+  },
+  "title": "第11课：情态动词"
+}

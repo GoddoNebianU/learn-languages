@@ -1,0 +1,177 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Magistra in scholā est.",
+        "Discipulae et discipuli in scholā sunt.",
+        "Magistra discipulīs salūtem dīcit."
+      ],
+      [
+        "Discipula magistram salūtat.",
+        "Discipulus magistram salūtat.",
+        "Magistra discipulās et discipulōs vocat."
+      ],
+      [
+        "Discipulae magistram amant.",
+        "Discipulī magistram amant.",
+        "Schola est pulchra."
+      ]
+    ],
+    "translation": "女老师在教室里。女学生们和男学生们在教室里。女老师向学生们问好。女学生向女老师问好。男学生向女老师问好。女老师叫女学生们和男学生们。女学生们爱女老师。男学生们爱女老师。学校是美丽的。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Magistra",
+        "sentences": ["Salvēte, discipulae et discipulī!"],
+        "translation": "你们好，女学生们和男学生们！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Discipula",
+        "sentences": ["Salvē, magistra!"],
+        "translation": "你好，女老师！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Discipulus",
+        "sentences": ["Salvē, magistra!"],
+        "translation": "你好，女老师！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Magistra",
+        "sentences": ["Ubi est schola?"],
+        "translation": "学校在哪里？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Discipula",
+        "sentences": ["Schola in Italiā est."],
+        "translation": "学校在意大利。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Magistra",
+        "sentences": ["Bene! Discipula magistram amat."],
+        "translation": "很好！女学生爱女老师。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Discipulus",
+        "sentences": ["Et discipulus magistram amat."],
+        "translation": "男学生也爱女老师。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Magistra",
+        "sentences": ["Valēte, discipulae et discipulī!"],
+        "translation": "再见，女学生们和男学生们！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Discipulae et Discipulī",
+        "sentences": ["Valē, magistra!"],
+        "translation": "再见，女老师！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：第一变格法主格、属格、宾格与动词“是”的现在时\n\n本课为复习课，我们将系统回顾第一章所学的核心语法点：名词第一变格法的主格、属格、宾格（单复数），以及动词“是”（sum）的现在时变化。通过课堂场景的对话和短文，巩固这些基础但至关重要的语法知识。\n\n### 一、名词第一变格法回顾\n\n第一变格法名词以 **-a** 结尾，绝大多数为阴性名词，如 **schola**（学校）、**magistra**（女老师）、**discipula**（女学生）。少数阳性名词如 **poēta**（诗人）、**nauta**（水手）也属于第一变格法，但本课不涉及。\n\n#### 1. 主格（Nominativus）\n主格用于句子的主语，回答“谁”或“什么”。\n\n| 数 | 词尾 | 示例（schola） |\n|----|------|---------------|\n| 单数 | -a | schola |\n| 复数 | -ae | scholae |\n\n例句：\n- **Schola** est pulchra. 学校是美丽的。（单数主格作主语）\n- **Scholae** sunt pulchrae. 学校们是美丽的。（复数主格作主语）\n\n#### 2. 属格（Genetivus）\n属格表示所属关系，通常翻译为“的”。\n\n| 数 | 词尾 | 示例（schola） |\n|----|------|---------------|\n| 单数 | -ae | scholae |\n| 复数 | -ārum | scholārum |\n\n例句：\n- **Scholae** discipulae sunt. （她们）是学校的女学生。（单数属格）\n- **Scholārum** discipulae sunt. （她们）是各学校的女学生。（复数属格）\n\n#### 3. 宾格（Accusativus）\n宾格用于直接宾语，表示动作的承受者。\n\n| 数 | 词尾 | 示例（schola） |\n|----|------|---------------|\n| 单数 | -am | scholam |\n| 复数 | -ās | scholās |\n\n例句：\n- Discipula **scholam** amat. 女学生爱学校。（单数宾格作宾语）\n- Discipulae **scholās** amant. 女学生们爱学校们。（复数宾格作宾语）\n\n#### 4. 第一变格法完整变格表（以 schola 为例）\n\n| 格 | 单数 | 复数 |\n|----|------|------|\n| 主格 | schola | scholae |\n| 属格 | scholae | scholārum |\n| 与格 | scholae | scholīs |\n| 宾格 | scholam | scholās |\n| 夺格 | scholā | scholīs |\n| 呼格 | schola | scholae |\n\n> 注意：与格和夺格将在后续课程中详细学习，本课只需掌握主格、属格、宾格。\n\n### 二、动词“是”（sum）的现在时\n\n动词 **sum**（是）是不规则动词，其现在时变位如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | sum（我是） | sumus（我们是） |\n| 第二人称 | es（你是） | estis（你们是） |\n| 第三人称 | est（他/她/它是） | sunt（他们/她们/它们是） |\n\n例句：\n- **Sum** discipula. 我是女学生。\n- **Es** discipulus. 你是男学生。\n- **Est** magistra. 她是女老师。\n- **Sumus** discipulae. 我们是女学生们。\n- **Estis** discipulī. 你们是男学生们。\n- **Sunt** magistrae. 她们是女老师们。\n\n### 三、主谓一致\n\n拉丁语中，动词的人称和数必须与主语一致。例如：\n- **Discipula est** in scholā. 女学生在教室里。（单数主语 + 单数动词）\n- **Discipulae sunt** in scholā. 女学生们在教室里。（复数主语 + 复数动词）\n\n### 四、课堂用语中的语法应用\n\n在对话中，我们使用了以下句子：\n- **Salvēte, discipulae et discipulī!** 你们好，女学生们和男学生们！\n  - **discipulae** 是呼格复数（与主格同形），**discipulī** 是第二变格法阳性名词呼格复数（与主格同形，本课不展开，仅作了解）。\n- **Ubi est schola?** 学校在哪里？\n  - **schola** 是主格单数，作主语。\n- **Schola in Italiā est.** 学校在意大利。\n  - **Italiā** 是夺格，表示地点，本课不作要求。\n- **Discipula magistram amat.** 女学生爱女老师。\n  - **discipula** 主格单数，**magistram** 宾格单数。\n- **Et discipulus magistram amat.** 男学生也爱女老师。\n  - **discipulus** 主格单数（第二变格法），**magistram** 宾格单数。\n\n### 五、复习要点总结\n\n1. 第一变格法名词的主格单数以 **-a** 结尾，复数以 **-ae** 结尾。\n2. 属格单数以 **-ae** 结尾，复数以 **-ārum** 结尾。\n3. 宾格单数以 **-am** 结尾，复数以 **-ās** 结尾。\n4. 动词 **sum** 的现在时六种形式：sum, es, est, sumus, estis, sunt。\n5. 主语和动词必须在人称和数上保持一致。\n\n通过本课的学习，你应该能够熟练运用第一变格法的主格、属格、宾格以及动词“是”的现在时，进行简单的课堂对话和描述。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“女学生们爱女老师。”的正确拉丁语翻译是？",
+        "options": [
+          "Discipulae magistram amant.",
+          "Discipula magistram amat.",
+          "Discipulae magistra amant.",
+          "Discipulās magistra amat."
+        ],
+        "answer": 0,
+        "explanation": "“女学生们”是主格复数 discipulae，“女老师”是宾格单数 magistram，“爱”是第三人称复数 amant。选项1主语是单数，选项3 magistra 是主格，选项4主语是宾格。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子中动词形式使用正确？",
+        "options": [
+          "Magistra sumus.",
+          "Discipulae est.",
+          "Discipulī sunt.",
+          "Schola sunt."
+        ],
+        "answer": 2,
+        "explanation": "Discipulī（男学生们）是复数主语，动词用 sunt。选项1 magistra 是单数，但 sumus 是复数；选项2 discipulae 是复数，但 est 是单数；选项4 schola 是单数，但 sunt 是复数。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用第一变格法名词 schola 的适当形式填空：Discipula ______ amat.（女学生爱学校。）",
+        "answer": "scholam",
+        "explanation": "“学校”作动词 amat 的直接宾语，需用宾格单数 scholam。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词 sum 的适当形式填空：Ego ______ discipula.（我是女学生。）",
+        "answer": "sum",
+        "explanation": "主语 ego（我）是第一人称单数，动词用 sum。"
+      }
+    ]
+  },
+  "title": "第4课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "salus",
+        "pronunciation": "/ˈsa.luːs/",
+        "translation": "问候，致意",
+        "partOfSpeech": "名词",
+        "example": "Magistra discipulīs salūtem dīcit.",
+        "exampleTranslation": "女老师向学生们致意。"
+      },
+      {
+        "word": "dico",
+        "pronunciation": "/ˈdiː.koː/",
+        "translation": "说，讲",
+        "partOfSpeech": "动词",
+        "example": "Magistra discipulīs salūtem dīcit.",
+        "exampleTranslation": "女老师向学生们致意。"
+      },
+      {
+        "word": "salūtō",
+        "pronunciation": "/saˈluː.toː/",
+        "translation": "问候，向……致意",
+        "partOfSpeech": "动词",
+        "example": "Discipula magistram salūtat.",
+        "exampleTranslation": "女学生向女老师致意。"
+      },
+      {
+        "word": "vocō",
+        "pronunciation": "/ˈwo.koː/",
+        "translation": "呼唤，叫",
+        "partOfSpeech": "动词",
+        "example": "Magistra discipulās et discipulōs vocat.",
+        "exampleTranslation": "女老师呼唤女学生们和男学生们。"
+      },
+      {
+        "word": "Italia",
+        "pronunciation": "/iˈta.li.a/",
+        "translation": "意大利",
+        "partOfSpeech": "名词",
+        "example": "Schola in Italiā est.",
+        "exampleTranslation": "学校在意大利。"
+      },
+      {
+        "word": "amo",
+        "pronunciation": "/ˈa.moː/",
+        "translation": "爱，喜欢",
+        "partOfSpeech": "动词",
+        "example": "Bene! Discipula magistram amat.",
+        "exampleTranslation": "很好！女学生爱女老师。"
+      }
+    ]
+  }
+}

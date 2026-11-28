@@ -1,0 +1,169 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In hortō multae avēs canunt.",
+        "Ego et amīcus meus in hortō ambulāmus.",
+        "Aurēs nostrae multōs sonōs audiunt."
+      ],
+      [
+        "Avēs dulciter canunt, et ventus folia movet.",
+        "Nōs sonōs hortī attentē audīmus.",
+        "Amīcus meus dīcit: 'Ego avēs audiō, sed tū quid audīs?'"
+      ],
+      [
+        "Ego respondeō: 'Ego quoque avēs audiō, et etiam ventum audiō.'",
+        "Tum amīcus meus rīdet et dīcit: 'Nōs multa audīmus, sed nōn omnia vidēmus.'"
+      ]
+    ],
+    "translation": "花园里许多鸟在歌唱。我和我的朋友在花园里散步。我们的耳朵听到许多声音。鸟儿甜美地歌唱，风吹动树叶。我们仔细聆听花园的声音。我的朋友说：“我听到鸟声，但你听到什么？”我回答：“我也听到鸟声，还听到风声。”然后我的朋友笑着说：“我们听到很多，但并非看到一切。”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Salvē, Mārce!", "Quid hodiē agis?"],
+        "translation": "你好，马库斯！你今天做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Salvē, Lūcī!", "In hortō ambulō et sonōs audiō."],
+        "translation": "你好，卢修斯！我在花园里散步，听声音。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Quōs sonōs audīs?"],
+        "translation": "你听到什么声音？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Avēs audiō, quae dulciter canunt.",
+          "Etiam ventum audiō, quī folia movet."
+        ],
+        "translation": "我听到鸟儿在甜美地歌唱。我还听到风吹动树叶。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": ["Ego quoque haec audiō, sed etiam puerōs in viā audiō."],
+        "translation": "我也听到这些，但还听到街上的孩子们。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Puerī clāmāre solent.", "Nōnne eōs audīs?"],
+        "translation": "孩子们常常喊叫。你没听到他们吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcius",
+        "sentences": [
+          "Ita, eōs audiō, sed nōn videō.",
+          "Fortasse post mūrum sunt."
+        ],
+        "translation": "是的，我听到他们，但看不到。也许他们在墙后面。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Nōs multa audīmus, sed nōn omnia vidēmus.",
+          "Vērum est."
+        ],
+        "translation": "我们听到很多，但并非看到一切。确实如此。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词第四变位现在时\n\n拉丁语动词根据不定式词尾分为四个变位。第四变位的不定式以 **-īre** 结尾，例如 **audīre**（听）、**venīre**（来）、**dormīre**（睡）、**scīre**（知道）。\n\n### 现在时词尾\n\n第四变位动词的现在时由现在词干（去掉 -re）加以下词尾构成：\n\n| 人称 | 词尾 |\n|------|------|\n| 第一人称单数 | -ō |\n| 第二人称单数 | -s |\n| 第三人称单数 | -t |\n| 第一人称复数 | -mus |\n| 第二人称复数 | -tis |\n| 第三人称复数 | -unt |\n\n注意：第一人称单数和第三人称复数中，词干元音 -ī- 在元音前短化为 -i-，所以得到 audiō、audiunt。\n\n### 以 audīre 为例\n\n| 人称 | 形式 | 翻译 |\n|------|------|------|\n| ego | audiō | 我听见 |\n| tū | audīs | 你听见 |\n| is/ea/id | audit | 他/她/它听见 |\n| nōs | audīmus | 我们听见 |\n| vōs | audītis | 你们听见 |\n| eī/eae/ea | audiunt | 他们听见 |\n\n### 其他常见第四变位动词\n\n- **veniō, venīre, vēnī, ventum**（来）\n- **dormiō, dormīre, dormīvī, dormītum**（睡）\n- **sciō, scīre, scīvī, scītum**（知道）\n- **aperiō, aperīre, aperuī, apertum**（打开）\n- **mūniō, mūnīre, mūnīvī, mūnītum**（筑墙、防御）\n\n### 与第三变位的区别\n\n第三变位动词（如 **legō, legere**）的现在时词尾是 -ō, -is, -it, -imus, -itis, -unt，而第四变位是 -iō, -īs, -it, -īmus, -ītis, -iunt。主要区别在于第二人称单数和复数以及第三人称复数：第三变位是 -is, -itis, -unt；第四变位是 -īs, -ītis, -iunt。\n\n| 人称 | 第三变位 legere | 第四变位 audīre |\n|------|-----------------|-----------------|\n| 1单 | legō | audiō |\n| 2单 | legis | audīs |\n| 3单 | legit | audit |\n| 1复 | legimus | audīmus |\n| 2复 | legitis | audītis |\n| 3复 | legunt | audiunt |\n\n### 用法\n\n第四变位动词的现在时表示现在正在进行的动作或一般性事实。例如：\n\n- **Avēs canunt.**（鸟儿在歌唱。）\n- **Nōs sonōs audīmus.**（我们听到声音。）\n- **Puerī in viā clāmant.**（孩子们在街上喊叫。）\n\n注意：拉丁语中现在时也可以表示习惯性动作，如 **Puerī clāmāre solent.**（孩子们常常喊叫。）\n\n### 感知动词\n\n本课词汇域为听觉与感知，常用第四变位动词 **audiō**（听）以及相关名词如 **sonus**（声音）、**avis**（鸟）、**ventus**（风）等。这些词在对话和文章中反复出现，帮助巩固记忆。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词 audīre 的第二人称单数现在时形式？",
+        "options": ["audīs", "audit", "audīmus", "audiunt"],
+        "answer": 0,
+        "explanation": "audīre 的第二人称单数现在时是 audīs，词尾为 -īs。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "动词 venīre 的第三人称复数现在时形式是什么？",
+        "options": ["veniō", "venīs", "venit", "veniunt"],
+        "answer": 3,
+        "explanation": "venīre 的第三人称复数现在时是 veniunt，词尾为 -iunt。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请填入动词 dormīre 的第一人称单数现在时形式：Ego ____.",
+        "answer": "dormiō",
+        "explanation": "dormīre 的第一人称单数现在时是 dormiō。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请填入动词 scīre 的第二人称复数现在时形式：Vōs ____.",
+        "answer": "scītis",
+        "explanation": "scīre 的第二人称复数现在时是 scītis。"
+      }
+    ]
+  },
+  "title": "第41课：动词第四变位现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "auris",
+        "pronunciation": "/ˈau̯.ris/",
+        "translation": "耳朵",
+        "partOfSpeech": "名词",
+        "example": "Aurēs nostrae multōs sonōs audiunt.",
+        "exampleTranslation": "我们的耳朵听到许多声音。"
+      },
+      {
+        "word": "sonus",
+        "pronunciation": "/ˈso.nus/",
+        "translation": "声音",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcī! In hortō ambulō et sonōs audiō.",
+        "exampleTranslation": "你好，卢修斯！我在花园里散步，听声音。"
+      },
+      {
+        "word": "ventus",
+        "pronunciation": "/ˈwen.tus/",
+        "translation": "风",
+        "partOfSpeech": "名词",
+        "example": "Avēs dulciter canunt, et ventus folia movet.",
+        "exampleTranslation": "鸟儿甜美地歌唱，风吹动树叶。"
+      },
+      {
+        "word": "folium",
+        "pronunciation": "/ˈfo.li.um/",
+        "translation": "叶子",
+        "partOfSpeech": "名词",
+        "example": "Avēs audiō, quae dulciter canunt. Etiam ventum audiō, quī folia movet.",
+        "exampleTranslation": "我听到鸟儿在甜美地歌唱。我还听到风吹动树叶。"
+      },
+      {
+        "word": "soleō",
+        "pronunciation": "/ˈso.le.oː/",
+        "translation": "习惯于，通常",
+        "partOfSpeech": "动词",
+        "example": "Puerī clāmāre solent. Nōnne eōs audīs?",
+        "exampleTranslation": "孩子们常常喊叫。你没听到他们吗？"
+      },
+      {
+        "word": "mūrus",
+        "pronunciation": "/ˈmuː.rus/",
+        "translation": "墙",
+        "partOfSpeech": "名词",
+        "example": "Ita, eōs audiō, sed nōn videō. Fortasse post mūrum sunt.",
+        "exampleTranslation": "是的，我听到他们，但看不到。也许他们在墙后面。"
+      }
+    ]
+  }
+}

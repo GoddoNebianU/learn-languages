@@ -1,0 +1,188 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, Marie est allée au marché. Elle avait oublié son portefeuille à la maison. Heureusement, son ami Paul était là et il l'a aidée."
+      ],
+      [
+        "Paul lui a prêté de l'argent. Marie était très contente. Elle a acheté des fruits et des légumes. Le marchand a été surpris par sa gentillesse."
+      ],
+      [
+        "Après le marché, ils sont allés au café. Ils ont parlé de leurs projets. Marie a dit qu'elle voulait voyager en Italie. Paul a répondu qu'il était nécessaire qu'elle apprenne l'italien."
+      ],
+      [
+        "Le soir, Marie a raconté cette journée à sa sœur. Sa sœur a ri et a dit qu'elle aurait aimé être là. Marie a promis de l'inviter la prochaine fois."
+      ]
+    ],
+    "translation": "昨天，玛丽去了市场。她把钱包忘在家里了。幸运的是，她的朋友保罗在那里，他帮助了她。保罗借给她钱。玛丽非常高兴。她买了水果和蔬菜。商人被她的友善所惊讶。市场之后，他们去了咖啡馆。他们谈论了他们的计划。玛丽说她想去意大利旅行。保罗回答说她有必要学意大利语。晚上，玛丽向她姐姐讲述了这一天。她姐姐笑了，说她本希望当时在场。玛丽答应下次邀请她。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu ne devineras jamais ce qui m'est arrivé hier !"],
+        "translation": "你永远猜不到我昨天发生了什么！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Raconte-moi !"],
+        "translation": "告诉我吧！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "J'étais allée au marché, mais j'avais oublié mon portefeuille."
+        ],
+        "translation": "我去了市场，但我忘了带钱包。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oh non ! Qu'est-ce que tu as fait ?"],
+        "translation": "哦不！你做了什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Heureusement, tu étais là et tu m'as prêté de l'argent."
+        ],
+        "translation": "幸运的是，你在那里，你借给了我钱。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je suis content que tu aies pu acheter ce que tu voulais."
+        ],
+        "translation": "我很高兴你能买到你想要的东西。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, et le marchand a été surpris par ma gentillesse."],
+        "translation": "是的，而且商人被我的友善惊讶到了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["C'est normal. Tu es toujours gentille."],
+        "translation": "这很正常。你总是很友善。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Après, nous sommes allés au café et nous avons parlé de mon projet de voyage en Italie."
+        ],
+        "translation": "之后，我们去了咖啡馆，谈论了你去意大利旅行的计划。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Ah oui ! Il faut que tu apprennes l'italien avant de partir."
+        ],
+        "translation": "啊对！你必须在出发前学意大利语。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "portefeuille",
+        "pronunciation": "/pɔʁtəfœj/",
+        "translation": "钱包",
+        "partOfSpeech": "名词",
+        "example": "J'étais allée au marché, mais j'avais oublié mon portefeuille.",
+        "exampleTranslation": "我去了市场，但我忘了带钱包。"
+      },
+      {
+        "word": "marchand",
+        "pronunciation": "/maʁʃɑ̃/",
+        "translation": "商人；摊贩",
+        "partOfSpeech": "名词",
+        "example": "Oui, et le marchand a été surpris par ma gentillesse.",
+        "exampleTranslation": "是的，而且商人被我的友善惊讶到了。"
+      },
+      {
+        "word": "surprendre",
+        "pronunciation": "/syʁpʁɑ̃dʁ/",
+        "translation": "使惊讶；使感到意外",
+        "partOfSpeech": "动词",
+        "example": "Oui, et le marchand a été surpris par ma gentillesse.",
+        "exampleTranslation": "是的，而且商人被我的友善惊讶到了。"
+      },
+      {
+        "word": "gentillesse",
+        "pronunciation": "/ʒɑ̃tijɛs/",
+        "translation": "善意；亲切；好心",
+        "partOfSpeech": "名词",
+        "example": "Oui, et le marchand a été surpris par ma gentillesse.",
+        "exampleTranslation": "是的，而且商人被我的友善惊讶到了。"
+      },
+      {
+        "word": "Italie",
+        "pronunciation": "/itali/",
+        "translation": "意大利",
+        "partOfSpeech": "名词",
+        "example": "Après, nous sommes allés au café et nous avons parlé de mon projet de voyage en Italie.",
+        "exampleTranslation": "之后，我们去了咖啡馆，谈论了你去意大利旅行的计划。"
+      },
+      {
+        "word": "deviner",
+        "pronunciation": "/dəvine/",
+        "translation": "猜到；猜出",
+        "partOfSpeech": "动词",
+        "example": "Tu ne devineras jamais ce qui m'est arrivé hier !",
+        "exampleTranslation": "你永远猜不到我昨天发生了什么！"
+      },
+      {
+        "word": "normal",
+        "pronunciation": "/nɔʁmal/",
+        "translation": "正常的；理所当然的",
+        "partOfSpeech": "形容词",
+        "example": "C'est normal. Tu es toujours gentille.",
+        "exampleTranslation": "这很正常。你总是很友善。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：愈过去时、虚拟式过去时、被动语态\n\n### 1. 愈过去时 (Le plus-que-parfait)\n愈过去时表示在过去某个时间点之前已经完成的动作，即“过去的过去”。构成：助动词（avoir 或 être）的未完成过去时 + 过去分词。\n\n- 助动词 avoir：j'avais, tu avais, il/elle avait, nous avions, vous aviez, ils/elles avaient\n- 助动词 être：j'étais, tu étais, il/elle était, nous étions, vous étiez, ils/elles étaient\n\n**例句：**\n- J'avais oublié mon portefeuille. (我忘了带钱包。)\n- Elle était partie avant mon arrivée. (在我到达之前她已经离开了。)\n\n**注意：** 以 être 为助动词的动词，过去分词需与主语性数配合。\n\n### 2. 虚拟式过去时 (Le subjonctif passé)\n虚拟式过去时表示在现在之前已经完成的动作，或表达对过去事件的假设、情感、必要性等。构成：助动词（avoir/être）的虚拟式现在时 + 过去分词。\n\n- avoir：que j'aie, que tu aies, qu'il/elle ait, que nous ayons, que vous ayez, qu'ils/elles aient\n- être：que je sois, que tu sois, qu'il/elle soit, que nous soyons, que vous soyez, qu'ils/elles soient\n\n**例句：**\n- Je suis content que tu aies pu venir. (我很高兴你能来。)\n- Il faut que nous soyons partis avant midi. (我们必须在中午前已经离开。/我们得在中午前就动身了。)\n\n### 3. 被动语态 (La voix passive)\n被动语态表示主语是动作的承受者。构成：être + 过去分词 + par/de + 施动者。过去分词需与主语性数配合。\n\n**例句：**\n- Le marchand a été surpris par ma gentillesse. (商人被我的友善惊讶到了。)\n- La lettre a été écrite par Paul. (信是保罗写的。)\n\n**时态变化：** 被动语态可以用于各种时态，如：\n- 现在时：La maison est construite par des ouvriers.\n- 复合过去时：La maison a été construite par des ouvriers.\n- 未完成过去时：La maison était construite par des ouvriers.\n\n### 4. 综合运用\n在叙述复杂故事时，常常需要结合使用这三种时态：用愈过去时交代背景，用虚拟式过去时表达情感或判断，用被动语态强调动作承受者。\n\n**对比表格：**\n\n| 时态 | 构成 | 用法 | 例句 |\n|------|------|------|------|\n| 愈过去时 | 助动词未完成过去时 + 过去分词 | 过去的过去 | J'avais mangé. |\n| 虚拟式过去时 | 助动词虚拟式现在时 + 过去分词 | 情感、必要性、假设 | Il faut que tu sois venu. |\n| 被动语态 | être + 过去分词 + par/de | 强调承受者 | Il est aimé de tous. |\n\n**练习建议：** 多读故事，注意时态的交替使用，并尝试自己复述。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式填空：Quand je suis arrivé, elle ______ déjà partie.",
+        "options": ["est", "était", "a été", "sera"],
+        "answer": 1,
+        "explanation": "这里需要愈过去时，表示“在我到达之前她已经离开了”，所以用助动词 être 的未完成过去时 était + 过去分词 partie。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式填空：Je suis désolé que tu ______ malade.",
+        "options": ["es", "sois", "seras", "étais"],
+        "answer": 1,
+        "explanation": "主句表达情感（désolé），从句需用虚拟式。这里表示现在的状态，用虚拟式现在时 sois。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将下列句子改为被动语态：Le professeur a corrigé les copies. → Les copies ______ corrigées par le professeur.",
+        "answer": "ont été",
+        "explanation": "被动语态复合过去时：主语 les copies 是复数，助动词用 ont，过去分词 corrigées 与主语性数配合。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用虚拟式过去时填空：Il est possible qu'il ______ (partir) avant notre arrivée.",
+        "answer": "soit parti",
+        "explanation": "虚拟式过去时：助动词 être 的虚拟式现在时 soit + 过去分词 parti，表示在现在之前可能已经发生的动作。"
+      }
+    ]
+  },
+  "title": "第44课：综合应用：讲述复杂故事"
+}

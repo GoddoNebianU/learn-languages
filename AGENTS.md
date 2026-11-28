@@ -1,91 +1,115 @@
 # 学一切 · LERNU.CC
 
-单 git monorepo：5 个 Next.js app + 1 个 Hono AI 服务 + 4 个共享包，Docker compose + Cloudflare Tunnel 部署。本文件是 **monorepo 宪法**；各 app 的 `AGENTS.md`（L1）与更深的 L2 是地方法，冲突时**地方法优先**。文档体系规范（层级预算/内容准入/生成块/校验）见 [`docs/standards/AGENTS-SYSTEM.md`](docs/standards/AGENTS-SYSTEM.md)，改任何文档前先读它。
+单 git monorepo：1 个 Bun + Hono 后端、3 个 Vite + React 前端、3 个共享包。Bun workspaces 管理依赖，Docker compose + Cloudflare Tunnel 部署。本文件是 **monorepo 宪法**；各 app 的 `AGENTS.md`（L1）是地方法，冲突时地方法优先。
 
 ```
-apps/{learn-everything,learn-languages,learn-music,learn-sciences,learn-together}  # Next.js 16
-apps/learn-ai                                                                    # Hono（AI 网关，非 Next）
-packages/{design-system,shared-business,auth-tooling,infra-tooling}
+apps/server          # Bun + Hono 单后端：auth 网关 + languages + music + AI
+apps/web-lernu       # Vite SPA：lernu.cc 登录 / 注册 / 找回密码 / 重置密码
+apps/web-lang        # Vite SPA：lang.lernu.cc 语言学习
+apps/web-music       # Vite SPA：music.lernu.cc 音乐工具
+packages/design-system   # 纯展示原语（Radix + CVA + Tailwind tokens）
+packages/i18n            # 仅 zh-CN / en-US：locale cookie + 极简翻译
+packages/config          # 共享 tsconfig / 构建基础配置
 ```
 
 ## 任务路由
 
-| 你要做什么                           | 先读                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| 改任何 app / packages 代码           | 就近 `AGENTS.md`（L1）+ 目标目录的 L2（如有）                                                  |
-| 部署 / 改 env / compose / 回滚       | [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)——铁律：**VPS 绝不编译**，全部细节在其中     |
-| 改文档 / 新建 AGENTS.md / 写 runbook | [`docs/standards/AGENTS-SYSTEM.md`](docs/standards/AGENTS-SYSTEM.md)                           |
-| SSO / auth 接线                      | [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)（消费者六条职责单一真源） |
-| design-system 消费接线               | [`packages/design-system/AGENTS.md`](packages/design-system/AGENTS.md)                         |
-| AI 网关 / 新增 AI operation          | [`apps/learn-ai/AGENTS.md`](apps/learn-ai/AGENTS.md)                                           |
+| 你要做什么                | 先读                                                                   |
+| ------------------------- | ---------------------------------------------------------------------- |
+| 改后端 / 加 API / 改 auth | [`apps/server/AGENTS.md`](apps/server/AGENTS.md)                       |
+| 改登录网关前端            | [`apps/web-lernu/AGENTS.md`](apps/web-lernu/AGENTS.md)                 |
+| 改语言学习前端            | [`apps/web-lang/AGENTS.md`](apps/web-lang/AGENTS.md)                   |
+| 改音乐工具前端            | [`apps/web-music/AGENTS.md`](apps/web-music/AGENTS.md)                 |
+| 改设计系统                | [`packages/design-system/AGENTS.md`](packages/design-system/AGENTS.md) |
+| 改 i18n                   | [`packages/i18n/AGENTS.md`](packages/i18n/AGENTS.md)                   |
+| 部署 / env / 回滚         | [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)                     |
+| 改文档 / 新建 AGENTS.md   | [`docs/standards/AGENTS-SYSTEM.md`](docs/standards/AGENTS-SYSTEM.md)   |
+
+## 主机拓扑
+
+| 主机             | 进程内 host | 前端             | 职责                       |
+| ---------------- | ----------- | ---------------- | -------------------------- |
+| `lernu.cc`       | `lernu`     | `apps/web-lernu` | better-auth 宿主、登录网关 |
+| `lang.lernu.cc`  | `lang`      | `apps/web-lang`  | 语言学习 API + SPA         |
+| `music.lernu.cc` | `music`     | `apps/web-music` | 音乐工具 API + SPA         |
+
+一个 Bun 进程按 `Host` 分流，三端仍是 same-origin 请求；session cookie 域为 `.lernu.cc`。
 
 ## 通用代码纪律
 
-- **禁 `as any` / `@ts-ignore` / `@ts-expect-error`**（强制者:各 app `lint`，`no-explicit-any` / `ban-ts-comment`）
-- **禁内联 SVG**——用 [lucide-react](https://lucide.dev/)（强制者:各 app `lint`，`forbid-elements`）
-- **禁原生 `confirm()` / `prompt()` / `alert()`**（强制者:各 app `lint`，`no-alert`）
-- **禁手动 `useMemo` / `useCallback` / `memo()`**——React Compiler 已开启（强制者:各 app `lint`，react-hooks 系列规则）
-- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch（强制者:各 app `lint`，`catch-or-return`）
-- **3 处以上同样逻辑抽共享工具**（⚠ 未强制：约定，宁重复勿过早抽象）
-- **RSC 不能向 Client Component 传函数**——传字符串/数字/布尔/普通对象；共享包组件 props 必须可序列化（⚠ 未强制：运行时才暴露）
-- **文件 ≤400 行**（`.ts`/`.tsx`/`.css` 与 `content/**/*.json`；`content/*/symbols.json` 全局查表例外）——超限拆分而非压缩硬塞（强制者:各 app 与 learn-ai 的 `lint:max-lines`）
-- **DB 查询卫生**：schema 的 FK 侧 `@relation` 必须显式 `onDelete`；`findMany` 必须带 `take`，有界构造/必须全量时行内 `// findmany-no-take: 理由` 豁免（强制者:learn-languages / learn-together `lint:db-hygiene`）
-- **新增 `where`/`orderBy` 查询须确认 `@@index`；外部数据（用户输入/LLM 输出/`JSON.parse` 非可信输入）必须 Zod 校验后再使用**（⚠ 未强制）
+- **禁 `as any` / `@ts-ignore` / `@ts-expect-error`**
+- **禁内联 SVG**——用 [lucide-react](https://lucide.dev/)
+- **禁原生 `confirm()` / `prompt()` / `alert()`**
+- **禁手动 `useMemo` / `useCallback` / `memo()`**——React Compiler 已开启
+- **`.then()` 无 `.catch()` 禁止**——用 `async/await` + try/catch
+- **文件 ≤400 行**（源码 `.ts` / `.tsx` / `.css`；课程内容 JSON 与 lint 工具例外）
+- **3 处以上同样逻辑抽共享工具**（宁重复勿过早抽象）
+- **外部数据必须 Zod 校验**：用户输入、LLM 输出、`JSON.parse` 非可信输入
+- **图标 / 字体 / 颜色走设计系统 token**，禁止覆盖 `--spacing` / `--text-*`
 
 ## 共享包分层
 
-| 包                | 耦合度          | 可 import                                                                                                 | 不可 import                                       |
-| ----------------- | --------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `design-system`   | 零业务          | cn/CVA/Radix/lucide-react                                                                                 | next/better-auth/Prisma/next-intl                 |
-| `shared-business` | i18n/auth-aware | next-intl                                                                                                 | better-auth（auth shape 经 props 透传）           |
-| `auth-tooling`    | auth 基础设施   | better-auth                                                                                               | —                                                 |
-| `infra-tooling`   | 运行时基础设施  | winston / @prisma/adapter-pg / zod（仅 AI wire DTO 契约）/ next/server（仅 `locale.ts` proxy 单一真源用） | better-auth/Prisma client（app 专属，用工厂注入） |
+| 包              | 耦合度   | 可 import                       | 不可 import               |
+| --------------- | -------- | ------------------------------- | ------------------------- |
+| `design-system` | 零业务   | cn / CVA / Radix / lucide-react | 路由 / auth / i18n 运行时 |
+| `i18n`          | 零业务   | react（peer）                   | 路由 / auth / 设计系统    |
+| `config`        | 构建配置 | —                               | 任何运行时代码            |
 
-- design-system 间距基准 = Tailwind 标准 4px：**禁止覆盖 `--spacing`/`--text-*`**（强制者:`lint` 的 check-tokens-no-override）
-- `createConsumerAuth(opts)`——消费者 better-auth 工厂，共享配置焊在工厂里，结构上不可能漂移
-- `resolveTrustedOrigins()`——SSO origins 单一来源（prod + dev）
-- `runDriftCheck({ mode, databaseUrl?, schemaFile? })`——auth schema 漂移检测
-- `@lernu/infra-tooling/*`——`createLogger`/`createPrismaClient`/`ExpectedError` 体系/`checkIpLimit`/`handleLocaleProxy`（4 app 的 proxy 单一真源，禁复制）；subpath exports，禁 barrel 聚合导入
+- `@goddonebianu/design-system` 导出 subpath，禁 barrel 聚合导入
+- `@lernu/i18n` 提供 `SUPPORTED_LOCALES`（仅 `en-US`、`zh-CN`）、locale cookie、`I18nProvider` / `useTranslation`
 
-## SSO 架构
+## 认证（SSO）
 
-1 宿主（learn-everything）+ 2 消费者（learn-languages + learn-together），跨子域 cookie SSO。
+- **唯一 auth 宿主是 `apps/server` 的 `lernu` host**：better-auth 配置、注册 / 登录 / 登出 / 邮件验证 / 重置密码、AuthEvent 审计都在这里
+- **auth schema DDL 唯一由 `apps/server/prisma/auth` 推**；`apps/server/prisma/languages` 只读镜像，`bun run lint:auth-schema-drift` 校验五个 auth 模型的 identity 列
+- `BETTER_AUTH_SECRET` 单进程一份；`useSecureCookies` 钉死 `NODE_ENV === "production"`；cookie 域 `.lernu.cc`
+- 登录入口唯一：`https://lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`
+- 登出在宿主执行；子域不能清父域 cookie（RFC 6265）
+- 消费者不挂 `/api/auth/*`，只通过共享 auth 实例读 `getSession`
 
-- 宿主独占 auth schema DDL + 注册/登录/登出页面；消费者用 `createConsumerAuth()` 工厂，只 `auth.api.getSession` 读 session
-- `BETTER_AUTH_SECRET` 三端同值（per-environment）；`useSecureCookies` 钉死 `NODE_ENV === "production"`
-- 登录入口唯一：消费者跳 `lernu.cc/login?redirect=<绝对 *.lernu.cc URL>`；登出跳宿主 `/logout`（RFC 6265：子域无法清父域 cookie）
-- 消费者客户端不用 `useSession()`——session 通过 RSC 传 prop；`session.cookieCache` 已开启（maxAge: 60）
-- 消费者 auth schema 只读镜像，`pnpm db:push-safe`（守卫在前）
-- **Prisma 集成策略三种有意分歧**：宿主单 auth schema / learn-languages multiSchema 单库 / learn-together 双库双 client（`identity.prisma` 绝不 push）——地方法优先，不强制统一；重新评估条件：出现第 4 种策略或跨库事务需求
+## 数据库
 
-消费者六条共性职责（登录入口/secure cookies/username plugin/signOut 宿主一步/禁推 auth DDL/secret 同值）的**单一真源**在 [`packages/auth-tooling/AGENTS.md`](packages/auth-tooling/AGENTS.md)——两个消费者 app 的 `AGENTS.md` 只指向它，不复述。
+- Prisma 7 + `@prisma/adapter-pg`，schema 位于 `apps/server/prisma/{auth,languages,ai}`
+- 生成：`cd apps/server && bun run db:generate`
+- 推送：`bun run db:push-safe`（先跑 auth schema 镜像守卫）
+- `findMany` 必须带 `take`；FK 侧显式 `onDelete`；新增 `where`/`orderBy` 确认 `@@index`
 
-## i18n 共享约定
+## i18n
 
-**8 语言**：en-US / zh-CN / ug-CN / eo / fr-FR / es-ES / it-IT / de-DE（`SUPPORTED_LOCALES` 每 app 自定义，见各 L1）。
-
-- **默认 cookie-based，无 URL locale 段**：根 proxy 首访按 `Accept-Language` 检测写 `locale` cookie；`LanguageSwitcher` 写 cookie + reload
-- **有意分歧**：learn-sciences 用 `[locale]` URL 段路由 + `generateStaticParams`——该 app 自己的选择，不改变默认约定；重新评估条件：出现需要可分享/可收藏的 locale URL 的产品需求
-- **新增/修改 i18n key 必须同时补全所有 locale**（缺失即失败，不走 baseline）（强制者:各 app `lint:i18n`——AST 死键 + 翻译完整性；各 app 任务完成流程本地执行，monorepo 无 CI）
-- 共享 messages 跨 app 复用走 `@lernu/shared-business`；主题 token 走 `@goddonebianu/design-system`
+- 仅 `zh-CN` / `en-US`；cookie `locale`，无 URL locale 段
+- 默认 `en-US`；`LanguageSwitcher` 写 cookie 后 reload
+- 新增/修改 i18n key 必须同时补全两个 locale
+- 翻译调用：`useTranslation()` → `t("namespace.key", { value })`，插值语法 `{{value}}`
 
 ## 本地开发
 
 ```bash
-corepack enable && pnpm install      # Node 22 + pnpm 11（corepack 锁定版本）
-pnpm build                           # 全量构建；单 app：pnpm --filter <app> build
-pnpm lint / pnpm typecheck           # 所有 app；文档：pnpm lint:docs；生成块：pnpm docs:sync
-sudo sh scripts/dev/setup-hosts.sh   # 一次性 /etc/hosts 设置
-pnpm dev:learn-everything            # http://dev.lernu.cc:43220
-pnpm dev:learn-languages             # http://lang.dev.lernu.cc:43221
-pnpm dev:learn-music                 # http://music.dev.lernu.cc:43222
-pnpm dev:learn-sciences              # http://sci.dev.lernu.cc:43223
-pnpm dev:learn-together              # http://room.dev.lernu.cc:43224
-pnpm dev:learn-ai                    # AI 网关（Hono，:43225；learn-languages dev 依赖它）
+bun install
+bun run dev:server     # http://dev.lernu.cc:43220
+bun run dev:lernu      # http://dev.lernu.cc:43230
+bun run dev:lang       # http://lang.dev.lernu.cc:43231
+bun run dev:music      # http://music.dev.lernu.cc:43232
+sudo sh scripts/dev/setup-hosts.sh   # 一次性 /etc/hosts
 ```
 
-端口 43220-43224（learn-everything → learn-together）+ 43225（learn-ai）。dev 用 HTTP，每个 app 的 `.env` 已配好 dev URL + dev secret。auth 消费者本地跨 app SSO 需同时跑 `pnpm dev:learn-everything` 并把 `NEXT_PUBLIC_LERNU_ORIGIN` 指向它。
+端口：server `43220`，web-lernu `43230`，web-lang `43231`，web-music `43232`。dev 用 HTTP；Vite 的 `/api` 代理到对应 host 的 `:43220`。
 
-> **dev hostname 白名单铁律**：`/etc/hosts` 把 `dev.lernu.cc` 与全部 `*.dev.lernu.cc` 子域都指向本机，任意 hostname+port 组合都能到达任意 app。每个 Next app 的 `allowedDevOrigins` 必须同时含 `dev.lernu.cc` 与 `*.dev.lernu.cc`——缺失的 hostname 会被 Next dev 拒绝 HMR websocket 并**静默挂起 hydration**（页面渲染正常但零交互，控制台仅有 WS 连接报错；新增 app 必须照抄这组白名单）（强制者:根 `lint` 的 check-dev-origins）。
+## 质量门
 
-> **app/ 目录位置分歧**：learn-languages 用 src 目录模式（路由住 src/app），其余 Next app 用根 app 目录。历史分歧，非强制统一——新增 app 自行选择，路径别名统一 `@/*` → `./src/*`；重新评估条件：出现需要统一构建/路径配置的工具链需求。**跨项目原则**：动手前先读目标 L1；改共享包后所有消费端 rebuild；`pnpm --filter <app> <cmd>` 驱动一切。
+```bash
+bun test
+bun run typecheck
+bun run build
+bun run lint:auth-schema-drift
+bun run lint:docs
+```
+
+monorepo 无 CI，上述命令在本地任务完成前执行。
+
+## 部署
+
+单 Docker 镜像（`oven/bun:1.4.5-slim`）：builder 生成 Prisma client、构建三个 Vite 产物；runner 运行 `bun apps/server/src/index.ts`，由 `WEB_ROOT` 提供静态文件。Cloudflare Tunnel 把三个子域都路由到 `127.0.0.1:43220`。VPS 绝不编译；本地 `./scripts/deploy.sh` 构建、推送、拉取、重启。细节见 [`docs/ops/DEPLOYMENT.md`](docs/ops/DEPLOYMENT.md)。
+
+## 文档维护
+
+改架构 / 命令 / 环境变量 / 目录时同步更新对应 `AGENTS.md`；改文档体系本身先读 [`docs/standards/AGENTS-SYSTEM.md`](docs/standards/AGENTS-SYSTEM.md)。

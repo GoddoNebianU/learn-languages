@@ -1,0 +1,418 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Le nouveau musée d'art moderne a été inauguré hier par le maire de la ville.",
+        "La cérémonie a été suivie par une foule nombreuse et enthousiaste."
+      ],
+      [
+        "Les œuvres exposées ont été prêtées par plusieurs musées internationaux.",
+        "Le bâtiment lui-même a été conçu par un architecte japonais célèbre."
+      ],
+      [
+        "Pendant la visite, les visiteurs ont été guidés par des étudiants en histoire de l'art.",
+        "Des explications détaillées ont été fournies dans plusieurs langues."
+      ],
+      [
+        "Le public a été impressionné par la richesse de la collection.",
+        "La presse locale a été invitée à couvrir l'événement en exclusivité."
+      ]
+    ],
+    "translation": "新的现代艺术博物馆昨天由市长揭幕。仪式有众多热情的人群参加。展出的作品由多家国际博物馆出借。建筑本身由一位著名的日本建筑师设计。参观期间，游客由艺术史专业的学生引导。详细的讲解以多种语言提供。公众对藏品的丰富性印象深刻。当地媒体被邀请独家报道此次活动。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Présentateur",
+        "sentences": [
+          "Bonsoir et bienvenue au journal de vingt heures.",
+          "Ce soir, nous parlons de l'inauguration du nouveau musée d'art moderne."
+        ],
+        "translation": "晚上好，欢迎收看八点新闻。今晚，我们谈论新的现代艺术博物馆的落成典礼。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Journaliste",
+        "sentences": [
+          "Merci, Pierre.",
+          "Le musée a été inauguré hier par le maire en présence de nombreuses personnalités."
+        ],
+        "translation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Présentateur",
+        "sentences": [
+          "Les œuvres exposées ont-elles été prêtées par des musées étrangers ?"
+        ],
+        "translation": "展出的作品是由外国博物馆出借的吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Journaliste",
+        "sentences": [
+          "Oui, tout à fait.",
+          "La plupart des tableaux ont été prêtés par des musées internationaux.",
+          "Le bâtiment a été conçu par l'architecte Tadao Ando."
+        ],
+        "translation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Présentateur",
+        "sentences": ["Et comment les visiteurs ont-ils été accueillis ?"],
+        "translation": "那么游客是如何被接待的呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Journaliste",
+        "sentences": [
+          "Ils ont été guidés par des étudiants en histoire de l'art.",
+          "Des explications ont été fournies en français, en anglais et en japonais."
+        ],
+        "translation": "他们由艺术史专业的学生引导。讲解以法语、英语和日语提供。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Présentateur",
+        "sentences": ["Le public a-t-il été satisfait de cette inauguration ?"],
+        "translation": "公众对这次落成典礼满意吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Journaliste",
+        "sentences": [
+          "Absolument.",
+          "Les visiteurs ont été impressionnés par la richesse de la collection.",
+          "La presse a été invitée à couvrir l'événement en exclusivité."
+        ],
+        "translation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "inaugurer",
+        "pronunciation": "i.no.ɡy.ʁe",
+        "translation": "为……举行落成典礼，揭幕",
+        "partOfSpeech": "动词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "maire",
+        "pronunciation": "mɛʁ",
+        "translation": "市长",
+        "partOfSpeech": "名词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "cérémonie",
+        "pronunciation": "se.ʁe.mɔ.ni",
+        "translation": "仪式，典礼",
+        "partOfSpeech": "名词",
+        "example": "La cérémonie a été suivie par une foule nombreuse et enthousiaste.",
+        "exampleTranslation": "仪式结束后，一大群热情的人跟随其后。"
+      },
+      {
+        "word": "foule",
+        "pronunciation": "ful",
+        "translation": "人群",
+        "partOfSpeech": "名词",
+        "example": "La cérémonie a été suivie par une foule nombreuse et enthousiaste.",
+        "exampleTranslation": "仪式结束后，一大群热情的人跟随其后。"
+      },
+      {
+        "word": "nombreux",
+        "pronunciation": "nɔ̃.bʁø",
+        "translation": "众多的，许多的",
+        "partOfSpeech": "形容词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "œuvre",
+        "pronunciation": "œvʁ",
+        "translation": "作品",
+        "partOfSpeech": "名词",
+        "example": "Les œuvres exposées ont-elles été prêtées par des musées étrangers ?",
+        "exampleTranslation": "展出的作品是由外国博物馆出借的吗？"
+      },
+      {
+        "word": "exposer",
+        "pronunciation": "ɛks.po.ze",
+        "translation": "展出，陈列",
+        "partOfSpeech": "动词",
+        "example": "Les œuvres exposées ont-elles été prêtées par des musées étrangers ?",
+        "exampleTranslation": "展出的作品是由外国博物馆出借的吗？"
+      },
+      {
+        "word": "international",
+        "pronunciation": "ɛ̃.tɛʁ.na.sjɔ.nal",
+        "translation": "国际的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "lui-même",
+        "pronunciation": "lɥi.mɛm",
+        "translation": "它本身，它自己",
+        "partOfSpeech": "代词",
+        "example": "Le bâtiment lui-même a été conçu par un architecte japonais célèbre.",
+        "exampleTranslation": "这座建筑本身是由一位著名的日本建筑师设计的。"
+      },
+      {
+        "word": "concevoir",
+        "pronunciation": "kɔ̃.sə.vwaʁ",
+        "translation": "设计，构思",
+        "partOfSpeech": "动词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "architecte",
+        "pronunciation": "aʁ.ʃi.tɛkt",
+        "translation": "建筑师",
+        "partOfSpeech": "名词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "japonais",
+        "pronunciation": "ʒa.pɔ.nɛ",
+        "translation": "日语；日本的",
+        "partOfSpeech": "形容词",
+        "example": "Ils ont été guidés par des étudiants en histoire de l'art. Des explications ont été fournies en français, en anglais et en japonais.",
+        "exampleTranslation": "他们由艺术史专业的学生引导。讲解以法语、英语和日语提供。"
+      },
+      {
+        "word": "visiteur",
+        "pronunciation": "/vi.zi.tœʁ/",
+        "translation": "参观者，游客",
+        "partOfSpeech": "名词",
+        "example": "Et comment les visiteurs ont-ils été accueillis ?",
+        "exampleTranslation": "那么游客是如何被接待的呢？"
+      },
+      {
+        "word": "guidé",
+        "pronunciation": "/ɡi.de/",
+        "translation": "被带领的，被引导的",
+        "partOfSpeech": "形容词",
+        "example": "Ils ont été guidés par des étudiants en histoire de l'art. Des explications ont été fournies en français, en anglais et en japonais.",
+        "exampleTranslation": "他们由艺术史专业的学生引导。讲解以法语、英语和日语提供。"
+      },
+      {
+        "word": "explication",
+        "pronunciation": "/ɛks.pli.ka.sjɔ̃/",
+        "translation": "讲解，解释",
+        "partOfSpeech": "名词",
+        "example": "Ils ont été guidés par des étudiants en histoire de l'art. Des explications ont été fournies en français, en anglais et en japonais.",
+        "exampleTranslation": "他们由艺术史专业的学生引导。讲解以法语、英语和日语提供。"
+      },
+      {
+        "word": "détaillé",
+        "pronunciation": "/de.ta.je/",
+        "translation": "详细的",
+        "partOfSpeech": "形容词",
+        "example": "Des explications détaillées ont été fournies dans plusieurs langues.",
+        "exampleTranslation": "用多种语言提供了详细的讲解。"
+      },
+      {
+        "word": "fournir",
+        "pronunciation": "/fuʁ.niʁ/",
+        "translation": "提供，供给",
+        "partOfSpeech": "动词",
+        "example": "Ils ont été guidés par des étudiants en histoire de l'art. Des explications ont été fournies en français, en anglais et en japonais.",
+        "exampleTranslation": "他们由艺术史专业的学生引导。讲解以法语、英语和日语提供。"
+      },
+      {
+        "word": "public",
+        "pronunciation": "/py.blik/",
+        "translation": "公众，观众",
+        "partOfSpeech": "名词",
+        "example": "Le public a-t-il été satisfait de cette inauguration ?",
+        "exampleTranslation": "公众对这次落成典礼满意吗？"
+      },
+      {
+        "word": "impressionner",
+        "pronunciation": "/ɛ̃.pʁɛ.sjɔ.ne/",
+        "translation": "使印象深刻，使赞叹",
+        "partOfSpeech": "动词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "richesse",
+        "pronunciation": "/ʁi.ʃɛs/",
+        "translation": "丰富，富饶",
+        "partOfSpeech": "名词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "presse",
+        "pronunciation": "/pʁɛs/",
+        "translation": "新闻界，媒体",
+        "partOfSpeech": "名词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "couvrir",
+        "pronunciation": "/ku.vʁiʁ/",
+        "translation": "报道（新闻事件）",
+        "partOfSpeech": "动词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "événement",
+        "pronunciation": "/e.vɛn.mɑ̃/",
+        "translation": "事件，活动",
+        "partOfSpeech": "名词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "exclusivité",
+        "pronunciation": "/ɛks.kly.zi.vi.te/",
+        "translation": "独家报道，专有权",
+        "partOfSpeech": "名词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      },
+      {
+        "word": "journal",
+        "pronunciation": "ʒuʁnal",
+        "translation": "新闻节目；电视新闻",
+        "partOfSpeech": "名词",
+        "example": "Bonsoir et bienvenue au journal de vingt heures. Ce soir, nous parlons de l'inauguration du nouveau musée d'art moderne.",
+        "exampleTranslation": "晚上好，欢迎收看八点新闻。今晚，我们谈论新的现代艺术博物馆的落成典礼。"
+      },
+      {
+        "word": "inauguration",
+        "pronunciation": "inɔɡyʁasjɔ̃",
+        "translation": "落成典礼；开幕仪式",
+        "partOfSpeech": "名词",
+        "example": "Bonsoir et bienvenue au journal de vingt heures. Ce soir, nous parlons de l'inauguration du nouveau musée d'art moderne.",
+        "exampleTranslation": "晚上好，欢迎收看八点新闻。今晚，我们谈论新的现代艺术博物馆的落成典礼。"
+      },
+      {
+        "word": "Pierre",
+        "pronunciation": "pjɛʁ",
+        "translation": "皮埃尔（人名）",
+        "partOfSpeech": "名词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "présence",
+        "pronunciation": "pʁezɑ̃s",
+        "translation": "出席；在场；见证",
+        "partOfSpeech": "名词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "personnalité",
+        "pronunciation": "pɛʁsɔnalite",
+        "translation": "知名人士；人物",
+        "partOfSpeech": "名词",
+        "example": "Merci, Pierre. Le musée a été inauguré hier par le maire en présence de nombreuses personnalités.",
+        "exampleTranslation": "谢谢，皮埃尔。博物馆昨天由市长在众多知名人士面前揭幕。"
+      },
+      {
+        "word": "étranger",
+        "pronunciation": "etʁɑ̃ʒe",
+        "translation": "外国的",
+        "partOfSpeech": "形容词",
+        "example": "Les œuvres exposées ont-elles été prêtées par des musées étrangers ?",
+        "exampleTranslation": "展出的作品是由外国博物馆出借的吗？"
+      },
+      {
+        "word": "plupart",
+        "pronunciation": "plypaʁ",
+        "translation": "大多数；大部分",
+        "partOfSpeech": "名词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "Tadao",
+        "pronunciation": "tadao",
+        "translation": "忠雄（日本人名部分）",
+        "partOfSpeech": "名词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "Ando",
+        "pronunciation": "ɑ̃do",
+        "translation": "安藤（日本人名姓氏）",
+        "partOfSpeech": "名词",
+        "example": "Oui, tout à fait. La plupart des tableaux ont été prêtés par des musées internationaux. Le bâtiment a été conçu par l'architecte Tadao Ando.",
+        "exampleTranslation": "是的，完全正确。大部分画作是由国际博物馆出借的。建筑是由建筑师安藤忠雄设计的。"
+      },
+      {
+        "word": "satisfaire",
+        "pronunciation": "satisfɛʁ",
+        "translation": "使满意；使满足",
+        "partOfSpeech": "动词",
+        "example": "Le public a-t-il été satisfait de cette inauguration ?",
+        "exampleTranslation": "公众对这次落成典礼满意吗？"
+      },
+      {
+        "word": "absolument",
+        "pronunciation": "apsɔlymɑ̃",
+        "translation": "绝对地；完全（表示肯定）",
+        "partOfSpeech": "副词",
+        "example": "Absolument. Les visiteurs ont été impressionnés par la richesse de la collection. La presse a été invitée à couvrir l'événement en exclusivité.",
+        "exampleTranslation": "当然。游客对藏品的丰富性印象深刻。媒体被邀请独家报道此次活动。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 被动语态的构成与用法\n\n法语被动语态表示主语是动作的承受者，而不是执行者。其构成是：**助动词 être + 过去分词**。过去分词必须与主语进行性数配合。\n\n### 1. 被动语态的基本构成\n\n| 时态 | 主动语态 | 被动语态 |\n|------|----------|----------|\n| 现在时 | Le maire inaugure le musée. | Le musée **est inauguré** par le maire. |\n| 复合过去时 | Le maire a inauguré le musée. | Le musée **a été inauguré** par le maire. |\n| 未完成过去时 | Le maire inaugurait le musée. | Le musée **était inauguré** par le maire. |\n| 简单将来时 | Le maire inaugurera le musée. | Le musée **sera inauguré** par le maire. |\n| 愈过去时 | Le maire avait inauguré le musée. | Le musée **avait été inauguré** par le maire. |\n\n**注意**：在复合时态中，被动语态使用 être 的相应时态 + 过去分词。例如复合过去时：a été + 过去分词；愈过去时：avait été + 过去分词。\n\n### 2. 施动者补语\n\n施动者补语由介词 **par** 引导，表示动作的执行者。\n\n- La cérémonie a été suivie **par une foule nombreuse**. (仪式有众多人群参加。)\n- Le bâtiment a été conçu **par un architecte japonais**. (建筑由一位日本建筑师设计。)\n\n当动作执行者不是具体的施动者，而是情感、状态的原因时，常用 **de** 引导：\n\n- Le public a été impressionné **par** la richesse de la collection. (公众对藏品的丰富性印象深刻。)\n- Elle est aimée **de** tous. (她受到所有人的喜爱。)\n\n### 3. 被动语态与主动语态的转换\n\n主动句：**Le maire** a inauguré **le musée**. (主语 + 动词 + 直接宾语)\n被动句：**Le musée** a été inauguré **par le maire**. (直接宾语变主语 + 动词被动式 + par + 原主语)\n\n### 4. 被动语态的常见时态\n\n- **现在时**：Le musée est ouvert. (博物馆是开着的。)\n- **复合过去时**：Le musée a été ouvert. (博物馆被打开了。)\n- **未完成过去时**：Le musée était ouvert. (博物馆那时是开着的。)\n- **愈过去时**：Le musée avait été ouvert. (博物馆那时已经被打开了。)\n- **简单将来时**：Le musée sera ouvert. (博物馆将被打开。)\n\n### 5. 注意事项\n\n- 只有及物动词（能带直接宾语的动词）才能构成被动语态。\n- 过去分词永远与主语性数配合：\n  - La porte **est fermée**. (门被关上了。)\n  - Les fenêtres **sont fermées**. (窗户被关上了。)\n- 在被动语态中，如果动词是系动词（如 être, paraître, sembler, devenir 等），则不能构成被动。\n\n### 6. 被动语态与代词式动词\n\n有些动词可以用代词式动词表示被动意义：\n- Ce livre **se vend** bien. (这本书卖得很好。)\n- Cette maison **s'est construite** en 1900. (这座房子建于1900年。)\n\n### 7. 练习建议\n\n在新闻、报道中，被动语态非常常见，因为需要强调事件本身而非执行者。多阅读法语新闻，注意被动语态的使用。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的被动语态形式：Le musée ___ par le maire hier.",
+        "options": [
+          "a inauguré",
+          "a été inauguré",
+          "est inauguré",
+          "était inauguré"
+        ],
+        "answer": 1,
+        "explanation": "复合过去时的被动语态由助动词 être 的复合过去时 (a été) + 过去分词构成，且过去分词与主语 le musée（阳性单数）配合，故为 a été inauguré。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的施动者补语介词：Le public a été impressionné ___ la richesse de la collection.",
+        "options": ["par", "de", "à", "pour"],
+        "answer": 0,
+        "explanation": "动词 impressionner 的被动语态通常与介词 par 搭配，故用 par。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将下列句子变为被动语态：Le maire a inauguré le musée. → Le musée ___ par le maire.",
+        "answer": "a été inauguré",
+        "explanation": "主动句变为被动句时，直接宾语 le musée 变为主语，动词变为被动式 a été inauguré，施动者由 par 引导。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用简单将来时被动语态填空：Le musée ___ (ouvrir) au public demain.",
+        "answer": "sera ouvert",
+        "explanation": "简单将来时被动语态由助动词 être 的简单将来时 (sera) + 过去分词 (ouvert) 构成，过去分词与主语 le musée 配合。"
+      }
+    ]
+  },
+  "title": "第43课：被动语态"
+}

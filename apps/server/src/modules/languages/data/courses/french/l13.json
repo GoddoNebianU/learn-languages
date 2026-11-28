@@ -1,0 +1,308 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marie est une jeune fille française.",
+        "Elle est grande et mince.",
+        "Ses cheveux sont longs et bruns."
+      ],
+      [
+        "Son frère Paul est un garçon sportif.",
+        "Il est grand et fort.",
+        "Il a les yeux bleus et les cheveux courts."
+      ],
+      [
+        "Leur mère est une femme élégante et intelligente.",
+        "Elle est petite mais très dynamique.",
+        "Elle a un sourire charmant."
+      ],
+      [
+        "Leur père est un homme calme et patient.",
+        "Il est gentil avec tout le monde.",
+        "La famille est très heureuse."
+      ]
+    ],
+    "translation": "玛丽是一个年轻的法国女孩。她又高又瘦。她的头发又长又棕。她的兄弟保罗是一个爱运动的男孩。他又高又壮。他有蓝眼睛和短头发。他们的母亲是一位优雅而聪明的女士。她个子小但非常充满活力。她有一个迷人的微笑。他们的父亲是一个冷静而耐心的男人。他对每个人都很和蔼。这个家庭非常幸福。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Regarde, c'est ma nouvelle amie Claire."],
+        "translation": "看，这是我的新朋友克莱尔。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Luc",
+        "sentences": ["Elle est comment ?"],
+        "translation": "她长什么样？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Elle est grande et mince.",
+          "Elle a les cheveux blonds et les yeux verts."
+        ],
+        "translation": "她又高又瘦。她有金发和绿眼睛。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Luc",
+        "sentences": ["Elle est sympa ?"],
+        "translation": "她人好吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Oui, elle est très gentille et intelligente.",
+          "Mais elle est un peu timide."
+        ],
+        "translation": "是的，她非常和蔼而且聪明。但是她有点害羞。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Luc",
+        "sentences": ["Et son frère, il est comment ?"],
+        "translation": "那她的兄弟呢，他长什么样？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Il est petit et gros.", "Il est drôle et actif."],
+        "translation": "他又矮又胖。他幽默又活跃。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Luc",
+        "sentences": ["Ils sont sympathiques, tous les deux !"],
+        "translation": "他们俩都很讨人喜欢！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "fille",
+        "pronunciation": "/fij/",
+        "translation": "女孩，姑娘",
+        "partOfSpeech": "名词",
+        "example": "Marie est une jeune fille française.",
+        "exampleTranslation": "玛丽是一个年轻的法国女孩。"
+      },
+      {
+        "word": "mince",
+        "pronunciation": "/mɛ̃s/",
+        "translation": "苗条的，瘦的",
+        "partOfSpeech": "形容词",
+        "example": "Elle est grande et mince. Elle a les cheveux blonds et les yeux verts.",
+        "exampleTranslation": "她又高又瘦。她有金发和绿眼睛。"
+      },
+      {
+        "word": "cheveu",
+        "pronunciation": "/ʃəvø/",
+        "translation": "头发（常用复数 cheveux）",
+        "partOfSpeech": "名词",
+        "example": "Elle est grande et mince. Elle a les cheveux blonds et les yeux verts.",
+        "exampleTranslation": "她又高又瘦。她有金发和绿眼睛。"
+      },
+      {
+        "word": "long",
+        "pronunciation": "/lɔ̃/",
+        "translation": "长的",
+        "partOfSpeech": "形容词",
+        "example": "Ses cheveux sont longs et bruns.",
+        "exampleTranslation": "她的头发又长又是棕色的。"
+      },
+      {
+        "word": "brun",
+        "pronunciation": "/bʁœ̃/",
+        "translation": "棕色的，深褐色的",
+        "partOfSpeech": "形容词",
+        "example": "Ses cheveux sont longs et bruns.",
+        "exampleTranslation": "她的头发又长又是棕色的。"
+      },
+      {
+        "word": "garçon",
+        "pronunciation": "/ɡaʁsɔ̃/",
+        "translation": "男孩，小伙子",
+        "partOfSpeech": "名词",
+        "example": "Son frère Paul est un garçon sportif.",
+        "exampleTranslation": "她的弟弟保罗是个爱运动的男孩。"
+      },
+      {
+        "word": "sportif",
+        "pronunciation": "/spɔʁtif/",
+        "translation": "爱运动的，有运动天赋的",
+        "partOfSpeech": "形容词",
+        "example": "Son frère Paul est un garçon sportif.",
+        "exampleTranslation": "她的弟弟保罗是个爱运动的男孩。"
+      },
+      {
+        "word": "fort",
+        "pronunciation": "/fɔʁ/",
+        "translation": "强壮的",
+        "partOfSpeech": "形容词",
+        "example": "Il est grand et fort.",
+        "exampleTranslation": "他个子高，身体强壮。"
+      },
+      {
+        "word": "œil",
+        "pronunciation": "/œj/",
+        "translation": "眼睛（复数 yeux）",
+        "partOfSpeech": "名词",
+        "example": "Elle est grande et mince. Elle a les cheveux blonds et les yeux verts.",
+        "exampleTranslation": "她又高又瘦。她有金发和绿眼睛。"
+      },
+      {
+        "word": "court",
+        "pronunciation": "/kuʁ/",
+        "translation": "短的",
+        "partOfSpeech": "形容词",
+        "example": "Il a les yeux bleus et les cheveux courts.",
+        "exampleTranslation": "他有着蓝色的眼睛和短短的头发。"
+      },
+      {
+        "word": "élégant",
+        "pronunciation": "/eleɡɑ̃/",
+        "translation": "优雅的，有品位的",
+        "partOfSpeech": "形容词",
+        "example": "Leur mère est une femme élégante et intelligente.",
+        "exampleTranslation": "他们的母亲是一位优雅而聪慧的女性。"
+      },
+      {
+        "word": "intelligent",
+        "pronunciation": "/ɛ̃teliʒɑ̃/",
+        "translation": "聪明的，有智慧的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, elle est très gentille et intelligente. Mais elle est un peu timide.",
+        "exampleTranslation": "是的，她非常和蔼而且聪明。但是她有点害羞。"
+      },
+      {
+        "word": "dynamique",
+        "pronunciation": "dinamik",
+        "translation": "精力充沛的，有活力的",
+        "partOfSpeech": "形容词",
+        "example": "Elle est petite mais très dynamique.",
+        "exampleTranslation": "她个子小，但非常有活力。"
+      },
+      {
+        "word": "charmant",
+        "pronunciation": "ʃaʁmɑ̃",
+        "translation": "迷人的，有魅力的",
+        "partOfSpeech": "形容词",
+        "example": "Elle a un sourire charmant.",
+        "exampleTranslation": "她有一个迷人的微笑。"
+      },
+      {
+        "word": "homme",
+        "pronunciation": "ɔm",
+        "translation": "男人；人",
+        "partOfSpeech": "名词",
+        "example": "Leur père est un homme calme et patient.",
+        "exampleTranslation": "他们的父亲是一个冷静而有耐心的人。"
+      },
+      {
+        "word": "calme",
+        "pronunciation": "kalm",
+        "translation": "冷静的，沉着的",
+        "partOfSpeech": "形容词",
+        "example": "Leur père est un homme calme et patient.",
+        "exampleTranslation": "他们的父亲是一个冷静而有耐心的人。"
+      },
+      {
+        "word": "nouveau",
+        "pronunciation": "nuvo",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "Regarde, c'est ma nouvelle amie Claire.",
+        "exampleTranslation": "看，这是我的新朋友克莱尔。"
+      },
+      {
+        "word": "blond",
+        "pronunciation": "blɔ̃",
+        "translation": "金黄色的（头发）",
+        "partOfSpeech": "形容词",
+        "example": "Elle est grande et mince. Elle a les cheveux blonds et les yeux verts.",
+        "exampleTranslation": "她又高又瘦。她有金发和绿眼睛。"
+      },
+      {
+        "word": "vert",
+        "pronunciation": "vɛʁ",
+        "translation": "绿色的",
+        "partOfSpeech": "形容词",
+        "example": "Elle est grande et mince. Elle a les cheveux blonds et les yeux verts.",
+        "exampleTranslation": "她又高又瘦。她有金发和绿眼睛。"
+      },
+      {
+        "word": "sympa",
+        "pronunciation": "sɛ̃pa",
+        "translation": "友好的，讨人喜欢的",
+        "partOfSpeech": "形容词",
+        "example": "Elle est sympa ?",
+        "exampleTranslation": "她人好吗？"
+      },
+      {
+        "word": "timide",
+        "pronunciation": "timid",
+        "translation": "害羞的，腼腆的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, elle est très gentille et intelligente. Mais elle est un peu timide.",
+        "exampleTranslation": "是的，她非常和蔼而且聪明。但是她有点害羞。"
+      },
+      {
+        "word": "gros",
+        "pronunciation": "ɡʁo",
+        "translation": "胖的",
+        "partOfSpeech": "形容词",
+        "example": "Il est petit et gros. Il est drôle et actif.",
+        "exampleTranslation": "他又矮又胖。他幽默又活跃。"
+      },
+      {
+        "word": "actif",
+        "pronunciation": "aktif",
+        "translation": "活跃的，好动的",
+        "partOfSpeech": "形容词",
+        "example": "Il est petit et gros. Il est drôle et actif.",
+        "exampleTranslation": "他又矮又胖。他幽默又活跃。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词的性数配合\n\n法语形容词必须与所修饰的名词在**性**（阳性/阴性）和**数**（单数/复数）上保持一致。这是法语语法的重要规则。\n\n### 1. 形容词的阴性变化\n\n大多数形容词的阴性形式是在阳性形式后加 **-e**。\n\n| 阳性 | 阴性 | 含义 |\n|------|------|------|\n| grand | grande | 高的 |\n| petit | petite | 矮的 |\n| intelligent | intelligente | 聪明的 |\n| blond | blonde | 金发的 |\n| élégant | élégante | 优雅的 |\n\n**注意**：如果阳性形式本身以 -e 结尾，阴性形式不变。\n- mince → mince（瘦的）\n- calme → calme（冷静的）\n\n### 2. 形容词的复数变化\n\n复数形式通常在单数形式后加 **-s**。\n\n| 单数 | 复数 | 含义 |\n|------|------|------|\n| grand / grande | grands / grandes | 高的 |\n| petit / petite | petits / petites | 矮的 |\n| heureux / heureuse | heureux / heureuses | 幸福的 |\n\n**注意**：如果阳性单数形式以 -s 或 -x 结尾，复数不变。\n- gros → gros（胖的）\n- heureux → heureux（幸福的）\n\n### 3. 特殊变化\n\n有些形容词有不规则的阴性形式：\n\n| 阳性 | 阴性 | 含义 |\n|------|------|------|\n| beau | belle | 美丽的 |\n| vieux | vieille | 老的 |\n| sportif | sportive | 爱运动的 |\n| actif | active | 活跃的 |\n\n### 4. 形容词的位置\n\n大多数形容词放在名词**后面**：\n- un garçon sportif（一个爱运动的男孩）\n- une femme intelligente（一个聪明的女人）\n\n少数常用形容词放在名词**前面**：\n- grand, petit, beau, joli, jeune, vieux, bon, mauvais\n- une petite fille（一个小女孩）\n- un beau garçon（一个帅气的男孩）\n\n### 5. 例句\n\n- Marie est une jeune fille française.（玛丽是一个年轻的法国女孩。）\n- Paul est un garçon sportif.（保罗是一个爱运动的男孩。）\n- Ils sont sympathiques.（他们很讨人喜欢。）\n- Elle a les cheveux longs.（她有长头发。）\n\n### 6. 注意\n\n形容词修饰复数名词时，如果名词是混合性别（阳性和阴性），形容词用**阳性复数**形式。\n- Marie et Paul sont grands.（玛丽和保罗都很高。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式：Marie est une fille ______.",
+        "options": ["grand", "grande", "grands", "grandes"],
+        "answer": 1,
+        "explanation": "fille 是阴性单数名词，形容词 grand 需要变成阴性单数 grande。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式：Paul et Luc sont ______.",
+        "options": ["sportif", "sportive", "sportifs", "sportives"],
+        "answer": 2,
+        "explanation": "Paul 和 Luc 都是男性，主语是阳性复数，形容词 sportif 变成阳性复数 sportifs。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Elle est très ______ (intelligent).",
+        "answer": "intelligente",
+        "explanation": "主语 Elle 是阴性，形容词 intelligent 需加 -e 变成 intelligente。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Ils ont les cheveux ______ (court).",
+        "answer": "courts",
+        "explanation": "cheveux 是阳性复数名词，形容词 court 需加 -s 变成 courts。"
+      }
+    ]
+  },
+  "title": "第13课：形容词的性数配合"
+}

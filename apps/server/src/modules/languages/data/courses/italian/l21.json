@@ -1,0 +1,235 @@
+{
+  "article": {
+    "translation": "每天早上，玛丽亚七点醒来。然后她起床去浴室。她洗脸并刷牙。之后，她穿衣服并吃早餐。八点，她出门去上班。晚上，她回家，放松并看电视。睡觉前，她刷牙并穿上睡衣。最后，她入睡。",
+    "gender": "female",
+    "paragraphs": [
+      [
+        "Ogni mattina, Maria si sveglia alle sette.",
+        "Poi si alza e va in bagno.",
+        "Si lava la faccia e si lava i denti.",
+        "Dopo, si veste e fa colazione.",
+        "Alle otto, esce di casa e va al lavoro.",
+        "La sera, torna a casa, si rilassa e guarda la televisione.",
+        "Prima di dormire, si lava i denti e si mette il pigiama.",
+        "Infine, si addormenta."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Maria",
+        "translation": "早上好，卢卡！你通常几点醒来？",
+        "gender": "female",
+        "sentences": ["Buongiorno, Luca!", "A che ora ti svegli di solito?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "你好，玛丽亚！我通常六点半醒来。你呢？",
+        "gender": "male",
+        "sentences": [
+          "Ciao, Maria!",
+          "Di solito mi sveglio alle sei e mezza.",
+          "E tu?"
+        ]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我七点醒来。然后我立刻起床去浴室。",
+        "gender": "female",
+        "sentences": [
+          "Io mi sveglio alle sette.",
+          "Poi mi alzo subito e vado in bagno."
+        ]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我也是。我洗脸并刷牙。之后我吃早餐。",
+        "gender": "male",
+        "sentences": [
+          "Anch'io.",
+          "Mi lavo la faccia e mi lavo i denti.",
+          "E dopo faccio colazione."
+        ]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "你通常吃什么？",
+        "gender": "female",
+        "sentences": ["Che cosa mangi di solito?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我吃面包和果酱，喝一杯咖啡。你呢？",
+        "gender": "male",
+        "sentences": ["Mangio pane e marmellata e bevo un caffè.", "E tu?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我吃饼干，喝一杯茶。然后我穿衣服出门。",
+        "gender": "female",
+        "sentences": [
+          "Io mangio biscotti e bevo un tè.",
+          "Poi mi vesto ed esco."
+        ]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "你几点开始工作？",
+        "gender": "male",
+        "sentences": ["A che ora cominci a lavorare?"]
+      },
+      {
+        "speaker": "Maria",
+        "translation": "我九点开始。你呢？",
+        "gender": "female",
+        "sentences": ["Comincio alle nove.", "E tu?"]
+      },
+      {
+        "speaker": "Luca",
+        "translation": "我八点半开始。我得走了，再见！",
+        "gender": "male",
+        "sentences": ["Io comincio alle otto e mezza.", "Devo andare, ciao!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "svegliarsi",
+        "pronunciation": "/zveʎˈʎarsi/",
+        "translation": "醒来",
+        "partOfSpeech": "反身动词",
+        "example": "Mi sveglio alle sette ogni giorno.",
+        "exampleTranslation": "我每天七点醒来。"
+      },
+      {
+        "word": "alzarsi",
+        "pronunciation": "/alˈtsarsi/",
+        "translation": "起床",
+        "partOfSpeech": "反身动词",
+        "example": "Dopo essermi svegliato, mi alzo subito.",
+        "exampleTranslation": "醒来后，我立刻起床。"
+      },
+      {
+        "word": "lavarsi",
+        "pronunciation": "/laˈvarsi/",
+        "translation": "洗（自己）",
+        "partOfSpeech": "反身动词",
+        "example": "Mi lavo la faccia ogni mattina.",
+        "exampleTranslation": "我每天早上洗脸。"
+      },
+      {
+        "word": "vestirsi",
+        "pronunciation": "/vesˈtirsi/",
+        "translation": "穿衣服",
+        "partOfSpeech": "反身动词",
+        "example": "Mi vesto prima di fare colazione.",
+        "exampleTranslation": "我在吃早餐前穿衣服。"
+      },
+      {
+        "word": "addormentarsi",
+        "pronunciation": "/addormentˈarsi/",
+        "translation": "入睡",
+        "partOfSpeech": "反身动词",
+        "example": "Mi addormento sempre dopo le undici.",
+        "exampleTranslation": "我总是在十一点后入睡。"
+      },
+      {
+        "word": "mattina",
+        "pronunciation": "/matˈtina/",
+        "translation": "早晨",
+        "partOfSpeech": "名词（阴性）",
+        "example": "La mattina mi sveglio presto.",
+        "exampleTranslation": "早晨我醒得早。"
+      },
+      {
+        "word": "colazione",
+        "pronunciation": "/kolatˈtsjone/",
+        "translation": "早餐",
+        "partOfSpeech": "名词（阴性）",
+        "example": "Faccio colazione alle sette e mezza.",
+        "exampleTranslation": "我七点半吃早餐。"
+      },
+      {
+        "word": "bagno",
+        "pronunciation": "/ˈbaɲɲo/",
+        "translation": "浴室",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Vado in bagno per lavarmi.",
+        "exampleTranslation": "我去浴室洗漱。"
+      },
+      {
+        "word": "denti",
+        "pronunciation": "/ˈdenti/",
+        "translation": "牙齿（复数）",
+        "partOfSpeech": "名词（阳性复数）",
+        "example": "Mi lavo i denti dopo i pasti.",
+        "exampleTranslation": "我饭后刷牙。"
+      },
+      {
+        "word": "pigiama",
+        "pronunciation": "/piˈdʒama/",
+        "translation": "睡衣",
+        "partOfSpeech": "名词（阳性）",
+        "example": "Prima di dormire, mi metto il pigiama.",
+        "exampleTranslation": "睡觉前，我穿上睡衣。"
+      },
+      {
+        "word": "rilassarsi",
+        "pronunciation": "/rilasˈsarsi/",
+        "translation": "放松",
+        "partOfSpeech": "反身动词",
+        "example": "La sera mi rilasso leggendo un libro.",
+        "exampleTranslation": "晚上我通过读书放松。"
+      },
+      {
+        "word": "di solito",
+        "pronunciation": "/di ˈsɔlito/",
+        "translation": "通常",
+        "partOfSpeech": "副词短语",
+        "example": "Di solito mi alzo alle sette.",
+        "exampleTranslation": "我通常七点起床。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 反身动词 (Verbi Riflessivi)\n\n反身动词表示动作作用于主语自身。它们由动词原形加上反身代词构成。在变位时，反身代词放在动词前，并根据主语变化。\n\n### 反身代词\n| 人称 | 反身代词 |\n|------|----------|\n| io   | mi       |\n| tu   | ti       |\n| lui/lei/Lei | si |\n| noi  | ci       |\n| voi  | vi       |\n| loro | si       |\n\n### 反身动词变位示例：svegliarsi（醒来）\n| 人称 | 变位 | 翻译 |\n|------|------|------|\n| io   | mi sveglio | 我醒来 |\n| tu   | ti svegli  | 你醒来 |\n| lui/lei/Lei | si sveglia | 他/她/您醒来 |\n| noi  | ci svegliamo | 我们醒来 |\n| voi  | vi svegliate | 你们醒来 |\n| loro | si svegliano | 他们醒来 |\n\n注意：反身动词的否定形式是在反身代词前加\"non\"。例如：\"Non mi sveglio tardi.\"（我不晚起。）\n\n### 常见反身动词\n- **alzarsi** (起床): Mi alzo alle sette. (我七点起床。)\n- **lavarsi** (洗自己): Ti lavi la faccia? (你洗脸吗？)\n- **vestirsi** (穿衣服): Si veste velocemente. (他穿得快。)\n- **addormentarsi** (入睡): Ci addormentiamo tardi. (我们睡得晚。)\n\n### 与之前学过的动词结合\n反身动词可以与情态动词连用，情态动词变位，反身动词保持原形，反身代词放在情态动词前或后（通常放在前）。例如：\n- **Devo svegliarmi presto.** (我必须早起。) 或 **Mi devo svegliare presto.**\n- **Puoi alzarti?** (你能起床吗？) 或 **Ti puoi alzare?**\n\n### 日常活动描述\n使用反身动词可以描述日常routine。例如：\n- Ogni mattina mi sveglio, mi alzo, mi lavo, mi vesto e faccio colazione. (每天早上我醒来、起床、洗漱、穿衣服、吃早餐。)\n\n注意：反身动词中，当动词后接身体部位时，通常使用定冠词而非物主形容词。例如：\"Mi lavo **i** denti.\"（我刷牙。）而不是\"Mi lavo **miei** denti.\""
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Scegli la forma corretta: Io _____ alle sette ogni mattina.",
+        "options": ["mi sveglio", "ti svegli", "si sveglia", "ci svegliamo"],
+        "answer": 0,
+        "explanation": "Con il soggetto 'io' si usa 'mi sveglio'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase è corretta?",
+        "options": [
+          "Lui si lava i denti.",
+          "Lui lava si i denti.",
+          "Lui si lavano i denti.",
+          "Lui lava i denti si."
+        ],
+        "answer": 0,
+        "explanation": "La posizione del pronome riflessivo è prima del verbo: 'si lava'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Noi _____ (alzarsi) alle otto.",
+        "answer": "ci alziamo",
+        "explanation": "Per 'noi' il pronome è 'ci' e il verbo si coniuga come '-are' regolare: alziamo."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa: Voi _____ (vestirsi) prima di uscire?",
+        "answer": "vi vestite",
+        "explanation": "Per 'voi' il pronome è 'vi' e il verbo '-ire' si coniuga: vestite."
+      }
+    ]
+  },
+  "title": "第1课：反身动词（svegliarsi, alzarsi）"
+}

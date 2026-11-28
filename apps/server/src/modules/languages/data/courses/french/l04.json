@@ -1,0 +1,420 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "C'est une soirée chez Marie.",
+        "Il y a beaucoup de monde.",
+        "Paul arrive et regarde autour de lui."
+      ],
+      [
+        "Il voit une jeune femme.",
+        "Elle s'appelle Sophie.",
+        "Paul s'approche et dit : « Bonjour, je m'appelle Paul. Et toi ? »"
+      ],
+      [
+        "Sophie sourit et répond : « Enchantée, moi c'est Sophie. Tu es français ? »",
+        "Paul dit : « Oui, je suis de Lyon. Et toi, tu es d'où ? »",
+        "Sophie répond : « Je suis belge, de Bruxelles. »"
+      ],
+      [
+        "Ils parlent de leurs études et de leurs loisirs.",
+        "Paul aime la musique et Sophie adore le cinéma.",
+        "Ils échangent leurs numéros et décident de se revoir."
+      ]
+    ],
+    "translation": "这是在玛丽家的一场聚会。有很多人。保罗到了，环顾四周。他看到一位年轻女士。她叫索菲。保罗走近说：“你好，我叫保罗。你呢？”索菲微笑着回答：“很高兴认识你，我是索菲。你是法国人吗？”保罗说：“是的，我来自里昂。你呢，你来自哪里？”索菲回答：“我是比利时人，来自布鲁塞尔。”他们谈论他们的学业和爱好。保罗喜欢音乐，索菲热爱电影。他们交换了电话号码，并决定再见面。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Bonjour, je m'appelle Paul. Et toi ?"],
+        "translation": "你好，我叫保罗。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Salut, moi c'est Sophie. Enchantée."],
+        "translation": "你好，我是索菲。很高兴认识你。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu es française ?"],
+        "translation": "你是法国人吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Non, je suis belge. Je viens de Bruxelles."],
+        "translation": "不，我是比利时人。我来自布鲁塞尔。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Ah, Bruxelles ! C'est une belle ville. Tu étudies ici ?"
+        ],
+        "translation": "啊，布鲁塞尔！那是一座美丽的城市。你在这里学习吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Oui, j'étudie l'art. Et toi, qu'est-ce que tu fais ?"],
+        "translation": "是的，我学艺术。你呢，你是做什么的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Je suis étudiant en musique. J'adore le piano."],
+        "translation": "我是音乐专业的学生。我热爱钢琴。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Super ! On peut se revoir pour parler musique et art."],
+        "translation": "太棒了！我们可以再见面聊聊音乐和艺术。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Avec plaisir ! Voici mon numéro."],
+        "translation": "乐意之至！这是我的电话号码。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Merci. À bientôt, Paul !"],
+        "translation": "谢谢。不久见，保罗！",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "soirée",
+        "pronunciation": "swa.ʁe",
+        "translation": "晚会，聚会",
+        "partOfSpeech": "名词",
+        "example": "C'est une soirée chez Marie.",
+        "exampleTranslation": "这是在玛丽家的一场聚会。"
+      },
+      {
+        "word": "chez",
+        "pronunciation": "ʃe",
+        "translation": "在……家",
+        "partOfSpeech": "后置词",
+        "example": "C'est une soirée chez Marie.",
+        "exampleTranslation": "这是在玛丽家的一场聚会。"
+      },
+      {
+        "word": "monde",
+        "pronunciation": "mɔ̃d",
+        "translation": "人，人们",
+        "partOfSpeech": "名词",
+        "example": "Il y a beaucoup de monde.",
+        "exampleTranslation": "人很多。"
+      },
+      {
+        "word": "autour",
+        "pronunciation": "o.tuʁ",
+        "translation": "周围，四周",
+        "partOfSpeech": "副词",
+        "example": "Paul arrive et regarde autour de lui.",
+        "exampleTranslation": "保罗到了，环顾四周。"
+      },
+      {
+        "word": "lui",
+        "pronunciation": "lɥi",
+        "translation": "他（自己）",
+        "partOfSpeech": "代词",
+        "example": "Paul arrive et regarde autour de lui.",
+        "exampleTranslation": "保罗到了，环顾四周。"
+      },
+      {
+        "word": "jeune",
+        "pronunciation": "ʒœn",
+        "translation": "年轻的",
+        "partOfSpeech": "形容词",
+        "example": "Il voit une jeune femme.",
+        "exampleTranslation": "他看见一位年轻女子。"
+      },
+      {
+        "word": "femme",
+        "pronunciation": "fam",
+        "translation": "女人，女子",
+        "partOfSpeech": "名词",
+        "example": "Il voit une jeune femme.",
+        "exampleTranslation": "他看见一位年轻女子。"
+      },
+      {
+        "word": "s'approcher",
+        "pronunciation": "s‿a.pʁɔ.ʃe",
+        "translation": "走近，靠近",
+        "partOfSpeech": "动词",
+        "example": "Paul s'approche et dit : « Bonjour, je m'appelle Paul. Et toi ? »",
+        "exampleTranslation": "保罗走近并说：“你好，我叫保罗。你呢？”"
+      },
+      {
+        "word": "Lyon",
+        "pronunciation": "ljɔ̃",
+        "translation": "里昂（法国城市）",
+        "partOfSpeech": "名词",
+        "example": "Paul dit : « Oui, je suis de Lyon. Et toi, tu es d'où ? »",
+        "exampleTranslation": "保罗说：“是的，我是里昂人。你呢，你是哪里人？”"
+      },
+      {
+        "word": "d'où",
+        "pronunciation": "du",
+        "translation": "从哪里，来自哪里",
+        "partOfSpeech": "副词",
+        "example": "Paul dit : « Oui, je suis de Lyon. Et toi, tu es d'où ? »",
+        "exampleTranslation": "保罗说：“是的，我是里昂人。你呢，你是哪里人？”"
+      },
+      {
+        "word": "belge",
+        "pronunciation": "bɛlʒ",
+        "translation": "比利时的",
+        "partOfSpeech": "形容词",
+        "example": "Non, je suis belge. Je viens de Bruxelles.",
+        "exampleTranslation": "不，我是比利时人。我来自布鲁塞尔。"
+      },
+      {
+        "word": "Bruxelles",
+        "pronunciation": "bʁy.sɛl",
+        "translation": "布鲁塞尔（比利时首都）",
+        "partOfSpeech": "名词",
+        "example": "Non, je suis belge. Je viens de Bruxelles.",
+        "exampleTranslation": "不，我是比利时人。我来自布鲁塞尔。"
+      },
+      {
+        "word": "leur",
+        "pronunciation": "lœʁ",
+        "translation": "他们的（主有形容词，修饰复数名词）",
+        "partOfSpeech": "代词",
+        "example": "Ils parlent de leurs études et de leurs loisirs.",
+        "exampleTranslation": "他们谈论他们的学业和他们的休闲活动。"
+      },
+      {
+        "word": "étude",
+        "pronunciation": "etyd",
+        "translation": "学业，学习（常用复数 études）",
+        "partOfSpeech": "名词",
+        "example": "Ils parlent de leurs études et de leurs loisirs.",
+        "exampleTranslation": "他们谈论他们的学业和他们的休闲活动。"
+      },
+      {
+        "word": "loisir",
+        "pronunciation": "lwaziʁ",
+        "translation": "休闲活动，业余爱好（常用复数 loisirs）",
+        "partOfSpeech": "名词",
+        "example": "Ils parlent de leurs études et de leurs loisirs.",
+        "exampleTranslation": "他们谈论他们的学业和他们的休闲活动。"
+      },
+      {
+        "word": "musique",
+        "pronunciation": "myzik",
+        "translation": "音乐",
+        "partOfSpeech": "名词",
+        "example": "Je suis étudiant en musique. J'adore le piano.",
+        "exampleTranslation": "我是音乐专业的学生。我热爱钢琴。"
+      },
+      {
+        "word": "adorer",
+        "pronunciation": "adɔʁe",
+        "translation": "酷爱，非常喜欢",
+        "partOfSpeech": "动词",
+        "example": "Je suis étudiant en musique. J'adore le piano.",
+        "exampleTranslation": "我是音乐专业的学生。我热爱钢琴。"
+      },
+      {
+        "word": "cinéma",
+        "pronunciation": "sinema",
+        "translation": "电影",
+        "partOfSpeech": "名词",
+        "example": "Paul aime la musique et Sophie adore le cinéma.",
+        "exampleTranslation": "保罗喜欢音乐，而索菲酷爱电影。"
+      },
+      {
+        "word": "échanger",
+        "pronunciation": "eʃɑ̃ʒe",
+        "translation": "交换，互换",
+        "partOfSpeech": "动词",
+        "example": "Ils échangent leurs numéros et décident de se revoir.",
+        "exampleTranslation": "他们交换了电话号码，并决定再次见面。"
+      },
+      {
+        "word": "numéro",
+        "pronunciation": "numeʁo",
+        "translation": "号码（此处指电话号码）",
+        "partOfSpeech": "名词",
+        "example": "Avec plaisir ! Voici mon numéro.",
+        "exampleTranslation": "乐意之至！这是我的电话号码。"
+      },
+      {
+        "word": "décider",
+        "pronunciation": "deside",
+        "translation": "决定（décider de faire qch：决定做某事）",
+        "partOfSpeech": "动词",
+        "example": "Ils échangent leurs numéros et décident de se revoir.",
+        "exampleTranslation": "他们交换了电话号码，并决定再次见面。"
+      },
+      {
+        "word": "se",
+        "pronunciation": "sə",
+        "translation": "（自反代词，用于代动词 se revoir 中，表示“互相”）",
+        "partOfSpeech": "代词",
+        "example": "Super ! On peut se revoir pour parler musique et art.",
+        "exampleTranslation": "太棒了！我们可以再见面聊聊音乐和艺术。"
+      },
+      {
+        "word": "venir",
+        "pronunciation": "vəniʁ",
+        "translation": "来自，出自（venir de + 地点：来自某地）",
+        "partOfSpeech": "动词",
+        "example": "Non, je suis belge. Je viens de Bruxelles.",
+        "exampleTranslation": "不，我是比利时人。我来自布鲁塞尔。"
+      },
+      {
+        "word": "ah",
+        "pronunciation": "a",
+        "translation": "啊（表示惊讶、感叹等）",
+        "partOfSpeech": "感叹词",
+        "example": "Ah, Bruxelles ! C'est une belle ville. Tu étudies ici ?",
+        "exampleTranslation": "啊，布鲁塞尔！那是一座美丽的城市。你在这里学习吗？"
+      },
+      {
+        "word": "ville",
+        "pronunciation": "vil",
+        "translation": "城市",
+        "partOfSpeech": "名词",
+        "example": "Ah, Bruxelles ! C'est une belle ville. Tu étudies ici ?",
+        "exampleTranslation": "啊，布鲁塞尔！那是一座美丽的城市。你在这里学习吗？"
+      },
+      {
+        "word": "étudier",
+        "pronunciation": "etydje",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Ah, Bruxelles ! C'est une belle ville. Tu étudies ici ?",
+        "exampleTranslation": "啊，布鲁塞尔！那是一座美丽的城市。你在这里学习吗？"
+      },
+      {
+        "word": "art",
+        "pronunciation": "aʁ",
+        "translation": "艺术",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'étudie l'art. Et toi, qu'est-ce que tu fais ?",
+        "exampleTranslation": "是的，我学艺术。你呢，你是做什么的？"
+      },
+      {
+        "word": "faire",
+        "pronunciation": "fɛʁ",
+        "translation": "做，从事",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'étudie l'art. Et toi, qu'est-ce que tu fais ?",
+        "exampleTranslation": "是的，我学艺术。你呢，你是做什么的？"
+      },
+      {
+        "word": "étudiant",
+        "pronunciation": "etydjɑ̃",
+        "translation": "学生",
+        "partOfSpeech": "名词",
+        "example": "Je suis étudiant en musique. J'adore le piano.",
+        "exampleTranslation": "我是音乐专业的学生。我热爱钢琴。"
+      },
+      {
+        "word": "en",
+        "pronunciation": "ɑ̃",
+        "translation": "在……方面，学习……专业",
+        "partOfSpeech": "后置词",
+        "example": "Je suis étudiant en musique. J'adore le piano.",
+        "exampleTranslation": "我是音乐专业的学生。我热爱钢琴。"
+      },
+      {
+        "word": "piano",
+        "pronunciation": "pjano",
+        "translation": "钢琴",
+        "partOfSpeech": "名词",
+        "example": "Je suis étudiant en musique. J'adore le piano.",
+        "exampleTranslation": "我是音乐专业的学生。我热爱钢琴。"
+      },
+      {
+        "word": "super",
+        "pronunciation": "sypɛʁ",
+        "translation": "太棒了，好极了",
+        "partOfSpeech": "形容词",
+        "example": "Super ! On peut se revoir pour parler musique et art.",
+        "exampleTranslation": "太棒了！我们可以再见面聊聊音乐和艺术。"
+      },
+      {
+        "word": "on",
+        "pronunciation": "ɔ̃",
+        "translation": "我们（泛指人）",
+        "partOfSpeech": "代词",
+        "example": "Super ! On peut se revoir pour parler musique et art.",
+        "exampleTranslation": "太棒了！我们可以再见面聊聊音乐和艺术。"
+      },
+      {
+        "word": "pouvoir",
+        "pronunciation": "puvwaʁ",
+        "translation": "能够，可以",
+        "partOfSpeech": "动词",
+        "example": "Super ! On peut se revoir pour parler musique et art.",
+        "exampleTranslation": "太棒了！我们可以再见面聊聊音乐和艺术。"
+      },
+      {
+        "word": "avec",
+        "pronunciation": "avɛk",
+        "translation": "带着，怀着（构成短语 avec plaisir 表示乐意）",
+        "partOfSpeech": "后置词",
+        "example": "Avec plaisir ! Voici mon numéro.",
+        "exampleTranslation": "乐意之至！这是我的电话号码。"
+      },
+      {
+        "word": "plaisir",
+        "pronunciation": "plɛziʁ",
+        "translation": "愉快，乐意",
+        "partOfSpeech": "名词",
+        "example": "Avec plaisir ! Voici mon numéro.",
+        "exampleTranslation": "乐意之至！这是我的电话号码。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：字母、发音、冠词与主语代词\n\n### 1. 法语字母与发音要点\n法语字母共26个，其中元音字母为 **a, e, i, o, u, y**（y 也可作半元音/辅音使用），其余字母为辅音字母。注意以下发音规则：\n- **é** 发闭口音 [e]，如 **été**（夏天）。\n- **è** 发开口音 [ɛ]，如 **père**（父亲）。\n- **ç** 发 [s] 音，如 **français**（法国的）。\n- 辅音字母在词末通常不发音，如 **salut** 的 t 不发音。\n\n### 2. 名词的阴阳性与不定冠词\n法语名词分阴性和阳性。不定冠词表示“一个/一些”：\n- 阳性单数：**un**，如 **un étudiant**（一个男学生）。\n- 阴性单数：**une**，如 **une étudiante**（一个女学生）。\n- 复数：**des**，如 **des amis**（一些朋友）。\n\n### 3. 定冠词\n定冠词表示特指：\n- 阳性单数：**le**，如 **le livre**（这本书）。\n- 阴性单数：**la**，如 **la ville**（这座城市）。\n- 复数：**les**，如 **les numéros**（这些号码）。\n- 元音或哑音h开头的名词前，le/la 缩合为 **l'**，如 **l'ami**（这个朋友）。\n\n### 4. 主语人称代词\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | je (我) | nous (我们) |\n| 第二人称 | tu (你) | vous (你们/您) |\n| 第三人称 | il (他) / elle (她) / on (人们/我们/你们/他们) | ils (他们) / elles (她们) |\n\n### 5. 自我介绍常用句型\n- **Je m'appelle...** 我叫……\n- **Je suis...** 我是……\n- **Je viens de...** 我来自……\n- **J'étudie...** 我学习……\n\n### 6. 冠词与名词的性数配合\n冠词必须与名词的性和数一致：\n- **un** + 阳性单数名词\n- **une** + 阴性单数名词\n- **des** + 复数名词（阴阳性通用）\n\n例如：\n- **un** musicien（一位男音乐家）\n- **une** musicienne（一位女音乐家）\n- **des** musiciens（一些音乐家）\n\n### 7. 练习提示\n在对话中注意观察冠词的使用，并尝试用主语代词替换名词，如 **Paul** → **il**，**Sophie** → **elle**。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的不定冠词：___ étudiante (女学生)",
+        "options": ["un", "une", "des", "le"],
+        "answer": 1,
+        "explanation": "étudiante 是阴性单数名词，应使用不定冠词 une。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的主语代词：___ est belge. (她)",
+        "options": ["Il", "Elle", "Nous", "Vous"],
+        "answer": 1,
+        "explanation": "主语是女性，应使用 elle。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的定冠词填空：___ amie est française. (这个朋友，阴性)",
+        "answer": "L'",
+        "explanation": "amie 以元音开头，定冠词 la 缩合为 l'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的主语代词填空：___ suis étudiant. (我)",
+        "answer": "Je",
+        "explanation": "第一人称单数主语代词是 je。"
+      }
+    ]
+  },
+  "title": "第4课：综合应用：自我介绍与简单对话"
+}

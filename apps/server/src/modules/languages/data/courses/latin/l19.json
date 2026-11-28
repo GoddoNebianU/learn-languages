@@ -1,0 +1,181 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Ego in villa cum familia mea habitabam.",
+        "Pater meus in horto laborabat, et mater in culina cenam parabat.",
+        "Nōs pueri in atrio ludebamus."
+      ],
+      [
+        "Tū, frater mi, in schola eras, sed soror mea domi manebat.",
+        "Vōs parentes nostri saepe nobis fabulas narrabatis.",
+        "Ego et soror laeti eramus, quod vita nostra iucunda erat."
+      ],
+      [
+        "Hodie ego ad forum ii et panem emi.",
+        "Pater et mater me laudaverunt, quod ego diligenter laboravi.",
+        "Vōs omnes in villa mea convenire potestis."
+      ]
+    ],
+    "translation": "我过去和我的家人住在乡间别墅里。我的父亲过去在花园里劳作，母亲过去在厨房里准备晚餐。我们孩子们过去在中庭里玩耍。你，我的兄弟，过去在学校里，但我的姐妹过去待在家里。你们，我们的父母，过去常常给我们讲故事。我和姐妹过去很快乐，因为我们的生活过去是愉快的。今天我去了市场并买了面包。父亲和母亲表扬了我，因为我勤奋地工作了。你们所有人都可以聚集在我的别墅里。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ego in villa cum familia mea habitabam."],
+        "translation": "我过去和我的家人住在乡间别墅里。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Tū in villa habitabas?", "Ego in urbe habitabam."],
+        "translation": "你过去住在别墅里？我过去住在城里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita, nōs in villa laeti eramus.",
+          "Vōs in urbe quoque laeti eratis?"
+        ],
+        "translation": "是的，我们过去在别墅里很快乐。你们在城里也快乐吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Non semper.",
+          "Ego et frater meus saepe in schola eramus."
+        ],
+        "translation": "不总是。我和我的兄弟过去常常在学校里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Pater meus heri fabulam de avo nostro narravit."],
+        "translation": "我的父亲昨天讲了一个关于我们祖父的故事。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vōs fabulas amatis?", "Ego fabulas amo."],
+        "translation": "你们喜欢故事吗？我喜欢故事。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ego et soror fabulas valde amamus.",
+          "Tū hodie ad forum ivisti?"
+        ],
+        "translation": "我和姐妹非常喜欢故事。你今天去市场了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ita, ego panem et olera emi.",
+          "Vōs omnes ad cenam venire potestis."
+        ],
+        "translation": "是的，我买了面包和蔬菜。你们所有人都可以来吃晚饭。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 人称代词主格\n\n拉丁语中，人称代词的主格形式用于强调主语，因为动词词尾通常已经表明了主语的人称和数。因此，人称代词主格在拉丁语中比在英语或汉语中使用得少，主要用于强调或对比。\n\n### 第一人称和第二人称代词主格\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ego（我） | nōs（我们） |\n| 第二人称 | tū（你） | vōs（你们） |\n\n注意：拉丁语没有专用的第三人称代词；通常由指示代词 is, ea, id 或 ille, illa, illud 承担第三人称代词功能。\n\n### 用法\n\n1. **强调主语**：当说话者想要强调“我”或“你”时，使用 ego 或 tū。\n   - Ego in villa habitabam. （**我**过去住在别墅里。）\n   - Tū in urbe habitabas. （**你**过去住在城里。）\n\n2. **对比**：当对比不同的人时，使用代词。\n   - Ego panem emi, sed tū olera emisti. （**我**买了面包，但**你**买了蔬菜。）\n\n3. **动词词尾已表明主语**：通常省略代词，除非需要强调。\n   - Habitabam. （我过去住。）—— 词尾 -bam 已表明第一人称单数。\n   - Habitabas. （你过去住。）—— 词尾 -bas 已表明第二人称单数。\n\n### 与未完成时和完成时的搭配\n\n人称代词主格常与动词的未完成时和完成时一起使用，以强调动作的执行者。\n\n- 未完成时：Ego in villa habitabam. （我过去住在别墅里。）\n- 完成时：Ego panem emi. （我买了面包。）\n\n### 注意\n\n- 拉丁语中，代词的主格形式没有性别区分，ego 和 tū 适用于任何性别。\n- 复数形式 nōs 和 vōs 同样没有性别区分。\n- 在古典拉丁语中，代词主格的使用频率较低，但在口语和后期拉丁语中更为常见。\n\n### 例句\n\n1. Ego sum discipulus. （我是学生。）\n2. Tū es magister. （你是老师。）\n3. Nōs sumus amici. （我们是朋友。）\n4. Vōs estis familia. （你们是家人。）\n5. Ego et frater in horto ludebamus. （我和兄弟过去在花园里玩耍。）\n6. Tū et soror in culina laborabatis. （你和姐妹过去在厨房里劳作。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是拉丁语中“我们”的主格形式？",
+        "options": ["ego", "tū", "nōs", "vōs"],
+        "answer": 2,
+        "explanation": "nōs 是第一人称复数主格，意为“我们”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在句子“___ in villa habitabam.”中，空格处应填入哪个词以强调“我”？",
+        "options": ["Tū", "Ego", "Nōs", "Vōs"],
+        "answer": 1,
+        "explanation": "Ego 是第一人称单数主格，用于强调“我”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用拉丁语填空：“___ es magister.”（你是老师。）",
+        "answer": "Tū",
+        "explanation": "第二人称单数主格是 tū。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用拉丁语填空：“___ sumus amici.”（我们是朋友。）",
+        "answer": "Nōs",
+        "explanation": "第一人称复数主格是 nōs。"
+      }
+    ]
+  },
+  "title": "第19课：人称代词主格",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "saepe",
+        "pronunciation": "/ˈsae̯.pe/",
+        "translation": "经常",
+        "partOfSpeech": "副词",
+        "example": "Non semper. Ego et frater meus saepe in schola eramus.",
+        "exampleTranslation": "不总是。我和我的兄弟过去常常在学校里。"
+      },
+      {
+        "word": "iucundus",
+        "pronunciation": "/juˈkun.dus/",
+        "translation": "愉快的，令人愉快的",
+        "partOfSpeech": "形容词",
+        "example": "Ego et soror laeti eramus, quod vita nostra iucunda erat.",
+        "exampleTranslation": "我和我的姐妹很高兴，因为我们的生活是愉快的。"
+      },
+      {
+        "word": "panis",
+        "pronunciation": "/ˈpaː.nis/",
+        "translation": "面包",
+        "partOfSpeech": "名词",
+        "example": "Ita, ego panem et olera emi. Vōs omnes ad cenam venire potestis.",
+        "exampleTranslation": "是的，我买了面包和蔬菜。你们所有人都可以来吃晚饭。"
+      },
+      {
+        "word": "diligens",
+        "pronunciation": "/diːˈli.ɡens/",
+        "translation": "勤奋地",
+        "partOfSpeech": "副词",
+        "example": "Pater et mater me laudaverunt, quod ego diligenter laboravi.",
+        "exampleTranslation": "父亲和母亲表扬了我，因为我勤奋地工作。"
+      },
+      {
+        "word": "convenio",
+        "pronunciation": "/konˈwe.ni.oː/",
+        "translation": "聚集，集合",
+        "partOfSpeech": "动词",
+        "example": "Vōs omnes in villa mea convenire potestis.",
+        "exampleTranslation": "你们所有人都可以在我的别墅聚集。"
+      },
+      {
+        "word": "semper",
+        "pronunciation": "/ˈsem.per/",
+        "translation": "总是",
+        "partOfSpeech": "副词",
+        "example": "Non semper. Ego et frater meus saepe in schola eramus.",
+        "exampleTranslation": "不总是。我和我的兄弟过去常常在学校里。"
+      },
+      {
+        "word": "olus",
+        "pronunciation": "/ˈo.lus/",
+        "translation": "蔬菜",
+        "partOfSpeech": "名词",
+        "example": "Ita, ego panem et olera emi. Vōs omnes ad cenam venire potestis.",
+        "exampleTranslation": "是的，我买了面包和蔬菜。你们所有人都可以来吃晚饭。"
+      }
+    ]
+  }
+}

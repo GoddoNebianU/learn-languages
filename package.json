@@ -2,31 +2,53 @@
   "name": "lernu.cc",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@11.19.0+sha512.7881f3ed590d472c4a955e2b88b2121791116066dcc88cbca3849ec9b60f1bbaa6d2ccb221fa91da4e1c65bef2bcbe379365aea7ac539c7bf86dedc3a1b22dce",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "build": "pnpm -r --filter='./apps/*' build",
-    "dev:learn-everything": "pnpm --filter learn-everything exec next dev -p 43220 -H 0.0.0.0",
-    "dev:learn-languages": "pnpm --filter learn-languages exec next dev -p 43221 -H 0.0.0.0",
-    "dev:learn-music": "pnpm --filter learn-music exec next dev -p 43222 -H 0.0.0.0",
-    "dev:learn-sciences": "pnpm --filter learn-sciences exec next dev -p 43223 -H 0.0.0.0",
-    "dev:learn-together": "pnpm --filter learn-together exec next dev -p 43224 -H 0.0.0.0",
-    "dev:learn-ai": "PORT=43225 pnpm --filter learn-ai dev",
-    "lint": "pnpm -r --filter='./apps/*' lint && tsx scripts/lint/check-tokens-no-override.ts && tsx scripts/lint/check-theme-default-sync.ts && tsx scripts/lint/check-dev-origins.ts",
-    "lint:auth-schema-drift": "pnpm --filter learn-everything lint:auth-schema-drift && pnpm --filter learn-languages lint:auth-schema-drift && pnpm --filter learn-together lint:auth-schema-drift",
-    "lint:docs": "tsx scripts/lint/check-docs.ts && tsx scripts/docs-sync.ts --check",
-    "docs:sync": "tsx scripts/docs-sync.ts",
-    "check-invariants": "tsx scripts/check-cross-app-invariants.ts",
-    "typecheck": "pnpm -r --filter='./apps/*' typecheck",
-    "test": "pnpm -r --filter='./apps/*' test",
+    "dev:server": "PORT=43220 bun --watch apps/server/src/index.ts",
+    "dev:lernu": "bun run --filter @lernu/web-lernu dev",
+    "dev:lang": "bun run --filter @lernu/web-lang dev",
+    "dev:music": "bun run --filter @lernu/web-music dev",
+    "build": "bun run --filter './apps/*' build",
+    "start": "NODE_ENV=production bun apps/server/src/index.ts",
+    "test": "bun test apps/server packages",
+    "typecheck": "bun run --filter '*' typecheck",
+    "lint": "bun scripts/lint/check-tokens-no-override.ts && bun scripts/lint/check-theme-default-sync.ts && bun scripts/lint/check-tombstones.ts && bun scripts/lint/check-file-length.ts",
+    "lint:auth-schema-drift": "bun scripts/lint/check-auth-schema-mirror.ts",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
+    "lint:docs": "bun scripts/lint/check-docs.ts && bun scripts/docs-sync.ts --check",
+    "docs:sync": "bun scripts/docs-sync.ts",
     "prepare": "husky"
   },
+  "trustedDependencies": [
+    "@parcel/watcher",
+    "@prisma/client",
+    "@prisma/engines",
+    "@swc/core",
+    "@tree-sitter-grammars/tree-sitter-yaml",
+    "better-sqlite3",
+    "esbuild",
+    "prisma",
+    "sharp",
+    "tree-sitter",
+    "tree-sitter-json",
+    "unrs-resolver"
+  ],
+  "overrides": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
   "devDependencies": {
+    "@types/bun": "^1.4.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.7.4",
-    "tsx": "^4.23.15"
+    "prettier-plugin-tailwindcss": "^0.7.4"
   }
 }

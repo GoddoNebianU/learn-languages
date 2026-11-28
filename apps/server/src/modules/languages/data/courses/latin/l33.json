@@ -1,0 +1,172 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōma est urbs magna.",
+        "Flōrentia est urbs pulchra.",
+        "Rōma est maior quam Flōrentia."
+      ],
+      [
+        "Flōrentia est minor quam Rōma.",
+        "Sed Flōrentia est pulchrior quam Rōma.",
+        "Multī hominēs Flōrentiam amant."
+      ],
+      [
+        "Rōma habet plūrimōs incolās.",
+        "Flōrentia habet pauciōrēs incolās quam Rōma.",
+        "Utraque urbs est clāra."
+      ]
+    ],
+    "translation": "罗马是一座大城市。佛罗伦萨是一座美丽的城市。罗马比佛罗伦萨更大。佛罗伦萨比罗马更小。但佛罗伦萨比罗马更美丽。许多人喜爱佛罗伦萨。罗马有最多的居民。佛罗伦萨的居民比罗马少。两座城市都很有名。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Salvē, Lūcia!", "Vidēsne hanc urbem?"],
+        "translation": "你好，露琪亚！你看到这座城市吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Salvē, Mārcē!",
+          "Ita, videō.",
+          "Estne Rōma maior quam Flōrentia?"
+        ],
+        "translation": "你好，马可！是的，我看到了。罗马比佛罗伦萨更大吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Ita, Rōma est multō maior quam Flōrentia.",
+          "Sed Flōrentia est pulchrior."
+        ],
+        "translation": "是的，罗马比佛罗伦萨大得多。但佛罗伦萨更美丽。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Cōnsentiō.", "Flōrentia est pulcherrima urbs Italiae."],
+        "translation": "我同意。佛罗伦萨是意大利最美丽的城市。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Vērum dīcis.", "Sed Rōma habet plūrimōs incolās."],
+        "translation": "你说得对。但罗马有最多的居民。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Utraque urbs est clāra.",
+          "Sed ego Flōrentiam magis amō."
+        ],
+        "translation": "两座城市都很有名。但我更爱佛罗伦萨。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词比较级\n\n拉丁语形容词比较级表示“更……”，通常通过在形容词词干后添加后缀 **-ior**（阳性和阴性）或 **-ius**（中性）构成。比较级形容词属于第三变格法，其变格形式与第三变格法形容词类似，但有其特殊性。\n\n### 比较级的构成\n\n1. 对于第一/第二变格法形容词（如 **altus, -a, -um**），比较级由词干（去掉属格单数词尾 **-ī** 或 **-ae**）加 **-ior**（阳/阴）或 **-ius**（中）构成。\n   - **altus**（高的）→ 词干 **alt-** → 比较级 **altior, altius**（更高的）\n   - **pulcher, -chra, -chrum**（美丽的）→ 词干 **pulchr-** → 比较级 **pulchrior, pulchrius**（更美丽的）\n   - **clārus, -a, -um**（著名的）→ 词干 **clār-** → 比较级 **clārior, clārius**（更著名的）\n\n2. 对于第三变格法形容词，比较级同样由词干加 **-ior** / **-ius** 构成。\n   - **fortis, -e**（勇敢的）→ 词干 **fort-** → 比较级 **fortior, fortius**（更勇敢的）\n   - **brevis, -e**（短的）→ 词干 **brev-** → 比较级 **brevior, brevius**（更短的）\n\n3. 一些不规则比较级：\n   - **bonus, -a, -um**（好的）→ **melior, melius**（更好的）\n   - **malus, -a, -um**（坏的）→ **peior, peius**（更坏的）\n   - **magnus, -a, -um**（大的）→ **maior, maius**（更大的）\n   - **parvus, -a, -um**（小的）→ **minor, minus**（更小的）\n   - **multus, -a, -um**（多的）→ **plūs**（更多的，中性名词，属格 **plūris**）\n\n### 比较级的变格\n\n比较级形容词遵循第三变格法，但有其独特之处：\n- 阳性/阴性单数主格以 **-ior** 结尾，中性单数主格以 **-ius** 结尾。\n- 属格单数以 **-iōris** 结尾（阳/阴/中相同）。\n- 其余格与第三变格法形容词类似，但注意夺格单数以 **-e** 结尾（而非 **-ī**）。\n\n以 **maior, maius** 为例：\n\n| 格 | 阳性/阴性单数 | 中性单数 | 阳性/阴性复数 | 中性复数 |\n|----|--------------|----------|--------------|----------|\n| 主格 | maior | maius | maiōrēs | maiōra |\n| 属格 | maiōris | maiōris | maiōrum | maiōrum |\n| 与格 | maiōrī | maiōrī | maiōribus | maiōribus |\n| 宾格 | maiōrem | maius | maiōrēs | maiōra |\n| 夺格 | maiōre | maiōre | maiōribus | maiōribus |\n\n### 比较级的用法\n\n1. **直接比较**：使用 **quam**（比）连接两个比较对象，被比较的名词通常与主句比较项处于同一格，具体格由该词在比较从句中的句法功能决定。\n   - **Rōma est maior quam Flōrentia.**（罗马比佛罗伦萨更大。）\n   - **Flōrentia est pulchrior quam Rōma.**（佛罗伦萨比罗马更美丽。）\n\n2. **省略 quam 的比较**：如果被比较对象是明确的，可以用夺格（称为“比较夺格”）。\n   - **Rōma est maior Flōrentiā.**（罗马比佛罗伦萨更大。）\n   - 注意：这种结构在古典拉丁语中很常见，但初学者建议先掌握 **quam** 结构。\n\n3. **强调程度**：可以用 **multō**（夺格，表示“多得多”）或 **paulō**（夺格，表示“稍微”）来修饰比较级。\n   - **Rōma est multō maior quam Flōrentia.**（罗马比佛罗伦萨大得多。）\n   - **Haec via est paulō longior quam illa.**（这条路比那条路稍微长一点。）\n\n### 比较级例句\n\n- **Hic liber est melior quam ille.**（这本书比那本书更好。）\n- **Mārcus est fortior quam Lūcius.**（马可比卢修斯更勇敢。）\n- **Haec urbs est minor quam Rōma.**（这座城市比罗马更小。）\n\n### 注意事项\n\n- 比较级形容词必须与所修饰的名词保持性、数、格一致。\n- 不规则比较级需要单独记忆。\n- 比较级的中性单数主格/宾格以 **-ius** 结尾，不要与阳性/阴性混淆。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "形容词 magnus（大的）的比较级阳性单数主格是：",
+        "options": ["magnior", "maior", "magnusior", "maius"],
+        "answer": 1,
+        "explanation": "magnus 的比较级是不规则形式 maior（阳/阴性主格单数），中性为 maius。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Rōma est maior quam Flōrentia.”中，quam 的作用是：",
+        "options": [
+          "表示“和……一样”",
+          "表示“比……”",
+          "表示“在……之后”",
+          "表示“因为”"
+        ],
+        "answer": 1,
+        "explanation": "quam 用于比较级中，表示“比……”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Flōrentia est ______ quam Rōma.（佛罗伦萨比罗马更小。用 parvus 的比较级）",
+        "answer": "minor",
+        "explanation": "parvus 的比较级是不规则形式 minor（阳/阴性主格单数）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Hic liber est ______ quam ille.（这本书比那本书更好。用 bonus 的比较级）",
+        "answer": "melior",
+        "explanation": "bonus 的比较级是不规则形式 melior（阳/阴性主格单数）。"
+      }
+    ]
+  },
+  "title": "第33课：形容词比较级",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "Flōrentia",
+        "pronunciation": "/floːˈren.ti.a/",
+        "translation": "佛罗伦萨（意大利城市名）",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Mārcē! Ita, videō. Estne Rōma maior quam Flōrentia?",
+        "exampleTranslation": "你好，马可！是的，我看到了。罗马比佛罗伦萨更大吗？"
+      },
+      {
+        "word": "plūrimus",
+        "pronunciation": "/ˈpluː.ri.mus/",
+        "translation": "最多的（此处为最高级，修饰居民）",
+        "partOfSpeech": "形容词",
+        "example": "Vērum dīcis. Sed Rōma habet plūrimōs incolās.",
+        "exampleTranslation": "你说得对。但罗马有最多的居民。"
+      },
+      {
+        "word": "paucus",
+        "pronunciation": "/ˈpau̯.kus/",
+        "translation": "少的（此处为比较级，修饰居民）",
+        "partOfSpeech": "形容词",
+        "example": "Flōrentia habet pauciōrēs incolās quam Rōma.",
+        "exampleTranslation": "佛罗伦萨的居民比罗马少。"
+      },
+      {
+        "word": "uterque",
+        "pronunciation": "/uˈter.kʷe/",
+        "translation": "两者都（每个）",
+        "partOfSpeech": "代词",
+        "example": "Utraque urbs est clāra. Sed ego Flōrentiam magis amō.",
+        "exampleTranslation": "两座城市都很有名。但我更爱佛罗伦萨。"
+      },
+      {
+        "word": "cōnsentiō",
+        "pronunciation": "/konˈsen.ti.oː/",
+        "translation": "同意，意见一致",
+        "partOfSpeech": "动词",
+        "example": "Cōnsentiō. Flōrentia est pulcherrima urbs Italiae.",
+        "exampleTranslation": "我同意。佛罗伦萨是意大利最美丽的城市。"
+      },
+      {
+        "word": "vērus",
+        "pronunciation": "/ˈweː.rus/",
+        "translation": "真实的，正确的",
+        "partOfSpeech": "形容词",
+        "example": "Vērum dīcis. Sed Rōma habet plūrimōs incolās.",
+        "exampleTranslation": "你说得对。但罗马有最多的居民。"
+      },
+      {
+        "word": "magis",
+        "pronunciation": "/ˈma.ɡis/",
+        "translation": "更，更加",
+        "partOfSpeech": "副词",
+        "example": "Utraque urbs est clāra. Sed ego Flōrentiam magis amō.",
+        "exampleTranslation": "两座城市都很有名。但我更爱佛罗伦萨。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Paris et Lyon sont deux grandes villes françaises.",
+        "Paris est plus grande que Lyon.",
+        "Mais Lyon est moins grande que Paris."
+      ],
+      [
+        "Paris a plus d'habitants que Lyon.",
+        "Le métro de Paris est plus développé que celui de Lyon.",
+        "Cependant, Lyon est aussi belle que Paris."
+      ],
+      [
+        "La cuisine lyonnaise est meilleure que la cuisine parisienne.",
+        "Les gens à Lyon sont aussi sympathiques qu'à Paris.",
+        "La vie à Lyon est moins chère qu'à Paris."
+      ],
+      [
+        "Beaucoup de touristes visitent les deux villes.",
+        "Ils disent que Paris est plus célèbre que Lyon.",
+        "Mais Lyon est aussi intéressante que Paris."
+      ]
+    ],
+    "translation": "巴黎和里昂是两座法国大城市。巴黎比里昂大。但里昂比巴黎小。巴黎比里昂有更多的居民。巴黎的地铁比里昂的地铁更发达。然而，里昂和巴黎一样美丽。里昂菜比巴黎菜更好。里昂的人与巴黎的人一样友好。里昂的生活比巴黎便宜。许多游客参观这两座城市。他们说巴黎比里昂更有名。但里昂和巴黎一样有趣。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Bonjour, Paul ! Tu connais bien Paris et Lyon ?"],
+        "translation": "你好，保罗！你很了解巴黎和里昂吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, je connais bien les deux villes."],
+        "translation": "是的，我很了解这两座城市。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Laquelle est plus grande ?"],
+        "translation": "哪一座更大？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Paris est plus grande que Lyon, mais Lyon est moins grande que Paris."
+        ],
+        "translation": "巴黎比里昂大，但里昂比巴黎小。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et la vie à Lyon est aussi chère qu'à Paris ?"],
+        "translation": "里昂的生活和巴黎一样贵吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Non, la vie à Lyon est moins chère qu'à Paris."],
+        "translation": "不，里昂的生活比巴黎便宜。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Les gens sont aussi sympathiques qu'à Paris ?"],
+        "translation": "那里的人跟巴黎人一样友好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, les Lyonnais sont aussi sympathiques que les Parisiens."
+        ],
+        "translation": "是的，里昂人和巴黎人一样友好。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Merci ! Je vais visiter Lyon le mois prochain."],
+        "translation": "谢谢！我下个月要去里昂玩。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Bon voyage ! Tu vas adorer cette ville."],
+        "translation": "旅途愉快！你会喜欢这座城市的。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "moins",
+        "pronunciation": "mwɛ̃",
+        "translation": "较少，不如（表示程度较低）",
+        "partOfSpeech": "副词",
+        "example": "Paris est plus grande que Lyon, mais Lyon est moins grande que Paris.",
+        "exampleTranslation": "巴黎比里昂大，但里昂比巴黎小。"
+      },
+      {
+        "word": "habitant",
+        "pronunciation": "abitɑ̃",
+        "translation": "居民，人口",
+        "partOfSpeech": "名词",
+        "example": "Paris a plus d'habitants que Lyon.",
+        "exampleTranslation": "巴黎的居民比里昂多。"
+      },
+      {
+        "word": "développer",
+        "pronunciation": "devlɔpe",
+        "translation": "发展，发达",
+        "partOfSpeech": "动词",
+        "example": "Le métro de Paris est plus développé que celui de Lyon.",
+        "exampleTranslation": "巴黎的地铁比里昂的更发达。"
+      },
+      {
+        "word": "celui",
+        "pronunciation": "səlɥi",
+        "translation": "那个（代替前文提到的名词）",
+        "partOfSpeech": "代词",
+        "example": "Le métro de Paris est plus développé que celui de Lyon.",
+        "exampleTranslation": "巴黎的地铁比里昂的更发达。"
+      },
+      {
+        "word": "cependant",
+        "pronunciation": "səpɑ̃dɑ̃",
+        "translation": "然而，可是",
+        "partOfSpeech": "副词",
+        "example": "Cependant, Lyon est aussi belle que Paris.",
+        "exampleTranslation": "然而，里昂和巴黎一样美。"
+      },
+      {
+        "word": "lyonnais",
+        "pronunciation": "ljɔnɛ",
+        "translation": "里昂的",
+        "partOfSpeech": "形容词",
+        "example": "La cuisine lyonnaise est meilleure que la cuisine parisienne.",
+        "exampleTranslation": "里昂菜比巴黎菜更好。"
+      },
+      {
+        "word": "meilleur",
+        "pronunciation": "mɛjœʁ",
+        "translation": "更好的（bon的比较级）",
+        "partOfSpeech": "形容词",
+        "example": "La cuisine lyonnaise est meilleure que la cuisine parisienne.",
+        "exampleTranslation": "里昂菜比巴黎菜更好。"
+      },
+      {
+        "word": "parisien",
+        "pronunciation": "paʁizjɛ̃",
+        "translation": "巴黎的",
+        "partOfSpeech": "形容词",
+        "example": "La cuisine lyonnaise est meilleure que la cuisine parisienne.",
+        "exampleTranslation": "里昂菜比巴黎菜更好。"
+      },
+      {
+        "word": "gens",
+        "pronunciation": "ʒɑ̃",
+        "translation": "人们",
+        "partOfSpeech": "名词",
+        "example": "Les gens sont aussi sympathiques qu'à Paris ?",
+        "exampleTranslation": "那里的人跟巴黎人一样友好吗？"
+      },
+      {
+        "word": "vie",
+        "pronunciation": "vi",
+        "translation": "生活",
+        "partOfSpeech": "名词",
+        "example": "Et la vie à Lyon est aussi chère qu'à Paris ?",
+        "exampleTranslation": "里昂的生活和巴黎一样贵吗？"
+      },
+      {
+        "word": "touriste",
+        "pronunciation": "tuʁist",
+        "translation": "游客",
+        "partOfSpeech": "名词",
+        "example": "Beaucoup de touristes visitent les deux villes.",
+        "exampleTranslation": "很多游客参观这两座城市。"
+      },
+      {
+        "word": "visiter",
+        "pronunciation": "vizite",
+        "translation": "参观，游览",
+        "partOfSpeech": "动词",
+        "example": "Merci ! Je vais visiter Lyon le mois prochain.",
+        "exampleTranslation": "谢谢！我下个月要去里昂玩。"
+      },
+      {
+        "word": "célèbre",
+        "pronunciation": "/se.lɛbʁ/",
+        "translation": "著名的，出名的",
+        "partOfSpeech": "形容词",
+        "example": "Ils disent que Paris est plus célèbre que Lyon.",
+        "exampleTranslation": "他们说巴黎比里昂更出名。"
+      },
+      {
+        "word": "connaître",
+        "pronunciation": "/kɔ.nɛtʁ/",
+        "translation": "熟悉，了解",
+        "partOfSpeech": "动词",
+        "example": "Bonjour, Paul ! Tu connais bien Paris et Lyon ?",
+        "exampleTranslation": "你好，保罗！你很了解巴黎和里昂吗？"
+      },
+      {
+        "word": "lequel",
+        "pronunciation": "/lə.kɛl/",
+        "translation": "哪一个（阴性形式 laquelle）",
+        "partOfSpeech": "代词",
+        "example": "Laquelle est plus grande ?",
+        "exampleTranslation": "哪一座更大？"
+      },
+      {
+        "word": "Lyonnais",
+        "pronunciation": "/ljɔ.nɛ/",
+        "translation": "里昂人",
+        "partOfSpeech": "名词",
+        "example": "Oui, les Lyonnais sont aussi sympathiques que les Parisiens.",
+        "exampleTranslation": "是的，里昂人和巴黎人一样友好。"
+      },
+      {
+        "word": "Parisien",
+        "pronunciation": "/pa.ʁi.zjɛ̃/",
+        "translation": "巴黎人",
+        "partOfSpeech": "名词",
+        "example": "Oui, les Lyonnais sont aussi sympathiques que les Parisiens.",
+        "exampleTranslation": "是的，里昂人和巴黎人一样友好。"
+      },
+      {
+        "word": "mois",
+        "pronunciation": "/mwa/",
+        "translation": "月，月份",
+        "partOfSpeech": "名词",
+        "example": "Merci ! Je vais visiter Lyon le mois prochain.",
+        "exampleTranslation": "谢谢！我下个月要去里昂玩。"
+      },
+      {
+        "word": "prochain",
+        "pronunciation": "/pʁɔ.ʃɛ̃/",
+        "translation": "下一个的，即将到来的",
+        "partOfSpeech": "形容词",
+        "example": "Merci ! Je vais visiter Lyon le mois prochain.",
+        "exampleTranslation": "谢谢！我下个月要去里昂玩。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 法语比较级\n\n法语比较级用于比较两个事物的性质、程度或数量。有三种形式：**较高**、**较低**、**同等**。\n\n### 1. 形容词比较级\n\n结构：**plus / moins / aussi + 形容词 + que**\n\n- **plus ... que**：比...更...\n- **moins ... que**：比...不那么...\n- **aussi ... que**：和...一样...\n\n例句：\n- Paris est **plus grande que** Lyon. （巴黎比里昂大。）\n- Lyon est **moins grande que** Paris. （里昂比巴黎小。）\n- Lyon est **aussi belle que** Paris. （里昂和巴黎一样美。）\n\n**注意**：形容词需与主语性数配合。如：grand → grande / grands / grandes。\n\n### 2. 副词比较级\n\n结构相同：**plus / moins / aussi + 副词 + que**\n\n- Il court **plus vite que** moi. （他跑得比我快。）\n- Elle parle **moins vite que** lui. （她说得比他慢。）\n- Je travaille **aussi bien que** toi. （我工作得和你一样好。）\n\n### 3. 名词比较级\n\n结构：**plus / moins / autant de + 名词 + que**\n\n- Paris a **plus d'habitants que** Lyon. （巴黎比里昂居民多。）\n- J'ai **moins de livres que** toi. （我的书比你少。）\n- Il a **autant d'amis que** moi. （他的朋友和我一样多。）\n\n**注意**：名词前用 **de**，不用 **que** 直接接名词。\n\n### 4. 特殊形式\n\n- **bon** → **meilleur** (比...更好)\n  - Ce vin est **meilleur que** l'autre. （这酒比那酒好。）\n- **bien** → **mieux** (比...更好)\n  - Il travaille **mieux que** moi. （他工作比我好。）\n- **mauvais** → **pire** (比...更差) 或 **plus mauvais**\n  - Cette solution est **pire que** l'autre. （这个方案比那个差。）\n- **petit** → **moindre** (比...更小/更不重要) 或 **plus petit**\n  - C'est un **moindre** problème que l'autre. （这是一个比另一个更小的问题。）\n- **mal** → **pis** (比...更差) 或 **plus mal**\n  - Il va **pis que** jamais. （他比以往更差。）\n\n### 5. 比较级中的代词\n\n比较级中 **que** 后接重读人称代词：moi, toi, soi, lui, elle, nous, vous, eux, elles。\n\n- Elle est plus grande que **moi**. （她比我高。）\n- Ils sont plus âgés que **nous**. （他们比我们年长。）\n\n### 6. 常用比较级表达\n\n- **plus ... que**：比...更...\n- **moins ... que**：比...不那么...\n- **aussi ... que**：和...一样...\n- **autant de ... que**：和...一样多的...\n\n### 7. 注意事项\n\n- 形容词比较级中，形容词需与主语性数一致。\n- 副词比较级中，副词无性数变化。\n- 名词比较级中，使用 **de** 而不是 **que** 直接接名词。\n- 特殊形式 **meilleur** 和 **mieux** 需区分：**meilleur** 是形容词，**mieux** 是副词。\n\n### 8. 例句对比\n\n| 法语 | 中文 |\n|------|------|\n| Paris est plus grande que Lyon. | 巴黎比里昂大。 |\n| Lyon est moins grande que Paris. | 里昂比巴黎小。 |\n| Lyon est aussi belle que Paris. | 里昂和巴黎一样美。 |\n| Paris a plus d'habitants que Lyon. | 巴黎比里昂居民多。 |\n| Ce vin est meilleur que l'autre. | 这酒比那酒好。 |\n| Il travaille mieux que moi. | 他工作比我好。 |\n\n掌握比较级能让你更准确地描述和对比事物，是法语交流中的重要工具。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的比较级形式：Paris est ______ grande ______ Lyon.",
+        "options": [
+          "plus ... que",
+          "moins ... que",
+          "aussi ... que",
+          "autant ... que"
+        ],
+        "answer": 0,
+        "explanation": "根据常识，巴黎比里昂大，所以用 plus ... que 表示“比...更...”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的比较级形式：Lyon est ______ chère ______ Paris.",
+        "options": [
+          "plus ... que",
+          "moins ... que",
+          "aussi ... que",
+          "autant ... que"
+        ],
+        "answer": 1,
+        "explanation": "里昂比巴黎便宜，所以用 moins ... que 表示“比...不那么...”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：La cuisine lyonnaise est ______ que la cuisine parisienne. (更好)",
+        "answer": "meilleure",
+        "explanation": "形容词 bon 的比较级是 meilleur，这里 cuisine 是阴性，所以用 meilleure。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Paris a ______ d'habitants que Lyon. (更多)",
+        "answer": "plus",
+        "explanation": "名词比较级中，表示“更多”用 plus de + 名词 + que。"
+      }
+    ]
+  },
+  "title": "第17课：比较级"
+}

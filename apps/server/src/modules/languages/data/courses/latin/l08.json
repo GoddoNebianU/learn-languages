@@ -1,0 +1,362 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Villa Romana est magna et pulchra.",
+        "In villa sunt multa cubicula et atria.",
+        "Dominus villae est Marcus."
+      ],
+      [
+        "Marcus in tablino sedet et epistulam scribit.",
+        "Servi in culina laborant et cenam parant.",
+        "Amicus Marci, Lucius, ad villam venit."
+      ],
+      [
+        "Lucius atrium intrat et circumspectat.",
+        "In atrio est impluvium et multae statuae.",
+        "Marcus amicum salutat et ad tablinum ducit."
+      ],
+      [
+        "In tablino, Marcus et Lucius de negotiis colloquuntur.",
+        "Servus vinum et aquam portat.",
+        "Post cenam, Lucius villam laudat et discedit."
+      ]
+    ],
+    "translation": "罗马别墅又大又漂亮。别墅里有许多卧室和正厅。别墅的主人是马库斯。马库斯坐在书房里写信。奴隶们在厨房里劳作并准备晚餐。马库斯的朋友卢修斯来到别墅。卢修斯进入正厅并环顾四周。正厅里有蓄水池和许多雕像。马库斯问候朋友并领他到书房。在书房里，马库斯和卢修斯谈论事务。奴隶端来葡萄酒和水。晚餐后，卢修斯称赞别墅并离开。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Luci! Ad villam meam venis."],
+        "translation": "你好，卢修斯！你来到我的别墅。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Salve, Marce! Villa tua est magna et pulchra."],
+        "translation": "你好，马库斯！你的别墅又大又漂亮。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Gratias ago. Ecce atrium cum impluvio."],
+        "translation": "谢谢。看，这是带蓄水池的正厅。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Atrium est clarum. Ubi est tablinum?"],
+        "translation": "正厅很明亮。书房在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Tablinum est post atrium. Veni mecum."],
+        "translation": "书房在正厅后面。跟我来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["In tablino multos libros video."],
+        "translation": "在书房里我看见许多书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita, libros amo. Sed nunc cenam paramus."],
+        "translation": "是的，我爱书。但现在我们准备晚餐。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Bene! Servi in culina laborant?"],
+        "translation": "好！奴隶们在厨房里劳作吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita, cenam bonam parant. Vinum etiam habemus."],
+        "translation": "是的，他们在准备丰盛的晚餐。我们还有葡萄酒。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Optime! Villa tua mihi placet."],
+        "translation": "太好了！我喜欢你的别墅。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第二变格法名词综合复习\n\n第二变格法包含以 **-us** 结尾的阳性名词和以 **-um** 结尾的中性名词。它们的变格词尾如下：\n\n| 格 | 阳性单数 | 阳性复数 | 中性单数 | 中性复数 |\n|---|---|---|---|---|\n| 主格 | -us | -ī | -um | -a |\n| 属格 | -ī | -ōrum | -ī | -ōrum |\n| 与格 | -ō | -īs | -ō | -īs |\n| 宾格 | -um | -ōs | -um | -a |\n| 夺格 | -ō | -īs | -ō | -īs |\n\n以 **servus**（奴隶，阳性）和 **dōnum**（礼物，中性）为例：\n\n| 格 | servus 单数 | servus 复数 | dōnum 单数 | dōnum 复数 |\n|---|---|---|---|---|\n| 主格 | servus | servī | dōnum | dōna |\n| 属格 | servī | servōrum | dōnī | dōnōrum |\n| 与格 | servō | servīs | dōnō | dōnīs |\n| 宾格 | servum | servōs | dōnum | dōna |\n| 夺格 | servō | servīs | dōnō | dōnīs |\n\n注意：中性名词的主格和宾格形式相同，复数以 **-a** 结尾。\n\n## 动词第一变位现在时\n\n第一变位动词以 **-āre** 结尾（不定式），现在时词干去掉 **-re**，加上以下人称词尾：\n\n| 人称 | 单数 | 复数 |\n|---|---|---|\n| 第一人称 | -ō | -āmus |\n| 第二人称 | -ās | -ātis |\n| 第三人称 | -at | -ant |\n\n以 **amō, amāre**（爱）为例：\n\n| 人称 | 单数 | 复数 |\n|---|---|---|\n| 第一人称 | amō（我爱） | amāmus（我们爱） |\n| 第二人称 | amās（你爱） | amātis（你们爱） |\n| 第三人称 | amat（他/她/它爱） | amant（他们爱） |\n\n其他常用第一变位动词：**labōrō, labōrāre**（工作）、**parō, parāre**（准备）、**portō, portāre**（携带）、**salūtō, salūtāre**（问候）、**laudō, laudāre**（称赞）。\n\n## 综合应用\n\n在句子中，名词的格决定其句法功能，动词的人称和数与主语一致。例如：\n\n- **Servus in culīnā labōrat.**（奴隶在厨房里工作。）——servus 主格单数，labōrat 第三人称单数。\n- **Servī in culīnā labōrant.**（奴隶们在厨房里工作。）——servī 主格复数，labōrant 第三人称复数。\n- **Dominus servum videt.**（主人看见奴隶。）——servum 宾格单数。\n- **Dominus servōs videt.**（主人看见奴隶们。）——servōs 宾格复数。\n- **Dōnum amīcō dat.**（他给朋友礼物。）——dōnum 宾格，amīcō 与格。\n\n请通过课文和对话中的实例巩固这些形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“奴隶们”的拉丁语主格复数形式是？",
+        "options": ["servus", "servī", "servum", "servō"],
+        "answer": 1,
+        "explanation": "第二变格法阳性名词主格复数以 -ī 结尾，因此 servī 正确。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "动词 labōrō 的第三人称复数现在时形式是？",
+        "options": ["labōrāmus", "labōrātis", "labōrant", "labōrat"],
+        "answer": 2,
+        "explanation": "第一变位动词第三人称复数词尾为 -ant，所以 labōrant 正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用第二变格法中性名词 dōnum 的宾格单数填空：Dominus ______ dat.（主人给礼物。）",
+        "answer": "dōnum",
+        "explanation": "中性名词宾格单数与主格相同，为 dōnum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词 parō 的第三人称单数现在时填空：Servus cenam ______.（奴隶准备晚餐。）",
+        "answer": "parat",
+        "explanation": "第一变位动词第三人称单数词尾为 -at，所以 parat 正确。"
+      }
+    ]
+  },
+  "title": "第8课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "romanus",
+        "pronunciation": "roːˈmaː.nus",
+        "translation": "罗马的",
+        "partOfSpeech": "形容词",
+        "example": "Villa Romana est magna et pulchra.",
+        "exampleTranslation": "罗马别墅又大又漂亮。"
+      },
+      {
+        "word": "cubiculum",
+        "pronunciation": "kuˈbi.ku.lum",
+        "translation": "卧室",
+        "partOfSpeech": "名词",
+        "example": "In villa sunt multa cubicula et atria.",
+        "exampleTranslation": "别墅里有许多卧室和正厅。"
+      },
+      {
+        "word": "atrium",
+        "pronunciation": "ˈaː.tri.um",
+        "translation": "正厅",
+        "partOfSpeech": "名词",
+        "example": "Gratias ago. Ecce atrium cum impluvio.",
+        "exampleTranslation": "谢谢。看，这是带蓄水池的正厅。"
+      },
+      {
+        "word": "tablinum",
+        "pronunciation": "taˈbliː.num",
+        "translation": "书房",
+        "partOfSpeech": "名词",
+        "example": "Atrium est clarum. Ubi est tablinum?",
+        "exampleTranslation": "正厅很明亮。书房在哪里？"
+      },
+      {
+        "word": "sedeo",
+        "pronunciation": "ˈse.de.oː",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "Marcus in tablino sedet et epistulam scribit.",
+        "exampleTranslation": "马库斯坐在书房里写信。"
+      },
+      {
+        "word": "culina",
+        "pronunciation": "kuˈliː.na",
+        "translation": "厨房",
+        "partOfSpeech": "名词",
+        "example": "Bene! Servi in culina laborant?",
+        "exampleTranslation": "好！奴隶们在厨房里劳作吗？"
+      },
+      {
+        "word": "laboro",
+        "pronunciation": "laˈboː.roː",
+        "translation": "工作",
+        "partOfSpeech": "动词",
+        "example": "Bene! Servi in culina laborant?",
+        "exampleTranslation": "好！奴隶们在厨房里劳作吗？"
+      },
+      {
+        "word": "cena",
+        "pronunciation": "ˈkeː.na",
+        "translation": "晚餐",
+        "partOfSpeech": "名词",
+        "example": "Ita, libros amo. Sed nunc cenam paramus.",
+        "exampleTranslation": "是的，我爱书。但现在我们准备晚餐。"
+      },
+      {
+        "word": "paro",
+        "pronunciation": "ˈpa.roː",
+        "translation": "准备",
+        "partOfSpeech": "动词",
+        "example": "Ita, libros amo. Sed nunc cenam paramus.",
+        "exampleTranslation": "是的，我爱书。但现在我们准备晚餐。"
+      },
+      {
+        "word": "intro",
+        "pronunciation": "ˈin.troː",
+        "translation": "进入",
+        "partOfSpeech": "动词",
+        "example": "Lucius atrium intrat et circumspectat.",
+        "exampleTranslation": "卢修斯进入正厅并环顾四周。"
+      },
+      {
+        "word": "circumspecto",
+        "pronunciation": "kir.kumˈspek.toː",
+        "translation": "环顾",
+        "partOfSpeech": "动词",
+        "example": "Lucius atrium intrat et circumspectat.",
+        "exampleTranslation": "卢修斯进入正厅并环顾四周。"
+      },
+      {
+        "word": "impluvium",
+        "pronunciation": "imˈplu.wi.um",
+        "translation": "蓄水池",
+        "partOfSpeech": "名词",
+        "example": "Gratias ago. Ecce atrium cum impluvio.",
+        "exampleTranslation": "谢谢。看，这是带蓄水池的正厅。"
+      },
+      {
+        "word": "saluto",
+        "pronunciation": "/saˈluː.toː/",
+        "translation": "问候，向……致意",
+        "partOfSpeech": "动词",
+        "example": "Marcus amicum salutat et ad tablinum ducit.",
+        "exampleTranslation": "马库斯问候朋友并带他到书房。"
+      },
+      {
+        "word": "duco",
+        "pronunciation": "/ˈduː.koː/",
+        "translation": "带领，引导",
+        "partOfSpeech": "动词",
+        "example": "Marcus amicum salutat et ad tablinum ducit.",
+        "exampleTranslation": "马库斯问候朋友并带他到书房。"
+      },
+      {
+        "word": "de",
+        "pronunciation": "/deː/",
+        "translation": "关于，论及",
+        "partOfSpeech": "介词",
+        "example": "In tablino, Marcus et Lucius de negotiis colloquuntur.",
+        "exampleTranslation": "在书房里，马库斯和卢修斯谈论事务。"
+      },
+      {
+        "word": "negotium",
+        "pronunciation": "/neˈɡoː.ti.um/",
+        "translation": "事务，业务",
+        "partOfSpeech": "名词",
+        "example": "In tablino, Marcus et Lucius de negotiis colloquuntur.",
+        "exampleTranslation": "在书房里，马库斯和卢修斯谈论事务。"
+      },
+      {
+        "word": "colloquor",
+        "pronunciation": "/ˈkol.lo.kʷor/",
+        "translation": "交谈，谈话",
+        "partOfSpeech": "动词",
+        "example": "In tablino, Marcus et Lucius de negotiis colloquuntur.",
+        "exampleTranslation": "在书房里，马库斯和卢修斯谈论事务。"
+      },
+      {
+        "word": "vinum",
+        "pronunciation": "/ˈwiː.num/",
+        "translation": "葡萄酒",
+        "partOfSpeech": "名词",
+        "example": "Ita, cenam bonam parant. Vinum etiam habemus.",
+        "exampleTranslation": "是的，他们在准备丰盛的晚餐。我们还有葡萄酒。"
+      },
+      {
+        "word": "post",
+        "pronunciation": "/post/",
+        "translation": "在……之后，在……后面",
+        "partOfSpeech": "后置词",
+        "example": "Tablinum est post atrium. Veni mecum.",
+        "exampleTranslation": "书房在正厅后面。跟我来。"
+      },
+      {
+        "word": "laudo",
+        "pronunciation": "/ˈlau̯.doː/",
+        "translation": "称赞，赞美",
+        "partOfSpeech": "动词",
+        "example": "Post cenam, Lucius villam laudat et discedit.",
+        "exampleTranslation": "晚餐后，卢修斯称赞别墅并离开。"
+      },
+      {
+        "word": "discedo",
+        "pronunciation": "/disˈkeː.doː/",
+        "translation": "离开，离去",
+        "partOfSpeech": "动词",
+        "example": "Post cenam, Lucius villam laudat et discedit.",
+        "exampleTranslation": "晚餐后，卢修斯称赞别墅并离开。"
+      },
+      {
+        "word": "gratia",
+        "pronunciation": "/ˈɡraː.ti.a/",
+        "translation": "感谢，谢意",
+        "partOfSpeech": "名词",
+        "example": "Gratias ago. Ecce atrium cum impluvio.",
+        "exampleTranslation": "谢谢。看，这是带蓄水池的正厅。"
+      },
+      {
+        "word": "ago",
+        "pronunciation": "/ˈa.ɡoː/",
+        "translation": "做，进行；表达（感谢）",
+        "partOfSpeech": "动词",
+        "example": "Gratias ago. Ecce atrium cum impluvio.",
+        "exampleTranslation": "谢谢。看，这是带蓄水池的正厅。"
+      },
+      {
+        "word": "ecce",
+        "pronunciation": "/ˈek.ke/",
+        "translation": "看！瞧！",
+        "partOfSpeech": "感叹词",
+        "example": "Gratias ago. Ecce atrium cum impluvio.",
+        "exampleTranslation": "谢谢。看，这是带蓄水池的正厅。"
+      },
+      {
+        "word": "liber",
+        "pronunciation": "/ˈli.ber/",
+        "translation": "书",
+        "partOfSpeech": "名词",
+        "example": "In tablino multos libros video.",
+        "exampleTranslation": "在书房里我看见许多书。"
+      },
+      {
+        "word": "sed",
+        "pronunciation": "/sed/",
+        "translation": "但是",
+        "partOfSpeech": "连词",
+        "example": "Ita, libros amo. Sed nunc cenam paramus.",
+        "exampleTranslation": "是的，我爱书。但现在我们准备晚餐。"
+      },
+      {
+        "word": "etiam",
+        "pronunciation": "/ˈe.ti.am/",
+        "translation": "也",
+        "partOfSpeech": "副词",
+        "example": "Ita, cenam bonam parant. Vinum etiam habemus.",
+        "exampleTranslation": "是的，他们在准备丰盛的晚餐。我们还有葡萄酒。"
+      },
+      {
+        "word": "optimus",
+        "pronunciation": "/ˈop.ti.mus/",
+        "translation": "最好的",
+        "partOfSpeech": "形容词",
+        "example": "Optime! Villa tua mihi placet.",
+        "exampleTranslation": "太好了！我喜欢你的别墅。"
+      },
+      {
+        "word": "placeo",
+        "pronunciation": "/ˈpla.ke.oː/",
+        "translation": "使喜欢",
+        "partOfSpeech": "动词",
+        "example": "Optime! Villa tua mihi placet.",
+        "exampleTranslation": "太好了！我喜欢你的别墅。"
+      }
+    ]
+  }
+}

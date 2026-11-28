@@ -1,0 +1,249 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In forō multa dōna sunt.",
+        "Mārcus et Lūcia pōma et vīnum vident.",
+        "Pōma sunt parva et rubra."
+      ],
+      [
+        "Mārcus pōmum emit et Lūcia vīnum emit.",
+        "Vīnum est bonum et dōnum est pulchrum.",
+        "Mārcus dōnum amīcō dat."
+      ],
+      [
+        "Lūcia pōma in mēnsā pōnit.",
+        "Mārcus vīnum in pōculō habet.",
+        "Multī virī et fēminae in forō sunt."
+      ]
+    ],
+    "translation": "在市场上有很多礼物。马库斯和露西亚看到苹果和葡萄酒。苹果又小又红。\n马库斯买一个苹果，露西亚买一些葡萄酒。葡萄酒很好，礼物很漂亮。马库斯把礼物送给朋友。\n露西亚把苹果放在桌子上。马库斯在杯子里有葡萄酒。很多男人和女人在市场上。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Salvē, Lūcia!", "Quid in forō emis?"],
+        "translation": "你好，露西亚！你在市场上买什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Salvē, Mārcē!", "Pōma emō.", "Pōma sunt bona."],
+        "translation": "你好，马库斯！我买苹果。苹果很好。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Ego vīnum emō.", "Vīnum est bonum."],
+        "translation": "我买葡萄酒。葡萄酒很好。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Dōnum quoque emō.", "Dōnum amīcae dō."],
+        "translation": "我也买礼物。我把礼物送给朋友（女性）。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Dōnum est pulchrum.", "Amīca tua fēlīx est."],
+        "translation": "礼物很漂亮。你的朋友很幸运。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Ita, amīca mea dōnum amat.", "Nunc domum eō."],
+        "translation": "是的，我的朋友喜欢礼物。现在我回家。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Valē, Lūcia!", "Crās tē vidēbō."],
+        "translation": "再见，露西亚！明天我会见你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Valē, Mārcē!"],
+        "translation": "再见，马库斯！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第二变格法中性名词\n\n第二变格法包括阳性和中性名词。上一课我们学习了阳性名词（如 amīcus, amīcī），本课学习中性名词。中性名词的主格和宾格形式相同，这是拉丁语中性名词的重要特征。\n\n### 中性名词的变格\n\n以 -um 结尾的中性名词（如 dōnum, dōnī）为例：\n\n| 格 | 单数 | 复数 |\n|----|------|------|\n| 主格 | dōnum | dōna |\n| 属格 | dōnī | dōnōrum |\n| 与格 | dōnō | dōnīs |\n| 宾格 | dōnum | dōna |\n| 夺格 | dōnō | dōnīs |\n\n注意：\n- 主格和宾格单数都以 -um 结尾，复数都以 -a 结尾。\n- 属格单数以 -ī 结尾，复数以 -ōrum 结尾。\n- 与格和夺格单数以 -ō 结尾，复数以 -īs 结尾。\n\n### 常见中性名词\n\n- dōnum, dōnī (n.) 礼物\n- pōmum, pōmī (n.) 苹果\n- vīnum, vīnī (n.) 葡萄酒\n- pōculum, pōculī (n.) 杯子\n- forum, forī (n.) 市场\n- mālum, mālī (n.) 苹果（另一种说法）\n\n### 中性名词的用法\n\n1. 作主语：Dōnum est pulchrum. (礼物很漂亮。)\n2. 作宾语：Dōnum emō. (我买礼物。)\n3. 作与格：Dōnum amīcō dō. (我把礼物给朋友。)\n4. 作夺格：In forō sum. (我在市场。)\n\n### 与阳性名词对比\n\n| 格 | 阳性单数 | 阳性复数 | 中性单数 | 中性复数 |\n|----|---------|---------|---------|----------|\n| 主格 | amīcus | amīcī | dōnum | dōna |\n| 属格 | amīcī | amīcōrum | dōnī | dōnōrum |\n| 与格 | amīcō | amīcīs | dōnō | dōnīs |\n| 宾格 | amīcum | amīcōs | dōnum | dōna |\n| 夺格 | amīcō | amīcīs | dōnō | dōnīs |\n\n主要区别：\n- 中性名词主格和宾格相同（单数 -um，复数 -a）。\n- 阳性名词宾格单数 -um，复数 -ōs。\n\n### 形容词与中性名词的一致\n\n形容词修饰中性名词时，也要用中性形式。例如：\n- dōnum pulchrum (漂亮的礼物) — 主格单数\n- dōna pulchra (漂亮的礼物) — 主格复数\n- pōmum bonum (好苹果) — 主格单数\n- vīnum bonum (好葡萄酒) — 主格单数\n\n注意：形容词的变格将在后续课程详细学习，这里只需记住形容词与名词在性、数、格上保持一致。\n\n### 动词第一变位现在时回顾\n\n上一课我们学习了动词第一变位（-āre）的现在时。以 amō, amāre 为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amō | amāmus |\n| 第二人称 | amās | amātis |\n| 第三人称 | amat | amant |\n\n本课对话中出现的动词：\n- emō, emere (买) — 第三变位，但本课只要求认识其形式：emō (我买), emis (你买), emit (他/她买)\n- dō, dare (给) — 第一变位，但有不规则形式：dō (我给), dās (你给), dat (他/她给)\n- videō, vidēre (看见) — 第二变位，本课只要求认识：videō (我看见), vidēs (你看见), videt (他/她看见)\n\n注意：这些动词的变位将在后续课程系统学习，本课只需理解其在文中的意思。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 dōnum 的属格复数？",
+        "options": ["dōnī", "dōnōrum", "dōnīs", "dōna"],
+        "answer": 1,
+        "explanation": "dōnum 的属格复数是 dōnōrum。dōnī 是属格单数，dōnīs 是与格/夺格复数，dōna 是主格/宾格复数。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "中性名词的主格和宾格复数形式是什么？",
+        "options": ["-ī", "-a", "-um", "-ōrum"],
+        "answer": 1,
+        "explanation": "中性名词主格和宾格复数以 -a 结尾，如 dōna。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Dōnum est ______ (漂亮的)。",
+        "answer": "pulchrum",
+        "explanation": "形容词修饰中性名词 dōnum，需用中性主格单数 pulchrum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Pōma in ______ (桌子) pōnit.",
+        "answer": "mēnsā",
+        "explanation": "介词 in 后接夺格，mēnsa 的夺格单数是 mēnsā。"
+      }
+    ]
+  },
+  "title": "第6课：第二变格法中性名词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "dōnum",
+        "pronunciation": "/ˈdoː.num/",
+        "translation": "礼物",
+        "partOfSpeech": "名词",
+        "example": "Ita, amīca mea dōnum amat. Nunc domum eō.",
+        "exampleTranslation": "是的，我的朋友喜欢礼物。现在我回家。"
+      },
+      {
+        "word": "pōmum",
+        "pronunciation": "/ˈpoː.mum/",
+        "translation": "水果；苹果",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Mārcē! Pōma emō. Pōma sunt bona.",
+        "exampleTranslation": "你好，马库斯！我买苹果。苹果很好。"
+      },
+      {
+        "word": "vīnum",
+        "pronunciation": "/ˈwiː.num/",
+        "translation": "葡萄酒",
+        "partOfSpeech": "名词",
+        "example": "Ego vīnum emō. Vīnum est bonum.",
+        "exampleTranslation": "我买葡萄酒。葡萄酒很好。"
+      },
+      {
+        "word": "videō",
+        "pronunciation": "/ˈwi.de.oː/",
+        "translation": "看见",
+        "partOfSpeech": "动词",
+        "example": "Mārcus et Lūcia pōma et vīnum vident.",
+        "exampleTranslation": "马库斯和露西亚看见水果和葡萄酒。"
+      },
+      {
+        "word": "parvus",
+        "pronunciation": "/ˈpar.wus/",
+        "translation": "小的",
+        "partOfSpeech": "形容词",
+        "example": "Pōma sunt parva et rubra.",
+        "exampleTranslation": "水果又小又红。"
+      },
+      {
+        "word": "ruber",
+        "pronunciation": "/ˈru.ber/",
+        "translation": "红色的",
+        "partOfSpeech": "形容词",
+        "example": "Pōma sunt parva et rubra.",
+        "exampleTranslation": "水果又小又红。"
+      },
+      {
+        "word": "emō",
+        "pronunciation": "/ˈe.moː/",
+        "translation": "买",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Lūcia! Quid in forō emis?",
+        "exampleTranslation": "你好，露西亚！你在市场上买什么？"
+      },
+      {
+        "word": "dō",
+        "pronunciation": "/doː/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "Mārcus dōnum amīcō dat.",
+        "exampleTranslation": "马库斯给朋友一个礼物。"
+      },
+      {
+        "word": "mēnsa",
+        "pronunciation": "/ˈmen.sa/",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "Lūcia pōma in mēnsā pōnit.",
+        "exampleTranslation": "露西亚把水果放在桌子上。"
+      },
+      {
+        "word": "pōnō",
+        "pronunciation": "/ˈpoː.noː/",
+        "translation": "放置",
+        "partOfSpeech": "动词",
+        "example": "Lūcia pōma in mēnsā pōnit.",
+        "exampleTranslation": "露西亚把水果放在桌子上。"
+      },
+      {
+        "word": "pōculum",
+        "pronunciation": "/ˈpoː.ku.lum/",
+        "translation": "杯子",
+        "partOfSpeech": "名词",
+        "example": "Mārcus vīnum in pōculō habet.",
+        "exampleTranslation": "马库斯在杯子里有葡萄酒。"
+      },
+      {
+        "word": "donum",
+        "pronunciation": "/ˈdo.num/",
+        "translation": "礼物",
+        "partOfSpeech": "名词",
+        "example": "Dōnum quoque emō. Dōnum amīcae dō.",
+        "exampleTranslation": "我也买礼物。我把礼物送给朋友（女性）。"
+      },
+      {
+        "word": "do",
+        "pronunciation": "/doː/",
+        "translation": "给，给予",
+        "partOfSpeech": "动词",
+        "example": "Dōnum quoque emō. Dōnum amīcae dō.",
+        "exampleTranslation": "我也买礼物。我把礼物送给朋友（女性）。"
+      },
+      {
+        "word": "felix",
+        "pronunciation": "/ˈfeː.liːks/",
+        "translation": "幸福的，幸运的",
+        "partOfSpeech": "形容词",
+        "example": "Dōnum est pulchrum. Amīca tua fēlīx est.",
+        "exampleTranslation": "礼物很漂亮。你的朋友很幸运。"
+      },
+      {
+        "word": "nunc",
+        "pronunciation": "/nʊŋk/",
+        "translation": "现在",
+        "partOfSpeech": "副词",
+        "example": "Ita, amīca mea dōnum amat. Nunc domum eō.",
+        "exampleTranslation": "是的，我的朋友喜欢礼物。现在我回家。"
+      },
+      {
+        "word": "domus",
+        "pronunciation": "/ˈdo.mus/",
+        "translation": "家，房子",
+        "partOfSpeech": "名词",
+        "example": "Ita, amīca mea dōnum amat. Nunc domum eō.",
+        "exampleTranslation": "是的，我的朋友喜欢礼物。现在我回家。"
+      },
+      {
+        "word": "eo",
+        "pronunciation": "/ˈe.oː/",
+        "translation": "去，走",
+        "partOfSpeech": "动词",
+        "example": "Ita, amīca mea dōnum amat. Nunc domum eō.",
+        "exampleTranslation": "是的，我的朋友喜欢礼物。现在我回家。"
+      }
+    ]
+  }
+}

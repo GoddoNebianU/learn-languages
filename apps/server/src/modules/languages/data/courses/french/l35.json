@@ -1,0 +1,232 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Paul a une journée chargée.",
+        "Il doit faire plusieurs choses importantes.",
+        "Sa femme, Marie, lui a laissé une liste de tâches."
+      ],
+      [
+        "D'abord, Paul doit aller à la banque.",
+        "Il doit y retirer de l'argent.",
+        "Ensuite, il doit passer à la poste pour envoyer un colis."
+      ],
+      [
+        "À midi, il rencontre son ami Marc au café.",
+        "Marc lui demande : « Tu peux me prêter ton stylo ? »",
+        "Paul le lui donne volontiers."
+      ],
+      [
+        "L'après-midi, Paul fait les courses.",
+        "Il achète des fruits et en prend beaucoup.",
+        "Le soir, il est fatigué mais content."
+      ]
+    ],
+    "translation": "今天，保罗有忙碌的一天。他必须做几件重要的事情。他的妻子玛丽给他留了一张任务清单。首先，保罗必须去银行。他必须在那里取钱。然后，他必须去邮局寄一个包裹。中午，他在咖啡馆遇到朋友马克。马克问他：“你能借我你的笔吗？”保罗乐意地把它给了他。下午，保罗去购物。他买了一些水果，买了很多。晚上，他很累但很开心。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Salut Marie, tu as des choses à me faire faire aujourd'hui ?"
+        ],
+        "translation": "你好玛丽，你今天有什么事情要让我做吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, tu dois aller à la banque et y retirer de l'argent."
+        ],
+        "translation": "是的，你必须去银行，并在那里取钱。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["D'accord. Tu peux me donner la liste ?"],
+        "translation": "好的。你能把清单给我吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "La voici. N'oublie pas de passer à la poste pour envoyer le colis."
+        ],
+        "translation": "给你。别忘了去邮局寄包裹。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je le ferai. Tu veux que je te rapporte quelque chose ?"
+        ],
+        "translation": "我会做的。你想让我给你带点什么吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, achète des fruits et prends-en beaucoup."],
+        "translation": "是的，买些水果，多买一些。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Entendu. Je te les apporterai ce soir."],
+        "translation": "好的。我今晚把它们带给你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Merci ! À ce soir."],
+        "translation": "谢谢！晚上见。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "chargé",
+        "pronunciation": "/ʃaʁ.ʒe/",
+        "translation": "忙碌的，排得满满的",
+        "partOfSpeech": "形容词",
+        "example": "Aujourd'hui, Paul a une journée chargée.",
+        "exampleTranslation": "今天，保罗的一天排得满满的。"
+      },
+      {
+        "word": "important",
+        "pronunciation": "/ɛ̃.pɔʁ.tɑ̃/",
+        "translation": "重要的",
+        "partOfSpeech": "形容词",
+        "example": "Il doit faire plusieurs choses importantes.",
+        "exampleTranslation": "他必须做几件重要的事情。"
+      },
+      {
+        "word": "liste",
+        "pronunciation": "/list/",
+        "translation": "清单，列表",
+        "partOfSpeech": "名词",
+        "example": "D'accord. Tu peux me donner la liste ?",
+        "exampleTranslation": "好的。你能把清单给我吗？"
+      },
+      {
+        "word": "tâche",
+        "pronunciation": "/tɑʃ/",
+        "translation": "任务，事情",
+        "partOfSpeech": "名词",
+        "example": "Sa femme, Marie, lui a laissé une liste de tâches.",
+        "exampleTranslation": "他的妻子玛丽给他留了一张任务清单。"
+      },
+      {
+        "word": "retirer",
+        "pronunciation": "/ʁə.ti.ʁe/",
+        "translation": "取（钱）",
+        "partOfSpeech": "动词",
+        "example": "Oui, tu dois aller à la banque et y retirer de l'argent.",
+        "exampleTranslation": "是的，你必须去银行，并在那里取钱。"
+      },
+      {
+        "word": "colis",
+        "pronunciation": "/kɔ.li/",
+        "translation": "包裹",
+        "partOfSpeech": "名词",
+        "example": "La voici. N'oublie pas de passer à la poste pour envoyer le colis.",
+        "exampleTranslation": "给你。别忘了去邮局寄包裹。"
+      },
+      {
+        "word": "rencontrer",
+        "pronunciation": "/ʁɑ̃.kɔ̃.tʁe/",
+        "translation": "见面，会面",
+        "partOfSpeech": "动词",
+        "example": "À midi, il rencontre son ami Marc au café.",
+        "exampleTranslation": "中午，他在咖啡馆见他的朋友马克。"
+      },
+      {
+        "word": "prêter",
+        "pronunciation": "/pʁe.te/",
+        "translation": "借出，借给",
+        "partOfSpeech": "动词",
+        "example": "Marc lui demande : « Tu peux me prêter ton stylo ? »",
+        "exampleTranslation": "马克问他：“你能把你的笔借给我吗？”"
+      },
+      {
+        "word": "donner",
+        "pronunciation": "/dɔ.ne/",
+        "translation": "给",
+        "partOfSpeech": "动词",
+        "example": "D'accord. Tu peux me donner la liste ?",
+        "exampleTranslation": "好的。你能把清单给我吗？"
+      },
+      {
+        "word": "oublier",
+        "pronunciation": "/u.bli.je/",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "La voici. N'oublie pas de passer à la poste pour envoyer le colis.",
+        "exampleTranslation": "给你。别忘了去邮局寄包裹。"
+      },
+      {
+        "word": "rapporter",
+        "pronunciation": "/ʁa.pɔʁ.te/",
+        "translation": "带回，捎回",
+        "partOfSpeech": "动词",
+        "example": "Je le ferai. Tu veux que je te rapporte quelque chose ?",
+        "exampleTranslation": "我会做的。你想让我给你带点什么吗？"
+      },
+      {
+        "word": "entendu",
+        "pronunciation": "/ɑ̃.tɑ̃.dy/",
+        "translation": "好的，一言为定",
+        "partOfSpeech": "形容词",
+        "example": "Entendu. Je te les apporterai ce soir.",
+        "exampleTranslation": "好的。我今晚把它们带给你。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 双代词顺序\n\n在法语中，当句子中同时出现直接宾语代词和间接宾语代词时，它们的顺序是固定的。\n\n**顺序规则**：\n1. 间接宾语代词（me, te, se, nous, vous, lui, leur）通常在前，直接宾语代词（le, la, les）在后。\n2. 但 me, te, se, nous, vous 在直接宾语代词 le, la, les 之前。\n3. 当间接宾语是 lui 或 leur 时，直接宾语代词 le, la, les 在前。\n\n**示例**：\n- Il me le donne. （他把它给我。）\n- Il te la montre. （他把它展示给你。）\n- Il nous les envoie. （他把它们寄给我们。）\n- Il le lui donne. （他把它给他。）\n- Il la leur montre. （他把它展示给他们。）\n\n**注意**：在命令式肯定句中，代词顺序不同，且直接宾语代词在间接宾语代词之前。\n\n## 命令式中的代词位置\n\n在命令式肯定句中，代词放在动词之后，并用连字符连接。\n\n**顺序**：\n- 直接宾语代词在间接宾语代词之前。\n- 例如：Donne-le-moi. （把它给我。）\n- Montre-la-lui. （把它展示给他。）\n- Envoie-les-nous. （把它们寄给我们。）\n\n在命令式否定句中，代词顺序与陈述句相同，放在动词之前。\n- Ne me le donne pas. （不要把它给我。）\n- Ne le lui montre pas. （不要把它展示给他。）\n\n## 代词 y 和 en 的位置\n\n代词 y（代替地点）和 en（代替数量）通常放在其他代词之后。\n- Il y en a beaucoup. （那里有很多。）\n- Je t'y emmène. （我带你去那里。）\n- Elle m'en donne. （她给我一些。）\n\n**注意**：在命令式肯定句中，y 和 en 放在动词之后。\n- Vas-y ! （去吧！）\n- Prends-en ! （拿一些！）\n\n## 总结表格\n\n| 代词类型 | 在陈述句中的位置 | 在命令式肯定句中的位置 |\n|---------|----------------|---------------------|\n| 间接宾语 (me, te, se, nous, vous) | 在直接宾语代词前 | 在直接宾语代词后 |\n| 间接宾语 (lui, leur) | 在直接宾语代词后 | 在直接宾语代词后 |\n| 直接宾语 (le, la, les) | 在 me, te, se, nous, vous 之后，在 lui, leur 之前 | 在间接宾语代词前 |\n| y, en | 在其他代词后 | 在动词后 |\n\n**例句**：\n- Je te le donne. （我把它给你。）\n- Donne-le-moi. （把它给我。）\n- Je le lui donne. （我把它给他。）\n- Donne-le-lui. （把它给他。）\n- Il y en a. （那里有一些。）\n- Va-t'en ! （走开！）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez la phrase correcte :",
+        "options": [
+          "Il me le donne.",
+          "Il le me donne.",
+          "Il donne me le.",
+          "Il donne le me."
+        ],
+        "answer": 0,
+        "explanation": "在陈述句中，间接宾语代词 me 在直接宾语代词 le 之前，所以正确顺序是 Il me le donne。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle est la forme correcte à l'impératif affirmatif ?",
+        "options": [
+          "Donne-le-moi.",
+          "Donne-moi-le.",
+          "Moi-le-donne.",
+          "Le-moi-donne."
+        ],
+        "answer": 0,
+        "explanation": "在命令式肯定句中，直接宾语代词 le 在间接宾语代词 moi 之前，且用连字符连接，所以是 Donne-le-moi。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : Il ___ ___ envoie. (他把它寄给我。)",
+        "answer": "me l'",
+        "explanation": "间接宾语代词 me 在直接宾语代词 le 之前，所以是 Il me l'envoie。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : ___ -___ -___ ! (把它给他！)",
+        "answer": "Donne-le-lui",
+        "explanation": "命令式肯定句中，直接宾语代词 le 在间接宾语代词 lui 之前，所以是 Donne-le-lui。"
+      }
+    ]
+  },
+  "title": "第35课：代词的位置与顺序"
+}

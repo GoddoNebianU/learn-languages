@@ -1,0 +1,185 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Roma est urbs magna et antiqua.",
+        "In urbe sunt multa aedificia publica.",
+        "Aquaeductus Romani sunt opera magna."
+      ],
+      [
+        "Aquaeductus ab imperatore aedificatur.",
+        "Aqua per canales in urbem ducitur.",
+        "Cives aquam ex aquaeductu capiunt."
+      ],
+      [
+        "Aquaeductus altus et longus est.",
+        "Structura eius lapidibus firmis sustinetur.",
+        "Aquaeductus ab omnibus laudatur."
+      ],
+      [
+        "Aquaeductus a Romanis antiquis aedificatus est.",
+        "Aquaeductus hodie quoque visitatur.",
+        "Aquaeductus pulcherrimus est."
+      ]
+    ],
+    "translation": "罗马是一座伟大而古老的城市。城中有许多公共建筑。罗马的引水渠是宏伟的工程。引水渠由皇帝建造。水通过渠道被引入城中。市民从引水渠取水。引水渠又高又长。它的结构由坚固的石头支撑。引水渠受到所有人的称赞。引水渠由古罗马人建造。引水渠今天也被人参观。引水渠非常美丽。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ecce, aquaeductus Romanus!",
+          "Aquaeductus ab imperatore aedificatur."
+        ],
+        "translation": "看，罗马引水渠！引水渠由皇帝建造。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ita, aquaeductus magnus est.",
+          "Aqua per canales in urbem ducitur."
+        ],
+        "translation": "是的，引水渠很大。水通过渠道被引入城中。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Cives aquam ex aquaeductu capiunt.",
+          "Aquaeductus ab omnibus laudatur."
+        ],
+        "translation": "市民从引水渠取水。引水渠受到所有人的称赞。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Structura eius lapidibus firmis sustinetur.",
+          "Aquaeductus altus et longus est."
+        ],
+        "translation": "它的结构由坚固的石头支撑。引水渠又高又长。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Aquaeductus a Romanis antiquis aedificatus est.",
+          "Aquaeductus hodie quoque visitatur."
+        ],
+        "translation": "引水渠由古罗马人建造。引水渠今天也被人参观。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Aquaeductus pulcherrimus est.",
+          "Aquaeductum libenter specto."
+        ],
+        "translation": "引水渠非常美丽。我很喜欢看引水渠。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：第三变位现在时、被动语态现在时、夺格施动者\n\n本课我们将综合复习第七章的核心语法点：动词第三变位的现在时、被动语态现在时，以及被动语态中的夺格施动者。这些语法点在前几课中已经分别学习，现在通过公共工程的主题场景进行综合运用。\n\n### 一、动词第三变位现在时\n\n第三变位动词的不定式以 **-ere** 结尾（短 e），与第二变位的 **-ēre**（长 e）不同。其现在时词干通常以辅音结尾，因此人称词尾前需要加入连接元音 **-i-**（第三人称复数用 **-u-**）。\n\n以 **ducere**（引导、带领）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ducō | ducimus |\n| 第二人称 | ducis | ducitis |\n| 第三人称 | ducit | ducunt |\n\n注意：第一人称单数词尾直接加 **-ō**，没有连接元音；第三人称复数用 **-unt**，连接元音为 **u**。\n\n其他常用第三变位动词：\n- **capiō, capere**（拿取、抓住）——注意其第一人称单数为 **capiō**，其余形式为 **capis, capit, capimus, capitis, capiunt**，其余形式由词干 cap- 加普通第三变位连接元音构成。\n- **aedificō, aedificāre** 是第一变位，不是第三变位。\n- **mittō, mittere**（发送）\n- **agō, agere**（做、驱动）\n\n### 二、被动语态现在时\n\n被动语态表示主语是动作的承受者。第三变位动词的被动语态现在时在主动语态词干后加上被动人称词尾：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ducor | ducimur |\n| 第二人称 | duceris | duciminī |\n| 第三人称 | ducitur | ducuntur |\n\n注意：第二人称单数 **-ris** 与主动语态 **-s** 不同；第三人称复数 **-ntur** 保留了连接元音 **u**。\n\n被动语态例句：\n- **Aqua per canales in urbem ducitur.** 水通过渠道被引入城中。\n- **Aquaeductus ab omnibus laudatur.** 引水渠受到所有人的称赞。\n\n### 三、夺格施动者\n\n在被动语态中，动作的执行者（施动者）用夺格表示，通常与介词 **ā/ab** 连用。如果施动者是人，必须使用 **ā/ab + 夺格**；如果是无生命的事物，则用夺格（工具夺格）而不加介词。\n\n- **Aquaeductus ab imperatore aedificatur.** 引水渠由皇帝建造。（imperatore 是夺格，ab 表示施动者）\n- **Structura lapidibus firmis sustinetur.** 结构由坚固的石头支撑。（lapidibus 是工具夺格，不加介词）\n\n注意：**ā** 用于辅音前，**ab** 用于元音或 h 前。\n\n### 四、综合运用\n\n在描述公共工程时，我们常常需要同时使用主动和被动语态。例如：\n\n- 主动：**Cives aquam ex aquaeductu capiunt.** 市民从引水渠取水。\n- 被动：**Aqua ex aquaeductu a civibus capitur.** 水被市民从引水渠取走。\n\n通过对比，可以体会语态转换时主语和宾语的变化：主动句的宾语变为被动句的主语，主动句的主语变为夺格施动者。\n\n### 五、常见错误提醒\n\n1. 混淆第二变位和第三变位：第二变位不定式 **-ēre**（长 e），如 **vidēre**；第三变位 **-ere**（短 e），如 **ducere**。\n2. 被动语态第二人称单数词尾通常写作 **-ris**；**-re** 亦可出现，但本课程以 **-ris** 为标准。\n3. 夺格施动者必须用介词 **ā/ab**，除非施动者是无生命事物。\n4. 第三变位第三人称复数主动语态是 **-unt**，被动语态是 **-untur**，不要漏掉 **u**。\n\n通过本课的场景，我们复习了这些语法点。请完成练习以巩固掌握。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个动词属于第三变位？",
+        "options": ["aedificāre", "vidēre", "ducere", "laudāre"],
+        "answer": 2,
+        "explanation": "第三变位不定式以 -ere（短 e）结尾，ducere 符合；aedificāre 和 laudāre 是第一变位（-āre），vidēre 是第二变位（-ēre）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "被动语态“水被引导”的正确形式是？",
+        "options": [
+          "aqua ducit",
+          "aqua ducitur",
+          "aqua ducuntur",
+          "aqua duceris"
+        ],
+        "answer": 1,
+        "explanation": "aqua 是单数主语，被动语态第三人称单数为 ducitur；ducit 是主动，ducuntur 是复数，duceris 是第二人称单数。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Aquaeductus ab imperatore ______ (aedificāre) 的被动语态现在时第三人称单数。",
+        "answer": "aedificatur",
+        "explanation": "aedificāre 是第一变位，被动语态现在时第三人称单数词尾为 -atur，故为 aedificatur。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Cives aquam ex aquaeductu ______ (capere) 的主动语态现在时第三人称复数。",
+        "answer": "capiunt",
+        "explanation": "capere 是第三变位，主动语态现在时第三人称复数为 capiunt（词干 capi- + -unt）。"
+      }
+    ]
+  },
+  "title": "第28课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "aquaeductus",
+        "pronunciation": "/a.kʷae̯ˈduk.tus/",
+        "translation": "引水道，高架渠",
+        "partOfSpeech": "名词",
+        "example": "Ecce, aquaeductus Romanus! Aquaeductus ab imperatore aedificatur.",
+        "exampleTranslation": "看，罗马引水渠！引水渠由皇帝建造。"
+      },
+      {
+        "word": "imperator",
+        "pronunciation": "/im.peˈraː.tor/",
+        "translation": "皇帝，统帅",
+        "partOfSpeech": "名词",
+        "example": "Ecce, aquaeductus Romanus! Aquaeductus ab imperatore aedificatur.",
+        "exampleTranslation": "看，罗马引水渠！引水渠由皇帝建造。"
+      },
+      {
+        "word": "aedifico",
+        "pronunciation": "/ae̯ˈdi.fi.koː/",
+        "translation": "建造，修建",
+        "partOfSpeech": "动词",
+        "example": "Ecce, aquaeductus Romanus! Aquaeductus ab imperatore aedificatur.",
+        "exampleTranslation": "看，罗马引水渠！引水渠由皇帝建造。"
+      },
+      {
+        "word": "canalis",
+        "pronunciation": "/kaˈnaː.lis/",
+        "translation": "水道，沟渠",
+        "partOfSpeech": "名词",
+        "example": "Ita, aquaeductus magnus est. Aqua per canales in urbem ducitur.",
+        "exampleTranslation": "是的，引水渠很大。水通过渠道被引入城中。"
+      },
+      {
+        "word": "structura",
+        "pronunciation": "/struːkˈtuː.ra/",
+        "translation": "结构，建筑",
+        "partOfSpeech": "名词",
+        "example": "Structura eius lapidibus firmis sustinetur. Aquaeductus altus et longus est.",
+        "exampleTranslation": "它的结构由坚固的石头支撑。引水渠又高又长。"
+      },
+      {
+        "word": "lapis",
+        "pronunciation": "/ˈla.pis/",
+        "translation": "石头",
+        "partOfSpeech": "名词",
+        "example": "Structura eius lapidibus firmis sustinetur. Aquaeductus altus et longus est.",
+        "exampleTranslation": "它的结构由坚固的石头支撑。引水渠又高又长。"
+      },
+      {
+        "word": "sustineo",
+        "pronunciation": "/susˈti.ne.oː/",
+        "translation": "支撑，承受",
+        "partOfSpeech": "动词",
+        "example": "Structura eius lapidibus firmis sustinetur. Aquaeductus altus et longus est.",
+        "exampleTranslation": "它的结构由坚固的石头支撑。引水渠又高又长。"
+      }
+    ]
+  }
+}

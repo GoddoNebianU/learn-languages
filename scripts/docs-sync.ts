@@ -1,5 +1,5 @@
 /**
- * 生成块同步器（pnpm docs:sync；规范见 docs/standards/AGENTS-SYSTEM.md）。
+ * 生成块同步器（bun run docs:sync；规范见 docs/standards/AGENTS-SYSTEM.md）。
  *
  * 三类生成块，嵌入任意 AGENTS.md / docs/*.md，prose 环绕、块内机器领地：
  *
@@ -17,8 +17,8 @@
  *   <!-- /generated:agents-map -->
  *
  * 用法：
- *   tsx scripts/docs-sync.ts          # 重生成并写入（含空块填充）
- *   tsx scripts/docs-sync.ts --check  # 只比对，漂移退出码 1（lint:docs 链接在后）
+ *   bun scripts/docs-sync.ts          # 重生成并写入（含空块填充）
+ *   bun scripts/docs-sync.ts --check  # 只比对，漂移退出码 1（lint:docs 链接在后）
  *
  * 契约：值/命令列是机器领地（人工改动会被覆盖）；constants 的「含义」列是人工领地
  * （重新生成时按行键合并保留）。
@@ -221,7 +221,7 @@ async function main(): Promise<void> {
       if (CHECK) {
         drift++;
         console.error(
-          `  ✗ 漂移：${path.relative(ROOT, file)}（运行 pnpm docs:sync）`,
+          `  ✗ 漂移：${path.relative(ROOT, file)}（运行 bun run docs:sync）`,
         );
       } else {
         fs.writeFileSync(file, out);

@@ -1,0 +1,33 @@
+{
+  "name": "@lernu/web-lernu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "lernu.cc auth gateway — Vite + React auth pages for the Bun/Hono server.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 43230",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@goddonebianu/design-system": "workspace:*",
+    "@lernu/i18n": "workspace:*",
+    "@tanstack/react-router": "^1.170.46",
+    "better-auth": "^1.7.23",
+    "lucide-react": "^1.73.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0"
+  }
+}

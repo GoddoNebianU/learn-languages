@@ -1,0 +1,318 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē Mārcus et Lūcia Rōmae sunt.",
+        "Māne per Forum ambulant et templa antīqua spectant.",
+        "Mārcus dīcit sē templum Vestae vidisse."
+      ],
+      [
+        "Merīdiē in thermīs pūblicīs lavantur.",
+        "Deinde in caupōnā cibum sūmunt.",
+        "Lūcia rogat cūr Mārcus tam laetus sit."
+      ],
+      [
+        "Mārcus respondet sē laetum esse quod Rōma pulcherrima sit.",
+        "Post cēnam ad Circum Maximum eunt.",
+        "Ibi spectāculum magnum vident."
+      ],
+      [
+        "Vesperī domum redeunt.",
+        "Lūcia dīcit sē hunc diem numquam oblītūram esse."
+      ]
+    ],
+    "translation": "今天马库斯和露西亚在罗马。早晨他们在广场散步，观看古老的神庙。马库斯说他看到了维斯塔神庙。中午他们在公共浴场洗澡。然后他们在小餐馆吃饭。露西亚问马库斯为什么这么高兴。马库斯回答说他高兴是因为罗马非常美丽。晚饭后他们去大竞技场。在那里他们看到了一场盛大的表演。傍晚他们回家。露西亚说她永远不会忘记这一天。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Salvē, Lūcia!",
+          "Hodiē Rōmam vīsitāre volumus.",
+          "Quid prīmum facere vīs?"
+        ],
+        "translation": "你好，露西亚！今天我们想游览罗马。你想先做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Salvē, Mārcē!",
+          "Ego Forum Rōmānum vidēre cupiō.",
+          "Dīcitur templa ibi pulcherrima esse."
+        ],
+        "translation": "你好，马库斯！我想看罗马广场。据说那里的神庙非常美丽。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Bene!",
+          "Eāmus ad Forum.",
+          "Sī māne īmus, nōn multī hominēs erunt."
+        ],
+        "translation": "好的！我们去广场吧。如果我们早上去，人不会很多。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Ita vērō.",
+          "Post Forum, ad thermās īre possumus.",
+          "Sī tempus habēbimus, etiam Circum vidēbimus."
+        ],
+        "translation": "确实。广场之后，我们可以去浴场。如果我们有时间，还会看竞技场。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Optimē!",
+          "Sed nunc esuriō.",
+          "Sī cibum nōn invēnerō, dēficiam."
+        ],
+        "translation": "太好了！但是我现在饿了。如果找不到食物，我会晕倒。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Nōlī timēre!",
+          "Prope est caupōna bona.",
+          "Sī vīs, ibi edāmus."
+        ],
+        "translation": "别担心！附近有家好餐馆。如果你愿意，我们就在那里吃。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": [
+          "Grātiās tibi agō!",
+          "Post cēnam, ad Circum Maximum eāmus.",
+          "Sī lūdī sunt, spectāre poterimus."
+        ],
+        "translation": "谢谢你！晚饭后我们去大竞技场吧。如果有比赛，我们就能观看。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": [
+          "Hic diēs mihi placet.",
+          "Utinam semper Rōmae vīverēmus!"
+        ],
+        "translation": "我喜欢这一天。但愿我们永远住在罗马！",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：全课程核心语法\n\n本课为结业复习，将系统回顾拉丁语的核心语法体系，包括名词变格、动词时态、语态、虚拟式、从句和分词等。通过罗马日常生活的场景，我们将综合运用这些语法点进行表达。\n\n### 一、名词变格\n\n拉丁语名词有五种变格法，每种变格法有六个格（主格、属格、与格、宾格、夺格、呼格），单复数共十二种形式。\n\n| 变格法 | 主格单数 | 属格单数 | 主格复数 | 属格复数 | 示例 |\n|--------|----------|----------|----------|----------|------|\n| 第一变格法（阴性） | -a | -ae | -ae | -ārum | rosa, rosae |\n| 第二变格法（阳性） | -us/-er | -ī | -ī | -ōrum | servus, servī |\n| 第二变格法（中性） | -um | -ī | -a | -ōrum | templum, templī |\n| 第三变格法（阳/阴性） | 变化 | -is | -ēs | -um/-ium | rēx, rēgis |\n| 第三变格法（中性） | 变化 | -is | -a | -um/-ium | nōmen, nōminis |\n| 第四变格法（阳性） | -us | -ūs | -ūs | -uum | portus, portūs |\n| 第四变格法（中性） | -ū | -ūs | -ua | -uum | cornū, cornūs |\n| 第五变格法（阴性） | -ēs | -eī | -ēs | -ērum | rēs, reī |\n\n### 二、动词时态与语态\n\n拉丁语动词有六种时态（现在、未完成、将来、完成、过去完成、将来完成），两种语态（主动、被动），三种语气（陈述、虚拟、命令）。\n\n#### 1. 现在时主动态（以第一变位 amō 为例）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amō | amāmus |\n| 第二人称 | amās | amātis |\n| 第三人称 | amat | amant |\n\n#### 2. 未完成时主动态\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābam | amābāmus |\n| 第二人称 | amābās | amābātis |\n| 第三人称 | amābat | amābant |\n\n#### 3. 将来时主动态\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābō | amābimus |\n| 第二人称 | amābis | amābitis |\n| 第三人称 | amābit | amābunt |\n\n#### 4. 完成时主动态\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amāvī | amāvimus |\n| 第二人称 | amāvistī | amāvistis |\n| 第三人称 | amāvit | amāvērunt |\n\n#### 5. 被动语态现在时\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amor | amāmur |\n| 第二人称 | amāris | amāminī |\n| 第三人称 | amātur | amantur |\n\n### 三、虚拟式\n\n虚拟式用于表达愿望、可能性、条件、目的等。\n\n#### 1. 现在时虚拟式（第一变位）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amem | amēmus |\n| 第二人称 | amēs | amētis |\n| 第三人称 | amet | ament |\n\n#### 2. 未完成时虚拟式\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amārem | amārēmus |\n| 第二人称 | amārēs | amārētis |\n| 第三人称 | amāret | amārent |\n\n### 四、从句\n\n#### 1. 间接陈述（宾格+不定式）\n\n间接陈述中，主语变为宾格，动词变为不定式。\n\n- 直接：Mārcus dīcit: \"Rōma pulchra est.\"\n- 间接：Mārcus dīcit Rōmam pulchram esse.\n\n#### 2. 目的从句（ut + 虚拟式）\n\n- Veniō ut videam. （我来是为了看。）\n\n#### 3. 结果从句（ut + 虚拟式）\n\n- Tam stultus est ut erret. （他太蠢了，以至于犯了错。）\n\n#### 4. 条件句\n\n- 真实条件句（陈述式）：Sī id crēdis, errās. （如果你相信那个，你就错了。）\n- 非真实条件句（虚拟式）：Sī hīc essēs, tē vidērem. （如果你在这里，我就会看见你。）\n\n### 五、分词\n\n#### 1. 现在分词（主动）\n\n- amāns, amantis （爱着的）\n\n#### 2. 完成分词（被动）\n\n- amātus, -a, -um （被爱的）\n\n#### 3. 独立夺格\n\n独立夺格结构由一个名词或代词（夺格）和一个分词（夺格）组成，表示时间、原因、条件等。\n\n- Sōle oriente, avēs cantant. （太阳升起时，鸟儿歌唱。）\n\n### 六、综合应用\n\n在罗马的一天中，我们使用了多种语法结构：\n\n- 间接陈述：Mārcus dīcit sē templum Vestae vidisse. （马库斯说他看到了维斯塔神庙。）\n- 真实条件句：Sī māne īmus, nōn multī hominēs erunt. （如果我们早上去，人不会很多。）\n- 愿望句：Utinam semper Rōmae vīverēmus! （但愿我们永远住在罗马！）\n- 劝告虚拟式：Eāmus ad Forum. （我们去广场吧。）\n- 独立夺格：Sōle oriente, avēs cantant. （太阳升起时，鸟儿歌唱。）\n\n通过本课复习，学习者应能熟练运用拉丁语的核心语法进行复杂表达。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子使用了间接陈述（宾格+不定式）？",
+        "options": [
+          "Mārcus dīcit sē templum vidēre.",
+          "Sī māne īmus, nōn multī hominēs erunt.",
+          "Utinam semper Rōmae vīverēmus!",
+          "Sōle oriente, avēs cantant."
+        ],
+        "answer": 0,
+        "explanation": "间接陈述的结构是主句动词（如 dīcit）+ 宾格主语（sē）+ 不定式（vidēre）。选项 A 符合此结构。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子是非真实条件句？",
+        "options": [
+          "Sī id crēdis, errās.",
+          "Sī hīc essēs, tē vidērem.",
+          "Sī māne īmus, nōn multī hominēs erunt.",
+          "Sī tempus habēbimus, Circum vidēbimus."
+        ],
+        "answer": 1,
+        "explanation": "非真实条件句使用虚拟式，表示与事实相反或假设。选项 B 中 essēs 和 vidērem 均为虚拟式，符合非真实条件句。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成句子：Mārcus dīcit Rōmam ______ (esse) pulchram.",
+        "answer": "esse",
+        "explanation": "间接陈述中，不定式 esse 表示“是”，主语 Rōmam 为宾格，形容词 pulchram 与之一致。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的虚拟式形式填空：Utinam semper Rōmae ______ (vīvere) !",
+        "answer": "vīverēmus",
+        "explanation": "Utinam 引导的愿望句使用虚拟式，此处表达与现在事实相反的愿望，用未完成时虚拟式第一人称复数 vīverēmus。"
+      }
+    ]
+  },
+  "title": "第48课：综合复习与结业应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "meridies",
+        "pronunciation": "/meˈri.di.eːs/",
+        "translation": "中午",
+        "partOfSpeech": "名词",
+        "example": "Merīdiē in thermīs pūblicīs lavantur.",
+        "exampleTranslation": "中午他们在公共浴场洗澡。"
+      },
+      {
+        "word": "thermae",
+        "pronunciation": "/ˈtʰer.mae̯/",
+        "translation": "公共浴场",
+        "partOfSpeech": "名词",
+        "example": "Ita vērō. Post Forum, ad thermās īre possumus. Sī tempus habēbimus, etiam Circum vidēbimus.",
+        "exampleTranslation": "确实。广场之后，我们可以去浴场。如果我们有时间，还会看竞技场。"
+      },
+      {
+        "word": "lavo",
+        "pronunciation": "/ˈla.woː/",
+        "translation": "洗澡",
+        "partOfSpeech": "动词",
+        "example": "Merīdiē in thermīs pūblicīs lavantur.",
+        "exampleTranslation": "中午他们在公共浴场洗澡。"
+      },
+      {
+        "word": "caupōna",
+        "pronunciation": "/kau̯ˈpoː.na/",
+        "translation": "小酒馆",
+        "partOfSpeech": "名词",
+        "example": "Nōlī timēre! Prope est caupōna bona. Sī vīs, ibi edāmus.",
+        "exampleTranslation": "别担心！附近有家好餐馆。如果你愿意，我们就在那里吃。"
+      },
+      {
+        "word": "sūmō",
+        "pronunciation": "/ˈsuː.moː/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "Deinde in caupōnā cibum sūmunt.",
+        "exampleTranslation": "然后他们在小酒馆里吃东西。"
+      },
+      {
+        "word": "rogō",
+        "pronunciation": "/ˈro.ɡoː/",
+        "translation": "问",
+        "partOfSpeech": "动词",
+        "example": "Lūcia rogat cūr Mārcus tam laetus sit.",
+        "exampleTranslation": "露西亚问马库斯为什么这么高兴。"
+      },
+      {
+        "word": "Circus",
+        "pronunciation": "/ˈkɪr.kus/",
+        "translation": "竞技场",
+        "partOfSpeech": "名词",
+        "example": "Ita vērō. Post Forum, ad thermās īre possumus. Sī tempus habēbimus, etiam Circum vidēbimus.",
+        "exampleTranslation": "确实。广场之后，我们可以去浴场。如果我们有时间，还会看竞技场。"
+      },
+      {
+        "word": "Maximus",
+        "pronunciation": "/ˈmak.si.mus/",
+        "translation": "马克西姆斯（竞技场名）",
+        "partOfSpeech": "名词",
+        "example": "Grātiās tibi agō! Post cēnam, ad Circum Maximum eāmus. Sī lūdī sunt, spectāre poterimus.",
+        "exampleTranslation": "谢谢你！晚饭后我们去大竞技场吧。如果有比赛，我们就能观看。"
+      },
+      {
+        "word": "obliviscor",
+        "pronunciation": "/ob.liˈwiːs.kor/",
+        "translation": "忘记",
+        "partOfSpeech": "动词",
+        "example": "Lūcia dīcit sē hunc diem numquam oblītūram esse.",
+        "exampleTranslation": "露西亚说她永远不会忘记这一天。"
+      },
+      {
+        "word": "prīmus",
+        "pronunciation": "/ˈpriː.mus/",
+        "translation": "首先",
+        "partOfSpeech": "形容词",
+        "example": "Salvē, Lūcia! Hodiē Rōmam vīsitāre volumus. Quid prīmum facere vīs?",
+        "exampleTranslation": "你好，露西亚！今天我们想游览罗马。你想先做什么？"
+      },
+      {
+        "word": "vīs",
+        "pronunciation": "/wiːs/",
+        "translation": "你想",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcia! Hodiē Rōmam vīsitāre volumus. Quid prīmum facere vīs?",
+        "exampleTranslation": "你好，露西亚！今天我们想游览罗马。你想先做什么？"
+      },
+      {
+        "word": "cupiō",
+        "pronunciation": "/ˈku.pi.oː/",
+        "translation": "渴望",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Mārcē! Ego Forum Rōmānum vidēre cupiō. Dīcitur templa ibi pulcherrima esse.",
+        "exampleTranslation": "你好，马库斯！我想看罗马广场。据说那里的神庙非常美丽。"
+      },
+      {
+        "word": "optimē",
+        "pronunciation": "/ˈop.ti.meː/",
+        "translation": "很好",
+        "partOfSpeech": "副词",
+        "example": "Optimē! Sed nunc esuriō. Sī cibum nōn invēnerō, dēficiam.",
+        "exampleTranslation": "太好了！但是我现在饿了。如果找不到食物，我会晕倒。"
+      },
+      {
+        "word": "esuriō",
+        "pronunciation": "/eˈsu.ri.oː/",
+        "translation": "我饿了",
+        "partOfSpeech": "动词",
+        "example": "Optimē! Sed nunc esuriō. Sī cibum nōn invēnerō, dēficiam.",
+        "exampleTranslation": "太好了！但是我现在饿了。如果找不到食物，我会晕倒。"
+      },
+      {
+        "word": "inveniō",
+        "pronunciation": "/inˈwe.ni.oː/",
+        "translation": "找到",
+        "partOfSpeech": "动词",
+        "example": "Optimē! Sed nunc esuriō. Sī cibum nōn invēnerō, dēficiam.",
+        "exampleTranslation": "太好了！但是我现在饿了。如果找不到食物，我会晕倒。"
+      },
+      {
+        "word": "dēficiō",
+        "pronunciation": "/deːˈfi.ki.oː/",
+        "translation": "晕倒",
+        "partOfSpeech": "动词",
+        "example": "Optimē! Sed nunc esuriō. Sī cibum nōn invēnerō, dēficiam.",
+        "exampleTranslation": "太好了！但是我现在饿了。如果找不到食物，我会晕倒。"
+      },
+      {
+        "word": "edō",
+        "pronunciation": "/ˈe.doː/",
+        "translation": "吃",
+        "partOfSpeech": "动词",
+        "example": "Nōlī timēre! Prope est caupōna bona. Sī vīs, ibi edāmus.",
+        "exampleTranslation": "别担心！附近有家好餐馆。如果你愿意，我们就在那里吃。"
+      },
+      {
+        "word": "lūdus",
+        "pronunciation": "/ˈluː.dus/",
+        "translation": "比赛",
+        "partOfSpeech": "名词",
+        "example": "Grātiās tibi agō! Post cēnam, ad Circum Maximum eāmus. Sī lūdī sunt, spectāre poterimus.",
+        "exampleTranslation": "谢谢你！晚饭后我们去大竞技场吧。如果有比赛，我们就能观看。"
+      },
+      {
+        "word": "spectō",
+        "pronunciation": "/ˈspek.toː/",
+        "translation": "观看",
+        "partOfSpeech": "动词",
+        "example": "Grātiās tibi agō! Post cēnam, ad Circum Maximum eāmus. Sī lūdī sunt, spectāre poterimus.",
+        "exampleTranslation": "谢谢你！晚饭后我们去大竞技场吧。如果有比赛，我们就能观看。"
+      },
+      {
+        "word": "vīvō",
+        "pronunciation": "/ˈwiː.woː/",
+        "translation": "生活",
+        "partOfSpeech": "动词",
+        "example": "Hic diēs mihi placet. Utinam semper Rōmae vīverēmus!",
+        "exampleTranslation": "我喜欢这一天。但愿我们永远住在罗马！"
+      }
+    ]
+  }
+}

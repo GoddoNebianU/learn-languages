@@ -1,0 +1,221 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "J'ai un ami qui s'appelle Paul.",
+        "C'est une personne qui est très gentille et qui parle toujours avec un sourire."
+      ],
+      [
+        "Paul a une sœur que je connais bien.",
+        "Elle s'appelle Marie et elle est médecin.",
+        "C'est une femme que tout le monde admire."
+      ],
+      [
+        "J'ai aussi un voisin que tu as rencontré hier.",
+        "Il a un chien qui aboie souvent mais qui est très affectueux."
+      ],
+      [
+        "Les amis que je préfère sont ceux qui sont honnêtes et drôles.",
+        "La personne qui me comprend le mieux est ma meilleure amie.",
+        "C'est une amitié que je garde depuis l'enfance."
+      ]
+    ],
+    "translation": "我有一个叫保罗的朋友。他是一个非常友善的人，总是带着微笑说话。保罗有一个我很了解的妹妹。她叫玛丽，是一名医生。她是一个所有人都钦佩的女人。我还有一个你昨天见过的邻居。他有一只经常叫但非常亲人的狗。我最喜欢的朋友是那些诚实又幽默的人。最理解我的人是我最好的朋友。这是一段我从小保持的友谊。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "sentences": ["Tu as des photos de tes amis ?"],
+        "translation": "你有朋友的照片吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucas",
+        "sentences": ["Oui, regarde.", "Voici Marc, qui est mon meilleur ami."],
+        "translation": "有，看。这是马克，他是我最好的朋友。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Il a l'air sympa.",
+          "Et la fille qui est à côté de lui ?"
+        ],
+        "translation": "他看起来人很好。旁边那个女孩呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucas",
+        "sentences": [
+          "C'est Julie, que j'ai rencontrée à l'université.",
+          "Elle est très intelligente."
+        ],
+        "translation": "那是朱莉，我在大学认识的。她很聪明。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Et ce garçon qui porte des lunettes ?"],
+        "translation": "那个戴眼镜的男孩呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucas",
+        "sentences": [
+          "C'est Thomas, qui travaille avec moi.",
+          "C'est un collègue que j'apprécie beaucoup."
+        ],
+        "translation": "那是托马斯，他和我一起工作。他是我很欣赏的同事。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Vous avez l'air d'être une bonne bande d'amis."],
+        "translation": "你们看起来是一群好朋友。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucas",
+        "sentences": ["Oui, ce sont des personnes que j'aime beaucoup."],
+        "translation": "是的，他们是我非常喜欢的人。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "admirer",
+        "pronunciation": "/admiʁe/",
+        "translation": "钦佩，欣赏",
+        "partOfSpeech": "动词",
+        "example": "C'est une femme que tout le monde admire.",
+        "exampleTranslation": "她是一个所有人都钦佩的女人。"
+      },
+      {
+        "word": "aboyer",
+        "pronunciation": "/abwaje/",
+        "translation": "吠，狗叫",
+        "partOfSpeech": "动词",
+        "example": "Il a un chien qui aboie souvent mais qui est très affectueux.",
+        "exampleTranslation": "他有一只经常叫但非常亲人的狗。"
+      },
+      {
+        "word": "affectueux",
+        "pronunciation": "/afɛktɥø/",
+        "translation": "亲热的，充满感情的",
+        "partOfSpeech": "形容词",
+        "example": "Il a un chien qui aboie souvent mais qui est très affectueux.",
+        "exampleTranslation": "他有一只经常叫但非常亲人的狗。"
+      },
+      {
+        "word": "honnête",
+        "pronunciation": "/ɔnɛt/",
+        "translation": "诚实的，正直的",
+        "partOfSpeech": "形容词",
+        "example": "Les amis que je préfère sont ceux qui sont honnêtes et drôles.",
+        "exampleTranslation": "我最喜欢的朋友是那些诚实又风趣的人。"
+      },
+      {
+        "word": "comprendre",
+        "pronunciation": "/kɔ̃pʁɑ̃dʁ/",
+        "translation": "理解，了解",
+        "partOfSpeech": "动词",
+        "example": "La personne qui me comprend le mieux est ma meilleure amie.",
+        "exampleTranslation": "最理解我的人是我最好的朋友。"
+      },
+      {
+        "word": "amitié",
+        "pronunciation": "/amitje/",
+        "translation": "友谊",
+        "partOfSpeech": "名词",
+        "example": "C'est une amitié que je garde depuis l'enfance.",
+        "exampleTranslation": "这是一段我从童年起就一直保持的友谊。"
+      },
+      {
+        "word": "garde",
+        "pronunciation": "/ɡaʁd/",
+        "translation": "保持（此处为动词 garder 的第一人称变位，与 amitié 搭配表示“保持友谊”）",
+        "partOfSpeech": "名词",
+        "example": "C'est une amitié que je garde depuis l'enfance.",
+        "exampleTranslation": "这是一段我从童年起就一直保持的友谊。"
+      },
+      {
+        "word": "depuis",
+        "pronunciation": "/dəpɥi/",
+        "translation": "从……以来",
+        "partOfSpeech": "后置词",
+        "example": "C'est une amitié que je garde depuis l'enfance.",
+        "exampleTranslation": "这是一段我从童年起就一直保持的友谊。"
+      },
+      {
+        "word": "lunettes",
+        "pronunciation": "/lynɛt/",
+        "translation": "眼镜",
+        "partOfSpeech": "名词",
+        "example": "Et ce garçon qui porte des lunettes ?",
+        "exampleTranslation": "那个戴眼镜的男孩呢？"
+      },
+      {
+        "word": "Thomas",
+        "pronunciation": "/tɔma/",
+        "translation": "托马斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "C'est Thomas, qui travaille avec moi. C'est un collègue que j'apprécie beaucoup.",
+        "exampleTranslation": "那是托马斯，他和我一起工作。他是我很欣赏的同事。"
+      },
+      {
+        "word": "apprécier",
+        "pronunciation": "/apʁesje/",
+        "translation": "欣赏，喜欢",
+        "partOfSpeech": "动词",
+        "example": "C'est Thomas, qui travaille avec moi. C'est un collègue que j'apprécie beaucoup.",
+        "exampleTranslation": "那是托马斯，他和我一起工作。他是我很欣赏的同事。"
+      },
+      {
+        "word": "bande",
+        "pronunciation": "/bɑ̃d/",
+        "translation": "一群，一伙（朋友）",
+        "partOfSpeech": "名词",
+        "example": "Vous avez l'air d'être une bonne bande d'amis.",
+        "exampleTranslation": "你们看起来是一群好朋友。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 主语关系代词与宾语关系代词\n\n关系代词用于连接两个句子，构成关系从句，使表达更简洁。法语中最常用的关系代词是 **qui** 和 **que**。\n\n### 1. 主语关系代词 qui\n\n**qui** 在从句中作主语，指代先行词（人或物），后接动词。\n\n- J'ai un ami **qui** habite à Paris. (我有一个住在巴黎的朋友。)\n- La fille **qui** parle est ma sœur. (正在说话的女孩是我妹妹。)\n- Le chien **qui** aboie est à mon voisin. (叫的那只狗是我邻居的。)\n\n**注意**：qui 后直接跟动词，动词的人称和数要与先行词一致。\n\n### 2. 宾语关系代词 que\n\n**que** 在从句中作直接宾语，指代先行词（人或物），后接主语和动词。\n\n- L'ami **que** je connais est sympa. (我认识的那个朋友很友善。)\n- La personne **que** tu vois est mon professeur. (你看到的那个人是我的老师。)\n- Les livres **que** j'ai lus sont intéressants. (我读过的那些书很有趣。)\n\n**注意**：que 后跟主语和动词，动词的人称和数要与主语一致。\n\n### 3. qui 和 que 的对比\n\n| 关系代词 | 在从句中的功能 | 后面接什么 | 例子 |\n|---------|--------------|-----------|------|\n| qui | 主语 | 动词 | L'homme **qui** travaille ici est gentil. |\n| que | 直接宾语 | 主语 + 动词 | L'homme **que** je vois est gentil. |\n\n### 4. 关系从句的构成\n\n关系从句紧跟在先行词之后，由关系代词引导。\n\n- 先行词 + qui + 动词 + 其他成分\n- 先行词 + que + 主语 + 动词 + 其他成分\n\n**例句**：\n- Je connais une fille. + Elle est très drôle. → Je connais une fille **qui** est très drôle.\n- Voici le film. + J'ai vu ce film. → Voici le film **que** j'ai vu.\n\n### 5. 注意事项\n\n- que 在元音字母或哑音h前要省音为 qu'：l'ami **qu'**il aime。\n- qui 永远不省音。\n- 关系代词不能省略。\n- 在复合过去时中，que 作直接宾语时，过去分词要与先行词性数配合：Les lettres **que** j'ai **écrites**。\n\n### 6. 练习建议\n\n多读例句，注意区分 qui 和 que 在从句中的语法功能。尝试用关系代词合并两个句子。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez le bon pronom relatif : J'ai un ami ___ parle anglais.",
+        "options": ["que", "qui", "qu'", "où"],
+        "answer": 1,
+        "explanation": "从句中缺少主语，parle 是动词，所以用 qui 作主语。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez le bon pronom relatif : La fille ___ tu as vue est ma cousine.",
+        "options": ["qui", "que", "dont", "où"],
+        "answer": 1,
+        "explanation": "从句中 tu as vue 缺少直接宾语，先行词 la fille 是 voir 的直接宾语，所以用 que。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec qui ou que : Voici le livre ___ je t'ai recommandé.",
+        "answer": "que",
+        "explanation": "从句 je t'ai recommandé 缺少直接宾语，先行词 le livre 是 recommander 的直接宾语，所以用 que。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec qui ou que : C'est une personne ___ est très fiable.",
+        "answer": "qui",
+        "explanation": "从句 est très fiable 缺少主语，先行词 une personne 是从句的主语，所以用 qui。"
+      }
+    ]
+  },
+  "title": "第37课：主语关系代词与宾语关系代词"
+}

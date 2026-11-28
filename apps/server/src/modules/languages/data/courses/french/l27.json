@@ -1,0 +1,332 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, il pleuvait des cordes et le ciel était gris.",
+        "Je marchais tranquillement dans la rue quand soudain un chien a traversé la rue devant moi.",
+        "J'ai essayé de l'éviter, mais j'ai glissé sur une flaque d'eau."
+      ],
+      [
+        "À ce moment-là, un jeune homme est arrivé et m'a aidé à me relever.",
+        "Il m'a demandé si tout allait bien.",
+        "Je lui ai répondu que oui, mais que mon genou me faisait mal."
+      ],
+      [
+        "Pendant que nous parlions, une femme a appelé une ambulance.",
+        "L'ambulance est arrivée cinq minutes plus tard.",
+        "Les infirmiers m'ont examiné et ont dit que ce n'était pas grave."
+      ],
+      [
+        "Finalement, je suis rentré chez moi en taxi.",
+        "Le lendemain, j'ai remercié le jeune homme par téléphone.",
+        "Cette journée restera longtemps dans ma mémoire."
+      ]
+    ],
+    "translation": "昨天，下着倾盆大雨，天空灰蒙蒙的。我正安静地走在街上，突然一只狗从我面前穿过马路。我试图避开它，但滑倒在一个水坑上。就在那时，一个年轻人过来了，帮我站起来。他问我是否一切都好。我回答说是的，但我的膝盖很疼。当我们说话的时候，一位女士叫了救护车。救护车五分钟后就到了。护士们给我做了检查，说不要紧。最后，我乘出租车回家了。第二天，我打电话感谢了那个年轻人。这一天将长久留在我的记忆中。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Salut Paul ! Je t'ai vu hier dans la rue. Que s'est-il passé ?"
+        ],
+        "translation": "你好保罗！我昨天在街上看到你了。发生了什么事？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Hier, je marchais quand un chien a traversé la rue devant moi.",
+          "J'ai glissé et je suis tombé."
+        ],
+        "translation": "昨天，我正在走路，突然一只狗从我面前穿过马路。我滑倒了，摔了一跤。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oh là là ! Tu t'es fait mal ?"],
+        "translation": "哎呀！你受伤了吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, mon genou me faisait mal, mais un jeune homme m'a aidé.",
+          "Pendant qu'il m'aidait, une femme a appelé une ambulance."
+        ],
+        "translation": "是的，我的膝盖很疼，但一个年轻人帮助了我。当他帮助我的时候，一位女士叫了救护车。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et ensuite ?"],
+        "translation": "然后呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "L'ambulance est arrivée rapidement.",
+          "Les infirmiers m'ont examiné et ont dit que ce n'était pas grave."
+        ],
+        "translation": "救护车很快就到了。护士们给我做了检查，说不要紧。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tant mieux ! Tu es rentré comment ?"],
+        "translation": "那太好了！你怎么回家的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je suis rentré en taxi.",
+          "Le lendemain, j'ai remercié le jeune homme par téléphone."
+        ],
+        "translation": "我乘出租车回家的。第二天，我打电话感谢了那个年轻人。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "pleuvoir",
+        "pronunciation": "pløvwaʁ",
+        "translation": "下雨",
+        "partOfSpeech": "动词",
+        "example": "Hier, il pleuvait des cordes et le ciel était gris.",
+        "exampleTranslation": "昨天，下着倾盆大雨，天空灰蒙蒙的。"
+      },
+      {
+        "word": "corde",
+        "pronunciation": "kɔʁd",
+        "translation": "绳子（用于短语 pleuvoir des cordes，意为倾盆大雨）",
+        "partOfSpeech": "名词",
+        "example": "Hier, il pleuvait des cordes et le ciel était gris.",
+        "exampleTranslation": "昨天，下着倾盆大雨，天空灰蒙蒙的。"
+      },
+      {
+        "word": "tranquille",
+        "pronunciation": "tʁɑ̃kil",
+        "translation": "安静地，平静地（tranquillement 的形容词形式，此处例句中为副词 tranquillement）",
+        "partOfSpeech": "副词",
+        "example": "Je marchais tranquillement dans la rue quand soudain un chien a traversé la rue devant moi.",
+        "exampleTranslation": "我正安静地走在街上，突然一只狗从我面前穿过马路。"
+      },
+      {
+        "word": "éviter",
+        "pronunciation": "evite",
+        "translation": "避开，躲开",
+        "partOfSpeech": "动词",
+        "example": "J'ai essayé de l'éviter, mais j'ai glissé sur une flaque d'eau.",
+        "exampleTranslation": "我试图躲开它，但我滑倒在一滩水上。"
+      },
+      {
+        "word": "glisser",
+        "pronunciation": "ɡlise",
+        "translation": "滑倒",
+        "partOfSpeech": "动词",
+        "example": "Hier, je marchais quand un chien a traversé la rue devant moi. J'ai glissé et je suis tombé.",
+        "exampleTranslation": "昨天，我正在走路，突然一只狗从我面前穿过马路。我滑倒了，摔了一跤。"
+      },
+      {
+        "word": "flaque",
+        "pronunciation": "flak",
+        "translation": "水坑，水洼",
+        "partOfSpeech": "名词",
+        "example": "J'ai essayé de l'éviter, mais j'ai glissé sur une flaque d'eau.",
+        "exampleTranslation": "我试图躲开它，但我滑倒在一滩水上。"
+      },
+      {
+        "word": "eau",
+        "pronunciation": "o",
+        "translation": "水",
+        "partOfSpeech": "名词",
+        "example": "J'ai essayé de l'éviter, mais j'ai glissé sur une flaque d'eau.",
+        "exampleTranslation": "我试图躲开它，但我滑倒在一滩水上。"
+      },
+      {
+        "word": "moment-là",
+        "pronunciation": "mɔmɑ̃ la",
+        "translation": "那时，就在那个时候（用于短语 à ce moment-là）",
+        "partOfSpeech": "名词",
+        "example": "À ce moment-là, un jeune homme est arrivé et m'a aidé à me relever.",
+        "exampleTranslation": "就在那时，一个年轻人过来了，帮我站了起来。"
+      },
+      {
+        "word": "me avoir",
+        "pronunciation": "mə avwaʁ",
+        "translation": "我（作间接宾语，表示“对我”）",
+        "partOfSpeech": "代词",
+        "example": "Oui, mon genou me faisait mal, mais un jeune homme m'a aidé. Pendant qu'il m'aidait, une femme a appelé une ambulance.",
+        "exampleTranslation": "是的，我的膝盖很疼，但一个年轻人帮助了我。当他帮助我的时候，一位女士叫了救护车。"
+      },
+      {
+        "word": "aider",
+        "pronunciation": "ede",
+        "translation": "帮助",
+        "partOfSpeech": "动词",
+        "example": "Oui, mon genou me faisait mal, mais un jeune homme m'a aidé. Pendant qu'il m'aidait, une femme a appelé une ambulance.",
+        "exampleTranslation": "是的，我的膝盖很疼，但一个年轻人帮助了我。当他帮助我的时候，一位女士叫了救护车。"
+      },
+      {
+        "word": "relever",
+        "pronunciation": "ʁəlve",
+        "translation": "扶起，站起来",
+        "partOfSpeech": "动词",
+        "example": "À ce moment-là, un jeune homme est arrivé et m'a aidé à me relever.",
+        "exampleTranslation": "就在那时，一个年轻人过来了，帮我站了起来。"
+      },
+      {
+        "word": "genou",
+        "pronunciation": "ʒənu",
+        "translation": "膝盖",
+        "partOfSpeech": "名词",
+        "example": "Oui, mon genou me faisait mal, mais un jeune homme m'a aidé. Pendant qu'il m'aidait, une femme a appelé une ambulance.",
+        "exampleTranslation": "是的，我的膝盖很疼，但一个年轻人帮助了我。当他帮助我的时候，一位女士叫了救护车。"
+      },
+      {
+        "word": "mal",
+        "pronunciation": "mal",
+        "translation": "疼痛；受伤",
+        "partOfSpeech": "副词",
+        "example": "Oh là là ! Tu t'es fait mal ?",
+        "exampleTranslation": "哎呀！你受伤了吗？"
+      },
+      {
+        "word": "ambulance",
+        "pronunciation": "ɑ̃bylɑ̃s",
+        "translation": "救护车",
+        "partOfSpeech": "名词",
+        "example": "Oui, mon genou me faisait mal, mais un jeune homme m'a aidé. Pendant qu'il m'aidait, une femme a appelé une ambulance.",
+        "exampleTranslation": "是的，我的膝盖很疼，但一个年轻人帮助了我。当他帮助我的时候，一位女士叫了救护车。"
+      },
+      {
+        "word": "examiner",
+        "pronunciation": "ɛɡzamine",
+        "translation": "检查；诊查",
+        "partOfSpeech": "动词",
+        "example": "L'ambulance est arrivée rapidement. Les infirmiers m'ont examiné et ont dit que ce n'était pas grave.",
+        "exampleTranslation": "救护车很快就到了。护士们给我做了检查，说不要紧。"
+      },
+      {
+        "word": "taxi",
+        "pronunciation": "taksi",
+        "translation": "出租车",
+        "partOfSpeech": "名词",
+        "example": "Je suis rentré en taxi. Le lendemain, j'ai remercié le jeune homme par téléphone.",
+        "exampleTranslation": "我乘出租车回家的。第二天，我打电话感谢了那个年轻人。"
+      },
+      {
+        "word": "lendemain",
+        "pronunciation": "lɑ̃dəmɛ̃",
+        "translation": "第二天；次日",
+        "partOfSpeech": "名词",
+        "example": "Je suis rentré en taxi. Le lendemain, j'ai remercié le jeune homme par téléphone.",
+        "exampleTranslation": "我乘出租车回家的。第二天，我打电话感谢了那个年轻人。"
+      },
+      {
+        "word": "par",
+        "pronunciation": "paʁ",
+        "translation": "通过；用（某种方式）",
+        "partOfSpeech": "后置词",
+        "example": "Je suis rentré en taxi. Le lendemain, j'ai remercié le jeune homme par téléphone.",
+        "exampleTranslation": "我乘出租车回家的。第二天，我打电话感谢了那个年轻人。"
+      },
+      {
+        "word": "mémoire",
+        "pronunciation": "memwaʁ",
+        "translation": "记忆；回忆",
+        "partOfSpeech": "名词",
+        "example": "Cette journée restera longtemps dans ma mémoire.",
+        "exampleTranslation": "这一天会长时间留在我的记忆中。"
+      },
+      {
+        "word": "te avoir",
+        "pronunciation": "tə avwaʁ",
+        "translation": "我（已经）……你（复合过去时中 t’ai 表示“我……了你”）",
+        "partOfSpeech": "代词",
+        "example": "Salut Paul ! Je t'ai vu hier dans la rue. Que s'est-il passé ?",
+        "exampleTranslation": "你好保罗！我昨天在街上看到你了。发生了什么事？"
+      },
+      {
+        "word": "se être il",
+        "pronunciation": "sə ɛtʁ il",
+        "translation": "他（自己）……（用于构成代动词的复合过去时，如 s’est-il passé）",
+        "partOfSpeech": "代词",
+        "example": "Salut Paul ! Je t'ai vu hier dans la rue. Que s'est-il passé ?",
+        "exampleTranslation": "你好保罗！我昨天在街上看到你了。发生了什么事？"
+      },
+      {
+        "word": "tomber",
+        "pronunciation": "tɔ̃be",
+        "translation": "摔倒；跌倒",
+        "partOfSpeech": "动词",
+        "example": "Hier, je marchais quand un chien a traversé la rue devant moi. J'ai glissé et je suis tombé.",
+        "exampleTranslation": "昨天，我正在走路，突然一只狗从我面前穿过马路。我滑倒了，摔了一跤。"
+      },
+      {
+        "word": "oh",
+        "pronunciation": "o",
+        "translation": "哦；哎呀（表示惊讶、感叹）",
+        "partOfSpeech": "感叹词",
+        "example": "Oh là là ! Tu t'es fait mal ?",
+        "exampleTranslation": "哎呀！你受伤了吗？"
+      },
+      {
+        "word": "tant",
+        "pronunciation": "tɑ̃",
+        "translation": "如此；那么（用于 tant mieux 中表示“那太好了”）",
+        "partOfSpeech": "副词",
+        "example": "Tant mieux ! Tu es rentré comment ?",
+        "exampleTranslation": "那太好了！你怎么回家的？"
+      },
+      {
+        "word": "mieux",
+        "pronunciation": "mjø",
+        "translation": "更好；好些（用于 tant mieux 中表示“那太好了”）",
+        "partOfSpeech": "副词",
+        "example": "Tant mieux ! Tu es rentré comment ?",
+        "exampleTranslation": "那太好了！你怎么回家的？"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 过去时中的时间标记与副词\n\n在法语中，时间标记和副词对于区分**复合过去时**（passé composé）和**未完成过去时**（imparfait）至关重要。它们帮助听者理解动作是**一次性的、完成的**（复合过去时），还是**持续性的、习惯性的、描述背景的**（未完成过去时）。\n\n### 1. 常用时间标记\n\n| 时间标记 | 含义 | 通常搭配的时态 | 例句 |\n|---------|------|--------------|------|\n| hier | 昨天 | 复合过去时 | Hier, j'ai vu Marie. |\n| avant-hier | 前天 | 复合过去时 | Avant-hier, il est parti. |\n| soudain / tout à coup | 突然 | 复合过去时 | Soudain, un chien a traversé la rue. |\n| à ce moment-là | 就在那时 | 复合过去时 | À ce moment-là, il est arrivé. |\n| pendant que | 当……的时候 | 未完成过去时（背景） | Pendant que je marchais, il a appelé. |\n| quand | 当……时 | 两者均可，取决于动作性质 | Quand je marchais, j'ai vu un chien. |\n| le lendemain | 第二天 | 复合过去时 | Le lendemain, j'ai remercié Paul. |\n| ce jour-là | 那天 | 复合过去时 | Ce jour-là, il a plu. |\n| souvent / toujours | 经常/总是 | 未完成过去时（习惯） | Quand j'étais petit, je jouais souvent. |\n| d'habitude | 通常 | 未完成过去时（习惯） | D'habitude, il rentrait à 18h. |\n\n### 2. 时间标记与两种过去时的配合\n\n- **未完成过去时**常用于描述**背景**（天气、时间、正在进行的动作），而**复合过去时**用于描述**突发事件**或**完成的动作**。\n  - *Exemple :* **Il pleuvait** (背景) quand **un chien a traversé la rue** (突发事件).\n- **未完成过去时**还用于表达**习惯性动作**，常与 *souvent, toujours, chaque jour, d'habitude* 等连用。\n  - *Exemple :* **Chaque été, nous allions** à la plage.\n- **复合过去时**用于**一次性、有明确结果**的动作，常与 *hier, soudain, à ce moment-là, le lendemain* 等连用。\n  - *Exemple :* **Hier, j'ai glissé** sur une flaque.\n\n### 3. 强调表达\n\n- **c'est ... qui / c'est ... que** 可以用来强调时间或人物。\n  - *C'est hier que je l'ai vu.* (强调时间)\n  - *C'est Paul qui m'a aidé.* (强调人物)\n- **ne ... que** 表示“仅仅，只”。\n  - *Je ne suis resté qu'une heure.* (我只待了一小时。)\n\n### 4. 常见错误提醒\n\n- 不要将 *pendant que* 与复合过去时连用来描述背景动作，除非该动作是突发的。\n- *quand* 既可以引导未完成过去时（背景），也可以引导复合过去时（突发事件），需根据语境判断。\n- 时间副词 *hier* 通常与复合过去时连用，而不是未完成过去时，除非表示背景描述（如 *Hier, il pleuvait* 描述天气背景）。\n\n### 5. 练习建议\n\n在叙述故事时，先用未完成过去时设定场景（天气、时间、人物状态），再用复合过去时描述发生的事件。这样可以使叙述更生动、逻辑更清晰。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez la forme correcte : Hier, il ______ beau et nous sommes allés au parc.",
+        "options": ["faisait", "a fait", "fait", "ferait"],
+        "answer": 0,
+        "explanation": "这里描述昨天的天气背景，应使用未完成过去时 'faisait'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Complétez : Pendant que je ______, le téléphone a sonné.",
+        "options": ["dormais", "ai dormi", "dors", "dormirai"],
+        "answer": 0,
+        "explanation": "‘Pendant que’ 引导背景动作，应使用未完成过去时 'dormais'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le verbe au passé composé ou à l'imparfait : Soudain, un chien ______ (traverser) la rue devant moi.",
+        "answer": "a traversé",
+        "explanation": "‘Soudain’ 表示突发事件，应使用复合过去时 'a traversé'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le verbe au passé composé ou à l'imparfait : Quand j'étais petit, je ______ (jouer) souvent au football.",
+        "answer": "jouais",
+        "explanation": "‘Souvent’ 表示过去的习惯，应使用未完成过去时 'jouais'。"
+      }
+    ]
+  },
+  "title": "第27课：过去时中的时间标记"
+}

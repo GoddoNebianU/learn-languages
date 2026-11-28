@@ -1,0 +1,223 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, Marie est allée à la gare pour prendre le train.",
+        "Elle est partie à huit heures du matin."
+      ],
+      [
+        "Le train est arrivé à Lyon à midi.",
+        "Marie est descendue du train et elle est allée à l'hôtel."
+      ],
+      [
+        "L'après-midi, elle est montée à la basilique Notre-Dame de Fourvière.",
+        "Elle est restée là pendant deux heures."
+      ],
+      [
+        "Le soir, elle est sortie avec des amis.",
+        "Ils sont allés au restaurant et ils sont rentrés tard."
+      ]
+    ],
+    "translation": "昨天，玛丽去了火车站乘火车。她早上八点出发了。火车中午到达里昂。玛丽下了火车，去了酒店。下午，她登上了富维耶圣母大教堂。她在那里待了两个小时。晚上，她和朋友们出去了。他们去了餐馆，很晚才回来。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Salut Marie ! Comment s'est passé ton voyage à Lyon ?"],
+        "translation": "你好玛丽！你去里昂的旅行怎么样？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'était super ! Je suis allée à Lyon en train."],
+        "translation": "太棒了！我坐火车去了里昂。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu es partie quand ?"],
+        "translation": "你什么时候出发的？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je suis partie hier matin à huit heures.",
+          "Le train est arrivé à midi."
+        ],
+        "translation": "我昨天早上八点出发的。火车中午到的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Et qu'est-ce que tu as fait l'après-midi ?"],
+        "translation": "那你下午做了什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je suis montée à Fourvière.",
+          "La vue était magnifique !"
+        ],
+        "translation": "我登上了富维耶。景色太美了！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu es restée longtemps ?"],
+        "translation": "你待了很久吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, je suis restée deux heures.",
+          "Ensuite, je suis sortie avec des amis."
+        ],
+        "translation": "是的，我待了两个小时。然后，我和朋友们出去了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Vous êtes rentrés tard ?"],
+        "translation": "你们很晚才回来吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, nous sommes rentrés à minuit."],
+        "translation": "是的，我们午夜才回来。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "partie",
+        "pronunciation": "paʁ.ti",
+        "translation": "离开（partir的过去分词，用于être后构成复合过去时，阴性形式）",
+        "partOfSpeech": "名词",
+        "example": "Tu es partie quand ?",
+        "exampleTranslation": "你什么时候出发的？"
+      },
+      {
+        "word": "descendre",
+        "pronunciation": "de.sɑ̃dʁ",
+        "translation": "下（车、楼梯等）",
+        "partOfSpeech": "动词",
+        "example": "Marie est descendue du train et elle est allée à l'hôtel.",
+        "exampleTranslation": "玛丽下了火车，然后去了旅馆。"
+      },
+      {
+        "word": "montée",
+        "pronunciation": "mɔ̃.te",
+        "translation": "上去（monter的过去分词，用于être后构成复合过去时，阴性形式）",
+        "partOfSpeech": "名词",
+        "example": "Je suis montée à Fourvière. La vue était magnifique !",
+        "exampleTranslation": "我登上了富维耶。景色太美了！"
+      },
+      {
+        "word": "basilique",
+        "pronunciation": "ba.zi.lik",
+        "translation": "大教堂，宗座圣殿",
+        "partOfSpeech": "名词",
+        "example": "L'après-midi, elle est montée à la basilique Notre-Dame de Fourvière.",
+        "exampleTranslation": "下午，她上到了富维耶圣母大教堂。"
+      },
+      {
+        "word": "Fourvière",
+        "pronunciation": "fuʁ.vjɛʁ",
+        "translation": "富维耶（法国里昂的一座山丘及地名）",
+        "partOfSpeech": "名词",
+        "example": "Je suis montée à Fourvière. La vue était magnifique !",
+        "exampleTranslation": "我登上了富维耶。景色太美了！"
+      },
+      {
+        "word": "là",
+        "pronunciation": "la",
+        "translation": "那里，那儿",
+        "partOfSpeech": "副词",
+        "example": "Elle est restée là pendant deux heures.",
+        "exampleTranslation": "她在那里待了两个小时。"
+      },
+      {
+        "word": "sortie",
+        "pronunciation": "sɔʁ.ti",
+        "translation": "出去（sortir的过去分词，用于être后构成复合过去时，阴性形式）",
+        "partOfSpeech": "名词",
+        "example": "Oui, je suis restée deux heures. Ensuite, je suis sortie avec des amis.",
+        "exampleTranslation": "是的，我待了两个小时。然后，我和朋友们出去了。"
+      },
+      {
+        "word": "quand",
+        "pronunciation": "kɑ̃",
+        "translation": "什么时候",
+        "partOfSpeech": "连词",
+        "example": "Tu es partie quand ?",
+        "exampleTranslation": "你什么时候出发的？"
+      },
+      {
+        "word": "vue",
+        "pronunciation": "vy",
+        "translation": "景色，视野",
+        "partOfSpeech": "名词",
+        "example": "Je suis montée à Fourvière. La vue était magnifique !",
+        "exampleTranslation": "我登上了富维耶。景色太美了！"
+      },
+      {
+        "word": "longtemps",
+        "pronunciation": "lɔ̃.tɑ̃",
+        "translation": "长时间，很久",
+        "partOfSpeech": "副词",
+        "example": "Tu es restée longtemps ?",
+        "exampleTranslation": "你待了很久吗？"
+      },
+      {
+        "word": "minuit",
+        "pronunciation": "mi.nɥi",
+        "translation": "午夜，半夜十二点",
+        "partOfSpeech": "名词",
+        "example": "Oui, nous sommes rentrés à minuit.",
+        "exampleTranslation": "是的，我们午夜才回来。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复合过去时与助动词'是'（être）\n\n上节课我们学习了用助动词 **avoir**（有）构成复合过去时。但有一类动词，它们构成复合过去时时要使用助动词 **être**（是）。这类动词主要是表示**移动**或**状态变化**的不及物动词。\n\n### 1. 哪些动词用 être？\n\n最常用的有：\n\n| 动词 | 过去分词 | 含义 |\n|------|----------|------|\n| aller | allé | 去 |\n| venir | venu | 来 |\n| arriver | arrivé | 到达 |\n| partir | parti | 出发 |\n| entrer | entré | 进入 |\n| sortir | sorti | 出去 |\n| monter | monté | 上去 |\n| descendre | descendu | 下来 |\n| rester | resté | 停留 |\n| rentrer | rentré | 回来 |\n| tomber | tombé | 摔倒 |\n| naître | né | 出生 |\n| mourir | mort | 死亡 |\n\n### 2. 构成：主语 + être 的现在时 + 过去分词\n\n- Je **suis allé(e)** à Paris. （我去了巴黎。）\n- Tu **es parti(e)** hier. （你昨天出发了。）\n- Il **est arrivé** à midi. （他中午到了。）\n- Nous **sommes rentrés** tard. （我们很晚才回来。）\n\n### 3. 重要：过去分词要与主语性数配合！\n\n这是与 avoir 最大的不同。用 être 时，过去分词要像形容词一样与主语进行**性数配合**：\n\n| 主语 | 配合 | 例子 |\n|------|------|------|\n| 阳性单数 | + 无 | Il est allé. |\n| 阴性单数 | + e | Elle est allée. |\n| 阳性复数 | + s | Ils sont allés. |\n| 阴性复数 | + es | Elles sont allées. |\n\n对比：\n- Paul est allé au cinéma. （保罗去了电影院。）\n- Marie est allée au cinéma. （玛丽去了电影院。）\n- Paul et Marie sont allés au cinéma. （保罗和玛丽去了电影院。）\n- Marie et Sophie sont allées au cinéma. （玛丽和索菲去了电影院。）\n\n### 4. 否定与疑问\n\n否定：ne + 助动词 + pas + 过去分词\n- Je **ne suis pas** allé(e) à Lyon.\n- Il **n'est pas** venu hier.\n\n疑问：\n- **Es-tu** allé(e) à Paris ? （你去巴黎了吗？）\n- **Est-elle** partie ? （她出发了吗？）\n\n### 5. 注意\n\n有些动词既可以用 avoir 也可以用 être，但意思不同：\n- J'ai sorti mon portable. （我拿出了手机。→ avoir，直接宾语）\n- Je suis sorti(e). （我出去了。→ être，不及物）\n\n记住：**部分表示移动或状态变化的不及物动词用 être，过去分词要配合**。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Marie ______ à la gare hier.",
+        "options": ["est allée", "a allé", "est allé", "a allée"],
+        "answer": 0,
+        "explanation": "动词 aller 用助动词 être，且主语 Marie 是阴性单数，过去分词要加 e，所以是 est allée。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Ils ______ tard hier soir.",
+        "options": ["sont rentrés", "ont rentré", "sont rentré", "ont rentrés"],
+        "answer": 0,
+        "explanation": "rentrer 用助动词 être，主语 Ils 是阳性复数，过去分词加 s，所以是 sont rentrés。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Elle ______ (partir) à huit heures.",
+        "answer": "est partie",
+        "explanation": "partir 用助动词 être，主语 Elle 是阴性单数，过去分词加 e，所以是 est partie。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Nous ______ (arriver) à midi.",
+        "answer": "sommes arrivés",
+        "explanation": "arriver 用助动词 être，主语 Nous 是复数，过去分词加 s，所以是 sommes arrivés。"
+      }
+    ]
+  },
+  "title": "第22课：复合过去时与助动词'是'"
+}

@@ -1,0 +1,212 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marie est une jeune fille très émotive. Elle est contente que ses amis viennent ce soir.",
+        "Elle veut que la soirée soit parfaite."
+      ],
+      [
+        "Son ami Paul est triste qu'il doive partir tôt. Il est nécessaire qu'il rentre avant minuit.",
+        "Marie est surprise que Paul ne puisse pas rester plus longtemps."
+      ],
+      [
+        "Elle est heureuse que tout le monde soit là. Il faut que chacun apporte quelque chose.",
+        "Paul propose qu'on commande des pizzas."
+      ],
+      [
+        "Marie doute que ce soit une bonne idée, mais elle accepte. Elle souhaite que la fête dure longtemps.",
+        "Tout le monde est ravi que Marie organise cette soirée."
+      ]
+    ],
+    "translation": "玛丽是一个很容易动感情的年轻女孩。她很高兴她的朋友们今晚来。她希望晚会很完美。她的朋友保罗很难过，因为他必须早点离开。他需要在午夜前回家。玛丽很惊讶保罗不能待更久。她很高兴大家都在。每个人都需要带点东西。保罗提议点披萨。玛丽怀疑这是否是个好主意，但她接受了。她希望派对持续很久。大家都很高兴玛丽组织这个晚会。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Je suis tellement contente que tu sois là !"],
+        "translation": "我太高兴你在这里了！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Moi aussi, je suis ravi que nous fassions cette fête."],
+        "translation": "我也是，我很高兴我们办这个派对。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Il faut que tout le monde apporte quelque chose à manger."
+        ],
+        "translation": "每个人都需要带点吃的东西。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je doute que ce soit nécessaire. J'ai déjà commandé des pizzas."
+        ],
+        "translation": "我怀疑这是否必要。我已经点了披萨。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Ah bon ? Je suis surprise que tu aies pensé à tout."],
+        "translation": "真的吗？我很惊讶你什么都想到了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Je suis triste que tu doives partir tôt demain."],
+        "translation": "我很难过你明天必须早走。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, il est nécessaire que je rentre avant minuit."],
+        "translation": "是的，我需要在午夜前回家。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Je souhaite que tu restes encore un peu."],
+        "translation": "我希望你再待一会儿。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["D'accord, mais il faut que je parte bientôt."],
+        "translation": "好的，但我必须很快离开。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je suis heureux que nous puissions passer du temps ensemble."
+        ],
+        "translation": "我很高兴我们能一起度过时光。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "émotif",
+        "pronunciation": "emɔtif",
+        "translation": "易动感情的，情绪化的",
+        "partOfSpeech": "形容词",
+        "example": "Marie est une jeune fille très émotive. Elle est contente que ses amis viennent ce soir.",
+        "exampleTranslation": "玛丽是一个很容易动感情的年轻女孩。她很高兴她的朋友们今晚要来。"
+      },
+      {
+        "word": "contenter",
+        "pronunciation": "kɔ̃tɑ̃te",
+        "translation": "使高兴，使满意",
+        "partOfSpeech": "动词",
+        "example": "Je suis tellement contente que tu sois là !",
+        "exampleTranslation": "我太高兴你在这里了！"
+      },
+      {
+        "word": "nécessaire",
+        "pronunciation": "nesesɛʁ",
+        "translation": "必要的，必需的",
+        "partOfSpeech": "形容词",
+        "example": "Je doute que ce soit nécessaire. J'ai déjà commandé des pizzas.",
+        "exampleTranslation": "我怀疑这是否必要。我已经点了披萨。"
+      },
+      {
+        "word": "surprise",
+        "pronunciation": "syʁpʁiz",
+        "translation": "惊讶的，感到意外的",
+        "partOfSpeech": "名词",
+        "example": "Ah bon ? Je suis surprise que tu aies pensé à tout.",
+        "exampleTranslation": "真的吗？我很惊讶你什么都想到了。"
+      },
+      {
+        "word": "falloir",
+        "pronunciation": "falwaʁ",
+        "translation": "必须，需要",
+        "partOfSpeech": "动词",
+        "example": "Il faut que tout le monde apporte quelque chose à manger.",
+        "exampleTranslation": "每个人都需要带点吃的东西。"
+      },
+      {
+        "word": "chacun",
+        "pronunciation": "ʃakœ̃",
+        "translation": "每个人，人人",
+        "partOfSpeech": "代词",
+        "example": "Elle est heureuse que tout le monde soit là. Il faut que chacun apporte quelque chose.",
+        "exampleTranslation": "她很高兴大家都在。必须每个人都带点东西来。"
+      },
+      {
+        "word": "douter",
+        "pronunciation": "dute",
+        "translation": "怀疑，不相信",
+        "partOfSpeech": "动词",
+        "example": "Je doute que ce soit nécessaire. J'ai déjà commandé des pizzas.",
+        "exampleTranslation": "我怀疑这是否必要。我已经点了披萨。"
+      },
+      {
+        "word": "souhaiter",
+        "pronunciation": "swɛte",
+        "translation": "希望，祝愿",
+        "partOfSpeech": "动词",
+        "example": "Je souhaite que tu restes encore un peu.",
+        "exampleTranslation": "我希望你再待一会儿。"
+      },
+      {
+        "word": "durer",
+        "pronunciation": "dyʁe",
+        "translation": "持续，延续",
+        "partOfSpeech": "动词",
+        "example": "Marie doute que ce soit une bonne idée, mais elle accepte. Elle souhaite que la fête dure longtemps.",
+        "exampleTranslation": "玛丽怀疑这是否是个好主意，但她还是接受了。她希望派对持续很久。"
+      },
+      {
+        "word": "tellement",
+        "pronunciation": "tɛlmɑ̃",
+        "translation": "如此，这么",
+        "partOfSpeech": "副词",
+        "example": "Je suis tellement contente que tu sois là !",
+        "exampleTranslation": "我太高兴你在这里了！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 虚拟式现在时（Le subjonctif présent）\n\n虚拟式现在时用于表达主观情感、愿望、必要性、怀疑等，通常出现在由 **que** 引导的从句中，主句动词表达情感、意愿、判断等。\n\n### 构成\n\n对于大多数动词，虚拟式现在时的词根来自 **第三人称复数（ils/elles）的现在时变位去掉 -ent**，然后加上以下词尾：\n\n| 人称 | 词尾 |\n|------|------|\n| je | -e |\n| tu | -es |\n| il/elle | -e |\n| nous | -ions |\n| vous | -iez |\n| ils/elles | -ent |\n\n**以 parler（说）为例：**\n\n| 人称 | 虚拟式现在时 |\n|------|--------------|\n| que je | parle |\n| que tu | parles |\n| qu'il/elle | parle |\n| que nous | parlions |\n| que vous | parliez |\n| qu'ils/elles | parlent |\n\n**以 finir（完成）为例：**\n\n| 人称 | 虚拟式现在时 |\n|------|--------------|\n| que je | finisse |\n| que tu | finisses |\n| qu'il/elle | finisse |\n| que nous | finissions |\n| que vous | finissiez |\n| qu'ils/elles | finissent |\n\n### 不规则动词\n\n常用不规则动词的虚拟式现在时：\n\n- **être**：que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient\n- **avoir**：que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient\n- **aller**：que j'aille, que tu ailles, qu'il aille, que nous allions, que vous alliez, qu'ils aillent\n- **faire**：que je fasse, que tu fasses, qu'il fasse, que nous fassions, que vous fassiez, qu'ils fassent\n- **pouvoir**：que je puisse, que tu puisses, qu'il puisse, que nous puissions, que vous puissiez, qu'ils puissent\n- **savoir**：que je sache, que tu saches, qu'il sache, que nous sachions, que vous sachiez, qu'ils sachent\n\n### 常见触发词\n\n虚拟式常用于以下结构：\n\n1. **表达情感**：être content(e) que, être triste que, être heureux(-se) que, être surpris(e) que, regretter que\n   - Je suis content que tu sois là. (我很高兴你在这里。)\n2. **表达必要性**：il faut que, il est nécessaire que, il est important que\n   - Il faut que tu partes. (你必须离开。)\n3. **表达愿望**：vouloir que, souhaiter que, désirer que\n   - Je veux que tu viennes. (我希望你来。)\n4. **表达怀疑**：douter que, il est possible que\n   - Je doute qu'il vienne. (我怀疑他会来。)\n\n### 注意\n\n- 虚拟式从句的主语通常与主句主语不同。如果相同，则使用不定式：Je suis content de partir. (我很高兴离开。)\n- 虚拟式也用于一些连词短语后，如 bien que, pour que, avant que 等。\n\n### 例句\n\n- Je suis ravi que vous puissiez venir. (我很高兴你们能来。)\n- Il est nécessaire que nous fassions attention. (我们需要注意。)\n- Elle est triste que son ami doive partir. (她很难过她的朋友必须离开。)\n- Je doute que ce soit vrai. (我怀疑这是真的。)"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的虚拟式形式：Il faut que tu ______ (être) à l'heure.",
+        "options": ["es", "sois", "soit", "être"],
+        "answer": 1,
+        "explanation": "Il faut que 后接虚拟式，être 的虚拟式第二人称单数为 sois。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的虚拟式形式：Je suis content que vous ______ (pouvoir) venir.",
+        "options": ["pouvez", "puissiez", "pouvoir", "puissiez"],
+        "answer": 1,
+        "explanation": "être content que 后接虚拟式，pouvoir 的虚拟式第二人称复数为 puissiez。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Il est nécessaire que nous ______ (faire) nos devoirs.",
+        "answer": "fassions",
+        "explanation": "Il est nécessaire que 后接虚拟式，faire 的虚拟式第一人称复数为 fassions。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je doute qu'il ______ (avoir) raison.",
+        "answer": "ait",
+        "explanation": "douter que 后接虚拟式，avoir 的虚拟式第三人称单数为 ait。"
+      }
+    ]
+  },
+  "title": "第39课：虚拟式现在时"
+}

@@ -1,0 +1,313 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, Julie et Marc parlent de leurs projets d'avenir.",
+        "Julie dit qu'elle voudrait devenir médecin pour aider les gens."
+      ],
+      [
+        "Marc, lui, aimerait être ingénieur et construire des ponts.",
+        "Il pense que s'il travaille dur, il réussira ses études."
+      ],
+      [
+        "Julie demande : « Si tu avais plus de temps, que ferais-tu ? »",
+        "Marc répond qu'il voyagerait autour du monde et apprendrait de nouvelles langues."
+      ],
+      [
+        "Julie sourit et dit qu'elle aussi, elle ferait le tour du monde si elle gagnait à la loterie.",
+        "Mais elle ajoute qu'elle préfère se concentrer sur ses études maintenant."
+      ],
+      [
+        "Ils décident de se revoir dans dix ans pour voir si leurs rêves se sont réalisés.",
+        "Ils sont optimistes et croient en l'avenir."
+      ]
+    ],
+    "translation": "今天，朱莉和马克谈论他们未来的计划。朱莉说她想成为医生来帮助人们。马克呢，他想成为工程师并建造桥梁。他认为如果他努力工作，他将会学业成功。朱莉问：“如果你有更多时间，你会做什么？”马克回答说他（会）环游世界并学习新的语言。朱莉微笑着说，如果她中了彩票，她也会环游世界。但她补充说，她现在更愿意专注于学业。他们决定十年后再见，看看他们的梦想是否实现了。他们很乐观，相信未来。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Julie",
+        "sentences": [
+          "Salut, Marc ! Qu'est-ce que tu feras après tes études ?"
+        ],
+        "translation": "你好马克！你学业结束后会做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Je deviendrai ingénieur. Et toi, Julie ?"],
+        "translation": "我将成为工程师。你呢，朱莉？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Julie",
+        "sentences": [
+          "Moi, je voudrais être médecin. Si je réussis mes examens, je commencerai l'université l'année prochaine."
+        ],
+        "translation": "我嘛，我想成为医生。如果我通过考试，我明年就开始上大学。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "C'est un beau projet ! Si tu avais le choix, tu travaillerais à l'hôpital ou en cabinet ?"
+        ],
+        "translation": "这是个美好的计划！如果你有选择，你会在医院工作还是在诊所？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Julie",
+        "sentences": [
+          "Je préférerais travailler à l'hôpital, mais j'aimerais aussi faire de l'humanitaire."
+        ],
+        "translation": "我更愿意在医院工作，但我也想做人道主义工作。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Si j'avais plus d'argent, je voyagerais pendant un an avant de travailler."
+        ],
+        "translation": "如果我有更多的钱，我会在开始工作前旅行一年。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Julie",
+        "sentences": [
+          "Ce serait génial ! Et si tu gagnais à la loterie, que ferais-tu ?"
+        ],
+        "translation": "那会很棒！如果你中了彩票，你会做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "J'achèterais une maison au bord de la mer et j'inviterais tous mes amis."
+        ],
+        "translation": "我会买一栋海边的房子，并邀请我所有的朋友。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Julie",
+        "sentences": [
+          "On se reverra dans dix ans pour voir si nos rêves se sont réalisés !"
+        ],
+        "translation": "我们十年后再见，看看我们的梦想是否实现了！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "D'accord ! Je suis sûr que nous serons fiers de notre parcours."
+        ],
+        "translation": "好的！我相信我们会为我们走过的路感到骄傲。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "Julie",
+        "pronunciation": "/ʒyli/",
+        "translation": "朱莉（人名）",
+        "partOfSpeech": "名词",
+        "example": "Je deviendrai ingénieur. Et toi, Julie ?",
+        "exampleTranslation": "我将成为工程师。你呢，朱莉？"
+      },
+      {
+        "word": "avenir",
+        "pronunciation": "/avniʁ/",
+        "translation": "未来；前途",
+        "partOfSpeech": "名词",
+        "example": "Aujourd'hui, Julie et Marc parlent de leurs projets d'avenir.",
+        "exampleTranslation": "今天，朱莉和马克在谈论他们未来的计划。"
+      },
+      {
+        "word": "devenir",
+        "pronunciation": "/dəvəniʁ/",
+        "translation": "成为；变成",
+        "partOfSpeech": "动词",
+        "example": "Je deviendrai ingénieur. Et toi, Julie ?",
+        "exampleTranslation": "我将成为工程师。你呢，朱莉？"
+      },
+      {
+        "word": "construire",
+        "pronunciation": "/kɔ̃stʁɥiʁ/",
+        "translation": "建造；修建",
+        "partOfSpeech": "动词",
+        "example": "Marc, lui, aimerait être ingénieur et construire des ponts.",
+        "exampleTranslation": "马克呢，他想成为工程师并建造桥梁。"
+      },
+      {
+        "word": "pont",
+        "pronunciation": "/pɔ̃/",
+        "translation": "桥；桥梁",
+        "partOfSpeech": "名词",
+        "example": "Marc, lui, aimerait être ingénieur et construire des ponts.",
+        "exampleTranslation": "马克呢，他想成为工程师并建造桥梁。"
+      },
+      {
+        "word": "dur",
+        "pronunciation": "/dyʁ/",
+        "translation": "努力地；刻苦地",
+        "partOfSpeech": "副词",
+        "example": "Il pense que s'il travaille dur, il réussira ses études.",
+        "exampleTranslation": "他认为如果他努力工作，他就能在学业上取得成功。"
+      },
+      {
+        "word": "réussir",
+        "pronunciation": "/ʁeysiʁ/",
+        "translation": "通过；成功完成",
+        "partOfSpeech": "动词",
+        "example": "Moi, je voudrais être médecin. Si je réussis mes examens, je commencerai l'université l'année prochaine.",
+        "exampleTranslation": "我嘛，我想成为医生。如果我通过考试，我明年就开始上大学。"
+      },
+      {
+        "word": "langue",
+        "pronunciation": "/lɑ̃ɡ/",
+        "translation": "语言",
+        "partOfSpeech": "名词",
+        "example": "Marc répond qu'il voyagerait autour du monde et apprendrait de nouvelles langues.",
+        "exampleTranslation": "马克回答说他会环游世界并学习新的语言。"
+      },
+      {
+        "word": "ajouter",
+        "pronunciation": "/aʒute/",
+        "translation": "补充说；又说",
+        "partOfSpeech": "动词",
+        "example": "Mais elle ajoute qu'elle préfère se concentrer sur ses études maintenant.",
+        "exampleTranslation": "但她补充说，她现在更愿意专注于学业。"
+      },
+      {
+        "word": "concentrer",
+        "pronunciation": "/kɔ̃sɑ̃tʁe/",
+        "translation": "集中（注意力）；专心于",
+        "partOfSpeech": "动词",
+        "example": "Mais elle ajoute qu'elle préfère se concentrer sur ses études maintenant.",
+        "exampleTranslation": "但她补充说，她现在更愿意专注于学业。"
+      },
+      {
+        "word": "maintenant",
+        "pronunciation": "/mɛ̃tnɑ̃/",
+        "translation": "现在；目前",
+        "partOfSpeech": "副词",
+        "example": "Mais elle ajoute qu'elle préfère se concentrer sur ses études maintenant.",
+        "exampleTranslation": "但她补充说，她现在更愿意专注于学业。"
+      },
+      {
+        "word": "réalisé",
+        "pronunciation": "/ʁealize/",
+        "translation": "实现的；成真的",
+        "partOfSpeech": "形容词",
+        "example": "On se reverra dans dix ans pour voir si nos rêves se sont réalisés !",
+        "exampleTranslation": "我们十年后再见，看看我们的梦想是否实现了！"
+      },
+      {
+        "word": "optimiste",
+        "pronunciation": "/ɔptimist/",
+        "translation": "乐观的",
+        "partOfSpeech": "形容词",
+        "example": "Ils sont optimistes et croient en l'avenir.",
+        "exampleTranslation": "他们很乐观，相信未来。"
+      },
+      {
+        "word": "croire",
+        "pronunciation": "/kʁwaʁ/",
+        "translation": "相信",
+        "partOfSpeech": "动词",
+        "example": "Ils sont optimistes et croient en l'avenir.",
+        "exampleTranslation": "他们很乐观，相信未来。"
+      },
+      {
+        "word": "hôpital",
+        "pronunciation": "/ɔpital/",
+        "translation": "医院",
+        "partOfSpeech": "名词",
+        "example": "C'est un beau projet ! Si tu avais le choix, tu travaillerais à l'hôpital ou en cabinet ?",
+        "exampleTranslation": "这是个美好的计划！如果你有选择，你会在医院工作还是在诊所？"
+      },
+      {
+        "word": "cabinet",
+        "pronunciation": "/kabinɛ/",
+        "translation": "诊所",
+        "partOfSpeech": "名词",
+        "example": "C'est un beau projet ! Si tu avais le choix, tu travaillerais à l'hôpital ou en cabinet ?",
+        "exampleTranslation": "这是个美好的计划！如果你有选择，你会在医院工作还是在诊所？"
+      },
+      {
+        "word": "humanitaire",
+        "pronunciation": "/ymanitɛʁ/",
+        "translation": "人道主义工作",
+        "partOfSpeech": "名词",
+        "example": "Je préférerais travailler à l'hôpital, mais j'aimerais aussi faire de l'humanitaire.",
+        "exampleTranslation": "我更愿意在医院工作，但我也想做人道主义工作。"
+      },
+      {
+        "word": "avant",
+        "pronunciation": "/avɑ̃/",
+        "translation": "在……之前",
+        "partOfSpeech": "后置词",
+        "example": "Si j'avais plus d'argent, je voyagerais pendant un an avant de travailler.",
+        "exampleTranslation": "如果我有更多的钱，我会在开始工作前旅行一年。"
+      },
+      {
+        "word": "bord",
+        "pronunciation": "/bɔʁ/",
+        "translation": "边（au bord de：在……边上）",
+        "partOfSpeech": "名词",
+        "example": "J'achèterais une maison au bord de la mer et j'inviterais tous mes amis.",
+        "exampleTranslation": "我会买一栋海边的房子，并邀请我所有的朋友。"
+      },
+      {
+        "word": "fier",
+        "pronunciation": "/fjɛʁ/",
+        "translation": "自豪的",
+        "partOfSpeech": "形容词",
+        "example": "D'accord ! Je suis sûr que nous serons fiers de notre parcours.",
+        "exampleTranslation": "好的！我相信我们会为我们走过的路感到骄傲。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 简单将来时与条件式现在时复习\n\n本课我们综合运用简单将来时（le futur simple）和条件式现在时（le conditionnel présent），并复习条件句（les phrases conditionnelles）。\n\n### 1. 简单将来时（Le futur simple）\n\n**构成**：动词不定式（-re 动词去掉词尾 -e）或将来时词根 + 词尾 -ai, -as, -a, -ons, -ez, -ont。\n\n以 **parler**（说）为例：\n\n| 人称 | 变位 | 含义 |\n|------|------|------|\n| je | parlerai | 我将说 |\n| tu | parleras | 你将说 |\n| il/elle | parlera | 他/她将说 |\n| nous | parlerons | 我们将说 |\n| vous | parlerez | 你们/您将说 |\n| ils/elles | parleront | 他们/她们将说 |\n\n**不规则动词的将来时词根**：\n\n| 动词 | 将来时词根 | 变位（je） |\n|------|------------|------------|\n| être | ser- | je serai |\n| avoir | aur- | j'aurai |\n| aller | ir- | j'irai |\n| faire | fer- | je ferai |\n| venir | viendr- | je viendrai |\n| voir | verr- | je verrai |\n| pouvoir | pourr- | je pourrai |\n| vouloir | voudr- | je voudrai |\n| devoir | devr- | je devrai |\n| savoir | saur- | je saurai |\n\n**用法**：表达将来发生的动作或状态。\n\n- *L'année prochaine, je commencerai l'université.*（明年我将开始上大学。）\n- *Si tu travailles dur, tu réussiras.*（如果你努力工作，你将会成功。）\n\n### 2. 条件式现在时（Le conditionnel présent）\n\n**构成**：动词不定式（或将来时词根）+ 未完成过去时词尾 -ais, -ais, -ait, -ions, -iez, -aient。\n\n以 **parler** 为例：\n\n| 人称 | 变位 | 含义 |\n|------|------|------|\n| je | parlerais | 我会说 |\n| tu | parlerais | 你会说 |\n| il/elle | parlerait | 他/她会说 |\n| nous | parlerions | 我们会说 |\n| vous | parleriez | 你们/您会说 |\n| ils/elles | parleraient | 他们/她们会说 |\n\n**不规则动词**：词根与将来时相同，如 être → ser- → je serais；avoir → aur- → j'aurais。\n\n**用法**：\n1. 表达礼貌请求：*Je voudrais un café, s'il vous plaît.*（我想要一杯咖啡。）\n2. 表达假设或想象：*Si j'étais riche, je voyagerais.*（如果我有钱，我会去旅行。）\n3. 表达愿望：*J'aimerais devenir médecin.*（我想成为医生。）\n\n### 3. 条件句（Les phrases conditionnelles）\n\n**类型一：真实条件（Si + 现在时，主句用将来时或现在时）**\n\n- *Si tu travailles dur, tu réussiras.*（如果你努力工作，你将会成功。）\n- *S'il fait beau, nous sortirons.*（如果天气好，我们就出去。）\n\n**类型二：非真实条件（Si + 未完成过去时，主句用条件式现在时）**\n\n- *Si j'avais plus de temps, je voyagerais.*（如果我有更多时间，我就会去旅行。）\n- *Si elle gagnait à la loterie, elle achèterait une maison.*（如果她中了彩票，她就会买一栋房子。）\n\n**注意**：在条件句中，si 后面不能使用将来时或条件式。\n\n### 4. 综合运用\n\n在谈论未来和梦想时，我们经常混合使用这些时态：\n\n- *Je pense que je deviendrai médecin.*（我认为我将成为医生。）——简单将来时\n- *Je voudrais aider les gens.*（我想帮助人们。）——条件式（礼貌/愿望）\n- *Si je réussis mes examens, je commencerai l'université.*（如果我通过考试，我将开始上大学。）——真实条件句\n- *Si j'avais le choix, je travaillerais à l'hôpital.*（如果我有选择，我会在医院工作。）——非真实条件句\n\n### 5. 常见错误提醒\n\n- 不要混淆将来时和条件式的词尾：将来时 -ai, -as, -a, -ons, -ez, -ont；条件式 -ais, -ais, -ait, -ions, -iez, -aient。\n- 在 si 引导的条件从句中，永远不用将来时或条件式。\n- 注意不规则动词的词根，如 être → ser-, avoir → aur-, aller → ir-, faire → fer-。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Si j'______ plus de temps, je voyagerais.",
+        "options": ["ai", "aurai", "avais", "aurais"],
+        "answer": 2,
+        "explanation": "在非真实条件句中，si 从句用未完成过去时，主句用条件式现在时。因此选 avais。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：L'année prochaine, nous ______ l'université.",
+        "options": [
+          "commençons",
+          "commencerons",
+          "commencerions",
+          "commencions"
+        ],
+        "answer": 1,
+        "explanation": "表达将来发生的动作，用简单将来时。nous 的将来时词尾是 -ons，所以选 commencerons。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Si tu travailles dur, tu ______ (réussir) tes examens.",
+        "answer": "réussiras",
+        "explanation": "真实条件句：si + 现在时，主句用将来时。tu 的将来时词尾是 -as，所以填 réussiras。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je ______ (vouloir) devenir médecin.",
+        "answer": "voudrais",
+        "explanation": "表达愿望时，用条件式现在时，表示委婉的愿望。vouloir 的条件式词根是 voudr-，je 的词尾是 -ais，所以填 voudrais。"
+      }
+    ]
+  },
+  "title": "第32课：综合应用：规划未来与梦想"
+}

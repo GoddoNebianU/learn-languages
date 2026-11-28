@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@goddonebianu/design-system/tokens.css";
+/* Design-system components ship TypeScript source; Tailwind must scan them
+   (path is relative to this file: src -> web-lernu -> apps -> repo root). */
+@source "../../../packages/design-system/src";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+}
+
+/* Paper-warm backdrop with a single restrained accent wash. Tokens only —
+   no new palette, no mode-specific overrides. */
+.auth-backdrop {
+  background:
+    radial-gradient(
+      64rem 34rem at 50% -14%,
+      var(--primary-100) 0%,
+      transparent 62%
+    ),
+    var(--background-secondary);
+}

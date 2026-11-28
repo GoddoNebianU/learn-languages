@@ -1,0 +1,266 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Roma, urbs maxima Italiae, multos populos vicit.",
+        "Milites Romani, fortes et audaces, per multas terras iter faciebant.",
+        "Hostibus victis, dux triumphum egit."
+      ],
+      [
+        "Senatus populusque Romanus leges novas fecerunt.",
+        "Civibus convocatis, consul orationem habuit.",
+        "Omnes cives, verba consulis audientes, silentium tenebant."
+      ],
+      [
+        "Postea, bellis confectis, pax per totam Italiam regnavit.",
+        "Agricolae, agros colentes, laeti erant.",
+        "Mercatores, pecunia accepta, multas merces emerunt."
+      ],
+      [
+        "Itaque Roma, urbs aeterna, imperium suum auxit.",
+        "Historia Romana nobis exemplum virtutis dat."
+      ]
+    ],
+    "translation": "罗马，意大利最大的城市，征服了许多民族。罗马士兵，勇敢而大胆，在许多土地上行军。敌人被征服后，将军举行了凯旋式。元老院和罗马人民制定了新法律。公民被召集后，执政官发表了演说。所有公民，听着执政官的话，保持着沉默。后来，战争结束后，和平统治了整个意大利。农民们，耕种着田地，感到高兴。商人们，收到钱后，购买了许多商品。因此，罗马，永恒之城，扩大了自己的帝国。罗马历史给了我们美德的榜样。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Audivistine de bello Gallico?",
+          "Caesar, exercitu ducto, Gallos vicit."
+        ],
+        "translation": "你听说过关于高卢战争的事吗？凯撒，率领军队，征服了高卢人。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ita vero, audivi.",
+          "Caesar, hostibus victis, triumphum egit."
+        ],
+        "translation": "是的，我听说过。凯撒，在敌人被征服后，举行了凯旋式。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Milites Romani, fortiter pugnantes, magnam gloriam ceperunt."
+        ],
+        "translation": "罗马士兵，勇敢地战斗，获得了巨大的荣耀。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Sed multi milites, vulneribus acceptis, mortui sunt."],
+        "translation": "但是许多士兵，受了伤，死了。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita est.", "Bello confecto, pax rediit."],
+        "translation": "是的。战争结束后，和平回来了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Romani, pace facta, urbes novas aedificaverunt."],
+        "translation": "罗马人，在和平建立后，建造了新城市。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Historia Romana plena est talium eventuum."],
+        "translation": "罗马历史充满了这样的事件。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Certe, et nos multa discere possumus ex ea."],
+        "translation": "当然，我们也能从中学到很多。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：现在分词、完成分词、独立夺格\n\n本课我们将综合复习第十章学过的三个重要语法点：现在分词、完成分词和独立夺格。这些结构在拉丁语历史叙述中非常常见，能够使表达更加简洁、生动。\n\n### 一、现在分词（Participium Praesentis）\n\n现在分词表示与主动词同时发生的主动动作，相当于汉语的“正在……的”。\n\n**构成：**\n- 第一、第二变位动词：现在词干 + **-ns**（属格 **-ntis**）\n  - 例如：**amāre**（爱）→ **amāns, amantis**（正在爱的）\n  - **vidēre**（看见）→ **vidēns, videntis**（正在看见的）\n- 第三、第四变位动词：现在词干 + **-ēns**（属格 **-entis**）\n  - 例如：**agere**（做）→ **agēns, agentis**（正在做的）\n  - **audīre**（听）→ **audiēns, audientis**（正在听的）\n\n**变格：** 现在分词按第三变格法形容词变格，单数夺格以 **-e** 或 **-ī** 结尾（作定语时常用 **-e**，作表语或名词时常用 **-ī**）。\n\n**用法：**\n1. 作定语修饰名词，与名词性数格一致。\n   - **Milites pugnantes** fortiter pugnaverunt.（正在战斗的士兵们勇敢地战斗。）\n2. 作状语，表示时间、原因、让步等，常可译为“当……时”“因为……”“虽然……”。\n   - **Pueri ludentes** in horto gaudebant.（孩子们在花园里玩耍时很高兴。）\n\n### 二、完成分词（Participium Perfectum）\n\n完成分词表示在主动词之前完成的被动动作，相当于汉语的“被……的”或“已经……的”。\n\n**构成：** 由目的动名词词干 + **-us, -a, -um** 构成，按第一/第二变格法形容词变格。\n\n- 例如：**amāre** → **amātus, -a, -um**（被爱的）\n- **vidēre** → **vīsus, -a, -um**（被看见的）\n- **agere** → **āctus, -a, -um**（被做的）\n- **audīre** → **audītus, -a, -um**（被听见的）\n\n**用法：**\n1. 作定语修饰名词，表示被动和完成。\n   - **Urbs capta** a militibus deleta est.（被占领的城市被士兵们摧毁了。）\n2. 与 **esse** 连用构成被动完成时（如 **amātus sum** 等）。\n3. 作状语，常与名词构成独立夺格（见下）。\n\n### 三、独立夺格（Ablativus Absolutus）\n\n独立夺格是拉丁语特有的结构，由**名词/代词（夺格）+ 分词（夺格）** 组成，在句中作状语，表示时间、原因、条件、让步等。其逻辑主语与主句主语不同，因此称为“独立”。\n\n**构成：**\n- 名词或代词用夺格，分词也用夺格，两者性数格一致。\n- 分词可以是现在分词（主动、同时）或完成分词（被动、先时）。\n\n**翻译方法：**\n1. 直译：用“随着……”“在……之后”“因为……”等连词引导从句。\n2. 意译：将名词译为主语，分词译为谓语，加上适当的连词。\n\n**例句：**\n- **Hostibus victis**, dux triumphum egit.（敌人被征服后，将军举行了凯旋式。）\n  - 直译：敌人被征服了，将军举行了凯旋式。\n  - 意译：在敌人被征服之后，将军举行了凯旋式。\n- **Caesare ducente**, milites fortiter pugnaverunt.（凯撒率领时，士兵们勇敢战斗。）\n  - 直译：凯撒率领着，士兵们勇敢战斗。\n  - 意译：在凯撒的率领下，士兵们勇敢战斗。\n\n**注意事项：**\n- 独立夺格的主语不能与主句主语相同。\n- 现在分词独立夺格表示同时发生的主动动作；完成分词独立夺格表示先时完成的被动动作。\n- 独立夺格在历史叙述中极为常见，可用来压缩时间状语从句。\n\n### 四、综合运用示例\n\n以下句子综合运用了三种结构：\n\n1. **Milites, hostibus visis, fortiter pugnantes, victoriam ceperunt.**\n   - 士兵们，看见敌人后，勇敢地战斗，取得了胜利。\n   - **hostibus visis**：独立夺格（完成分词），表示时间。\n   - **pugnantes**：现在分词，修饰 **milites**，表示伴随状态。\n\n2. **Civibus convocatis, consul orationem habens omnes monuit.**\n   - 公民被召集后，执政官发表演说，告诫所有人。\n   - **Civibus convocatis**：独立夺格（完成分词），表示时间。\n   - **orationem habens**：现在分词短语，修饰 **consul**，表示伴随动作。\n\n### 五、常见错误提醒\n\n1. 独立夺格中分词与名词的格必须都是夺格，且性数一致。\n2. 现在分词表示主动、同时；完成分词表示被动、先时。不要混淆。\n3. 独立夺格的主语不能与主句主语相同，否则应使用分词短语直接修饰主语。\n4. 翻译时注意选择恰当的连词，使中文通顺。\n\n通过大量阅读历史叙述文本，可以更好地掌握这些结构的用法。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个短语是独立夺格结构？",
+        "options": [
+          "milites pugnantes",
+          "hostibus victis",
+          "urbem captam",
+          "consul orationem habens"
+        ],
+        "answer": 1,
+        "explanation": "独立夺格由名词/代词（夺格）+ 分词（夺格）组成，'hostibus victis' 意为“敌人被征服后”，是典型的独立夺格。其他选项分别是现在分词短语、宾格短语和现在分词短语。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 'Caesare ducente, milites fortiter pugnaverunt.' 中 'Caesare ducente' 的意思是：",
+        "options": ["凯撒被率领", "凯撒率领着", "凯撒将率领", "凯撒已率领"],
+        "answer": 1,
+        "explanation": "'Caesare ducente' 是独立夺格，使用现在分词 ducente（主动、同时），表示“凯撒率领着”，即“在凯撒的率领下”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成下列独立夺格结构：________ (hostis, victus) 后，将军举行了凯旋式。",
+        "answer": "Hostibus victis",
+        "explanation": "独立夺格要求名词和分词都用夺格复数，hostis 的夺格复数是 hostibus，victus 的夺格复数是 victis。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用现在分词填空：Milites ________ (pugnare) fortiter vicerunt.",
+        "answer": "pugnantes",
+        "explanation": "现在分词修饰 milites，用主格复数 pugnantes，表示“正在战斗的士兵们”。"
+      }
+    ]
+  },
+  "title": "第40课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "audax",
+        "pronunciation": "/ˈau̯.daks/",
+        "translation": "勇敢的，大胆的",
+        "partOfSpeech": "形容词",
+        "example": "Milites Romani, fortes et audaces, per multas terras iter faciebant.",
+        "exampleTranslation": "罗马士兵，勇敢而大胆，穿越许多土地行军。"
+      },
+      {
+        "word": "convoco",
+        "pronunciation": "/ˈkon.wo.koː/",
+        "translation": "召集，召唤",
+        "partOfSpeech": "动词",
+        "example": "Civibus convocatis, consul orationem habuit.",
+        "exampleTranslation": "公民们被召集后，执政官发表了演说。"
+      },
+      {
+        "word": "oratio",
+        "pronunciation": "/oːˈraː.ti.oː/",
+        "translation": "演说，演讲",
+        "partOfSpeech": "名词",
+        "example": "Civibus convocatis, consul orationem habuit.",
+        "exampleTranslation": "公民们被召集后，执政官发表了演说。"
+      },
+      {
+        "word": "silentium",
+        "pronunciation": "/siˈlen.ti.um/",
+        "translation": "沉默，安静",
+        "partOfSpeech": "名词",
+        "example": "Omnes cives, verba consulis audientes, silentium tenebant.",
+        "exampleTranslation": "所有公民，听着执政官的话，保持着沉默。"
+      },
+      {
+        "word": "conficio",
+        "pronunciation": "/konˈfi.ki.oː/",
+        "translation": "完成，结束",
+        "partOfSpeech": "动词",
+        "example": "Ita est. Bello confecto, pax rediit.",
+        "exampleTranslation": "是的。战争结束后，和平回来了。"
+      },
+      {
+        "word": "regno",
+        "pronunciation": "/ˈreŋ.noː/",
+        "translation": "统治，为王",
+        "partOfSpeech": "动词",
+        "example": "Postea, bellis confectis, pax per totam Italiam regnavit.",
+        "exampleTranslation": "后来，战争结束后，和平统治了整个意大利。"
+      },
+      {
+        "word": "accipio",
+        "pronunciation": "/akˈki.pi.oː/",
+        "translation": "接受，遭受",
+        "partOfSpeech": "动词",
+        "example": "Sed multi milites, vulneribus acceptis, mortui sunt.",
+        "exampleTranslation": "但是许多士兵，受了伤，死了。"
+      },
+      {
+        "word": "merx",
+        "pronunciation": "/merks/",
+        "translation": "商品，货物",
+        "partOfSpeech": "名词",
+        "example": "Mercatores, pecunia accepta, multas merces emerunt.",
+        "exampleTranslation": "商人们，收到钱后，购买了许多货物。"
+      },
+      {
+        "word": "aeternus",
+        "pronunciation": "/ae̯ˈter.nus/",
+        "translation": "永恒的，不朽的",
+        "partOfSpeech": "形容词",
+        "example": "Itaque Roma, urbs aeterna, imperium suum auxit.",
+        "exampleTranslation": "因此，罗马，永恒之城，扩张了它的帝国。"
+      },
+      {
+        "word": "exemplum",
+        "pronunciation": "/ekˈsem.plum/",
+        "translation": "榜样，范例",
+        "partOfSpeech": "名词",
+        "example": "Historia Romana nobis exemplum virtutis dat.",
+        "exampleTranslation": "罗马历史给了我们美德的榜样。"
+      },
+      {
+        "word": "gallicus",
+        "pronunciation": "/ˈɡal.li.kus/",
+        "translation": "高卢的",
+        "partOfSpeech": "形容词",
+        "example": "Audivistine de bello Gallico? Caesar, exercitu ducto, Gallos vicit.",
+        "exampleTranslation": "你听说过关于高卢战争的事吗？凯撒，率领军队，征服了高卢人。"
+      },
+      {
+        "word": "pugno",
+        "pronunciation": "/ˈpuŋ.noː/",
+        "translation": "战斗，作战",
+        "partOfSpeech": "动词",
+        "example": "Milites Romani, fortiter pugnantes, magnam gloriam ceperunt.",
+        "exampleTranslation": "罗马士兵，勇敢地战斗，获得了巨大的荣耀。"
+      },
+      {
+        "word": "vulnus",
+        "pronunciation": "/ˈwʊl.nʊs/",
+        "translation": "伤口",
+        "partOfSpeech": "名词",
+        "example": "Sed multi milites, vulneribus acceptis, mortui sunt.",
+        "exampleTranslation": "但是许多士兵，受了伤，死了。"
+      },
+      {
+        "word": "mortuus",
+        "pronunciation": "/ˈmɔr.tu.us/",
+        "translation": "死的",
+        "partOfSpeech": "形容词",
+        "example": "Sed multi milites, vulneribus acceptis, mortui sunt.",
+        "exampleTranslation": "但是许多士兵，受了伤，死了。"
+      },
+      {
+        "word": "plenus",
+        "pronunciation": "/ˈpleː.nʊs/",
+        "translation": "充满的",
+        "partOfSpeech": "形容词",
+        "example": "Historia Romana plena est talium eventuum.",
+        "exampleTranslation": "罗马历史充满了这样的事件。"
+      },
+      {
+        "word": "talis",
+        "pronunciation": "/ˈta.lɪs/",
+        "translation": "这样的",
+        "partOfSpeech": "形容词",
+        "example": "Historia Romana plena est talium eventuum.",
+        "exampleTranslation": "罗马历史充满了这样的事件。"
+      },
+      {
+        "word": "eventus",
+        "pronunciation": "/eːˈwɛn.tʊs/",
+        "translation": "事件",
+        "partOfSpeech": "名词",
+        "example": "Historia Romana plena est talium eventuum.",
+        "exampleTranslation": "罗马历史充满了这样的事件。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "french",
+  "course": {
+    "title": "法语入门到中级",
+    "description": "本课程从零基础开始，系统学习法语语音、语法和词汇，逐步提升至中级水平，涵盖日常交流、旅行、工作等场景。",
+    "language": "French",
+    "learnerLanguage": "Chinese",
+    "id": "french"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "第一章：法语语音与基本问候",
+      "lessons": [
+        {
+          "id": "l01",
+          "file": "l01.json"
+        },
+        {
+          "id": "l02",
+          "file": "l02.json"
+        },
+        {
+          "id": "l03",
+          "file": "l03.json"
+        },
+        {
+          "id": "l04",
+          "file": "l04.json"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "title": "第二章：现在时与日常活动",
+      "lessons": [
+        {
+          "id": "l05",
+          "file": "l05.json"
+        },
+        {
+          "id": "l06",
+          "file": "l06.json"
+        },
+        {
+          "id": "l07",
+          "file": "l07.json"
+        },
+        {
+          "id": "l08",
+          "file": "l08.json"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "title": "第三章：常用不规则动词与最近将来时",
+      "lessons": [
+        {
+          "id": "l09",
+          "file": "l09.json"
+        },
+        {
+          "id": "l10",
+          "file": "l10.json"
+        },
+        {
+          "id": "l11",
+          "file": "l11.json"
+        },
+        {
+          "id": "l12",
+          "file": "l12.json"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "title": "第四章：名词、形容词与描述",
+      "lessons": [
+        {
+          "id": "l13",
+          "file": "l13.json"
+        },
+        {
+          "id": "l14",
+          "file": "l14.json"
+        },
+        {
+          "id": "l15",
+          "file": "l15.json"
+        },
+        {
+          "id": "l16",
+          "file": "l16.json"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "title": "第五章：比较与问路",
+      "lessons": [
+        {
+          "id": "l17",
+          "file": "l17.json"
+        },
+        {
+          "id": "l18",
+          "file": "l18.json"
+        },
+        {
+          "id": "l19",
+          "file": "l19.json"
+        },
+        {
+          "id": "l20",
+          "file": "l20.json"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "title": "第六章：复合过去时",
+      "lessons": [
+        {
+          "id": "l21",
+          "file": "l21.json"
+        },
+        {
+          "id": "l22",
+          "file": "l22.json"
+        },
+        {
+          "id": "l23",
+          "file": "l23.json"
+        },
+        {
+          "id": "l24",
+          "file": "l24.json"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "title": "第七章：未完成过去时与过去时态对比",
+      "lessons": [
+        {
+          "id": "l25",
+          "file": "l25.json"
+        },
+        {
+          "id": "l26",
+          "file": "l26.json"
+        },
+        {
+          "id": "l27",
+          "file": "l27.json"
+        },
+        {
+          "id": "l28",
+          "file": "l28.json"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "title": "第八章：简单将来时与条件式",
+      "lessons": [
+        {
+          "id": "l29",
+          "file": "l29.json"
+        },
+        {
+          "id": "l30",
+          "file": "l30.json"
+        },
+        {
+          "id": "l31",
+          "file": "l31.json"
+        },
+        {
+          "id": "l32",
+          "file": "l32.json"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "title": "第九章：代词",
+      "lessons": [
+        {
+          "id": "l33",
+          "file": "l33.json"
+        },
+        {
+          "id": "l34",
+          "file": "l34.json"
+        },
+        {
+          "id": "l35",
+          "file": "l35.json"
+        },
+        {
+          "id": "l36",
+          "file": "l36.json"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "第十章：关系代词与虚拟式",
+      "lessons": [
+        {
+          "id": "l37",
+          "file": "l37.json"
+        },
+        {
+          "id": "l38",
+          "file": "l38.json"
+        },
+        {
+          "id": "l39",
+          "file": "l39.json"
+        },
+        {
+          "id": "l40",
+          "file": "l40.json"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "第十一章：高级时态与语态",
+      "lessons": [
+        {
+          "id": "l41",
+          "file": "l41.json"
+        },
+        {
+          "id": "l42",
+          "file": "l42.json"
+        },
+        {
+          "id": "l43",
+          "file": "l43.json"
+        },
+        {
+          "id": "l44",
+          "file": "l44.json"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "第十二章：综合应用与真实场景",
+      "lessons": [
+        {
+          "id": "l45",
+          "file": "l45.json"
+        },
+        {
+          "id": "l46",
+          "file": "l46.json"
+        },
+        {
+          "id": "l47",
+          "file": "l47.json"
+        },
+        {
+          "id": "l48",
+          "file": "l48.json"
+        }
+      ]
+    }
+  ]
+}

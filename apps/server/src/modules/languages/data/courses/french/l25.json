@@ -1,0 +1,279 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Quand j'étais petit, j'habitais dans un petit village près de la mer.",
+        "Ma maison était vieille mais très chaleureuse."
+      ],
+      [
+        "Chaque matin, je me levais tôt et je jouais dans le jardin avec mon chien.",
+        "Nous courions ensemble et nous étions très heureux."
+      ],
+      [
+        "Le soir, ma mère préparait le dîner et nous mangions en famille.",
+        "Après le repas, mon père racontait des histoires et nous écoutions attentivement."
+      ],
+      [
+        "Parfois, mes grands-parents venaient nous voir le dimanche.",
+        "Nous faisions des promenades et nous parlions longtemps."
+      ],
+      [
+        "C'était une époque simple et joyeuse.",
+        "Je pense souvent à ces beaux souvenirs d'enfance."
+      ]
+    ],
+    "translation": "当我小的时候，我住在海边的一个小村庄里。我的房子很旧，但非常温暖。每天早上，我早早起床，和我的狗在花园里玩耍。我们一起奔跑，非常快乐。晚上，妈妈准备晚餐，我们一家人一起吃饭。饭后，爸爸讲故事，我们认真地听。有时，我的祖父母周日前来看我们。我们散步，聊很久。那是一个简单而快乐的年代。我经常想起那些美好的童年回忆。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu te souviens de ton enfance, Paul ?"],
+        "translation": "保罗，你还记得你的童年吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, très bien.",
+          "Quand j'étais petit, j'habitais à la campagne."
+        ],
+        "translation": "是的，记得很清楚。我小的时候，住在乡下。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et qu'est-ce que tu faisais le week-end ?"],
+        "translation": "那你周末做什么呢？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je jouais au football avec mes amis.",
+          "Nous allions souvent à la rivière."
+        ],
+        "translation": "我和朋友们踢足球。我们经常去河边。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'était comment, ta maison ?"],
+        "translation": "你的房子是什么样的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Elle était grande et il y avait un beau jardin.",
+          "Ma mère cultivait des fleurs."
+        ],
+        "translation": "它很大，还有一个漂亮的花园。我妈妈种花。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu étais heureux ?"],
+        "translation": "你快乐吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, j'étais très heureux.",
+          "Je voudrais revivre ces moments."
+        ],
+        "translation": "是的，我非常快乐。我想重温那些时光。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "mer",
+        "pronunciation": "/mɛʁ/",
+        "translation": "海，海洋",
+        "partOfSpeech": "名词",
+        "example": "Quand j'étais petit, j'habitais dans un petit village près de la mer.",
+        "exampleTranslation": "我小时候住在一个靠近海边的小村庄里。"
+      },
+      {
+        "word": "courir",
+        "pronunciation": "/kuʁiʁ/",
+        "translation": "跑，奔跑",
+        "partOfSpeech": "动词",
+        "example": "Nous courions ensemble et nous étions très heureux.",
+        "exampleTranslation": "我们一起奔跑，非常快乐。"
+      },
+      {
+        "word": "repas",
+        "pronunciation": "/ʁəpɑ/",
+        "translation": "餐，饭",
+        "partOfSpeech": "名词",
+        "example": "Après le repas, mon père racontait des histoires et nous écoutions attentivement.",
+        "exampleTranslation": "饭后，父亲讲故事，我们专心地听着。"
+      },
+      {
+        "word": "raconter",
+        "pronunciation": "/ʁakɔ̃te/",
+        "translation": "讲述，讲（故事）",
+        "partOfSpeech": "动词",
+        "example": "Après le repas, mon père racontait des histoires et nous écoutions attentivement.",
+        "exampleTranslation": "饭后，父亲讲故事，我们专心地听着。"
+      },
+      {
+        "word": "histoire",
+        "pronunciation": "/istwaʁ/",
+        "translation": "故事",
+        "partOfSpeech": "名词",
+        "example": "Après le repas, mon père racontait des histoires et nous écoutions attentivement.",
+        "exampleTranslation": "饭后，父亲讲故事，我们专心地听着。"
+      },
+      {
+        "word": "attentivement",
+        "pronunciation": "/atɑ̃tivmɑ̃/",
+        "translation": "专心地，注意地",
+        "partOfSpeech": "副词",
+        "example": "Après le repas, mon père racontait des histoires et nous écoutions attentivement.",
+        "exampleTranslation": "饭后，父亲讲故事，我们专心地听着。"
+      },
+      {
+        "word": "parfois",
+        "pronunciation": "/paʁfwa/",
+        "translation": "有时，有时候",
+        "partOfSpeech": "副词",
+        "example": "Parfois, mes grands-parents venaient nous voir le dimanche.",
+        "exampleTranslation": "有时候，我的祖父母会在星期天来看我们。"
+      },
+      {
+        "word": "grand-parent",
+        "pronunciation": "/ɡʁɑ̃paʁɑ̃/",
+        "translation": "祖父母（复数指祖父母）",
+        "partOfSpeech": "名词",
+        "example": "Parfois, mes grands-parents venaient nous voir le dimanche.",
+        "exampleTranslation": "有时候，我的祖父母会在星期天来看我们。"
+      },
+      {
+        "word": "promenade",
+        "pronunciation": "/pʁɔmnad/",
+        "translation": "散步，闲逛",
+        "partOfSpeech": "名词",
+        "example": "Nous faisions des promenades et nous parlions longtemps.",
+        "exampleTranslation": "我们散步，还聊了很久。"
+      },
+      {
+        "word": "époque",
+        "pronunciation": "/epɔk/",
+        "translation": "时代，时期",
+        "partOfSpeech": "名词",
+        "example": "C'était une époque simple et joyeuse.",
+        "exampleTranslation": "那是一个简单而快乐的时期。"
+      },
+      {
+        "word": "simple",
+        "pronunciation": "/sɛ̃pl/",
+        "translation": "简单的，朴素的",
+        "partOfSpeech": "形容词",
+        "example": "C'était une époque simple et joyeuse.",
+        "exampleTranslation": "那是一个简单而快乐的时期。"
+      },
+      {
+        "word": "joyeux",
+        "pronunciation": "/ʒwajø/",
+        "translation": "快乐的，愉快的",
+        "partOfSpeech": "形容词",
+        "example": "C'était une époque simple et joyeuse.",
+        "exampleTranslation": "那是一个简单而快乐的时期。"
+      },
+      {
+        "word": "penser",
+        "pronunciation": "/pɑ̃.se/",
+        "translation": "想起，思念",
+        "partOfSpeech": "动词",
+        "example": "Je pense souvent à ces beaux souvenirs d'enfance.",
+        "exampleTranslation": "我常常想起那些美好的童年回忆。"
+      },
+      {
+        "word": "souvenir",
+        "pronunciation": "/su.və.niʁ/",
+        "translation": "记得，想起（se souvenir de）",
+        "partOfSpeech": "名词",
+        "example": "Tu te souviens de ton enfance, Paul ?",
+        "exampleTranslation": "保罗，你还记得你的童年吗？"
+      },
+      {
+        "word": "enfance",
+        "pronunciation": "/ɑ̃.fɑ̃s/",
+        "translation": "童年",
+        "partOfSpeech": "名词",
+        "example": "Tu te souviens de ton enfance, Paul ?",
+        "exampleTranslation": "保罗，你还记得你的童年吗？"
+      },
+      {
+        "word": "rivière",
+        "pronunciation": "/ʁi.vjɛʁ/",
+        "translation": "河，河流",
+        "partOfSpeech": "名词",
+        "example": "Je jouais au football avec mes amis. Nous allions souvent à la rivière.",
+        "exampleTranslation": "我和朋友们踢足球。我们经常去河边。"
+      },
+      {
+        "word": "cultiver",
+        "pronunciation": "/kyl.ti.ve/",
+        "translation": "种植，栽培",
+        "partOfSpeech": "动词",
+        "example": "Elle était grande et il y avait un beau jardin. Ma mère cultivait des fleurs.",
+        "exampleTranslation": "它很大，还有一个漂亮的花园。我妈妈种花。"
+      },
+      {
+        "word": "revivre",
+        "pronunciation": "/ʁə.vivʁ/",
+        "translation": "重新经历，重温",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'étais très heureux. Je voudrais revivre ces moments.",
+        "exampleTranslation": "是的，我非常快乐。我想重温那些时光。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 未完成过去时（L'imparfait）\n\n未完成过去时是法语中描述过去状态、习惯或正在进行动作的时态。它通常与复合过去时（passé composé）对比使用：复合过去时表示一次性的、完成的动作，而未完成过去时表示背景、习惯或持续的状态。\n\n### 构成\n\n未完成过去时的构成规则：取动词现在时第一人称复数（nous）形式，去掉词尾 -ons，加上以下词尾：\n\n- je : -ais\n- tu : -ais\n- il/elle/on : -ait\n- nous : -ions\n- vous : -iez\n- ils/elles : -aient\n\n**注意**：所有动词（包括不规则动词）都使用相同的词尾，且词干通常来自 nous 的现在时形式。\n\n### 以 parler（说）为例\n\n| 人称 | 现在时 nous 形式 | 未完成过去时 |\n|------|----------------|-------------|\n| je | nous parlons | je parlais |\n| tu | nous parlons | tu parlais |\n| il/elle | nous parlons | il/elle parlait |\n| nous | nous parlons | nous parlions |\n| vous | nous parlons | vous parliez |\n| ils/elles | nous parlons | ils/elles parlaient |\n\n### 以 être（是）为例（不规则）\n\n| 人称 | 未完成过去时 |\n|------|-------------|\n| j' | étais |\n| tu | étais |\n| il/elle | était |\n| nous | étions |\n| vous | étiez |\n| ils/elles | étaient |\n\n### 用法\n\n1. **描述背景**：La maison était vieille.（房子很旧。）\n2. **表达习惯**：Chaque matin, je me levais tôt.（每天早上，我早早起床。）\n3. **描述持续状态**：Il faisait beau.（天气很好。）\n4. **与复合过去时对比**：Quand je dormais, le téléphone a sonné.（我正在睡觉时，电话响了。）\n\n### 与复合过去时的区别\n\n| 复合过去时 | 未完成过去时 |\n|-----------|-------------|\n| 一次性动作 | 习惯性动作 |\n| 完成的动作 | 正在进行的动作 |\n| 具体事件 | 背景描述 |\n| Hier, j'ai mangé une pomme. | Chaque jour, je mangeais une pomme. |\n\n### 常见时间标志\n\n- 未完成过去时：chaque jour, souvent, toujours, le week-end, quand j'étais petit\n- 复合过去时：hier, soudain, tout à coup, une fois, ce jour-là"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle est la forme correcte de l'imparfait pour 'je' avec le verbe 'parler' ?",
+        "options": ["je parle", "je parlais", "je parlerai", "je parlerais"],
+        "answer": 1,
+        "explanation": "未完成过去时第一人称单数词尾是 -ais，所以是 je parlais。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quel temps utiliser pour décrire une habitude dans le passé ?",
+        "options": [
+          "Le présent",
+          "Le passé composé",
+          "L'imparfait",
+          "Le futur"
+        ],
+        "answer": 2,
+        "explanation": "未完成过去时用于描述过去的习惯性动作。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : Quand j'étais petit, je ______ (jouer) au parc tous les jours.",
+        "answer": "jouais",
+        "explanation": "jouer 的未完成过去时第一人称单数形式是 jouais。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : Nous ______ (être) très heureux dans notre enfance.",
+        "answer": "étions",
+        "explanation": "être 的未完成过去时第一人称复数形式是 étions。"
+      }
+    ]
+  },
+  "title": "第25课：未完成过去时的构成与用法"
+}

@@ -1,0 +1,234 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, il fait beau à Paris.",
+        "Le ciel est bleu et le soleil brille."
+      ],
+      [
+        "Marie et Paul font du vélo au parc.",
+        "Ils prennent des photos et ils rient ensemble."
+      ],
+      [
+        "Après le vélo, ils prennent un café en terrasse.",
+        "Paul dit : « Je fais un gâteau ce soir. Tu viens ? »"
+      ],
+      [
+        "Marie répond : « Oui, je viens avec plaisir ! »",
+        "Le soir, ils font la fête chez Paul."
+      ]
+    ],
+    "translation": "今天，巴黎天气很好。天空湛蓝，阳光明媚。玛丽和保罗在公园骑自行车。他们拍照，一起欢笑。骑完自行车后，他们在露天座位喝咖啡。保罗说：“今晚我做蛋糕。你来吗？”玛丽回答：“好，我很乐意来！”晚上，他们在保罗家聚会。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Quel temps fait-il aujourd'hui ?"],
+        "translation": "今天天气怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Il fait beau et chaud.", "Le soleil brille."],
+        "translation": "天气晴朗又暖和。阳光明媚。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu fais quelque chose cet après-midi ?"],
+        "translation": "你今天下午有事吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, je fais du sport.", "Et toi ?"],
+        "translation": "是的，我做运动。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Moi, je prends des photos au parc."],
+        "translation": "我，我在公园拍照。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu viens avec nous ce soir ?", "On fait une fête."],
+        "translation": "你今晚和我们一起来吗？我们办一个聚会。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, je viens !", "Je prends mon appareil photo."],
+        "translation": "好，我来！我带上我的相机。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Super !", "À ce soir !"],
+        "translation": "太好了！晚上见！",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ciel",
+        "pronunciation": "[sjɛl]",
+        "translation": "天空",
+        "partOfSpeech": "名词",
+        "example": "Le ciel est bleu et le soleil brille.",
+        "exampleTranslation": "天空是蓝色的，太阳在照耀。"
+      },
+      {
+        "word": "bleu",
+        "pronunciation": "[blø]",
+        "translation": "蓝色的",
+        "partOfSpeech": "形容词",
+        "example": "Le ciel est bleu et le soleil brille.",
+        "exampleTranslation": "天空是蓝色的，太阳在照耀。"
+      },
+      {
+        "word": "soleil",
+        "pronunciation": "[sɔlɛj]",
+        "translation": "太阳",
+        "partOfSpeech": "名词",
+        "example": "Il fait beau et chaud. Le soleil brille.",
+        "exampleTranslation": "天气晴朗又暖和。阳光明媚。"
+      },
+      {
+        "word": "briller",
+        "pronunciation": "[bʁije]",
+        "translation": "照耀，发光",
+        "partOfSpeech": "动词",
+        "example": "Il fait beau et chaud. Le soleil brille.",
+        "exampleTranslation": "天气晴朗又暖和。阳光明媚。"
+      },
+      {
+        "word": "du",
+        "pronunciation": "[dy]",
+        "translation": "（部分冠词，用于阳性名词前）一些",
+        "partOfSpeech": "后置词",
+        "example": "Oui, je fais du sport. Et toi ?",
+        "exampleTranslation": "是的，我做运动。你呢？"
+      },
+      {
+        "word": "des",
+        "pronunciation": "[de]",
+        "translation": "（不定冠词复数）一些",
+        "partOfSpeech": "后置词",
+        "example": "Moi, je prends des photos au parc.",
+        "exampleTranslation": "我，我在公园拍照。"
+      },
+      {
+        "word": "rire",
+        "pronunciation": "[ʁiʁ]",
+        "translation": "笑",
+        "partOfSpeech": "动词",
+        "example": "Ils prennent des photos et ils rient ensemble.",
+        "exampleTranslation": "他们拍照，一起笑着。"
+      },
+      {
+        "word": "terrasse",
+        "pronunciation": "[tɛʁas]",
+        "translation": "（咖啡馆的）露天座位",
+        "partOfSpeech": "名词",
+        "example": "Après le vélo, ils prennent un café en terrasse.",
+        "exampleTranslation": "骑完自行车后，他们在露天座位喝咖啡。"
+      },
+      {
+        "word": "gâteau",
+        "pronunciation": "[ɡato]",
+        "translation": "蛋糕",
+        "partOfSpeech": "名词",
+        "example": "Paul dit : « Je fais un gâteau ce soir. Tu viens ? »",
+        "exampleTranslation": "保罗说：“我今晚做一个蛋糕。你来吗？”"
+      },
+      {
+        "word": "fête",
+        "pronunciation": "[fɛt]",
+        "translation": "聚会，派对",
+        "partOfSpeech": "名词",
+        "example": "Tu viens avec nous ce soir ? On fait une fête.",
+        "exampleTranslation": "你今晚和我们一起来吗？我们办一个聚会。"
+      },
+      {
+        "word": "temps",
+        "pronunciation": "[tɑ̃]",
+        "translation": "天气",
+        "partOfSpeech": "名词",
+        "example": "Quel temps fait-il aujourd'hui ?",
+        "exampleTranslation": "今天天气怎么样？"
+      },
+      {
+        "word": "chaud",
+        "pronunciation": "[ʃo]",
+        "translation": "温暖的，热的",
+        "partOfSpeech": "形容词",
+        "example": "Il fait beau et chaud. Le soleil brille.",
+        "exampleTranslation": "天气晴朗又暖和。阳光明媚。"
+      },
+      {
+        "word": "quelque",
+        "pronunciation": "kɛlkə",
+        "translation": "某个，某（用于构成泛指某物）",
+        "partOfSpeech": "形容词",
+        "example": "Tu fais quelque chose cet après-midi ?",
+        "exampleTranslation": "你今天下午有事吗？"
+      },
+      {
+        "word": "chose",
+        "pronunciation": "ʃoz",
+        "translation": "东西，事物（与quelque连用表示“某事物”）",
+        "partOfSpeech": "名词",
+        "example": "Tu fais quelque chose cet après-midi ?",
+        "exampleTranslation": "你今天下午有事吗？"
+      },
+      {
+        "word": "appareil",
+        "pronunciation": "apaʁɛj",
+        "translation": "设备，器材（appareil photo 意为“相机”）",
+        "partOfSpeech": "名词",
+        "example": "Oui, je viens ! Je prends mon appareil photo.",
+        "exampleTranslation": "好，我来！我带上我的相机。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词 faire（做/制作）、prendre（拿/取）、venir（来）的现在时变位\n\n这三个动词是法语中非常常用的不规则动词，它们的变位需要特别记忆。\n\n### 1. faire（做/制作）\n\n| 主语 | 变位 | 读音 |\n|------|------|------|\n| je | fais | /fɛ/ |\n| tu | fais | /fɛ/ |\n| il/elle/on | fait | /fɛ/ |\n| nous | faisons | /fəzɔ̃/ |\n| vous | faites | /fɛt/ |\n| ils/elles | font | /fɔ̃/ |\n\n**例句：**\n- Je fais mes devoirs. （我做作业。）\n- Nous faisons du vélo. （我们骑自行车。）\n- Ils font la fête. （他们举办聚会。）\n\n### 2. prendre（拿/取）\n\n| 主语 | 变位 | 读音 |\n|------|------|------|\n| je | prends | /pʁɑ̃/ |\n| tu | prends | /pʁɑ̃/ |\n| il/elle/on | prend | /pʁɑ̃/ |\n| nous | prenons | /pʁənɔ̃/ |\n| vous | prenez | /pʁəne/ |\n| ils/elles | prennent | /pʁɛn/ |\n\n**例句：**\n- Je prends un café. （我喝一杯咖啡。）\n- Nous prenons le bus. （我们坐公交车。）\n- Elles prennent des photos. （她们拍照。）\n\n### 3. venir（来）\n\n| 主语 | 变位 | 读音 |\n|------|------|------|\n| je | viens | /vjɛ̃/ |\n| tu | viens | /vjɛ̃/ |\n| il/elle/on | vient | /vjɛ̃/ |\n| nous | venons | /vənɔ̃/ |\n| vous | venez | /vəne/ |\n| ils/elles | viennent | /vjɛn/ |\n\n**例句：**\n- Je viens de Paris. （我来自巴黎。）\n- Tu viens avec nous ? （你和我们一起来吗？）\n- Ils viennent ce soir. （他们今晚来。）\n\n### 4. 天气表达法\n\n法语中谈论天气常用 il fait + 形容词/名词：\n\n- Il fait beau. （天气晴朗。）\n- Il fait mauvais. （天气不好。）\n- Il fait chaud. （天气热。）\n- Il fait froid. （天气冷。）\n- Il y a du soleil. （阳光明媚。）\n- Il fait du vent. （刮风。）\n\n其他表达：\n- Il pleut. （下雨。）\n- Il neige. （下雪。）\n\n### 5. 最近将来时复习\n\n最近将来时由 aller 的现在时 + 动词原形构成，表示即将发生的动作。\n\n- Je vais faire du sport. （我将要做运动。）\n- Nous allons prendre des photos. （我们将要拍照。）\n- Ils vont venir demain. （他们明天会来。）\n\n### 6. 常见搭配\n\n- faire du vélo / du sport / la fête / un gâteau\n- prendre un café / des photos / le bus\n- venir avec plaisir / de Paris / ce soir"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Nous ______ du vélo au parc.",
+        "options": ["faisons", "faites", "font", "fais"],
+        "answer": 0,
+        "explanation": "主语是 nous，动词 faire 的变位是 faisons。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的变位形式：Ils ______ des photos.",
+        "options": ["prend", "prenons", "prennent", "prenez"],
+        "answer": 2,
+        "explanation": "主语是 ils，动词 prendre 的变位是 prennent。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je ______ (venir) avec plaisir.",
+        "answer": "viens",
+        "explanation": "主语是 je，动词 venir 的变位是 viens。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Il ______ beau aujourd'hui.",
+        "answer": "fait",
+        "explanation": "天气表达法中用 il fait + 形容词，表示天气状况。"
+      }
+    ]
+  },
+  "title": "第10课：动词'做/制作'、'拿/取'、'来'"
+}

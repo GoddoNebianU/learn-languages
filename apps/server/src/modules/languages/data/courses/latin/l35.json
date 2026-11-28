@@ -1,0 +1,222 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus celeriter currit, sed Lucius celerius currit quam Marcus.",
+        "Lucius est omnium puerorum celerrimus.",
+        "Hodie Marcus non tam celeriter currit quam heri."
+      ],
+      [
+        "Puellae diligenter laborant.",
+        "Cornelia diligentius laborat quam ceterae puellae.",
+        "Itaque Cornelia a magistra laudatur."
+      ],
+      [
+        "Servus tardius ambulat quam dominus.",
+        "Dominus saepe clamat: 'Cur tam tarde ambulas?'",
+        "Servus timide respondet: 'Quia via est longa et lapidosa.'"
+      ]
+    ],
+    "translation": "马库斯跑得快，但卢修斯跑得比马库斯更快。卢修斯是所有男孩中最快的。今天马库斯跑得不如昨天快。\n女孩们勤奋地工作。科内莉亚比其他女孩更勤奋地工作。因此科内莉亚受到女老师的表扬。\n奴隶走得比主人慢。主人经常喊叫：“你为什么走得这么慢？”奴隶胆怯地回答：“因为路又长又布满石头。”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Luci!", "Quomodo hodie te habes?"],
+        "translation": "你好，卢修斯！你今天怎么样？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Salve, Marce!",
+          "Bene me habeo, sed paulo fessus sum.",
+          "Cur tam mane ad ludum venis?"
+        ],
+        "translation": "你好，马库斯！我很好，但有点累。你为什么这么早来学校？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Quia volo diligentius studere quam heri.",
+          "Magister dicit me non satis diligenter laborare."
+        ],
+        "translation": "因为我想比昨天更勤奋地学习。老师说我不够勤奋。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Ego quoque nonnumquam pigre disco.",
+          "Sed si diligentius laboramus, melius intellegemus."
+        ],
+        "translation": "我有时也学得懒散。但如果我们更勤奋地学习，我们会理解得更好。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita vero!", "Tu semper sapientius loqueris quam ego."],
+        "translation": "确实如此！你总是说得比我更明智。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Minime!",
+          "Sed nunc eamus ad scholam, ne sero adveniamus."
+        ],
+        "translation": "哪里哪里！但现在我们去学校吧，免得迟到。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Bene dicis.", "Ambulemus celeriter!"],
+        "translation": "你说得对。我们走快点吧！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Ego celerius ambulare possum quam tu.", "Vide!"],
+        "translation": "我能走得比你快。看！",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 副词及其比较级\n\n拉丁语副词用于修饰动词、形容词或其他副词，表示动作的方式、时间、地点等。副词没有格、数、人称等屈折变化，但可有比较级和最高级形式。\n\n### 一、副词的构成\n\n1. **从形容词派生**：\n   - 第一/第二变格法形容词（如 *longus, -a, -um*）：将词干加上 **-ē**。\n     - *longus* (长的) → *longē* (远地，长久地)\n     - *pulcher* (美丽的) → *pulchrē* (美丽地)\n     - *miser* (可怜的) → *miserē* (可怜地)\n   - 第三变格法形容词（如 *celer, -is, -e*）：将词干加上 **-iter**；若词干以 -nt- 结尾，则加 **-er**。\n     - *celer* (快的) → *celeriter* (快速地)\n     - *fortis* (勇敢的) → *fortiter* (勇敢地)\n     - *sapiens* (智慧的) → *sapienter* (智慧地)\n\n2. **独立副词**：\n   - *saepe* (经常), *semper* (总是), *numquam* (从不), *tam* (如此), *quam* (比，多么), *ita* (这样), *bene* (好), *male* (坏), *mox* (不久), *statim* (立刻) 等。\n\n### 二、副词的比较级和最高级\n\n副词与形容词一样，有比较级和最高级。\n\n1. **比较级**：使用形容词比较级的中性单数主格/宾格形式（即以 **-ius** 结尾）。\n   - *celeriter* (快速地) → *celerius* (更快地)\n   - *diligenter* (勤奋地) → *diligentius* (更勤奋地)\n   - *sapienter* (智慧地) → *sapientius* (更智慧地)\n   - *bene* (好) → *melius* (更好地)\n   - *male* (坏) → *peius* (更坏地)\n\n2. **最高级**：通常由形容词最高级词干加 **-ē** 构成，常见结尾为 **-issimē**、**-rimē**、**-limē**；它不是形容词中性复数主格/宾格形式。\n   - *celeriter* → *celerrimē* (最快地；注意：*celer* 的最高级是 *celerrimus*，副词为 *celerrimē*)\n   - *diligenter* → *diligentissimē* (最勤奋地)\n   - *sapienter* → *sapientissimē* (最智慧地)\n   - *bene* → *optimē* (最好地)\n   - *male* → *pessimē* (最坏地)\n\n### 三、比较结构\n\n1. **比较级 + quam + 比较对象**：\n   - *Lucius celerius currit quam Marcus.* (卢修斯跑得比马库斯快。)\n   - *Cornelia diligentius laborat quam ceterae puellae.* (科内莉亚比其他女孩更勤奋地工作。)\n\n2. **比较级 + 夺格（省略 quam）**：\n   - *Lucius celerius currit Marco.* (卢修斯跑得比马库斯快。)\n   - 注意：这种用法中，比较对象用夺格。\n\n3. **最高级 + 属格（部分属格）**：\n   - *Lucius est omnium puerorum celerrimus.* (卢修斯是所有男孩中最快的。)\n   - 副词最高级同样可以带属格：*Lucius omnium celerrimē currit.* (卢修斯在所有人中跑得最快。)\n\n4. **同等比较**：*tam... quam...* (像……一样……)\n   - *Marcus non tam celeriter currit quam heri.* (马库斯今天跑得不如昨天快。)\n   - *Servus tam timide respondet quam puer.* (奴隶像孩子一样胆怯地回答。)\n\n### 四、常见副词比较级和最高级表\n\n| 原级 | 比较级 | 最高级 | 中文 |\n|------|--------|--------|------|\n| *bene* | *melius* | *optimē* | 好 |\n| *male* | *peius* | *pessimē* | 坏 |\n| *magnopere* | *magis* | *maximē* | 非常 |\n| *parum* | *minus* | *minimē* | 少 |\n| *diu* | *diutius* | *diutissimē* | 长久 |\n| *saepe* | *saepius* | *saepissimē* | 经常 |\n\n### 五、副词在句中的位置\n\n副词通常紧挨着它所修饰的动词，一般放在动词之前，但也可以放在句首或句末以强调。\n- *Servus timide respondet.* (奴隶胆怯地回答。)\n- *Timide servus respondet.* (胆怯地，奴隶回答。)\n- *Servus respondet timide.* (奴隶回答，胆怯地。)\n\n### 六、注意事项\n\n1. 副词比较级与形容词比较级的中性单数主格/宾格形式相同，如 *celerius*；但副词最高级不是形容词最高级的中性形式，而是由形容词最高级词干加 **-ē** 构成，如 *celerrimē*、*diligentissimē*。\n2. 不规则副词的比较级和最高级需要单独记忆。\n3. 在比较结构中，*quam* 连接的两个比较对象通常应处于相同的格；但若比较对象是副词或介词短语等不变格成分，则不适用格一致。例如课文中的 *quam heri*，*heri* 是副词，不存在格的一致。\n4. 副词最高级常与 *omnium* (所有……的) 连用，表示“在所有……中最……”。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是副词“celeriter”的比较级形式？",
+        "options": ["celerior", "celerius", "celerrimus", "celerissime"],
+        "answer": 1,
+        "explanation": "副词比较级使用形容词比较级的中性单数形式，即 -ius 结尾。celeriter 的比较级是 celerius。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Lucius celerius currit quam Marcus.”中，“quam”的作用是什么？",
+        "options": ["表示时间", "表示比较对象", "表示原因", "表示目的"],
+        "answer": 1,
+        "explanation": "在比较级后，quam 引出被比较的对象，意为“比”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用副词“diligenter”的比较级填空：Cornelia ______ laborat quam ceterae puellae.",
+        "answer": "diligentius",
+        "explanation": "diligenter 的比较级是 diligentius，修饰动词 laborat。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用副词“bene”的最高级填空：Marcus ______ omnium discipulorum scribit.",
+        "answer": "optimē",
+        "explanation": "bene 的最高级是 optimē，表示“最好地”。"
+      }
+    ]
+  },
+  "title": "第35课：副词及其比较级",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "celeriter",
+        "pronunciation": "/keˈle.ri.ter/",
+        "translation": "快速地",
+        "partOfSpeech": "副词",
+        "example": "Bene dicis. Ambulemus celeriter!",
+        "exampleTranslation": "你说得对。我们走快点吧！"
+      },
+      {
+        "word": "celer",
+        "pronunciation": "/ˈke.ler/",
+        "translation": "快的",
+        "partOfSpeech": "形容词",
+        "example": "Ego celerius ambulare possum quam tu. Vide!",
+        "exampleTranslation": "我能走得比你快。看！"
+      },
+      {
+        "word": "Cornelia",
+        "pronunciation": "/korˈne.li.a/",
+        "translation": "科涅莉亚（女子名）",
+        "partOfSpeech": "名词",
+        "example": "Cornelia diligentius laborat quam ceterae puellae.",
+        "exampleTranslation": "科涅莉亚比其他女孩更勤奋地工作。"
+      },
+      {
+        "word": "ceterus",
+        "pronunciation": "/ˈke.te.rus/",
+        "translation": "其余的，其他的",
+        "partOfSpeech": "形容词",
+        "example": "Cornelia diligentius laborat quam ceterae puellae.",
+        "exampleTranslation": "科涅莉亚比其他女孩更勤奋地工作。"
+      },
+      {
+        "word": "tarde",
+        "pronunciation": "/ˈtar.de/",
+        "translation": "慢慢地",
+        "partOfSpeech": "副词",
+        "example": "Servus tardius ambulat quam dominus.",
+        "exampleTranslation": "奴隶比主人走得更慢。"
+      },
+      {
+        "word": "lapidosus",
+        "pronunciation": "/la.piˈdo.sus/",
+        "translation": "多石的",
+        "partOfSpeech": "形容词",
+        "example": "Servus timide respondet: 'Quia via est longa et lapidosa.'",
+        "exampleTranslation": "奴隶胆怯地回答：“因为路又长又多石。”"
+      },
+      {
+        "word": "fessus",
+        "pronunciation": "/ˈfes.sus/",
+        "translation": "疲惫的",
+        "partOfSpeech": "形容词",
+        "example": "Salve, Marce! Bene me habeo, sed paulo fessus sum. Cur tam mane ad ludum venis?",
+        "exampleTranslation": "你好，马库斯！我很好，但有点累。你为什么这么早来学校？"
+      },
+      {
+        "word": "satis",
+        "pronunciation": "/ˈsa.tis/",
+        "translation": "足够地",
+        "partOfSpeech": "副词",
+        "example": "Quia volo diligentius studere quam heri. Magister dicit me non satis diligenter laborare.",
+        "exampleTranslation": "因为我想比昨天更勤奋地学习。老师说我不够勤奋。"
+      },
+      {
+        "word": "nonnumquam",
+        "pronunciation": "/nonˈnum.kʷam/",
+        "translation": "有时",
+        "partOfSpeech": "副词",
+        "example": "Ego quoque nonnumquam pigre disco. Sed si diligentius laboramus, melius intellegemus.",
+        "exampleTranslation": "我有时也学得懒散。但如果我们更勤奋地学习，我们会理解得更好。"
+      },
+      {
+        "word": "minime",
+        "pronunciation": "/ˈmi.ni.me/",
+        "translation": "不，完全不",
+        "partOfSpeech": "副词",
+        "example": "Minime! Sed nunc eamus ad scholam, ne sero adveniamus.",
+        "exampleTranslation": "哪里哪里！但现在我们去学校吧，免得迟到。"
+      },
+      {
+        "word": "ne",
+        "pronunciation": "/ne/",
+        "translation": "以免，唯恐",
+        "partOfSpeech": "连词",
+        "example": "Minime! Sed nunc eamus ad scholam, ne sero adveniamus.",
+        "exampleTranslation": "哪里哪里！但现在我们去学校吧，免得迟到。"
+      },
+      {
+        "word": "sero",
+        "pronunciation": "/ˈse.ro/",
+        "translation": "晚，迟",
+        "partOfSpeech": "副词",
+        "example": "Minime! Sed nunc eamus ad scholam, ne sero adveniamus.",
+        "exampleTranslation": "哪里哪里！但现在我们去学校吧，免得迟到。"
+      }
+    ]
+  }
+}

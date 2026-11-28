@@ -1,0 +1,242 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Je m'appelle Sophie et j'aime beaucoup la musique.",
+        "Mon ami Marc adore le sport, mais il n'aime pas danser."
+      ],
+      [
+        "Aujourd'hui, nous parlons de nos goûts.",
+        "Marc demande : « Est-ce que tu aimes le jazz ? »",
+        "Je réponds : « Oui, j'aime le jazz, mais je n'aime pas le rap. »"
+      ],
+      [
+        "Marc n'aime pas le jazz, il préfère le rock.",
+        "Il demande : « Pourquoi est-ce que tu n'aimes pas le rap ? »",
+        "Je dis : « Parce que ce n'est pas mélodieux. »"
+      ],
+      [
+        "Nous ne sommes pas d'accord, mais nous restons amis.",
+        "Et toi, qu'est-ce que tu aimes ?"
+      ]
+    ],
+    "translation": "我叫苏菲，我非常喜欢音乐。我的朋友马克酷爱运动，但他不喜欢跳舞。今天，我们谈论我们的喜好。马克问：“你喜欢爵士乐吗？”我回答：“是的，我喜欢爵士乐，但我不喜欢说唱。”马克不喜欢爵士乐，他更喜欢摇滚。他问：“你为什么不喜欢说唱？”我说：“因为它不悦耳。”我们意见不一致，但我们仍然是朋友。你呢，你喜欢什么？",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marc",
+        "sentences": ["Salut Sophie !", "Est-ce que tu aimes la musique ?"],
+        "translation": "你好苏菲！你喜欢音乐吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": ["Oui, j'adore la musique.", "J'aime le jazz et la pop."],
+        "translation": "是的，我热爱音乐。我喜欢爵士乐和流行乐。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Tu aimes le rap ?"],
+        "translation": "你喜欢说唱吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Non, je n'aime pas le rap.",
+          "Je préfère la musique classique."
+        ],
+        "translation": "不，我不喜欢说唱。我更喜欢古典音乐。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": ["Pourquoi est-ce que tu n'aimes pas le rap ?"],
+        "translation": "你为什么不喜欢说唱？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "Parce que ce n'est pas très mélodieux.",
+          "Et toi, qu'est-ce que tu aimes ?"
+        ],
+        "translation": "因为它不太悦耳。你呢，你喜欢什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marc",
+        "sentences": [
+          "Moi, j'aime le rock et le sport.",
+          "Je n'aime pas danser."
+        ],
+        "translation": "我嘛，我喜欢摇滚和运动。我不喜欢跳舞。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Sophie",
+        "sentences": [
+          "D'accord.",
+          "Nous ne sommes pas d'accord, mais ce n'est pas grave."
+        ],
+        "translation": "好的。我们意见不一致，但没关系。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "sport",
+        "pronunciation": "/spɔʁ/",
+        "translation": "运动，体育运动",
+        "partOfSpeech": "名词",
+        "example": "Moi, j'aime le rock et le sport. Je n'aime pas danser.",
+        "exampleTranslation": "我嘛，我喜欢摇滚和运动。我不喜欢跳舞。"
+      },
+      {
+        "word": "goût",
+        "pronunciation": "/ɡu/",
+        "translation": "爱好，品味，兴趣",
+        "partOfSpeech": "名词",
+        "example": "Aujourd'hui, nous parlons de nos goûts.",
+        "exampleTranslation": "今天，我们谈谈我们的爱好。"
+      },
+      {
+        "word": "demander",
+        "pronunciation": "/də.mɑ̃.de/",
+        "translation": "问，询问",
+        "partOfSpeech": "动词",
+        "example": "Marc demande : « Est-ce que tu aimes le jazz ? »",
+        "exampleTranslation": "马克问：“你喜欢爵士乐吗？”"
+      },
+      {
+        "word": "est-ce",
+        "pronunciation": "/ɛs/",
+        "translation": "（构成疑问句的助词，est-ce que 的一部分）",
+        "partOfSpeech": "助词",
+        "example": "Salut Sophie ! Est-ce que tu aimes la musique ?",
+        "exampleTranslation": "你好苏菲！你喜欢音乐吗？"
+      },
+      {
+        "word": "jazz",
+        "pronunciation": "/dʒaz/",
+        "translation": "爵士乐",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'adore la musique. J'aime le jazz et la pop.",
+        "exampleTranslation": "是的，我热爱音乐。我喜欢爵士乐和流行乐。"
+      },
+      {
+        "word": "rap",
+        "pronunciation": "/ʁap/",
+        "translation": "说唱音乐，嘻哈乐",
+        "partOfSpeech": "名词",
+        "example": "Tu aimes le rap ?",
+        "exampleTranslation": "你喜欢说唱吗？"
+      },
+      {
+        "word": "rock",
+        "pronunciation": "/ʁɔk/",
+        "translation": "摇滚乐",
+        "partOfSpeech": "名词",
+        "example": "Moi, j'aime le rock et le sport. Je n'aime pas danser.",
+        "exampleTranslation": "我嘛，我喜欢摇滚和运动。我不喜欢跳舞。"
+      },
+      {
+        "word": "pourquoi",
+        "pronunciation": "/puʁ.kwa/",
+        "translation": "为什么",
+        "partOfSpeech": "副词",
+        "example": "Pourquoi est-ce que tu n'aimes pas le rap ?",
+        "exampleTranslation": "你为什么不喜欢说唱？"
+      },
+      {
+        "word": "parce",
+        "pronunciation": "/paʁs/",
+        "translation": "因为（parce que 的一部分）",
+        "partOfSpeech": "连词",
+        "example": "Parce que ce n'est pas très mélodieux. Et toi, qu'est-ce que tu aimes ?",
+        "exampleTranslation": "因为它不太悦耳。你呢，你喜欢什么？"
+      },
+      {
+        "word": "mélodieux",
+        "pronunciation": "/me.lɔ.djø/",
+        "translation": "悦耳的，旋律优美的",
+        "partOfSpeech": "形容词",
+        "example": "Parce que ce n'est pas très mélodieux. Et toi, qu'est-ce que tu aimes ?",
+        "exampleTranslation": "因为它不太悦耳。你呢，你喜欢什么？"
+      },
+      {
+        "word": "pop",
+        "pronunciation": "/pɔp/",
+        "translation": "流行音乐的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, j'adore la musique. J'aime le jazz et la pop.",
+        "exampleTranslation": "是的，我热爱音乐。我喜欢爵士乐和流行乐。"
+      },
+      {
+        "word": "classique",
+        "pronunciation": "/kla.sik/",
+        "translation": "古典的",
+        "partOfSpeech": "形容词",
+        "example": "Non, je n'aime pas le rap. Je préfère la musique classique.",
+        "exampleTranslation": "不，我不喜欢说唱。我更喜欢古典音乐。"
+      },
+      {
+        "word": "grave",
+        "pronunciation": "/ɡʁav/",
+        "translation": "严重的，要紧的",
+        "partOfSpeech": "形容词",
+        "example": "D'accord. Nous ne sommes pas d'accord, mais ce n'est pas grave.",
+        "exampleTranslation": "好的。我们意见不一致，但没关系。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 否定句的构成\n\n法语否定句的基本结构是 **ne + 动词 + pas**。在现在时中，`ne` 和 `pas` 将变位动词夹在中间。\n\n- 肯定：J'aime le jazz. → 否定：Je **n'aime pas** le jazz.\n- 肯定：Tu **parles** français. → 否定：Tu **ne parles pas** français.\n- 肯定：Il **danse**. → 否定：Il **ne danse pas**.\n\n**注意**：`ne` 在元音或哑音 h 开头的词前要省音为 `n'`，例如：Je **n'aime** pas, il **n'habite** pas.\n\n### 否定句中的冠词\n在否定句中，不定冠词 `un/une/des` 通常变为 `de`（或 `d'`）：\n- J'ai **un** chat. → Je **n'ai pas de** chat.\n- Elle a **des** amis. → Elle **n'a pas d'amis**.\n但定冠词 `le/la/les` 不变：J'aime **le** jazz. → Je **n'aime pas le** jazz.\n\n## 疑问句的构成\n\n法语疑问句有三种常见形式：\n\n1. **语调疑问句**（最口语）：陈述句语序不变，句末语调上升。\n   - Tu aimes le rap ?\n   - Il danse ?\n\n2. **Est-ce que 疑问句**（最常用）：在陈述句前加 `Est-ce que`。\n   - **Est-ce que** tu aimes le rap ?\n   - **Est-ce qu'il** danse ?（元音前省音）\n\n3. **倒装疑问句**（较正式）：动词与主语倒装，用连字符连接。\n   - **Aimes-tu** le rap ?\n   - **Danse-t-il** ?\n\n### 疑问短语\n- **Pourquoi**（为什么）：Pourquoi est-ce que tu n'aimes pas le rap ?\n- **Qu'est-ce que**（什么）：Qu'est-ce que tu aimes ?\n- **Où**（哪里）：Où est-ce que tu habites ?\n- **Quand**（何时）：Quand est-ce que tu danses ?\n- **Comment**（如何）：Comment est-ce que tu vas ?\n\n### 否定疑问句\n否定疑问句表示惊讶或确认：\n- **Est-ce que tu n'aimes pas** le rap ?（你不喜欢说唱吗？）\n- **Pourquoi est-ce que tu ne parles pas** français ?（你为什么不说法语？）\n\n## 喜好表达\n- **aimer**（喜欢）：J'aime / Je n'aime pas\n- **adorer**（热爱）：J'adore\n- **préférer**（更喜欢）：Je préfère\n- **détester**（讨厌）：Je déteste\n\n这些动词后面直接跟名词或不定式：J'aime **le jazz**. / J'aime **danser**.\n\n## 总结表格\n\n| 句型 | 肯定 | 否定 |\n|------|------|------|\n| 陈述句 | J'aime le jazz. | Je n'aime pas le jazz. |\n| 疑问句（语调） | Tu aimes le rap ? | Tu n'aimes pas le rap ? |\n| 疑问句（est-ce que） | Est-ce que tu aimes le rap ? | Est-ce que tu n'aimes pas le rap ? |\n| 疑问句（倒装） | Aimes-tu le rap ? | N'aimes-tu pas le rap ? |\n\n**注意**：倒装疑问句中，当动词以元音结尾且主语为 `il/elle/on` 时，需要加 `-t-` 以方便发音：Aime-**t**-il ? Danse-**t**-elle ?"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的否定句形式：J'aime le café.",
+        "options": [
+          "Je n'aime pas le café.",
+          "Je ne aime pas le café.",
+          "Je n'aime le café pas.",
+          "Je ne pas aime le café."
+        ],
+        "answer": 0,
+        "explanation": "否定句结构为 ne + 动词 + pas，且 ne 在元音前省音为 n'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的疑问句形式（est-ce que）：Tu aimes danser.",
+        "options": [
+          "Est-ce que tu aimes danser ?",
+          "Est-ce tu aimes danser ?",
+          "Est-ce que tu aimes danser.",
+          "Est-ce que aimes-tu danser ?"
+        ],
+        "answer": 0,
+        "explanation": "Est-ce que 后接陈述句语序，句末加问号。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je ______ aime pas le rap.（我不喜欢说唱。）",
+        "answer": "n'",
+        "explanation": "否定句中 ne 在元音前省音为 n'。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：______ est-ce que tu n'aimes pas le rap ?（你为什么不喜欢说唱？）",
+        "answer": "Pourquoi",
+        "explanation": "Pourquoi 意为“为什么”，用于询问原因。"
+      }
+    ]
+  },
+  "title": "第6课：否定句与疑问句"
+}

@@ -1,0 +1,273 @@
+{
+  "article": {
+    "paragraphs": [
+      ["Puella rosam habet.", "Fēmina pecūniam habet.", "Rōma est patria mea."],
+      [
+        "Poēta fābulam nārrat.",
+        "Discipula tabulam videt.",
+        "Amīca epistulam scrībit."
+      ],
+      ["Agricola terram arat.", "Nauta stēllam spectat.", "Vīta est schola."]
+    ],
+    "translation": "女孩有一朵玫瑰。女人有钱。罗马是我的祖国。诗人讲述故事。女学生看见写字板。朋友写信。农夫耕地。水手看星星。生活即学校。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salvē, Mārce!", "Quid habēs?"],
+        "translation": "你好，马库斯！你有什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salvē, Lūcia!", "Ego rosam habeō.", "Et tū?"],
+        "translation": "你好，露西亚！我有一朵玫瑰。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego pecūniam habeō.", "Et fābulam legō."],
+        "translation": "我有钱。我还读故事。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Fābulam amās?"],
+        "translation": "你喜欢故事吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ita, fābulam amō.", "Poēta fābulam nārrat."],
+        "translation": "是的，我喜欢故事。诗人讲述故事。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ego quoque fābulam amō.", "Discipula tabulam videt."],
+        "translation": "我也喜欢故事。女学生看见写字板。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Amīca epistulam scrībit.", "Et agricola terram arat."],
+        "translation": "朋友写信。农夫耕地。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Nauta stēllam spectat.", "Vīta est schola."],
+        "translation": "水手看星星。生活即学校。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第一变格法的宾格（Accusative）\n\n拉丁语名词有六个格，每个格在句子中承担不同的语法功能。宾格（accusative）主要表示动词的直接宾语，即动作的承受者。例如：\n\n- **Puella rosam habet.**（女孩有一朵玫瑰。）\n  这里 *rosam* 是 *habet*（有）的直接宾语，因此用宾格。\n- **Fēmina pecūniam habet.**（女人有钱。）\n  *pecūniam* 是 *habet* 的直接宾语。\n\n### 第一变格法名词的宾格词尾\n\n第一变格法名词通常以 **-a** 结尾，属于阴性（少数表示男性的名词如 *poēta* 诗人、*nauta* 水手、*agricola* 农夫也是第一变格法，但为阳性）。其宾格单数词尾为 **-am**，宾格复数词尾为 **-ās**。\n\n以 *rosa*（玫瑰）为例：\n\n| 格 | 单数 | 复数 |\n|----|------|------|\n| 主格 | rosa | rosae |\n| 属格 | rosae | rosārum |\n| 与格 | rosae | rosīs |\n| 宾格 | rosam | rosās |\n| 夺格 | rosā | rosīs |\n| 呼格 | rosa | rosae |\n\n### 宾格的用法\n\n1. **直接宾语**：动词的直接承受者。\n   - *Discipula tabulam videt.*（女学生看见写字板。）\n   - *Amīca epistulam scrībit.*（朋友写信。）\n\n2. **某些介词后**：如 *ad*（向、到）、*in*（进入，表示动态）等。\n   - *Ad scholam ambulō.*（我走向学校。）\n   - *In vīllam intrat.*（他进入别墅。）\n\n### 与主格对比\n\n主格（nominative）是句子的主语，宾格是宾语。比较：\n\n- *Puella rosam videt.*（女孩看见玫瑰。）\n  - *Puella* 主格，主语；*rosam* 宾格，宾语。\n- *Rosa puellam videt.*（玫瑰看见女孩。）\n  - *Rosa* 主格，主语；*puellam* 宾格，宾语。\n\n注意：拉丁语语序灵活，但初学者建议使用主语-宾语-动词（SOV）的典型语序，如上例。\n\n### 动词“有”的表达\n\n拉丁语常用 *habeō*（我有）表示拥有，其现在时变位如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | habeō | habēmus |\n| 第二人称 | habēs | habētis |\n| 第三人称 | habet | habent |\n\n例句：\n- *Ego rosam habeō.*（我有一朵玫瑰。）\n- *Tū pecūniam habēs.*（你有钱。）\n- *Puella fābulam habet.*（女孩有一个故事。）\n\n### 常见第一变格法名词\n\n- *rosa, -ae* f. 玫瑰\n- *pecūnia, -ae* f. 钱\n- *fābula, -ae* f. 故事\n- *tabula, -ae* f. 写字板\n- *epistula, -ae* f. 信\n- *terra, -ae* f. 土地\n- *stēlla, -ae* f. 星星\n- *schola, -ae* f. 学校\n- *poēta, -ae* m. 诗人\n- *nauta, -ae* m. 水手\n- *agricola, -ae* m. 农夫\n\n### 练习提示\n\n在翻译或造句时，先确定动词，再找主语（主格）和宾语（宾格）。例如：\n\n- 农夫耕地：*Agricola terram arat.*\n  - *Agricola* 主格，*terram* 宾格，*arat* 动词。\n- 水手看星星：*Nauta stēllam spectat.*\n  - *Nauta* 主格，*stēllam* 宾格，*spectat* 动词。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 rosa 的宾格单数形式？",
+        "options": ["rosa", "rosae", "rosam", "rosā"],
+        "answer": 2,
+        "explanation": "第一变格法名词宾格单数词尾为 -am，因此 rosa 的宾格单数是 rosam。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在句子 'Puella rosam videt.' 中，rosam 是什么格？",
+        "options": ["主格", "属格", "与格", "宾格"],
+        "answer": 3,
+        "explanation": "rosam 是 videt（看见）的直接宾语，因此用宾格。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号内词的适当形式填空：Fēmina ______ (pecūnia) habet.",
+        "answer": "pecūniam",
+        "explanation": "pecūnia 是 habet 的直接宾语，需用宾格单数 pecūniam。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号内词的适当形式填空：Nauta ______ (stēlla) spectat.",
+        "answer": "stēllam",
+        "explanation": "stēlla 是 spectat 的直接宾语，需用宾格单数 stēllam。"
+      }
+    ]
+  },
+  "title": "第3课：第一变格法的宾格",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "puella",
+        "pronunciation": "/puˈel.la/",
+        "translation": "女孩",
+        "partOfSpeech": "名词",
+        "example": "Puella rosam habet.",
+        "exampleTranslation": "女孩有一朵玫瑰。"
+      },
+      {
+        "word": "rosa",
+        "pronunciation": "/ˈro.sa/",
+        "translation": "玫瑰",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcia! Ego rosam habeō. Et tū?",
+        "exampleTranslation": "你好，露西亚！我有一朵玫瑰。你呢？"
+      },
+      {
+        "word": "habeo",
+        "pronunciation": "/ˈha.be.oː/",
+        "translation": "有",
+        "partOfSpeech": "动词",
+        "example": "Puella rosam habet.",
+        "exampleTranslation": "女孩有一朵玫瑰。"
+      },
+      {
+        "word": "pecunia",
+        "pronunciation": "/peˈkuː.ni.a/",
+        "translation": "钱",
+        "partOfSpeech": "名词",
+        "example": "Ego pecūniam habeō. Et fābulam legō.",
+        "exampleTranslation": "我有钱。我还读故事。"
+      },
+      {
+        "word": "patria",
+        "pronunciation": "/ˈpa.tri.a/",
+        "translation": "祖国",
+        "partOfSpeech": "名词",
+        "example": "Rōma est patria mea.",
+        "exampleTranslation": "罗马是我的祖国。"
+      },
+      {
+        "word": "fabula",
+        "pronunciation": "/ˈfaː.bu.la/",
+        "translation": "故事",
+        "partOfSpeech": "名词",
+        "example": "Ego pecūniam habeō. Et fābulam legō.",
+        "exampleTranslation": "我有钱。我还读故事。"
+      },
+      {
+        "word": "narro",
+        "pronunciation": "/ˈnar.roː/",
+        "translation": "讲述",
+        "partOfSpeech": "动词",
+        "example": "Ita, fābulam amō. Poēta fābulam nārrat.",
+        "exampleTranslation": "是的，我喜欢故事。诗人讲述故事。"
+      },
+      {
+        "word": "tabula",
+        "pronunciation": "/ˈta.bu.la/",
+        "translation": "写字板",
+        "partOfSpeech": "名词",
+        "example": "Ego quoque fābulam amō. Discipula tabulam videt.",
+        "exampleTranslation": "我也喜欢故事。女学生看见写字板。"
+      },
+      {
+        "word": "amica",
+        "pronunciation": "/aˈmiː.ka/",
+        "translation": "女性朋友",
+        "partOfSpeech": "名词",
+        "example": "Amīca epistulam scrībit. Et agricola terram arat.",
+        "exampleTranslation": "朋友写信。农夫耕地。"
+      },
+      {
+        "word": "epistula",
+        "pronunciation": "/eˈpis.tu.la/",
+        "translation": "信",
+        "partOfSpeech": "名词",
+        "example": "Amīca epistulam scrībit. Et agricola terram arat.",
+        "exampleTranslation": "朋友写信。农夫耕地。"
+      },
+      {
+        "word": "scribo",
+        "pronunciation": "/ˈskriː.boː/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Amīca epistulam scrībit. Et agricola terram arat.",
+        "exampleTranslation": "朋友写信。农夫耕地。"
+      },
+      {
+        "word": "terra",
+        "pronunciation": "/ˈter.ra/",
+        "translation": "土地",
+        "partOfSpeech": "名词",
+        "example": "Amīca epistulam scrībit. Et agricola terram arat.",
+        "exampleTranslation": "朋友写信。农夫耕地。"
+      },
+      {
+        "word": "aro",
+        "pronunciation": "/ˈa.roː/",
+        "translation": "耕作",
+        "partOfSpeech": "动词",
+        "example": "Amīca epistulam scrībit. Et agricola terram arat.",
+        "exampleTranslation": "朋友写信。农夫耕地。"
+      },
+      {
+        "word": "stella",
+        "pronunciation": "/ˈstel.la/",
+        "translation": "星星",
+        "partOfSpeech": "名词",
+        "example": "Nauta stēllam spectat. Vīta est schola.",
+        "exampleTranslation": "水手看星星。生活即学校。"
+      },
+      {
+        "word": "specto",
+        "pronunciation": "/ˈspek.toː/",
+        "translation": "观看",
+        "partOfSpeech": "动词",
+        "example": "Nauta stēllam spectat. Vīta est schola.",
+        "exampleTranslation": "水手看星星。生活即学校。"
+      },
+      {
+        "word": "vīta",
+        "pronunciation": "/ˈwiː.ta/",
+        "translation": "生活",
+        "partOfSpeech": "名词",
+        "example": "Nauta stēllam spectat. Vīta est schola.",
+        "exampleTranslation": "水手看星星。生活即学校。"
+      },
+      {
+        "word": "schola",
+        "pronunciation": "/ˈskʰo.la/",
+        "translation": "学校",
+        "partOfSpeech": "名词",
+        "example": "Nauta stēllam spectat. Vīta est schola.",
+        "exampleTranslation": "水手看星星。生活即学校。"
+      },
+      {
+        "word": "salvē",
+        "pronunciation": "/ˈsal.weː/",
+        "translation": "你好",
+        "partOfSpeech": "感叹词",
+        "example": "Salvē, Mārce! Quid habēs?",
+        "exampleTranslation": "你好，马库斯！你有什么？"
+      },
+      {
+        "word": "Lūcia",
+        "pronunciation": "/ˈluː.ki.a/",
+        "translation": "露西亚（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcia! Ego rosam habeō. Et tū?",
+        "exampleTranslation": "你好，露西亚！我有一朵玫瑰。你呢？"
+      },
+      {
+        "word": "legō",
+        "pronunciation": "/ˈle.ɡoː/",
+        "translation": "阅读",
+        "partOfSpeech": "动词",
+        "example": "Ego pecūniam habeō. Et fābulam legō.",
+        "exampleTranslation": "我有钱。我还读故事。"
+      },
+      {
+        "word": "amō",
+        "pronunciation": "/ˈa.moː/",
+        "translation": "爱",
+        "partOfSpeech": "动词",
+        "example": "Fābulam amās?",
+        "exampleTranslation": "你喜欢故事吗？"
+      }
+    ]
+  }
+}

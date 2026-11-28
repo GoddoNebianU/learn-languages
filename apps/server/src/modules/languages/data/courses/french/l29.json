@@ -1,0 +1,261 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Demain, je parlerai à mes amis de mes projets.",
+        "Nous organiserons une fête pour célébrer mon diplôme."
+      ],
+      [
+        "Tu viendras avec ta sœur, n'est-ce pas ?",
+        "Vous apporterez des boissons et des gâteaux."
+      ],
+      [
+        "Ils danseront toute la nuit et nous chanterons ensemble.",
+        "Je serai très heureux de voir tout le monde."
+      ],
+      [
+        "Après la fête, nous ferons un voyage à la montagne.",
+        "Nous aurons beaucoup de temps pour nous reposer."
+      ]
+    ],
+    "translation": "明天，我将和朋友们谈论我的计划。我们将组织一个聚会来庆祝我的毕业。你会和你的妹妹一起来，是吗？你们会带饮料和蛋糕。他们将跳一整夜的舞，我们将一起唱歌。看到所有人我会非常高兴。聚会之后，我们将去山里旅行。我们会有很多时间休息。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Qu'est-ce que tu feras après tes examens ?"],
+        "translation": "考试后你会做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je partirai en vacances avec ma famille.",
+          "Nous irons en Provence."
+        ],
+        "translation": "我会和家人去度假。我们将去普罗旺斯。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Super ! Vous visiterez les champs de lavande ?"],
+        "translation": "太棒了！你们会参观薰衣草田吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, et nous goûterons aussi la cuisine locale.",
+          "Tu viendras avec nous si tu veux."
+        ],
+        "translation": "是的，我们还会品尝当地美食。如果你愿意，可以和我们一起去。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "J'aimerais bien, mais je devrai travailler.",
+          "Je commencerai un stage en juillet."
+        ],
+        "translation": "我很想去，但我得工作。我七月份要开始实习。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Ce n'est pas grave.", "Nous t'enverrons des photos."],
+        "translation": "没关系。我们会给你发照片。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Merci ! Amusez-vous bien !"],
+        "translation": "谢谢！你们玩得开心！",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "demain",
+        "pronunciation": "dəmɛ̃",
+        "translation": "明天",
+        "partOfSpeech": "副词",
+        "example": "Demain, je parlerai à mes amis de mes projets.",
+        "exampleTranslation": "明天，我会和朋友们谈论我的计划。"
+      },
+      {
+        "word": "organiser",
+        "pronunciation": "ɔʁɡanize",
+        "translation": "组织，筹办",
+        "partOfSpeech": "动词",
+        "example": "Nous organiserons une fête pour célébrer mon diplôme.",
+        "exampleTranslation": "我们将组织一场聚会来庆祝我的毕业。"
+      },
+      {
+        "word": "célébrer",
+        "pronunciation": "selebʁe",
+        "translation": "庆祝",
+        "partOfSpeech": "动词",
+        "example": "Nous organiserons une fête pour célébrer mon diplôme.",
+        "exampleTranslation": "我们将组织一场聚会来庆祝我的毕业。"
+      },
+      {
+        "word": "n'est-ce",
+        "pronunciation": "nɛs",
+        "translation": "（构成疑问尾句）不是吗",
+        "partOfSpeech": "助词",
+        "example": "Tu viendras avec ta sœur, n'est-ce pas ?",
+        "exampleTranslation": "你会和你姐姐一起来，不是吗？"
+      },
+      {
+        "word": "apporter",
+        "pronunciation": "apɔʁte",
+        "translation": "带来，携带",
+        "partOfSpeech": "动词",
+        "example": "Vous apporterez des boissons et des gâteaux.",
+        "exampleTranslation": "你们会带饮料和蛋糕来。"
+      },
+      {
+        "word": "boisson",
+        "pronunciation": "bwasɔ̃",
+        "translation": "饮料",
+        "partOfSpeech": "名词",
+        "example": "Vous apporterez des boissons et des gâteaux.",
+        "exampleTranslation": "你们会带饮料和蛋糕来。"
+      },
+      {
+        "word": "nuit",
+        "pronunciation": "nɥi",
+        "translation": "夜晚",
+        "partOfSpeech": "名词",
+        "example": "Ils danseront toute la nuit et nous chanterons ensemble.",
+        "exampleTranslation": "他们会跳一整夜的舞，我们会一起唱歌。"
+      },
+      {
+        "word": "montagne",
+        "pronunciation": "mɔ̃taɲ",
+        "translation": "山，山区",
+        "partOfSpeech": "名词",
+        "example": "Après la fête, nous ferons un voyage à la montagne.",
+        "exampleTranslation": "聚会之后，我们会去山里旅行。"
+      },
+      {
+        "word": "reposer",
+        "pronunciation": "ʁəpoze",
+        "translation": "休息（se reposer）",
+        "partOfSpeech": "动词",
+        "example": "Nous aurons beaucoup de temps pour nous reposer.",
+        "exampleTranslation": "我们会有很多时间休息。"
+      },
+      {
+        "word": "examen",
+        "pronunciation": "ɛɡzamɛ̃",
+        "translation": "考试",
+        "partOfSpeech": "名词",
+        "example": "Qu'est-ce que tu feras après tes examens ?",
+        "exampleTranslation": "考试后你会做什么？"
+      },
+      {
+        "word": "Provence",
+        "pronunciation": "pʁɔvɑ̃s",
+        "translation": "普罗旺斯（法国南部地区）",
+        "partOfSpeech": "名词",
+        "example": "Je partirai en vacances avec ma famille. Nous irons en Provence.",
+        "exampleTranslation": "我会和家人去度假。我们将去普罗旺斯。"
+      },
+      {
+        "word": "champ",
+        "pronunciation": "ʃɑ̃",
+        "translation": "田地，田野",
+        "partOfSpeech": "名词",
+        "example": "Super ! Vous visiterez les champs de lavande ?",
+        "exampleTranslation": "太棒了！你们会参观薰衣草田吗？"
+      },
+      {
+        "word": "lavande",
+        "pronunciation": "/lavɑ̃d/",
+        "translation": "薰衣草",
+        "partOfSpeech": "名词",
+        "example": "Super ! Vous visiterez les champs de lavande ?",
+        "exampleTranslation": "太棒了！你们会参观薰衣草田吗？"
+      },
+      {
+        "word": "goûter",
+        "pronunciation": "/ɡute/",
+        "translation": "品尝",
+        "partOfSpeech": "动词",
+        "example": "Oui, et nous goûterons aussi la cuisine locale. Tu viendras avec nous si tu veux.",
+        "exampleTranslation": "是的，我们还会品尝当地美食。如果你愿意，可以和我们一起去。"
+      },
+      {
+        "word": "local",
+        "pronunciation": "/lɔkal/",
+        "translation": "当地的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, et nous goûterons aussi la cuisine locale. Tu viendras avec nous si tu veux.",
+        "exampleTranslation": "是的，我们还会品尝当地美食。如果你愿意，可以和我们一起去。"
+      },
+      {
+        "word": "stage",
+        "pronunciation": "/staʒ/",
+        "translation": "实习",
+        "partOfSpeech": "名词",
+        "example": "J'aimerais bien, mais je devrai travailler. Je commencerai un stage en juillet.",
+        "exampleTranslation": "我很想去，但我得工作。我七月份要开始实习。"
+      },
+      {
+        "word": "juillet",
+        "pronunciation": "/ʒɥijɛ/",
+        "translation": "七月",
+        "partOfSpeech": "名词",
+        "example": "J'aimerais bien, mais je devrai travailler. Je commencerai un stage en juillet.",
+        "exampleTranslation": "我很想去，但我得工作。我七月份要开始实习。"
+      },
+      {
+        "word": "amuser",
+        "pronunciation": "/amyze/",
+        "translation": "使开心（s'amuser：玩得开心）",
+        "partOfSpeech": "动词",
+        "example": "Merci ! Amusez-vous bien !",
+        "exampleTranslation": "谢谢！你们玩得开心！"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 简单将来时（Le futur simple）\n\n简单将来时用于表达将来发生的动作或状态，相当于英语的 will do。\n\n### 构成\n\n对于大多数动词，简单将来时的构成是：**动词不定式 + 词尾**。词尾如下：\n\n| 人称 | 词尾 | parler（说） | finir（完成） |\n|------|------|--------------|---------------|\n| je | -ai | parlerai | finirai |\n| tu | -as | parleras | finiras |\n| il/elle | -a | parlera | finira |\n| nous | -ons | parlerons | finirons |\n| vous | -ez | parlerez | finirez |\n| ils/elles | -ont | parleront | finiront |\n\n注意：以 -re 结尾的动词（如 prendre, écrire）变为将来时，需去掉词尾的 e，再加词尾。例如：\n- prendre → je prendrai\n- écrire → j'écrirai\n\n### 不规则动词的将来时词根\n\n许多常用动词的将来时词根不规则，但词尾相同。常见的不规则词根：\n\n| 动词 | 含义 | 将来时词根 | 示例（je） |\n|------|------|------------|------------|\n| être | 是 | ser- | je serai |\n| avoir | 有 | aur- | j'aurai |\n| aller | 去 | ir- | j'irai |\n| faire | 做 | fer- | je ferai |\n| venir | 来 | viendr- | je viendrai |\n| voir | 看见 | verr- | je verrai |\n| pouvoir | 能够 | pourr- | je pourrai |\n| vouloir | 想要 | voudr- | je voudrai |\n| devoir | 应该 | devr- | je devrai |\n| savoir | 知道 | saur- | je saurai |\n| envoyer | 发送 | enverr- | j'enverrai |\n\n### 用法\n\n1. 表达将来发生的动作：\n   - Demain, je partirai à Paris. （明天我将出发去巴黎。）\n   - Nous visiterons le musée. （我们将参观博物馆。）\n\n2. 表达预测或假设：\n   - Il pleuvra demain. （明天会下雨。）\n   - Tu réussiras, j'en suis sûr. （你会成功的，我确信。）\n\n3. 与时间状语连用：\n   - L'année prochaine, nous irons en Espagne. （明年我们将去西班牙。）\n   - Dans deux jours, elle reviendra. （两天后她会回来。）\n\n### 与最近将来时的区别\n\n最近将来时（aller + 不定式）表示即将发生的动作，而简单将来时表示较远的将来或更正式。\n- Je vais partir maintenant. （我现在就要走了。）\n- Je partirai dans une semaine. （我一周后出发。）\n\n### 注意\n\n简单将来时的词尾与 avoir 的现在时变位相似（ai, as, a, ons, ez, ont），但注意 nous 和 vous 的词尾 -ons/-ez 与现在时相同，需根据上下文区分。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Demain, nous ______ au cinéma.",
+        "options": ["allons", "irons", "allions", "irions"],
+        "answer": 1,
+        "explanation": "简单将来时表示将来发生的动作，aller 的将来时词根是 ir-，nous 的词尾是 -ons，所以是 irons。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Tu ______ tes devoirs ce soir.",
+        "options": ["feras", "fais", "faisais", "ferais"],
+        "answer": 0,
+        "explanation": "简单将来时表示将来，faire 的将来时词根是 fer-，tu 的词尾是 -as，所以是 feras。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词的正确形式填空：Ils ______ (avoir) beaucoup de temps demain.",
+        "answer": "auront",
+        "explanation": "avoir 的将来时词根是 aur-，ils 的词尾是 -ont，所以是 auront。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用动词的正确形式填空：Je ______ (être) là à huit heures.",
+        "answer": "serai",
+        "explanation": "être 的将来时词根是 ser-，je 的词尾是 -ai，所以是 serai。"
+      }
+    ]
+  },
+  "title": "第29课：简单将来时"
+}

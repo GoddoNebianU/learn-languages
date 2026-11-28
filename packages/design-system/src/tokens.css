@@ -221,7 +221,7 @@
   box-sizing: border-box;
 }
 
-/* 兜底 border-color（Tailwind v4 预检不再默认设置）；必须用源变量 --border，否则 sciences bridge 失效 */
+/* 兜底 border-color（Tailwind v4 预检不再默认设置）；必须用源变量 --border，否则主题切换时 border-color 不更新 */
 @layer base {
   *,
   ::after,

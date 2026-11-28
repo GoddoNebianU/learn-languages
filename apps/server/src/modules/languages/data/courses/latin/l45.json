@@ -1,0 +1,139 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus dicit amicum suum Romam venire.",
+        "Amicus, nomine Lucius, multas res de urbe narrat.",
+        "Marcus putat Lucium verum dicere."
+      ],
+      [
+        "Lucius dicit se multos homines in foro vidisse.",
+        "Narrat mercatores magna voce clamare et pueros per vias currere.",
+        "Marcus audit haec verba et laetus est."
+      ],
+      [
+        "Lucius dicit se cras ad villam Marci iturum esse.",
+        "Marcus respondet se amicum libenter accepturum esse.",
+        "Ambo gaudent et de adventu cogitant."
+      ]
+    ],
+    "translation": "马库斯说他的朋友要来罗马。这位名叫卢修斯的朋友讲述了许多关于这座城市的事情。马库斯认为卢修斯说的是真话。\n卢修斯说他在广场上看到了许多人。他讲述商人们大声叫卖，男孩们在街上奔跑。马库斯听到这些话，感到很高兴。\n卢修斯说他明天要去马库斯的别墅。马库斯回答说他将很高兴接待朋友。两人都很高兴，并想着（朋友的）即将到来/到访。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Audivi Marcum dicere amicum suum Romam venire."],
+        "translation": "我听说马库斯说他的朋友要来罗马。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Verum est. Lucius, amicus meus, heri advenit."],
+        "translation": "是真的。我的朋友卢修斯昨天到了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Dicitur eum multas res mirabiles narrare."],
+        "translation": "据说他讲了许多奇妙的事情。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita vero. Narrat se multos homines in foro vidisse."],
+        "translation": "确实如此。他讲述自己在广场上看到了许多人。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Audivi eum dicere se cras ad villam tuam iturum esse."],
+        "translation": "我听说他说他明天要去你的别墅。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Recte audivisti. Ego respondi me eum libenter accepturum esse."
+        ],
+        "translation": "你听得很对。我回答说我将很高兴接待他。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Puto vos ambos laetos esse."],
+        "translation": "我想你们两个都很高兴。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Certe. Spero nos multa simul acturos esse."],
+        "translation": "当然。我希望我们将一起做许多事情。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 间接陈述（宾格+不定式）\n\n拉丁语中，转述别人的话或想法时，通常使用“间接陈述”结构。这种结构由两部分组成：\n1. 一个表示“说、认为、知道、听说”等意义的动词（如 dico, puto, audio, scio, narro）。\n2. 一个“宾格+不定式”短语，其中宾格是间接陈述的主语，不定式是间接陈述的谓语。\n\n### 基本结构\n\n**主句动词 + 宾格名词/代词 + 不定式**\n\n例如：\n- **Marcus dicit amicum venire.** 马库斯说朋友要来。\n  - 主句动词：dicit（他说）\n  - 宾格：amicum（朋友，宾格）\n  - 不定式：venire（来）\n\n### 时态对应关系\n\n间接陈述中的不定式时态取决于原话的时态，以及主句动词的时态。规则如下：\n\n| 原话时态 | 间接陈述中的不定式 | 示例 |\n|---------|-------------------|------|\n| 现在时 | 现在不定式 | Dicit se venire.（他说他正在来/他来。） |\n| 过去时（未完成时、完成时、过去完成时） | 完成不定式 | Dicit se venisse.（他说他来过/已经来了。） |\n| 将来时 | 将来不定式 | Dicit se venturum esse.（他说他将要来。） |\n\n注意：\n- 现在不定式：动词的现在时不定式，如 venire, videre, esse。\n- 完成不定式：动词的完成时不定式，由完成词干 + -isse 构成，如 venisse（来过）、vidisse（看过）、fuisse（曾是）。\n- 将来不定式：由将来主动分词 + esse 构成，如 venturum esse（将要来）、visurum esse（将要看）、futurum esse（将是）。将来主动分词有性、数变化，需与宾格主语保持一致。\n\n### 人称代词在间接陈述中的使用\n\n当间接陈述的主语与主句主语相同时，使用反身代词 **se**（他自己/她自己/他们自己），宾格形式为 **se**。\n\n例如：\n- **Dicit se venire.** 他说他（自己）来。\n- **Putat se bene facere.** 他认为自己做得很好。\n\n当间接陈述的主语与主句主语不同时，使用相应的人称代词宾格（eum, eam, eos, eas 等）。\n\n例如：\n- **Dicit eum venire.** 他说他（另一个人）来。\n- **Audio eam canere.** 我听说她唱歌。\n\n### 常见主句动词\n\n以下动词常用于引导间接陈述：\n- **dico, dicere, dixi, dictum**：说\n- **puto, putare, putavi, putatum**：认为\n- **audio, audire, audivi, auditum**：听见，听说\n- **scio, scire, scivi, scitum**：知道\n- **narro, narrare, narravi, narratum**：讲述\n- **video, videre, vidi, visum**：看见\n- **spero, sperare, speravi, speratum**：希望\n\n### 例句分析\n\n1. **Marcus dicit amicum suum Romam venire.**\n   - 马库斯说他的朋友要来罗马。\n   - 主句动词：dicit\n   - 宾格主语：amicum suum（他的朋友）\n   - 不定式：venire（来）\n   - 原话可能是：Amicus meus Romam venit.（我的朋友来罗马。）\n\n2. **Lucius dicit se multos homines in foro vidisse.**\n   - 卢修斯说他在广场上看到了许多人。\n   - 主句动词：dicit\n   - 宾格主语：se（他自己）\n   - 不定式：vidisse（看到过，完成不定式）\n   - 原话可能是：Multos homines in foro vidi.（我在广场上看到了许多人。）\n\n3. **Lucius dicit se cras ad villam Marci iturum esse.**\n   - 卢修斯说他明天要去马库斯的别墅。\n   - 主句动词：dicit\n   - 宾格主语：se（他自己）\n   - 不定式：iturum esse（将要去，将来不定式，阳性单数与 se 一致）\n   - 原话可能是：Cras ad villam Marci ibo.（明天我要去马库斯的别墅。）\n\n### 注意事项\n\n- 间接陈述中的宾格主语必须与不定式的逻辑主语一致，且不定式的时态要反映原话的时态。\n- 如果原话是否定句，否定词通常放在不定式之前，如 **Dicit se non venire.**（他说他不来。）\n- 间接陈述可以嵌套，例如：**Audio Marcum dicere Lucium venturum esse.**（我听说马库斯说卢修斯要来。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的间接陈述形式：Marcus dicit amicum ______.",
+        "options": ["venit", "venire", "venisse", "venturum esse"],
+        "answer": 1,
+        "explanation": "主句动词 dicit 是现在时，原话是现在时，所以用现在不定式 venire。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的间接陈述形式：Lucius dicit se multos homines ______.",
+        "options": ["videt", "videre", "vidisse", "visurum esse"],
+        "answer": 2,
+        "explanation": "原话是过去时（看到了），所以用完成不定式 vidisse。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的不定式填空：Marcus putat Lucium verum ______.（说）",
+        "answer": "dicere",
+        "explanation": "putat 是现在时，原话是现在时，用现在不定式 dicere。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的不定式填空：Lucius dicit se cras ad villam Marci ______.（将要去）",
+        "answer": "iturum esse",
+        "explanation": "原话是将来时，用将来不定式 iturum esse，且与主语 se 保持性数一致（阳性单数）。"
+      }
+    ]
+  },
+  "title": "第45课：间接陈述",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "adventus",
+        "pronunciation": "/adˈwen.tus/",
+        "translation": "到来",
+        "partOfSpeech": "名词",
+        "example": "Ambo gaudent et de adventu cogitant.",
+        "exampleTranslation": "两人都很高兴，并想着他的到来。"
+      },
+      {
+        "word": "recte",
+        "pronunciation": "/ˈrek.teː/",
+        "translation": "正确地",
+        "partOfSpeech": "副词",
+        "example": "Recte audivisti. Ego respondi me eum libenter accepturum esse.",
+        "exampleTranslation": "你听得很对。我回答说我将很高兴接待他。"
+      },
+      {
+        "word": "simul",
+        "pronunciation": "/ˈsi.mul/",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "Certe. Spero nos multa simul acturos esse.",
+        "exampleTranslation": "当然。我希望我们将一起做许多事情。"
+      }
+    ]
+  }
+}

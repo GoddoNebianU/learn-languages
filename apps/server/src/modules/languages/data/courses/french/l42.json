@@ -1,0 +1,235 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Je suis désolé que tu aies perdu ton emploi.",
+        "C'est vraiment triste."
+      ],
+      [
+        "Il est dommage que nous n'ayons pas pu nous voir hier.",
+        "J'aurais aimé te parler."
+      ],
+      [
+        "Bien que vous ayez fait de votre mieux, le résultat n'est pas là.",
+        "Je comprends votre frustration."
+      ],
+      [
+        "Je regrette qu'elle soit partie sans dire au revoir.",
+        "Nous espérons qu'elle reviendra bientôt."
+      ]
+    ],
+    "translation": "我很抱歉你失去了工作。这真的很令人难过。很遗憾我们昨天没能见面。我本想和你谈谈。尽管你们已经尽了最大努力，但结果并不理想。我理解你们的沮丧。我很遗憾她不辞而别。我们希望她很快回来。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je suis vraiment désolée que tu aies échoué à ton examen."
+        ],
+        "translation": "我真的很抱歉你考试没通过。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Merci, c'est gentil.",
+          "Je regrette de ne pas avoir assez travaillé."
+        ],
+        "translation": "谢谢，你真好。我后悔没有足够努力。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Il est dommage que tu n'aies pas eu plus de temps."],
+        "translation": "很遗憾你没有更多时间。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, bien que j'aie fait des efforts, ce n'était pas suffisant."
+        ],
+        "translation": "是的，尽管我付出了努力，但还是不够。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Je suis triste que tu sois si déçu."],
+        "translation": "你如此失望，我很难过。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Je souhaite que mes parents ne soient pas trop fâchés."],
+        "translation": "我希望我父母不要太生气。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je suis sûre qu'ils comprendront.",
+          "Tout le monde peut échouer."
+        ],
+        "translation": "我相信他们会理解的。每个人都有可能失败。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je préférerais que tu ne me rappelles pas cette histoire."
+        ],
+        "translation": "我宁愿你不要再提这件事了。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "désolé",
+        "pronunciation": "/dezɔle/",
+        "translation": "抱歉的，遗憾的",
+        "partOfSpeech": "形容词",
+        "example": "Je suis vraiment désolée que tu aies échoué à ton examen.",
+        "exampleTranslation": "我真的很抱歉你考试没通过。"
+      },
+      {
+        "word": "résultat",
+        "pronunciation": "/ʁezylta/",
+        "translation": "结果，成果",
+        "partOfSpeech": "名词",
+        "example": "Bien que vous ayez fait de votre mieux, le résultat n'est pas là.",
+        "exampleTranslation": "尽管你已经尽了最大努力，但结果却不理想。"
+      },
+      {
+        "word": "frustration",
+        "pronunciation": "/fʁystʁasjɔ̃/",
+        "translation": "沮丧，挫败感",
+        "partOfSpeech": "名词",
+        "example": "Je comprends votre frustration.",
+        "exampleTranslation": "我理解你的沮丧。"
+      },
+      {
+        "word": "regretter",
+        "pronunciation": "/ʁəɡʁete/",
+        "translation": "后悔，遗憾",
+        "partOfSpeech": "动词",
+        "example": "Merci, c'est gentil. Je regrette de ne pas avoir assez travaillé.",
+        "exampleTranslation": "谢谢，你真好。我后悔没有足够努力。"
+      },
+      {
+        "word": "sans",
+        "pronunciation": "/sɑ̃/",
+        "translation": "没有，不",
+        "partOfSpeech": "后置词",
+        "example": "Je regrette qu'elle soit partie sans dire au revoir.",
+        "exampleTranslation": "我很遗憾她不告而别。"
+      },
+      {
+        "word": "espérer",
+        "pronunciation": "/ɛspeʁe/",
+        "translation": "希望，期望",
+        "partOfSpeech": "动词",
+        "example": "Nous espérons qu'elle reviendra bientôt.",
+        "exampleTranslation": "我们希望她很快就会回来。"
+      },
+      {
+        "word": "revenir",
+        "pronunciation": "/ʁəvəniʁ/",
+        "translation": "回来，返回",
+        "partOfSpeech": "动词",
+        "example": "Nous espérons qu'elle reviendra bientôt.",
+        "exampleTranslation": "我们希望她很快就会回来。"
+      },
+      {
+        "word": "échouer",
+        "pronunciation": "/eʃue/",
+        "translation": "失败，未通过",
+        "partOfSpeech": "动词",
+        "example": "Je suis vraiment désolée que tu aies échoué à ton examen.",
+        "exampleTranslation": "我真的很抱歉你考试没通过。"
+      },
+      {
+        "word": "effort",
+        "pronunciation": "/efɔʁ/",
+        "translation": "努力，尽力",
+        "partOfSpeech": "名词",
+        "example": "Oui, bien que j'aie fait des efforts, ce n'était pas suffisant.",
+        "exampleTranslation": "是的，尽管我付出了努力，但还是不够。"
+      },
+      {
+        "word": "suffire",
+        "pronunciation": "/syfiʁ/",
+        "translation": "足够，足以",
+        "partOfSpeech": "动词",
+        "example": "Oui, bien que j'aie fait des efforts, ce n'était pas suffisant.",
+        "exampleTranslation": "是的，尽管我付出了努力，但还是不够。"
+      },
+      {
+        "word": "décevoir",
+        "pronunciation": "/desəvwaʁ/",
+        "translation": "使失望",
+        "partOfSpeech": "动词",
+        "example": "Je suis triste que tu sois si déçu.",
+        "exampleTranslation": "你如此失望，我很难过。"
+      },
+      {
+        "word": "fâcher",
+        "pronunciation": "/fɑʃe/",
+        "translation": "使生气，使恼火",
+        "partOfSpeech": "动词",
+        "example": "Je souhaite que mes parents ne soient pas trop fâchés.",
+        "exampleTranslation": "我希望我父母不要太生气。"
+      },
+      {
+        "word": "rappeler",
+        "pronunciation": "/ʁaple/",
+        "translation": "使想起，提醒",
+        "partOfSpeech": "动词",
+        "example": "Je préférerais que tu ne me rappelles pas cette histoire.",
+        "exampleTranslation": "我宁愿你不要再提这件事了。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 虚拟式过去时（Le subjonctif passé）\n\n虚拟式过去时用于表达在现在之前已经完成的动作，且该动作发生在需要虚拟式的语境中（如情感、遗憾、判断等）。\n\n### 构成\n\n由助动词 **avoir** 或 **être** 的虚拟式现在时 + 过去分词构成。\n\n#### 助动词 avoir 的虚拟式现在时\n\n| 人称 | 形式 |\n|------|------|\n| que j' | aie |\n| que tu | aies |\n| qu'il/elle | ait |\n| que nous | ayons |\n| que vous | ayez |\n| qu'ils/elles | aient |\n\n#### 助动词 être 的虚拟式现在时\n\n| 人称 | 形式 |\n|------|------|\n| que je | sois |\n| que tu | sois |\n| qu'il/elle | soit |\n| que nous | soyons |\n| que vous | soyez |\n| qu'ils/elles | soient |\n\n**过去分词**：第一组动词 -er → -é；第二组 -ir → -i；不规则动词需单独记忆。\n\n### 用法\n\n1. 表达情感或遗憾：\n   - Je suis désolé que tu **aies perdu** ton emploi. （我很抱歉你失去了工作。）\n   - Je regrette qu'elle **soit partie** sans dire au revoir. （我很遗憾她不辞而别。）\n\n2. 表达判断或必要性：\n   - Il est dommage que nous **n'ayons pas pu** nous voir. （很遗憾我们没能见面。）\n   - Il est important que vous **ayez fini** avant midi. （你们中午前完成很重要。）\n\n3. 用于连词 que 引导的从句，主句表达情感、意愿、怀疑等：\n   - Bien que vous **ayez fait** de votre mieux... （尽管你们已经尽了最大努力……）\n   - Je souhaite que mes parents **ne soient pas** fâchés. （我希望父母没有生气。）\n\n### 与虚拟式现在时的区别\n\n- 虚拟式现在时：表示现在或将来发生的动作。\n  - Je suis content que tu **sois** là. （我很高兴你在这里。）\n- 虚拟式过去时：表示先于主句动作发生的动作。\n  - Je suis content que tu **aies été** là hier. （我很高兴你昨天在那里。）\n\n### 注意\n\n- 助动词的选择与复合过去时一致：大多数动词用 avoir，少数移动动词（如 aller, venir, partir 等）用 être，且过去分词需与主语性数配合。\n- 虚拟式过去时不能单独使用，必须出现在虚拟式语境中。\n\n### 例句对比\n\n| 虚拟式现在时 | 虚拟式过去时 |\n|--------------|--------------|\n| que je parle | que j'aie parlé |\n| que tu ailles | que tu sois allé(e) |\n| qu'il fasse | qu'il ait fait |\n| que nous venions | que nous soyons venu(e)s |\n| que vous preniez | que vous ayez pris |\n| qu'ils partent | qu'ils soient partis |\n\n掌握虚拟式过去时能更细腻地表达情感和遗憾，是高级法语的重要语法点。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Je suis désolé que tu ______ ton emploi.",
+        "options": ["aies perdu", "as perdu", "avais perdu", "perdes"],
+        "answer": 0,
+        "explanation": "主句表达情感（désolé），从句需用虚拟式；动作已发生，故用虚拟式过去时：que tu aies perdu。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Il est dommage que nous ______ hier.",
+        "options": [
+          "n'ayons pas pu venir",
+          "ne pouvons pas venir",
+          "ne pourrons pas venir",
+          "ne pouvions pas venir"
+        ],
+        "answer": 0,
+        "explanation": "Il est dommage que 引导虚拟式；hier 表示过去，需用虚拟式过去时：n'ayons pas pu venir。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Bien que vous ______ (faire) de votre mieux, le résultat n'est pas là.",
+        "answer": "ayez fait",
+        "explanation": "Bien que 引导虚拟式；动作已完成，用虚拟式过去时：ayez fait。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：Je regrette qu'elle ______ (partir) sans dire au revoir.",
+        "answer": "soit partie",
+        "explanation": "Je regrette que 引导虚拟式；partir 用 être 作助动词，过去分词需与主语 elle 配合：soit partie。"
+      }
+    ]
+  },
+  "title": "第42课：虚拟式过去时"
+}

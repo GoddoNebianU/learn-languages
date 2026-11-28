@@ -1,0 +1,311 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōma est urbs magna et antīqua.",
+        "In urbe sunt multa et pulchra aedificia."
+      ],
+      [
+        "Amīcī meī in forō ambulant.",
+        "Forum est locus populōsus et clārus.",
+        "Ibi sunt templa deōrum et statuae virōrum clārōrum."
+      ],
+      [
+        "Servus amīcī meī in viā stat.",
+        "Dominus servum ad forum mittit.",
+        "Servus cum dominō ad forum venit."
+      ],
+      ["Multī virī et puerī in forō sunt.", "Puerī cum amīcīs in viā lūdunt."]
+    ],
+    "translation": "罗马是一座伟大而古老的城市。城中有许多美丽的建筑。我的朋友们在广场上散步。广场是一个热闹而著名的地方。那里有众神的神庙和名人的雕像。我朋友的奴隶站在街上。主人派奴隶去广场。奴隶和主人一起来到广场。许多男人和男孩在广场上。男孩们和朋友们在街上玩耍。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salvē, Lūcī!", "Ubi est Rōma?"],
+        "translation": "你好，卢修斯！罗马在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Rōma in Italiā est.", "Rōma est urbs magna et antīqua."],
+        "translation": "罗马在意大利。罗马是一座伟大而古老的城市。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid in urbe est?"],
+        "translation": "城里有什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "In urbe sunt multa aedificia, templa, et statuae.",
+          "Forum est locus clārus."
+        ],
+        "translation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quis in forō est?"],
+        "translation": "谁在广场上？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Multī virī et puerī in forō sunt.",
+          "Amīcī meī in forō ambulant."
+        ],
+        "translation": "许多男人和男孩在广场上。我的朋友们在广场上散步。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid servus facit?"],
+        "translation": "奴隶在做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Servus ad forum venit.", "Dominus servum mittit."],
+        "translation": "奴隶来到广场。主人派奴隶去。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第二变格法阳性名词\n\n多数第二变格法阳性名词以 -us 结尾，少数以 -er/-r 结尾（如 puer, vir）；中性名词以 -um 结尾。本课先学习阳性名词，其词干通过去掉属格单数词尾 -ī 得到。\n\n### 变格表：servus（奴隶）\n\n| 格 | 单数 | 复数 |\n| --- | --- | --- |\n| 主格 | servus | servī |\n| 属格 | servī | servōrum |\n| 与格 | servō | servīs |\n| 宾格 | servum | servōs |\n| 夺格 | servō | servīs |\n| 呼格 | serve | servī |\n\n### 用法说明\n\n- **主格**：作主语，如 *Servus in viā stat.*（奴隶站在街上。）\n- **属格**：表示所有关系，如 *servus dominī*（主人的奴隶）。\n- **与格**：作间接宾语，如 *Dominus servō pecūniam dat.*（主人给奴隶钱。）\n- **宾格**：作直接宾语，如 *Dominus servum mittit.*（主人派奴隶。）\n- **夺格**：表示手段、方式、伴随等，常与介词连用，如 *cum servō*（与奴隶一起）。\n- **呼格**：用于直接称呼，如 *Serve!*（奴隶！）。\n\n### 常见阳性名词\n\n| 拉丁语 | 中文 |\n| --- | --- |\n| amīcus, amīcī m. | 朋友 |\n| dominus, dominī m. | 主人 |\n| servus, servī m. | 奴隶 |\n| vir, virī m. | 男人 |\n| puer, puerī m. | 男孩 |\n| locus, locī m. | 地方 |\n| deus, deī m. | 神 |\n\n注意：*puer* 变格时保留 e（如 *puerī*）；*vir* 本身没有 e 可保留（如 *virī*）。\n\n### 动词第一变位现在时\n\n第一变位动词以 -āre 结尾，词干去掉 -re 得到。以 *amāre*（爱）为例：\n\n| 人称 | 单数 | 复数 |\n| --- | --- | --- |\n| 第一人称 | amō | amāmus |\n| 第二人称 | amās | amātis |\n| 第三人称 | amat | amant |\n\n本课出现的动词 *ambulāre*（散步）、*mittere*（派，第三变位）等，注意 *mittere* 不属于第一变位，其现在时变位为：mittō, mittis, mittit, mittimus, mittitis, mittunt。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 servus 的属格复数？",
+        "options": ["servī", "servōrum", "servōs", "servīs"],
+        "answer": 1,
+        "explanation": "第二变格法阳性名词属格复数词尾是 -ōrum，所以 servus 的属格复数是 servōrum。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 “Dominus servum mittit.” 中 servum 是什么格？",
+        "options": ["主格", "属格", "宾格", "夺格"],
+        "answer": 2,
+        "explanation": "servum 是宾格单数，作动词 mittit 的直接宾语。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请用 amīcus 的正确形式填空：Multī ____ in forō sunt.（许多朋友在广场上。）",
+        "answer": "amīcī",
+        "explanation": "主语是复数，需要主格复数 amīcī。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请用 servus 的正确形式填空：Dominus cum ____ ad forum venit.（主人与奴隶一起来到广场。）",
+        "answer": "servō",
+        "explanation": "介词 cum 后接夺格，servus 的夺格单数是 servō。"
+      }
+    ]
+  },
+  "title": "第5课：第二变格法阳性名词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "antīquus",
+        "pronunciation": "/anˈtiː.kʷus/",
+        "translation": "古老的",
+        "partOfSpeech": "形容词",
+        "example": "Rōma in Italiā est. Rōma est urbs magna et antīqua.",
+        "exampleTranslation": "罗马在意大利。罗马是一座伟大而古老的城市。"
+      },
+      {
+        "word": "multus",
+        "pronunciation": "/ˈmul.tus/",
+        "translation": "许多的",
+        "partOfSpeech": "形容词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "aedificium",
+        "pronunciation": "/ae̯.diˈfi.ki.um/",
+        "translation": "建筑物",
+        "partOfSpeech": "名词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "amīcus",
+        "pronunciation": "/aˈmiː.kus/",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "Multī virī et puerī in forō sunt. Amīcī meī in forō ambulant.",
+        "exampleTranslation": "许多男人和男孩在广场上。我的朋友们在广场上散步。"
+      },
+      {
+        "word": "forum",
+        "pronunciation": "/ˈfo.rum/",
+        "translation": "广场",
+        "partOfSpeech": "名词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "locus",
+        "pronunciation": "/ˈlo.kus/",
+        "translation": "地方",
+        "partOfSpeech": "名词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "populōsus",
+        "pronunciation": "/po.puˈloː.sus/",
+        "translation": "人口众多的",
+        "partOfSpeech": "形容词",
+        "example": "Forum est locus populōsus et clārus.",
+        "exampleTranslation": "广场是一个人口众多且著名的地方。"
+      },
+      {
+        "word": "clārus",
+        "pronunciation": "/ˈklaː.rus/",
+        "translation": "著名的",
+        "partOfSpeech": "形容词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "ibi",
+        "pronunciation": "/ˈi.bi/",
+        "translation": "在那里",
+        "partOfSpeech": "副词",
+        "example": "Ibi sunt templa deōrum et statuae virōrum clārōrum.",
+        "exampleTranslation": "那里有众神的神庙和著名人物的雕像。"
+      },
+      {
+        "word": "templum",
+        "pronunciation": "/ˈtem.plum/",
+        "translation": "神庙",
+        "partOfSpeech": "名词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "deus",
+        "pronunciation": "/ˈde.us/",
+        "translation": "神",
+        "partOfSpeech": "名词",
+        "example": "Ibi sunt templa deōrum et statuae virōrum clārōrum.",
+        "exampleTranslation": "那里有众神的神庙和著名人物的雕像。"
+      },
+      {
+        "word": "statua",
+        "pronunciation": "/ˈsta.tu.a/",
+        "translation": "雕像",
+        "partOfSpeech": "名词",
+        "example": "In urbe sunt multa aedificia, templa, et statuae. Forum est locus clārus.",
+        "exampleTranslation": "城中有许多建筑、神庙和雕像。广场是一个著名的地方。"
+      },
+      {
+        "word": "clarus",
+        "pronunciation": "/ˈklaː.rus/",
+        "translation": "著名的，杰出的",
+        "partOfSpeech": "形容词",
+        "example": "Ibi sunt templa deōrum et statuae virōrum clārōrum.",
+        "exampleTranslation": "那里有众神的神庙和著名人物的雕像。"
+      },
+      {
+        "word": "servus",
+        "pronunciation": "/ˈser.wus/",
+        "translation": "奴隶",
+        "partOfSpeech": "名词",
+        "example": "Quid servus facit?",
+        "exampleTranslation": "奴隶在做什么？"
+      },
+      {
+        "word": "amicus",
+        "pronunciation": "/aˈmiː.kus/",
+        "translation": "朋友",
+        "partOfSpeech": "名词",
+        "example": "Servus amīcī meī in viā stat.",
+        "exampleTranslation": "我朋友的奴隶站在街上。"
+      },
+      {
+        "word": "sto",
+        "pronunciation": "/stoː/",
+        "translation": "站立",
+        "partOfSpeech": "动词",
+        "example": "Servus amīcī meī in viā stat.",
+        "exampleTranslation": "我朋友的奴隶站在街上。"
+      },
+      {
+        "word": "dominus",
+        "pronunciation": "/ˈdo.mi.nus/",
+        "translation": "主人",
+        "partOfSpeech": "名词",
+        "example": "Servus ad forum venit. Dominus servum mittit.",
+        "exampleTranslation": "奴隶来到广场。主人派奴隶去。"
+      },
+      {
+        "word": "ad",
+        "pronunciation": "/ad/",
+        "translation": "到，向",
+        "partOfSpeech": "介词",
+        "example": "Servus ad forum venit. Dominus servum mittit.",
+        "exampleTranslation": "奴隶来到广场。主人派奴隶去。"
+      },
+      {
+        "word": "mitto",
+        "pronunciation": "/ˈmit.toː/",
+        "translation": "派遣，送",
+        "partOfSpeech": "动词",
+        "example": "Servus ad forum venit. Dominus servum mittit.",
+        "exampleTranslation": "奴隶来到广场。主人派奴隶去。"
+      },
+      {
+        "word": "cum",
+        "pronunciation": "/kum/",
+        "translation": "和，与",
+        "partOfSpeech": "连词",
+        "example": "Servus cum dominō ad forum venit.",
+        "exampleTranslation": "奴隶和主人一起来到广场。"
+      },
+      {
+        "word": "venio",
+        "pronunciation": "/ˈwe.ni.oː/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "Servus ad forum venit. Dominus servum mittit.",
+        "exampleTranslation": "奴隶来到广场。主人派奴隶去。"
+      },
+      {
+        "word": "ludo",
+        "pronunciation": "/ˈluː.doː/",
+        "translation": "玩，玩耍",
+        "partOfSpeech": "动词",
+        "example": "Puerī cum amīcīs in viā lūdunt.",
+        "exampleTranslation": "男孩们和朋友们在街上玩耍。"
+      },
+      {
+        "word": "Lucius",
+        "pronunciation": "/ˈluː.ki.us/",
+        "translation": "卢修斯（罗马人名）",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcī! Ubi est Rōma?",
+        "exampleTranslation": "你好，卢修斯！罗马在哪里？"
+      },
+      {
+        "word": "facio",
+        "pronunciation": "/ˈfa.ki.oː/",
+        "translation": "做，干",
+        "partOfSpeech": "动词",
+        "example": "Quid servus facit?",
+        "exampleTranslation": "奴隶在做什么？"
+      }
+    ]
+  }
+}

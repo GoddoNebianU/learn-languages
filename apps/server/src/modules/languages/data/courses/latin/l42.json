@@ -1,0 +1,242 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē in templō deōs ōrāmus.",
+        "Sacerdōs verba sacra dīcit, et populus tacet."
+      ],
+      [
+        "Mārcus: “Deī, vōs ōrō ut pācem nōbīs dētis.”",
+        "Lūcia: “Utinam fēlīcēs sīmus et bonam fortūnam habeāmus!”"
+      ],
+      [
+        "Sacerdōs: “Deī vōs audiant et vōta vestra accipiant.”",
+        "Populus: “Fīat voluntās deōrum!”"
+      ],
+      [
+        "Post precēs, Mārcus et Lūcia ē templō exeunt.",
+        "Spērāmus ut deī nōs semper ament."
+      ]
+    ],
+    "translation": "今天我们在神庙中向众神祈祷。祭司说着神圣的话语，众人沉默。马库斯说：“众神啊，我祈求你们赐予我们和平。”露琪亚说：“但愿我们幸福，并拥有好运！”祭司说：“愿众神垂听你们，接纳你们的誓言。”众人说：“愿众神的旨意成就！”祈祷之后，马库斯和露琪亚走出神庙。我们希望众神永远爱我们。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Deī, vōs ōrō ut pācem nōbīs dētis."],
+        "translation": "众神啊，我祈求你们赐予我们和平。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Utinam fēlīcēs sīmus et bonam fortūnam habeāmus!"],
+        "translation": "但愿我们幸福，并拥有好运！",
+        "gender": "female"
+      },
+      {
+        "speaker": "Sacerdōs",
+        "sentences": ["Deī vōs audiant et vōta vestra accipiant."],
+        "translation": "愿众神垂听你们，接纳你们的誓言。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Populus",
+        "sentences": ["Fīat voluntās deōrum!"],
+        "translation": "愿众神的旨意成就！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Spērō ut deī nōs semper ament."],
+        "translation": "我希望众神永远爱我们。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lūcia",
+        "sentences": ["Ego quoque spērō ut pāx in terrā sit."],
+        "translation": "我也希望地上有和平。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Sacerdōs",
+        "sentences": ["Ōrāte, ut deī vōbīs faveant."],
+        "translation": "祈祷吧，愿众神眷顾你们。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Mārcus",
+        "sentences": ["Ōrāmus ut deī nōs audiant."],
+        "translation": "我们祈祷众神垂听我们。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 虚拟式现在时\n\n虚拟式（modus coniūnctīvus）表达愿望、可能、命令、目的等非事实性语气。本课学习虚拟式现在时（praesēns coniūnctīvī）的构成和基本用法。\n\n### 构成\n\n虚拟式现在时由现在时词干加上特定后缀构成。不同变位法后缀不同：\n\n| 变位法 | 后缀 | 例词（第一人称单数） |\n|--------|------|----------------------|\n| 第一变位 | -ē- | amem（愿我爱） |\n| 第二变位 | -ea- | videam（愿我看见） |\n| 第三变位 | -a- | dūcam（愿我带领） |\n| 第四变位 | -ia- | audiam（愿我听见） |\n\n注意：第一变位中，词干末尾的 -ā- 变为 -ē-（在 -m/-t/-nt 前缩短为 -e-）；第二变位在词干后加 -ea-；第三变位在词干后加 -a-；第四变位在词干后加 -ia-。\n\n### 变位范例\n\n以第一变位动词 amō, amāre（爱）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amem | amēmus |\n| 第二人称 | amēs | amētis |\n| 第三人称 | amet | ament |\n\n以第二变位动词 videō, vidēre（看见）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | videam | videāmus |\n| 第二人称 | videās | videātis |\n| 第三人称 | videat | videant |\n\n以第三变位动词 dūcō, dūcere（带领）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | dūcam | dūcāmus |\n| 第二人称 | dūcās | dūcātis |\n| 第三人称 | dūcat | dūcant |\n\n以第四变位动词 audiō, audīre（听见）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | audiam | audiāmus |\n| 第二人称 | audiās | audiātis |\n| 第三人称 | audiat | audiant |\n\n### 用法\n\n1. **愿望或祈祷**：常用 utinam（但愿）引导，表达可实现或不可实现的愿望。\n   - Utinam fēlīcēs sīmus!（但愿我们幸福！）\n   - Utinam deī nōs ament!（但愿众神爱我们！）\n\n2. **目的从句**：由 ut（为了，以便）或 nē（为了不）引导，表示主句动作的目的。\n   - Ōrāmus ut deī nōs audiant.（我们祈祷，以便众神垂听我们。）\n   - Fugimus nē hostēs nōs capiant.（我们逃跑，以免敌人抓住我们。）\n\n3. **结果从句**：由 ut（以致于）或 ut nōn（以致于不）引导，表示主句动作导致的结果。\n   - Tam fortiter pugnat ut omnēs eum laudent.（他战斗得如此勇敢，以致于所有人都称赞他。）\n   - Tam stultus est ut nōn intellegat.（他如此愚蠢，以致于不明白。）\n\n4. **间接命令或请求**：在动词如 ōrō（祈求）、rogō（请求）、moneō（劝告）等之后，用 ut/nē 加虚拟式表示命令内容。\n   - Ōrō ut veniās.（我请求你来。）\n   - Moneō nē abeās.（我劝你不要离开。）\n\n### 与陈述式的对比\n\n| 语气 | 例句 | 翻译 |\n|------|------|------|\n| 陈述式 | Deī nōs amant. | 众神爱我们。 |\n| 虚拟式 | Utinam deī nōs ament! | 但愿众神爱我们！ |\n| 陈述式 | Pāx in terrā est. | 地上有和平。 |\n| 虚拟式 | Spērō ut pāx in terrā sit. | 我希望地上有和平。 |\n\n### 注意\n\n- 虚拟式现在时第三人称单数常以 -t 结尾，与陈述式相同，但元音不同（如 amat vs. amet）。\n- 目的从句和结果从句的区别：目的从句表示意图，结果从句表示实际结果。\n- 在古典拉丁语中，虚拟式现在时也用于独立句表达命令或劝告（如 Fīat voluntās deōrum! 愿众神的旨意成就！）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词 amō 的虚拟式现在时第三人称单数？",
+        "options": ["amat", "amet", "amant", "ament"],
+        "answer": 1,
+        "explanation": "第一变位动词虚拟式现在时第三人称单数由词干 am- 加 -e- 再加 -t 构成，即 amet。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 “Ōrāmus ut deī nōs audiant.” 中，audiant 是什么语气？",
+        "options": ["陈述式", "命令式", "虚拟式", "不定式"],
+        "answer": 2,
+        "explanation": "在 ut 引导的目的从句中，动词用虚拟式，audiant 是第四变位动词 audiō 的虚拟式现在时第三人称复数。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将动词 videō 变为虚拟式现在时第二人称单数：______",
+        "answer": "videās",
+        "explanation": "第二变位动词虚拟式现在时第二人称单数由词干 vidē- 加 -a- 再加 -s 构成，即 videās。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 ut 引导宾语从句完成句子：Spērō ______ pāx in terrā sit.（我希望地上有和平。）",
+        "answer": "ut",
+        "explanation": "spērō 后的 ut 从句是宾语从句，表示希望的内容。"
+      }
+    ]
+  },
+  "title": "第42课：虚拟式现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ōrō",
+        "pronunciation": "ˈoː.roː",
+        "translation": "恳求，祈求",
+        "partOfSpeech": "动词",
+        "example": "Deī, vōs ōrō ut pācem nōbīs dētis.",
+        "exampleTranslation": "众神啊，我祈求你们赐予我们和平。"
+      },
+      {
+        "word": "sacerdōs",
+        "pronunciation": "saˈker.doːs",
+        "translation": "祭司，神职人员",
+        "partOfSpeech": "名词",
+        "example": "Sacerdōs verba sacra dīcit, et populus tacet.",
+        "exampleTranslation": "祭司说出神圣的话语，民众保持沉默。"
+      },
+      {
+        "word": "taceō",
+        "pronunciation": "ˈta.ke.oː",
+        "translation": "沉默，不出声",
+        "partOfSpeech": "动词",
+        "example": "Sacerdōs verba sacra dīcit, et populus tacet.",
+        "exampleTranslation": "祭司说出神圣的话语，民众保持沉默。"
+      },
+      {
+        "word": "Deus",
+        "pronunciation": "ˈde.us",
+        "translation": "神，上帝",
+        "partOfSpeech": "名词",
+        "example": "Deī, vōs ōrō ut pācem nōbīs dētis.",
+        "exampleTranslation": "众神啊，我祈求你们赐予我们和平。"
+      },
+      {
+        "word": "vōs",
+        "pronunciation": "woːs",
+        "translation": "你们（主格/呼格复数）",
+        "partOfSpeech": "代词",
+        "example": "Deī, vōs ōrō ut pācem nōbīs dētis.",
+        "exampleTranslation": "众神啊，我祈求你们赐予我们和平。"
+      },
+      {
+        "word": "pāx",
+        "pronunciation": "paːks",
+        "translation": "和平，安宁",
+        "partOfSpeech": "名词",
+        "example": "Deī, vōs ōrō ut pācem nōbīs dētis.",
+        "exampleTranslation": "众神啊，我祈求你们赐予我们和平。"
+      },
+      {
+        "word": "utinam",
+        "pronunciation": "ˈu.ti.nam",
+        "translation": "但愿，要是……就好了（表示愿望）",
+        "partOfSpeech": "副词",
+        "example": "Utinam fēlīcēs sīmus et bonam fortūnam habeāmus!",
+        "exampleTranslation": "但愿我们幸福，并拥有好运！"
+      },
+      {
+        "word": "fēlīx",
+        "pronunciation": "ˈfeː.liːks",
+        "translation": "幸福的，幸运的",
+        "partOfSpeech": "形容词",
+        "example": "Utinam fēlīcēs sīmus et bonam fortūnam habeāmus!",
+        "exampleTranslation": "但愿我们幸福，并拥有好运！"
+      },
+      {
+        "word": "vōtum",
+        "pronunciation": "ˈwoː.tum",
+        "translation": "誓愿，祈祷",
+        "partOfSpeech": "名词",
+        "example": "Deī vōs audiant et vōta vestra accipiant.",
+        "exampleTranslation": "愿众神垂听你们，接纳你们的誓言。"
+      },
+      {
+        "word": "vester",
+        "pronunciation": "ˈwes.ter",
+        "translation": "你们的（所有格复数）",
+        "partOfSpeech": "代词",
+        "example": "Deī vōs audiant et vōta vestra accipiant.",
+        "exampleTranslation": "愿众神垂听你们，接纳你们的誓言。"
+      },
+      {
+        "word": "accipiō",
+        "pronunciation": "akˈki.pi.oː",
+        "translation": "接受，接纳",
+        "partOfSpeech": "动词",
+        "example": "Deī vōs audiant et vōta vestra accipiant.",
+        "exampleTranslation": "愿众神垂听你们，接纳你们的誓言。"
+      },
+      {
+        "word": "voluntās",
+        "pronunciation": "woˈlun.taːs",
+        "translation": "意愿，意志",
+        "partOfSpeech": "名词",
+        "example": "Fīat voluntās deōrum!",
+        "exampleTranslation": "愿众神的旨意成就！"
+      },
+      {
+        "word": "prex",
+        "pronunciation": "/preks/",
+        "translation": "祈祷",
+        "partOfSpeech": "名词",
+        "example": "Post precēs, Mārcus et Lūcia ē templō exeunt.",
+        "exampleTranslation": "祈祷之后，马库斯和卢西亚从神庙中出来。"
+      },
+      {
+        "word": "exeo",
+        "pronunciation": "/ˈɛkseoː/",
+        "translation": "出去",
+        "partOfSpeech": "动词",
+        "example": "Post precēs, Mārcus et Lūcia ē templō exeunt.",
+        "exampleTranslation": "祈祷之后，马库斯和卢西亚从神庙中出来。"
+      },
+      {
+        "word": "spero",
+        "pronunciation": "/ˈspeːroː/",
+        "translation": "希望",
+        "partOfSpeech": "动词",
+        "example": "Spērō ut deī nōs semper ament.",
+        "exampleTranslation": "我希望众神永远爱我们。"
+      },
+      {
+        "word": "faveō",
+        "pronunciation": "/ˈfaweoː/",
+        "translation": "支持",
+        "partOfSpeech": "动词",
+        "example": "Ōrāte, ut deī vōbīs faveant.",
+        "exampleTranslation": "祈祷吧，愿众神眷顾你们。"
+      }
+    ]
+  }
+}

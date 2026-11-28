@@ -1,5 +1,5 @@
 /**
- * Design System token 覆盖校验器（pnpm lint）。
+ * Design System token 覆盖校验器（bun run lint）。
  *
  * 校验 packages/design-system/src/tokens.css 不包含会破坏全站数值类心智模型的硬覆盖：
  *   1. 裸 `--spacing:` 声明——间距基准必须是 Tailwind 标准 4px（h-N = N×4px）。
@@ -9,7 +9,7 @@
  *      会让 text-* utility 偏离 Tailwind 默认字号体系，各 app 字号不再一致。
  *
  * 退出码：0 = 干净；1 = 至少一处违规。
- * 用法：pnpm lint（仓库根目录运行）。
+ * 用法：bun run lint（仓库根目录运行）。
  */
 import * as fs from "node:fs";
 import * as path from "node:path";

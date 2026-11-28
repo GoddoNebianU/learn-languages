@@ -1,0 +1,300 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In foro lex nova recitatur.",
+        "Praeco verba legis clara voce pronuntiat.",
+        "Populus legem attentus audit."
+      ],
+      [
+        "Lex a consule scribitur.",
+        "Consul ipse legem populo tradit.",
+        "Tabulae legum in basilicis ponuntur."
+      ],
+      [
+        "Cives ad iudicium vocantur.",
+        "Iudices a populo eliguntur.",
+        "Sententiae iudicum a civibus exspectantur."
+      ],
+      [
+        "Haec lex ab omnibus civibus servatur.",
+        "Poenae malis dantur, praemia bonis tribuuntur.",
+        "Iustitia in civitate colitur."
+      ]
+    ],
+    "translation": "在广场上，新法律被宣读。传令官用清晰的声音宣布法律条文。民众专注地聆听法律。法律由执政官书写。执政官亲自将法律交给民众。法律牌匾被放置在会堂里。公民们被传唤到法庭。法官由民众选出。法官的判决被公民们期待。这部法律被所有公民遵守。惩罚给予恶人，奖赏授予善人。正义在国家中得到尊崇。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Praeco",
+        "sentences": ["Audite, cives!", "Lex nova hodie recitatur."],
+        "translation": "公民们，请听！今天宣读新法律。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Civis A",
+        "sentences": ["A quo lex scribitur?"],
+        "translation": "法律由谁书写？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Praeco",
+        "sentences": ["Lex a consule scribitur."],
+        "translation": "法律由执政官书写。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Civis B",
+        "sentences": ["Quomodo lex populo traditur?"],
+        "translation": "法律如何交给民众？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Praeco",
+        "sentences": [
+          "Tabulae legum in basilicis ponuntur.",
+          "Omnes cives legem legere possunt."
+        ],
+        "translation": "法律牌匾被放置在会堂里。所有公民都能读到法律。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Civis A",
+        "sentences": ["Iudicesne a populo eliguntur?"],
+        "translation": "法官由民众选出吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Praeco",
+        "sentences": [
+          "Ita, iudices a populo eliguntur.",
+          "Sententiae iudicum a civibus exspectantur."
+        ],
+        "translation": "是的，法官由民众选出。法官的判决被公民们期待。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Civis B",
+        "sentences": ["Haec lex ab omnibus civibus servatur."],
+        "translation": "这部法律被所有公民遵守。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 被动语态现在时\n\n拉丁语动词有两种语态：主动语态（vox activa）和被动语态（vox passiva）。主动语态表示主语执行动作，被动语态表示主语承受动作。\n\n### 被动语态现在时的构成\n\n被动语态现在时由动词的现在时词干加上被动语态的人称词尾构成。被动语态的人称词尾如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | -or | -mur |\n| 第二人称 | -ris | -mini |\n| 第三人称 | -tur | -ntur |\n\n### 第三变位动词的被动语态现在时\n\n第三变位动词的现在时词干以辅音结尾，在添加被动语态词尾时，通常需要插入连接元音。以动词 **ducere**（引导、带领）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ducor（我被引导） | ducimur（我们被引导） |\n| 第二人称 | duceris（你被引导） | ducimini（你们被引导） |\n| 第三人称 | ducitur（他/她/它被引导） | ducuntur（他们被引导） |\n\n注意：第三人称复数形式 **ducuntur** 中，连接元音为 -u-，而不是 -i-。\n\n### 被动语态中的施动者\n\n在被动语态中，动作的执行者（施动者）通常用夺格（ablativus）表示。\n\n- 如果施动者是人，使用介词 **a/ab** + 夺格：\n  - **Lex a consule scribitur.**（法律由执政官书写。）\n  - **Iudices a populo eliguntur.**（法官由民众选出。）\n- 如果施动者是物或抽象概念，通常直接使用夺格，不加介词：\n  - **Urbs flammis deletur.**（城市被火焰摧毁。）\n  - **Cives metu terrentur.**（公民们被恐惧惊吓。）\n\n### 被动语态与主动语态的对比\n\n| 主动语态 | 被动语态 |\n|----------|----------|\n| Consul legem scribit.（执政官书写法律。） | Lex a consule scribitur.（法律由执政官书写。） |\n| Populus iudices eligit.（民众选举法官。） | Iudices a populo eliguntur.（法官由民众选出。） |\n| Omnes cives legem servant.（所有公民遵守法律。） | Lex ab omnibus civibus servatur.（法律被所有公民遵守。） |\n\n### 被动语态现在时的翻译\n\n被动语态现在时可以翻译为“被……”、“受到……”、“遭到……”等。有时也可以根据上下文翻译为主动句，例如：\n\n- **Haec lex ab omnibus civibus servatur.**\n  - 直译：这部法律被所有公民遵守。\n  - 意译：所有公民都遵守这部法律。\n\n### 第三变位动词被动语态现在时变位示例\n\n以 **mittere**（送、派遣）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | mittor | mittimur |\n| 第二人称 | mitteris | mittimini |\n| 第三人称 | mittitur | mittuntur |\n\n以 **agere**（做、行动）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | agor | agimur |\n| 第二人称 | ageris | agimini |\n| 第三人称 | agitur | aguntur |\n\n### 注意\n\n1. 被动语态中，主语是动作的承受者，因此主语通常为宾格逻辑上的受事，但在被动句中变为主格。\n2. 施动者夺格中的介词 **a** 在元音或 h 前使用 **ab**，例如 **ab omnibus civibus**。\n3. 被动语态的词尾与主动语态不同，需要熟记。\n\n### 本课词汇中的被动语态动词\n\n- **recitatur**（被宣读）来自 **recitare**（第一变位）\n- **scribitur**（被书写）来自 **scribere**（第三变位）\n- **ponuntur**（被放置）来自 **ponere**（第三变位）\n- **vocantur**（被传唤）来自 **vocare**（第一变位）\n- **eliguntur**（被选出）来自 **eligere**（第三变位）\n- **exspectantur**（被期待）来自 **exspectare**（第一变位）\n- **servatur**（被遵守）来自 **servare**（第一变位）\n- **dantur**（被给予）来自 **dare**（第一变位）\n- **tribuuntur**（被授予）来自 **tribuere**（第三变位）\n- **colitur**（被尊崇）来自 **colere**（第三变位）\n\n通过这些例子，可以看到被动语态现在时在不同变位动词中的形式。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个形式是动词 ducere 的第三人称单数被动语态现在时？",
+        "options": ["ducit", "ducitur", "ducuntur", "ducor"],
+        "answer": 1,
+        "explanation": "ducere 的第三人称单数被动语态现在时是 ducitur，意为“他/她/它被引导”。ducit 是主动语态，ducuntur 是第三人称复数被动，ducor 是第一人称单数被动。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在被动语态中，表示施动者（人）通常使用什么结构？",
+        "options": ["宾格", "与格", "a/ab + 夺格", "属格"],
+        "answer": 2,
+        "explanation": "被动语态中，施动者如果是人，使用介词 a/ab 加夺格，例如 a consule（由执政官）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将下列主动句改为被动句：Consul legem scribit. → Lex a consule ______.",
+        "answer": "scribitur",
+        "explanation": "主动句 Consul legem scribit 变为被动句 Lex a consule scribitur，动词 scribit 变为被动语态 scribitur。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将下列主动句改为被动句：Populus iudices eligit. → Iudices a populo ______.",
+        "answer": "eliguntur",
+        "explanation": "主动句 Populus iudices eligit 变为被动句 Iudices a populo eliguntur，动词 eligit 变为被动语态 eliguntur。"
+      }
+    ]
+  },
+  "title": "第26课：被动语态现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "lex",
+        "pronunciation": "/leːks/",
+        "translation": "法律",
+        "partOfSpeech": "名词",
+        "example": "Audite, cives! Lex nova hodie recitatur.",
+        "exampleTranslation": "公民们，请听！今天宣读新法律。"
+      },
+      {
+        "word": "recito",
+        "pronunciation": "/ˈre.ki.toː/",
+        "translation": "宣读",
+        "partOfSpeech": "动词",
+        "example": "Audite, cives! Lex nova hodie recitatur.",
+        "exampleTranslation": "公民们，请听！今天宣读新法律。"
+      },
+      {
+        "word": "praeco",
+        "pronunciation": "/ˈprae̯.koː/",
+        "translation": "传令官",
+        "partOfSpeech": "名词",
+        "example": "Praeco verba legis clara voce pronuntiat.",
+        "exampleTranslation": "传令官用清晰的声音宣布法律的条文。"
+      },
+      {
+        "word": "vox",
+        "pronunciation": "/wɔks/",
+        "translation": "声音",
+        "partOfSpeech": "名词",
+        "example": "Praeco verba legis clara voce pronuntiat.",
+        "exampleTranslation": "传令官用清晰的声音宣布法律的条文。"
+      },
+      {
+        "word": "pronuntio",
+        "pronunciation": "/proːˈnuːn.ti.oː/",
+        "translation": "宣布",
+        "partOfSpeech": "动词",
+        "example": "Praeco verba legis clara voce pronuntiat.",
+        "exampleTranslation": "传令官用清晰的声音宣布法律的条文。"
+      },
+      {
+        "word": "attentus",
+        "pronunciation": "/atˈten.tus/",
+        "translation": "专心的",
+        "partOfSpeech": "形容词",
+        "example": "Populus legem attentus audit.",
+        "exampleTranslation": "民众专心地听法律。"
+      },
+      {
+        "word": "a",
+        "pronunciation": "/aː/",
+        "translation": "被，由",
+        "partOfSpeech": "介词",
+        "example": "A quo lex scribitur?",
+        "exampleTranslation": "法律由谁书写？"
+      },
+      {
+        "word": "ipse",
+        "pronunciation": "/ˈip.se/",
+        "translation": "亲自",
+        "partOfSpeech": "代词",
+        "example": "Consul ipse legem populo tradit.",
+        "exampleTranslation": "执政官亲自将法律交给民众。"
+      },
+      {
+        "word": "trado",
+        "pronunciation": "/ˈtraː.doː/",
+        "translation": "交付，传递",
+        "partOfSpeech": "动词",
+        "example": "Quomodo lex populo traditur?",
+        "exampleTranslation": "法律如何交给民众？"
+      },
+      {
+        "word": "civis",
+        "pronunciation": "/ˈkiː.wis/",
+        "translation": "公民",
+        "partOfSpeech": "名词",
+        "example": "Audite, cives! Lex nova hodie recitatur.",
+        "exampleTranslation": "公民们，请听！今天宣读新法律。"
+      },
+      {
+        "word": "iudicium",
+        "pronunciation": "/juːˈdi.ki.um/",
+        "translation": "审判，法庭",
+        "partOfSpeech": "名词",
+        "example": "Cives ad iudicium vocantur.",
+        "exampleTranslation": "公民们被传唤到法庭。"
+      },
+      {
+        "word": "iudex",
+        "pronunciation": "/ˈjuː.deks/",
+        "translation": "法官",
+        "partOfSpeech": "名词",
+        "example": "Iudicesne a populo eliguntur?",
+        "exampleTranslation": "法官由民众选出吗？"
+      },
+      {
+        "word": "eligo",
+        "pronunciation": "/ˈeː.li.ɡoː/",
+        "translation": "选举，挑选",
+        "partOfSpeech": "动词",
+        "example": "Iudicesne a populo eliguntur?",
+        "exampleTranslation": "法官由民众选出吗？"
+      },
+      {
+        "word": "sententia",
+        "pronunciation": "/senˈten.ti.a/",
+        "translation": "意见，判决",
+        "partOfSpeech": "名词",
+        "example": "Ita, iudices a populo eliguntur. Sententiae iudicum a civibus exspectantur.",
+        "exampleTranslation": "是的，法官由民众选出。法官的判决被公民们期待。"
+      },
+      {
+        "word": "ab",
+        "pronunciation": "/ab/",
+        "translation": "被，由（表施动者）",
+        "partOfSpeech": "介词",
+        "example": "Haec lex ab omnibus civibus servatur.",
+        "exampleTranslation": "这部法律被所有公民遵守。"
+      },
+      {
+        "word": "servo",
+        "pronunciation": "/ˈser.woː/",
+        "translation": "遵守，维护",
+        "partOfSpeech": "动词",
+        "example": "Haec lex ab omnibus civibus servatur.",
+        "exampleTranslation": "这部法律被所有公民遵守。"
+      },
+      {
+        "word": "poena",
+        "pronunciation": "/ˈpoe̯.na/",
+        "translation": "惩罚，刑罚",
+        "partOfSpeech": "名词",
+        "example": "Poenae malis dantur, praemia bonis tribuuntur.",
+        "exampleTranslation": "惩罚给予坏人，奖赏授予好人。"
+      },
+      {
+        "word": "praemium",
+        "pronunciation": "/ˈprae̯.mi.um/",
+        "translation": "奖赏，报酬",
+        "partOfSpeech": "名词",
+        "example": "Poenae malis dantur, praemia bonis tribuuntur.",
+        "exampleTranslation": "惩罚给予坏人，奖赏授予好人。"
+      },
+      {
+        "word": "tribuo",
+        "pronunciation": "/ˈtri.bu.oː/",
+        "translation": "授予，分配",
+        "partOfSpeech": "动词",
+        "example": "Poenae malis dantur, praemia bonis tribuuntur.",
+        "exampleTranslation": "惩罚给予坏人，奖赏授予好人。"
+      },
+      {
+        "word": "iustitia",
+        "pronunciation": "/juːsˈti.ti.a/",
+        "translation": "正义，公正",
+        "partOfSpeech": "名词",
+        "example": "Iustitia in civitate colitur.",
+        "exampleTranslation": "正义在国家中得到尊崇。"
+      },
+      {
+        "word": "civitas",
+        "pronunciation": "/ˈkiː.wi.taːs/",
+        "translation": "国家，城邦",
+        "partOfSpeech": "名词",
+        "example": "Iustitia in civitate colitur.",
+        "exampleTranslation": "正义在国家中得到尊崇。"
+      },
+      {
+        "word": "colo",
+        "pronunciation": "/ˈko.loː/",
+        "translation": "尊崇，培养",
+        "partOfSpeech": "动词",
+        "example": "Iustitia in civitate colitur.",
+        "exampleTranslation": "正义在国家中得到尊崇。"
+      }
+    ]
+  }
+}

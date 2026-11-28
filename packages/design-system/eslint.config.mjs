@@ -4,8 +4,8 @@ import tseslint from "typescript-eslint";
 /**
  * @goddonebianu/design-system ESLint config.
  *
- * Pure presentation-layer package — zero business coupling (no next/*, no
- * next-intl, no better-auth, no Prisma). The single enforced rule bans
+ * Pure presentation-layer package — zero business coupling (no router, auth
+ * or i18n runtime, no Prisma). The single enforced rule bans
  * `process.env` access so config can never leak into the package; consumers
  * must pass all configuration via props (AGENTS.md zero-business-coupling
  * contract).

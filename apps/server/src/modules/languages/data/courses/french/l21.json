@@ -1,0 +1,235 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, j'ai passé une journée très occupée.",
+        "Le matin, j'ai pris un petit-déjeuner rapide et j'ai quitté la maison à huit heures."
+      ],
+      [
+        "J'ai travaillé au bureau toute la matinée.",
+        "À midi, j'ai déjeuné avec mes collègues dans un petit restaurant."
+      ],
+      [
+        "L'après-midi, j'ai fini mes projets et j'ai envoyé plusieurs courriels.",
+        "Ensuite, j'ai retrouvé des amis au café."
+      ],
+      [
+        "Le soir, nous avons regardé un film et nous avons parlé de nos vacances.",
+        "Finalement, je suis rentré chez moi et j'ai dormi profondément."
+      ]
+    ],
+    "translation": "昨天，我度过了非常忙碌的一天。早上，我匆匆吃了早餐，八点离开了家。整个上午我都在办公室工作。中午，我和同事在一家小餐馆吃了午饭。下午，我完成了项目，发了几封邮件。之后，我和朋友们在咖啡馆碰面。晚上，我们看了一部电影，聊了聊假期。最后，我回到家，睡得很沉。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Salut Paul ! Qu'est-ce que tu as fait hier ?"],
+        "translation": "你好，保罗！你昨天做了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["J'ai travaillé toute la journée.", "Et toi ?"],
+        "translation": "我工作了一整天。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Moi, j'ai visité un musée avec ma sœur.",
+          "Nous avons adoré l'exposition."
+        ],
+        "translation": "我嘛，我和我姐姐参观了一个博物馆。我们很喜欢那个展览。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Super ! Vous avez mangé au restaurant après ?"],
+        "translation": "太棒了！之后你们在餐馆吃饭了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, nous avons déjeuné dans un petit café.",
+          "J'ai pris une quiche et une salade."
+        ],
+        "translation": "是的，我们在一家小咖啡馆吃了午饭。我点了一份乳蛋饼和一份沙拉。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Moi, j'ai fini mon travail tard.",
+          "Je n'ai pas eu le temps de sortir."
+        ],
+        "translation": "我嘛，我工作到很晚。我没时间出去。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Tu as regardé un film au moins ?"],
+        "translation": "你至少看了部电影吧？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Oui, j'ai regardé une série et j'ai dormi tôt."],
+        "translation": "是的，我看了一部剧，很早就睡了。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "hier",
+        "pronunciation": "ijɛʁ",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "Salut Paul ! Qu'est-ce que tu as fait hier ?",
+        "exampleTranslation": "你好，保罗！你昨天做了什么？"
+      },
+      {
+        "word": "occupé",
+        "pronunciation": "ɔkype",
+        "translation": "忙碌的",
+        "partOfSpeech": "形容词",
+        "example": "Hier, j'ai passé une journée très occupée.",
+        "exampleTranslation": "昨天，我度过了非常忙碌的一天。"
+      },
+      {
+        "word": "quitter",
+        "pronunciation": "kite",
+        "translation": "离开",
+        "partOfSpeech": "动词",
+        "example": "Le matin, j'ai pris un petit-déjeuner rapide et j'ai quitté la maison à huit heures.",
+        "exampleTranslation": "早上，我匆匆吃了早餐，八点离开了家。"
+      },
+      {
+        "word": "matinée",
+        "pronunciation": "matine",
+        "translation": "上午",
+        "partOfSpeech": "名词",
+        "example": "J'ai travaillé au bureau toute la matinée.",
+        "exampleTranslation": "我在办公室工作了一整个上午。"
+      },
+      {
+        "word": "collègue",
+        "pronunciation": "kɔlɛɡ",
+        "translation": "同事",
+        "partOfSpeech": "名词",
+        "example": "À midi, j'ai déjeuné avec mes collègues dans un petit restaurant.",
+        "exampleTranslation": "中午，我和同事们在一家小餐馆吃了午饭。"
+      },
+      {
+        "word": "envoyer",
+        "pronunciation": "ɑ̃vwaje",
+        "translation": "发送",
+        "partOfSpeech": "动词",
+        "example": "L'après-midi, j'ai fini mes projets et j'ai envoyé plusieurs courriels.",
+        "exampleTranslation": "下午，我完成了我的项目，并发送了几封电子邮件。"
+      },
+      {
+        "word": "plusieurs",
+        "pronunciation": "plyzjœʁ",
+        "translation": "几个，多个",
+        "partOfSpeech": "形容词",
+        "example": "L'après-midi, j'ai fini mes projets et j'ai envoyé plusieurs courriels.",
+        "exampleTranslation": "下午，我完成了我的项目，并发送了几封电子邮件。"
+      },
+      {
+        "word": "courriel",
+        "pronunciation": "kuʁjɛl",
+        "translation": "电子邮件",
+        "partOfSpeech": "名词",
+        "example": "L'après-midi, j'ai fini mes projets et j'ai envoyé plusieurs courriels.",
+        "exampleTranslation": "下午，我完成了我的项目，并发送了几封电子邮件。"
+      },
+      {
+        "word": "dormir",
+        "pronunciation": "dɔʁmiʁ",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "Oui, j'ai regardé une série et j'ai dormi tôt.",
+        "exampleTranslation": "是的，我看了一部剧，很早就睡了。"
+      },
+      {
+        "word": "profondément",
+        "pronunciation": "pʁɔfɔ̃demɑ̃",
+        "translation": "深沉地，酣畅地",
+        "partOfSpeech": "副词",
+        "example": "Finalement, je suis rentré chez moi et j'ai dormi profondément.",
+        "exampleTranslation": "最后，我回到家，睡得很沉。"
+      },
+      {
+        "word": "exposition",
+        "pronunciation": "ɛkspozisjɔ̃",
+        "translation": "展览",
+        "partOfSpeech": "名词",
+        "example": "Moi, j'ai visité un musée avec ma sœur. Nous avons adoré l'exposition.",
+        "exampleTranslation": "我嘛，我和我姐姐参观了一个博物馆。我们很喜欢那个展览。"
+      },
+      {
+        "word": "quiche",
+        "pronunciation": "kiʃ",
+        "translation": "法式咸派，乳蛋饼",
+        "partOfSpeech": "名词",
+        "example": "Oui, nous avons déjeuné dans un petit café. J'ai pris une quiche et une salade.",
+        "exampleTranslation": "是的，我们在一家小咖啡馆吃了午饭。我点了一份乳蛋饼和一份沙拉。"
+      },
+      {
+        "word": "salade",
+        "pronunciation": "/salad/",
+        "translation": "沙拉，凉拌菜",
+        "partOfSpeech": "名词",
+        "example": "Oui, nous avons déjeuné dans un petit café. J'ai pris une quiche et une salade.",
+        "exampleTranslation": "是的，我们在一家小咖啡馆吃了午饭。我点了一份乳蛋饼和一份沙拉。"
+      },
+      {
+        "word": "série",
+        "pronunciation": "/seʁi/",
+        "translation": "（电视）剧集，系列剧",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'ai regardé une série et j'ai dormi tôt.",
+        "exampleTranslation": "是的，我看了一部剧，很早就睡了。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复合过去时（Le passé composé）\n\n复合过去时用于描述过去发生的、已经完成的动作。它由**助动词的现在时变位 + 过去分词**构成。\n\n### 1. 构成公式\n\n**主语 + 助动词（avoir/être）的现在时 + 过去分词**\n\n例如：\n- J'**ai** travaillé. （我工作过了。）\n- Tu **as** fini. （你完成了。）\n- Il **a** regardé. （他看过了。）\n\n### 2. 助动词 avoir 的现在时变位\n\n| 人称 | 变位 | 例句 |\n|------|------|------|\n| je (j') | ai | J'ai parlé. |\n| tu | as | Tu as parlé. |\n| il/elle/on | a | Il a parlé. |\n| nous | avons | Nous avons parlé. |\n| vous | avez | Vous avez parlé. |\n| ils/elles | ont | Ils ont parlé. |\n\n### 3. 规则过去分词的构成\n\n- **第一组动词（-er）**：去掉词尾 -er，加 **-é**\n  - parler → parlé\n  - travailler → travaillé\n  - manger → mangé\n\n- **第二组动词（-ir）**：去掉词尾 -ir，加 **-i**\n  - finir → fini\n  - choisir → choisi\n  - réussir → réussi\n\n- **第三组动词（不规则）**：需要单独记忆\n  - prendre → pris\n  - faire → fait\n  - voir → vu\n  - boire → bu\n  - attendre → attendu\n\n### 4. 否定与疑问\n\n- 否定：**ne (n') + 助动词 + pas + 过去分词**\n  - Je **n'ai pas** mangé. （我没有吃。）\n- 疑问：**助动词 + 主语 + 过去分词 ?**（倒装）\n  - **As-tu** fini ? （你完成了吗？）\n\n### 5. 注意事项\n\n- 复合过去时中，助动词通常用 **avoir**，但部分表示移动或状态的动词（如 aller, venir, arriver 等）用 **être**，且过去分词需与主语性数配合。本课重点学习用 avoir 作助动词的情况。\n- 过去分词的发音：-é 结尾读 /e/，-i 结尾读 /i/，-u 结尾读 /y/。\n\n### 6. 常用时间状语\n\n- hier（昨天）\n- hier soir（昨晚）\n- la semaine dernière（上周）\n- déjà（已经）\n- jamais（从不，用于否定）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形式：Hier, j'______ mangé une pomme.",
+        "options": ["ai", "as", "a", "avons"],
+        "answer": 0,
+        "explanation": "主语是 je，助动词 avoir 的现在时第一人称单数变位是 ai。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的过去分词：Nous avons ______ (finir) nos devoirs.",
+        "options": ["fini", "finis", "finie", "finir"],
+        "answer": 0,
+        "explanation": "finir 是第二组动词，过去分词为 fini。助动词是 avons，过去分词不随主语变化。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 avoir 的现在时填空：Tu ______ regardé la télévision hier soir.",
+        "answer": "as",
+        "explanation": "主语是 tu，助动词 avoir 的现在时第二人称单数变位是 as。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "写出动词的过去分词：Elle a ______ (parler) à son ami.",
+        "answer": "parlé",
+        "explanation": "parler 是第一组动词，过去分词由词尾 -er 变成 -é，即 parlé。"
+      }
+    ]
+  },
+  "title": "第21课：复合过去时与助动词 avoir"
+}

@@ -1,0 +1,301 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodie in theatro Romano fabulam spectamus.",
+        "Histriones in scaena stant et pulchras vestes gerunt.",
+        "Omnes spectatores silent, ut actores bene audiantur."
+      ],
+      [
+        "Primus histrio dicit: 'Ego sum rex, sed timeo ne inimici me capiant.'",
+        "Secundus histrio respondet: 'Noli timere! Ego te servabo.'",
+        "Tertius histrio intrat, ut nuntium afferat."
+      ],
+      [
+        "Spectatores gaudent, quod fabula optima est.",
+        "Post fabulam, omnes histriones in scaenam veniunt, ut plausum accipiant.",
+        "Nos quoque eos laudamus, quia bene egerunt."
+      ]
+    ],
+    "translation": "今天我们在罗马剧场观看戏剧。演员们站在舞台上，穿着美丽的服装。所有观众都保持安静，以便能清楚地听到演员的声音。第一个演员说：“我是国王，但我害怕敌人会抓住我。”第二个演员回答：“不要害怕！我会保护你。”第三个演员上场，以便带来消息。观众们很高兴，因为戏剧非常精彩。戏剧结束后，所有演员来到舞台上，以便接受掌声。我们也称赞他们，因为他们表演得很好。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quam pulchra est haec fabula!"],
+        "translation": "这出戏多么美啊！",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ita vero! Histriones optime agunt, ut spectatores delectentur."
+        ],
+        "translation": "确实如此！演员们表演得非常好，以便取悦观众。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Cur rex timet?", "Nonne scit se potentem esse?"],
+        "translation": "为什么国王害怕？难道他不知道自己是强大的吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Rex timet, ne inimici eum capiant.",
+          "Itaque servum fidelem vocat, ut servus eum defendat."
+        ],
+        "translation": "国王害怕敌人会抓住他。因此他叫来忠实的仆人，以便保护自己。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Servus tam fortis est, ut regem servare possit."],
+        "translation": "仆人如此勇敢，以至于能够拯救国王。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Certe! Et nuntius venit, ut bonum nuntium afferat."],
+        "translation": "当然！而且信使来了，以便带来好消息。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid nuntius dicit?"],
+        "translation": "信使说了什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Dicit inimicos fugisse, ut rex tandem securus sit."],
+        "translation": "他说敌人已经逃跑，以便国王最终安全。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Gaudeo quod fabula finem bonum habet.",
+          "Omnes histriones laudem merent."
+        ],
+        "translation": "我很高兴这出戏有一个好的结局。所有演员都值得称赞。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Sic est! Plaudamus, ut intellegant nos contentos esse."],
+        "translation": "正是如此！让我们鼓掌，以便让他们知道我们很满意。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 综合复习：第四变位现在时、虚拟式现在时、目的/结果从句\n\n本课为复习课，将综合运用第十一章所学的语法知识，包括动词第四变位的现在时、虚拟式现在时以及目的从句和结果从句。通过戏剧场景，我们将巩固这些语法点在实际语境中的使用。\n\n### 一、动词第四变位现在时\n\n第四变位动词以 -īre 结尾，其现在时词干以 -ī- 为特征。以 **audiō, audīre**（听）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | audiō | audīmus |\n| 第二人称 | audīs | audītis |\n| 第三人称 | audit | audiunt |\n\n注意：第三人称复数在词干后加 -unt，而不是 -int。其他常见第四变位动词：**veniō, venīre**（来）、**sciō, scīre**（知道）、**dormiō, dormīre**（睡觉）。\n\n### 二、虚拟式现在时\n\n虚拟式现在时用于表达愿望、可能、命令、目的等。第四变位动词的虚拟式现在时构成如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | audiam | audiāmus |\n| 第二人称 | audiās | audiātis |\n| 第三人称 | audiat | audiant |\n\n注意：虚拟式现在时以 -a- 为特征，与直陈式现在时的 -i- 形成对比。例如：\n- 直陈式：**audit**（他听）\n- 虚拟式：**audiat**（让他听/他可能听）\n\n### 三、目的从句（ut/ne + 虚拟式）\n\n目的从句表达主句动作的目的，由 **ut**（以便）或 **ne**（以免）引导，动词用虚拟式。\n\n- **ut + 虚拟式**：表示肯定目的。\n  - *Venit ut audiat.*（他来是为了听。）\n- **ne + 虚拟式**：表示否定目的。\n  - *Currit ne cadat.*（他跑以免摔倒。）\n\n注意：目的从句中的时态通常与主句时态一致（时态序列规则），但初学者主要掌握现在时虚拟式即可。\n\n### 四、结果从句（ut/ut non + 虚拟式）\n\n结果从句表达主句动作导致的结果，由 **ut**（以至于）或 **ut non**（以至于不）引导，动词用虚拟式。常与 **tam**（如此）、**tantus**（如此大）、**adeo**（到如此程度）等词连用。\n\n- *Tam fortis est ut omnes eum laudent.*（他如此勇敢，以至于所有人都称赞他。）\n- *Tam stultus est ut non intellegat.*（他如此愚蠢，以至于不明白。）\n\n### 五、综合应用示例\n\n在课文中，我们看到了这些语法点的实际运用：\n\n1. **第四变位现在时**：\n   - *Histriones in scaena stant.*（演员们站在舞台上。）——注意 **stant** 是第一变位动词 **stō, stāre** 的现在时，但 **audiunt** 是第四变位。\n   - *Omnes spectatores silent, ut actores bene audiantur.*（所有观众保持安静，以便能清楚地听到演员。）—— **audiunt** 是第四变位直陈式，但此例句中需要的是被动虚拟式 **audiantur**。\n\n2. **虚拟式现在时**：\n   - *ut actores bene audiantur*（以便演员们能被清楚地听到）—— 目的从句，**audiantur** 为被动虚拟式。\n   - *timeo ne inimici me capiant*（我怕敌人抓住我）—— **capiant** 是第三变位动词 **capiō, capere** 的虚拟式现在时，用于 **ne** 引导的恐惧从句，表示“害怕会发生……”。\n\n3. **目的从句**：\n   - *Tertius histrio intrat, ut nuntium afferat.*（第三个演员上场，以便带来消息。）—— **afferat** 是不规则动词 **afferō, afferre** 的虚拟式现在时。\n   - *Omnes histriones in scaenam veniunt, ut plausum accipiant.*（所有演员来到舞台上，以便接受掌声。）—— **accipiant** 是第三变位动词 **accipiō, accipere** 的虚拟式。\n\n4. **结果从句**：\n   - *Servus tam fortis est, ut regem servare possit.*（仆人如此勇敢，以至于能够拯救国王。）—— **possit** 是不规则动词 **possum, posse** 的虚拟式现在时。\n\n### 六、虚拟式在独立句中的用法\n\n虚拟式也可用于独立句，表达劝告、命令、愿望等。\n\n- **劝告虚拟式**（Hortatory Subjunctive）：第一人称复数，表达“让我们……”。\n  - *Plaudamus!*（让我们鼓掌！）\n- **命令虚拟式**（Jussive Subjunctive）：第三人称，表达“让他/他们……”。\n  - *Veniat!*（让他来！）\n- **愿望虚拟式**（Optative Subjunctive）：表达愿望，常与 **utinam** 连用。\n  - *Utinam veniat!*（但愿他来！）\n\n### 七、总结\n\n本课通过戏剧场景，综合复习了第四变位现在时、虚拟式现在时以及目的/结果从句。掌握这些语法点对于理解拉丁语复杂句子结构至关重要。建议学习者多阅读包含这些结构的原文，并尝试自己造句，以巩固知识。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个动词是第四变位动词的现在时第三人称复数形式？",
+        "options": ["audiunt", "audiant", "audīmus", "audītis"],
+        "answer": 0,
+        "explanation": "第四变位动词 audiō 的直陈式现在时第三人称复数是 audiunt，而 audiant 是虚拟式现在时。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在句子 'Venit ut audiat.' 中，audiat 是什么形式？",
+        "options": ["直陈式现在时", "虚拟式现在时", "不定式", "命令式"],
+        "answer": 1,
+        "explanation": "在 ut 引导的目的从句中，动词用虚拟式，audiat 是 audiō 的虚拟式现在时第三人称单数。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的适当形式填空：Omnes tacent, ut histriones bene ______ (audiō).",
+        "answer": "audiantur",
+        "explanation": "目的从句 ut 后接虚拟式，主语 histriones 是第三人称复数，且根据句意“演员们被清楚地听到”，应用被动式虚拟式 audiantur。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的适当形式填空：Tam fortis est servus, ut regem ______ (servō).",
+        "answer": "servet",
+        "explanation": "结果从句 ut 后接虚拟式，主语 servus 是第三人称单数，所以用 servet。"
+      }
+    ]
+  },
+  "title": "第44课：综合复习与应用",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "theatrum",
+        "pronunciation": "/tʰeˈaː.trum/",
+        "translation": "剧场，剧院",
+        "partOfSpeech": "名词",
+        "example": "Hodie in theatro Romano fabulam spectamus.",
+        "exampleTranslation": "今天我们在罗马剧场观看一出戏。"
+      },
+      {
+        "word": "histrio",
+        "pronunciation": "/ˈhɪs.tri.oː/",
+        "translation": "演员",
+        "partOfSpeech": "名词",
+        "example": "Ita vero! Histriones optime agunt, ut spectatores delectentur.",
+        "exampleTranslation": "确实如此！演员们表演得非常好，以便取悦观众。"
+      },
+      {
+        "word": "scaena",
+        "pronunciation": "/ˈskae̯.na/",
+        "translation": "舞台",
+        "partOfSpeech": "名词",
+        "example": "Histriones in scaena stant et pulchras vestes gerunt.",
+        "exampleTranslation": "演员们站在舞台上，穿着漂亮的衣服。"
+      },
+      {
+        "word": "spectator",
+        "pronunciation": "/spekˈtaː.tor/",
+        "translation": "观众",
+        "partOfSpeech": "名词",
+        "example": "Ita vero! Histriones optime agunt, ut spectatores delectentur.",
+        "exampleTranslation": "确实如此！演员们表演得非常好，以便取悦观众。"
+      },
+      {
+        "word": "sileo",
+        "pronunciation": "/ˈsɪ.le.oː/",
+        "translation": "沉默，安静",
+        "partOfSpeech": "动词",
+        "example": "Omnes spectatores silent, ut actores bene audiantur.",
+        "exampleTranslation": "所有观众都保持安静，以便演员们能被清楚地听到。"
+      },
+      {
+        "word": "actor",
+        "pronunciation": "/ˈaːk.tor/",
+        "translation": "演员",
+        "partOfSpeech": "名词",
+        "example": "Omnes spectatores silent, ut actores bene audiantur.",
+        "exampleTranslation": "所有观众都保持安静，以便演员们能被清楚地听到。"
+      },
+      {
+        "word": "primus",
+        "pronunciation": "/ˈpriː.mus/",
+        "translation": "第一的，首先的",
+        "partOfSpeech": "形容词",
+        "example": "Primus histrio dicit: 'Ego sum rex, sed timeo ne inimici me capiant.'",
+        "exampleTranslation": "第一个演员说：“我是国王，但我害怕敌人会抓住我。”"
+      },
+      {
+        "word": "rex",
+        "pronunciation": "/reːks/",
+        "translation": "国王",
+        "partOfSpeech": "名词",
+        "example": "Cur rex timet? Nonne scit se potentem esse?",
+        "exampleTranslation": "为什么国王害怕？难道他不知道自己是强大的吗？"
+      },
+      {
+        "word": "inimicus",
+        "pronunciation": "/ɪˈnɪ.mɪ.kus/",
+        "translation": "敌人",
+        "partOfSpeech": "名词",
+        "example": "Rex timet, ne inimici eum capiant. Itaque servum fidelem vocat, ut servus eum defendat.",
+        "exampleTranslation": "国王害怕敌人会抓住他。因此他叫来忠实的仆人，以便保护自己。"
+      },
+      {
+        "word": "Secundus",
+        "pronunciation": "/seˈkʊn.dus/",
+        "translation": "第二的（此处用作专名，指第二个演员）",
+        "partOfSpeech": "名词",
+        "example": "Secundus histrio respondet: 'Noli timere! Ego te servabo.'",
+        "exampleTranslation": "第二个演员回答说：“不要害怕！我会保护你。”"
+      },
+      {
+        "word": "nolo",
+        "pronunciation": "/ˈnoː.loː/",
+        "translation": "不愿意，不要",
+        "partOfSpeech": "动词",
+        "example": "Secundus histrio respondet: 'Noli timere! Ego te servabo.'",
+        "exampleTranslation": "第二个演员回答说：“不要害怕！我会保护你。”"
+      },
+      {
+        "word": "Tertius",
+        "pronunciation": "/ˈter.ti.us/",
+        "translation": "第三的（此处用作专名，指第三个演员）",
+        "partOfSpeech": "名词",
+        "example": "Tertius histrio intrat, ut nuntium afferat.",
+        "exampleTranslation": "第三个演员进来，以便带来消息。"
+      },
+      {
+        "word": "nuntius",
+        "pronunciation": "/ˈnʊn.ti.us/",
+        "translation": "信使",
+        "partOfSpeech": "名词",
+        "example": "Certe! Et nuntius venit, ut bonum nuntium afferat.",
+        "exampleTranslation": "当然！而且信使来了，以便带来好消息。"
+      },
+      {
+        "word": "affero",
+        "pronunciation": "/ˈaf.fe.roː/",
+        "translation": "带来",
+        "partOfSpeech": "动词",
+        "example": "Certe! Et nuntius venit, ut bonum nuntium afferat.",
+        "exampleTranslation": "当然！而且信使来了，以便带来好消息。"
+      },
+      {
+        "word": "potens",
+        "pronunciation": "/ˈpo.tens/",
+        "translation": "强大的",
+        "partOfSpeech": "形容词",
+        "example": "Cur rex timet? Nonne scit se potentem esse?",
+        "exampleTranslation": "为什么国王害怕？难道他不知道自己是强大的吗？"
+      },
+      {
+        "word": "securus",
+        "pronunciation": "/seːˈkuː.rus/",
+        "translation": "无忧的",
+        "partOfSpeech": "形容词",
+        "example": "Dicit inimicos fugisse, ut rex tandem securus sit.",
+        "exampleTranslation": "他说敌人已经逃跑，以便国王最终安全。"
+      },
+      {
+        "word": "finis",
+        "pronunciation": "/ˈfiː.nis/",
+        "translation": "结局",
+        "partOfSpeech": "名词",
+        "example": "Gaudeo quod fabula finem bonum habet. Omnes histriones laudem merent.",
+        "exampleTranslation": "我很高兴这出戏有一个好的结局。所有演员都值得称赞。"
+      },
+      {
+        "word": "laus",
+        "pronunciation": "/lau̯s/",
+        "translation": "称赞",
+        "partOfSpeech": "名词",
+        "example": "Gaudeo quod fabula finem bonum habet. Omnes histriones laudem merent.",
+        "exampleTranslation": "我很高兴这出戏有一个好的结局。所有演员都值得称赞。"
+      },
+      {
+        "word": "mereo",
+        "pronunciation": "/ˈme.re.oː/",
+        "translation": "值得",
+        "partOfSpeech": "动词",
+        "example": "Gaudeo quod fabula finem bonum habet. Omnes histriones laudem merent.",
+        "exampleTranslation": "我很高兴这出戏有一个好的结局。所有演员都值得称赞。"
+      },
+      {
+        "word": "sic",
+        "pronunciation": "/siːk/",
+        "translation": "如此",
+        "partOfSpeech": "副词",
+        "example": "Sic est! Plaudamus, ut intellegant nos contentos esse.",
+        "exampleTranslation": "正是如此！让我们鼓掌，以便让他们知道我们很满意。"
+      },
+      {
+        "word": "plaudo",
+        "pronunciation": "/ˈplau̯.doː/",
+        "translation": "鼓掌",
+        "partOfSpeech": "动词",
+        "example": "Sic est! Plaudamus, ut intellegant nos contentos esse.",
+        "exampleTranslation": "正是如此！让我们鼓掌，以便让他们知道我们很满意。"
+      }
+    ]
+  }
+}

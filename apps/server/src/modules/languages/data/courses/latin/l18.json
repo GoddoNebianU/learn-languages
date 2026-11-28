@@ -1,0 +1,441 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Rōmānī antīquī multa bella gessērunt.",
+        "Caesar in Galliā magnās victōriās reportāvit.",
+        "Multī Gallī fortiter pugnāvērunt, sed Rōmānī exercitum meliōrem habuērunt."
+      ],
+      [
+        "Post bellum Caesar triumphum in urbe ēgit.",
+        "Populus Rōmānus per viās laetus clāmāvit.",
+        "Captīvī in triumphō ductī sunt."
+      ],
+      [
+        "Senātus Caesarī honōrēs multōs dedit.",
+        "Sed nōnnūllī senātōrēs Caesarem timuērunt.",
+        "Itaque cōnsilium contrā eum fēcērunt."
+      ]
+    ],
+    "translation": "古罗马人进行了许多战争。凯撒在高卢取得了巨大的胜利。许多高卢人勇敢地战斗，但罗马人拥有更优秀的军队。战争结束后，凯撒在城中举行了凯旋式。罗马人民在街道上欢呼。俘虏在凯旋式中被带行。元老院授予凯撒许多荣誉。但一些元老害怕凯撒。因此他们制定了反对他的计划。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Heri in bibliothēcā librum dē bellō Gallicō lēgī."],
+        "translation": "昨天我在图书馆读了一本关于高卢战争的书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vērēne? Ego quoque dē Caesare multa audīvī."],
+        "translation": "真的吗？我也听说过很多关于凯撒的事。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Caesar in Galliā septem annōs pugnāvit.",
+          "Tandem Gallōs vīcit."
+        ],
+        "translation": "凯撒在高卢战斗了七年。最终征服了高卢人。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Cūr Rōmānī tot bella gessērunt?"],
+        "translation": "为什么罗马人进行了这么多战争？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Glōriam et praedam quaesīvērunt.",
+          "Etiam imperium augēre voluērunt."
+        ],
+        "translation": "他们寻求荣耀和战利品。还想扩张帝国。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Sed multī hominēs in bellīs periērunt."],
+        "translation": "但是许多人在战争中丧生。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita est.", "Historia nōbīs multās rēs docet."],
+        "translation": "确实如此。历史教会我们许多事情。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词完成时（Perfect Tense）\n\n拉丁语完成时表示过去发生的、已经完成的动作，相当于汉语的“做了”“已经做了”。与未完成时（表示过去持续或重复的动作）不同，完成时强调动作的完成和结果。\n\n### 完成时的构成\n\n完成时词干通常与现在时词干不同，需要单独记忆。规则动词的完成时构成主要有以下几种方式：\n\n1. **加 -v- 或 -u-**：第一变位动词在现在时词干后加 -v-；部分第二变位动词在词干后加 -v-（如 dēleō → dēlēvī），另一些第二变位动词在词干后加 -u-（如 moneō → monuī），再加人称词尾。\n2. **加 -s-**：部分动词在词干后加 -s-。\n3. **词干元音延长**：部分动词通过延长词干元音构成完成时。\n4. **重叠**：少数动词重复词干首音节。\n\n完成时的人称词尾与现在时不同，如下表：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | -ī | -imus |\n| 第二人称 | -istī | -istis |\n| 第三人称 | -it | -ērunt / -ēre |\n\n### 第一变位动词完成时示例：amō, amāre, amāvī, amātum（爱）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amāvī（我爱了） | amāvimus（我们爱了） |\n| 第二人称 | amāvistī（你爱了） | amāvistis（你们爱了） |\n| 第三人称 | amāvit（他/她/它爱了） | amāvērunt / amāvēre（他们爱了） |\n\n### 第二变位动词完成时示例：moneō, monēre, monuī, monitum（警告）\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | monuī | monuimus |\n| 第二人称 | monuistī | monuistis |\n| 第三人称 | monuit | monuērunt / monuēre |\n\n### 完成时与未完成时的区别\n\n- **未完成时**：描述过去持续、重复或习惯性的动作，或为过去事件提供背景。\n- **完成时**：描述过去一次性完成的动作，是叙述的主线。\n\n例句对比：\n\n- *Rōmānī pugnābant.*（罗马人当时正在战斗/过去常常战斗。）——未完成时\n- *Rōmānī pugnāvērunt.*（罗马人战斗了/已经战斗过。）——完成时\n\n在历史叙述中，完成时用于推进故事情节，未完成时用于描写背景。例如：\n\n- *Dum Rōmānī pugnābant, Caesar advēnit.*（当罗马人正在战斗时，凯撒到了。）\n\n### 常用完成时动词示例\n\n- dīcō, dīcere, dīxī, dictum（说）→ dīxī（我说了）\n- faciō, facere, fēcī, factum（做）→ fēcī（我做了）\n- videō, vidēre, vīdī, vīsum（看见）→ vīdī（我看见了）\n- veniō, venīre, vēnī, ventum（来）→ vēnī（我来了）\n- vincō, vincere, vīcī, victum（征服）→ vīcī（我征服了）\n\n### 人称代词主格\n\n第一、第二人称代词主格（ego, tū, nōs, vōs）通常省略，仅在强调或对比时使用；第三人称主格代词 is/ea/id, eī/eae/ea 常用于指代前文人物或避免歧义，不限于强调或对比。\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | ego（我） | nōs（我们） |\n| 第二人称 | tū（你） | vōs（你们） |\n| 第三人称 | is（他）/ ea（她）/ id（它） | eī（他们）/ eae（她们）/ ea（它们） |\n\n例句：\n\n- *Ego librum lēgī, tū nōn lēgistī.*（我读了书，你没读。）——强调对比\n- *Vēnī, vīdī, vīcī.*（我来了，我看见了，我征服了。）——凯撒名言，省略代词\n\n### 完成时在历史叙述中的运用\n\n历史事件通常用完成时叙述，因为事件是过去发生并已完成的。例如：\n\n- *Caesar in Galliā pugnāvit et Gallōs vīcit.*（凯撒在高卢战斗并征服了高卢人。）\n- *Rōmānī multa bella gessērunt.*（罗马人进行了许多战争。）\n\n注意：完成时第三人称复数词尾 -ērunt 有时写作 -ēre，两者等价。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是 amō 的完成时第一人称单数形式？",
+        "options": ["amō", "amābam", "amāvī", "amāveram"],
+        "answer": 2,
+        "explanation": "amāvī 是 amō 的完成时第一人称单数，意为“我爱了”。amō 是现在时，amābam 是未完成时，amāveram 是过去完成时。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 “Caesar Gallōs ______” 应填入哪个完成时形式？",
+        "options": ["vincit", "vincēbat", "vīcit", "vincet"],
+        "answer": 2,
+        "explanation": "vīcit 是 vincō 的完成时第三人称单数，意为“征服了”。vincit 是现在时，vincēbat 是未完成时，vincet 是将来时。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将动词 dīcō 变为完成时第一人称单数：______",
+        "answer": "dīxī",
+        "explanation": "dīcō 的完成时第一人称单数是 dīxī，意为“我说了”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将动词 faciō 变为完成时第三人称复数：______",
+        "answer": "fēcērunt",
+        "explanation": "faciō 的完成时第三人称复数是 fēcērunt（或 fēcēre），意为“他们做了”。"
+      }
+    ]
+  },
+  "title": "第18课：完成时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "bellum",
+        "pronunciation": "/ˈbel.lum/",
+        "translation": "战争",
+        "partOfSpeech": "名词",
+        "example": "Heri in bibliothēcā librum dē bellō Gallicō lēgī.",
+        "exampleTranslation": "昨天我在图书馆读了一本关于高卢战争的书。"
+      },
+      {
+        "word": "gerō",
+        "pronunciation": "/ˈɡe.roː/",
+        "translation": "进行，从事",
+        "partOfSpeech": "动词",
+        "example": "Cūr Rōmānī tot bella gessērunt?",
+        "exampleTranslation": "为什么罗马人进行了这么多战争？"
+      },
+      {
+        "word": "Caesar",
+        "pronunciation": "/ˈkae̯.sar/",
+        "translation": "凯撒",
+        "partOfSpeech": "名词",
+        "example": "Vērēne? Ego quoque dē Caesare multa audīvī.",
+        "exampleTranslation": "真的吗？我也听说过很多关于凯撒的事。"
+      },
+      {
+        "word": "Gallia",
+        "pronunciation": "/ˈɡal.li.a/",
+        "translation": "高卢",
+        "partOfSpeech": "名词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "victōria",
+        "pronunciation": "/wikˈtoː.ri.a/",
+        "translation": "胜利",
+        "partOfSpeech": "名词",
+        "example": "Caesar in Galliā magnās victōriās reportāvit.",
+        "exampleTranslation": "凯撒在高卢取得了巨大的胜利。"
+      },
+      {
+        "word": "reportō",
+        "pronunciation": "/reˈpor.toː/",
+        "translation": "获得，带回",
+        "partOfSpeech": "动词",
+        "example": "Caesar in Galliā magnās victōriās reportāvit.",
+        "exampleTranslation": "凯撒在高卢取得了巨大的胜利。"
+      },
+      {
+        "word": "Gallus",
+        "pronunciation": "/ˈɡal.lus/",
+        "translation": "高卢人",
+        "partOfSpeech": "名词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "fortiter",
+        "pronunciation": "/ˈfor.ti.ter/",
+        "translation": "勇敢地",
+        "partOfSpeech": "副词",
+        "example": "Multī Gallī fortiter pugnāvērunt, sed Rōmānī exercitum meliōrem habuērunt.",
+        "exampleTranslation": "许多高卢人勇敢地战斗，但罗马人拥有更好的军队。"
+      },
+      {
+        "word": "pugnō",
+        "pronunciation": "/ˈpuŋ.noː/",
+        "translation": "战斗，作战",
+        "partOfSpeech": "动词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "exercitus",
+        "pronunciation": "/ekˈser.ki.tus/",
+        "translation": "军队",
+        "partOfSpeech": "名词",
+        "example": "Multī Gallī fortiter pugnāvērunt, sed Rōmānī exercitum meliōrem habuērunt.",
+        "exampleTranslation": "许多高卢人勇敢地战斗，但罗马人拥有更好的军队。"
+      },
+      {
+        "word": "melior",
+        "pronunciation": "/ˈme.li.or/",
+        "translation": "更好的",
+        "partOfSpeech": "形容词",
+        "example": "Multī Gallī fortiter pugnāvērunt, sed Rōmānī exercitum meliōrem habuērunt.",
+        "exampleTranslation": "许多高卢人勇敢地战斗，但罗马人拥有更好的军队。"
+      },
+      {
+        "word": "triumphus",
+        "pronunciation": "/triˈum.pʰus/",
+        "translation": "凯旋式",
+        "partOfSpeech": "名词",
+        "example": "Post bellum Caesar triumphum in urbe ēgit.",
+        "exampleTranslation": "战争结束后，凯撒在城里举行了凯旋式。"
+      },
+      {
+        "word": "populus",
+        "pronunciation": "/ˈpo.pu.lus/",
+        "translation": "人民",
+        "partOfSpeech": "名词",
+        "example": "Populus Rōmānus per viās laetus clāmāvit.",
+        "exampleTranslation": "罗马人民在街上欢快地呼喊。"
+      },
+      {
+        "word": "clāmō",
+        "pronunciation": "/ˈklaː.moː/",
+        "translation": "呼喊",
+        "partOfSpeech": "动词",
+        "example": "Populus Rōmānus per viās laetus clāmāvit.",
+        "exampleTranslation": "罗马人民在街上欢快地呼喊。"
+      },
+      {
+        "word": "captīvus",
+        "pronunciation": "/kapˈtiː.wus/",
+        "translation": "俘虏",
+        "partOfSpeech": "名词",
+        "example": "Captīvī in triumphō ductī sunt.",
+        "exampleTranslation": "俘虏们在凯旋式中被带领。"
+      },
+      {
+        "word": "dūcō",
+        "pronunciation": "/ˈduː.koː/",
+        "translation": "带领",
+        "partOfSpeech": "动词",
+        "example": "Captīvī in triumphō ductī sunt.",
+        "exampleTranslation": "俘虏们在凯旋式中被带领。"
+      },
+      {
+        "word": "senātus",
+        "pronunciation": "/seˈnaː.tus/",
+        "translation": "元老院",
+        "partOfSpeech": "名词",
+        "example": "Senātus Caesarī honōrēs multōs dedit.",
+        "exampleTranslation": "元老院给了凯撒许多荣誉。"
+      },
+      {
+        "word": "honor",
+        "pronunciation": "/ˈho.nor/",
+        "translation": "荣誉",
+        "partOfSpeech": "名词",
+        "example": "Senātus Caesarī honōrēs multōs dedit.",
+        "exampleTranslation": "元老院给了凯撒许多荣誉。"
+      },
+      {
+        "word": "nonnullus",
+        "pronunciation": "/noːnˈnul.lus/",
+        "translation": "一些",
+        "partOfSpeech": "形容词",
+        "example": "Sed nōnnūllī senātōrēs Caesarem timuērunt.",
+        "exampleTranslation": "但是一些元老害怕凯撒。"
+      },
+      {
+        "word": "senator",
+        "pronunciation": "/seˈnaː.tor/",
+        "translation": "元老",
+        "partOfSpeech": "名词",
+        "example": "Sed nōnnūllī senātōrēs Caesarem timuērunt.",
+        "exampleTranslation": "但是一些元老害怕凯撒。"
+      },
+      {
+        "word": "itaque",
+        "pronunciation": "/ˈi.ta.kʷe/",
+        "translation": "因此",
+        "partOfSpeech": "连词",
+        "example": "Itaque cōnsilium contrā eum fēcērunt.",
+        "exampleTranslation": "因此他们制定了反对他的计划。"
+      },
+      {
+        "word": "consilium",
+        "pronunciation": "/konˈsi.li.um/",
+        "translation": "计划",
+        "partOfSpeech": "名词",
+        "example": "Itaque cōnsilium contrā eum fēcērunt.",
+        "exampleTranslation": "因此他们制定了反对他的计划。"
+      },
+      {
+        "word": "contra",
+        "pronunciation": "/ˈkon.tra/",
+        "translation": "反对",
+        "partOfSpeech": "介词",
+        "example": "Itaque cōnsilium contrā eum fēcērunt.",
+        "exampleTranslation": "因此他们制定了反对他的计划。"
+      },
+      {
+        "word": "faciō",
+        "pronunciation": "/ˈfa.ki.oː/",
+        "translation": "制定",
+        "partOfSpeech": "动词",
+        "example": "Itaque cōnsilium contrā eum fēcērunt.",
+        "exampleTranslation": "因此他们制定了反对他的计划。"
+      },
+      {
+        "word": "heri",
+        "pronunciation": "ˈhe.riː",
+        "translation": "昨天",
+        "partOfSpeech": "副词",
+        "example": "Heri in bibliothēcā librum dē bellō Gallicō lēgī.",
+        "exampleTranslation": "昨天我在图书馆读了一本关于高卢战争的书。"
+      },
+      {
+        "word": "bibliothēca",
+        "pronunciation": "bɪb.li.oːˈtʰeː.ka",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "Heri in bibliothēcā librum dē bellō Gallicō lēgī.",
+        "exampleTranslation": "昨天我在图书馆读了一本关于高卢战争的书。"
+      },
+      {
+        "word": "Gallicus",
+        "pronunciation": "ˈɡal.li.kus",
+        "translation": "高卢的",
+        "partOfSpeech": "形容词",
+        "example": "Heri in bibliothēcā librum dē bellō Gallicō lēgī.",
+        "exampleTranslation": "昨天我在图书馆读了一本关于高卢战争的书。"
+      },
+      {
+        "word": "Vērēnus",
+        "pronunciation": "weːˈreː.nus",
+        "translation": "维瑞努斯（人名）",
+        "partOfSpeech": "名词",
+        "example": "Vērēne? Ego quoque dē Caesare multa audīvī.",
+        "exampleTranslation": "真的吗？我也听说过很多关于凯撒的事。"
+      },
+      {
+        "word": "septem",
+        "pronunciation": "ˈsep.tem",
+        "translation": "七",
+        "partOfSpeech": "数词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "annus",
+        "pronunciation": "ˈan.nus",
+        "translation": "年",
+        "partOfSpeech": "名词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "vincō",
+        "pronunciation": "ˈwiŋ.koː",
+        "translation": "征服，战胜",
+        "partOfSpeech": "动词",
+        "example": "Caesar in Galliā septem annōs pugnāvit. Tandem Gallōs vīcit.",
+        "exampleTranslation": "凯撒在高卢战斗了七年。最终征服了高卢人。"
+      },
+      {
+        "word": "tot",
+        "pronunciation": "tot",
+        "translation": "如此多的",
+        "partOfSpeech": "形容词",
+        "example": "Cūr Rōmānī tot bella gessērunt?",
+        "exampleTranslation": "为什么罗马人进行了这么多战争？"
+      },
+      {
+        "word": "glōria",
+        "pronunciation": "ˈɡloː.ri.a",
+        "translation": "荣耀",
+        "partOfSpeech": "名词",
+        "example": "Glōriam et praedam quaesīvērunt. Etiam imperium augēre voluērunt.",
+        "exampleTranslation": "他们寻求荣耀和战利品。还想扩张帝国。"
+      },
+      {
+        "word": "praeda",
+        "pronunciation": "ˈprae̯.da",
+        "translation": "战利品",
+        "partOfSpeech": "名词",
+        "example": "Glōriam et praedam quaesīvērunt. Etiam imperium augēre voluērunt.",
+        "exampleTranslation": "他们寻求荣耀和战利品。还想扩张帝国。"
+      },
+      {
+        "word": "imperium",
+        "pronunciation": "ɪmˈpe.ri.um",
+        "translation": "帝国，统治权",
+        "partOfSpeech": "名词",
+        "example": "Glōriam et praedam quaesīvērunt. Etiam imperium augēre voluērunt.",
+        "exampleTranslation": "他们寻求荣耀和战利品。还想扩张帝国。"
+      },
+      {
+        "word": "augeo",
+        "pronunciation": "ˈau̯.ɡe.oː",
+        "translation": "扩张，增加",
+        "partOfSpeech": "动词",
+        "example": "Glōriam et praedam quaesīvērunt. Etiam imperium augēre voluērunt.",
+        "exampleTranslation": "他们寻求荣耀和战利品。还想扩张帝国。"
+      },
+      {
+        "word": "pereo",
+        "pronunciation": "/ˈpe.re.oː/",
+        "translation": "死亡，灭亡",
+        "partOfSpeech": "动词",
+        "example": "Sed multī hominēs in bellīs periērunt.",
+        "exampleTranslation": "但是许多人在战争中丧生。"
+      },
+      {
+        "word": "historia",
+        "pronunciation": "/hisˈto.ri.a/",
+        "translation": "历史",
+        "partOfSpeech": "名词",
+        "example": "Ita est. Historia nōbīs multās rēs docet.",
+        "exampleTranslation": "确实如此。历史教会我们许多事情。"
+      },
+      {
+        "word": "nōs",
+        "pronunciation": "/noːs/",
+        "translation": "我们",
+        "partOfSpeech": "代词",
+        "example": "Ita est. Historia nōbīs multās rēs docet.",
+        "exampleTranslation": "确实如此。历史教会我们许多事情。"
+      },
+      {
+        "word": "rēs",
+        "pronunciation": "/reːs/",
+        "translation": "事情，事物",
+        "partOfSpeech": "名词",
+        "example": "Ita est. Historia nōbīs multās rēs docet.",
+        "exampleTranslation": "确实如此。历史教会我们许多事情。"
+      },
+      {
+        "word": "doceō",
+        "pronunciation": "/ˈdo.ke.oː/",
+        "translation": "教导",
+        "partOfSpeech": "动词",
+        "example": "Ita est. Historia nōbīs multās rēs docet.",
+        "exampleTranslation": "确实如此。历史教会我们许多事情。"
+      }
+    ]
+  }
+}

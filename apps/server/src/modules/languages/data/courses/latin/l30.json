@@ -1,0 +1,225 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus in villa sua sedet et cogitat.",
+        "Multa facere vult, sed non omnia potest.",
+        "Hodie ad forum ire vult, quod res necessarias emere debet."
+      ],
+      [
+        "Amicus eius Lucius advenit et dicit: «Salve, Marce! Quid agis?»",
+        "Marcus respondet: «Salve, Luci! Bene me habeo, sed multa negotia habeo.",
+        "Ad forum ire volo, sed solus ire non possum, quod via longa est.»"
+      ],
+      [
+        "Lucius dicit: «Ego te adiuvare possum.",
+        "Currum meum parare possum et te ad forum ducere.",
+        "Si vis, nunc proficisci possumus.»",
+        "Marcus laetus est et dicit: «Gratias tibi ago! Nunc sine mora ire possumus.»"
+      ]
+    ],
+    "translation": "马库斯坐在他的别墅里思考。他想做很多事情，但并非所有事都能做到。今天他想到广场去，因为他必须买必需品。他的朋友卢修斯来了，说：“你好，马库斯！你好吗？”马库斯回答：“你好，卢修斯！我很好，但我有很多事务。我想去广场，但我不能一个人去，因为路很远。”卢修斯说：“我可以帮你。我可以准备我的马车并带你去广场。如果你愿意，我们现在就可以出发。”马库斯很高兴，说：“谢谢你！现在我们可以毫不耽搁地出发了。”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce! Quid facere vis hodie?"],
+        "translation": "你好，马库斯！你今天想做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Salve, Lucia! Ad forum ire volo, sed solus ire non possum."
+        ],
+        "translation": "你好，露西亚！我想去广场，但我不能一个人去。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego te adiuvare possum. Currum meum parare possum."],
+        "translation": "我可以帮你。我可以准备我的马车。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Gratias tibi ago! Sed scire volo: potesne me ad forum ducere?"
+        ],
+        "translation": "谢谢你！但我想知道：你能带我去广场吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ita, possum. Libenter te adiuvare volo."],
+        "translation": "是的，我能。我很乐意帮助你。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Optime! Nunc sine mora proficisci possumus."],
+        "translation": "太好了！现在我们可以毫不耽搁地出发了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Bene! Sed antequam eāmus, aliquid emere debeo."],
+        "translation": "好的！但在我们走之前，我必须买点东西。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid emere debes?"],
+        "translation": "你必须买什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Panem et vinum emere debeo. Tu potes me adiuvare?"],
+        "translation": "我必须买面包和酒。你能帮我吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Certe! Ego panem portare possum, et tu vinum portare potes."
+        ],
+        "translation": "当然！我可以拿面包，你可以拿酒。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词不定式\n\n拉丁语动词不定式是动词的非限定形式，不随人称和数变化；但它有现在、完成、将来等时态以及主动/被动语态区别，如 amāre / amāvisse / amātūrus esse。本课重点学习现在时主动不定式，以及它与表示能力、意愿的动词（如 possum、volo、debeo）的搭配。\n\n### 1. 现在时主动不定式的构成\n\n现在时主动不定式由动词的现在时词干加上后缀 **-re** 构成。不同变位法的构成略有差异：\n\n| 变位法 | 现在时词干 | 不定式 | 中文含义 |\n|--------|------------|--------|----------|\n| 第一变位 | amā- | amāre | 爱 |\n| 第二变位 | habē- | habēre | 拥有 |\n| 第三变位 | leg- | legere | 读 |\n| 第四变位 | audī- | audīre | 听 |\n\n注意：第三变位法的不定式在词干后直接加 **-ere**（短 e），而第二变位法加 **-ēre**（长 e）。\n\n### 2. 不定式的用法\n\n不定式常与某些动词连用，作为其宾语或补语。常见的这类动词有：\n\n- **possum, posse**（能够）\n- **volo, velle**（想要）\n- **debeo, debere**（应该，必须）\n- **cupio, cupere**（渴望）\n- **scio, scire**（知道如何）\n\n例句：\n- **Ad forum ire volo.**（我想去广场。）\n- **Te adiuvare possum.**（我能帮你。）\n- **Panem emere debeo.**（我必须买面包。）\n\n在这些句子中，不定式（如 ire、adiuvare、emere）作为主要动词的宾语，表示想要、能够或必须做的动作。\n\n### 3. 不定式与主语的关系\n\n不定式的主语通常与主句主语相同，因此不需要单独表达。例如：\n- **Marcus ad forum ire vult.**（马库斯想去广场。）\n  这里 ire 的主语是 Marcus，与 vult 的主语一致。\n\n如果不定式的主语与主句主语不同，则使用“宾格+不定式”结构（accusativus cum infinitivo），本课暂不涉及。\n\n### 4. 常见动词的不定式形式\n\n| 动词 | 不定式 | 中文含义 |\n|------|--------|----------|\n| porto, portare | portāre | 携带 |\n| duco, ducere | ducere | 引导，带领 |\n| facio, facere | facere | 做，制作 |\n| video, videre | vidēre | 看见 |\n| audio, audire | audīre | 听 |\n\n### 5. 否定表达\n\n要表达“不能”、“不想”等否定意义，在主要动词前加 **non**：\n- **Non possum venire.**（我不能来。）\n- **Non volo manere.**（我不想留下。）\n\n### 6. 与将来时的结合\n\n上一课学习了将来时，本课的不定式常与将来时动词连用，表示将来的意愿或能力：\n- **Cras ad forum ire poterimus.**（明天我们将能去广场。）\n- **Cras proficisci poterimus.**（明天我们将能出发。）\n\n注意：不定式本身具有相对时态（现在、完成、将来）。本课只学现在时主动不定式，但不能说拉丁语不定式本身没有时态变化。\n\n### 7. 练习建议\n\n1. 熟记各变位法的不定式形式，特别是第三变位法的短 e。\n2. 用 possum、volo、debeo 等动词造句，练习不定式作宾语。\n3. 将上一课的将来时句子改为含不定式的结构，如将“Ad forum ibo”改为“Ad forum ire volo”。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词“读”的现在时主动不定式？",
+        "options": ["legere", "legēre", "legīre", "legāre"],
+        "answer": 0,
+        "explanation": "第三变位法动词 lego 的不定式是 legere，词干 leg- 加 -ere（短 e）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“我想帮助你”的正确拉丁语是？",
+        "options": [
+          "Te adiuvare volo.",
+          "Te adiuvare possum.",
+          "Te adiuvare debeo.",
+          "Te adiuvare scio."
+        ],
+        "answer": 0,
+        "explanation": "volo 表示“想要”，后接不定式 adiuvare，宾语 te 用宾格。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的不定式填空：Marcus ad forum ______ (ire) vult.",
+        "answer": "ire",
+        "explanation": "vult 后接不定式 ire，表示“想去”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的不定式填空：Non possum tibi ______ (auxiliari) hodie.",
+        "answer": "auxiliari",
+        "explanation": "auxilior 是异态动词，其不定式为 auxiliari，表示“帮助”。"
+      }
+    ]
+  },
+  "title": "第30课：动词不定式",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "necessarius",
+        "pronunciation": "/ne.kesˈsaː.ri.us/",
+        "translation": "必需的，必要的",
+        "partOfSpeech": "形容词",
+        "example": "Hodie ad forum ire vult, quod res necessarias emere debet.",
+        "exampleTranslation": "今天他想到广场去，因为他必须买一些必需品。"
+      },
+      {
+        "word": "advenio",
+        "pronunciation": "/adˈwe.ni.oː/",
+        "translation": "到达，来到",
+        "partOfSpeech": "动词",
+        "example": "Amicus eius Lucius advenit et dicit: «Salve, Marce! Quid agis?»",
+        "exampleTranslation": "他的朋友卢修斯到了，说：“你好，马库斯！你好吗？”"
+      },
+      {
+        "word": "solus",
+        "pronunciation": "/ˈso.lus/",
+        "translation": "独自的，单独的",
+        "partOfSpeech": "形容词",
+        "example": "Salve, Lucia! Ad forum ire volo, sed solus ire non possum.",
+        "exampleTranslation": "你好，露西亚！我想去广场，但我不能一个人去。"
+      },
+      {
+        "word": "adiuvo",
+        "pronunciation": "/adˈju.woː/",
+        "translation": "帮助，协助",
+        "partOfSpeech": "动词",
+        "example": "Ego te adiuvare possum. Currum meum parare possum.",
+        "exampleTranslation": "我可以帮你。我可以准备我的马车。"
+      },
+      {
+        "word": "proficiscor",
+        "pronunciation": "/pro.fiˈkis.kor/",
+        "translation": "出发，动身",
+        "partOfSpeech": "动词",
+        "example": "Optime! Nunc sine mora proficisci possumus.",
+        "exampleTranslation": "太好了！现在我们可以毫不耽搁地出发了。"
+      },
+      {
+        "word": "sine",
+        "pronunciation": "/ˈsi.ne/",
+        "translation": "没有，无",
+        "partOfSpeech": "介词",
+        "example": "Optime! Nunc sine mora proficisci possumus.",
+        "exampleTranslation": "太好了！现在我们可以毫不耽搁地出发了。"
+      },
+      {
+        "word": "mora",
+        "pronunciation": "/ˈmo.ra/",
+        "translation": "耽搁，延迟",
+        "partOfSpeech": "名词",
+        "example": "Optime! Nunc sine mora proficisci possumus.",
+        "exampleTranslation": "太好了！现在我们可以毫不耽搁地出发了。"
+      },
+      {
+        "word": "scire",
+        "pronunciation": "/ˈskiː.re/",
+        "translation": "知道，了解",
+        "partOfSpeech": "动词",
+        "example": "Gratias tibi ago! Sed scire volo: potesne me ad forum ducere?",
+        "exampleTranslation": "谢谢你！但我想知道：你能带我去广场吗？"
+      },
+      {
+        "word": "posse",
+        "pronunciation": "/ˈpos.se/",
+        "translation": "能够，可以",
+        "partOfSpeech": "动词",
+        "example": "Gratias tibi ago! Sed scire volo: potesne me ad forum ducere?",
+        "exampleTranslation": "谢谢你！但我想知道：你能带我去广场吗？"
+      },
+      {
+        "word": "antequam",
+        "pronunciation": "/anˈte.kʷam/",
+        "translation": "在……之前",
+        "partOfSpeech": "连词",
+        "example": "Bene! Sed antequam eāmus, aliquid emere debeo.",
+        "exampleTranslation": "好的！但在我们走之前，我必须买点东西。"
+      },
+      {
+        "word": "aliquis",
+        "pronunciation": "/ˈa.li.kʷis/",
+        "translation": "某人，某事；某个",
+        "partOfSpeech": "代词",
+        "example": "Bene! Sed antequam eāmus, aliquid emere debeo.",
+        "exampleTranslation": "好的！但在我们走之前，我必须买点东西。"
+      }
+    ]
+  }
+}

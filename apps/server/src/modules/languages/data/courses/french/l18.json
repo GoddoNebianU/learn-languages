@@ -1,0 +1,453 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Paris est la plus belle ville du monde pour beaucoup de touristes.",
+        "La tour Eiffel est le monument le plus célèbre de la ville.",
+        "Elle est plus haute que tous les autres bâtiments de Paris."
+      ],
+      [
+        "Le musée du Louvre est le plus grand musée de France.",
+        "Il est moins moderne que le Centre Pompidou, mais il est plus intéressant pour les amateurs d'art.",
+        "La Joconde est le tableau le plus connu du musée."
+      ],
+      [
+        "Pour manger, le Quartier latin est le meilleur endroit.",
+        "Ses restaurants sont moins chers que ceux des Champs-Élysées.",
+        "On y trouve les meilleures crêpes de la ville."
+      ],
+      [
+        "Enfin, le métro parisien est le moyen de transport le plus rapide.",
+        "Il est plus pratique que le bus, mais il est souvent bondé.",
+        "Malgré cela, c'est le meilleur choix pour visiter la capitale."
+      ]
+    ],
+    "translation": "对许多游客来说，巴黎是世界上最美丽的城市。埃菲尔铁塔是这座城市最著名的地标。它比巴黎所有其他建筑都高。卢浮宫是法国最大的博物馆。它不如蓬皮杜中心现代，但对艺术爱好者来说更有趣。《蒙娜丽莎》是博物馆里最著名的画作。至于吃饭，拉丁区是最好的地方。那里的餐馆比香榭丽舍大街的便宜。在那里可以找到城里最好吃的可丽饼。最后，巴黎地铁是最快的交通方式。它比公交车更方便，但常常很拥挤。尽管如此，它是游览首都的最佳选择。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Tu connais bien Paris, non ?",
+          "Quel est le meilleur moment pour visiter la ville ?"
+        ],
+        "translation": "你很了解巴黎，对吧？游览这座城市的最佳时间是什么时候？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "À mon avis, le printemps est la plus belle saison.",
+          "Il y a moins de touristes qu'en été."
+        ],
+        "translation": "在我看来，春天是最美的季节。游客比夏天少。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et quel est le monument le plus intéressant ?"],
+        "translation": "那最有趣的名胜是哪个？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Je préfère la Sainte-Chapelle.",
+          "C'est moins connu que Notre-Dame, mais c'est plus beau à l'intérieur."
+        ],
+        "translation": "我更喜欢圣礼拜堂。它不如圣母院有名，但内部更漂亮。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Ah bon ?", "Et pour manger, tu as un conseil ?"],
+        "translation": "真的吗？那吃饭方面，你有什么建议吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Le meilleur restaurant est près de la Seine.",
+          "Ses plats sont les plus délicieux de la ville."
+        ],
+        "translation": "最好的餐馆在塞纳河附近。它的菜是城里最美味的。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Super !",
+          "Et le métro ou le bus, qu'est-ce qui est le plus rapide ?"
+        ],
+        "translation": "太棒了！那地铁和公交，哪个最快？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Le métro, bien sûr.",
+          "C'est le moyen de transport le plus efficace."
+        ],
+        "translation": "当然是地铁。它是最有效的交通方式。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "tour",
+        "pronunciation": "tuʁ",
+        "translation": "塔",
+        "partOfSpeech": "名词",
+        "example": "La tour Eiffel est le monument le plus célèbre de la ville.",
+        "exampleTranslation": "埃菲尔铁塔是这座城市最著名的纪念碑。"
+      },
+      {
+        "word": "Eiffel",
+        "pronunciation": "ɛfɛl",
+        "translation": "埃菲尔（姓氏，指埃菲尔铁塔的设计者居斯塔夫·埃菲尔）",
+        "partOfSpeech": "名词",
+        "example": "La tour Eiffel est le monument le plus célèbre de la ville.",
+        "exampleTranslation": "埃菲尔铁塔是这座城市最著名的纪念碑。"
+      },
+      {
+        "word": "monument",
+        "pronunciation": "mɔnymɑ̃",
+        "translation": "纪念碑，古迹，建筑物",
+        "partOfSpeech": "名词",
+        "example": "Et quel est le monument le plus intéressant ?",
+        "exampleTranslation": "那最有趣的名胜是哪个？"
+      },
+      {
+        "word": "haut",
+        "pronunciation": "o",
+        "translation": "高的",
+        "partOfSpeech": "形容词",
+        "example": "Elle est plus haute que tous les autres bâtiments de Paris.",
+        "exampleTranslation": "它比巴黎所有其他建筑都高。"
+      },
+      {
+        "word": "autre",
+        "pronunciation": "otʁ",
+        "translation": "其他的，别的",
+        "partOfSpeech": "代词",
+        "example": "Elle est plus haute que tous les autres bâtiments de Paris.",
+        "exampleTranslation": "它比巴黎所有其他建筑都高。"
+      },
+      {
+        "word": "bâtiment",
+        "pronunciation": "batimɑ̃",
+        "translation": "建筑物，大楼",
+        "partOfSpeech": "名词",
+        "example": "Elle est plus haute que tous les autres bâtiments de Paris.",
+        "exampleTranslation": "它比巴黎所有其他建筑都高。"
+      },
+      {
+        "word": "musée",
+        "pronunciation": "myze",
+        "translation": "博物馆",
+        "partOfSpeech": "名词",
+        "example": "Le musée du Louvre est le plus grand musée de France.",
+        "exampleTranslation": "卢浮宫博物馆是法国最大的博物馆。"
+      },
+      {
+        "word": "Louvre",
+        "pronunciation": "luvʁ",
+        "translation": "卢浮宫（巴黎著名博物馆）",
+        "partOfSpeech": "名词",
+        "example": "Le musée du Louvre est le plus grand musée de France.",
+        "exampleTranslation": "卢浮宫博物馆是法国最大的博物馆。"
+      },
+      {
+        "word": "France",
+        "pronunciation": "fʁɑ̃s",
+        "translation": "法国",
+        "partOfSpeech": "名词",
+        "example": "Le musée du Louvre est le plus grand musée de France.",
+        "exampleTranslation": "卢浮宫博物馆是法国最大的博物馆。"
+      },
+      {
+        "word": "Centre",
+        "pronunciation": "sɑ̃tʁ",
+        "translation": "中心（此处指蓬皮杜中心）",
+        "partOfSpeech": "名词",
+        "example": "Il est moins moderne que le Centre Pompidou, mais il est plus intéressant pour les amateurs d'art.",
+        "exampleTranslation": "它没有蓬皮杜中心那么现代，但对艺术爱好者来说更有意思。"
+      },
+      {
+        "word": "Pompidou",
+        "pronunciation": "pɔ̃pidu",
+        "translation": "蓬皮杜（姓氏，此处指蓬皮杜中心）",
+        "partOfSpeech": "名词",
+        "example": "Il est moins moderne que le Centre Pompidou, mais il est plus intéressant pour les amateurs d'art.",
+        "exampleTranslation": "它没有蓬皮杜中心那么现代，但对艺术爱好者来说更有意思。"
+      },
+      {
+        "word": "amateur",
+        "pronunciation": "amatœʁ",
+        "translation": "爱好者",
+        "partOfSpeech": "名词",
+        "example": "Il est moins moderne que le Centre Pompidou, mais il est plus intéressant pour les amateurs d'art.",
+        "exampleTranslation": "它没有蓬皮杜中心那么现代，但对艺术爱好者来说更有意思。"
+      },
+      {
+        "word": "Joconde",
+        "pronunciation": "/ʒɔkɔ̃d/",
+        "translation": "《蒙娜丽莎》（达·芬奇名画）",
+        "partOfSpeech": "名词",
+        "example": "La Joconde est le tableau le plus connu du musée.",
+        "exampleTranslation": "《蒙娜丽莎》是这家博物馆最著名的画作。"
+      },
+      {
+        "word": "tableau",
+        "pronunciation": "/tablo/",
+        "translation": "画作，绘画作品",
+        "partOfSpeech": "名词",
+        "example": "La Joconde est le tableau le plus connu du musée.",
+        "exampleTranslation": "《蒙娜丽莎》是这家博物馆最著名的画作。"
+      },
+      {
+        "word": "quartier",
+        "pronunciation": "/kaʁtje/",
+        "translation": "街区，区域",
+        "partOfSpeech": "名词",
+        "example": "Pour manger, le Quartier latin est le meilleur endroit.",
+        "exampleTranslation": "吃饭的话，拉丁区是最好的地方。"
+      },
+      {
+        "word": "latin",
+        "pronunciation": "/latɛ̃/",
+        "translation": "拉丁的（用于“拉丁区”这一专有名词）",
+        "partOfSpeech": "名词",
+        "example": "Pour manger, le Quartier latin est le meilleur endroit.",
+        "exampleTranslation": "吃饭的话，拉丁区是最好的地方。"
+      },
+      {
+        "word": "Champs-Élysées",
+        "pronunciation": "/ʃɑ̃z‿elize/",
+        "translation": "香榭丽舍大街",
+        "partOfSpeech": "名词",
+        "example": "Ses restaurants sont moins chers que ceux des Champs-Élysées.",
+        "exampleTranslation": "那里的餐馆比香榭丽舍大街上的便宜。"
+      },
+      {
+        "word": "crêpe",
+        "pronunciation": "/kʁɛp/",
+        "translation": "可丽饼，薄饼",
+        "partOfSpeech": "名词",
+        "example": "On y trouve les meilleures crêpes de la ville.",
+        "exampleTranslation": "在那里可以找到全城最好吃的可丽饼。"
+      },
+      {
+        "word": "enfin",
+        "pronunciation": "/ɑ̃fɛ̃/",
+        "translation": "最后，总之",
+        "partOfSpeech": "副词",
+        "example": "Enfin, le métro parisien est le moyen de transport le plus rapide.",
+        "exampleTranslation": "最后，巴黎地铁是最快的交通方式。"
+      },
+      {
+        "word": "moyen",
+        "pronunciation": "/mwajɛ̃/",
+        "translation": "方式，手段",
+        "partOfSpeech": "名词",
+        "example": "Le métro, bien sûr. C'est le moyen de transport le plus efficace.",
+        "exampleTranslation": "当然是地铁。它是最有效的交通方式。"
+      },
+      {
+        "word": "transport",
+        "pronunciation": "/tʁɑ̃spɔʁ/",
+        "translation": "交通，运输",
+        "partOfSpeech": "名词",
+        "example": "Le métro, bien sûr. C'est le moyen de transport le plus efficace.",
+        "exampleTranslation": "当然是地铁。它是最有效的交通方式。"
+      },
+      {
+        "word": "rapide",
+        "pronunciation": "/ʁapid/",
+        "translation": "快的，迅速的",
+        "partOfSpeech": "形容词",
+        "example": "Super ! Et le métro ou le bus, qu'est-ce qui est le plus rapide ?",
+        "exampleTranslation": "太棒了！那地铁和公交，哪个最快？"
+      },
+      {
+        "word": "pratique",
+        "pronunciation": "/pʁatik/",
+        "translation": "方便的，实用的",
+        "partOfSpeech": "形容词",
+        "example": "Il est plus pratique que le bus, mais il est souvent bondé.",
+        "exampleTranslation": "它比公交车更方便，但常常很拥挤。"
+      },
+      {
+        "word": "bondé",
+        "pronunciation": "/bɔ̃de/",
+        "translation": "拥挤的，挤满人的",
+        "partOfSpeech": "形容词",
+        "example": "Il est plus pratique que le bus, mais il est souvent bondé.",
+        "exampleTranslation": "它比公交车更方便，但常常很拥挤。"
+      },
+      {
+        "word": "malgré",
+        "pronunciation": "malɡʁe",
+        "translation": "尽管，虽然",
+        "partOfSpeech": "后置词",
+        "example": "Malgré cela, c'est le meilleur choix pour visiter la capitale.",
+        "exampleTranslation": "尽管如此，这是游览首都的最佳选择。"
+      },
+      {
+        "word": "cela",
+        "pronunciation": "səla",
+        "translation": "这，那（指代前述情况）",
+        "partOfSpeech": "代词",
+        "example": "Malgré cela, c'est le meilleur choix pour visiter la capitale.",
+        "exampleTranslation": "尽管如此，这是游览首都的最佳选择。"
+      },
+      {
+        "word": "choix",
+        "pronunciation": "ʃwa",
+        "translation": "选择",
+        "partOfSpeech": "名词",
+        "example": "Malgré cela, c'est le meilleur choix pour visiter la capitale.",
+        "exampleTranslation": "尽管如此，这是游览首都的最佳选择。"
+      },
+      {
+        "word": "capitale",
+        "pronunciation": "kapital",
+        "translation": "首都",
+        "partOfSpeech": "名词",
+        "example": "Malgré cela, c'est le meilleur choix pour visiter la capitale.",
+        "exampleTranslation": "尽管如此，这是游览首都的最佳选择。"
+      },
+      {
+        "word": "moment",
+        "pronunciation": "mɔmɑ̃",
+        "translation": "时候，时机",
+        "partOfSpeech": "名词",
+        "example": "Tu connais bien Paris, non ? Quel est le meilleur moment pour visiter la ville ?",
+        "exampleTranslation": "你很了解巴黎，对吧？游览这座城市的最佳时间是什么时候？"
+      },
+      {
+        "word": "avis",
+        "pronunciation": "avi",
+        "translation": "意见，看法",
+        "partOfSpeech": "名词",
+        "example": "À mon avis, le printemps est la plus belle saison. Il y a moins de touristes qu'en été.",
+        "exampleTranslation": "在我看来，春天是最美的季节。游客比夏天少。"
+      },
+      {
+        "word": "saison",
+        "pronunciation": "sɛzɔ̃",
+        "translation": "季节",
+        "partOfSpeech": "名词",
+        "example": "À mon avis, le printemps est la plus belle saison. Il y a moins de touristes qu'en été.",
+        "exampleTranslation": "在我看来，春天是最美的季节。游客比夏天少。"
+      },
+      {
+        "word": "Sainte-Chapelle",
+        "pronunciation": "sɛ̃t ʃapɛl",
+        "translation": "圣礼拜堂（巴黎的一座教堂）",
+        "partOfSpeech": "名词",
+        "example": "Je préfère la Sainte-Chapelle. C'est moins connu que Notre-Dame, mais c'est plus beau à l'intérieur.",
+        "exampleTranslation": "我更喜欢圣礼拜堂。它不如圣母院有名，但内部更漂亮。"
+      },
+      {
+        "word": "Notre-Dame",
+        "pronunciation": "nɔtʁə dam",
+        "translation": "巴黎圣母院",
+        "partOfSpeech": "名词",
+        "example": "Je préfère la Sainte-Chapelle. C'est moins connu que Notre-Dame, mais c'est plus beau à l'intérieur.",
+        "exampleTranslation": "我更喜欢圣礼拜堂。它不如圣母院有名，但内部更漂亮。"
+      },
+      {
+        "word": "conseil",
+        "pronunciation": "kɔ̃sɛj",
+        "translation": "建议",
+        "partOfSpeech": "名词",
+        "example": "Ah bon ? Et pour manger, tu as un conseil ?",
+        "exampleTranslation": "真的吗？那吃饭方面，你有什么建议吗？"
+      },
+      {
+        "word": "Seine",
+        "pronunciation": "sɛn",
+        "translation": "塞纳河",
+        "partOfSpeech": "名词",
+        "example": "Le meilleur restaurant est près de la Seine. Ses plats sont les plus délicieux de la ville.",
+        "exampleTranslation": "最好的餐馆在塞纳河附近。它的菜是城里最美味的。"
+      },
+      {
+        "word": "plat",
+        "pronunciation": "pla",
+        "translation": "菜肴，菜品",
+        "partOfSpeech": "名词",
+        "example": "Le meilleur restaurant est près de la Seine. Ses plats sont les plus délicieux de la ville.",
+        "exampleTranslation": "最好的餐馆在塞纳河附近。它的菜是城里最美味的。"
+      },
+      {
+        "word": "délicieux",
+        "pronunciation": "/de.lis.jø/",
+        "translation": "美味的，可口的",
+        "partOfSpeech": "形容词",
+        "example": "Le meilleur restaurant est près de la Seine. Ses plats sont les plus délicieux de la ville.",
+        "exampleTranslation": "最好的餐馆在塞纳河附近。它的菜是城里最美味的。"
+      },
+      {
+        "word": "sûr",
+        "pronunciation": "/syʁ/",
+        "translation": "确定的，肯定的（bien sûr：当然）",
+        "partOfSpeech": "形容词",
+        "example": "Le métro, bien sûr. C'est le moyen de transport le plus efficace.",
+        "exampleTranslation": "当然是地铁。它是最有效的交通方式。"
+      },
+      {
+        "word": "efficace",
+        "pronunciation": "/e.fi.kas/",
+        "translation": "有效的，高效的",
+        "partOfSpeech": "形容词",
+        "example": "Le métro, bien sûr. C'est le moyen de transport le plus efficace.",
+        "exampleTranslation": "当然是地铁。它是最有效的交通方式。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 最高级与特殊比较级\n\n### 1. 最高级（le plus / le moins）\n\n最高级用于表示“最……”，构成方式为：\n\n**定冠词 + plus/moins + 形容词 (+ 名词) + de + 范围；形容词后置时，名词前用定冠词，形容词前另加 le/la/les + plus/moins，如 le monument le plus célèbre de la ville。**\n\n- **le plus** 用于阳性单数：*Paul est le plus grand.*（保罗是最高的。）\n- **la plus** 用于阴性单数：*Marie est la plus intelligente.*（玛丽是最聪明的。）\n- **les plus** 用于复数：*Ce sont les plus beaux jardins.*（这些是最美的花园。）\n- **le moins** 表示“最不……”：*C'est le moins cher.*（这是最便宜的。）\n\n注意：定冠词必须与名词的性和数一致。\n\n| 形容词 | 阳性最高级 | 阴性最高级 |\n|--------|------------|------------|\n| grand (高) | le plus grand | la plus grande |\n| beau (美) | le plus beau | la plus belle |\n| intéressant (有趣) | le plus intéressant | la plus intéressante |\n\n### 2. 特殊比较级与最高级\n\n有些形容词的比较级和最高级是不规则的：\n\n| 原级 | 比较级 | 最高级 |\n|------|--------|--------|\n| bon (好) | meilleur (更好) | le meilleur (最好) |\n| mauvais (坏) | pire (更坏) | le pire (最坏) |\n| petit (小) | plus petit (较小，具体大小) | le plus petit (最小，具体大小) |\n\n**注意：** *moindre / le moindre* 多用于抽象义“较小的/最轻微的”，如 *le moindre détail*，不能作为“小”的通用比较级/最高级。\n\n**例句：**\n- *Ce restaurant est meilleur que l'autre.*（这家餐馆比另一家好。）\n- *C'est le meilleur restaurant de la ville.*（这是城里最好的餐馆。）\n- *Son idée est la meilleure.*（他的主意是最好的。）\n\n### 3. 副词的最高级\n\n多数副词最高级用 **le plus / le moins + 副词**；但 bien → le mieux，mal → le pis / le plus mal（比较级 mieux / pis）。\n\n- *Il court le plus vite.*（他跑得最快。）\n- *Elle parle le moins fort.*（她说话声音最小。）\n\n### 4. 注意事项\n\n- 最高级通常由定冠词构成；但名词前有主有限定词时，定冠词被主有限定词替代：*mon meilleur ami, sa plus belle robe*，不再加 le/la/les。\n- 比较级和最高级中的形容词与它所修饰的名词性数配合，不一定是主语；如 *J'ai acheté la plus belle maison de la ville.*\n- 特殊形式 **meilleur** 本身已含比较意义，不能再加 plus。\n\n### 5. 练习提示\n\n在旅游场景中，常用最高级来推荐景点：\n- *C'est le plus beau monument de Paris.*\n- *C'est la meilleure saison pour visiter.*\n- *C'est le moins cher des hôtels.*"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez la forme correcte : C'est ___ restaurant de la ville.",
+        "options": ["le meilleur", "meilleur", "le plus bon", "le bon"],
+        "answer": 0,
+        "explanation": "“bon”的最高级是“le meilleur”，不能使用“le plus bon”。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle phrase exprime correctement le superlatif ?",
+        "options": [
+          "Elle est la plus belle de la classe.",
+          "Elle est plus belle de la classe.",
+          "Elle est la belle de la classe.",
+          "Elle est la plus belle que la classe."
+        ],
+        "answer": 0,
+        "explanation": "最高级结构为“定冠词 + plus + 形容词 + de + 范围”，此处“la plus belle de la classe”正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : Ce musée est ___ (intéressant) de la ville. (用最高级形式)",
+        "answer": "le plus intéressant",
+        "explanation": "阳性单数最高级用“le plus + 形容词”，故填“le plus intéressant”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : Mon appartement est ___ (petit) que le tien. (用比较级形式)",
+        "answer": "plus petit",
+        "explanation": "比较级用“plus + 形容词 + que”，故填“plus petit”。"
+      }
+    ]
+  },
+  "title": "第18课：最高级与特殊比较级"
+}

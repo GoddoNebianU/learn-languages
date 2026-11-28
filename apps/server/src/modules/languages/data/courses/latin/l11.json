@@ -1,0 +1,445 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē māne in hortō ambulō.",
+        "Sōl lūcet et avēs cantant.",
+        "Ego laetus sum quod diēs pulcher est."
+      ],
+      [
+        "Amīcus meus Mārcus ad mē venit.",
+        "Is trīstis vidētur.",
+        "Eī dīcō: \"Cūr trīstis es, Mārce?\""
+      ],
+      [
+        "Mārcus respondet: \"Timeō quod pater meus aeger est.\"",
+        "Ego eum cōnsōlor: \"Nōlī timēre!",
+        "Medicus ad eum veniet et eum sanābit.\""
+      ],
+      [
+        "Mārcus paulum rīdet et mihi grātiās agit.",
+        "Deinde in hortō sedēmus et dē amīcitiā loquimur."
+      ]
+    ],
+    "translation": "今天早晨我在花园里散步。阳光照耀，鸟儿歌唱。我很高兴，因为天气很好。我的朋友马库斯来到我身边。他看起来很难过。我对他说：“马库斯，你为什么难过？”马库斯回答：“我害怕，因为我父亲病了。”我安慰他：“不要害怕！医生会来治好他的。”马库斯微微一笑，向我道谢。然后我们坐在花园里，谈论友谊。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salvē, Mārce!", "Quōmodo tē habēs hodiē?"],
+        "translation": "你好，马库斯！你今天感觉怎么样？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salvē, Lūcia.", "Hodiē nōn valeō.", "Caput mihi dolet."],
+        "translation": "你好，露西亚。今天我不太舒服。我头疼。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Doleō quod aegrōtās.",
+          "Cūr nōn requiēscis?",
+          "Dēbēs dormīre."
+        ],
+        "translation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Nōn possum dormīre.", "Multa cōgitō et timeō."],
+        "translation": "我睡不着。我想得太多，而且害怕。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Nōlī timēre, mī amīce.",
+          "Ego tibi adsum.",
+          "Mox valēbis."
+        ],
+        "translation": "别害怕，我的朋友。我陪着你。你很快就会好起来的。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Grātiās tibi agō, Lūcia.", "Tū es amīca optima."],
+        "translation": "谢谢你，露西亚。你是我最好的朋友。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Nunc tacē et quiēsce.", "Ego hīc manēbō."],
+        "translation": "现在安静休息吧。我会留在这里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Bene, obtemperō.", "Grātiās iterum."],
+        "translation": "好的，我听你的。再次感谢。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词第二变位现在时\n\n拉丁语动词根据不定式词尾分为四个变位。第二变位动词的不定式以 **-ēre** 结尾，例如 **vidēre**（看见）、**habēre**（拥有）、**timēre**（害怕）、**valēre**（健康）。\n\n### 现在时构成\n\n第二变位动词的现在时由现在词干（去掉不定式词尾 **-re** 得到，词干以 **-ē** 结尾）加人称词尾构成。以 **videō, vidēre**（看见）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | videō（我看见） | vidēmus（我们看见） |\n| 第二人称 | vidēs（你看见） | vidētis（你们看见） |\n| 第三人称 | videt（他/她/它看见） | vident（他们看见） |\n\n注意：第二人称单数 vidēs 和第一、二人称复数 vidēmus、vidētis 保留长音 -ē-；第三人称单数 videt、第三人称复数 vident 中，词干 -ē- 在 -t / -nt 前也缩短为 -e-。\n\n### 常用第二变位动词\n\n| 拉丁语 | 中文 | 现在时第一人称单数 |\n|--------|------|-------------------|\n| habeō, habēre | 拥有 | habeō |\n| timeō, timēre | 害怕 | timeō |\n| valeō, valēre | 健康；有能力 | valeō |\n| doleō, dolēre | 疼痛；悲伤 | doleō |\n| sedeō, sedēre | 坐 | sedeō |\n| rīdeō, rīdēre | 笑 | rīdeō |\n| respondeō, respondēre | 回答 | respondeō |\n| maneō, manēre | 停留 | maneō |\n| videō, vidēre | 看见 | videō |\n\n### 与第一变位的比较\n\n第一变位动词不定式以 **-āre** 结尾，现在时词干以 **-ā-** 为特征；第二变位以 **-ē-** 为特征。例如：\n\n| 变位 | 不定式 | 第一人称单数 | 第二人称单数 | 第三人称单数 | 第一人称复数 |\n|------|--------|-------------|-------------|-------------|-------------|\n| 第一变位 | amāre（爱） | amō | amās | amat | amāmus |\n| 第二变位 | vidēre（看见） | videō | vidēs | videt | vidēmus |\n\n### 用法与情感表达\n\n第二变位动词常用于表达情感和状态，如 **gaudeō**（高兴）、**doleō**（悲伤/疼痛）、**timeō**（害怕）、**valeō**（健康）。这些动词常与名词或形容词搭配，例如：\n\n- **Laetus sum.**（我快乐。）— 使用形容词 **laetus** 与动词 **sum**。\n- **Gaudeō.**（我高兴。）— 使用动词 **gaudeō**。\n- **Caput mihi dolet.**（我头疼。）— **caput** 为主格，**mihi** 为与格，表示疼痛的部位。\n- **Timeō canem.**（我怕狗。）— **canem** 为宾格，表示害怕的对象。\n\n### 命令式\n\n第二变位动词的命令式单数形式通常去掉 **-re**，保留词干 **-ē**，例如 **vidē!**（看！）、**habē!**（拥有！）、**timē!**（害怕！）。复数形式在词干后加 **-te**，如 **vidēte!**（你们看！）。否定命令式用 **nōlī**（单数）或 **nōlīte**（复数）加不定式，例如 **nōlī timēre!**（不要害怕！）。\n\n### 练习提示\n\n在翻译和造句时，注意动词的人称和数与主语一致。拉丁语中主语常省略，因为动词词尾已表明人称。例如 **Vidēs.** 可单独表示“你看见”，无需代词 **tū**。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个动词属于第二变位？",
+        "options": ["amāre", "vidēre", "audīre", "mittere"],
+        "answer": 1,
+        "explanation": "第二变位动词不定式以 -ēre 结尾，vidēre 符合；amāre 是第一变位，audīre 是第四变位，mittere 是第三变位。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“我们害怕”用拉丁语怎么说？",
+        "options": ["Timeō", "Timēs", "Timēmus", "Timent"],
+        "answer": 2,
+        "explanation": "timēre 的第一人称复数现在时是 timēmus，表示“我们害怕”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的正确形式填空：Ego librum ______ (habeō, habēre)。",
+        "answer": "habeō",
+        "explanation": "主语 Ego（我）对应第一人称单数，habeō 是正确形式。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用括号中动词的正确形式填空：Vōs in hortō ______ (sedeō, sedēre)。",
+        "answer": "sedētis",
+        "explanation": "主语 Vōs（你们）对应第二人称复数，sedētis 是正确形式。"
+      }
+    ]
+  },
+  "title": "第11课：动词第二变位现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "māne",
+        "pronunciation": "/ˈmaː.ne/",
+        "translation": "早晨",
+        "partOfSpeech": "副词",
+        "example": "Hodiē māne in hortō ambulō.",
+        "exampleTranslation": "今天早晨我在花园里散步。"
+      },
+      {
+        "word": "sōl",
+        "pronunciation": "/soːl/",
+        "translation": "太阳",
+        "partOfSpeech": "名词",
+        "example": "Sōl lūcet et avēs cantant.",
+        "exampleTranslation": "太阳照耀，鸟儿歌唱。"
+      },
+      {
+        "word": "lūceō",
+        "pronunciation": "/ˈluː.ke.oː/",
+        "translation": "照耀",
+        "partOfSpeech": "动词",
+        "example": "Sōl lūcet et avēs cantant.",
+        "exampleTranslation": "太阳照耀，鸟儿歌唱。"
+      },
+      {
+        "word": "avis",
+        "pronunciation": "/ˈa.wis/",
+        "translation": "鸟",
+        "partOfSpeech": "名词",
+        "example": "Sōl lūcet et avēs cantant.",
+        "exampleTranslation": "太阳照耀，鸟儿歌唱。"
+      },
+      {
+        "word": "quod",
+        "pronunciation": "/kʷod/",
+        "translation": "因为",
+        "partOfSpeech": "连词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "diēs",
+        "pronunciation": "/ˈdi.eːs/",
+        "translation": "日子，天",
+        "partOfSpeech": "名词",
+        "example": "Ego laetus sum quod diēs pulcher est.",
+        "exampleTranslation": "我很高兴，因为天气很好。"
+      },
+      {
+        "word": "veniō",
+        "pronunciation": "/ˈwe.ni.oː/",
+        "translation": "来",
+        "partOfSpeech": "动词",
+        "example": "Amīcus meus Mārcus ad mē venit.",
+        "exampleTranslation": "我的朋友马库斯到我这里来。"
+      },
+      {
+        "word": "trīstis",
+        "pronunciation": "/ˈtriːs.tis/",
+        "translation": "悲伤的",
+        "partOfSpeech": "形容词",
+        "example": "Is trīstis vidētur.",
+        "exampleTranslation": "他看起来悲伤。"
+      },
+      {
+        "word": "dīcō",
+        "pronunciation": "/ˈdiː.koː/",
+        "translation": "说",
+        "partOfSpeech": "动词",
+        "example": "Eī dīcō: \"Cūr trīstis es, Mārce?\"",
+        "exampleTranslation": "我对他说：“马库斯，你为什么悲伤？”"
+      },
+      {
+        "word": "cūr",
+        "pronunciation": "/kuːr/",
+        "translation": "为什么",
+        "partOfSpeech": "副词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "respondeō",
+        "pronunciation": "/resˈpon.de.oː/",
+        "translation": "回答",
+        "partOfSpeech": "动词",
+        "example": "Mārcus respondet: \"Timeō quod pater meus aeger est.\"",
+        "exampleTranslation": "马库斯回答：“我害怕，因为我父亲病了。”"
+      },
+      {
+        "word": "timeō",
+        "pronunciation": "/ˈti.me.oː/",
+        "translation": "害怕",
+        "partOfSpeech": "动词",
+        "example": "Nōlī timēre, mī amīce. Ego tibi adsum. Mox valēbis.",
+        "exampleTranslation": "别害怕，我的朋友。我陪着你。你很快就会好起来的。"
+      },
+      {
+        "word": "aeger",
+        "pronunciation": "/ˈae̯.ɡer/",
+        "translation": "生病的",
+        "partOfSpeech": "形容词",
+        "example": "Mārcus respondet: \"Timeō quod pater meus aeger est.\"",
+        "exampleTranslation": "马库斯回答说：“我害怕，因为我父亲生病了。”"
+      },
+      {
+        "word": "cōnsōlor",
+        "pronunciation": "/konˈsoː.lor/",
+        "translation": "安慰",
+        "partOfSpeech": "动词",
+        "example": "Ego eum cōnsōlor: \"Nōlī timēre!",
+        "exampleTranslation": "我安慰他：“不要害怕！”"
+      },
+      {
+        "word": "nōlō",
+        "pronunciation": "/ˈnoː.loː/",
+        "translation": "不愿，不要",
+        "partOfSpeech": "动词",
+        "example": "Nōlī timēre, mī amīce. Ego tibi adsum. Mox valēbis.",
+        "exampleTranslation": "别害怕，我的朋友。我陪着你。你很快就会好起来的。"
+      },
+      {
+        "word": "sānō",
+        "pronunciation": "/ˈsaː.noː/",
+        "translation": "治愈",
+        "partOfSpeech": "动词",
+        "example": "Medicus ad eum veniet et eum sanābit.\"",
+        "exampleTranslation": "医生会来给他治疗，治好他的病。”"
+      },
+      {
+        "word": "paulus",
+        "pronunciation": "/ˈpau̯.lus/",
+        "translation": "一点点，少许",
+        "partOfSpeech": "形容词",
+        "example": "Mārcus paulum rīdet et mihi grātiās agit.",
+        "exampleTranslation": "马库斯微微一笑，向我道谢。"
+      },
+      {
+        "word": "rīdeō",
+        "pronunciation": "/ˈriː.de.oː/",
+        "translation": "笑",
+        "partOfSpeech": "动词",
+        "example": "Mārcus paulum rīdet et mihi grātiās agit.",
+        "exampleTranslation": "马库斯微微一笑，向我道谢。"
+      },
+      {
+        "word": "sedeō",
+        "pronunciation": "/ˈse.de.oː/",
+        "translation": "坐",
+        "partOfSpeech": "动词",
+        "example": "Deinde in hortō sedēmus et dē amīcitiā loquimur.",
+        "exampleTranslation": "然后我们坐在花园里，谈论友谊。"
+      },
+      {
+        "word": "amīcitia",
+        "pronunciation": "/a.miːˈki.ti.a/",
+        "translation": "友谊",
+        "partOfSpeech": "名词",
+        "example": "Deinde in hortō sedēmus et dē amīcitiā loquimur.",
+        "exampleTranslation": "然后我们坐在花园里，谈论友谊。"
+      },
+      {
+        "word": "loquor",
+        "pronunciation": "/ˈlo.kʷor/",
+        "translation": "谈话，交谈",
+        "partOfSpeech": "动词",
+        "example": "Deinde in hortō sedēmus et dē amīcitiā loquimur.",
+        "exampleTranslation": "然后我们坐在花园里，谈论友谊。"
+      },
+      {
+        "word": "quōmodo",
+        "pronunciation": "/ˈkʷoː.mo.do/",
+        "translation": "如何，怎样",
+        "partOfSpeech": "副词",
+        "example": "Salvē, Mārce! Quōmodo tē habēs hodiē?",
+        "exampleTranslation": "你好，马库斯！你今天感觉怎么样？"
+      },
+      {
+        "word": "nōn",
+        "pronunciation": "/noːn/",
+        "translation": "不",
+        "partOfSpeech": "副词",
+        "example": "Salvē, Lūcia. Hodiē nōn valeō. Caput mihi dolet.",
+        "exampleTranslation": "你好，露西亚。今天我不太舒服。我头疼。"
+      },
+      {
+        "word": "valeō",
+        "pronunciation": "/ˈwa.le.oː/",
+        "translation": "健康，安好",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Lūcia. Hodiē nōn valeō. Caput mihi dolet.",
+        "exampleTranslation": "你好，露西亚。今天我不太舒服。我头疼。"
+      },
+      {
+        "word": "caput",
+        "pronunciation": "ˈka.put",
+        "translation": "头",
+        "partOfSpeech": "名词",
+        "example": "Salvē, Lūcia. Hodiē nōn valeō. Caput mihi dolet.",
+        "exampleTranslation": "你好，露西亚。今天我不太舒服。我头疼。"
+      },
+      {
+        "word": "doleo",
+        "pronunciation": "ˈdo.le.oː",
+        "translation": "疼，痛",
+        "partOfSpeech": "动词",
+        "example": "Salvē, Lūcia. Hodiē nōn valeō. Caput mihi dolet.",
+        "exampleTranslation": "你好，露西亚。今天我不太舒服。我头疼。"
+      },
+      {
+        "word": "aegroto",
+        "pronunciation": "ae̯ˈɡroː.toː",
+        "translation": "生病",
+        "partOfSpeech": "动词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "requiesco",
+        "pronunciation": "re.kʷiˈeːs.koː",
+        "translation": "休息",
+        "partOfSpeech": "动词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "debeo",
+        "pronunciation": "ˈdeː.be.oː",
+        "translation": "应该，必须",
+        "partOfSpeech": "动词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "dormio",
+        "pronunciation": "ˈdor.mi.oː",
+        "translation": "睡觉",
+        "partOfSpeech": "动词",
+        "example": "Doleō quod aegrōtās. Cūr nōn requiēscis? Dēbēs dormīre.",
+        "exampleTranslation": "你生病了，我很难过。你为什么不休息呢？你应该睡觉。"
+      },
+      {
+        "word": "possum",
+        "pronunciation": "ˈpos.sum",
+        "translation": "能够",
+        "partOfSpeech": "动词",
+        "example": "Nōn possum dormīre. Multa cōgitō et timeō.",
+        "exampleTranslation": "我睡不着。我想得太多，而且害怕。"
+      },
+      {
+        "word": "cogito",
+        "pronunciation": "ˈkoː.ɡi.toː",
+        "translation": "思考，想",
+        "partOfSpeech": "动词",
+        "example": "Nōn possum dormīre. Multa cōgitō et timeō.",
+        "exampleTranslation": "我睡不着。我想得太多，而且害怕。"
+      },
+      {
+        "word": "timeo",
+        "pronunciation": "ˈti.me.oː",
+        "translation": "害怕",
+        "partOfSpeech": "动词",
+        "example": "Nōn possum dormīre. Multa cōgitō et timeō.",
+        "exampleTranslation": "我睡不着。我想得太多，而且害怕。"
+      },
+      {
+        "word": "adsum",
+        "pronunciation": "ˈad.sum",
+        "translation": "在旁，支持",
+        "partOfSpeech": "动词",
+        "example": "Nōlī timēre, mī amīce. Ego tibi adsum. Mox valēbis.",
+        "exampleTranslation": "别害怕，我的朋友。我陪着你。你很快就会好起来的。"
+      },
+      {
+        "word": "mox",
+        "pronunciation": "moks",
+        "translation": "很快，不久",
+        "partOfSpeech": "副词",
+        "example": "Nōlī timēre, mī amīce. Ego tibi adsum. Mox valēbis.",
+        "exampleTranslation": "别害怕，我的朋友。我陪着你。你很快就会好起来的。"
+      },
+      {
+        "word": "taceo",
+        "pronunciation": "ˈta.ke.oː",
+        "translation": "安静，沉默",
+        "partOfSpeech": "动词",
+        "example": "Nunc tacē et quiēsce. Ego hīc manēbō.",
+        "exampleTranslation": "现在安静休息吧。我会留在这里。"
+      },
+      {
+        "word": "quiesco",
+        "pronunciation": "/kʷiˈeːs.koː/",
+        "translation": "安静下来，休息",
+        "partOfSpeech": "动词",
+        "example": "Nunc tacē et quiēsce. Ego hīc manēbō.",
+        "exampleTranslation": "现在安静休息吧。我会留在这里。"
+      },
+      {
+        "word": "hic",
+        "pronunciation": "/hiːk/",
+        "translation": "这里",
+        "partOfSpeech": "副词",
+        "example": "Nunc tacē et quiēsce. Ego hīc manēbō.",
+        "exampleTranslation": "现在安静休息吧。我会留在这里。"
+      },
+      {
+        "word": "maneo",
+        "pronunciation": "/ˈma.ne.oː/",
+        "translation": "停留，留下",
+        "partOfSpeech": "动词",
+        "example": "Nunc tacē et quiēsce. Ego hīc manēbō.",
+        "exampleTranslation": "现在安静休息吧。我会留在这里。"
+      },
+      {
+        "word": "obtempero",
+        "pronunciation": "/obˈtem.pe.roː/",
+        "translation": "服从，遵从",
+        "partOfSpeech": "动词",
+        "example": "Bene, obtemperō. Grātiās iterum.",
+        "exampleTranslation": "好的，我听你的。再次感谢。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hodiē diēs est.",
+        "Diēs est longus et clārus.",
+        "Hōc diē multa negōtia agimus."
+      ],
+      [
+        "Merīdiēs adest, et sōl in caelō lūcet.",
+        "Spēs nostra magna est.",
+        "Rēs pūblica in perīculō nōn est."
+      ],
+      [
+        "Fidēs amīcōrum est pretiōsa.",
+        "Diēs et rēs sunt dōna deōrum.",
+        "In rēbus adversīs spem servāmus."
+      ]
+    ],
+    "translation": "今天是白天。白天漫长而明亮。在这一天我们做许多事务。正午到来，太阳在天空中照耀。我们的希望是巨大的。国家没有处于危险之中。朋友的忠诚是宝贵的。日子和事物是神的礼物。在逆境中我们保持希望。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quī diēs est hodiē?"],
+        "translation": "今天是星期几？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Livia",
+        "sentences": ["Hodiē est diēs Sōlis."],
+        "translation": "今天是星期日。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quid agimus hōc diē?"],
+        "translation": "这一天我们做什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Livia",
+        "sentences": ["Hōc diē ad forum īmus."],
+        "translation": "这一天我们去广场。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Quandō convenīmus?"],
+        "translation": "我们什么时候见面？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Livia",
+        "sentences": ["Merīdiē convenīmus."],
+        "translation": "我们在正午见面。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Spem habeō quod rēs bene gerentur."],
+        "translation": "我抱有希望，因为事情会进展顺利。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Livia",
+        "sentences": ["Et ego spem magnam habeō."],
+        "translation": "我也抱有巨大的希望。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第五变格法名词\n\n第五变格法名词以 -ēs 结尾（主格单数），属格单数以 -ēī 或 -eī 结尾。这类名词几乎都是阴性，但 diēs（日子）在单数时可以是阳性或阴性，复数时为阳性。\n\n### 变格范式\n\n以 rēs（事物）和 diēs（日子）为例：\n\n| 格 | 单数 rēs | 复数 rēs | 单数 diēs | 复数 diēs |\n|----|----------|----------|----------|----------|\n| 主格 | rēs | rēs | diēs | diēs |\n| 属格 | reī | rērum | diēī | diērum |\n| 与格 | reī | rēbus | diēī | diēbus |\n| 宾格 | rem | rēs | diem | diēs |\n| 夺格 | rē | rēbus | diē | diēbus |\n\n注意：单数主格和宾格形式相同（rēs, diēs），复数主格和宾格也相同（rēs, diēs）。属格和与格单数相同（reī, diēī）。\n\n### 常见第五变格法名词\n\n- rēs, reī f. 事物，事情\n- diēs, diēī m./f. 日子，天\n- spēs, speī f. 希望\n- fidēs, fideī f. 信任，忠诚\n- merīdiēs, merīdiēī m. 正午\n\n### 用法示例\n\n- **Spēs** magna est. 希望是巨大的。\n- **Diēs** longus est. 白天是漫长的。\n- **Rēs** pūblica est magna. 国家是伟大的。\n- **Fidem** servāmus. 我们保持忠诚。\n- In **rē** adversā spem habēmus. 在逆境中我们有希望。\n\n### 与第四变格法的对比\n\n大多数第四变格法名词以 -us 结尾，但第四变格法还包括以 -ū 结尾的中性名词（如 cornū, genū）。第四变格法属格单数以 -ūs 结尾；第五变格法以 -ēs 结尾，属格单数以 -ēī 或 -eī 结尾。例如：\n\n| 变格法 | 主格单数 | 属格单数 | 词性 |\n|--------|----------|----------|------|\n| 第四变格法 | manus | manūs | 阴性 |\n| 第五变格法 | rēs | reī | 阴性 |\n\n### 注意事项\n\n1. 第五变格法名词数量较少，但 rēs 和 diēs 非常常用。\n2. diēs 通常为阳性，但在表示日期、约定之日、期限或一段时间等抽象义时可用作阴性。\n3. 复数属格 -rum 与第一、第二变格法复数属格（-ārum, -ōrum）相似；但与格/夺格 -bus 不与第一、第二变格法相似，第一、第二变格法复数与格/夺格是 -īs。\n4. 第五变格法没有中性名词。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个名词属于第五变格法？",
+        "options": [
+          "manus, manūs f.",
+          "rēs, reī f.",
+          "dominus, dominī m.",
+          "urbs, urbis f."
+        ],
+        "answer": 1,
+        "explanation": "rēs, reī f. 是第五变格法名词，主格单数以 -ēs 结尾，属格单数以 -eī 结尾。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "diēs 的复数属格形式是什么？",
+        "options": ["diēī", "diem", "diērum", "diēbus"],
+        "answer": 2,
+        "explanation": "diēs 的复数属格是 diērum，遵循第五变格法复数属格 -rum 的规则。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请填写 rēs 的单数宾格形式：______",
+        "answer": "rem",
+        "explanation": "rēs 的单数宾格是 rem，词干 r- 加上宾格词尾 -em。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请填写 spēs 的单数夺格形式：______",
+        "answer": "spē",
+        "explanation": "spēs 的单数夺格是 spē，词干 sp- 加上夺格词尾 -ē。"
+      }
+    ]
+  },
+  "title": "第22课：第五变格法名词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "negōtium",
+        "pronunciation": "/neˈɡoː.ti.um/",
+        "translation": "事务，工作",
+        "partOfSpeech": "名词",
+        "example": "Hōc diē multa negōtia agimus.",
+        "exampleTranslation": "今天我们要处理许多事务。"
+      },
+      {
+        "word": "merīdiēs",
+        "pronunciation": "/meˈriː.di.eːs/",
+        "translation": "中午",
+        "partOfSpeech": "名词",
+        "example": "Merīdiē convenīmus.",
+        "exampleTranslation": "我们在正午见面。"
+      },
+      {
+        "word": "spēs",
+        "pronunciation": "/speːs/",
+        "translation": "希望",
+        "partOfSpeech": "名词",
+        "example": "Et ego spem magnam habeō.",
+        "exampleTranslation": "我也抱有巨大的希望。"
+      },
+      {
+        "word": "pūblicus",
+        "pronunciation": "/ˈpuː.bli.kus/",
+        "translation": "公共的，国家的",
+        "partOfSpeech": "形容词",
+        "example": "Rēs pūblica in perīculō nōn est.",
+        "exampleTranslation": "国家没有处于危险之中。"
+      },
+      {
+        "word": "perīculum",
+        "pronunciation": "/peˈriː.ku.lum/",
+        "translation": "危险",
+        "partOfSpeech": "名词",
+        "example": "Rēs pūblica in perīculō nōn est.",
+        "exampleTranslation": "国家没有处于危险之中。"
+      },
+      {
+        "word": "fidēs",
+        "pronunciation": "/ˈfi.deːs/",
+        "translation": "信任，忠诚",
+        "partOfSpeech": "名词",
+        "example": "Fidēs amīcōrum est pretiōsa.",
+        "exampleTranslation": "朋友的信任是宝贵的。"
+      },
+      {
+        "word": "pretiōsus",
+        "pronunciation": "/pre.tiˈoː.sus/",
+        "translation": "宝贵的，珍贵的",
+        "partOfSpeech": "形容词",
+        "example": "Fidēs amīcōrum est pretiōsa.",
+        "exampleTranslation": "朋友的信任是宝贵的。"
+      },
+      {
+        "word": "adversus",
+        "pronunciation": "/adˈwer.sus/",
+        "translation": "不利的，逆境的",
+        "partOfSpeech": "形容词",
+        "example": "In rēbus adversīs spem servāmus.",
+        "exampleTranslation": "在逆境中我们保持希望。"
+      },
+      {
+        "word": "servō",
+        "pronunciation": "/ˈser.woː/",
+        "translation": "保持，保存",
+        "partOfSpeech": "动词",
+        "example": "In rēbus adversīs spem servāmus.",
+        "exampleTranslation": "在逆境中我们保持希望。"
+      },
+      {
+        "word": "quandō",
+        "pronunciation": "/ˈkʷan.doː/",
+        "translation": "何时",
+        "partOfSpeech": "副词",
+        "example": "Quandō convenīmus?",
+        "exampleTranslation": "我们什么时候见面？"
+      },
+      {
+        "word": "conveniō",
+        "pronunciation": "/konˈwe.ni.oː/",
+        "translation": "见面，聚集",
+        "partOfSpeech": "动词",
+        "example": "Quandō convenīmus?",
+        "exampleTranslation": "我们什么时候见面？"
+      },
+      {
+        "word": "spes",
+        "pronunciation": "/speːs/",
+        "translation": "希望",
+        "partOfSpeech": "名词",
+        "example": "Spem habeō quod rēs bene gerentur.",
+        "exampleTranslation": "我抱有希望，因为事情会进展顺利。"
+      }
+    ]
+  }
+}

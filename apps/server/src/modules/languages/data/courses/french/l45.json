@@ -1,0 +1,549 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "Cela montre du respect et de la politesse."
+      ],
+      [
+        "Par exemple, on dit : « Bonjour, Monsieur. Comment allez-vous ? »",
+        "Au contraire, avec un collègue proche, on peut tutoyer : « Salut, ça va ? »",
+        "Le choix du pronom dépend de la relation et du contexte."
+      ],
+      [
+        "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "Dans un courriel professionnel, on utilise également des formules de politesse.",
+        "Il faut éviter les abréviations et les émoticônes."
+      ],
+      [
+        "Enfin, même à l'oral, le ton et le vocabulaire changent.",
+        "On ne dit pas « ouais » à un directeur, mais « oui, Monsieur ».",
+        "Maîtriser ces nuances permet de réussir dans le monde du travail."
+      ]
+    ],
+    "translation": "在职场中，区分正式语体和非正式语体至关重要。当我们对上级或客户说话时，我们使用“您”的称呼。这表示尊重和礼貌。例如，我们说：“您好，先生。您怎么样？”相反，与亲近的同事，我们可以用“你”：“嗨，还好吗？”代词的选择取决于关系和语境。写正式信件时，以“女士，先生，”开头，以“请您接受，女士，先生，我最诚挚的问候。”结尾。在职业电子邮件中，我们也使用礼貌用语。必须避免缩写和表情符号。最后，即使在口语中，语气和词汇也会变化。我们不会对经理说“ouais”，而是说“是的，先生”。掌握这些细微差别有助于在职场中取得成功。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Bonjour, Madame. Je voudrais prendre rendez-vous avec Monsieur le Directeur."
+        ],
+        "translation": "您好，女士。我想和经理先生预约。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Secrétaire",
+        "sentences": [
+          "Bonjour, Monsieur. Pourriez-vous me donner votre nom, s'il vous plaît ?"
+        ],
+        "translation": "您好，先生。请您告诉我您的名字，好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Oui, bien sûr. Je m'appelle Pierre Dupont.",
+          "Je suis le nouveau fournisseur."
+        ],
+        "translation": "好的，当然。我叫皮埃尔·杜邦。我是新的供应商。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Secrétaire",
+        "sentences": [
+          "Merci, Monsieur Dupont. Le directeur est en réunion pour le moment.",
+          "Pouvez-vous patienter quelques minutes ?"
+        ],
+        "translation": "谢谢，杜邦先生。经理现在在开会。您能等几分钟吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "D'accord, je vais attendre.",
+          "Est-ce que je peux vous demander un café ?"
+        ],
+        "translation": "好的，我等着。我可以向您要一杯咖啡吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Secrétaire",
+        "sentences": ["Bien sûr, Monsieur. Je vous apporte ça tout de suite."],
+        "translation": "当然，先生。我马上给您拿来。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Directeur",
+        "sentences": [
+          "Bonjour, Monsieur Dupont. Excusez-moi de vous avoir fait attendre.",
+          "Entrez, je vous en prie."
+        ],
+        "translation": "您好，杜邦先生。抱歉让您久等了。请进。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Bonjour, Monsieur le Directeur. Merci de me recevoir.",
+          "Je suis ravi de vous rencontrer enfin."
+        ],
+        "translation": "您好，经理先生。感谢您接待我。很高兴终于见到您。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Directeur",
+        "sentences": [
+          "Asseyez-vous, je vous en prie.",
+          "Alors, parlez-moi de votre société."
+        ],
+        "translation": "请坐。那么，跟我谈谈您的公司吧。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Avec plaisir. Nous sommes spécialisés dans les logiciels de gestion.",
+          "Voici notre brochure."
+        ],
+        "translation": "乐意之至。我们专门从事管理软件。这是我们的宣传册。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "professionnel",
+        "pronunciation": "pʁɔfɛsjɔnɛl",
+        "translation": "职业的，职场的",
+        "partOfSpeech": "形容词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "essentiel",
+        "pronunciation": "esɑ̃sjɛl",
+        "translation": "至关重要的，必不可少的",
+        "partOfSpeech": "形容词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "distinguer",
+        "pronunciation": "distɛ̃ɡe",
+        "translation": "区分，辨别",
+        "partOfSpeech": "动词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "registre",
+        "pronunciation": "ʁəʒistʁ",
+        "translation": "语体，语域",
+        "partOfSpeech": "名词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "formel",
+        "pronunciation": "fɔʁmɛl",
+        "translation": "正式的",
+        "partOfSpeech": "形容词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "informel",
+        "pronunciation": "ɛ̃fɔʁmɛl",
+        "translation": "非正式的",
+        "partOfSpeech": "形容词",
+        "example": "Dans le monde professionnel, il est essentiel de distinguer le registre formel du registre informel.",
+        "exampleTranslation": "在职场中，区分正式语体和非正式语体是至关重要的。"
+      },
+      {
+        "word": "adresser",
+        "pronunciation": "adʁese",
+        "translation": "（s'adresser à）对……说话，向……讲话",
+        "partOfSpeech": "动词",
+        "example": "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "exampleTranslation": "当我们对上级或客户说话时，我们使用“您”的称呼。"
+      },
+      {
+        "word": "supérieur",
+        "pronunciation": "sypeʁjœʁ",
+        "translation": "上级，上司",
+        "partOfSpeech": "名词",
+        "example": "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "exampleTranslation": "当我们对上级或客户说话时，我们使用“您”的称呼。"
+      },
+      {
+        "word": "client",
+        "pronunciation": "klijɑ̃",
+        "translation": "客户，顾客",
+        "partOfSpeech": "名词",
+        "example": "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "exampleTranslation": "当我们对上级或客户说话时，我们使用“您”的称呼。"
+      },
+      {
+        "word": "utiliser",
+        "pronunciation": "ytilize",
+        "translation": "使用，采用",
+        "partOfSpeech": "动词",
+        "example": "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "exampleTranslation": "当我们对上级或客户说话时，我们使用“您”的称呼。"
+      },
+      {
+        "word": "vouvoiement",
+        "pronunciation": "vuvwamɑ̃",
+        "translation": "用“您”称呼，尊称",
+        "partOfSpeech": "名词",
+        "example": "Quand on s'adresse à un supérieur ou à un client, on utilise le vouvoiement.",
+        "exampleTranslation": "当我们对上级或客户说话时，我们使用“您”的称呼。"
+      },
+      {
+        "word": "respect",
+        "pronunciation": "ʁɛspɛ",
+        "translation": "尊重，敬意",
+        "partOfSpeech": "名词",
+        "example": "Cela montre du respect et de la politesse.",
+        "exampleTranslation": "这体现了尊重和礼貌。"
+      },
+      {
+        "word": "politesse",
+        "pronunciation": "/pɔ.li.tɛs/",
+        "translation": "礼貌，礼节",
+        "partOfSpeech": "名词",
+        "example": "Cela montre du respect et de la politesse.",
+        "exampleTranslation": "这体现了尊重和礼貌。"
+      },
+      {
+        "word": "exemple",
+        "pronunciation": "/ɛɡ.zɑ̃pl/",
+        "translation": "例子，例如",
+        "partOfSpeech": "名词",
+        "example": "Par exemple, on dit : « Bonjour, Monsieur. Comment allez-vous ? »",
+        "exampleTranslation": "例如，我们说：“您好，先生。您好吗？”"
+      },
+      {
+        "word": "contraire",
+        "pronunciation": "/kɔ̃.tʁɛʁ/",
+        "translation": "相反（au contraire：相反地）",
+        "partOfSpeech": "名词",
+        "example": "Au contraire, avec un collègue proche, on peut tutoyer : « Salut, ça va ? »",
+        "exampleTranslation": "相反，对于关系亲近的同事，可以用“你”来称呼：“嗨，还好吗？”"
+      },
+      {
+        "word": "tutoyer",
+        "pronunciation": "/ty.twa.je/",
+        "translation": "用“你”称呼（以tu相称）",
+        "partOfSpeech": "动词",
+        "example": "Au contraire, avec un collègue proche, on peut tutoyer : « Salut, ça va ? »",
+        "exampleTranslation": "相反，对于关系亲近的同事，可以用“你”来称呼：“嗨，还好吗？”"
+      },
+      {
+        "word": "pronom",
+        "pronunciation": "/pʁɔ.nɔ̃/",
+        "translation": "代词",
+        "partOfSpeech": "名词",
+        "example": "Le choix du pronom dépend de la relation et du contexte.",
+        "exampleTranslation": "代词的选择取决于关系和语境。"
+      },
+      {
+        "word": "dépendre",
+        "pronunciation": "/de.pɑ̃dʁ/",
+        "translation": "取决于（dépendre de）",
+        "partOfSpeech": "动词",
+        "example": "Le choix du pronom dépend de la relation et du contexte.",
+        "exampleTranslation": "代词的选择取决于关系和语境。"
+      },
+      {
+        "word": "relation",
+        "pronunciation": "/ʁə.la.sjɔ̃/",
+        "translation": "关系",
+        "partOfSpeech": "名词",
+        "example": "Le choix du pronom dépend de la relation et du contexte.",
+        "exampleTranslation": "代词的选择取决于关系和语境。"
+      },
+      {
+        "word": "contexte",
+        "pronunciation": "/kɔ̃.tɛkst/",
+        "translation": "语境，情境",
+        "partOfSpeech": "名词",
+        "example": "Le choix du pronom dépend de la relation et du contexte.",
+        "exampleTranslation": "代词的选择取决于关系和语境。"
+      },
+      {
+        "word": "écrire",
+        "pronunciation": "/e.kʁiʁ/",
+        "translation": "写",
+        "partOfSpeech": "动词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "要写一封正式信函，开头写“女士，先生，”，结尾写“谨致崇高的敬意，女士，先生。”"
+      },
+      {
+        "word": "lettre",
+        "pronunciation": "/lɛtʁ/",
+        "translation": "信，信函",
+        "partOfSpeech": "名词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "要写一封正式信函，开头写“女士，先生，”，结尾写“谨致崇高的敬意，女士，先生。”"
+      },
+      {
+        "word": "agréer",
+        "pronunciation": "/a.ɡʁe.e/",
+        "translation": "接受，惠予（正式信函结尾用语）",
+        "partOfSpeech": "动词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "要写一封正式信函，开头写“女士，先生，”，结尾写“谨致崇高的敬意，女士，先生。”"
+      },
+      {
+        "word": "expression",
+        "pronunciation": "/ɛks.pʁɛ.sjɔ̃/",
+        "translation": "表达，表示",
+        "partOfSpeech": "名词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "要写一封正式信函，开头写“女士，先生，”，结尾写“谨致崇高的敬意，女士，先生。”"
+      },
+      {
+        "word": "salutation",
+        "pronunciation": "sa.ly.ta.sjɔ̃",
+        "translation": "问候语，致意（书信结尾的敬语）",
+        "partOfSpeech": "名词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "写正式信件时，开头写“女士，先生，”，结尾写“请您接受，女士，先生，我致以的崇高敬意。”"
+      },
+      {
+        "word": "distingué",
+        "pronunciation": "dis.tɛ̃.ɡe",
+        "translation": "崇高的，尊敬的（用于客套语中表示敬意）",
+        "partOfSpeech": "形容词",
+        "example": "Pour écrire une lettre formelle, on commence par « Madame, Monsieur, » et on termine par « Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées. »",
+        "exampleTranslation": "写正式信件时，开头写“女士，先生，”，结尾写“请您接受，女士，先生，我致以的崇高敬意。”"
+      },
+      {
+        "word": "également",
+        "pronunciation": "e.ɡal.mɑ̃",
+        "translation": "同样地，也",
+        "partOfSpeech": "副词",
+        "example": "Dans un courriel professionnel, on utilise également des formules de politesse.",
+        "exampleTranslation": "在职业电子邮件中，人们同样会使用礼貌用语。"
+      },
+      {
+        "word": "formule",
+        "pronunciation": "fɔʁ.myl",
+        "translation": "套语，惯用语（此处指礼貌用语）",
+        "partOfSpeech": "名词",
+        "example": "Dans un courriel professionnel, on utilise également des formules de politesse.",
+        "exampleTranslation": "在职业电子邮件中，人们同样会使用礼貌用语。"
+      },
+      {
+        "word": "abréviation",
+        "pronunciation": "a.bʁe.vja.sjɔ̃",
+        "translation": "缩写，略语",
+        "partOfSpeech": "名词",
+        "example": "Il faut éviter les abréviations et les émoticônes.",
+        "exampleTranslation": "应当避免使用缩写和表情符号。"
+      },
+      {
+        "word": "émoticône",
+        "pronunciation": "e.mɔ.ti.kon",
+        "translation": "表情符号",
+        "partOfSpeech": "名词",
+        "example": "Il faut éviter les abréviations et les émoticônes.",
+        "exampleTranslation": "应当避免使用缩写和表情符号。"
+      },
+      {
+        "word": "oral",
+        "pronunciation": "ɔ.ʁal",
+        "translation": "口头表达，口语（此处作名词，指口头场合）",
+        "partOfSpeech": "名词",
+        "example": "Enfin, même à l'oral, le ton et le vocabulaire changent.",
+        "exampleTranslation": "最后，即使在口语中，语气和用词也会发生变化。"
+      },
+      {
+        "word": "vocabulaire",
+        "pronunciation": "vɔ.ka.by.lɛʁ",
+        "translation": "词汇，用词",
+        "partOfSpeech": "名词",
+        "example": "Enfin, même à l'oral, le ton et le vocabulaire changent.",
+        "exampleTranslation": "最后，即使在口语中，语气和用词也会发生变化。"
+      },
+      {
+        "word": "ouais",
+        "pronunciation": "wɛ",
+        "translation": "嗯，是啊（口语化的“是”，较随意）",
+        "partOfSpeech": "感叹词",
+        "example": "On ne dit pas « ouais » à un directeur, mais « oui, Monsieur ».",
+        "exampleTranslation": "对经理不能说“嗯”，而要说“是的，先生”。"
+      },
+      {
+        "word": "directeur",
+        "pronunciation": "di.ʁɛk.tœʁ",
+        "translation": "经理，主管，主任",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, Madame. Je voudrais prendre rendez-vous avec Monsieur le Directeur.",
+        "exampleTranslation": "您好，女士。我想和经理先生预约。"
+      },
+      {
+        "word": "maîtriser",
+        "pronunciation": "mɛ.tʁi.ze",
+        "translation": "掌握，精通",
+        "partOfSpeech": "动词",
+        "example": "Maîtriser ces nuances permet de réussir dans le monde du travail.",
+        "exampleTranslation": "掌握这些细微差别有助于在职场中取得成功。"
+      },
+      {
+        "word": "nuance",
+        "pronunciation": "nɥɑ̃s",
+        "translation": "细微差别，微妙之处",
+        "partOfSpeech": "名词",
+        "example": "Maîtriser ces nuances permet de réussir dans le monde du travail.",
+        "exampleTranslation": "掌握这些细微差别有助于在职场中取得成功。"
+      },
+      {
+        "word": "permettre",
+        "pronunciation": "pɛʁmɛtʁ",
+        "translation": "使能够，允许",
+        "partOfSpeech": "动词",
+        "example": "Maîtriser ces nuances permet de réussir dans le monde du travail.",
+        "exampleTranslation": "掌握这些细微差别能够让人在职场中取得成功。"
+      },
+      {
+        "word": "nom",
+        "pronunciation": "nɔ̃",
+        "translation": "姓名，名字",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, Monsieur. Pourriez-vous me donner votre nom, s'il vous plaît ?",
+        "exampleTranslation": "您好，先生。请您告诉我您的名字，好吗？"
+      },
+      {
+        "word": "Dupont",
+        "pronunciation": "dypɔ̃",
+        "translation": "杜邦（姓氏）",
+        "partOfSpeech": "名词",
+        "example": "Oui, bien sûr. Je m'appelle Pierre Dupont. Je suis le nouveau fournisseur.",
+        "exampleTranslation": "好的，当然。我叫皮埃尔·杜邦。我是新的供应商。"
+      },
+      {
+        "word": "fournisseur",
+        "pronunciation": "fuʁnisœʁ",
+        "translation": "供应商",
+        "partOfSpeech": "名词",
+        "example": "Oui, bien sûr. Je m'appelle Pierre Dupont. Je suis le nouveau fournisseur.",
+        "exampleTranslation": "好的，当然。我叫皮埃尔·杜邦。我是新的供应商。"
+      },
+      {
+        "word": "réunion",
+        "pronunciation": "ʁeynjɔ̃",
+        "translation": "会议",
+        "partOfSpeech": "名词",
+        "example": "Merci, Monsieur Dupont. Le directeur est en réunion pour le moment. Pouvez-vous patienter quelques minutes ?",
+        "exampleTranslation": "谢谢，杜邦先生。经理现在在开会。您能等几分钟吗？"
+      },
+      {
+        "word": "patienter",
+        "pronunciation": "pasjɑ̃te",
+        "translation": "耐心等待",
+        "partOfSpeech": "动词",
+        "example": "Merci, Monsieur Dupont. Le directeur est en réunion pour le moment. Pouvez-vous patienter quelques minutes ?",
+        "exampleTranslation": "谢谢，杜邦先生。经理现在在开会。您能等几分钟吗？"
+      },
+      {
+        "word": "attendre",
+        "pronunciation": "atɑ̃dʁ",
+        "translation": "等待",
+        "partOfSpeech": "动词",
+        "example": "D'accord, je vais attendre. Est-ce que je peux vous demander un café ?",
+        "exampleTranslation": "好的，我等着。我可以向您要一杯咖啡吗？"
+      },
+      {
+        "word": "entrer",
+        "pronunciation": "ɑ̃tʁe",
+        "translation": "进来，进入",
+        "partOfSpeech": "动词",
+        "example": "Bonjour, Monsieur Dupont. Excusez-moi de vous avoir fait attendre. Entrez, je vous en prie.",
+        "exampleTranslation": "您好，杜邦先生。抱歉让您久等了。请进。"
+      },
+      {
+        "word": "spécialiser",
+        "pronunciation": "spesjalize",
+        "translation": "专攻，专门从事（se spécialiser dans）",
+        "partOfSpeech": "动词",
+        "example": "Avec plaisir. Nous sommes spécialisés dans les logiciels de gestion. Voici notre brochure.",
+        "exampleTranslation": "乐意之至。我们专门从事管理软件。这是我们的宣传册。"
+      },
+      {
+        "word": "logiciel",
+        "pronunciation": "lɔʒisjɛl",
+        "translation": "软件",
+        "partOfSpeech": "名词",
+        "example": "Avec plaisir. Nous sommes spécialisés dans les logiciels de gestion. Voici notre brochure.",
+        "exampleTranslation": "乐意之至。我们专门从事管理软件。这是我们的宣传册。"
+      },
+      {
+        "word": "gestion",
+        "pronunciation": "ʒɛstjɔ̃",
+        "translation": "管理",
+        "partOfSpeech": "名词",
+        "example": "Avec plaisir. Nous sommes spécialisés dans les logiciels de gestion. Voici notre brochure.",
+        "exampleTranslation": "乐意之至。我们专门从事管理软件。这是我们的宣传册。"
+      },
+      {
+        "word": "brochure",
+        "pronunciation": "bʁɔʃyʁ",
+        "translation": "宣传册，小册子",
+        "partOfSpeech": "名词",
+        "example": "Avec plaisir. Nous sommes spécialisés dans les logiciels de gestion. Voici notre brochure.",
+        "exampleTranslation": "乐意之至。我们专门从事管理软件。这是我们的宣传册。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 正式与非正式语体（Registres formel et informel）\n\n在法语中，根据交际对象和场合，需要选择不同的语体。主要分为**正式语体**（formel）和**非正式语体**（informel）。\n\n### 1. 人称代词：您（vous）与 你（tu）\n\n- **vous**：用于对上级、客户、陌生人或表示尊重时。动词用第二人称复数变位。\n  - 例：*Comment allez-vous ?*（您好吗？）\n  - 例：*Pouvez-vous m'aider ?*（您能帮我吗？）\n- **tu**：用于朋友、家人、同事（关系亲密）或对儿童。动词用第二人称单数变位。\n  - 例：*Comment vas-tu ?*（你好吗？）\n  - 例：*Peux-tu m'aider ?*（你能帮我吗？）\n\n**注意**：在职场中，除非对方提议“On peut se tutoyer”，否则默认使用 vous。\n\n### 2. 称呼与礼貌用语\n\n- 正式：*Monsieur, Madame, Mademoiselle*（注意：Mademoiselle 现已少用，尤其在职业场合）。\n- 非正式：直呼其名，或用 *Salut* 代替 *Bonjour*。\n- 正式请求：*Je voudrais...* / *Pourriez-vous...* / *Auriez-vous l'amabilité de...*\n- 非正式请求：*Je veux...* / *Tu peux...* / *Donne-moi...*\n\n### 3. 正式书信格式\n\n**开头**：\n- 若知道姓名：*Madame Dupont,* 或 *Monsieur Dupont,*\n- 若知道职位：*Monsieur le Directeur,*\n- 若不知姓名：*Madame, Monsieur,*\n\n**结尾**：\n- 非常正式：*Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.*\n- 较正式：*Cordialement,* 或 *Bien cordialement,*\n- 非正式：*Amicalement,* 或 *Bises,*（仅限亲友）\n\n**电子邮件**：\n- 主题明确，正文简洁。\n- 避免缩写（如 *bjr* 代替 *bonjour*）和表情符号。\n- 结尾可用 *Cordialement,*。\n\n### 4. 口语中的语体差异\n\n| 正式 | 非正式 |\n|------|--------|\n| Bonjour, Monsieur. | Salut ! |\n| Comment allez-vous ? | Ça va ? |\n| Oui, Monsieur. | Ouais. |\n| Je ne sais pas. | Chais pas. |\n| Cela est intéressant. | C'est intéressant. |\n\n### 5. 练习建议\n\n- 角色扮演：模拟职场电话、邮件撰写。\n- 对比阅读：正式合同 vs 朋友间的短信。\n- 注意动词变位：vous 形式常与 nous 形式相同（如 vous parlez, nous parlons），但有不规则动词（如 vous êtes, vous avez, vous faites, vous dites）。\n\n掌握正式与非正式语体，能让你在不同社交场合得体地交流。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Vous parlez à votre directeur. Quelle phrase est correcte ?",
+        "options": [
+          "Salut, ça va ?",
+          "Bonjour, comment allez-vous ?",
+          "Tu peux m'aider ?",
+          "Ouais, super."
+        ],
+        "answer": 1,
+        "explanation": "对上级应使用正式语体，用 vous 和礼貌用语。选项1、3、4均为非正式。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle formule de politesse est adaptée à une lettre formelle ?",
+        "options": [
+          "Bises,",
+          "Amicalement,",
+          "Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+          "À plus,"
+        ],
+        "answer": 2,
+        "explanation": "正式信件结尾需用完整礼貌套语。Bises 和 Amicalement 用于亲友，À plus 为非正式。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez : « Bonjour, Madame. Comment ______-vous ? »",
+        "answer": "allez",
+        "explanation": "动词 aller 在 vous 形式下变位为 allez。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez la phrase formelle : « ______-vous m'envoyer le document, s'il vous plaît ? » (使用 pouvoir 的 vous 形式)",
+        "answer": "Pouvez",
+        "explanation": "pouvoir 的 vous 形式为 pouvez，用于礼貌请求。"
+      }
+    ]
+  },
+  "title": "第45课：正式与非正式语体"
+}

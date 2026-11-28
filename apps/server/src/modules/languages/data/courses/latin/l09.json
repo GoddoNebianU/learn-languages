@@ -1,0 +1,365 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In villa sunt multae res pulchrae.",
+        "Servus parvam mensam rotundam portat.",
+        "Mensa est alba et nova."
+      ],
+      [
+        "Dominus magnum hortum amat.",
+        "In horto sunt rosae rubrae et lilia alba.",
+        "Hortus est pulcher et gratus."
+      ],
+      [
+        "Ancilla longam tunicam caeruleam gerit.",
+        "Tunica est bona et munda.",
+        "Puer parvus nigrum canem videt.",
+        "Canis est magnus et fortis."
+      ]
+    ],
+    "translation": "在别墅里有许多美丽的东西。奴隶搬着一张小的圆桌子。桌子是白色的，而且是新的。\n主人喜欢大花园。花园里有红玫瑰和白百合。花园美丽而宜人。\n女仆穿着蓝色的长袍。袍子又好又干净。小男孩看见一只黑狗。狗又大又强壮。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucius",
+        "sentences": ["Salve, Aemilia!", "Quid in manu tenes?"],
+        "translation": "你好，艾米莉亚！你手里拿着什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aemilia",
+        "sentences": ["Salve, Luci!", "Teneo parvum malum rubrum."],
+        "translation": "你好，卢修斯！我拿着一个小红苹果。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Malum est pulchrum.", "Estne dulce?"],
+        "translation": "苹果很漂亮。它甜吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aemilia",
+        "sentences": ["Ita, est dulce et bonum.", "Visne partem?"],
+        "translation": "是的，又甜又好。你想要一部分吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Gratias ago!", "Amo mala rubra."],
+        "translation": "谢谢！我喜欢红苹果。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aemilia",
+        "sentences": ["Ecce, etiam habeo pirum flavum.", "Pirum est magnum."],
+        "translation": "看，我还有一个黄梨。梨很大。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Pirum flavum non amo.", "Malo mala rubra."],
+        "translation": "我不喜欢黄梨。我更喜欢红苹果。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aemilia",
+        "sentences": [
+          "Bene, tu habes malum, ego habeo pirum.",
+          "Ambo sumus contenti."
+        ],
+        "translation": "好吧，你有苹果，我有梨。我们俩都满意。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词第一/第二变格法\n\n拉丁语形容词必须与所修饰的名词在**性、数、格**上保持一致。第一/第二变格法形容词是最常见的类型，它们同时借用第一变格法（阴性）和第二变格法（阳性、中性）的词尾。这类形容词的词典条目通常给出三个形式：阳性主格单数（-us 或 -er）、阴性主格单数（-a）、中性主格单数（-um）。例如：\n\n- **bonus, bona, bonum**（好的）\n- **pulcher, pulchra, pulchrum**（美丽的）\n- **ruber, rubra, rubrum**（红色的）\n\n### 变格表\n\n以 **bonus, bona, bonum** 为例：\n\n| 格 | 阳性单数 | 阳性复数 | 阴性单数 | 阴性复数 | 中性单数 | 中性复数 |\n|---|---|---|---|---|---|---|\n| 主格 | bonus | bonī | bona | bonae | bonum | bona |\n| 属格 | bonī | bonōrum | bonae | bonārum | bonī | bonōrum |\n| 与格 | bonō | bonīs | bonae | bonīs | bonō | bonīs |\n| 宾格 | bonum | bonōs | bonam | bonās | bonum | bona |\n| 夺格 | bonō | bonīs | bonā | bonīs | bonō | bonīs |\n| 呼格 | bone | bonī | bona | bonae | bonum | bona |\n\n注意：\n- 阳性与中性的变格基本遵循第二变格法，阴性遵循第一变格法。\n- 中性主格和宾格相同，复数以 **-a** 结尾。\n- 以 **-er** 结尾的形容词（如 **pulcher, pulchra, pulchrum**）在阳性单数主格保留 **-er**，但其他形式通常去掉 **e**（如 **pulchrī, pulchrō, pulchrum**）。\n\n### 形容词与名词的一致\n\n形容词必须与名词在性、数、格上一致，但词尾不一定相同。例如：\n\n- **servus bonus**（好奴隶）：阳性、主格、单数 → 名词 **servus**（第二变格法阳性），形容词 **bonus**（阳性主格单数）。\n- **puella pulchra**（美丽的女孩）：阴性、主格、单数 → 名词 **puella**（第一变格法），形容词 **pulchra**（阴性主格单数）。\n- **donum magnum**（大礼物）：中性、主格、单数 → 名词 **donum**（第二变格法中性），形容词 **magnum**（中性主格单数）。\n\n在句子中，形容词通常位于名词之后，但也可以前置以强调。\n\n### 颜色与形状形容词示例\n\n常用颜色形容词：\n- **albus, alba, album**（白色的）\n- **niger, nigra, nigrum**（黑色的）\n- **ruber, rubra, rubrum**（红色的）\n- **flavus, flava, flavum**（黄色的）\n- **caeruleus, caerulea, caeruleum**（蓝色的）\n\n常用形状形容词：\n- **rotundus, rotunda, rotundum**（圆的）\n- **longus, longa, longum**（长的）\n- **latus, lata, latum**（宽的）\n- **quadratus, quadrata, quadratum**（方的）\n\n### 例句\n\n1. **Mensa rotunda est alba.**（圆桌子是白色的。）\n   - **mensa**：阴性主格单数；**rotunda**：阴性主格单数；**alba**：阴性主格单数。\n2. **Puer parvus canem nigrum videt.**（小男孩看见黑狗。）\n   - **puer**：阳性主格单数；**parvus**：阳性主格单数；**canem**：阳性宾格单数；**nigrum**：阳性宾格单数。\n3. **In horto sunt rosae rubrae.**（花园里有红玫瑰。）\n   - **rosae**：阴性主格复数；**rubrae**：阴性主格复数。\n4. **Dominus magnum hortum amat.**（主人喜欢大花园。）\n   - **hortum**：阳性宾格单数；**magnum**：阳性宾格单数。\n\n### 注意\n\n- 形容词的性取决于所修饰名词的性，而不是其自身词尾。例如 **nauta**（水手）是阳性名词，因此“好水手”是 **nauta bonus**，而不是 **nauta bona**。\n- 当形容词修饰多个不同性别的名词时，通常使用阳性复数形式（若包含人）或中性复数形式（若均为物）。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式填空：puella ______ (美丽的)",
+        "options": ["pulcher", "pulchra", "pulchrum", "pulchrī"],
+        "answer": 1,
+        "explanation": "puella 是阴性主格单数，因此形容词用阴性主格单数 pulchra。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式填空：donum ______ (大的)",
+        "options": ["magnus", "magna", "magnum", "magnī"],
+        "answer": 2,
+        "explanation": "donum 是中性主格单数，因此形容词用中性主格单数 magnum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 bonus 的正确形式填空：servus ______",
+        "answer": "bonus",
+        "explanation": "servus 是阳性主格单数，形容词 bonus 的阳性主格单数也是 bonus。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用 ruber 的正确形式填空：rosa ______",
+        "answer": "rubra",
+        "explanation": "rosa 是阴性主格单数，形容词 ruber 的阴性主格单数是 rubra。"
+      }
+    ]
+  },
+  "title": "第9课：形容词的变格形式",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "res",
+        "pronunciation": "/reːs/",
+        "translation": "物品，东西",
+        "partOfSpeech": "名词",
+        "example": "In villa sunt multae res pulchrae.",
+        "exampleTranslation": "别墅里有许多漂亮的东西。"
+      },
+      {
+        "word": "mensa",
+        "pronunciation": "/ˈmen.sa/",
+        "translation": "桌子",
+        "partOfSpeech": "名词",
+        "example": "Servus parvam mensam rotundam portat.",
+        "exampleTranslation": "奴隶搬来一张小的圆桌。"
+      },
+      {
+        "word": "rotundus",
+        "pronunciation": "/roˈtun.dus/",
+        "translation": "圆的",
+        "partOfSpeech": "形容词",
+        "example": "Servus parvam mensam rotundam portat.",
+        "exampleTranslation": "奴隶搬来一张小的圆桌。"
+      },
+      {
+        "word": "albus",
+        "pronunciation": "/ˈal.bus/",
+        "translation": "白色的",
+        "partOfSpeech": "形容词",
+        "example": "Mensa est alba et nova.",
+        "exampleTranslation": "桌子是白色且新的。"
+      },
+      {
+        "word": "novus",
+        "pronunciation": "/ˈno.wus/",
+        "translation": "新的",
+        "partOfSpeech": "形容词",
+        "example": "Mensa est alba et nova.",
+        "exampleTranslation": "桌子是白色且新的。"
+      },
+      {
+        "word": "lilium",
+        "pronunciation": "/ˈli.li.um/",
+        "translation": "百合花",
+        "partOfSpeech": "名词",
+        "example": "In horto sunt rosae rubrae et lilia alba.",
+        "exampleTranslation": "花园里有红玫瑰和白百合。"
+      },
+      {
+        "word": "gratus",
+        "pronunciation": "/ˈɡraː.tus/",
+        "translation": "令人愉悦的",
+        "partOfSpeech": "形容词",
+        "example": "Hortus est pulcher et gratus.",
+        "exampleTranslation": "花园既美丽又令人愉悦。"
+      },
+      {
+        "word": "ancilla",
+        "pronunciation": "/anˈkil.la/",
+        "translation": "女仆",
+        "partOfSpeech": "名词",
+        "example": "Ancilla longam tunicam caeruleam gerit.",
+        "exampleTranslation": "女仆穿着一件蓝色的长袍。"
+      },
+      {
+        "word": "longus",
+        "pronunciation": "/ˈlon.ɡus/",
+        "translation": "长的",
+        "partOfSpeech": "形容词",
+        "example": "Ancilla longam tunicam caeruleam gerit.",
+        "exampleTranslation": "女仆穿着一件蓝色的长袍。"
+      },
+      {
+        "word": "tunica",
+        "pronunciation": "/ˈtu.ni.ka/",
+        "translation": "长袍，束腰外衣",
+        "partOfSpeech": "名词",
+        "example": "Ancilla longam tunicam caeruleam gerit.",
+        "exampleTranslation": "女仆穿着一件蓝色的长袍。"
+      },
+      {
+        "word": "caeruleus",
+        "pronunciation": "/kae̯ˈru.le.us/",
+        "translation": "蓝色的",
+        "partOfSpeech": "形容词",
+        "example": "Ancilla longam tunicam caeruleam gerit.",
+        "exampleTranslation": "女仆穿着一件蓝色的长袍。"
+      },
+      {
+        "word": "gero",
+        "pronunciation": "/ˈɡe.roː/",
+        "translation": "穿着，戴着",
+        "partOfSpeech": "动词",
+        "example": "Ancilla longam tunicam caeruleam gerit.",
+        "exampleTranslation": "女仆穿着一件蓝色的长袍。"
+      },
+      {
+        "word": "mundus",
+        "pronunciation": "/ˈmʊn.dʊs/",
+        "translation": "干净的",
+        "partOfSpeech": "形容词",
+        "example": "Tunica est bona et munda.",
+        "exampleTranslation": "短袍又好又干净。"
+      },
+      {
+        "word": "niger",
+        "pronunciation": "/ˈnɪ.ɡɛr/",
+        "translation": "黑色的",
+        "partOfSpeech": "形容词",
+        "example": "Puer parvus nigrum canem videt.",
+        "exampleTranslation": "小男孩看见一只黑狗。"
+      },
+      {
+        "word": "canis",
+        "pronunciation": "/ˈka.nɪs/",
+        "translation": "狗",
+        "partOfSpeech": "名词",
+        "example": "Puer parvus nigrum canem videt.",
+        "exampleTranslation": "小男孩看见一只黑狗。"
+      },
+      {
+        "word": "fortis",
+        "pronunciation": "/ˈfɔr.tɪs/",
+        "translation": "强壮的",
+        "partOfSpeech": "形容词",
+        "example": "Canis est magnus et fortis.",
+        "exampleTranslation": "狗又大又强壮。"
+      },
+      {
+        "word": "Aemilia",
+        "pronunciation": "/ae̯ˈmɪ.li.a/",
+        "translation": "艾米莉亚（人名）",
+        "partOfSpeech": "名词",
+        "example": "Salve, Aemilia! Quid in manu tenes?",
+        "exampleTranslation": "你好，艾米莉亚！你手里拿着什么？"
+      },
+      {
+        "word": "manus",
+        "pronunciation": "/ˈma.nʊs/",
+        "translation": "手",
+        "partOfSpeech": "名词",
+        "example": "Salve, Aemilia! Quid in manu tenes?",
+        "exampleTranslation": "你好，艾米莉亚！你手里拿着什么？"
+      },
+      {
+        "word": "teneo",
+        "pronunciation": "/ˈtɛ.ne.oː/",
+        "translation": "拿着",
+        "partOfSpeech": "动词",
+        "example": "Salve, Aemilia! Quid in manu tenes?",
+        "exampleTranslation": "你好，艾米莉亚！你手里拿着什么？"
+      },
+      {
+        "word": "malus",
+        "pronunciation": "/ˈma.lʊs/",
+        "translation": "坏的",
+        "partOfSpeech": "形容词",
+        "example": "Salve, Luci! Teneo parvum malum rubrum.",
+        "exampleTranslation": "你好，卢修斯！我拿着一个小红苹果。"
+      },
+      {
+        "word": "malum",
+        "pronunciation": "/ˈma.lʊm/",
+        "translation": "苹果",
+        "partOfSpeech": "名词",
+        "example": "Malum est pulchrum. Estne dulce?",
+        "exampleTranslation": "苹果很漂亮。它甜吗？"
+      },
+      {
+        "word": "dulcis",
+        "pronunciation": "/ˈdʊl.kɪs/",
+        "translation": "甜的",
+        "partOfSpeech": "形容词",
+        "example": "Malum est pulchrum. Estne dulce?",
+        "exampleTranslation": "苹果很漂亮。它甜吗？"
+      },
+      {
+        "word": "volo",
+        "pronunciation": "/ˈwɔ.loː/",
+        "translation": "想要",
+        "partOfSpeech": "动词",
+        "example": "Ita, est dulce et bonum. Visne partem?",
+        "exampleTranslation": "是的，又甜又好。你想要一部分吗？"
+      },
+      {
+        "word": "pars",
+        "pronunciation": "/pars/",
+        "translation": "部分",
+        "partOfSpeech": "名词",
+        "example": "Ita, est dulce et bonum. Visne partem?",
+        "exampleTranslation": "是的，又甜又好。你想要一部分吗？"
+      },
+      {
+        "word": "pirus",
+        "pronunciation": "/ˈpiː.rus/",
+        "translation": "梨树",
+        "partOfSpeech": "名词",
+        "example": "Ecce, etiam habeo pirum flavum. Pirum est magnum.",
+        "exampleTranslation": "看，我还有一个黄梨。梨很大。"
+      },
+      {
+        "word": "flavus",
+        "pronunciation": "/ˈflaː.wus/",
+        "translation": "黄色的",
+        "partOfSpeech": "形容词",
+        "example": "Ecce, etiam habeo pirum flavum. Pirum est magnum.",
+        "exampleTranslation": "看，我还有一个黄梨。梨很大。"
+      },
+      {
+        "word": "Pirus",
+        "pronunciation": "/ˈpiː.rus/",
+        "translation": "梨树",
+        "partOfSpeech": "名词",
+        "example": "Ecce, etiam habeo pirum flavum. Pirum est magnum.",
+        "exampleTranslation": "看，我还有一个黄梨。梨很大。"
+      },
+      {
+        "word": "non",
+        "pronunciation": "/noːn/",
+        "translation": "不",
+        "partOfSpeech": "副词",
+        "example": "Pirum flavum non amo. Malo mala rubra.",
+        "exampleTranslation": "我不喜欢黄梨。我更喜欢红苹果。"
+      },
+      {
+        "word": "Malus",
+        "pronunciation": "/ˈmaː.lus/",
+        "translation": "苹果树",
+        "partOfSpeech": "名词",
+        "example": "Pirum flavum non amo. Malo mala rubra.",
+        "exampleTranslation": "我不喜欢黄梨。我更喜欢红苹果。"
+      },
+      {
+        "word": "ambo",
+        "pronunciation": "/ˈam.boː/",
+        "translation": "两者都",
+        "partOfSpeech": "数词",
+        "example": "Bene, tu habes malum, ego habeo pirum. Ambo sumus contenti.",
+        "exampleTranslation": "好吧，你有苹果，我有梨。我们俩都满意。"
+      },
+      {
+        "word": "contentus",
+        "pronunciation": "/konˈten.tus/",
+        "translation": "满意的",
+        "partOfSpeech": "形容词",
+        "example": "Bene, tu habes malum, ego habeo pirum. Ambo sumus contenti.",
+        "exampleTranslation": "好吧，你有苹果，我有梨。我们俩都满意。"
+      }
+    ]
+  }
+}

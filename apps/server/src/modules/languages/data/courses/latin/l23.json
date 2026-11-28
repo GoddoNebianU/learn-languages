@@ -1,0 +1,271 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "In tabernā multae rēs sunt.",
+        "Hic liber magnus est, ille liber parvus est.",
+        "Haec rosa pulchra est, illa rosa alba est."
+      ],
+      [
+        "Hoc vāsum pretiōsum est, illud vāsum vīle est.",
+        "Hī librī novī sunt, illī librī veterēs sunt.",
+        "Hae rosae rubrae sunt, illae rosae flāvae sunt."
+      ],
+      [
+        "Haec vāsa nitida sunt, illa vāsa sordida sunt.",
+        "Mercātor mihi hunc librum et illam rosam ostendit.",
+        "Ego hōc vāsō dēlector, sed amīcus illō vāsō dēlectātur."
+      ]
+    ],
+    "translation": "商店里有许多东西。这本书是大的，那本书是小的。这朵玫瑰是美丽的，那朵玫瑰是白色的。这个花瓶是贵重的，那个花瓶是便宜的。这些书是新的，那些书是旧的。这些玫瑰是红色的，那些玫瑰是黄色的。这些花瓶是闪亮的，那些花瓶是肮脏的。商人给我看这本书和那朵玫瑰。我喜欢这个花瓶，但我的朋友喜欢那个花瓶。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "客户",
+        "sentences": ["Salvē, mercātor!", "Hic liber quantī cōnstat?"],
+        "translation": "你好，商人！这本书多少钱？",
+        "gender": "female"
+      },
+      {
+        "speaker": "商人",
+        "sentences": [
+          "Hic liber decem dēnāriīs cōnstat.",
+          "Ille liber quīnque dēnāriīs cōnstat."
+        ],
+        "translation": "这本书值十个银币。那本书值五个银币。",
+        "gender": "male"
+      },
+      {
+        "speaker": "客户",
+        "sentences": ["Haec rosa pulchra est.", "Illam rosam emere volō."],
+        "translation": "这朵玫瑰很漂亮。我想买那朵玫瑰。",
+        "gender": "female"
+      },
+      {
+        "speaker": "商人",
+        "sentences": [
+          "Haec rosa duōbus dēnāriīs cōnstat.",
+          "Illa rosa tribus dēnāriīs cōnstat."
+        ],
+        "translation": "这朵玫瑰值两个银币。那朵玫瑰值三个银币。",
+        "gender": "male"
+      },
+      {
+        "speaker": "客户",
+        "sentences": ["Hoc vāsum mihi placet.", "Illud vāsum nōn placet."],
+        "translation": "我喜欢这个花瓶。我不喜欢那个花瓶。",
+        "gender": "female"
+      },
+      {
+        "speaker": "商人",
+        "sentences": [
+          "Hoc vāsum octō dēnāriīs cōnstat.",
+          "Illud vāsum quattuor dēnāriīs cōnstat."
+        ],
+        "translation": "这个花瓶值八个银币。那个花瓶值四个银币。",
+        "gender": "male"
+      },
+      {
+        "speaker": "客户",
+        "sentences": ["Hōs librōs et hās rosās emō.", "Illōs librōs nōn emō."],
+        "translation": "我买这些书和这些玫瑰。我不买那些书。",
+        "gender": "female"
+      },
+      {
+        "speaker": "商人",
+        "sentences": ["Bene!", "Haec omnia tibi trādō."],
+        "translation": "好的！我把所有这些交给你。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 指示代词“这个”和“那个”\n\n拉丁语中有两个常用的指示代词：**hic, haec, hoc**（这个）和**ille, illa, illud**（那个）。它们既可以作形容词修饰名词，也可以作代词单独使用。指示代词必须与所修饰或指代的名词在性、数、格上保持一致。\n\n### 1. hic, haec, hoc（这个）的变格\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n|----|----------|----------|----------|----------|----------|----------|\n| 主格 | hic | haec | hoc | hī | hae | haec |\n| 属格 | huius | huius | huius | hōrum | hārum | hōrum |\n| 与格 | huic | huic | huic | hīs | hīs | hīs |\n| 宾格 | hunc | hanc | hoc | hōs | hās | haec |\n| 夺格 | hōc | hāc | hōc | hīs | hīs | hīs |\n\n注意：\n- 单数属格和与格在三个性中相同：huius, huic。\n- 复数与格和夺格在三个性中相同：hīs。\n- 中性单数主格和宾格相同：hoc；中性复数主格和宾格相同：haec。\n\n### 2. ille, illa, illud（那个）的变格\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n|----|----------|----------|----------|----------|----------|----------|\n| 主格 | ille | illa | illud | illī | illae | illa |\n| 属格 | illīus | illīus | illīus | illōrum | illārum | illōrum |\n| 与格 | illī | illī | illī | illīs | illīs | illīs |\n| 宾格 | illum | illam | illud | illōs | illās | illa |\n| 夺格 | illō | illā | illō | illīs | illīs | illīs |\n\n注意：\n- 单数属格和与格在三个性中相同：illīus, illī。\n- 复数与格和夺格在三个性中相同：illīs。\n- 中性单数主格和宾格相同：illud；中性复数主格和宾格相同：illa。\n\n### 3. 用法示例\n\n**作形容词修饰名词：**\n- **Hic liber** magnus est. （这本书是大的。）\n- **Haec rosa** pulchra est. （这朵玫瑰是美丽的。）\n- **Hoc vāsum** pretiōsum est. （这个花瓶是贵重的。）\n- **Ille liber** parvus est. （那本书是小的。）\n- **Illa rosa** alba est. （那朵玫瑰是白色的。）\n- **Illud vāsum** vīle est. （那个花瓶是便宜的。）\n\n**作代词单独使用：**\n- **Hic** est amīcus meus. （这个人是我的朋友。）\n- **Illa** est soror mea. （那个女人是我的姐妹。）\n- **Hoc** est bonum. （这个东西是好的。）\n- **Illī** sunt discipulī. （那些人是学生。）\n\n### 4. 与名词的一致性\n\n指示代词必须与名词在性、数、格上完全一致。例如：\n- **hunc librum**（宾格阳性单数）\n- **hanc rosam**（宾格阴性单数）\n- **hoc vāsum**（宾格中性单数）\n- **hōs librōs**（宾格阳性复数）\n- **hās rosās**（宾格阴性复数）\n- **haec vāsa**（宾格中性复数）\n\n### 5. 常见错误提醒\n\n- 不要混淆 hic（这个）和 ille（那个）的变格形式，特别是单数属格和与格：hic 的属格是 huius，而 ille 的属格是 illīus。\n- 注意中性复数主格和宾格形式：hic 的中性复数是 haec，ille 的中性复数是 illa。\n- 指示代词作形容词时，通常放在名词前面，但拉丁语语序灵活，也可以放在名词后面。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“这个花瓶”（主格中性单数）的正确拉丁语表达是？",
+        "options": ["hic vāsum", "haec vāsum", "hoc vāsum", "hunc vāsum"],
+        "answer": 2,
+        "explanation": "vāsum 是中性名词，主格单数用 hoc vāsum。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“那些书”（宾格阳性复数）的正确拉丁语表达是？",
+        "options": [
+          "illōs librōs",
+          "illās librōs",
+          "illa librōs",
+          "illum librōs"
+        ],
+        "answer": 0,
+        "explanation": "liber 是阳性名词，宾格复数用 illōs librōs。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用指示代词“这个”的适当形式填空：______ rosa pulchra est.（这朵玫瑰是美丽的。）",
+        "answer": "Haec",
+        "explanation": "rosa 是阴性名词，主格单数用 haec。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用指示代词“那个”的适当形式填空：______ vāsum vīle est.（那个花瓶是便宜的。）",
+        "answer": "Illud",
+        "explanation": "vāsum 是中性名词，主格单数用 illud。"
+      }
+    ]
+  },
+  "title": "第23课：指示代词“这个”和“那个”",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vāsum",
+        "pronunciation": "/ˈwaː.sum/",
+        "translation": "器皿，容器",
+        "partOfSpeech": "名词",
+        "example": "Hoc vāsum mihi placet. Illud vāsum nōn placet.",
+        "exampleTranslation": "我喜欢这个花瓶。我不喜欢那个花瓶。"
+      },
+      {
+        "word": "vīlis",
+        "pronunciation": "/ˈwiː.lis/",
+        "translation": "便宜的，不值钱的",
+        "partOfSpeech": "形容词",
+        "example": "Hoc vāsum pretiōsum est, illud vāsum vīle est.",
+        "exampleTranslation": "这个器皿是珍贵的，那个器皿是便宜的。"
+      },
+      {
+        "word": "vetus",
+        "pronunciation": "/ˈwe.tus/",
+        "translation": "旧的，老的",
+        "partOfSpeech": "形容词",
+        "example": "Hī librī novī sunt, illī librī veterēs sunt.",
+        "exampleTranslation": "这些书是新的，那些书是旧的。"
+      },
+      {
+        "word": "vas",
+        "pronunciation": "/was/",
+        "translation": "器皿，容器",
+        "partOfSpeech": "名词",
+        "example": "Haec vāsa nitida sunt, illa vāsa sordida sunt.",
+        "exampleTranslation": "这些器皿是干净的，那些器皿是脏的。"
+      },
+      {
+        "word": "nitidus",
+        "pronunciation": "/ˈni.ti.dus/",
+        "translation": "干净的，光亮的",
+        "partOfSpeech": "形容词",
+        "example": "Haec vāsa nitida sunt, illa vāsa sordida sunt.",
+        "exampleTranslation": "这些器皿是干净的，那些器皿是脏的。"
+      },
+      {
+        "word": "sordidus",
+        "pronunciation": "/ˈsor.di.dus/",
+        "translation": "脏的，污秽的",
+        "partOfSpeech": "形容词",
+        "example": "Haec vāsa nitida sunt, illa vāsa sordida sunt.",
+        "exampleTranslation": "这些器皿是干净的，那些器皿是脏的。"
+      },
+      {
+        "word": "delecto",
+        "pronunciation": "/deːˈlek.toː/",
+        "translation": "使高兴，使愉悦",
+        "partOfSpeech": "动词",
+        "example": "Ego hōc vāsō dēlector, sed amīcus illō vāsō dēlectātur.",
+        "exampleTranslation": "我被这个器皿取悦，但朋友被那个器皿取悦。"
+      },
+      {
+        "word": "dēlectō",
+        "pronunciation": "/deːˈlek.toː/",
+        "translation": "使高兴，使愉悦",
+        "partOfSpeech": "动词",
+        "example": "Ego hōc vāsō dēlector, sed amīcus illō vāsō dēlectātur.",
+        "exampleTranslation": "我被这个器皿取悦，但朋友被那个器皿取悦。"
+      },
+      {
+        "word": "mercātor",
+        "pronunciation": "/merˈkaː.tor/",
+        "translation": "商人",
+        "partOfSpeech": "名词",
+        "example": "Salvē, mercātor! Hic liber quantī cōnstat?",
+        "exampleTranslation": "你好，商人！这本书多少钱？"
+      },
+      {
+        "word": "cōnstō",
+        "pronunciation": "/ˈkoːn.stoː/",
+        "translation": "价值，花费",
+        "partOfSpeech": "动词",
+        "example": "Salvē, mercātor! Hic liber quantī cōnstat?",
+        "exampleTranslation": "你好，商人！这本书多少钱？"
+      },
+      {
+        "word": "dēnārius",
+        "pronunciation": "/deːˈnaː.ri.us/",
+        "translation": "第纳尔（古罗马银币）",
+        "partOfSpeech": "名词",
+        "example": "Hic liber decem dēnāriīs cōnstat. Ille liber quīnque dēnāriīs cōnstat.",
+        "exampleTranslation": "这本书值十个银币。那本书值五个银币。"
+      },
+      {
+        "word": "quīnque",
+        "pronunciation": "/ˈkʷiːn.kʷe/",
+        "translation": "五",
+        "partOfSpeech": "数词",
+        "example": "Hic liber decem dēnāriīs cōnstat. Ille liber quīnque dēnāriīs cōnstat.",
+        "exampleTranslation": "这本书值十个银币。那本书值五个银币。"
+      },
+      {
+        "word": "duo",
+        "pronunciation": "/ˈdu.o/",
+        "translation": "二",
+        "partOfSpeech": "数词",
+        "example": "Haec rosa duōbus dēnāriīs cōnstat. Illa rosa tribus dēnāriīs cōnstat.",
+        "exampleTranslation": "这朵玫瑰值两个银币。那朵玫瑰值三个银币。"
+      },
+      {
+        "word": "trēs",
+        "pronunciation": "/treːs/",
+        "translation": "三",
+        "partOfSpeech": "数词",
+        "example": "Haec rosa duōbus dēnāriīs cōnstat. Illa rosa tribus dēnāriīs cōnstat.",
+        "exampleTranslation": "这朵玫瑰值两个银币。那朵玫瑰值三个银币。"
+      },
+      {
+        "word": "placeō",
+        "pronunciation": "/ˈpla.ke.oː/",
+        "translation": "使满意，使喜欢",
+        "partOfSpeech": "动词",
+        "example": "Hoc vāsum mihi placet. Illud vāsum nōn placet.",
+        "exampleTranslation": "我喜欢这个花瓶。我不喜欢那个花瓶。"
+      },
+      {
+        "word": "octō",
+        "pronunciation": "/ˈok.toː/",
+        "translation": "八",
+        "partOfSpeech": "数词",
+        "example": "Hoc vāsum octō dēnāriīs cōnstat. Illud vāsum quattuor dēnāriīs cōnstat.",
+        "exampleTranslation": "这个花瓶值八个银币。那个花瓶值四个银币。"
+      },
+      {
+        "word": "quattuor",
+        "pronunciation": "/ˈkʷat.tu.or/",
+        "translation": "四",
+        "partOfSpeech": "数词",
+        "example": "Hoc vāsum octō dēnāriīs cōnstat. Illud vāsum quattuor dēnāriīs cōnstat.",
+        "exampleTranslation": "这个花瓶值八个银币。那个花瓶值四个银币。"
+      },
+      {
+        "word": "trādō",
+        "pronunciation": "/ˈtraː.doː/",
+        "translation": "交付，交给",
+        "partOfSpeech": "动词",
+        "example": "Bene! Haec omnia tibi trādō.",
+        "exampleTranslation": "好的！我把所有这些交给你。"
+      }
+    ]
+  }
+}

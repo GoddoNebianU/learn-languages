@@ -1,0 +1,296 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Voici une photo de ma famille.",
+        "Le père s'appelle Marc et la mère s'appelle Sophie."
+      ],
+      [
+        "J'ai un frère et une sœur.",
+        "Le frère est grand et la sœur est petite."
+      ],
+      ["Nous avons aussi un chat.", "Le chat est noir et blanc."],
+      ["J'aime beaucoup ma famille.", "Elle est très gentille."]
+    ],
+    "translation": "这是一张我家的照片。爸爸叫马克，妈妈叫索菲。我有一个兄弟和一个姐妹。这位兄弟个子高，这位姐妹个子小。我们还有一只猫。这只猫是黑白相间的。我非常爱我的家人。她非常友善。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Bonjour, Paul. Qui est cette personne ?"],
+        "translation": "你好，保罗。这个人是谁？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["C'est mon ami. Il s'appelle Lucas."],
+        "translation": "这是我的朋友。他叫卢卡。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Enchantée, Lucas. Et elle, qui est-ce ?"],
+        "translation": "很高兴认识你，卢卡。那她是谁？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["C'est sa sœur. Elle s'appelle Emma."],
+        "translation": "这是他的姐妹。她叫艾玛。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucas",
+        "sentences": ["Oui, elle est ma sœur. Nous sommes ici ensemble."],
+        "translation": "是的，她是我的姐妹。我们在这里一起。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Vous êtes très sympathiques."],
+        "translation": "你们非常友好。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Emma",
+        "sentences": ["Merci, Marie. Toi aussi, tu es gentille."],
+        "translation": "谢谢，玛丽。你也很友善。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "photo",
+        "pronunciation": "/fɔto/",
+        "translation": "照片",
+        "partOfSpeech": "名词",
+        "example": "Voici une photo de ma famille.",
+        "exampleTranslation": "这是我家的照片。"
+      },
+      {
+        "word": "famille",
+        "pronunciation": "/famij/",
+        "translation": "家庭；家人",
+        "partOfSpeech": "名词",
+        "example": "Voici une photo de ma famille.",
+        "exampleTranslation": "这是我家的照片。"
+      },
+      {
+        "word": "père",
+        "pronunciation": "/pɛʁ/",
+        "translation": "父亲",
+        "partOfSpeech": "名词",
+        "example": "Le père s'appelle Marc et la mère s'appelle Sophie.",
+        "exampleTranslation": "父亲叫马克，母亲叫索菲。"
+      },
+      {
+        "word": "Marc",
+        "pronunciation": "/maʁk/",
+        "translation": "马克（男子名）",
+        "partOfSpeech": "名词",
+        "example": "Le père s'appelle Marc et la mère s'appelle Sophie.",
+        "exampleTranslation": "父亲叫马克，母亲叫索菲。"
+      },
+      {
+        "word": "mère",
+        "pronunciation": "/mɛʁ/",
+        "translation": "母亲",
+        "partOfSpeech": "名词",
+        "example": "Le père s'appelle Marc et la mère s'appelle Sophie.",
+        "exampleTranslation": "父亲叫马克，母亲叫索菲。"
+      },
+      {
+        "word": "Sophie",
+        "pronunciation": "/sɔfi/",
+        "translation": "索菲（女子名）",
+        "partOfSpeech": "名词",
+        "example": "Le père s'appelle Marc et la mère s'appelle Sophie.",
+        "exampleTranslation": "父亲叫马克，母亲叫索菲。"
+      },
+      {
+        "word": "frère",
+        "pronunciation": "/fʁɛʁ/",
+        "translation": "兄弟；哥哥；弟弟",
+        "partOfSpeech": "名词",
+        "example": "J'ai un frère et une sœur.",
+        "exampleTranslation": "我有一个兄弟和一个姐妹。"
+      },
+      {
+        "word": "sœur",
+        "pronunciation": "/sœʁ/",
+        "translation": "姐妹；姐姐；妹妹",
+        "partOfSpeech": "名词",
+        "example": "C'est sa sœur. Elle s'appelle Emma.",
+        "exampleTranslation": "这是他的姐妹。她叫艾玛。"
+      },
+      {
+        "word": "grand",
+        "pronunciation": "/ɡʁɑ̃/",
+        "translation": "高大的；年长的",
+        "partOfSpeech": "形容词",
+        "example": "Le frère est grand et la sœur est petite.",
+        "exampleTranslation": "哥哥个子高，妹妹个子小。"
+      },
+      {
+        "word": "noir",
+        "pronunciation": "/nwaʁ/",
+        "translation": "黑色的",
+        "partOfSpeech": "形容词",
+        "example": "Le chat est noir et blanc.",
+        "exampleTranslation": "这只猫是黑白相间的。"
+      },
+      {
+        "word": "blanc",
+        "pronunciation": "/blɑ̃/",
+        "translation": "白色的",
+        "partOfSpeech": "形容词",
+        "example": "Le chat est noir et blanc.",
+        "exampleTranslation": "这只猫是黑白相间的。"
+      },
+      {
+        "word": "aimer",
+        "pronunciation": "/eme/",
+        "translation": "爱；喜爱",
+        "partOfSpeech": "动词",
+        "example": "J'aime beaucoup ma famille.",
+        "exampleTranslation": "我非常爱我的家人。"
+      },
+      {
+        "word": "beaucoup",
+        "pronunciation": "[boku]",
+        "translation": "很，非常",
+        "partOfSpeech": "副词",
+        "example": "J'aime beaucoup ma famille.",
+        "exampleTranslation": "我很爱我的家人。"
+      },
+      {
+        "word": "très",
+        "pronunciation": "[tʁɛ]",
+        "translation": "非常，很",
+        "partOfSpeech": "副词",
+        "example": "Vous êtes très sympathiques.",
+        "exampleTranslation": "你们非常友好。"
+      },
+      {
+        "word": "gentil",
+        "pronunciation": "[ʒɑ̃ti]",
+        "translation": "友善的，亲切的（阴性形式gentille）",
+        "partOfSpeech": "形容词",
+        "example": "Merci, Marie. Toi aussi, tu es gentille.",
+        "exampleTranslation": "谢谢，玛丽。你也很友善。"
+      },
+      {
+        "word": "qui",
+        "pronunciation": "[ki]",
+        "translation": "谁",
+        "partOfSpeech": "代词",
+        "example": "Bonjour, Paul. Qui est cette personne ?",
+        "exampleTranslation": "你好，保罗。这个人是谁？"
+      },
+      {
+        "word": "ce",
+        "pronunciation": "[sə]",
+        "translation": "这个，那个（指示形容词，修饰阳性名词）",
+        "partOfSpeech": "形容词",
+        "example": "Bonjour, Paul. Qui est cette personne ?",
+        "exampleTranslation": "你好，保罗。这个人是谁？"
+      },
+      {
+        "word": "personne",
+        "pronunciation": "[pɛʁsɔn]",
+        "translation": "人",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, Paul. Qui est cette personne ?",
+        "exampleTranslation": "你好，保罗。这个人是谁？"
+      },
+      {
+        "word": "Lucas",
+        "pronunciation": "[lykas]",
+        "translation": "卢卡（人名）",
+        "partOfSpeech": "名词",
+        "example": "C'est mon ami. Il s'appelle Lucas.",
+        "exampleTranslation": "这是我的朋友。他叫卢卡。"
+      },
+      {
+        "word": "Emma",
+        "pronunciation": "[ema]",
+        "translation": "艾玛（人名）",
+        "partOfSpeech": "名词",
+        "example": "C'est sa sœur. Elle s'appelle Emma.",
+        "exampleTranslation": "这是他的姐妹。她叫艾玛。"
+      },
+      {
+        "word": "ici",
+        "pronunciation": "[isi]",
+        "translation": "这里",
+        "partOfSpeech": "副词",
+        "example": "Oui, elle est ma sœur. Nous sommes ici ensemble.",
+        "exampleTranslation": "是的，她是我的姐妹。我们在这里一起。"
+      },
+      {
+        "word": "ensemble",
+        "pronunciation": "[ɑ̃sɑ̃bl]",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "Oui, elle est ma sœur. Nous sommes ici ensemble.",
+        "exampleTranslation": "是的，她是我的姐妹。我们在这里一起。"
+      },
+      {
+        "word": "vous",
+        "pronunciation": "[vu]",
+        "translation": "你们；您",
+        "partOfSpeech": "代词",
+        "example": "Vous êtes très sympathiques.",
+        "exampleTranslation": "你们非常友好。"
+      },
+      {
+        "word": "sympathique",
+        "pronunciation": "[sɛ̃patik]",
+        "translation": "友好的，讨人喜欢的",
+        "partOfSpeech": "形容词",
+        "example": "Vous êtes très sympathiques.",
+        "exampleTranslation": "你们非常友好。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 定冠词与主语人称代词\n\n### 一、定冠词（le, la, les）\n定冠词用于特指已知的、明确的人或事物，相当于英语的“the”。法语定冠词必须与名词的阴阳性和单复数一致。\n\n| 性数 | 定冠词 | 例词 | 翻译 |\n|------|--------|------|------|\n| 阳性单数 | le | le livre | 这本书 |\n| 阴性单数 | la | la table | 这张桌子 |\n| 阴阳性复数 | les | les livres / les tables | 这些书 / 这些桌子 |\n| 元音或哑音h开头 | l' | l'ami / l'école | 这个朋友 / 这所学校 |\n\n**注意**：当名词以元音或哑音h开头时，le/la 要省音为 l'，例如：l'ami（朋友），l'heure（小时）。\n\n### 二、主语人称代词\n法语主语人称代词如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | je (我) | nous (我们) |\n| 第二人称 | tu (你) | vous (你们/您) |\n| 第三人称 | il (他/它) / elle (她/它) / on (泛指人/某人/我们) | ils (他们/它们) / elles (她们/它们) |\n\n**用法要点**：\n- je 在元音或哑音h前要省音为 j'，例如：j'aime（我爱）。\n- il 和 elle 除了指人，也可指代事物，其性别与所代名词的语法性别一致。\n- ils 用于阳性或混合复数，elles 只用于全阴性复数。\n- vous 既表示复数“你们”，也表示敬称“您”。\n- on 是泛指人称代词，可指“人们/某人/我们”，动词用第三人称单数变位。\n\n### 三、定冠词与不定冠词对比\n不定冠词（un, une, des）表示“一个/一些”，用于首次提及或不确定的事物；定冠词（le, la, les）表示“这个/那个/这些/那些”，用于再次提及或明确的事物。\n\n- J'ai un chat. Le chat est noir. （我有一只猫。这只猫是黑色的。）\n- Voici une photo. La photo est belle. （这是一张照片。这张照片很美。）\n\n### 四、综合运用\n在介绍他人时，常用句型：\n- C'est mon ami. Il s'appelle Paul. （这是我的朋友。他叫保罗。）\n- C'est ma sœur. Elle s'appelle Emma. （这是我的姐妹。她叫艾玛。）\n- Nous sommes amis. （我们是朋友。）\n\n注意：名词的阴阳性决定代词的选择。例如：le père（父亲）用 il 代替，la mère（母亲）用 elle 代替。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的定冠词：___ école est grande.",
+        "options": ["Le", "La", "L'", "Les"],
+        "answer": 2,
+        "explanation": "école 是阴性单数名词，以元音开头，因此定冠词 la 要省音为 l'。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的主语人称代词：___ est ma sœur.",
+        "options": ["Il", "Elle", "Ils", "Elles"],
+        "answer": 1,
+        "explanation": "sœur（姐妹）是阴性单数名词，因此用 elle 代替。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的定冠词填空：___ livres sont intéressants.",
+        "options": [],
+        "answer": "Les",
+        "explanation": "livres 是阳性复数名词，定冠词用 les。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用适当的主语人称代词填空：___ sommes amis.",
+        "options": [],
+        "answer": "Nous",
+        "explanation": "根据动词 sommes 可知主语是 nous（我们）。"
+      }
+    ]
+  },
+  "title": "第3课：定冠词与主语人称代词"
+}

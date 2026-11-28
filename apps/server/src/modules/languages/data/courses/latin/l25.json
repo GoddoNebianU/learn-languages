@@ -1,0 +1,171 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus in bibliotheca sedet et librum legit.",
+        "Librum de philosophia Graeca legit.",
+        "Amicus eius, Lucius, in bibliothecam intrat."
+      ],
+      [
+        "Lucius dicit: \"Salve, Marce! Quid legis?\"",
+        "Marcus respondet: \"Librum de philosophia lego.",
+        "Verba philosophorum intellego, sed non omnia.\""
+      ],
+      [
+        "Lucius quoque librum sumit et legit.",
+        "Ambo discipuli diligenter discunt.",
+        "Magister eos videt et laudat."
+      ]
+    ],
+    "translation": "马库斯坐在图书馆里读书。他读一本关于希腊哲学的书。他的朋友卢修斯走进图书馆。卢修斯说：“你好，马库斯！你在读什么？”马库斯回答：“我在读一本哲学书。我理解哲学家们的话，但不是全部。”卢修斯也拿起一本书读。两个学生都勤奋地学习。老师看见他们并表扬他们。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucius",
+        "sentences": ["Salve, Marce!", "Quid legis?"],
+        "translation": "你好，马库斯！你在读什么？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Librum de philosophia lego.",
+          "Verba philosophorum intellego, sed non omnia."
+        ],
+        "translation": "我在读一本哲学书。我理解哲学家们的话，但不是全部。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": [
+          "Ego quoque philosophiam amo.",
+          "Librum de Platone legere volo."
+        ],
+        "translation": "我也热爱哲学。我想读一本关于柏拉图的书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Hic liber de Platone est.", "Eum tibi do."],
+        "translation": "这本书是关于柏拉图的。我把它给你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucius",
+        "sentences": ["Gratias tibi ago!", "Nunc legimus ambo."],
+        "translation": "谢谢你！现在我们两个都读书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ita, legimus et discimus diligenter."],
+        "translation": "是的，我们勤奋地读书和学习。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词第三变位现在时\n\n拉丁语动词根据不定式词尾分为四个变位。第三变位的不定式以 **-ere** 结尾（短 e），例如 **legere**（读）、**scribere**（写）、**mittere**（送）、**dicere**（说）。注意与第二变位（-ēre，长 e）区分：第二变位如 **vidēre**（看见），第三变位如 **legere**。\n\n### 现在时词尾\n\n第三变位动词的现在时由现在词干加人称词尾构成。现在词干通过去掉不定式词尾 **-ere** 得到，例如 **legere** → 词干 **leg-**。\n\n| 人称 | 词尾 | legere（读） | scribere（写） |\n|------|------|--------------|----------------|\n| 第一人称单数 | -ō | legō | scrībō |\n| 第二人称单数 | -is | legis | scrībis |\n| 第三人称单数 | -it | legit | scrībit |\n| 第一人称复数 | -imus | legimus | scrībimus |\n| 第二人称复数 | -itis | legitis | scrībitis |\n| 第三人称复数 | -unt | legunt | scrībunt |\n\n注意：第一人称单数词尾直接加 **-ō**，不需要连接元音；其他人称在词干和词尾之间插入短元音 **i**（第三人称复数为 **u**）。\n\n### 与第一、第二变位的对比\n\n| 变位 | 不定式 | 第一人称单数 | 第二人称单数 | 第三人称单数 | 第一人称复数 |\n|------|--------|--------------|--------------|--------------|--------------|\n| 第一变位 | amāre | amō | amās | amat | amāmus |\n| 第二变位 | vidēre | videō | vidēs | videt | vidēmus |\n| 第三变位 | legere | legō | legis | legit | legimus |\n\n第三变位的特点是在词干和词尾之间出现短元音 **i**（第一、第二变位分别用 **ā** 和 **ē**）。\n\n### 常见第三变位动词\n\n- **legō, legere, lēgī, lēctum**：读\n- **scrībō, scrībere, scrīpsī, scrīptum**：写\n- **mittō, mittere, mīsī, missum**：送\n- **dīcō, dīcere, dīxī, dictum**：说\n- **agō, agere, ēgī, āctum**：做，驱动\n- **pōnō, pōnere, posuī, positum**：放置\n- **currō, currere, cucurrī, cursum**：跑\n- **vincō, vincere, vīcī, victum**：征服\n\n### 现在时用法\n\n现在时表示：\n1. 正在进行的动作：**Librum legō.**（我正在读书。）\n2. 一般性事实或习惯：**Discipulī in scholā discunt.**（学生们在学校学习。）\n3. 历史现在时（叙事中生动描述过去事件）：**Caesar ad Galliam venit.**（凯撒来到高卢。）\n\n### 例句\n\n- **Magister librum legit.** 老师读书。\n- **Discipulī verba scrībunt.** 学生们写字。\n- **Epistulam ad amīcum mittō.** 我送信给朋友。\n- **Quid dīcis?** 你说什么？\n\n### 注意\n\n第三变位动词的现在时词干元音在变位中会发生变化：单数第一人称用 **ō**，其他人称用短 **i**（第三人称复数用 **u**）。这是第三变位区别于其他变位的重要特征。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "动词 legere 的第二人称单数现在时形式是什么？",
+        "options": ["legis", "legō", "legit", "legimus"],
+        "answer": 0,
+        "explanation": "第三变位动词 legere 的现在时变位：legō, legis, legit, legimus, legitis, legunt。第二人称单数是 legis。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个动词属于第三变位？",
+        "options": ["amāre", "vidēre", "legere", "audīre"],
+        "answer": 2,
+        "explanation": "第三变位的不定式以 -ere（短 e）结尾。legere 是第三变位；amāre 是第一变位，vidēre 是第二变位，audīre 是第四变位。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填入动词 scribere 的第三人称复数现在时形式：Discipulī litterās ______.",
+        "answer": "scrībunt",
+        "explanation": "第三变位动词 scribere 的第三人称复数现在时是 scrībunt（词干 scrīb- + -unt）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填入动词 mittere 的第一人称单数现在时形式：Epistulam ad amīcum ______.",
+        "answer": "mittō",
+        "explanation": "第三变位动词 mittere 的第一人称单数现在时是 mittō（词干 mitt- + -ō）。"
+      }
+    ]
+  },
+  "title": "第25课：动词第三变位现在时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "bibliotheca",
+        "pronunciation": "/bɪbliɔˈtʰeːka/",
+        "translation": "图书馆",
+        "partOfSpeech": "名词",
+        "example": "Marcus in bibliotheca sedet et librum legit.",
+        "exampleTranslation": "马库斯坐在图书馆里读书。"
+      },
+      {
+        "word": "lego",
+        "pronunciation": "/ˈleɡoː/",
+        "translation": "阅读",
+        "partOfSpeech": "动词",
+        "example": "Salve, Marce! Quid legis?",
+        "exampleTranslation": "你好，马库斯！你在读什么？"
+      },
+      {
+        "word": "philosophia",
+        "pronunciation": "/pʰɪlɔˈsɔpʰia/",
+        "translation": "哲学",
+        "partOfSpeech": "名词",
+        "example": "Librum de philosophia lego. Verba philosophorum intellego, sed non omnia.",
+        "exampleTranslation": "我在读一本哲学书。我理解哲学家们的话，但不是全部。"
+      },
+      {
+        "word": "verbum",
+        "pronunciation": "/ˈwɛrbʊm/",
+        "translation": "词语；话语",
+        "partOfSpeech": "名词",
+        "example": "Librum de philosophia lego. Verba philosophorum intellego, sed non omnia.",
+        "exampleTranslation": "我在读一本哲学书。我理解哲学家们的话，但不是全部。"
+      },
+      {
+        "word": "philosophus",
+        "pronunciation": "/pʰɪˈlɔsɔpʰʊs/",
+        "translation": "哲学家",
+        "partOfSpeech": "名词",
+        "example": "Librum de philosophia lego. Verba philosophorum intellego, sed non omnia.",
+        "exampleTranslation": "我在读一本哲学书。我理解哲学家们的话，但不是全部。"
+      },
+      {
+        "word": "diligenter",
+        "pronunciation": "/dɪlɪˈɡɛntɛr/",
+        "translation": "勤奋地；认真地",
+        "partOfSpeech": "副词",
+        "example": "Ita, legimus et discimus diligenter.",
+        "exampleTranslation": "是的，我们勤奋地读书和学习。"
+      },
+      {
+        "word": "disco",
+        "pronunciation": "/ˈdɪskoː/",
+        "translation": "学习",
+        "partOfSpeech": "动词",
+        "example": "Ita, legimus et discimus diligenter.",
+        "exampleTranslation": "是的，我们勤奋地读书和学习。"
+      },
+      {
+        "word": "Plato",
+        "pronunciation": "/ˈplaːtoː/",
+        "translation": "柏拉图",
+        "partOfSpeech": "名词",
+        "example": "Ego quoque philosophiam amo. Librum de Platone legere volo.",
+        "exampleTranslation": "我也热爱哲学。我想读一本关于柏拉图的书。"
+      }
+    ]
+  }
+}

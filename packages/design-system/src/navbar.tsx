@@ -11,7 +11,7 @@ import { cn } from "./cn";
  *
  * 配色来自 tokens.css 的语义变量（--background / --foreground / --muted），
  * 由各项目已接入的 `@goddonebianu/design-system/tokens.css` 注入。容器高度
- * `h-16` = 4rem，与 shared-business globals.css 的 `--navbar-h` 对齐。
+ * `h-16` = 4rem，与全局 `--navbar-h` 对齐。
  *
  * 纯展示组件，无 hooks，无需 "use client"。
  */

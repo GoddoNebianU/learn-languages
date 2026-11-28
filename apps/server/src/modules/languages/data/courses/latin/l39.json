@@ -1,0 +1,364 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Caesar, bellō in Galliā gestō, multās gentēs superāvit.",
+        "Hostibus victīs, pācem cum eīs fēcit.",
+        "Urbe captā, mīlitēs praedam dīvīsērunt."
+      ],
+      [
+        "Duce interfectō, exercitus perturbātus est.",
+        "Signō datō, mīlitēs impetum fēcērunt.",
+        "Sōle oriente, iter facere coepimus."
+      ],
+      [
+        "Hīs rēbus cognitīs, Caesar ad flūmen contendit.",
+        "Ponte factō, exercitus flūmen trānsiit.",
+        "Hostibus fugientibus, nostrī eōs secūtī sunt."
+      ]
+    ],
+    "translation": "在高卢的战事结束后，凯撒征服了许多部落。敌人被击败后，他与他们缔结了和平。城市被占领后，士兵们分配了战利品。首领被杀后，军队陷入混乱。信号发出后，士兵们发起了进攻。太阳升起时，我们开始行军。得知这些情况后，凯撒赶往河流。桥梁建成后，军队渡过了河。敌人逃跑时，我们的人追击了他们。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Audīvistīne dē proeliō apud Pharsālum factō?"],
+        "translation": "你听说过在法萨卢斯发生的战役吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Nōn audīvī. Quid accidit?"],
+        "translation": "我没听说过。发生了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Caesar, Pompēiō victō, imperium Rōmānum obtinuit."],
+        "translation": "凯撒在庞培被击败后，掌握了罗马的统治权。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quō modō proelium gestum est?"],
+        "translation": "这场战役是如何进行的？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Mīlitibus Caesaris impetum facientibus, hostēs fugērunt."
+        ],
+        "translation": "凯撒的士兵发起进攻时，敌人逃跑了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ergō, hostibus fugientibus, victōria Caesaris certa erat."
+        ],
+        "translation": "因此，敌人逃跑时，凯撒的胜利已是确定无疑。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita est. Pompēiō interfectō, bellum cīvīle cōnfectum est."
+        ],
+        "translation": "是的。庞培被杀后，内战结束了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Hīs rēbus audītīs, dē fortūnā Pompēī doleō."],
+        "translation": "听到这些事后，我为庞培的命运感到悲痛。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 独立夺格（Ablātīvus Absolūtus）\n\n独立夺格是拉丁语中一种常见的句法结构，由一个名词（或代词）和与之在性、数、格上一致的分词（现在分词或完成分词）构成，两者均使用夺格形式。该结构在语法上独立于主句的主语和谓语，通常用来表达时间、原因、条件、让步或伴随情况等背景信息。\n\n### 结构形式\n\n独立夺格的基本结构为：**夺格名词 + 夺格分词**（分词通常为现在分词或完成分词）。\n\n- **现在分词独立夺格**：表示与主句动作同时发生的主动动作。\n  - 例：*Sōle oriente, iter facere coepimus.*（太阳升起时，我们开始行军。）\n  - 其中 *sōle oriente* 为独立夺格，*sōle* 是 *sōl*（太阳）的夺格，*oriente* 是现在分词 *oriēns* 的夺格，表示“太阳正在升起”。\n\n- **完成分词独立夺格**：表示在主句动作之前已经完成的被动动作。\n  - 例：*Hostibus victīs, pācem fēcit.*（敌人被击败后，他缔结了和平。）\n  - 其中 *hostibus victīs* 为独立夺格，*hostibus* 是 *hostis*（敌人）的复数夺格，*victīs* 是完成分词 *victus* 的复数夺格，表示“敌人已被击败”。\n\n### 用法与翻译\n\n独立夺格在翻译成中文时，通常需要根据上下文补充适当的连词，如“当……时”“因为……”“如果……”“虽然……”等，以明确其逻辑关系。\n\n1. **时间**：\n   - *Urbe captā, mīlitēs praedam dīvīsērunt.*（城市被占领后，士兵们分配了战利品。）\n   - 这里 *urbe captā* 表示时间背景。\n\n2. **原因**：\n   - *Duce interfectō, exercitus perturbātus est.*（首领被杀后，军队陷入混乱。）\n   - 这里 *duce interfectō* 可以理解为原因：“因为首领被杀”。\n\n3. **条件**：\n   - *Hīs rēbus cognitīs, Caesar ad flūmen contendit.*（得知这些情况后，凯撒赶往河流。）\n   - 这里 *hīs rēbus cognitīs* 表示条件或前提。\n\n4. **让步**：\n   - *Hostibus resistentibus, tamen victōriam reportāvimus.*（尽管敌人抵抗，我们仍然取得了胜利。）\n   - 这里 *hostibus resistentibus* 表示让步。\n\n### 与分词短语的区别\n\n独立夺格与普通分词短语不同：普通分词短语中的分词修饰主句中的某个名词或代词，并与该词在性、数、格上一致；而独立夺格中的分词与主句主语没有语法联系，其逻辑主语是独立夺格中的名词。\n\n- 普通分词短语：*Mīlitēs impetum facientēs hostēs fugāvērunt.*（发起进攻的士兵们击溃了敌人。）\n  - 这里 *facientēs* 修饰主句主语 *mīlitēs*，为主格复数。\n- 独立夺格：*Mīlitibus impetum facientibus, hostēs fugērunt.*（士兵们发起进攻时，敌人逃跑了。）\n  - 这里 *mīlitibus facientibus* 为独立夺格，与主句主语 *hostēs* 无关。\n\n### 常见搭配\n\n独立夺格常与某些表示时间或条件的词搭配，如：\n- *hīs rēbus gestīs*（这些事情完成后）\n- *signō datō*（信号发出后）\n- *castrīs positīs*（营地建好后）\n- *annō ineunte*（年初，字面义“年开始时”）\n\n### 注意事项\n\n1. 独立夺格中的分词必须与名词在性、数、格上完全一致，且均为夺格。\n2. 独立夺格中的名词通常不带介词，但有时为了强调可加 *cum*，不过古典拉丁语中通常省略。\n3. 独立夺格的主语不能与主句主语相同；如果相同，则应使用普通分词短语。\n4. 现在分词独立夺格表示主动和同时，完成分词独立夺格表示被动和先时。\n\n### 练习建议\n\n- 识别句子中的独立夺格，并判断其逻辑关系（时间、原因、条件等）。\n- 将独立夺格翻译成中文时，尝试用不同的连词表达，体会其灵活性。\n- 将带有时间状语从句的句子改写为独立夺格结构，注意分词的选择和格的一致。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个短语是独立夺格？",
+        "options": [
+          "Caesar bellum gerēns",
+          "bellō gestō",
+          "mīlitēs fortēs",
+          "ad urbem"
+        ],
+        "answer": 1,
+        "explanation": "独立夺格由夺格名词和夺格分词构成。选项B中bellō（夺格）和gestō（完成分词夺格）构成独立夺格，表示“战争进行后”。选项A是主格分词短语，选项C是主格名词加形容词，选项D是介词短语。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子“Hostibus victīs, pācem fēcērunt.”中独立夺格表示什么逻辑关系？",
+        "options": ["时间", "原因", "条件", "让步"],
+        "answer": 0,
+        "explanation": "“Hostibus victīs”意为“敌人被击败后”，表示时间背景，说明主句动作发生的时间。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用独立夺格完成句子：______（太阳升起时），iter facere coepimus.",
+        "answer": "Sōle oriente",
+        "explanation": "独立夺格结构：夺格名词sōle + 现在分词oriente（夺格），表示“太阳升起时”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "将下列句子改写为独立夺格结构：Postquam dux interfectus est, exercitus perturbātus est. → ______, exercitus perturbātus est.",
+        "answer": "Duce interfectō",
+        "explanation": "原句为时间状语从句，改写为独立夺格：夺格名词duce + 完成分词interfectō（夺格），表示“首领被杀后”。"
+      }
+    ]
+  },
+  "title": "第39课：独立夺格",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "gens",
+        "pronunciation": "/ɡeːns/",
+        "translation": "部落，民族",
+        "partOfSpeech": "名词",
+        "example": "Caesar, bellō in Galliā gestō, multās gentēs superāvit.",
+        "exampleTranslation": "凯撒在高卢作战后，征服了许多部落。"
+      },
+      {
+        "word": "vinco",
+        "pronunciation": "/ˈwin.koː/",
+        "translation": "战胜，征服",
+        "partOfSpeech": "动词",
+        "example": "Hostibus victīs, pācem cum eīs fēcit.",
+        "exampleTranslation": "敌人被征服后，他与他们缔结了和平。"
+      },
+      {
+        "word": "captus",
+        "pronunciation": "/ˈkap.tus/",
+        "translation": "被占领的，被攻陷的",
+        "partOfSpeech": "形容词",
+        "example": "Urbe captā, mīlitēs praedam dīvīsērunt.",
+        "exampleTranslation": "城市被攻陷后，士兵们分配了战利品。"
+      },
+      {
+        "word": "mīles",
+        "pronunciation": "/ˈmiː.les/",
+        "translation": "士兵",
+        "partOfSpeech": "名词",
+        "example": "Urbe captā, mīlitēs praedam dīvīsērunt.",
+        "exampleTranslation": "城市被攻陷后，士兵们分配了战利品。"
+      },
+      {
+        "word": "dīvidō",
+        "pronunciation": "/ˈdiː.wi.doː/",
+        "translation": "分配，分割",
+        "partOfSpeech": "动词",
+        "example": "Urbe captā, mīlitēs praedam dīvīsērunt.",
+        "exampleTranslation": "城市被攻陷后，士兵们分配了战利品。"
+      },
+      {
+        "word": "interfectus",
+        "pronunciation": "/in.terˈfek.tus/",
+        "translation": "被杀的",
+        "partOfSpeech": "形容词",
+        "example": "Ita est. Pompēiō interfectō, bellum cīvīle cōnfectum est.",
+        "exampleTranslation": "是的。庞培被杀后，内战结束了。"
+      },
+      {
+        "word": "perturbātus",
+        "pronunciation": "/per.turˈbaː.tus/",
+        "translation": "混乱的，惊慌的",
+        "partOfSpeech": "形容词",
+        "example": "Duce interfectō, exercitus perturbātus est.",
+        "exampleTranslation": "首领被杀后，军队陷入混乱。"
+      },
+      {
+        "word": "signum",
+        "pronunciation": "/ˈsiŋ.num/",
+        "translation": "信号，军旗",
+        "partOfSpeech": "名词",
+        "example": "Signō datō, mīlitēs impetum fēcērunt.",
+        "exampleTranslation": "信号发出后，士兵们发起了进攻。"
+      },
+      {
+        "word": "orior",
+        "pronunciation": "/ˈo.ri.or/",
+        "translation": "升起，出现",
+        "partOfSpeech": "动词",
+        "example": "Sōle oriente, iter facere coepimus.",
+        "exampleTranslation": "太阳升起时，我们开始上路。"
+      },
+      {
+        "word": "coepi",
+        "pronunciation": "/ˈkoe̯.piː/",
+        "translation": "开始",
+        "partOfSpeech": "动词",
+        "example": "Sōle oriente, iter facere coepimus.",
+        "exampleTranslation": "太阳升起时，我们开始上路。"
+      },
+      {
+        "word": "cognosco",
+        "pronunciation": "/koŋˈnoːs.koː/",
+        "translation": "得知，了解",
+        "partOfSpeech": "动词",
+        "example": "Hīs rēbus cognitīs, Caesar ad flūmen contendit.",
+        "exampleTranslation": "得知这些情况后，凯撒向河边赶去。"
+      },
+      {
+        "word": "flūmen",
+        "pronunciation": "/ˈfluː.men/",
+        "translation": "河流",
+        "partOfSpeech": "名词",
+        "example": "Hīs rēbus cognitīs, Caesar ad flūmen contendit.",
+        "exampleTranslation": "得知这些情况后，凯撒向河边赶去。"
+      },
+      {
+        "word": "contendō",
+        "pronunciation": "konˈten.doː",
+        "translation": "急速行进，赶往",
+        "partOfSpeech": "动词",
+        "example": "Hīs rēbus cognitīs, Caesar ad flūmen contendit.",
+        "exampleTranslation": "得知这些情况后，凯撒急速赶往河边。"
+      },
+      {
+        "word": "pōns",
+        "pronunciation": "poːns",
+        "translation": "桥",
+        "partOfSpeech": "名词",
+        "example": "Ponte factō, exercitus flūmen trānsiit.",
+        "exampleTranslation": "桥建好后，军队渡过了河。"
+      },
+      {
+        "word": "trānseō",
+        "pronunciation": "ˈtraːn.se.oː",
+        "translation": "渡过，穿过",
+        "partOfSpeech": "动词",
+        "example": "Ponte factō, exercitus flūmen trānsiit.",
+        "exampleTranslation": "桥建好后，军队渡过了河。"
+      },
+      {
+        "word": "fugiō",
+        "pronunciation": "ˈfu.ɡi.oː",
+        "translation": "逃跑，逃离",
+        "partOfSpeech": "动词",
+        "example": "Ergō, hostibus fugientibus, victōria Caesaris certa erat.",
+        "exampleTranslation": "因此，敌人逃跑时，凯撒的胜利已是确定无疑。"
+      },
+      {
+        "word": "apud",
+        "pronunciation": "ˈa.pud",
+        "translation": "在……附近，在……地方",
+        "partOfSpeech": "后置词",
+        "example": "Audīvistīne dē proeliō apud Pharsālum factō?",
+        "exampleTranslation": "你听说过在法萨卢斯发生的战役吗？"
+      },
+      {
+        "word": "Pharsālus",
+        "pronunciation": "pʰarˈsaː.lus",
+        "translation": "法萨卢斯（地名）",
+        "partOfSpeech": "名词",
+        "example": "Audīvistīne dē proeliō apud Pharsālum factō?",
+        "exampleTranslation": "你听说过在法萨卢斯发生的战役吗？"
+      },
+      {
+        "word": "accidō",
+        "pronunciation": "akˈki.doː",
+        "translation": "发生",
+        "partOfSpeech": "动词",
+        "example": "Nōn audīvī. Quid accidit?",
+        "exampleTranslation": "我没听说过。发生了什么？"
+      },
+      {
+        "word": "Pompēius",
+        "pronunciation": "pomˈpeː.i.us",
+        "translation": "庞培（人名）",
+        "partOfSpeech": "名词",
+        "example": "Caesar, Pompēiō victō, imperium Rōmānum obtinuit.",
+        "exampleTranslation": "凯撒在庞培被击败后，掌握了罗马的统治权。"
+      },
+      {
+        "word": "victus",
+        "pronunciation": "ˈwik.tus",
+        "translation": "被击败的，被征服的",
+        "partOfSpeech": "形容词",
+        "example": "Caesar, Pompēiō victō, imperium Rōmānum obtinuit.",
+        "exampleTranslation": "凯撒在庞培被击败后，掌握了罗马的统治权。"
+      },
+      {
+        "word": "obtineo",
+        "pronunciation": "obˈti.ne.oː",
+        "translation": "掌握，获得",
+        "partOfSpeech": "动词",
+        "example": "Caesar, Pompēiō victō, imperium Rōmānum obtinuit.",
+        "exampleTranslation": "凯撒在庞培被击败后，掌握了罗马的统治权。"
+      },
+      {
+        "word": "modus",
+        "pronunciation": "ˈmo.dus",
+        "translation": "方式，方法",
+        "partOfSpeech": "名词",
+        "example": "Quō modō proelium gestum est?",
+        "exampleTranslation": "这场战役是如何进行的？"
+      },
+      {
+        "word": "fugio",
+        "pronunciation": "ˈfu.ɡi.oː",
+        "translation": "逃跑，逃离",
+        "partOfSpeech": "动词",
+        "example": "Mīlitibus Caesaris impetum facientibus, hostēs fugērunt.",
+        "exampleTranslation": "凯撒的士兵发起进攻时，敌人逃跑了。"
+      },
+      {
+        "word": "ergo",
+        "pronunciation": "/ˈɛr.ɡoː/",
+        "translation": "因此，所以",
+        "partOfSpeech": "副词",
+        "example": "Ergō, hostibus fugientibus, victōria Caesaris certa erat.",
+        "exampleTranslation": "因此，敌人逃跑时，凯撒的胜利已是确定无疑。"
+      },
+      {
+        "word": "certus",
+        "pronunciation": "/ˈker.tus/",
+        "translation": "确定的，无疑的",
+        "partOfSpeech": "形容词",
+        "example": "Ergō, hostibus fugientibus, victōria Caesaris certa erat.",
+        "exampleTranslation": "因此，敌人逃跑时，凯撒的胜利已是确定无疑。"
+      },
+      {
+        "word": "cīvīlis",
+        "pronunciation": "/kiːˈwiː.lis/",
+        "translation": "公民的，国内的（此处指内战）",
+        "partOfSpeech": "形容词",
+        "example": "Ita est. Pompēiō interfectō, bellum cīvīle cōnfectum est.",
+        "exampleTranslation": "是的。庞培被杀后，内战结束了。"
+      },
+      {
+        "word": "cōnficiō",
+        "pronunciation": "/koːnˈfi.ki.oː/",
+        "translation": "完成，结束",
+        "partOfSpeech": "动词",
+        "example": "Ita est. Pompēiō interfectō, bellum cīvīle cōnfectum est.",
+        "exampleTranslation": "是的。庞培被杀后，内战结束了。"
+      },
+      {
+        "word": "fortūna",
+        "pronunciation": "/forˈtuː.na/",
+        "translation": "命运，遭遇",
+        "partOfSpeech": "名词",
+        "example": "Hīs rēbus audītīs, dē fortūnā Pompēī doleō.",
+        "exampleTranslation": "听到这些事后，我为庞培的命运感到悲痛。"
+      },
+      {
+        "word": "doleō",
+        "pronunciation": "/ˈdo.le.oː/",
+        "translation": "感到悲痛，哀悼",
+        "partOfSpeech": "动词",
+        "example": "Hīs rēbus audītīs, dē fortūnā Pompēī doleō.",
+        "exampleTranslation": "听到这些事后，我为庞培的命运感到悲痛。"
+      }
+    ]
+  }
+}

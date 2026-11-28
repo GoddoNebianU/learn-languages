@@ -1,0 +1,256 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Cum puer parvus essem, in villa habitabam.",
+        "Cum matre et patre in horto ambulabam.",
+        "Rosas et lilia spectabam."
+      ],
+      [
+        "Aestate ad rivum veniebamus.",
+        "Ibi aquam frigidam bibebamus.",
+        "Interdum pisces capiebamus."
+      ],
+      [
+        "Vesperi fabulas longas audiebam.",
+        "Avus meus eas narrabat.",
+        "Ego laetus eram."
+      ]
+    ],
+    "translation": "我小时候住在一座庄园里。我常和母亲、父亲在花园里散步。我常观赏玫瑰和百合。夏天我们常去小溪边。在那里我们常喝清凉的水。我们有时捉鱼。傍晚我常听长长的故事。我的祖父常讲这些故事。我很快乐。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Cum puer esses, in villa habitabas, Marce?",
+          "Quid in horto faciebas?"
+        ],
+        "translation": "马库斯，你小时候住在一座庄园里吗？你在花园里常做什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita, in villa habitabam.",
+          "Cum parentibus ambulabam et flores spectabam."
+        ],
+        "translation": "是的，我住在一座庄园里。我常和父母散步，观赏花朵。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Aestate quoque ad rivum veniebatis?", "Ibi natabas?"],
+        "translation": "夏天你们也常去小溪边吗？你在那里游泳吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ad rivum veniebamus, sed non natabam.",
+          "Aquam bibebam et pisces capiebam."
+        ],
+        "translation": "我们常去小溪边，但我那时不游泳。我常喝水、捉鱼。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Vesperi quid faciebas?", "Fabulas audiebas?"],
+        "translation": "傍晚你常做什么？你常听故事吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Fabulas avi mei audiebam.",
+          "Eae longae et pulchrae erant."
+        ],
+        "translation": "我常听我祖父的故事。那些故事又长又美。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Felix eras, Marce.",
+          "Ego quoque in villa habitabam, sed hortum non habebamus."
+        ],
+        "translation": "马库斯，你那时很幸福。我也曾住在庄园里，但我们没有花园。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Vere rosas in horto carpebam.",
+          "Tibi rosam dare poteram."
+        ],
+        "translation": "春天我常在花园里摘玫瑰。我那时可以给你一朵玫瑰。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 动词未完成时（Imperfectum）\n\n拉丁语动词的未完成时表示过去持续、反复或习惯性的动作，相当于汉语的“过去常常做某事”或“正在做某事（过去进行）”。未完成时也用于描写过去的背景、状态或同时进行的动作。\n\n### 未完成时的构成\n\n未完成时由动词的现在时词干加上时态后缀 **-ba-** 和人称词尾构成。第一变位和第二变位的构成规则如下：\n\n#### 第一变位（-āre）\n\n以 **amō, amāre**（爱）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | amābam（我曾爱/我过去常常爱） | amābāmus（我们曾爱） |\n| 第二人称 | amābās（你曾爱） | amābātis（你们曾爱） |\n| 第三人称 | amābat（他/她/它曾爱） | amābant（他们曾爱） |\n\n#### 第二变位（-ēre）\n\n以 **videō, vidēre**（看见）为例：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | vidēbam（我曾看见） | vidēbāmus（我们曾看见） |\n| 第二人称 | vidēbās（你曾看见） | vidēbātis（你们曾看见） |\n| 第三人称 | vidēbat（他/她/它曾看见） | vidēbant（他们曾看见） |\n\n注意：第一变位在词干后直接加 **-ba-**，第二变位在词干后加 **-ēba-**（即长元音 ē 保留）。\n\n### 未完成时的用法\n\n1. **过去持续的动作**：表示在过去某段时间内持续进行的动作。\n   - *Puer in hortō ambulābat.*（男孩当时正在花园里散步。）\n   - *Librōs legēbam.*（我当时正在读书。）\n\n2. **过去习惯或反复的动作**：表示过去经常、反复发生的动作。\n   - *Aestāte ad rīvum veniēbāmus.*（夏天我们常去小溪边。）\n   - *Avus meus fābulās narrābat.*（我的祖父常讲故事。）\n\n3. **过去的状态或背景描写**：用于描写过去的环境、心理状态等。\n   - *Caelum serēnum erat.*（天空那时很晴朗。）\n   - *Ego laetus eram.*（我那时很快乐。）\n\n### 与现在时的对比\n\n| 时态 | 含义 | 例句 |\n|------|------|------|\n| 现在时 | 现在正在发生或习惯性动作 | *Puer in hortō ambulat.*（男孩正在花园里散步。） |\n| 未完成时 | 过去正在发生或习惯性动作 | *Puer in hortō ambulābat.*（男孩当时正在花园里散步。） |\n\n### 常见未完成时动词形式\n\n| 动词 | 第一人称单数 | 第三人称单数 | 第三人称复数 |\n|------|--------------|--------------|--------------|\n| amō, amāre（爱） | amābam | amābat | amābant |\n| habitō, habitāre（居住） | habitābam | habitābat | habitābant |\n| videō, vidēre（看见） | vidēbam | vidēbat | vidēbant |\n| habeō, habēre（有） | habēbam | habēbat | habēbant |\n| sum, esse（是） | eram | erat | erant |\n\n注意：不规则动词 **sum** 的未完成时为 **eram, erās, erat, erāmus, erātis, erant**。\n\n### 练习提示\n\n在翻译或造句时，注意根据主语的人称和数选择正确的未完成时词尾。同时，未完成时常常与表示过去时间的副词连用，如 *saepe*（经常）、*semper*（总是）、*interdum*（有时）、*tum*（那时）等。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个是动词 amō, amāre 的未完成时第三人称单数形式？",
+        "options": ["amat", "amābat", "amābit", "amāvit"],
+        "answer": 1,
+        "explanation": "未完成时第三人称单数由现在时词干 amā- 加 -ba- 和人称词尾 -t 构成，即 amābat。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "句子 “Puerī in hortō ludēbant.” 中 ludēbant 的意思是？",
+        "options": [
+          "他们正在玩耍",
+          "他们将要玩耍",
+          "他们曾经玩耍（过去常常）",
+          "他们玩过了"
+        ],
+        "answer": 2,
+        "explanation": "ludēbant 是未完成时第三人称复数，表示过去习惯或持续的动作，即“他们过去常常玩耍”。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用未完成时填空：Ego in villa ______ (habitō, habitāre).",
+        "answer": "habitābam",
+        "explanation": "主语 ego 是第一人称单数，未完成时形式为 habitābam。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用未完成时填空：Vōs fābulās ______ (audiō, audīre).",
+        "answer": "audiēbātis",
+        "explanation": "audiō 是第四变位动词，但其未完成时仍由词干 audī- 加 -ēba- 和人称词尾构成，第二人称复数为 audiēbātis。"
+      }
+    ]
+  },
+  "title": "第17课：未完成时",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "aestas",
+        "pronunciation": "/ˈae̯s.taːs/",
+        "translation": "夏天",
+        "partOfSpeech": "名词",
+        "example": "Aestate quoque ad rivum veniebatis? Ibi natabas?",
+        "exampleTranslation": "夏天你们也常去小溪边吗？你在那里游泳吗？"
+      },
+      {
+        "word": "rivus",
+        "pronunciation": "/ˈriː.wus/",
+        "translation": "小溪，河流",
+        "partOfSpeech": "名词",
+        "example": "Aestate quoque ad rivum veniebatis? Ibi natabas?",
+        "exampleTranslation": "夏天你们也常去小溪边吗？你在那里游泳吗？"
+      },
+      {
+        "word": "frigidus",
+        "pronunciation": "/ˈfriː.ɡi.dus/",
+        "translation": "冷的，凉的",
+        "partOfSpeech": "形容词",
+        "example": "Ibi aquam frigidam bibebamus.",
+        "exampleTranslation": "我们在那里喝冷水。"
+      },
+      {
+        "word": "bibo",
+        "pronunciation": "/ˈbi.boː/",
+        "translation": "喝",
+        "partOfSpeech": "动词",
+        "example": "Ad rivum veniebamus, sed non natabam. Aquam bibebam et pisces capiebam.",
+        "exampleTranslation": "我们常去小溪边，但我那时不游泳。我常喝水、捉鱼。"
+      },
+      {
+        "word": "interdum",
+        "pronunciation": "/inˈter.dum/",
+        "translation": "有时，偶尔",
+        "partOfSpeech": "副词",
+        "example": "Interdum pisces capiebamus.",
+        "exampleTranslation": "我们有时抓鱼。"
+      },
+      {
+        "word": "piscis",
+        "pronunciation": "/ˈpis.kis/",
+        "translation": "鱼",
+        "partOfSpeech": "名词",
+        "example": "Ad rivum veniebamus, sed non natabam. Aquam bibebam et pisces capiebam.",
+        "exampleTranslation": "我们常去小溪边，但我那时不游泳。我常喝水、捉鱼。"
+      },
+      {
+        "word": "capio",
+        "pronunciation": "/ˈka.pi.oː/",
+        "translation": "抓，捕捉",
+        "partOfSpeech": "动词",
+        "example": "Ad rivum veniebamus, sed non natabam. Aquam bibebam et pisces capiebam.",
+        "exampleTranslation": "我们常去小溪边，但我那时不游泳。我常喝水、捉鱼。"
+      },
+      {
+        "word": "vesper",
+        "pronunciation": "/ˈwes.per/",
+        "translation": "傍晚，晚上",
+        "partOfSpeech": "名词",
+        "example": "Vesperi quid faciebas? Fabulas audiebas?",
+        "exampleTranslation": "傍晚你常做什么？你常听故事吗？"
+      },
+      {
+        "word": "audio",
+        "pronunciation": "/ˈau̯.di.oː/",
+        "translation": "听",
+        "partOfSpeech": "动词",
+        "example": "Vesperi quid faciebas? Fabulas audiebas?",
+        "exampleTranslation": "傍晚你常做什么？你常听故事吗？"
+      },
+      {
+        "word": "avus",
+        "pronunciation": "/ˈa.wus/",
+        "translation": "祖父，外祖父",
+        "partOfSpeech": "名词",
+        "example": "Fabulas avi mei audiebam. Eae longae et pulchrae erant.",
+        "exampleTranslation": "我常听我祖父的故事。那些故事又长又美。"
+      },
+      {
+        "word": "parens",
+        "pronunciation": "/ˈpa.rens/",
+        "translation": "父母，双亲",
+        "partOfSpeech": "名词",
+        "example": "Ita, in villa habitabam. Cum parentibus ambulabam et flores spectabam.",
+        "exampleTranslation": "是的，我住在一座庄园里。我常和父母散步，观赏花朵。"
+      },
+      {
+        "word": "flos",
+        "pronunciation": "/floːs/",
+        "translation": "花",
+        "partOfSpeech": "名词",
+        "example": "Ita, in villa habitabam. Cum parentibus ambulabam et flores spectabam.",
+        "exampleTranslation": "是的，我住在一座庄园里。我常和父母散步，观赏花朵。"
+      },
+      {
+        "word": "nato",
+        "pronunciation": "ˈna.toː",
+        "translation": "游泳",
+        "partOfSpeech": "动词",
+        "example": "Aestate quoque ad rivum veniebatis? Ibi natabas?",
+        "exampleTranslation": "夏天你们也常去小溪边吗？你在那里游泳吗？"
+      },
+      {
+        "word": "ver",
+        "pronunciation": "weːr",
+        "translation": "春天",
+        "partOfSpeech": "名词",
+        "example": "Vere rosas in horto carpebam. Tibi rosam dare poteram.",
+        "exampleTranslation": "春天我常在花园里摘玫瑰。我那时可以给你一朵玫瑰。"
+      },
+      {
+        "word": "carpo",
+        "pronunciation": "ˈkar.poː",
+        "translation": "采摘",
+        "partOfSpeech": "动词",
+        "example": "Vere rosas in horto carpebam. Tibi rosam dare poteram.",
+        "exampleTranslation": "春天我常在花园里摘玫瑰。我那时可以给你一朵玫瑰。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, j'ai participé à un entretien d'embauche dans une entreprise française à Paris.",
+        "Le recruteur m'a demandé de me présenter et de parler de mes expériences professionnelles.",
+        "Je lui ai expliqué que j'avais travaillé pendant trois ans dans une société de technologie à Shanghai."
+      ],
+      [
+        "Il m'a demandé pourquoi je voulais travailler en France.",
+        "J'ai répondu que je souhaitais améliorer mon français et découvrir une nouvelle culture.",
+        "Il m'a aussi demandé si je pouvais travailler en équipe et si j'étais flexible."
+      ],
+      [
+        "Je lui ai dit que je m'adaptais facilement et que j'apprenais vite.",
+        "L'entretien s'est bien passé et il m'a promis de me rappeler la semaine prochaine.",
+        "Si j'obtiens ce poste, je déménagerai à Paris et je voyagerai souvent en Europe."
+      ]
+    ],
+    "translation": "昨天，我在巴黎的一家法国公司参加了一场求职面试。招聘官让我自我介绍并谈谈我的职业经历。我向他解释说，我曾在上海的一家科技公司工作了三年。他问我为什么想在法国工作。我回答说，我希望提高我的法语水平并发现一种新的文化。他还问我是否能在团队中工作，以及我是否灵活。我告诉他我适应能力强，学得快。面试进行得很顺利，他答应下周给我回电话。如果我得到这个职位，我将搬到巴黎，并经常在欧洲旅行。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Recruteur",
+        "sentences": [
+          "Bonjour, asseyez-vous.",
+          "Pouvez-vous vous présenter en quelques mots ?"
+        ],
+        "translation": "您好，请坐。您能用几句话介绍一下自己吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Bonjour, je m'appelle Li Wei.",
+          "J'ai trente ans et je suis ingénieur en informatique."
+        ],
+        "translation": "您好，我叫李伟。我三十岁，是一名计算机工程师。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteur",
+        "sentences": [
+          "Très bien.",
+          "Pourquoi avez-vous décidé de postuler chez nous ?"
+        ],
+        "translation": "很好。您为什么决定申请我们公司？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle.",
+          "De plus, je voudrais travailler dans un environnement international."
+        ],
+        "translation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteur",
+        "sentences": [
+          "Quelles sont vos compétences linguistiques ?",
+          "Parlez-vous anglais ?"
+        ],
+        "translation": "您的语言能力如何？您会说英语吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Je parle anglais couramment et j'apprends le français depuis deux ans.",
+          "J'ai obtenu le DELF B2 l'année dernière."
+        ],
+        "translation": "我英语说得很流利，并且我学法语已经两年了。我去年获得了DELF B2证书。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteur",
+        "sentences": ["Avez-vous des questions sur le poste ?"],
+        "translation": "您对这个职位有什么问题吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Oui, pourrais-je savoir quand je recevrai une réponse ?",
+          "Et est-ce que le poste implique des déplacements fréquents ?"
+        ],
+        "translation": "是的，请问我什么时候能收到回复？另外，这个职位需要经常出差吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteur",
+        "sentences": [
+          "Nous vous répondrons d'ici vendredi.",
+          "Et oui, il y aura quelques voyages en Europe."
+        ],
+        "translation": "我们会在周五之前回复您。是的，会有一些去欧洲的旅行。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Merci beaucoup pour votre temps.",
+          "J'espère avoir de vos nouvelles bientôt."
+        ],
+        "translation": "非常感谢您的时间。希望很快能收到您的消息。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "participer",
+        "pronunciation": "/paʁ.ti.si.pe/",
+        "translation": "参加，参与",
+        "partOfSpeech": "动词",
+        "example": "Hier, j'ai participé à un entretien d'embauche dans une entreprise française à Paris.",
+        "exampleTranslation": "昨天，我参加了在巴黎一家法国公司的求职面试。"
+      },
+      {
+        "word": "entretien",
+        "pronunciation": "/ɑ̃.tʁə.tjɛ̃/",
+        "translation": "面试",
+        "partOfSpeech": "名词",
+        "example": "Hier, j'ai participé à un entretien d'embauche dans une entreprise française à Paris.",
+        "exampleTranslation": "昨天，我参加了在巴黎一家法国公司的求职面试。"
+      },
+      {
+        "word": "embauche",
+        "pronunciation": "/ɑ̃.boʃ/",
+        "translation": "招聘，雇用",
+        "partOfSpeech": "名词",
+        "example": "Hier, j'ai participé à un entretien d'embauche dans une entreprise française à Paris.",
+        "exampleTranslation": "昨天，我参加了在巴黎一家法国公司的求职面试。"
+      },
+      {
+        "word": "recruteur",
+        "pronunciation": "/ʁə.kʁy.tœʁ/",
+        "translation": "招聘者，面试官",
+        "partOfSpeech": "名词",
+        "example": "Le recruteur m'a demandé de me présenter et de parler de mes expériences professionnelles.",
+        "exampleTranslation": "招聘者让我做自我介绍，并谈谈我的工作经历。"
+      },
+      {
+        "word": "expérience",
+        "pronunciation": "/ɛks.pe.ʁjɑ̃s/",
+        "translation": "经验，经历",
+        "partOfSpeech": "名词",
+        "example": "Le recruteur m'a demandé de me présenter et de parler de mes expériences professionnelles.",
+        "exampleTranslation": "招聘者让我做自我介绍，并谈谈我的工作经历。"
+      },
+      {
+        "word": "technologie",
+        "pronunciation": "/tɛk.nɔ.lɔ.ʒi/",
+        "translation": "技术，科技",
+        "partOfSpeech": "名词",
+        "example": "Je lui ai expliqué que j'avais travaillé pendant trois ans dans une société de technologie à Shanghai.",
+        "exampleTranslation": "我向他解释说，我曾在上海一家科技公司工作了三年。"
+      },
+      {
+        "word": "Shanghai",
+        "pronunciation": "/ʃɑ̃.ɡaj/",
+        "translation": "上海",
+        "partOfSpeech": "名词",
+        "example": "Je lui ai expliqué que j'avais travaillé pendant trois ans dans une société de technologie à Shanghai.",
+        "exampleTranslation": "我向他解释说，我曾在上海一家科技公司工作了三年。"
+      },
+      {
+        "word": "améliorer",
+        "pronunciation": "/a.me.ljɔ.ʁe/",
+        "translation": "提高，改善",
+        "partOfSpeech": "动词",
+        "example": "J'ai répondu que je souhaitais améliorer mon français et découvrir une nouvelle culture.",
+        "exampleTranslation": "我回答说，我希望提高我的法语水平，并了解一种新的文化。"
+      },
+      {
+        "word": "équipe",
+        "pronunciation": "/e.kip/",
+        "translation": "团队",
+        "partOfSpeech": "名词",
+        "example": "Il m'a aussi demandé si je pouvais travailler en équipe et si j'étais flexible.",
+        "exampleTranslation": "他还问我是否能团队合作，以及我是否灵活。"
+      },
+      {
+        "word": "flexible",
+        "pronunciation": "/flɛk.sibl/",
+        "translation": "灵活的，随机应变的",
+        "partOfSpeech": "形容词",
+        "example": "Il m'a aussi demandé si je pouvais travailler en équipe et si j'étais flexible.",
+        "exampleTranslation": "他还问我是否能团队合作，以及我是否灵活。"
+      },
+      {
+        "word": "facilement",
+        "pronunciation": "/fa.sil.mɑ̃/",
+        "translation": "容易地，轻松地",
+        "partOfSpeech": "副词",
+        "example": "Je lui ai dit que je m'adaptais facilement et que j'apprenais vite.",
+        "exampleTranslation": "我告诉他我适应能力强，而且学得快。"
+      },
+      {
+        "word": "Europe",
+        "pronunciation": "/ø.ʁɔp/",
+        "translation": "欧洲",
+        "partOfSpeech": "名词",
+        "example": "Nous vous répondrons d'ici vendredi. Et oui, il y aura quelques voyages en Europe.",
+        "exampleTranslation": "我们会在周五之前回复您。是的，会有一些去欧洲的旅行。"
+      },
+      {
+        "word": "mot",
+        "pronunciation": "mo",
+        "translation": "话；词（此处指用几句话介绍自己）",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, asseyez-vous. Pouvez-vous vous présenter en quelques mots ?",
+        "exampleTranslation": "您好，请坐。您能用几句话介绍一下自己吗？"
+      },
+      {
+        "word": "Li",
+        "pronunciation": "li",
+        "translation": "李（中文姓氏）",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, je m'appelle Li Wei. J'ai trente ans et je suis ingénieur en informatique.",
+        "exampleTranslation": "您好，我叫李伟。我三十岁，是一名计算机工程师。"
+      },
+      {
+        "word": "Wei",
+        "pronunciation": "wɛ",
+        "translation": "伟（中文名字）",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, je m'appelle Li Wei. J'ai trente ans et je suis ingénieur en informatique.",
+        "exampleTranslation": "您好，我叫李伟。我三十岁，是一名计算机工程师。"
+      },
+      {
+        "word": "trente",
+        "pronunciation": "tʁɑ̃t",
+        "translation": "三十",
+        "partOfSpeech": "数词",
+        "example": "Bonjour, je m'appelle Li Wei. J'ai trente ans et je suis ingénieur en informatique.",
+        "exampleTranslation": "您好，我叫李伟。我三十岁，是一名计算机工程师。"
+      },
+      {
+        "word": "informatique",
+        "pronunciation": "ɛ̃fɔʁmatik",
+        "translation": "信息学的；计算机的",
+        "partOfSpeech": "形容词",
+        "example": "Bonjour, je m'appelle Li Wei. J'ai trente ans et je suis ingénieur en informatique.",
+        "exampleTranslation": "您好，我叫李伟。我三十岁，是一名计算机工程师。"
+      },
+      {
+        "word": "postuler",
+        "pronunciation": "pɔstyle",
+        "translation": "申请（职位）",
+        "partOfSpeech": "动词",
+        "example": "Très bien. Pourquoi avez-vous décidé de postuler chez nous ?",
+        "exampleTranslation": "很好。您为什么决定申请我们公司？"
+      },
+      {
+        "word": "leader",
+        "pronunciation": "lidœʁ",
+        "translation": "领先者；领军企业",
+        "partOfSpeech": "名词",
+        "example": "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle. De plus, je voudrais travailler dans un environnement international.",
+        "exampleTranslation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。"
+      },
+      {
+        "word": "domaine",
+        "pronunciation": "dɔmɛn",
+        "translation": "领域",
+        "partOfSpeech": "名词",
+        "example": "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle. De plus, je voudrais travailler dans un environnement international.",
+        "exampleTranslation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。"
+      },
+      {
+        "word": "intelligence",
+        "pronunciation": "ɛ̃tɛliʒɑ̃s",
+        "translation": "智能",
+        "partOfSpeech": "名词",
+        "example": "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle. De plus, je voudrais travailler dans un environnement international.",
+        "exampleTranslation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。"
+      },
+      {
+        "word": "artificiel",
+        "pronunciation": "aʁtifisjɛl",
+        "translation": "人工的",
+        "partOfSpeech": "形容词",
+        "example": "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle. De plus, je voudrais travailler dans un environnement international.",
+        "exampleTranslation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。"
+      },
+      {
+        "word": "environnement",
+        "pronunciation": "ɑ̃viʁɔnmɑ̃",
+        "translation": "环境",
+        "partOfSpeech": "名词",
+        "example": "Parce que votre entreprise est leader dans le domaine de l'intelligence artificielle. De plus, je voudrais travailler dans un environnement international.",
+        "exampleTranslation": "因为贵公司在人工智能领域是领导者。此外，我想在国际化环境中工作。"
+      },
+      {
+        "word": "compétence",
+        "pronunciation": "kɔ̃petɑ̃s",
+        "translation": "能力；技能",
+        "partOfSpeech": "名词",
+        "example": "Quelles sont vos compétences linguistiques ? Parlez-vous anglais ?",
+        "exampleTranslation": "您的语言能力如何？您会说英语吗？"
+      },
+      {
+        "word": "linguistique",
+        "pronunciation": "lɛ̃ɡɥistik",
+        "translation": "语言的",
+        "partOfSpeech": "形容词",
+        "example": "Quelles sont vos compétences linguistiques ? Parlez-vous anglais ?",
+        "exampleTranslation": "您的语言能力如何？您会说英语吗？"
+      },
+      {
+        "word": "couramment",
+        "pronunciation": "kuʁamɑ̃",
+        "translation": "流利地",
+        "partOfSpeech": "副词",
+        "example": "Je parle anglais couramment et j'apprends le français depuis deux ans. J'ai obtenu le DELF B2 l'année dernière.",
+        "exampleTranslation": "我英语说得很流利，并且我学法语已经两年了。我去年获得了DELF B2证书。"
+      },
+      {
+        "word": "DELF",
+        "pronunciation": "dɛlf",
+        "translation": "法语学习文凭（法国国民教育部颁发的官方文凭）",
+        "partOfSpeech": "名词",
+        "example": "Je parle anglais couramment et j'apprends le français depuis deux ans. J'ai obtenu le DELF B2 l'année dernière.",
+        "exampleTranslation": "我英语说得很流利，并且我学法语已经两年了。我去年获得了DELF B2证书。"
+      },
+      {
+        "word": "B2",
+        "pronunciation": "be dø",
+        "translation": "B2级别（欧洲语言共同参考框架中的中高级水平）",
+        "partOfSpeech": "名词",
+        "example": "Je parle anglais couramment et j'apprends le français depuis deux ans. J'ai obtenu le DELF B2 l'année dernière.",
+        "exampleTranslation": "我英语说得很流利，并且我学法语已经两年了。我去年获得了DELF B2证书。"
+      },
+      {
+        "word": "question",
+        "pronunciation": "kɛstjɔ̃",
+        "translation": "问题",
+        "partOfSpeech": "名词",
+        "example": "Avez-vous des questions sur le poste ?",
+        "exampleTranslation": "您对这个职位有什么问题吗？"
+      },
+      {
+        "word": "réponse",
+        "pronunciation": "ʁepɔ̃s",
+        "translation": "答复，回复",
+        "partOfSpeech": "名词",
+        "example": "Oui, pourrais-je savoir quand je recevrai une réponse ? Et est-ce que le poste implique des déplacements fréquents ?",
+        "exampleTranslation": "是的，请问我什么时候能收到回复？另外，这个职位需要经常出差吗？"
+      },
+      {
+        "word": "impliquer",
+        "pronunciation": "ɛ̃plike",
+        "translation": "意味着，包含",
+        "partOfSpeech": "动词",
+        "example": "Oui, pourrais-je savoir quand je recevrai une réponse ? Et est-ce que le poste implique des déplacements fréquents ?",
+        "exampleTranslation": "是的，请问我什么时候能收到回复？另外，这个职位需要经常出差吗？"
+      },
+      {
+        "word": "déplacement",
+        "pronunciation": "deplasmɑ̃",
+        "translation": "出差，外出",
+        "partOfSpeech": "名词",
+        "example": "Oui, pourrais-je savoir quand je recevrai une réponse ? Et est-ce que le poste implique des déplacements fréquents ?",
+        "exampleTranslation": "是的，请问我什么时候能收到回复？另外，这个职位需要经常出差吗？"
+      },
+      {
+        "word": "fréquent",
+        "pronunciation": "fʁekɑ̃",
+        "translation": "频繁的，经常的",
+        "partOfSpeech": "形容词",
+        "example": "Oui, pourrais-je savoir quand je recevrai une réponse ? Et est-ce que le poste implique des déplacements fréquents ?",
+        "exampleTranslation": "是的，请问我什么时候能收到回复？另外，这个职位需要经常出差吗？"
+      },
+      {
+        "word": "d'ici",
+        "pronunciation": "disi",
+        "translation": "在……之前（表示期限）",
+        "partOfSpeech": "后置词",
+        "example": "Nous vous répondrons d'ici vendredi. Et oui, il y aura quelques voyages en Europe.",
+        "exampleTranslation": "我们会在周五之前回复您。是的，会有一些去欧洲的旅行。"
+      },
+      {
+        "word": "nouvelle",
+        "pronunciation": "nuvɛl",
+        "translation": "消息，音信",
+        "partOfSpeech": "名词",
+        "example": "Merci beaucoup pour votre temps. J'espère avoir de vos nouvelles bientôt.",
+        "exampleTranslation": "非常感谢您的时间。希望很快能收到您的消息。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 总复习：综合运用所有语法点\n\n本课是第十二章的复习课，我们将综合运用之前学过的所有语法知识，在真实场景（如求职面试、旅行）中进行流利交流。下面我们梳理关键语法点，并给出在面试场景中的实际应用。\n\n### 1. 时态的综合运用\n\n在面试中，我们需要灵活切换多种时态：\n\n- **复合过去时**：描述过去的经历。例如：*J'ai travaillé pendant trois ans.*（我工作了三年。）\n- **未完成过去时**：描述过去的背景或习惯。例如：*Quand j'étais étudiant, je voyageais souvent.*（当我是学生时，我经常旅行。）\n- **简单将来时**：表达未来的计划。例如：*Je déménagerai à Paris.*（我将搬到巴黎。）\n- **条件式现在时**：用于礼貌请求或假设。例如：*Pourriez-vous me dire...?*（您能告诉我……吗？）\n- **虚拟式现在时**：表达愿望、必要或情感。例如：*Je souhaite que vous me répondiez vite.*（我希望您快点回复我。）\n\n### 2. 代词的运用\n\n为了避免重复，我们使用代词：\n\n- **非自反直接宾语代词**：*me, te, le, la, nous, vous, les*。例如：*Je le connais.*（我认识他。）\n- **非自反间接宾语代词**：*me, te, lui, nous, vous, leur*。例如：*Je lui ai parlé.*（我和他说话了。）\n- **常用简单关系代词**：*qui, que, dont, où*。例如：*L'entreprise qui m'a embauché est grande.*（雇用我的公司很大。）\n\n### 3. 语体与礼貌\n\n在正式场合（如面试），我们使用**您**（vous）而非**你**（tu）。例如：\n\n- *Pouvez-vous vous présenter ?*（您能介绍一下自己吗？）\n- *Je voudrais savoir si...*（我想知道是否……）\n\n### 4. 被动语态\n\n被动语态用于强调动作的承受者：*être + 过去分词*。例如：\n\n- *Ce poste est offert aux candidats expérimentés.*（这个职位提供给有经验的候选人。）\n\n### 5. 条件句\n\n表达假设或条件：*Si + 现在时，主句用将来时/现在时/命令式；Si + 未完成过去时，主句用条件式现在时*。例如：\n\n- *Si j'obtiens ce poste, je serai très content.*（如果我得到这个职位，我会很高兴。）\n\n### 6. 比较级与最高级\n\n用于比较：*plus... que, moins... que, aussi... que*；最高级：*le/la/les plus... de, le/la/les moins... de*。例如：\n\n- *Mon français est meilleur qu'avant.*（我的法语比以前好了。）\n- *C'est le meilleur poste de l'entreprise.*（这是公司里最好的职位。）\n\n### 7. 命令式\n\n用于给出指示或建议：*Allez, prenez, faites*。例如：\n\n- *Prenez place, s'il vous plaît.*（请坐。）\n\n### 8. 时间标记\n\n用于定位时间：*hier, aujourd'hui, demain, la semaine prochaine*。例如：\n\n- *Je vous répondrai d'ici vendredi.*（我将在周五之前回复您。）\n\n通过本课，希望大家能够将这些语法点融会贯通，在真实场景中自信地使用法语。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quel temps utiliser dans la proposition principale pour exprimer une action future dans une phrase conditionnelle avec « si » ?",
+        "options": ["Présent", "Futur simple", "Imparfait", "Passé composé"],
+        "answer": 1,
+        "explanation": "在条件句中，如果条件是现在时，主句通常用简单将来时（或现在时/命令式）；如果条件从句用未完成过去时，主句用条件式现在时。例如：Si j'obtiens ce poste, je déménagerai à Paris."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quel pronom relatif remplace un complément de lieu ?",
+        "options": ["qui", "que", "dont", "où"],
+        "answer": 3,
+        "explanation": "关系代词 'où' 用于代替地点或时间。例如：La ville où je travaille est grande."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le verbe au temps approprié : Hier, j'______ (avoir) un entretien d'embauche.",
+        "answer": "ai eu",
+        "explanation": "这里需要用复合过去时，表示过去发生的动作。助动词 avoir 的现在时变位 + 过去分词 eu。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le pronom qui convient : Je ______ ai expliqué que j'avais travaillé en Chine. (à lui)",
+        "answer": "lui",
+        "explanation": "间接宾语代词 'lui' 代替 'à lui'，放在动词前。"
+      }
+    ]
+  },
+  "title": "第48课：综合应用：模拟法语环境"
+}

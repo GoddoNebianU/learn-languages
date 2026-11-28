@@ -1,0 +1,291 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aegrotus medicum visitat.",
+        "Medicus aegrotum salutat et rogat: 'Quid tibi dolet?'",
+        "Aegrotus respondet: 'Caput mihi dolet et oculi lacrimant.'"
+      ],
+      [
+        "Medicus dicit: 'Aperi os tuum et monstra linguam.'",
+        "Aegrotus os aperit et linguam monstrat.",
+        "Medicus linguam et dentes inspicit."
+      ],
+      [
+        "Postea medicus aegroto dicit: 'Pulmones tui sani sunt, sed pectus infirmum est.'",
+        "Aegrotus timet et rogat: 'Quid facere debeo?'",
+        "Medicus respondet: 'Medicinam tibi dabo et mox sanus eris.'"
+      ]
+    ],
+    "translation": "病人去看医生。医生问候病人并问：“你哪里疼？”病人回答：“我头疼，眼睛流泪。”\n\n医生说：“张开你的嘴，伸出舌头。”病人张开嘴并伸出舌头。医生检查舌头和牙齿。\n\n之后医生对病人说：“你的肺是健康的，但胸部虚弱。”病人害怕并问：“我该怎么办？”医生回答：“我会给你药，你很快就会康复。”",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Medicus",
+        "sentences": ["Salve, aegrote.", "Quid tibi dolet?"],
+        "translation": "你好，病人。你哪里疼？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aegrotus",
+        "sentences": ["Salve, medice.", "Caput mihi dolet et oculi lacrimant."],
+        "translation": "你好，医生。我头疼，眼睛流泪。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Medicus",
+        "sentences": ["Aperi os tuum et monstra linguam."],
+        "translation": "张开你的嘴，伸出舌头。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aegrotus",
+        "sentences": ["Ita facio.", "Sed dentes etiam dolent."],
+        "translation": "我这样做。但牙齿也疼。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Medicus",
+        "sentences": [
+          "Pulmones tui sani sunt, sed pectus infirmum est.",
+          "Medicinam tibi dabo."
+        ],
+        "translation": "你的肺是健康的，但胸部虚弱。我会给你药。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Aegrotus",
+        "sentences": ["Gratias tibi ago, medice.", "Quando sanus ero?"],
+        "translation": "谢谢你，医生。我什么时候会康复？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Medicus",
+        "sentences": ["Si medicinam cotidie sumes, mox sanus eris."],
+        "translation": "如果你每天服药，很快就会康复。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 第三变格法名词\n\n第三变格法是拉丁语中最复杂、最丰富的变格法，包含阳性、阴性和中性名词。与第一、第二变格法不同，第三变格法名词的主格单数形式多样，没有统一的词尾，因此必须同时记忆主格和属格形式才能确定词干。\n\n### 第三变格法名词的特征\n\n1. **属格单数词尾**：通常以 **-is** 结尾。\n2. **词干**：通过去掉属格单数的 **-is** 得到。\n3. **性**：需要单独记忆，但有一些规律：\n   - 以 **-or, -oris** 结尾的名词通常是阳性，如 *dolor, doloris*（疼痛）。\n   - 以 **-us, -oris** 结尾的名词通常是中性，如 *corpus, corporis*（身体）。\n   - 以 **-tas, -tatis** 结尾的名词通常是阴性，如 *civitas, civitatis*（城邦）。\n\n### 第三变格法名词的变格（以 *dolor, doloris* m. 疼痛 和 *corpus, corporis* n. 身体 为例）\n\n| 格 | 单数（阳性） | 复数（阳性） | 单数（中性） | 复数（中性） |\n|----|------------|------------|------------|------------|\n| 主格 | dolor | dolōrēs | corpus | corpora |\n| 属格 | dolōris | dolōrum | corporis | corporum |\n| 与格 | dolōrī | dolōribus | corporī | corporibus |\n| 宾格 | dolōrem | dolōrēs | corpus | corpora |\n| 夺格 | dolōre | dolōribus | corpore | corporibus |\n\n注意：\n- 阳性和阴性名词的变格相同，主格单数可能不同，但其他格词尾一致。\n- 中性名词的主格和宾格单数相同，复数以 **-a** 结尾。\n- 复数与格和夺格词尾均为 **-ibus**。\n\n### 第三变格法名词的常见词尾总结\n\n以下词尾适用于辅音词干第三变格法名词（如 *dolor, doloris*；*corpus, corporis*）。\n\n| 格 | 单数（阳/阴） | 复数（阳/阴） | 单数（中性） | 复数（中性） |\n|----|-------------|-------------|------------|------------|\n| 主格 | 多样 | -ēs | 多样 | -a |\n| 属格 | -is | -um | -is | -um |\n| 与格 | -ī | -ibus | -ī | -ibus |\n| 宾格 | -em | -ēs | 同主格 | -a |\n| 夺格 | -e | -ibus | -e | -ibus |\n\n注意：i-stem 第三变格法名词属格复数为 -ium，中性 i-stem 复数主/宾格为 -ia。\n\n### 本课身体部位词汇的第三变格法名词\n\n- *caput, capitis* n. 头\n- *corpus, corporis* n. 身体\n- *os, oris* n. 嘴\n- *dens, dentis* m. 牙齿\n- *pulmo, pulmonis* m. 肺\n- *pectus, pectoris* n. 胸部\n- *oculus, oculi* m. 眼睛（第二变格法，但常与身体部位一起使用）\n\n### 介词与宾格/夺格的搭配（预告）\n\n拉丁语介词要求后面的名词使用特定的格。常见的搭配有：\n- 要求宾格的介词：*ad*（到，向）、*in*（进入）、*per*（通过）\n- 要求夺格的介词：*in*（在...里面）、*cum*（和...一起）、*ex*（从...出来）\n\n例如：\n- *ad medicum*（到医生那里）——宾格\n- *in corpore*（在身体里）——夺格\n\n本课先熟悉第三变格法名词的变格，下一课将详细学习介词短语。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个词是第三变格法名词？",
+        "options": [
+          "oculus, oculi",
+          "dolor, doloris",
+          "medicus, medici",
+          "lingua, linguae"
+        ],
+        "answer": 1,
+        "explanation": "dolor, doloris 的属格单数以 -is 结尾，属于第三变格法；其他选项分别是第二、第二、第一变格法。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "中性名词 corpus, corporis 的复数主格形式是什么？",
+        "options": ["corpora", "corpores", "corporum", "corporibus"],
+        "answer": 0,
+        "explanation": "第三变格法中性名词复数主格以 -a 结尾，因此是 corpora。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请写出 dens, dentis（牙齿）的复数与格形式：______",
+        "answer": "dentibus",
+        "explanation": "第三变格法名词复数与格词尾为 -ibus，词干为 dent-，所以是 dentibus。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "请写出 caput, capitis（头）的单数夺格形式：______",
+        "answer": "capite",
+        "explanation": "第三变格法中性名词单数夺格词尾为 -e，词干为 capit-，所以是 capite。"
+      }
+    ]
+  },
+  "title": "第13课：第三变格法名词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "aegrotus",
+        "pronunciation": "/ae̯ˈɡroː.tus/",
+        "translation": "病人",
+        "partOfSpeech": "名词",
+        "example": "Salve, aegrote. Quid tibi dolet?",
+        "exampleTranslation": "你好，病人。你哪里疼？"
+      },
+      {
+        "word": "visito",
+        "pronunciation": "/ˈwi.si.toː/",
+        "translation": "拜访，看望",
+        "partOfSpeech": "动词",
+        "example": "Aegrotus medicum visitat.",
+        "exampleTranslation": "病人去看医生。"
+      },
+      {
+        "word": "rogo",
+        "pronunciation": "/ˈro.ɡoː/",
+        "translation": "询问，问",
+        "partOfSpeech": "动词",
+        "example": "Medicus aegrotum salutat et rogat: 'Quid tibi dolet?'",
+        "exampleTranslation": "医生问候病人并问道：“你哪里疼？”"
+      },
+      {
+        "word": "respondeo",
+        "pronunciation": "/resˈpon.de.oː/",
+        "translation": "回答",
+        "partOfSpeech": "动词",
+        "example": "Aegrotus respondet: 'Caput mihi dolet et oculi lacrimant.'",
+        "exampleTranslation": "病人回答：“我头疼，眼睛流泪。”"
+      },
+      {
+        "word": "oculus",
+        "pronunciation": "/ˈo.ku.lus/",
+        "translation": "眼睛",
+        "partOfSpeech": "名词",
+        "example": "Salve, medice. Caput mihi dolet et oculi lacrimant.",
+        "exampleTranslation": "你好，医生。我头疼，眼睛流泪。"
+      },
+      {
+        "word": "lacrimo",
+        "pronunciation": "/ˈla.kri.moː/",
+        "translation": "流泪",
+        "partOfSpeech": "动词",
+        "example": "Salve, medice. Caput mihi dolet et oculi lacrimant.",
+        "exampleTranslation": "你好，医生。我头疼，眼睛流泪。"
+      },
+      {
+        "word": "aperio",
+        "pronunciation": "/aˈpe.ri.oː/",
+        "translation": "张开，打开",
+        "partOfSpeech": "动词",
+        "example": "Aperi os tuum et monstra linguam.",
+        "exampleTranslation": "张开你的嘴，伸出舌头。"
+      },
+      {
+        "word": "os",
+        "pronunciation": "/oːs/",
+        "translation": "嘴",
+        "partOfSpeech": "名词",
+        "example": "Aperi os tuum et monstra linguam.",
+        "exampleTranslation": "张开你的嘴，伸出舌头。"
+      },
+      {
+        "word": "monstro",
+        "pronunciation": "/ˈmon.stroː/",
+        "translation": "展示，出示",
+        "partOfSpeech": "动词",
+        "example": "Aperi os tuum et monstra linguam.",
+        "exampleTranslation": "张开你的嘴，伸出舌头。"
+      },
+      {
+        "word": "lingua",
+        "pronunciation": "/ˈlin.ɡʷa/",
+        "translation": "舌头",
+        "partOfSpeech": "名词",
+        "example": "Aperi os tuum et monstra linguam.",
+        "exampleTranslation": "张开你的嘴，伸出舌头。"
+      },
+      {
+        "word": "dens",
+        "pronunciation": "/dens/",
+        "translation": "牙齿",
+        "partOfSpeech": "名词",
+        "example": "Ita facio. Sed dentes etiam dolent.",
+        "exampleTranslation": "我这样做。但牙齿也疼。"
+      },
+      {
+        "word": "inspicio",
+        "pronunciation": "/inˈspi.ki.oː/",
+        "translation": "检查",
+        "partOfSpeech": "动词",
+        "example": "Medicus linguam et dentes inspicit.",
+        "exampleTranslation": "医生检查舌头和牙齿。"
+      },
+      {
+        "word": "postea",
+        "pronunciation": "/ˈpos.te.a/",
+        "translation": "然后，之后",
+        "partOfSpeech": "副词",
+        "example": "Postea medicus aegroto dicit: 'Pulmones tui sani sunt, sed pectus infirmum est.'",
+        "exampleTranslation": "然后医生对病人说：“你的肺是健康的，但胸部虚弱。”"
+      },
+      {
+        "word": "pulmo",
+        "pronunciation": "/ˈpul.moː/",
+        "translation": "肺",
+        "partOfSpeech": "名词",
+        "example": "Pulmones tui sani sunt, sed pectus infirmum est. Medicinam tibi dabo.",
+        "exampleTranslation": "你的肺是健康的，但胸部虚弱。我会给你药。"
+      },
+      {
+        "word": "sanus",
+        "pronunciation": "/ˈsa.nus/",
+        "translation": "健康的",
+        "partOfSpeech": "形容词",
+        "example": "Pulmones tui sani sunt, sed pectus infirmum est. Medicinam tibi dabo.",
+        "exampleTranslation": "你的肺是健康的，但胸部虚弱。我会给你药。"
+      },
+      {
+        "word": "pectus",
+        "pronunciation": "/ˈpek.tus/",
+        "translation": "胸部",
+        "partOfSpeech": "名词",
+        "example": "Pulmones tui sani sunt, sed pectus infirmum est. Medicinam tibi dabo.",
+        "exampleTranslation": "你的肺是健康的，但胸部虚弱。我会给你药。"
+      },
+      {
+        "word": "infirmus",
+        "pronunciation": "/inˈfir.mus/",
+        "translation": "虚弱的",
+        "partOfSpeech": "形容词",
+        "example": "Pulmones tui sani sunt, sed pectus infirmum est. Medicinam tibi dabo.",
+        "exampleTranslation": "你的肺是健康的，但胸部虚弱。我会给你药。"
+      },
+      {
+        "word": "medicina",
+        "pronunciation": "/me.diˈkiː.na/",
+        "translation": "药，药物",
+        "partOfSpeech": "名词",
+        "example": "Pulmones tui sani sunt, sed pectus infirmum est. Medicinam tibi dabo.",
+        "exampleTranslation": "你的肺是健康的，但胸部虚弱。我会给你药。"
+      },
+      {
+        "word": "quando",
+        "pronunciation": "/ˈkʷan.doː/",
+        "translation": "什么时候",
+        "partOfSpeech": "副词",
+        "example": "Gratias tibi ago, medice. Quando sanus ero?",
+        "exampleTranslation": "谢谢你，医生。我什么时候会康复？"
+      },
+      {
+        "word": "si",
+        "pronunciation": "/siː/",
+        "translation": "如果",
+        "partOfSpeech": "连词",
+        "example": "Si medicinam cotidie sumes, mox sanus eris.",
+        "exampleTranslation": "如果你每天服药，很快就会康复。"
+      },
+      {
+        "word": "cotidie",
+        "pronunciation": "/koˈti.di.eː/",
+        "translation": "每天",
+        "partOfSpeech": "副词",
+        "example": "Si medicinam cotidie sumes, mox sanus eris.",
+        "exampleTranslation": "如果你每天服药，很快就会康复。"
+      },
+      {
+        "word": "sumo",
+        "pronunciation": "/ˈsuː.moː/",
+        "translation": "服用，吃（药）",
+        "partOfSpeech": "动词",
+        "example": "Si medicinam cotidie sumes, mox sanus eris.",
+        "exampleTranslation": "如果你每天服药，很快就会康复。"
+      }
+    ]
+  }
+}

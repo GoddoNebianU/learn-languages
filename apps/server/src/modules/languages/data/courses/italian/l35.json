@@ -1,0 +1,250 @@
+{
+  "article": {
+    "translation": "当我小的时候，我住在一所有大花园的房子里。每年夏天，我和朋友们在草地上踢足球。我的奶奶总是为我们做苹果派。她说我们是她最喜欢的孙子孙女。星期六晚上，我爸爸讲有趣的故事。我和妹妹认真听。有时，他说我们太吵了。但实际上，他非常开心。我怀念那些日子。",
+    "gender": "male",
+    "paragraphs": [
+      [
+        "Quando ero piccolo, abitavo in una casa con un grande giardino.",
+        "Ogni estate, io e i miei amici giocavamo a calcio nel prato.",
+        "Mia nonna faceva sempre la torta di mele per noi.",
+        "Lei diceva che eravamo i suoi nipoti preferiti.",
+        "Il sabato sera, mio padre raccontava storie divertenti.",
+        "Io e mia sorella ascoltavamo con attenzione.",
+        "A volte, lui diceva che eravamo troppo rumorosi.",
+        "Ma in realtà, era molto felice.",
+        "Ricordo quei giorni con nostalgia."
+      ]
+    ]
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marco",
+        "translation": "你好，安娜！你好吗？",
+        "gender": "male",
+        "sentences": ["Ciao, Anna!", "Come stai?"]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "很好，谢谢。我在想过去的日子。当我们还是孩子时，总是一起玩。",
+        "gender": "female",
+        "sentences": [
+          "Bene, grazie.",
+          "Stavo pensando ai vecchi tempi.",
+          "Quando eravamo bambini, giocavamo sempre insieme."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "是的，我记得。你捉迷藏很厉害。我总是当找的人。",
+        "gender": "male",
+        "sentences": [
+          "Sì, mi ricordo.",
+          "Tu eri molto brava a nascondino.",
+          "Io facevo sempre il cercatore."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "而你总是说：‘我找不到你！’然后你就笑了。",
+        "gender": "female",
+        "sentences": [
+          "E tu dicevi sempre: 'Non riesco a trovarti!' E poi ridevi."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "多么美好的回忆！奶奶为我们做饼干。非常好吃。",
+        "gender": "male",
+        "sentences": [
+          "Che bei ricordi!",
+          "La nonna faceva i biscotti per noi.",
+          "Erano buonissimi."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "是的，她非常慷慨。每次我们去她家，她都会给我们东西。",
+        "gender": "female",
+        "sentences": [
+          "Sì, lei era molto generosa.",
+          "Ogni volta che andavamo a casa sua, ci dava qualcosa."
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "现在我们不常见面。但当我们见面时，仿佛时间没有流逝。",
+        "gender": "male",
+        "sentences": [
+          "Adesso non ci vediamo spesso.",
+          "Ma quando ci incontriamo, sembra che il tempo non sia passato."
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "没错。我们应该更常见面。周五一起吃晚饭怎么样？",
+        "gender": "female",
+        "sentences": [
+          "È vero.",
+          "Dovremmo vederci più spesso.",
+          "Che ne dici di andare a cena insieme venerdì?"
+        ]
+      },
+      {
+        "speaker": "Marco",
+        "translation": "好主意！那周五见。再见，安娜！",
+        "gender": "male",
+        "sentences": [
+          "Ottima idea!",
+          "Allora ci vediamo venerdì.",
+          "Ciao, Anna!"
+        ]
+      },
+      {
+        "speaker": "Anna",
+        "translation": "再见，马可！周五见！",
+        "gender": "female",
+        "sentences": ["Ciao, Marco!", "A venerdì!"]
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "ero",
+        "pronunciation": "/ˈeːro/",
+        "translation": "我是（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Da bambino, ero molto timido.",
+        "exampleTranslation": "小时候，我很害羞。"
+      },
+      {
+        "word": "facevo",
+        "pronunciation": "/faˈtʃeːvo/",
+        "translation": "我做（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Ogni domenica, facevo una passeggiata al parco.",
+        "exampleTranslation": "每个星期天，我去公园散步。"
+      },
+      {
+        "word": "dicevo",
+        "pronunciation": "/diˈtʃeːvo/",
+        "translation": "我说（未完成时）",
+        "partOfSpeech": "动词",
+        "example": "Quando ero arrabbiato, dicevo sempre parolacce.",
+        "exampleTranslation": "当我生气时，我总说脏话。"
+      },
+      {
+        "word": "ricordo",
+        "pronunciation": "/riˈkɔrdo/",
+        "translation": "记忆；记得",
+        "partOfSpeech": "名词/动词（现在时第一人称）",
+        "example": "Ho un bel ricordo della mia infanzia.",
+        "exampleTranslation": "我对童年有美好的记忆。"
+      },
+      {
+        "word": "bambino",
+        "pronunciation": "/bamˈbiːno/",
+        "translation": "小孩",
+        "partOfSpeech": "名词",
+        "example": "I bambini giocano nel parco.",
+        "exampleTranslation": "孩子们在公园里玩。"
+      },
+      {
+        "word": "nascondino",
+        "pronunciation": "/naskonˈdiːno/",
+        "translation": "捉迷藏",
+        "partOfSpeech": "名词",
+        "example": "Giocavamo a nascondino per ore.",
+        "exampleTranslation": "我们玩捉迷藏玩了好几个小时。"
+      },
+      {
+        "word": "cercatore",
+        "pronunciation": "/tʃerkaˈtoːre/",
+        "translation": "寻找者（捉迷藏中找人的角色）",
+        "partOfSpeech": "名词",
+        "example": "Nel gioco del nascondino, il cercatore conta fino a dieci.",
+        "exampleTranslation": "在捉迷藏游戏中，找的人数到十。"
+      },
+      {
+        "word": "biscotto",
+        "pronunciation": "/bisˈkɔtto/",
+        "translation": "饼干",
+        "partOfSpeech": "名词",
+        "example": "La nonna preparava biscotti al cioccolato.",
+        "exampleTranslation": "奶奶做巧克力饼干。"
+      },
+      {
+        "word": "generoso",
+        "pronunciation": "/dʒeneˈroːzo/",
+        "translation": "慷慨的",
+        "partOfSpeech": "形容词",
+        "example": "Mio zio è molto generoso con i regali.",
+        "exampleTranslation": "我叔叔在送礼物方面非常慷慨。"
+      },
+      {
+        "word": "incontrarsi",
+        "pronunciation": "/inkonˈtrarsi/",
+        "translation": "见面",
+        "partOfSpeech": "反身动词",
+        "example": "Ci incontriamo al bar ogni venerdì.",
+        "exampleTranslation": "我们每周五在酒吧见面。"
+      },
+      {
+        "word": "cena",
+        "pronunciation": "/ˈtʃeːna/",
+        "translation": "晚餐",
+        "partOfSpeech": "名词",
+        "example": "La cena era pronta alle otto.",
+        "exampleTranslation": "晚餐八点准备好了。"
+      },
+      {
+        "word": "insieme",
+        "pronunciation": "/inˈsjɛːme/",
+        "translation": "一起",
+        "partOfSpeech": "副词",
+        "example": "Andiamo insieme al cinema.",
+        "exampleTranslation": "我们一起去电影院。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 未完成过去时（Imperfetto）的三个不规则动词：essere, fare, dire\n\n未完成过去时用于描述过去的持续动作、习惯或背景情况。大多数动词的未完成时变位是规则的，但essere, fare, dire这三个常用动词是不规则的。\n\n### 变位表\n\n| 人称 | essere | fare | dire |\n|------|--------|------|------|\n| io | ero | facevo | dicevo |\n| tu | eri | facevi | dicevi |\n| lui/lei/Lei | era | faceva | diceva |\n| noi | eravamo | facevamo | dicevamo |\n| voi | eravate | facevate | dicevate |\n| loro | erano | facevano | dicevano |\n\n### 用法\n\n1. **描述过去的背景或状态**：\n   - Quando ero piccolo, abitavo in campagna. (当我小时候，我住在乡下。)\n   - La casa era grande e c'era un giardino. (房子很大，有一个花园。)\n\n2. **描述过去的习惯性动作**：\n   - Ogni estate, facevamo una gita al mare. (每年夏天，我们去海边郊游。)\n   - Mia nonna diceva sempre: \"Mangia, che ti fa bene!\" (我奶奶总是说：“吃吧，这对你有好处！”)\n\n3. **与近过去时（passato prossimo）对比**：\n   - 未完成时强调动作的持续性或背景，近过去时强调动作的完成或事件。\n   - Mentre **leggevo** (imperfetto), **è arrivato** (passato prossimo) un amico. (我正在读书时，一位朋友来了。)\n\n### 注意\n- 这三个动词的未完成时词根与现在时不同，需单独记忆。\n- 在口语中，未完成时也用于礼貌请求（如 Volevo un caffè. 我想要一杯咖啡。），但本课聚焦于过去时用法。\n\n### 例句对比\n\n| 现在时 | 未完成时 | 翻译 |\n|--------|----------|------|\n| Sono felice. | Ero felice. | 我（现在）开心。 / 我（过去）开心。 |\n| Faccio i compiti. | Facevo i compiti. | 我（现在）做作业。 / 我（过去）做作业。 |\n| Dico la verità. | Dicevo la verità. | 我（现在）说实话。 / 我（过去）说实话。 |\n\n通过本课，你将掌握这三个重要动词的未完成时，能够更生动地描述过去的故事和经历。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Completa la frase: Quando ___ piccolo, giocavo sempre con i miei amici.",
+        "options": ["ero", "era", "eravamo", "erano"],
+        "answer": 0,
+        "explanation": "Il soggetto è 'io', quindi la forma corretta è 'ero'."
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quale frase usa correttamente l'imperfetto di 'fare'?",
+        "options": [
+          "Ieri faccio una torta.",
+          "Ogni domenica facevo una passeggiata.",
+          "Adesso faccio i compiti.",
+          "Domani farò una gita."
+        ],
+        "answer": 1,
+        "explanation": "La frase 'Ogni domenica facevo una passeggiata' descrive un'abitudine passata, quindi usa l'imperfetto."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la forma corretta di 'dire' all'imperfetto: Mia nonna sempre che ero bravo.",
+        "answer": "diceva",
+        "explanation": "Il soggetto è 'mia nonna' (lei), quindi la forma è 'diceva'."
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Completa con la forma corretta di 'essere' all'imperfetto: Noi molto amici da bambini.",
+        "answer": "eravamo",
+        "explanation": "Il soggetto è 'noi', quindi la forma è 'eravamo'."
+      }
+    ]
+  },
+  "title": "第3课：三个不规则动词的未完成时（essere, fare, dire）"
+}

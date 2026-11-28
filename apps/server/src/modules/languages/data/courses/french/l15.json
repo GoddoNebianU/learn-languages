@@ -1,0 +1,210 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Aujourd'hui, je présente ma famille à mon ami Paul.",
+        "Voici mes parents : mon père s'appelle Marc et ma mère s'appelle Sophie.",
+        "Ils habitent dans cette grande maison près de la gare."
+      ],
+      [
+        "J'ai aussi deux frères et une sœur.",
+        "Mon frère aîné, Lucas, est étudiant dans cette université.",
+        "Ma petite sœur, Emma, adore ces fleurs dans le jardin."
+      ],
+      [
+        "Paul me montre ses photos de famille.",
+        "Sa sœur et son frère sont très sympathiques.",
+        "Leurs enfants jouent avec notre chien dans le parc."
+      ]
+    ],
+    "translation": "今天，我向我的朋友保罗介绍我的家人。这是我的父母：我的父亲叫马克，我的母亲叫索菲。他们住在火车站附近的这栋大房子里。我也有两个兄弟和一个姐妹。我的哥哥卢卡斯在这所大学学习。我的小妹妹艾玛喜欢花园里的这些花。保罗给我看他的家庭照片。他的姐妹和兄弟非常友好。他们的孩子和我们的狗在公园里玩。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": ["Qui est cette femme sur la photo ?"],
+        "translation": "照片上的这个女人是谁？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'est ma mère, Sophie.", "Elle est très gentille."],
+        "translation": "这是我的母亲，索菲。她非常和蔼。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Et cet homme à côté d'elle ?"],
+        "translation": "她旁边的这个男人呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "C'est mon père, Marc.",
+          "Il travaille dans cette banque."
+        ],
+        "translation": "这是我的父亲，马克。他在这家银行工作。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tu as des frères et sœurs ?"],
+        "translation": "你有兄弟姐妹吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Oui, j'ai deux frères et une sœur.",
+          "Mon frère Lucas est étudiant, et ma sœur Emma est au lycée."
+        ],
+        "translation": "是的，我有两个兄弟和一个姐妹。我的兄弟卢卡斯是大学生，我的姐妹艾玛在上高中。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Tes parents habitent où ?"],
+        "translation": "你的父母住在哪里？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Ils habitent dans cette maison blanche.",
+          "Leurs voisins sont nos amis."
+        ],
+        "translation": "他们住在那栋白色的房子里。他们的邻居是我们的朋友。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "présenter",
+        "pronunciation": "pʁezɑ̃te",
+        "translation": "介绍",
+        "partOfSpeech": "动词",
+        "example": "Aujourd'hui, je présente ma famille à mon ami Paul.",
+        "exampleTranslation": "今天，我把我的家人介绍给我的朋友保罗。"
+      },
+      {
+        "word": "près",
+        "pronunciation": "pʁɛ",
+        "translation": "在……附近",
+        "partOfSpeech": "副词",
+        "example": "Ils habitent dans cette grande maison près de la gare.",
+        "exampleTranslation": "他们住在那座靠近火车站的大房子里。"
+      },
+      {
+        "word": "gare",
+        "pronunciation": "ɡaʁ",
+        "translation": "火车站",
+        "partOfSpeech": "名词",
+        "example": "Ils habitent dans cette grande maison près de la gare.",
+        "exampleTranslation": "他们住在那座靠近火车站的大房子里。"
+      },
+      {
+        "word": "aîné",
+        "pronunciation": "ene",
+        "translation": "年长的（哥哥）",
+        "partOfSpeech": "形容词",
+        "example": "Mon frère aîné, Lucas, est étudiant dans cette université.",
+        "exampleTranslation": "我的哥哥卢卡斯是这所大学的学生。"
+      },
+      {
+        "word": "fleur",
+        "pronunciation": "flœʁ",
+        "translation": "花",
+        "partOfSpeech": "名词",
+        "example": "Ma petite sœur, Emma, adore ces fleurs dans le jardin.",
+        "exampleTranslation": "我的妹妹艾玛非常喜欢花园里的这些花。"
+      },
+      {
+        "word": "jardin",
+        "pronunciation": "ʒaʁdɛ̃",
+        "translation": "花园",
+        "partOfSpeech": "名词",
+        "example": "Ma petite sœur, Emma, adore ces fleurs dans le jardin.",
+        "exampleTranslation": "我的妹妹艾玛非常喜欢花园里的这些花。"
+      },
+      {
+        "word": "enfant",
+        "pronunciation": "ɑ̃fɑ̃",
+        "translation": "孩子",
+        "partOfSpeech": "名词",
+        "example": "Leurs enfants jouent avec notre chien dans le parc.",
+        "exampleTranslation": "他们的孩子在公园里和我们的狗一起玩。"
+      },
+      {
+        "word": "banque",
+        "pronunciation": "bɑ̃k",
+        "translation": "银行",
+        "partOfSpeech": "名词",
+        "example": "C'est mon père, Marc. Il travaille dans cette banque.",
+        "exampleTranslation": "这是我的父亲，马克。他在这家银行工作。"
+      },
+      {
+        "word": "lycée",
+        "pronunciation": "lise",
+        "translation": "高中",
+        "partOfSpeech": "名词",
+        "example": "Oui, j'ai deux frères et une sœur. Mon frère Lucas est étudiant, et ma sœur Emma est au lycée.",
+        "exampleTranslation": "是的，我有两个兄弟和一个姐妹。我的兄弟卢卡斯是大学生，我的姐妹艾玛在上高中。"
+      },
+      {
+        "word": "où",
+        "pronunciation": "u",
+        "translation": "哪里",
+        "partOfSpeech": "副词",
+        "example": "Tes parents habitent où ?",
+        "exampleTranslation": "你的父母住在哪里？"
+      },
+      {
+        "word": "voisin",
+        "pronunciation": "vwazɛ̃",
+        "translation": "邻居",
+        "partOfSpeech": "名词",
+        "example": "Ils habitent dans cette maison blanche. Leurs voisins sont nos amis.",
+        "exampleTranslation": "他们住在那栋白色的房子里。他们的邻居是我们的朋友。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 指示形容词与所属形容词\n\n### 1. 指示形容词（Adjectifs démonstratifs）\n指示形容词用于指出特定的名词，相当于英语的 this/that。它们必须与名词的性和数配合：\n\n| 性/数 | 单数 | 复数 |\n|-------|------|------|\n| 阳性 | ce (cet) | ces |\n| 阴性 | cette | ces |\n\n- **ce** 用于阳性单数名词：**ce** livre（这本书）\n- **cet** 用于以元音或哑音h开头的阳性单数名词：**cet** homme（这个男人）\n- **cette** 用于阴性单数名词：**cette** femme（这个女人）\n- **ces** 用于所有复数名词：**ces** livres（这些书），**ces** femmes（这些女人）\n\n例句：\n- **Ce** garçon est mon frère.（这个男孩是我的兄弟。）\n- **Cet** ami est très gentil.（这个朋友非常友好。）\n- **Cette** fille est ma sœur.（这个女孩是我的姐妹。）\n- **Ces** enfants jouent dans le parc.（这些孩子在公园里玩。）\n\n### 2. 所属形容词（Adjectifs possessifs）\n所属形容词表示“我的、你的、他的/她的”等，必须与所修饰名词的性和数配合，而不是与所有者配合。\n\n| 人称 | 阳性单数 | 阴性单数 | 复数 |\n|------|----------|----------|------|\n| 我 | mon | ma | mes |\n| 你 | ton | ta | tes |\n| 他/她 | son | sa | ses |\n| 我们 | notre | notre | nos |\n| 你们 | votre | votre | vos |\n| 他们/她们 | leur | leur | leurs |\n\n注意：\n- 对于“我”的所有格，如果名词以元音或哑音h开头，即使名词是阴性，也用 **mon**：**mon** amie（我的女性朋友）。\n- 同样适用于 **ton** 和 **son**：**ton** école（你的学校），**son** histoire（他的/她的故事）。\n\n例句：\n- **Mon** père est médecin.（我的父亲是医生。）\n- **Ma** mère est professeur.（我的母亲是老师。）\n- **Mes** parents habitent à Paris.（我的父母住在巴黎。）\n- **Ton** frère est sympa.（你的兄弟很友好。）\n- **Ta** sœur est belle.（你的姐妹很漂亮。）\n- **Ses** enfants sont petits.（他的/她的孩子们很小。）\n- **Notre** maison est grande.（我们的房子很大。）\n- **Leurs** amis sont gentils.（他们的朋友们很友好。）\n\n### 3. 综合运用\n指示形容词和所属形容词可以同时出现在句子中，但不能直接修饰同一个名词。例如：\n- **Ce** livre est **mon** préféré.（这本书是我的最爱。）\n- **Ces** photos sont **ses** souvenirs.（这些照片是他的/她的回忆。）\n\n### 4. 注意事项\n- 所属形容词不与冠词连用：不能说 ~~le mon livre~~，只能说 **mon** livre。\n- 指示形容词和所属形容词不能同时修饰一个名词：不能说 ~~ce mon livre~~，但可以说 **ce** livre est **mon** livre（这本书是我的书）。\n- 复数时，指示形容词和所属形容词的阳性和阴性形式相同，都不区分阴阳性。\n\n### 5. 练习建议\n- 多读例句，注意名词的性数。\n- 尝试用指示形容词和所属形容词描述你的家庭和朋友。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的指示形容词：______ homme est mon père.",
+        "options": ["Ce", "Cet", "Cette", "Ces"],
+        "answer": 1,
+        "explanation": "homme 是以哑音h开头的阳性单数名词，所以用 cet。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的所属形容词：J'aime ______ sœur.",
+        "options": ["mon", "ma", "mes", "ton"],
+        "answer": 1,
+        "explanation": "sœur 是阴性单数名词，所以用 ma。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用指示形容词填空：______ maison est grande.（这栋房子很大。）",
+        "answer": "Cette",
+        "explanation": "maison 是阴性单数名词，所以用 cette。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用所属形容词填空：______ parents habitent à Paris.（我的父母住在巴黎。）",
+        "answer": "Mes",
+        "explanation": "parents 是复数名词，所以用 mes。"
+      }
+    ]
+  },
+  "title": "第15课：指示形容词与所属形容词"
+}

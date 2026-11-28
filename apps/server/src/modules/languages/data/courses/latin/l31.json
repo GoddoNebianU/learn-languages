@@ -1,0 +1,179 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Puella laeta est, sed multa desiderat.",
+        "Librum legere vult, sed librum non habet.",
+        "Itaque ad bibliothecam ire potest."
+      ],
+      [
+        "In bibliotheca multos libros videt.",
+        "Librum de stellis legere desiderat.",
+        "Librum capere potest, quod bibliothecarius ei auxilium dat."
+      ],
+      [
+        "Puella librum legit et gaudet.",
+        "Nunc scit se multa discere posse.",
+        "Cras iterum ad bibliothecam venire volet."
+      ]
+    ],
+    "translation": "女孩很高兴，但她渴望很多东西。她想读书，但没有书。因此，她可以去图书馆。在图书馆里，她看到许多书。她渴望读一本关于星星的书。她能够拿到书，因为图书管理员帮助她。女孩读书，感到高兴。现在她知道她能够学到很多东西。明天她将想再次来到图书馆。",
+    "gender": "female"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce!", "Quid agis hodie?"],
+        "translation": "你好，马库斯！你今天好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Salve, Lucia!",
+          "Bene me habeo, sed multa facere debeo."
+        ],
+        "translation": "你好，露西亚！我很好，但我必须做很多事情。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Quid facere vis?", "Potesne mihi dicere?"],
+        "translation": "你想做什么？你能告诉我吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Librum legere volo.",
+          "De historia Romana discere desidero."
+        ],
+        "translation": "我想读书。我渴望学习罗马历史。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Ego quoque libros legere amo.",
+          "Ad bibliothecam ire possumus."
+        ],
+        "translation": "我也喜欢读书。我们可以去图书馆。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Optime!",
+          "Sed nunc domi manere debeo.",
+          "Cras ire poterimus."
+        ],
+        "translation": "太好了！但现在我必须待在家里。明天我们将能去。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": [
+          "Bene, cras ibimus.",
+          "Tum multos libros invenire poterimus."
+        ],
+        "translation": "好的，我们明天去。那时我们将能找到许多书。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Gaudeo!", "Cras te videbo."],
+        "translation": "我很高兴！明天我会见到你。",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 补语动词\n\n补语动词（verba modalia）是指那些需要与不定式连用才能表达完整意义的动词。在拉丁语中，常见的补语动词包括表示能力、意愿、开始、习惯等意义的动词。本课重点学习“能够”（possum）和“想要”（volo）的用法。\n\n### 1. possum（能够）\n\npossum 是一个不规则动词，由 pot- + sum 构成。其现在时变位如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | possum | possumus |\n| 第二人称 | potes | potestis |\n| 第三人称 | potest | possunt |\n\n将来时变位：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | poterō | poterimus |\n| 第二人称 | poteris | poteritis |\n| 第三人称 | poterit | poterunt |\n\npossum 后面通常接不定式，表示“能够做某事”。例如：\n- Librum legere possum. （我能读书。）\n- Ad bibliothecam ire potes. （你能去图书馆。）\n- Cras venire poterimus. （明天我们将能来。）\n\n### 2. volo（想要）\n\nvolo 也是不规则动词，其现在时变位如下：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | volō | volumus |\n| 第二人称 | vīs | vultis |\n| 第三人称 | vult | volunt |\n\n将来时变位：\n\n| 人称 | 单数 | 复数 |\n|------|------|------|\n| 第一人称 | volam | volēmus |\n| 第二人称 | volēs | volētis |\n| 第三人称 | volet | volent |\n\nvolo 后面接不定式，表示“想要做某事”。例如：\n- Librum legere volō. （我想读书。）\n- Domum ire vīs. （你想回家。）\n- Cras ad bibliothecam venire volet. （明天他将想来图书馆。）\n\n### 3. 其他常见补语动词\n\n除了 possum 和 volo，还有一些常用的补语动词：\n- dēbeō, dēbēre（应该，必须）：Librum legere dēbeō. （我应该读书。）\n- cupiō, cupere（渴望）：Discere cupiō. （我渴望学习。）\n- incipiō, incipere（开始）：Legere incipiō. （我开始阅读。）\n- sciō, scīre（知道）：Legere sciō. （我知道如何阅读。）\n\n这些动词后面都接不定式，构成“动词 + 不定式”的结构。\n\n### 4. 不定式的用法\n\n不定式是动词的非限定形式，通常以 -re 结尾（如 legere, ire, venire）。在补语动词结构中，不定式作为补语，表示动作本身。注意：拉丁语中不定式没有人称和数的变化。\n\n### 5. 例句分析\n\n- Puella librum legere vult. （女孩想读书。）\n  - vult 是 volo 的第三人称单数现在时，legere 是不定式，作 vult 的补语。\n- Ad bibliothecam ire possumus. （我们能去图书馆。）\n  - possumus 是 possum 的第一人称复数现在时，ire 是不定式。\n- Cras librum legere poterō. （明天我将能读书。）\n  - poterō 是 possum 的第一人称单数将来时，legere 是不定式。\n\n### 6. 注意事项\n\n- 补语动词与不定式之间通常紧挨着，但也可以被其他成分隔开。\n- 不定式的主语与主句主语一致，因此不定式本身不需要变位。\n- 在否定句中，否定词（如 nōn）通常放在补语动词之前，例如：Nōn possum legere. （我不能读书。）"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "下列哪个句子正确表达了“我们能够读书”？",
+        "options": [
+          "Librum legere possumus.",
+          "Librum legere possunt.",
+          "Librum legere potestis.",
+          "Librum legere potes."
+        ],
+        "answer": 0,
+        "explanation": "possumus 是 possum 的第一人称复数现在时，表示“我们能够”，后面接不定式 legere，因此正确。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "“他想来”用拉丁语怎么说？",
+        "options": [
+          "Venire vult.",
+          "Venire volumus.",
+          "Venire vis.",
+          "Venire volunt."
+        ],
+        "answer": 0,
+        "explanation": "vult 是 volo 的第三人称单数现在时，表示“他想”，后面接不定式 venire，因此正确。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成句子：Puella librum legere ______. （女孩想读书。）",
+        "answer": "vult",
+        "explanation": "主语 Puella 是第三人称单数，volo 的第三人称单数现在时是 vult。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "完成句子：Cras ad bibliothecam venire ______. （明天我们将能来图书馆。）",
+        "answer": "poterimus",
+        "explanation": "主语是“我们”，possum 的第一人称复数将来时是 poterimus。"
+      }
+    ]
+  },
+  "title": "第31课：补语动词",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "desidero",
+        "pronunciation": "/deːˈsiː.de.roː/",
+        "translation": "渴望，想要",
+        "partOfSpeech": "动词",
+        "example": "Librum legere volo. De historia Romana discere desidero.",
+        "exampleTranslation": "我想读书。我渴望学习罗马历史。"
+      },
+      {
+        "word": "bibliothecarius",
+        "pronunciation": "/bɪ.bli.oː.tʰeːˈkaː.ri.us/",
+        "translation": "图书管理员",
+        "partOfSpeech": "名词",
+        "example": "Librum capere potest, quod bibliothecarius ei auxilium dat.",
+        "exampleTranslation": "他能拿到书，因为图书管理员帮助他。"
+      },
+      {
+        "word": "scio",
+        "pronunciation": "/ˈski.oː/",
+        "translation": "知道，明白",
+        "partOfSpeech": "动词",
+        "example": "Nunc scit se multa discere posse.",
+        "exampleTranslation": "现在他知道自己能学到很多东西。"
+      },
+      {
+        "word": "sui",
+        "pronunciation": "/ˈsu.iː/",
+        "translation": "自己（反身代词）",
+        "partOfSpeech": "代词",
+        "example": "Nunc scit se multa discere posse.",
+        "exampleTranslation": "现在他知道自己能学到很多东西。"
+      },
+      {
+        "word": "tum",
+        "pronunciation": "/tum/",
+        "translation": "然后，那时",
+        "partOfSpeech": "副词",
+        "example": "Bene, cras ibimus. Tum multos libros invenire poterimus.",
+        "exampleTranslation": "好的，我们明天去。那时我们将能找到许多书。"
+      }
+    ]
+  }
+}

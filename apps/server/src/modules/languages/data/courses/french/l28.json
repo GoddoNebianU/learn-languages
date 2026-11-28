@@ -1,0 +1,442 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Quand j'étais enfant, je vivais dans un petit village près de la mer.",
+        "Chaque matin, je me levais tôt et j'allais à la plage avec mon père.",
+        "Nous regardions le soleil se lever et nous ramassions des coquillages."
+      ],
+      [
+        "Un jour, quand j'avais dix ans, j'ai trouvé un coquillage très rare.",
+        "J'étais très excité et j'ai couru vers mon père pour le lui montrer.",
+        "Il a souri et m'a dit que c'était un souvenir précieux."
+      ],
+      [
+        "Plus tard, j'ai quitté le village pour étudier en ville.",
+        "J'étais triste de laisser ma famille, mais j'étais aussi impatient de découvrir la ville.",
+        "Pendant mes études, je pensais souvent à la mer et à mon enfance."
+      ],
+      [
+        "Aujourd'hui, je travaille comme ingénieur dans une grande entreprise.",
+        "Quand j'ai commencé ce travail, j'étais nerveux mais déterminé.",
+        "Je me souviens encore de mon premier jour : il pleuvait et je suis arrivé en retard."
+      ]
+    ],
+    "translation": "当我还是个孩子的时候，我住在海边的一个小村庄里。每天早上，我早早起床，和父亲一起去海滩。我们看着太阳升起，捡拾贝壳。有一天，在我十岁的时候，我发现了一个非常稀有的贝壳。我非常兴奋，跑向父亲给他看。他笑了，告诉我那是一个珍贵的纪念品。后来，我离开村庄去城里学习。离开家人我很难过，但我也渴望发现城市。在学习期间，我经常想起大海和我的童年。今天，我在一家大公司做工程师。当我开始这份工作时，我很紧张但也很坚定。我仍然记得我的第一天：当时下着雨，我迟到了。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Recruteuse",
+        "sentences": [
+          "Bonjour, asseyez-vous.",
+          "Parlez-moi de votre parcours."
+        ],
+        "translation": "你好，请坐。跟我谈谈你的经历。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Merci.",
+          "Quand j'étais étudiant, j'étudiais l'ingénierie à l'université de Lyon.",
+          "J'ai obtenu mon diplôme en 2015."
+        ],
+        "translation": "谢谢。当我还是学生的时候，我在里昂大学学习工程学。我在2015年获得了文凭。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteuse",
+        "sentences": ["Qu'est-ce que vous avez fait après vos études ?"],
+        "translation": "你毕业后做了什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "J'ai travaillé dans une petite entreprise pendant deux ans.",
+          "Ensuite, j'ai décidé de changer pour une plus grande société."
+        ],
+        "translation": "我在一家小公司工作了两年。然后，我决定换到一家更大的公司。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteuse",
+        "sentences": ["Pourquoi avez-vous quitté ce poste ?"],
+        "translation": "你为什么离开那个职位？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Je voulais plus de responsabilités.",
+          "Quand j'ai commencé, j'étais timide, mais j'ai vite appris."
+        ],
+        "translation": "我想要更多的责任。当我刚开始的时候，我很害羞，但我很快学会了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteuse",
+        "sentences": ["Quels sont vos points forts ?"],
+        "translation": "你的优点是什么？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": [
+          "Je suis travailleur et j'aime résoudre des problèmes.",
+          "De plus, je parle anglais et un peu espagnol."
+        ],
+        "translation": "我工作努力，喜欢解决问题。此外，我会说英语和一点西班牙语。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Recruteuse",
+        "sentences": ["Très bien.", "Nous vous contacterons bientôt."],
+        "translation": "很好。我们会尽快联系你。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Candidat",
+        "sentences": ["Merci beaucoup.", "Au revoir."],
+        "translation": "非常感谢。再见。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "vivre",
+        "pronunciation": "/vivʁ/",
+        "translation": "生活，居住",
+        "partOfSpeech": "动词",
+        "example": "Quand j'étais enfant, je vivais dans un petit village près de la mer.",
+        "exampleTranslation": "当我还是个孩子的时候，我住在海边的一个小村庄里。"
+      },
+      {
+        "word": "plage",
+        "pronunciation": "/plaʒ/",
+        "translation": "海滩",
+        "partOfSpeech": "名词",
+        "example": "Chaque matin, je me levais tôt et j'allais à la plage avec mon père.",
+        "exampleTranslation": "每天早上，我早早起床，和父亲一起去海滩。"
+      },
+      {
+        "word": "ramasser",
+        "pronunciation": "/ʁamase/",
+        "translation": "捡起，收集",
+        "partOfSpeech": "动词",
+        "example": "Nous regardions le soleil se lever et nous ramassions des coquillages.",
+        "exampleTranslation": "我们看着太阳升起，捡着贝壳。"
+      },
+      {
+        "word": "coquillage",
+        "pronunciation": "/kɔkijaʒ/",
+        "translation": "贝壳",
+        "partOfSpeech": "名词",
+        "example": "Nous regardions le soleil se lever et nous ramassions des coquillages.",
+        "exampleTranslation": "我们看着太阳升起，捡着贝壳。"
+      },
+      {
+        "word": "jour",
+        "pronunciation": "/ʒuʁ/",
+        "translation": "天，日子",
+        "partOfSpeech": "名词",
+        "example": "Un jour, quand j'avais dix ans, j'ai trouvé un coquillage très rare.",
+        "exampleTranslation": "有一天，在我十岁的时候，我发现了一个非常罕见的贝壳。"
+      },
+      {
+        "word": "rare",
+        "pronunciation": "/ʁaʁ/",
+        "translation": "罕见的，稀有的",
+        "partOfSpeech": "形容词",
+        "example": "Un jour, quand j'avais dix ans, j'ai trouvé un coquillage très rare.",
+        "exampleTranslation": "有一天，在我十岁的时候，我发现了一个非常罕见的贝壳。"
+      },
+      {
+        "word": "excité",
+        "pronunciation": "/ɛksite/",
+        "translation": "兴奋的，激动的",
+        "partOfSpeech": "形容词",
+        "example": "J'étais très excité et j'ai couru vers mon père pour le lui montrer.",
+        "exampleTranslation": "我非常兴奋，跑向父亲给他看。"
+      },
+      {
+        "word": "ce être",
+        "pronunciation": "/sə ɛtʁ/",
+        "translation": "这是（ce être 表示“这是”，用于指代前文提到的事物）",
+        "partOfSpeech": "代词",
+        "example": "Il a souri et m'a dit que c'était un souvenir précieux.",
+        "exampleTranslation": "他笑了，对我说这是一件珍贵的纪念品。"
+      },
+      {
+        "word": "précieux",
+        "pronunciation": "/pʁesjø/",
+        "translation": "珍贵的",
+        "partOfSpeech": "形容词",
+        "example": "Il a souri et m'a dit que c'était un souvenir précieux.",
+        "exampleTranslation": "他笑了，对我说这是一件珍贵的纪念品。"
+      },
+      {
+        "word": "triste",
+        "pronunciation": "/tʁist/",
+        "translation": "悲伤的，难过的",
+        "partOfSpeech": "形容词",
+        "example": "J'étais triste de laisser ma famille, mais j'étais aussi impatient de découvrir la ville.",
+        "exampleTranslation": "离开家人让我很难过，但我也迫不及待地想去探索这座城市。"
+      },
+      {
+        "word": "laisser",
+        "pronunciation": "/lese/",
+        "translation": "离开，留下",
+        "partOfSpeech": "动词",
+        "example": "J'étais triste de laisser ma famille, mais j'étais aussi impatient de découvrir la ville.",
+        "exampleTranslation": "离开家人让我很难过，但我也迫不及待地想去探索这座城市。"
+      },
+      {
+        "word": "impatient",
+        "pronunciation": "/ɛ̃pasjɑ̃/",
+        "translation": "迫不及待的，急切的",
+        "partOfSpeech": "形容词",
+        "example": "J'étais triste de laisser ma famille, mais j'étais aussi impatient de découvrir la ville.",
+        "exampleTranslation": "离开家人让我很难过，但我也迫不及待地想去探索这座城市。"
+      },
+      {
+        "word": "découvrir",
+        "pronunciation": "dekuvʁiʁ",
+        "translation": "发现，探索",
+        "partOfSpeech": "动词",
+        "example": "J'étais triste de laisser ma famille, mais j'étais aussi impatient de découvrir la ville.",
+        "exampleTranslation": "离开家人让我很难过，但我也迫不及待地想去探索这座城市。"
+      },
+      {
+        "word": "comme",
+        "pronunciation": "kɔm",
+        "translation": "作为，当作",
+        "partOfSpeech": "连词",
+        "example": "Aujourd'hui, je travaille comme ingénieur dans une grande entreprise.",
+        "exampleTranslation": "如今，我在一家大公司做工程师。"
+      },
+      {
+        "word": "entreprise",
+        "pronunciation": "ɑ̃tʁəpʁiz",
+        "translation": "企业，公司",
+        "partOfSpeech": "名词",
+        "example": "J'ai travaillé dans une petite entreprise pendant deux ans. Ensuite, j'ai décidé de changer pour une plus grande société.",
+        "exampleTranslation": "我在一家小公司工作了两年。然后，我决定换到一家更大的公司。"
+      },
+      {
+        "word": "nerveux",
+        "pronunciation": "nɛʁvø",
+        "translation": "紧张的，忐忑的",
+        "partOfSpeech": "形容词",
+        "example": "Quand j'ai commencé ce travail, j'étais nerveux mais déterminé.",
+        "exampleTranslation": "刚开始这份工作时，我很紧张，但也很坚定。"
+      },
+      {
+        "word": "déterminer",
+        "pronunciation": "detɛʁmine",
+        "translation": "使坚定；确定（此处为形容词 déterminé：坚定的）",
+        "partOfSpeech": "动词",
+        "example": "Quand j'ai commencé ce travail, j'étais nerveux mais déterminé.",
+        "exampleTranslation": "刚开始这份工作时，我很紧张，但也很坚定。"
+      },
+      {
+        "word": "encore",
+        "pronunciation": "ɑ̃kɔʁ",
+        "translation": "仍然，还",
+        "partOfSpeech": "副词",
+        "example": "Je me souviens encore de mon premier jour : il pleuvait et je suis arrivé en retard.",
+        "exampleTranslation": "我仍然记得我第一天上班的情景：当时下着雨，我还迟到了。"
+      },
+      {
+        "word": "premier",
+        "pronunciation": "pʁəmje",
+        "translation": "第一的，最初的",
+        "partOfSpeech": "形容词",
+        "example": "Je me souviens encore de mon premier jour : il pleuvait et je suis arrivé en retard.",
+        "exampleTranslation": "我仍然记得我第一天上班的情景：当时下着雨，我还迟到了。"
+      },
+      {
+        "word": "retard",
+        "pronunciation": "ʁətaʁ",
+        "translation": "迟到，延误",
+        "partOfSpeech": "名词",
+        "example": "Je me souviens encore de mon premier jour : il pleuvait et je suis arrivé en retard.",
+        "exampleTranslation": "我仍然记得我第一天上班的情景：当时下着雨，我还迟到了。"
+      },
+      {
+        "word": "asseoir",
+        "pronunciation": "aswaʁ",
+        "translation": "使坐下（s'asseoir：坐下）",
+        "partOfSpeech": "动词",
+        "example": "Bonjour, asseyez-vous. Parlez-moi de votre parcours.",
+        "exampleTranslation": "你好，请坐。跟我谈谈你的经历。"
+      },
+      {
+        "word": "votre",
+        "pronunciation": "vɔtʁ",
+        "translation": "你的，您的",
+        "partOfSpeech": "形容词",
+        "example": "Bonjour, asseyez-vous. Parlez-moi de votre parcours.",
+        "exampleTranslation": "你好，请坐。跟我谈谈你的经历。"
+      },
+      {
+        "word": "parcours",
+        "pronunciation": "paʁkuʁ",
+        "translation": "经历，履历",
+        "partOfSpeech": "名词",
+        "example": "Bonjour, asseyez-vous. Parlez-moi de votre parcours.",
+        "exampleTranslation": "你好，请坐。跟我谈谈你的经历。"
+      },
+      {
+        "word": "ingénierie",
+        "pronunciation": "ɛ̃ʒeniʁi",
+        "translation": "工程学",
+        "partOfSpeech": "名词",
+        "example": "Merci. Quand j'étais étudiant, j'étudiais l'ingénierie à l'université de Lyon. J'ai obtenu mon diplôme en 2015.",
+        "exampleTranslation": "谢谢。当我还是学生的时候，我在里昂大学学习工程学。我在2015年获得了文凭。"
+      },
+      {
+        "word": "obtenir",
+        "pronunciation": "ɔptəniʁ",
+        "translation": "获得，取得",
+        "partOfSpeech": "动词",
+        "example": "Merci. Quand j'étais étudiant, j'étudiais l'ingénierie à l'université de Lyon. J'ai obtenu mon diplôme en 2015.",
+        "exampleTranslation": "谢谢。当我还是学生的时候，我在里昂大学学习工程学。我在2015年获得了文凭。"
+      },
+      {
+        "word": "diplôme",
+        "pronunciation": "diplom",
+        "translation": "文凭，毕业证书",
+        "partOfSpeech": "名词",
+        "example": "Merci. Quand j'étais étudiant, j'étudiais l'ingénierie à l'université de Lyon. J'ai obtenu mon diplôme en 2015.",
+        "exampleTranslation": "谢谢。当我还是学生的时候，我在里昂大学学习工程学。我在2015年获得了文凭。"
+      },
+      {
+        "word": "changer",
+        "pronunciation": "ʃɑ̃ʒe",
+        "translation": "更换，换（工作/公司）",
+        "partOfSpeech": "动词",
+        "example": "J'ai travaillé dans une petite entreprise pendant deux ans. Ensuite, j'ai décidé de changer pour une plus grande société.",
+        "exampleTranslation": "我在一家小公司工作了两年。然后，我决定换到一家更大的公司。"
+      },
+      {
+        "word": "société",
+        "pronunciation": "sɔsjete",
+        "translation": "公司，企业",
+        "partOfSpeech": "名词",
+        "example": "J'ai travaillé dans une petite entreprise pendant deux ans. Ensuite, j'ai décidé de changer pour une plus grande société.",
+        "exampleTranslation": "我在一家小公司工作了两年。然后，我决定换到一家更大的公司。"
+      },
+      {
+        "word": "poste",
+        "pronunciation": "pɔst",
+        "translation": "职位，工作岗位",
+        "partOfSpeech": "名词",
+        "example": "Pourquoi avez-vous quitté ce poste ?",
+        "exampleTranslation": "你为什么离开那个职位？"
+      },
+      {
+        "word": "responsabilité",
+        "pronunciation": "ʁɛspɔ̃sabilite",
+        "translation": "责任，职责",
+        "partOfSpeech": "名词",
+        "example": "Je voulais plus de responsabilités. Quand j'ai commencé, j'étais timide, mais j'ai vite appris.",
+        "exampleTranslation": "我想要更多的责任。当我刚开始的时候，我很害羞，但我很快学会了。"
+      },
+      {
+        "word": "vite",
+        "pronunciation": "vit",
+        "translation": "很快，迅速地",
+        "partOfSpeech": "副词",
+        "example": "Je voulais plus de responsabilités. Quand j'ai commencé, j'étais timide, mais j'ai vite appris.",
+        "exampleTranslation": "我想要更多的责任。当我刚开始的时候，我很害羞，但我很快学会了。"
+      },
+      {
+        "word": "point",
+        "pronunciation": "pwɛ̃",
+        "translation": "点，方面（如优点、强项）",
+        "partOfSpeech": "名词",
+        "example": "Quels sont vos points forts ?",
+        "exampleTranslation": "你的优点是什么？"
+      },
+      {
+        "word": "travailleur",
+        "pronunciation": "tʁavajœʁ",
+        "translation": "勤奋的，勤劳的（工作者）",
+        "partOfSpeech": "名词",
+        "example": "Je suis travailleur et j'aime résoudre des problèmes. De plus, je parle anglais et un peu espagnol.",
+        "exampleTranslation": "我工作努力，喜欢解决问题。此外，我会说英语和一点西班牙语。"
+      },
+      {
+        "word": "résoudre",
+        "pronunciation": "ʁezudʁ",
+        "translation": "解决",
+        "partOfSpeech": "动词",
+        "example": "Je suis travailleur et j'aime résoudre des problèmes. De plus, je parle anglais et un peu espagnol.",
+        "exampleTranslation": "我工作努力，喜欢解决问题。此外，我会说英语和一点西班牙语。"
+      },
+      {
+        "word": "problème",
+        "pronunciation": "pʁɔblɛm",
+        "translation": "问题，难题",
+        "partOfSpeech": "名词",
+        "example": "Je suis travailleur et j'aime résoudre des problèmes. De plus, je parle anglais et un peu espagnol.",
+        "exampleTranslation": "我工作努力，喜欢解决问题。此外，我会说英语和一点西班牙语。"
+      },
+      {
+        "word": "espagnol",
+        "pronunciation": "ɛspaɲɔl",
+        "translation": "西班牙语",
+        "partOfSpeech": "名词",
+        "example": "Je suis travailleur et j'aime résoudre des problèmes. De plus, je parle anglais et un peu espagnol.",
+        "exampleTranslation": "我工作努力，喜欢解决问题。此外，我会说英语和一点西班牙语。"
+      },
+      {
+        "word": "contacter",
+        "pronunciation": "kɔ̃takte",
+        "translation": "联系，联络",
+        "partOfSpeech": "动词",
+        "example": "Très bien. Nous vous contacterons bientôt.",
+        "exampleTranslation": "很好。我们会尽快联系你。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复习：复合过去时与未完成过去时\n\n在本章中，我们学习了两种过去时态：**复合过去时**（passé composé）和**未完成过去时**（imparfait）。它们用于不同的语境，正确区分它们对于讲述个人经历至关重要。\n\n### 1. 复合过去时\n\n复合过去时用于表达**过去发生的具体动作**，通常有明确的开始和结束，强调动作的完成。构成：助动词（avoir或être）的现在时 + 过去分词。\n\n- 助动词为avoir时，过去分词通常不变：J'ai mangé une pomme.（我吃了一个苹果。）\n- 助动词为être时，过去分词需与主语性数配合：Elle est allée à Paris.（她去了巴黎。）\n\n**常用时间标记**：hier（昨天），l'année dernière（去年），il y a deux ans（两年前），soudain（突然），d'abord（首先），ensuite（然后），enfin（最后）。\n\n### 2. 未完成过去时\n\n未完成过去时用于**描述过去的背景、习惯性动作或持续状态**，不强调动作的完成。构成：将动词现在时第一人称复数（nous）的词尾 -ons 去掉，加上词尾：-ais, -ais, -ait, -ions, -iez, -aient。\n\n- 以 -er 动词为例：je parlais, tu parlais, il parlait, nous parlions, vous parliez, ils parlaient.\n- 不规则动词：être → j'étais, tu étais, il était, nous étions, vous étiez, ils étaient；avoir → j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient.\n\n**常用时间标记**：quand j'étais enfant（当我还是个孩子时），chaque jour（每天），souvent（经常），toujours（总是），pendant que（当……的时候）。\n\n### 3. 两种时态的对比\n\n| 用法 | 复合过去时 | 未完成过去时 |\n|------|------------|--------------|\n| 具体动作 | J'ai visité Paris. |  |\n| 背景描述 |  | Il faisait beau. |\n| 习惯动作 |  | Je jouais au foot. |\n| 动作与背景 | Quand je suis arrivé | il pleuvait |\n\n**注意**：在同一个句子中，未完成过去时描述背景，复合过去时描述打断背景的动作。例如：Je dormais quand le téléphone a sonné.（电话响时我正在睡觉。）\n\n### 4. 时间标记复习\n\n- 复合过去时：hier, l'année dernière, il y a deux ans, soudain, d'abord, ensuite, enfin.\n- 未完成过去时：quand j'étais enfant, chaque jour, souvent, toujours, pendant que.\n\n### 5. 综合应用\n\n在讲述个人经历时，通常先用未完成过去时描述背景（如年龄、环境、习惯），然后用复合过去时叙述具体事件。例如：\n\nQuand j'avais dix ans, j'ai trouvé un coquillage rare. （当我十岁时，我发现了一个稀有的贝壳。）\n\nJ'étais nerveux quand j'ai commencé mon travail. （当我开始工作时，我很紧张。）\n\n通过本课，你应该能够熟练运用这两种时态来讲述自己的经历。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quand j'______ enfant, je jouais souvent dans le jardin.",
+        "options": ["étais", "ai été", "suis", "serai"],
+        "answer": 0,
+        "explanation": "这里描述的是童年时的习惯性动作，应使用未完成过去时，且主语是je，être的未完成过去时为étais。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Hier, elle ______ au cinéma avec ses amis.",
+        "options": ["allait", "est allée", "va", "ira"],
+        "answer": 1,
+        "explanation": "Hier表示过去的具体时间，动作已完成，应使用复合过去时。主语elle是阴性，助动词用être，过去分词allée需配合。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Nous ______ (regarder) la télé quand le téléphone a sonné.",
+        "answer": "regardions",
+        "explanation": "这里描述的是过去正在进行的背景动作，使用未完成过去时。regarder的未完成过去时nous形式为regardions。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "L'année dernière, ils ______ (visiter) la tour Eiffel.",
+        "answer": "ont visité",
+        "explanation": "L'année dernière是复合过去时的典型时间标记，表示过去完成的动作。visiter的助动词是avoir，过去分词为visité。"
+      }
+    ]
+  },
+  "title": "第28课：综合应用：讲述个人经历"
+}

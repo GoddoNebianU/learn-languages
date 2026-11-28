@@ -1,0 +1,521 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "La politesse est une valeur centrale dans la culture française.",
+        "Par exemple, on dit toujours « bonjour » en entrant dans un magasin, même si on ne connaît pas le vendeur."
+      ],
+      [
+        "En France, il est impoli de tutoyer une personne qu'on ne connaît pas.",
+        "On utilise « vous » pour marquer le respect, surtout avec les personnes âgées ou les supérieurs."
+      ],
+      [
+        "Dans les pays asiatiques, la politesse passe souvent par des gestes, comme s'incliner.",
+        "En France, on se serre la main ou on fait la bise, selon le degré de familiarité."
+      ],
+      [
+        "Les Français apprécient les discussions animées, mais il faut éviter les sujets trop personnels.",
+        "Parler de politique ou de religion peut être délicat lors d'une première rencontre."
+      ],
+      [
+        "Pour réussir une conversation interculturelle, il est important d'être ouvert et curieux.",
+        "Ainsi, on peut découvrir les richesses de chaque culture sans commettre d'impair."
+      ]
+    ],
+    "translation": "礼貌是法国文化中的核心价值。例如，进入商店时总是说“您好”，即使不认识售货员。在法国，对不认识的人用“你”是不礼貌的。人们用“您”来表示尊重，尤其是对年长者或上级。在亚洲国家，礼貌往往通过手势表达，比如鞠躬。在法国，人们握手或贴面，取决于熟悉程度。法国人喜欢热烈的讨论，但应避免过于私人的话题。初次见面时谈论政治或宗教可能比较微妙。要成功进行跨文化对话，重要的是保持开放和好奇。这样，我们就能发现每种文化的丰富之处，而不会失礼。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": ["Salut ! Tu as passé un bon week-end ?"],
+        "translation": "嗨！你周末过得好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Li",
+        "sentences": [
+          "Oui, très bien. J'ai visité le musée du Louvre avec des amis français."
+        ],
+        "translation": "是的，很好。我和法国朋友参观了卢浮宫。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Génial ! Est-ce que tu as remarqué des différences culturelles ?"
+        ],
+        "translation": "太棒了！你注意到文化差异了吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Li",
+        "sentences": [
+          "Oui, par exemple, les Français se font la bise même quand ils se rencontrent pour la première fois."
+        ],
+        "translation": "是的，比如，法国人即使初次见面也会贴面。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "C'est vrai. Mais ça dépend des régions. À Paris, c'est souvent deux bises, alors qu'à Marseille, c'est trois ou quatre."
+        ],
+        "translation": "确实。但这取决于地区。在巴黎通常是两下，而在马赛则是三或四下。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Li",
+        "sentences": [
+          "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup."
+        ],
+        "translation": "有趣！在中国，我们握手或点头。我们不太有身体接触。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Je vois. Et pour la politesse verbale, qu'est-ce qui est important ?"
+        ],
+        "translation": "我明白了。那在言语礼貌方面，什么比较重要？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Li",
+        "sentences": [
+          "On utilise beaucoup « s'il vous plaît » et « merci », et on évite de dire « non » directement."
+        ],
+        "translation": "我们经常用“请”和“谢谢”，并且避免直接说“不”。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "En France, on dit aussi « bonjour » et « au revoir » systématiquement. C'est très important."
+        ],
+        "translation": "在法国，我们也习惯性地说“您好”和“再见”。这非常重要。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Li",
+        "sentences": [
+          "Merci pour ces conseils ! Je vais essayer de m'adapter."
+        ],
+        "translation": "谢谢你的建议！我会努力适应的。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "valeur",
+        "pronunciation": "/valœʁ/",
+        "translation": "价值观；价值",
+        "partOfSpeech": "名词",
+        "example": "La politesse est une valeur centrale dans la culture française.",
+        "exampleTranslation": "礼貌是法国文化中的核心价值。"
+      },
+      {
+        "word": "central",
+        "pronunciation": "/sɑ̃tʁal/",
+        "translation": "核心的；中心的",
+        "partOfSpeech": "形容词",
+        "example": "La politesse est une valeur centrale dans la culture française.",
+        "exampleTranslation": "礼貌是法国文化中的核心价值。"
+      },
+      {
+        "word": "culture",
+        "pronunciation": "/kyltyʁ/",
+        "translation": "文化",
+        "partOfSpeech": "名词",
+        "example": "La politesse est une valeur centrale dans la culture française.",
+        "exampleTranslation": "礼貌是法国文化中的核心价值。"
+      },
+      {
+        "word": "impoli",
+        "pronunciation": "/ɛ̃pɔli/",
+        "translation": "不礼貌的；无礼的",
+        "partOfSpeech": "形容词",
+        "example": "En France, il est impoli de tutoyer une personne qu'on ne connaît pas.",
+        "exampleTranslation": "在法国，用“你”称呼不认识的人是不礼貌的。"
+      },
+      {
+        "word": "que on",
+        "pronunciation": "/kə ɔ̃/",
+        "translation": "（关系代词）……的人；qu'on 即 que + on",
+        "partOfSpeech": "连词",
+        "example": "En France, il est impoli de tutoyer une personne qu'on ne connaît pas.",
+        "exampleTranslation": "在法国，用“你”称呼不认识的人是不礼貌的。"
+      },
+      {
+        "word": "marquer",
+        "pronunciation": "/maʁke/",
+        "translation": "表示；表明；标记",
+        "partOfSpeech": "动词",
+        "example": "On utilise « vous » pour marquer le respect, surtout avec les personnes âgées ou les supérieurs.",
+        "exampleTranslation": "人们用“您”来表示尊重，尤其是对年长者或上级。"
+      },
+      {
+        "word": "âgé",
+        "pronunciation": "/ɑʒe/",
+        "translation": "年长的；上了年纪的",
+        "partOfSpeech": "形容词",
+        "example": "On utilise « vous » pour marquer le respect, surtout avec les personnes âgées ou les supérieurs.",
+        "exampleTranslation": "人们用“您”来表示尊重，尤其是对年长者或上级。"
+      },
+      {
+        "word": "pays",
+        "pronunciation": "/pei/",
+        "translation": "国家",
+        "partOfSpeech": "名词",
+        "example": "Dans les pays asiatiques, la politesse passe souvent par des gestes, comme s'incliner.",
+        "exampleTranslation": "在亚洲国家，礼貌往往通过动作来表达，比如鞠躬。"
+      },
+      {
+        "word": "asiatique",
+        "pronunciation": "/azjatik/",
+        "translation": "亚洲的",
+        "partOfSpeech": "形容词",
+        "example": "Dans les pays asiatiques, la politesse passe souvent par des gestes, comme s'incliner.",
+        "exampleTranslation": "在亚洲国家，礼貌往往通过动作来表达，比如鞠躬。"
+      },
+      {
+        "word": "geste",
+        "pronunciation": "/ʒɛst/",
+        "translation": "动作；手势",
+        "partOfSpeech": "名词",
+        "example": "Dans les pays asiatiques, la politesse passe souvent par des gestes, comme s'incliner.",
+        "exampleTranslation": "在亚洲国家，礼貌往往通过动作来表达，比如鞠躬。"
+      },
+      {
+        "word": "incliner",
+        "pronunciation": "/ɛ̃kline/",
+        "translation": "鞠躬；使倾斜（s'incliner：弯腰行礼）",
+        "partOfSpeech": "动词",
+        "example": "Dans les pays asiatiques, la politesse passe souvent par des gestes, comme s'incliner.",
+        "exampleTranslation": "在亚洲国家，礼貌往往通过动作来表达，比如鞠躬。"
+      },
+      {
+        "word": "serrer",
+        "pronunciation": "/seʁe/",
+        "translation": "握（手）；紧握（se serrer la main：握手）",
+        "partOfSpeech": "动词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "main",
+        "pronunciation": "mɛ̃",
+        "translation": "手",
+        "partOfSpeech": "名词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "fait",
+        "pronunciation": "fɛ",
+        "translation": "做（faire 的变位形式，此处构成短语 faire la bise，意为“行贴面礼”）",
+        "partOfSpeech": "名词",
+        "example": "En France, on se serre la main ou on fait la bise, selon le degré de familiarité.",
+        "exampleTranslation": "在法国，人们握手或行贴面礼，视熟悉程度而定。"
+      },
+      {
+        "word": "bise",
+        "pronunciation": "biz",
+        "translation": "贴面礼（亲吻脸颊的问候方式）",
+        "partOfSpeech": "名词",
+        "example": "Oui, par exemple, les Français se font la bise même quand ils se rencontrent pour la première fois.",
+        "exampleTranslation": "是的，比如，法国人即使初次见面也会贴面。"
+      },
+      {
+        "word": "degré",
+        "pronunciation": "dəɡʁe",
+        "translation": "程度",
+        "partOfSpeech": "名词",
+        "example": "En France, on se serre la main ou on fait la bise, selon le degré de familiarité.",
+        "exampleTranslation": "在法国，人们握手或行贴面礼，视熟悉程度而定。"
+      },
+      {
+        "word": "familiarité",
+        "pronunciation": "familijaʁite",
+        "translation": "熟悉（程度）、亲近",
+        "partOfSpeech": "名词",
+        "example": "En France, on se serre la main ou on fait la bise, selon le degré de familiarité.",
+        "exampleTranslation": "在法国，人们握手或行贴面礼，视熟悉程度而定。"
+      },
+      {
+        "word": "Français",
+        "pronunciation": "fʁɑ̃sɛ",
+        "translation": "法国人",
+        "partOfSpeech": "名词",
+        "example": "Oui, par exemple, les Français se font la bise même quand ils se rencontrent pour la première fois.",
+        "exampleTranslation": "是的，比如，法国人即使初次见面也会贴面。"
+      },
+      {
+        "word": "discussion",
+        "pronunciation": "diskysjɔ̃",
+        "translation": "讨论、交谈",
+        "partOfSpeech": "名词",
+        "example": "Les Français apprécient les discussions animées, mais il faut éviter les sujets trop personnels.",
+        "exampleTranslation": "法国人喜欢热烈的讨论，但应避免过于私人的话题。"
+      },
+      {
+        "word": "animé",
+        "pronunciation": "anime",
+        "translation": "热烈的、活跃的",
+        "partOfSpeech": "形容词",
+        "example": "Les Français apprécient les discussions animées, mais il faut éviter les sujets trop personnels.",
+        "exampleTranslation": "法国人喜欢热烈的讨论，但应避免过于私人的话题。"
+      },
+      {
+        "word": "sujet",
+        "pronunciation": "syʒɛ",
+        "translation": "话题",
+        "partOfSpeech": "名词",
+        "example": "Les Français apprécient les discussions animées, mais il faut éviter les sujets trop personnels.",
+        "exampleTranslation": "法国人喜欢热烈的讨论，但应避免过于私人的话题。"
+      },
+      {
+        "word": "personnel",
+        "pronunciation": "pɛʁsɔnɛl",
+        "translation": "私人的",
+        "partOfSpeech": "形容词",
+        "example": "Les Français apprécient les discussions animées, mais il faut éviter les sujets trop personnels.",
+        "exampleTranslation": "法国人喜欢热烈的讨论，但应避免过于私人的话题。"
+      },
+      {
+        "word": "politique",
+        "pronunciation": "pɔlitik",
+        "translation": "政治",
+        "partOfSpeech": "名词",
+        "example": "Parler de politique ou de religion peut être délicat lors d'une première rencontre.",
+        "exampleTranslation": "初次见面时谈论政治或宗教可能会比较敏感。"
+      },
+      {
+        "word": "religion",
+        "pronunciation": "ʁəliʒjɔ̃",
+        "translation": "宗教",
+        "partOfSpeech": "名词",
+        "example": "Parler de politique ou de religion peut être délicat lors d'une première rencontre.",
+        "exampleTranslation": "初次见面时谈论政治或宗教可能会比较敏感。"
+      },
+      {
+        "word": "délicat",
+        "pronunciation": "/de.li.ka/",
+        "translation": "微妙的，棘手的",
+        "partOfSpeech": "形容词",
+        "example": "Parler de politique ou de religion peut être délicat lors d'une première rencontre.",
+        "exampleTranslation": "在初次见面时谈论政治或宗教可能会很棘手。"
+      },
+      {
+        "word": "lors",
+        "pronunciation": "/lɔʁ/",
+        "translation": "在……的时候",
+        "partOfSpeech": "副词",
+        "example": "Parler de politique ou de religion peut être délicat lors d'une première rencontre.",
+        "exampleTranslation": "在初次见面时谈论政治或宗教可能会很棘手。"
+      },
+      {
+        "word": "rencontre",
+        "pronunciation": "/ʁɑ̃.kɔ̃tʁ/",
+        "translation": "见面，相遇",
+        "partOfSpeech": "名词",
+        "example": "Parler de politique ou de religion peut être délicat lors d'une première rencontre.",
+        "exampleTranslation": "在初次见面时谈论政治或宗教可能会很棘手。"
+      },
+      {
+        "word": "conversation",
+        "pronunciation": "/kɔ̃.vɛʁ.sa.sjɔ̃/",
+        "translation": "对话，交谈",
+        "partOfSpeech": "名词",
+        "example": "Pour réussir une conversation interculturelle, il est important d'être ouvert et curieux.",
+        "exampleTranslation": "要想成功进行跨文化对话，保持开放和好奇是很重要的。"
+      },
+      {
+        "word": "interculturel",
+        "pronunciation": "/ɛ̃.tɛʁ.kyl.ty.ʁɛl/",
+        "translation": "跨文化的",
+        "partOfSpeech": "形容词",
+        "example": "Pour réussir une conversation interculturelle, il est important d'être ouvert et curieux.",
+        "exampleTranslation": "要想成功进行跨文化对话，保持开放和好奇是很重要的。"
+      },
+      {
+        "word": "ouvert",
+        "pronunciation": "/u.vɛʁ/",
+        "translation": "开放的，开明的",
+        "partOfSpeech": "形容词",
+        "example": "Pour réussir une conversation interculturelle, il est important d'être ouvert et curieux.",
+        "exampleTranslation": "要想成功进行跨文化对话，保持开放和好奇是很重要的。"
+      },
+      {
+        "word": "curieux",
+        "pronunciation": "/ky.ʁjø/",
+        "translation": "好奇的",
+        "partOfSpeech": "形容词",
+        "example": "Pour réussir une conversation interculturelle, il est important d'être ouvert et curieux.",
+        "exampleTranslation": "要想成功进行跨文化对话，保持开放和好奇是很重要的。"
+      },
+      {
+        "word": "commettre",
+        "pronunciation": "/kɔ.mɛtʁ/",
+        "translation": "犯（错误、过失）",
+        "partOfSpeech": "动词",
+        "example": "Ainsi, on peut découvrir les richesses de chaque culture sans commettre d'impair.",
+        "exampleTranslation": "这样，我们就能发现每种文化的丰富之处，而不会犯下失礼的错误。"
+      },
+      {
+        "word": "impair",
+        "pronunciation": "/ɛ̃.pɛʁ/",
+        "translation": "失礼，冒失的言行",
+        "partOfSpeech": "名词",
+        "example": "Ainsi, on peut découvrir les richesses de chaque culture sans commettre d'impair.",
+        "exampleTranslation": "这样，我们就能发现每种文化的丰富之处，而不会犯下失礼的错误。"
+      },
+      {
+        "word": "remarquer",
+        "pronunciation": "/ʁə.maʁ.ke/",
+        "translation": "注意到，察觉",
+        "partOfSpeech": "动词",
+        "example": "Génial ! Est-ce que tu as remarqué des différences culturelles ?",
+        "exampleTranslation": "太棒了！你注意到文化差异了吗？"
+      },
+      {
+        "word": "différence",
+        "pronunciation": "/di.fe.ʁɑ̃s/",
+        "translation": "差异，不同",
+        "partOfSpeech": "名词",
+        "example": "Génial ! Est-ce que tu as remarqué des différences culturelles ?",
+        "exampleTranslation": "太棒了！你注意到文化差异了吗？"
+      },
+      {
+        "word": "culturel",
+        "pronunciation": "/kyl.ty.ʁɛl/",
+        "translation": "文化的",
+        "partOfSpeech": "形容词",
+        "example": "Génial ! Est-ce que tu as remarqué des différences culturelles ?",
+        "exampleTranslation": "太棒了！你注意到文化差异了吗？"
+      },
+      {
+        "word": "Marseille",
+        "pronunciation": "maʁ.sɛj",
+        "translation": "马赛（法国南部城市）",
+        "partOfSpeech": "名词",
+        "example": "C'est vrai. Mais ça dépend des régions. À Paris, c'est souvent deux bises, alors qu'à Marseille, c'est trois ou quatre.",
+        "exampleTranslation": "确实。但这取决于地区。在巴黎通常是两下，而在马赛则是三或四下。"
+      },
+      {
+        "word": "quatre",
+        "pronunciation": "katʁ",
+        "translation": "四",
+        "partOfSpeech": "数词",
+        "example": "C'est vrai. Mais ça dépend des régions. À Paris, c'est souvent deux bises, alors qu'à Marseille, c'est trois ou quatre.",
+        "exampleTranslation": "确实。但这取决于地区。在巴黎通常是两下，而在马赛则是三或四下。"
+      },
+      {
+        "word": "Chine",
+        "pronunciation": "ʃin",
+        "translation": "中国",
+        "partOfSpeech": "名词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "hocher",
+        "pronunciation": "ɔ.ʃe",
+        "translation": "点（头）",
+        "partOfSpeech": "动词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "tête",
+        "pronunciation": "tɛt",
+        "translation": "头",
+        "partOfSpeech": "名词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "toucher",
+        "pronunciation": "tu.ʃe",
+        "translation": "触碰，接触",
+        "partOfSpeech": "动词",
+        "example": "Intéressant ! En Chine, on se serre la main ou on hoche la tête. On ne se touche pas beaucoup.",
+        "exampleTranslation": "有趣！在中国，我们握手或点头。我们不太有身体接触。"
+      },
+      {
+        "word": "verbal",
+        "pronunciation": "vɛʁ.bal",
+        "translation": "言语的，口头的",
+        "partOfSpeech": "形容词",
+        "example": "Je vois. Et pour la politesse verbale, qu'est-ce qui est important ?",
+        "exampleTranslation": "我明白了。那在言语礼貌方面，什么比较重要？"
+      },
+      {
+        "word": "directement",
+        "pronunciation": "di.ʁɛk.tə.mɑ̃",
+        "translation": "直接地",
+        "partOfSpeech": "副词",
+        "example": "On utilise beaucoup « s'il vous plaît » et « merci », et on évite de dire « non » directement.",
+        "exampleTranslation": "我们经常用“请”和“谢谢”，并且避免直接说“不”。"
+      },
+      {
+        "word": "systématiquement",
+        "pronunciation": "sis.te.ma.tik.mɑ̃",
+        "translation": "系统地；一贯地，总是",
+        "partOfSpeech": "副词",
+        "example": "En France, on dit aussi « bonjour » et « au revoir » systématiquement. C'est très important.",
+        "exampleTranslation": "在法国，我们也习惯性地说“您好”和“再见”。这非常重要。"
+      },
+      {
+        "word": "adapter",
+        "pronunciation": "a.dap.te",
+        "translation": "适应，调整（s'adapter：使自己适应）",
+        "partOfSpeech": "动词",
+        "example": "Merci pour ces conseils ! Je vais essayer de m'adapter.",
+        "exampleTranslation": "谢谢你的建议！我会努力适应的。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 法语文化中的礼貌策略与跨文化交际\n\n在跨文化交际中，了解目标语言的礼貌策略至关重要。法语有一套复杂的礼貌体系，主要体现在以下几个方面：\n\n### 1. 人称代词的选择：您（vous）与你（tu）\n\n法语中，**vous** 用于正式场合或对不熟悉的人，**tu** 用于朋友、家人或同龄人。初次见面时，除非对方主动提议，否则应使用 **vous**。例如：\n\n- 正式：*Comment allez-vous ?*（您好吗？）\n- 非正式：*Comment vas-tu ?*（你好吗？）\n\n在跨文化交际中，法国人可能觉得美国人过于随意地使用 **tu**，而亚洲人可能觉得法国人过于直接。\n\n### 2. 礼貌用语与禁忌\n\n法语中常用的礼貌表达包括：\n\n- **Bonjour**（您好）——进入任何场所时都必须说。\n- **S'il vous plaît**（请）——请求时使用。\n- **Merci**（谢谢）——表达感谢。\n- **Excusez-moi**（打扰一下）——引起注意或道歉。\n\n避免直接说 **non**（不），可以用 **Je ne suis pas sûr**（我不确定）或 **Peut-être**（也许）来缓和语气。\n\n### 3. 非语言交际\n\n在法国，贴面礼（la bise）是常见的问候方式，但次数因地区而异：巴黎通常两下，马赛三到四下。握手则更正式，适用于商务场合。\n\n### 4. 跨文化对比\n\n| 方面 | 法国 | 中国 |\n|------|------|------|\n| 问候 | 贴面、握手 | 握手、点头 |\n| 称呼 | 对陌生人用 vous | 对陌生人用“您” |\n| 礼貌用语 | Bonjour, Merci | 你好，谢谢 |\n| 话题禁忌 | 政治、宗教、收入 | 家庭、年龄、收入 |\n\n### 5. 实用句型\n\n- 询问文化差异：*Quelles sont les différences culturelles ?*（有哪些文化差异？）\n- 表达适应：*Je vais essayer de m'adapter.*（我会努力适应。）\n- 礼貌地表达不同意见：*Je comprends, mais je pense que...*（我理解，但我认为……）\n\n掌握这些策略有助于在跨文化交际中避免误解，建立良好关系。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "在法国，对不熟悉的人应该使用哪个主语人称代词？",
+        "options": ["tu", "vous", "il", "elle"],
+        "answer": 1,
+        "explanation": "在法语中，对不熟悉的人或正式场合应使用“vous”表示尊重。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "以下哪句话是礼貌地表达不同意见？",
+        "options": [
+          "Non, c'est faux.",
+          "Je ne suis pas d'accord.",
+          "Je comprends, mais je pense que...",
+          "Tu as tort."
+        ],
+        "answer": 2,
+        "explanation": "“Je comprends, mais je pense que...”先表示理解，再委婉表达不同观点，符合礼貌策略。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "进入法国商店时，应该说的第一个词是：______。",
+        "answer": "Bonjour",
+        "explanation": "在法国，进入任何场所时都应先说“Bonjour”以示礼貌。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "在法国，朋友之间常见的问候方式是______（贴面礼）。",
+        "answer": "la bise",
+        "explanation": "“la bise”指贴面礼，是法国常见的非正式问候方式。"
+      }
+    ]
+  },
+  "title": "第47课：文化对比与跨文化交际"
+}

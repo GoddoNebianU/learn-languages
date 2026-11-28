@@ -1,0 +1,304 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Ce soir, nous dînons au restaurant « Le Petit Jardin ».",
+        "Nous avons réservé une table pour deux personnes.",
+        "Le serveur nous accueille avec un grand sourire."
+      ],
+      [
+        "Il nous apporte la carte et nous demande si nous voulons boire quelque chose.",
+        "Je commande un verre de vin rouge, et mon ami prend de l'eau minérale.",
+        "Nous choisissons aussi une entrée : une salade de chèvre chaud."
+      ],
+      [
+        "Comme plat principal, je prends le poulet rôti, et lui, il prend le poisson du jour.",
+        "Le serveur nous demande : « Vous voulez du dessert ? »",
+        "Nous répondons que nous allons voir après le repas."
+      ],
+      [
+        "Le repas est délicieux, nous le finissons rapidement.",
+        "Nous demandons l'addition, et le serveur nous l'apporte tout de suite.",
+        "Nous laissons un pourboire et nous quittons le restaurant très satisfaits."
+      ]
+    ],
+    "translation": "今晚，我们在“小花园”餐厅吃晚饭。我们订了一张两人桌。服务员微笑着迎接我们。他给我们拿来菜单，问我们是否想喝点什么。我点了一杯红酒，我的朋友点了矿泉水。我们还选了一道前菜：热羊奶酪沙拉。主菜我点了烤鸡，他点了今日鲜鱼。服务员问我们：“你们要甜点吗？”我们回答饭后再说。饭菜很美味，我们很快就吃完了。我们要求结账，服务员立刻给我们拿来了。我们留了小费，非常满意地离开了餐厅。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Serveur",
+        "sentences": ["Bonsoir, messieurs. Vous avez réservé ?"],
+        "translation": "晚上好，先生们。你们预订了吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Oui, nous avons réservé une table pour deux. Vous nous l'avez confirmée par téléphone."
+        ],
+        "translation": "是的，我们订了一张两人桌。您通过电话向我们确认了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Serveur",
+        "sentences": [
+          "Parfait, je vous la montre. Suivez-moi, s'il vous plaît."
+        ],
+        "translation": "好的，我带你们去看。请跟我来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": ["Merci. Est-ce que vous avez un menu végétarien ?"],
+        "translation": "谢谢。你们有素食菜单吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Serveur",
+        "sentences": [
+          "Oui, nous en avons un. Je vous l'apporte tout de suite."
+        ],
+        "translation": "有的，我们有一份。我马上给您拿来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Très bien. Nous allons prendre l'entrée et le plat du jour. Vous nous les recommandez ?"
+        ],
+        "translation": "很好。我们要点前菜和今日主菜。您给我们推荐吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Serveur",
+        "sentences": [
+          "Oui, je vous les recommande vivement. Et comme boisson ?"
+        ],
+        "translation": "是的，我强烈推荐给你们。饮料呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Nous prenons une bouteille d'eau et deux verres de vin rouge. Vous pouvez nous les apporter en même temps que l'entrée."
+        ],
+        "translation": "我们要一瓶水和两杯红酒。您可以和前菜一起给我们拿来。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Serveur",
+        "sentences": ["Entendu. Vous voulez voir la carte des desserts ?"],
+        "translation": "好的。你们要看甜点菜单吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Client",
+        "sentences": [
+          "Oui, apportez-la-nous après le repas, s'il vous plaît. Et l'addition aussi, nous la réglerons ensemble."
+        ],
+        "translation": "好的，饭后请给我们拿来。账单也是，我们一起结。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "accueillir",
+        "pronunciation": "akœjiʁ",
+        "translation": "接待，迎接",
+        "partOfSpeech": "动词",
+        "example": "Le serveur nous accueille avec un grand sourire.",
+        "exampleTranslation": "服务员面带灿烂的微笑迎接我们。"
+      },
+      {
+        "word": "minéral",
+        "pronunciation": "mineʁal",
+        "translation": "矿物的（eau minérale：矿泉水）",
+        "partOfSpeech": "形容词",
+        "example": "Je commande un verre de vin rouge, et mon ami prend de l'eau minérale.",
+        "exampleTranslation": "我点了一杯红酒，我朋友点了矿泉水。"
+      },
+      {
+        "word": "entrée",
+        "pronunciation": "ɑ̃tʁe",
+        "translation": "头盘，前菜",
+        "partOfSpeech": "名词",
+        "example": "Très bien. Nous allons prendre l'entrée et le plat du jour. Vous nous les recommandez ?",
+        "exampleTranslation": "很好。我们要点前菜和今日主菜。您给我们推荐吗？"
+      },
+      {
+        "word": "chèvre",
+        "pronunciation": "ʃɛvʁ",
+        "translation": "山羊（chèvre chaud：热山羊奶酪）",
+        "partOfSpeech": "名词",
+        "example": "Nous choisissons aussi une entrée : une salade de chèvre chaud.",
+        "exampleTranslation": "我们还选了一道前菜：热山羊奶酪沙拉。"
+      },
+      {
+        "word": "poulet",
+        "pronunciation": "pulɛ",
+        "translation": "鸡肉，鸡",
+        "partOfSpeech": "名词",
+        "example": "Comme plat principal, je prends le poulet rôti, et lui, il prend le poisson du jour.",
+        "exampleTranslation": "作为主菜，我要烤鸡，他则点今日鲜鱼。"
+      },
+      {
+        "word": "rôti",
+        "pronunciation": "ʁoti",
+        "translation": "烤的（poulet rôti：烤鸡）",
+        "partOfSpeech": "形容词",
+        "example": "Comme plat principal, je prends le poulet rôti, et lui, il prend le poisson du jour.",
+        "exampleTranslation": "作为主菜，我要烤鸡，他则点今日鲜鱼。"
+      },
+      {
+        "word": "poisson",
+        "pronunciation": "pwasɔ̃",
+        "translation": "鱼",
+        "partOfSpeech": "名词",
+        "example": "Comme plat principal, je prends le poulet rôti, et lui, il prend le poisson du jour.",
+        "exampleTranslation": "作为主菜，我要烤鸡，他则点今日鲜鱼。"
+      },
+      {
+        "word": "rapidement",
+        "pronunciation": "ʁapidmɑ̃",
+        "translation": "迅速地，很快地",
+        "partOfSpeech": "副词",
+        "example": "Le repas est délicieux, nous le finissons rapidement.",
+        "exampleTranslation": "饭菜很美味，我们很快就吃完了。"
+      },
+      {
+        "word": "addition",
+        "pronunciation": "adisjɔ̃",
+        "translation": "账单",
+        "partOfSpeech": "名词",
+        "example": "Oui, apportez-la-nous après le repas, s'il vous plaît. Et l'addition aussi, nous la réglerons ensemble.",
+        "exampleTranslation": "好的，饭后请给我们拿来。账单也是，我们一起结。"
+      },
+      {
+        "word": "pourboire",
+        "pronunciation": "puʁbwaʁ",
+        "translation": "小费",
+        "partOfSpeech": "名词",
+        "example": "Nous laissons un pourboire et nous quittons le restaurant très satisfaits.",
+        "exampleTranslation": "我们留下小费，非常满意地离开了餐厅。"
+      },
+      {
+        "word": "satisfait",
+        "pronunciation": "satisfɛ",
+        "translation": "满意的",
+        "partOfSpeech": "形容词",
+        "example": "Nous laissons un pourboire et nous quittons le restaurant très satisfaits.",
+        "exampleTranslation": "我们留下小费，非常满意地离开了餐厅。"
+      },
+      {
+        "word": "bonsoir",
+        "pronunciation": "bɔ̃swaʁ",
+        "translation": "晚上好（晚间问候语）",
+        "partOfSpeech": "名词",
+        "example": "Bonsoir, messieurs. Vous avez réservé ?",
+        "exampleTranslation": "晚上好，先生们。你们预订了吗？"
+      },
+      {
+        "word": "confirmer",
+        "pronunciation": "/kɔ̃.fiʁ.me/",
+        "translation": "确认",
+        "partOfSpeech": "动词",
+        "example": "Oui, nous avons réservé une table pour deux. Vous nous l'avez confirmée par téléphone.",
+        "exampleTranslation": "是的，我们订了一张两人桌。您通过电话向我们确认了。"
+      },
+      {
+        "word": "menu",
+        "pronunciation": "/mə.ny/",
+        "translation": "菜单",
+        "partOfSpeech": "名词",
+        "example": "Merci. Est-ce que vous avez un menu végétarien ?",
+        "exampleTranslation": "谢谢。你们有素食菜单吗？"
+      },
+      {
+        "word": "végétarien",
+        "pronunciation": "/ve.ʒe.ta.ʁjɛ̃/",
+        "translation": "素食的",
+        "partOfSpeech": "形容词",
+        "example": "Merci. Est-ce que vous avez un menu végétarien ?",
+        "exampleTranslation": "谢谢。你们有素食菜单吗？"
+      },
+      {
+        "word": "recommander",
+        "pronunciation": "/ʁə.kɔ.mɑ̃.de/",
+        "translation": "推荐",
+        "partOfSpeech": "动词",
+        "example": "Très bien. Nous allons prendre l'entrée et le plat du jour. Vous nous les recommandez ?",
+        "exampleTranslation": "很好。我们要点前菜和今日主菜。您给我们推荐吗？"
+      },
+      {
+        "word": "vivement",
+        "pronunciation": "/viv.mɑ̃/",
+        "translation": "强烈地，极力地",
+        "partOfSpeech": "副词",
+        "example": "Oui, je vous les recommande vivement. Et comme boisson ?",
+        "exampleTranslation": "是的，我强烈推荐给你们。饮料呢？"
+      },
+      {
+        "word": "même",
+        "pronunciation": "/mɛm/",
+        "translation": "相同的，同样的",
+        "partOfSpeech": "形容词",
+        "example": "Nous prenons une bouteille d'eau et deux verres de vin rouge. Vous pouvez nous les apporter en même temps que l'entrée.",
+        "exampleTranslation": "我们要一瓶水和两杯红酒。您可以和前菜一起给我们拿来。"
+      },
+      {
+        "word": "entendre",
+        "pronunciation": "/ɑ̃.tɑ̃dʁ/",
+        "translation": "听见；明白（此处为固定表达 Entendu，意为“好的，明白了”）",
+        "partOfSpeech": "动词",
+        "example": "Entendu. Vous voulez voir la carte des desserts ?",
+        "exampleTranslation": "好的。你们要看甜点菜单吗？"
+      },
+      {
+        "word": "régler",
+        "pronunciation": "/ʁe.ɡle/",
+        "translation": "支付，结账",
+        "partOfSpeech": "动词",
+        "example": "Oui, apportez-la-nous après le repas, s'il vous plaît. Et l'addition aussi, nous la réglerons ensemble.",
+        "exampleTranslation": "好的，饭后请给我们拿来。账单也是，我们一起结。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 法语代词综合复习\n\n本课我们复习法语中各类代词的用法，重点是在真实对话中如何用代词简化表达，避免重复。\n\n### 1. 直接宾语代词 (COD)\n\n直接宾语代词代替动词的直接宾语，常见的有：**me, te, le, la, nous, vous, les**。\n\n- 位置：放在相关动词前。\n- 例子：\n  - Tu vois **le film** ? → Tu **le** vois ?\n  - Elle achète **les fleurs** ? → Elle **les** achète ?\n\n**注意**：在复合过去时中，直接宾语代词位于助动词前，且过去分词要与提前的直接宾语代词性数配合。\n- J'ai vu **la voiture**. → Je **l'**ai vue.\n- J'ai mangé **les gâteaux**. → Je **les** ai mangés.\n\n### 2. 间接宾语代词 (COI)\n\n间接宾语代词代替动词的间接宾语（通常由介词 à 引导），常见的有：**me, te, lui, nous, vous, leur**。\n\n- 位置：同样放在相关动词前。\n- 例子：\n  - Il parle à **sa mère** ? → Il **lui** parle ?\n  - Nous téléphonons à **nos amis** ? → Nous **leur** téléphonons ?\n\n**注意**：间接宾语代词在复合过去时中不影响过去分词配合。\n- J'ai parlé à **Marie**. → Je **lui** ai parlé. (parlé 不变)\n\n### 3. 代词 y 和 en\n\n- **y** 代替地点或 à + 名词：\n  - Je vais **à Paris**. → J'**y** vais.\n  - Il pense **à son travail**. → Il **y** pense.\n- **en** 代替数量或 de + 名词：\n  - Tu veux **du café** ? → Tu **en** veux ?\n  - J'ai **trois frères**. → J'**en** ai trois.\n\n### 4. 双代词顺序\n\n当句子中同时出现两个代词时，顺序如下：\n\n| 顺序 | 1 | 2 | 3 | 4 | 5 |\n|------|---|---|---|---|---|\n| 代词 | me, te, se, nous, vous | le, la, les | lui, leur | y | en |\n\n例如：\n- Il **me le** donne. (他把它给我。)\n- Nous **vous les** envoyons. (我们把它们寄给你们。)\n- Je **lui en** parle. (我跟他谈这个。)\n\n### 5. 命令式中的代词\n\n在肯定命令式中，代词放在动词后，并用连字符连接；在否定命令式中，代词放在动词前。\n\n- 肯定：Donne-**le**-moi ! (把它给我！)\n- 否定：Ne **me le** donne pas ! (别把它给我！)\n\n### 6. 综合应用示例\n\n- 原句：Tu as réservé la table pour nous ?\n- 简化：Tu **l'**as réservée pour nous ?\n\n- 原句：Il y a des desserts ?\n- 简化：Il **y en** a ?\n\n掌握这些代词，能让你的法语表达更地道、更简洁。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Tu as vu Marie et Paul ? Oui, je ______ ai vus hier.",
+        "options": ["les", "leur", "lui", "y"],
+        "answer": 0,
+        "explanation": "直接宾语代词 les 代替 Marie et Paul，且过去分词 vus 与提前的直接宾语配合。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Il a parlé à ses parents ? Oui, il ______ a parlé.",
+        "options": ["les", "leur", "lui", "y"],
+        "answer": 1,
+        "explanation": "间接宾语代词 leur 代替 à ses parents，且过去分词 parlé 不配合。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Tu vas à la boulangerie ? Oui, j'______ vais.",
+        "answer": "y",
+        "explanation": "代词 y 代替地点 à la boulangerie。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Elle veut du gâteau ? Oui, elle ______ veut.",
+        "answer": "en",
+        "explanation": "代词 en 代替部分冠词 du gâteau 引导的数量。"
+      }
+    ]
+  },
+  "title": "第36课：综合应用：使用代词简化对话"
+}

@@ -1,0 +1,121 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Si Marcus adesset, laeti essemus.",
+        "Sed Marcus abest, itaque tristes sumus.",
+        "Si pecuniam haberem, librum emerem."
+      ],
+      [
+        "Nunc autem pecunia mihi deest.",
+        "Si heri venisses, te vidissem.",
+        "Sed heri non venisti."
+      ],
+      [
+        "Si cras venias, te videam.",
+        "Si cras venires, te viderem.",
+        "Haec omnia cogitamus."
+      ]
+    ],
+    "translation": "如果马库斯在场，我们会很高兴。但是马库斯不在，所以我们很悲伤。如果我有钱，我就会买书。但现在我没钱。如果你昨天来了，我就会看见你。但你昨天没来。如果你明天来，我可能会见你。如果你明天来（但不太可能），我就会见你。我们思考所有这些事情。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marcus",
+        "sentences": ["Si Romae nunc essem, ad forum irem."],
+        "translation": "如果我现在在罗马，我就会去广场。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego quoque, si possem, tecum irem."],
+        "translation": "我也是，如果我能，我会和你一起去。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Sed nunc in villa sumus, non Romae."],
+        "translation": "但现在我们在乡间别墅，不在罗马。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Si heri me vocavisses, ad te venissem."],
+        "translation": "如果你昨天叫了我，我就会来你这里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Ignosce mihi; non potui te vocare."],
+        "translation": "原谅我；我没能叫你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Si cras me voces, laeta sim."],
+        "translation": "如果你明天叫我，我会很高兴。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Certe te vocabo, si tempus habebo."],
+        "translation": "如果我有时间，我一定会叫你。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Si tempus non habebis, alio die veniam."],
+        "translation": "如果你没有时间，我就改天来。",
+        "gender": "female"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 非真实条件句（虚拟式）\n\n非真实条件句表达与事实相反或不太可能实现的情况。与真实条件句（使用陈述式）不同，非真实条件句使用虚拟式。根据时间的不同，分为三类：\n\n### 1. 现在时非真实条件句\n表示与现在事实相反的情况。结构：\n- 条件从句：虚拟式未完成时（imperfect subjunctive）\n- 主句：虚拟式未完成时\n\n例如：\n- **Si Marcus adesset, laeti essemus.**（如果马库斯在场，我们会很高兴。）——事实上马库斯不在场。\n- **Si pecuniam haberem, librum emerem.**（如果我有钱，我就会买书。）——事实上我没钱。\n\n### 2. 过去时非真实条件句\n表示与过去事实相反的情况。结构：\n- 条件从句：虚拟式过去完成时（pluperfect subjunctive）\n- 主句：虚拟式过去完成时\n\n例如：\n- **Si heri venisses, te vidissem.**（如果你昨天来了，我就会看见你。）——事实上你昨天没来。\n\n### 3. 将来时非真实条件句\n表示将来不太可能或假设的情况。结构有两种：\n- 条件从句：虚拟式现在时（present subjunctive），主句：虚拟式现在时（表示可能性较小）\n- 条件从句：虚拟式未完成时，主句：虚拟式未完成时（表示可能性更小或纯假设）\n\n例如：\n- **Si cras venias, te videam.**（如果你明天来，我可能会见你。）——可能性较小。\n- **Si cras venires, te viderem.**（如果你明天来，我就会见你。）——几乎不可能。\n\n### 虚拟式形式回顾\n\n#### 动词 sum（是）的虚拟式\n| 时态 | 单数1 | 单数2 | 单数3 | 复数1 | 复数2 | 复数3 |\n|------|-------|-------|-------|-------|-------|-------|\n| 现在时 | sim | sīs | sit | sīmus | sītis | sint |\n| 未完成时 | essem | essēs | esset | essēmus | essētis | essent |\n| 完成时 | fuerim | fuerīs | fuerit | fuerīmus | fuerītis | fuerint |\n| 过去完成时 | fuissem | fuissēs | fuisset | fuissēmus | fuissētis | fuissent |\n\n#### 第一变位动词（如 amō, amāre）的虚拟式\n| 时态 | 单数1 | 单数2 | 单数3 | 复数1 | 复数2 | 复数3 |\n|------|-------|-------|-------|-------|-------|-------|\n| 现在时 | amem | amēs | amet | amēmus | amētis | ament |\n| 未完成时 | amārem | amārēs | amāret | amārēmus | amārētis | amārent |\n| 完成时 | amāverim | amāverīs | amāverit | amāverīmus | amāverītis | amāverint |\n| 过去完成时 | amāvissem | amāvissēs | amāvisset | amāvissēmus | amāvissētis | amāvissent |\n\n#### 第二变位动词（如 habeō, habēre）的虚拟式\n| 时态 | 单数1 | 单数2 | 单数3 | 复数1 | 复数2 | 复数3 |\n|------|-------|-------|-------|-------|-------|-------|\n| 现在时 | habeam | habeās | habeat | habeāmus | habeātis | habeant |\n| 未完成时 | habērem | habērēs | habēret | habērēmus | habērētis | habērent |\n| 完成时 | habuerim | habuerīs | habuerit | habuerīmus | habuerītis | habuerint |\n| 过去完成时 | habuissem | habuissēs | habuisset | habuissēmus | habuissētis | habuissent |\n\n### 注意\n- 条件从句通常由 **si**（如果）引导，但 **nisi**（除非）也可用于否定条件。\n- 虚拟式未完成时和过去完成时的形式与陈述式完成时和过去完成时不同，需仔细区分。\n- 在翻译时，中文常用“如果……就……”的结构，但需根据语境判断是真实还是非真实条件。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选出正确的虚拟式未完成时形式：si Marcus ______, laeti essemus.",
+        "options": ["adest", "adesset", "aderat", "adfuerit"],
+        "answer": 1,
+        "explanation": "非真实条件句现在时要求条件从句使用虚拟式未完成时，adesset 是 adsum 的虚拟式未完成时第三人称单数。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选出正确的虚拟式过去完成时形式：si heri ______, te vidissem.",
+        "options": ["venis", "venires", "venisses", "venisti"],
+        "answer": 2,
+        "explanation": "非真实条件句过去时要求条件从句使用虚拟式过去完成时，venisses 是 venio 的虚拟式过去完成时第二人称单数。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用所给动词的适当虚拟式形式填空：Si pecuniam ______ (habeō), librum emerem.",
+        "answer": "haberem",
+        "explanation": "非真实条件句现在时，条件从句用虚拟式未完成时，habeō 的第一人称单数虚拟式未完成时为 haberem。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "用所给动词的适当虚拟式形式填空：Si cras ______ (veniō), te videam.",
+        "answer": "venias",
+        "explanation": "将来时非真实条件句（可能性较小），条件从句用虚拟式现在时，veniō 的第二人称单数虚拟式现在时为 venias。"
+      }
+    ]
+  },
+  "title": "第47课：非真实条件句",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "absum",
+        "pronunciation": "/ˈab.sum/",
+        "translation": "缺席，不在",
+        "partOfSpeech": "动词",
+        "example": "Sed Marcus abest, itaque tristes sumus.",
+        "exampleTranslation": "但是马库斯不在，所以我们很伤心。"
+      }
+    ]
+  }
+}

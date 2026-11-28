@@ -1,0 +1,257 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Hier, il faisait beau et chaud.",
+        "Je suis allé au parc avec mon ami Paul.",
+        "Nous voulions faire une promenade."
+      ],
+      [
+        "Pendant que nous marchions, nous avons vu un petit chien.",
+        "Le chien avait l'air perdu et il pleurait.",
+        "Paul a demandé à une dame si elle connaissait ce chien."
+      ],
+      [
+        "La dame a répondu qu'elle ne le connaissait pas.",
+        "Alors, nous avons décidé d'emmener le chien chez le vétérinaire.",
+        "Le vétérinaire a trouvé une puce électronique."
+      ],
+      [
+        "Il a téléphoné au propriétaire, qui est arrivé tout de suite.",
+        "Le propriétaire était très content et il nous a remerciés.",
+        "Nous étions fatigués mais heureux."
+      ]
+    ],
+    "translation": "昨天，天气晴朗又温暖。我和我的朋友保罗去了公园。我们想散散步。当我们散步时，我们看到了一只小狗。这只狗看起来迷路了，它在哭。保罗问了一位女士是否认识这只狗。女士回答说她不认识。于是，我们决定把狗带到兽医那里。兽医找到了一个电子芯片。他给主人打了电话，主人立刻就到了。主人非常高兴，他感谢了我们。我们很累但很开心。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Tu te souviens de ma promenade au parc hier avec un ami ?"
+        ],
+        "translation": "你还记得我昨天和一个朋友在公园的散步吗？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Oui, il faisait très beau ce jour-là."],
+        "translation": "是的，那天天气非常好。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Quand nous marchions, mon ami et moi, nous avons trouvé un chien perdu."
+        ],
+        "translation": "当我们散步时，我和我的朋友发现了一只迷路的狗。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Ah oui, le pauvre ! Il pleurait, n'est-ce pas ?"],
+        "translation": "啊对，可怜的家伙！它在哭，是吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Exactement. Nous avons demandé à une dame si elle le connaissait."
+        ],
+        "translation": "没错。我们问了一位女士是否认识它。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["Et elle a répondu qu'elle ne le connaissait pas."],
+        "translation": "她回答说不认识。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": ["Puis, nous avons emmené le chien chez le vétérinaire."],
+        "translation": "然后，我们把狗带到了兽医那里。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Le vétérinaire a trouvé une puce électronique, c'est ça ?"
+        ],
+        "translation": "兽医找到了一个电子芯片，对吧？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, et il a appelé le propriétaire, qui est venu immédiatement."
+        ],
+        "translation": "是的，他给主人打了电话，主人立刻来了。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": ["C'était une belle histoire ! Nous étions des héros."],
+        "translation": "这是一个美好的故事！我们是英雄。",
+        "gender": "female"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "air",
+        "pronunciation": "ɛʁ",
+        "translation": "神态，样子",
+        "partOfSpeech": "名词",
+        "example": "Le chien avait l'air perdu et il pleurait.",
+        "exampleTranslation": "那只狗一副茫然若失的样子，它哭了。"
+      },
+      {
+        "word": "perdre",
+        "pronunciation": "pɛʁdʁ",
+        "translation": "丢失的（过去分词作形容词，perdu：走失的）",
+        "partOfSpeech": "动词",
+        "example": "Quand nous marchions, mon ami et moi, nous avons trouvé un chien perdu.",
+        "exampleTranslation": "当我们散步时，我和我的朋友发现了一只迷路的狗。"
+      },
+      {
+        "word": "pleurer",
+        "pronunciation": "plø.ʁe",
+        "translation": "哭泣",
+        "partOfSpeech": "动词",
+        "example": "Ah oui, le pauvre ! Il pleurait, n'est-ce pas ?",
+        "exampleTranslation": "啊对，可怜的家伙！它在哭，是吗？"
+      },
+      {
+        "word": "dame",
+        "pronunciation": "dam",
+        "translation": "女士",
+        "partOfSpeech": "名词",
+        "example": "Exactement. Nous avons demandé à une dame si elle le connaissait.",
+        "exampleTranslation": "没错。我们问了一位女士是否认识它。"
+      },
+      {
+        "word": "emmener",
+        "pronunciation": "ɑ̃m.ne",
+        "translation": "带走，带去",
+        "partOfSpeech": "动词",
+        "example": "Puis, nous avons emmené le chien chez le vétérinaire.",
+        "exampleTranslation": "然后，我们把狗带到了兽医那里。"
+      },
+      {
+        "word": "vétérinaire",
+        "pronunciation": "ve.te.ʁi.nɛʁ",
+        "translation": "兽医",
+        "partOfSpeech": "名词",
+        "example": "Puis, nous avons emmené le chien chez le vétérinaire.",
+        "exampleTranslation": "然后，我们把狗带到了兽医那里。"
+      },
+      {
+        "word": "puce",
+        "pronunciation": "pys",
+        "translation": "芯片（电子芯片）",
+        "partOfSpeech": "名词",
+        "example": "Le vétérinaire a trouvé une puce électronique, c'est ça ?",
+        "exampleTranslation": "兽医找到了一个电子芯片，对吧？"
+      },
+      {
+        "word": "électronique",
+        "pronunciation": "e.lɛk.tʁɔ.nik",
+        "translation": "电子的",
+        "partOfSpeech": "形容词",
+        "example": "Le vétérinaire a trouvé une puce électronique, c'est ça ?",
+        "exampleTranslation": "兽医找到了一个电子芯片，对吧？"
+      },
+      {
+        "word": "propriétaire",
+        "pronunciation": "pʁɔ.pʁi.je.tɛʁ",
+        "translation": "主人，所有者",
+        "partOfSpeech": "名词",
+        "example": "Oui, et il a appelé le propriétaire, qui est venu immédiatement.",
+        "exampleTranslation": "是的，他给主人打了电话，主人立刻来了。"
+      },
+      {
+        "word": "jour-là",
+        "pronunciation": "ʒuʁ.la",
+        "translation": "那天",
+        "partOfSpeech": "名词",
+        "example": "Oui, il faisait très beau ce jour-là.",
+        "exampleTranslation": "是的，那天天气非常好。"
+      },
+      {
+        "word": "pauvre",
+        "pronunciation": "povʁ",
+        "translation": "可怜的",
+        "partOfSpeech": "形容词",
+        "example": "Ah oui, le pauvre ! Il pleurait, n'est-ce pas ?",
+        "exampleTranslation": "啊对，可怜的家伙！它在哭，是吗？"
+      },
+      {
+        "word": "exactement",
+        "pronunciation": "ɛɡ.zak.tə.mɑ̃",
+        "translation": "正是，没错",
+        "partOfSpeech": "副词",
+        "example": "Exactement. Nous avons demandé à une dame si elle le connaissait.",
+        "exampleTranslation": "没错。我们问了一位女士是否认识它。"
+      },
+      {
+        "word": "immédiatement",
+        "pronunciation": "i.me.djat.mɑ̃",
+        "translation": "立刻，马上",
+        "partOfSpeech": "副词",
+        "example": "Oui, et il a appelé le propriétaire, qui est venu immédiatement.",
+        "exampleTranslation": "是的，他给主人打了电话，主人立刻来了。"
+      },
+      {
+        "word": "héros",
+        "pronunciation": "e.ʁo",
+        "translation": "英雄",
+        "partOfSpeech": "名词",
+        "example": "C'était une belle histoire ! Nous étions des héros.",
+        "exampleTranslation": "这是一个美好的故事！我们是英雄。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 复合过去时与未完成过去时的区别\n\n在法语中，复合过去时（passé composé）和未完成过去时（imparfait）都用于过去，但用法不同。\n\n### 1. 复合过去时\n- 构成：助动词（avoir/être）的现在时 + 过去分词。\n- 用法：表示过去发生的**具体事件**、**一次性动作**或**一系列动作**，强调动作的完成和结果。\n- 例句：\n  - Hier, **j'ai mangé** une pomme. （昨天我吃了一个苹果。）\n  - **Il est parti** à midi. （他中午离开了。）\n\n### 2. 未完成过去时\n- 构成：通常由动词现在时第一人称复数（nous）词干 + 词尾：-ais, -ais, -ait, -ions, -iez, -aient。但 `être` 例外，词干为 `ét-`：`j'étais, tu étais, il était, nous étions, vous étiez, ils étaient`。此外，`-cer` 和 `-ger` 等动词需拼写调整：`nous commencions, vous commenciez`；`nous mangions, vous mangiez`。\n- 用法：表示过去**正在进行的动作**（背景）、**习惯性动作**或**描述状态**（天气、心情、外貌等）。\n- 例句：\n  - Quand j'étais petit, **je jouais** au foot tous les jours. （我小时候每天踢足球。）\n  - **Il faisait** beau et les oiseaux **chantaient**. （天气晴朗，鸟儿在歌唱。）\n\n### 3. 两种时态的配合\n- 未完成过去时提供背景，复合过去时描述打断背景的突发事件。\n- 例句：\n  - **Je dormais** quand **le téléphone a sonné**. （电话响时我正在睡觉。）\n  - **Nous marchions** dans la rue quand **nous avons vu** un accident. （我们在街上散步时看到了一场事故。）\n\n### 4. 对比表格\n\n| 用法 | 复合过去时 | 未完成过去时 |\n|------|------------|--------------|\n| 具体事件 | ✅ | ❌ |\n| 习惯动作 | ❌ | ✅ |\n| 描述背景 | ❌ | ✅ |\n| 动作完成 | ✅ | ❌ |\n| 动作进行 | ❌ | ✅ |\n\n### 5. 常见错误\n- 不要用未完成过去时表示一次性完成的动作：\n  - 错误：*Hier, je mangeais une pomme.*（除非表示“昨天我在吃苹果”的背景）\n  - 正确：Hier, j'ai mangé une pomme.\n- 不要用复合过去时描述习惯：\n  - 错误：*Quand j'étais petit, j'ai joué au foot tous les jours.*\n  - 正确：Quand j'étais petit, je jouais au foot tous les jours.\n\n### 6. 练习建议\n在叙述故事时，先用未完成过去时设定场景（天气、时间、人物状态），再用复合过去时讲述发生的事件。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Hier, il ______ beau et nous ______ au parc.",
+        "options": [
+          "faisait / sommes allés",
+          "a fait / allions",
+          "faisait / allions",
+          "a fait / sommes allés"
+        ],
+        "answer": 0,
+        "explanation": "描述天气背景用未完成过去时（faisait），具体动作“去了公园”用复合过去时（sommes allés）。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quand j'étais petit, je ______ au foot tous les jours.",
+        "options": ["ai joué", "jouais", "joue", "jouerai"],
+        "answer": 1,
+        "explanation": "表示过去的习惯动作，用未完成过去时（jouais）。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Nous ______ (marcher) quand nous avons vu un chien perdu.",
+        "answer": "marchions",
+        "explanation": "未完成过去时表示正在进行的动作，作为背景。marcher 的 nous 形式未完成过去时为 marchions。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Le chien ______ (pleurer) et il avait l'air perdu.",
+        "answer": "pleurait",
+        "explanation": "描述过去的状态，用未完成过去时。pleurer 的 il 形式未完成过去时为 pleurait。"
+      }
+    ]
+  },
+  "title": "第26课：复合过去时与未完成过去时对比"
+}

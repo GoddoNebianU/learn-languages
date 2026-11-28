@@ -1,0 +1,231 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Je connais un endroit magnifique qui se trouve au bord de la mer.",
+        "C'est une petite ville où les maisons sont blanches et bleues."
+      ],
+      [
+        "Mon ami, qui s'appelle Paul, y habite depuis dix ans.",
+        "Il dit qu'il est important que nous visitions cette région au printemps."
+      ],
+      [
+        "Je souhaite que tu viennes avec moi pour découvrir ce lieu dont tout le monde parle.",
+        "Nous pourrions y rester une semaine, à condition qu'il fasse beau."
+      ],
+      [
+        "Paul propose que nous louions un vélo pour explorer les environs.",
+        "Il faut que nous réservions nos billets dès maintenant."
+      ]
+    ],
+    "translation": "我知道一个美丽的地方，它位于海边。那是一座小城，那里的房子是白色和蓝色的。我的朋友，他叫保罗，在那里住了十年。他说我们应该在春天参观这个地区，这很重要。我希望你能和我一起来发现这个大家都在谈论的地方。如果天气好，我们可以在那里待一周。保罗建议我们租自行车去探索周边。我们必须现在预订票。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Tu connais un bon restaurant qui sert des plats végétariens ?"
+        ],
+        "translation": "你知道一家提供素食的好餐厅吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Oui, il y a un petit restaurant dont je t'ai parlé hier.",
+          "Il est nécessaire que tu réserves une table à l'avance."
+        ],
+        "translation": "是的，有一家我昨天跟你提到的小餐厅。你需要提前预订桌子。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "Ah, c'est celui qui se trouve près de la gare ?",
+          "Je veux que nous y allions ce soir."
+        ],
+        "translation": "啊，是火车站附近的那家吗？我想我们今晚去那里。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Exactement. Il faut que je vérifie s'il est ouvert le lundi.",
+          "Je préfère que nous prenions un rendez-vous par téléphone."
+        ],
+        "translation": "没错。我得确认一下它周一是否开门。我宁愿我们打电话预约。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Marie",
+        "sentences": [
+          "D'accord. Je souhaite aussi que tu demandes une table près de la fenêtre.",
+          "C'est l'endroit où l'on a la plus belle vue."
+        ],
+        "translation": "好的。我还希望你要一张靠窗的桌子。那是能看到最美风景的地方。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Paul",
+        "sentences": [
+          "Pas de problème. Je suis content que tu sois si enthousiaste.",
+          "Je vais appeler tout de suite."
+        ],
+        "translation": "没问题。我很高兴你这么热情。我马上打电话。",
+        "gender": "male"
+      }
+    ]
+  },
+  "vocabulary": {
+    "items": [
+      {
+        "word": "région",
+        "pronunciation": "ʁeʒjɔ̃",
+        "translation": "地区，区域",
+        "partOfSpeech": "名词",
+        "example": "Il dit qu'il est important que nous visitions cette région au printemps.",
+        "exampleTranslation": "他说我们春天去参观这个地区很重要。"
+      },
+      {
+        "word": "semaine",
+        "pronunciation": "səmɛn",
+        "translation": "星期，一周",
+        "partOfSpeech": "名词",
+        "example": "Nous pourrions y rester une semaine, à condition qu'il fasse beau.",
+        "exampleTranslation": "我们可以在那里待一个星期，条件是天气好。"
+      },
+      {
+        "word": "condition",
+        "pronunciation": "kɔ̃disjɔ̃",
+        "translation": "条件（à condition que：只要，条件是）",
+        "partOfSpeech": "名词",
+        "example": "Nous pourrions y rester une semaine, à condition qu'il fasse beau.",
+        "exampleTranslation": "我们可以在那里待一个星期，条件是天气好。"
+      },
+      {
+        "word": "louer",
+        "pronunciation": "lwe",
+        "translation": "租用",
+        "partOfSpeech": "动词",
+        "example": "Paul propose que nous louions un vélo pour explorer les environs.",
+        "exampleTranslation": "保罗提议我们租一辆自行车去探索周边地区。"
+      },
+      {
+        "word": "explorer",
+        "pronunciation": "ɛksplɔʁe",
+        "translation": "探索，游览",
+        "partOfSpeech": "动词",
+        "example": "Paul propose que nous louions un vélo pour explorer les environs.",
+        "exampleTranslation": "保罗提议我们租一辆自行车去探索周边地区。"
+      },
+      {
+        "word": "environs",
+        "pronunciation": "ɑ̃viʁɔ̃",
+        "translation": "周边地区，附近",
+        "partOfSpeech": "名词",
+        "example": "Paul propose que nous louions un vélo pour explorer les environs.",
+        "exampleTranslation": "保罗提议我们租一辆自行车去探索周边地区。"
+      },
+      {
+        "word": "dès",
+        "pronunciation": "dɛ",
+        "translation": "从……起（dès maintenant：从现在起，立刻）",
+        "partOfSpeech": "介词",
+        "example": "Il faut que nous réservions nos billets dès maintenant.",
+        "exampleTranslation": "我们必须现在就去订票。"
+      },
+      {
+        "word": "servir",
+        "pronunciation": "sɛʁviʁ",
+        "translation": "供应，提供（食物）",
+        "partOfSpeech": "动词",
+        "example": "Tu connais un bon restaurant qui sert des plats végétariens ?",
+        "exampleTranslation": "你知道一家提供素食的好餐厅吗？"
+      },
+      {
+        "word": "réserve",
+        "pronunciation": "ʁezɛʁv",
+        "translation": "预订（réserver une table：订位）",
+        "partOfSpeech": "名词",
+        "example": "Oui, il y a un petit restaurant dont je t'ai parlé hier. Il est nécessaire que tu réserves une table à l'avance.",
+        "exampleTranslation": "是的，有一家我昨天跟你提到的小餐厅。你需要提前预订桌子。"
+      },
+      {
+        "word": "avance",
+        "pronunciation": "avɑ̃s",
+        "translation": "提前（à l'avance：预先，提前）",
+        "partOfSpeech": "名词",
+        "example": "Oui, il y a un petit restaurant dont je t'ai parlé hier. Il est nécessaire que tu réserves une table à l'avance.",
+        "exampleTranslation": "是的，有一家我昨天跟你提到的小餐厅。你需要提前预订桌子。"
+      },
+      {
+        "word": "vérifier",
+        "pronunciation": "veʁifje",
+        "translation": "核实，确认",
+        "partOfSpeech": "动词",
+        "example": "Exactement. Il faut que je vérifie s'il est ouvert le lundi. Je préfère que nous prenions un rendez-vous par téléphone.",
+        "exampleTranslation": "没错。我得确认一下它周一是否开门。我宁愿我们打电话预约。"
+      },
+      {
+        "word": "lundi",
+        "pronunciation": "lœ̃di",
+        "translation": "星期一",
+        "partOfSpeech": "名词",
+        "example": "Exactement. Il faut que je vérifie s'il est ouvert le lundi. Je préfère que nous prenions un rendez-vous par téléphone.",
+        "exampleTranslation": "没错。我得确认一下它周一是否开门。我宁愿我们打电话预约。"
+      },
+      {
+        "word": "rendez-vous",
+        "pronunciation": "ʁɑ̃.de.vu",
+        "translation": "预约，约会",
+        "partOfSpeech": "名词",
+        "example": "Exactement. Il faut que je vérifie s'il est ouvert le lundi. Je préfère que nous prenions un rendez-vous par téléphone.",
+        "exampleTranslation": "没错。我得确认一下它周一是否开门。我宁愿我们打电话预约。"
+      },
+      {
+        "word": "enthousiaste",
+        "pronunciation": "ɑ̃.tu.zjast",
+        "translation": "热情的，兴奋的",
+        "partOfSpeech": "形容词",
+        "example": "Pas de problème. Je suis content que tu sois si enthousiaste. Je vais appeler tout de suite.",
+        "exampleTranslation": "没问题。我很高兴你这么热情。我马上打电话。"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 关系代词复习\n\n关系代词用于连接两个句子，避免重复。常见的关系代词有：\n\n- **qui**：作主语，指人或物。例如：*J'ai un ami **qui** habite à Paris.*（我有一个住在巴黎的朋友。）\n- **que**：作直接宾语，指人或物。例如：*Le livre **que** je lis est intéressant.*（我读的这本书很有趣。）\n- **où**：作地点或时间状语。例如：*La ville **où** je suis né est petite.*（我出生的城市很小。）\n- **dont**：表示所属或来源，常与 *parler de*、*avoir besoin de* 等搭配。例如：*Voici l'auteur **dont** je t'ai parlé.*（这就是我跟你提过的作者。）\n\n**注意**：*que* 在元音前要省音为 *qu'*，如 *l'ami qu'il connaît*。\n\n## 虚拟式现在时复习\n\n虚拟式用于表达愿望、必要、情感、判断等主观态度，通常由 *que* 引导从句。构成：\n\n- 第一组动词：去掉 -er，加 -e, -es, -e, -ions, -iez, -ent。例如：*parler* → *que je parle, que nous parlions*。\n- 第二组动词：去掉 -ir，加 -isse, -isses, -isse, -issions, -issiez, -issent。例如：*finir* → *que je finisse*。\n- 不规则动词需单独记忆，如 *être* → *que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient*；*avoir* → *que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient*；*aller* → *que j'aille, que tu ailles, qu'il aille, que nous allions, que vous alliez, qu'ils aillent*；*faire* → *que je fasse*；*pouvoir* → *que je puisse*；*vouloir* → *que je veuille*。\n\n**常见触发词**：\n- 愿望：*vouloir que, souhaiter que, désirer que*。\n- 必要：*il faut que, il est nécessaire que, il est important que*。\n- 情感：*être content que, être triste que, regretter que*。\n- 判断：*il est possible que, il est dommage que*。\n\n**例句**：\n- *Je veux que tu **viennes**.*（我希望你来。）\n- *Il faut que nous **partions**.*（我们必须出发。）\n- *Je suis heureux que vous **soyez** là.*（我很高兴你们在这里。）\n\n**对比表格**：\n\n| 直陈式现在时 | 虚拟式现在时 |\n|--------------|--------------|\n| Je parle | que je parle |\n| Tu parles | que tu parles |\n| Il parle | qu'il parle |\n| Nous parlons | que nous parlions |\n| Vous parlez | que vous parliez |\n| Ils parlent | qu'ils parlent |\n\n| 直陈式现在时 | 虚拟式现在时 |\n|--------------|--------------|\n| Je suis | que je sois |\n| Tu as | que tu aies |\n| Il va | qu'il aille |\n| Nous faisons | que nous fassions |\n| Vous pouvez | que vous puissiez |\n| Ils veulent | qu'ils veuillent |\n\n## 综合运用\n\n关系代词和虚拟式常结合使用，使表达更丰富。例如：\n- *Je cherche une maison **qui** ait un jardin.*（我在找一所有花园的房子。）\n- *C'est un projet **que** je suis fier que nous réalisions.*（这是一个我为我们实现而感到自豪的项目。）\n\n练习时注意：关系代词的选择取决于其在从句中的功能；虚拟式的使用取决于主句动词或短语是否表达主观态度。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Choisissez le bon pronom relatif : Je connais un restaurant ___ on mange bien.",
+        "options": ["qui", "que", "où", "dont"],
+        "answer": 2,
+        "explanation": "这里需要关系代词作地点状语，表示“在餐厅里”，所以用 où。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "Quelle est la forme correcte du subjonctif présent ? Il faut que tu ___ .",
+        "options": ["viens", "viennes", "viendras", "venais"],
+        "answer": 1,
+        "explanation": "Il faut que 后接虚拟式，venir 的虚拟式第二人称单数为 viennes。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Complétez avec le pronom relatif : Voici l'ami ___ je t'ai parlé.",
+        "answer": "dont",
+        "explanation": "parler de 的 de 在关系从句中用 dont 代替。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "Mettez le verbe au subjonctif présent : Je souhaite que nous ___ (être) en vacances.",
+        "answer": "soyons",
+        "explanation": "souhaiter que 后接虚拟式，être 的虚拟式第一人称复数为 soyons。"
+      }
+    ]
+  },
+  "title": "第40课：综合应用：复杂描述与表达愿望"
+}

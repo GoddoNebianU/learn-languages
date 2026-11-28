@@ -9,13 +9,13 @@
 #   ensure_compose_synced — docker-compose.yml 本地 vs VPS 一致才放行（否则禁止单 app 部署）
 #   build_one <app>       — docker compose build 单个 service
 #   push_one <app>        — docker push 单个镜像
-#   vps_ensure_login      — TCR login 探测（pull cron 失败即 login）
+#   vps_ensure_login      — TCR login 探测（pull server 失败即 login）
 #   vps_pull <app>        — VPS 拉取单个镜像
 #   deploy_one_app <app>  — 单 app 全流程编排
 #
 # 隔离规则（单 app 部署绝不碰其他项目）：
 #   - 不清 VPS 目录、不重传其他 app 的 .env（只覆盖写入目标 app 的 .env）
-#   - docker compose up -d --no-deps <svc>（cron depends_on learn-together，必须 --no-deps）
+#   - docker compose up -d --no-deps <svc>（--no-deps 防 depends_on 连带拉起其他 service）
 #   - smoke test 只测目标 app
 #   - docker-compose.yml 与生产不一致时直接拒绝（compose 变了必须走全量部署）
 # ============================================================
@@ -68,7 +68,7 @@ push_one() {
 
 # ─── TCR login 探测（首次或 token 过期时 pull 会失败，失败即 login） ───
 vps_ensure_login() {
-  ssh "$VPS" "cd $VPS_PATH && if ! docker pull $REGISTRY/$NAMESPACE/cron:$IMAGE_TAG >/dev/null 2>&1; then echo 'REDACTED_TCR_PASSWORD' | docker login $REGISTRY -u REDACTED_TCR_USER --password-stdin 2>/dev/null; fi"
+  ssh "$VPS" "cd $VPS_PATH && if ! docker pull $REGISTRY/$NAMESPACE/server:$IMAGE_TAG >/dev/null 2>&1; then echo 'REDACTED_TCR_PASSWORD' | docker login $REGISTRY -u REDACTED_TCR_USER --password-stdin 2>/dev/null; fi"
 }
 
 # ─── VPS 拉取单个镜像（set -o pipefail：pull 失败必须暴露，不能靠 tail 吞掉） ───
@@ -85,7 +85,6 @@ deploy_one_app() {
   echo " 单 app 部署: $app"
   echo "=========================================="
   ensure_compose_synced || exit 1
-  prepare-REDACTED
   build_one "$app" || exit 1
   push_one "$app"
   upload_env_file "$app" || exit 1

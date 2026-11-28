@@ -1,0 +1,176 @@
+{
+  "article": {
+    "paragraphs": [
+      [
+        "Marcus amicum suum videt.",
+        "Amicus est altus et pulcher.",
+        "Marcus dicit: \"Amicus meus est bonus.\""
+      ],
+      [
+        "Femina pulchra in villa habitat.",
+        "Femina est parva et laeta.",
+        "Puella parvam feminam amat."
+      ],
+      [
+        "Servus magnum hortum curat.",
+        "Hortus est pulcher et magnus.",
+        "Dominus servum bonum laudat."
+      ]
+    ],
+    "translation": "马库斯看见了他的朋友。朋友又高又英俊。马库斯说：“我的朋友是好人。”\n美丽的女人住在别墅里。女人娇小又快乐。女孩喜欢娇小的女人。\n奴隶照料大花园。花园美丽又大。主人称赞好奴隶。",
+    "gender": "male"
+  },
+  "dialogue": {
+    "lines": [
+      {
+        "speaker": "Lucia",
+        "sentences": ["Salve, Marce!", "Quomodo vales?"],
+        "translation": "你好，马库斯！你好吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Salve, Lucia!", "Bene valeo, gratias ago.", "Et tu?"],
+        "translation": "你好，露西亚！我很好，谢谢。你呢？",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Ego quoque bene valeo.", "Habesne fratrem?"],
+        "translation": "我也很好。你有兄弟吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Ita, fratrem habeo.",
+          "Frater meus est altus et pulcher.",
+          "Et sororem parvam habeo."
+        ],
+        "translation": "是的，我有一个兄弟。我的兄弟又高又英俊。我还有一个妹妹。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Soror tua est pulchra?", "Estne parva?"],
+        "translation": "你的妹妹漂亮吗？她娇小吗？",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": [
+          "Soror mea est pulchra et parva.",
+          "Ea est laeta puella."
+        ],
+        "translation": "我的妹妹又漂亮又娇小。她是个快乐的女孩。",
+        "gender": "male"
+      },
+      {
+        "speaker": "Lucia",
+        "sentences": ["Amo puellas parvas.", "Sunt bonae et laetae."],
+        "translation": "我喜欢娇小的女孩。她们善良又快乐。",
+        "gender": "female"
+      },
+      {
+        "speaker": "Marcus",
+        "sentences": ["Vale, Lucia!", "Cura ut valeas!"],
+        "translation": "再见，露西亚！保重！",
+        "gender": "male"
+      }
+    ]
+  },
+  "grammar": {
+    "body": "## 形容词与名词的一致性\n\n拉丁语中，形容词必须与它所修饰的名词在**性**（gender）、**数**（number）和**格**（case）上保持一致。这意味着形容词的词尾会根据名词的性、数、格发生变化。本课我们学习第一/第二变格法形容词（即形容词的阳性、阴性、中性形式分别遵循第二变格法阳性、第一变格法、第二变格法中性的变格模式）。\n\n### 形容词的变格形式\n\n以形容词 **bonus, bona, bonum**（好的）为例，其单数和复数各格形式如下：\n\n| 格 | 阳性单数 | 阴性单数 | 中性单数 | 阳性复数 | 阴性复数 | 中性复数 |\n|--------|-----------|-----------|-----------|-----------|-----------|-----------|\n| 主格 | bonus | bona | bonum | bonī | bonae | bona |\n| 属格 | bonī | bonae | bonī | bonōrum | bonārum | bonōrum |\n| 与格 | bonō | bonae | bonō | bonīs | bonīs | bonīs |\n| 宾格 | bonum | bonam | bonum | bonōs | bonās | bona |\n| 夺格 | bonō | bonā | bonō | bonīs | bonīs | bonīs |\n| 呼格 | bone | bona | bonum | bonī | bonae | bona |\n\n注意：\n- 阳性形式与第二变格法阳性名词（如 **servus**）变格相同。\n- 阴性形式与第一变格法名词（如 **puella**）变格相同。\n- 中性形式与第二变格法中性名词（如 **dōnum**）变格相同。\n\n### 一致性的应用\n\n形容词通常位于名词之后，但也可以位于名词之前。无论位置如何，形容词必须与名词保持性、数、格一致。例如：\n\n- **servus bonus**（好奴隶，阳性主格单数）\n- **puella bona**（好女孩，阴性主格单数）\n- **dōnum bonum**（好礼物，中性主格单数）\n- **servī bonī**（好奴隶们，阳性主格复数）\n- **puellae bonae**（好女孩们，阴性主格复数）\n- **dōna bona**（好礼物们，中性主格复数）\n\n当名词和形容词的变格法不同时，它们仍然可以搭配，因为一致性取决于性、数、格，而不是变格法。例如，第一变格法名词 **nauta**（水手）是阳性，因此修饰它的形容词要用阳性形式：**nauta bonus**（好水手）。\n\n### 形容词的用法\n\n形容词可以用作定语（修饰名词）或表语（与系动词 **esse** 连用）。作表语时，形容词同样要与主语保持性、数、格一致（主格）。例如：\n\n- **Servus est bonus.**（奴隶是好的。）\n- **Puella est bona.**（女孩是好的。）\n- **Dōnum est bonum.**（礼物是好的。）\n\n### 常见形容词\n\n以下是一些描述人物外貌和性格的常用形容词：\n\n- **altus, -a, -um**：高的\n- **parvus, -a, -um**：小的\n- **pulcher, pulchra, pulchrum**：美丽的，英俊的\n- **laetus, -a, -um**：快乐的\n- **bonus, -a, -um**：好的\n- **magnus, -a, -um**：大的\n\n### 练习提示\n\n在翻译或造句时，首先确定名词的性、数、格，然后选择形容词相应的形式。例如，要表达“高大的女人”（主格单数），名词 **femina** 是阴性主格单数，因此形容词用阴性主格单数 **alta**，得到 **femina alta**。"
+  },
+  "exercises": {
+    "questions": [
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式填空：puella ______ (高的)",
+        "options": ["altus", "alta", "altum", "altae"],
+        "answer": 1,
+        "explanation": "puella 是阴性主格单数，形容词需用阴性主格单数形式 alta。"
+      },
+      {
+        "type": "MULTIPLE_CHOICE",
+        "question": "选择正确的形容词形式填空：servī ______ (好的)",
+        "options": ["bonus", "bona", "bonī", "bonae"],
+        "answer": 2,
+        "explanation": "servī 是阳性主格复数，形容词需用阳性主格复数形式 bonī。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：dōnum ______ (大的)（用 magnus 的正确形式）",
+        "answer": "magnum",
+        "explanation": "dōnum 是中性主格单数，形容词需用中性主格单数形式 magnum。"
+      },
+      {
+        "type": "FILL_BLANK",
+        "question": "填空：puellae ______ (快乐的)（用 laetus 的正确形式）",
+        "answer": "laetae",
+        "explanation": "puellae 是阴性主格复数，形容词需用阴性主格复数形式 laetae。"
+      }
+    ]
+  },
+  "title": "第10课：形容词与名词的一致性",
+  "vocabulary": {
+    "items": [
+      {
+        "word": "suus",
+        "pronunciation": "/ˈsu.us/",
+        "translation": "自己的",
+        "partOfSpeech": "代词",
+        "example": "Marcus amicum suum videt.",
+        "exampleTranslation": "马库斯看见了自己的朋友。"
+      },
+      {
+        "word": "altus",
+        "pronunciation": "/ˈal.tus/",
+        "translation": "高的",
+        "partOfSpeech": "形容词",
+        "example": "Ita, fratrem habeo. Frater meus est altus et pulcher. Et sororem parvam habeo.",
+        "exampleTranslation": "是的，我有一个兄弟。我的兄弟又高又英俊。我还有一个妹妹。"
+      },
+      {
+        "word": "curo",
+        "pronunciation": "/ˈkuː.roː/",
+        "translation": "注意，留心",
+        "partOfSpeech": "动词",
+        "example": "Vale, Lucia! Cura ut valeas!",
+        "exampleTranslation": "再见，露西亚！保重！"
+      },
+      {
+        "word": "quomodo",
+        "pronunciation": "/ˈkʷoː.mo.doː/",
+        "translation": "如何，怎样",
+        "partOfSpeech": "副词",
+        "example": "Salve, Marce! Quomodo vales?",
+        "exampleTranslation": "你好，马库斯！你好吗？"
+      },
+      {
+        "word": "frater",
+        "pronunciation": "/ˈfraː.ter/",
+        "translation": "兄弟",
+        "partOfSpeech": "名词",
+        "example": "Ego quoque bene valeo. Habesne fratrem?",
+        "exampleTranslation": "我也很好。你有兄弟吗？"
+      },
+      {
+        "word": "soror",
+        "pronunciation": "/ˈso.ror/",
+        "translation": "姐妹",
+        "partOfSpeech": "名词",
+        "example": "Ita, fratrem habeo. Frater meus est altus et pulcher. Et sororem parvam habeo.",
+        "exampleTranslation": "是的，我有一个兄弟。我的兄弟又高又英俊。我还有一个妹妹。"
+      },
+      {
+        "word": "is",
+        "pronunciation": "/is/",
+        "translation": "他，她，它",
+        "partOfSpeech": "代词",
+        "example": "Soror mea est pulchra et parva. Ea est laeta puella.",
+        "exampleTranslation": "我的妹妹又漂亮又娇小。她是个快乐的女孩。"
+      }
+    ]
+  }
+}
