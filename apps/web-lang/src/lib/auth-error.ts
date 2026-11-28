@@ -23,3 +23,17 @@ export function isAuthError(error: unknown): boolean {
 export function isRateLimitCode(code: unknown): boolean {
   return code === RATE_LIMIT_CODE;
 }
+
+export type AuthFailureKind = "login" | "rate-limited" | "generic";
+
+export function classifyAuthFailure({
+  message,
+  code,
+}: {
+  message?: string | null;
+  code?: unknown;
+}): AuthFailureKind {
+  if (isUnauthorizedMessage(message)) return "login";
+  if (isRateLimitCode(code)) return "rate-limited";
+  return "generic";
+}

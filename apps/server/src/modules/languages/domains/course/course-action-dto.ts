@@ -2,9 +2,6 @@ import { generateValidator } from "@/modules/languages/validate";
 import z from "zod";
 import type { ActionResult } from "@/modules/languages/action-result";
 
-type ChapterItemType =
-  "ARTICLE" | "DIALOGUE" | "MEMORIZE" | "EXERCISE" | "LESSON";
-
 // ============================================
 // 共享输入 schema
 // ============================================
@@ -73,25 +70,6 @@ export type ActionOutputCourse = {
 export type ActionOutputPublicCourse = ActionOutputCourse & {
   chapterCount: number;
 };
-
-export type ActionOutputChapter = {
-  id: string;
-  courseId: string;
-  title: string;
-  sortOrder: number;
-};
-
-export type ActionOutputChapterItem = {
-  id: string;
-  chapterId: string;
-  courseId: string;
-  type: ChapterItemType;
-  title: string;
-  sortOrder: number;
-  content: LessonContent | null;
-};
-
-import type { LessonContent } from "./course-content-schemas";
 
 // ============================================
 // Action 结果类型

@@ -1,4 +1,5 @@
 import { AppError, ExpectedError, errorMessage } from "@/lib/errors";
+import { getCurrentUserId } from "@/modules/languages/context";
 import { createLogger } from "@/modules/languages/logging";
 
 const log = createLogger("action-error-handling");
@@ -18,6 +19,18 @@ export const UNAUTHORIZED_RESULT = {
   success: false as const,
   message: UNAUTHORIZED_MESSAGE,
 } as const;
+
+/**
+ * 当前登录用户；匿名时返回 {@link UNAUTHORIZED_RESULT}（精确同一对象），
+ * 调用方用 `if (typeof userId !== "string") return userId;` 提前返回。
+ */
+export async function requireActionUser(): Promise<
+  string | typeof UNAUTHORIZED_RESULT
+> {
+  const userId = await getCurrentUserId();
+  if (!userId) return UNAUTHORIZED_RESULT;
+  return userId;
+}
 
 export const UNKNOWN_ERROR_RESULT = {
   success: false as const,

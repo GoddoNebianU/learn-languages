@@ -22,10 +22,6 @@ export function runWithLanguageContext<T>(
   return storage.run(context, fn);
 }
 
-export function getLanguageContext(): LanguageContext | null {
-  return storage.getStore() ?? null;
-}
-
 /** 当前请求用户；匿名返回 null。 */
 export async function getCurrentUserId(): Promise<string | null> {
   return storage.getStore()?.userId ?? null;
@@ -37,10 +33,6 @@ export function getRequestHeaders(): Headers {
 
 export function getRequestIp(): string | null {
   return storage.getStore()?.ip ?? null;
-}
-
-export function getRequestUserAgent(): string | null {
-  return storage.getStore()?.userAgent ?? null;
 }
 
 /**

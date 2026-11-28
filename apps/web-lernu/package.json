@@ -21,11 +21,11 @@
     "sonner": "^2.0.8"
   },
   "devDependencies": {
+    "@lernu/config": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "^6.3.0",
-    "babel-plugin-react-compiler": "^1.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
     "vite": "^8.4.0"

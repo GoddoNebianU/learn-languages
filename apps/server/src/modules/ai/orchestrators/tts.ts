@@ -107,6 +107,23 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
     const startedAt = performance.now();
     const inputSummary = { text, voice, mode: "voice_design" };
 
+    const capture = (event: {
+      baseURL: string;
+      output: unknown;
+      error?: unknown;
+      httpStatus?: number;
+    }): Promise<void> =>
+      tracing.captureGeneration({
+        provider,
+        model,
+        baseURL: event.baseURL,
+        input: inputSummary,
+        output: event.output,
+        latencySec: (performance.now() - startedAt) / 1000,
+        ...("httpStatus" in event ? { httpStatus: event.httpStatus } : {}),
+        ...("error" in event ? { error: event.error } : {}),
+      });
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -128,13 +145,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         });
       } catch (error) {
         logger.warn("OmniVoice submit error", { error: errorMessage(error) });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: RUN_URL,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           error,
         });
         return { ok: false };
@@ -143,13 +156,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         logger.warn("OmniVoice submit failed", {
           status: submitResponse.status,
         });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: RUN_URL,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           httpStatus: submitResponse.status,
           error: `OmniVoice submit HTTP ${submitResponse.status}`,
         });
@@ -161,13 +170,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         logger.warn("OmniVoice submit response failed schema validation", {
           error: submitParsed.error.message,
         });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: RUN_URL,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           error: "OmniVoice submit response failed schema validation",
         });
         return { ok: false };
@@ -181,13 +186,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
           logger.warn("OmniVoice completed but no audio url", {
             output: JSON.stringify(task.output)?.slice(0, 500),
           });
-          await tracing.captureGeneration({
-            provider,
-            model,
+          await capture({
             baseURL: RUN_URL,
-            input: inputSummary,
             output: null,
-            latencySec: (performance.now() - startedAt) / 1000,
             error: "OmniVoice completed but no audio url",
           });
           return { ok: false };
@@ -201,13 +202,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
           status: task.status,
           error: task.error,
         });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: RUN_URL,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           error: `OmniVoice task ${task.status}: ${task.error ?? "no error detail"}`,
         });
         return { ok: false };
@@ -215,13 +212,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         const taskId = task.id;
         if (!taskId) {
           logger.warn("OmniVoice submit response missing task id");
-          await tracing.captureGeneration({
-            provider,
-            model,
+          await capture({
             baseURL: RUN_URL,
-            input: inputSummary,
             output: null,
-            latencySec: (performance.now() - startedAt) / 1000,
             error: "OmniVoice submit response missing task id",
           });
           return { ok: false };
@@ -232,13 +225,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
           controller.signal,
         );
         if (!polled.ok) {
-          await tracing.captureGeneration({
-            provider,
-            model,
+          await capture({
             baseURL: RUN_URL,
-            input: inputSummary,
             output: null,
-            latencySec: (performance.now() - startedAt) / 1000,
             error: "OmniVoice polling timed out or failed",
           });
           return { ok: false };
@@ -255,13 +244,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         logger.warn("OmniVoice audio download error", {
           error: errorMessage(error),
         });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: audioUri,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           error,
         });
         return { ok: false };
@@ -270,13 +255,9 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
         logger.warn("OmniVoice audio download failed", {
           status: audioResponse.status,
         });
-        await tracing.captureGeneration({
-          provider,
-          model,
+        await capture({
           baseURL: audioUri,
-          input: inputSummary,
           output: null,
-          latencySec: (performance.now() - startedAt) / 1000,
           httpStatus: audioResponse.status,
           error: `Audio download HTTP ${audioResponse.status}`,
         });
@@ -286,26 +267,18 @@ export function createTtsExecutor(options: TtsOptions): TtsExecutor {
       const contentType =
         audioResponse.headers.get("content-type") ?? "audio/wav";
 
-      await tracing.captureGeneration({
-        provider,
-        model,
+      await capture({
         baseURL: RUN_URL,
-        input: inputSummary,
         output: { ok: true, audioBytes: buffer.byteLength, contentType },
-        latencySec: (performance.now() - startedAt) / 1000,
         httpStatus: 200,
       });
 
       return { ok: true, buffer, contentType };
     } catch (error) {
       logger.warn("Primary TTS error", { error: errorMessage(error) });
-      await tracing.captureGeneration({
-        provider,
-        model,
+      await capture({
         baseURL: RUN_URL,
-        input: inputSummary,
         output: null,
-        latencySec: (performance.now() - startedAt) / 1000,
         error,
       });
       return { ok: false };

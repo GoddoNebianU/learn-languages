@@ -1,10 +1,10 @@
 import { getCurrentUserId } from "@/modules/languages/context";
 import {
-  UNAUTHORIZED_RESULT,
   forbiddenResult,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
 import { mapVisibility, mapVisibilityToService } from "./deck-helpers";
 import {
@@ -57,10 +57,8 @@ export async function actionCreateDeck(
   input: ActionInputCreateDeck,
 ): Promise<ActionOutputCreateDeck> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const validatedInput = validateActionInputCreateDeck(input);
     const result = await serviceCreateDeck({
@@ -202,8 +200,8 @@ export async function actionGetDecksByUserId(
 
 export async function actionGetMyDecks(): Promise<ActionOutputGetDecksByUserId> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
     return actionGetDecksByUserId({ userId });
   }, "Failed to get my decks");
 }
@@ -282,10 +280,8 @@ export async function actionReorderDecks(
 ): Promise<{ success: boolean; message: string }> {
   return withActionErrorHandling(
     async () => {
-      const userId = await getCurrentUserId();
-      if (!userId) {
-        return UNAUTHORIZED_RESULT;
-      }
+      const userId = await requireActionUser();
+      if (typeof userId !== "string") return userId;
       const validated = validateActionInputReorderDecks(input);
       const result = await serviceGetDecksByUserId({ userId });
       if (!result.success || !result.data) {

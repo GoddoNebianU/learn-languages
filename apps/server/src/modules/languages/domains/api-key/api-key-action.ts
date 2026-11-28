@@ -1,6 +1,5 @@
 import z from "zod";
-import { UNAUTHORIZED_RESULT } from "@/modules/languages/action-result";
-import { getCurrentUserId } from "@/modules/languages/context";
+import { requireActionUser } from "@/modules/languages/action-result";
 import { generateApiKey } from "./api-key-service";
 import {
   repoCreateApiKey,
@@ -11,8 +10,8 @@ import {
 const createSchema = z.object({ name: z.string().min(1).max(100) });
 
 export async function actionCreateApiKey(input: unknown) {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
   const parsed = createSchema.safeParse(input);
   if (!parsed.success)
@@ -43,16 +42,16 @@ export async function actionCreateApiKey(input: unknown) {
 }
 
 export async function actionListApiKeys() {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
   const keys = await repoListApiKeysByUserId(userId);
   return { success: true as const, message: "OK", data: keys };
 }
 
 export async function actionRevokeApiKey(id: string) {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
   if (!id) return { success: false as const, message: "Key ID required" };
 
   await repoRevokeApiKey(id, userId);

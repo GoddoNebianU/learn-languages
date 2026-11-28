@@ -13,7 +13,7 @@ import { Input } from "@goddonebianu/design-system/input";
 import { Skeleton } from "@goddonebianu/design-system/skeleton";
 import { HStack, VStack } from "@goddonebianu/design-system/stack";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { publicCourseListSchema, streakSchema, type PublicCourse } from "@/features/courses/types";

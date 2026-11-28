@@ -1,24 +1,23 @@
-export type AiActivityAction =
-  | "translator.translate"
-  | "dictionary.lookup"
-  | "tts.synthesize"
-  | "translator.gen_ipa"
-  | "translator.gen_language"
-  | "explain.text";
+import {
+  AI_ACTIVITY_ACTIONS,
+  type AiActivityAction,
+} from "@/lib/activity-actions";
+
+export type { AiActivityAction };
 
 export const ACTIVITY_ACTIONS = {
   DICTIONARY: {
-    LOOKUP: "dictionary.lookup",
+    LOOKUP: AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP,
   },
   EXPLAIN: {
-    TEXT: "explain.text",
+    TEXT: AI_ACTIVITY_ACTIONS.EXPLAIN_TEXT,
   },
   TRANSLATOR: {
-    TRANSLATE: "translator.translate",
-    GEN_IPA: "translator.gen_ipa",
-    GEN_LANGUAGE: "translator.gen_language",
+    TRANSLATE: AI_ACTIVITY_ACTIONS.TRANSLATE,
+    GEN_IPA: AI_ACTIVITY_ACTIONS.GEN_IPA,
+    GEN_LANGUAGE: AI_ACTIVITY_ACTIONS.GEN_LANGUAGE,
   },
   TTS: {
-    SYNTHESIZE: "tts.synthesize",
+    SYNTHESIZE: AI_ACTIVITY_ACTIONS.TTS_SYNTHESIZE,
   },
 } as const satisfies Record<string, Record<string, AiActivityAction>>;

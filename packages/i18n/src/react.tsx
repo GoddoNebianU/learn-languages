@@ -5,6 +5,36 @@ import { DEFAULT_LOCALE, type Locale } from "./locales";
 export type Messages = Record<string, unknown>;
 export type MessageCatalog = Record<Locale, Messages>;
 
+function isMessageObject(value: unknown): value is Messages {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function mergeMessages(base: Messages, override: Messages): Messages {
+  const merged: Messages = { ...base };
+  for (const [key, value] of Object.entries(override)) {
+    const existing = merged[key];
+    merged[key] =
+      isMessageObject(existing) && isMessageObject(value)
+        ? mergeMessages(existing, value)
+        : value;
+  }
+  return merged;
+}
+
+/**
+ * Deep-merges two catalogs per locale. Nested objects are merged recursively;
+ * scalar values from `override` win. Missing keys stay from `base`.
+ */
+export function mergeCatalogs(
+  base: MessageCatalog,
+  override: MessageCatalog,
+): MessageCatalog {
+  return {
+    "en-US": mergeMessages(base["en-US"], override["en-US"]),
+    "zh-CN": mergeMessages(base["zh-CN"], override["zh-CN"]),
+  };
+}
+
 export interface I18n {
   language: Locale;
   resolvedLanguage: Locale;

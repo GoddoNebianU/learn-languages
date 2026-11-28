@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, FileText, Pause, Play, RotateCcw, Video } fr
 import { Button } from "@goddonebianu/design-system/button";
 import { HStack } from "@goddonebianu/design-system/stack";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { errorMessage } from "@/lib/errors";
 import { SubtitleProgressBar } from "@/pages/srt-player/components/subtitle-progress-bar";
 import { useFileUpload } from "@/pages/srt-player/hooks/use-file-upload";

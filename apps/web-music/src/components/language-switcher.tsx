@@ -9,17 +9,12 @@ import {
 } from "@goddonebianu/design-system/dropdown-menu";
 import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 
-import { writeLocaleCookie } from "@lernu/i18n/cookie";
 import {
+  LOCALE_LABELS,
   normalizeLocale,
   SUPPORTED_LOCALES,
   type Locale,
 } from "@lernu/i18n/locales";
-
-const LOCALE_LABELS: Record<Locale, string> = {
-  "en-US": "English",
-  "zh-CN": "中文",
-};
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
@@ -27,8 +22,7 @@ export function LanguageSwitcher() {
 
   function switchLocale(locale: Locale) {
     if (locale === active) return;
-    writeLocaleCookie(locale);
-    window.location.reload();
+    i18n.changeLanguage(locale);
   }
 
   return (

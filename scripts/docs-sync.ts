@@ -26,16 +26,8 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { format } from "prettier";
+import { walkMdFiles } from "./lib/markdown";
 
-const SKIP_DIRS = new Set([
-  "node_modules",
-  ".git",
-  ".next",
-  ".omo",
-  ".codegraph",
-  ".turbo",
-  "dist",
-]);
 const ROOT = process.cwd();
 const CHECK = process.argv.includes("--check");
 
@@ -48,15 +40,6 @@ interface Block {
 }
 
 // ---------- 收集 ----------
-function walkMdFiles(dir: string, out: string[]): void {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIRS.has(entry.name)) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkMdFiles(full, out);
-    else if (entry.name.endsWith(".md")) out.push(full);
-  }
-}
-
 function parseBlocks(text: string): Block[] {
   const blocks: Block[] = [];
   const re =

@@ -1,7 +1,7 @@
-import type { PrismaClient } from "@generated/languages/client";
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import { getRequestContext } from "@/modules/auth/request-context";
+import { getLanguagesDb } from "@/modules/languages/db";
 
 const log = createLogger({ name: "language-activity" });
 
@@ -16,10 +16,7 @@ export interface LogActivityParams {
 }
 
 /** 写一条业务审计；永远不抛出，避免审计失败破坏主流程。 */
-export async function logActivity(
-  prisma: PrismaClient,
-  params: LogActivityParams,
-): Promise<void> {
+export async function logActivity(params: LogActivityParams): Promise<void> {
   const context = getRequestContext();
   const ip = params.ip !== undefined ? params.ip : (context?.ip ?? null);
   const userAgent =
@@ -28,7 +25,7 @@ export async function logActivity(
       : (context?.userAgent ?? null);
 
   try {
-    await prisma.activityLog.create({
+    await getLanguagesDb().activityLog.create({
       data: {
         userId: params.userId,
         action: params.action,

@@ -2,7 +2,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useTranslation } from "@lernu/i18n/react";
 import { toast } from "sonner";
 
-import { isRateLimitCode, isUnauthorizedMessage } from "@/lib/auth-error";
+import { classifyAuthFailure } from "@/lib/auth-error";
 import { loginRedirectUrl } from "@/lib/config";
 
 /**
@@ -35,16 +35,17 @@ export function useAuthToast() {
     fallback?: string,
     code?: string
   ): boolean => {
-    if (isUnauthorizedMessage(message)) {
-      showLoginToast();
-      return true;
+    switch (classifyAuthFailure({ message, code })) {
+      case "login":
+        showLoginToast();
+        return true;
+      case "rate-limited":
+        showRateLimitToast();
+        return true;
+      case "generic":
+        toast.error(message || fallback);
+        return false;
     }
-    if (isRateLimitCode(code)) {
-      showRateLimitToast();
-      return true;
-    }
-    toast.error(message || fallback);
-    return false;
   };
 
   const handleError = (error: unknown, fallback: string): void => {
@@ -54,15 +55,21 @@ export function useAuthToast() {
         : typeof error === "object" && error !== null && "message" in error
           ? String((error as Record<string, unknown>).message)
           : null;
-    if (message && isUnauthorizedMessage(message)) {
-      showLoginToast();
-      return;
+    switch (
+      classifyAuthFailure({
+        message,
+        code: error instanceof Error && "code" in error ? error.code : undefined,
+      })
+    ) {
+      case "login":
+        showLoginToast();
+        return;
+      case "rate-limited":
+        showRateLimitToast();
+        return;
+      case "generic":
+        toast.error(fallback);
     }
-    if (error instanceof Error && "code" in error && isRateLimitCode(error.code)) {
-      showRateLimitToast();
-      return;
-    }
-    toast.error(fallback);
   };
 
   return { showLoginToast, handleResultMessage, handleError, loginUrl };

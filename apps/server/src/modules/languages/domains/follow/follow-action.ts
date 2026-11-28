@@ -15,17 +15,17 @@ import {
   schemaActionInputToggleFollow,
 } from "./follow-action-dto";
 import {
-  UNAUTHORIZED_RESULT,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
 
 // @public
 export async function actionToggleFollow(input: unknown) {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const dto = validate(input, schemaActionInputToggleFollow);
     const result = await serviceToggleFollow({

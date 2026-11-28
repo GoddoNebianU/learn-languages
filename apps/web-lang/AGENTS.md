@@ -10,7 +10,7 @@ src/
 ├── features/               # 按业务切片：decks/cards/courses/memorize/dictionary/translator/text-speaker/lesson/profile/settings
 ├── components/{ui,layout,follow,settings}
 ├── hooks/                  # use-audio-player / use-explain-stream / use-dictionary-lookup
-├── lib/{api,action-raw,i18n,config,...}
+├── lib/{api,i18n,config,...}
 ├── data/grammar/           # 语法 JSON
 ├── locales/{en-US,zh-CN}.json
 └── public/                 # 字体、字母表 JSON、课程插图
@@ -25,16 +25,14 @@ src/
 
 ## UI 约束
 
-- 设计系统原语 + `cn`；图标只用 lucide-react。
-- 文件 ≤400 行；复杂页面拆到 `features/<domain>/{components,hooks}`。
+- 设计系统原语 + `cn`；图标与通用代码硬约束见根 `AGENTS.md`「通用代码纪律」。
+- 复杂页面拆到 `features/<domain>/{components,hooks}`（文件长度上限见 L0「通用代码纪律」）。
 - 课程/语法内容的 RTL（老维文）沿用 `dir="rtl"` + `.font-ug`。
-- 不手写 `useMemo` / `useCallback` / `memo`（React Compiler）。
-- 语言仅 `en-US` / `zh-CN`；key 必须两套齐全，插值 `{{value}}`。
+- i18n 规则见根 `AGENTS.md`「i18n」；本 app 文案在 `src/locales/en-US.json` / `src/locales/zh-CN.json`。
 
 ## 硬约束
 
 - 数据请求只经 `src/lib/api.ts`（强制者:`bun run typecheck`）
-- 文件 ≤400 行；禁 `as any` / `@ts-ignore` / 内联 SVG / 手写 `useMemo`（⚠ 未强制）
 
 ## 命令
 

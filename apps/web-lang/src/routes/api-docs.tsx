@@ -1,6 +1,6 @@
 import { createRoute } from "@tanstack/react-router";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { openApiSpec } from "@/pages/api-docs/openapi-spec";
 import { SwaggerUI } from "@/pages/api-docs/swagger-ui";
 import { accountLayoutRoute } from "@/routes/_account";

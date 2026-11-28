@@ -8,9 +8,9 @@ import { Alert } from "@goddonebianu/design-system/alert";
 import { Button } from "@goddonebianu/design-system/button";
 import { Field } from "@goddonebianu/design-system/field";
 import { Input } from "@goddonebianu/design-system/input";
+import { StatusMessage } from "@goddonebianu/design-system/status-message";
 
 import { AuthLayout, authLinkClassName } from "@/components/auth-layout";
-import { StatusMessage } from "@/components/status-message";
 import { rootRoute } from "@/routes/root";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

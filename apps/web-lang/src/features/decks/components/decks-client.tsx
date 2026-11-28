@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "@lernu/i18n/react";
 
 import { Button } from "@goddonebianu/design-system/button";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 
-import { PageHeader } from "@/components/page-header";
-import { LoginPrompt } from "@/features/decks/components/login-prompt";
+import { SignInPrompt } from "@/components/sign-in-prompt";
 import { MyDecksTab } from "@/features/decks/components/my-decks-tab";
 import { ExploreTab } from "@/features/decks/components/explore-tab";
 import { FavoritesTab } from "@/features/decks/components/favorites-tab";
@@ -49,7 +49,15 @@ export function DecksClient({ userId }: DecksClientProps) {
 
       {/* Tabs stay mounted so their loaded data survives tab switches. */}
       <div className={tab === "my" ? "" : "hidden"}>
-        {userId ? <MyDecksTab tab={tab} currentUserId={userId} /> : <LoginPrompt tab="my" />}
+        {userId ? (
+          <MyDecksTab tab={tab} currentUserId={userId} />
+        ) : (
+          <SignInPrompt
+            message={t("decks.loginRequired", { tab: t("decks.myDecks") })}
+            label={t("decks.login")}
+            redirectPath="/decks"
+          />
+        )}
       </div>
 
       <div className={tab === "explore" ? "" : "hidden"}>
@@ -57,7 +65,15 @@ export function DecksClient({ userId }: DecksClientProps) {
       </div>
 
       <div className={tab === "favorites" ? "" : "hidden"}>
-        {userId ? <FavoritesTab tab={tab} /> : <LoginPrompt tab="favorites" />}
+        {userId ? (
+          <FavoritesTab tab={tab} />
+        ) : (
+          <SignInPrompt
+            message={t("decks.loginRequired", { tab: t("decks.favoritesTab") })}
+            label={t("decks.login")}
+            redirectPath="/decks"
+          />
+        )}
       </div>
     </>
   );

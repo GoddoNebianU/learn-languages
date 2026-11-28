@@ -6,11 +6,12 @@
 # 用法: sudo sh scripts/dev/setup-hosts.sh
 #
 # 运行后，通过以下地址访问 dev 服务器：
-#   Portal:      http://dev.lernu.cc:43220
-#   Languages:   http://lang.dev.lernu.cc:43221
-#   Music:       http://music.dev.lernu.cc:43222
+#   Server / API: http://dev.lernu.cc:43220
+#   Portal:       http://dev.lernu.cc:43230
+#   Languages:    http://lang.dev.lernu.cc:43231
+#   Music:        http://music.dev.lernu.cc:43232
 #
-# SSO 流程: 在 dev.lernu.cc:43220 登录 → 导航到 lang.dev.lernu.cc:43221 → 已是登录状态。
+# SSO 流程: 在 http://dev.lernu.cc:43230 登录 → 导航到 lang.dev.lernu.cc:43231 → 已是登录状态。
 # Cookie domain "lernu.cc" 是所有 *.dev.lernu.cc 子域名的父域。
 
 set -eu
@@ -26,6 +27,7 @@ echo "$ENTRY" >> /etc/hosts
 echo "已将 dev.lernu.cc 子域名写入 /etc/hosts。"
 echo ""
 echo "Dev URL："
-echo "  Portal:      http://dev.lernu.cc:43220"
-echo "  Languages:   http://lang.dev.lernu.cc:43221"
-echo "  Music:       http://music.dev.lernu.cc:43222"
+echo "  Server / API: http://dev.lernu.cc:43220"
+echo "  Portal:       http://dev.lernu.cc:43230"
+echo "  Languages:    http://lang.dev.lernu.cc:43231"
+echo "  Music:        http://music.dev.lernu.cc:43232"

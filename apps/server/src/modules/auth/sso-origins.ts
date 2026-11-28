@@ -7,8 +7,8 @@ export const SSO_ORIGINS = [
 /** 仅 dev 环境的 SSO origins —— 127.0.0.1 上的伪子域。 */
 export const SSO_DEV_ORIGINS = [
   "http://dev.lernu.cc:43220",
-  "http://lang.dev.lernu.cc:43221",
-  "http://music.dev.lernu.cc:43222",
+  "http://lang.dev.lernu.cc:43231",
+  "http://music.dev.lernu.cc:43232",
 ] as const;
 
 /**

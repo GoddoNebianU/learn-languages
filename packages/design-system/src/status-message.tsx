@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
-import { cn } from "@goddonebianu/design-system/cn";
+import { cn } from "./cn";
 
-interface StatusMessageProps {
+export interface StatusMessageProps {
   icon: LucideIcon;
   tone?: "neutral" | "success" | "warning";
   children: ReactNode;

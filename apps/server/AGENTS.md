@@ -31,11 +31,9 @@ generated/{auth,languages,ai}/     # prisma-client 产物（gitignored）
 
 ## 运行时纪律
 
-- 入口只有 `src/index.ts` 调 `Bun.serve`；不在模块 import 时连接 DB 或读 env。
 - 每个请求：`requestContext` → `secureHeaders` → Host 子 app；子 app 各自挂 `attachErrorHandlers`（Hono 子 app 通过 `fetch` 派发时会先吞异常）。
 - 错误契约：`AppError`（`{ error: { code, message, requestId, details } }`）；领域层 `ExpectedError/ValidateError/LookUpError` 由 `onError` 映射状态码。
 - 日志：`createLogger` 输出结构化 JSON；请求内用 `c.get("logger")`。禁用 winston。
-- env 只在 `env.ts` 校验；禁止业务代码直接读 `process.env`。
 
 ## Host 分流
 

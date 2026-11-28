@@ -1,11 +1,4 @@
-export class LookUpError extends Error {
-  readonly statusCode = 500;
-
-  constructor(message: string, options?: { cause?: Error }) {
-    super(message, options);
-    this.name = "LookUpError";
-  }
-}
+export { LookUpError } from "@/lib/errors";
 
 export function errorMessageWithFallback(
   error: unknown,

@@ -4,6 +4,7 @@
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { findTombstone } from "../lib/tombstones";
 
 const ROOT = process.cwd();
 const SKIP_DIRS = new Set([
@@ -15,8 +16,6 @@ const SKIP_DIRS = new Set([
   "locales",
 ]);
 const SOURCE = /\.[tc]sx?$|\.css$/;
-const TOMBSTONE =
-  /已删除|已移除|已废弃|曾是|迁移自|迁移前|移植自|逐字移植|旧实现|旧版|原先在|后续 wave|墓碑|tombstone|migrated from|ported from|old implementation/i;
 
 function walk(dir: string, out: string[]): void {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -37,7 +36,7 @@ const hits: string[] = [];
 for (const file of files) {
   const lines = fs.readFileSync(file, "utf8").split("\n");
   lines.forEach((line, index) => {
-    if (TOMBSTONE.test(line)) {
+    if (findTombstone(line, "src") !== null) {
       hits.push(`${path.relative(ROOT, file)}:${index + 1}: ${line.trim()}`);
     }
   });

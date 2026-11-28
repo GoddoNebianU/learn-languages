@@ -1,7 +1,5 @@
 node_modules
 **/node_modules
-.next
-**/.next
 out
 **/out
 dist
@@ -25,6 +23,5 @@ dist
 .sisyphus
 secrets.txt
 secrets/
-.pnpm-store
 .prisma-cache
 .docker-config

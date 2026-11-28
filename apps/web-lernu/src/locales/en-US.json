@@ -66,10 +66,5 @@
   },
   "common": {
     "loading": "Loading"
-  },
-  "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "Switch language"
-    }
   }
 }

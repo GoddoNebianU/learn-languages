@@ -12,7 +12,6 @@ import { isAuthError } from "@/modules/languages/auth-error";
 export async function synthesizeTts(
   text: string,
   voice: TtsVoice = DEFAULT_TTS_VOICE,
-  _forceRefresh = false,
 ): Promise<TtsOutput | null> {
   try {
     await requireAiUserId();

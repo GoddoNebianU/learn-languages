@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "description": "Shared locale constants, cookie helpers and a minimal translation factory for lernu.cc.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "exports": {
     "./locales": "./src/locales.ts",
     "./cookie": "./src/cookie.ts",
-    "./react": "./src/react.tsx"
+    "./react": "./src/react.tsx",
+    "./shared-messages": "./src/shared-messages.ts"
   },
   "peerDependencies": {
     "react": ">=19"

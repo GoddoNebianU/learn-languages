@@ -66,10 +66,5 @@
   },
   "common": {
     "loading": "加载中"
-  },
-  "shared": {
-    "LanguageSwitcher": {
-      "switchLanguage": "切换语言"
-    }
   }
 }

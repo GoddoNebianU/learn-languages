@@ -4,7 +4,7 @@ import { useTranslation } from "@lernu/i18n/react";
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { cn } from "@goddonebianu/design-system/cn";
-import { useTheme } from "@/components/theme-provider";
+import { useTheme } from "@goddonebianu/design-system/theme-provider";
 
 export function AppearanceSection() {
   const { t } = useTranslation();

@@ -1,7 +1,6 @@
 import { createMiddleware } from "hono/factory";
-import type { Context } from "hono";
 import type { AuthInstance } from "./auth";
-import { AppError, errorMessage } from "@/lib/errors";
+import { errorMessage } from "@/lib/errors";
 import type { Logger } from "@/lib/logger";
 import type { AppVariables } from "@/types";
 
@@ -20,10 +19,4 @@ export function sessionMiddleware(auth: AuthInstance, logger: Logger) {
     }
     await next();
   });
-}
-
-export function requireUserId(c: Context<{ Variables: AppVariables }>): string {
-  const userId = c.get("userId");
-  if (!userId) throw new AppError("UNAUTHORIZED", "Authentication required");
-  return userId;
 }

@@ -8,9 +8,9 @@ set -euo pipefail
 #   ./deploy.sh                 # build + push + deploy
 #   ./deploy.sh --push-only     # 跳过 build，只 push 现有镜像 + deploy
 #   ./deploy.sh --vps-only      # 跳过 build + push，只在 VPS 上 pull + restart
+#   ./deploy.sh --env-only      # 仅同步 .env + force recreate（改 runtime secret 用）
 #
 # 共享 helper（颜色/上传/不变量/smoke test）见 scripts/lib/deploy-common.sh
-# 改 runtime secret 用 ./scripts/update-env.sh 更快
 # ============================================================
 
 REGISTRY="registry.example.com"
@@ -28,8 +28,11 @@ MODE="${1:---full}"
 
 # ─── 版本化镜像 tag（不用 :latest，回滚有据可依） ───
 # 以 git commit 短 sha 为 tag：同一次提交的重复部署幂等；回滚 = checkout 旧 commit 重部署。
-export IMAGE_TAG="$(git rev-parse --short HEAD 2>/dev/null || echo latest)"
-info "镜像 tag: $IMAGE_TAG"
+# --env-only 不 build：不导出本地 tag，由 compose_up 取 VPS 当前运行的 tag。
+if [ "$MODE" != "--env-only" ]; then
+  export IMAGE_TAG="$(git rev-parse --short HEAD 2>/dev/null || echo latest)"
+  info "镜像 tag: $IMAGE_TAG"
+fi
 
 # ─── 本地 build ───
 build_images() {
@@ -94,6 +97,17 @@ deploy_vps() {
   info "部署完成"
 }
 
+# ─── 仅同步 .env + force recreate（不 build / push / 清 VPS 目录） ───
+deploy_env_only() {
+  delete_vps_envs
+  upload_env_files
+  check_invariants
+  compose_up force
+  sleep 3
+  smoke_test
+  info "env 更新完成"
+}
+
 # ─── 主流程 ───
 # 单 app 部署：第一个参数是合法 app 名时走单 app 流程
 if [[ " ${APPS[*]} " == *" $MODE "* ]]; then
@@ -104,10 +118,10 @@ if [[ " ${APPS[*]} " == *" $MODE "* ]]; then
 fi
 
 case "$MODE" in
-  --push-only|--vps-only|--full) ;;
+  --push-only|--vps-only|--env-only|--full) ;;
   *)
     err "未知参数: $MODE"
-    err "用法: ./scripts/deploy.sh [app]  |  --push-only  |  --vps-only"
+    err "用法: ./scripts/deploy.sh [app]  |  --push-only  |  --vps-only  |  --env-only"
     err "app 可选: ${APPS[*]}"
     exit 1
     ;;
@@ -119,6 +133,9 @@ echo " 模式: $MODE"
 echo "=========================================="
 
 case "$MODE" in
+  --env-only)
+    deploy_env_only
+    ;;
   --push-only)
     sync_vps_state
     check_invariants

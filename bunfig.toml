@@ -1,5 +1,4 @@
 [install]
-# 与 pnpm 迁移前的行为一致：不自动生成 exact 版本。
 exact = false
 
 [test]

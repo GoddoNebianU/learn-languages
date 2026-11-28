@@ -1,12 +1,29 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   THEME_PRESETS,
   DEFAULT_THEME,
   getThemePreset,
   type ThemePreset,
 } from "./theme-presets";
+
+// Module-level invariant: the default preset must exist in themes.json.
+// Throwing here fails fast at import time instead of rendering with an
+// undefined preset, and gives the provider a non-optional fallback.
+const FALLBACK_PRESET: ThemePreset = (() => {
+  const preset = THEME_PRESETS.find(
+    (candidate) => candidate.id === DEFAULT_THEME,
+  );
+  if (!preset) throw new Error("default theme preset missing");
+  return preset;
+})();
 
 type ThemeContextType = {
   currentTheme: string;
@@ -45,7 +62,7 @@ function applyThemeColors(preset: ThemePreset): void {
   root.style.setProperty("--primary-foreground", "#ffffff");
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeProvider({ children }: { children: ReactNode }) {
   const [currentTheme, setCurrentTheme] = useState<string>(DEFAULT_THEME);
   const [hydrated, setHydrated] = useState(false);
 
@@ -53,7 +70,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // 它会读取到过期的 localStorage 值（持久化 effect 在本 effect 之后运行），
   // 从而回退用户选择的颜色，导致无限闪烁。
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync theme from localStorage on mount
     setCurrentTheme(getInitialTheme());
     setHydrated(true);
   }, []);
@@ -73,7 +89,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const themePreset = getThemePreset(currentTheme) || THEME_PRESETS[0];
+  const themePreset = getThemePreset(currentTheme) ?? FALLBACK_PRESET;
 
   const value = {
     currentTheme,

@@ -12,7 +12,7 @@ import { Card } from "@goddonebianu/design-system/card";
 import { IconButton } from "@goddonebianu/design-system/icon-button";
 import { VStack } from "@goddonebianu/design-system/stack";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { GrammarContent } from "@/grammar/grammar-content";
 import type { GrammarManifestEntry, GrammarPage } from "@/lib/grammar/grammar-schema";
 

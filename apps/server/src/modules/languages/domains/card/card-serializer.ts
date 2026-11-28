@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { RepoOutputCard } from "./card-repository-dto";
 
 /**
  * `/api/v1/cards` 和 `/api/v1/decks/[id]/cards` 下公开 REST API 的共享 DTO 形状。
@@ -52,4 +53,18 @@ export function serializeCardMeanings(meanings: readonly CardMeaningInput[]) {
       translation: e.translation,
     })),
   }));
+}
+
+/** 8 字段卡片映射：公开 REST 与 server action 共用的单一来源。 */
+export function serializeCard(card: RepoOutputCard) {
+  return {
+    id: card.id,
+    deckId: card.deckId,
+    word: card.word,
+    ipa: card.ipa,
+    queryLang: card.queryLang,
+    cardType: card.cardType,
+    hidden: card.hidden,
+    meanings: serializeCardMeanings(card.meanings ?? []),
+  };
 }

@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { I18nProvider } from "@lernu/i18n/react";
 import { Toaster } from "sonner";
 
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 
 import { i18n } from "@/lib/i18n";
 

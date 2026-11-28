@@ -1,6 +1,6 @@
 import {
-  UNAUTHORIZED_RESULT,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
 import { errorMessage } from "@/lib/errors";
 import { getLanguagesAuth } from "@/modules/languages/auth-runtime";
@@ -24,12 +24,9 @@ import {
   serviceDeleteAccount,
   serviceUpdateOwnProfile,
 } from "./auth-service";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
-import {
-  getCurrentUserId,
-  getRequestHeaders,
-} from "@/modules/languages/context";
+import { getRequestHeaders } from "@/modules/languages/context";
 
 const log = createLogger("auth-action");
 
@@ -83,10 +80,8 @@ export async function actionGetUserProfileStats(
 export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> {
   return withActionErrorHandling(
     async () => {
-      const userId = await getCurrentUserId();
-      if (!userId) {
-        return UNAUTHORIZED_RESULT;
-      }
+      const userId = await requireActionUser();
+      if (typeof userId !== "string") return userId;
 
       try {
         await getLanguagesAuth().api.signOut({ headers: getRequestHeaders() });
@@ -121,10 +116,8 @@ export async function actionUpdateOwnProfile(
 ): Promise<ActionOutputUpdateOwnProfile> {
   return withActionErrorHandling(
     async () => {
-      const userId = await getCurrentUserId();
-      if (!userId) {
-        return UNAUTHORIZED_RESULT;
-      }
+      const userId = await requireActionUser();
+      if (typeof userId !== "string") return userId;
 
       const validated = validateActionInputUpdateOwnProfile(dto);
 
@@ -152,10 +145,8 @@ export async function actionUpdateOwnProfile(
 export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurrentUserProfile> {
   return withActionErrorHandling(
     async () => {
-      const userId = await getCurrentUserId();
-      if (!userId) {
-        return UNAUTHORIZED_RESULT;
-      }
+      const userId = await requireActionUser();
+      if (typeof userId !== "string") return userId;
 
       const profile = await serviceGetUserProfileById({ id: userId });
       if (!profile) {

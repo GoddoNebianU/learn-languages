@@ -10,12 +10,7 @@ const DEFAULT_SWEEP_THRESHOLD = 500;
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
-let sweepThreshold = DEFAULT_SWEEP_THRESHOLD;
-
-export function configureIpLimiter(options: { sweepThreshold?: number }): void {
-  if (options.sweepThreshold !== undefined)
-    sweepThreshold = options.sweepThreshold;
-}
+const sweepThreshold = DEFAULT_SWEEP_THRESHOLD;
 
 function sweep(): void {
   const now = Date.now();

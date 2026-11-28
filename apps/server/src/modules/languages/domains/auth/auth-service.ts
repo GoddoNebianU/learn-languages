@@ -18,6 +18,7 @@ import type {
 } from "./auth-service-dto";
 import { createLogger } from "@/modules/languages/logging";
 import { getAiUserStats } from "@/modules/languages/ai";
+import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
 
 const log = createLogger("auth-service");
 
@@ -46,8 +47,9 @@ export async function serviceGetUserProfileStats(
     return {
       ...repo,
       translationsCount:
-        ai.actions["translator.translate"] ?? repo.translationsCount,
-      lookupsCount: ai.actions["dictionary.lookup"] ?? repo.lookupsCount,
+        ai.actions[AI_ACTIVITY_ACTIONS.TRANSLATE] ?? repo.translationsCount,
+      lookupsCount:
+        ai.actions[AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP] ?? repo.lookupsCount,
     };
   } catch {
     return repo; // AI 统计不可用时降级为本地统计（0）

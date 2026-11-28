@@ -5,7 +5,7 @@
  *   1. 链接：markdown 相对链接目标存在 + #锚点 命中目标标题（归一化前缀匹配）
  *   2. 预算：L0≤120 / L1≤160 / L2≤250 / docs/*.md≤250，豁免须注释且被计数上报
  *   3. 路径指针：prose 反引号内的路径样式 token 必须在磁盘上存在（相对文件逐级向上解析）
- *   4. 命令存在：文中 bun run <script> 必须存在于任一 package.json scripts 或二进制白名单
+ *   4. 命令存在：文中 bun run <script> 必须存在于任一 package.json scripts
  *   5. 强制者：反引号内带冒号的脚本名必须真实存在；L1「硬约束」每条顶层 bullet
  *      必须带「强制者:`x`」或「⚠ 未强制」标注（⚠ 计数上报）
  *   6. 结构：apps 各 AGENTS.md 须有 硬约束+维护+generated:commands；L2 须有 Scope:；
@@ -18,23 +18,14 @@
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { SKIP_DIRS, walkMdFiles } from "../lib/markdown";
+import { findTombstone } from "../lib/tombstones";
 
-const SKIP_DIRS = new Set([
-  "node_modules",
-  ".git",
-  ".next",
-  ".omo",
-  ".codegraph",
-  ".turbo",
-  "dist",
-]);
 const ROOT = process.cwd();
 
 // ---------- 配置 ----------
 const BUDGETS = { L0: 120, L1: 160, L2: 250, DOCS: 250 } as const;
 const EXEMPTION_RE = /<!--\s*docs-budget-exemption:\s*([^>]+?)\s*-->/;
-const TOMBSTONE_RE =
-  /已废弃|待清理|暂未使用|无害可留|待迁移|历史遗留|DEPRECATED|TODO|FIXME/;
 /** 路径指针：首段命中这些目录名的 token，解析失败即报错（强声明）；其余仅在恰好可解析时通过。 */
 const STRONG_PATH_ROOTS = new Set([
   "apps",
@@ -56,38 +47,6 @@ const STRONG_PATH_ROOTS = new Set([
   "generated",
   "tests",
 ]);
-/** pnpm 后可直接跟的安全动词（真实 pnpm 子命令，不做存在性校验）。 */
-const PNPM_BIN_WHITELIST = new Set([
-  "tsx",
-  "prisma",
-  "eslint",
-  "prettier",
-  "tsc",
-  "vitest",
-  "next",
-  "node",
-  "docker",
-  "corepack",
-  "install",
-  "add",
-  "remove",
-  "update",
-  "run",
-  "exec",
-  "dlx",
-  "why",
-  "list",
-  "ls",
-  "deploy",
-  "init",
-  "pack",
-  "publish",
-  "test",
-  "build",
-  "lint",
-  "dev",
-  "start",
-]);
 /** 冒号脚本名的合法首段——强制者引用只可能是这些前缀（防 `stream:true` 之类的内联配置误报）。 */
 const SCRIPT_PREFIXES = new Set([
   "lint",
@@ -104,15 +63,6 @@ const SCRIPT_PREFIXES = new Set([
   "pre",
   "post",
 ]);
-/** pnpm 之后跟随的值型 flag：其下一个 token 是参数不是脚本。 */
-const PNPM_VALUE_FLAGS = new Set([
-  "--filter",
-  "-F",
-  "dlx",
-  "exec",
-  "--dir",
-  "-C",
-]);
 
 type Level = "L0" | "L1" | "L2" | "DOCS";
 
@@ -122,15 +72,6 @@ interface Fail {
 }
 
 // ---------- 文件收集与分级 ----------
-function walkMdFiles(dir: string, out: string[]): void {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIRS.has(entry.name)) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkMdFiles(full, out);
-    else if (entry.name.endsWith(".md")) out.push(full);
-  }
-}
-
 function classify(abs: string): Level | null {
   const rel = path.relative(ROOT, abs);
   if (rel === "AGENTS.md") return "L0";
@@ -308,26 +249,17 @@ function checkCommands(
   fails: Fail[],
 ): number {
   let checked = 0;
-  let skipNext = false;
-  for (const m of fullText.matchAll(/\bpnpm\s+([^\s`]+)/g)) {
+  for (const m of fullText.matchAll(/\bbun\s+run\s+([^\s`]+)/g)) {
     const token = m[1]
       .replace(/[\u4e00-\u9fff，。；：、）】》].*$/, "")
       .replace(/[.,;:)'""』】）。]+$/, "");
-    if (skipNext) {
-      skipNext = false;
-      continue;
-    }
-    if (token.startsWith("-")) {
-      if (PNPM_VALUE_FLAGS.has(token)) skipNext = true;
-      continue;
-    }
-    if (token.startsWith("<")) continue;
-    if (!token.includes(":") && !PNPM_BIN_WHITELIST.has(token)) continue; // prose 里 "pnpm workspace 包" 非命令声明
+    if (!token || token.startsWith("-") || token.startsWith("<")) continue;
+    if (/[*{}?|]/.test(token)) continue; // 通配/示例占位
     checked++;
-    if (!scriptUnion.has(token) && !PNPM_BIN_WHITELIST.has(token)) {
+    if (!scriptUnion.has(token)) {
       fails.push({
         file,
-        msg: `pnpm 命令不存在：\`${token}\`（不在任何 package.json scripts，也不在二进制白名单）`,
+        msg: `bun run 命令不存在：\`${token}\`（不在任何 package.json scripts）`,
       });
     }
   }
@@ -427,12 +359,11 @@ function checkStructure(
 }
 
 function checkTombstones(file: string, prose: string, fails: Fail[]): void {
-  const clean = stripInlineCode(prose);
-  const m = clean.match(TOMBSTONE_RE);
-  if (m)
+  const hit = findTombstone(stripInlineCode(prose), "docs");
+  if (hit !== null)
     fails.push({
       file,
-      msg: `墓碑短语「${m[0]}」——过时内容当场删除，历史归 git（见 AGENTS-SYSTEM）`,
+      msg: `墓碑短语「${hit}」——过时内容当场删除，历史归 git（见 AGENTS-SYSTEM）`,
     });
 }
 

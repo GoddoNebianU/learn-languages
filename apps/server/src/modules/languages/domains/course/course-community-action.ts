@@ -1,31 +1,27 @@
-import { getCurrentUserId } from "@/modules/languages/context";
 import {
-  UNAUTHORIZED_RESULT,
   forbiddenResult,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
 import {
   validateActionInputAddComment,
   validateActionInputSubmitRating,
 } from "./course-action-dto";
 import {
-  serviceGetCourseComments,
-  serviceCreateComment,
-  serviceFindCommentOwner,
-  serviceDeleteComment,
-  serviceGetCourseRatings,
-  serviceUpsertRating,
-} from "./course-community-service";
+  repoGetCourseComments,
+  repoCreateComment,
+  repoFindCommentOwner,
+  repoDeleteComment,
+  repoGetCourseRatings,
+  repoUpsertRating,
+} from "./course-community-repository";
 
 // @public
 export async function actionGetCourseComments(
   courseId: string,
   chapterItemId?: string,
 ) {
-  const comments = await serviceGetCourseComments(
-    courseId,
-    chapterItemId ?? null,
-  );
+  const comments = await repoGetCourseComments(courseId, chapterItemId ?? null);
   return { success: true, message: "OK", data: comments };
 }
 
@@ -34,13 +30,13 @@ export async function actionAddComment(input: {
   content: string;
   chapterItemId?: string;
 }) {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
   return withActionErrorHandling(
     async () => {
       const validatedInput = validateActionInputAddComment(input);
-      const comment = await serviceCreateComment(
+      const comment = await repoCreateComment(
         userId,
         validatedInput.courseId,
         validatedInput.chapterItemId ?? null,
@@ -54,21 +50,21 @@ export async function actionAddComment(input: {
 }
 
 export async function actionDeleteComment(commentId: string) {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
-  const comment = await serviceFindCommentOwner(commentId);
+  const comment = await repoFindCommentOwner(commentId);
   if (!comment || comment.userId !== userId) {
     return forbiddenResult("delete this comment");
   }
 
-  await serviceDeleteComment(commentId);
+  await repoDeleteComment(commentId);
   return { success: true, message: "OK" };
 }
 
 // @public
 export async function actionGetCourseRating(courseId: string) {
-  const ratings = await serviceGetCourseRatings(courseId);
+  const ratings = await repoGetCourseRatings(courseId);
 
   const avg =
     ratings.length > 0
@@ -90,13 +86,13 @@ export async function actionSubmitRating(input: {
   rating: number;
   review?: string;
 }) {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
   return withActionErrorHandling(
     async () => {
       const validatedInput = validateActionInputSubmitRating(input);
-      await serviceUpsertRating(
+      await repoUpsertRating(
         userId,
         validatedInput.courseId,
         validatedInput.rating,

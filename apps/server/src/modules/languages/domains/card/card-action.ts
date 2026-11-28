@@ -2,11 +2,11 @@ import { getCurrentUserId } from "@/modules/languages/context";
 import { repoGetCardHash } from "./card-repository";
 import { serviceIsDeckPublic } from "@/modules/languages/domains/deck/deck-service";
 import {
-  UNAUTHORIZED_RESULT,
   forbiddenResult,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
 import {
   serviceCreateCard,
@@ -22,6 +22,7 @@ import type {
   ActionOutputCard,
   ActionOutputGetCardByWord,
 } from "./card-action-dto";
+import { serializeCard } from "./card-serializer";
 import type { RepoOutputCard } from "./card-repository-dto";
 import {
   validateActionInputCreateCard,
@@ -34,15 +35,16 @@ import {
 } from "./card-action-dto";
 
 function mapCardToOutput(card: RepoOutputCard): ActionOutputCard {
+  const serialized = serializeCard(card);
   return {
-    id: card.id,
-    deckId: card.deckId,
-    word: card.word,
-    ipa: card.ipa,
-    queryLang: card.queryLang,
-    cardType: card.cardType,
-    meanings: card.meanings,
-    hidden: card.hidden,
+    id: serialized.id,
+    deckId: serialized.deckId,
+    word: serialized.word,
+    ipa: serialized.ipa,
+    queryLang: serialized.queryLang,
+    cardType: serialized.cardType,
+    meanings: serialized.meanings,
+    hidden: serialized.hidden,
     createdAt: card.createdAt,
     updatedAt: card.updatedAt,
   };
@@ -65,8 +67,8 @@ async function checkDeckAccess(deckId: number): Promise<boolean> {
 
 export async function actionCreateCard(input: unknown) {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
     const validated = validateActionInputCreateCard(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
@@ -154,8 +156,8 @@ export async function actionGetCardByWord(
   input: unknown,
 ): Promise<ActionOutputGetCardByWord> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
     const validated = validateActionInputCheckCardExistsByWord(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {
@@ -200,8 +202,8 @@ export async function actionReorderCards(
   input: unknown,
 ): Promise<{ success: boolean; message: string }> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
     const validated = validateActionInputReorderCards(input);
     const isOwner = await checkDeckOwnership(validated.deckId);
     if (!isOwner) {

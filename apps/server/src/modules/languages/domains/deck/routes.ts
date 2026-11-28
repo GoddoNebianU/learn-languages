@@ -18,8 +18,9 @@ import {
 } from "@/modules/languages/domains/card/card-service";
 import {
   restCardCreateSchema,
-  serializeCardMeanings,
+  serializeCard,
 } from "@/modules/languages/domains/card/card-serializer";
+import { parseRestBody, parseRestId } from "@/lib/rest-helpers";
 
 const deckCreateSchema = z.object({
   name: z.string().min(1),
@@ -33,42 +34,16 @@ const deckUpdateSchema = z.object({
   visibility: visibilitySchema.optional(),
 });
 
-function parseId(raw: string | undefined): number | null {
-  const id = Number(raw);
-  return Number.isInteger(id) && id > 0 ? id : null;
-}
-
-function serializeCard(card: {
-  id: number;
-  deckId: number;
-  word: string;
-  ipa: string | null;
-  queryLang: string;
-  cardType: string;
-  hidden: boolean;
-  meanings: Parameters<typeof serializeCardMeanings>[0];
-}) {
-  return {
-    id: card.id,
-    deckId: card.deckId,
-    word: card.word,
-    ipa: card.ipa,
-    queryLang: card.queryLang,
-    cardType: card.cardType,
-    hidden: card.hidden,
-    meanings: serializeCardMeanings(card.meanings ?? []),
-  };
-}
-
 /** 公开 REST `/api/v1/decks` 契约（Bearer `ll_` key）。 */
+type DeckRoutesVariables = AppVariables & { userId: string };
+
 export function createDeckRoutes() {
-  const app = new Hono<{ Variables: AppVariables }>();
+  const app = new Hono<{ Variables: DeckRoutesVariables }>();
 
   app.use("*", apiKeyMiddleware());
 
   app.get("/", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
     const result = await serviceGetDecksByUserId({ userId });
     if (!result.success || !result.data) {
       return c.json({ error: result.message }, 500);
@@ -78,23 +53,15 @@ export function createDeckRoutes() {
 
   app.post("/", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const parsed = deckCreateSchema.safeParse(
-      await c.req.json().catch(() => null),
-    );
-    if (!parsed.success) {
-      return c.json(
-        { error: "Invalid request body", issues: parsed.error.issues },
-        400,
-      );
-    }
+    const parsed = await parseRestBody(c, deckCreateSchema);
+    if (parsed instanceof Response) return parsed;
 
     const created = await serviceCreateDeck({
-      name: parsed.data.name,
-      desc: parsed.data.desc,
+      name: parsed.name,
+      desc: parsed.desc,
       userId,
-      visibility: parsed.data.visibility ?? "PRIVATE",
+      visibility: parsed.visibility ?? "PRIVATE",
     });
     if (!created.success || !created.deckId) {
       return c.json({ error: created.message }, 500);
@@ -106,10 +73,9 @@ export function createDeckRoutes() {
 
   app.get("/:id", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const deckId = parseId(c.req.param("id"));
-    if (!deckId) return c.json({ error: "Invalid deck ID" }, 400);
+    const deckId = parseRestId(c, "deck ID");
+    if (deckId instanceof Response) return deckId;
 
     const result = await serviceGetDeckById({ deckId });
     if (!result.success || !result.data)
@@ -124,29 +90,21 @@ export function createDeckRoutes() {
 
   app.put("/:id", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const deckId = parseId(c.req.param("id"));
-    if (!deckId) return c.json({ error: "Invalid deck ID" }, 400);
+    const deckId = parseRestId(c, "deck ID");
+    if (deckId instanceof Response) return deckId;
 
     const isOwner = await serviceCheckOwnership({ deckId, userId });
     if (!isOwner) return c.json({ error: "Forbidden" }, 403);
 
-    const parsed = deckUpdateSchema.safeParse(
-      await c.req.json().catch(() => null),
-    );
-    if (!parsed.success) {
-      return c.json(
-        { error: "Invalid request body", issues: parsed.error.issues },
-        400,
-      );
-    }
+    const parsed = await parseRestBody(c, deckUpdateSchema);
+    if (parsed instanceof Response) return parsed;
 
     const result = await serviceUpdateDeck({
       deckId,
-      name: parsed.data.name,
-      desc: parsed.data.desc,
-      visibility: parsed.data.visibility,
+      name: parsed.name,
+      desc: parsed.desc,
+      visibility: parsed.visibility,
     });
     if (!result.success) return c.json({ error: result.message }, 500);
 
@@ -156,10 +114,9 @@ export function createDeckRoutes() {
 
   app.delete("/:id", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const deckId = parseId(c.req.param("id"));
-    if (!deckId) return c.json({ error: "Invalid deck ID" }, 400);
+    const deckId = parseRestId(c, "deck ID");
+    if (deckId instanceof Response) return deckId;
 
     const isOwner = await serviceCheckOwnership({ deckId, userId });
     if (!isOwner) return c.json({ error: "Forbidden" }, 403);
@@ -171,10 +128,9 @@ export function createDeckRoutes() {
 
   app.get("/:id/cards", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const deckId = parseId(c.req.param("id"));
-    if (!deckId) return c.json({ error: "Invalid deck ID" }, 400);
+    const deckId = parseRestId(c, "deck ID");
+    if (deckId instanceof Response) return deckId;
 
     const isOwner = await serviceCheckOwnership({ deckId, userId });
     if (!isOwner) {
@@ -194,32 +150,22 @@ export function createDeckRoutes() {
 
   app.post("/:id/cards", async (c) => {
     const userId = c.get("userId");
-    if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
-    const deckId = parseId(c.req.param("id"));
-    if (!deckId) return c.json({ error: "Invalid deck ID" }, 400);
+    const deckId = parseRestId(c, "deck ID");
+    if (deckId instanceof Response) return deckId;
 
     const isOwner = await serviceCheckOwnership({ deckId, userId });
     if (!isOwner) return c.json({ error: "Forbidden — not deck owner" }, 403);
 
-    const parsed = restCardCreateSchema.safeParse(
-      await c.req.json().catch(() => null),
-    );
-    if (!parsed.success) {
-      return c.json(
-        { error: "Invalid request body", issues: parsed.error.issues },
-        400,
-      );
-    }
-    const data = parsed.data;
-
+    const parsed = await parseRestBody(c, restCardCreateSchema);
+    if (parsed instanceof Response) return parsed;
     const created = await serviceCreateCard({
       deckId,
-      word: data.word,
-      ipa: data.ipa ?? null,
-      queryLang: data.queryLang,
-      cardType: data.cardType,
-      meanings: data.meanings,
+      word: parsed.word,
+      ipa: parsed.ipa ?? null,
+      queryLang: parsed.queryLang,
+      cardType: parsed.cardType,
+      meanings: parsed.meanings,
     });
     if (!created.success || !created.cardId) {
       return c.json({ error: created.message }, 500);

@@ -1,41 +1,8 @@
 @import "tailwindcss";
-@import "@goddonebianu/design-system/tokens.css";
+@import "@goddonebianu/design-system/globals.css";
 /* Design-system components ship TypeScript source; Tailwind must scan them
    (path is relative to this file: src -> web-music -> apps -> repo root). */
 @source "../../../packages/design-system/src";
-
-/* Old Uyghur (Arabic script) font. */
-@font-face {
-  font-family: "Noto Naskh Arabic";
-  src: url("/fonts/NotoNaskhArabic-VariableFont_wght.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --font-ug-loaded: "Noto Naskh Arabic";
-  --navbar-h: 4rem;
-  --page-min-h: calc(100dvh - var(--navbar-h));
-}
-
-@theme inline {
-  --font-ug:
-    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor",
-    "Scheherazade New", "Amiri", serif;
-}
-
-@layer base {
-  html,
-  body,
-  #root {
-    min-height: 100%;
-  }
-
-  body {
-    min-height: 100dvh;
-  }
-}
 
 /* 老维文（Arabic script）显示 — 内联 Uyghur 片段由 `font-ug` 包裹时，
  * 统一字号与行高，避免阿拉伯字母在密集中文行内拥挤。
@@ -43,33 +10,4 @@
 .font-ug {
   font-size: 1.18em;
   line-height: 1.7;
-}
-
-/* Shared lernu.cc globals. */
-:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
-
-::selection {
-  background-color: var(--primary-200);
-  color: var(--primary-900);
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--foreground-tertiary);
-  border-radius: var(--radius-full);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground-secondary);
 }

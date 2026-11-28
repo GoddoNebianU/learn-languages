@@ -1,7 +1,7 @@
 import type { ZodType } from "zod";
 import type { Logger } from "@/lib/logger";
 import { errorMessage } from "@/lib/errors";
-import { getOperationSchema } from "./schemas";
+import { getOperationSchema } from "../contracts";
 import type { AiCacheRepository } from "./repository";
 
 const CACHE_TTL_MS = 90 * 24 * 60 * 60 * 1000;

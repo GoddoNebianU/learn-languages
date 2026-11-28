@@ -4,7 +4,7 @@
  * The server handlers return a bare string (`""` on failure), so they need the
  * raw RPC helper rather than `callAction`.
  */
-import { callRawAction } from "@/lib/action-raw";
+import { callRawAction } from "@/lib/api";
 
 export async function genIPA(text: string): Promise<string> {
   try {

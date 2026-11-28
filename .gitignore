@@ -1,7 +1,5 @@
 node_modules
 **/node_modules
-.next
-**/.next
 out
 **/out
 dist
@@ -30,7 +28,6 @@ logs
 secrets.txt
 secrets/*
 !secrets/AGENTS.md
-.pnpm-store
 .prisma-cache
 .db-backups
 .bin/

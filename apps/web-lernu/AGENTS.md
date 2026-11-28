@@ -8,7 +8,7 @@ lernu.cc 根域的 Vite 8 + React 19 + TanStack Router SPA：登录、注册、�
 src/
 ├── main.tsx / router.tsx / providers.tsx
 ├── routes/{login,signup,forgot-password,reset-password,logout,index}.tsx
-├── components/{auth-layout,language-switcher,status-message}.tsx
+├── components/{auth-layout,language-switcher}.tsx
 ├── lib/{auth-client,auth-error-message,auth-error-text,safe-redirect,messages}.ts
 └── locales/{en-US,zh-CN}.json
 ```
@@ -19,12 +19,11 @@ src/
 - 错误文案在 `auth-error-text.ts` 统一映射；页面不硬编码英文。
 - `redirect` 参数必须经 `safe-redirect.ts` 白名单校验（只放行 `*.lernu.cc`）。
 - 登出：`POST /api/logout`（宿主清除 `.lernu.cc` cookie）后回 `/login`。
-- 语言：`@lernu/i18n`，仅 `en-US` / `zh-CN`；`LanguageSwitcher` 写 cookie 后 reload。
+- 语言：`@lernu/i18n`（规则见根 `AGENTS.md`「i18n」）；`LanguageSwitcher` 写 cookie 后 reload。
 
 ## 硬约束
 
 - `authClient` 只从 `src/lib/auth-client.ts` 导入（强制者:`bun run typecheck`）
-- 文件 ≤400 行；禁 `as any` / `@ts-ignore` / 内联 SVG / 手写 `useMemo`（⚠ 未强制）
 
 ## 命令
 
@@ -52,5 +51,5 @@ dev 访问 `http://dev.lernu.cc:43230`；`/api` 代理到 `http://dev.lernu.cc:4
 | 你改了             | 必须同步                                            |
 | ------------------ | --------------------------------------------------- |
 | 路由 / 页面        | 本文件「目录」                                      |
-| API 调用或数据形状 | 本文件「数据与认证」+ `apps/server/AGENTS.md`       |
+| API 调用或数据形状 | 本文件「约束」+ `apps/server/AGENTS.md`「认证」     |
 | i18n key           | `src/locales/en-US.json` + `src/locales/zh-CN.json` |

@@ -13,7 +13,7 @@ import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
 import { HStack } from "@goddonebianu/design-system/stack";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import {
   setDictionaryToastMessages,
   useDictionaryStore,

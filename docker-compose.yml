@@ -10,8 +10,6 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:43220:3000"
-      - "127.0.0.1:43221:3000"
-      - "127.0.0.1:43222:3000"
     networks:
       - edge
 

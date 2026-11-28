@@ -24,14 +24,21 @@ const actionResultSchema = z.object({
   data: z.unknown().optional(),
 });
 
-const errorEnvelopeSchema = z.object({
-  error: z
-    .object({
-      code: z.string().optional(),
-      message: z.string().optional(),
-    })
-    .optional(),
-});
+const errorEnvelopeSchema = z
+  .object({
+    error: z
+      .union([
+        z.string(),
+        z.object({
+          code: z.string().optional(),
+          message: z.string().optional(),
+        }),
+      ])
+      .optional(),
+    message: z.string().optional(),
+    code: z.string().optional(),
+  })
+  .passthrough();
 
 export class ApiError extends Error {
   readonly status: number;
@@ -55,23 +62,23 @@ async function readJson(response: Response): Promise<unknown> {
 
 function apiErrorFromResponse(payload: unknown, status: number): ApiError {
   const parsed = errorEnvelopeSchema.safeParse(payload);
-  if (parsed.success) {
-    return new ApiError(
-      parsed.data.error?.message ?? `Request failed with status ${status}`,
-      status,
-      parsed.data.error?.code ?? null
-    );
+  if (!parsed.success) {
+    return new ApiError(`Request failed with status ${status}`, status);
   }
-  return new ApiError(`Request failed with status ${status}`, status);
+  const { error, message, code } = parsed.data;
+  const resolvedMessage =
+    typeof error === "string"
+      ? error
+      : (error?.message ?? message ?? `Request failed with status ${status}`);
+  const resolvedCode =
+    typeof error === "object" && error !== null ? (error.code ?? code ?? null) : (code ?? null);
+  return new ApiError(resolvedMessage, status, resolvedCode);
 }
 
-/**
- * POST an action by name and return the `ActionResult<T>` envelope.
- *
- * Transport / HTTP failures throw `ApiError`; a `{ success: false }` business
- * result is returned to the caller.
- */
-export async function callAction<T>(name: string, input?: unknown): Promise<ActionResult<T>> {
+async function postAction(
+  name: string,
+  input: unknown
+): Promise<{ response: Response; payload: unknown }> {
   const response = await fetch(`/api/lang/actions/${encodeURIComponent(name)}`, {
     method: "POST",
     credentials: "include",
@@ -81,8 +88,17 @@ export async function callAction<T>(name: string, input?: unknown): Promise<Acti
     },
     body: JSON.stringify(input ?? {}),
   });
+  return { response, payload: await readJson(response) };
+}
 
-  const payload = await readJson(response);
+/**
+ * POST an action by name and return the `ActionResult<T>` envelope.
+ *
+ * Transport / HTTP failures throw `ApiError`; a `{ success: false }` business
+ * result is returned to the caller.
+ */
+export async function callAction<T>(name: string, input?: unknown): Promise<ActionResult<T>> {
+  const { response, payload } = await postAction(name, input);
 
   if (!response.ok) {
     throw apiErrorFromResponse(payload, response.status);
@@ -99,6 +115,48 @@ export async function callAction<T>(name: string, input?: unknown): Promise<Acti
     code: parsed.data.code,
     data: parsed.data.data as T | undefined,
   };
+}
+
+const rawFailureSchema = z
+  .object({
+    success: z.literal(false),
+    message: z.string().optional(),
+    code: z.string().optional(),
+  })
+  .passthrough();
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+/**
+ * POST an action whose handler may return a bare value instead of the
+ * `ActionResult` envelope (`genIPA`, `genLanguage`, `synthesizeTts`,
+ * `createCard`).
+ *
+ * Bare payloads are returned as-is; `{ success: true, data }` is unwrapped to
+ * `data`; `{ success: false }` and non-2xx responses throw {@link ApiError}.
+ */
+export async function callRawAction<T>(name: string, input?: unknown): Promise<T> {
+  const { response, payload } = await postAction(name, input);
+
+  if (!response.ok) {
+    throw apiErrorFromResponse(payload, response.status);
+  }
+
+  if (isRecord(payload) && typeof payload.success === "boolean") {
+    if (!payload.success) {
+      const parsed = rawFailureSchema.safeParse(payload);
+      throw new ApiError(
+        parsed.success ? (parsed.data.message ?? "Request failed") : "Request failed",
+        response.status,
+        parsed.success ? (parsed.data.code ?? null) : null
+      );
+    }
+    return ("data" in payload ? payload.data : payload) as T;
+  }
+
+  return payload as T;
 }
 
 /* -------------------------------------------------------------------------- */

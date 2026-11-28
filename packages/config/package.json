@@ -3,8 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared TypeScript / lint / build configuration for the lernu.cc monorepo.",
+  "description": "Shared TypeScript and Vite build configuration for the lernu.cc monorepo.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "exports": {
-    "./tsconfig.base.json": "./tsconfig.base.json"
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.web.json": "./tsconfig.web.json",
+    "./vite": {
+      "types": "./vite.ts",
+      "import": "./vite.ts"
+    }
+  },
+  "peerDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxc-transform-react": ">=0.152.0 <0.157.0",
+    "vite": "^8.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxc-transform-react": ">=0.152.0 <0.157.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0"
   }
 }

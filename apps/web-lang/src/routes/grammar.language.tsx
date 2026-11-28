@@ -6,7 +6,7 @@ import { useTranslation } from "@lernu/i18n/react";
 
 import { Card } from "@goddonebianu/design-system/card";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { getUyghurManifest } from "@/lib/grammar/grammar-data";
 import type { GrammarManifestEntry } from "@/lib/grammar/grammar-schema";
 import { learnLayoutRoute } from "@/routes/_learn";

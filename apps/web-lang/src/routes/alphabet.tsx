@@ -9,7 +9,7 @@ import { useTranslation } from "@lernu/i18n/react";
 
 import { Card } from "@goddonebianu/design-system/card";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { AlphabetCard } from "@/pages/alphabet/alphabet-card";
 import { lettersSchema, type Letter, type SupportedAlphabet } from "@/pages/alphabet/letters";
 import { learnLayoutRoute } from "@/routes/_learn";

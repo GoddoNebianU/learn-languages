@@ -10,7 +10,7 @@
 ./scripts/deploy.sh              # build + push + VPS deploy
 ./scripts/deploy.sh --push-only  # 跳过 build，只 push + deploy
 ./scripts/deploy.sh --vps-only   # 只 pull + restart
-./scripts/update-env.sh          # 仅同步 .env + force recreate（改 runtime secret 用）
+./scripts/deploy.sh --env-only   # 仅同步 .env + force recreate（改 runtime secret 用）
 ```
 
 整个 stack 只有一个 service：`server`（`registry.example.com/lernu/server`）。镜像内含 Hono 后端与三个 Vite 产物，`WEB_ROOT=/app/web` 提供静态文件。
@@ -21,7 +21,7 @@
 | --------------------------------------- | --------------------------------------------------------------- | -------------------- |
 | `apps/server/src/` 或 `apps/web-*/src/` | `./scripts/deploy.sh`                                           | 部署旧镜像           |
 | Prisma schema                           | 先 `bun run db:push-safe`（dev）→ VPS Postgres 推 prod → deploy | 新代码读写不存在的列 |
-| `.env.production` 运行时 secret         | `./scripts/update-env.sh`                                       | 容器用旧值           |
+| `.env.production` 运行时 secret         | `./scripts/deploy.sh --env-only`                                | 容器用旧值           |
 | `VITE_*`（构建期写入 bundle）           | 必须 rebuild → `./scripts/deploy.sh`                            | bundle 内是旧值      |
 | `apps/server/src/env.ts` 增删变量       | 更新所有 `.env` / `.env.production` → deploy                    | boot 时 zod 校验失败 |
 | `packages/*`                            | 全部重建（单镜像天然覆盖）                                      | —                    |

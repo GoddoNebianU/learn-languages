@@ -7,7 +7,7 @@ import { useTranslation } from "@lernu/i18n/react";
 import { Badge } from "@goddonebianu/design-system/badge";
 import { Card } from "@goddonebianu/design-system/card";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
 import { GRAMMAR_LANGUAGES } from "@/lib/grammar-languages";
 import { learnLayoutRoute } from "@/routes/_learn";
 

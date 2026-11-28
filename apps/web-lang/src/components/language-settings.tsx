@@ -9,16 +9,15 @@ import {
 } from "@goddonebianu/design-system/dropdown-menu";
 import { navbarIconButtonClassName } from "@goddonebianu/design-system/navbar";
 
-import { writeLocaleCookie } from "@lernu/i18n/cookie";
-import { normalizeLocale, SUPPORTED_LOCALES, type Locale } from "@lernu/i18n/locales";
-
-const LOCALE_LABELS: Record<Locale, string> = {
-  "en-US": "English",
-  "zh-CN": "中文",
-};
+import {
+  LOCALE_LABELS,
+  normalizeLocale,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@lernu/i18n/locales";
 
 /**
- * 语言切换（cookie 变体）：写 `locale` cookie + reload。
+ * 语言切换：`i18n.changeLanguage` 写 `locale` cookie 并 reload。
  */
 export function LanguageSettings() {
   const { t, i18n } = useTranslation();
@@ -26,8 +25,7 @@ export function LanguageSettings() {
 
   function switchLocale(locale: Locale) {
     if (locale === active) return;
-    writeLocaleCookie(locale);
-    window.location.reload();
+    i18n.changeLanguage(locale);
   }
 
   return (

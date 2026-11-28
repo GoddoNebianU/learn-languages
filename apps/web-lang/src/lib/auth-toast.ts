@@ -7,7 +7,7 @@
  */
 import { toast } from "sonner";
 
-import { isUnauthorizedMessage } from "@/lib/auth-error";
+import { classifyAuthFailure } from "@/lib/auth-error";
 import { loginRedirectUrl } from "@/lib/config";
 import { i18n } from "@/lib/i18n";
 
@@ -28,13 +28,14 @@ export function handleResultMessage(
   fallback?: string,
   code?: string
 ): void {
-  if (isUnauthorizedMessage(message)) {
-    showLoginRequiredToast();
-    return;
+  switch (classifyAuthFailure({ message, code })) {
+    case "login":
+      showLoginRequiredToast();
+      return;
+    case "rate-limited":
+      toast.error(i18n.t("common.errors.rateLimit"));
+      return;
+    case "generic":
+      toast.error(message || fallback);
   }
-  if (code === "RATE_LIMITED") {
-    toast.error(i18n.t("common.errors.rateLimit"));
-    return;
-  }
-  toast.error(message || fallback);
 }

@@ -124,7 +124,6 @@ const textSchema = z.object({
 const ttsSchema = z.object({
   text: z.string().min(1),
   voice: z.enum(["male", "female"]).optional(),
-  forceRefresh: z.boolean().optional(),
 });
 
 /**
@@ -228,7 +227,7 @@ export const ACTION_HANDLERS: Record<string, ActionHandler> = {
   genLanguage: (b) => genLanguage(validate(b, textSchema).text),
   synthesizeTts: (b) => {
     const dto = validate(b, ttsSchema);
-    return synthesizeTts(dto.text, dto.voice, dto.forceRefresh);
+    return synthesizeTts(dto.text, dto.voice);
   },
 };
 

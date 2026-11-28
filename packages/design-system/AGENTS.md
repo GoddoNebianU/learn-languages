@@ -1,21 +1,23 @@
 # @goddonebianu/design-system
 
-lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + tokens.css。**零业务耦合契约**——禁止 import 任何路由 / auth / i18n 运行时、`Prisma` 或项目业务类型。3 个 app 均通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
+lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + `tokens.css`/`globals.css`。**零业务耦合契约**——禁止 import 任何路由 / auth / i18n 运行时、`Prisma` 或项目业务类型。3 个 app 均通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
 
 完整 scope 边界、入口策略、消费端接线见根 [`AGENTS.md`](../../AGENTS.md)「共享包分层」一节。
 
 ## 配置契约
 
-- 本包**禁止直接读 `process.env`**（由 ESLint `no-restricted-syntax` 对 `process.env.*` MemberExpression 访问强制）。任何 env 派生值（主题、locale 等）由消费 app 负责——本包只从 props 渲染。
+- 本包**禁止直接读 `process.env`**（约定，无自动强制——原孤立 ESLint `no-restricted-syntax` 工具链已移除）。任何 env 派生值（主题、locale 等）由消费 app 负责——本包只从 props 渲染。
 - 所有运行时配置必须经 props 从消费 app 传入。本包导出无状态展示组件 + 主题原语，绝不持有运行时配置。
+- 质量门：`bun run typecheck`（`tsc --noEmit`，tsconfig 继承 `packages/config/tsconfig.base.json`）。
 
 ## 消费接线（Consumption）
 
 ### 内容清单
 
-- **32 UI 原语**：`accordion`、`alert`、`avatar`、`badge`、`button`、`card`、`container`、`dialog`、`dropdown-menu`、`empty-state`、`field`、`heading`、`icon-button`、`input`、`label`、`modal`、`navbar`、`popover`、`progress`、`range`、`scroll-area`、`segmented`、`select`、`separator`、`skeleton`、`spinner`、`stack`、`switch`、`table`、`tabs`、`text`、`textarea`
+- **26 UI 原语**（删除 8 个零消费原语后的 24 个 + 新增 `page-header` / `status-message`）：`alert`、`badge`、`button`、`card`、`container`、`dropdown-menu`、`empty-state`、`field`、`heading`、`icon-button`、`input`、`modal`、`navbar`、`page-header`、`progress`、`range`、`segmented`、`select`、`skeleton`、`spinner`、`stack`、`status-message`、`switch`、`table`、`text`、`textarea`
 - **工具**：`cn`（clsx + tailwind-merge）
-- **主题**：`theme-provider`（内部消费 `theme-presets`/`themes.json`，二者无公开 subpath 导出）、`tokens.css`
+- **主题**：`theme-provider`（内部消费 `theme-presets`/`themes.json`，二者无公开 subpath 导出）
+- **样式**：`tokens.css`（token 定义）、`globals.css`（共享 bootstrap：重导出 `tokens.css` + `@font-face` + `:root` 布局变量 + `@layer base` + focus/selection/scrollbar）
 
 ### 发布形态
 
@@ -34,10 +36,12 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 消费端接线：每个 app 的 `globals.css` 在 `@import "tailwindcss"` 之后加：
 
 ```css
-@import "@goddonebianu/design-system/tokens.css";
+@import "@goddonebianu/design-system/globals.css";
 /* 用显式相对路径扫描 workspace 源码（Vite app 的 src/styles.css 深度为 ../../../packages/...） */
 @source "../../../packages/design-system/src";
 ```
+
+`globals.css` 已重导出 `tokens.css`，消费端**不要**再单独 import tokens。课程排版 / 打印 / auth backdrop / `.font-ug` 字号等 app 专属规则留在各 app 自己的 stylesheet。
 
 Vite 直接编译 workspace 的 TS 源码，无需额外 transpile 配置。
 
@@ -48,6 +52,8 @@ Vite 直接编译 workspace 的 TS 源码，无需额外 transpile 配置。
 ```tsx
 import { Button } from "@goddonebianu/design-system/button";
 import { Card } from "@goddonebianu/design-system/card";
+import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { StatusMessage } from "@goddonebianu/design-system/status-message";
 import { cn } from "@goddonebianu/design-system/cn";
 import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 ```
@@ -55,13 +61,12 @@ import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 ### Peer dependencies
 
 - `react` >= 18
-- `react-dom` >= 18
 
 ### License
 
 MIT
 
-> **消费接线唯一真源**：本节是 3 个 app 接线的权威文档（`@source` + `tokens.css` 导入、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，不得复述本接线。
+> **消费接线唯一真源**：本节是 3 个 app 接线的权威文档（`@source` + `globals.css` 导入、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，不得复述本接线。
 
 ## 间距与尺寸基准（硬约束）
 
@@ -72,7 +77,7 @@ MIT
 ## Token 命名注意
 
 - **z-index 走 Tailwind v4.3.3 命名空间 `--z-index-*`**：`tokens.css` 的 `--z-index-modal: 50`（`@theme` 内）生成 `.z-modal` utility，全部 overlay 组件依赖它。**不要改成 `--z-modal`**，那样不会生成 `.z-*` utility（有实测破坏风险）。新增层级 token 一律用 `--z-index-*` 前缀。
-- **`--radius-full: 9999px` 不可删除**：被共享 globals 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。删除前先改消费方。
+- **`--radius-full: 9999px` 不可删除**：被 `globals.css` 的 `::-webkit-scrollbar-thumb` 消费（`border-radius: var(--radius-full)`）。删除前先改消费方。
 
 ## 组件默认行为记录
 
@@ -92,7 +97,10 @@ MIT
 - **Button**：默认 `type="button"`。`href` 分支 disabled/loading 加 `pointer-events-none opacity-50` + `aria-disabled`（`<a>` 不能用 disabled 属性）；`asChild` 分支把 `disabled={disabled || loading}` + `aria-busy` 传给 Slot。**限制**：`asChild` + `<a>` 子元素时 disabled 不阻止点击（浏览器在 anchor 上忽略 disabled）。
 - **Text**：默认 `as="span"`；`as="strong"`/`as="em"` 强制 `font-bold`/`italic`，semantic class 在 `cn()` 中置于 className 之后，consumer 的 `font-normal`/`not-italic` 无法覆盖。
 - **Stack**：数值 gap 不在 GAP_MAP 时回退为内联 style（`gap: ${gap * 0.25}rem`）。动态 `gap-[...]` 类对 Tailwind v4 JIT 不可见；内联 style 优先级高于 consumer className 的 `gap-*` 覆盖（当前仓库只有 `gap={6}/{8}`，无此消费方）。
-- **Dialog/Modal/Popover/Tooltip/DropdownMenu**：无动画类。`animate-in/out`、`fade-*`、`zoom-*` 是死类（设计系统不自带 tailwindcss-animate）；Radix 即时开合，无进出场动画。
+- **Modal/DropdownMenu**：无动画类。`animate-in/out`、`fade-*`、`zoom-*` 是死类（设计系统不自带 tailwindcss-animate）；Radix 即时开合，无进出场动画。
+- **ThemeProvider**：模块加载时校验 `DEFAULT_THEME` 存在于 `themes.json`，缺失即 `throw new Error("default theme preset missing")`；`themePreset` 类型为 `ThemePreset`（非可选），切换只接受已知 preset id。
+- **StatusMessage**：`tone` 仅 `neutral` / `success` / `warning`，图标由消费端传入（`LucideIcon`），无默认文案。
+- **PageHeader**：`title` 必填、`subtitle` 可选；标题走 `text-foreground`，副标题走 `text-muted-foreground`，无硬编码 gray。
 - **Spinner**：无默认 aria-label（消费端负责传本地化 aria-label）。
 - **Progress**：默认 `showLabel=true`；`indeterminate` 省略 `aria-valuenow`、加 `aria-valuetext="indeterminate"`。
 - **Field**：`cloneElement` 注入 `aria-required`；`aria-invalid` 双源现状保留（Field 与 input/select/textarea 的 error prop 并存）。
@@ -105,7 +113,8 @@ MIT
 | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | 新增/移除 UI 原语                                                   | 「内容清单」                                                      |
 | 改 tokens / theme                                                   | 根 `AGENTS.md`「共享包分层」+ 所有消费端 rebuild                  |
+| 改 `globals.css` 共享 bootstrap（font/base/focus/scrollbar）        | 本节「消费接线」+ 所有消费端 stylesheet                           |
 | 改默认主题色阶（tokens.css `:root` 或 themes.json 对应预设）        | 双真源同步由 `check-theme-default-sync` 强制（根 `bun run lint`） |
-| 改接线方式（@source / tokens 导入）                                 | 本节 + 所有消费端 `AGENTS.md` 链接                                |
+| 改接线方式（`@source` / `globals.css` 导入）                        | 本节 + 所有消费端 `AGENTS.md` 链接                                |
 | 改数值类 token（`--spacing`/`--text-*`/`--z-index-*`/`--radius-*`） | 「间距与尺寸基准」+「Token 命名注意」                             |
 | 改组件默认行为（type/as/animation/disabled 语义等）                 | 「组件默认行为记录」                                              |

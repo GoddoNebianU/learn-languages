@@ -1,3 +1,5 @@
+import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
+
 // @public
 /**
  * 审计日志使用的集中化 activity-action 标识符。
@@ -34,15 +36,15 @@ export const ACTIVITY_ACTIONS = {
     REORDER: "card.reorder",
   },
   DICTIONARY: {
-    LOOKUP: "dictionary.lookup",
+    LOOKUP: AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP,
   },
   EXPLAIN: {
-    TEXT: "explain.text",
+    TEXT: AI_ACTIVITY_ACTIONS.EXPLAIN_TEXT,
   },
   TRANSLATOR: {
-    TRANSLATE: "translator.translate",
-    GEN_IPA: "translator.gen_ipa",
-    GEN_LANGUAGE: "translator.gen_language",
+    TRANSLATE: AI_ACTIVITY_ACTIONS.TRANSLATE,
+    GEN_IPA: AI_ACTIVITY_ACTIONS.GEN_IPA,
+    GEN_LANGUAGE: AI_ACTIVITY_ACTIONS.GEN_LANGUAGE,
   },
   READING: {
     READ: "reading.read",
@@ -52,7 +54,7 @@ export const ACTIVITY_ACTIONS = {
     DELETE: "follow.delete",
   },
   TTS: {
-    SYNTHESIZE: "tts.synthesize",
+    SYNTHESIZE: AI_ACTIVITY_ACTIONS.TTS_SYNTHESIZE,
   },
   ADMIN: {
     LOGIN: "admin.login",

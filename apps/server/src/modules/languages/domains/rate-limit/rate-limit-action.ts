@@ -1,6 +1,5 @@
 import { getLanguagesAi } from "@/modules/languages/ai";
-import { UNAUTHORIZED_RESULT } from "@/modules/languages/action-result";
-import { getCurrentUserId } from "@/modules/languages/context";
+import { requireActionUser } from "@/modules/languages/action-result";
 
 /** 进程内 AI 服务的用户级日用量（settings/usage 页面）。 */
 export async function actionGetUsage(): Promise<{
@@ -8,8 +7,8 @@ export async function actionGetUsage(): Promise<{
   message: string;
   data?: { used: number; limit: number; remaining: number };
 }> {
-  const userId = await getCurrentUserId();
-  if (!userId) return UNAUTHORIZED_RESULT;
+  const userId = await requireActionUser();
+  if (typeof userId !== "string") return userId;
 
   try {
     const usage = await getLanguagesAi().getUsage(userId);

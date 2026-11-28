@@ -594,21 +594,5 @@
     "title": "句子讲解",
     "loading": "生成讲解中…",
     "regenerate": "重新生成"
-  },
-  "shared": {
-    "Errors": {
-      "title": "出错了！",
-      "unexpected": "发生了意外错误",
-      "tryAgain": "重试",
-      "notFoundTitle": "404 - 页面未找到",
-      "notFoundDesc": "您要查找的页面不存在。",
-      "goHome": "返回首页"
-    },
-    "LanguageSwitcher": {
-      "switchLanguage": "切换语言"
-    },
-    "MobileMenu": {
-      "openMenu": "打开菜单"
-    }
   }
 }

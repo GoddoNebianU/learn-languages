@@ -1,12 +1,13 @@
+import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
 import type { RateLimitRepository } from "./repository";
 
 export const AI_ACTIONS = [
-  "translator.translate",
-  "dictionary.lookup",
-  "tts.synthesize",
-  "translator.gen_ipa",
-  "translator.gen_language",
-  "explain.text",
+  AI_ACTIVITY_ACTIONS.TRANSLATE,
+  AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP,
+  AI_ACTIVITY_ACTIONS.TTS_SYNTHESIZE,
+  AI_ACTIVITY_ACTIONS.GEN_IPA,
+  AI_ACTIVITY_ACTIONS.GEN_LANGUAGE,
+  AI_ACTIVITY_ACTIONS.EXPLAIN_TEXT,
 ] as const;
 
 export interface RateLimitStatus {

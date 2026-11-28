@@ -1,9 +1,9 @@
 import { getCurrentUserId } from "@/modules/languages/context";
 import {
-  UNAUTHORIZED_RESULT,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
 import { mapVisibility } from "./deck-helpers";
 import {
@@ -29,10 +29,8 @@ export async function actionToggleDeckFavorite(
   input: ActionInputToggleDeckFavorite,
 ): Promise<ActionOutputToggleDeckFavorite> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const validatedInput = validateActionInputToggleDeckFavorite(input);
     const result = await serviceToggleDeckFavorite({
@@ -101,10 +99,8 @@ export async function actionCheckDeckFavorites(
 
 export async function actionGetUserFavoriteDecks(): Promise<ActionOutputGetUserFavoriteDecks> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) {
-      return UNAUTHORIZED_RESULT;
-    }
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const result = await serviceGetUserFavoriteDecks(userId);
 

@@ -1,9 +1,9 @@
 import { getCurrentUserId } from "@/modules/languages/context";
 import {
-  UNAUTHORIZED_RESULT,
   withActionErrorHandling,
+  requireActionUser,
 } from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/domains/activity/activity-service";
+import { logActivity } from "@/modules/languages/activity";
 import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
 import {
   type ActionInputEnrollCourse,
@@ -16,32 +16,32 @@ import {
   validateActionInputUnenrollCourse,
 } from "./course-action-dto";
 import {
-  serviceCreateEnrollment,
-  serviceDeleteEnrollment,
-  serviceCheckEnrollment,
-  serviceGetEnrolledCourseIds,
-} from "./course-enrollment-service";
+  repoCreateEnrollment,
+  repoDeleteEnrollment,
+  repoCheckEnrollment,
+  repoGetEnrolledCourseIds,
+} from "./course-enrollment-repository";
 import { getCourse } from "./course-data";
 
 export async function actionEnrollCourse(
   input: ActionInputEnrollCourse,
 ): Promise<ActionOutputEnrollCourse> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const validatedInput = validateActionInputEnrollCourse(input);
 
     const course = getCourse(validatedInput.courseId);
     if (!course) return { success: false, message: "Course not found" };
 
-    const alreadyEnrolled = await serviceCheckEnrollment(
+    const alreadyEnrolled = await repoCheckEnrollment(
       userId,
       validatedInput.courseId,
     );
     if (alreadyEnrolled) return { success: false, message: "Already enrolled" };
 
-    await serviceCreateEnrollment(userId, validatedInput.courseId);
+    await repoCreateEnrollment(userId, validatedInput.courseId);
     await logActivity({
       userId,
       action: ACTIVITY_ACTIONS.COURSE.ENROLL,
@@ -57,15 +57,12 @@ export async function actionUnenrollCourse(
   input: ActionInputUnenrollCourse,
 ): Promise<ActionOutputUnenrollCourse> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
     const validatedInput = validateActionInputUnenrollCourse(input);
 
-    const deleted = await serviceDeleteEnrollment(
-      userId,
-      validatedInput.courseId,
-    );
+    const deleted = await repoDeleteEnrollment(userId, validatedInput.courseId);
     if (!deleted) return { success: false, message: "Not enrolled" };
 
     await logActivity({
@@ -81,10 +78,10 @@ export async function actionUnenrollCourse(
 
 export async function actionGetEnrolledCourses(): Promise<ActionOutputGetEnrolledCourses> {
   return withActionErrorHandling(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return UNAUTHORIZED_RESULT;
+    const userId = await requireActionUser();
+    if (typeof userId !== "string") return userId;
 
-    const courseIds = await serviceGetEnrolledCourseIds(userId);
+    const courseIds = await repoGetEnrolledCourseIds(userId);
     const courses = courseIds
       .map((id) => getCourse(id))
       .filter((c): c is NonNullable<typeof c> => c !== null)
@@ -113,7 +110,7 @@ export async function actionCheckEnrollment(
         data: { enrolled: false },
       };
     }
-    const enrolled = await serviceCheckEnrollment(userId, courseId);
+    const enrolled = await repoCheckEnrollment(userId, courseId);
     return { success: true, message: "OK", data: { enrolled } };
   }, "Failed to check enrollment");
 }

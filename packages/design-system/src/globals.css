@@ -1,0 +1,77 @@
+/**
+ * Shared lernu.cc bootstrap.
+ *
+ * Consumers import this once in their app stylesheet, after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@goddonebianu/design-system/globals.css";
+ *   @source "../../../packages/design-system/src";
+ *
+ * `tokens.css` is re-exported here, so consumers must not import it
+ * separately. App-specific rules (lesson typography, print styles, auth
+ * backdrop, `.font-ug` sizing) stay in each app's own stylesheet.
+ */
+
+@import "./tokens.css";
+
+/* Old Uyghur (Arabic script) font; consumers serve this file from public/fonts/. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("/fonts/NotoNaskhArabic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-ug-loaded: "Noto Naskh Arabic";
+  --navbar-h: 4rem;
+  --page-min-h: calc(100dvh - var(--navbar-h));
+}
+
+@theme inline {
+  --font-ug:
+    var(--font-ug-loaded), "UKIJ Tuz Tom", "UKIJ Basma", "Alkatip Tor",
+    "Scheherazade New", "Amiri", serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+}
+
+/* Shared lernu.cc globals. */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--primary-200);
+  color: var(--primary-900);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--foreground-tertiary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground-secondary);
+}

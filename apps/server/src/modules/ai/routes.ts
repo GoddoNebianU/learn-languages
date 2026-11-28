@@ -20,6 +20,7 @@ import type { AppVariables } from "@/types";
 import { createAiRuntime } from "./services";
 import type { AiServices } from "./services";
 import { createAiGateway } from "./gateway";
+import { parseRestBody } from "@/lib/rest-helpers";
 
 const explainInputSchema = z.object({
   text: z.string().min(1),
@@ -110,16 +111,10 @@ export function createAiRoutes({
   });
 
   routes.post("/explain/stream", async (c) => {
-    const body = await c.req.json().catch(() => null);
-    const parsed = explainInputSchema.safeParse(body);
-    if (!parsed.success) {
-      return c.json(
-        { error: "Invalid request body", issues: parsed.error.issues },
-        400,
-      );
-    }
-    const { text, queryLang, definitionLang, forceRefresh } = parsed.data;
-    const userId = parsed.data.userId ?? c.get("userId");
+    const parsed = await parseRestBody(c, explainInputSchema);
+    if (parsed instanceof Response) return parsed;
+    const { text, queryLang, definitionLang, forceRefresh } = parsed;
+    const userId = parsed.userId ?? c.get("userId");
     if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
     const params: Record<string, string> = {
@@ -214,16 +209,10 @@ export function createAiRoutes({
       return c.json({ error: `Unknown operation: ${operation}` }, 404);
     }
 
-    const body = await c.req.json().catch(() => null);
-    const parsed = requestSchema.safeParse(body);
-    if (!parsed.success) {
-      return c.json(
-        { error: "Invalid request body", issues: parsed.error.issues },
-        400,
-      );
-    }
-    const { input, forceRefresh } = parsed.data;
-    const userId = parsed.data.userId ?? c.get("userId");
+    const parsed = await parseRestBody(c, requestSchema);
+    if (parsed instanceof Response) return parsed;
+    const { input, forceRefresh } = parsed;
+    const userId = parsed.userId ?? c.get("userId");
     if (!userId) return c.json({ error: "Unauthorized" }, 401);
 
     const executors: Record<

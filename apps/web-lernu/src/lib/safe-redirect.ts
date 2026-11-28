@@ -21,8 +21,8 @@ const PROD_ORIGINS = [
 const DEV_ORIGINS = [
   "http://dev.lernu.cc:43220",
   "http://dev.lernu.cc:43230",
-  "http://lang.dev.lernu.cc:43221",
-  "http://music.dev.lernu.cc:43222",
+  "http://lang.dev.lernu.cc:43231",
+  "http://music.dev.lernu.cc:43232",
 ] as const;
 
 function isSafeRelativePath(value: string): boolean {

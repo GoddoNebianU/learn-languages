@@ -9,7 +9,7 @@ import { Field } from "@goddonebianu/design-system/field";
 import { Input } from "@goddonebianu/design-system/input";
 import { Textarea } from "@goddonebianu/design-system/textarea";
 
-import { SignInPrompt } from "@/components/settings/sign-in-prompt";
+import { SignInPrompt } from "@/components/sign-in-prompt";
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { sessionQueryKey } from "@/lib/queries";
@@ -76,8 +76,8 @@ export function ProfileSettingsForm() {
   if (!signedIn) {
     return (
       <SignInPrompt
-        requireAuth={t("settings.requireAuth")}
-        signIn={t("settings.nav.signIn")}
+        message={t("settings.requireAuth")}
+        label={t("settings.nav.signIn")}
         redirectPath="/settings/profile"
       />
     );

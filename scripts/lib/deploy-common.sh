@@ -2,7 +2,7 @@
 # ============================================================
 # scripts/lib/deploy-common.sh
 #
-# Shared helpers for scripts/deploy.sh 和 scripts/update-env.sh。
+# Shared helpers for scripts/deploy.sh（含 --env-only 模式）。
 # 被 source，不直接执行。Caller 必须先 cd 到 repo root。
 #
 # 提供的函数：
@@ -80,13 +80,13 @@ check_invariants() {
 # ─── VPS docker compose up ───
 # $1 == "force" 时加 --force-recreate（仅全量模式）；$2 为 service 名时只操作该 service：
 # --no-deps 防 depends_on 连带拉起其他 service；单 service 不加 --remove-orphans（绝不碰其他容器）。
-# update-env.sh 调 compose_up force → 全量 force-recreate，行为不变。
+# deploy.sh --env-only 调 compose_up force → 全量 force-recreate，行为不变。
 compose_up() {
   local svc="${2:-}"
   local flags="-d"
   local tag="${IMAGE_TAG:-}"
   if [ -z "$tag" ]; then
-    # update-env.sh 等无 build 流程：取 VPS 当前在跑的镜像 tag（版本化部署后无 :latest）
+    # --env-only 等无 build 流程：取 VPS 当前在跑的镜像 tag（版本化部署后无 :latest）
     tag=$(ssh "$VPS" "docker ps --format '{{.Image}}' | grep -m1 'lernu/' | sed 's|.*:||'" 2>/dev/null || true)
     [ -n "$tag" ] || tag=latest
   fi

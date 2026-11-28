@@ -2,7 +2,7 @@ import { createRoute } from "@tanstack/react-router";
 import { useTranslation } from "@lernu/i18n/react";
 
 import { SettingsContent } from "@/components/settings/settings-content";
-import { SignInPrompt } from "@/components/settings/sign-in-prompt";
+import { SignInPrompt } from "@/components/sign-in-prompt";
 import { useSession } from "@/lib/queries";
 import { settingsRoute } from "@/routes/settings";
 import { ApiKeysSection } from "@/features/settings/components/api-keys-section";
@@ -26,8 +26,8 @@ function SettingsApiKeysPage() {
         <ApiKeysSection />
       ) : (
         <SignInPrompt
-          requireAuth={t("settings.requireAuth")}
-          signIn={t("settings.nav.signIn")}
+          message={t("settings.requireAuth")}
+          label={t("settings.nav.signIn")}
           redirectPath="/settings/api-keys"
         />
       )}

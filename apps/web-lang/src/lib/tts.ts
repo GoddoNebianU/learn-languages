@@ -4,7 +4,7 @@
  * The server action returns `TtsOutput | null` (null = AI unavailable). Auth
  * errors are re-thrown so callers can show the login toast.
  */
-import { callRawAction } from "@/lib/action-raw";
+import { callRawAction } from "@/lib/api";
 import { isAuthError } from "@/lib/auth-error";
 import type { TtsOutput } from "@/lib/lang-types";
 import { DEFAULT_TTS_VOICE, type TtsVoice } from "@/lib/preferences";
