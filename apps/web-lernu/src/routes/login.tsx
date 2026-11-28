@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, createRoute } from "@tanstack/react-router";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "@lernu/i18n/react";
@@ -52,6 +52,13 @@ function LoginPage() {
   const [showResend, setShowResend] = useState(false);
   const [unverifiedEmail, setUnverifiedEmail] = useState("");
   const [resendLoading, setResendLoading] = useState(false);
+  const { data: session } = authClient.useSession();
+
+  useEffect(() => {
+    if (session && redirectTo) {
+      navigateToSafeRedirect(redirectTo);
+    }
+  }, [session, redirectTo]);
 
   async function handleResendVerification() {
     if (!unverifiedEmail) return;
@@ -129,7 +136,17 @@ function LoginPage() {
     }
   }
 
-  if (signedIn) {
+  if (session && redirectTo) {
+    return (
+      <AuthLayout title={t("common.loading")}>
+        <StatusMessage icon={CheckCircle2} tone="success">
+          <p>{t("common.loading")}</p>
+        </StatusMessage>
+      </AuthLayout>
+    );
+  }
+
+  if (signedIn || session) {
     return (
       <AuthLayout title={t("auth.signedInTitle")}>
         <StatusMessage icon={CheckCircle2} tone="success">

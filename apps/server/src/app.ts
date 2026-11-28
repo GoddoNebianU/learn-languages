@@ -156,6 +156,18 @@ export function createApp({ env, logger }: CreateAppOptions): HostApp {
 
   app.use("*", requestContext(log));
   app.use("*", secureHeaders());
+  app.use("*", async (c, next) => {
+    if (
+      env.NODE_ENV === "production" &&
+      c.req.header("x-forwarded-proto") === "http"
+    ) {
+      const url = new URL(c.req.url);
+      url.protocol = "https:";
+      url.port = "";
+      return c.redirect(url.toString(), 308);
+    }
+    await next();
+  });
 
   app.get("/healthz", (c) =>
     c.json({
