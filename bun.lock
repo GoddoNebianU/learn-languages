@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "lernu.cc",
+      "name": "learn-languages",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "husky": "^9.1.7",
