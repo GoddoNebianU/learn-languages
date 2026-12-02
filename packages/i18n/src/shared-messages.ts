@@ -1,7 +1,7 @@
 import type { MessageCatalog } from "./react";
 
 /**
- * The `shared` namespace duplicated by web-lang and web-music: shared error
+ * The `shared` namespace used by web-lang: shared error
  * pages, language switcher labels and mobile-menu labels.
  */
 export const SHARED_MESSAGES: MessageCatalog = {

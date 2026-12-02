@@ -2,13 +2,12 @@ import { usernameClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 /**
- * Consumer-side better-auth client.
- *
- * Auth routes live on the `lernu.cc` host (cross-subdomain SSO); the lang app
- * never mounts `/api/auth/*`. `VITE_BETTER_AUTH_URL` can point this at a dev
- * host, otherwise production `https://lernu.cc` is used.
+ * 同源 better-auth 客户端。默认使用当前页面 origin；
+ * `VITE_BETTER_AUTH_URL` 仅用于把客户端指向另一个部署（例如 staging）。
  */
 export const authClient = createAuthClient({
-  baseURL: import.meta.env.VITE_BETTER_AUTH_URL ?? "https://lernu.cc",
+  ...(import.meta.env.VITE_BETTER_AUTH_URL
+    ? { baseURL: import.meta.env.VITE_BETTER_AUTH_URL }
+    : {}),
   plugins: [usernameClient()],
 });

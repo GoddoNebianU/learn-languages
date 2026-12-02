@@ -5,7 +5,7 @@ import type { Logger } from "@/lib/logger";
 import type { AppVariables } from "@/types";
 
 /**
- * 读取 `.lernu.cc` 共享 session cookie，并挂到请求 context。
+ * 读取同源 session cookie，并挂到请求 context。
  * 读失败（DB/auth 抖动）时降级为未登录，不抛错——公开页面仍可访问。
  */
 export function sessionMiddleware(auth: AuthInstance, logger: Logger) {

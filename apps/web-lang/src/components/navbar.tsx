@@ -3,7 +3,7 @@
  * - session 来自 `GET /api/session`（React Query，一次性读取，无轮询）。
  * - capabilities 来自 `GET /api/lang/capabilities`，失败时用
  *   `import.meta.env.VITE_ENABLE_*` 构建期回退。
- * - 内部链接用 TanStack `<Link>`；登录 / 登出走宿主 lernu.cc 的原生锚点。
+ * - 内部链接用 TanStack `<Link>`；登录 / 登出走同源原生锚点。
  */
 import { Link, useLocation } from "@tanstack/react-router";
 import { useTranslation } from "@lernu/i18n/react";
@@ -31,7 +31,7 @@ export function Navbar() {
     ...(capabilities.userProfile
       ? [{ label: t("navbar.profile"), to: "/profile" as const, icon: <User size={18} /> }]
       : []),
-    // 跨子域登出：宿主 /logout 清除 .lernu.cc cookie（RFC 6265）。
+    // 同源登出：/logout 清除 session cookie。
     { label: t("navbar.sign_out"), href: hostLogoutUrl(), icon: <LogOut size={18} /> },
   ];
 

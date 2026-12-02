@@ -1,21 +1,10 @@
 services:
   server:
-    image: registry.example.com/lernu/server:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: Dockerfile
-      network: host
     env_file:
       - apps/server/.env
     restart: unless-stopped
     ports:
-      # cloudflared 远程 ingress 固定指向这三个端口（lernu→43220、lang→43221、music→43222），勿删
-      - "127.0.0.1:43220:3000"
-      - "127.0.0.1:43221:3000"
-      - "127.0.0.1:43222:3000"
-    networks:
-      - edge
-
-networks:
-  edge:
-    driver: bridge
+      - "${PORT:-43220}:3000"

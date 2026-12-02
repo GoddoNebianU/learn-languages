@@ -1,12 +1,12 @@
-# @lernu/web-lang · 语言学习
+# @lernu/web-lang · 语言学习 + 认证
 
-lang.lernu.cc 的 Vite 8 + React 19 + TanStack Router/Query SPA。所有数据来自 `apps/server` 的 `lang` host：内部 RPC `/api/lang/actions/:name`、课程只读端点、AI SSE。
+Vite 8 + React 19 + TanStack Router/Query 单页应用。所有数据来自同源的 `apps/server`：认证 `/api/auth/*`、内部 RPC `/api/lang/actions/:name`、课程只读端点、AI SSE。登录 / 注册 / 找回密码 / 重置密码 / 登出页面也在这里。
 
 ## 目录
 
 ```
 src/
-├── routes/                 # TanStack 路由（_learn / _account / _auth 布局）
+├── routes/                 # TanStack 路由（_learn / _account / _auth + 认证页）
 ├── features/               # 按业务切片：decks/cards/courses/memorize/dictionary/translator/text-speaker/lesson/profile/settings
 ├── components/{ui,layout,follow,settings}
 ├── hooks/                  # use-audio-player / use-explain-stream / use-dictionary-lookup
@@ -20,8 +20,9 @@ src/
 
 - `src/lib/api.ts` 是唯一 HTTP 层：`callAction`（标准 envelope）、`callRawAction`（兼容裸值）、`getSession`、`getCapabilities`、课程 fetcher。禁止在组件里散写 `fetch`。
 - 外部响应先用 Zod 校验再进 UI。
-- session 来自 `GET /api/session`；capabilities 来自 `GET /api/lang/capabilities`；未登录操作统一走 `useAuthToast` → 宿主登录。
-- AI：翻译/词典/IPA/TTS 经 action；讲解流用 `useExplainStream` → `POST /api/ai/explain/stream`（同源 cookie）。
+- session 来自 `GET /api/session`；capabilities 来自 `GET /api/lang/capabilities`；未登录操作统一走 `useAuthToast` → 同源 `/login`。
+- 认证页在 `src/routes/{login,signup,forgot-password,reset-password,logout}.tsx`；`redirect` 参数经 `src/lib/safe-redirect.ts` 校验，只允许站内相对路径或同 origin 绝对 URL。
+- `src/lib/auth-client.ts` 是唯一 better-auth 客户端；默认同源，`VITE_BETTER_AUTH_URL` 仅用于指向其他部署。
 
 ## UI 约束
 
@@ -33,6 +34,7 @@ src/
 ## 硬约束
 
 - 数据请求只经 `src/lib/api.ts`（强制者:`bun run typecheck`）
+- `authClient` 只从 `src/lib/auth-client.ts` 导入（强制者:`bun run typecheck`）
 
 ## 命令
 
@@ -47,18 +49,11 @@ src/
 
 <!-- /generated:commands -->
 
-```bash
-bun run dev        # vite --port 43231
-bun run typecheck
-bun run build      # tsc --noEmit && vite build
-```
-
-dev 访问 `http://lang.dev.lernu.cc:43231`。
-
 ## 维护
 
 | 你改了             | 必须同步                                            |
 | ------------------ | --------------------------------------------------- |
 | 路由 / 页面        | 本文件「目录」                                      |
 | API 调用或数据形状 | 本文件「数据与认证」+ `apps/server/AGENTS.md`       |
+| 认证流程           | 本文件「数据与认证」+ 根 `AGENTS.md`「认证」        |
 | i18n key           | `src/locales/en-US.json` + `src/locales/zh-CN.json` |

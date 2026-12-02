@@ -28,7 +28,7 @@ export interface LanguagesRoutesDeps {
 }
 
 /**
- * lang.lernu.cc 的 API 组合根。
+ * 语言学习 API 的组合根。
  * 业务域通过 action registry + `/api/v1/*` REST 暴露；SSE explain 仍由 AI 路由提供。
  */
 export function createLanguagesRoutes({

@@ -8,6 +8,4 @@ export interface AiEnv {
   LLM_MAX_TOKENS: number;
   TTS_API_KEY: string;
   RATE_LIMIT_DAILY_LIMIT: number;
-  POSTHOG_KEY?: string;
-  POSTHOG_HOST: string;
 }

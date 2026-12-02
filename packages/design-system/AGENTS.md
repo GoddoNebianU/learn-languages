@@ -1,6 +1,6 @@
 # @goddonebianu/design-system
 
-lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + `tokens.css`/`globals.css`。**零业务耦合契约**——禁止 import 任何路由 / auth / i18n 运行时、`Prisma` 或项目业务类型。3 个 app 均通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
+Learn Languages monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme provider/presets + `tokens.css`/`globals.css`。**零业务耦合契约**——禁止 import 任何路由 / auth / i18n 运行时、`Prisma` 或项目业务类型。app 通过 subpath exports 消费（`@goddonebianu/design-system/<name>`）；消费端禁止 barrel 聚合导入。
 
 完整 scope 边界、入口策略、消费端接线见根 [`AGENTS.md`](../../AGENTS.md)「共享包分层」一节。
 
@@ -25,7 +25,7 @@ lernu.cc monorepo 的纯展示层 UI 原语。CVA + Radix 组件 + `cn` + theme 
 
 ### Monorepo 消费
 
-作为 Bun workspace 包（`workspace:*`）被 3 个 app 消费——无 git URL、无 registry auth、无 preinstall hook。改 `packages/design-system/src/` 源码即生效（无需 bump 版本、无需 `bun update`）：
+作为 Bun workspace 包（`workspace:*`）被 app 消费——无 git URL、无 registry auth、无 preinstall hook。改 `packages/design-system/src/` 源码即生效（无需 bump 版本、无需 `bun update`）：
 
 ```json
 "dependencies": {
@@ -66,7 +66,7 @@ import { ThemeProvider } from "@goddonebianu/design-system/theme-provider";
 
 MIT
 
-> **消费接线唯一真源**：本节是 3 个 app 接线的权威文档（`@source` + `globals.css` 导入、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，不得复述本接线。
+> **消费接线唯一真源**：本节是消费端接线的权威文档（`@source` + `globals.css` 导入、subpath 导入、禁 barrel）。消费端 app 的 `AGENTS.md` 只引用本节，不得复述本接线。
 
 ## 间距与尺寸基准（硬约束）
 

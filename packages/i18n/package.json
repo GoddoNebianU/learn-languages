@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared locale constants, cookie helpers and a minimal translation factory for lernu.cc.",
+  "description": "Shared locale constants, cookie helpers and a minimal translation factory for Learn Languages.",
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
@@ -19,5 +19,6 @@
   "devDependencies": {
     "@types/react": "19.2.14",
     "typescript": "~5.9.3"
-  }
+  },
+  "license": "MIT"
 }

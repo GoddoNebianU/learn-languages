@@ -37,15 +37,11 @@ export function createAuth({ env, logger }: AuthDeps) {
     baseURL: env.BETTER_AUTH_URL,
     advanced: {
       useSecureCookies: isProduction,
-      crossSubDomainCookies: {
-        enabled: true,
-        domain: "lernu.cc",
-      },
       ipAddress: {
         ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"],
       },
     },
-    trustedOrigins: resolveTrustedOrigins(env.NODE_ENV),
+    trustedOrigins: resolveTrustedOrigins(env),
     rateLimit: {
       enabled: isProduction,
       window: 60,

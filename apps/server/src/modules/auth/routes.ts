@@ -58,7 +58,7 @@ export function createAuthRoutes({
     }),
   );
 
-  // 登出必须由宿主执行：子域无法清除父域 `.lernu.cc` cookie（RFC 6265）。
+  // 同源登出：清除当前 origin 的 session cookie。
   app.post("/api/logout", (c) =>
     withRequestContext(c, async () => {
       const session = await auth.api.getSession({ headers: c.req.raw.headers });

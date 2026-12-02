@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "license": "AGPL-3.0-only",
-  "description": "Learn Languages — Vite + React SPA (TanStack Router) for the lernu.cc language tools.",
+  "license": "MIT",
+  "description": "Learn Languages — Vite + React SPA (TanStack Router).",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 43231",
     "build": "tsc --noEmit && vite build",

@@ -1,5 +1,5 @@
 /**
- * Shared lernu.cc bootstrap.
+ * Shared Learn Languages bootstrap.
  *
  * Consumers import this once in their app stylesheet, after Tailwind:
  *
@@ -47,7 +47,7 @@
   }
 }
 
-/* Shared lernu.cc globals. */
+/* Shared Learn Languages globals. */
 :focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;

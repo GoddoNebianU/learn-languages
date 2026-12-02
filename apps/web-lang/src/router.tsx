@@ -15,8 +15,13 @@ import { coursesRoute } from "@/routes/courses";
 import { deckDetailRoute } from "@/routes/decks.$deckId";
 import { decksRoute } from "@/routes/decks";
 import { dictionaryRoute } from "@/routes/dictionary";
+import { forgotPasswordRoute } from "@/routes/forgot-password";
+import { loginRoute } from "@/routes/login";
+import { logoutRoute } from "@/routes/logout";
 import { memorizeRoute } from "@/routes/memorize";
 import { exploreRoute, favoritesRoute, profileRoute } from "@/routes/pending";
+import { resetPasswordRoute } from "@/routes/reset-password";
+import { signupRoute } from "@/routes/signup";
 import { textSpeakerRoute } from "@/routes/text-speaker";
 import { translatorRoute } from "@/routes/translator";
 import { userProfileRoute } from "@/routes/users.$username";
@@ -62,9 +67,19 @@ const settingsRoutes = settingsRoute.addChildren([
 
 const accountRoutes = accountLayoutRoute.addChildren([apiDocsRoute, settingsRoutes]);
 
-const authRoutes = authLayoutRoute.addChildren([profileRoute, userProfileRoute]);
+const profileRoutes = authLayoutRoute.addChildren([profileRoute, userProfileRoute]);
 
-const routeTree = rootRoute.addChildren([indexRoute, learnRoutes, accountRoutes, authRoutes]);
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  loginRoute,
+  signupRoute,
+  forgotPasswordRoute,
+  resetPasswordRoute,
+  logoutRoute,
+  learnRoutes,
+  accountRoutes,
+  profileRoutes,
+]);
 
 export const router = createRouter({
   routeTree,

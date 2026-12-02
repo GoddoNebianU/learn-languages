@@ -14,7 +14,7 @@ interface DeleteAccountButtonProps {
 }
 
 /** Host login URL used after the server has deleted the account + session. */
-const HOST_LOGIN_URL = "https://lernu.cc/login";
+const HOST_LOGIN_URL = "/login";
 
 export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
   const { t } = useTranslation();

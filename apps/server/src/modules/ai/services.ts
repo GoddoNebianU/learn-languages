@@ -14,7 +14,6 @@ import type { ActivityLogger } from "./activity/service";
 import { createActivityService } from "./activity/service";
 import type { AiTracing } from "./observability/tracing";
 import { createAiTracing } from "./observability/tracing";
-import { createPosthog } from "./observability/posthog";
 import { getAiPrisma } from "./db";
 import type { LlmClient } from "./orchestrators/llm";
 import { createLlmClient } from "./orchestrators/llm";
@@ -79,12 +78,7 @@ export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
   const { env, logger } = options;
   const getPrisma = () => getAiPrisma(env.DATABASE_URL);
 
-  const posthog = createPosthog({
-    key: env.POSTHOG_KEY,
-    host: env.POSTHOG_HOST,
-    logger,
-  });
-  const tracing = createAiTracing({ posthog, logger });
+  const tracing = createAiTracing({ logger });
   const llm = createLlmClient({
     config: {
       apiKey: env.LLM_API_KEY,

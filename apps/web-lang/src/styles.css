@@ -136,3 +136,10 @@
     content: "";
   }
 }
+
+/* 认证页纸张暖色背景，仅用设计系统 token。 */
+.auth-backdrop {
+  background:
+    radial-gradient(64rem 34rem at 50% -14%, var(--primary-100) 0%, transparent 62%),
+    var(--background-secondary);
+}

@@ -1,5 +1,5 @@
 {
-  "name": "lernu.cc",
+  "name": "learn-languages",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,7 @@
   ],
   "scripts": {
     "dev:server": "PORT=43220 bun --watch apps/server/src/index.ts",
-    "dev:lernu": "bun run --filter @lernu/web-lernu dev",
     "dev:lang": "bun run --filter @lernu/web-lang dev",
-    "dev:music": "bun run --filter @lernu/web-music dev",
     "build": "bun run --filter './apps/*' build",
     "start": "NODE_ENV=production bun apps/server/src/index.ts",
     "test": "bun test apps/server packages",
@@ -50,5 +48,7 @@
     "lint-staged": "^17.6.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.7.4"
-  }
+  },
+  "license": "MIT",
+  "description": "Open-source language learning platform: Bun + Hono API, React SPA, Prisma, better-auth."
 }

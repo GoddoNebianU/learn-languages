@@ -17,7 +17,9 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
 
   BETTER_AUTH_SECRET: z.string().min(1, "BETTER_AUTH_SECRET is required"),
-  BETTER_AUTH_URL: z.string().url().default("http://dev.lernu.cc:43220"),
+  BETTER_AUTH_URL: z.string().url().default("http://localhost:43231"),
+  /** 反向代理/多域名时追加 trusted origins（逗号分隔）。 */
+  EXTRA_TRUSTED_ORIGINS: z.string().optional(),
 
   SMTP_HOST: z.string().min(1, "SMTP_HOST is required"),
   SMTP_PORT: z.coerce.number().int().positive().default(587),
@@ -47,10 +49,7 @@ const envSchema = z.object({
   ENABLE_SOCIAL: z.stringbool().default(true),
   ENABLE_EMAIL: z.stringbool().default(true),
 
-  POSTHOG_KEY: z.string().optional(),
-  POSTHOG_HOST: z.string().url().default("https://app.posthog.com"),
-
-  /** 生产环境静态产物根目录（内含 lernu/lang/music 三个子目录）。 */
+  /** 生产环境 SPA 静态产物根目录（web-lang 的 dist）。 */
   WEB_ROOT: z.string().optional(),
 });
 

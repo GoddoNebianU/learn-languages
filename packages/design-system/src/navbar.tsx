@@ -4,7 +4,7 @@ import { cn } from "./cn";
 /**
  * Navbar 导航栏纯展示原语
  *
- * 零业务耦合：不含 auth / i18n / routing 逻辑，只提供 lernu.cc 各项目统一
+ * 零业务耦合：不含 auth / i18n / routing 逻辑，只提供 Learn Languages 统一
  * 的导航栏视觉外壳（纸面风：白底 + whisper 下边线 + 墨色前景）与共享
  * className 常量。消费端在各项目内自行组合业务子组件（语言切换、登录链接、
  * 移动菜单等）。
@@ -38,7 +38,7 @@ export interface NavbarBarProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Navbar 容器 — lernu.cc 统一的纸面风顶栏。
+ * Navbar 容器 — Learn Languages 统一的纸面风顶栏。
  *
  * `h-16`（4rem）高度，白底 + whisper 下边线 + 墨色前景。
  * 用 `justify-between` 让消费端自由组织左右两簇内容（左侧品牌 / 右侧工具）。

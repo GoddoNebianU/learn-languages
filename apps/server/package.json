@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Single Bun + Hono backend for lernu.cc: auth gateway, languages, music, AI.",
+  "license": "MIT",
+  "description": "Bun + Hono backend for Learn Languages: auth, language APIs and AI.",
   "scripts": {
     "dev": "PORT=43220 bun --watch src/index.ts",
     "build": "bun build src/index.ts --target=bun --outdir=dist --external pg --external @prisma/client --external @prisma/adapter-pg",
@@ -20,7 +21,6 @@
     "better-auth": "^1.7.23",
     "hono": "^4.13.18",
     "nodemailer": "^8.0.11",
-    "posthog-node": "^5.73.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

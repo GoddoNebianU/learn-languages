@@ -79,14 +79,11 @@ L0 每个 session 自动注入——每行都是全仓库最贵的行；L2 只�
 
 | 文件                               | 层级 | 主题                              |
 | ---------------------------------- | ---- | --------------------------------- |
-| `AGENTS.md`                        | L0   | 学一切 · LERNU.CC                 |
+| `AGENTS.md`                        | L0   | Learn Languages                   |
 | `apps/server/AGENTS.md`            | L1   | @lernu/server · Bun + Hono 单后端 |
-| `apps/web-lang/AGENTS.md`          | L1   | @lernu/web-lang · 语言学习        |
-| `apps/web-lernu/AGENTS.md`         | L1   | @lernu/web-lernu · 登录网关       |
-| `apps/web-music/AGENTS.md`         | L1   | @lernu/web-music · 音乐工具       |
+| `apps/web-lang/AGENTS.md`          | L1   | @lernu/web-lang · 语言学习 + 认证 |
 | `packages/config/AGENTS.md`        | L1   | @lernu/config                     |
 | `packages/design-system/AGENTS.md` | L1   | @goddonebianu/design-system       |
 | `packages/i18n/AGENTS.md`          | L1   | @lernu/i18n                       |
-| `secrets/AGENTS.md`                | L2   | secrets/ — 部署密钥与基础设施配置 |
 
 <!-- /generated:agents-map -->

@@ -7,17 +7,17 @@ import { defineConfig, type ProxyOptions, type UserConfig } from "vite";
 export interface ViteAppConfig {
   /** Dev server port. */
   port: number;
-  /** Hono gateway origin that receives `/api` requests in dev. */
+  /** Hono API origin that receives `/api` requests in dev. */
   proxyTarget: string;
   /** Proxy key; `^/api/` for apps whose client routes can start with `/api-`. */
   proxyPath?: string;
-  /** Rewrites the proxied Origin header (needed by the better-auth host). */
+  /** Rewrites the proxied Origin header (needed when the API checks Origin). */
   proxyOrigin?: string;
-  /** Allowed Host headers; defaults to the shared dev hosts. */
+  /** Allowed Host headers; defaults to local development hosts. */
   allowedHosts?: string[];
 }
 
-const DEFAULT_ALLOWED_HOSTS = ["dev.lernu.cc", ".dev.lernu.cc"];
+const DEFAULT_ALLOWED_HOSTS = ["localhost", "127.0.0.1"];
 
 function createProxy({
   proxyPath = "/api",
@@ -45,7 +45,7 @@ function createProxy({
 }
 
 /**
- * Shared Vite config for the three lernu.cc SPAs. Expects Vite to run from the
+ * Shared Vite config for Learn Languages SPAs. Expects Vite to run from the
  * app root (the `@` alias resolves to `<cwd>/src`).
  */
 export function createViteConfig({

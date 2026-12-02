@@ -1,17 +1,24 @@
-import { AsyncLocalStorage } from "node:async_hooks";
+import type { Logger } from "@/lib/logger";
 import type { AiOperation } from "../contracts";
-import type { AiGenerationEvent, AiObservability } from "./posthog";
 
-interface AITraceContext {
-  traceId: string;
-  operation: AiOperation | string;
-  userId: string;
+/** 一次 LLM / TTS 调用的结构化摘要。 */
+export interface AIGenerationInput {
+  provider: string;
+  model: string;
+  baseURL: string;
+  input: unknown;
+  output: unknown;
+  latencySec: number;
+  httpStatus?: number;
+  inputTokens?: number;
+  outputTokens?: number;
+  stopReason?: string;
+  completionId?: string;
+  modelParameters?: Record<string, unknown>;
+  timeToFirstTokenSec?: number;
+  streamed?: boolean;
+  error?: unknown;
 }
-
-export type AIGenerationInput = Omit<
-  AiGenerationEvent,
-  "distinctId" | "traceId" | "operation"
->;
 
 export interface AiTracing {
   startTrace(operation: AiOperation | string, userId: string): string;
@@ -24,35 +31,31 @@ export interface AiTracing {
   captureGeneration(input: AIGenerationInput): Promise<void>;
 }
 
-export function createAiTracing(options: {
-  posthog: AiObservability;
-  logger: {
-    warn(message: string, fields?: Record<string, unknown>): void;
-  };
-}): AiTracing {
-  const storage = new AsyncLocalStorage<AITraceContext>();
-
+/**
+ * 轻量 AI 观测：只写结构化 debug 日志，不依赖任何第三方分析服务。
+ * 需要接入外部观测时，替换本文件的实现即可，调用方无需改动。
+ */
+export function createAiTracing(options: { logger: Logger }): AiTracing {
   return {
     startTrace: () => crypto.randomUUID(),
-    runInTrace: (traceId, operation, userId, fn) =>
-      storage.run({ traceId, operation, userId }, fn),
+    runInTrace: (_traceId, _operation, _userId, fn) => fn(),
     async captureGeneration(input) {
-      if (!options.posthog.enabled) return;
-      const ambient = storage.getStore();
-      const event: AiGenerationEvent = {
-        ...input,
-        distinctId: ambient?.userId ?? "anonymous",
-        traceId: ambient?.traceId ?? crypto.randomUUID(),
-        operation: ambient?.operation ?? "unknown",
-      };
-
-      try {
-        await options.posthog.captureGeneration(event);
-      } catch (error) {
-        options.logger.warn("captureAIGeneration failed", {
-          error: error instanceof Error ? error.message : String(error),
-        });
-      }
+      options.logger.debug("ai generation completed", {
+        provider: input.provider,
+        model: input.model,
+        latencySec: input.latencySec,
+        streamed: input.streamed ?? false,
+        inputTokens: input.inputTokens,
+        outputTokens: input.outputTokens,
+        ...(input.error
+          ? {
+              error:
+                input.error instanceof Error
+                  ? input.error.message
+                  : String(input.error),
+            }
+          : {}),
+      });
     },
   };
 }

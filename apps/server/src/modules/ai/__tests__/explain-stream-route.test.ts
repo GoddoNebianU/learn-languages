@@ -16,7 +16,6 @@ const env: AiEnv = {
   LLM_MAX_TOKENS: 128,
   TTS_API_KEY: "test-tts-key",
   RATE_LIMIT_DAILY_LIMIT: 3000,
-  POSTHOG_HOST: "https://posthog.test",
 };
 
 const LIMITED: RateLimitStatus = { allowed: false, used: 3000, limit: 3000 };

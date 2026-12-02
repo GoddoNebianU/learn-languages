@@ -1,7 +1,7 @@
 /**
  * Navbar session cluster（router-aware）。
  *
- * - 内部条目走 TanStack `<Link>`；宿主（lernu.cc）条目走原生 `<a>`。
+ * - 内部条目走 TanStack `<Link>`；认证条目走同源原生 `<a>`。
  * - 登录 URL 经 `loginRedirectUrl(pathname)` 构造，带绝对 redirect 目标。
  */
 import type { ReactNode } from "react";
