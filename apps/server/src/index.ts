@@ -17,7 +17,7 @@ const app = createApp({ env, logger });
 
 const server = Bun.serve({
   port: env.PORT,
-  hostname: "0.0.0.0",
+  hostname: env.HOST,
   fetch: app.fetch,
   maxRequestBodySize: 16 * 1024 * 1024,
 });

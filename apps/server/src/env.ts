@@ -13,6 +13,8 @@ const envSchema = z.object({
     .default("development"),
   PORT: z.coerce.number().int().positive().default(3000),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+  /** Bind address. In production behind a proxy, use 127.0.0.1. */
+  HOST: z.string().default("0.0.0.0"),
 
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
 
