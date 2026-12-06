@@ -30,6 +30,23 @@ bun run db:push-safe
 
 生产库只需在第 4 步通过环境变量提供 `DATABASE_URL`；不要提交任何 `.env`。
 
+## GitHub Actions 部署
+
+`.github/workflows/deploy.yml` 在 `main` push 或手动 `workflow_dispatch` 后执行：
+
+1. 安装依赖、生成 Prisma client、构建 `web-lang`；
+2. rsync 源码到 VPS 的 `/opt/learn-languages`，并单独同步 SPA 产物到 `web/`；
+3. SSH 执行 `bun install --frozen-lockfile`、`prisma generate`，安装 systemd 单元并重启 `learn-languages` / `learn-languages-edge`；
+4. 轮询 `/healthz`，失败则 job 失败并打印服务状态。
+
+反向代理与 systemd 单元在仓库 `deploy/`，随每次部署同步。生产 env 只存在服务器的 `apps/server` 目录下的 `.env`，部署不覆盖。
+
+仓库 secrets（每个部署仓库各自设置同名项）：
+
+- `VPS_HOST`、`VPS_USER`
+- `VPS_SSH_KEY`：仅用于部署的 root 私钥（公钥在服务器 `authorized_keys`，带 `restrict`）
+- `VPS_KNOWN_HOSTS`：固定 host key，不用 `ssh-keyscan` 动态信任
+
 ## 构建期变量
 
 `VITE_*` 在构建时写入前端 bundle。大多数部署保持默认（同源）；若 API 在不同 origin，设置 `VITE_BETTER_AUTH_URL` 后重新构建。

@@ -1,0 +1,112 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-learn-languages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: 1.4.5
+  REMOTE_PATH: /opt/learn-languages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: |
+          cd apps/server
+          DATABASE_URL=postgresql://ci:ci@localhost:5432/ci bun run db:generate
+
+      - name: Build web-lang
+        run: bun run --filter @lernu/web-lang build
+
+      - name: Configure SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload source
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          rsync -az --delete \
+            --exclude '.git/' \
+            --exclude 'node_modules/' \
+            --exclude '.bun/' \
+            --exclude '.husky/_/' \
+            --exclude 'apps/server/.env' \
+            --exclude 'apps/server/generated/' \
+            --exclude 'apps/server/dist/' \
+            --exclude 'music/' \
+            --exclude 'web/' \
+            ./ "$VPS_USER@$VPS_HOST:$REMOTE_PATH/"
+
+      - name: Upload SPA
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          rsync -az --delete apps/web-lang/dist/ "$VPS_USER@$VPS_HOST:$REMOTE_PATH/web/"
+
+      - name: Install and restart on VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" bash -s <<'REMOTE'
+          set -euo pipefail
+          cd /opt/learn-languages
+
+          HUSKY=0 /usr/local/bin/bun install --frozen-lockfile
+
+          cd apps/server
+          DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env)" /usr/local/bin/bun run db:generate
+
+          cd /opt/learn-languages
+          chown -R learn:learn /opt/learn-languages
+          chown root:root apps/server/.env
+          chmod 600 apps/server/.env
+
+          install -m 644 deploy/learn-languages.service deploy/learn-languages-edge.service /etc/systemd/system/
+          systemctl daemon-reload
+          systemctl restart learn-languages learn-languages-edge
+
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/healthz >/dev/null; then
+              echo "deployment healthy"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "health check failed" >&2
+          systemctl status learn-languages --no-pager >&2 || true
+          exit 1
+          REMOTE

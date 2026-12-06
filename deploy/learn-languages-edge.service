@@ -1,0 +1,17 @@
+[Unit]
+Description=Learn Languages edge (Caddy on 43221/43222)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=HOME=/var/lib/learn-languages-caddy
+Environment=XDG_CONFIG_HOME=/var/lib/learn-languages-caddy
+Environment=XDG_DATA_HOME=/var/lib/learn-languages-caddy
+WorkingDirectory=/opt/learn-languages
+ExecStart=/usr/bin/caddy run --config /opt/learn-languages/deploy/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

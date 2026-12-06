@@ -1,0 +1,26 @@
+{
+	admin off
+	auto_https off
+}
+
+# lang.lernu.cc -> Learn Languages Bun app
+:43221 {
+	bind 127.0.0.1
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto https
+		flush_interval -1
+	}
+}
+
+# music.lernu.cc -> static music-toolbox build
+:43222 {
+	bind 127.0.0.1
+	root * /opt/learn-languages/music
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

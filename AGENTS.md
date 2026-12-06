@@ -92,7 +92,7 @@ bun run lint:auth-schema-drift
 bun run lint:docs
 ```
 
-monorepo 无 CI，上述命令在本地任务完成前执行。
+CI 仅负责生产部署（`.github/workflows/deploy.yml`）；质量门仍需在本地任务完成前执行。
 
 ## 部署
 
