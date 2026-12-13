@@ -2,6 +2,16 @@
 
 An open-source, self-hostable language-learning platform. It ships a Bun + Hono API, a React single-page app, built-in authentication, and AI-assisted learning tools.
 
+## Screenshots
+
+| Course catalog                                                                                 | Lesson                                                                                                    |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| ![Course catalog with French, Italian, Latin and Uyghur course cards](screenshots/courses.png) | ![French lesson 1 dialogue with speakers, IPA and per-line translations](screenshots/lesson-dialogue.png) |
+
+![Course catalog on a mobile viewport](screenshots/courses-mobile.png)
+
+> Screenshots use the course data bundled with the repository. AI translation, dictionary and speech features require API keys.
+
 ## Features
 
 - **Decks & flashcards** — spaced-repetition style review with card management
