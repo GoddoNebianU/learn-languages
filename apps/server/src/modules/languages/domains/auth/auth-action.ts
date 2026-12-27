@@ -1,169 +1,138 @@
-import {
-  withActionErrorHandling,
-  requireActionUser,
-} from "@/modules/languages/action-result";
-import { errorMessage } from "@/lib/errors";
-import { getLanguagesAuth } from "@/modules/languages/auth-runtime";
-import { createLogger } from "@/modules/languages/logging";
-import {
-  type ActionInputGetUserProfileByUsername,
-  type ActionInputGetUserProfileStats,
-  type ActionInputUpdateOwnProfile,
-  type ActionOutputDeleteAccount,
-  type ActionOutputGetCurrentUserProfile,
-  type ActionOutputUserProfile,
-  type ActionOutputUserProfileStats,
-  type ActionOutputUpdateOwnProfile,
-  validateActionInputGetUserProfileStats,
-  validateActionInputUpdateOwnProfile,
-} from "./auth-action-dto";
-import {
-  serviceGetUserProfileByUsername,
-  serviceGetUserProfileById,
-  serviceGetUserProfileStats,
-  serviceDeleteAccount,
-  serviceUpdateOwnProfile,
-} from "./auth-service";
-import { logActivity } from "@/modules/languages/activity";
-import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
-import { getRequestHeaders } from "@/modules/languages/context";
+import { ACTIVITY_ACTIONS } from "../activity/activity-constants";
+import { z } from "zod";
+import { getDb } from "@/db";
+import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
+import { getRequestContext } from "@/modules/auth/request-context";
+import { requireActionUser } from "../../action-result";
 
-const log = createLogger("auth-action");
+import { validate } from "../../validate";
+import { logActivity } from "../../activity";
 
-// @public
-export async function actionGetUserProfileByUsername(
-  dto: ActionInputGetUserProfileByUsername,
-): Promise<ActionOutputUserProfile> {
-  return withActionErrorHandling(
-    async () => {
-      const userProfile = await serviceGetUserProfileByUsername(dto);
+const profileFields = {
+  displayUsername: true,
+  image: true,
+  userProfile: { select: { bio: true } },
+} as const;
+const profileInput = z.object({
+  displayUsername: z.string().trim().max(50).nullish(),
+  bio: z.string().trim().max(200).nullish(),
+  image: z.string().trim().max(500).nullish(),
+});
 
-      if (!userProfile) {
-        return {
-          success: false,
-          message: "User not found",
-        };
-      }
-
-      return {
-        success: true,
-        message: "User profile retrieved successfully",
-        data: userProfile,
-      };
-    },
-    "Failed to retrieve user profile",
-    "Failed to retrieve user profile",
-  );
-}
-
-// @public
-export async function actionGetUserProfileStats(
-  dto: ActionInputGetUserProfileStats,
-): Promise<ActionOutputUserProfileStats> {
-  return withActionErrorHandling(
-    async () => {
-      const validated = validateActionInputGetUserProfileStats(dto);
-      const stats = await serviceGetUserProfileStats(validated);
-
-      return {
-        success: true,
-        message: "User profile stats retrieved successfully",
-        data: stats,
-      };
-    },
-    "Failed to retrieve user profile stats",
-    "Failed to retrieve user profile stats",
-  );
-}
-
-// @public
-export async function actionDeleteAccount(): Promise<ActionOutputDeleteAccount> {
-  return withActionErrorHandling(
-    async () => {
-      const userId = await requireActionUser();
-      if (typeof userId !== "string") return userId;
-
-      try {
-        await getLanguagesAuth().api.signOut({ headers: getRequestHeaders() });
-      } catch (e) {
-        log.debug("SignOut failed during account deletion, continuing", {
-          error: errorMessage(e),
-        });
-      }
-
-      const result = await serviceDeleteAccount({ userId });
-
-      if (!result.success) {
-        return { success: false, message: "Failed to delete account" };
-      }
-
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.AUTH.DELETE_ACCOUNT,
-        entityType: "user",
-        entityId: userId,
-      });
-
-      return { success: true, message: "Account deleted successfully" };
-    },
-    "Failed to delete account",
-    "Failed to delete account",
-  );
-}
-
-export async function actionUpdateOwnProfile(
-  dto: ActionInputUpdateOwnProfile,
-): Promise<ActionOutputUpdateOwnProfile> {
-  return withActionErrorHandling(
-    async () => {
-      const userId = await requireActionUser();
-      if (typeof userId !== "string") return userId;
-
-      const validated = validateActionInputUpdateOwnProfile(dto);
-
-      await serviceUpdateOwnProfile({
-        userId,
-        displayUsername: validated.displayUsername ?? null,
-        bio: validated.bio ?? null,
-        image: validated.image ?? null,
-      });
-
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.AUTH.PROFILE_UPDATE,
-        entityType: "user",
-        entityId: userId,
-      });
-
-      return { success: true, message: "Profile updated successfully" };
-    },
-    "Failed to update profile",
-    "Failed to update profile",
-  );
-}
-
-export async function actionGetCurrentUserProfile(): Promise<ActionOutputGetCurrentUserProfile> {
-  return withActionErrorHandling(
-    async () => {
-      const userId = await requireActionUser();
-      if (typeof userId !== "string") return userId;
-
-      const profile = await serviceGetUserProfileById({ id: userId });
-      if (!profile) {
-        return { success: false, message: "User not found" };
-      }
-
-      return {
-        success: true,
-        message: "Profile retrieved successfully",
-        data: {
-          displayUsername: profile.displayUsername,
-          bio: profile.bio,
-          image: profile.image,
+export async function actionGetUserProfileByUsername(input: unknown) {
+  const where = validate(input, z.object({ username: z.string().min(1) }));
+  const user = await getDb().user.findUnique({
+    where,
+    select: {
+      ...profileFields,
+      id: true,
+      username: true,
+      emailVerified: true,
+      createdAt: true,
+      updatedAt: true,
+      userProfile: {
+        select: {
+          bio: true,
+          currentStreak: true,
+          longestStreak: true,
+          lastActiveDate: true,
         },
-      };
+      },
     },
-    "Failed to retrieve profile",
-    "Failed to retrieve profile",
-  );
+  });
+  if (!user) return { success: false, message: "User not found" };
+  const { userProfile, ...identity } = user;
+  return {
+    success: true,
+    message: "OK",
+    data: {
+      ...identity,
+      bio: userProfile?.bio ?? null,
+      currentStreak: userProfile?.currentStreak ?? 0,
+      longestStreak: userProfile?.longestStreak ?? 0,
+      lastActiveDate: userProfile?.lastActiveDate ?? null,
+    },
+  };
+}
+
+export async function actionGetUserProfileStats(input: unknown) {
+  const { userId } = validate(input, z.object({ userId: z.string().min(1) }));
+  const [
+    enrolledCoursesCount,
+    completedLessonsCount,
+    translationsCount,
+    lookupsCount,
+  ] = await Promise.all([
+    getDb().courseEnrollment.count({ where: { userId } }),
+    getDb().lessonProgress.count({ where: { userId, status: "COMPLETED" } }),
+    getDb().aiActivityLog.count({
+      where: { userId, action: AI_ACTIVITY_ACTIONS.TRANSLATE },
+    }),
+    getDb().aiActivityLog.count({
+      where: { userId, action: AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP },
+    }),
+  ]);
+  return {
+    success: true,
+    message: "OK",
+    data: {
+      enrolledCoursesCount,
+      completedLessonsCount,
+      translationsCount,
+      lookupsCount,
+    },
+  };
+}
+
+export async function actionGetCurrentUserProfile() {
+  const user = await getDb().user.findUnique({
+    where: { id: requireActionUser() },
+    select: profileFields,
+  });
+  if (!user) return { success: false, message: "User not found" };
+  const { userProfile, ...identity } = user;
+  return {
+    success: true,
+    message: "OK",
+    data: { ...identity, bio: userProfile?.bio ?? null },
+  };
+}
+
+export async function actionUpdateOwnProfile(input: unknown) {
+  const userId = requireActionUser();
+  const { bio, ...identity } = validate(input, profileInput);
+  await getDb().user.update({
+    where: { id: userId },
+    data: {
+      ...identity,
+      userProfile:
+        bio === undefined
+          ? undefined
+          : { upsert: { create: { bio }, update: { bio } } },
+    },
+  });
+  await logActivity({
+    userId,
+    action: ACTIVITY_ACTIONS.AUTH.PROFILE_UPDATE,
+    entityType: "user",
+    entityId: userId,
+  });
+  return { success: true, message: "Profile updated successfully" };
+}
+
+export async function actionDeleteAccount() {
+  const userId = requireActionUser();
+  const context = getRequestContext();
+  await context?.auth?.api.signOut({ headers: context.headers });
+  await getDb().$transaction([
+    getDb().aiActivityLog.deleteMany({ where: { userId } }),
+    getDb().user.delete({ where: { id: userId } }),
+  ]);
+  await logActivity({
+    userId: null,
+    action: ACTIVITY_ACTIONS.AUTH.DELETE_ACCOUNT,
+    entityType: "user",
+    entityId: userId,
+  });
+  return { success: true, message: "Account deleted successfully" };
 }

@@ -1,6 +1,6 @@
 import { createLogger } from "@/modules/languages/logging";
 import { requireActionUser } from "@/modules/languages/action-result";
-import { getChapters, getChapterItems } from "./course-data";
+import { getChapterItem, getChapters, getChapterItems } from "./course-data";
 import {
   repoUpsertLessonProgress,
   repoFindLessonProgress,
@@ -26,32 +26,20 @@ function daysSinceLastActive(
   return Math.floor((t.getTime() - l.getTime()) / MS_PER_DAY);
 }
 
-export async function actionMarkLessonViewed(itemId: string) {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
-
+export async function actionMarkLesson(
+  { courseId, itemId }: { courseId: string; itemId: string },
+  status: "IN_PROGRESS" | "COMPLETED",
+) {
+  const userId = requireActionUser();
+  if (!getChapterItem(courseId, itemId))
+    return { success: false, message: "Lesson not found" };
+  const now = new Date();
   await repoUpsertLessonProgress(
     userId,
-    itemId,
-    "IN_PROGRESS",
-    new Date(),
-    null,
-  );
-
-  await updateStreak(userId);
-  return { success: true, message: "OK" };
-}
-
-export async function actionMarkLessonCompleted(itemId: string) {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
-
-  await repoUpsertLessonProgress(
-    userId,
-    itemId,
-    "COMPLETED",
-    new Date(),
-    new Date(),
+    `${courseId}:${itemId}`,
+    status,
+    now,
+    status === "COMPLETED" ? now : null,
   );
 
   await updateStreak(userId);
@@ -59,18 +47,19 @@ export async function actionMarkLessonCompleted(itemId: string) {
 }
 
 export async function actionGetCourseProgress(courseId: string) {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
+  const userId = requireActionUser();
 
   const chapters = getChapters(courseId);
   const allItems = chapters.flatMap((ch) => getChapterItems(courseId, ch.id));
 
   const progress = await repoFindLessonProgress(
     userId,
-    allItems.map((i) => i.id),
+    allItems.map((i) => `${courseId}:${i.id}`),
   );
 
-  const progressMap = new Map(progress.map((p) => [p.chapterItemId, p]));
+  const progressMap = new Map(
+    progress.map((p) => [p.chapterItemId.slice(courseId.length + 1), p]),
+  );
   return {
     success: true,
     message: "OK",
@@ -88,8 +77,7 @@ export async function actionGetCourseProgress(courseId: string) {
 }
 
 export async function actionGetStreak() {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
+  const userId = requireActionUser();
 
   const user = await repoFindUserStreak(userId);
 

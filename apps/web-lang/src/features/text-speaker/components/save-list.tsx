@@ -1,14 +1,10 @@
-/**
- * Saved text-speaker items list (localStorage-backed). Uses a design-system
- * modal instead of a native browser dialog.
- */
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Trash2 } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Modal } from "@goddonebianu/design-system/modal";
+import { Button } from "@/ui/button";
+import { IconButton } from "@/ui/icon-button";
+import { Modal } from "@/ui/modal";
 
 import { formatIpaDisplay } from "@/lib/ipa";
 import { getLocalStorageOperator } from "@/lib/local-storage";
@@ -24,8 +20,6 @@ interface TextCardProps {
 }
 
 function TextCard({ item, onUse, onDelete }: TextCardProps) {
-  const { t } = useTranslation();
-
   return (
     <div className="m-2 grid grid-cols-8 rounded-lg border-b border-gray-200 bg-gray-100 p-2">
       <button
@@ -59,7 +53,6 @@ interface SaveListProps {
 }
 
 export function SaveList({ show = false, handleUse }: SaveListProps) {
-  const { t } = useTranslation();
   const { get, set } = getLocalStorageOperator(STORAGE_KEY, textSpeakerArraySchema);
   const [data, setData] = useState<TextSpeakerItem[] | null>(() => get());
   const [showDeleteAllModal, setShowDeleteAllModal] = useState(false);

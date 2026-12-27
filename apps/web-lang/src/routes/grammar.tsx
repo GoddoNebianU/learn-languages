@@ -2,12 +2,12 @@
  * /grammar —— 语言选择网格。
  */
 import { Link, createRoute } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Card } from "@goddonebianu/design-system/card";
+import { Badge } from "@/ui/badge";
+import { Card } from "@/ui/card";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import { GRAMMAR_LANGUAGES } from "@/lib/grammar-languages";
 import { learnLayoutRoute } from "@/routes/_learn";
 
@@ -21,8 +21,6 @@ export const grammarRoute = createRoute({
 });
 
 function GrammarIndexPage() {
-  const { t } = useTranslation();
-
   return (
     <>
       <PageHeader title={t("grammar.chooseLanguage")} subtitle={t("grammar.chooseLanguageHint")} />

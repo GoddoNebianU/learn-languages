@@ -3,22 +3,25 @@
  *
  * 章节查找、prev/next 兄弟解析在 loader 完成；未知语言 / 章节抛 notFound。
  */
-import { createRoute, notFound } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent, notFound } from "@tanstack/react-router";
 
-import { GrammarChapterView } from "@/grammar/grammar-chapter-view";
-import { getUyghurManifest, getUyghurPage } from "@/lib/grammar/grammar-data";
+import { manifest, getUyghurPage } from "@/lib/grammar/grammar-data";
 import { learnLayoutRoute } from "@/routes/_learn";
+
+const GrammarChapterView = lazyRouteComponent(
+  () => import("@/grammar/grammar-chapter-view"),
+  "GrammarChapterView"
+);
 
 export const grammarChapterRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,
   path: "grammar/$language/$chapter",
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     if (params.language !== "uyghur") throw notFound();
 
-    const manifest = getUyghurManifest();
     const all = [...manifest.outlines, ...manifest.tables];
     const idx = all.findIndex((entry) => entry.id === params.chapter);
-    const page = getUyghurPage(params.chapter);
+    const page = await getUyghurPage(params.chapter);
     const entry = idx === -1 ? undefined : all[idx];
 
     if (!entry || !page) throw notFound();

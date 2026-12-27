@@ -1,19 +1,17 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
 
 import { authClient } from "@/lib/auth-client";
 import { LENGTH_MIN_PASSWORD } from "@/lib/constants";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError } from "@/lib/auth-toast";
 
 export function SecuritySection() {
-  const { t } = useTranslation();
-  const { handleError } = useAuthToast();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

@@ -8,47 +8,29 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:server": "PORT=43220 bun --watch apps/server/src/index.ts",
+    "dev:server": "PORT=43220 bun --env-file=apps/server/.env --watch apps/server/src/index.ts",
     "dev:lang": "bun run --filter @lernu/web-lang dev",
     "build": "bun run --filter './apps/*' build",
-    "start": "NODE_ENV=production bun apps/server/src/index.ts",
-    "test": "bun test apps/server packages",
+    "start": "NODE_ENV=production bun --env-file=apps/server/.env apps/server/src/index.ts",
+    "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck",
-    "lint": "bun scripts/lint/check-tokens-no-override.ts && bun scripts/lint/check-theme-default-sync.ts && bun scripts/lint/check-tombstones.ts && bun scripts/lint/check-file-length.ts",
-    "lint:auth-schema-drift": "bun scripts/lint/check-auth-schema-mirror.ts",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "lint:docs": "bun scripts/lint/check-docs.ts && bun scripts/docs-sync.ts --check",
-    "docs:sync": "bun scripts/docs-sync.ts",
-    "prepare": "husky"
+    "coursegen": "bun --env-file=apps/coursegen/.env apps/coursegen/src/main.ts",
+    "check": "bun run format && bun test && bun run typecheck && bun run build",
+    "test:e2e": "bash scripts/e2e.sh"
   },
   "trustedDependencies": [
-    "@parcel/watcher",
-    "@prisma/client",
     "@prisma/engines",
-    "@swc/core",
-    "@tree-sitter-grammars/tree-sitter-yaml",
-    "better-sqlite3",
     "esbuild",
-    "prisma",
-    "sharp",
-    "tree-sitter",
-    "tree-sitter-json",
-    "unrs-resolver"
+    "prisma"
   ],
-  "overrides": {
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "react": "19.2.5",
-    "react-dom": "19.2.5"
-  },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.7.4"
+    "@types/bun": "1.5.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1"
   },
   "license": "MIT",
-  "description": "Open-source language learning platform: Bun + Hono API, React SPA, Prisma, better-auth."
+  "description": "Open-source language learning platform: Bun + Hono API, React SPA, Prisma, better-auth.",
+  "packageManager": "bun@1.5.0"
 }

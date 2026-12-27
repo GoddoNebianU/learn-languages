@@ -1,9 +1,10 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import { openApiSpec } from "@/pages/api-docs/openapi-spec";
-import { SwaggerUI } from "@/pages/api-docs/swagger-ui";
 import { accountLayoutRoute } from "@/routes/_account";
+
+const SwaggerUI = lazyRouteComponent(() => import("@/pages/api-docs/swagger-ui"), "SwaggerUI");
 
 export const apiDocsRoute = createRoute({
   getParentRoute: () => accountLayoutRoute,

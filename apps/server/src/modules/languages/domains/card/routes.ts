@@ -1,78 +1,36 @@
 import { Hono } from "hono";
 import type { AppVariables } from "@/types";
-import { apiKeyMiddleware } from "@/modules/languages/api-auth";
-import { serviceCheckOwnership } from "@/modules/languages/domains/deck/deck-service";
-import {
-  serviceDeleteCard,
-  serviceGetCardById,
-  serviceUpdateCard,
-} from "@/modules/languages/domains/card/card-service";
-import {
-  restCardUpdateSchema,
-  serializeCard,
-} from "@/modules/languages/domains/card/card-serializer";
+import { getDb } from "@/db";
+import { apiKeyMiddleware } from "../../api-auth";
 import { parseRestBody, parseRestId } from "@/lib/rest-helpers";
-
-/** 公开 REST `/api/v1/cards/:id` 契约（Bearer `ll_` key）。 */
-type CardRoutesVariables = AppVariables & { userId: string };
+import { editSchema, updateCard } from "./card-repository";
 
 export function createCardRoutes() {
-  const app = new Hono<{ Variables: CardRoutesVariables }>();
-
+  const app = new Hono<{
+    Variables: AppVariables & { userId: string; cardId: number };
+  }>();
   app.use("*", apiKeyMiddleware());
-
-  app.put("/:id", async (c) => {
-    const userId = c.get("userId");
-
-    const cardId = parseRestId(c, "card ID");
-    if (cardId instanceof Response) return cardId;
-
-    const existing = await serviceGetCardById(cardId);
-    if (!existing) return c.json({ error: "Card not found" }, 404);
-
-    const isOwner = await serviceCheckOwnership({
-      deckId: existing.deckId,
-      userId,
+  app.use("/:id", async (c, next) => {
+    const id = parseRestId(c, "card ID");
+    if (id instanceof Response) return id;
+    const card = await getDb().card.findUnique({
+      where: { id },
+      select: { deck: { select: { userId: true } } },
     });
-    if (!isOwner) return c.json({ error: "Forbidden" }, 403);
-
-    const parsed = await parseRestBody(c, restCardUpdateSchema);
-    if (parsed instanceof Response) return parsed;
-
-    const result = await serviceUpdateCard({
-      cardId,
-      word: parsed.word,
-      ipa: parsed.ipa,
-      hidden: parsed.hidden,
-      meanings: parsed.meanings,
-    });
-    if (!result.success) return c.json({ error: result.message }, 500);
-
-    const card = await serviceGetCardById(cardId);
-    if (!card) return c.json({ error: "Failed to fetch updated card" }, 500);
-
-    return c.json({ card: serializeCard(card) });
+    if (!card) return c.json({ error: "Card not found" }, 404);
+    if (card.deck.userId !== c.get("userId"))
+      return c.json({ error: "Forbidden" }, 403);
+    c.set("cardId", id);
+    await next();
   });
-
+  app.put("/:id", async (c) => {
+    const data = await parseRestBody(c, editSchema);
+    if (data instanceof Response) return data;
+    return c.json({ card: await updateCard(c.get("cardId"), data) });
+  });
   app.delete("/:id", async (c) => {
-    const userId = c.get("userId");
-
-    const cardId = parseRestId(c, "card ID");
-    if (cardId instanceof Response) return cardId;
-
-    const existing = await serviceGetCardById(cardId);
-    if (!existing) return c.json({ error: "Card not found" }, 404);
-
-    const isOwner = await serviceCheckOwnership({
-      deckId: existing.deckId,
-      userId,
-    });
-    if (!isOwner) return c.json({ error: "Forbidden" }, 403);
-
-    const result = await serviceDeleteCard({ cardId });
-    if (!result.success) return c.json({ error: result.message }, 500);
+    await getDb().card.delete({ where: { id: c.get("cardId") } });
     return c.body(null, 204);
   });
-
   return app;
 }

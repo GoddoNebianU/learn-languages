@@ -1,17 +1,17 @@
 import { MessageSquare, Send, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { HStack, VStack } from "@/ui/stack";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { formatDate } from "@/lib/format-date";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { courseCommentListSchema, type CourseComment } from "@/features/courses/types";
 
 interface CommentSectionProps {
@@ -21,8 +21,7 @@ interface CommentSectionProps {
 }
 
 export function CommentSection({ courseId, chapterItemId, currentUserId }: CommentSectionProps) {
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
+
   const [comments, setComments] = useState<CourseComment[]>([]);
   const [loading, setLoading] = useState(true);
   const [content, setContent] = useState("");

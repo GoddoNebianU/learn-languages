@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
+import { Button } from "@/ui/button";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
 
 import { callAction } from "@/lib/api";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleResultMessage } from "@/lib/auth-toast";
 
 interface DeleteAccountButtonProps {
   username: string;
@@ -17,8 +17,6 @@ interface DeleteAccountButtonProps {
 const HOST_LOGIN_URL = "/login";
 
 export function DeleteAccountButton({ username }: DeleteAccountButtonProps) {
-  const { t } = useTranslation();
-  const { handleResultMessage } = useAuthToast();
   const [showModal, setShowModal] = useState(false);
   const [confirmUsername, setConfirmUsername] = useState("");
   const [loading, setLoading] = useState(false);

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { Field } from "@goddonebianu/design-system/field";
-import { Select } from "@goddonebianu/design-system/select";
-import { Switch } from "@goddonebianu/design-system/switch";
+import { Card } from "@/ui/card";
+import { Field } from "@/ui/field";
+import { Select } from "@/ui/select";
+import { Switch } from "@/ui/switch";
 
 import { DICT_LANGUAGES, getDictDefLang, setDictDefLang } from "@/lib/dictionary";
 import {
@@ -16,7 +16,6 @@ import {
 } from "@/lib/preferences";
 
 export function LearningSection() {
-  const { t } = useTranslation();
   const [dictLang, setDictLang] = useState(getDictDefLang);
   const [ttsSpeed, setTtsSpeedState] = useState(getTtsSpeed);
   const [srtAutoPause, setSrtAutoPauseState] = useState(getSrtAutoPause);

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "bun:test";
 import { Hono } from "hono";
-import type { PrismaClient } from "@generated/languages/client";
-import { setLanguagesPrismaForTests } from "../db";
+import type { PrismaClient } from "@generated/client";
+import { setDbForTests } from "@/db";
 import { hashApiKey } from "../domains/api-key/api-key-service";
 import { createDeckRoutes } from "../domains/deck/routes";
 
@@ -50,11 +50,11 @@ function buildApp() {
 
 describe("REST /api/v1/decks", () => {
   afterEach(() => {
-    setLanguagesPrismaForTests(null);
+    setDbForTests(null);
   });
 
   it("rejects a missing or invalid API key with 401", async () => {
-    setLanguagesPrismaForTests(createFakePrisma());
+    setDbForTests(createFakePrisma());
     const app = buildApp();
 
     const missing = await app.request("/api/v1/decks");
@@ -68,7 +68,7 @@ describe("REST /api/v1/decks", () => {
   });
 
   it("returns decks for a valid key and serializes dates to ISO strings", async () => {
-    setLanguagesPrismaForTests(createFakePrisma());
+    setDbForTests(createFakePrisma());
     const app = buildApp();
 
     const res = await app.request("/api/v1/decks", {

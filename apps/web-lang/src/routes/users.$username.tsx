@@ -1,10 +1,15 @@
-import { Outlet, createRoute } from "@tanstack/react-router";
+import { Outlet, createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 import { authLayoutRoute } from "@/routes/_auth";
-import { UserProfilePage } from "@/features/profile/components/user-profile-page";
-import { FollowersPage } from "@/features/profile/components/followers-page";
-import { FollowingPage } from "@/features/profile/components/following-page";
 
+const UserProfilePage = lazyRouteComponent(
+  () => import("@/features/profile/components/user-profile-page"),
+  "UserProfilePage"
+);
+const FollowList = lazyRouteComponent(
+  () => import("@/features/profile/components/follow-list"),
+  "FollowList"
+);
 const userProfileBaseRoute = createRoute({
   getParentRoute: () => authLayoutRoute,
   path: "users/$username",
@@ -34,7 +39,7 @@ const userFollowersRoute = createRoute({
 
 function UserFollowersPage() {
   const { username } = userFollowersRoute.useParams();
-  return <FollowersPage username={username} />;
+  return <FollowList direction="followers" username={username} />;
 }
 
 const userFollowingRoute = createRoute({
@@ -45,7 +50,7 @@ const userFollowingRoute = createRoute({
 
 function UserFollowingPage() {
   const { username } = userFollowingRoute.useParams();
-  return <FollowingPage username={username} />;
+  return <FollowList direction="following" username={username} />;
 }
 
 export const userProfileRoute = userProfileBaseRoute.addChildren([

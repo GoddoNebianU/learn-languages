@@ -6,24 +6,21 @@ import { AIGatewayError } from "./contracts";
 import type { AiCache } from "./cache/service";
 import type { RateLimitService } from "./rate-limit/service";
 import type { ActivityLogger } from "./activity/service";
-import { ACTIVITY_ACTIONS } from "./activity/constants";
-import type { AiTracing } from "./observability/tracing";
+import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
 
-export { AIGatewayError } from "./contracts";
-
-const ACTIVITY_MAP: Record<string, string> = {
-  translate: ACTIVITY_ACTIONS.TRANSLATOR.TRANSLATE,
-  dictionary: ACTIVITY_ACTIONS.DICTIONARY.LOOKUP,
-  tts: ACTIVITY_ACTIONS.TTS.SYNTHESIZE,
-  ipa: ACTIVITY_ACTIONS.TRANSLATOR.GEN_IPA,
-  language: ACTIVITY_ACTIONS.TRANSLATOR.GEN_LANGUAGE,
-  explain: ACTIVITY_ACTIONS.EXPLAIN.TEXT,
+const ACTIVITY_MAP: Record<AiOperation, string> = {
+  translate: AI_ACTIVITY_ACTIONS.TRANSLATE,
+  dictionary: AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP,
+  tts: AI_ACTIVITY_ACTIONS.TTS_SYNTHESIZE,
+  ipa: AI_ACTIVITY_ACTIONS.GEN_IPA,
+  language: AI_ACTIVITY_ACTIONS.GEN_LANGUAGE,
+  explain: AI_ACTIVITY_ACTIONS.EXPLAIN_TEXT,
 };
 
 export interface AiGateway {
   runAiOperation<T>(
     operation: AiOperation,
-    rawParams: Record<string, string>,
+    params: Record<string, string>,
     forceRefresh: boolean,
     userId: string,
     executor: () => Promise<T>,
@@ -35,30 +32,21 @@ export interface AiGatewayOptions {
   cache: AiCache;
   rateLimit: RateLimitService;
   activity: ActivityLogger;
-  tracing: AiTracing;
   logger: Logger;
 }
 
 export function createAiGateway(options: AiGatewayOptions): AiGateway {
-  const { cache, rateLimit, activity, tracing, logger } = options;
+  const { cache, rateLimit, activity, logger } = options;
 
   return {
     async runAiOperation<T>(
       operation: AiOperation,
-      rawParams: Record<string, string>,
+      params: Record<string, string>,
       forceRefresh: boolean,
       userId: string,
       executor: () => Promise<T>,
       schema?: ZodType<T>,
     ): Promise<T> {
-      const params: Record<string, string> = {};
-      for (const [key, value] of Object.entries(rawParams)) {
-        params[key] =
-          key.includes("text") || key.includes("Text")
-            ? cache.normalizeText(value)
-            : value;
-      }
-
       if (!forceRefresh) {
         const cached = await cache.getCached<T>(operation, params, schema);
         if (cached !== null) {
@@ -83,8 +71,7 @@ export function createAiGateway(options: AiGatewayOptions): AiGateway {
 
       let result: T;
       try {
-        const traceId = tracing.startTrace(operation, userId);
-        result = await tracing.runInTrace(traceId, operation, userId, executor);
+        result = await executor();
       } catch (error) {
         logger.error("AI executor failed", {
           operation,
@@ -110,21 +97,11 @@ export function createAiGateway(options: AiGatewayOptions): AiGateway {
 
       await cache.setCached(operation, params, result);
 
-      const activityAction = ACTIVITY_MAP[operation] ?? "ai." + operation;
-      await activity
-        .logActivity({
-          userId,
-          action: activityAction,
-          entityType: operation,
-          metadata: params,
-        })
-        .catch((error: unknown) => {
-          logger.warn("Failed to log AI activity", {
-            operation,
-            error: errorMessage(error),
-          });
-        });
-
+      await activity.logActivity({
+        userId,
+        action: ACTIVITY_MAP[operation],
+        entityType: operation,
+      });
       return result;
     },
   };

@@ -1,0 +1,13 @@
+{
+  "name": "@lernu/course",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "exports": {
+    "./lesson": "./lesson.ts",
+    "./syllabus": "./syllabus.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

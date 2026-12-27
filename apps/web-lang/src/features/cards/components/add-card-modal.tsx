@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { Select } from "@goddonebianu/design-system/select";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
+import { Select } from "@/ui/select";
+import { HStack } from "@/ui/stack";
 
 import { callAction } from "@/lib/api";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { cardTypeSchema, type CardType } from "@/features/cards/types";
 import { useMeaningsForm } from "@/features/cards/hooks/use-meanings-form";
 import { MeaningsEditor } from "@/features/cards/components/meanings-editor";
@@ -30,9 +30,6 @@ interface AddCardModalProps {
 }
 
 export function AddCardModal({ isOpen, onClose, deckId, onAdded }: AddCardModalProps) {
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
-
   const [cardType, setCardType] = useState<CardType>("WORD");
   const [word, setWord] = useState("");
   const [ipa, setIpa] = useState("");

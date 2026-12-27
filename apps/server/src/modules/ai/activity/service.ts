@@ -1,8 +1,8 @@
-import { Prisma, type PrismaClient } from "@generated/ai/client";
+import { Prisma, type PrismaClient } from "@generated/client";
 import type { Logger } from "@/lib/logger";
 import { errorMessage } from "@/lib/errors";
 
-export interface ActivityInput {
+interface ActivityInput {
   userId: string;
   action: string;
   entityType?: string | null;
@@ -21,7 +21,7 @@ export function createActivityService(options: {
   return {
     async logActivity(input) {
       try {
-        await options.getPrisma().activityLog.create({
+        await options.getPrisma().aiActivityLog.create({
           data: {
             userId: input.userId,
             action: input.action,

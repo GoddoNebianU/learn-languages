@@ -5,7 +5,7 @@
  * injected by the orchestrator so the word wall shares one player.
  */
 import { useEffect } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import {
   BookOpen,
   ChevronLeft,
@@ -16,11 +16,11 @@ import {
   RotateCcw,
 } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { cn } from "@goddonebianu/design-system/cn";
-import { Range } from "@goddonebianu/design-system/range";
-import { Segmented } from "@goddonebianu/design-system/segmented";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { cn } from "@/ui/cn";
+import { Range } from "@/ui/range";
+import { Segmented } from "@/ui/segmented";
+import { HStack, VStack } from "@/ui/stack";
 
 import type { StudyMode } from "../hooks/use-memorize-cards";
 import type { useMemorizeCards } from "../hooks/use-memorize-cards";
@@ -46,8 +46,6 @@ export function SingleCardView({
   onClearAudio,
   onRegenerateLastAudio,
 }: SingleCardViewProps) {
-  const { t } = useTranslation();
-
   const {
     currentIndex,
     showAnswer,

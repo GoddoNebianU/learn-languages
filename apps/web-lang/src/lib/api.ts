@@ -9,7 +9,7 @@
  */
 import { z } from "zod";
 
-/** 通用的 action 结果形状（与旧 `ActionResult` 保持一致）。 */
+/** 通用的 action 结果形状。 */
 export type ActionResult<T = undefined> = {
   success: boolean;
   message: string;
@@ -117,48 +117,6 @@ export async function callAction<T>(name: string, input?: unknown): Promise<Acti
   };
 }
 
-const rawFailureSchema = z
-  .object({
-    success: z.literal(false),
-    message: z.string().optional(),
-    code: z.string().optional(),
-  })
-  .passthrough();
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-
-/**
- * POST an action whose handler may return a bare value instead of the
- * `ActionResult` envelope (`genIPA`, `genLanguage`, `synthesizeTts`,
- * `createCard`).
- *
- * Bare payloads are returned as-is; `{ success: true, data }` is unwrapped to
- * `data`; `{ success: false }` and non-2xx responses throw {@link ApiError}.
- */
-export async function callRawAction<T>(name: string, input?: unknown): Promise<T> {
-  const { response, payload } = await postAction(name, input);
-
-  if (!response.ok) {
-    throw apiErrorFromResponse(payload, response.status);
-  }
-
-  if (isRecord(payload) && typeof payload.success === "boolean") {
-    if (!payload.success) {
-      const parsed = rawFailureSchema.safeParse(payload);
-      throw new ApiError(
-        parsed.success ? (parsed.data.message ?? "Request failed") : "Request failed",
-        response.status,
-        parsed.success ? (parsed.data.code ?? null) : null
-      );
-    }
-    return ("data" in payload ? payload.data : payload) as T;
-  }
-
-  return payload as T;
-}
-
 /* -------------------------------------------------------------------------- */
 /* Session                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -186,8 +144,8 @@ const sessionPayloadSchema = z.object({
   session: sessionInfoSchema.nullable(),
 });
 
-export type SessionUser = z.infer<typeof sessionUserSchema>;
-export type SessionInfo = z.infer<typeof sessionInfoSchema>;
+type SessionUser = z.infer<typeof sessionUserSchema>;
+type SessionInfo = z.infer<typeof sessionInfoSchema>;
 
 export interface SessionPayload {
   user: SessionUser | null;
@@ -197,7 +155,7 @@ export interface SessionPayload {
 export const EMPTY_SESSION: SessionPayload = { user: null, session: null };
 
 /**
- * Read the cross-subdomain SSO session.
+ * Read the same-origin session.
  *
  * Degrades to a logged-out payload on any failure — navbar rendering must never
  * crash because the gateway is cold or the cookie is absent.
@@ -222,61 +180,14 @@ export async function getSession(): Promise<SessionPayload> {
 /* Capabilities                                                               */
 /* -------------------------------------------------------------------------- */
 
-export interface Capabilities {
-  signup: boolean;
-  userProfile: boolean;
-  social: boolean;
-  email: boolean;
-}
+const capabilitiesSchema = z.object({ signup: z.boolean(), userProfile: z.boolean() });
+export type Capabilities = z.infer<typeof capabilitiesSchema>;
 
-function envFlag(value: string | undefined, fallback: boolean): boolean {
-  if (value === undefined || value === "") return fallback;
-  return value === "true";
-}
-
-/**
- * Build-time fallback defaults to all features enabled.
- */
-export const FALLBACK_CAPABILITIES: Capabilities = {
-  signup: envFlag(import.meta.env.VITE_ENABLE_SIGNUP, true),
-  userProfile: envFlag(import.meta.env.VITE_ENABLE_USER_PROFILE, true),
-  social: envFlag(import.meta.env.VITE_ENABLE_SOCIAL, true),
-  email: envFlag(import.meta.env.VITE_ENABLE_EMAIL, true),
-};
-
-const capabilitiesSchema = z.record(z.string(), z.boolean());
-
-/**
- * Read feature capabilities from the gateway; fall back to the build-time
- * VITE_ENABLE_* flags on any failure.
- */
 export async function getCapabilities(): Promise<Capabilities> {
-  try {
-    const response = await fetch("/api/lang/capabilities", {
-      credentials: "include",
-      headers: { accept: "application/json" },
-    });
-    if (!response.ok) return FALLBACK_CAPABILITIES;
-
-    const parsed = capabilitiesSchema.safeParse(await readJson(response));
-    if (!parsed.success) return FALLBACK_CAPABILITIES;
-
-    return {
-      signup: parsed.data.signup ?? FALLBACK_CAPABILITIES.signup,
-      userProfile: parsed.data.userProfile ?? FALLBACK_CAPABILITIES.userProfile,
-      social: parsed.data.social ?? FALLBACK_CAPABILITIES.social,
-      email: parsed.data.email ?? FALLBACK_CAPABILITIES.email,
-    };
-  } catch {
-    return FALLBACK_CAPABILITIES;
-  }
+  return capabilitiesSchema.parse(await getJson("/api/lang/capabilities"));
 }
 
-/* -------------------------------------------------------------------------- */
-/* Read-only content endpoints                                                */
-/* -------------------------------------------------------------------------- */
-
-export async function getJson(path: string): Promise<unknown> {
+async function getJson(path: string): Promise<unknown> {
   const response = await fetch(path, {
     credentials: "include",
     headers: { accept: "application/json" },

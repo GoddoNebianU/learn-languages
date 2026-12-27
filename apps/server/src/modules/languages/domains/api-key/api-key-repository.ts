@@ -1,4 +1,4 @@
-import { prisma } from "@/modules/languages/db";
+import { getDb } from "@/db";
 import type {
   RepoInputCreateApiKey,
   RepoOutputApiKey,
@@ -7,7 +7,7 @@ import type {
 export async function repoCreateApiKey(
   input: RepoInputCreateApiKey,
 ): Promise<RepoOutputApiKey> {
-  return prisma.apiKey.create({
+  return getDb().apiKey.create({
     data: {
       name: input.name,
       keyHash: input.keyHash,
@@ -20,7 +20,7 @@ export async function repoCreateApiKey(
 export async function repoListApiKeysByUserId(
   userId: string,
 ): Promise<RepoOutputApiKey[]> {
-  return prisma.apiKey.findMany({
+  return getDb().apiKey.findMany({
     where: { userId, revokedAt: null },
     orderBy: { createdAt: "desc" },
     take: 100,
@@ -31,7 +31,7 @@ export async function repoRevokeApiKey(
   id: string,
   userId: string,
 ): Promise<void> {
-  await prisma.apiKey.updateMany({
+  await getDb().apiKey.updateMany({
     where: { id, userId, revokedAt: null },
     data: { revokedAt: new Date() },
   });

@@ -10,6 +10,3 @@ export const AI_ACTIVITY_ACTIONS = {
   GEN_LANGUAGE: "translator.gen_language",
   EXPLAIN_TEXT: "explain.text",
 } as const;
-
-export type AiActivityAction =
-  (typeof AI_ACTIVITY_ACTIONS)[keyof typeof AI_ACTIVITY_ACTIONS];

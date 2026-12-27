@@ -5,11 +5,11 @@
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Skeleton } from "@/ui/skeleton";
+import { VStack } from "@/ui/stack";
 
 import { useSession } from "@/lib/queries";
 
@@ -22,7 +22,6 @@ interface MemorizePageProps {
 }
 
 export function MemorizePage({ searchParams }: MemorizePageProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const session = useSession();
   const currentUserId = session.user?.id ?? null;

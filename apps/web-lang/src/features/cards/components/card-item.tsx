@@ -1,15 +1,15 @@
 import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Modal } from "@goddonebianu/design-system/modal";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { IconButton } from "@/ui/icon-button";
+import { Modal } from "@/ui/modal";
 
 import { callAction } from "@/lib/api";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import type { Card, CardType } from "@/features/cards/types";
 import { EditCardModal } from "@/features/cards/components/edit-card-modal";
 
@@ -30,8 +30,6 @@ interface CardItemProps {
 export function CardItem({ card, isReadOnly, onDel, onUpdated, dragHandle }: CardItemProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
 
   const frontText = card.word;
   const backText = card.meanings

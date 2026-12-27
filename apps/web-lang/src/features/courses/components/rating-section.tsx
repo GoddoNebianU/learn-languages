@@ -1,17 +1,17 @@
 import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
-import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { HStack, VStack } from "@/ui/stack";
+import { Textarea } from "@/ui/textarea";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { formatDate } from "@/lib/format-date";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleResultMessage } from "@/lib/auth-toast";
 import { courseRatingSchema, type CourseRatingData } from "@/features/courses/types";
 
 interface RatingSectionProps {
@@ -19,8 +19,7 @@ interface RatingSectionProps {
 }
 
 export function RatingSection({ courseId }: RatingSectionProps) {
-  const { t } = useTranslation();
-  const { handleResultMessage } = useAuthToast();
+
   const [data, setData] = useState<CourseRatingData | null>(null);
   const [myRating, setMyRating] = useState(0);
   const [myReview, setMyReview] = useState("");

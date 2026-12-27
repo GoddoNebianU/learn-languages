@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
 import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 
 import { formatIpaDisplay } from "@/lib/ipa";
@@ -23,7 +23,6 @@ function stepIndex(current: number, delta: number, length: number, random: boole
 }
 
 export function AlphabetCard({ alphabet, alphabetType, onBack }: AlphabetCardProps) {
-  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showIPA, setShowIPA] = useState(true);
   const [showLetter, setShowLetter] = useState(true);

@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@generated/ai/client";
+import type { PrismaClient } from "@generated/client";
 
 export interface RateLimitRepository {
   countAiActionsSince(
@@ -13,7 +13,7 @@ export function createRateLimitRepository(
 ): RateLimitRepository {
   return {
     countAiActionsSince(userId, since, actions) {
-      return getPrisma().activityLog.count({
+      return getPrisma().aiActivityLog.count({
         where: {
           userId,
           createdAt: { gte: since },

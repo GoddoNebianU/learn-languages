@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@generated/ai/client";
-import { Prisma } from "@generated/ai/client";
+import type { PrismaClient } from "@generated/client";
+import { Prisma } from "@generated/client";
 
 export interface AiCacheRepository {
   find(cacheKey: string): Promise<{ output: unknown; updatedAt: Date } | null>;

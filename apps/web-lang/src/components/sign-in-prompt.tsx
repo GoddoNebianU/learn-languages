@@ -1,4 +1,4 @@
-import { Card } from "@goddonebianu/design-system/card";
+import { Card } from "@/ui/card";
 
 import { loginRedirectUrl } from "@/lib/config";
 

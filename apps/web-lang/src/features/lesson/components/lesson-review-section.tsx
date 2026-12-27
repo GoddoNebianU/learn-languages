@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Badge } from "@/ui/badge";
+import { VStack } from "@/ui/stack";
 
 import { CommentSection } from "@/features/courses/components/comment-section";
 
@@ -20,8 +20,6 @@ export function LessonReviewSection({
   currentUserId,
   completed,
 }: LessonReviewSectionProps) {
-  const { t } = useTranslation();
-
   return (
     <VStack gap={6} align="stretch">
       {completed && (

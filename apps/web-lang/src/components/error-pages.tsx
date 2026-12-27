@@ -1,8 +1,8 @@
 import { Link, type ErrorComponentProps } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Container } from "@goddonebianu/design-system/container";
+import { Button } from "@/ui/button";
+import { Container } from "@/ui/container";
 
 function ErrorState({
   title,
@@ -51,7 +51,6 @@ function NotFoundState({
 }
 
 export function RouteError({ error, reset }: ErrorComponentProps) {
-  const { t } = useTranslation();
   const message = error instanceof Error && error.message ? error.message : undefined;
   return (
     <ErrorState
@@ -64,7 +63,6 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
 }
 
 export function RouteNotFound() {
-  const { t } = useTranslation();
   return (
     <NotFoundState
       title={t("shared.Errors.notFoundTitle")}

@@ -1,8 +1,8 @@
 import { Pause, Play } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Range } from "@goddonebianu/design-system/range";
+import { IconButton } from "@/ui/icon-button";
+import { Range } from "@/ui/range";
 
 import { LESSON_SPEED_OPTIONS, type TtsControls } from "@/features/lesson/types";
 
@@ -19,7 +19,6 @@ function formatTime(seconds: number): string {
  * still owned by `SpeakButtons`.
  */
 export function ArticleAudioBar({ tts }: { tts: TtsControls }) {
-  const { t } = useTranslation();
   const { isPlaying, hasAudio, currentTime, duration, speed } = tts;
   const maxDuration = duration > 0 ? duration : 1;
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import type { PrismaClient } from "@generated/languages/client";
-import { runWithLanguageContext } from "../context";
-import { setLanguagesPrismaForTests } from "../db";
+import type { PrismaClient } from "@generated/client";
+import { runWithRequestContext } from "../../auth/request-context";
+import { setDbForTests } from "@/db";
 import {
   actionCreateDeck,
   actionGetDecksByUserId,
@@ -35,6 +35,7 @@ function createFakePrisma(state: FakeState): PrismaClient {
       count: async () => 0,
       create: async ({ data }: { data: Record<string, unknown> }) => ({
         ...data,
+        _count: { cards: 0 },
         id: state.createdDeckId,
         createdAt: now,
         updatedAt: now,
@@ -63,7 +64,7 @@ function createFakePrisma(state: FakeState): PrismaClient {
 }
 
 function runAsUser<T>(userId: string, fn: () => Promise<T>): Promise<T> {
-  return runWithLanguageContext(
+  return runWithRequestContext(
     { userId, headers: new Headers(), ip: null, userAgent: null },
     fn,
   );
@@ -71,7 +72,7 @@ function runAsUser<T>(userId: string, fn: () => Promise<T>): Promise<T> {
 
 describe("deck and card actions", () => {
   afterEach(() => {
-    setLanguagesPrismaForTests(null);
+    setDbForTests(null);
   });
 
   it("creates a deck for the current user and logs activity", async () => {
@@ -81,13 +82,13 @@ describe("deck and card actions", () => {
       createdCardId: 5,
       activityWrites: 0,
     };
-    setLanguagesPrismaForTests(createFakePrisma(state));
+    setDbForTests(createFakePrisma(state));
 
     const result = await runAsUser("u1", () =>
       actionCreateDeck({ name: "My deck" }),
     );
 
-    expect(result).toMatchObject({ success: true, deckId: 11 });
+    expect(result).toMatchObject({ success: true, data: { deckId: 11 } });
     expect(state.activityWrites).toBe(1);
   });
 
@@ -98,7 +99,7 @@ describe("deck and card actions", () => {
       createdCardId: 5,
       activityWrites: 0,
     };
-    setLanguagesPrismaForTests(createFakePrisma(state));
+    setDbForTests(createFakePrisma(state));
 
     const result = await runAsUser("u1", () =>
       actionGetDecksByUserId({ userId: "u1" }),
@@ -116,7 +117,7 @@ describe("deck and card actions", () => {
       createdCardId: 5,
       activityWrites: 0,
     };
-    setLanguagesPrismaForTests(createFakePrisma(state));
+    setDbForTests(createFakePrisma(state));
 
     const result = await runAsUser("u1", () =>
       actionUpdateDeck({ deckId: 1, name: "Hijack" }),
@@ -133,7 +134,7 @@ describe("deck and card actions", () => {
       createdCardId: 5,
       activityWrites: 0,
     };
-    setLanguagesPrismaForTests(createFakePrisma(state));
+    setDbForTests(createFakePrisma(state));
 
     const result = await runAsUser("u1", () =>
       actionCreateCard({
@@ -145,7 +146,7 @@ describe("deck and card actions", () => {
       }),
     );
 
-    expect(result).toMatchObject({ success: true, cardId: 5 });
+    expect(result).toMatchObject({ success: true, data: { cardId: 5 } });
   });
 
   it("rejects adding a card to a deck owned by someone else", async () => {
@@ -155,7 +156,7 @@ describe("deck and card actions", () => {
       createdCardId: 5,
       activityWrites: 0,
     };
-    setLanguagesPrismaForTests(createFakePrisma(state));
+    setDbForTests(createFakePrisma(state));
 
     const result = await runAsUser("u1", () =>
       actionCreateCard({

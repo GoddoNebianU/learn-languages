@@ -1,7 +1,7 @@
 /**
  * 去除字符串两侧包裹的 IPA 边界字符（`[`、`]`、`/`、`\`）。
  */
-export function stripIpaBrackets(ipa: string): string {
+function stripIpaBrackets(ipa: string): string {
   return ipa
     .trim()
     .replace(/^[\[\]/\\]+/, "")

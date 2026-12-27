@@ -14,21 +14,21 @@ import {
 } from "@dnd-kit/sortable";
 import { Layers, Plus } from "lucide-react";
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { EmptyState } from "@/ui/empty-state";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
+import { Skeleton } from "@/ui/skeleton";
+import { VStack } from "@/ui/stack";
 
 import { CardList } from "@/components/card-list";
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { deckListSchema, type Deck } from "@/features/decks/types";
-import { useDecksTabData } from "@/features/decks/hooks/use-decks-tab-data";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SortableDeckCard } from "@/features/decks/components/deck-card";
 
 interface MyDecksTabProps {
@@ -36,27 +36,27 @@ interface MyDecksTabProps {
   currentUserId: string;
 }
 
-async function loadMyDecks(userId: string) {
-  const result = await callAction<unknown>("getDecksByUserId", { userId });
-  const data = parseActionData(deckListSchema, result);
-  if (!result.success || !data) return { success: false, message: result.message };
-  return { success: true, data };
-}
-
 export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
-
-  const loader = () => loadMyDecks(currentUserId);
-
+  const client = useQueryClient();
+  const queryKey = ["myDecks", currentUserId];
   const {
     data: myDecks,
-    loading,
-    loaded,
-    setData: setMyDecks,
-    reload,
-  } = useDecksTabData<Deck[]>(tab, "my", loader);
-
+    isLoading,
+    isError,
+    refetch: reload,
+  } = useQuery({
+    queryKey,
+    enabled: tab === "my",
+    queryFn: async () => {
+      const result = await callAction("getMyDecks");
+      const rows = parseActionData(deckListSchema, result);
+      if (!rows) throw new Error(result.message);
+      return rows;
+    },
+  });
+  function setMyDecks(update: Deck[] | ((prev: Deck[] | undefined) => Deck[] | undefined)) {
+    client.setQueryData<Deck[]>(queryKey, update);
+  }
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newDeckName, setNewDeckName] = useState("");
 
@@ -107,8 +107,7 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
     try {
       const result = await callAction("createDeck", { name: newDeckName.trim() });
       if (result.success) {
-        const decks = await loadMyDecks(currentUserId);
-        if (decks.success && decks.data) setMyDecks(decks.data);
+        await reload();
       } else {
         handleResultMessage(result.message);
       }
@@ -128,7 +127,9 @@ export function MyDecksTab({ tab, currentUserId }: MyDecksTabProps) {
         </Button>
       </div>
       <CardList>
-        {loading && !loaded ? (
+        {isError ? (
+          <p role="alert">{t("common.loadFailed")}</p>
+        ) : isLoading ? (
           <VStack align="center" className="p-8">
             <Skeleton variant="circular" className="mb-3 h-8 w-8" />
             <p className="text-sm text-gray-500">{t("decks.loading")}</p>

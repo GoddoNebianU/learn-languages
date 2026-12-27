@@ -6,12 +6,12 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import { useEffect } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Spinner } from "@goddonebianu/design-system/spinner";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Spinner } from "@/ui/spinner";
+import { HStack, VStack } from "@/ui/stack";
 
 import { useSession } from "@/lib/queries";
 import { LessonView } from "@/features/lesson/components/lesson-view";
@@ -23,7 +23,6 @@ interface LessonPageProps {
 }
 
 export function LessonPage({ courseId, itemId }: LessonPageProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const session = useSession();
   const query = useQuery({
@@ -82,7 +81,7 @@ export function LessonPage({ courseId, itemId }: LessonPageProps) {
         </Link>
       </div>
       <LessonView
-        key={result.lesson.id}
+        key={`${courseId}:${itemId}:${session.user?.id ?? "guest"}`}
         lesson={result.lesson}
         courseTitle={result.course.title}
         courseId={courseId}

@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Alert } from "@goddonebianu/design-system/alert";
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Input } from "@goddonebianu/design-system/input";
-import { Text } from "@goddonebianu/design-system/text";
-import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { Alert } from "@/ui/alert";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Input } from "@/ui/input";
+import { Text } from "@/ui/text";
+import { VStack, HStack } from "@/ui/stack";
 
 import type { ExerciseQuestion } from "@/features/lesson/types";
 
 export function ExerciseSection({ questions }: { questions: ExerciseQuestion[] }) {
-  const { t } = useTranslation();
   const [answers, setAnswers] = useState<Record<number, string | number>>({});
   const [submitted, setSubmitted] = useState<Record<number, boolean>>({});
   if (questions.length === 0) return null;

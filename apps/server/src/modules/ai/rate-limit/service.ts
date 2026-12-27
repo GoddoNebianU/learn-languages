@@ -1,15 +1,7 @@
 import { AI_ACTIVITY_ACTIONS } from "@/lib/activity-actions";
 import type { RateLimitRepository } from "./repository";
 
-export const AI_ACTIONS = [
-  AI_ACTIVITY_ACTIONS.TRANSLATE,
-  AI_ACTIVITY_ACTIONS.DICTIONARY_LOOKUP,
-  AI_ACTIVITY_ACTIONS.TTS_SYNTHESIZE,
-  AI_ACTIVITY_ACTIONS.GEN_IPA,
-  AI_ACTIVITY_ACTIONS.GEN_LANGUAGE,
-  AI_ACTIVITY_ACTIONS.EXPLAIN_TEXT,
-] as const;
-
+export const AI_ACTIONS = Object.values(AI_ACTIVITY_ACTIONS);
 export interface RateLimitStatus {
   allowed: boolean;
   used: number;

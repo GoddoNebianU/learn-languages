@@ -4,12 +4,12 @@
  * The API returns `{ success: false, message: "Unauthorized" }` for gated
  * actions (and `code: "RATE_LIMITED"` when the AI quota is exhausted).
  */
-export const AUTH_ERROR_CODE = "UNAUTHORIZED" as const;
-export const RATE_LIMIT_CODE = "RATE_LIMITED" as const;
+const AUTH_ERROR_CODE = "UNAUTHORIZED" as const;
+const RATE_LIMIT_CODE = "RATE_LIMITED" as const;
 
 export function isUnauthorizedMessage(message: string | undefined | null): boolean {
   if (!message) return false;
-  return message === "Unauthorized" || message.startsWith("Unauthorized");
+  return message.startsWith("Unauthorized");
 }
 
 export function isAuthError(error: unknown): boolean {
@@ -20,11 +20,11 @@ export function isAuthError(error: unknown): boolean {
   return false;
 }
 
-export function isRateLimitCode(code: unknown): boolean {
+function isRateLimitCode(code: unknown): boolean {
   return code === RATE_LIMIT_CODE;
 }
 
-export type AuthFailureKind = "login" | "rate-limited" | "generic";
+type AuthFailureKind = "login" | "rate-limited" | "generic";
 
 export function classifyAuthFailure({
   message,
@@ -33,7 +33,7 @@ export function classifyAuthFailure({
   message?: string | null;
   code?: unknown;
 }): AuthFailureKind {
-  if (isUnauthorizedMessage(message)) return "login";
+  if (code === AUTH_ERROR_CODE || isUnauthorizedMessage(message)) return "login";
   if (isRateLimitCode(code)) return "rate-limited";
   return "generic";
 }

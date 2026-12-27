@@ -74,6 +74,7 @@ export function useAudioPlayer() {
     if (!audio) return;
 
     if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    lastSpokenTextRef.current = null;
     const objectUrl = URL.createObjectURL(blob);
     blobUrlRef.current = objectUrl;
 
@@ -113,7 +114,6 @@ export function useAudioPlayer() {
 
     try {
       const result = await synthesizeTts(text, voice, forceRefresh);
-      if (!result) throw new Error("TTS unavailable");
 
       const blob = await (await fetch(`data:${result.contentType};base64,${result.audio}`)).blob();
       await loadFromBlob(blob);

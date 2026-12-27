@@ -1,24 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, BookOpen, Check, Copy, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Alert } from "@goddonebianu/design-system/alert";
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { Spinner } from "@goddonebianu/design-system/spinner";
+import { Alert } from "@/ui/alert";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { Spinner } from "@/ui/spinner";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { formatDate } from "@/lib/format-date";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { apiKeyListSchema, createdApiKeySchema, type ApiKey } from "@/features/settings/types";
 
 export function ApiKeysSection() {
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);

@@ -1,247 +1,137 @@
-import type {
-  RepoInputCreateCard,
-  RepoInputUpdateCard,
-  RepoInputDeleteCard,
-  RepoInputGetCardsByDeckId,
-  RepoInputCheckCardExistsByWord,
-  RepoOutputCard,
-  CardMeaning,
-  RepoInputReorderCards,
-} from "./card-repository-dto";
-import { prisma } from "@/modules/languages/db";
-import { createLogger } from "@/modules/languages/logging";
-import { Prisma } from "@generated/languages/client";
+import { z } from "zod";
+import { Prisma } from "@generated/client";
+import { getDb } from "@/db";
 import { ValidateError } from "@/lib/errors";
+import { positiveId, paginationSchema } from "../../validate";
 
-const log = createLogger("card-repository");
+const meaning = z.object({
+  partOfSpeech: z.string().nullable(),
+  definition: z.string(),
+  examples: z.array(
+    z.object({ example: z.string(), translation: z.string().nullish() }),
+  ),
+});
+const fields = z.object({
+  word: z.string().min(1),
+  ipa: z.string().nullish(),
+  queryLang: z.string().min(1),
+  cardType: z.enum(["WORD", "PHRASE", "SENTENCE"]),
+  meanings: z.array(meaning),
+});
+export const cardSchema = fields.extend({
+  queryLang: fields.shape.queryLang.default("English"),
+  cardType: fields.shape.cardType.default("WORD"),
+  meanings: fields.shape.meanings.default([]),
+});
+export const editSchema = fields
+  .partial()
+  .extend({ hidden: z.boolean().optional() });
+export const pageSchema = paginationSchema.extend({
+  deckId: positiveId,
+  includeHidden: z.boolean().optional(),
+  limit: positiveId.max(200).default(200),
+});
 
-/** Prisma P2002 = unique constraint violation（@@unique([deckId, word]) 竞态兜底）。 */
-function isUniqueViolation(e: unknown): boolean {
-  return (
-    e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002"
-  );
+const select = {
+  id: true,
+  deckId: true,
+  word: true,
+  ipa: true,
+  queryLang: true,
+  cardType: true,
+  hidden: true,
+  createdAt: true,
+  updatedAt: true,
+  meanings: {
+    orderBy: { id: "asc" },
+    select: {
+      partOfSpeech: true,
+      definition: true,
+      examples: {
+        orderBy: { id: "asc" },
+        select: { example: true, translation: true },
+      },
+    },
+  },
+} satisfies Prisma.CardSelect;
+
+function nested(meanings: z.infer<typeof meaning>[]) {
+  return meanings.map(({ examples, ...fields }) => ({
+    ...fields,
+    examples: { create: examples },
+  }));
 }
 
-export async function repoCreateCard(
-  input: RepoInputCreateCard,
-): Promise<number> {
-  log.debug("Creating card", { deckId: input.deckId, word: input.word });
-  const maxSortOrder = await prisma.card.count({
-    where: { deckId: input.deckId },
-  });
+export async function createCard(
+  deckId: number,
+  { meanings, ...data }: z.infer<typeof cardSchema>,
+) {
+  const sortOrder = await getDb().card.count({ where: { deckId } });
   try {
-    const card = await prisma.card.create({
+    return await getDb().card.create({
       data: {
-        deckId: input.deckId,
-        word: input.word,
-        ipa: input.ipa,
-        queryLang: input.queryLang,
-        cardType: input.cardType,
-        sortOrder: maxSortOrder,
-        meanings: {
-          create: input.meanings.map((m: CardMeaning) => ({
-            partOfSpeech: m.partOfSpeech,
-            definition: m.definition,
-            examples: {
-              create: (m.examples ?? []).map((e) => ({
-                example: e.example,
-                translation: e.translation ?? null,
-              })),
-            },
-          })),
-        },
+        deckId,
+        sortOrder,
+        ...data,
+        meanings: { create: nested(meanings) },
       },
+      select,
     });
-    log.info("Card created", { cardId: card.id });
-    return card.id;
-  } catch (e) {
-    if (isUniqueViolation(e)) {
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    )
       throw new ValidateError(
-        `Card with word "${input.word}" already exists in this deck`,
+        `Card with word "${data.word}" already exists in this deck`,
       );
-    }
-    throw e;
+    throw error;
   }
 }
 
-export async function repoUpdateCard(
-  input: RepoInputUpdateCard,
-): Promise<void> {
-  log.debug("Updating card", { cardId: input.cardId });
-  await prisma.$transaction(async (tx) => {
-    if (input.word !== undefined) {
-      await tx.card.update({
-        where: { id: input.cardId },
-        data: { word: input.word },
-      });
-    }
-    if (input.ipa !== undefined) {
-      await tx.card.update({
-        where: { id: input.cardId },
-        data: { ipa: input.ipa },
-      });
-    }
-    if (input.meanings !== undefined) {
-      await tx.cardMeaning.deleteMany({
-        where: { cardId: input.cardId },
-      });
-      await tx.cardMeaning.createMany({
-        data: input.meanings.map((m: CardMeaning) => ({
-          cardId: input.cardId,
-          partOfSpeech: m.partOfSpeech,
-          definition: m.definition,
-        })),
-      });
-      // findmany-no-take: 事务内回读本卡片的 meanings，行数 = 刚写入的 input.meanings 长度，有界
-      const createdMeanings = await tx.cardMeaning.findMany({
-        where: { cardId: input.cardId },
-        orderBy: { createdAt: "asc" },
-        select: { id: true },
-      });
-      const meanings = input.meanings;
-      const allExamples = createdMeanings
-        .slice(0, meanings.length)
-        .flatMap((meaning, i) => {
-          const entry = meanings[i];
-          if (!entry) return [];
-          return (entry.examples ?? []).map((e) => ({
-            meaningId: meaning.id,
-            example: e.example,
-            translation: e.translation ?? null,
-          }));
-        });
-      if (allExamples.length > 0) {
-        await tx.cardExample.createMany({ data: allExamples });
-      }
-    }
-    if (input.hidden !== undefined) {
-      await tx.card.update({
-        where: { id: input.cardId },
-        data: { hidden: input.hidden },
-      });
-    }
-    await tx.card.update({
-      where: { id: input.cardId },
-      data: { updatedAt: new Date() },
-    });
-  });
-  log.info("Card updated", { cardId: input.cardId });
-}
-
-export async function repoDeleteCard(
-  input: RepoInputDeleteCard,
-): Promise<void> {
-  log.debug("Deleting card", { cardId: input.cardId });
-  await prisma.card.delete({
-    where: { id: input.cardId },
-  });
-  log.info("Card deleted", { cardId: input.cardId });
-}
-
-export async function repoGetCardById(
-  cardId: number,
-): Promise<RepoOutputCard | null> {
-  const card = await prisma.card.findUnique({
-    where: { id: cardId },
-    include: {
-      meanings: {
-        select: {
-          partOfSpeech: true,
-          definition: true,
-          examples: {
-            select: { example: true, translation: true },
-            orderBy: { createdAt: "asc" },
-          },
-        },
-        orderBy: { createdAt: "asc" },
-      },
+export function updateCard(
+  id: number,
+  { meanings, ...fields }: z.infer<typeof editSchema>,
+) {
+  return getDb().card.update({
+    where: { id },
+    data: {
+      ...fields,
+      meanings: meanings
+        ? { deleteMany: {}, create: nested(meanings) }
+        : undefined,
     },
+    select,
   });
-  return card as RepoOutputCard | null;
 }
 
-export async function repoGetCardsByDeckId(
-  input: RepoInputGetCardsByDeckId,
-): Promise<RepoOutputCard[]> {
-  const { deckId, limit, offset = 0, includeHidden = false } = input;
-  const cards = await prisma.card.findMany({
-    where: includeHidden ? { deckId } : { deckId, hidden: false },
-    include: {
-      meanings: {
-        select: {
-          partOfSpeech: true,
-          definition: true,
-          examples: {
-            select: { example: true, translation: true },
-            orderBy: { createdAt: "asc" },
-          },
-        },
-        orderBy: { createdAt: "asc" },
-      },
-    },
-    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
-    take: limit ?? 200,
+export function cardByWord(deckId: number, word: string) {
+  return getDb().card.findUnique({
+    where: { deckId_word: { deckId, word } },
+    select,
+  });
+}
+
+export function listCards({
+  deckId,
+  includeHidden,
+  limit,
+  offset,
+}: z.infer<typeof pageSchema>) {
+  return getDb().card.findMany({
+    where: { deckId, hidden: includeHidden ? undefined : false },
+    select,
+    orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
+    take: limit,
     skip: offset,
   });
-  log.debug("Fetched cards by deck", { deckId, count: cards.length });
-  return cards as RepoOutputCard[];
 }
 
-export async function repoGetCardHash(
-  deckId: number,
-  includeHidden: boolean = false,
-): Promise<{ total: number; lastModified: string }> {
-  const where = includeHidden ? { deckId } : { deckId, hidden: false };
-  const [total, latest] = await Promise.all([
-    prisma.card.count({ where }),
-    prisma.card.findFirst({
-      where,
-      select: { updatedAt: true },
-      orderBy: { updatedAt: "desc" },
+export async function ownsCard(id: number, userId: string) {
+  return Boolean(
+    await getDb().card.findUnique({
+      where: { id, deck: { userId } },
+      select: { id: true },
     }),
-  ]);
-  return { total, lastModified: latest?.updatedAt?.toISOString() ?? "" };
-}
-
-export async function repoGetCardByWord(
-  input: RepoInputCheckCardExistsByWord,
-): Promise<RepoOutputCard | null> {
-  const card = await prisma.card.findFirst({
-    where: { deckId: input.deckId, word: input.word },
-    include: {
-      meanings: {
-        select: {
-          partOfSpeech: true,
-          definition: true,
-          examples: {
-            select: { example: true, translation: true },
-            orderBy: { createdAt: "asc" },
-          },
-        },
-        orderBy: { createdAt: "asc" },
-      },
-    },
-  });
-  return card as RepoOutputCard | null;
-}
-
-export async function repoReorderCards(
-  input: RepoInputReorderCards,
-): Promise<void> {
-  log.debug("Reordering cards", {
-    deckId: input.deckId,
-    count: input.cardIds.length,
-  });
-  await prisma.$transaction(
-    input.cardIds.map((cardId, index) =>
-      prisma.card.update({
-        where: { id: cardId, deckId: input.deckId },
-        data: { sortOrder: index, updatedAt: new Date() },
-      }),
-    ),
   );
-  log.info("Cards reordered", {
-    deckId: input.deckId,
-    count: input.cardIds.length,
-  });
 }

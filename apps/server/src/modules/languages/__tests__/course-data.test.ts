@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { coursesDir } from "@/paths";
 import { describe, expect, it } from "bun:test";
 import {
   getAllCourses,
@@ -9,9 +11,14 @@ import {
 } from "../domains/course/course-data";
 
 describe("course data loader", () => {
-  it("loads every course from the copied JSON tree", () => {
+  it("loads every course from the shared directory", () => {
     const courses = getAllCourses();
-    expect(courses.length).toBeGreaterThan(0);
+    expect(courses.map((c) => c.id).sort()).toEqual(
+      readdirSync(coursesDir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name)
+        .sort(),
+    );
     expect(courses.map((c) => c.id)).toContain("french");
   });
 
@@ -46,4 +53,18 @@ describe("course data loader", () => {
     const results = searchCourses("法语");
     expect(results.some((c) => c.id === "french")).toBe(true);
   });
+});
+
+it("loads every declared lesson with stable, unique identifiers", () => {
+  for (const course of getAllCourses()) {
+    const ids = new Set<string>();
+    for (const chapter of getChapters(course.id)) {
+      for (const item of getChapterItems(course.id, chapter.id)) {
+        expect(ids.has(item.id)).toBe(false);
+        ids.add(item.id);
+        expect(getChapterItem(course.id, item.id)?.title).toBe(item.title);
+      }
+    }
+    expect(ids.size).toBeGreaterThan(0);
+  }
 });

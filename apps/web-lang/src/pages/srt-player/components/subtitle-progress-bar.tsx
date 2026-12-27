@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { cn } from "@goddonebianu/design-system/cn";
+import { cn } from "@/ui/cn";
 
 import { useSrtPlayerStore } from "@/pages/srt-player/stores/srt-player-store";
 
@@ -16,7 +16,6 @@ interface SubtitleProgressBarProps {
 }
 
 export function SubtitleProgressBar({ className }: SubtitleProgressBarProps) {
-  const { t } = useTranslation();
   const barRef = useRef<HTMLDivElement>(null);
 
   const currentTime = useSrtPlayerStore((state) => state.video.currentTime);

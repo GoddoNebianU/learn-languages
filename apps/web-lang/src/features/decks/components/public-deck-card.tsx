@@ -1,35 +1,32 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Heart, Layers } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
-import { favoriteStateSchema, type FavoriteState, type PublicDeck } from "@/features/decks/types";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
+import { favoriteStateSchema, type PublicDeck } from "@/features/decks/types";
 
 interface PublicDeckCardProps {
   deck: PublicDeck;
   currentUserId?: string;
-  favoriteState?: FavoriteState;
+
   onUpdateFavorite: (deckId: number, isFavorited: boolean, favoriteCount: number) => void;
 }
 
 export function PublicDeckCard({
   deck,
   currentUserId,
-  favoriteState,
+
   onUpdateFavorite,
 }: PublicDeckCardProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
-  const isFavorited = favoriteState?.isFavorited ?? false;
-  const favoriteCount = favoriteState?.favoriteCount ?? deck.favoriteCount;
 
+  const { isFavorited, favoriteCount } = deck;
   const handleToggleFavorite = async (event: React.MouseEvent) => {
     event.stopPropagation();
     if (!currentUserId) {

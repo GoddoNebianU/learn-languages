@@ -5,14 +5,14 @@
  * 打印按钮调用 window.print()（只打印当前章节）。
  */
 import { Link } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { ChevronLeft, ChevronRight, Printer } from "lucide-react";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
+import { VStack } from "@/ui/stack";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import { GrammarContent } from "@/grammar/grammar-content";
 import type { GrammarManifestEntry, GrammarPage } from "@/lib/grammar/grammar-schema";
 
@@ -29,8 +29,6 @@ export function GrammarChapterView({
   prevEntry,
   nextEntry,
 }: GrammarChapterViewProps) {
-  const { t } = useTranslation();
-
   const handlePrint = () => window.print();
 
   return (

@@ -1,4 +1,20 @@
 {
+  "shared": {
+    "Errors": {
+      "title": "Something went wrong!",
+      "unexpected": "An unexpected error occurred",
+      "tryAgain": "Try again",
+      "notFoundTitle": "404 - Page Not Found",
+      "notFoundDesc": "The page you are looking for does not exist.",
+      "goHome": "Go Home"
+    },
+    "LanguageSwitcher": {
+      "switchLanguage": "Switch language"
+    },
+    "MobileMenu": {
+      "openMenu": "Open menu"
+    }
+  },
   "alphabet": {
     "chooseCharacters": "Please select the characters you want to learn",
     "chooseAlphabetHint": "Select an alphabet to start learning",
@@ -483,7 +499,8 @@
       "rateLimit": "Daily AI usage limit reached. Please try again tomorrow."
     },
     "loadFailed": "Loading failed, please try again",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "back": "Back"
   },
   "courses": {
     "title": "Courses",

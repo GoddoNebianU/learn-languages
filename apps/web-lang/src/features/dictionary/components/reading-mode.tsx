@@ -7,18 +7,18 @@
  */
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { Select } from "@goddonebianu/design-system/select";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
+import { Select } from "@/ui/select";
+import { Skeleton } from "@/ui/skeleton";
+import { HStack } from "@/ui/stack";
 
 import { DictionaryResult } from "@/features/dictionary/components/dictionary-result";
 import {
@@ -27,8 +27,8 @@ import {
 } from "@/features/dictionary/components/reading-status";
 import type { Card as CardData } from "@/features/cards/types";
 import type { Deck } from "@/features/decks/types";
-import { useAuthToast } from "@/lib/use-auth-toast";
-import { callAction, callRawAction } from "@/lib/api";
+import { handleResultMessage } from "@/lib/auth-toast";
+import { callAction } from "@/lib/api";
 import { buildCardPayloadFromLookup } from "@/lib/card-payload";
 import type { CreateCardResult, DictionaryItem } from "@/lib/lang-types";
 
@@ -40,9 +40,7 @@ interface ReadingModeProps {
 }
 
 export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: ReadingModeProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
-  const { handleResultMessage } = useAuthToast();
 
   const [selectedDeckId, setSelectedDeckId] = useState<number | null>(decks[0]?.id ?? null);
   const [inputValue, setInputValue] = useState("");
@@ -160,7 +158,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
 
       setProcessingState("saving");
       const { cardType, ipa, meanings } = buildCardPayloadFromLookup(lookupData);
-      const cardResult = await callRawAction<CreateCardResult>("createCard", {
+      const cardResult = await callAction<CreateCardResult>("createCard", {
         deckId,
         word: lookupData.standardForm,
         ipa,
@@ -175,7 +173,7 @@ export function ReadingMode({ queryLang, definitionLang, decks, isLoggedIn }: Re
         return;
       }
 
-      setCurrentCardId(cardResult.cardId ?? null);
+      setCurrentCardId(cardResult.data?.cardId ?? null);
       const deckName = decks.find((deck) => deck.id === deckId)?.name || "";
       setLastResult({ word: lookupData.standardForm, deckName });
       setProcessingState("done");

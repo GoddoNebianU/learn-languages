@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, FileText, Pause, Play, RotateCcw, Video } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { HStack } from "@/ui/stack";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import { errorMessage } from "@/lib/errors";
 import { SubtitleProgressBar } from "@/pages/srt-player/components/subtitle-progress-bar";
 import { useFileUpload } from "@/pages/srt-player/hooks/use-file-upload";
@@ -23,8 +23,6 @@ import { loadSubtitle } from "@/pages/srt-player/utils/subtitle-parser";
 const PLAYBACK_RATES = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
 
 export function SrtPlayerClient() {
-  const { t } = useTranslation();
-
   const videoRef = useRef<HTMLVideoElement>(null);
   const { uploadVideo, uploadSubtitle } = useFileUpload();
 

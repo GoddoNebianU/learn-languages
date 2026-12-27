@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { cn } from "@goddonebianu/design-system/cn";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Card } from "@/ui/card";
+import { cn } from "@/ui/cn";
+import { VStack } from "@/ui/stack";
 
 interface CardListProps {
   children: ReactNode;

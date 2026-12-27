@@ -7,25 +7,26 @@
   "description": "Bun + Hono backend for Learn Languages: auth, language APIs and AI.",
   "scripts": {
     "dev": "PORT=43220 bun --watch src/index.ts",
-    "build": "bun build src/index.ts --target=bun --outdir=dist --external pg --external @prisma/client --external @prisma/adapter-pg",
+    "build": "bun build src/index.ts --compile --outfile dist/learn-languages",
     "start": "NODE_ENV=production bun src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "db:generate": "for d in prisma/*/; do (cd \"$d\" && bunx prisma generate) || exit 1; done",
-    "db:push": "for d in prisma/auth prisma/languages prisma/ai; do (cd \"$d\" && bunx prisma db push) || exit 1; done",
-    "db:push-safe": "bun ../../scripts/lint/check-auth-schema-mirror.ts && bun run db:push"
+    "db:generate": "bunx --bun prisma generate",
+    "db:deploy": "bunx --bun prisma migrate deploy",
+    "db:diff": "bunx --bun prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
-    "better-auth": "^1.7.23",
-    "hono": "^4.13.18",
-    "nodemailer": "^8.0.11",
-    "zod": "^4.6.7"
+    "@lernu/course": "workspace:*",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-auth": "1.7.32",
+    "hono": "5.0.6",
+    "nodemailer": "11.4.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/nodemailer": "^8.0.2",
-    "prisma": "^7.10.1",
-    "typescript": "~5.9.3"
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "prisma": "7.10.1"
   }
 }

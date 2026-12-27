@@ -9,8 +9,3 @@
 export function loginRedirectUrl(currentPath: string): string {
   return `/login?redirect=${encodeURIComponent(currentPath)}`;
 }
-
-/** `/logout`——同源登出页，调用 `POST /api/logout` 清除 session cookie。 */
-export function hostLogoutUrl(): string {
-  return "/logout";
-}

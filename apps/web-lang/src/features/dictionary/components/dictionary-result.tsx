@@ -6,12 +6,12 @@
  * word-click handler, and an optional title-row `actions` slot.
  */
 import type { ReactNode } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { SpeakButtons } from "@/components/ui/speak-buttons";
 import { InflectionNote } from "@/components/ui/inflection-note";
 import { useAudioPlayer } from "@/hooks/use-audio-player";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError } from "@/lib/auth-toast";
 import type { DictionaryItem } from "@/lib/lang-types";
 
 import { DictionaryEntry } from "./dictionary-entry";
@@ -30,9 +30,7 @@ export function DictionaryResult({
   onClickWord,
   actions,
 }: DictionaryResultProps) {
-  const { t } = useTranslation();
   const { speak, playOrReplay, isLoading } = useAudioPlayer();
-  const { handleError } = useAuthToast();
 
   return (
     <>

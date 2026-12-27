@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { createRoute, useNavigate } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Spinner } from "@goddonebianu/design-system/spinner";
-import { Text } from "@goddonebianu/design-system/text";
+import { Spinner } from "@/ui/spinner";
+import { Text } from "@/ui/text";
 
 import { AuthLayout } from "@/components/auth-layout";
 import { rootRoute } from "@/routes/root";
@@ -15,7 +15,6 @@ export const logoutRoute = createRoute({
 });
 
 function LogoutPage() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
 
   useEffect(() => {

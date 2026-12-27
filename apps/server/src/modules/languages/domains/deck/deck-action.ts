@@ -1,311 +1,184 @@
-import { getCurrentUserId } from "@/modules/languages/context";
+import { z } from "zod";
+import { getDb } from "@/db";
+import { getCurrentUserId } from "../../context";
+import { forbiddenResult, requireActionUser } from "../../action-result";
+import { logActivity } from "../../activity";
+import { ACTIVITY_ACTIONS } from "../activity/activity-constants";
+import { validate, positiveId, paginationSchema } from "../../validate";
 import {
-  forbiddenResult,
-  withActionErrorHandling,
-  requireActionUser,
-} from "@/modules/languages/action-result";
-import { logActivity } from "@/modules/languages/activity";
-import { ACTIVITY_ACTIONS } from "@/modules/languages/domains/activity/activity-constants";
-import { mapVisibility, mapVisibilityToService } from "./deck-helpers";
-import {
-  type ActionInputCreateDeck,
-  type ActionInputUpdateDeck,
-  type ActionInputDeleteDeck,
-  type ActionInputGetDeckById,
-  type ActionInputGetDecksByUserId,
-  type ActionInputGetPublicDecks,
-  type ActionInputSearchPublicDecks,
-  type ActionInputGetPublicDeckById,
-  type ActionOutputCreateDeck,
-  type ActionOutputUpdateDeck,
-  type ActionOutputDeleteDeck,
-  type ActionOutputGetDeckById,
-  type ActionOutputGetDecksByUserId,
-  type ActionOutputGetPublicDecks,
-  type ActionOutputSearchPublicDecks,
-  type ActionOutputGetPublicDeckById,
-  validateActionInputCreateDeck,
-  validateActionInputUpdateDeck,
-  validateActionInputDeleteDeck,
-  validateActionInputGetDeckById,
-  validateActionInputGetDecksByUserId,
-  validateActionInputGetPublicDecks,
-  validateActionInputSearchPublicDecks,
-  validateActionInputGetPublicDeckById,
-  validateActionInputReorderDecks,
-} from "./deck-action-dto";
-import {
-  serviceCreateDeck,
-  serviceUpdateDeck,
-  serviceDeleteDeck,
-  serviceGetDeckById,
-  serviceGetDecksByUserId,
-  serviceGetPublicDecks,
+  deckSchema,
+  createDeck,
+  updateDeck,
+  deleteDeck,
+  listDecks,
+  getDeck,
   serviceCheckOwnership,
-  serviceSearchPublicDecks,
-  serviceGetPublicDeckById,
-  serviceReorderDecks,
 } from "./deck-service";
 
-async function checkDeckOwnership(deckId: number): Promise<boolean> {
-  const userId = await getCurrentUserId();
-  if (!userId) return false;
-  return serviceCheckOwnership({ deckId, userId });
+const idSchema = z.object({ deckId: positiveId });
+const updateSchema = deckSchema.partial().extend(idSchema.shape);
+const searchSchema = paginationSchema.extend({
+  query: z.string().trim().max(100).optional(),
+});
+const orderSchema = z.object({ deckIds: z.array(positiveId).min(1).max(500) });
+const actions = ACTIVITY_ACTIONS.DECK;
+function ok<T>(data: T) {
+  return { success: true, message: "OK", data };
+}
+function record(userId: string, action: string, entityId: number) {
+  return logActivity({ userId, action, entityType: "deck", entityId });
 }
 
-export async function actionCreateDeck(
-  input: ActionInputCreateDeck,
-): Promise<ActionOutputCreateDeck> {
-  return withActionErrorHandling(async () => {
-    const userId = await requireActionUser();
-    if (typeof userId !== "string") return userId;
-
-    const validatedInput = validateActionInputCreateDeck(input);
-    const result = await serviceCreateDeck({
-      name: validatedInput.name,
-      desc: validatedInput.desc,
-      userId,
-      visibility: mapVisibilityToService(validatedInput.visibility),
-    });
-
-    if (result.success) {
-      await logActivity({
-        userId,
-        action: ACTIVITY_ACTIONS.DECK.CREATE,
-        entityType: "deck",
-        entityId: result.deckId,
-      });
-    }
-
-    return result;
-  }, "Failed to create deck");
+export async function actionCreateDeck(input: unknown) {
+  const userId = requireActionUser();
+  const { id } = await createDeck(userId, validate(input, deckSchema));
+  await record(userId, actions.CREATE, id);
+  return ok({ deckId: id });
 }
 
-export async function actionUpdateDeck(
-  input: ActionInputUpdateDeck,
-): Promise<ActionOutputUpdateDeck> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputUpdateDeck(input);
-
-    const isOwner = await checkDeckOwnership(validatedInput.deckId);
-    if (!isOwner) {
-      return forbiddenResult("update this deck");
-    }
-
-    const result = await serviceUpdateDeck({
-      deckId: validatedInput.deckId,
-      name: validatedInput.name,
-      desc: validatedInput.desc,
-      visibility: mapVisibilityToService(validatedInput.visibility),
-    });
-
-    if (result.success) {
-      await logActivity({
-        userId: await getCurrentUserId(),
-        action: ACTIVITY_ACTIONS.DECK.UPDATE,
-        entityType: "deck",
-        entityId: validatedInput.deckId,
-      });
-    }
-
-    return result;
-  }, "Failed to update deck");
+export async function actionUpdateDeck(input: unknown) {
+  const userId = requireActionUser();
+  const { deckId, ...data } = validate(input, updateSchema);
+  if (!(await serviceCheckOwnership({ deckId, userId })))
+    return forbiddenResult("update this deck");
+  await updateDeck(deckId, userId, data);
+  await record(userId, actions.UPDATE, deckId);
+  return ok(undefined);
 }
 
-export async function actionDeleteDeck(
-  input: ActionInputDeleteDeck,
-): Promise<ActionOutputDeleteDeck> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputDeleteDeck(input);
-
-    const isOwner = await checkDeckOwnership(validatedInput.deckId);
-    if (!isOwner) {
-      return forbiddenResult("delete this deck");
-    }
-
-    const result = await serviceDeleteDeck({ deckId: validatedInput.deckId });
-
-    if (result.success) {
-      await logActivity({
-        userId: await getCurrentUserId(),
-        action: ACTIVITY_ACTIONS.DECK.DELETE,
-        entityType: "deck",
-        entityId: validatedInput.deckId,
-      });
-    }
-
-    return result;
-  }, "Failed to delete deck");
+export async function actionDeleteDeck(input: unknown) {
+  const userId = requireActionUser();
+  const { deckId } = validate(input, idSchema);
+  if (!(await serviceCheckOwnership({ deckId, userId })))
+    return forbiddenResult("delete this deck");
+  await deleteDeck(deckId, userId);
+  await record(userId, actions.DELETE, deckId);
+  return ok(undefined);
 }
 
-export async function actionGetDeckById(
-  input: ActionInputGetDeckById,
-): Promise<ActionOutputGetDeckById> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputGetDeckById(input);
-    const result = await serviceGetDeckById({ deckId: validatedInput.deckId });
-
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    if (result.data.visibility === "PRIVATE") {
-      const userId = await getCurrentUserId();
-      if (!userId || userId !== result.data.userId) {
-        return forbiddenResult("view this deck");
-      }
-    }
-
-    return {
-      success: true,
-      message: result.message,
-      data: {
-        ...result.data,
-        visibility: mapVisibility(result.data.visibility),
-      },
-    };
-  }, "Failed to get deck");
+export async function actionGetDeckById(input: unknown) {
+  const { deckId } = validate(input, idSchema);
+  const deck = await getDeck(deckId);
+  if (!deck) return { success: false, message: "Deck not found" };
+  if (deck.visibility === "PRIVATE" && deck.userId !== getCurrentUserId())
+    return forbiddenResult("view this deck");
+  return ok(deck);
 }
 
-export async function actionGetDecksByUserId(
-  input: ActionInputGetDecksByUserId,
-): Promise<ActionOutputGetDecksByUserId> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputGetDecksByUserId(input);
-    const { userId } = validatedInput;
-
-    const result = await serviceGetDecksByUserId({ userId });
-
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    const currentUserId = await getCurrentUserId();
-    const isSelf = currentUserId === userId;
-
-    const decks = isSelf
-      ? result.data
-      : result.data.filter((deck) => deck.visibility !== "PRIVATE");
-
-    return {
-      success: true,
-      message: result.message,
-      data: decks.map((deck) => ({
-        ...deck,
-        visibility: mapVisibility(deck.visibility),
-      })),
-    };
-  }, "Failed to get decks");
+export async function actionGetDecksByUserId(input: unknown) {
+  const { userId } = validate(input, z.object({ userId: z.string().min(1) }));
+  return ok(await listDecks(userId, getCurrentUserId()));
 }
 
-export async function actionGetMyDecks(): Promise<ActionOutputGetDecksByUserId> {
-  return withActionErrorHandling(async () => {
-    const userId = await requireActionUser();
-    if (typeof userId !== "string") return userId;
-    return actionGetDecksByUserId({ userId });
-  }, "Failed to get my decks");
+export async function actionGetMyDecks() {
+  const userId = requireActionUser();
+  return ok(await listDecks(userId, userId));
 }
 
-// @public
-export async function actionGetPublicDecks(
-  input: ActionInputGetPublicDecks = {},
-): Promise<ActionOutputGetPublicDecks> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputGetPublicDecks(input);
-    const result = await serviceGetPublicDecks(validatedInput);
-
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    return {
-      success: true,
-      message: result.message,
-      data: result.data.map((deck) => ({
-        ...deck,
-        visibility: mapVisibility(deck.visibility),
-      })),
-    };
-  }, "Failed to get public decks");
-}
-
-// @public
-export async function actionGetPublicDeckById(
-  input: ActionInputGetPublicDeckById,
-): Promise<ActionOutputGetPublicDeckById> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputGetPublicDeckById(input);
-    const result = await serviceGetPublicDeckById(validatedInput);
-
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    return {
-      success: true,
-      message: result.message,
-      data: {
-        ...result.data,
-        visibility: mapVisibility(result.data.visibility),
-      },
-    };
-  }, "Failed to get public deck");
-}
-
-// @public
-export async function actionSearchPublicDecks(
-  input: ActionInputSearchPublicDecks,
-): Promise<ActionOutputSearchPublicDecks> {
-  return withActionErrorHandling(async () => {
-    const validatedInput = validateActionInputSearchPublicDecks(input);
-    const result = await serviceSearchPublicDecks(validatedInput);
-
-    if (!result.success || !result.data) {
-      return { success: false, message: result.message };
-    }
-
-    return {
-      success: true,
-      message: result.message,
-      data: result.data.map((deck) => ({
-        ...deck,
-        visibility: mapVisibility(deck.visibility),
-      })),
-    };
-  }, "Failed to search public decks");
-}
-
-export async function actionReorderDecks(
-  input: unknown,
-): Promise<{ success: boolean; message: string }> {
-  return withActionErrorHandling(
-    async () => {
-      const userId = await requireActionUser();
-      if (typeof userId !== "string") return userId;
-      const validated = validateActionInputReorderDecks(input);
-      const result = await serviceGetDecksByUserId({ userId });
-      if (!result.success || !result.data) {
-        return { success: false, message: "Failed to verify deck ownership" };
-      }
-      const userDeckIds = new Set(result.data.map((d) => d.id));
-      if (!validated.deckIds.every((id) => userDeckIds.has(id))) {
-        return { success: false, message: "Some decks do not belong to you" };
-      }
-      const reorderResult = await serviceReorderDecks({
-        userId,
-        deckIds: validated.deckIds,
-      });
-      if (reorderResult.success) {
-        await logActivity({
-          userId,
-          action: ACTIVITY_ACTIONS.DECK.REORDER,
-          entityType: "deck",
-          metadata: { count: validated.deckIds.length },
-        });
-      }
-      return reorderResult;
-    },
-    "Failed to reorder decks",
-    "Failed to reorder decks",
+export async function actionReorderDecks(input: unknown) {
+  const userId = requireActionUser();
+  const { deckIds } = validate(input, orderSchema);
+  const owned = await getDb().deck.count({
+    where: { id: { in: deckIds }, userId },
+  });
+  if (owned !== deckIds.length) return forbiddenResult("reorder these decks");
+  await getDb().$transaction(
+    deckIds.map((id, sortOrder) =>
+      getDb().deck.update({ where: { id, userId }, data: { sortOrder } }),
+    ),
   );
+  await logActivity({
+    userId,
+    action: actions.REORDER,
+    entityType: "deck",
+    metadata: { count: deckIds.length },
+  });
+  return ok(undefined);
+}
+
+const publicInclude = {
+  user: { select: { name: true, username: true } },
+  _count: { select: { cards: { where: { hidden: false } }, favorites: true } },
+};
+function publicDeck<
+  T extends {
+    user: { name: string; username: string | null };
+    _count: { cards: number; favorites: number };
+    sortOrder: number;
+  },
+>({ user, _count, sortOrder: _, ...deck }: T) {
+  return {
+    ...deck,
+    userName: user.name,
+    userUsername: user.username,
+    cardCount: _count.cards,
+    favoriteCount: _count.favorites,
+  };
+}
+
+export async function actionGetPublicDecks(input: unknown) {
+  const { query, limit = 50, offset } = validate(input, searchSchema);
+  const userId = getCurrentUserId();
+  const filter = { contains: query, mode: "insensitive" as const };
+  const decks = await getDb().deck.findMany({
+    where: {
+      visibility: "PUBLIC",
+      OR: query ? [{ name: filter }, { desc: filter }] : undefined,
+    },
+    include: {
+      ...publicInclude,
+      favorites: userId
+        ? { where: { userId }, select: { deckId: true } }
+        : false,
+    },
+    orderBy: { createdAt: "desc" },
+    take: Math.min(limit, 500),
+    skip: offset,
+  });
+  return ok(
+    decks.map(({ favorites, ...deck }) => ({
+      ...publicDeck(deck),
+      isFavorited: Boolean(favorites?.length),
+    })),
+  );
+}
+
+export async function actionGetUserFavoriteDecks() {
+  const userId = requireActionUser();
+  const rows = await getDb().deckFavorite.findMany({
+    where: { userId, deck: { visibility: "PUBLIC" } },
+    include: { deck: { include: publicInclude } },
+    orderBy: { createdAt: "desc" },
+    take: 500,
+  });
+  return ok(
+    rows.map(({ deck, createdAt }) => ({
+      ...publicDeck(deck),
+      isFavorited: true,
+      favoritedAt: createdAt,
+    })),
+  );
+}
+
+export async function actionToggleDeckFavorite(input: unknown) {
+  const userId = requireActionUser();
+  const { deckId } = validate(input, idSchema);
+  const data = await getDb().$transaction(async (tx) => {
+    const deck = await tx.deck.findUnique({
+      where: { id: deckId, visibility: "PUBLIC" },
+      select: { id: true },
+    });
+    if (!deck) return null;
+    const { count } = await tx.deckFavorite.deleteMany({
+      where: { userId, deckId },
+    });
+    if (!count) await tx.deckFavorite.create({ data: { userId, deckId } });
+    return {
+      isFavorited: !count,
+      favoriteCount: await tx.deckFavorite.count({ where: { deckId } }),
+    };
+  });
+  if (!data) return forbiddenResult("favorite this deck");
+  await record(userId, actions.FAVORITE_TOGGLE, deckId);
+  return ok(data);
 }

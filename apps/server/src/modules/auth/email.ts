@@ -71,7 +71,7 @@ function readCookie(headers: Headers, name: string): string | null {
   return null;
 }
 
-export function resolveRequestLocale(request: Request | undefined): Locale {
+function resolveRequestLocale(request: Request | undefined): Locale {
   if (!request) return detectLocale(null, null);
   const headers = request.headers;
   return detectLocale(
@@ -80,7 +80,7 @@ export function resolveRequestLocale(request: Request | undefined): Locale {
   );
 }
 
-export interface SendEmailOptions {
+interface SendEmailOptions {
   to: string;
   subject: string;
   html: string;

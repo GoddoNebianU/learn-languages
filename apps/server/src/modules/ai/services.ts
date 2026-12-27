@@ -12,38 +12,28 @@ import { createRateLimitService } from "./rate-limit/service";
 import { createRateLimitRepository } from "./rate-limit/repository";
 import type { ActivityLogger } from "./activity/service";
 import { createActivityService } from "./activity/service";
-import type { AiTracing } from "./observability/tracing";
-import { createAiTracing } from "./observability/tracing";
-import { getAiPrisma } from "./db";
-import type { LlmClient } from "./orchestrators/llm";
+import { getDb } from "@/db";
+import { createAiGateway, type AiGateway } from "./gateway";
 import { createLlmClient } from "./orchestrators/llm";
 import { createTranslatorOrchestrator } from "./orchestrators/translator/orchestrator";
 import { createDictionaryOrchestrator } from "./orchestrators/dictionary/orchestrator";
 import { createExplainOrchestrator } from "./orchestrators/explain/orchestrator";
 import { createTtsExecutor } from "./orchestrators/tts";
 import type { TtsVoice } from "./orchestrators/tts-types";
-import type { AiEnv } from "./config";
+import type { ServerEnv } from "@/env";
 
-export interface TranslateTextInput {
+interface TranslateTextInput {
   sourceText: string;
   sourceLanguage?: string;
   targetLanguage: string;
   needIpa: boolean;
-  forceRetranslate?: boolean;
 }
 
-export interface DictionaryInput {
+interface DictionaryInput {
   text: string;
   queryLang: string;
   definitionLang: string;
   context?: string;
-  forceRefresh?: boolean;
-}
-
-export interface AiUsage {
-  used: number;
-  limit: number;
-  actions: Record<string, number>;
 }
 
 export interface AiServices {
@@ -57,28 +47,25 @@ export interface AiServices {
     queryLang: string,
     definitionLang: string,
   ): AsyncGenerator<string>;
-  getUsage(userId: string): Promise<AiUsage>;
 }
 
 export interface AiRuntime {
   services: AiServices;
-  llm: LlmClient;
+  gateway: AiGateway;
   cache: AiCache;
   rateLimit: RateLimitService;
   activity: ActivityLogger;
-  tracing: AiTracing;
 }
 
 export interface AiRuntimeOptions {
-  env: AiEnv;
+  env: ServerEnv;
   logger: Logger;
 }
 
 export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
   const { env, logger } = options;
-  const getPrisma = () => getAiPrisma(env.DATABASE_URL);
+  const getPrisma = () => getDb(env.DATABASE_URL);
 
-  const tracing = createAiTracing({ logger });
   const llm = createLlmClient({
     config: {
       apiKey: env.LLM_API_KEY,
@@ -87,7 +74,6 @@ export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
       maxTokens: env.LLM_MAX_TOKENS,
     },
     logger,
-    tracing,
   });
   const cache = createAiCache({
     repository: createAiCacheRepository(getPrisma),
@@ -100,13 +86,9 @@ export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
   const activity = createActivityService({ getPrisma, logger });
 
   const translator = createTranslatorOrchestrator({ llm, logger });
-  const dictionary = createDictionaryOrchestrator({ cache, llm, logger });
+  const dictionary = createDictionaryOrchestrator({ llm, logger });
   const explain = createExplainOrchestrator({ llm });
-  const tts = createTtsExecutor({
-    config: { apiKey: env.TTS_API_KEY },
-    logger,
-    tracing,
-  });
+  const tts = createTtsExecutor(env.TTS_API_KEY);
 
   const services: AiServices = {
     async translateText(input) {
@@ -144,7 +126,7 @@ export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
         input.text,
         input.queryLang,
         input.definitionLang,
-        { context: input.context, forceRefresh: input.forceRefresh },
+        input.context,
       );
     },
 
@@ -203,31 +185,13 @@ export function createAiRuntime(options: AiRuntimeOptions): AiRuntime {
       return language.trim();
     },
 
-    ttsExecutor(text, voice) {
-      return tts.ttsExecutor(text, voice);
-    },
+    ttsExecutor: tts,
 
     streamExplainText(text, queryLang, definitionLang) {
       return explain.streamExplainText(text, queryLang, definitionLang);
     },
-
-    async getUsage(userId) {
-      const status = await rateLimit.checkRateLimit(userId);
-      const groups = await getPrisma().activityLog.groupBy({
-        by: ["action"],
-        where: { userId },
-        _count: { _all: true },
-      });
-      const actions = Object.fromEntries(
-        groups.map((group) => [group.action, group._count._all]),
-      );
-      return { used: status.used, limit: status.limit, actions };
-    },
   };
 
-  return { services, llm, cache, rateLimit, activity, tracing };
-}
-
-export function createAiServices(options: AiRuntimeOptions): AiServices {
-  return createAiRuntime(options).services;
+  const gateway = createAiGateway({ cache, rateLimit, activity, logger });
+  return { services, gateway, cache, rateLimit, activity };
 }

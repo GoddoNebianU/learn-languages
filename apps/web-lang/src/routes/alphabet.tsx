@@ -3,16 +3,21 @@
  *
  * 数据从 public/alphabets/*.json 客户端 fetch；响应经 Zod 校验后才使用。
  */
-import { useEffect, useState } from "react";
-import { createRoute } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
+import { t } from "@/lib/i18n";
 
-import { Card } from "@goddonebianu/design-system/card";
+import { Card } from "@/ui/card";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
-import { AlphabetCard } from "@/pages/alphabet/alphabet-card";
-import { lettersSchema, type Letter, type SupportedAlphabet } from "@/pages/alphabet/letters";
+import { PageHeader } from "@/ui/page-header";
+import { lettersSchema, type SupportedAlphabet } from "@/pages/alphabet/letters";
 import { learnLayoutRoute } from "@/routes/_learn";
+
+const AlphabetCard = lazyRouteComponent(
+  () => import("@/pages/alphabet/alphabet-card"),
+  "AlphabetCard"
+);
 
 const ALPHABET_OPTIONS: { value: SupportedAlphabet; label: string; color: string }[] = [
   { value: "japanese", label: "あいうえお", color: "#a56068" },
@@ -20,8 +25,6 @@ const ALPHABET_OPTIONS: { value: SupportedAlphabet; label: string; color: string
   { value: "uyghur", label: "ئۇيغۇر", color: "#3c988d" },
   { value: "esperanto", label: "ABCĜĤ", color: "#dd7486" },
 ];
-
-type LoadingState = "idle" | "loading" | "success" | "error";
 
 export const alphabetRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,
@@ -33,51 +36,17 @@ export const alphabetRoute = createRoute({
 });
 
 function AlphabetPage() {
-  const { t } = useTranslation();
   const [chosenAlphabet, setChosenAlphabet] = useState<SupportedAlphabet | null>(null);
-  const [alphabetData, setAlphabetData] = useState<Letter[] | null>(null);
-  const [loadingState, setLoadingState] = useState<LoadingState>("idle");
-
-  useEffect(() => {
-    if (!chosenAlphabet || alphabetData) return;
-
-    const controller = new AbortController();
-
-    async function loadAlphabet() {
-      setLoadingState("loading");
-      try {
-        const response = await fetch(`/alphabets/${chosenAlphabet}.json`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`Alphabet request failed: ${response.status}`);
-
-        const parsed = lettersSchema.parse(await response.json());
-        if (parsed.length === 0) throw new Error("Alphabet is empty");
-
-        setAlphabetData(parsed);
-        setLoadingState("success");
-      } catch (error) {
-        if (controller.signal.aborted) return;
-        console.error("Failed to load alphabet", error);
-        setLoadingState("error");
-      }
-    }
-
-    void loadAlphabet();
-
-    return () => controller.abort();
-  }, [chosenAlphabet, alphabetData]);
-
-  useEffect(() => {
-    if (loadingState !== "error") return;
-    const timer = setTimeout(() => {
-      setLoadingState("idle");
-      setChosenAlphabet(null);
-      setAlphabetData(null);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [loadingState]);
-
+  const { data, isError } = useQuery({
+    queryKey: ["alphabet", chosenAlphabet],
+    enabled: Boolean(chosenAlphabet),
+    staleTime: Infinity,
+    queryFn: async ({ signal }) => {
+      const response = await fetch(`/alphabets/${chosenAlphabet}.json`, { signal });
+      if (!response.ok) throw new Error(response.statusText);
+      return lettersSchema.min(1).parse(await response.json());
+    },
+  });
   if (!chosenAlphabet) {
     return (
       <>
@@ -112,27 +81,19 @@ function AlphabetPage() {
     );
   }
 
-  if (loadingState === "loading") {
-    return <div className="text-center text-2xl text-gray-600">{t("alphabet.loading")}</div>;
-  }
-
-  if (loadingState === "error") {
-    return <div className="text-center text-2xl text-red-600">{t("alphabet.loadFailed")}</div>;
-  }
-
-  if (loadingState === "success" && alphabetData) {
+  if (isError)
     return (
-      <AlphabetCard
-        alphabet={alphabetData}
-        alphabetType={chosenAlphabet}
-        onBack={() => {
-          setChosenAlphabet(null);
-          setAlphabetData(null);
-          setLoadingState("idle");
-        }}
-      />
+      <button onClick={() => setChosenAlphabet(null)}>
+        {t("alphabet.loadFailed")} · {t("common.back")}
+      </button>
     );
-  }
-
-  return null;
+  if (!data)
+    return <div className="text-center text-2xl text-gray-600">{t("alphabet.loading")}</div>;
+  return (
+    <AlphabetCard
+      alphabet={data}
+      alphabetType={chosenAlphabet}
+      onBack={() => setChosenAlphabet(null)}
+    />
+  );
 }

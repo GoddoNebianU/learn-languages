@@ -1,9 +1,9 @@
 import { Check, ChevronLeft, ChevronRight, Flame } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { HStack } from "@/ui/stack";
 
 interface LessonActionBarProps {
   isFirst: boolean;
@@ -31,8 +31,6 @@ export function LessonActionBar({
   marking,
   onMarkComplete,
 }: LessonActionBarProps) {
-  const { t } = useTranslation();
-
   return (
     <div className="mt-2 grid grid-cols-2 items-center gap-3 border-t border-gray-200 pt-4 sm:grid-cols-[auto_1fr_auto]">
       <div className="order-2 justify-self-start sm:order-none">

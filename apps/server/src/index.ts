@@ -1,9 +1,7 @@
+import { disconnectDb } from "@/db";
 import { createApp } from "@/app";
 import { loadEnv } from "@/env";
 import { createLogger } from "@/lib/logger";
-import { disconnectAuthPrisma } from "@/modules/auth/db";
-import { disconnectAiPrisma } from "@/modules/ai/db";
-import { disconnectLanguagesPrisma } from "@/modules/languages/db";
 
 const env = loadEnv();
 
@@ -40,12 +38,8 @@ async function shutdown(signal: string): Promise<void> {
   }, 10_000);
   forceExit.unref();
 
-  server.stop(true);
-  await Promise.allSettled([
-    disconnectAuthPrisma(),
-    disconnectAiPrisma(),
-    disconnectLanguagesPrisma(),
-  ]);
+  await server.stop(false);
+  await disconnectDb();
   clearTimeout(forceExit);
   logger.info("server stopped");
   process.exit(0);

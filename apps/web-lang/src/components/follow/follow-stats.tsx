@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { FollowButton } from "@/components/follow/follow-button";
 
@@ -23,7 +23,6 @@ export function FollowStats({
   isOwnProfile,
   username,
 }: FollowStatsProps) {
-  const { t } = useTranslation();
   const [followersCount, setFollowersCount] = useState(initialFollowersCount);
 
   const handleFollowChange = (_isFollowing: boolean, count: number) => {

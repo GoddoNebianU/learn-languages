@@ -7,7 +7,7 @@
  *   and are mapped by code. Unmapped codes never fall back to guessing by
  *   status: the same status means different things for different codes (403
  *   can be an unverified email or INVALID_ORIGIN).
- * - Codless errors come from the server's custom hooks (unverified email, IP
+ * - Codeless errors come from the server's custom hooks (IP
  *   rate limit) and from better-auth's built-in rate limiter; those are mapped
  *   by (flow, status).
  */
@@ -27,6 +27,7 @@ export type AuthErrorMessageKey =
   | "invalidToken";
 
 const CODE_KEYS: Record<string, AuthErrorMessageKey> = {
+  EMAIL_NOT_VERIFIED: "emailNotVerified",
   INVALID_USERNAME_OR_PASSWORD: "errors.invalidCredentials",
   INVALID_EMAIL_OR_PASSWORD: "errors.invalidCredentials",
   USER_ALREADY_EXISTS: "errors.emailAlreadyRegistered",
@@ -40,7 +41,6 @@ const CODE_KEYS: Record<string, AuthErrorMessageKey> = {
 const FLOW_STATUS_KEYS: Record<AuthErrorFlow, Partial<Record<number, AuthErrorMessageKey>>> = {
   signIn: {
     429: "errors.tooManyAttempts",
-    403: "emailNotVerified",
     401: "errors.invalidCredentials",
   },
   signUp: {
@@ -76,12 +76,6 @@ export function resolveAuthErrorMessageKey(
   return FLOW_STATUS_KEYS[flow][status] ?? null;
 }
 
-/**
- * The unverified-email error is thrown by the server's sign-in hook as a 403
- * without a code. A coded 403 (e.g. INVALID_ORIGIN) is a different condition
- * and must not offer the resend-verification UI.
- */
 export function isEmailNotVerifiedError(error: unknown): boolean {
-  const { code, status } = errorFields(error);
-  return code === undefined && status === 403;
+  return errorFields(error).code === "EMAIL_NOT_VERIFIED";
 }

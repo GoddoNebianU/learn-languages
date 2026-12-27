@@ -3,7 +3,8 @@ import { secureHeaders } from "hono/secure-headers";
 import { createLogger, type Logger } from "@/lib/logger";
 import { errorMessage, isAppError, isExpectedError } from "@/lib/errors";
 import { requestContext } from "@/middleware/request-context";
-import { createAuth } from "@/modules/auth/auth";
+import { createAiRuntime } from "@/modules/ai/services";
+import { createAuth, type AuthDeps } from "@/modules/auth/auth";
 import { createAuthRoutes } from "@/modules/auth/routes";
 import { sessionMiddleware } from "@/modules/auth/session";
 import { createAiRoutes } from "@/modules/ai/routes";
@@ -18,9 +19,10 @@ type App = Hono<{ Variables: AppVariables }>;
  * 统一错误契约。单 app 只安装一次；子 app 不再通过 fetch 派发，
  * 因此顶层 onError 能捕获全部异常。
  */
-function attachErrorHandlers(app: App, logger: Logger): void {
+function attachErrorHandlers(app: App): void {
   app.onError((error, c) => {
-    const requestId = c.req.header("x-request-id") ?? "unknown";
+    const logger = c.get("logger");
+    const requestId = c.get("requestId");
 
     if (isAppError(error)) {
       logger.warn("request rejected", {
@@ -82,7 +84,7 @@ function attachErrorHandlers(app: App, logger: Logger): void {
         error: {
           code: "NOT_FOUND",
           message: "Not Found",
-          requestId: c.req.header("x-request-id") ?? "unknown",
+          requestId: c.get("requestId"),
           details: null,
         },
       },
@@ -93,6 +95,7 @@ function attachErrorHandlers(app: App, logger: Logger): void {
 
 export interface CreateAppOptions {
   env: ServerEnv;
+  mail?: AuthDeps["mail"];
   logger?: Logger;
 }
 
@@ -101,7 +104,7 @@ export interface CreateAppOptions {
  * 登录页与学习页都在同一公开 origin（例如 lang.example.com），
  * 因此 session cookie 是 host-only，不再需要跨子域 SSO。
  */
-export function createApp({ env, logger }: CreateAppOptions): App {
+export function createApp({ env, logger, mail }: CreateAppOptions): App {
   const log =
     logger ??
     createLogger({
@@ -109,7 +112,11 @@ export function createApp({ env, logger }: CreateAppOptions): App {
       level: env.LOG_LEVEL,
     });
 
-  const authContext = createAuth({ env, logger: log.child({ host: "auth" }) });
+  const authContext = createAuth({
+    env,
+    mail,
+    logger: log.child({ host: "auth" }),
+  });
   const app = new Hono<{ Variables: AppVariables }>();
 
   app.use("*", requestContext(log));
@@ -127,25 +134,30 @@ export function createApp({ env, logger }: CreateAppOptions): App {
     await next();
   });
 
+  app.get("/readyz", async (c) => {
+    try {
+      await authContext.prisma.$queryRaw`SELECT 1`;
+      if (
+        env.WEB_ROOT &&
+        !(await Bun.file(`${env.WEB_ROOT}/index.html`).exists())
+      ) {
+        throw new Error("Missing SPA index");
+      }
+      c.header("Cache-Control", "no-store");
+      return c.json({ ok: true, revision: env.REVISION });
+    } catch (error) {
+      c.get("logger").error("readiness check failed", {
+        error: errorMessage(error),
+      });
+      return c.json({ ok: false }, 503);
+    }
+  });
+
   app.get("/healthz", (c) =>
     c.json({
       ok: true,
-      service: "learn-languages",
-      environment: env.NODE_ENV,
+      revision: env.REVISION,
     }),
-  );
-
-  app.get("/api/health", (c) =>
-    c.json({
-      ok: true,
-      service: "learn-languages",
-      environment: env.NODE_ENV,
-    }),
-  );
-
-  app.use(
-    "*",
-    sessionMiddleware(authContext.auth, log.child({ host: "session" })),
   );
 
   app.route(
@@ -158,13 +170,17 @@ export function createApp({ env, logger }: CreateAppOptions): App {
     }),
   );
 
-  app.route(
-    "/api/ai",
-    createAiRoutes({ env, logger: log.child({ host: "ai" }) }),
+  app.use(
+    "/api/*",
+    sessionMiddleware(authContext.auth, log.child({ host: "session" })),
   );
+  const aiLogger = log.child({ host: "ai" });
+  const runtime = createAiRuntime({ env, logger: aiLogger });
+  app.route("/api/ai", createAiRoutes(runtime));
   app.route(
     "/",
     createLanguagesRoutes({
+      ai: runtime,
       env,
       logger: log.child({ host: "languages" }),
       auth: authContext.auth,
@@ -173,7 +189,7 @@ export function createApp({ env, logger }: CreateAppOptions): App {
 
   if (env.WEB_ROOT) app.get("*", createSpaHandler(env.WEB_ROOT));
 
-  attachErrorHandlers(app, log);
+  attachErrorHandlers(app);
 
   return app;
 }

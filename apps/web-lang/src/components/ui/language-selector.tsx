@@ -2,8 +2,8 @@
  * Language chip row + free-text override used by the dictionary settings and
  * translator pickers.
  */
-import { Button } from "@goddonebianu/design-system/button";
-import { Input } from "@goddonebianu/design-system/input";
+import { Button } from "@/ui/button";
+import { Input } from "@/ui/input";
 
 import { POPULAR_LANGUAGES } from "@/lib/languages";
 

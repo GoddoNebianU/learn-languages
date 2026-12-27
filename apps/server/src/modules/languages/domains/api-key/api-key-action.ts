@@ -10,8 +10,7 @@ import {
 const createSchema = z.object({ name: z.string().min(1).max(100) });
 
 export async function actionCreateApiKey(input: unknown) {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
+  const userId = requireActionUser();
 
   const parsed = createSchema.safeParse(input);
   if (!parsed.success)
@@ -42,16 +41,14 @@ export async function actionCreateApiKey(input: unknown) {
 }
 
 export async function actionListApiKeys() {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
+  const userId = requireActionUser();
 
   const keys = await repoListApiKeysByUserId(userId);
   return { success: true as const, message: "OK", data: keys };
 }
 
 export async function actionRevokeApiKey(id: string) {
-  const userId = await requireActionUser();
-  if (typeof userId !== "string") return userId;
+  const userId = requireActionUser();
   if (!id) return { success: false as const, message: "Key ID required" };
 
   await repoRevokeApiKey(id, userId);

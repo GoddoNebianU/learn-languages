@@ -5,25 +5,21 @@ import { createAuthMiddleware, APIError } from "better-auth/api";
 import type { ServerEnv } from "@/env";
 import type { Logger } from "@/lib/logger";
 import { AUTH } from "./config";
-import { getAuthPrisma } from "./db";
-import { createEmailService } from "./email";
+import { getDb } from "@/db";
+import { createEmailService, type EmailService } from "./email";
 import { recordAuthEvent, AUTH_EVENT_ACTIONS } from "./events";
-import {
-  checkIpLimit,
-  recordFailedIp,
-  clearIp,
-  getRequestIp,
-} from "./ip-limiter";
-import { resolveTrustedOrigins } from "./sso-origins";
+import { checkIpLimit, clearIp, getRequestIp } from "./ip-limiter";
+import { resolveTrustedOrigins } from "./origins";
 
 export interface AuthDeps {
   env: ServerEnv;
   logger: Logger;
+  mail?: Pick<EmailService, "verification" | "resetPassword">;
 }
 
-export function createAuth({ env, logger }: AuthDeps) {
-  const prisma = getAuthPrisma(env);
-  const email = createEmailService(env, logger);
+export function createAuth({ env, logger, mail }: AuthDeps) {
+  const prisma = getDb(env.DATABASE_URL);
+  const email = mail ?? createEmailService(env, logger);
   const isProduction = env.NODE_ENV === "production";
   const {
     SIGNUP_MAX_PER_IP,
@@ -64,6 +60,7 @@ export function createAuth({ env, logger }: AuthDeps) {
 
     emailAndPassword: {
       enabled: true,
+      disableSignUp: !env.ENABLE_SIGNUP,
       requireEmailVerification: true,
       sendResetPassword: async ({ user, url }, request) => {
         await email.resetPassword(user, url, request);
@@ -103,7 +100,12 @@ export function createAuth({ env, logger }: AuthDeps) {
           }
 
           const body = ctx.body as { username?: string };
-          if (!body.username || body.username.trim() === "") {
+          if (ctx.path === "/update-user" && body.username === undefined)
+            return;
+          if (
+            typeof body.username !== "string" ||
+            body.username.trim() === ""
+          ) {
             throw new APIError("BAD_REQUEST", {
               message: "Username is required",
             });
@@ -129,42 +131,21 @@ export function createAuth({ env, logger }: AuthDeps) {
               });
             }
           }
-
-          const body = ctx.body as { username?: string; email?: string };
-          const identifier = body.username || body.email;
-          if (identifier) {
-            const user = await prisma.user.findFirst({
-              where: { OR: [{ username: identifier }, { email: identifier }] },
-              select: { emailVerified: true, email: true },
-            });
-
-            if (user && !user.emailVerified) {
-              await recordAuthEvent(prisma, {
-                userId: null,
-                action: AUTH_EVENT_ACTIONS.LOGIN_FAILED,
-                entityType: "user",
-                metadata: { email: user.email, reason: "email_not_verified" },
-              });
-              throw new APIError("FORBIDDEN", {
-                message: "Please verify your email address before signing in",
-              });
-            }
-          }
         }
       }),
       after: createAuthMiddleware(async (ctx) => {
-        if (!isProduction) return;
-        if (ctx.path === "/sign-in/username" || ctx.path === "/sign-in/email") {
-          const ip = getRequestIp();
-          if (ip) {
-            const returned = ctx.context.returned;
-            const status = (returned as Response | undefined)?.status;
-            if (status && status < 400) {
-              clearIp(`login:${ip}`);
-            } else {
-              recordFailedIp(`login:${ip}`, LOGIN_WINDOW_MS);
-            }
-          }
+        if (ctx.path !== "/sign-in/username" && ctx.path !== "/sign-in/email")
+          return;
+        const ip = getRequestIp();
+        if (ctx.context.newSession) {
+          if (ip) clearIp(`login:${ip}`);
+        } else if (ctx.context.returned instanceof APIError) {
+          await recordAuthEvent(prisma, {
+            userId: null,
+            action: AUTH_EVENT_ACTIONS.LOGIN_FAILED,
+            entityType: "user",
+            metadata: { reason: ctx.context.returned.body?.code },
+          });
         }
       }),
     },

@@ -10,8 +10,6 @@ const DEFAULT_SWEEP_THRESHOLD = 500;
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
-const sweepThreshold = DEFAULT_SWEEP_THRESHOLD;
-
 function sweep(): void {
   const now = Date.now();
   for (const [key, value] of attempts) {
@@ -25,7 +23,7 @@ export function checkIpLimit(
   max: number,
   windowMs: number,
 ): boolean {
-  if (attempts.size > sweepThreshold) sweep();
+  if (attempts.size > DEFAULT_SWEEP_THRESHOLD) sweep();
   const now = Date.now();
   const entry = attempts.get(key);
   if (!entry || now > entry.resetAt) {
@@ -35,17 +33,6 @@ export function checkIpLimit(
   if (entry.count >= max) return false;
   entry.count++;
   return true;
-}
-
-/** 记录一次失败（登录取消等），计入同一窗口的计数。 */
-export function recordFailedIp(key: string, windowMs: number): void {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (entry && now <= entry.resetAt) {
-    entry.count++;
-  } else {
-    attempts.set(key, { count: 1, resetAt: now + windowMs });
-  }
 }
 
 export function clearIp(key: string): void {

@@ -1,17 +1,8 @@
-/**
- * PageLayout —— 三个页面外壳变体。
- *
- * - `lesson`（max-w-6xl）：学习页，对应旧 `(learn)` 路由组。
- * - `full-width`：账号页，对应旧 `(account)` 路由组（Container 7xl）。
- * - `centered-card`：认证/资料页，对应旧 `(auth)` 路由组（max-w-2xl 居中）。
- *
- * token --page-min-h 来自本 app 的 styles.css（= 100dvh - navbar）。
- */
 import type { ReactNode } from "react";
-import { Container } from "@goddonebianu/design-system/container";
-import { cn } from "@goddonebianu/design-system/cn";
+import { Container } from "@/ui/container";
+import { cn } from "@/ui/cn";
 
-export type PageLayoutVariant = "centered-card" | "lesson" | "full-width";
+type PageLayoutVariant = "centered-card" | "lesson" | "full-width";
 
 export interface PageLayoutProps {
   children: ReactNode;

@@ -1,8 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Spinner } from "@goddonebianu/design-system/spinner";
+import { Spinner } from "@/ui/spinner";
 
 import { fetchChapterItems, fetchChapters, fetchCourse } from "@/lib/api";
 import { useSession } from "@/lib/queries";
@@ -21,7 +21,6 @@ interface CourseDetailPageProps {
 
 export function CourseDetailPage({ courseId }: CourseDetailPageProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
   const session = useSession();
   const [course, setCourse] = useState<PublicCourse | null>(null);
   const [chapters, setChapters] = useState<ChapterWithItems[] | null>(null);

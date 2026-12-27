@@ -3,16 +3,14 @@ import type { ServerEnv } from "@/env";
 import type { Logger } from "@/lib/logger";
 import type { AppVariables } from "@/types";
 import type { AuthInstance } from "@/modules/auth/auth";
-import { createAiServices } from "@/modules/ai/services";
-import { configureLanguagesDb } from "./db";
-import { configureLanguagesAi } from "./ai";
-import { configureLanguagesAuth } from "./auth-runtime";
+import type { AiRuntime } from "@/modules/ai/services";
 import { languageContextMiddleware } from "./context";
 import { createActionRoutes } from "./actions/routes";
 import { createDeckRoutes } from "./domains/deck/routes";
 import { createCardRoutes } from "./domains/card/routes";
 import {
   getAllCourses,
+  illustrationFile,
   getChapters,
   getChapterItem,
   getChapterItems,
@@ -25,6 +23,7 @@ export interface LanguagesRoutesDeps {
   env: ServerEnv;
   logger: Logger;
   auth: AuthInstance;
+  ai: AiRuntime;
 }
 
 /**
@@ -35,22 +34,11 @@ export function createLanguagesRoutes({
   env,
   logger,
   auth,
+  ai,
 }: LanguagesRoutesDeps) {
-  configureLanguagesDb(env.DATABASE_URL);
-  configureLanguagesAi(createAiServices({ env, logger }));
-  configureLanguagesAuth(auth);
-
   const app = new Hono<{ Variables: AppVariables }>();
 
-  app.use("*", languageContextMiddleware());
-
-  app.get("/api/lang/health", (c) =>
-    c.json({
-      ok: true,
-      service: "lernu-languages",
-      environment: env.NODE_ENV,
-    }),
-  );
+  app.use("*", languageContextMiddleware({ auth, ai }));
 
   app.route("/api/lang/actions", createActionRoutes({ logger }));
   app.route("/api/v1/decks", createDeckRoutes());
@@ -60,10 +48,13 @@ export function createLanguagesRoutes({
     c.json({
       signup: env.ENABLE_SIGNUP,
       userProfile: env.ENABLE_USER_PROFILE,
-      social: env.ENABLE_SOCIAL,
-      email: env.ENABLE_EMAIL,
     }),
   );
+
+  app.get("/api/lang/courses/:courseId/illustrations/:name", (c) => {
+    const path = illustrationFile(c.req.param("courseId"), c.req.param("name"));
+    return path ? new Response(Bun.file(path)) : c.notFound();
+  });
 
   app.get("/api/lang/courses", (c) => c.json({ courses: getAllCourses() }));
 

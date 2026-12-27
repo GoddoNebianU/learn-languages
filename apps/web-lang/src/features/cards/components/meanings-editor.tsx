@@ -1,11 +1,11 @@
 import { Trash2 } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
-import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Button } from "@/ui/button";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { HStack, VStack } from "@/ui/stack";
+import { Textarea } from "@/ui/textarea";
 
 import type { CardType, MeaningWithId } from "@/features/cards/types";
 
@@ -36,7 +36,6 @@ export function MeaningsEditor({
   removeExample,
   updateExample,
 }: MeaningsEditorProps) {
-  const { t } = useTranslation();
   const showPartOfSpeech = cardType !== "SENTENCE";
 
   return (

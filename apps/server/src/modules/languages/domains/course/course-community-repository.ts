@@ -1,10 +1,10 @@
-import { prisma } from "@/modules/languages/db";
+import { getDb } from "@/db";
 
 export async function repoGetCourseComments(
   courseId: string,
   chapterItemId: string | null,
 ) {
-  return prisma.courseComment.findMany({
+  return getDb().courseComment.findMany({
     where: { courseId, chapterItemId },
     include: {
       user: { select: { username: true, displayUsername: true, image: true } },
@@ -20,7 +20,7 @@ export async function repoCreateComment(
   chapterItemId: string | null,
   content: string,
 ) {
-  return prisma.courseComment.create({
+  return getDb().courseComment.create({
     data: { userId, courseId, chapterItemId, content },
   });
 }
@@ -28,7 +28,7 @@ export async function repoCreateComment(
 export async function repoFindCommentOwner(
   commentId: string,
 ): Promise<{ userId: string } | null> {
-  const comment = await prisma.courseComment.findUnique({
+  const comment = await getDb().courseComment.findUnique({
     where: { id: commentId },
     select: { userId: true },
   });
@@ -36,11 +36,11 @@ export async function repoFindCommentOwner(
 }
 
 export async function repoDeleteComment(commentId: string): Promise<void> {
-  await prisma.courseComment.delete({ where: { id: commentId } });
+  await getDb().courseComment.delete({ where: { id: commentId } });
 }
 
 export async function repoGetCourseRatings(courseId: string) {
-  return prisma.courseRating.findMany({
+  return getDb().courseRating.findMany({
     where: { courseId },
     include: {
       user: { select: { username: true, displayUsername: true } },
@@ -56,7 +56,7 @@ export async function repoUpsertRating(
   rating: number,
   review: string | null,
 ): Promise<void> {
-  await prisma.courseRating.upsert({
+  await getDb().courseRating.upsert({
     where: { userId_courseId: { userId, courseId } },
     create: { userId, courseId, rating, review },
     update: { rating, review },

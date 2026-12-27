@@ -1,9 +1,9 @@
 import { useRef, type KeyboardEvent } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { VStack } from "@goddonebianu/design-system/stack";
-import { Text } from "@goddonebianu/design-system/text";
-import { cn } from "@goddonebianu/design-system/cn";
+import { VStack } from "@/ui/stack";
+import { Text } from "@/ui/text";
+import { cn } from "@/ui/cn";
 
 import type { SectionMeta, TabId } from "@/features/lesson/types";
 
@@ -15,7 +15,6 @@ interface LessonDotsNavProps {
 }
 
 export function LessonDotsNav({ sections, active, visited, onChange }: LessonDotsNavProps) {
-  const { t } = useTranslation();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const focusTab = (index: number) => {

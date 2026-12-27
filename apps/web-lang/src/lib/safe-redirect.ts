@@ -36,12 +36,13 @@ export function getSafeRedirectPath(target: string | null | undefined): string |
     return null;
   }
 
-  if (typeof window !== "undefined" && url.origin !== window.location.origin) {
+  if (typeof window === "undefined" || url.origin !== window.location.origin) {
     return null;
   }
   if (url.username || url.password) return null;
 
-  return url.pathname + url.search + url.hash;
+  const path = url.pathname + url.search + url.hash;
+  return isSafeRelativePath(path) ? path : null;
 }
 
 /**

@@ -6,11 +6,11 @@
  * `markLessonViewed` is skipped for guests to avoid pointless 401s.
  */
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { showLoginToast, handleResultMessage, handleError } from "@/lib/auth-toast";
 import { courseProgressSchema, streakSchema } from "@/features/courses/types";
 
 interface UseLessonProgressParams {
@@ -25,8 +25,6 @@ interface ProgressSnapshot {
 }
 
 export function useLessonProgress({ courseId, itemId, isLoggedIn }: UseLessonProgressParams) {
-  const { t } = useTranslation();
-  const { showLoginToast, handleResultMessage, handleError } = useAuthToast();
   const [viewed, setViewed] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [streak, setStreak] = useState<number | null>(null);
@@ -81,13 +79,13 @@ export function useLessonProgress({ courseId, itemId, isLoggedIn }: UseLessonPro
 
     (async () => {
       try {
-        const result = await callAction("markLessonViewed", { itemId });
+        const result = await callAction("markLessonViewed", { courseId, itemId });
         if (result.success) setViewed(true);
       } catch {
         // A missed view update must not interrupt reading.
       }
     })();
-  }, [itemId, isLoggedIn]);
+  }, [courseId, itemId, isLoggedIn]);
 
   const markCompleted = async (): Promise<void> => {
     if (!isLoggedIn) {
@@ -97,7 +95,7 @@ export function useLessonProgress({ courseId, itemId, isLoggedIn }: UseLessonPro
 
     setMarking(true);
     try {
-      const result = await callAction("markLessonCompleted", { itemId });
+      const result = await callAction("markLessonCompleted", { courseId, itemId });
       if (!result.success) {
         handleResultMessage(result.message, t("common.unknownError"), result.code);
         return;

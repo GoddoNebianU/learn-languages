@@ -6,7 +6,7 @@
  */
 import type { ReactNode } from "react";
 
-import { VStack } from "@goddonebianu/design-system/stack";
+import { VStack } from "@/ui/stack";
 
 import { ClickableWords } from "@/components/ui/clickable-words";
 import { SpeakButtons } from "@/components/ui/speak-buttons";

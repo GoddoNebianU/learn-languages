@@ -17,20 +17,19 @@ import { CSS } from "@dnd-kit/utilities";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, GripVertical, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { EmptyState } from "@/ui/empty-state";
+import { IconButton } from "@/ui/icon-button";
+import { Modal } from "@/ui/modal";
+import { Skeleton } from "@/ui/skeleton";
+import { VStack } from "@/ui/stack";
 
 import { CardList } from "@/components/card-list";
 import { callAction } from "@/lib/api";
-import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import type { Card } from "@/features/cards/types";
 import { loadAllCards } from "@/features/cards/lib/load-all-cards";
 import { useBatchedCards } from "@/features/cards/hooks/use-batched-cards";
@@ -90,9 +89,6 @@ interface DeckDetailClientProps {
 
 export function DeckDetailClient({ deck, isReadOnly }: DeckDetailClientProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { t: tCommon } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
 
   const {
     cards: batchedCards,
@@ -101,7 +97,7 @@ export function DeckDetailClient({ deck, isReadOnly }: DeckDetailClientProps) {
     isLoading,
     error: cardsError,
     progress,
-  } = useBatchedCards(deck.id, true);
+  } = useBatchedCards(deck.id, !isReadOnly);
   const [cards, setCards] = useState<Card[]>([]);
   const [openAddModal, setOpenAddModal] = useState(false);
   const [showDeleteDeckConfirm, setShowDeleteDeckConfirm] = useState(false);
@@ -121,7 +117,7 @@ export function DeckDetailClient({ deck, isReadOnly }: DeckDetailClientProps) {
 
   const refreshCards = async () => {
     try {
-      const data = await loadAllCards(deck.id, true);
+      const data = await loadAllCards(deck.id, !isReadOnly);
       if (data) {
         setCards(data);
       } else {
@@ -172,7 +168,7 @@ export function DeckDetailClient({ deck, isReadOnly }: DeckDetailClientProps) {
         handleResultMessage(result.message);
       }
     } catch (error) {
-      handleError(error, tCommon("common.unknownError"));
+      handleError(error, t("common.unknownError"));
     }
     setShowDeleteDeckConfirm(false);
   };

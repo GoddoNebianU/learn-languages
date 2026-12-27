@@ -1,7 +1,11 @@
-import { Navigate, createRoute } from "@tanstack/react-router";
+import { Navigate, createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 import { learnLayoutRoute } from "@/routes/_learn";
-import { DeckDetailPage } from "@/features/decks/components/deck-detail-page";
+
+const DeckDetailPage = lazyRouteComponent(
+  () => import("@/features/decks/components/deck-detail-page"),
+  "DeckDetailPage"
+);
 
 export const deckDetailRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,

@@ -1,7 +1,11 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 import { learnLayoutRoute } from "@/routes/_learn";
-import { LessonPage } from "@/features/lesson/components/lesson-page";
+
+const LessonPage = lazyRouteComponent(
+  () => import("@/features/lesson/components/lesson-page"),
+  "LessonPage"
+);
 
 export const lessonRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,

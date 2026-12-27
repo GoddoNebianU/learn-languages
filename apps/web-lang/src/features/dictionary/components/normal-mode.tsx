@@ -4,23 +4,23 @@
  */
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Plus, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Input } from "@goddonebianu/design-system/input";
-import { Select } from "@goddonebianu/design-system/select";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Input } from "@/ui/input";
+import { Select } from "@/ui/select";
+import { Skeleton } from "@/ui/skeleton";
+import { HStack, VStack } from "@/ui/stack";
 
 import { useDictionaryStore } from "@/features/dictionary/stores/dictionary-store";
 import type { DictionarySearchParams } from "@/features/dictionary/types";
 import type { Deck } from "@/features/decks/types";
-import { useAuthToast } from "@/lib/use-auth-toast";
-import { ApiError, callRawAction } from "@/lib/api";
+import { handleResultMessage } from "@/lib/auth-toast";
+import { ApiError, callAction } from "@/lib/api";
 import { buildCardPayloadFromLookup } from "@/lib/card-payload";
 import type { CreateCardResult } from "@/lib/lang-types";
 
@@ -43,9 +43,7 @@ export function NormalMode({
   isLoggedIn,
   searchParams,
 }: NormalModeProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
-  const { handleResultMessage } = useAuthToast();
 
   const {
     query,
@@ -125,7 +123,7 @@ export function NormalMode({
     setIsSaving(true);
     try {
       const { cardType, ipa, meanings } = buildCardPayloadFromLookup(searchResult);
-      const cardResult = await callRawAction<CreateCardResult>("createCard", {
+      const cardResult = await callAction<CreateCardResult>("createCard", {
         deckId,
         word: searchResult.standardForm,
         ipa,

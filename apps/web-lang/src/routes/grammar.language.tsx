@@ -2,12 +2,12 @@
  * /grammar/$language —— 单语言的章节目录。
  */
 import { Link, createRoute, notFound } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Card } from "@goddonebianu/design-system/card";
+import { Card } from "@/ui/card";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
-import { getUyghurManifest } from "@/lib/grammar/grammar-data";
+import { PageHeader } from "@/ui/page-header";
+import { manifest } from "@/lib/grammar/grammar-data";
 import type { GrammarManifestEntry } from "@/lib/grammar/grammar-schema";
 import { learnLayoutRoute } from "@/routes/_learn";
 
@@ -22,8 +22,6 @@ export const grammarLanguageRoute = createRoute({
 
 function GrammarLanguagePage() {
   const { language } = grammarLanguageRoute.useParams();
-  const { t } = useTranslation();
-  const manifest = getUyghurManifest();
 
   return (
     <>

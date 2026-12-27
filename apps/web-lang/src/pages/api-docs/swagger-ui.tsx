@@ -10,10 +10,6 @@ interface SwaggerUIProps {
   spec: object;
 }
 
-/**
- * Swagger UI via CDN (same script/link injection as the Next.js version,
- * without next/script or next/head).
- */
 export function SwaggerUI({ spec }: SwaggerUIProps) {
   const ref = useRef<HTMLDivElement>(null);
 

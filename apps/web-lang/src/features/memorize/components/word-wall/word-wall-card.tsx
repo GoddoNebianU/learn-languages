@@ -7,7 +7,7 @@
  */
 import { useRef, useState } from "react";
 
-import { Card } from "@goddonebianu/design-system/card";
+import { Card } from "@/ui/card";
 import type { Card as CardData } from "@/features/cards/types";
 import { useDictionaryLookup } from "@/hooks/use-dictionary-lookup";
 

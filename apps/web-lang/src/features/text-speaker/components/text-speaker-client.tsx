@@ -5,18 +5,18 @@
  * of playback, optional IPA generation, and a localStorage saved-items list.
  */
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Gauge, Pause, Play, Repeat, Save, Square } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { Textarea } from "@/ui/textarea";
 
 import { useAudioPlayer } from "@/hooks/use-audio-player";
-import { useCapabilities, useSession } from "@/lib/queries";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { useSession } from "@/lib/queries";
+import { showLoginToast } from "@/lib/auth-toast";
 import { genIPA, genLanguage } from "@/lib/ai-actions";
 import { formatIpaDisplay } from "@/lib/ipa";
 import { getLocalStorageOperator } from "@/lib/local-storage";
@@ -42,11 +42,8 @@ const TTS_LANGUAGES = [
 ] as const;
 
 export function TextSpeakerClient() {
-  const { t } = useTranslation();
   const session = useSession();
-  const capabilities = useCapabilities();
-  const noSignup = !capabilities.signup;
-  const isLoggedIn = noSignup || session.user !== null;
+  const isLoggedIn = session.user !== null;
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const textRef = useRef("");
@@ -73,7 +70,6 @@ export function TextSpeakerClient() {
     audioRef,
     setSpeed: applySpeed,
   } = useAudioPlayer();
-  const { showLoginToast } = useAuthToast();
 
   const { get: getFromLocalStorage, set: setIntoLocalStorage } = getLocalStorageOperator(
     STORAGE_KEY,

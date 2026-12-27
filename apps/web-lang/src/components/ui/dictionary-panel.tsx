@@ -7,11 +7,11 @@
  */
 import { useEffect, useState } from "react";
 import { BookOpen, ExternalLink, RefreshCw } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { useLocation } from "@tanstack/react-router";
 
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Spinner } from "@goddonebianu/design-system/spinner";
+import { IconButton } from "@/ui/icon-button";
+import { Spinner } from "@/ui/spinner";
 
 import { FloatingPanel } from "@/components/ui/floating-panel";
 import { InflectionNote } from "@/components/ui/inflection-note";
@@ -37,7 +37,6 @@ export function DictionaryPanel({
   context,
   onClose,
 }: DictionaryPanelProps) {
-  const { t } = useTranslation();
   const { pathname } = useLocation();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

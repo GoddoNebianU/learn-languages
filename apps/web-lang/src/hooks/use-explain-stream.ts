@@ -7,7 +7,7 @@
  * `data: {"delta":"…"}` / `data: {"done":true}` / `data: {"error":"…"}`.
  */
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { z } from "zod";
 
 export interface ExplainStreamParams {
@@ -33,7 +33,6 @@ export function useExplainStream(): {
   error: string | null;
   start: (params: ExplainStreamParams, forceRefresh?: boolean) => Promise<void>;
 } {
-  const { t } = useTranslation();
   const [markdown, setMarkdown] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

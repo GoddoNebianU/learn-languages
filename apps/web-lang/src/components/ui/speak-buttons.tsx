@@ -1,15 +1,9 @@
-/**
- * Play / regenerate TTS button pair shared by every speakable surface.
- *
- * Auth failures are handled centrally through `useAuthToast` (host login
- * redirect); non-auth failures go to the caller's `onError`.
- */
 import { RefreshCw, Volume2 } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { IconButton } from "@goddonebianu/design-system/icon-button";
+import { IconButton } from "@/ui/icon-button";
 
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError } from "@/lib/auth-toast";
 import { isAuthError } from "@/lib/auth-error";
 import { DEFAULT_TTS_VOICE, type TtsVoice } from "@/lib/preferences";
 
@@ -39,9 +33,6 @@ export function SpeakButtons({
   onError,
   isLoggedIn = true,
 }: SpeakButtonsProps) {
-  const { t } = useTranslation();
-  const { handleError } = useAuthToast();
-
   const safeCall = (fn: (text: string, voice: TtsVoice) => Promise<void>) => {
     if (!isLoggedIn) {
       handleError(new Error("Unauthorized"), t("common.pleaseLogin"));
@@ -49,7 +40,7 @@ export function SpeakButtons({
     }
     fn(text, voice).catch((error) => {
       // The session may have expired since render — re-check here.
-      if (isAuthError(error)) {
+      if (isAuthError(error) || error?.code === "RATE_LIMITED") {
         handleError(error, t("common.pleaseLogin"));
         return;
       }

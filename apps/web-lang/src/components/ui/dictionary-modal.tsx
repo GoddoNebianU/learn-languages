@@ -1,4 +1,4 @@
-import { Modal } from "@goddonebianu/design-system/modal";
+import { Modal } from "@/ui/modal";
 
 import { DictionaryPanel } from "@/components/ui/dictionary-panel";
 

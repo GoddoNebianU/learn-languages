@@ -1,0 +1,21 @@
+{
+  "name": "@lernu/coursegen",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Generate, import and package language courses",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "openai": "7.82.1",
+    "zod": "4.6.7",
+    "@lernu/course": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "@types/bun": "1.5.0"
+  }
+}

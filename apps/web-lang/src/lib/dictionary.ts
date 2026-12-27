@@ -1,7 +1,4 @@
-/** 词典默认释义语言偏好（localStorage + locale cookie）。 */
-import { readLocaleCookie } from "@lernu/i18n/cookie";
-import { DEFAULT_LOCALE } from "@lernu/i18n/locales";
-
+import { language } from "@/lib/i18n";
 export const DICT_LANGUAGES = [
   { value: "chinese", label: "中文" },
   { value: "english", label: "English" },
@@ -25,7 +22,7 @@ export function getDictDefLang(): string {
   if (typeof window === "undefined") return "english";
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) return saved;
-  return defaultDefLangForLocale(readLocaleCookie() ?? DEFAULT_LOCALE);
+  return defaultDefLangForLocale(language);
 }
 
 export function setDictDefLang(lang: string): void {

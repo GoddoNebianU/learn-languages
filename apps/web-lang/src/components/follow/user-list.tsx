@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
+import { Card } from "@/ui/card";
+import { EmptyState } from "@/ui/empty-state";
 
 import type { FollowUser } from "@/features/profile/types";
 
@@ -12,8 +12,6 @@ interface UserListProps {
 }
 
 export function UserList({ users, emptyMessage }: UserListProps) {
-  const { t } = useTranslation();
-
   if (users.length === 0) {
     return <EmptyState title={emptyMessage} />;
   }

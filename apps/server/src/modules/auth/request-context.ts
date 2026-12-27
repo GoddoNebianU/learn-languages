@@ -1,6 +1,11 @@
+import type { AuthInstance } from "./auth";
+import type { AiRuntime } from "../ai/services";
 import { AsyncLocalStorage } from "node:async_hooks";
 
 export interface RequestContext {
+  userId?: string | null;
+  auth?: AuthInstance;
+  ai?: AiRuntime;
   headers: Headers;
   ip: string | null;
   userAgent: string | null;

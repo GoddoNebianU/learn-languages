@@ -8,7 +8,7 @@ import { z } from "zod";
 
 import { fetchChapterVocabulary, fetchChapters, fetchCourse, fetchLessonItem } from "@/lib/api";
 
-export const vocabularyItemSchema = z.object({
+const vocabularyItemSchema = z.object({
   word: z.string(),
   pronunciation: z.string().optional(),
   translation: z.string(),

@@ -10,15 +10,15 @@ import {
   Library,
   Trophy,
 } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t, language } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { Table, TBody, TD, TH, THead, TR } from "@goddonebianu/design-system/table";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { EmptyState } from "@/ui/empty-state";
+import { Table, TBody, TD, TH, THead, TR } from "@/ui/table";
 
 import { FollowStats } from "@/components/follow/follow-stats";
-import { hostLogoutUrl } from "@/lib/config";
+
 import { formatDate } from "@/lib/format-date";
 import type { Deck } from "@/features/decks/types";
 import type { UserProfile, UserProfileStats } from "@/features/profile/types";
@@ -45,8 +45,7 @@ export function UserProfileClient({
   currentUserId,
   username,
 }: UserProfileClientProps) {
-  const { t, i18n } = useTranslation();
-  const locale = i18n.language;
+  const locale = language;
 
   const isOwnProfile = currentUserId === user.id;
   const decksCount = decks.length;
@@ -111,7 +110,7 @@ export function UserProfileClient({
           <div className="flex items-center gap-3">
             {isOwnProfile && (
               <>
-                <Button variant="link" href={hostLogoutUrl()}>
+                <Button variant="link" href="/logout">
                   {t("user_profile.logout")}
                 </Button>
                 <DeleteAccountButton username={username} />

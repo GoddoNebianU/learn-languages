@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
+import { Button } from "@/ui/button";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { toggleFollowSchema } from "@/features/profile/types";
 
 interface FollowButtonProps {
@@ -19,8 +19,6 @@ export function FollowButton({
   initialIsFollowing,
   onFollowChange,
 }: FollowButtonProps) {
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
   const [isFollowing, setIsFollowing] = useState(initialIsFollowing);
   const [isPending, setIsPending] = useState(false);
 

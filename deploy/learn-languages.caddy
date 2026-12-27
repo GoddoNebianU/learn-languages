@@ -1,0 +1,7 @@
+:43221 {
+	bind 127.0.0.1
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto https
+		flush_interval -1
+	}
+}

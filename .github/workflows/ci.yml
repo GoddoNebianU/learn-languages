@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "screenshots/**", "LICENSE"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - name: Generate Prisma client
+        working-directory: apps/server
+        run: DATABASE_URL=postgresql://localhost/build bun run db:generate
+      - run: bun run check
+      - name: Test with local PostgreSQL and Chromium
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          (cd apps/server && bunx playwright install --with-deps --only-shell chromium)
+          bun run test:e2e
+      - name: Package tested release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: bash deploy/package.sh
+      - uses: actions/upload-artifact@v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: release-${{ github.sha }}
+          path: out/release.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5

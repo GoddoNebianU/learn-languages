@@ -1,8 +1,12 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 import { useSession } from "@/lib/queries";
 import { learnLayoutRoute } from "@/routes/_learn";
-import { DecksClient } from "@/features/decks/components/decks-client";
+
+const DecksClient = lazyRouteComponent(
+  () => import("@/features/decks/components/decks-client"),
+  "DecksClient"
+);
 
 export const decksRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,

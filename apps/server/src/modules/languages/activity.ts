@@ -1,7 +1,7 @@
 import { errorMessage } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
 import { getRequestContext } from "@/modules/auth/request-context";
-import { getLanguagesDb } from "@/modules/languages/db";
+import { getDb } from "@/db";
 
 const log = createLogger({ name: "language-activity" });
 
@@ -25,7 +25,7 @@ export async function logActivity(params: LogActivityParams): Promise<void> {
       : (context?.userAgent ?? null);
 
   try {
-    await getLanguagesDb().activityLog.create({
+    await getDb().activityLog.create({
       data: {
         userId: params.userId,
         action: params.action,

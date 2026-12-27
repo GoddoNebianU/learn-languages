@@ -1,10 +1,8 @@
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { errorMessage } from "@/lib/errors";
 
 export function useFileUpload() {
-  const { t } = useTranslation();
-
   const uploadFile = (
     file: File,
     onSuccess: (url: string) => void,

@@ -18,20 +18,20 @@ export interface AiCache {
     params: Record<string, string>,
     output: T,
   ): Promise<void>;
-  normalizeText(text: string): string;
-}
-
-export function normalizeText(text: string): string {
-  return text.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
 function makeCacheKey(
   operation: string,
   params: Record<string, string>,
 ): string {
-  const sorted = Object.keys(params).sort();
-  const pairs = sorted.map((key) => `${key}=${params[key]}`).join("&");
-  return `${operation}:${pairs}`;
+  const entries = Object.keys(params)
+    .sort()
+    .map((key) => [key, params[key]]);
+  return (
+    operation +
+    ":" +
+    new Bun.CryptoHasher("sha256").update(JSON.stringify(entries)).digest("hex")
+  );
 }
 
 export function createAiCache(options: {
@@ -51,8 +51,6 @@ export function createAiCache(options: {
   }
 
   return {
-    normalizeText,
-
     async getCached<T>(
       operation: string,
       params: Record<string, string>,

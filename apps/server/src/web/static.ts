@@ -15,7 +15,7 @@ export function createSpaHandler(root: string) {
   return async (c: Context<{ Variables: AppVariables }>) => {
     const url = new URL(c.req.url);
     if (url.pathname.startsWith("/api/")) {
-      return c.json({ error: "Not Found" }, 404);
+      return c.notFound();
     }
 
     let pathname = decodeURIComponent(url.pathname);

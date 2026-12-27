@@ -1,8 +1,8 @@
 /**
  * Single flashcard — front / revealed answer, dictation and card-mode variants.
  */
-import { Card as DesignCard } from "@goddonebianu/design-system/card";
-import { VStack } from "@goddonebianu/design-system/stack";
+import { Card as DesignCard } from "@/ui/card";
+import { VStack } from "@/ui/stack";
 
 import { SpeakButtons } from "@/components/ui/speak-buttons";
 import type { Card } from "@/features/cards/types";

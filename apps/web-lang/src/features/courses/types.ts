@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const publicCourseSchema = z.object({
+const publicCourseSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
@@ -9,7 +9,7 @@ export const publicCourseSchema = z.object({
   chapterCount: z.number(),
 });
 
-export const chapterSchema = z.object({
+const chapterSchema = z.object({
   id: z.string(),
   courseId: z.string(),
   title: z.string(),
@@ -69,7 +69,7 @@ export const courseRatingSchema = z.object({
   ),
 });
 
-export const courseCommentSchema = z.object({
+const courseCommentSchema = z.object({
   id: z.string(),
   content: z.string(),
   createdAt: z.string(),
@@ -84,9 +84,8 @@ export const courseCommentSchema = z.object({
 export const courseCommentListSchema = z.array(courseCommentSchema);
 
 export type PublicCourse = z.infer<typeof publicCourseSchema>;
-export type Chapter = z.infer<typeof chapterSchema>;
-export type ChapterItem = z.infer<typeof chapterItemSchema>;
-export type CourseProgress = z.infer<typeof courseProgressSchema>;
+type Chapter = z.infer<typeof chapterSchema>;
+type ChapterItem = z.infer<typeof chapterItemSchema>;
 export type CourseRatingData = z.infer<typeof courseRatingSchema>;
 export type CourseComment = z.infer<typeof courseCommentSchema>;
 export type ChapterWithItems = Chapter & { items: ChapterItem[] };

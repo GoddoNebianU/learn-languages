@@ -1,4 +1,4 @@
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { LanguageSelector as SharedLanguageSelector } from "@/components/ui/language-selector";
 
@@ -16,8 +16,6 @@ export function DictionaryLanguageSelector({
   value,
   onChange,
 }: DictionaryLanguageSelectorProps) {
-  const { t } = useTranslation();
-
   return (
     <SharedLanguageSelector
       label={label}

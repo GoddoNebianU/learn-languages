@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 
-import { Card } from "@goddonebianu/design-system/card";
-import { cn } from "@goddonebianu/design-system/cn";
-import { Heading } from "@goddonebianu/design-system/heading";
-import { VStack } from "@goddonebianu/design-system/stack";
-import { Text } from "@goddonebianu/design-system/text";
+import { Card } from "@/ui/card";
+import { cn } from "@/ui/cn";
+import { Heading } from "@/ui/heading";
+import { VStack } from "@/ui/stack";
+import { Text } from "@/ui/text";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
 

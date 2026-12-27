@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import type { PrismaClient } from "@generated/auth/client";
+import type { PrismaClient } from "@generated/client";
 import { AppError, errorMessage } from "@/lib/errors";
 import type { Logger } from "@/lib/logger";
 import type { ServerEnv } from "@/env";

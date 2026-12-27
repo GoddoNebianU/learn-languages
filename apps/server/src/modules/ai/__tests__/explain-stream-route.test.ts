@@ -1,23 +1,9 @@
+import { Hono } from "hono";
+import type { AppVariables } from "@/types";
 import { describe, it, expect, beforeEach } from "bun:test";
 import { createAiRoutes } from "../routes";
-import type { AiEnv } from "../config";
 import type { AiCache } from "../cache/service";
 import type { RateLimitService, RateLimitStatus } from "../rate-limit/service";
-import type { AiServices } from "../services";
-import { fakeLogger } from "./helpers";
-
-const env: AiEnv = {
-  NODE_ENV: "test",
-  DATABASE_URL: "postgres://x:x@localhost:5432/x",
-  AI_SERVICE_SECRET: "test-secret",
-  LLM_API_KEY: "test-key",
-  LLM_API_URL: "https://llm.test/v1/chat/completions",
-  LLM_MODEL_NAME: "test-model",
-  LLM_MAX_TOKENS: 128,
-  TTS_API_KEY: "test-tts-key",
-  RATE_LIMIT_DAILY_LIMIT: 3000,
-};
-
 const LIMITED: RateLimitStatus = { allowed: false, used: 3000, limit: 3000 };
 
 let cached: string | null = null;
@@ -31,7 +17,6 @@ const cache: AiCache = {
     return cached === null ? null : (cached as T);
   },
   async setCached() {},
-  normalizeText: (text) => text.trim().toLowerCase().replace(/\s+/g, " "),
 };
 
 const rateLimit: RateLimitService = {
@@ -45,24 +30,27 @@ async function* fakeStream(): AsyncGenerator<string> {
   yield "generated";
 }
 
-const services: Partial<AiServices> = {
-  streamExplainText: fakeStream,
-};
-
 function postExplain(
   body: Record<string, unknown>,
-): Response | Promise<Response> {
-  const routes = createAiRoutes({
-    env,
-    logger: fakeLogger(),
-    overrides: { cache, rateLimit, services },
+  reader: string | null = "user-1",
+) {
+  const app = new Hono<{ Variables: AppVariables }>();
+  app.use("*", async (c, next) => {
+    if (reader) c.set("userId", reader);
+    await next();
   });
-  return routes.request("/explain/stream", {
+  app.route(
+    "/",
+    createAiRoutes({
+      cache,
+      rateLimit,
+      activity: { async logActivity() {} },
+      services: { streamExplainText: fakeStream },
+    }),
+  );
+  return app.request("/explain/stream", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer test-secret",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       text: "hello world",
       queryLang: "en",
@@ -112,4 +100,8 @@ describe("POST /explain/stream ordering (cache before rate limit)", () => {
     expect(getCachedCalls).toBe(0);
     expect(response.status).toBe(429);
   });
+});
+
+it("rejects a body identity without a session", async () => {
+  expect((await postExplain({ userId: "other" }, null)).status).toBe(401);
 });

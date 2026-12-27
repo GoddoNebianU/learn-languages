@@ -1,8 +1,12 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { MemorizePage } from "@/features/memorize/components/memorize-page";
 import type { MemorizeSearchParams } from "@/features/memorize/types";
 import { learnLayoutRoute } from "@/routes/_learn";
+
+const MemorizePage = lazyRouteComponent(
+  () => import("@/features/memorize/components/memorize-page"),
+  "MemorizePage"
+);
 
 function parseSearch(search: Record<string, unknown>): MemorizeSearchParams {
   // Keep the raw shape: TanStack's parser already JSON-parses numeric ids, and

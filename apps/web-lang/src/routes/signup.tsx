@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link, createRoute } from "@tanstack/react-router";
 import { AlertCircle, MailCheck } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Alert } from "@goddonebianu/design-system/alert";
-import { Button } from "@goddonebianu/design-system/button";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { StatusMessage } from "@goddonebianu/design-system/status-message";
+import { Alert } from "@/ui/alert";
+import { Button } from "@/ui/button";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { StatusMessage } from "@/ui/status-message";
 
 import { authClient } from "@/lib/auth-client";
 import { authErrorText } from "@/lib/auth-error-text";
@@ -28,7 +28,6 @@ export const signupRoute = createRoute({
 });
 
 function SignupPage() {
-  const { t } = useTranslation();
   const { redirect } = signupRoute.useSearch();
   const redirectTo = getSafeRedirectPath(redirect);
 

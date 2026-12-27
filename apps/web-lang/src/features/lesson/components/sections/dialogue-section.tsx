@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
-import { VStack, HStack } from "@goddonebianu/design-system/stack";
-import { Text } from "@goddonebianu/design-system/text";
+import { VStack, HStack } from "@/ui/stack";
+import { Text } from "@/ui/text";
 
 import { SpeakButtons } from "@/components/ui/speak-buttons";
 import { ClickableWords } from "@/components/ui/clickable-words";

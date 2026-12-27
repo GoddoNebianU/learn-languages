@@ -1,25 +1,35 @@
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { cardListSchema, type Card } from "@/features/cards/types";
+import { cardPageSchema, type Card } from "@/features/cards/types";
 
 const BATCH_SIZE = 200;
 
 /** Load every card of a deck (the action truncates each page at 200). */
-export async function loadAllCards(deckId: number, includeHidden: boolean): Promise<Card[] | null> {
+export async function loadAllCards(
+  deckId: number,
+  includeHidden: boolean,
+  onProgress?: (loaded: number, total: number) => void,
+  signal?: AbortSignal
+): Promise<Card[] | null> {
   let offset = 0;
   const allCards: Card[] = [];
 
+  let total = 0;
   while (true) {
+    signal?.throwIfAborted();
     const result = await callAction<unknown>("getCardsByDeckId", {
       deckId,
       limit: BATCH_SIZE,
       offset,
       includeHidden,
     });
-    const batch = parseActionData(cardListSchema, result);
+    const batch = parseActionData(cardPageSchema, result);
     if (!result.success || !batch) return null;
-    allCards.push(...batch);
-    if (batch.length < BATCH_SIZE) break;
+    if (batch.total !== undefined) total = batch.total;
+    allCards.push(...batch.cards);
+    signal?.throwIfAborted();
+    onProgress?.(allCards.length, total);
+    if (batch.cards.length < BATCH_SIZE || allCards.length >= total) break;
     offset += BATCH_SIZE;
   }
 

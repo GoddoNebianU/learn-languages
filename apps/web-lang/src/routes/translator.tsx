@@ -1,17 +1,15 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { TranslatorClient } from "@/features/translator/components/translator-client";
 import { learnLayoutRoute } from "@/routes/_learn";
 
 export const translatorRoute = createRoute({
   getParentRoute: () => learnLayoutRoute,
   path: "translator",
-  component: TranslatorPage,
+  component: lazyRouteComponent(
+    () => import("@/features/translator/components/translator-client"),
+    "TranslatorClient"
+  ),
   head: () => ({
     meta: [{ title: "Translator | Learn Languages" }],
   }),
 });
-
-function TranslatorPage() {
-  return <TranslatorClient />;
-}

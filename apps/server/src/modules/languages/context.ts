@@ -1,57 +1,32 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import { createMiddleware } from "hono/factory";
 import type { AppVariables } from "@/types";
 import {
+  getRequestContext,
   resolveRequestIp,
   runWithRequestContext,
-} from "@/modules/auth/request-context";
+} from "../auth/request-context";
+import type { LanguagesRoutesDeps } from "./routes";
 
-export interface LanguageContext {
-  userId: string | null;
-  headers: Headers;
-  ip: string | null;
-  userAgent: string | null;
+export function getCurrentUserId() {
+  return getRequestContext()?.userId ?? null;
 }
 
-const storage = new AsyncLocalStorage<LanguageContext>();
-
-export function runWithLanguageContext<T>(
-  context: LanguageContext,
-  fn: () => T,
-): T {
-  return storage.run(context, fn);
-}
-
-/** 当前请求用户；匿名返回 null。 */
-export async function getCurrentUserId(): Promise<string | null> {
-  return storage.getStore()?.userId ?? null;
-}
-
-export function getRequestHeaders(): Headers {
-  return storage.getStore()?.headers ?? new Headers();
-}
-
-export function getRequestIp(): string | null {
-  return storage.getStore()?.ip ?? null;
-}
-
-/**
- * sessionMiddleware 之后运行：把 `c.get("userId")` 与请求元数据放进 ALS，
- * 同时填充 server 级 request-context，供 `logActivity` 读取 IP/UA。
- */
-export function languageContextMiddleware() {
-  return createMiddleware<{ Variables: AppVariables }>(async (c, next) => {
+export function languageContextMiddleware({
+  auth,
+  ai,
+}: Pick<LanguagesRoutesDeps, "auth" | "ai">) {
+  return createMiddleware<{ Variables: AppVariables }>((c, next) => {
     const headers = c.req.raw.headers;
-    const context: LanguageContext = {
-      userId: c.get("userId") ?? null,
-      headers,
-      ip: resolveRequestIp(headers),
-      userAgent: headers.get("user-agent"),
-    };
-
-    await runWithRequestContext(
-      { headers, ip: context.ip, userAgent: context.userAgent },
-      () => runWithLanguageContext(context, () => next()),
+    return runWithRequestContext(
+      {
+        userId: c.get("userId"),
+        headers,
+        ip: resolveRequestIp(headers),
+        userAgent: headers.get("user-agent"),
+        auth,
+        ai,
+      },
+      next,
     );
   });
 }

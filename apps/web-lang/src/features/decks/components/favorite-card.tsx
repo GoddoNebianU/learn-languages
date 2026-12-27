@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Heart, Layers } from "lucide-react";
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import { callAction } from "@/lib/api";
 import type { FavoriteDeck } from "@/features/decks/types";
 
@@ -14,8 +14,7 @@ interface FavoriteCardProps {
 
 export function FavoriteCard({ favorite, onRemoveFavorite }: FavoriteCardProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
+
   const [isRemoving, setIsRemoving] = useState(false);
 
   const handleRemove = async (event: React.MouseEvent) => {

@@ -1,7 +1,7 @@
 /**
  * GrammarTable —— 语法范式表的 RTL 感知表格渲染器。
  *
- * 不复用 design-system/table：这里需要逐 cell 的 `dir` 切换
+ * 按单元格控制 `dir` 切换
  * （可选 `rtl: boolean[]` 列覆盖，或 `isUgDominant()` 启发式）。
  */
 import { EnrichedText } from "@/grammar/enriched-text";

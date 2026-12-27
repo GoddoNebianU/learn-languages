@@ -1,6 +1,6 @@
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Badge } from "@goddonebianu/design-system/badge";
+import { Badge } from "@/ui/badge";
 
 import { ClickableWords } from "@/components/ui/clickable-words";
 import { SpeakButtons } from "@/components/ui/speak-buttons";
@@ -26,8 +26,6 @@ export function DictionaryEntry({
   isLoggedIn,
   onClickWord,
 }: DictionaryEntryProps) {
-  const { t } = useTranslation();
-
   return (
     <div>
       <div className="mb-3 flex items-center gap-3">

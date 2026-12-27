@@ -1,112 +1,71 @@
 name: Deploy
-
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
 
 concurrency:
   group: deploy-learn-languages
   cancel-in-progress: false
 
-permissions:
-  contents: read
-
-env:
-  BUN_VERSION: 1.4.5
-  REMOTE_PATH: /opt/learn-languages
-
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      REVISION: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: ${{ env.BUN_VERSION }}
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Generate Prisma client
-        run: |
-          cd apps/server
-          DATABASE_URL=postgresql://ci:ci@localhost:5432/ci bun run db:generate
-
-      - name: Build web-lang
-        run: bun run --filter @lernu/web-lang build
-
-      - name: Configure SSH
+      - name: Skip superseded runs
+        id: scope
         env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event=="push" or .event=="workflow_dispatch")] | max_by(.run_number).head_sha')
+          if [[ "$latest" == "$REVISION" ]]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping $REVISION, latest passing revision is $latest"
+          fi
+      - uses: actions/download-artifact@v8.0.2
+        if: steps.scope.outputs.deploy == 'true'
+        with:
+          name: release-${{ env.REVISION }}
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Install tested release over SSH
+        if: steps.scope.outputs.deploy == 'true'
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
-          install -m 700 -d ~/.ssh
+          install -d -m 700 ~/.ssh
+          umask 077
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 644 ~/.ssh/known_hosts
-
-      - name: Upload source
+          tar -xzf release.tar.gz
+          test "$(cat release/web/revision.txt)" = "$REVISION"
+          target="$VPS_USER@$VPS_HOST"
+          ssh "$target" 'install -d -m 755 /opt/learn-languages/next'
+          rsync -a --chmod=D755,F644 --delete release/ "$target:/opt/learn-languages/next/"
+          ssh "$target" 'cd /opt/learn-languages && bash next/deploy/release.sh'
+      - name: Verify public SPA and server revisions
+        if: steps.scope.outputs.deploy == 'true'
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
+          PUBLIC_FRONTEND: ${{ secrets.PUBLIC_FRONTEND }}
         run: |
-          rsync -az --delete \
-            --exclude '.git/' \
-            --exclude 'node_modules/' \
-            --exclude '.bun/' \
-            --exclude '.husky/_/' \
-            --exclude 'apps/server/.env' \
-            --exclude 'apps/server/generated/' \
-            --exclude 'apps/server/dist/' \
-            --exclude 'music/' \
-            --exclude 'web/' \
-            ./ "$VPS_USER@$VPS_HOST:$REMOTE_PATH/"
-
-      - name: Upload SPA
-        env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-        run: |
-          rsync -az --delete apps/web-lang/dist/ "$VPS_USER@$VPS_HOST:$REMOTE_PATH/web/"
-
-      - name: Install and restart on VPS
-        env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-        run: |
-          ssh "$VPS_USER@$VPS_HOST" bash -s <<'REMOTE'
-          set -euo pipefail
-          cd /opt/learn-languages
-
-          HUSKY=0 /usr/local/bin/bun install --frozen-lockfile
-
-          cd apps/server
-          DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env)" /usr/local/bin/bun run db:generate
-
-          cd /opt/learn-languages
-          chown -R learn:learn /opt/learn-languages
-          chown root:root apps/server/.env
-          chmod 600 apps/server/.env
-
-          install -m 644 deploy/learn-languages.service deploy/learn-languages-edge.service /etc/systemd/system/
-          systemctl daemon-reload
-          systemctl restart learn-languages learn-languages-edge
-
-          for _ in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:3000/healthz >/dev/null; then
-              echo "deployment healthy"
-              exit 0
-            fi
-            sleep 1
-          done
-
-          echo "health check failed" >&2
-          systemctl status learn-languages --no-pager >&2 || true
-          exit 1
-          REMOTE
+          url="https://$PUBLIC_FRONTEND"
+          curl -fsS --max-time 15 "$url/" | grep 'id="root"'
+          test "$(curl -fsS --max-time 15 "$url/revision.txt?v=$REVISION")" = "$REVISION"
+          curl -fsS --max-time 15 "$url/readyz?v=$REVISION" | jq -e --arg sha "$REVISION" '.ok and .revision==$sha'

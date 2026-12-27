@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Heading } from "@goddonebianu/design-system/heading";
-import { Text } from "@goddonebianu/design-system/text";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Heading } from "@/ui/heading";
+import { Text } from "@/ui/text";
+import { HStack, VStack } from "@/ui/stack";
 
 import { useAudioPlayer } from "@/hooks/use-audio-player";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError } from "@/lib/auth-toast";
 import { useLessonWordExplorer } from "@/features/lesson/hooks/use-lesson-word-explorer";
 import { useLessonProgress } from "@/features/lesson/hooks/use-lesson-progress";
 import { generateExercises } from "@/features/lesson/lib/exercise-generator";
@@ -45,7 +45,6 @@ export function LessonView({
   courseLanguage,
   currentUserId,
 }: LessonViewProps) {
-  const { t } = useTranslation();
   const {
     speak,
     playOrReplay,
@@ -59,7 +58,7 @@ export function LessonView({
     seek,
     togglePlayPause,
   } = useAudioPlayer();
-  const { handleError } = useAuthToast();
+
   const isLoggedIn = currentUserId !== null;
   const { onWordClick, explorerModal } = useLessonWordExplorer(
     (courseLanguage ?? "").toLowerCase()

@@ -1,7 +1,7 @@
 import { createLogger } from "@/lib/logger";
 import { errorMessage } from "@/lib/errors";
-import type { PrismaClient } from "@generated/auth/client";
-import { Prisma } from "@generated/auth/client";
+import type { PrismaClient } from "@generated/client";
+import { Prisma } from "@generated/client";
 import { getRequestContext } from "./request-context";
 
 export const AUTH_EVENT_ACTIONS = {

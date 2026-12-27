@@ -6,7 +6,7 @@
  * Keep the mirrored shapes structurally identical.
  */
 
-export interface InflectionChainItem {
+interface InflectionChainItem {
   term: string;
   note?: string;
 }
@@ -46,9 +46,6 @@ export interface TtsOutput {
   contentType: string;
 }
 
-/** `serviceCreateCard` result (cardId is a sibling of success/message). */
 export interface CreateCardResult {
-  success: boolean;
-  message: string;
-  cardId?: number;
+  cardId: number;
 }

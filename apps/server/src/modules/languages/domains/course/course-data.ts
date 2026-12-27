@@ -1,45 +1,13 @@
+import { coursesDir } from "@/paths";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { z } from "zod";
+import { syllabusSchema, type Syllabus } from "@lernu/course/syllabus";
 import {
-  lessonContentSchema,
+  lessonFileSchema,
+  type LessonFile,
   type LessonContent,
   type VocabularyItem,
-} from "./course-content-schemas";
-
-// ============================================
-// Schema
-// ============================================
-
-const lessonMetaSchema = z.object({
-  id: z.string(),
-  file: z.string(),
-});
-
-const chapterMetaSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  lessons: z.array(lessonMetaSchema),
-});
-
-const courseMetaSchema = z.object({
-  id: z.string(),
-  course: z.object({
-    title: z.string(),
-    description: z.string(),
-    language: z.string(),
-    learnerLanguage: z.string(),
-  }),
-  chapters: z.array(chapterMetaSchema),
-});
-
-const lessonFileSchema = lessonContentSchema.extend({
-  title: z.string(),
-});
-
-// ============================================
-// 类型
-// ============================================
+} from "@lernu/course/lesson";
 
 export type OfficialCourseSummary = {
   id: string;
@@ -74,23 +42,31 @@ export type OfficialChapterItem = OfficialChapterItemSummary & {
 // 加载器（仅服务端——从磁盘读取 JSON）
 // ============================================
 
-const DATA_DIR = join(import.meta.dir, "..", "..", "data", "courses");
-const PUBLIC_DIR = join(import.meta.dir, "..", "..", "data", "public");
+export function illustrationFile(course: string, name: string) {
+  if (
+    !getCourseSlugs().includes(course) ||
+    !/^[a-zA-Z0-9_-]+-(article|dialogue)\.png$/.test(name)
+  )
+    return null;
+  const file = join(coursesDir, course, "illustrations", name);
+  return existsSync(file) ? file : null;
+}
 
-type ParsedCourseMeta = z.infer<typeof courseMetaSchema>;
-type ParsedLessonFile = z.infer<typeof lessonFileSchema>;
+const _metaCache = new Map<string, Syllabus>();
+const _lessonCache = new Map<string, LessonFile>();
 
-const _metaCache = new Map<string, ParsedCourseMeta>();
-const _lessonCache = new Map<string, ParsedLessonFile>();
-
-function loadCourseMeta(courseId: string): ParsedCourseMeta | null {
+function loadCourseMeta(courseId: string): Syllabus | null {
   if (!getCourseSlugs().includes(courseId)) return null;
   const cached = _metaCache.get(courseId);
   if (cached) return cached;
 
   try {
-    const raw = readFileSync(join(DATA_DIR, courseId, "meta.json"), "utf8");
-    const parsed = courseMetaSchema.parse(JSON.parse(raw));
+    const raw = readFileSync(
+      join(coursesDir, courseId, "syllabus.json"),
+      "utf8",
+    );
+    const parsed = syllabusSchema.parse(JSON.parse(raw));
+    if (parsed.id !== courseId) return null;
     _metaCache.set(courseId, parsed);
     return parsed;
   } catch {
@@ -98,10 +74,7 @@ function loadCourseMeta(courseId: string): ParsedCourseMeta | null {
   }
 }
 
-function loadLessonFile(
-  courseId: string,
-  file: string,
-): ParsedLessonFile | null {
+function loadLessonFile(courseId: string, file: string): LessonFile | null {
   if (!getCourseSlugs().includes(courseId)) return null;
   if (!file || file.includes("/") || file.includes("\\") || file.includes(".."))
     return null;
@@ -110,7 +83,10 @@ function loadLessonFile(
   if (cached) return cached;
 
   try {
-    const raw = readFileSync(join(DATA_DIR, courseId, file), "utf8");
+    const raw = readFileSync(
+      join(coursesDir, courseId, "lessons", file),
+      "utf8",
+    );
     const parsed = lessonFileSchema.parse(JSON.parse(raw));
     _lessonCache.set(cacheKey, parsed);
     return parsed;
@@ -124,10 +100,11 @@ let _courseSlugs: string[] | null = null;
 function getCourseSlugs(): string[] {
   if (_courseSlugs) return _courseSlugs;
   try {
-    _courseSlugs = readdirSync(DATA_DIR, { withFileTypes: true })
+    _courseSlugs = readdirSync(coursesDir, { withFileTypes: true })
       .filter(
         (e) =>
-          e.isDirectory() && existsSync(join(DATA_DIR, e.name, "meta.json")),
+          e.isDirectory() &&
+          existsSync(join(coursesDir, e.name, "syllabus.json")),
       )
       .map((e) => e.name);
   } catch {
@@ -138,20 +115,9 @@ function getCourseSlugs(): string[] {
 
 /** 返回所有官方课程的摘要。 */
 export function getAllCourses(): OfficialCourseSummary[] {
-  return getCourseSlugs().flatMap((slug) => {
-    const meta = loadCourseMeta(slug);
-    if (!meta) return [];
-    return [
-      {
-        id: meta.id,
-        title: meta.course.title,
-        description: meta.course.description,
-        language: meta.course.language,
-        learnerLanguage: meta.course.learnerLanguage,
-        chapterCount: meta.chapters.length,
-      },
-    ];
-  });
+  return getCourseSlugs()
+    .map(getCourse)
+    .filter((course) => course !== null);
 }
 
 /** 返回单个课程摘要，未找到则返回 null。 */
@@ -160,15 +126,12 @@ export function getCourse(courseId: string): OfficialCourseSummary | null {
   if (!meta) return null;
   return {
     id: meta.id,
-    title: meta.course.title,
-    description: meta.course.description,
-    language: meta.course.language,
-    learnerLanguage: meta.course.learnerLanguage,
+    ...meta.course,
     chapterCount: meta.chapters.length,
   };
 }
 
-/** 返回某课程的所有章节，按其在 meta.json 中的顺序排列。 */
+/** 返回某课程的所有章节，按其在 syllabus.json 中的顺序排列。 */
 export function getChapters(courseId: string): OfficialChapter[] {
   const meta = loadCourseMeta(courseId);
   if (!meta) return [];
@@ -191,7 +154,7 @@ export function getChapterItems(
   if (!chapter) return [];
 
   return chapter.lessons.map((lesson, i) => {
-    const file = loadLessonFile(courseId, lesson.file);
+    const file = loadLessonFile(courseId, `${lesson.id}.json`);
     return {
       id: lesson.id,
       chapterId: chapter.id,
@@ -213,9 +176,9 @@ function computeIllustration(
   const result: NonNullable<LessonContent["illustration"]> = {};
   for (const target of ILLUSTRATION_TARGETS) {
     const relPath = `courses/${courseId}/illustrations/${lessonId}-${target}.png`;
-    if (existsSync(join(PUBLIC_DIR, relPath))) {
+    if (illustrationFile(courseId, `${lessonId}-${target}.png`)) {
       result[target] = {
-        path: `/${relPath}`,
+        path: `/api/lang/${relPath}`,
         alt: `Illustration for ${target}: ${lessonTitle}`,
       };
     }
@@ -237,7 +200,7 @@ export function getChapterItem(
 
     const lesson = chapter.lessons[li];
     if (!lesson) continue;
-    const file = loadLessonFile(courseId, lesson.file);
+    const file = loadLessonFile(courseId, `${lesson.id}.json`);
     if (!file) return null;
 
     return {
@@ -286,7 +249,7 @@ export function getChapterVocabulary(
   const seen = new Set<string>();
   const merged: VocabularyItem[] = [];
   for (const lesson of chapter.lessons) {
-    const file = loadLessonFile(courseId, lesson.file);
+    const file = loadLessonFile(courseId, `${lesson.id}.json`);
     const items = file?.vocabulary?.items ?? [];
     for (const item of items) {
       const key = item.word.trim().toLowerCase();

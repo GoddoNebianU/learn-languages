@@ -1,8 +1,8 @@
 import { Fragment } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { VStack, HStack } from "@goddonebianu/design-system/stack";
-import { Text } from "@goddonebianu/design-system/text";
+import { VStack, HStack } from "@/ui/stack";
+import { Text } from "@/ui/text";
 
 import { MarkdownRenderer } from "@/components/ui/markdown-renderer";
 import { SpeakButtons } from "@/components/ui/speak-buttons";
@@ -29,7 +29,6 @@ export function ArticleSection({
   onWordClick,
   tts,
 }: ArticleSectionProps) {
-  const { t } = useTranslation();
   const fullText = paragraphs.flat().join(" ");
 
   return (

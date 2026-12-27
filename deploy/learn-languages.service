@@ -1,19 +1,21 @@
 [Unit]
-Description=Learn Languages (Bun)
+Description=Learn Languages
 After=network-online.target postgresql.service
 Wants=network-online.target
 
 [Service]
-Type=simple
 User=learn
 Group=learn
-WorkingDirectory=/opt/learn-languages
-EnvironmentFile=/opt/learn-languages/apps/server/.env
-ExecStart=/usr/local/bin/bun apps/server/src/index.ts
+WorkingDirectory=/opt/learn-languages/current
+EnvironmentFile=/etc/learn-languages.env
+EnvironmentFile=/opt/learn-languages/current/runtime.env
+ExecStart=/opt/learn-languages/current/learn-languages
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
 
 [Install]
 WantedBy=multi-user.target

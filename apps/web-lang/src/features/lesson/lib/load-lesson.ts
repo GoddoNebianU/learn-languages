@@ -1,17 +1,6 @@
-/**
- * Fetch + validate a course lesson for the reader.
- *
- * The API returns untrusted JSON. A missing course redirects to `/courses`,
- * a missing item redirects to the course detail page (matching the old Next.js
- * page). Any other transport failure is thrown so the page can show a retry.
- */
 import { ApiError, fetchCourse, fetchLessonItem } from "@/lib/api";
 import { courseResponseSchema, type PublicCourse } from "@/features/courses/types";
-import {
-  lessonContentSchema,
-  lessonItemResponseSchema,
-  type LessonItem,
-} from "@/features/lesson/types";
+import { lessonItemResponseSchema, type LessonItem } from "@/features/lesson/types";
 
 export type LessonLoadResult =
   | { kind: "lesson"; course: PublicCourse; lesson: LessonItem }
@@ -41,14 +30,5 @@ export async function loadLesson(courseId: string, itemId: string): Promise<Less
   const itemParsed = lessonItemResponseSchema.safeParse(itemPayload);
   if (!itemParsed.success) return { kind: "item-missing" };
 
-  const contentParsed = lessonContentSchema.safeParse(itemParsed.data.item.content);
-
-  return {
-    kind: "lesson",
-    course: courseParsed.data.course,
-    lesson: {
-      ...itemParsed.data.item,
-      content: contentParsed.success ? contentParsed.data : {},
-    },
-  };
+  return { kind: "lesson", course: courseParsed.data.course, lesson: itemParsed.data.item };
 }

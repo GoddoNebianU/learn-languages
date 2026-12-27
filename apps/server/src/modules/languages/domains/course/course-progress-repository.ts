@@ -1,4 +1,4 @@
-import { prisma } from "@/modules/languages/db";
+import { getDb } from "@/db";
 
 export async function repoUpsertLessonProgress(
   userId: string,
@@ -7,10 +7,13 @@ export async function repoUpsertLessonProgress(
   lastViewedAt: Date,
   completedAt: Date | null,
 ): Promise<void> {
-  await prisma.lessonProgress.upsert({
+  await getDb().lessonProgress.upsert({
     where: { userId_chapterItemId: { userId, chapterItemId } },
     create: { userId, chapterItemId, status, lastViewedAt, completedAt },
-    update: { status, lastViewedAt, completedAt },
+    update:
+      status === "COMPLETED"
+        ? { status, lastViewedAt, completedAt }
+        : { lastViewedAt },
   });
 }
 
@@ -18,7 +21,7 @@ export async function repoFindLessonProgress(
   userId: string,
   itemIds: string[],
 ) {
-  return prisma.lessonProgress.findMany({
+  return getDb().lessonProgress.findMany({
     where: { userId, chapterItemId: { in: itemIds } },
     select: {
       chapterItemId: true,
@@ -35,7 +38,7 @@ export async function repoFindUserStreak(userId: string): Promise<{
   longestStreak: number;
   lastActiveDate: Date | null;
 } | null> {
-  const profile = await prisma.userProfile.findUnique({
+  const profile = await getDb().userProfile.findUnique({
     where: { userId },
     select: { currentStreak: true, longestStreak: true, lastActiveDate: true },
   });
@@ -51,7 +54,7 @@ export async function repoUpdateUserStreak(
   longestStreak: number,
   lastActiveDate: Date,
 ): Promise<void> {
-  await prisma.userProfile.upsert({
+  await getDb().userProfile.upsert({
     where: { userId },
     create: { userId, currentStreak, longestStreak, lastActiveDate },
     update: { currentStreak, longestStreak, lastActiveDate },

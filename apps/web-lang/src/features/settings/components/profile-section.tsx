@@ -1,24 +1,22 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { Textarea } from "@/ui/textarea";
 
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
 import { sessionQueryKey } from "@/lib/queries";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleResultMessage } from "@/lib/auth-toast";
 import { currentUserProfileSchema } from "@/features/profile/types";
 
 export function ProfileSettingsForm() {
-  const { t } = useTranslation();
-  const { handleResultMessage } = useAuthToast();
   const queryClient = useQueryClient();
   const [loaded, setLoaded] = useState(false);
   const [signedIn, setSignedIn] = useState(false);

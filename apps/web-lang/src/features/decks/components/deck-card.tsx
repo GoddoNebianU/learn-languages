@@ -3,15 +3,15 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ChevronRight, Globe, GripVertical, Layers, Lock, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
+import { Button } from "@/ui/button";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
 
 import { callAction } from "@/lib/api";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError, handleResultMessage } from "@/lib/auth-toast";
 import type { Deck } from "@/features/decks/types";
 
 interface DeckCardProps {
@@ -50,10 +50,9 @@ export function SortableDeckCard(props: DeckCardProps) {
   );
 }
 
-export function DeckCard({ deck, onUpdateDeck, onDeleteDeck }: DeckCardProps) {
+function DeckCard({ deck, onUpdateDeck, onDeleteDeck }: DeckCardProps) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { handleError, handleResultMessage } = useAuthToast();
+
   const [showRenameModal, setShowRenameModal] = useState(false);
   const [renameValue, setRenameValue] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);

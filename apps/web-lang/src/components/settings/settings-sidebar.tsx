@@ -4,9 +4,9 @@
  * profile 头部来自 `GET /api/session`（用户名 / 头像）；未登录显示宿主登录链接。
  */
 import { Link, useLocation } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { cn } from "@goddonebianu/design-system/cn";
+import { cn } from "@/ui/cn";
 
 import { loginRedirectUrl } from "@/lib/config";
 import { useSession } from "@/lib/queries";
@@ -30,8 +30,7 @@ interface NavGroupData {
 }
 
 export function SettingsSidebar() {
-  const { t: tSettings } = useTranslation();
-  const tEdit = (key: string) => tSettings(`user_profile.edit.${key}`);
+  const tEdit = (key: string) => t(`user_profile.edit.${key}`);
   const { pathname } = useLocation();
   const session = useSession();
 
@@ -42,23 +41,23 @@ export function SettingsSidebar() {
 
   const groups: NavGroupData[] = [
     {
-      title: tSettings("settings.nav.groupAccount"),
+      title: t("settings.nav.groupAccount"),
       items: [
         { href: "/settings/profile", label: tEdit("profileTitle") },
         { href: "/settings/security", label: tEdit("securityTitle") },
-        { href: "/settings/usage", label: tSettings("settings.sectionUsage") },
+        { href: "/settings/usage", label: t("settings.sectionUsage") },
       ],
     },
     {
-      title: tSettings("settings.nav.groupPreferences"),
+      title: t("settings.nav.groupPreferences"),
       items: [
-        { href: "/settings/appearance", label: tSettings("settings.sectionAppearance") },
-        { href: "/settings/learning", label: tSettings("settings.sectionLearning") },
+        { href: "/settings/appearance", label: t("settings.sectionAppearance") },
+        { href: "/settings/learning", label: t("settings.sectionLearning") },
       ],
     },
     {
-      title: tSettings("settings.nav.groupDeveloper"),
-      items: [{ href: "/settings/api-keys", label: tSettings("settings.apiKeys.title") }],
+      title: t("settings.nav.groupDeveloper"),
+      items: [{ href: "/settings/api-keys", label: t("settings.apiKeys.title") }],
     },
   ];
 
@@ -97,7 +96,7 @@ export function SettingsSidebar() {
                 href={loginRedirectUrl("/settings")}
                 className="text-sm font-medium text-primary-500 hover:underline"
               >
-                {tSettings("settings.nav.signIn")}
+                {t("settings.nav.signIn")}
               </a>
             )}
           </div>

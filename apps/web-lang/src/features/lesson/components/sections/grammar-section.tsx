@@ -1,4 +1,4 @@
-import { VStack, HStack } from "@goddonebianu/design-system/stack";
+import { VStack, HStack } from "@/ui/stack";
 
 import { MarkdownRenderer } from "@/components/ui/markdown-renderer";
 import { SpeakButtons } from "@/components/ui/speak-buttons";

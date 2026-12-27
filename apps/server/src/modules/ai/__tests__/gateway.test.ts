@@ -5,11 +5,11 @@ import { AIGatewayError } from "../contracts";
 import type { AiCache } from "../cache/service";
 import type { RateLimitService } from "../rate-limit/service";
 import type { ActivityLogger } from "../activity/service";
-import { fakeLogger, fakeTracing } from "./helpers";
+import { fakeLogger } from "./helpers";
 
 const schema: z.ZodType<unknown> = z.object({ value: z.string() });
 
-function setup() {
+function setup(hit?: unknown) {
   const writes: Array<{
     operation: string;
     params: Record<string, string>;
@@ -17,7 +17,7 @@ function setup() {
   }> = [];
   const cache: AiCache = {
     async getCached<T>(): Promise<T | null> {
-      return null;
+      return hit === undefined ? null : (hit as T);
     },
     async setCached<T>(
       operation: string,
@@ -26,7 +26,6 @@ function setup() {
     ): Promise<void> {
       writes.push({ operation, params, output });
     },
-    normalizeText: (text) => text.trim().toLowerCase().replace(/\s+/g, " "),
   };
   const rateLimit: RateLimitService = {
     checkRateLimit: async () => ({ allowed: true, used: 0, limit: 3000 }),
@@ -42,7 +41,6 @@ function setup() {
       cache,
       rateLimit,
       activity,
-      tracing: fakeTracing(),
       logger: fakeLogger(),
     }),
   };
@@ -101,4 +99,20 @@ describe("runAiOperation fresh-output validation", () => {
 
     await expect(promise).rejects.toBeInstanceOf(AIGatewayError);
   });
+});
+
+it("regenerates speech only when requested", async () => {
+  const { gateway, writes } = setup({ value: "cached" });
+  const run = (refresh: boolean) =>
+    gateway.runAiOperation(
+      "tts",
+      { text: "Hello", voice: "female" },
+      refresh,
+      "reader",
+      async () => ({ value: "new" }),
+      schema,
+    );
+  expect(await run(false)).toEqual({ value: "cached" });
+  expect(await run(true)).toEqual({ value: "new" });
+  expect(writes).toHaveLength(1);
 });

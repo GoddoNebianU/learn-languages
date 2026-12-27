@@ -5,12 +5,12 @@
  * and state live in `use-word-wall` / `word-wall-layout`.
  */
 import { useLayoutEffect, useRef } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { ChevronLeft, ChevronRight, RefreshCw, RotateCcw, Shuffle } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Range } from "@goddonebianu/design-system/range";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Range } from "@/ui/range";
+import { HStack, VStack } from "@/ui/stack";
 
 import type { Card as CardData } from "@/features/cards/types";
 
@@ -36,7 +36,6 @@ export function WordWall({
   isLoggedIn,
   onPlayText,
 }: WordWallProps) {
-  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const wall = useWordWall(cards, 0, 0);
 

@@ -11,13 +11,13 @@ import { toast } from "sonner";
 
 import { callAction } from "@/lib/api";
 import { handleResultMessage } from "@/lib/auth-toast";
-import { i18n } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 import type { DictionaryItem } from "@/lib/lang-types";
 
 let toastMessages = {
-  searchFailed: i18n.t("common.searchFailed"),
-  reLookupSuccessful: i18n.t("common.reLookupSuccessful"),
-  reLookupFailed: i18n.t("common.reLookupFailed"),
+  searchFailed: t("common.searchFailed"),
+  reLookupSuccessful: t("common.reLookupSuccessful"),
+  reLookupFailed: t("common.reLookupFailed"),
 };
 
 export function setDictionaryToastMessages(messages: Partial<typeof toastMessages>) {

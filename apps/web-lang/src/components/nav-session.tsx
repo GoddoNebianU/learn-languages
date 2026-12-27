@@ -6,7 +6,7 @@
  */
 import type { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Menu } from "lucide-react";
 
 import {
@@ -14,12 +14,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@goddonebianu/design-system/dropdown-menu";
-import { navbarIconButtonClassName, navLinkClassName } from "@goddonebianu/design-system/navbar";
+} from "@/ui/dropdown-menu";
+import { navbarIconButtonClassName, navLinkClassName } from "@/ui/navbar";
 
 import { loginRedirectUrl } from "@/lib/config";
 
-export type NavMenuTo = "/settings" | "/profile";
+type NavMenuTo = "/settings" | "/settings/profile";
 
 /** 移动端下拉菜单中的单条导航。`to` = 本地路由，`href` = 外部锚点。 */
 export interface NavigationItem {
@@ -70,7 +70,6 @@ export function MobileMenuSession({
   loggedOutItems,
   initialSession,
 }: MobileMenuSessionProps) {
-  const { t } = useTranslation();
   const items = initialSession ? loggedInItems : loggedOutItems;
 
   return (

@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { Modal } from "@/ui/modal";
+import { HStack } from "@/ui/stack";
 
 import { callAction } from "@/lib/api";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleError } from "@/lib/auth-toast";
 import type { Card } from "@/features/cards/types";
 import { useMeaningsForm } from "@/features/cards/hooks/use-meanings-form";
 import { MeaningsEditor } from "@/features/cards/components/meanings-editor";
@@ -23,9 +23,6 @@ interface EditCardModalProps {
 }
 
 export function EditCardModal({ isOpen, onClose, card, onUpdated }: EditCardModalProps) {
-  const { t } = useTranslation();
-  const { handleError } = useAuthToast();
-
   const [word, setWord] = useState("");
   const [ipa, setIpa] = useState("");
   const {

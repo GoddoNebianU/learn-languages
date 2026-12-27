@@ -1,9 +1,9 @@
 /** Save-as-card modal for the translator (deck picker + front/back preview). */
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Modal } from "@goddonebianu/design-system/modal";
-import { Select } from "@goddonebianu/design-system/select";
+import { Button } from "@/ui/button";
+import { Modal } from "@/ui/modal";
+import { Select } from "@/ui/select";
 
 import type { Deck } from "@/features/decks/types";
 
@@ -30,8 +30,6 @@ export function SaveCardModal({
   onSave,
   isSaving,
 }: SaveCardModalProps) {
-  const { t } = useTranslation();
-
   return (
     <Modal open={open} onClose={onClose} size="sm">
       <div className="p-6">

@@ -1,8 +1,12 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 
-import { DictionaryClient } from "@/features/dictionary/components/dictionary-client";
 import type { DictionarySearchParams } from "@/features/dictionary/types";
 import { learnLayoutRoute } from "@/routes/_learn";
+
+const DictionaryClient = lazyRouteComponent(
+  () => import("@/features/dictionary/components/dictionary-client"),
+  "DictionaryClient"
+);
 
 /** TanStack JSON-parses numeric-looking values, so normalize strings/numbers. */
 function readString(value: unknown): string | undefined {

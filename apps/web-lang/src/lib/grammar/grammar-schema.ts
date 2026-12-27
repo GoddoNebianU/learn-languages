@@ -64,7 +64,6 @@ export const manifestSchema = z.object({
 
 export type GrammarBlock = z.infer<typeof blockSchema>;
 export type GrammarPage = z.infer<typeof grammarPageSchema>;
-export type GrammarManifest = z.infer<typeof manifestSchema>;
 export type GrammarManifestEntry = z.infer<typeof manifestEntrySchema>;
 
 /** table block 收窄类型——渲染器用的便捷类型。 */

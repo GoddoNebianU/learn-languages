@@ -29,7 +29,7 @@ export type TSharedTranslationResult = {
   targetIpa: string;
 };
 
-export const sharedTranslationResultSchema: z.ZodType<TSharedTranslationResult> =
+const sharedTranslationResultSchema: z.ZodType<TSharedTranslationResult> =
   z.object({
     sourceText: z.string(),
     translatedText: z.string(),
@@ -44,12 +44,12 @@ export type TtsOutput = {
   contentType: string;
 };
 
-export const ttsOutputSchema: z.ZodType<TtsOutput> = z.object({
+const ttsOutputSchema: z.ZodType<TtsOutput> = z.object({
   audio: z.string(),
   contentType: z.string(),
 });
 
-export type InflectionChainItem = {
+type InflectionChainItem = {
   term: string;
   note?: string;
 };
@@ -59,11 +59,10 @@ export type InflectionNoteData = {
   chain: InflectionChainItem[];
 };
 
-export const inflectionChainItemSchema: z.ZodType<InflectionChainItem> =
-  z.object({
-    term: z.string(),
-    note: z.string().optional(),
-  });
+const inflectionChainItemSchema: z.ZodType<InflectionChainItem> = z.object({
+  term: z.string(),
+  note: z.string().optional(),
+});
 
 export const inflectionNoteSchema: z.ZodType<InflectionNoteData> = z.object({
   leadIn: z.string(),
@@ -82,23 +81,22 @@ export type ServiceOutputLookUp = {
   inflectionNote?: InflectionNoteData;
 };
 
-export const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> =
-  z.object({
-    standardForm: z.string(),
-    entries: z.array(
-      z.object({
-        ipa: z.string().optional(),
-        definition: z.string(),
-        partOfSpeech: z.string().optional(),
-        example: z.string(),
-        exampleTranslation: z.string().optional(),
-      }),
-    ),
-    inflectionNote: inflectionNoteSchema
-      .nullable()
-      .optional()
-      .transform((v) => v ?? undefined),
-  });
+const serviceOutputLookUpSchema: z.ZodType<ServiceOutputLookUp> = z.object({
+  standardForm: z.string(),
+  entries: z.array(
+    z.object({
+      ipa: z.string().optional(),
+      definition: z.string(),
+      partOfSpeech: z.string().optional(),
+      example: z.string(),
+      exampleTranslation: z.string().optional(),
+    }),
+  ),
+  inflectionNote: inflectionNoteSchema
+    .nullable()
+    .optional()
+    .transform((v) => v ?? undefined),
+});
 
 export type ServiceOutputExplain = string;
 
@@ -106,7 +104,7 @@ export const serviceOutputExplainSchema: z.ZodType<ServiceOutputExplain> = z
   .string()
   .min(1);
 
-export const OPERATION_SCHEMAS = {
+const OPERATION_SCHEMAS = {
   translate: sharedTranslationResultSchema,
   dictionary: serviceOutputLookUpSchema,
   ipa: z.string(),

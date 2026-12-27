@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export type TtsVoice = "male" | "female";
-export const DEFAULT_TTS_VOICE: TtsVoice = "female";
 
 const audioOutputSchema = z.union([
   z.string(),

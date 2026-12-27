@@ -1,55 +1,100 @@
-import type { AiServices, AiUsage } from "@/modules/ai/services";
-import { AIGatewayError } from "@/modules/ai/contracts";
-import { AppError, errorMessage, type ErrorCode } from "@/lib/errors";
-import { getCurrentUserId } from "@/modules/languages/context";
-import { createLogger } from "@/modules/languages/logging";
+import { z } from "zod";
+import { getRequestContext } from "../auth/request-context";
+import {
+  AIGatewayError,
+  getOperationSchema,
+  type AiOperation,
+} from "../ai/contracts";
+import type { AiServices } from "../ai/services";
+import { AppError } from "@/lib/errors";
+import { validate } from "./validate";
+import { requireActionUser } from "./action-result";
 
-const log = createLogger("language-ai");
-
-let services: AiServices | null = null;
-
-/** router 创建时注入进程内 AI 服务（translate/dictionary/ipa/language/tts/explain/usage）。 */
-export function configureLanguagesAi(next: AiServices): void {
-  services = next;
-}
-
-export function getLanguagesAi(): AiServices {
-  if (!services) {
+function getLanguagesAi() {
+  const ai = getRequestContext()?.ai;
+  if (!ai)
     throw new AppError("SERVICE_UNAVAILABLE", "AI services are not configured");
-  }
-  return services;
+  return ai;
 }
 
-/** AI 操作需要已登录用户；与旧 `callAI` 的认证门控一致。 */
-export async function requireAiUserId(): Promise<string> {
-  const userId = await getCurrentUserId();
-  if (!userId) {
-    throw new AppError("UNAUTHORIZED", "Unauthorized");
-  }
-  return userId;
-}
-
-const AI_ERROR_CODE: Record<string, ErrorCode> = {
-  UNAUTHORIZED: "UNAUTHORIZED",
-  RATE_LIMITED: "RATE_LIMITED",
-  BAD_REQUEST: "BAD_REQUEST",
-  UPSTREAM_ERROR: "UPSTREAM_ERROR",
-  SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
-};
-
-/** 把 AI 网关错误映射成受控的 AppError，保持 ActionResult 的 `code` 透传。 */
-export function rethrowAsAppError(error: unknown): never {
-  if (error instanceof AIGatewayError) {
-    throw new AppError(
-      AI_ERROR_CODE[error.code] ?? "UPSTREAM_ERROR",
-      error.message,
+function operation<T extends Record<string, string | boolean | undefined>>(
+  name: Exclude<AiOperation, "explain">,
+  schema: z.ZodType<T>,
+  execute: (services: AiServices, input: T) => Promise<unknown>,
+) {
+  return async (body: unknown) => {
+    const userId = requireActionUser();
+    const input = validate(body, schema);
+    const { gateway, services } = getLanguagesAi();
+    const { forceRefresh, ...values } = input;
+    const params = Object.fromEntries(
+      Object.entries(values)
+        .filter(([, v]) => v !== undefined)
+        .map(([k, v]) => [k, String(v)]),
     );
-  }
-  log.error("AI call failed", { error: errorMessage(error) });
-  throw new AppError("UPSTREAM_ERROR", "AI request failed");
+    try {
+      const data = await gateway.runAiOperation(
+        name,
+        params,
+        forceRefresh === true,
+        userId,
+        () => execute(services, input),
+        getOperationSchema(name),
+      );
+      return { success: true, message: "OK", data };
+    } catch (error) {
+      if (error instanceof AIGatewayError)
+        throw new AppError(error.code, error.message);
+      throw new AppError("UPSTREAM_ERROR", "AI request failed");
+    }
+  };
 }
 
-/** 用户级 AI 用量（profile 统计与 usage 页面共用）。 */
-export async function getAiUserStats(userId: string): Promise<AiUsage> {
-  return getLanguagesAi().getUsage(userId);
-}
+const text = z.string().trim().min(1);
+const language = text.max(20);
+const refresh = z.boolean().default(false);
+const translation = z.object({
+  sourceText: text.max(1000),
+  sourceLanguage: language.default("auto"),
+  targetLanguage: language,
+  needIpa: z.boolean().default(true),
+  forceRefresh: refresh,
+});
+const lookup = z.object({
+  text,
+  queryLang: text,
+  definitionLang: text,
+  context: z.string().max(500).optional(),
+  forceRefresh: refresh,
+});
+const simple = z.object({ text });
+const speech = simple.extend({
+  forceRefresh: refresh,
+  voice: z.enum(["male", "female"]).default("female"),
+});
+
+export const aiActions = {
+  translateText: operation("translate", translation, (ai, input) =>
+    ai.translateText(input),
+  ),
+  lookUpDictionary: operation("dictionary", lookup, (ai, input) =>
+    ai.genDictionary(input),
+  ),
+  genIPA: operation("ipa", simple, (ai, input) => ai.genIPA(input)),
+  genLanguage: operation("language", simple, (ai, input) =>
+    ai.genLanguage(input),
+  ),
+  synthesizeTts: operation("tts", speech, (ai, { text, voice }) =>
+    ai.ttsExecutor(text, voice),
+  ),
+  async getUsage() {
+    const userId = requireActionUser();
+    const { used, limit } =
+      await getLanguagesAi().rateLimit.checkRateLimit(userId);
+    return {
+      success: true,
+      message: "OK",
+      data: { used, limit, remaining: Math.max(0, limit - used) },
+    };
+  },
+};

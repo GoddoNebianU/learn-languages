@@ -1,14 +1,15 @@
+import { useCapabilities } from "@/lib/queries";
 import { useEffect, useState } from "react";
 import { Link, createRoute } from "@tanstack/react-router";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Alert } from "@goddonebianu/design-system/alert";
-import { Button } from "@goddonebianu/design-system/button";
-import { Field } from "@goddonebianu/design-system/field";
-import { Input } from "@goddonebianu/design-system/input";
-import { StatusMessage } from "@goddonebianu/design-system/status-message";
+import { Alert } from "@/ui/alert";
+import { Button } from "@/ui/button";
+import { Field } from "@/ui/field";
+import { Input } from "@/ui/input";
+import { StatusMessage } from "@/ui/status-message";
 
 import { authClient } from "@/lib/auth-client";
 import { isEmailNotVerifiedError } from "@/lib/auth-error-message";
@@ -35,7 +36,7 @@ export const loginRoute = createRoute({
 });
 
 function LoginPage() {
-  const { t } = useTranslation();
+  const { signup } = useCapabilities();
   const { redirect } = loginRoute.useSearch();
   const redirectTo = getSafeRedirectPath(redirect);
 
@@ -224,13 +225,15 @@ function LoginPage() {
         </Button>
       </form>
 
-      <Link
-        to="/signup"
-        search={{ redirect: redirectTo ?? undefined }}
-        className={`${authLinkClassName} text-center`}
-      >
-        {t("auth.noAccountLink")}
-      </Link>
+      {signup && (
+        <Link
+          to="/signup"
+          search={{ redirect: redirectTo ?? undefined }}
+          className={`${authLinkClassName} text-center`}
+        >
+          {t("auth.noAccountLink")}
+        </Link>
+      )}
     </AuthLayout>
   );
 }

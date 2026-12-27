@@ -5,26 +5,25 @@
  * copy), language chips plus free-text overrides, and a save-as-card modal.
  */
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Copy, Plus } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Textarea } from "@goddonebianu/design-system/textarea";
+import { Button } from "@/ui/button";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { Textarea } from "@/ui/textarea";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import { SpeakButtons } from "@/components/ui/speak-buttons";
 import type { CardType } from "@/features/cards/types";
 import { useAudioPlayer } from "@/hooks/use-audio-player";
 import { useMyDecks } from "@/hooks/use-my-decks";
-import { useCapabilities, useSession } from "@/lib/queries";
-import { useAuthToast } from "@/lib/use-auth-toast";
-import { callAction, callRawAction } from "@/lib/api";
+import { useSession } from "@/lib/queries";
+import { handleResultMessage, showLoginToast, handleError } from "@/lib/auth-toast";
+import { callAction } from "@/lib/api";
 import { formatIpaDisplay } from "@/lib/ipa";
 import type { CreateCardResult, TranslationResult } from "@/lib/lang-types";
-import { DEFAULT_TTS_VOICE } from "@/lib/preferences";
 
 import { SaveCardModal } from "./save-card-modal";
 
@@ -35,11 +34,8 @@ interface LastTranslation {
 }
 
 export function TranslatorClient() {
-  const { t } = useTranslation();
   const session = useSession();
-  const capabilities = useCapabilities();
-  const noSignup = !capabilities.signup;
-  const isLoggedIn = noSignup || session.user !== null;
+  const isLoggedIn = session.user !== null;
   const decks = useMyDecks(isLoggedIn);
 
   const [inputText, setInputText] = useState("");
@@ -51,8 +47,7 @@ export function TranslatorClient() {
   const [processing, setProcessing] = useState(false);
   const [lastTranslation, setLastTranslation] = useState<LastTranslation | null>(null);
 
-  const { speak, isLoading: isTtsLoading } = useAudioPlayer();
-  const { handleResultMessage, showLoginToast, handleError } = useAuthToast();
+  const { speak, playOrReplay, isLoading: isTtsLoading } = useAudioPlayer();
 
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -71,7 +66,7 @@ export function TranslatorClient() {
       return;
     }
     try {
-      await speak(text, DEFAULT_TTS_VOICE, forceRefresh);
+      await (forceRefresh ? speak : playOrReplay)(text);
     } catch (error) {
       handleError(error, t("translator.audioFailed"));
     }
@@ -85,7 +80,7 @@ export function TranslatorClient() {
     const effectiveSourceLanguage = customSourceLanguage.trim() || sourceLanguage;
     const effectiveTargetLanguage = customTargetLanguage.trim() || targetLanguage;
 
-    const forceRetranslate =
+    const forceRefresh =
       lastTranslation?.sourceText === sourceText &&
       lastTranslation.sourceLanguage === effectiveSourceLanguage &&
       lastTranslation.targetLanguage === effectiveTargetLanguage;
@@ -94,7 +89,7 @@ export function TranslatorClient() {
       const result = await callAction<TranslationResult>("translateText", {
         sourceText,
         targetLanguage: effectiveTargetLanguage,
-        forceRetranslate,
+        forceRefresh,
         needIpa: true,
         sourceLanguage: effectiveSourceLanguage === "Auto" ? undefined : effectiveSourceLanguage,
       });
@@ -150,7 +145,7 @@ export function TranslatorClient() {
         cardType = "PHRASE";
       }
 
-      const result = await callRawAction<CreateCardResult>("createCard", {
+      const result = await callAction<CreateCardResult>("createCard", {
         deckId,
         word: sourceText,
         ipa: translationResult.sourceIpa || null,

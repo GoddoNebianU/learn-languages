@@ -1,22 +1,22 @@
 import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Flame, Globe, Search } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { Input } from "@goddonebianu/design-system/input";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { EmptyState } from "@/ui/empty-state";
+import { IconButton } from "@/ui/icon-button";
+import { Input } from "@/ui/input";
+import { Skeleton } from "@/ui/skeleton";
+import { HStack, VStack } from "@/ui/stack";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
-import { callAction } from "@/lib/api";
+import { PageHeader } from "@/ui/page-header";
+import { callAction,fetchCourses,fetchCourseSearch } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { publicCourseListSchema, streakSchema, type PublicCourse } from "@/features/courses/types";
+import { courseListResponseSchema,publicCourseListSchema, streakSchema, type PublicCourse } from "@/features/courses/types";
 
 interface Streak {
   currentStreak: number;
@@ -26,7 +26,6 @@ interface Streak {
 type TabKey = "explore" | "enrolled";
 
 function CourseCard({ course }: { course: PublicCourse }) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -61,7 +60,6 @@ function CourseCard({ course }: { course: PublicCourse }) {
 }
 
 function CourseGrid({ courses }: { courses: PublicCourse[] }) {
-  const { t } = useTranslation();
   if (courses.length === 0) {
     return (
       <EmptyState
@@ -84,7 +82,6 @@ interface CoursesClientProps {
 }
 
 export function CoursesClient({ isLoggedIn }: CoursesClientProps) {
-  const { t } = useTranslation();
   const [tab, setTab] = useState<TabKey>("explore");
   const [publicCourses, setPublicCourses] = useState<PublicCourse[]>([]);
   const [enrolledCourses, setEnrolledCourses] = useState<PublicCourse[]>([]);
@@ -97,11 +94,8 @@ export function CoursesClient({ isLoggedIn }: CoursesClientProps) {
     let cancelled = false;
     (async () => {
       try {
-        const result = await callAction<unknown>("getPublicCourses");
-        if (cancelled) return;
-        const data = parseActionData(publicCourseListSchema, result);
-        if (data) setPublicCourses(data);
-        else toast.error(t("common.loadFailed"));
+        const {courses}=courseListResponseSchema.parse(await fetchCourses());
+        if(!cancelled)setPublicCourses(courses);
       } catch {
         if (!cancelled) toast.error(t("common.loadFailed"));
       }
@@ -155,12 +149,9 @@ export function CoursesClient({ isLoggedIn }: CoursesClientProps) {
   const handleSearch = async () => {
     setLoading(true);
     try {
-      const result = await callAction<unknown>(
-        searchQuery.trim() ? "searchPublicCourses" : "getPublicCourses",
-        searchQuery.trim() ? { query: searchQuery.trim() } : {}
-      );
-      const data = parseActionData(publicCourseListSchema, result);
-      if (data) setPublicCourses(data);
+      const query=searchQuery.trim();
+      const payload=query?await fetchCourseSearch(query):await fetchCourses();
+      setPublicCourses(courseListResponseSchema.parse(payload).courses);
     } catch {
       toast.error(t("common.loadFailed"));
     } finally {

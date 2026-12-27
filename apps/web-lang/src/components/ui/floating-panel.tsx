@@ -3,10 +3,10 @@
  */
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { IconButton } from "@goddonebianu/design-system/icon-button";
-import { cn } from "@goddonebianu/design-system/cn";
+import { IconButton } from "@/ui/icon-button";
+import { cn } from "@/ui/cn";
 
 export interface FloatingPanelProps {
   header: ReactNode;
@@ -23,8 +23,6 @@ export function FloatingPanel({
   children,
   className,
 }: FloatingPanelProps) {
-  const { t } = useTranslation();
-
   return (
     <div
       className={cn(

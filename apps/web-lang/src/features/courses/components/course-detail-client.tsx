@@ -10,20 +10,20 @@ import {
   MessagesSquare,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { toast } from "sonner";
 
-import { Badge } from "@goddonebianu/design-system/badge";
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { EmptyState } from "@goddonebianu/design-system/empty-state";
-import { Progress } from "@goddonebianu/design-system/progress";
-import { Spinner } from "@goddonebianu/design-system/spinner";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Badge } from "@/ui/badge";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { EmptyState } from "@/ui/empty-state";
+import { Progress } from "@/ui/progress";
+import { Spinner } from "@/ui/spinner";
+import { HStack, VStack } from "@/ui/stack";
 
 import { callAction } from "@/lib/api";
 import { parseActionData } from "@/lib/action-data";
-import { useAuthToast } from "@/lib/use-auth-toast";
+import { handleResultMessage } from "@/lib/auth-toast";
 import {
   courseProgressSchema,
   enrollmentSchema,
@@ -47,8 +47,7 @@ function ItemTypeIcon({ type }: { type: string }) {
 }
 
 export function CourseDetailClient({ course, chapters, currentUserId }: CourseDetailClientProps) {
-  const { t } = useTranslation();
-  const { handleResultMessage } = useAuthToast();
+
   const [enrolled, setEnrolled] = useState(false);
   const [enrollLoading, setEnrollLoading] = useState(true);
   const [togglingEnroll, setTogglingEnroll] = useState(false);

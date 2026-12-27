@@ -7,17 +7,16 @@
  */
 import { useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { Check, Layers, LayoutGrid, Square } from "lucide-react";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Segmented } from "@goddonebianu/design-system/segmented";
-import { Skeleton } from "@goddonebianu/design-system/skeleton";
-import { HStack, VStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Segmented } from "@/ui/segmented";
+import { Skeleton } from "@/ui/skeleton";
+import { HStack, VStack } from "@/ui/stack";
 
 import type { Card as CardData } from "@/features/cards/types";
 import { useAudioPlayer } from "@/hooks/use-audio-player";
-import { DEFAULT_TTS_VOICE } from "@/lib/preferences";
 
 import { useMemorizeCards } from "../hooks/use-memorize-cards";
 import { SingleCardView } from "./single-card-view";
@@ -33,12 +32,11 @@ interface MemorizeProps {
 type ViewMode = "single" | "wall";
 
 export function Memorize({ deckId, deckName, currentUserId, initialCards }: MemorizeProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const controller = useMemorizeCards(deckId, initialCards);
   const { cards, currentIndex, isLoading, error, total, loaded, progress } = controller;
-  const { speak, replay, reset, isLoading: isAudioLoading } = useAudioPlayer();
+  const { speak, playOrReplay, reset, isLoading: isAudioLoading } = useAudioPlayer();
   const loadedTextRef = useRef("");
   const [viewMode, setViewMode] = useState<ViewMode>("single");
 
@@ -50,18 +48,9 @@ export function Memorize({ deckId, deckName, currentUserId, initialCards }: Memo
   const playTTS = async (text: string, regenerate = false) => {
     if (isAudioLoading) return;
 
-    if (!regenerate && loadedTextRef.current === text) {
-      try {
-        await replay();
-        return;
-      } catch (error) {
-        console.debug("TTS replay failed, falling back to full synthesis", error);
-      }
-    }
-
-    loadedTextRef.current = text;
     try {
-      await speak(text, DEFAULT_TTS_VOICE, regenerate);
+      await (regenerate ? speak : playOrReplay)(text);
+      loadedTextRef.current = text;
     } catch (error) {
       console.error("TTS playback failed", error);
     }

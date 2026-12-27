@@ -6,20 +6,20 @@
  */
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { Card } from "@goddonebianu/design-system/card";
-import { HStack } from "@goddonebianu/design-system/stack";
+import { Button } from "@/ui/button";
+import { Card } from "@/ui/card";
+import { HStack } from "@/ui/stack";
 
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { PageHeader } from "@/ui/page-header";
 import {
   setDictionaryToastMessages,
   useDictionaryStore,
 } from "@/features/dictionary/stores/dictionary-store";
 import type { DictionarySearchParams } from "@/features/dictionary/types";
-import { useCapabilities, useSession } from "@/lib/queries";
+import { useSession } from "@/lib/queries";
 import { useMyDecks } from "@/hooks/use-my-decks";
 
 import { DictionaryLanguageSelector } from "./dictionary-language-selector";
@@ -33,14 +33,11 @@ interface DictionaryClientProps {
 type DictionaryMode = "normal" | "reading";
 
 export function DictionaryClient({ searchParams }: DictionaryClientProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const session = useSession();
-  const capabilities = useCapabilities();
 
   const isReadingMode = searchParams.mode === "reading";
-  const noSignup = !capabilities.signup;
-  const isLoggedIn = noSignup || session.user !== null;
+  const isLoggedIn = session.user !== null;
   const decks = useMyDecks(isLoggedIn);
 
   const { queryLang, definitionLang, setQueryLang, setDefinitionLang } = useDictionaryStore(

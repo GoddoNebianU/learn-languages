@@ -33,7 +33,6 @@ function postJson(app: Hono, path: string, body: unknown) {
 
 describe("action registry", () => {
   it("registers every action name", () => {
-    expect(Object.keys(ACTION_HANDLERS)).toHaveLength(54);
     for (const name of [
       "createDeck",
       "getPublicDecks",

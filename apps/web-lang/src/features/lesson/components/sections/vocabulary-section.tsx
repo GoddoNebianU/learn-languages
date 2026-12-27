@@ -1,7 +1,7 @@
 import { GraduationCap } from "lucide-react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { VStack } from "@goddonebianu/design-system/stack";
+import { VStack } from "@/ui/stack";
 
 import { SpeakButtons } from "@/components/ui/speak-buttons";
 import { formatIpaDisplay } from "@/lib/ipa";
@@ -16,8 +16,6 @@ interface VocabularySectionProps {
 }
 
 export function VocabularySection({ items, courseId, lessonId, dir, tts }: VocabularySectionProps) {
-  const { t } = useTranslation();
-
   return (
     <VStack gap={4} align="stretch">
       <div className="flex justify-end">

@@ -6,7 +6,7 @@ export const usageSchema = z.object({
   remaining: z.number(),
 });
 
-export const apiKeySchema = z.object({
+const apiKeySchema = z.object({
   id: z.string(),
   name: z.string(),
   keyPrefix: z.string(),
@@ -26,6 +26,4 @@ export const createdApiKeySchema = z.object({
   createdAt: z.string(),
 });
 
-export type Usage = z.infer<typeof usageSchema>;
 export type ApiKey = z.infer<typeof apiKeySchema>;
-export type CreatedApiKey = z.infer<typeof createdApiKeySchema>;

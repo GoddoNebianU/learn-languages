@@ -11,7 +11,7 @@ function toSeconds(timeStr: string): number {
   );
 }
 
-export function parseSrt(data: string): SubtitleEntry[] {
+function parseSrt(data: string): SubtitleEntry[] {
   const lines = data.split(/\r?\n/);
   const result: SubtitleEntry[] = [];
   const timeRe = /(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})/;

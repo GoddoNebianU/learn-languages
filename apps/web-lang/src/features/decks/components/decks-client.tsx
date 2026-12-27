@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
-import { Button } from "@goddonebianu/design-system/button";
-import { PageHeader } from "@goddonebianu/design-system/page-header";
+import { Button } from "@/ui/button";
+import { PageHeader } from "@/ui/page-header";
 
 import { SignInPrompt } from "@/components/sign-in-prompt";
 import { MyDecksTab } from "@/features/decks/components/my-decks-tab";
@@ -16,7 +16,6 @@ interface DecksClientProps {
 }
 
 export function DecksClient({ userId }: DecksClientProps) {
-  const { t } = useTranslation();
   const [tab, setTab] = useState<DecksTab>(userId ? "my" : "explore");
 
   return (
@@ -66,7 +65,7 @@ export function DecksClient({ userId }: DecksClientProps) {
 
       <div className={tab === "favorites" ? "" : "hidden"}>
         {userId ? (
-          <FavoritesTab tab={tab} />
+          <FavoritesTab userId={userId} tab={tab} />
         ) : (
           <SignInPrompt
             message={t("decks.loginRequired", { tab: t("decks.favoritesTab") })}

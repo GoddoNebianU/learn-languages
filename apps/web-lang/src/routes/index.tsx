@@ -1,5 +1,5 @@
 import { Link, createRoute } from "@tanstack/react-router";
-import { useTranslation } from "@lernu/i18n/react";
+import { t } from "@/lib/i18n";
 
 import { rootRoute } from "@/routes/root";
 
@@ -52,8 +52,6 @@ export const indexRoute = createRoute({
 });
 
 function HomePage() {
-  const { t } = useTranslation();
-
   return (
     <>
       <div className="flex min-h-[75dvh] w-full items-center justify-center bg-primary-500 text-white">

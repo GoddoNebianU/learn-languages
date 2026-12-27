@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "bun:test";
 import { createLlmClient } from "../orchestrators/llm";
 import type { LlmConfig } from "../orchestrators/llm";
 import type { FetchLike } from "../fetch";
-import { fakeLogger, fakeTracing } from "./helpers";
+import { fakeLogger } from "./helpers";
 
 const config: LlmConfig = {
   apiKey: "test-key",
@@ -37,7 +37,6 @@ function client() {
   return createLlmClient({
     config,
     logger: fakeLogger(),
-    tracing: fakeTracing(),
     fetch: fakeFetch,
   });
 }
@@ -86,4 +85,25 @@ describe("getAnswerStream request body", () => {
     expect(requestBody().max_tokens).toBe(777);
     expect(requestBody().stream).toBe(true);
   });
+});
+
+it("reads UTF-8 split across SSE chunks and an unterminated final line", async () => {
+  const bytes = new TextEncoder().encode(
+    'data: {"choices":[{"delta":{"content":"你"}}]}\r\n\r\ndata: {"choices":[{"delta":{"content":"好"}}]}',
+  );
+  nextResponse = async () =>
+    new Response(
+      new ReadableStream({
+        start(controller) {
+          for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+          controller.close();
+        },
+      }),
+    );
+  const parts = [];
+  for await (const part of client().getAnswerStream([
+    { role: "user", content: "hi" },
+  ]))
+    parts.push(part);
+  expect(parts.join("")).toBe("你好");
 });

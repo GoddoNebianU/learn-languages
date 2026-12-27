@@ -1,25 +1,12 @@
-/**
- * IPA / language detection actions.
- *
- * The server handlers return a bare string (`""` on failure), so they need the
- * raw RPC helper rather than `callAction`.
- */
-import { callRawAction } from "@/lib/api";
+import { callAction } from "@/lib/api";
 
-export async function genIPA(text: string): Promise<string> {
+async function generate(action: "genIPA" | "genLanguage", text: string) {
   try {
-    const result = await callRawAction<unknown>("genIPA", { text });
-    return typeof result === "string" ? result : "";
+    const { data } = await callAction<unknown>(action, { text });
+    return typeof data === "string" ? data : "";
   } catch {
     return "";
   }
 }
-
-export async function genLanguage(text: string): Promise<string> {
-  try {
-    const result = await callRawAction<unknown>("genLanguage", { text });
-    return typeof result === "string" ? result : "";
-  } catch {
-    return "";
-  }
-}
+export const genIPA = (text: string) => generate("genIPA", text);
+export const genLanguage = (text: string) => generate("genLanguage", text);

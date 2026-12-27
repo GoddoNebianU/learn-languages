@@ -1,32 +1,22 @@
-import { useEffect, useState } from "react";
-import { useTranslation } from "@lernu/i18n/react";
+import { useQuery } from "@tanstack/react-query";
+import { useSession } from "@/lib/queries";
+import { t } from "@/lib/i18n";
 
-import { Card } from "@goddonebianu/design-system/card";
+import { Card } from "@/ui/card";
 
 import { callAction } from "@/lib/api";
-import { parseActionData } from "@/lib/action-data";
-import { usageSchema, type Usage } from "@/features/settings/types";
+
+import { usageSchema } from "@/features/settings/types";
 
 export function UsageSection() {
-  const { t } = useTranslation();
-  const [usage, setUsage] = useState<Usage | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const result = await callAction<unknown>("getUsage");
-        const data = parseActionData(usageSchema, result);
-        if (!cancelled) setUsage(data);
-      } catch {
-        if (!cancelled) setUsage(null);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+  const { user } = useSession();
+  const { data: usage, isError } = useQuery({
+    queryKey: ["usage", user?.id],
+    enabled: !!user,
+    staleTime: 0,
+    queryFn: async () => usageSchema.parse((await callAction("getUsage")).data),
+  });
+  if (isError) return <p role="alert">{t("common.loadFailed")}</p>;
   if (!usage) return null;
 
   const percentage = usage.limit > 0 ? Math.min(100, (usage.used / usage.limit) * 100) : 0;

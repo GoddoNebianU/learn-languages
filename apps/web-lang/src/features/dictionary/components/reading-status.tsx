@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AlertCircle, CheckCircle2, ClipboardPaste } from "lucide-react";
 
-import { Spinner } from "@goddonebianu/design-system/spinner";
+import { Spinner } from "@/ui/spinner";
 
 export type ProcessingState = "idle" | "looking-up" | "saving" | "done" | "error";
 

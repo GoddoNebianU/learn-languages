@@ -1,7 +1,8 @@
-Dockerfile
-**/Dockerfile
+**/generated/
+**/dist/
+out/
+courses/
 *.sql
-**/*.sql
-
-# 工具会话残留
 .playwright-mcp/
+.omo/
+.codegraph/
