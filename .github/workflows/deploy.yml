@@ -36,15 +36,11 @@ jobs:
           else
             echo "::notice::Skipping $REVISION, latest passing revision is $latest"
           fi
-      - uses: actions/download-artifact@v8.0.2
-        if: steps.scope.outputs.deploy == 'true'
-        with:
-          name: release-${{ env.REVISION }}
-          github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
-      - name: Install tested release over SSH
+      - name: Fetch and install tested release on VPS
         if: steps.scope.outputs.deploy == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -54,12 +50,29 @@ jobs:
           umask 077
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          tar -xzf release.tar.gz
-          test "$(cat release/web/revision.txt)" = "$REVISION"
-          target="$VPS_USER@$VPS_HOST"
-          ssh "$target" 'install -d -m 755 /opt/learn-languages/next'
-          rsync -a --chmod=D755,F644 --delete release/ "$target:/opt/learn-languages/next/"
-          ssh "$target" 'cd /opt/learn-languages && bash next/deploy/release.sh'
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+            | jq -ce --arg name "release-$REVISION" '.artifacts[] | select(.name==$name and (.expired|not))')
+          digest=$(jq -er '.digest | sub("^sha256:";"")' <<< "$artifact")
+          id=$(jq -er '.id' <<< "$artifact")
+          url=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -o /dev/null -w '%{redirect_url}' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip")
+          [[ "$url" == https://* && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          {
+            printf 'url=%q\ndigest=%q\nrevision=%q\n' "$url" "$digest" "$REVISION"
+            cat <<'REMOTE'
+          set -euo pipefail
+          cd /opt/learn-languages
+          tmp=$(mktemp -d .release.XXXXXXXX)
+          trap 'rm -rf "$tmp"' EXIT
+          printf 'url = "%s"\n' "$url" | curl --config - -fsSL --retry 3 --max-time 180 -o "$tmp/release.zip"
+          echo "$digest  $tmp/release.zip" | sha256sum -c -
+          unzip -p "$tmp/release.zip" release.tar.gz | tar -xzf - --no-same-owner -C "$tmp"
+          test "$(cat "$tmp/release/web/revision.txt")" = "$revision"
+          if [ -e next ]; then mv next "$tmp/stale"; fi
+          mv "$tmp/release" next
+          bash next/deploy/release.sh
+          REMOTE
+          } | ssh "$VPS_USER@$VPS_HOST" bash -s
       - name: Verify public SPA and server revisions
         if: steps.scope.outputs.deploy == 'true'
         env:

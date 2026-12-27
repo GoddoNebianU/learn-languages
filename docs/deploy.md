@@ -1,10 +1,10 @@
 # GitHub Actions 部署
 
-[CI](../.github/workflows/ci.yml) 在拉取请求、main 的应用变更和手动运行时执行。只有 main 通过检查后才会上传发布包。[Deploy](../.github/workflows/deploy.yml) 下载该次运行生成的包，跳过已有更新成功版本的提交。手动发布在 Actions 中选择 CI，然后在 main 上运行。
+[CI](../.github/workflows/ci.yml) 在拉取请求、main 的应用变更和手动运行时执行。只有 main 通过检查后才会上传发布包。[Deploy](../.github/workflows/deploy.yml) 通过 SSH 让 VPS 下载该次运行生成的包并校验 SHA-256，跳过已有更新成功版本的提交。手动发布在 Actions 中选择 CI，然后在 main 上运行。
 
 ## 服务器准备
 
-使用 Linux x86-64、systemd、PostgreSQL、Caddy、rsync、curl 和安装在 `/usr/local/bin/bun` 的 Bun 1.5.0。应用本身是独立可执行文件。数据库迁移通过 Bun 运行项目指定的 Prisma CLI。服务器需要能够访问 npm。
+使用 Linux x86-64、systemd、PostgreSQL、Caddy、unzip、curl 和安装在 `/usr/local/bin/bun` 的 Bun 1.5.0。应用本身是独立可执行文件。数据库迁移通过 Bun 运行项目指定的 Prisma CLI。服务器需要能够访问 npm。
 
 1. 创建专用数据库，授予应用用户建表和迁移权限。将 [环境模板](../apps/server/.env.example) 填好放在 `/etc/learn-languages.env`，所有者 root，权限 600。使用 systemd 的 `KEY=value` 格式。将 `BETTER_AUTH_URL` 设为站点的完整 HTTPS 来源。
 2. 在主 Caddyfile 中加入 `import /etc/caddy/conf.d/*.caddy`，确保 Caddy 已运行。发布脚本仅安装本站的 [Caddy 配置](../deploy/learn-languages.caddy)。将公网 HTTPS 入口转发到 `127.0.0.1:43221`，后端使用 `127.0.0.1:3000`。两端口都需要可用。
