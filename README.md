@@ -4,7 +4,7 @@
 
 一套可以自己部署的语言学习应用。内置法语、意大利语、拉丁语和维吾尔语课程，支持课文、对话、词汇、语法、练习、卡片复习、翻译和朗读。
 
-![课程列表](screenshots/courses.png)
+![中文朗读与语音选择](screenshots/speaker-zh.png)
 
 ## 本地启动
 
@@ -42,5 +42,3 @@ bun run dev:server
 (cd apps/server && bunx playwright install --only-shell chromium)
 bun run test:e2e
 ```
-
-![课时对话](screenshots/lesson-dialogue.png)

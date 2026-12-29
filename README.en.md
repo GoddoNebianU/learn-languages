@@ -4,7 +4,7 @@
 
 Study French, Italian, Latin and Uyghur through reading, dialogue, grammar and exercises. Save words to decks and review them with flashcards. The browser app and API share one origin.
 
-![Mobile course list](screenshots/courses-mobile.png)
+![Text reader and voice selection](screenshots/speaker-en.png)
 
 ## Run locally
 
